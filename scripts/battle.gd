@@ -681,6 +681,7 @@ var target_lines: Control
 
 
 static func new_run(origin_id: String = Origins.DEFAULT, level: int = 0, chosen_vows: Array = [], chosen_helps: Array = []) -> void:
+	BattleSeed.clear()
 	stage = 0
 	dev_variant = -1
 	Run.origin = origin_id
@@ -2262,6 +2263,8 @@ func is_duel() -> bool:
 
 func _start_battle() -> void:
 
+	BattleSeed.begin(_seed_key())
+
 	CardData.live_arrows = 0
 	CardData.live_clue_full = false
 
@@ -2303,7 +2306,7 @@ func _start_battle() -> void:
 	for merc in mercs:
 		for i in Equipment.stat(merc.armor_item, "fatigue"):
 			draw_pile.append(CardInstance.new(load(FATIGUE_CARD) as CardData))
-	draw_pile.shuffle()
+	BattleSeed.shuffle(draw_pile)
 
 	_e313_battle_start()
 
@@ -2796,7 +2799,7 @@ func _draw_cards_inner(count: int) -> void:
 				_flash_supply("first_shuffle_free")
 			elif reshuffles % maxi(Origins.stat(Run.origin, "fatigue_every", 1), 1) == 0:
 				draw_pile.append(CardInstance.new(load(FATIGUE_CARD) as CardData))
-			draw_pile.shuffle()
+			BattleSeed.shuffle(draw_pile)
 		var drawn: CardInstance = draw_pile.pop_back()
 
 
@@ -4787,7 +4790,7 @@ func _use_taught(card: CardData, user: Merc, cond_hit: bool, guarded: Array, ral
 		_breath_song(user)
 
 	for i in card.add_fatigue:
-		draw_pile.insert(randi() % (draw_pile.size() + 1), CardInstance.new(load(FATIGUE_CARD) as CardData))
+		draw_pile.insert(BattleSeed.rng.randi() % (draw_pile.size() + 1), CardInstance.new(load(FATIGUE_CARD) as CardData))
 
 	if card.no_attack_turn and user not in no_attack_mercs:
 		no_attack_mercs.append(user)
@@ -11171,7 +11174,7 @@ func _enter_belly(resumed: bool = false) -> void:
 	draw_pile.append_array(discard_pile)
 	hand.clear()
 	discard_pile.clear()
-	draw_pile.shuffle()
+	BattleSeed.shuffle(draw_pile)
 	for merc in _living_mercs():
 		merc.block = 0
 		merc.kept_block = 0
@@ -11368,6 +11371,9 @@ func _refresh_spent_supplies() -> void:
 
 func _exit_tree() -> void:
 
+	if battle_over:
+		BattleSeed.clear()
+
 	if slow_motion_on:
 		slow_motion_on = false
 		Engine.time_scale = 1.0
@@ -11380,6 +11386,12 @@ func _exit_tree() -> void:
 	Supplies.battle_turn = 0
 	Supplies.turn_cards = 0
 	Supplies.spent_now = []
+
+
+# どの戦闘かを表す文字列。ページを更新して同じ戦闘を始め直したときに同じになるもの。
+func _seed_key() -> String:
+	return "%d|%s|%s" % [stage, str(encounter), str(contract.get("name", ""))]
+
 
 
 func _finish_battle(won: bool) -> void:
