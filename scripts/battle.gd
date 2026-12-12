@@ -12138,6 +12138,10 @@ func _finish_battle(won: bool) -> void:
 				end_heads.append(details[0])
 		else:
 			notices = Records.finish_run(summary)
+
+			# 管理者モードだけ: 遠征をクリアした団を、戦役・賭け試合のために記録する（試作）。
+			if AdminMode.on and cleared:
+				AdminMeta.record_band(party, Run.difficulty, Run.origin, Run.gold)
 			if cleared and serpent_was_open and Omens.can_pursue():
 
 				serpent_note = TrueCalamity.pursue_lines()

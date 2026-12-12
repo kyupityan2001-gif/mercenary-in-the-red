@@ -889,6 +889,12 @@ static func complete(entry: Dictionary, extra: int = 0) -> String:
 
 	if entry["kind"] in SHORTCUT_KINDS:
 		text += L.t("quest.with_shortcut", { "text": WorldMap.gain_shortcut() })
+
+	# 管理者モードだけ: 遠征中に依頼をこなすと名声が入る（試作）。
+	if AdminMode.on:
+		Records.add_fame([["依頼: %s" % entry["name"], AdminConfig.QUEST_FAME]])
+		Records.save_records()
+		text += "（名声 +%d）" % AdminConfig.QUEST_FAME
 	return text
 
 

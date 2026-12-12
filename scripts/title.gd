@@ -166,6 +166,63 @@ func _on_intro_pressed() -> Control:
 
 
 
+# ---- 管理者モード ----
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.unicode > 0:
+		if AdminMode.feed_char(char(event.unicode)):
+			_toggle_admin()
+
+
+func _on_version_input(event: InputEvent) -> void:
+	var tapped: bool = (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) \
+		or (event is InputEventScreenTouch and event.pressed)
+	if tapped and AdminMode.feed_tap():
+		_toggle_admin()
+
+
+func _toggle_admin() -> void:
+	AdminMode.toggle()
+	get_tree().reload_current_scene()
+
+
+func _build_admin_ui(menu: VBoxContainer) -> void:
+	var tint:= ColorRect.new()
+	tint.name = "AdminTint"
+	tint.color = Color(0.55, 0.0, 0.05, 0.5)
+	tint.set_anchors_preset(Control.PRESET_FULL_RECT)
+	tint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(tint)
+	var background:= get_node_or_null("Background")
+	move_child(tint, background.get_index() + 1 if background != null else 0)
+
+	var mark:= UI.make_label("管理者モード", 26)
+	mark.name = "AdminModeMark"
+	mark.add_theme_color_override("font_color", Color(1.0, 0.2, 0.2))
+	mark.add_theme_color_override("font_shadow_color", TITLE_OUTLINE_COLOR)
+	mark.add_theme_constant_override("shadow_outline_size", 6)
+	mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	menu.add_child(mark)
+	menu.move_child(mark, 1)
+
+	start_button.text = AdminConfig.MODE_NAME
+
+	var admin_row:= VBoxContainer.new()
+	admin_row.name = "AdminRow"
+	admin_row.add_theme_constant_override("separation", 6)
+	admin_row.position = Vector2(14, 14)
+	add_child(admin_row)
+	for entry in [["酒場と砦", "facilities"], ["戦役", "campaign"], ["賭け試合", "bet"], ["テスト用", "test"]]:
+		var button:= UI.make_button(entry[0], hover_sound)
+		button.custom_minimum_size = Vector2(150, 48)
+		button.add_theme_color_override("font_color", Color(1.0, 0.55, 0.5))
+		button.pressed.connect(func():
+			AdminHub.start_tab = entry[1]
+			SceneSwap.go(get_tree(), AdminHub.SCENE))
+		admin_row.add_child(button)
+
+
+
 func _on_start_pressed() -> void:
 	if SaveGame.exists() and not start_confirmed:
 		start_confirmed = true
@@ -316,7 +373,10 @@ func _build_ui() -> void:
 	version_label.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	version_label.offset_right = -12
 	version_label.offset_bottom = -8
-	version_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	# バージョン表示を 5回連続でタップすると、管理者モードを切り替える（見た目は変わらない）。
+	version_label.mouse_filter = Control.MOUSE_FILTER_STOP
+	version_label.gui_input.connect(_on_version_input)
 	add_child(version_label)
 
 
@@ -404,6 +464,9 @@ func _build_ui() -> void:
 	add_child(fame_corner)
 
 	_build_options()
+
+	if AdminMode.on:
+		_build_admin_ui(menu)
 
 
 func _make_menu_button(text: String, on_pressed: Callable) -> Button:
