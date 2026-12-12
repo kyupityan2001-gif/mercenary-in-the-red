@@ -3282,6 +3282,9 @@ func _build_ui() -> void:
 		margin.add_theme_constant_override("margin_top", TopHeader.room(top_header) + 2)
 		child_entered_tree.connect(_on_child_for_header)
 	add_child(margin)
+	screen_margin = margin
+	if not get_viewport().size_changed.is_connected(_fit_quest_labels):
+		get_viewport().size_changed.connect(_fit_quest_labels)
 	var root:= VBoxContainer.new()
 
 	root.add_theme_constant_override("separation", 4)
@@ -3522,7 +3525,7 @@ func _build_ui() -> void:
 	vows_label.tooltip_text = vows_label.text
 	vows_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	vows_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	vows_label.custom_minimum_size.x = 120
+	vows_label.custom_minimum_size.x = VOWS_LABEL_MIN
 	vows_label.add_theme_color_override("font_color", Color(0.8, 0.7, 0.95))
 	vows_label.visible = vows_label.text != ""
 	vows_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -10410,6 +10413,12 @@ var quest_row: HFlowContainer
 
 var quest_vow_box: HBoxContainer
 
+var quest_labels: Array[Label] = []
+
+const VOWS_LABEL_MIN:= 120.0
+
+var screen_margin: Control
+
 const QUEST_LABEL_MAX:= 340.0
 func _fill_quest_row() -> void:
 	if quest_row == null or not is_instance_valid(quest_row):
@@ -10417,6 +10426,7 @@ func _fill_quest_row() -> void:
 	for child in quest_row.get_children():
 		quest_row.remove_child(child)
 		child.queue_free()
+	quest_labels.clear()
 	for entry in Quests.held():
 		var item:= HBoxContainer.new()
 		item.add_theme_constant_override("separation", 4)
@@ -10431,6 +10441,8 @@ func _fill_quest_row() -> void:
 		label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		var label_font_size: int = maxi(label.get_theme_font_size("font_size"), UI.FONT_MIN)
 		label.custom_minimum_size.x = minf(label.get_theme_font("font").get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label_font_size).x + 2.0, QUEST_LABEL_MAX)
+		label.set_meta("fit_natural", label.custom_minimum_size.x)
+		quest_labels.append(label)
 		item.add_child(label)
 		if not entry.get("cancelled", false):
 			var quit:= UI.make_button(L.t("camp.cancel"), hover_sound)
@@ -10453,6 +10465,27 @@ func _fill_quest_row() -> void:
 
 	if quest_row.get_parent() is Control and vows_label != null:
 		(quest_row.get_parent() as Control).visible = quest_row.visible or vows_label.visible
+
+	_fit_quest_labels.call_deferred()
+
+
+
+# 依頼を受けたり、団の人数が増えたりして上の行が広がると、画面全体が横に伸びて
+# 「地図を開く」のボタンが画面の外へ押し出されていた。依頼の名前を「…」で縮めて画面に収める。
+# それでも収まらなければ、「雇う」のタブと「全員を修理」のボタンの文字も縮める。
+# 依頼の名前が読めなくなるほど縮めないように、まず 110 まで、次にボタン、最後にもっと縮める。
+func _fit_quest_labels() -> void:
+	if not is_instance_valid(screen_margin):
+		return
+	var labels: Array = quest_labels.duplicate()
+
+	if vows_label != null and is_instance_valid(vows_label):
+		vows_label.set_meta("fit_natural", VOWS_LABEL_MIN)
+		labels.append(vows_label)
+
+	var buttons: Array = [recruit_tab, repair_button].filter(func(one): return one != null and is_instance_valid(one))
+
+	UI.fit_to_screen(screen_margin, [[labels, 110.0], [buttons, 150.0], [labels, 56.0], [buttons, 100.0]])
 
 
 

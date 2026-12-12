@@ -13083,6 +13083,8 @@ func _build_ui() -> void:
 	root.add_theme_constant_override("separation", 6)
 	margin.add_child(root)
 	content = margin
+	if not get_viewport().size_changed.is_connected(_fit_top_marks):
+		get_viewport().size_changed.connect(_fit_top_marks)
 
 
 
@@ -13195,6 +13197,8 @@ func _build_ui() -> void:
 		defend_label.add_theme_color_override("font_color", Quests.COLOR)
 		defend_label.mouse_filter = Control.MOUSE_FILTER_STOP
 		defend_label.tooltip_text = L.t("battle.ui.defend_tip")
+
+		UI.fit_text(defend_label, 20, 13)
 		top_marks.add_child(defend_label)
 
 	if night_watch_battle:
@@ -15699,6 +15703,9 @@ func _refresh_ui() -> void:
 	if defend_label != null:
 		var defend_left: int = maxi(int(contract["defend"].get("turns", 0)) - maxi(turn_number, 1) + 1, 0)
 		defend_label.text = L.t("battle.ui.defend_left", { "defend_left": defend_left }) if defend_left > 1 else L.t("battle.ui.defend_last")
+		defend_label.tooltip_text = defend_label.text + "\n" + L.t("battle.ui.defend_tip")
+
+	_fit_top_marks.call_deferred()
 
 
 	var living_mercs:= _living_mercs()
@@ -17767,6 +17774,8 @@ func _make_lullaby_mark() -> Control:
 	label.name = "Text"
 	label.add_theme_color_override("font_color", Color(0.86, 0.78, 1.0))
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	UI.fit_text(label, 16, 12)
 	panel.add_child(label)
 	return holder
 
@@ -17865,6 +17874,20 @@ func _make_volley_mark() -> Control:
 	panel.add_theme_stylebox_override("panel", style)
 	(panel.get_node("Text") as Label).add_theme_color_override("font_color", Color(0.85, 1.0, 0.75))
 	return holder
+
+
+
+# 防衛の残りターンや一斉射撃などの印が並ぶと、上の帯が画面より広くなって、
+# 「次のターンへ」のボタンが画面の外へ押し出されていた。印の文字を縮めて画面に収める。
+func _fit_top_marks() -> void:
+	var labels: Array = []
+	if defend_label != null and is_instance_valid(defend_label):
+		labels.append(defend_label)
+	for mark in [lullaby_mark, volley_mark]:
+		if mark != null and is_instance_valid(mark) and mark.get_node_or_null("Panel/Text") is Label:
+			labels.append(mark.get_node("Panel/Text"))
+	if not labels.is_empty():
+		UI.fit_to_screen(content, [[labels, 72.0]])
 
 
 

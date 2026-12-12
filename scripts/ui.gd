@@ -144,6 +144,73 @@ static func fit_text(label: Label, base_size: int, min_size: int, wrap: bool = f
 	return label
 
 
+# 画面の横幅からはみ出さないように、文字の幅を広い順に削る。
+# outer は画面全体を覆う一番外側のコンテナ。中身の最小幅が画面より広いと、
+# 右端のボタン（地図を開く・次のターンへ など）が画面の外に押し出されるため。
+# groups は [Label か Button の配列, その組で削ってよい一番狭い幅] の配列。
+# 前の組から順に削り、足りなければ次の組を削る（同じものを、もっと狭い幅でもう一度並べてもよい）。
+# 削った文字は「…」になる。全文はツールチップで読めるようにしておくこと。
+# 毎回いったん元の幅に戻してから削るので、場所が空けば元の幅に戻る。
+static func fit_to_screen(outer: Control, groups: Array) -> void:
+	if not is_instance_valid(outer) or not outer.is_inside_tree():
+		return
+	var reset: Array[Control] = []
+	var shown_groups: Array = []
+	for group in groups:
+		var shown: Array[Control] = []
+		for one in group[0]:
+			if (one is Label or one is Button) and is_instance_valid(one):
+				var control: Control = one
+				if control not in reset:
+					control.custom_minimum_size.x = _natural_width(control)
+					reset.append(control)
+				if control.is_visible_in_tree():
+					shown.append(control)
+		shown_groups.append([shown, float(group[1])])
+	var room:= outer.get_viewport_rect().size.x
+	for pair in shown_groups:
+		var shown: Array[Control] = pair[0]
+		var narrowest: float = pair[1]
+		for _step in 32:
+			var over:= outer.get_combined_minimum_size().x - room
+			if over <= 0.5:
+				return
+			var widest: Control = null
+			for control in shown:
+				if control.custom_minimum_size.x > narrowest and (widest == null or control.custom_minimum_size.x > widest.custom_minimum_size.x):
+					widest = control
+			if widest == null:
+				break
+			widest.custom_minimum_size.x = maxf(narrowest, widest.custom_minimum_size.x - ceilf(over))
+			if widest is Button:
+				var button: Button = widest
+				button.clip_text = true
+				button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+				if button.tooltip_text == "" or button.tooltip_text == str(button.get_meta("fit_tip", "")):
+					button.tooltip_text = button.text
+					button.set_meta("fit_tip", button.text)
+
+
+static func _natural_width(control: Control) -> float:
+	if control.has_meta("fit_natural"):
+		return float(control.get_meta("fit_natural"))
+	if control is Button:
+
+		var button: Button = control
+		if not button.has_meta("fit_base_min"):
+			button.set_meta("fit_base_min", button.custom_minimum_size.x)
+		button.clip_text = false
+		button.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+		button.custom_minimum_size.x = float(button.get_meta("fit_base_min"))
+		if button.has_meta("fit_tip") and button.tooltip_text == str(button.get_meta("fit_tip")):
+			button.tooltip_text = ""
+			button.remove_meta("fit_tip")
+		return button.get_combined_minimum_size().x
+	var label: Label = control
+	var font_size:= label.get_theme_font_size("font_size")
+	if label.has_meta("fit_sizes"):
+		font_size = (label.get_meta("fit_sizes") as Vector3i).x
+	return _widest_line(label.text, label.get_theme_font("font"), font_size) + 2.0
 
 
 
