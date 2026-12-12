@@ -46,13 +46,15 @@ static func card_from_data(data: CardData) -> Dictionary:
 	card["e_vuln"] = int(data.enemy_statuses.get("vulnerable", 0)) + int(data.all_enemy_statuses.get("vulnerable", 0))
 	card["all_status"] = not data.all_enemy_statuses.is_empty()
 	card["str"] = int(data.self_statuses.get("strength", 0)) + int(data.allies_statuses.get("strength", 0))
+	# 毒3倍（相手の毒を、上限つきで増やす）。毒が無い相手には効かない。
+	card["e_ptriple"] = int(data.poison_triple)
 	return card
 
 
 static func card_useful(card: Dictionary) -> bool:
 	if card.is_empty():
 		return false
-	for key in ["damage", "block", "block_all", "heal", "draw", "e_poison", "e_weak", "e_vuln", "e_bleed", "e_burn", "str"]:
+	for key in ["damage", "block", "block_all", "heal", "draw", "e_poison", "e_weak", "e_vuln", "e_bleed", "e_burn", "e_ptriple", "str"]:
 		if int(card.get(key, 0)) > 0:
 			return true
 	return false
@@ -88,7 +90,8 @@ func add_unit(side: int, unit_name: String, hp: int, deck: Array = [], atk: int 
 		decks.append(deck)
 		deck_index = decks.size() - 1
 	var unit:= { "name": unit_name, "side": side, "hp": maxi(hp, 1), "max": maxi(hp, 1), "block": 0, "str": 0,
-		"poison": 0, "weak": 0, "vuln": 0, "bleed": 0, "burn": 0, "deck": deck_index, "atk": atk, "block_gain": block_gain }
+		"poison": 0, "weak": 0, "vuln": 0, "bleed": 0, "burn": 0, "deck": deck_index, "atk": atk, "block_gain": block_gain,
+		"confused": 0, "policy": "balanced" }
 	units.append(unit)
 	return unit
 
@@ -187,7 +190,7 @@ func _start_side_turn(side: int) -> void:
 
 func _end_side_turn(side: int) -> void:
 	for unit in living(side):
-		for key in ["weak", "vuln"]:
+		for key in ["weak", "vuln", "confused"]:
 			unit[key] = maxi(int(unit[key]) - 1, 0)
 
 
@@ -205,6 +208,23 @@ func _act(unit: Dictionary) -> void:
 	var foes:= living(1 - int(unit["side"]))
 	if foes.is_empty():
 		return
+	# 同士討ち: 惑わされた部隊は、自分の味方を殴る。
+	if int(unit.get("confused", 0)) > 0:
+		var mates: Array = living(int(unit["side"])).filter(func(other): return other != unit)
+		if not mates.is_empty():
+			var mate: Dictionary = mates[rng.randi_range(0, mates.size() - 1)]
+			var hurt:= _hit(unit, mate, maxi(int(unit["atk"]), AdminConfig.AI_BASIC_ATTACK), 1)
+			_log("%s は惑わされ、味方の %s を殴った（%d）" % [unit["name"], mate["name"], hurt])
+			return
+	if unit.get("fizzle", false):
+		_log("%s は呪文を唱えた……が、何も起きない。" % unit["name"])
+		return
+	if int(unit.get("blast", 0)) > 0:
+		var notes: PackedStringArray = []
+		for foe in foes:
+			notes.append("%s に %d" % [foe["name"], _hit(unit, foe, int(unit["blast"]), 1)])
+		_log("%s の炎（%s）" % [unit["name"], "、".join(notes)])
+		return
 	if int(unit["deck"]) < 0:
 
 		var target: Dictionary = foes[rng.randi_range(0, foes.size() - 1)]
@@ -213,8 +233,28 @@ func _act(unit: Dictionary) -> void:
 		return
 	var choice:= choose(unit)
 	if choice.is_empty():
+		# 点数の上がる札が無いときは、基本の攻撃。
+		var target: Dictionary = _best_basic_target(unit, foes)
+		var dealt:= _hit(unit, target, AdminConfig.AI_BASIC_ATTACK, 1)
+		_log("%s の基本の攻撃 → %s に %d" % [unit["name"], target["name"], dealt])
 		return
 	_apply(unit, choice["card"], choice["target"], true)
+
+
+# 基本の攻撃の狙い: 見えている守り（ブロック）を差し引いて、いちばん削れる相手。
+func _best_basic_target(unit: Dictionary, foes: Array) -> Dictionary:
+	var best: Dictionary = foes[0]
+	var best_gain:= -INF
+	var before:= _score(int(unit["side"]), unit["policy"])
+	for foe in foes:
+		var saved:= _snapshot()
+		_hit(unit, foe, AdminConfig.AI_BASIC_ATTACK, 1)
+		var gain:= _score(int(unit["side"]), unit["policy"]) - before
+		_restore(saved)
+		if gain > best_gain:
+			best_gain = gain
+			best = foe
+	return best
 
 
 # AI: 札の候補を 2枚（枚数に応じた確率で）選び、試した結果の点数が高いほうを返す。
@@ -240,7 +280,7 @@ func choose(unit: Dictionary) -> Dictionary:
 func _best_of(unit: Dictionary, cards: Array) -> Dictionary:
 	var best:= {}
 	var best_gain:= 0.0
-	var before:= _score(int(unit["side"]))
+	var before:= _score(int(unit["side"]), unit["policy"])
 	for card in cards:
 		var targets: Array = [null]
 		if int(card.get("damage", 0)) > 0 or _has_enemy_status(card):
@@ -249,7 +289,7 @@ func _best_of(unit: Dictionary, cards: Array) -> Dictionary:
 		for target in targets:
 			var saved:= _snapshot()
 			_apply(unit, card, target, false)
-			var gain:= _score(int(unit["side"])) - before
+			var gain:= _score(int(unit["side"]), unit["policy"]) - before
 			_restore(saved)
 			if gain > best_gain + 0.001:
 				best_gain = gain
@@ -258,27 +298,36 @@ func _best_of(unit: Dictionary, cards: Array) -> Dictionary:
 
 
 func _has_enemy_status(card: Dictionary) -> bool:
-	for key in ["e_poison", "e_weak", "e_vuln", "e_bleed", "e_burn"]:
+	for key in ["e_poison", "e_weak", "e_vuln", "e_bleed", "e_burn", "e_ptriple"]:
 		if int(card.get(key, 0)) > 0:
 			return true
 	return false
 
 
-# 局面の点数（side から見て）。
-func _score(side: int) -> float:
+# 局面の点数（side から見て）。policy は登録者が選んだ方針（AdminConfig.AI_POLICIES）。
+# 毒・火傷はこの先のダメージの見込み（n + (n-1) + … 、相手の残りHPまで）で数える。
+func _score(side: int, policy: String = "balanced") -> float:
+	var weights: Dictionary = AdminConfig.AI_POLICIES.get(policy, AdminConfig.AI_POLICIES["balanced"])
+	var own:= float(weights["own"])
+	var foe:= float(weights["foe"])
 	var total:= 0.0
 	for unit in units:
 		var alive: bool = int(unit["hp"]) > 0
 		if unit["side"] == side:
 			if alive:
-				total += float(unit["hp"]) + 0.6 * float(unit["block"]) + 4.0 * float(unit["str"])
+				total += own * (float(unit["hp"]) + 0.6 * float(unit["block"])) + 4.0 * float(unit["str"])
 		else:
 			if alive:
-				total -= float(unit["hp"]) + 0.5 * float(unit["block"])
-				total += 1.5 * float(unit["poison"]) + 1.5 * float(unit["bleed"]) + 1.0 * float(unit["burn"])
-				total += 3.0 * float(unit["weak"]) + 2.0 * float(unit["vuln"])
+				var hp:= float(unit["hp"])
+				var poison:= float(unit["poison"])
+				var burn:= float(unit["burn"])
+				var later:= minf(poison * (poison + 1.0) / 2.0, hp) * 0.8 + minf(burn * (burn + 1.0) / 2.0, hp) * 0.6
+				later += minf(3.0 * float(unit["bleed"]), hp) * 0.8
+				total -= foe * (hp + 0.5 * float(unit["block"]))
+				total += foe * later
+				total += 3.0 * float(unit["weak"]) + 2.0 * float(unit["vuln"]) + 5.0 * float(unit.get("confused", 0))
 			else:
-				total += 25.0
+				total += foe * 25.0
 	total += 3.0 * float(side_buff[side])
 	return total
 
@@ -334,6 +383,9 @@ func _apply(unit: Dictionary, card: Dictionary, target, real: bool) -> void:
 		for foe in status_list:
 			for key in ["poison", "weak", "vuln", "bleed", "burn"]:
 				foe[key] = int(foe[key]) + int(card.get("e_" + key, 0))
+			# 毒3倍: 今の毒を 3倍に（増える量は札の上限まで）。毒が無ければ何も起きない。
+			if int(card.get("e_ptriple", 0)) > 0 and int(foe["poison"]) > 0:
+				foe["poison"] = int(foe["poison"]) + mini(int(foe["poison"]) * 2, int(card["e_ptriple"]))
 		notes.append("状態異常")
 	if real:
 		_log("%s「%s」%s" % [unit["name"], card.get("name", "?"), "（" + "、".join(notes) + "）" if not notes.is_empty() else ""])

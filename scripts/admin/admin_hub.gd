@@ -31,6 +31,8 @@ var pick_retreat:= 30
 
 var pick_helper:= -1
 
+var pick_food:= ""
+
 var pick_relics: Array = []
 
 var last_result: Dictionary = {}
@@ -207,10 +209,19 @@ func _show_gacha() -> void:
 
 func _item_text(item: Dictionary) -> String:
 	match item.get("kind", ""):
-		"unit": return "助っ人（HP %d・攻撃 %d）" % [int(item["hp"]), int(item["atk"])]
+		"unit": return "助っ人（HP %d・攻撃 %d）%s" % [int(item["hp"]), int(item["atk"]), "　" + str(item["text"]) if item.has("text") else ""]
 		"gear": return "装備（団の最大HP +%d%%）" % int(item["hp_percent"])
 		"device": return "設備（戦いの始めに敵全員に %d）" % int(item["damage"])
 	return ""
+
+
+func _carry_text(rules: Dictionary) -> String:
+	var names:= { "poison": "毒", "weak": "弱体", "vuln": "脆弱", "bleed": "出血", "burn": "火傷" }
+	var words:= { "keep": "残る", "half": "半分", "clear": "消える" }
+	var parts: Array = []
+	for key in names:
+		parts.append("%s:%s" % [names[key], words.get(rules.get(key, "clear"), "?")])
+	return " ".join(parts)
 
 
 # ---- 戦役 ----
@@ -231,8 +242,12 @@ func _show_campaign() -> void:
 			_text("助っ人枠: " + last_result["helper"])
 		if not last_result["fallen"].is_empty():
 			_text("倒れた傭兵: " + "、".join(last_result["fallen"]), 15, RED)
+		if last_result.get("food", "") != "":
+			_text("料理: " + last_result["food"])
 		if last_result["reward"] != "":
 			_text("報酬: " + last_result["reward"], 15, GOLD)
+		if last_result.get("broken", "") != "":
+			_text("防衛に失敗し、砦の「%s」が壊れた（建て直すまで効かない）" % last_result["broken"], 15, RED)
 		_show_log(last_result["log"])
 
 	_head("出撃する団")
@@ -260,6 +275,17 @@ func _show_campaign() -> void:
 			pick_helper = i
 			show_tab(tab), row)
 
+	if AdminMeta.built("kitchen"):
+		_head("厨房の料理（その 1戦だけ）")
+		row = _row()
+		_button(("▶ " if pick_food == "" else "") + "食べない", func():
+			pick_food = ""
+			show_tab(tab), row)
+		for food in AdminConfig.FOODS:
+			_button(("▶ " if pick_food == food["id"] else "") + "%s（%s）" % [food["name"], food["text"]], func():
+				pick_food = food["id"]
+				show_tab(tab), row)
+
 	_head("戦いの一覧（好きな戦いから始められる）")
 	for battle in AdminConfig.CAMPAIGN_BATTLES:
 		var state:= AdminPlay.campaign_state(battle["id"])
@@ -268,13 +294,15 @@ func _show_campaign() -> void:
 			var status:= ""
 			if not enemy["status"].is_empty():
 				status = " " + str(enemy["status"])
-			enemies.append("%s %d/%d%s" % [enemy["name"], maxi(int(enemy["hp"]), 0), int(enemy["max"]), status])
-		_text("■ %s%s　— %s" % [battle["name"], "（勝利済み）" if state["cleared"] else "", battle["cond"]], 16)
+			enemies.append("%s 残りHP %d/%d%s" % [enemy["name"], maxi(int(enemy["hp"]), 0), int(enemy["max"]), status])
+		_text("■ %s%s%s　— %s" % [battle["name"], "【防衛戦】" if battle.get("defense", false) else "", "（勝利済み）" if state["cleared"] else "", battle["cond"]], 16)
 		if battle.has("lord_troops"):
 			_text("　先に戦う: " + "、".join(battle["lord_troops"].map(func(t): return t["name"])), 13)
 		_text("　敵: " + "、".join(enemies), 13)
+		for enemy in AdminPlay.enemy_now(battle["id"]):
+			_text("　　%s のデバフの引き継ぎ: %s" % [enemy["name"], _carry_text(enemy["carry"])], 12, Color(0.7, 0.74, 0.8))
 		_button("　この戦いに出撃する", func():
-			last_result = AdminPlay.run_campaign(battle["id"], pick_band, pick_retreat, pick_helper)
+			last_result = AdminPlay.run_campaign(battle["id"], pick_band, pick_retreat, pick_helper, pick_food)
 			pick_helper = -1
 			show_tab(tab), null, pick_band >= 0 and not state["cleared"])
 
@@ -329,8 +357,9 @@ func _show_bet() -> void:
 		_head("%d勝目をかけた試合の相手を選ぶ%s" % [int(state["wins"]) + 1, "（ふつう以上の相手だけ）" if AdminPlay.gate_match() else ""])
 		for ghost in AdminPlay.bet_choices():
 			var strength:= AdminGhosts.strength_info(ghost["strength"])
-			_button("%s【%s】難度%d　%d人　勝てば約%d金" % [ghost["name"], strength["name"], int(ghost["difficulty"]), ghost["members"].size(),
-				int(round(AdminConfig.BET_WIN_BASE * float(strength["pay"])))], func():
+			var policy: Dictionary = AdminConfig.AI_POLICIES.get(str(ghost.get("policy", "balanced")), {})
+			_button("%s【%s】難度%d　%d人　方針: %s　勝てば約%d金" % [ghost["name"], "格上・ランキング上位" if ghost.get("ranked", false) else strength["name"],
+				int(ghost["difficulty"]), ghost["members"].size(), policy.get("name", "?"), AdminPlay.ghost_pay(ghost)], func():
 				last_result = AdminPlay.bet_fight(ghost)
 				show_tab(tab))
 	if not state.get("last_log", []).is_empty():
@@ -342,7 +371,8 @@ func _show_ranking() -> void:
 	_head("ランキング（12戦の 1回分の最高の稼ぎ）")
 	var rank:= 1
 	for entry in AdminPlay.ranking().slice(0, 10):
-		_text("%d位　%s　%d金%s" % [rank, entry.get("name", "?"), int(entry.get("earn", 0)), "（仮想の団）" if entry.get("ghost", false) else "（%d勝%d敗）" % [int(entry.get("wins", 0)), int(entry.get("losses", 0))]])
+		var title:= AdminPlay.rank_title(rank)
+		_text("%d位%s　%s　%d金%s" % [rank, "【%s】" % title if title != "" else "", entry.get("name", "?"), int(entry.get("earn", 0)), "（仮想の団）" if entry.get("ghost", false) else "（%d勝%d敗）" % [int(entry.get("wins", 0)), int(entry.get("losses", 0))]])
 		rank += 1
 
 

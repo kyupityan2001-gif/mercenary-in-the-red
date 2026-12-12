@@ -46,7 +46,17 @@ static func gacha_roll() -> Dictionary:
 	var pool: Array = AdminConfig.GACHA_ITEMS.filter(func(item): return item["rarity"] == picked)
 	if pool.is_empty():
 		pool = AdminConfig.GACHA_ITEMS
-	var item: Dictionary = pool[rng.randi_range(0, pool.size() - 1)]
+	# 同じレア度の中でも出やすさ（weight、無ければ 1）がある。本物の魔法使いは伝説の中でも出にくい。
+	var pool_total:= 0
+	for one in pool:
+		pool_total += int(one.get("weight", 1))
+	var pick:= rng.randi_range(1, pool_total)
+	var item: Dictionary = pool[0]
+	for one in pool:
+		pick -= int(one.get("weight", 1))
+		if pick <= 0:
+			item = one
+			break
 	AdminMeta.add_item(item["id"])
 	return item
 
@@ -77,12 +87,28 @@ static func enemy_now(battle_id: String) -> Array:
 		var base: Dictionary = info["enemies"][i]
 		var kept: Dictionary = state["enemies"][i] if i < state["enemies"].size() else {}
 		list.append({ "name": base["name"], "hp": int(kept.get("hp", base["hp"])), "max": int(base["hp"]), "atk": int(base["atk"]),
-			"block": int(base.get("block", 0)), "status": kept.get("status", {}) })
+			"block": int(base.get("block", 0)), "status": kept.get("status", {}), "carry": carry_rules(base) })
 	return list
 
 
+# デバフの引き継ぎの決まり（keep / half / clear）。敵ごとの "carry" が全体の決まりを上書きする。
+static func carry_rules(enemy: Dictionary) -> Dictionary:
+	var rules: Dictionary = AdminConfig.DEBUFF_CARRY.duplicate()
+	for key in enemy.get("carry", {}):
+		rules[key] = enemy["carry"][key]
+	return rules
+
+
+static func food_info(id: String) -> Dictionary:
+	for food in AdminConfig.FOODS:
+		if food["id"] == id:
+			return food
+	return {}
+
+
 # 戦役の 1回の戦い。helper_index は倉庫の何番目を助っ人枠で使うか（-1 なら使わない）。
-static func run_campaign(battle_id: String, band_id: int, retreat_percent: int, helper_index: int) -> Dictionary:
+# food_id は厨房の料理（厨房が無い・空なら無し）。
+static func run_campaign(battle_id: String, band_id: int, retreat_percent: int, helper_index: int, food_id: String = "") -> Dictionary:
 	var info:= battle_info(battle_id)
 	var band:= AdminMeta.band(band_id)
 	if info.is_empty() or band.is_empty() or int(band["sorties"]) >= AdminConfig.SORTIES_PER_BAND or band["members"].is_empty():
@@ -94,6 +120,8 @@ static func run_campaign(battle_id: String, band_id: int, retreat_percent: int, 
 	var helper:= AdminMeta.item_info(AdminMeta.take_item(helper_index)) if helper_index >= 0 else {}
 	if helper.get("kind", "") == "gear":
 		hp_percent += float(helper["hp_percent"])
+	var food:= food_info(food_id) if AdminMeta.built("kitchen") else {}
+	hp_percent += float(food.get("hp_percent", 0))
 
 	var lords: Array = []
 	for troop in info.get("lord_troops", []):
@@ -101,10 +129,15 @@ static func run_campaign(battle_id: String, band_id: int, retreat_percent: int, 
 	var band_units: Array = []
 	var mercs:= band_mercs(band)
 	for merc in mercs:
-		var unit:= sim.add_unit(0, merc.display_name, int(round(merc.max_hp * hp_percent / 100.0)), AdminSim.deck_of_merc(merc))
+		var unit:= sim.add_unit(0, merc.display_name, int(round(merc.max_hp * hp_percent / 100.0)), AdminSim.deck_of_merc(merc), AdminConfig.AI_BASIC_ATTACK)
 		band_units.append(unit)
+	var helper_unit:= {}
 	if helper.get("kind", "") == "unit":
-		band_units.append(sim.add_unit(0, "助っ人: " + helper["name"], int(helper["hp"]), [], int(helper["atk"])))
+		helper_unit = sim.add_unit(0, "助っ人: " + helper["name"], int(helper["hp"]), [], int(helper["atk"]))
+		for key in ["fizzle", "blast"]:
+			if helper.has(key):
+				helper_unit[key] = helper[key]
+		band_units.append(helper_unit)
 	if not lords.is_empty():
 		for unit in band_units:
 			sim.add_reserve(unit)
@@ -123,6 +156,21 @@ static func run_campaign(battle_id: String, band_id: int, retreat_percent: int, 
 			unit["block"] = 10
 		if AdminMeta.built("training"):
 			unit["str"] = 1
+		unit["block"] = int(unit["block"]) + int(food.get("block", 0))
+		unit["str"] = int(unit["str"]) + int(food.get("strength", 0))
+	if not food.is_empty():
+		sim.log_lines.append("[0] 厨房の料理: %s（%s）" % [food["name"], food["text"]])
+	# 助っ人の特技: 即死・同士討ち（戦いの始めに効く）
+	if int(helper.get("kill", 0)) > 0:
+		var living_foes: Array = foes.filter(func(f): return int(f["hp"]) > 0)
+		living_foes.sort_custom(func(a, b): return int(a["hp"]) > int(b["hp"]))
+		for victim in living_foes.slice(0, int(helper["kill"])):
+			victim["hp"] = 0
+			sim.log_lines.append("[0] %s が %s を問答無用で仕留めた！" % [helper["name"], victim["name"]])
+	if int(helper.get("confuse", 0)) > 0:
+		for foe in foes:
+			foe["confused"] = int(helper["confuse"])
+		sim.log_lines.append("[0] %s の術で、敵が惑わされた（%dターン）" % [helper["name"], int(helper["confuse"])])
 	if AdminMeta.built("watchtower"):
 		for foe in foes:
 			foe["weak"] = int(foe["weak"]) + 2
@@ -146,7 +194,7 @@ static func run_campaign(battle_id: String, band_id: int, retreat_percent: int, 
 		enemy_index += 1
 		var status:= {}
 		for key in AdminSim.STATUS_KEYS:
-			var rule: String = AdminConfig.DEBUFF_CARRY.get(key, "clear")
+			var rule: String = enemy["carry"].get(key, "clear")
 			var value: int = int(unit[key])
 			if rule == "half":
 				value = value / 2
@@ -174,6 +222,15 @@ static func run_campaign(battle_id: String, band_id: int, retreat_percent: int, 
 	band["members"] = survivors
 	band["sorties"] = int(band["sorties"]) + 1
 
+	# 防衛戦に負けると、砦の施設が壊れることがある（建て直すまで効かない）。
+	var broken:= ""
+	if info.get("defense", false) and result["outcome"] == "lose" and fate_rng.randi_range(1, 100) <= AdminConfig.DEFENSE_BREAK_PERCENT:
+		var fort: Array = AdminMeta.data["built"].filter(func(id): return AdminConfig.FACILITIES[id]["group"] == "fort")
+		if not fort.is_empty():
+			var lost_id: String = fort[fate_rng.randi_range(0, fort.size() - 1)]
+			AdminMeta.data["built"].erase(lost_id)
+			broken = AdminConfig.FACILITIES[lost_id]["name"]
+
 	var reward:= ""
 	if result["outcome"] == "win":
 		state["cleared"] = true
@@ -183,7 +240,7 @@ static func run_campaign(battle_id: String, band_id: int, retreat_percent: int, 
 		reward = "名声 +%d、金庫 +%d" % [int(info["reward_fame"]), int(info["reward_gold"])]
 	AdminMeta.save()
 	return { "outcome": result["outcome"], "turns": result["turns"], "log": result["log"], "fallen": fallen, "reward": reward,
-		"helper": helper.get("name", "") }
+		"helper": helper.get("name", ""), "broken": broken, "food": food.get("name", "") }
 
 
 # ---- 賭け試合 ----
@@ -271,14 +328,15 @@ static func bet_fight(ghost: Dictionary) -> Dictionary:
 			if i == s % maxi(mercs.size(), 1) and not deck.is_empty():
 				deck[0] = AdminSim.card_from_data(load(upgrade_info("swap")["swap_card"]) as CardData)
 		var hp:= int(round(merc.max_hp * hp_percent / 100.0 * AdminConfig.BET_HP_MULT))
-		var unit:= sim.add_unit(0, merc.display_name, hp, deck)
+		var unit:= sim.add_unit(0, merc.display_name, hp, deck, AdminConfig.AI_BASIC_ATTACK)
 		unit["str"] = start_str
 		unit["block"] = start_block
 		mine.append(unit)
 	var ghost_bonus:= 100.0 + mini(int(ghost.get("difficulty", 0)), AdminConfig.DIFFICULTY_MAX) * AdminConfig.BET_BONUS_PER_LEVEL
 	for member in ghost["members"]:
 		var hp:= int(round(int(member["hp"]) * ghost_bonus / 100.0 * AdminConfig.BET_HP_MULT))
-		var unit:= sim.add_unit(1, "相手の" + str(member["name"]), hp, AdminSim.deck_of_paths(member["cards"]))
+		var unit:= sim.add_unit(1, "相手の" + str(member["name"]), hp, AdminSim.deck_of_paths(member["cards"]), AdminConfig.AI_BASIC_ATTACK)
+		unit["policy"] = str(ghost.get("policy", "balanced"))
 		unit["poison"] = start_poison
 		unit["weak"] = start_weak
 	var seed_value:= hash("%d|fight|%d|%d" % [int(state["seed"]), int(state["wins"]), int(state["losses"])])
@@ -289,7 +347,7 @@ static func bet_fight(ghost: Dictionary) -> Dictionary:
 		won = _total_hp(sim, 0) > _total_hp(sim, 1)
 	var pay:= 0
 	if won:
-		pay = int(round(AdminConfig.BET_WIN_BASE * float(AdminGhosts.strength_info(ghost["strength"])["pay"])))
+		pay = ghost_pay(ghost)
 		state["wins"] = int(state["wins"]) + 1
 		state["earn"] = int(state["earn"]) + pay
 	else:
@@ -302,6 +360,12 @@ static func bet_fight(ghost: Dictionary) -> Dictionary:
 		_bet_finish(state)
 	AdminMeta.save()
 	return { "won": won, "pay": pay, "finished": finished, "log": result["log"], "turns": result["turns"] }
+
+
+# 勝ったときの稼ぎ（賭け金に対する倍率は相手の強さから決まる）。
+static func ghost_pay(ghost: Dictionary) -> int:
+	var rate: float = float(ghost.get("pay", AdminGhosts.strength_info(ghost["strength"])["pay"]))
+	return int(round(AdminConfig.BET_WIN_BASE * rate))
 
 
 static func _total_hp(sim: AdminSim, side: int) -> int:
@@ -354,3 +418,11 @@ static func ranking() -> Array:
 	list.append_array(AdminMeta.data["bet_best"])
 	list.sort_custom(func(a, b): return int(a.get("earn", 0)) > int(b.get("earn", 0)))
 	return list
+
+
+# 順位の称号（仮）。無ければ空。
+static func rank_title(rank: int) -> String:
+	for pair in AdminConfig.BET_TITLES:
+		if rank <= int(pair[0]):
+			return str(pair[1])
+	return ""

@@ -892,9 +892,10 @@ static func complete(entry: Dictionary, extra: int = 0) -> String:
 
 	# 管理者モードだけ: 遠征中に依頼をこなすと名声が入る（試作）。
 	if AdminMode.on:
-		Records.add_fame([["依頼: %s" % entry["name"], AdminConfig.QUEST_FAME]])
+		var fame: int = AdminConfig.QUEST_FAME_BY_KIND.get(entry["kind"], AdminConfig.QUEST_FAME)
+		Records.add_fame([["依頼: %s" % entry["name"], fame]])
 		Records.save_records()
-		text += "（名声 +%d）" % AdminConfig.QUEST_FAME
+		text += "（名声 +%d）" % fame
 	return text
 
 
