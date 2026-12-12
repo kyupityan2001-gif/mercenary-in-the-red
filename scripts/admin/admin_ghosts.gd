@@ -53,7 +53,7 @@ class LocalSource extends RefCounted:
 			# 終盤は、ランキング上位の団が「格上」として高い倍率で混ざる。
 			if wins >= AdminConfig.BET_RANKED_FROM_WINS and rng.randi_range(1, 100) <= AdminConfig.BET_RANKED_CHANCE:
 				var top: Dictionary = AdminConfig.BET_RANKED_GHOSTS[rng.randi_range(0, AdminConfig.BET_RANKED_GHOSTS.size() - 1)]
-				var ranked:= _make(origins[rng.randi_range(0, origins.size() - 1)], float(top["mult"]), wins)
+				var ranked:= _make(origins[rng.randi_range(0, origins.size() - 1)], float(top["mult"]), wins, rng.randi())
 				choices.append({ "name": top["name"], "strength": "fierce", "difficulty": int(top["difficulty"]), "wins": wins,
 					"policy": policies[rng.randi_range(0, policies.size() - 1)], "pay": float(top["pay"]), "ranked": true, "members": ranked })
 				continue
@@ -62,12 +62,17 @@ class LocalSource extends RefCounted:
 			var origin: String = origins[rng.randi_range(0, origins.size() - 1)]
 			var difficulty:= clampi(wins + rng.randi_range(0, 4), 0, AdminConfig.DIFFICULTY_MAX)
 			choices.append({ "name": NAMES[rng.randi_range(0, NAMES.size() - 1)], "strength": strength["id"], "difficulty": difficulty,
-				"wins": wins, "policy": policies[rng.randi_range(0, policies.size() - 1)], "members": _make(origin, float(strength["mult"]), wins) })
+				"wins": wins, "policy": policies[rng.randi_range(0, policies.size() - 1)], "members": _make(origin, float(strength["mult"]), wins, rng.randi()) })
 		return choices
 
-	func _make(origin: String, mult: float, wins: int) -> Array:
+	func _make(origin: String, mult: float, wins: int, seed_value: int) -> Array:
 		var members: Array = []
-		for merc in Origins.make_party(origin):
+		# 団の作り方は全体の乱数（名前・特性）を使うので、くじ引きの出自と同じく、
+		# シードで固定してから作り、作り終えたら元どおりランダムに戻す（同じシードなら同じ相手）。
+		seed(seed_value)
+		var party:= Origins.make_party(origin)
+		randomize()
+		for merc in party:
 			var paths: Array = []
 			for path in merc.cards:
 				for n in int(merc.cards[path]):
