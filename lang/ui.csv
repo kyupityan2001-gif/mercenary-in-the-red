@@ -1,0 +1,151 @@
+key,ja,en
+# 題名（キー 1つで変える。英語は仮。タイトルの画面は「、」か「:」のあとで 2行に分ける）
+game.title,傭兵団、本日も赤字,Mercenaries: In the Red Again
+# 言語の名前（どの言語でも、その言語の字で書く）
+ui.lang.ja,日本語,日本語
+ui.lang.en,English,English
+# タイトルの画面（title.gd）
+ui.title.start,スタート,Start
+ui.title.start_confirm,"途中の挑戦は消える。もう一度押すと始める",Your current run will be lost. Press again to start
+ui.title.continue,続きから,Continue
+ui.title.how_to_play,遊び方,How to Play
+ui.title.records,団の記録,Company Records
+ui.title.codex,ユニット図鑑,Codex
+ui.title.codex_new,新しい {n},{n} new
+ui.title.options,オプション,Options
+ui.title.intro,はじまりの語り,The Beginning
+ui.title.quit,終了,Quit
+ui.title.version,バージョン {version},Version {version}
+ui.title.recovery_ok,分かった,Got it
+# フォントのクレジット（タイトルの左下。UI.font_credit）
+ui.credit.item,{name}（{author}）,{name} ({author})
+ui.credit.sep,、,", "
+ui.credit.text,フォント: {body}、{symbols}。どれも SIL Open Font License 1.1\n題字: {titles},"Fonts: {body}, {symbols}\nTitle fonts: {titles}. All under the SIL Open Font License 1.1"
+font.shipporimincho,しっぽり明朝,Shippori Mincho
+font.zenantique,Zen Antique,Zen Antique
+font.kaiseitokumin,解星 特ミン,Kaisei Tokumin
+font.cinzel,Cinzel,Cinzel
+# オプション（タイトルの画面の小窓と、挑戦の途中の小窓 options_menu.gd）
+ui.options.title,オプション,Options
+ui.options.tab_basic,基本,Basic
+ui.options.tab_detail,詳細,Details
+ui.options.language,言語 / Language,Language / 言語
+ui.options.language_tip,画面の言葉を切り替える。まだ訳していない所は日本語のまま。,Switch the game's language. Parts not yet translated stay in Japanese.
+ui.options.language_later,この画面は、次の画面から切り替わる。,This screen switches over from the next screen.
+ui.options.master_volume,全体の音量,Master Volume
+ui.options.sfx_volume,効果音の音量,Sound Effects
+ui.options.music_volume,音楽の音量,Music
+ui.options.sfx_source,攻撃の効果音,Hit Sounds
+ui.options.sfx_recorded,録音,Recorded
+ui.options.sfx_synth,合成,Synth
+ui.options.sfx_source_tip,録音: 無料の録音素材（Kenney、CC0）。合成: 前からの、作った音。,"Recorded: free recorded samples (Kenney, CC0). Synth: the original made-up sounds."
+ui.options.sound_bench,聴き比べ,Compare
+ui.options.sound_bench_tip,武器・重さ・回数・当たった所ごとに、攻撃の音を鳴らして聴き比べる。,"Play hit sounds by weapon, weight, hit count and what was struck."
+ui.options.window_size,窓の大きさ,Window Size
+ui.options.window_fit,画面に合わせる,Fit to Screen
+ui.options.fullscreen,フルスクリーン,Fullscreen
+ui.options.fullscreen_long,全画面（枠なし。F11 でも切り替え）,Fullscreen (borderless; F11 also toggles)
+ui.options.fast,演出を速くする,Faster Animations
+ui.options.very_fast,演出を、とても速くする,Very Fast Animations
+ui.options.mute_unfocused,窓がうしろにあるとき、音を消す,Mute When in Background
+ui.options.shake,画面の揺れ,Screen Shake
+ui.options.card_fx,カードの演出,Card Effects
+ui.options.background_motion,背景の動き（雪や灰が降る）,Background Motion (snow and ash)
+ui.options.card_detail,カードの詳細,Card Details
+ui.options.card_terms,カードに用語の説明を書く,Term Notes on Cards
+ui.options.confirm_end_turn,ターン終了の前に確かめる,Confirm End Turn
+ui.options.skip_narration,語りを出さない,Skip Narration
+ui.options.skip_merc_lines,傭兵の台詞を出さない,Hide Mercenary Lines
+ui.options.shouts,掛け声を出す,Battle Shouts
+ui.options.boss_intro,ボスの登場を毎回見る,Always Show Boss Intros
+ui.options.auto_repair,出発するとき、自動で装甲を修理する,Auto-Repair Armor on Departure
+ui.options.title_font,題字のフォント,Title Font
+ui.options.title_font_tip,タイトル画面・見出し・最後の画面の題を、{font}で書く。,"Write the title, headings and end-screen titles in {font}."
+ui.options.show_guide,案内を出す,Show Tips
+ui.options.show_guide_tip,初めて出会った物を、団の古株が、その場で短く教える。,"The Old Hand gives a short tip the first time you meet something."
+ui.options.reset_guide,最初から出し直す,Reset Tips
+ui.options.reset_guide_tip,1度出た案内を、もう一度、初めて出会ったときに出す。,Show every tip again the next time it comes up.
+ui.options.reset_guide_done,出し直すようにした,Tips reset
+ui.options.keys,操作（キーの割り当ての一覧）,Controls (key bindings)
+ui.options.glossary,用語の一覧（F1）,Glossary (F1)
+ui.options.codex,図鑑（開いた物の一覧）,Codex (unlocked entries)
+ui.options.dev_unlock,開発者用: すべてのロックを解除,Dev: Unlock Everything
+ui.options.dev_unlocked,"すべてのロックを解除した",Everything unlocked
+ui.options.give_up_note,"あきらめると、この挑戦は終わる。そこまで進んだぶんの名声は入り、団の記録に残る。続きからは遊べない。","Giving up ends this run (it can't be continued). You keep the Renown earned so far, and the run goes into the company records."
+ui.options.give_up,挑戦をあきらめる,Give Up This Run
+ui.options.give_up_confirm,"本当にあきらめる？ もう一度押すと、挑戦が終わる",Really give up? Press again to end the run
+ui.options.to_title,タイトルへ戻る（あとで、続きから遊べる）,Back to Title (continue later)
+ui.options.to_title_tip,"今の挑戦は途中のまま残る。タイトルの「続きから」で続きを遊べる（戦闘と出来事は、その始めから）。","Your run is kept as it is. Pick ""Continue"" on the title screen to carry on (a battle or event starts over)."
+ui.options.open_button,オプション,Options
+ui.options.open_button_tip,"設定・用語の一覧・図鑑・タイトルへ戻る・挑戦をあきらめる","Settings, Glossary, Codex, Back to Title, Give Up"
+ui.options.more,画面と音の設定（くわしく）,Display & Sound (more)
+ui.options.backups,記録の控え,Record Backups
+ui.options.erase,記録をすべて消す,Erase All Records
+ui.options.erase_confirm1,"本当に消す？ もう一度押すと、次へ進む",Really erase? Press again to go on
+ui.options.erase_confirm2,"勲章・図鑑・名声・過去の挑戦が、すべて消える。もう一度押すと消える","Medals, Codex, Renown and past runs will all be lost. Press again to erase"
+ui.options.erased,"記録を消した（消す前の控えを 1つ残した）",Records erased (one backup from before was kept)
+ui.options.close,閉じる,Close
+# 2026-10-22（遊んだ人の意見）: 説明の吹き出しの出方
+ui.options.tip_mode,説明の出方,Tooltips
+ui.options.tip_mode.wait,少し待って出す,After a pause
+ui.options.tip_mode.now,すぐ出す,Right away
+ui.options.tip_mode.right,右クリックした時だけ,Right-click only
+ui.options.tip_mode_tip,カーソルを合わせたときの説明の出し方。「少し待って出す」は、カーソルを少し止めると出る。「右クリックした時だけ」は、右クリックの詳しい説明だけ。,"How explanations appear when you hover. ""After a pause"": shown once the cursor rests for a moment (not when just passing over). ""Right-click only"": only the right-click details (names of icon-only buttons and the Old Hand's tips still show)."
+# 2026-10-26（ユーザーがチャットで頼んだ）: 傭兵 1人のカードは 8枚まで（card_cap.gd）
+cap.title,"カードは 1人 {limit}枚まで","Up to {limit} Cards per Merc"
+cap.left,"（このあと、もう {n}回）"," ({n} more after this)"
+cap.note,"{called}のカードが {count}枚になった。1枚選んで捨てる。捨てた札は戻らない。","{called} now has {count} cards. Pick 1 to discard (it won't come back)."
+cap.note_bad,"{card}は不利な札なので捨てられない。ほかの札を 1枚、必ず捨てる。","{card} is a harmful card and can't be discarded. You must discard 1 other card."
+cap.note_technique,"{card}は技のカードなので捨てられない。ほかの札を 1枚、必ず捨てる。","{card} is a Technique card and can't be discarded. You must discard 1 other card."
+cap.new_head,"新しく入った札","New card"
+cap.held_head,"持ち札","Cards held"
+cap.drop_new,"入れない（捨てる）","Don't take it"
+cap.drop,"捨てる","Discard"
+cap.cannot,"捨てられない","Can't discard"
+cap.cannot_bad_tip,"不利な札は、休息地の「削る」などで外す。ここでは捨てられない。","Harmful cards can't be discarded here (remove them by Pruning at a Rest Site, etc.)."
+cap.cannot_tech_tip,"技のカードは捨てられない。","Technique cards can't be discarded."
+cap.fitting_tip,"付いている仕込み（{fitting}）も失う。","The Fitting on it ({fitting}) is lost too."
+cap.foot,"持ち札を減らすなら、休息地の「削る」。戦闘の中だけ手札に入るカード（【矢】・疲労など）は数えない。","Cards that only enter your hand during battle (Arrows, Fatigue, etc.) don't count. To trim cards, Prune at a Rest Site."
+cap.merc_line,"カード {count}／{limit}","Cards {count}/{limit}"
+cap.drop_one,"1枚捨てる","Discard 1"
+cap.drop_one_tip,"同じ札を {count}枚持っている。捨てるのは 1枚だけ。","You hold {count} copies of this card. Only 1 is discarded."
+# 2026-10-27: 開発者モード（dev.gd。エディタから実行したときだけ出る）
+dev.option,"開発者モード","Developer Mode"
+dev.option_tip,"テスト用。戦功が減らない・すべて開く・野営と戦闘に「開発」のボタン。遊んだ挑戦は記録に残らない。","For testing: Merit is never spent, everything is unlocked, and camp and battle get a Dev button. Runs are not recorded."
+dev.confirm,"開発者モードを入れる？\n\n入のあいだに遊んだ挑戦は、団の記録・開放・勲章・最高連勝に残らない。\n（戦功が減らない・すべて開いた扱い・野営と戦闘に「開発」のボタン）","Turn on Developer Mode?\n\nRuns played while it is on are not saved to your records, unlocks, medals or best streaks.\n(Merit is never spent, everything counts as unlocked, and camp and battle get a Dev button.)"
+dev.confirm_ok,"入れる","Turn On"
+dev.confirm_cancel,"やめる","Cancel"
+dev.mark,"開発者モード（記録に残らない）","Developer Mode (not recorded)"
+dev.fold,"開発 ▾","Dev ▾"
+dev.fold_tip,"開発者モードのボタン","Developer Mode buttons"
+dev.picker.filter,"名前か id で絞り込む","Filter by name or id"
+dev.picker.hint,"押すたびに 1つ足す（外を押すと閉じる）","Click to add one (click outside to close)"
+dev.picker.added,"足した: {name}","Added: {name}"
+dev.battle.win,"敵を全部倒す（勝ち）","Defeat All Enemies (Win)"
+dev.battle.hit_one,"敵 1体に {n} ダメージ（選ぶ）","Deal {n} to One Enemy (pick)"
+dev.battle.hit_all,"敵全員に {n} ダメージ","Deal {n} to All Enemies"
+dev.battle.block_all,"味方全員にブロック {n}","Give All Allies {n} Block"
+dev.battle.energy,"エナジーを満たす","Refill Energy"
+dev.battle.draw1,"カードを 1枚引く","Draw 1 Card"
+dev.battle.draw5,"カードを 5枚引く","Draw 5 Cards"
+dev.battle.heal,"味方の HP を全快","Fully Heal Allies"
+dev.battle.card,"カードを手札に足す","Add a Card to Hand"
+dev.camp.gold,"金 ＋1000","Gold +1000"
+dev.camp.card,"カードを教える（先頭の傭兵）","Teach a Card (Front Merc)"
+dev.camp.card_for,"カードを教える: {name}","Teach a Card: {name}"
+dev.camp.card_short,"札","Card"
+dev.camp.gear,"装備を荷物に足す","Add Gear to Stash"
+dev.camp.supply,"備品を足す","Add a Supply"
+dev.camp.event,"イベントを順に見る","Preview Events in Order"
+dev.camp.calamity,"災いを切り替える","Switch Calamity"
+dev.camp.van,"先鋒へ","Go to Vanguard"
+dev.camp.mid,"中ボスへ","Go to Mid Boss"
+dev.camp.final,"ラスボスへ","Go to Final Boss"
+dev.camp.true,"4枚目へ","Go to 4th Map"
+ui.options.guide_text,案内の文,
+ui.options.guide_text.always,いつも,
+ui.options.guide_text.first,初めだけ,
+ui.options.guide_text.never,出さない,
+ui.options.guide_text_tip,画面の操作の案内（押すと〜・カーソルを合わせると〜 など）。「初めだけ」は、それぞれ 3回出したあと、短い文にする。,
+ui.options.guide_text_again,案内の文をもう一度出す,
+ui.options.guide_text_again_tip,数えた回数を 0 に戻す（「初めだけ」の案内が、また 3回出る）。,

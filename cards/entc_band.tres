@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "狩りの一団"
+cost = 1
+any_target = true
+trap_damage = 6
+cond = "crew"
+cond_with = PackedStringArray("弓")
+cond_count = 1
+cond_trap_bow_aim = 3
+axis = "works"
+role = "link"

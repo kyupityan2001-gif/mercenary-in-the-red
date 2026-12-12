@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "屍の帳"
+cost = 0
+lasting = true
+necro_trick = "veil"
+necro_num = 4
+technique = true
+fixed_numbers = true
+extra_text = "両隣が骸骨なら、ネクロマンサーは狙われず、全体攻撃も当たらない。ターンの始めに、両隣の骸骨に4ブロック"

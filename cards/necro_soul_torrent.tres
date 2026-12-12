@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "魂の奔流"
+cost = 0
+soul_cost = 5
+necro_trick = "torrent"
+extra_text = "魂を5使い、エナジー＋2、2枚引く（1戦闘に1回まで）。魂30で2回、60で使う魂4、90で＋3"

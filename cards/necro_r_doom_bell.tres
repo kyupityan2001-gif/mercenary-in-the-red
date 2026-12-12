@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "終焉の鐘"
+cost = 2
+exhaust = true
+necro_trick = "bell"
+rare = true
+extra_text = "3ターン後、敵全員と骸骨全員が倒れる（ボスはHP半分）"

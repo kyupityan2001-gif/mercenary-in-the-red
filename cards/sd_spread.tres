@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "毒が回る"
+cost = 1
+reach = 99
+poison_burst = 2
+cond = "weak"
+cond_burst = 3
+burst_ticks = true

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "釣瓶打ち"
+cost = 0
+reach = 99
+damage = 3
+cost_x = true
+x_kind = "hits1"
+x_eat_arrows = true
+axis = "flurry"
+role = "finish"

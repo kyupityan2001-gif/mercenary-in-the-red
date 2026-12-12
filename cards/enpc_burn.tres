@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "焼き払い"
+cost = 1
+damage = 3
+target_all = true
+cond = "crew"
+cond_with = PackedStringArray("工兵")
+cond_count = 3
+cond_damage = 7
+axis = "heavy"
+role = "finish"

@@ -1,0 +1,7 @@
+key,ja,en
+r492.rule.overflow,"この攻撃で倒したら、余ったダメージを次の敵へ",
+r492.line.pain_break,"足した分が{n}以上なら【盾砕き】",
+r492.glossary.overflow.name,"余ったダメージ",
+r492.glossary.overflow.text,"倒した敵の残りのHPを超えた分。すぐ後ろの敵（いなければ前の敵）に当たる。",
+r492.log.overflow,"{name}の余ったダメージが{enemy}に{n}",
+r492.face.pass_shield,"{who}の次の攻撃に【盾砕き】",

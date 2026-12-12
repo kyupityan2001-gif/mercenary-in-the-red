@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "乱れ突き"
+cost = 1
+damage = 3
+hits = 5
+hit_statuses = {"bleed": 1}
+behind_hit_bleed = 1
+technique = true

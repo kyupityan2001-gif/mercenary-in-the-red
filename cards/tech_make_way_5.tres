@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "道を空けろ"
+cost = 0
+rotate_enemies = true
+front_statuses = {"vulnerable": 4}
+all_enemy_statuses = {"weak": 1}
+draw = 1
+style = "weaken"
+technique = true

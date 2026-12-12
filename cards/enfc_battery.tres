@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "旗の下の砲列"
+cost = 1
+cond = "flag_up"
+fire_engines = 1
+cond_fire_engines = 2
+partners = PackedStringArray("banner")
+axis = "works"
+role = "finish"

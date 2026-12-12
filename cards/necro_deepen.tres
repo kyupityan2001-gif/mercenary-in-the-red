@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "呪いを深める"
+cost = 1
+reach = 99
+necro_trick = "deepen"
+extra_text = "敵1体の脆弱と弱体を2倍にし、その合計ぶん貫通のダメージ"

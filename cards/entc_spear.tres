@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "足を止めて突く"
+cost = 1
+any_target = true
+trap_damage = 6
+cond = "combo_with"
+cond_with = PackedStringArray("槍")
+cond_extra_traps = 1
+axis = "works"
+role = "start"

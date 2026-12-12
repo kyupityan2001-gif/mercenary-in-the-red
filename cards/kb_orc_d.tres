@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "戦の雄叫び"
+cost = 2
+kin_trick = "warcry"
+extra_text = "次の敵の番、1人を狙う攻撃は全部自分に向く。受けるダメージは半分。次の自分の攻撃は2倍"

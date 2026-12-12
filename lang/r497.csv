@@ -1,0 +1,5 @@
+key,ja,en
+r497.knight.hp_half,"半分",
+r497.knight.hp_full,"全部",
+r497.ledger.top_income,"いちばん稼いだ物: {name} {amount}",
+r497.ledger.top_expense,"いちばん使った物: {name} {amount}",

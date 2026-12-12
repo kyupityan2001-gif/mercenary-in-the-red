@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "長駆突撃"
+cost = 2
+reach = 2
+damage = 12
+charge = true
+charge_step_damage = 3
+charge_two_at = 2
+charge_all_at = 4
+technique = true

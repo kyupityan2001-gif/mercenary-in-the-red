@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "霧の身"
+cost = 1
+exhaust = true
+fleeting = true
+mist = true
+extra_text = "このターン、自分のHPが受けるダメージは1回につき1まで"

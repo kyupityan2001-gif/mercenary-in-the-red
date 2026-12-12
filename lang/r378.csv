@@ -1,0 +1,26 @@
+key,ja,en
+# 追加要素 378.4 地図の出来事のマスの手がかり
+e378.hint,"この先に: {hint}","Ahead: {hint}"
+e378.hint.thing,"物の気配","something to be found"
+e378.hint.people,"人の気配","people about"
+e378.hint.prayer,"祈りの場所","a place of prayer"
+# 追加要素 378.1 目玉の選択肢
+event.ev_old_forge.choices.1.name,"炉の芯で 1枚だけ鍛える","Temper one card in the heart of the fire"
+event.ev_master_camp.choices.1.name,"稽古をつけてもらう","Spar with the master"
+event.ev_lord_library.choices.2.name,"写本を書き写す","Copy out a manual"
+event.ev_armor_reforge.choices.1.name,"新しい鎧を誂える","Order a new suit of armor"
+event.ev_fort_forge.choices.2.name,"残り火で仕込む","Temper a card in the embers"
+event.ev_stone_face.choices.1.name,"石の顔に問う","Question the stone face"
+event.shrine_smith.choices.1.name,"一振り打ってもらう","Have something forged"
+event.shrine_spring.choices.1.name,"泉に古い癖を流す","Let an old habit wash away"
+event.shrine_fire.choices.1.name,"話を胸に刻む","Take a tale to heart"
+# 追加要素 379.2 【持続】の札と、働いた数
+r379.face_tag,"持続","Lasting"
+r379.worked,"この戦闘で {n}回働いた","Worked {n} times this battle"
+r379.total.block,"ブロック 合わせて {n}","{n} Block in total"
+r379.total.damage,"ダメージ 合わせて {n}","{n} damage in total"
+r379.total.strength,"筋力 合わせて {n}","{n} Strength in total"
+r379.total.poison,"毒 合わせて {n}","{n} Poison in total"
+r379.total.boost,"強くした数 合わせて {n}","+{n} to placements in total"
+# 追加要素 380 系統の共通のレアの、今の人数での数
+r380.now,"（今: {c}人×{n}＝{t}）"," (now: {c} × {n} = {t})"

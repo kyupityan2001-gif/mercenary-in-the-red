@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "骨の号令"
+cost = 1
+necro_trick = "order"
+extra_text = "骸骨全員が、前の敵に1回ずつ5ダメージ"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "骨の転生"
+cost = 1
+exhaust = true
+necro_trick = "rebirth"
+rare = true
+extra_text = "骸骨1体を崩し、その場で★＋1にして起こし直す。HPは全部戻り、札を1枚足す。ずっと残る"

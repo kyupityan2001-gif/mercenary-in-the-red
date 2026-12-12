@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "出撃口"
+cost = 1
+pass_with = PackedStringArray("lance")
+fence_break_pass = 15
+partners = PackedStringArray("lance")
+axis = "heavy"
+role = "start"

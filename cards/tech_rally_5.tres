@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "鼓舞"
+cost = 1
+exhaust = true
+block_all = 6
+allies_statuses = {
+"strength": 4
+}
+technique = true
+style = "rally"

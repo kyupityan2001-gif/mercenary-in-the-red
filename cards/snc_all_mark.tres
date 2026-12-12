@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "皆の目"
+cost = 1
+focus_per_crew = 2
+cond = "four"
+cond_draw = 1
+partners = PackedStringArray("盾", "槍")
+axis = "heavy"
+role = "start"

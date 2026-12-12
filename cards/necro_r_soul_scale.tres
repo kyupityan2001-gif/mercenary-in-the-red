@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "魂の天秤"
+cost = 1
+reach = 99
+exhaust = true
+necro_trick = "scale"
+rare = true
+extra_text = "ネクロマンサーと敵1体の、HPの割合を入れ替える（ボスにも効く）"

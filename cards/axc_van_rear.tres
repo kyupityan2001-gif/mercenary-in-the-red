@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "先陣と後詰め"
+cost = 1
+damage = 9
+cond = "front_with"
+cond_with = PackedStringArray("shield")
+cond_min_pos = 2
+cond_damage = 7
+cond_shield_break = true
+axis = "heavy"
+role = "finish"

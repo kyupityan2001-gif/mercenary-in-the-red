@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "屍の招き"
+cost = 0
+cost_x = true
+necro_trick = "corpse_x"
+extra_text = "屍兵をX体出す"

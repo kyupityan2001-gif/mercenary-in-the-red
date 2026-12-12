@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "魂の嵐"
+cost = 2
+target_all = true
+damage = 30
+piercing = true
+exhaust = true
+soul_cost = 5
+extra_text = "魂を5使う"

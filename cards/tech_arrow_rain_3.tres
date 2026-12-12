@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "矢の雨"
+cost = 2
+reach = 99
+damage = 4
+hits = 2
+target_all = true
+style = "rain"
+technique = true

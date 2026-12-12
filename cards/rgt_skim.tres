@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "かすめ取る"
+cost = 0
+damage = 3
+loot = 1
+behind_loot = 2
+draw = 1
+axis = "move"
+role = "start"

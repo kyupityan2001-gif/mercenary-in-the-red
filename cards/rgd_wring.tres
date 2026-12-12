@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "血を絞る"
+cost = 1
+damage = 4
+per_bleed_damage = 2
+behind_per_bleed = 3
+axis = "move"
+role = "finish"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "好機を刺す"
+cost = 1
+step_back = true
+damage = 7
+hits = 2
+cond = "behind"
+cond_damage = 4
+technique = true

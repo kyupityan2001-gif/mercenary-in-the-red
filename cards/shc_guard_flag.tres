@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "旗を守れ"
+cost = 1
+style = "guard"
+block_partners = 8
+cond = "combo_with"
+cond_with = PackedStringArray("banner")
+cond_allies_next_attack = 3
+axis = "command"
+role = "link"

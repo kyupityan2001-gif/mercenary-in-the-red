@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "死者の王"
+cost = 1
+exhaust = true
+soul_cost = 10
+necro_trick = "king"
+extra_text = "魂を10使う。この戦闘のあいだ、骸骨全員の筋力＋4、自分の札のコスト−1。死の宣告がボスと精鋭にも効く"

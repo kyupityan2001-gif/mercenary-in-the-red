@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "動いた所を叩く"
+cost = 1
+style = "bash"
+damage = 8
+cond = "moved"
+cond_percent = 200
+cond_armor_break = true
+partners = PackedStringArray("ならず者")
+axis = "move"
+role = "finish"

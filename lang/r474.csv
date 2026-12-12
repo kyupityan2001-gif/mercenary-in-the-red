@@ -1,0 +1,11 @@
+key,ja,en
+# 追加要素 474番: 出自ごとの形（自警団「肩を並べる」・弓兵隊「一斉射撃」・くじ引きの三人の名声）
+r474.shoulder.title,"肩を並べる",
+r474.shoulder.tip,"肩を並べる: 両隣に味方がいるあいだ、受けるダメージ −{n}（1発ごと。ブロック・装甲のあと）",
+r474.volley.title,"一斉射撃",
+r474.volley.mark,"一斉射撃 {now}/{need}",
+r474.volley.done,"一斉射撃 済み",
+r474.volley.tip,"弓の系統のカードを 1ターンに {need}枚使うと、敵全員に {n}ダメージ（弓の系統の ★ の合計 ×2）。1ターンに 1回",
+r474.volley.shout,"一斉射撃！",
+r474.volley.log,"一斉射撃！ 敵 {count}体に {n} ずつ",
+r474.fame.lottery_clear,"くじ引きの三人で勝ち抜いた ＋{percent}％",

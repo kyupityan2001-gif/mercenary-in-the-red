@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "槍衾を組む"
+cost = 1
+block_self = 8
+cond = "four"
+cond_instead = true
+cond_block_all = 5

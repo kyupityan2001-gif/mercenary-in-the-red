@@ -1,0 +1,12 @@
+key,ja,en
+# 2026-11-04: 地図の行き先を右の欄に留める（遊んだ人「カーソルで他を通るとそこに情報が動いて、見たい地点を詳しく見れない」）
+map_pin.pinned,◆ 留めている,
+map_view.back,"戻る","Back"
+map_view.back_tip,"地図を閉じて、もとの画面へ戻る（Esc でも）","Close the map and go back (Esc also works)"
+map_view.note,"見るだけの地図。行き先を押すと、右に詳しく出る。進むのは、野営の「地図を開く」から。","View-only map. Press a destination to see details on the right. To travel, use Open Map at camp."
+map_pin.pinned_tip,この行き先を右の欄に留めている。ほかの行き先にカーソルを通しても変わらない。,
+map_pin.go,ここへ向かう,
+map_pin.go_shortcut,抜け道で向かう,
+map_pin.close_tip,留めるのをやめる（同じ行き先をもう一度押す・地図の空いた所を押す でも）,
+map_pin.msg.look,"見ているだけ。×か空いた所を押すと、留めるのをやめる。ここへは今は進めない。",
+map_pin.msg.shortcut,抜け道を使えば行ける。「抜け道で向かう」で進む。,

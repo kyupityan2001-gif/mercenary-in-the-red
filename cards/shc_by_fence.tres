@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "柵に肩を並べる"
+cost = 1
+block_self = 6
+cond = "fence"
+cond_fence_heal = 8
+cond_block_self = 4
+partners = PackedStringArray("en_fort")
+axis = "wall"
+role = "start"

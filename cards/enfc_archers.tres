@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "射手と大弩"
+cost = 1
+partners_statuses = {"dodge": 1}
+fire_engines = 1
+partners = PackedStringArray("弓")
+axis = "works"
+role = "link"

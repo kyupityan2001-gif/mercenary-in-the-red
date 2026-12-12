@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "背中を任せる"
+cost = 1
+block_self = 7
+cond = "combo_with"
+cond_with = PackedStringArray("sword")
+cond_block_prev = true
+cond_prev_statuses = {"parrying": 3}
+axis = "wall"
+role = "link"

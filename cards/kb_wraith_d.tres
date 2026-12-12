@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "憑依"
+cost = 2
+reach = 99
+exhaust = true
+kin_trick = "possess"
+extra_text = "選んだ敵に乗り移る。その敵は次の2回の行動で隣の敵を攻撃する。そのあいだ自分は狙われない"

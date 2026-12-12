@@ -1,0 +1,6 @@
+key,ja,en
+endless.card.pay,"連戦の稼ぎ",
+endless.card.pay_tip,勝つたびに少しの金が入る（今の所持金 {gold_text}）。,
+endless.merchant.notice,"商人が来た。野営の「商人」で、町の店のように売り買いできる（出発すると去る）。",
+endless.merchant.button,"商人",
+endless.merchant.head,"商人が来た（売値は町と同じ。出発すると去り、次は 5戦あと）",

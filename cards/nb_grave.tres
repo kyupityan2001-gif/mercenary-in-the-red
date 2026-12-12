@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "墓穴を掘る"
+cost = 1
+reach = 2
+damage = 8
+risen_percent = 200
+extra_text = "不死か、倒れたことのある敵なら2倍"

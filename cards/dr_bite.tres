@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "噛みつく"
+cost = 1
+damage = 9
+finisher_percent = 200
+extra_text = "HPが半分以下の敵には2倍"

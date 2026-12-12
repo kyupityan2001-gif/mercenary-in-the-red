@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "急所を見抜く"
+cost = 0
+reach = 99
+self_statuses = {"concentration": 4}
+cond = "armored"
+cond_statuses = {"vulnerable": 1}
+axis = "heavy"
+role = "start"

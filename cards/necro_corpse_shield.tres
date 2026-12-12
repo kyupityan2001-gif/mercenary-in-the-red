@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "屍を盾に"
+cost = 1
+draw = 1
+necro_trick = "cshield"
+extra_text = "このターン、敵の攻撃を屍兵が先に受ける"

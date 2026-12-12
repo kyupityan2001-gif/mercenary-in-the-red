@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "腐った傷"
+cost = 1
+reach = 99
+enemy_statuses = {"poison": 4}
+cond = "no_guard"
+cond_statuses = {"poison": 2}
+partners = PackedStringArray("axe")
+axis = "poison"
+role = "finish"

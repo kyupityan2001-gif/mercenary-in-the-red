@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "跳ね飛ばし"
+cost = 1
+reach = 2
+damage = 15
+front_count = 1
+push_back = true
+bowl_percent = 50
+style = "bash"
+technique = true

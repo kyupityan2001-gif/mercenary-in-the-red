@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "死神の鎌"
+cost = 2
+damage = 10
+target_all = true
+necro_trick = "scythe"
+necro_num = 3
+technique = true
+fixed_numbers = true
+extra_text = "HPが半分以下の敵には2倍、4分の1以下なら3倍。これで倒した敵1体につき魂＋3"

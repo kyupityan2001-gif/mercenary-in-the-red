@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "狂える骨"
+cost = 1
+necro_trick = "mad"
+necro_num = 3
+technique = true
+fixed_numbers = true
+extra_text = "骸骨1体が暴走し、攻撃が1回多く当たる。当たるたびに骸骨のHP−3"

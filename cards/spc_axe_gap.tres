@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "叩き割る隙"
+cost = 1
+reach = 2
+damage = 6
+push_one = true
+cond = "combo_with"
+cond_with = PackedStringArray("axe")
+cond_statuses = {"frail": 2}
+pass_with = PackedStringArray("axe")
+pass_shield_break = true
+axis = "break"
+role = "start"

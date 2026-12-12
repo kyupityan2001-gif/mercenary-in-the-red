@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "回り込め"
+cost = 0
+draw = 1
+pass_with = PackedStringArray("ならず者")
+pass_behind = true
+partners = PackedStringArray("ならず者")
+axis = "move"
+role = "link"

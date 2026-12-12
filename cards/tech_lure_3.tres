@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lure_mark = 3
+card_name = "釣り出し"
+style = "weaken"
+cost = 0
+reach = 99
+enemy_statuses = {
+"vulnerable": 1
+}
+pull_front = true
+any_target = true
+technique = true

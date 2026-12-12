@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "骨が爆ぜる"
+cost = 0
+target_all = true
+damage = 4
+exhaust = true
+bone_cost = true
+necro_trick = "blast"
+extra_text = "崩した骸骨の★×4を敵全員に"

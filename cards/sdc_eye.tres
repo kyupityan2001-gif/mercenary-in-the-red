@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "毒で止め、目で射る"
+cost = 1
+reach = 99
+enemy_statuses = {"poison": 3}
+cond = "crew"
+cond_with = PackedStringArray("sniper")
+cond_count = 1
+cond_partners_statuses = {"concentration": 4}
+axis = "poison"
+role = "start"

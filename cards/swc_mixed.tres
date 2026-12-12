@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "混成部隊"
+cost = 1
+damage = 3
+bare_damage = 1
+lines_hits = 5
+partners = PackedStringArray("槍", "弓", "ならず者", "工兵")
+axis = "flurry"
+role = "finish"

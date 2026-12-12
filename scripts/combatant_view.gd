@@ -1,0 +1,2227 @@
+class_name CombatantView
+extends PanelContainer
+
+
+
+
+
+
+signal clicked(view: CombatantView)
+
+signal tooltip_requested(target: Control, text: String)
+signal tooltip_hidden
+
+signal skill_pressed(view: CombatantView, slot: String)
+
+signal flee_pressed(view: CombatantView)
+
+
+const WIDTH:= 140
+
+const COMPACT_WIDTH:= 114
+
+const IMAGE_SCALE:= 0.75
+const COMPACT_IMAGE_SCALE:= 0.6
+
+
+
+
+
+
+
+
+
+
+
+
+const INFO_HEIGHT:= 174
+const COMPACT_INFO_HEIGHT:= 223
+const INTENT_HEIGHT:= 60
+const COMPACT_INTENT_HEIGHT:= 58
+
+const FORECAST_SLOT_HEIGHT:= 24
+
+const WIDE_WIDTH:= 174
+
+const WIDE_ARMOR_BAR_WIDTH:= 64
+
+
+const BARS_SIDE_BY_SIDE:= false
+
+const FIELD_ROOM_HEIGHT:= 397
+
+const ART_OVERLAP:= 44
+const COMPACT_ART_OVERLAP:= 38
+
+
+const ART_FILL_SOURCE:= 190.0
+
+
+
+static func info_height_for(p_compact: bool, p_wide: bool = false) -> int:
+	if p_compact:
+		return COMPACT_INFO_HEIGHT
+	return INFO_HEIGHT - (ARMOR_BAR_HEIGHT.x + ROW_GAP if p_wide and BARS_SIDE_BY_SIDE else 0)
+
+
+
+
+static func art_zone_height(p_compact: bool, p_wide: bool = false, room: int = FIELD_ROOM_HEIGHT, reserve: int = 0) -> int:
+	var info:= info_height_for(p_compact, p_wide)
+	var enemy_room: int = room - 8 - ROW_GAP * 2 - (COMPACT_INTENT_HEIGHT if p_compact else INTENT_HEIGHT) - info
+	var merc_room: int = room - reserve - 8 - ROW_GAP * 2 - FORECAST_SLOT_HEIGHT - info
+	return mini(enemy_room, merc_room)
+
+
+
+static func art_height_for(p_compact: bool, p_wide: bool = false, room: int = FIELD_ROOM_HEIGHT, reserve: int = 0) -> int:
+	return art_zone_height(p_compact, p_wide, room, reserve) + (COMPACT_ART_OVERLAP if p_compact else ART_OVERLAP)
+
+
+
+static func merc_height(p_compact: bool, p_wide: bool = false, room: int = FIELD_ROOM_HEIGHT, reserve: int = 0) -> int:
+	return FORECAST_SLOT_HEIGHT + art_zone_height(p_compact, p_wide, room, reserve) + info_height_for(p_compact, p_wide) + 8 + ROW_GAP * 2
+
+const ROW_GAP:= 2
+const MERC_NAME_HEIGHT:= Vector2i(30, 26)
+const JOB_HEIGHT:= Vector2i(26, 26)
+
+const MERC_MARKS_HEIGHT:= Vector2i(54, 52)
+const ENEMY_MARKS_HEIGHT:= Vector2i(30, 26)
+const ARMOR_BAR_HEIGHT:= Vector2i(26, 26)
+const HP_BAR_HEIGHT:= Vector2i(30, 26)
+const STATUS_HEIGHT:= Vector2i(60, 57)
+const TARGET_COLOR:= Color(1.0, 0.85, 0.3)
+const HIGHLIGHT_COLOR:= Color(0.5, 0.8, 1.0)
+const SUB_COLOR:= Color(0.75, 0.8, 0.9)
+const FORECAST_COLOR:= Color(0.7, 0.15, 0.15)
+
+const FORECAST_SAFE_COLOR:= Color(0.25, 0.3, 0.38)
+
+const FORECAST_GRIT_COLOR:= Color(0.62, 0.46, 0.08)
+
+const GRIT_COLOR:= Color(0.7, 0.52, 0.12, 0.9)
+const GRIT_TEXT:= "cv.grit_text"
+
+const GRIT_WORD:= "古参の意地"
+
+const GRIT_AT_ONE_TEXT:= "cv.grit_at_one_text"
+
+const DAZE_WORD:= "朦朧"
+
+const CAP_WORD:= "耐える"
+
+const MOVED_WORD:= "動かされる"
+
+const GUESS_WORD:= "目安"
+
+const INTENT_COLOR:= Color(1.0, 0.8, 0.4)
+const ENEMY_TRAIT_COLOR:= Color(1.0, 0.7, 0.45)
+
+var combatant: Combatant
+
+var compact:= false
+
+var wide:= false
+
+var side_bars:= false
+var targetable:= false
+var hovered:= false
+
+var highlighted:= false
+var last_hp:= 0
+
+var motion_tween: Tween
+var rest_position:= Vector2.ZERO
+
+var was_dead:= false
+
+var fall_delay:= 0.0
+
+var last_statuses:= {}
+
+var frame_style: StyleBoxFlat
+
+var intent_box: HFlowContainer
+var intent_label: Label
+var body: TextureRect
+
+var art_zone: Control
+var info_zone: Control
+
+var small_line: HBoxContainer
+var front_tag: Control
+
+
+var grit_tag: Control
+var grit_ready:= false
+var block_tag: PanelContainer
+
+var sturdy:= 0
+var sturdy_text:= ""
+
+var shoulder:= 0
+var armor_tag: PanelContainer
+
+const ARMOR_TEXT_MERC:= "cv.armor_text_merc"
+
+
+var forecast_tag: PanelContainer
+
+var forecast_text:= ""
+
+var forecast_slot: Control
+
+var weapon_tag: Control
+
+var leader_tag: Control
+var hp_bar: ProgressBar
+
+
+var armor_bar: ProgressBar
+var armor_label: Label
+
+var armor_top_seen:= 0
+const ARMOR_BAR_COLOR:= Color(0.5, 0.6, 0.72)
+var hp_label: Label
+
+
+var cap_label: Label
+var turn_now:= 0
+var snipe_name:= ""
+
+var behind_mark:= false
+
+var moved_mark:= 0
+var status_box: HFlowContainer
+
+var status_zone: VBoxContainer
+var status_room:= 0.0
+
+var skill_button: Button
+
+var armor_skill_button: Button
+
+var mark_chips: Array = []
+
+var flee_button: Button
+
+var cell_width:= 0
+
+var link_gap:= 0
+
+var field_height:= FIELD_ROOM_HEIGHT
+var merc_reserve:= 0
+
+
+
+const KIND_COLOR:= Color(0.62, 0.8, 0.78)
+
+
+func setup(p_combatant: Combatant, show_intent: bool, p_compact: bool = false) -> void:
+	combatant = p_combatant
+	compact = p_compact
+	wide = not compact and my_width() >= WIDE_WIDTH
+	side_bars = wide and BARS_SIDE_BY_SIDE
+
+	set_meta("detail", { "kind": "combatant", "who": combatant })
+	last_hp = combatant.hp
+	custom_minimum_size.x = my_width()
+
+	size_flags_vertical = Control.SIZE_SHRINK_END
+
+
+	frame_style = StyleBoxFlat.new()
+	frame_style.set_border_width_all(2)
+	frame_style.set_corner_radius_all(10)
+	frame_style.set_content_margin_all(6)
+
+	frame_style.content_margin_top = 4
+	frame_style.content_margin_bottom = 4
+
+	if my_width() < 84:
+		frame_style.content_margin_left = 2
+		frame_style.content_margin_right = 2
+	add_theme_stylebox_override("panel", frame_style)
+	mouse_entered.connect(_set_hovered.bind(true))
+	mouse_exited.connect(_set_hovered.bind(false))
+
+	item_rect_changed.connect(_rekeep_forecast)
+
+	var column:= VBoxContainer.new()
+	column.add_theme_constant_override("separation", ROW_GAP)
+	add_child(column)
+
+	if show_intent:
+
+		var intent_column:= VBoxContainer.new()
+		intent_column.alignment = BoxContainer.ALIGNMENT_END
+		intent_column.add_theme_constant_override("separation", 0)
+		intent_column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+		var intent_zone:= _fixed_row("IntentZone", _font(INTENT_HEIGHT, COMPACT_INTENT_HEIGHT), intent_column)
+
+		intent_zone.z_index = 1
+		column.add_child(intent_zone)
+		intent_box = HFlowContainer.new()
+		intent_box.alignment = FlowContainer.ALIGNMENT_CENTER
+		intent_box.add_theme_constant_override("h_separation", 6)
+		intent_box.add_theme_constant_override("v_separation", 0)
+		intent_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		intent_column.add_child(intent_box)
+		intent_label = UI.make_label("", _font(13, 12))
+		intent_label.name = "IntentWord"
+
+		intent_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+		intent_label.clip_text = true
+		intent_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		intent_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		intent_label.mouse_filter = Control.MOUSE_FILTER_PASS
+		intent_label.add_theme_color_override("font_color", INTENT_COLOR)
+		intent_label.add_theme_constant_override("line_spacing", 0)
+		intent_column.add_child(intent_label)
+
+	if combatant is Merc:
+
+
+
+		forecast_slot = Control.new()
+		forecast_slot.custom_minimum_size.y = FORECAST_SLOT_HEIGHT
+		forecast_slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		column.add_child(forecast_slot)
+
+	body = TextureRect.new()
+
+	body.texture = combatant.image
+
+	if combatant is Enemy and not combatant.revenant.is_empty():
+		body.flip_h = true
+		body.self_modulate = Enemy.REVENANT_TINT
+
+	if combatant is Enemy and combatant.mirrored:
+		body.flip_h = true
+
+	if combatant is Merc and combatant.undead and combatant.kin != "skeleton":
+		body.self_modulate = Merc.BONE_TINT
+
+	if combatant is Merc and CursedBlade.holds(combatant):
+		body.self_modulate = CursedBlade.aura_tint(CursedBlade.stage_of_id(combatant.weapon))
+
+	body.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	body.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+
+	var fill_scale: float = maxf(COMPACT_IMAGE_SCALE if compact else IMAGE_SCALE, art_height_for(compact, wide, field_height, merc_reserve) / ART_FILL_SOURCE)
+	body.custom_minimum_size = combatant.image_size * fill_scale
+
+	if combatant is Enemy and combatant.revenant.is_empty() and not combatant.mirrored:
+		body.self_modulate = combatant.tint
+		body.custom_minimum_size *= combatant.size_scale
+	body.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+
+
+	var inner_width:= float(my_width() - 12) / ART_CORE
+	if body.custom_minimum_size.x > inner_width:
+		body.custom_minimum_size *= inner_width / body.custom_minimum_size.x
+
+	if _is_serpent():
+		var part_width: float = my_width()
+		body.custom_minimum_size = Vector2(part_width, part_width * combatant.image_size.y / combatant.image_size.x)
+
+	if _is_dragon_part():
+		_link_dragon_art()
+
+
+
+	var art_height:= float(art_height_for(compact, wide, field_height, merc_reserve))
+	if body.custom_minimum_size.y > art_height:
+		if _is_serpent() or _is_dragon_part():
+
+			body.custom_minimum_size.y = art_height
+			body.stretch_mode = TextureRect.STRETCH_SCALE
+		else:
+			body.custom_minimum_size *= art_height / body.custom_minimum_size.y
+	body.mouse_filter = Control.MOUSE_FILTER_PASS
+	art_zone = Control.new()
+	art_zone.name = "ArtZone"
+	art_zone.custom_minimum_size = Vector2(0, art_zone_height(compact, wide, field_height, merc_reserve))
+	art_zone.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(art_zone)
+	art_zone.add_child(body)
+	body.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE)
+	body.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	body.grow_vertical = Control.GROW_DIRECTION_BEGIN
+
+	if combatant is Enemy and combatant.omen:
+		var omen_glow:= Omens.glow_panel()
+		omen_glow.show_behind_parent = true
+		omen_glow.set_anchors_preset(Control.PRESET_FULL_RECT)
+		body.add_child(omen_glow)
+		var omen_chip:= Omens.chip(_font(22, 18))
+
+		omen_chip.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		omen_chip.position.y = _font(24, 20) + 2
+
+		art_zone.add_child(omen_chip)
+
+
+	front_tag = Icons.chip("front", L.t("cv.front"), L.t("cv.front_tip"), _font(24, 20))
+
+	art_zone.add_child(front_tag)
+
+	if combatant is Merc:
+		front_tag.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		front_tag.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+
+	block_tag = _make_number_tag("block", L.t("cv.block"), L.t("cv.block_tip"), Color(0.2, 0.4, 0.7))
+	block_tag.name = "BlockMark"
+
+
+
+	armor_tag = _make_number_tag("armor", L.t("cv.armor"), L.t(ARMOR_TEXT_MERC) if combatant is Merc else L.t("cv.armor_tip_enemy"), Color(0.34, 0.36, 0.42))
+	armor_tag.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	armor_tag.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+
+	art_zone.add_child(armor_tag)
+
+	forecast_tag = PanelContainer.new()
+	var forecast_style:= StyleBoxFlat.new()
+	forecast_style.bg_color = FORECAST_COLOR
+	forecast_style.set_corner_radius_all(5)
+	forecast_style.content_margin_left = 4
+	forecast_style.content_margin_right = 4
+	forecast_tag.add_theme_stylebox_override("panel", forecast_style)
+	forecast_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	forecast_tag.minimum_size_changed.connect(func(): _rekeep_forecast.call_deferred())
+	forecast_tag.resized.connect(func(): _shift_forecast.call_deferred())
+
+	var forecast_lines:= VBoxContainer.new()
+	forecast_lines.name = "ForecastLines"
+	forecast_lines.add_theme_constant_override("separation", 0)
+	forecast_lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	forecast_tag.add_child(forecast_lines)
+	for i in 2:
+		var forecast_row:= HBoxContainer.new()
+		forecast_row.name = "ForecastRow%d" % (i + 1)
+		forecast_row.alignment = BoxContainer.ALIGNMENT_CENTER
+		forecast_row.add_theme_constant_override("separation", 6)
+		forecast_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		forecast_row.visible = i == 0
+		forecast_lines.add_child(forecast_row)
+	forecast_tag.hide()
+	if forecast_slot != null:
+
+		forecast_tag.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+		forecast_tag.grow_horizontal = Control.GROW_DIRECTION_BOTH
+		forecast_tag.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		forecast_tag.z_index = 1
+		forecast_slot.add_child(forecast_tag)
+	else:
+
+
+		forecast_tag.set_anchors_preset(Control.PRESET_CENTER_TOP)
+		forecast_tag.grow_horizontal = Control.GROW_DIRECTION_BOTH
+		forecast_tag.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		forecast_tag.offset_bottom = 4
+		forecast_tag.offset_top = forecast_tag.offset_bottom
+		forecast_tag.z_index = 2
+		art_zone.add_child(forecast_tag)
+
+	if combatant is Enemy and combatant.is_leader:
+		leader_tag = Icons.chip("leader", L.t("cv.leader"), L.t("cv.leader_tip"), _font(28, 22))
+		leader_tag.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		leader_tag.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+
+		art_zone.add_child(leader_tag)
+
+	if combatant is Enemy and combatant.weapon != "":
+
+		weapon_tag = Grades.item_chip(combatant.weapon, _font(26, 20))
+		weapon_tag.tooltip_text = ""
+		weapon_tag.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		weapon_tag.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		weapon_tag.mouse_filter = Control.MOUSE_FILTER_PASS
+		var weapon_text:= L.t("cv.weapon_text", { "grade_name": Grades.grade_name(Grades.of_item(combatant.weapon)), "item_name": Equipment.item_name(combatant.weapon), "slot_name": Equipment.slot_name(Equipment.ITEMS[combatant.weapon]["slot"]), "join": L.t("battle.sep.comma").join(Equipment.effects(combatant.weapon)) })
+
+		weapon_tag.set_meta("brief", L.t("cv.weapon_brief", { "item_name": Equipment.item_name(combatant.weapon), "grade_name": Grades.grade_name(Grades.of_item(combatant.weapon)) }))
+
+		weapon_tag.mouse_entered.connect(func(): tooltip_requested.emit(weapon_tag, weapon_text + loot_rate_line()))
+		weapon_tag.mouse_exited.connect(func(): tooltip_hidden.emit())
+
+		art_zone.add_child(weapon_tag)
+	elif combatant is Enemy and combatant.drop != "" and not combatant.is_leader:
+
+
+		var drop_tag:= Fittings.drop_chip(combatant.drop, _font(32, 24))
+		drop_tag.tooltip_text = ""
+		drop_tag.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		drop_tag.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		drop_tag.mouse_filter = Control.MOUSE_FILTER_PASS
+
+		var drop_text:= Fittings.drop_line(combatant.drop)
+		drop_tag.set_meta("brief", drop_text)
+		drop_tag.mouse_entered.connect(func(): tooltip_requested.emit(drop_tag, drop_text + loot_rate_line()))
+		drop_tag.mouse_exited.connect(func(): tooltip_hidden.emit())
+
+		art_zone.add_child(drop_tag)
+		weapon_tag = drop_tag
+
+	var master_tip:= ""
+	if combatant is Enemy and combatant.master_gear != "" and Equipment.ITEMS.has(combatant.master_gear):
+		master_tip = MasterFoes.tip(combatant.master_gear, Run.act)
+		var master_chip:= Grades.item_chip(combatant.master_gear, _font(26, 20))
+		master_chip.name = "MasterGearChip"
+		master_chip.tooltip_text = ""
+		master_chip.set_anchors_preset(Control.PRESET_CENTER_LEFT)
+		master_chip.grow_vertical = Control.GROW_DIRECTION_BOTH
+		master_chip.mouse_filter = Control.MOUSE_FILTER_PASS
+		master_chip.set_meta("brief", L.t("mf.label"))
+		master_chip.mouse_entered.connect(func(): tooltip_requested.emit(master_chip, master_tip))
+		master_chip.mouse_exited.connect(func(): tooltip_hidden.emit())
+
+		art_zone.add_child(master_chip)
+
+
+
+	var info:= VBoxContainer.new()
+	info.name = "InfoColumn"
+	info.add_theme_constant_override("separation", ROW_GAP)
+	info.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	info_zone = _fixed_row("InfoZone", info_height_for(compact, wide), info)
+	column.add_child(info_zone)
+
+
+
+	var shown_name:= MercTypes.shown_name(combatant.display_name) if combatant is Merc else combatant.display_name
+	var crown_line: Label = null
+	if combatant is Enemy and not combatant.crowns.is_empty():
+		var prefix:= Crowns.prefix(combatant.crowns) + " "
+		if shown_name.begins_with(prefix):
+			shown_name = shown_name.substr(prefix.length())
+			crown_line = UI.make_label(prefix.strip_edges(), _font(13, 11))
+			crown_line.name = "CrownLine"
+			crown_line.add_theme_color_override("font_color", Color(1.0, 0.84, 0.4))
+			crown_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			crown_line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			UI.fit_text(crown_line, _font(13, 11), 10)
+
+			crown_line.set_meta("crown_whole", prefix.strip_edges())
+			crown_line.resized.connect(_cut_crown_line.bind(crown_line))
+
+	var master_line: Label = null
+	if master_tip != "":
+		master_line = UI.make_label(L.t("mf.label"), _font(13, 11))
+		master_line.name = "MasterLine"
+		master_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		master_line.add_theme_color_override("font_color", MasterFoes.GOLD)
+		master_line.add_theme_color_override("font_outline_color", Color(0.1, 0.06, 0.0))
+		master_line.add_theme_constant_override("outline_size", 4)
+		master_line.mouse_filter = Control.MOUSE_FILTER_PASS
+		master_line.mouse_entered.connect(func(): tooltip_requested.emit(master_line, master_tip))
+		master_line.mouse_exited.connect(func(): tooltip_hidden.emit())
+
+	if combatant is Enemy and combatant.capped:
+		cap_label = UI.make_label("", _font(13, 11))
+		cap_label.name = "CapLine"
+		cap_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		cap_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+		UI.fit_text(cap_label, _font(13, 11), 10)
+		cap_label.add_theme_color_override("font_color", BossTricks.CAP_COLOR)
+		cap_label.mouse_filter = Control.MOUSE_FILTER_PASS
+		cap_label.tooltip_text = L.t(BossTricks.CAP_LINE)
+		cap_label.set_meta("brief", L.t(BossTricks.CAP_LINE))
+		cap_label.set_meta("detail", { "kind": "info", "title": Glossary.shown_word(BossTricks.CAP_WORD), "text": Glossary.text_of(BossTricks.CAP_WORD), "icon": BossTricks.CAP_ICON })
+		Glossary.link(cap_label, BossTricks.CAP_WORD, true)
+
+
+	var small_parts: Array = [cap_label] if cap_label != null else ([master_line, crown_line].filter(func(one): return one != null))
+	if cap_label != null:
+		for unused in [master_line, crown_line]:
+			if unused != null:
+				unused.free()
+	var name_label:= UI.make_label(shown_name, _font(15, 12))
+	var name_holder: Control = name_label
+
+
+
+	name_label.clip_text = true
+	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+
+
+
+	var name_wraps: bool = combatant is Enemy and small_parts.is_empty()
+	if name_wraps:
+		name_label.set_meta("fit_soft_break", L.t("cv.soft_break"))
+	UI.fit_text(name_label, _font(15, 12), 12, name_wraps)
+	name_label.add_theme_constant_override("line_spacing", -4)
+	if combatant is Merc and combatant.keystone:
+
+		name_label.add_theme_color_override("font_color", TARGET_COLOR)
+		name_label.mouse_filter = Control.MOUSE_FILTER_PASS
+		name_label.mouse_entered.connect(func(): tooltip_requested.emit(name_label, L.t("cv.keystone_tip")))
+		name_label.mouse_exited.connect(func(): tooltip_hidden.emit())
+		var keystone_row:= HBoxContainer.new()
+		keystone_row.name = "KeystoneName"
+		keystone_row.alignment = BoxContainer.ALIGNMENT_CENTER
+		keystone_row.add_theme_constant_override("separation", 3)
+		var keystone_mark:= Icons.chip("leader", L.t("cv.keystone"), "", _font(18, 15))
+		keystone_mark.tooltip_text = ""
+		keystone_mark.mouse_entered.connect(func(): tooltip_requested.emit(keystone_mark, L.t("cv.keystone_tip")))
+		keystone_mark.mouse_exited.connect(func(): tooltip_hidden.emit())
+		keystone_row.add_child(keystone_mark)
+
+		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		name_label.custom_minimum_size.x = 24
+		keystone_row.add_child(name_label)
+		name_holder = keystone_row
+
+	if combatant is Enemy and EnemyFlavor.text(combatant.type_id) != "":
+
+		var still:= EnemyTypes.immovable_line(combatant.type_id)
+
+		if EnemyTypes.double_act_line(combatant.type_id) != "":
+			still = (still + "\n" if still != "" else "") + EnemyTypes.double_act_line(combatant.type_id)
+		var flavor_text:= L.t("cv.enemy_flavor", { "display_name": combatant.display_name, "v2": "\n" + still if still != "" else "", "text": EnemyFlavor.text(combatant.type_id) })
+		name_label.set_meta("brief", combatant.display_name)
+		name_label.mouse_filter = Control.MOUSE_FILTER_PASS
+
+		name_label.mouse_entered.connect(func(): tooltip_requested.emit(name_label, flavor_text + ("\n" \
+		+L.t("cv.no_guard_tip") if combatant.block <= 0 and combatant.armor <= 0 and not combatant.is_dead() else "")))
+		name_label.mouse_exited.connect(func(): tooltip_hidden.emit())
+
+	var name_box:= VBoxContainer.new()
+	name_box.name = "CrownedName" if not small_parts.is_empty() else "NameBox"
+	name_box.alignment = BoxContainer.ALIGNMENT_END
+	name_box.add_theme_constant_override("separation", -2)
+	name_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if not small_parts.is_empty():
+		small_line = HBoxContainer.new()
+		small_line.name = "SmallLine"
+		small_line.alignment = BoxContainer.ALIGNMENT_CENTER
+		small_line.add_theme_constant_override("separation", 4)
+		small_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		for part in small_parts:
+			small_line.add_child(part)
+		name_box.add_child(small_line)
+	name_box.add_child(name_holder)
+	var marks_height: int = _font(MERC_MARKS_HEIGHT.x, MERC_MARKS_HEIGHT.y) if combatant is Merc else _font(ENEMY_MARKS_HEIGHT.x, ENEMY_MARKS_HEIGHT.y)
+
+	var armor_row_height: int = 0 if side_bars else _font(ARMOR_BAR_HEIGHT.x, ARMOR_BAR_HEIGHT.y) + ROW_GAP
+	var rest_height: int = _font(JOB_HEIGHT.x, JOB_HEIGHT.y) + marks_height + armor_row_height + _font(HP_BAR_HEIGHT.x, HP_BAR_HEIGHT.y) + ROW_GAP * 3 + (_font(STATUS_HEIGHT.x, STATUS_HEIGHT.y) + ROW_GAP if compact else 0)
+	var name_height: int = _font(MERC_NAME_HEIGHT.x, MERC_NAME_HEIGHT.y) if combatant is Merc else info_height_for(compact, wide) - rest_height
+
+	if combatant is Merc:
+		marks_height = info_height_for(compact, wide) - rest_height + marks_height - name_height
+	info.add_child(_fixed_row("NameRow", name_height, name_box))
+
+	var job_line: Control = null
+
+	if combatant is Merc and combatant.dragon_egg:
+		job_line = UI.make_job_line(L.t("egg.unit.job"), 0, _font(13, 11), DragonEgg.EGG_COLOR)
+	elif combatant is Merc:
+		var job_row:= UI.make_job_line(combatant.job_name, combatant.tier, _font(13, 11))
+
+		if combatant.path == "" and not Paths.innate_lines(combatant).is_empty():
+			job_row.mouse_filter = Control.MOUSE_FILTER_PASS
+			job_row.mouse_entered.connect(func(): tooltip_requested.emit(job_row, "%s\n%s" % [combatant.job_name, Paths.merc_tip(combatant, Paths.battle_of(self))]))
+			job_row.mouse_exited.connect(func(): tooltip_hidden.emit())
+		job_line = job_row
+		_squeeze_job_line.call_deferred(job_row)
+	elif combatant is Enemy and (combatant.tier > 0 or not EnemyTypes.kinds_of(combatant.type_id).is_empty()):
+
+		var kind_row:= UI.make_job_line(EnemyTypes.kinds_text(combatant.type_id), combatant.tier, _font(13, 11), KIND_COLOR)
+		kind_row.name = "EnemyKinds"
+		if not EnemyTypes.kinds_of(combatant.type_id).is_empty():
+			kind_row.mouse_filter = Control.MOUSE_FILTER_PASS
+			var kind_tip:= L.t("cv.enemy_kinds_tip", { "lines": EnemyTypes.kinds_tip(combatant.type_id) })
+			kind_row.set_meta("brief", EnemyTypes.kinds_text(combatant.type_id))
+			kind_row.mouse_entered.connect(func(): tooltip_requested.emit(kind_row, kind_tip))
+			kind_row.mouse_exited.connect(func(): tooltip_hidden.emit())
+		job_line = kind_row
+		_squeeze_job_line.call_deferred(kind_row)
+	else:
+
+		job_line = UI.make_label("", _font(13, 11))
+	info.add_child(_fixed_row("JobRow", _font(JOB_HEIGHT.x, JOB_HEIGHT.y), job_line))
+
+	job_row_ref = job_line as HBoxContainer
+
+	var mark_size:= _font(20, 16)
+	var marks:= []
+
+	if combatant is Merc and combatant.dragon_egg:
+		marks = [Icons.chip("origin_egg_bearers", L.t("egg.unit.name"), L.t("egg.unit.tip", { "n": DragonEgg.THIEF_HIT }), mark_size)]
+	elif combatant is Merc:
+		marks = Icons.merc_marks(combatant, mark_size, false)
+	elif combatant is Enemy:
+
+		marks.append_array(Crowns.chips(combatant.crowns, combatant.tier, mark_size))
+		for entry in EnemyTypes.trait_entries(combatant.traits):
+			marks.append(Icons.chip(entry[0], entry[1], entry[2], mark_size, Icons.SQUARE, ENEMY_TRAIT_COLOR))
+	mark_chips = marks
+	var marks_flow:= Icons.row(marks)
+	marks_flow.name = "MarksRow"
+	info.add_child(_fixed_row("MarksZone", marks_height, marks_flow))
+	_fit_marks(marks_flow, marks, marks_height)
+
+	armor_bar = ProgressBar.new()
+	armor_bar.name = "ArmorBar"
+	armor_bar.show_percentage = false
+	armor_bar.custom_minimum_size = Vector2(WIDE_ARMOR_BAR_WIDTH if side_bars else _bar_width(), _font(HP_BAR_HEIGHT.x, HP_BAR_HEIGHT.y) if side_bars else _font(ARMOR_BAR_HEIGHT.x, ARMOR_BAR_HEIGHT.y))
+	armor_bar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	armor_bar.mouse_filter = Control.MOUSE_FILTER_PASS
+	armor_bar.tooltip_text = "%s\n%s" % [L.t("cv.armor"), L.t(ARMOR_TEXT_MERC) if combatant is Merc else L.t("cv.armor_tip_enemy")]
+	var armor_fill:= StyleBoxFlat.new()
+	armor_fill.bg_color = ARMOR_BAR_COLOR
+	armor_bar.add_theme_stylebox_override("fill", armor_fill)
+	var armor_back:= StyleBoxFlat.new()
+	armor_back.bg_color = Color(0.13, 0.14, 0.17, 0.9)
+	armor_bar.add_theme_stylebox_override("background", armor_back)
+	armor_bar.hide()
+
+	var armor_center:= CenterContainer.new()
+	armor_center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	armor_center.add_child(armor_bar)
+
+	if side_bars:
+		armor_center.name = "ArmorSlot"
+		armor_center.custom_minimum_size.x = WIDE_ARMOR_BAR_WIDTH
+	else:
+		info.add_child(_fixed_row("ArmorRow", _font(ARMOR_BAR_HEIGHT.x, ARMOR_BAR_HEIGHT.y), armor_center))
+	armor_label = UI.make_label("", _font(12, 12))
+	armor_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	armor_label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	armor_label.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	armor_label.add_theme_constant_override("outline_size", 3)
+	armor_bar.add_child(armor_label)
+	hp_bar = ProgressBar.new()
+	hp_bar.max_value = combatant.max_hp
+	hp_bar.show_percentage = false
+	hp_bar.custom_minimum_size = Vector2(_bar_width(), _font(HP_BAR_HEIGHT.x, HP_BAR_HEIGHT.y))
+	hp_bar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	hp_bar.mouse_filter = Control.MOUSE_FILTER_PASS
+	var fill:= StyleBoxFlat.new()
+	fill.bg_color = Color(0.75, 0.25, 0.25)
+	hp_bar.add_theme_stylebox_override("fill", fill)
+	var hp_center:= CenterContainer.new()
+	hp_center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hp_center.add_child(hp_bar)
+	if side_bars:
+		var bars:= HBoxContainer.new()
+		bars.name = "BarsRow"
+		bars.alignment = BoxContainer.ALIGNMENT_CENTER
+		bars.add_theme_constant_override("separation", 4)
+		bars.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bars.add_child(armor_center)
+		bars.add_child(hp_center)
+		info.add_child(_fixed_row("HpRow", _font(HP_BAR_HEIGHT.x, HP_BAR_HEIGHT.y), bars))
+	else:
+		info.add_child(_fixed_row("HpRow", _font(HP_BAR_HEIGHT.x, HP_BAR_HEIGHT.y), hp_center))
+	hp_label = UI.make_label("", _font(15, 12))
+	hp_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	hp_label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	hp_bar.add_child(hp_label)
+
+	status_box = HFlowContainer.new()
+	status_box.alignment = FlowContainer.ALIGNMENT_CENTER
+
+	status_box.add_theme_constant_override("h_separation", 4)
+	status_box.add_theme_constant_override("v_separation", 3)
+
+
+
+
+	if compact:
+		block_tag.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+		block_tag.grow_horizontal = Control.GROW_DIRECTION_BOTH
+		block_tag.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		body.add_child(block_tag)
+		var status_fixed:= _fixed_row("StatusZone", _font(STATUS_HEIGHT.x, STATUS_HEIGHT.y), status_box)
+		status_fixed.clip_contents = false
+		info.add_child(status_fixed)
+	var status_row:= VBoxContainer.new()
+	status_row.name = "StatusZone"
+	status_row.alignment = BoxContainer.ALIGNMENT_END
+	status_row.add_theme_constant_override("separation", 2)
+	status_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	status_row.z_index = 2
+	if compact:
+		status_row.free()
+	else:
+		status_row.add_child(status_box)
+
+		status_box.add_child(block_tag)
+		art_zone.add_child(status_row)
+		status_row.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+		status_row.offset_top = -_font(STATUS_HEIGHT.x, STATUS_HEIGHT.y)
+		status_row.offset_bottom = -2
+		status_zone = status_row
+	if combatant is Merc:
+		grit_tag = _make_number_tag("grit", L.t("cv.grit"), L.t(GRIT_TEXT), GRIT_COLOR, _font(18, 15), _font(14, 12))
+		grit_tag.name = "GritMark"
+		Glossary.link(grit_tag, "古参の意地", true)
+		grit_tag.visible = false
+		status_box.add_child(grit_tag)
+
+
+
+
+
+	if combatant is Merc:
+
+
+
+		var skill_row:= VBoxContainer.new()
+		skill_row.name = "SkillRow"
+		skill_row.alignment = BoxContainer.ALIGNMENT_END
+		skill_row.add_theme_constant_override("separation", 2)
+		skill_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var skill_slots: Array = Equipment.SLOTS.filter(func(slot):
+			var id: String = (combatant as Merc).slot_item(slot)
+			return not Equipment.skill(id).is_empty() and not Equipment.auto_skill(id))
+		for slot in skill_slots:
+			var id: String = (combatant as Merc).slot_item(slot)
+			var one:= HBoxContainer.new()
+			one.alignment = BoxContainer.ALIGNMENT_END
+			one.add_theme_constant_override("separation", 2)
+			one.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var button:= _make_skill_button(id, slot)
+
+			var number:= UI.make_label("", _font(13, 11))
+			number.name = "SkillNumber" if slot == Equipment.WEAPON else "ArmorSkillNumber"
+			number.add_theme_color_override("font_color", Color(1.0, 0.86, 0.6))
+			number.add_theme_color_override("font_outline_color", Color.BLACK)
+			number.add_theme_constant_override("outline_size", 4)
+			number.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			number.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			number.visible = false
+			one.add_child(button)
+			button.add_child(number)
+			number.set_anchors_preset(Control.PRESET_TOP_LEFT)
+			number.position = Vector2(-4, -8)
+			number.z_index = 1
+			skill_row.add_child(one)
+			skill_numbers[slot] = number
+			if slot == Equipment.ARMOR:
+				armor_skill_button = button
+			else:
+				skill_button = button
+		if skill_row.get_child_count() > 0:
+			skill_row.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+			skill_row.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+			skill_row.grow_vertical = Control.GROW_DIRECTION_BEGIN
+
+			skill_row.offset_bottom = -2
+			skill_row.offset_top = skill_row.offset_bottom
+			skill_row.z_index = 2
+			art_zone.add_child(skill_row)
+			_fit_skill_column(skill_row)
+		else:
+			skill_row.free()
+
+
+	if combatant is Merc and combatant.line() == "ならず者":
+		flee_button = Button.new()
+		flee_button.name = "FleeButton"
+		flee_button.text = L.t("cv.flee_button")
+		flee_button.add_theme_font_size_override("font_size", UI.fs(_font(14, 12)))
+		flee_button.focus_mode = Control.FOCUS_NONE
+		flee_button.modulate = Color(1.0, 0.92, 0.6)
+
+		flee_button.set_anchors_preset(Control.PRESET_CENTER_LEFT)
+		flee_button.grow_vertical = Control.GROW_DIRECTION_BOTH
+		flee_button.z_index = 2
+		flee_button.pressed.connect(func(): flee_pressed.emit(self))
+		var flee_text:= L.t("cv.flee_tip")
+		flee_button.mouse_entered.connect(func(): tooltip_requested.emit(flee_button, flee_text))
+		flee_button.mouse_exited.connect(func(): tooltip_hidden.emit())
+		flee_button.visible = false
+		body.add_child(flee_button)
+
+	_update_frame()
+
+
+
+
+
+const STATUS_MAX_ROWS:= 2
+
+const STATUS_BAD:= ["weak", "frail", "vulnerable", "poison", "charm", "daze", "bleed", "dull", "bind", "knock"]
+
+
+
+func _fixed_row(row_name: String, height: int, child: Control) -> Control:
+	var row:= Control.new()
+	row.name = row_name
+	row.custom_minimum_size.y = height
+	row.clip_contents = true
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(child)
+	child.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	return row
+
+
+
+
+func _fit_marks(flow: HFlowContainer, marks: Array, height: int) -> void:
+	if marks.is_empty():
+		return
+	var room: float = my_width() - 12.0
+	var gap: float = flow.get_theme_constant("h_separation")
+	var row_gap: float = flow.get_theme_constant("v_separation")
+
+	var base:= UI.px(_font(20, 16))
+	var base_sizes: Array = marks.map(func(mark): return (mark as Control).custom_minimum_size)
+	var chosen:= UI.px(_font(14, 12))
+	for size in range(base, UI.px(_font(14, 12)) - 1, -2):
+		var fit_rows:= floori((height + row_gap) / (size + row_gap))
+		if fit_rows >= 1 and _mark_rows(marks, base_sizes, float(size) / base, room, gap) <= fit_rows:
+			chosen = size
+			break
+	var scale:= float(chosen) / base
+	for i in marks.size():
+		var mark: Control = marks[i]
+		if (base_sizes[i] as Vector2) != Vector2.ZERO:
+			mark.custom_minimum_size = (base_sizes[i] as Vector2) * scale
+	var max_rows:= maxi(floori((height + row_gap) / (chosen + row_gap)), 1)
+	if _mark_rows(marks, base_sizes, scale, room, gap) <= max_rows:
+		return
+
+	var more:= _make_tag(Color(0.3, 0.32, 0.4, 0.95), Color.WHITE)
+	more.name = "MarksMore"
+	more.add_theme_font_size_override("font_size", UI.fs(_font(12, 11)))
+	var more_width:= 40.0
+	var rows:= 1
+	var used:= 0.0
+	var keep:= marks.size()
+	for i in marks.size():
+		var w: float = (marks[i] as Control).get_combined_minimum_size().x
+		var last_row: bool = rows == max_rows
+		if used > 0.0 and used + gap + w > room:
+			rows += 1
+			used = 0.0
+			last_row = rows == max_rows
+		if rows > max_rows or (last_row and used + (gap if used > 0.0 else 0.0) + w + gap + more_width > room):
+			keep = i
+			break
+		used += (gap if used > 0.0 else 0.0) + w
+	var hidden_lines: PackedStringArray = []
+	for i in range(keep, marks.size()):
+		var mark: Control = marks[i]
+		mark.visible = false
+		hidden_lines.append(mark.tooltip_text.get_slice("\n", 0))
+	more.text = "+%d" % hidden_lines.size()
+	more.mouse_filter = Control.MOUSE_FILTER_STOP
+	var more_text:= "\n".join(hidden_lines)
+	more.mouse_entered.connect(func(): tooltip_requested.emit(more, more_text))
+	more.mouse_exited.connect(func(): tooltip_hidden.emit())
+	more.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	flow.add_child(more)
+
+
+
+func _mark_rows(marks: Array, base_sizes: Array, scale: float, room: float, gap: float) -> int:
+	var rows:= 1
+	var used:= 0.0
+	for i in marks.size():
+		var mark: Control = marks[i]
+		var w: float = (base_sizes[i] as Vector2).x * scale if (base_sizes[i] as Vector2) != Vector2.ZERO else mark.get_combined_minimum_size().x
+		if used > 0.0 and used + gap + w > room:
+			rows += 1
+			used = 0.0
+		used += (gap if used > 0.0 else 0.0) + w
+	return rows
+
+
+func _cap_status_rows() -> void:
+	var chips: Array = status_box.get_children().filter(func(child): return not child.is_queued_for_deletion() and (child != grit_tag or grit_tag.visible) and (child != block_tag or block_tag.visible))
+	var room: float = status_room if status_room > 0.0 else my_width() - 12.0
+	var gap: float = status_box.get_theme_constant("h_separation")
+	var more_width: float = 44.0
+	var rows:= 1
+	var used:= 0.0
+	var keep:= chips.size()
+	for i in chips.size():
+		var w: float = (chips[i] as Control).get_combined_minimum_size().x
+		if used > 0.0 and used + gap + w > room:
+			rows += 1
+
+			if rows > STATUS_MAX_ROWS:
+				keep = i
+				break
+			used = 0.0
+		used += (gap if used > 0.0 else 0.0) + w
+	if keep >= chips.size():
+		return
+
+	while keep > (1 if block_tag.visible and block_tag.get_parent() == status_box else 0) and used + gap + more_width > room:
+		keep -= 1
+		used -= (chips[keep] as Control).get_combined_minimum_size().x + gap
+	var hidden_lines: PackedStringArray = []
+	for i in range(keep, chips.size()):
+		var chip: Control = chips[i]
+		var title: String = chip.get_meta("detail", {}).get("title", "") if chip.has_meta("detail") else ""
+		hidden_lines.append(title if title != "" else chip.tooltip_text.get_slice("\n" \
+		, 0))
+		if chip == grit_tag:
+			grit_tag.visible = false
+		else:
+			status_box.remove_child(chip)
+			chip.queue_free()
+	var more:= _make_tag(Color(0.3, 0.32, 0.4, 0.95), Color.WHITE)
+	more.name = "StatusMore"
+	more.text = "+%d" % hidden_lines.size()
+	more.mouse_filter = Control.MOUSE_FILTER_STOP
+	var more_text:= "\n" \
+		.join(hidden_lines)
+	more.mouse_entered.connect(func(): tooltip_requested.emit(more, more_text))
+	more.mouse_exited.connect(func(): tooltip_hidden.emit())
+	status_box.add_child(more)
+
+
+
+func refresh_flee(shown: bool) -> void:
+	if flee_button != null:
+		flee_button.visible = shown and not combatant.is_dead()
+
+
+
+func _fall_if_dead() -> void:
+	if combatant.is_dead():
+		_fall()
+
+
+
+func _hide_if_gone() -> void:
+	if combatant.is_dead() and not combatant.will_rise and not combatant.silenced:
+		visible = false
+
+
+
+
+func _is_serpent() -> bool:
+	return combatant is Enemy and combatant.faction == "serpent"
+
+
+
+
+
+const BIG_ART_BACK:= Color(0.03, 0.03, 0.02, 0.34)
+
+
+func use_big_art() -> void:
+	if has_meta("big_serpent"):
+		return
+	set_meta("big_serpent", true)
+	body.self_modulate.a = 0.0
+	for zone_name in ["IntentZone", "InfoZone"]:
+		var zone:= find_child(zone_name, true, false) as Control
+		if zone == null:
+			continue
+		var back:= Panel.new()
+		back.name = "ReadBack"
+		var style:= StyleBoxFlat.new()
+		style.bg_color = BIG_ART_BACK
+		style.set_corner_radius_all(4)
+		back.add_theme_stylebox_override("panel", style)
+		back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		zone.add_child(back)
+		zone.move_child(back, 0)
+
+
+
+const DRAGON_PARTS:= ["dr_head", "dr_body", "dr_tail"]
+const DRAGON_FALLEN_TINT:= Color(0.34, 0.3, 0.32, 0.92)
+
+
+func _is_dragon_part() -> bool:
+	return combatant is Enemy and combatant.type_id in DRAGON_PARTS
+
+
+
+
+func _link_dragon_art() -> void:
+	var reach: float = 6.0 + link_gap / 2.0 + 1.0
+
+	var part_width: float = my_width() - 12.0
+	body.custom_minimum_size = Vector2(part_width, (part_width + reach) * combatant.image_size.y / combatant.image_size.x)
+	var art:= TextureRect.new()
+	art.name = "DragonArt"
+	art.texture = combatant.image
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_SCALE
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	art.self_modulate = body.self_modulate
+	art.set_anchors_preset(Control.PRESET_FULL_RECT)
+	art.offset_left = 0.0 if combatant.type_id == "dr_head" else -reach
+	art.offset_right = 0.0 if combatant.type_id == "dr_tail" else reach
+	body.self_modulate = Color(1, 1, 1, 0)
+	body.add_child(art)
+
+
+static func width_for(p_compact: bool) -> int:
+	return COMPACT_WIDTH if p_compact else WIDTH
+
+
+
+func my_width() -> int:
+	return cell_width if cell_width > 0 else width_for(compact)
+
+
+
+
+func _bar_width() -> int:
+	if side_bars:
+		return my_width() - 12 - WIDE_ARMOR_BAR_WIDTH - 4
+
+	if wide:
+		return my_width() - 24
+	return mini(120 if not compact else 102, my_width() - (12 if my_width() >= 84 else 4))
+
+
+
+static func _bar_text(label: Label, now: int, top: int, room: float) -> String:
+	var spaced:= "%d / %d" % [now, top]
+	var font:= UI.body_font()
+	if font != null and font.get_string_size(spaced, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x <= room - 4.0:
+		return spaced
+	return "%d/%d" % [now, top]
+
+
+
+
+func _squeeze_job_line(row: HBoxContainer) -> void:
+	if not is_instance_valid(row) or row.get_child_count() < 1:
+		return
+
+	if row.get_child_count() == 1:
+		var only:= row.get_child(0) as Label
+		var only_room:= my_width() - 12
+		if only == null or only.has_meta("fit_sizes") or UI.body_font().get_string_size(only.text, HORIZONTAL_ALIGNMENT_LEFT, -1, only.get_theme_font_size("font_size")).x <= only_room:
+			return
+		only.custom_minimum_size.x = only_room
+		var only_px:= only.get_theme_font_size("font_size")
+		UI.raw_depth += 1
+		UI.fit_text(only, only_px, only_px)
+		UI.raw_depth -= 1
+		only.tooltip_text = only.text
+		return
+
+	var room:= my_width() - 12
+	var job:= row.get_child(0) as Label
+	var stars:= row.get_child(1) as Label
+	if job == null or stars == null:
+		return
+
+	if int(job.get_meta("squeezed_room", -1)) == room:
+		return
+
+	var font:= UI.body_font()
+	var gap:= row.get_theme_constant("separation")
+	var width_of:= func() -> float:
+		return font.get_string_size(job.text, HORIZONTAL_ALIGNMENT_LEFT, -1, job.get_theme_font_size("font_size")).x + gap + font.get_string_size(stars.text, HORIZONTAL_ALIGNMENT_LEFT, -1, stars.get_theme_font_size("font_size")).x
+	if width_of.call() <= room:
+		return
+
+	if stars.text.length() > 1:
+		stars.text = "★%d" % stars.text.length()
+	if width_of.call() <= room:
+		return
+	var font_px:= job.get_theme_font_size("font_size")
+	job.custom_minimum_size.x = maxf(24.0, room - font.get_string_size(stars.text, HORIZONTAL_ALIGNMENT_LEFT, -1, stars.get_theme_font_size("font_size")).x - gap - 4.0)
+	job.set_meta("squeezed_room", room)
+
+	var dot:= L.t("enemy.sep.dot")
+	var whole: String = str(job.get_meta("kinds_whole", job.text))
+	if whole.contains(dot) and not job.has_meta("fit_sizes"):
+		job.set_meta("kinds_whole", whole)
+		job.text = whole
+		var parts:= whole.split(dot)
+		var job_room:= job.custom_minimum_size.x
+		while parts.size() > 1 and font.get_string_size(dot.join(parts), HORIZONTAL_ALIGNMENT_LEFT, -1, font_px).x > job_room:
+			parts.resize(parts.size() - 1)
+			if font.get_string_size(dot.join(parts) + "…", HORIZONTAL_ALIGNMENT_LEFT, -1, font_px).x <= job_room:
+				job.text = dot.join(parts) + "…"
+				break
+		if job.text != whole:
+			job.tooltip_text = whole
+			return
+	if job.has_meta("fit_sizes"):
+		return
+	UI.raw_depth += 1
+	UI.fit_text(job, font_px, font_px)
+	UI.raw_depth -= 1
+	job.tooltip_text = job.text
+
+
+
+func _cut_crown_line(label: Label) -> void:
+	if not is_instance_valid(label) or label.size.x <= 4.0 or not label.has_meta("crown_whole"):
+		return
+	var whole: String = label.get_meta("crown_whole")
+	var sep:= L.t("crown.sep")
+	var font:= label.get_theme_font("font")
+	var low: int = (label.get_meta("fit_sizes") as Vector3i).y if label.has_meta("fit_sizes") else label.get_theme_font_size("font_size")
+	var shown:= whole
+	if font.get_string_size(whole, HORIZONTAL_ALIGNMENT_LEFT, -1, low).x > label.size.x and sep.strip_edges() != "":
+		var parts:= whole.split(sep)
+		while parts.size() > 1:
+			parts.resize(parts.size() - 1)
+			shown = sep.join(parts) + "…"
+			if font.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, low).x <= label.size.x:
+				break
+	if label.text != shown:
+		label.text = shown
+
+
+
+var job_row_ref: HBoxContainer = null
+
+
+
+func _font(normal: int, small: int) -> int:
+	return small if compact else normal
+
+
+
+func _marked(chip: Control) -> Control:
+	chip.set_meta("enemy_mark", true)
+	return chip
+
+
+
+func _make_tag(background: Color, font_color: Color) -> Label:
+	var tag:= UI.make_label("", _font(13, 11))
+	var style:= StyleBoxFlat.new()
+	style.bg_color = background
+	style.set_corner_radius_all(5)
+	style.content_margin_left = 6
+	style.content_margin_right = 6
+	tag.add_theme_stylebox_override("normal", style)
+	tag.add_theme_color_override("font_color", font_color)
+	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return tag
+
+
+
+func refresh(intent: Array, p_targetable: bool, is_front: bool) -> void:
+	if job_row_ref != null and is_instance_valid(job_row_ref):
+		_squeeze_job_line(job_row_ref)
+	var dead:= combatant.is_dead()
+	targetable = p_targetable and not dead
+	highlighted = false
+	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if targetable else Control.CURSOR_ARROW
+
+	hp_bar.value = combatant.hp
+	hp_label.text = _bar_text(hp_label, combatant.hp, combatant.max_hp, _bar_width()) if side_bars else ("%d / %d" if my_width() >= 100 else "%d/%d") % [combatant.hp, combatant.max_hp]
+	if cap_label != null:
+		cap_label.text = BossTricks.cap_label(maxi(combatant.turn_cap, 0))
+
+		var cap_font:= cap_label.get_theme_font("font")
+		if _is_serpent() or (cap_font != null and cap_font.get_string_size(cap_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, UI.FONT_MIN).x > my_width() - 14.0):
+			cap_label.text = L.t("trick.cap_label_short", { "n": maxi(combatant.turn_cap, 0) })
+		cap_label.modulate.a = 0.0 if dead else 1.0
+	front_tag.visible = is_front and not dead
+	if grit_tag != null:
+		grit_tag.visible = grit_ready and not dead
+
+		var at_one: bool = combatant.hp == 1
+		grit_tag.modulate.a = 0.4 if at_one else 1.0
+		var grit_text: String = L.t(GRIT_AT_ONE_TEXT) if at_one else L.t(GRIT_TEXT)
+		if grit_tag.get_child_count() > 0:
+			grit_tag.get_child(0).tooltip_text = L.t("cv.grit_tip", { "grit_text": grit_text })
+		grit_tag.set_meta("detail", { "kind": "info", "title": L.t("cv.grit"), "text": grit_text, "icon": "grit" })
+	block_tag.visible = combatant.block > 0 and not dead
+	Icons.set_number(block_tag.get_child(0), str(combatant.block))
+
+	var merc_top: int = maxi((combatant as Merc).max_armor(), (combatant as Merc).battle_armor_top) if combatant is Merc else 0
+	Icons.set_number(armor_tag.get_child(0), "%d/%d" % [combatant.armor, merc_top] if merc_top > 0 else str(combatant.armor))
+
+	armor_tag.visible = false
+	armor_top_seen = maxi(armor_top_seen, maxi(combatant.armor, merc_top if combatant is Merc else (combatant as Enemy).base_armor))
+	armor_bar.visible = armor_top_seen > 0 and not dead
+	armor_bar.max_value = maxi(armor_top_seen, 1)
+	armor_bar.value = combatant.armor
+	armor_label.text = _bar_text(armor_label, combatant.armor, armor_top_seen, WIDE_ARMOR_BAR_WIDTH) if side_bars else ("%d / %d" if my_width() >= 100 else "%d/%d") % [combatant.armor, armor_top_seen]
+	if leader_tag != null:
+		leader_tag.visible = not dead
+	if weapon_tag != null:
+		weapon_tag.visible = not dead
+
+	var tag_top:= 0.0
+	for tag in [armor_tag, leader_tag, weapon_tag]:
+		if tag != null and tag.visible:
+			tag.position.y = tag_top
+			tag_top += tag.get_combined_minimum_size().y + 2
+	if intent_box != null:
+
+		_fill_intent([] if dead and not (combatant is Enemy and combatant.will_rise) else intent)
+
+
+	if combatant is Enemy:
+		body.tooltip_text = body_tip([] if dead else intent)
+
+	for child in status_box.get_children():
+		if child != grit_tag and child != block_tag:
+			child.queue_free()
+	if not dead:
+
+		var status_ids: Array = combatant.statuses.keys().filter(func(one): return one not in STATUS_BAD) + combatant.statuses.keys().filter(func(one): return one in STATUS_BAD)
+		for id in status_ids:
+			status_box.add_child(_make_status_chip(id, combatant.statuses[id]))
+
+		if combatant is Enemy and combatant.pinned and not combatant.statuses.has("daze"):
+			status_box.add_child(_make_status_chip("daze", 1))
+
+		for card in lasting:
+			status_box.add_child(_make_lasting_chip(card))
+		if moved_mark > 0 and combatant is Enemy:
+			status_box.add_child(Icons.chip("card_push", L.t("cv.moved"), L.t("cv.moved_tip", { "n": moved_mark }), 18))
+		if behind_mark and combatant is Enemy:
+			status_box.add_child(Icons.chip("back", L.t("cv.behind"), L.t("cv.behind_tip"), 18))
+		if sturdy > 0:
+			status_box.add_child(Icons.number("sturdy", L.t("cv.sturdy", { "sturdy": sturdy }), str(sturdy),
+				L.t("cv.sturdy_tip", { "sturdy": sturdy, "sturdy_text": sturdy_text }), 16, 13, Color(0.85, 0.8, 0.6)))
+
+		if shoulder > 0 and combatant is Merc:
+			var shoulder_chip:= Icons.number("origin_militia", L.t("r474.shoulder.title"), "-%d" % shoulder, L.t("r474.shoulder.tip", { "n": shoulder }), 16, 13, Color(0.75, 0.9, 0.6))
+			shoulder_chip.name = "ShoulderMark"
+
+			shoulder_chip.set_meta("shoulder", shoulder)
+			status_box.add_child(shoulder_chip)
+
+		if combatant is Enemy:
+			for trap in combatant.traps:
+				status_box.add_child(_marked(_make_work_chip("work_trap", L.t("cv.trap"), str(trap["damage"]) if trap["damage"] > 0 else "", trap_text(trap), WORK_TRAP_COLOR)))
+			if not combatant.barrel.is_empty():
+				status_box.add_child(_marked(_make_work_chip("work_barrel", L.t("cv.keg"), keg_number_text(combatant.barrel), barrel_text(combatant.barrel), WORK_BARREL_COLOR)))
+
+			if combatant.trick != "":
+				status_box.add_child(_marked(_make_trick_chip()))
+
+			if combatant.counter != "":
+				status_box.add_child(_marked(_make_counter_chip()))
+			if combatant.trick_role != "":
+				status_box.add_child(_marked(_make_role_chip()))
+
+			if combatant.flag_hp > 0:
+				status_box.add_child(_marked(_make_flag_chip()))
+
+			var marks: Array = status_box.get_children().filter(func(child): return child.has_meta("enemy_mark") and not child.is_queued_for_deletion())
+			for j in marks.size():
+				status_box.move_child(marks[j], j + (1 if block_tag.get_parent() == status_box else 0))
+		_cap_status_rows()
+
+	if Effects.enabled and combatant.statuses != last_statuses and not dead:
+		_bounce_statuses()
+	last_statuses = combatant.statuses.duplicate()
+	_refresh_aura(dead)
+
+	if combatant is Enemy and combatant.silenced:
+
+		modulate = Color(0.42, 0.42, 0.48, 0.85)
+		body.rotation = 0.0
+		hp_label.text = L.t("cv.silenced")
+	elif combatant is Enemy and combatant.fled:
+
+		modulate.a = 0.0
+	elif combatant is Enemy and dead and _is_dragon_part() and not combatant.will_rise:
+
+		modulate = DRAGON_FALLEN_TINT
+		body.rotation = 0.0
+	elif dead and not was_dead and Effects.enabled:
+		if fall_delay > 0.0:
+			get_tree().create_timer(fall_delay).timeout.connect(_fall_if_dead)
+		else:
+			_fall()
+	elif not dead and was_dead:
+
+		body.rotation = 0.0
+		modulate.a = 1.0
+	elif not (dead and Effects.enabled):
+		modulate.a = 0.3 if dead else 1.0
+
+	if combatant is Enemy and dead and not combatant.will_rise and not combatant.silenced and not combatant.fled and not _is_dragon_part():
+		if not Effects.enabled:
+			visible = false
+		elif not was_dead:
+			get_tree().create_timer(Effects.t(0.5) + fall_delay).timeout.connect(_hide_if_gone)
+	elif combatant is Enemy and not dead:
+		visible = true
+	was_dead = dead
+	if combatant.hp < last_hp:
+		_flash()
+	last_hp = combatant.hp
+	_update_frame()
+
+
+
+
+
+
+const SKILL_BUTTON_SIZE:= 48
+const SKILL_ICON_SIZE:= 34
+
+const SKILL_GLOW_COLOR:= Color(1.0, 0.85, 0.4)
+const SKILL_IDLE_COLOR:= Color(0.45, 0.47, 0.55)
+const SKILL_USED_TINT:= Color(0.55, 0.55, 0.55, 0.7)
+const SKILL_USED_MARK:= "✓"
+
+
+
+
+
+
+const SKILL_MIN_SIZE:= 28
+const ART_CORE:= 0.7
+func _fit_skill_column(skill_row: VBoxContainer) -> void:
+	var count:= skill_row.get_child_count()
+
+	var margin: int = 2 if my_width() < 84 else 6
+	var zone_width:= float(my_width() - margin * 2)
+	var zone_height:= art_zone_height(compact, wide, field_height, merc_reserve)
+	var top_room: int = _font(24, 20) + 2
+	var side_top: int = mini(_font(SKILL_BUTTON_SIZE, 44), int(zone_width * 0.3))
+	var side: int = clampi((zone_height - 2 - top_room - 2 * (count - 1)) / maxi(count, 1), SKILL_MIN_SIZE, maxi(side_top, SKILL_MIN_SIZE))
+	for one in skill_row.get_children():
+		for button in one.get_children():
+			if button is Button:
+				button.custom_minimum_size = Vector2(side, side)
+				button.add_theme_constant_override("icon_max_width", maxi(side - 12, 16))
+	var right_limit:= zone_width - side - 4
+
+	if status_zone != null:
+		status_zone.offset_right = -(side + 4)
+		status_room = right_limit
+	var core:= body.custom_minimum_size.x * ART_CORE
+	if core > right_limit and core > 0:
+		body.custom_minimum_size *= right_limit / core
+		body.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE)
+		body.grow_horizontal = Control.GROW_DIRECTION_BOTH
+		body.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		core = right_limit
+	var shift:= zone_width / 2.0 + core / 2.0 - right_limit
+	if shift > 0:
+		body.offset_left -= shift
+		body.offset_right -= shift
+
+
+
+static func _skill_box(border: Color, width: int, fill: Color, glow: bool = false) -> StyleBoxFlat:
+	var box:= StyleBoxFlat.new()
+	box.bg_color = fill
+	box.border_color = border
+	box.set_border_width_all(width)
+
+	if glow:
+		box.shadow_color = Color(SKILL_GLOW_COLOR, 0.75)
+		box.shadow_size = 4
+	box.set_corner_radius_all(5)
+	box.set_content_margin_all(2)
+	return box
+
+
+
+static func item_icon_or_slot(id: String, slot: String) -> Texture2D:
+	for extension in ["png", "svg"]:
+		if id != "" and ResourceLoader.exists("%s%s.%s" % [Equipment.ICON_DIR, id, extension]):
+			return Equipment.icon(id)
+	return Icons.texture("slot_weapon" if slot == Equipment.WEAPON else "slot_armor")
+
+
+
+func _make_skill_button(id: String, slot: String) -> Button:
+	var button:= Button.new()
+	button.name = "SkillButton" if slot == Equipment.WEAPON else "ArmorSkillButton"
+
+	button.set_meta("skill_of", combatant)
+	button.set_meta("skill_slot", slot)
+	button.icon = item_icon_or_slot(id, slot)
+	button.set_meta("grade_color", Grades.COLORS.get(Grades.of_item(id), SKILL_IDLE_COLOR))
+	button.expand_icon = true
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.add_theme_constant_override("icon_max_width", _font(SKILL_ICON_SIZE, 30))
+
+	button.custom_minimum_size = Vector2(_font(SKILL_BUTTON_SIZE, 44), _font(SKILL_BUTTON_SIZE, 44))
+	button.set_meta(UI.SMALL_OK, "戦闘の札の絵の段の右の端に積む技のボタン（絵にかぶらないよう、絵の段の高さで 28〜48）")
+	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	button.focus_mode = Control.FOCUS_NONE
+	button.pressed.connect(func(): skill_pressed.emit(self, slot))
+
+	var mark:= UI.make_label(SKILL_USED_MARK, 13)
+	mark.name = "UsedMark"
+	mark.add_theme_color_override("font_color", Color(0.6, 1.0, 0.6))
+	mark.add_theme_color_override("font_outline_color", Color.BLACK)
+	mark.add_theme_constant_override("outline_size", 4)
+	mark.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	mark.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	mark.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	mark.offset_right = 2
+	mark.offset_bottom = 3
+	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mark.visible = false
+	button.add_child(mark)
+
+	button.set_meta("detail", { "kind": "info", "title": Equipment.skill_name(id), "text": "%s\n%s" % [Equipment.skill_text(id), L.t("cv.skill_detail", { "item_name": Equipment.item_name(id) })], "texture": Equipment.icon(id) })
+	button.mouse_entered.connect(func():
+		var skill_text:= L.t("cv.skill_tip", { "skill_text": Equipment.skill_text(id), "item_name": Equipment.item_name(id) })
+		if button.get_meta("used", false):
+			skill_text += "\n" + L.t("cv.skill_used_note")
+		tooltip_requested.emit(button, skill_text))
+	button.mouse_exited.connect(func(): tooltip_hidden.emit())
+	return button
+
+
+
+var skill_numbers:= {}
+
+
+func set_skill_number(slot: String, text: String) -> void:
+	var number: Label = skill_numbers.get(slot)
+	if number == null or not is_instance_valid(number):
+		return
+	number.text = text
+	number.visible = text != ""
+
+
+
+
+func refresh_skill(usable: bool, choosing: bool, used: bool = false, slot: String = Equipment.WEAPON) -> void:
+	var button: Button = armor_skill_button if slot == Equipment.ARMOR else skill_button
+	if button == null:
+		return
+	button.disabled = not usable
+	button.set_meta("used", used)
+	button.tooltip_text = ""
+	var grade_color: Color = button.get_meta("grade_color", SKILL_IDLE_COLOR)
+	var ready_box:= _skill_box(grade_color, 2, Color(0.2, 0.18, 0.24, 0.95), true)
+	var idle_box:= _skill_box(Color(grade_color, 0.55) if not used else SKILL_IDLE_COLOR, 1, Color(0.14, 0.15, 0.19, 0.9))
+	for state in ["normal", "hover", "pressed"]:
+		button.add_theme_stylebox_override(state, ready_box if usable else idle_box)
+	button.add_theme_stylebox_override("disabled", idle_box)
+	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	button.modulate = TARGET_COLOR if choosing else (SKILL_USED_TINT if used else Color.WHITE)
+	var mark:= button.get_node_or_null("UsedMark")
+	if mark != null:
+		mark.visible = used
+
+
+
+
+func refresh_spent(spent: Array) -> void:
+	for mark in mark_chips:
+		if not is_instance_valid(mark) or not mark.has_meta("spent_of"):
+			continue
+		var of: Array = mark.get_meta("spent_of")
+		var table: Dictionary = Perks.PERKS if of[0] == "perk" else Traits.TRAITS
+		var used:= false
+		for key in spent:
+			if String(key).get_slice(":", 0) == of[0] and table.get(of[1], {}).has(String(key).get_slice(":", 1)):
+				used = true
+		mark.modulate.a = 0.45 if used else 1.0
+
+
+
+func set_forecast(text: String, harmless: bool = false) -> void:
+	forecast_tag.visible = text != "" and not combatant.is_dead()
+	var style: StyleBoxFlat = forecast_tag.get_theme_stylebox("panel")
+	style.bg_color = FORECAST_SAFE_COLOR if harmless else FORECAST_COLOR
+
+	if text.ends_with(GRIT_WORD):
+		style.bg_color = FORECAST_GRIT_COLOR
+	if text == forecast_text:
+		return
+	forecast_text = text
+
+	var row: HBoxContainer = forecast_tag.get_child(0).get_child(0)
+	for one_row in forecast_tag.get_child(0).get_children():
+		for child in one_row.get_children():
+			one_row.remove_child(child)
+			child.queue_free()
+	var words:= text.split(" ", false)
+
+	var font_size:= _font(18, FORECAST_MIN_FONT)
+	forecast_font = font_size
+	var index:= 0
+
+	var hp_part: Control = null
+	var guarded:= false
+	while index < words.size():
+		var word: String = words[index]
+		if word in ["被ダメ", "ダメージ"] and index + 1 < words.size():
+			var value: String = words[index + 1]
+			hp_part = _forecast_part("hp", L.t("cv.fc.hp_taken") if word == "被ダメ" else L.t("cv.fc.hp_dealt"), value if value == "0" else "−" + value, font_size)
+			hp_part.name = "HpPart"
+			hp_part.set_meta("zero", value == "0")
+			row.add_child(hp_part)
+			index += 1
+		elif word == EXECUTE_WORD:
+
+			var execute:= _forecast_part("skull", L.t("cv.fc.execute"), forecast_word(word), font_size)
+			execute.name = "KillMark"
+			row.add_child(execute)
+		elif word == "撃破":
+
+			var kill:= _forecast_part("skull", L.t("cv.fc.kill"), forecast_word(word), font_size)
+			kill.name = "KillMark"
+			row.add_child(kill)
+		elif word.begins_with("盾"):
+			var block_part:= _forecast_part("block", L.t("cv.fc.block"), word.trim_prefix("盾").replace("-", "−"), font_size)
+			block_part.set_meta("guard_part", true)
+			row.add_child(block_part)
+		elif word.begins_with("甲"):
+			var armor_part:= _forecast_part("armor", L.t("cv.fc.armor"), word.trim_prefix("甲").replace("-", "−"), font_size)
+			armor_part.set_meta("guard_part", true)
+			row.add_child(armor_part)
+		elif word.begins_with("柵"):
+
+			var fence_part:= _forecast_part("work_fence", L.t("cv.fc.fence"), word.trim_prefix("柵").replace("-", "−"), font_size)
+			fence_part.set_meta("guard_part", true)
+			row.add_child(fence_part)
+		elif word == Surrender.SPARE_WORD:
+
+			var spare:= _forecast_part(Surrender.FLAG_ICON, L.t("cv.fc.spare"), "HP1", font_size)
+			spare.name = "SpareMark"
+			row.add_child(spare)
+		elif word == CAP_WORD:
+
+			var cap:= _forecast_part(BossTricks.CAP_ICON, L.t(BossTricks.CAP_LINE), forecast_word(word), font_size)
+			cap.name = "CapMark"
+			row.add_child(cap)
+		elif word == DAZE_WORD:
+
+			row.add_child(_forecast_part("daze", L.t("cv.fc.daze"), forecast_word(word), font_size))
+		elif word == MOVED_WORD:
+
+			var moved:= Icons.chip("intent_knockback", L.t("cv.fc.moved"), "", font_size + 2)
+			moved.name = "MovedMark"
+			moved.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			row.add_child(moved)
+		elif word.begins_with("残") and word.trim_prefix("残").is_valid_int() and text.ends_with(GRIT_WORD):
+
+			var grit:= _forecast_part("grit", forecast_word(GRIT_WORD) + " / " + L.t("cv.fc.hp_left"), word.trim_prefix("残"), font_size)
+			grit.name = "GritMark"
+			row.add_child(grit)
+		elif word.begins_with("残") and word.trim_prefix("残").is_valid_int():
+
+			var arrow:= UI.make_label("→", font_size)
+			arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			row.add_child(arrow)
+			row.add_child(_forecast_part("hp", L.t("cv.fc.hp_left"), word.trim_prefix("残"), font_size))
+		elif word == GRIT_WORD:
+
+			if row.find_child("GritMark", false, false) == null:
+				var grit:= Icons.chip("grit", forecast_word(word), "", font_size + 2)
+				grit.name = "GritMark"
+				grit.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				row.add_child(grit)
+		else:
+
+			var note:= UI.make_label(forecast_word(word), font_size)
+			note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			row.add_child(note)
+		if word.begins_with("盾") or word.begins_with("甲") or word.begins_with("柵"):
+			guarded = true
+		index += 1
+	if hp_part != null:
+		if guarded and hp_part.get_meta("zero", false):
+			row.remove_child(hp_part)
+			hp_part.queue_free()
+		else:
+
+			var last_guard:= -1
+			for i in row.get_child_count():
+				if row.get_child(i).has_meta("guard_part"):
+					last_guard = i
+			row.move_child(hp_part, maxi(last_guard, 0) if last_guard > hp_part.get_index() else hp_part.get_index())
+	_fit_forecast.call_deferred()
+
+
+
+func set_forecast_note(text: String) -> void:
+	forecast_tag.tooltip_text = text
+	forecast_tag.mouse_filter = Control.MOUSE_FILTER_PASS if text != "" else Control.MOUSE_FILTER_IGNORE
+
+
+
+
+
+const FORECAST_MIN_FONT:= 13
+var forecast_font:= 16
+
+
+func _fit_forecast() -> void:
+	if not is_instance_valid(forecast_tag):
+		return
+	var lines: VBoxContainer = forecast_tag.get_child(0)
+	var row: HBoxContainer = lines.get_child(0)
+	var row2: HBoxContainer = lines.get_child(1)
+	for child in row2.get_children():
+		row2.remove_child(child)
+		row.add_child(child)
+	row2.hide()
+
+	var room: float = my_width() - 4.0
+	var min_ratio: float = minf(1.0, float(UI.FONT_MIN) / float(maxi(UI.fs(forecast_font), 1)))
+	var wide: float = forecast_tag.get_minimum_size().x
+	if room / maxf(wide, 1.0) < min_ratio and row.get_child_count() >= 2:
+		var keep: int = (row.get_child_count() + 1) / 2
+		while row.get_child_count() > keep:
+			var moved: Node = row.get_child(keep)
+			row.remove_child(moved)
+			row2.add_child(moved)
+		row2.show()
+		wide = forecast_tag.get_minimum_size().x
+	var ratio: float = clampf(room / maxf(wide, 1.0), min_ratio, 1.0)
+
+	if forecast_slot != null and row2.visible:
+		ratio = clampf(minf(ratio, float(FORECAST_SLOT_HEIGHT + 16) / maxf(forecast_tag.get_minimum_size().y, 1.0)), min_ratio, 1.0)
+	forecast_tag.pivot_offset = Vector2(wide / 2.0, forecast_tag.get_minimum_size().y)
+	forecast_tag.scale = Vector2(ratio, ratio)
+	forecast_tag.set_meta("shown_width", wide * ratio)
+	_keep_forecast_on_screen.call_deferred(wide * ratio)
+
+
+
+func _rekeep_forecast() -> void:
+	if is_instance_valid(forecast_tag) and forecast_tag.visible and forecast_tag.has_meta("shown_width"):
+		_keep_forecast_on_screen(float(forecast_tag.get_meta("shown_width")))
+
+
+
+func _keep_forecast_on_screen(_shown_width: float) -> void:
+	if not is_instance_valid(forecast_tag) or not forecast_tag.is_inside_tree():
+		return
+
+
+
+	var half: float = forecast_tag.get_combined_minimum_size().x / 2.0
+	forecast_tag.offset_left = -half
+	forecast_tag.offset_right = half
+	_shift_forecast()
+
+
+
+func _shift_forecast() -> void:
+	if not is_instance_valid(forecast_tag) or not forecast_tag.is_inside_tree():
+		return
+	var full: float = forecast_tag.size.x
+	var half: float = full / 2.0
+	forecast_tag.pivot_offset.x = half
+	var shown_width: float = full * forecast_tag.scale.x
+	var center: float = forecast_tag.get_parent().get_global_rect().get_center().x
+	var view_width: float = get_viewport_rect().size.x
+	var left: float = center - shown_width / 2.0
+	var shift:= 0.0
+	if left < 4.0:
+		shift = 4.0 - left
+	elif left + shown_width > view_width - 4.0:
+		shift = view_width - 4.0 - (left + shown_width)
+	forecast_tag.offset_left = -half + shift
+	forecast_tag.offset_right = half + shift
+
+
+
+
+const EXECUTE_WORD:= "倒せる"
+const FORECAST_WORDS:= { "倒せる": "cv.fc.word.execute", "戦死": "cv.fc.word.dies", "撃破": "cv.fc.word.kill", "怯む": "cv.fc.word.stagger", "古参の意地": "cv.grit",
+	"耐える": "cv.fc.word.cap", "朦朧": "cv.fc.word.daze", "目安": "cv.fc.word.guess" }
+static func forecast_word(word: String) -> String:
+	return L.t(FORECAST_WORDS[word]) if FORECAST_WORDS.has(word) else word
+
+
+func _forecast_part(icon: String, title: String, value: String, font_size: int) -> HBoxContainer:
+	var part:= Icons.number(icon, title, value, "", font_size + 2, font_size)
+	part.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	part.tooltip_text = ""
+	return part
+
+
+func set_highlighted(value: bool) -> void:
+	highlighted = value
+	_update_frame()
+
+
+
+func _make_status_chip(id: String, amount: int) -> PanelContainer:
+	var chip:= _make_number_tag(id, Status.display_name(id), Status.text_for(id, combatant is Enemy), Color(Status.INFO[id]["color"], 0.85), _font(18, 15), _font(14, 12))
+
+	Icons.set_number(chip.get_child(0), "%d/%d" % [amount, CardData.KNOCK_LIMIT] if id == "knock" else str(amount))
+
+	Glossary.link(chip, Status.term(id), true)
+	return chip
+
+
+
+const WORK_TRAP_COLOR:= Color(0.45, 0.36, 0.2, 0.9)
+const WORK_BARREL_COLOR:= Color(0.62, 0.24, 0.12, 0.9)
+
+
+
+func _make_work_chip(icon: String, word: String, number: String, text: String, color: Color) -> PanelContainer:
+	var chip:= _make_number_tag(icon, word, text, color, _font(18, 15), _font(14, 12))
+	chip.name = "WorkMark"
+
+	chip.set_meta("work", icon)
+	Icons.set_number(chip.get_child(0), number)
+	Glossary.link(chip, word, true)
+	return chip
+
+
+
+func _make_trick_chip() -> PanelContainer:
+	var chip:= _make_number_tag(BossTricks.ICONS.get(combatant.trick, ""), BossTricks.chip_text(combatant), "",
+		BossTricks.OFF_COLOR if combatant.trick_off else BossTricks.CHIP_COLOR, _font(18, 15), _font(14, 12))
+	chip.name = "TrickMark"
+	chip.set_meta("trick", combatant.trick)
+	Icons.set_number(chip.get_child(0), BossTricks.chip_number(combatant))
+	if combatant.trick_off:
+		chip.modulate = Color(1, 1, 1, 0.6)
+	Glossary.link(chip, "仕掛け", true)
+	return chip
+
+
+
+func _make_counter_chip() -> PanelContainer:
+	var chip:= _make_number_tag(BossTricks.COUNTER_ICONS.get(combatant.counter, ""), BossTricks.counter_text(combatant, turn_now, snipe_name), "",
+		BossTricks.CHIP_COLOR, _font(18, 15), _font(14, 12))
+	chip.name = "CounterMark"
+	chip.set_meta("trick", combatant.counter)
+	Icons.set_number(chip.get_child(0), BossTricks.counter_number(combatant, turn_now))
+	Glossary.link(chip, "仕掛け", true)
+	return chip
+
+
+
+func _make_role_chip() -> PanelContainer:
+	var chip:= _make_number_tag(BossTricks.ICONS.get(combatant.trick_role, ""), BossTricks.role_text(combatant), "", BossTricks.CHIP_COLOR, _font(18, 15), _font(14, 12))
+	chip.name = "TrickRole"
+	chip.set_meta("trick_role", combatant.trick_role)
+	Icons.set_number(chip.get_child(0), BossTricks.role_name(combatant.trick_role))
+	Glossary.link(chip, "仕掛け", true)
+	return chip
+
+
+
+
+func _make_flag_chip() -> PanelContainer:
+	var chip:= _make_number_tag(Surrender.FLAG_ICON, L.t("cv.surrender"), Surrender.flag_text(combatant.flag_hp), Color(0.32, 0.32, 0.3), _font(18, 15), _font(14, 12))
+	chip.name = "SurrenderMark"
+	Icons.set_number(chip.get_child(0), "≤%d" % combatant.flag_hp)
+	chip.tooltip_text = Surrender.flag_text(combatant.flag_hp)
+	Glossary.link(chip, "降参", true)
+	return chip
+
+
+static func trap_text(trap: Dictionary) -> String:
+	var parts: PackedStringArray = []
+	if trap["damage"] > 0:
+		parts.append(L.t("cv.trap_damage", { "trap": trap["damage"] }))
+	for id in trap["statuses"]:
+		parts.append("%s %d" % [Status.display_name(id), trap["statuses"][id]])
+	if trap.get("vulnerable", 0) > 0:
+		parts.append(L.t("cv.trap_vulnerable", { "trap": trap["vulnerable"] }))
+	if trap["flinch"]:
+		parts.append(L.t("cv.trap_stagger"))
+	if trap["push"]:
+		parts.append(L.t("cv.trap_push"))
+	var text:= L.t("cv.trap_text", { "trap": trap["name"], "display_name": MercTypes.shown_name(trap["owner"].display_name), "join": L.t("battle.sep.comma").join(parts) })
+
+	var bonus_line:= work_bonus_line(trap.get("bonus", [0, 0]))
+	return text if bonus_line == "" else text + "\n" + bonus_line
+
+
+
+static func work_bonus_line(bonus: Array) -> String:
+	if bonus.size() < 2:
+		return ""
+	var parts: PackedStringArray = []
+	if int(bonus[0]) != 0:
+		parts.append(L.t("cv.bonus_strength" if int(bonus[0]) > 0 else "cv.bonus_strength_minus", { "n": absi(int(bonus[0])) }))
+	if int(bonus[1]) > 0:
+		parts.append(L.t("cv.bonus_arm", { "n": int(bonus[1]) }))
+	return L.t("cv.bonus_line", { "join": L.t("battle.sep.dot").join(parts) }) if not parts.is_empty() else ""
+
+
+
+static func keg_number_text(keg: Dictionary) -> String:
+	var main: int = int(keg.get("shown", keg["damage"]))
+	var side: int = int(keg.get("shown_side", keg["side"]))
+	return str(main) if side == main else "%d/%d" % [main, side]
+
+
+
+static func barrel_text(keg: Dictionary) -> String:
+	var owner_name: String = MercTypes.shown_name(keg["owner"].display_name) if keg.get("owner") != null else "-"
+	var lines: PackedStringArray = [L.t("cv.keg_text", { "keg": keg["name"], "display_name": owner_name, "keg3": keg.get("shown", keg["damage"]), "keg4": keg.get("shown_side", keg["side"]) })]
+
+	if keg.has("side_names"):
+		var names: Array = keg["side_names"]
+		lines.append(L.t("cv.keg_sides", { "names": L.t("battle.sep.dot").join(PackedStringArray(names)) }) if not names.is_empty() else L.t("cv.keg_sides_none"))
+
+	var bonus_line:= work_bonus_line(keg.get("bonus", [0, 0]))
+	if bonus_line != "":
+		lines.append(bonus_line)
+	return "\n".join(lines)
+
+
+
+
+var lasting: Array = []
+
+var lasting_stats: Dictionary = {}
+const LASTING_COLOR:= Color(0.42, 0.33, 0.12, 0.92)
+
+
+
+const FX_AURA:= preload("res://scripts/fx_aura.gd")
+var fx_aura: Control
+
+
+func _refresh_aura(dead: bool) -> void:
+	if not (combatant is Merc):
+		return
+	var wanted: bool = Effects.card_fx_on() and not dead and (combatant.get_status("hide") > 0 or combatant.get_status("berserk") > 0 or combatant.get_status("concentration") > 0)
+	if fx_aura == null:
+		if not wanted:
+			return
+		fx_aura = FX_AURA.new()
+		body.add_child(fx_aura)
+	fx_aura.update_from(combatant, body, dead)
+
+
+func _make_lasting_chip(card: CardData) -> PanelContainer:
+	var tier: int = (combatant as Merc).tier if combatant is Merc else 0
+
+	var said:= Array(card.get_description(0, Callable(), tier).split("\n")).filter(func(line): return line != L.t("remake.rule.lasting"))
+	var text:= "%s\n%s" % [L.t("remake.lasting_chip", { "card": card.shown_name() }), L.t("battle.sep.comma").join(PackedStringArray(said))]
+
+	var stat: Dictionary = lasting_stats.get(card, {})
+	if int(stat.get("times", 0)) > 0:
+		var parts: PackedStringArray = []
+		for kind in stat.get("kinds", {}):
+			parts.append(L.t("r379.total." + str(kind), { "n": int(stat["kinds"][kind]) }))
+		text += "\n" + L.t("r379.worked", { "n": int(stat["times"]) }) + ("" if parts.is_empty() else L.t("battle.sep.comma") + L.t("battle.sep.comma").join(parts))
+	var chip:= _make_number_tag("lasting", card.shown_name(), text, LASTING_COLOR)
+	chip.name = "LastingMark"
+
+	chip.set_meta("lasting_card", card)
+
+	chip.set_meta("detail", { "kind": "card", "card": card, "tier": tier })
+	return chip
+
+
+func _make_number_tag(id: String, title: String, text: String, background: Color, icon_size: int = 0, font_size: int = 0) -> PanelContainer:
+	var tag:= PanelContainer.new()
+	var style:= StyleBoxFlat.new()
+	style.bg_color = background
+	style.set_corner_radius_all(6)
+	style.content_margin_left = 4
+	style.content_margin_right = 5
+	style.content_margin_top = 0
+	style.content_margin_bottom = 0
+	tag.add_theme_stylebox_override("panel", style)
+
+	tag.mouse_filter = Control.MOUSE_FILTER_PASS
+
+	tag.set_meta("detail", { "kind": "info", "title": title, "text": text, "icon": id })
+	tag.add_child(Icons.number(id, title, "", text, icon_size if icon_size > 0 else _font(18, 15), font_size if font_size > 0 else _font(14, 12)))
+	return tag
+
+
+
+const INTENT_MARK_LIMIT:= 3
+
+
+
+
+
+func _fill_intent(parts: Array) -> void:
+	for child in intent_box.get_children():
+		intent_box.remove_child(child)
+		child.queue_free()
+	var words: PackedStringArray = []
+	var word_tips: PackedStringArray = []
+	var room: float = my_width() - 14.0
+	var used:= 0.0
+	var marks:= 0
+	var icons_shown:= 0
+	var hidden_titles: PackedStringArray = []
+	for part in parts:
+		if part.has("label"):
+
+			if part.get("inline", false):
+				if not hidden_titles.is_empty():
+					continue
+				var mark:= UI.make_label(String(part["label"]).trim_suffix(":"), _font(13, 11))
+				mark.add_theme_color_override("font_color", INTENT_COLOR)
+				mark.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+				mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+				used += UI.body_font().get_string_size(mark.text, HORIZONTAL_ALIGNMENT_LEFT, -1, mark.get_theme_font_size("font_size")).x + 6.0
+				intent_box.add_child(mark)
+				continue
+			words.append(part["label"])
+			if part.has("tip"):
+				word_tips.append(part["tip"])
+			continue
+
+		if part.has("master"):
+			var framed:= _master_intent_chip(part, room - used)
+			used += maxf(framed.get_combined_minimum_size().x, room * 0.5) + 6.0
+			intent_box.add_child(framed)
+			continue
+
+		var small: bool = intent_box.get_child_count() > 0
+		var group:= Icons.number(part["icon"], part["title"], part["value"], part["text"], _font(17, 14) if small else _font(24, 19),
+			_font(14, 12) if small else _font(16, 13), INTENT_COLOR)
+		group.get_child(1).visible = part["value"] != ""
+		if part.get("windup", false):
+			group.name = "IntentWindup"
+
+
+		var value_label:= group.get_child(1) as Label
+		var value_font: int = value_label.get_theme_font_size("font_size")
+		var icon_px:= [float(UI.px(_font(24, 19) if not small else _font(17, 14)))]
+		var measure:= func(at: int) -> float:
+			return icon_px[0] + 3.0 + (UI.body_font().get_string_size(String(part["value"]), HORIZONTAL_ALIGNMENT_LEFT, -1, at).x if value_label.visible else 0.0)
+		if intent_box.get_child_count() == 0 and measure.call(value_font) > room:
+			while value_font > UI.FONT_MIN and measure.call(value_font) > room:
+				value_font -= 1
+			value_label.add_theme_font_size_override("font_size", value_font)
+
+
+			if measure.call(value_font) > room and not small:
+				icon_px[0] = float(UI.px(_font(17, 14)))
+				(group.get_child(0) as Control).custom_minimum_size = Vector2(icon_px[0], icon_px[0])
+
+			if measure.call(value_font) > room and part["value"] != "" and not String(part["value"]).is_valid_int():
+				value_label.visible = false
+
+		var width: float = measure.call(value_label.get_theme_font_size("font_size")) + 6.0
+
+
+		if intent_box.get_child_count() > 0 and (icons_shown > 0 or not hidden_titles.is_empty()) and (not hidden_titles.is_empty() or used + width > room - 18.0 or (small and marks >= INTENT_MARK_LIMIT)):
+			hidden_titles.append(String(part["title"]))
+			group.free()
+			continue
+		icons_shown += 1
+		used += width
+		if small:
+			marks += 1
+
+		if part.get("before", "") != "":
+			var before:= Icons.chip(part["before"], part["title"], "", _font(18, 15))
+			before.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			group.add_child(before)
+			group.move_child(before, 0)
+
+		for term in Glossary.find(String(part.get("title", ""))):
+			Glossary.link(group, term, true)
+			break
+		intent_box.add_child(group)
+
+	var more_text:= L.t("cv.more", { "size": hidden_titles.size() })
+	if not hidden_titles.is_empty() and used + UI.body_font().get_string_size(more_text, HORIZONTAL_ALIGNMENT_LEFT, -1, UI.fs(_font(14, 12))).x + 4.0 > room:
+		word_tips.append(L.t("cv.more_tip") + L.t("battle.sep.comma").join(hidden_titles))
+		hidden_titles.clear()
+	if not hidden_titles.is_empty():
+		var more:= UI.make_label(more_text, _font(14, 12))
+		more.name = "IntentMore"
+		more.add_theme_color_override("font_color", INTENT_COLOR)
+		more.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		more.mouse_filter = Control.MOUSE_FILTER_PASS
+		more.tooltip_text = L.t("cv.more_tip") + L.t("battle.sep.comma").join(hidden_titles)
+		intent_box.add_child(more)
+
+	var shown:= ""
+	for word in words:
+		if word.contains("→"):
+			shown = word
+			break
+	if shown == "" and not words.is_empty():
+		shown = words[0]
+	intent_label.text = shown
+	intent_label.visible = shown != ""
+	var tip_lines: PackedStringArray = words.duplicate()
+	tip_lines.append_array(word_tips)
+	intent_label.tooltip_text = "\n".join(tip_lines) if tip_lines.size() > 1 or (not tip_lines.is_empty() and tip_lines[0] != shown) else ""
+
+
+
+func _master_intent_chip(part: Dictionary, room: float) -> PanelContainer:
+	var panel:= PanelContainer.new()
+	panel.name = "IntentMaster"
+	var style:= StyleBoxFlat.new()
+	style.bg_color = Color(0.24, 0.17, 0.04, 0.88)
+	style.border_color = MasterFoes.GOLD
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(5)
+	style.content_margin_left = 4
+	style.content_margin_right = 4
+	panel.add_theme_stylebox_override("panel", style)
+	panel.mouse_filter = Control.MOUSE_FILTER_PASS
+	panel.tooltip_text = "%s\n%s" % [part["title"], part["text"]]
+	panel.set_meta("detail", { "kind": "info", "title": part["title"], "text": part["text"], "icon": part["icon"] })
+	var row:= HBoxContainer.new()
+	row.add_theme_constant_override("separation", 2)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(row)
+	var value:= String(part["value"])
+	var tech:= String(part["master"])
+
+	var number_font:= _font(18, 14)
+	var name_room: float = room - 14.0 - _font(20, 16) - (number_font * 0.62 * value.length() if value != "" else 0.0)
+	var name_font:= clampi(int(name_room / maxi(tech.length(), 1)), 11, _font(15, 13))
+	var name_label:= UI.make_label(tech, name_font)
+	name_label.name = "MasterTechName"
+	name_label.add_theme_color_override("font_color", MasterFoes.GOLD)
+	name_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(name_label)
+	var group:= Icons.number(part["icon"], part["title"], value, part["text"], _font(20, 16), number_font, INTENT_COLOR)
+	group.get_child(1).visible = value != ""
+	group.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(group)
+	return panel
+
+
+
+
+func loot_rate_line() -> String:
+	return "\n" + L.t("cv.loot_rate", { "rate": Run.loot_rate() })
+
+
+func body_tip(parts: Array) -> String:
+	var lines: PackedStringArray = [combatant.display_name, L.t("cv.body.hp", { "hp": combatant.hp, "max_hp": combatant.max_hp })]
+	var acts: PackedStringArray = []
+	var aim:= ""
+	for part in parts:
+		if part.has("label"):
+			if aim == "" and String(part["label"]).contains("→"):
+				aim = String(part["label"])
+			continue
+		if acts.size() >= 2:
+			continue
+		var bit:= String(part.get("title", ""))
+
+		if String(part.get("value", "")) != "" and not bit.contains(String(part["value"])):
+			bit += " " + String(part["value"])
+		if bit.strip_edges() != "":
+			acts.append(bit)
+	if not acts.is_empty():
+		var shown:= L.t("battle.sep.comma").join(acts)
+		if aim != "":
+			shown += " " + aim
+		lines.append(L.t("cv.body.intent", { "intent": shown }))
+	lines.append(L.t("cv.body.more"))
+	return "\n".join(lines)
+
+
+
+
+
+func _begin_motion() -> Tween:
+	if motion_tween != null and motion_tween.is_valid():
+		motion_tween.kill()
+		body.position = rest_position
+	rest_position = body.position
+	motion_tween = create_tween()
+	return motion_tween
+
+
+
+func lunge(direction: float, distance: float, hold: float) -> void:
+	if not Effects.enabled:
+		return
+	var tween:= _begin_motion()
+	tween.tween_property(body, "position:x", rest_position.x + direction * distance, Effects.t(0.07)).set_ease(Tween.EASE_OUT)
+	tween.tween_interval(hold)
+	tween.tween_property(body, "position:x", rest_position.x, Effects.t(0.14))
+
+
+
+func recoil(direction: float, distance: float) -> void:
+	if not Effects.enabled or combatant.is_dead():
+		return
+	var tween:= _begin_motion()
+	for step in [1.0, -0.45, 0.25, 0.0]:
+		tween.tween_property(body, "position:x", rest_position.x + direction * distance * step, Effects.t(0.05))
+
+
+
+func slide_from(offset: float) -> void:
+	if not Effects.enabled:
+		return
+	var tween:= _begin_motion()
+	body.position.x = rest_position.x + offset
+	tween.tween_property(body, "position:x", rest_position.x, Effects.t(0.2)).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+
+
+
+func _fall() -> void:
+	var seconds:= Effects.t(0.9 if combatant is Merc or (combatant is Enemy and combatant.is_leader) else 0.45)
+	body.pivot_offset = Vector2(body.size.x / 2, body.size.y)
+	modulate.a = 1.0
+	var tween:= create_tween()
+	tween.tween_property(body, "rotation", -0.5 if combatant is Merc else 0.5, seconds).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	tween.parallel().tween_property(self, "modulate:a", 0.3, seconds)
+
+
+
+func flee() -> void:
+	if not Effects.enabled or combatant.is_dead():
+		return
+	var tween:= _begin_motion()
+	tween.tween_property(body, "position:x", rest_position.x + 160.0, Effects.t(0.6)).set_ease(Tween.EASE_IN)
+	tween.parallel().tween_property(self, "modulate:a", 0.0, Effects.t(0.6))
+
+
+
+func _bounce_statuses() -> void:
+	status_box.pivot_offset = status_box.size / 2
+	status_box.scale = Vector2(1.3, 1.3)
+	create_tween().tween_property(status_box, "scale", Vector2.ONE, Effects.t(0.2))
+
+
+
+func _flash() -> void:
+	body.modulate = Color(3.0, 3.0, 3.0)
+	create_tween().tween_property(body, "modulate", Color.WHITE, 0.25)
+
+
+
+func clear_marks() -> void:
+	targetable = false
+	hovered = false
+	highlighted = false
+	mouse_default_cursor_shape = Control.CURSOR_ARROW
+	_update_frame()
+
+
+func _set_hovered(value: bool) -> void:
+	hovered = value
+	_update_frame()
+
+
+func _update_frame() -> void:
+	if targetable and hovered:
+		frame_style.border_color = TARGET_COLOR
+		frame_style.bg_color = Color(TARGET_COLOR, 0.15)
+	elif targetable:
+		frame_style.border_color = Color(TARGET_COLOR, 0.5)
+		frame_style.bg_color = Color.TRANSPARENT
+	elif highlighted:
+		frame_style.border_color = HIGHLIGHT_COLOR
+		frame_style.bg_color = Color(HIGHLIGHT_COLOR, 0.12)
+	else:
+		frame_style.border_color = Color.TRANSPARENT
+		frame_style.bg_color = Color.TRANSPARENT
+
+
+func _gui_input(event: InputEvent) -> void:
+	if not targetable:
+		return
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		clicked.emit(self)

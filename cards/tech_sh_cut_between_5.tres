@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "割って入る"
+cost = 0
+block_self = 14
+self_statuses = {"resolve": 1}
+taunt = true
+cut_in_front = true
+technique = true

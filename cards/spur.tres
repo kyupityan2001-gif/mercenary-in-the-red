@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "拍車"
+cost = 0
+energy_gain = 1
+next_energy = -1
+extra_text = "次の自分のターンは、エナジー−1"

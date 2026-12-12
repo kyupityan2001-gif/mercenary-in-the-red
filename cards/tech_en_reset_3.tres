@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "仕掛け直し"
+cost = 1
+trap_reset = true
+reset_count = 1
+draw = 1
+style = "rally"
+technique = true

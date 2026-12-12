@@ -1,0 +1,8 @@
+key,ja,en
+ui.touch.quit_title,ゲームを終える,
+ui.touch.quit_text,"ゲームを終える？",
+ui.touch.quit_yes,終える,
+ui.touch.quit_no,続ける,
+battle.msg.drag_cancel,カードを手札に戻した。,
+battle.msg.touch_play_again,"{shown_name}: もう一度押すか、上へ引っぱると使う。",
+camp.fit.touch_hint,"2回すばやく押すと付ける。",

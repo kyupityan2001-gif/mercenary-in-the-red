@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "最期の叫び"
+cost = 1
+exhaust = true
+necro_trick = "lastcry"
+necro_num = 1
+technique = true
+fixed_numbers = true
+extra_text = "骸骨1体の札を全部、コストなしで1回ずつ使ってから、その骸骨を崩す。使った札1枚につき魂＋1"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "血の主"
+cost = 2
+reach = 99
+kin_trick = "blood_lord"
+kin_num = 15
+extra_text = "選んだ敵からHPを15吸い取り、骸骨全員に等しく分けて回復"

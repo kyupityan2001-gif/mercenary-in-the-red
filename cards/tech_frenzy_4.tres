@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "狂乱"
+cost = 1
+damage = 11
+lost_hp_per = 5
+lost_hp_damage = 3
+armor_break = true
+shield_break = true
+technique = true

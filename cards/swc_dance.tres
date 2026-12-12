@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "剣の舞"
+cost = 1
+damage = 4
+hits = 2
+bare_damage = 2
+cond = "crew"
+cond_with = PackedStringArray("sword")
+cond_count = 2
+cond_replay = true
+axis = "flurry"
+role = "finish"

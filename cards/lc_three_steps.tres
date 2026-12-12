@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "三歩の突撃"
+cost = 2
+reach = 2
+damage = 10
+forward_steps = 3
+charge_step_damage = 6
+cond = "advance_full"
+cond_armor_break = true
+cond_statuses = {"knock": 2}
+axis = "move"
+role = "finish"

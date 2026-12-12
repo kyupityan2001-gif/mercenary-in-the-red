@@ -1,0 +1,36 @@
+key,ja,en
+endless.button,果てなき連戦へ,Endless Gauntlet
+endless.button_tip,今の団・持ち札・装備・仕込み・道具袋・金のまま、戦闘だけの連戦に挑む。敵は物を落とさず、勝つたびに少しの金。5戦ごとに商人が来る。全滅するか、あきらめるまで続く。蛇を討った記録は、もう残してある。,"Take on battle after battle with your current company, deck, gear, fittings, pouch, and gold. It lasts until you are wiped out or give up. Your victory over the serpent is already recorded."
+endless.contract,果てなき連戦 {n}戦目,Endless Gauntlet - Battle {n}
+endless.title,果てなき連戦 {n}戦目（連勝 {wins}）,Gauntlet #{n} ({wins} wins)
+endless.camp_heading,{title}　野営,{title} - Camp
+endless.sep,・,", "
+endless.next,次: {names},Next: {names}
+endless.loop,（{loop}周目。敵の HP と攻撃 ＋{percent}%）,"(Loop {loop}: enemy HP and attack +{percent}%)"
+endless.boss_mark,（ボス級）,(boss)
+endless.win,勝利！ 連勝 {wins},Victory! {wins} in a row
+endless.rest_next,次の野営で小休止（HP が戻り、装甲を直し、腰袋の品が 1つ。商人が来る）,"Short rest at the next camp (recover HP, mend armor, get one pouch item)"
+endless.depart,{n}戦目へ,To Battle {n}
+endless.hint.rest_left,。小休止まで あと {left}戦,". Short rest in {left} battles"
+endless.hint.rest_soon,。次に勝つと小休止,". Short rest after the next win"
+endless.info.next,次の敵,Next foes
+endless.info.rest,小休止,Short rest
+endless.info.rest_text,"あと {left}戦。全員の HP が最大の {percent}% 戻る。金のあるぶん装甲を直し、腰袋の品が 1つ入る。商人も来る","In {left} battles. Everyone recovers {percent}% of max HP, armor is mended as far as your gold allows, and you get one pouch item"
+endless.info.rare,レアのカード,Rare card
+endless.info.rare_text,あと {left}戦。4枚から 1枚選べる,In {left} battles. Pick 1 of 4
+endless.info.loop,周回,Loop
+endless.info.loop_text,{loop}周目。敵の最大 HP と攻撃 ＋{percent}%,"Loop {loop}. Enemy max HP and attack +{percent}%"
+endless.repair_block,連戦では、装甲は小休止のときだけ直せる,"In the Gauntlet, armor can only be mended during a short rest"
+endless.rest.title,小休止,Short Rest
+endless.rest.heal,全員の HP が最大の {percent}% 戻った。,Everyone recovered {percent}% of max HP.
+endless.rest.repair,装甲を直した（金 {gold}）。,Mended armor (Gold {gold}).
+endless.rest.no_repair,直す装甲は無かった（金が無いか、減っていない）。,No armor was mended (no gold or nothing to mend).
+endless.rest.pouch,腰袋に「{item}」が入った。,Added {item} to your pouch.
+endless.rest.pouch_full,腰袋がいっぱいで「{item}」は入らなかった。,Your pouch was full; {item} was left behind.
+endless.end_title,連勝 {wins},{wins} Wins
+endless.end_head,果てなき連戦の {n}戦目で倒れた。連勝 {wins}。,"Fell in Battle {n} of the Endless Gauntlet. {wins} wins in a row."
+endless.end_best,難しさ {level} の最高: 連勝 {wins},Best at Hardship {level}: {wins} wins
+endless.record_new,果てなき連戦の最高連勝（難しさ {level}）: {wins},New Endless Gauntlet best (Hardship {level}): {wins}
+endless.records.head,果てなき連戦の最高連勝,Endless Gauntlet Best Streaks
+endless.records.line,難しさ {level}: 連勝 {wins}（{origin}・{date}）　{team},Hardship {level}: {wins} wins ({origin} - {date})  {team}
+endless.records.member,{name}（{path}{stars}）,{name} ({path} {stars})

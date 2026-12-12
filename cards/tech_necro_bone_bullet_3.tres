@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "骨の弾丸"
+cost = 1
+reach = 99
+damage = 1
+bone_cost = true
+necro_trick = "bullet"
+necro_num = 50
+technique = true
+fixed_numbers = true
+extra_text = "崩した骸骨の最大HPの5割ぶんダメージ（屍兵なら10）"

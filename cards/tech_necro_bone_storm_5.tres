@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "骨の嵐"
+cost = 2
+necro_trick = "bstorm"
+necro_num = 5
+technique = true
+fixed_numbers = true
+extra_text = "骸骨全員が、敵全員に1回ずつ5ダメージ"

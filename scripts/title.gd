@@ -1,0 +1,701 @@
+extends Control
+
+
+
+
+const Battle:= preload("res://scripts/battle.gd")
+
+
+
+
+const MENU_BUTTON_SIZE:= Vector2(240, 64)
+
+const MENU_GAP:= 10
+
+const TITLE_OUTLINE_COLOR:= Color("#2a1c14")
+const TITLE_OUTLINE_SIZE:= 6
+
+const Ruins:= preload("res://scripts/ruins.gd")
+const MURAL_ALPHA:= 0.18
+
+const BaseCamp:= preload("res://scripts/base_camp.gd")
+const BaseReveal:= preload("res://scripts/base_reveal.gd")
+
+
+static var settings_loaded:= false
+
+static var reopen_options:= false
+
+
+const FameCorner:= preload("res://scripts/fame_corner.gd")
+var fame_corner
+var hover_sound: AudioStreamPlayer
+var options_overlay: ColorRect
+var volume_slider: HSlider
+var volume_value_label: Label
+var fullscreen_check: CheckButton
+var music_slider: HSlider
+var music_value_label: Label
+var fast_check: CheckButton
+var shake_check: CheckButton
+
+var card_fx_check: CheckButton
+var detail_check: CheckButton
+var start_button: Button
+var continue_button: Button
+var erase_button: Button
+
+var start_confirmed:= false
+var erase_confirmed:= false
+
+var erase_presses:= 0
+
+
+func _ready() -> void:
+	Music.play(self, "title")
+	if not settings_loaded:
+		Settings.load_and_apply()
+		settings_loaded = true
+	hover_sound = UI.make_hover_sound()
+	add_child(hover_sound)
+	_build_ui()
+
+	Records._ensure_loaded()
+
+	SaveGame.discard_old()
+	SaveGame.exists()
+	show_recovery_note()
+
+	show_base_news()
+
+	show_new_origins()
+	if reopen_options:
+		reopen_options = false
+		_on_options_pressed()
+
+	if not Settings.intro_seen:
+		Settings.intro_seen = true
+		Settings.save()
+		Narration.show(self, Narration.opening())
+
+
+
+func open_more_options() -> Control:
+	return OptionsMenu.open(self, hover_sound)
+
+
+
+func open_backups() -> Control:
+	return BackupsMenu.open(self, hover_sound)
+
+
+
+func show_recovery_note() -> Control:
+	var notes: PackedStringArray = []
+	for note in [Records.recovery_note, SaveGame.recovery_note]:
+		if note != "":
+			notes.append(note)
+	Records.recovery_note = ""
+	SaveGame.recovery_note = ""
+	if notes.is_empty():
+		return null
+	var overlay:= ColorRect.new()
+	overlay.name = "RecoveryNote"
+	overlay.color = Color(0, 0, 0, 0.8)
+	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay.z_index = 80
+	add_child(overlay)
+	var center:= CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay.add_child(center)
+	var box:= VBoxContainer.new()
+	box.add_theme_constant_override("separation", 14)
+	center.add_child(box)
+	var text:= UI.make_label("\n".join(notes), 20)
+	text.name = "Text"
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text.custom_minimum_size.x = 820
+	box.add_child(text)
+	var close:= UI.make_button(L.t("ui.title.recovery_ok"), hover_sound)
+	close.custom_minimum_size = Vector2(200, 48)
+	close.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	close.pressed.connect(overlay.queue_free)
+	box.add_child(close)
+	return overlay
+
+
+
+func show_new_origins() -> bool:
+	if not Records.announce_origins:
+		return false
+	var entries:= Records.take_new_origins()
+	if entries.is_empty():
+		return false
+	RunEnd.open_reveals(self, entries)
+	return true
+
+
+
+func show_base_news() -> Control:
+	if not BaseCamp.reveal_enabled:
+		return null
+	var news:= BaseCamp.take_news()
+	if Array(news["changes"]).is_empty() and int(news["rose_from"]) < 0:
+		return null
+	var reveal: Control = BaseReveal.new()
+	reveal.setup(news)
+	add_child(reveal)
+	return reveal
+
+
+
+func open_guide() -> Control:
+	return Guide.open_list(self, hover_sound)
+
+
+
+func open_keys() -> Control:
+	return Guide.open_keys(self, hover_sound)
+
+
+
+
+func _on_intro_pressed() -> Control:
+	return Narration.show(self, Narration.opening(), func(): Narration.show_losses(self, Callable(), true), true)
+
+
+
+
+func _on_start_pressed() -> void:
+	if SaveGame.exists() and not start_confirmed:
+		start_confirmed = true
+		start_button.text = L.t("ui.title.start_confirm")
+		return
+	SceneSwap.go(get_tree(), UI.SETUP_SCENE)
+
+
+
+func _on_continue_pressed() -> void:
+	match SaveGame.load_game():
+		"camp":
+			SceneSwap.go(get_tree(), UI.CAMP_SCENE)
+		"map":
+			SceneSwap.go(get_tree(), UI.MAP_SCENE)
+		"event":
+			Run.preview_event = false
+			SceneSwap.go(get_tree(), UI.EVENT_SCENE)
+		"battle":
+			SceneSwap.go(get_tree(), UI.BATTLE_SCENE)
+
+
+func _on_records_pressed() -> void:
+	SceneSwap.go(get_tree(), UI.RECORDS_SCENE)
+
+
+
+func _on_erase_pressed() -> void:
+
+	erase_presses += 1
+	erase_confirmed = true
+	if erase_presses == 1:
+		erase_button.text = L.t("ui.options.erase_confirm1")
+		return
+	if erase_presses == 2:
+		erase_button.text = L.t("ui.options.erase_confirm2")
+		return
+	Vault.keep_named(Records.path, "before_erase")
+	Records.erase_all()
+	SaveGame.erase()
+	erase_confirmed = false
+	erase_presses = 0
+	erase_button.text = L.t("ui.options.erased")
+	continue_button.disabled = true
+
+
+
+func _on_base_pressed() -> void:
+	SceneSwap.go(get_tree(), UI.BASE_SCENE)
+
+
+func _on_options_pressed() -> void:
+	erase_confirmed = false
+	erase_presses = 0
+	erase_button.text = L.t("ui.options.erase")
+	volume_slider.set_value_no_signal(Settings.volume)
+	volume_value_label.text = str(Settings.volume)
+	fullscreen_check.set_pressed_no_signal(Settings.fullscreen)
+	music_slider.set_value_no_signal(Settings.music_volume)
+	music_value_label.text = str(Settings.music_volume)
+	fast_check.set_pressed_no_signal(Settings.fast_effects)
+	shake_check.set_pressed_no_signal(Settings.screen_shake)
+	card_fx_check.set_pressed_no_signal(Settings.card_fx)
+	detail_check.set_pressed_no_signal(Settings.card_detail)
+	options_overlay.show()
+
+
+func _on_options_closed() -> void:
+	Settings.save()
+	options_overlay.hide()
+
+
+func _on_volume_changed(value: float) -> void:
+	Settings.volume = int(value)
+	Settings.apply()
+	volume_value_label.text = str(Settings.volume)
+
+	hover_sound.play()
+
+
+func _on_music_changed(value: float) -> void:
+	Settings.music_volume = int(value)
+	Settings.apply()
+	music_value_label.text = str(Settings.music_volume)
+
+
+func _on_fast_toggled(pressed: bool) -> void:
+	Settings.fast_effects = pressed
+	Settings.apply()
+
+
+func _on_shake_toggled(pressed: bool) -> void:
+	Settings.screen_shake = pressed
+	Settings.apply()
+
+
+func _on_fullscreen_toggled(pressed: bool) -> void:
+	Settings.fullscreen = pressed
+	Settings.apply()
+
+
+
+
+func _build_ui() -> void:
+	theme = UI.make_theme()
+	add_child(UI.make_background(Scenery.for_screen("title")))
+
+	if Ruins.all_dug() and ResourceLoader.exists(Ruins.MURAL):
+		var mural:= TextureRect.new()
+		mural.name = "RuinsMural"
+		mural.texture = load(Ruins.MURAL)
+		mural.set_anchors_preset(Control.PRESET_FULL_RECT)
+		mural.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		mural.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		mural.modulate.a = MURAL_ALPHA
+		mural.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(mural)
+
+
+	var row:= HBoxContainer.new()
+	row.set_anchors_preset(Control.PRESET_FULL_RECT)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 70)
+	add_child(row)
+
+	var credit:= UI.make_label(UI.font_credit(), 12)
+	credit.name = "FontCredit"
+
+	credit.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	credit.add_theme_color_override("font_color", Color(0.55, 0.58, 0.66))
+
+	credit.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	credit.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	credit.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	credit.offset_left = 12
+
+	credit.offset_right = -190
+	credit.offset_bottom = -8
+	credit.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(credit)
+
+	var version_label:= UI.make_label(UI.version_title(), 12)
+	version_label.name = "GameVersion"
+	version_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	version_label.add_theme_color_override("font_color", Color(0.55, 0.58, 0.66))
+	version_label.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	version_label.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	version_label.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	version_label.offset_right = -12
+	version_label.offset_bottom = -8
+	version_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(version_label)
+
+
+	var statue:= Renown.make_statue() if Renown.reached("gods") else null
+	row.add_child(statue if statue != null else _make_decoration(MercTypes.TYPES["footman"]["image"]))
+
+	var menu:= VBoxContainer.new()
+	menu.alignment = BoxContainer.ALIGNMENT_CENTER
+	menu.add_theme_constant_override("separation", 7)
+	row.add_child(menu)
+
+	var title_label:= UI.make_title("\n".join(title_lines()), 54)
+	title_label.name = "GameTitle"
+	title_label.add_theme_constant_override("line_spacing", -6)
+
+
+	title_label.add_theme_color_override("font_shadow_color", TITLE_OUTLINE_COLOR)
+	title_label.add_theme_constant_override("shadow_outline_size", TITLE_OUTLINE_SIZE)
+	title_label.add_theme_constant_override("shadow_offset_x", 0)
+	title_label.add_theme_constant_override("shadow_offset_y", 1)
+	menu.add_child(title_label)
+
+
+	var title_gap:= UI.make_label(Renown.subtitle() if Renown.subtitle() != "" else " ", 18)
+	title_gap.name = "TitleGap"
+	title_gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if Renown.subtitle() != "":
+		title_gap.add_theme_color_override("font_color", Color(1.0, 0.88, 0.45))
+		title_gap.add_theme_color_override("font_shadow_color", TITLE_OUTLINE_COLOR)
+		title_gap.add_theme_constant_override("shadow_outline_size", 6)
+	menu.add_child(title_gap)
+	var gap:= Control.new()
+	gap.custom_minimum_size.y = 10
+	menu.add_child(gap)
+	start_button = _make_menu_button(L.t("ui.title.start"), _on_start_pressed)
+	start_button.custom_minimum_size = Vector2(MENU_BUTTON_SIZE.x * 2 + MENU_GAP, MENU_BUTTON_SIZE.y)
+	menu.add_child(start_button)
+
+	var menu_grid:= GridContainer.new()
+	menu_grid.name = "MenuGrid"
+	menu_grid.columns = 2
+	menu_grid.add_theme_constant_override("h_separation", MENU_GAP)
+	menu_grid.add_theme_constant_override("v_separation", 7)
+	menu_grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	menu.add_child(menu_grid)
+
+	continue_button = _make_menu_button(L.t("ui.title.continue"), _on_continue_pressed)
+	continue_button.disabled = not SaveGame.exists()
+	menu_grid.add_child(continue_button)
+	menu_grid.add_child(_make_menu_button(L.t("ui.title.how_to_play"), open_guide))
+
+	var records_button:= _make_menu_button(Renown.heading(), _on_records_pressed)
+	records_button.name = "RecordsButton"
+	records_button.clip_text = true
+	records_button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	menu_grid.add_child(records_button)
+
+	var codex_button:= _make_menu_button(L.t("ui.title.base"), _on_base_pressed)
+	codex_button.name = "BaseButton"
+	menu_grid.add_child(codex_button)
+
+	if Records.unseen_opened() > 0:
+		var new_mark:= UI.make_label(L.t("ui.title.codex_new", { "n": Records.unseen_opened() }), 13)
+		new_mark.name = "CodexNewMark"
+		new_mark.add_theme_color_override("font_color", Color(1.0, 0.55, 0.3))
+		new_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		new_mark.position = Vector2(MENU_BUTTON_SIZE.x - 74, 12)
+		codex_button.add_child(new_mark)
+	menu_grid.add_child(_make_menu_button(L.t("ui.title.options"), _on_options_pressed))
+	menu_grid.add_child(_make_menu_button(L.t("ui.title.intro"), _on_intro_pressed))
+
+	if not OS.has_feature("web"):
+		menu_grid.add_child(_make_menu_button(L.t("ui.title.quit"), get_tree().quit))
+
+	row.add_child(_make_decoration(EnemyTypes.TYPES["knight"]["image"]))
+
+	Guide.add_corner_help(self, "title")
+
+	fame_corner = FameCorner.make(hover_sound)
+	fame_corner.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	fame_corner.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	fame_corner.offset_left = -92
+	fame_corner.offset_right = -92
+	fame_corner.offset_top = 14
+	add_child(fame_corner)
+
+	_build_options()
+
+
+func _make_menu_button(text: String, on_pressed: Callable) -> Button:
+	var button:= UI.make_button(text, hover_sound)
+	button.custom_minimum_size = MENU_BUTTON_SIZE
+	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	button.pressed.connect(on_pressed)
+	return button
+
+
+func _make_decoration(image_path: String) -> TextureRect:
+	var picture:= TextureRect.new()
+	picture.texture = load(image_path)
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	picture.custom_minimum_size = Vector2(250, 300)
+	picture.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return picture
+
+
+
+func _build_options() -> void:
+	options_overlay = ColorRect.new()
+	options_overlay.color = Color(0, 0, 0, 0.75)
+	options_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	options_overlay.hide()
+	add_child(options_overlay)
+
+	var center:= CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	options_overlay.add_child(center)
+
+	var panel:= PanelContainer.new()
+	var style:= StyleBoxFlat.new()
+	style.bg_color = Color(0.16, 0.17, 0.22)
+	style.border_color = Color(0.6, 0.6, 0.7)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(10)
+	style.set_content_margin_all(20)
+	panel.add_theme_stylebox_override("panel", style)
+	center.add_child(panel)
+
+
+	var outer:= VBoxContainer.new()
+	outer.add_theme_constant_override("separation", 10)
+	panel.add_child(outer)
+	outer.add_child(UI.make_label(L.t("ui.options.title"), 30))
+	var box:= VBoxContainer.new()
+	box.name = "Box"
+
+	box.add_theme_constant_override("separation", 5)
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var scroll:= ScrollContainer.new()
+	scroll.name = "Scroll"
+
+	scroll.custom_minimum_size = Vector2(590, 545)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	outer.add_child(scroll)
+	scroll.add_child(box)
+
+
+	OptionsMenu.add_language_row(box, hover_sound, _on_language_picked)
+
+	var volume_row:= HBoxContainer.new()
+	volume_row.add_theme_constant_override("separation", 16)
+	box.add_child(volume_row)
+	volume_row.add_child(_make_option_name(L.t("ui.options.sfx_volume")))
+	volume_slider = HSlider.new()
+	volume_slider.min_value = 0
+	volume_slider.max_value = 100
+	volume_slider.step = 5
+	volume_slider.custom_minimum_size.x = 260
+	volume_slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	volume_slider.value_changed.connect(_on_volume_changed)
+	volume_row.add_child(volume_slider)
+	volume_value_label = UI.make_label("")
+	volume_value_label.custom_minimum_size.x = 48
+	volume_row.add_child(volume_value_label)
+
+	var music_row:= HBoxContainer.new()
+	music_row.add_theme_constant_override("separation", 16)
+	box.add_child(music_row)
+	music_row.add_child(_make_option_name(L.t("ui.options.music_volume")))
+	music_slider = HSlider.new()
+	music_slider.min_value = 0
+	music_slider.max_value = 100
+	music_slider.step = 5
+	music_slider.custom_minimum_size.x = 260
+	music_slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	music_slider.value_changed.connect(_on_music_changed)
+	music_row.add_child(music_slider)
+	music_value_label = UI.make_label("")
+	music_value_label.custom_minimum_size.x = 48
+	music_row.add_child(music_value_label)
+
+
+	var fast_row:= HBoxContainer.new()
+	fast_row.add_theme_constant_override("separation", 16)
+	box.add_child(fast_row)
+	fast_row.add_child(_make_option_name(L.t("ui.options.fast")))
+	fast_check = CheckButton.new()
+	fast_check.toggled.connect(_on_fast_toggled)
+	fast_row.add_child(fast_check)
+
+	var card_fx_name:= UI.make_label(L.t("ui.options.card_fx"), 17)
+	card_fx_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card_fx_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	fast_row.add_child(card_fx_name)
+	card_fx_check = CheckButton.new()
+	card_fx_check.name = "CardFxCheck"
+	card_fx_check.toggled.connect(func(pressed: bool):
+		Settings.card_fx = pressed
+		Settings.apply())
+	fast_row.add_child(card_fx_check)
+	var shake_row:= HBoxContainer.new()
+	shake_row.add_theme_constant_override("separation", 16)
+	box.add_child(shake_row)
+	shake_row.add_child(_make_option_name(L.t("ui.options.shake")))
+	shake_check = CheckButton.new()
+	shake_check.toggled.connect(_on_shake_toggled)
+	shake_row.add_child(shake_check)
+
+	var chatter_name:= UI.make_label(L.t("ui.options.battle_lines"), 17)
+	chatter_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	chatter_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	shake_row.add_child(chatter_name)
+	shake_row.add_child(OptionsMenu.make_chatter_pick())
+
+	var detail_row:= HBoxContainer.new()
+	detail_row.add_theme_constant_override("separation", 16)
+	box.add_child(detail_row)
+	detail_row.add_child(_make_option_name(L.t("ui.options.card_detail")))
+	detail_check = CheckButton.new()
+	detail_check.toggled.connect(func(pressed: bool): Settings.card_detail = pressed)
+	detail_row.add_child(detail_check)
+
+	var notes_name:= UI.make_label(L.t("ui.options.card_terms"), 17)
+	notes_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	notes_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	detail_row.add_child(notes_name)
+	var notes_check:= CheckButton.new()
+	notes_check.name = "CardTermNotes"
+	notes_check.set_pressed_no_signal(Settings.card_term_notes)
+	notes_check.toggled.connect(func(pressed: bool): Settings.card_term_notes = pressed)
+	detail_row.add_child(notes_check)
+
+	var confirm_row:= HBoxContainer.new()
+	confirm_row.add_theme_constant_override("separation", 16)
+	box.add_child(confirm_row)
+	confirm_row.add_child(_make_option_name(L.t("ui.options.confirm_end_turn")))
+	var confirm_check:= CheckButton.new()
+	confirm_check.set_pressed_no_signal(Settings.confirm_end_turn)
+	confirm_check.toggled.connect(func(pressed: bool): Settings.confirm_end_turn = pressed)
+	confirm_row.add_child(confirm_check)
+
+	var intro_name:= UI.make_label(L.t("ui.options.boss_intro"), 17)
+	intro_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	intro_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	confirm_row.add_child(intro_name)
+	var intro_check:= CheckButton.new()
+	intro_check.name = "BossIntroAlways"
+	intro_check.set_pressed_no_signal(Settings.boss_intro_always)
+	intro_check.toggled.connect(func(pressed: bool): Settings.boss_intro_always = pressed)
+	confirm_row.add_child(intro_check)
+
+	var story_row:= HBoxContainer.new()
+	story_row.add_theme_constant_override("separation", 16)
+	box.add_child(story_row)
+	story_row.add_child(_make_option_name(L.t("ui.options.skip_narration")))
+	var story_check:= CheckButton.new()
+	story_check.set_pressed_no_signal(Settings.skip_narration)
+	story_check.toggled.connect(func(pressed: bool): Settings.skip_narration = pressed)
+	story_row.add_child(story_check)
+
+	var lines_row:= story_row
+	var lines_name:= UI.make_label(L.t("ui.options.skip_merc_lines"), 17)
+	lines_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lines_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	lines_row.add_child(lines_name)
+	var lines_check:= CheckButton.new()
+	lines_check.name = "SkipMercLines"
+	lines_check.set_pressed_no_signal(Settings.skip_merc_lines)
+	lines_check.toggled.connect(func(pressed: bool): Settings.skip_merc_lines = pressed)
+	lines_row.add_child(lines_check)
+
+	var fullscreen_row:= HBoxContainer.new()
+	fullscreen_row.add_theme_constant_override("separation", 16)
+	box.add_child(fullscreen_row)
+	fullscreen_row.add_child(_make_option_name(L.t("ui.options.fullscreen")))
+	fullscreen_check = CheckButton.new()
+	fullscreen_check.toggled.connect(_on_fullscreen_toggled)
+	fullscreen_row.add_child(fullscreen_check)
+
+	if OS.has_feature("web"):
+		fullscreen_row.get_child(0).visible = false
+		fullscreen_check.visible = false
+
+	var tip_name:= UI.make_label(L.t("ui.options.tip_mode"), 17)
+	tip_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tip_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	fullscreen_row.add_child(tip_name)
+	fullscreen_row.add_child(OptionsMenu.make_tip_pick())
+
+	OptionsMenu.add_title_font_row(box, hover_sound)
+
+	OptionsMenu.add_guide_rows(box, self, hover_sound)
+
+
+
+	if Dev.available():
+		var dev_row:= HBoxContainer.new()
+		dev_row.name = "DevRow"
+		dev_row.add_theme_constant_override("separation", 12)
+		box.add_child(dev_row)
+		dev_row.add_child(_make_option_name(L.t("dev.option")))
+		var dev_check:= CheckButton.new()
+		dev_check.name = "DevMode"
+		dev_check.tooltip_text = L.t("dev.option_tip")
+		dev_check.set_pressed_no_signal(Settings.dev_mode)
+		dev_check.toggled.connect(_on_dev_toggled.bind(dev_check))
+		dev_row.add_child(dev_check)
+		var unlock_button:= UI.make_button(L.t("ui.options.dev_unlock"), hover_sound)
+		unlock_button.add_theme_font_size_override("font_size", UI.fs(14))
+		unlock_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		unlock_button.pressed.connect(func():
+			Records.unlock_everything()
+			unlock_button.text = L.t("ui.options.dev_unlocked"))
+		dev_row.add_child(unlock_button)
+
+	var more_button:= UI.make_button(L.t("ui.options.more"), hover_sound)
+	more_button.add_theme_font_size_override("font_size", UI.fs(16))
+	more_button.pressed.connect(open_more_options)
+	box.add_child(more_button)
+
+	var backups_button:= UI.make_button(L.t("ui.options.backups"), hover_sound)
+	backups_button.add_theme_font_size_override("font_size", UI.fs(16))
+	backups_button.pressed.connect(open_backups)
+	box.add_child(backups_button)
+	erase_button = UI.make_button(L.t("ui.options.erase"), hover_sound)
+	erase_button.add_theme_font_size_override("font_size", UI.fs(16))
+	erase_button.pressed.connect(_on_erase_pressed)
+	box.add_child(erase_button)
+	var close_button:= UI.make_button(L.t("ui.options.close"), hover_sound)
+	close_button.custom_minimum_size = Vector2(200, 52)
+	close_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	close_button.pressed.connect(_on_options_closed)
+	outer.add_child(close_button)
+
+
+
+static func title_lines() -> PackedStringArray:
+	var whole:= L.t("game.title")
+	for mark in ["、", ":"]:
+		var at:= whole.find(mark)
+		if at > 0 and at < whole.length() - 1:
+			return PackedStringArray([whole.substr(0, at + 1), whole.substr(at + 1).strip_edges()])
+	return PackedStringArray([whole])
+
+
+
+func _on_language_picked(code: String) -> void:
+	if code == L.lang:
+		return
+	L.set_lang(code, get_tree())
+	Settings.save()
+	reopen_options = true
+	get_tree().reload_current_scene()
+
+
+
+func _on_dev_toggled(pressed: bool, check: CheckButton) -> void:
+	if not pressed:
+		Dev.set_mode(false)
+		return
+	var ask:= ConfirmationDialog.new()
+	ask.name = "DevConfirm"
+	ask.title = L.t("dev.option")
+	ask.dialog_text = L.t("dev.confirm")
+	ask.ok_button_text = L.t("dev.confirm_ok")
+	ask.cancel_button_text = L.t("dev.confirm_cancel")
+	ask.confirmed.connect(func():
+		Dev.set_mode(true)
+		ask.queue_free())
+	ask.canceled.connect(func():
+		check.set_pressed_no_signal(false)
+		ask.queue_free())
+	add_child(ask)
+	ask.popup_centered()
+
+
+func _make_option_name(text: String) -> Label:
+	var label:= UI.make_label(text)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	label.custom_minimum_size.x = 190
+	return label

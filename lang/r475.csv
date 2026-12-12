@@ -1,0 +1,11 @@
+key,ja,en
+r475.keystone_only,"孤狼だけが使える",
+r478.shards,"砕けた呪いの刃",
+run.income_kinds.blade,"砕けた刃を売った",
+r478.fate.tip.break,"良い: 吸われた最大 HP が {heal} 戻る（上限は段×5＝{top}）・刃を売って金 {gold}\n悪い: 剣の力を失い、並の武器になる",
+r478.fate.tip.seal,"良い: もう吸われない。武器のダメージはそのまま\n悪い: 封の代償に、持ち主の最大 HP −{hp}（戻らない）。技とほかの力は使えない。段も上がらない",
+r478.fate.tip.accept,"良い: 今までどおり育ち続ける。剣が喜び、すぐ血 ＋{blood}\n悪い: 今までどおり吸われ続ける",
+r478.fate.done.heal,"{name}の最大 HP が {n} 戻った。",
+r478.fate.done.gold,"砕けた刃を売って、金 {n}。",
+r478.fate.done.seal_hp,"封の代償に、{name}の最大 HP −{n}。",
+r478.fate.done.blood,"剣が喜んだ（血 ＋{n}。血 {blood}）。",

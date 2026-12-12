@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "悪だくみ"
+cost = 1
+reach = 99
+exhaust = true
+kin_trick = "scheme"
+extra_text = "選んだ敵の次の攻撃を、隣の敵へ向けさせる。全体攻撃には効かない"

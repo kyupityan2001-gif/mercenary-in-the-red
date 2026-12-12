@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "冥府の化身"
+cost = 2
+exhaust = true
+soul_cost = 15
+necro_trick = "avatar"
+technique = true
+fixed_numbers = true
+extra_text = "魂を15使う。この戦闘のあいだ、ネクロマンサーの札のダメージとブロックが1.5倍。魂を使う札の魂−2"

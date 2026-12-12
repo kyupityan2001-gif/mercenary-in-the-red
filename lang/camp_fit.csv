@@ -1,0 +1,10 @@
+key,ja,en
+camp.pack_button_short,荷物（{count}）,
+camp.promote.team_wage_short,"団の日当 {team} → [color=#{color}]{after}[/color]",
+camp.change.path_button2,"{path}
+金 {n}",
+camp.cards_title_short,"カード {count}／{limit} 枚",
+camp.promote.pending_short,"◆ まだ選ぶ物がある",
+camp.name_break,の,
+camp.party_title_short,"{party}
+{formation}",

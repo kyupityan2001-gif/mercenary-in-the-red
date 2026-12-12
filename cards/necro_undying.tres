@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "不死の契り"
+cost = 0
+exhaust = true
+soul_cost = 5
+necro_trick = "undying"
+extra_text = "魂を5使う。この戦闘で1回だけ、倒れるダメージを受けたら、HPが最大HPの半分まで戻る"

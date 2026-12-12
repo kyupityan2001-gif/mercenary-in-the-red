@@ -1,0 +1,725 @@
+extends Node
+
+const CardCapScreen:= preload("res://scripts/card_cap.gd")
+
+
+
+
+
+
+func _enter_tree() -> void:
+	if Settings.script_run and DisplayServer.get_name() != "headless":
+		DisplayServer.window_set_position(Vector2i(-20000, -20000))
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+	if Settings.script_run:
+		AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), true)
+
+	process_priority = 100
+
+	get_tree().node_added.connect(_on_node_added)
+
+	if DisplayServer.get_name() == "headless":
+		get_tree().root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+
+
+
+	ThemeDB.fallback_font = UI.body_font()
+	ThemeDB.get_default_theme().default_font = UI.body_font()
+	_make_version_corner()
+
+
+	if OS.has_feature("web"):
+		get_tree().root.size_changed.connect(_snap_oversampling)
+		_snap_oversampling()
+
+		print("音の受け渡し: %.0f ms（スマホのブラウザ %s）" % [AudioServer.get_output_latency() * 1000.0, OS.has_feature("web_android") or OS.has_feature("web_ios")])
+
+
+
+func _snap_oversampling() -> void:
+	var window:= get_tree().root
+	var base: Vector2 = Vector2(window.content_scale_size) if window.content_scale_size != Vector2i.ZERO else Vector2(1280, 720)
+	var raw:= minf(window.size.x / base.x, window.size.y / base.y)
+	window.oversampling_override = clampf(ceilf(raw * 4.0) / 4.0, 0.5, 4.0)
+
+
+
+
+const VERSION_RIGHT_SCENES:= ["main"]
+var _version_layer: CanvasLayer = null
+var _version_label: Label = null
+
+
+func _make_version_corner() -> void:
+	_version_layer = CanvasLayer.new()
+	_version_layer.name = "VersionCorner"
+	_version_layer.layer = 90
+	add_child(_version_layer)
+	_version_label = Label.new()
+	_version_label.name = "VersionCornerLabel"
+	_version_label.text = UI.version_short()
+	_version_label.add_theme_font_size_override("font_size", 11)
+	_version_label.add_theme_color_override("font_color", Color(0.85, 0.86, 0.9, 0.4))
+	_version_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_version_label.set_meta(UI.SMALL_OK, "目立たないための版の印（画面のすみ）")
+	_version_label.visible = false
+	_version_layer.add_child(_version_label)
+
+	_dev_label = Label.new()
+	_dev_label.name = "DevModeMark"
+	_dev_label.add_theme_font_size_override("font_size", 11)
+	_dev_label.add_theme_color_override("font_color", Color(Dev.MARK_COLOR, 0.8))
+	_dev_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_dev_label.set_meta(UI.SMALL_OK, "エディタから実行したときだけの開発者モードの印")
+	_dev_label.visible = false
+	_version_layer.add_child(_dev_label)
+
+
+var _dev_label: Label = null
+
+
+
+func _place_dev_mark() -> void:
+	if _dev_label == null:
+		return
+	_dev_label.visible = Dev.active()
+	if not _dev_label.visible:
+		return
+	_dev_label.text = L.t("dev.mark")
+	var size: Vector2 = _dev_label.get_combined_minimum_size()
+	var view: Vector2 = get_viewport().get_visible_rect().size
+	var x:= 4.0
+	if _version_label != null and _version_label.visible:
+		var version_size: Vector2 = _version_label.get_combined_minimum_size()
+		if _version_label.position.x > view.x / 2.0:
+			x = _version_label.position.x - size.x - 8.0
+		else:
+			x = _version_label.position.x + version_size.x + 8.0
+	_dev_label.position = Vector2(x, view.y - size.y - 1.0)
+
+
+
+func _place_version_corner() -> void:
+	if _version_label == null:
+		return
+	var scene:= get_tree().current_scene
+	var scene_name:= ""
+	if scene != null and scene.scene_file_path != "":
+		scene_name = scene.scene_file_path.get_file().get_basename()
+	var show:= scene != null and scene_name != "title"
+	_version_label.visible = show
+	if not show:
+		return
+	_version_label.text = UI.version_short()
+	var size: Vector2 = _version_label.get_combined_minimum_size()
+	var view: Vector2 = get_viewport().get_visible_rect().size
+	var x:= 4.0
+	if scene_name in VERSION_RIGHT_SCENES:
+		x = view.x - size.x - 4.0
+	_version_label.position = Vector2(x, view.y - size.y - 1.0)
+
+
+func _on_node_added(node: Node) -> void:
+
+	if node is BaseButton:
+		Sfx.attach(node)
+
+		_floor_later.call_deferred(node.get_instance_id())
+
+		if node is Button and (node as Button).autowrap_mode != TextServer.AUTOWRAP_OFF:
+			UI.avoid_orphan_button(node)
+		return
+
+	if node is TabContainer:
+		(node as TabContainer).clip_tabs = true
+
+	if node is TabBar:
+		(node as TabBar).clip_tabs = true
+		(node as TabBar).tab_clicked.connect(func(_index: int): Sfx.play("tab"))
+		return
+	if node is Label and (node as Label).theme_type_variation == &"TooltipLabel":
+		_veil_tooltip(node)
+		UI.fit_tooltip(node)
+
+		_fit_tooltip_later.call_deferred(node.get_instance_id())
+		return
+
+
+	if node is Label or node is RichTextLabel:
+		_floor_later.call_deferred(node.get_instance_id())
+	if node is Label and (node as Label).autowrap_mode != TextServer.AUTOWRAP_OFF and not _in_card(node):
+		UI.avoid_orphan(node)
+
+
+
+func _floor_later(id: int) -> void:
+	var node:= instance_from_id(id)
+	if node == null or not is_instance_valid(node) or not (node is Control) or not (node as Control).is_inside_tree():
+		return
+	var control:= node as Control
+	if control.has_meta(UI.SMALL_OK) or control.has_meta(UI.CARD_FACE) or _in_card(control) or control.has_meta("detail") and str((control.get_meta("detail") as Dictionary).get("kind", "")) == "card":
+		return
+	if control is BaseButton:
+		UI.press_size(control)
+	if control is RichTextLabel:
+		if control.get_theme_font_size("normal_font_size") < UI.FONT_MIN:
+			control.add_theme_font_size_override("normal_font_size", UI.FONT_MIN)
+	elif control is Label or control is Button:
+		if control.get_theme_font_size("font_size") < UI.FONT_MIN:
+			control.add_theme_font_size_override("font_size", UI.FONT_MIN)
+
+
+
+func _fit_tooltip_later(id: int) -> void:
+	var node:= instance_from_id(id)
+	if node != null and is_instance_valid(node) and node is Node:
+		UI.fit_tooltip(node)
+
+
+
+
+func _in_card(node: Node) -> bool:
+	var above:= node.get_parent()
+	while above != null:
+		if above.has_meta(UI.CARD_FACE):
+			return true
+		if above.has_meta("detail"):
+			var detail = above.get_meta("detail")
+			if detail is Dictionary and detail.get("kind", "") == "card":
+				return true
+		above = above.get_parent()
+	return false
+
+
+
+
+
+func _input(event: InputEvent) -> void:
+
+
+	if event is InputEventWithModifiers:
+		UI.shift_down = (event as InputEventWithModifiers).shift_pressed
+		if event is InputEventKey and (event as InputEventKey).keycode == KEY_SHIFT:
+			UI.shift_down = (event as InputEventKey).pressed
+	if event is InputEventMouse:
+		UI.mouse_at = (event as InputEventMouse).position
+
+	if event is InputEventMouseMotion and (event as InputEventMouseMotion).relative != Vector2.ZERO:
+		UI.last_mouse_motion = Time.get_ticks_msec()
+	var tree:= get_tree()
+
+	if Settings.touch_mode() and _touch_input(event):
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE and DetailPopup.is_open(tree):
+		DetailPopup.close(tree)
+		get_viewport().set_input_as_handled()
+		return
+	if not (event is InputEventMouseButton) or event.button_index != MOUSE_BUTTON_RIGHT:
+		return
+	if not event.pressed:
+
+		if DetailPopup.is_open(tree) or _swallow_release:
+			_swallow_release = false
+			get_viewport().set_input_as_handled()
+		return
+	if DetailPopup.close(tree):
+		_swallow_release = true
+		get_viewport().set_input_as_handled()
+		return
+	var right_at: Vector2 = (event as InputEventMouseButton).position
+	var target:= DetailPopup.find_target(get_viewport(), right_at, touch_control_at(right_at) if Settings.touch_mode() else null)
+	if target == null:
+		return
+
+	var screen: Node = target
+	while screen != null and not screen.has_method("wants_right_click"):
+		screen = screen.get_parent()
+	if screen != null and screen.wants_right_click():
+		return
+	DetailPopup.open(target)
+	_swallow_release = true
+	get_viewport().set_input_as_handled()
+
+
+
+var _swallow_release:= false
+const DetailPopup:= preload("res://scripts/detail_popup.gd")
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not (event is InputEventKey) or not event.pressed or event.echo:
+		return
+	if (event.keycode == KEY_F11 or (event.keycode == KEY_ENTER and event.alt_pressed)) and not OS.has_feature("web"):
+		Settings.fullscreen = not Settings.fullscreen
+		Settings.apply()
+		Settings.save()
+		get_viewport().set_input_as_handled()
+
+
+
+func _process(delta: float) -> void:
+	if Run.play_clock_counts(get_tree()):
+		Run.play_seconds += delta
+	_reveal_tooltips()
+	_keep_tips_inside()
+	_place_version_corner()
+	_place_dev_mark()
+	_touch_hold_tick()
+
+	CardCapScreen.watch(get_tree())
+
+
+
+
+
+
+
+
+
+
+
+
+
+var _tips: Array = []
+
+
+func _veil_tooltip(label: Label) -> void:
+	var popup:= label.get_parent() as Window
+	if popup == null:
+		return
+	var entry:= { "popup": popup, "label": label, "control": get_viewport().gui_get_hovered_control(), "ready": Settings.tip_mode == UI.TIP_NOW, "shown": true }
+	_tips.append(entry)
+	_apply_tip(entry, _tip_allowed(entry))
+
+
+func _reveal_tooltips() -> void:
+	if _tips.is_empty():
+		return
+	for entry in _tips.duplicate():
+		if not is_instance_valid(entry["popup"]) or not is_instance_valid(entry["label"]):
+			_tips.erase(entry)
+			continue
+		if not entry["ready"] and (Settings.tip_mode == UI.TIP_NOW or UI.cursor_rested()):
+			entry["ready"] = true
+			if Settings.tip_mode == UI.TIP_RIGHT_ONLY and _name_only(entry):
+				_name_line_only(entry["popup"], entry["label"])
+		_apply_tip(entry, _tip_allowed(entry))
+
+
+func _tip_allowed(entry: Dictionary) -> bool:
+	if UI.tips_hushed or not entry["ready"] or UI.custom_tip_open(get_tree()):
+		return false
+	return Settings.tip_mode != UI.TIP_RIGHT_ONLY or _name_only(entry)
+
+
+func _name_only(entry: Dictionary) -> bool:
+	return is_instance_valid(entry["control"]) and UI.tip_is_name_only(entry["control"])
+
+
+
+
+const TIP_EDGE:= 4.0
+
+
+func _keep_tips_inside() -> void:
+	var screen: Vector2 = get_viewport().get_visible_rect().size
+	for entry in _tips:
+		var popup: Window = entry["popup"]
+		if not is_instance_valid(popup) or not popup.visible:
+			continue
+		var popup_size:= Vector2(popup.size).max(popup.get_contents_minimum_size())
+		var at:= Vector2(popup.position)
+		var inside:= Vector2(clampf(at.x, TIP_EDGE, maxf(screen.x - popup_size.x - TIP_EDGE, TIP_EDGE)), clampf(at.y, TIP_EDGE, maxf(screen.y - popup_size.y - TIP_EDGE, TIP_EDGE)))
+		if Vector2i(inside) != popup.position:
+			popup.position = Vector2i(inside)
+	for node in get_tree().get_nodes_in_group(UI.CUSTOM_TIP_GROUP):
+		var tip:= node as Control
+		if tip == null or not tip.is_visible_in_tree():
+			continue
+		var rect:= tip.get_global_rect()
+		var moved:= Vector2(clampf(rect.position.x, TIP_EDGE, maxf(screen.x - rect.size.x - TIP_EDGE, TIP_EDGE)), clampf(rect.position.y, TIP_EDGE, maxf(screen.y - rect.size.y - TIP_EDGE, TIP_EDGE)))
+		if not moved.is_equal_approx(rect.position):
+			tip.global_position += moved - rect.position
+
+
+
+func _apply_tip(entry: Dictionary, show: bool) -> void:
+	if entry["shown"] == show:
+		return
+	entry["shown"] = show
+	var popup: Window = entry["popup"]
+	var label: Label = entry["label"]
+	if show:
+		popup.remove_theme_stylebox_override("panel")
+	else:
+		popup.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	label.modulate.a = 1.0 if show else 0.0
+
+
+
+func _name_line_only(popup: Window, label: Label) -> void:
+	var flavor:= label.get_node_or_null("TooltipFlavor")
+	if flavor != null:
+		label.remove_child(flavor)
+		flavor.queue_free()
+	label.text = label.text.get_slice("\n", 0)
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	label.custom_minimum_size = Vector2.ZERO
+	popup.reset_size()
+
+
+func _notification(what: int) -> void:
+
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		go_back()
+		return
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		UI.shift_down = false
+		Settings.set_unfocused(true)
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		Settings.set_unfocused(false)
+
+
+
+
+
+
+
+
+
+
+
+const TOUCH_LONG_PRESS:= 0.5
+
+const TOUCH_SLOP:= 20.0
+
+var _touch_hold:= {}
+
+var _touch_tap:= {}
+
+
+func _touch_input(event: InputEvent) -> bool:
+	if event is InputEventMouseMotion:
+		var moved_to: Vector2 = (event as InputEventMouseMotion).position
+
+		if _touch_scroll_move(event as InputEventMouseMotion):
+			_touch_hold = {}
+			_touch_tap = {}
+			get_viewport().set_input_as_handled()
+			return true
+		if not _touch_hold.is_empty() and moved_to.distance_to(_touch_hold["at"]) > TOUCH_SLOP:
+			_touch_hold = {}
+		if not _touch_tap.is_empty() and moved_to.distance_to(_touch_tap["at"]) > TOUCH_SLOP:
+			_touch_tap = {}
+		return false
+	if not (event is InputEventMouseButton) or (event as InputEventMouseButton).button_index != MOUSE_BUTTON_LEFT:
+		return false
+	var at: Vector2 = (event as InputEventMouseButton).position
+	var tree:= get_tree()
+	if not event.pressed:
+		_touch_hold = {}
+		_touch_scroll_end()
+		if _swallow_release:
+			_swallow_release = false
+			get_viewport().set_input_as_handled()
+			return true
+		if not _touch_tap.is_empty():
+			var tap: Dictionary = _touch_tap
+			_touch_tap = {}
+			if at.distance_to(tap["at"]) <= TOUCH_SLOP and is_instance_valid(tap["target"]):
+
+				_touch_open.call_deferred(tap["target"])
+		return false
+	_touch_hold = {}
+	_touch_tap = {}
+	_touch_scroll_end()
+
+	if DetailPopup.is_open(tree):
+		var panel:= DetailPopup.layer_of(tree).get_node_or_null("DetailPopup/Panel") as Control
+		if panel == null or not panel.get_global_rect().has_point(at):
+			DetailPopup.close(tree)
+			_swallow_release = true
+			get_viewport().set_input_as_handled()
+			return true
+		_touch_scroll_begin(at, touch_control_at(at))
+		return false
+	var top:= touch_control_at(at)
+	_touch_scroll_begin(at, top)
+	_touch_hold = { "button": _touch_button_of(top) if top != null else null, "at": at, "since": Time.get_ticks_msec() }
+	if top == null:
+		return false
+	var info:= _touch_info_of(top)
+	if info == null:
+		return false
+
+	var up: Node = top
+	while up != null:
+		if up is Control and up.has_meta("touch_own"):
+			return false
+		up = up.get_parent()
+	var button:= _touch_button_of(top)
+	if button != null:
+		return false
+
+	var screen: Node = info
+	while screen != null and not screen.has_method("wants_right_click"):
+		screen = screen.get_parent()
+	if screen != null and screen.wants_right_click():
+		return false
+	_touch_tap = { "target": info, "at": at }
+	return false
+
+
+
+
+
+
+
+var _touch_scroll:= {}
+
+
+func _touch_scroll_begin(at: Vector2, top: Control) -> void:
+	_touch_scroll = {}
+	if top == null or top is Range or top is LineEdit or top is TextEdit:
+		return
+	var scrolls:= []
+	var node: Node = top
+	while node is Control:
+		if node is ScrollContainer and (node as Control).is_visible_in_tree():
+			var sc:= node as ScrollContainer
+			scrolls.append([sc, sc.scroll_horizontal, sc.scroll_vertical])
+		node = node.get_parent()
+	if scrolls.is_empty():
+		return
+	_touch_scroll = { "at": at, "scrolls": scrolls, "active": null, "button": _touch_button_of(top) }
+
+
+
+func _touch_can_scroll(sc: ScrollContainer, horizontal: bool) -> bool:
+	if horizontal:
+		var bar:= sc.get_h_scroll_bar()
+		return sc.horizontal_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED and bar.max_value - bar.page > 1.0
+	var bar_v:= sc.get_v_scroll_bar()
+	return sc.vertical_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED and bar_v.max_value - bar_v.page > 1.0
+
+
+func _touch_scroll_move(motion: InputEventMouseMotion) -> bool:
+	if _touch_scroll.is_empty():
+		return false
+	if (motion.button_mask & MOUSE_BUTTON_MASK_LEFT) == 0:
+		_touch_scroll_end()
+		return false
+	var moved: Vector2 = motion.position - _touch_scroll["at"]
+	var active = _touch_scroll["active"]
+	if active == null:
+		if moved.length() <= TOUCH_SLOP:
+			return false
+		var horizontal: bool = absf(moved.x) > absf(moved.y)
+		for entry in _touch_scroll["scrolls"]:
+			if is_instance_valid(entry[0]) and _touch_can_scroll(entry[0], horizontal):
+				active = entry
+				break
+		if active == null:
+			for entry in _touch_scroll["scrolls"]:
+				if is_instance_valid(entry[0]) and (_touch_can_scroll(entry[0], true) or _touch_can_scroll(entry[0], false)):
+					active = entry
+					break
+		if active == null:
+			_touch_scroll = {}
+			return false
+		_touch_scroll["active"] = active
+
+		var button: BaseButton = _touch_scroll["button"] if is_instance_valid(_touch_scroll["button"]) else null
+		if button != null and not button.disabled:
+			button.disabled = true
+			_touch_scroll["restore"] = weakref(button)
+	var sc: ScrollContainer = active[0]
+	if not is_instance_valid(sc):
+		_touch_scroll_end()
+		return false
+	if sc.horizontal_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED:
+		sc.scroll_horizontal = int(active[1] - moved.x)
+	if sc.vertical_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED:
+		sc.scroll_vertical = int(active[2] - moved.y)
+	return true
+
+
+
+func _touch_scroll_end() -> void:
+	if _touch_scroll.has("restore"):
+		var button_ref: WeakRef = _touch_scroll["restore"]
+		var restore:= func() -> void:
+			var button_now: BaseButton = button_ref.get_ref()
+			if button_now != null:
+				button_now.disabled = false
+		restore.call_deferred()
+	_touch_scroll = {}
+
+
+
+func _touch_hold_tick() -> void:
+	if _touch_hold.is_empty():
+		return
+
+
+	if get_viewport().get_mouse_position().distance_to(_touch_hold["at"]) > TOUCH_SLOP or _touch_dragging():
+		_touch_hold = {}
+		return
+	if Time.get_ticks_msec() - int(_touch_hold["since"]) < int(TOUCH_LONG_PRESS * 1000.0):
+		return
+	var hold: Dictionary = _touch_hold
+	_touch_hold = {}
+	_touch_tap = {}
+	var button: BaseButton = hold["button"] if is_instance_valid(hold["button"]) else null
+
+	if button != null and not button.disabled:
+		button.disabled = true
+		var button_ref: WeakRef = weakref(button)
+		var restore:= func() -> void:
+			var button_now: BaseButton = button_ref.get_ref()
+			if button_now != null:
+				button_now.disabled = false
+		get_tree().create_timer(0.6).timeout.connect(restore)
+	for down in [true, false]:
+		var click:= InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_RIGHT
+		click.pressed = down
+		click.button_mask = MOUSE_BUTTON_MASK_RIGHT if down else 0
+		click.position = hold["at"]
+		click.global_position = hold["at"]
+		Input.parse_input_event(click)
+
+
+
+func _touch_dragging() -> bool:
+	var scene: Node = get_tree().current_scene
+	if scene == null:
+		return false
+	return scene.get("card_dragging") == true or scene.get("merc_dragging") == true
+
+
+
+func _touch_open(target: Control) -> void:
+	if not is_instance_valid(target) or not target.is_inside_tree():
+		return
+	if target.has_meta("detail"):
+		DetailPopup.open(target)
+		return
+	var text:= _touch_tip_text(target)
+	if text == "":
+		return
+	var lines:= text.split("\n", false)
+	target.set_meta("detail", { "kind": "info", "title": lines[0] if lines.size() > 1 else "", "text": "\n".join(lines.slice(1)) if lines.size() > 1 else text })
+	DetailPopup.open(target)
+	target.remove_meta("detail")
+
+
+
+func _touch_tip_text(target: Control) -> String:
+	var text:= target.tooltip_text
+	if text == "" and target.has_meta("node_tip"):
+		text = str(target.get_meta("node_tip"))
+	var kept:= PackedStringArray()
+	for line in text.split("\n"):
+		if line == L.t("glossary.link_detail") or line == L.t("glossary.link_list"):
+			continue
+		kept.append(line)
+	return "\n".join(kept).strip_edges()
+
+
+
+func _touch_info_of(top: Control) -> Control:
+	var node: Node = top
+	while node is Control:
+		var control:= node as Control
+		if control.has_meta("detail") or _touch_tip_text(control) != "":
+			return control
+		node = node.get_parent()
+	return null
+
+
+
+func _touch_button_of(top: Control) -> BaseButton:
+	var node: Node = top
+	while node is Control:
+		if node is BaseButton:
+			return node
+		node = node.get_parent()
+	return null
+
+
+
+
+func touch_control_at(at: Vector2) -> Control:
+	return top_control_at(get_tree(), at)
+
+
+
+static func top_control_at(tree: SceneTree, at: Vector2) -> Control:
+	var best: Array = [null, -1000000, -1]
+	var order:= [0]
+	_touch_walk(tree.root, at, 0, Rect2(), false, best, order)
+	return best[0]
+
+
+static func _touch_walk(node: Node, at: Vector2, layer: int, clip: Rect2, clipped: bool, best: Array, order: Array) -> void:
+	if node is Window and node != node.get_tree().root:
+		return
+	if node is CanvasLayer:
+		if not (node as CanvasLayer).visible:
+			return
+		layer = (node as CanvasLayer).layer
+		clipped = false
+	if node is CanvasItem and not (node as CanvasItem).visible:
+		return
+	if node is Control:
+		var control:= node as Control
+		var rect:= control.get_global_rect()
+		order[0] += 1
+		if control.mouse_filter != Control.MOUSE_FILTER_IGNORE and rect.has_point(at) and (not clipped or clip.has_point(at)):
+			if layer > best[1] or (layer == best[1] and order[0] > best[2]):
+				best[0] = control
+				best[1] = layer
+				best[2] = order[0]
+		if control.clip_contents:
+			clip = rect.intersection(clip) if clipped else rect
+			clipped = true
+	for child in node.get_children():
+		_touch_walk(child, at, layer, clip, clipped, best, order)
+
+
+
+func go_back() -> void:
+	var tree:= get_tree()
+	if DetailPopup.close(tree):
+		return
+	var scene:= tree.current_scene
+	if scene != null and scene.scene_file_path.get_file().get_basename() == "title":
+		_ask_quit(scene)
+		return
+	for pressed in [true, false]:
+		var key:= InputEventKey.new()
+		key.keycode = KEY_ESCAPE
+		key.physical_keycode = KEY_ESCAPE
+		key.pressed = pressed
+		get_viewport().push_input(key)
+
+
+
+func _ask_quit(host: Node) -> void:
+	if host.get_node_or_null("QuitAsk") != null:
+		return
+	var dialog:= ConfirmationDialog.new()
+	dialog.name = "QuitAsk"
+	dialog.title = L.t("ui.touch.quit_title")
+	dialog.dialog_text = L.t("ui.touch.quit_text")
+	dialog.ok_button_text = L.t("ui.touch.quit_yes")
+	dialog.cancel_button_text = L.t("ui.touch.quit_no")
+	dialog.confirmed.connect(func(): get_tree().quit())
+	dialog.canceled.connect(dialog.queue_free)
+	host.add_child(dialog)
+	dialog.popup_centered()

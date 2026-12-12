@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "群れの狩り"
+cost = 2
+reach = 99
+kin_trick = "pack_hunt"
+kin_num = 8
+extra_text = "狼の骨全員が、選んだ敵に1回ずつ8ダメージ。倒れたら残りは次の敵へ"

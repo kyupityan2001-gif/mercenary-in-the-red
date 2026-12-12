@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "空を覆う矢"
+cost = 1
+rare = true
+lasting = true
+lasting_end_volley = 6
+lasting_end_volley_per = 3
+axis = "flurry"
+role = "finish"

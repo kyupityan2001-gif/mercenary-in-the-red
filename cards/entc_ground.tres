@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "罠の野"
+cost = 2
+trap_damage = 5
+trap_count = 99
+cond = "crew"
+cond_with = PackedStringArray("en_trap")
+cond_count = 2
+cond_trap_statuses = {"weak": 1}
+axis = "works"
+role = "start"

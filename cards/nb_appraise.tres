@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "値踏み"
+cost = 0
+exhaust = true
+draw = 1
+any_target = true
+appraise = true
+extra_text = "選んだ敵を最後の1体として倒したら、落とす物＋1"

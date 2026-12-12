@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "要塞"
+cost = 1
+rare = true
+lasting = true
+lasting_fort_cut = 3
+axis = "wall"
+role = "link"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "手当たり次第"
+cost = 0
+reach = 99
+damage = 3
+random_hits = true
+cost_x = true
+x_kind = "scatter"

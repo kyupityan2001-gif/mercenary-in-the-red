@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "旋風斧"
+cost = 2
+damage = 12
+target_all = true
+enemy_statuses = {"dull": 2}
+self_statuses = {"vulnerable": 2}
+technique = true

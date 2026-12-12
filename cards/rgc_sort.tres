@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "物色"
+cost = 0
+draw = 2
+discard_pick = 2
+extra_text = "手札から2枚選んで捨てる"

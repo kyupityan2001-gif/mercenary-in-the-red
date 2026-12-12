@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "罠を張り巡らす"
+cost = 0
+trap_damage = 6
+trap_statuses = {"weak": 1}
+trap_count = 1
+cost_x = true
+x_kind = "traps"

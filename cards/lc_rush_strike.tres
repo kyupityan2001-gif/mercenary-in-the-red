@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "駆け抜けの一撃"
+cost = 2
+reach = 2
+damage = 12
+cond = "either_moved"
+cond_damage = 6
+cond_shield_break = true
+axis = "heavy"
+role = "finish"

@@ -1,0 +1,55 @@
+key,ja,en
+# 追加要素 374.1 組むカードの受け取り手
+remake.key.line_paths,"{line}（{paths}）","{line} ({paths})"
+remake.tip.pass_to,"効く相手\n次に攻撃を使う、{who}の味方。","Ally who receives it: {who}"
+remake.tip.pass_missing,"団に{who}がいない。使えるが、受け取る味方がいない","No {who} in the company (you can still play it, but no ally receives it)"
+# 追加要素 374.2 積み荷の売値の割り増し
+trade.note.sell_bonus,"町で売る値段 ＋{n}%（両替商の天秤など）","Town sale price +{n}% (Money Changer's Scales, etc.)"
+# 追加要素 372 町で装備を買うとき、比べて、そのまま着ける
+camp.buy.party_col,"団の装備","Company Gear"
+camp.buy.party_who,"{name}（{line}）","{name} ({line})"
+camp.buy.none,"なし","none"
+camp.buy.value_damage,"{name} ＋{n}","{name} +{n}"
+camp.buy.value_block,"{name} ブロック＋{n}","{name} Block +{n}"
+camp.buy.value_armor,"{name} {n}","{name} {n}"
+camp.buy.short_damage,"＋{n}","+{n}"
+camp.buy.short_block,"ブロック＋{n}","Block +{n}"
+camp.buy.short_armor,"{n}","{n}"
+camp.buy.compare,"{name}（{line}）: {old} → {new}（{diff}）","{name} ({line}): {old} → {new} ({diff})"
+camp.buy.nobody,"団に持てる者がいない","No one in the company can use it"
+camp.buy.best,"{name} ＋{n}","{name} +{n}"
+camp.buy.ask_title,"だれに着ける？","Who will wear it?"
+camp.buy.ask_price,"{name}（金 {price}）。着けると、前の物は荷物へ（その場で売れる）","{name} (Gold {price}). The old item goes to your pack (you can sell it right away)"
+camp.buy.to_stash,"荷物に入れる","Put in pack"
+camp.buy.cancel,"やめる","Cancel"
+camp.buy.wear_on,"{name}（{line}）に着ける　今: {old}（{diff}）","Give to {name} ({line})  Now: {old} ({diff})"
+camp.buy.wear_no,"{name}: {why}","{name}: {why}"
+camp.buy.locked,"今の装備を外せない","can't remove current gear"
+camp.buy.old_title,"{name}の前の装備","{name}'s old gear"
+camp.buy.old_line,"{new}を着けた。前の{old}は、どうする？","Equipped {new}. What about the old {old}?"
+camp.buy.old_sell,"売る（金 {price}）","Sell (Gold {price})"
+camp.buy.old_keep,"荷物へ","Keep in pack"
+# 追加要素 375 降参は 1枚の地図で 2回まで
+surrender.left_here,"（この地図で、あと {n}回降参する。{max}回まで）","(Surrenders left on this map: {n} of {max})"
+camp.buy.party_gear,"武器 {weapon}\n鎧 {armor}","Weapon: {weapon}\nArmor: {armor}"
+# 追加要素 397・403 ★2 で道を選ぶと、攻撃の基本 2枚が道の 2枚に
+card.lc_dash_thrust.name,"駆け寄り突き","Rush and Thrust"
+card.sp_tip_thrust.name,"穂先で突く","Spearpoint Jab"
+card.enf_mallet.name,"槌の一撃","Mallet Blow"
+card.enp_toss.name,"投げ火薬","Powder Toss"
+# 追加要素 398 【守りなし】の回数は使ったときに決まる
+card.tip.bare_hits_fixed,"守りなしの回数\n回数は、使ったとき（最初の1発の前）に決まる。途中でブロックや装甲を削りきっても増えない。","The number of hits is decided when played (before the first hit). Stripping Block or Armor mid-attack does not add hits"
+# 追加要素 399 冠「頭打ちの」の印
+crown.ally.stunning.mark,"冠「頭打ちの」: この傭兵のいちばん攻撃力の高いカード（書いてあるダメージ × 回数）。当たった敵は気絶する（1ターンに 1回）","Skull-Rattling crown: this merc's highest-damage card (listed damage × hits). The enemy it hits is Stunned (once per turn)"
+enemy.act.crown_daze,"頭打ちの冠: 気絶","Skull-Rattling: Stunned"
+enemy.intent.crown_daze_text,"冠「頭打ちの」: この敵のダメージがいちばん大きい行動。当たると（ブロックや装甲で受けても）、次のこちらのターン、その傭兵は自分のカードと装備の技を使えない。回避でかわせば付かない。","Skull-Rattling crown: this enemy's highest-damage action. On hit (even if Block or Armor takes it), that merc can't use their cards or gear Techniques on your next turn. Dodging it avoids this."
+# 追加要素 400 赤字の表示を、日当を払ったあとの数に
+ledger.depart_paid,"日当 {wage}","Wages {wage}"
+ledger.depart_paid_interest,"日当 {wage}・利子 {interest}","Wages {wage}, Interest {interest}"
+ledger.depart_over,"出発すると {gold}（{paid}）。限度を {over} 越える","Setting off: {gold} ({paid}). {over} over the limit"
+ledger.depart_at_limit,"出発すると {gold}（{paid}）。限度に届く","Setting off: {gold} ({paid}). Reaches the limit"
+ledger.depart_room,"出発すると {gold}（{paid}）。取り立てまで、あと {left}","Setting off: {gold} ({paid}). {left} more until the collector"
+ledger.depart_over_short,"出発後 {gold}。限度を {over} 越える",
+ledger.depart_at_limit_short,"出発後 {gold}。限度に届く",
+ledger.depart_room_short,"出発後 {gold}。取り立てまで、あと {left}",
+camp.hint.over_limit,"日当を払うと借金の限度を {over} 越える。このまま出ると、次の野営のあとで取り立てが来る（解雇して払える人数にしてもよい）。","Paying wages puts you {over} over the debt limit. If you set off like this, the collector comes after the next camp (or dismiss mercs until you can pay)."

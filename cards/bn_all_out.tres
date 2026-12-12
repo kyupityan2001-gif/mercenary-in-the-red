@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "総掛かりの声"
+cost = 2
+turn_buff_damage = 4
+cond = "lasting_n"
+cond_count = 2
+cond_turn_buff_damage = 6
+axis = "command"
+role = "finish"

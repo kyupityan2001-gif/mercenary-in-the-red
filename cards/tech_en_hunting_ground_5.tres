@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "狩場"
+cost = 0
+lasting = true
+lasting_trap_hit = 9
+lasting_trap_poison = 4
+lasting_trap_draw = 2
+technique = true

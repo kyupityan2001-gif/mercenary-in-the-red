@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "回り込みに合わせる"
+cost = 1
+damage = 6
+bare_damage = 3
+cond = "combo_with"
+cond_with = PackedStringArray("rg_dagger")
+cond_hits = 2
+cond_draw = 1
+axis = "move"
+role = "finish"

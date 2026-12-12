@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "急所突き"
+cost = 1
+reach = 2
+damage = 13
+enemy_statuses = {
+"vulnerable": 2,
+"weak": 1
+}
+technique = true

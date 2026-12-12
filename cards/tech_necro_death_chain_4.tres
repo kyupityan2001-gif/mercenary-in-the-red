@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "死の連鎖"
+cost = 1
+lasting = true
+necro_trick = "dchain"
+necro_num = 70
+technique = true
+fixed_numbers = true
+extra_text = "ネクロマンサーか骸骨がとどめを刺すたびに、その一撃のダメージの7割が次の敵へ跳ぶ"

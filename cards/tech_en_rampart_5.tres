@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "土塁を盛る"
+cost = 1
+any_target = true
+block_self = 14
+fence_heal = 14
+turn_block_strike = true
+technique = true

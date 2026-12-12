@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "毒刃を貸す"
+cost = 1
+draw = 1
+pass_with = PackedStringArray("rg_dagger")
+pass_statuses = {"poison": 5}
+partners = PackedStringArray("rg_dagger")
+axis = "poison"
+role = "start"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "ザ・ゲーム"
+cost = 3
+exhaust = true
+nb_trick = "the_game"
+extra_text = "手札が上限になるまで引く。このターン、自分の攻撃はコスト0で2回当たり、筋力＋5。ほかの傭兵のカードは使えない。ターンの終わりに、この戦闘が終わるまで気絶する"

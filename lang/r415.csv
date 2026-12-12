@@ -1,0 +1,11 @@
+key,ja,en
+run_end.tabs.5,デッキと装備,
+run_end.kit.team,団（{count}人）,
+run_end.kit.deck,デッキ（{count}枚）,
+run_end.kit.pouch,道具袋（{count}）,
+run_end.kit.supplies,備品（{count}）,
+run_end.kit.no_team,団に残った者はいない。,
+run_end.kit.no_deck,カードは残っていない。,
+run_end.kit.fallen_mark,（倒れた）,
+run_end.kit.technique,技: {name},
+run_end.kit.no_technique,技: なし,

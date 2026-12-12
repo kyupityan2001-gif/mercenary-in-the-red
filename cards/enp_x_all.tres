@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "ありったけの火薬"
+cost = 0
+reach = 2
+damage = 7
+side_damage = 7
+cost_x = true
+x_kind = "times"
+x_self_hurt = true
+x_self_hurt_per = 2
+powder = true

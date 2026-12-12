@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "狙われた獲物"
+cost = 1
+damage = 9
+cond = "hit_by"
+cond_with = PackedStringArray("sniper")
+cond_damage = 5
+cond_armor_break = true
+axis = "heavy"
+role = "finish"

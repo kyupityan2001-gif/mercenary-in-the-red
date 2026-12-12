@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "退き撃ち"
+cost = 1
+reach = 2
+damage = 8
+back_steps = 1
+cond = "retreat_full"
+cond_draw = 1
+axis = "move"
+role = "link"

@@ -1,0 +1,1816 @@
+class_name RunEnd
+extends RefCounted
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const Battle:= preload("res://scripts/battle.gd")
+
+const Ruins:= preload("res://scripts/ruins.gd")
+const DigFind:= preload("res://scripts/dig_find.gd")
+
+const FarewellView:= preload("res://scripts/farewell_view.gd")
+
+const TABS:= ["run_end.tabs.0", "run_end.tabs.1", "run_end.tabs.2", "run_end.tabs.3", "run_end.tabs.4", "run_end.tabs.5"]
+const RESULT:= 0
+const JOURNEY:= 1
+const STATS:= 2
+const LEDGER:= 3
+const FAME:= 4
+
+const KIT:= 5
+
+const ORDER:= [RESULT, JOURNEY, STATS, KIT, LEDGER, FAME]
+
+const KINDS:= {
+	"clear": { "back": Color(0.06, 0.07, 0.11), "accent": Color(1.0, 0.85, 0.3) },
+	"true_clear": { "back": Color(0.04, 0.085, 0.075), "accent": Color(0.6, 0.95, 0.75) },
+	"wipe": { "back": Color(0.1, 0.05, 0.05), "accent": Color(1.0, 0.5, 0.45) },
+	"abandoned": { "back": Color(0.08, 0.08, 0.09), "accent": Color(0.75, 0.8, 0.9) },
+
+	"endless": { "back": Color(0.1, 0.06, 0.04), "accent": Color(1.0, 0.62, 0.35) },
+}
+const BAR_HEIGHT:= 78.0
+const SUB_COLOR:= Color(0.75, 0.8, 0.9)
+const GOLD_COLOR:= Color(1.0, 0.85, 0.3)
+const STORY_COLOR:= Color(0.88, 0.86, 0.8)
+
+
+const PANEL_COLOR:= Color(0.05, 0.055, 0.08, 0.78)
+
+
+
+const VEIL_COLOR:= Color(0.03, 0.035, 0.05, 0.92)
+
+
+const CELL_SIZE:= Vector2(292, 86)
+const CARD_CELL_SIZE:= Vector2(292, 126)
+const CARD_RATIO:= 0.5
+
+const FAME_WIDTH:= 640.0
+
+
+
+
+
+static func open(host: Control, info: Dictionary) -> Control:
+	shown_reveals = Records.reveals.duplicate()
+	Records.reveals = []
+
+	Run.play_clock_on = false
+	var view:= capture(info)
+	if info.get("keep", false):
+		Records.keep_end_view(view)
+	var screen:= _build(host, view, info)
+
+	if not shown_reveals.is_empty():
+		open_reveals(screen, shown_reveals)
+
+	var renown_new:= String(view.get("fame", {}).get("renown_new", "")) if view.get("fame") is Dictionary else ""
+	var ceremony: RenownCeremony = null
+	if renown_new != "" and RenownCeremony.enabled:
+		ceremony = RenownCeremony.new()
+		ceremony.setup(renown_new)
+		screen.add_child(ceremony)
+
+	var found:= Ruins.take_found()
+	if found != "" and DigFind.enabled and Ruins.enabled:
+		var find:= DigFind.new()
+		find.setup(found)
+		if ceremony != null:
+			ceremony.closed.connect(func():
+				if is_instance_valid(screen):
+					screen.add_child(find))
+		else:
+			screen.add_child(find)
+	return screen
+
+
+
+
+
+static func open_view(host: Control, view: Dictionary, opts: Dictionary = {}) -> Control:
+	var shown: Dictionary = view.duplicate()
+	shown["from_record"] = true
+	return _build(host, shown, { "record": opts })
+
+
+
+static func _build(host: Control, view: Dictionary, info: Dictionary) -> Control:
+	var look: Dictionary = KINDS.get(view.get("kind", "wipe"), KINDS["wipe"])
+	var accent: Color = look["accent"]
+	var screen:= ColorRect.new()
+	screen.name = "RunEnd"
+
+	screen.color = look["back"]
+	screen.set_anchors_preset(Control.PRESET_FULL_RECT)
+	screen.mouse_filter = Control.MOUSE_FILTER_STOP
+
+	Scenery.dress(screen, Scenery.for_screen(scenery_kind(view.get("kind", "wipe"))))
+	host.add_child(screen)
+	var frame:= VBoxContainer.new()
+	frame.name = "Frame"
+	frame.set_anchors_preset(Control.PRESET_FULL_RECT)
+	frame.offset_left = 16
+	frame.offset_right = -16
+	frame.offset_top = 8
+	frame.offset_bottom = -BAR_HEIGHT - 4
+	frame.add_theme_constant_override("separation", 4)
+	screen.add_child(frame)
+
+	var title_lines: PackedStringArray = String(view.get("title", "")).split("\n")
+	var title:= UI.make_title(title_lines[0], 34)
+	title.name = "Title"
+	title.add_theme_color_override("font_color", accent)
+	UI.fit_text(title, 34, 22)
+	frame.add_child(title)
+	if title_lines.size() > 1:
+		var under:= UI.make_label(" ".join(title_lines.slice(1)), 15)
+		under.name = "Subtitle"
+		under.add_theme_color_override("font_color", accent)
+		frame.add_child(under)
+
+	var record: Dictionary = info.get("record", {})
+	if String(record.get("line", "")) != "":
+		var record_line:= UI.make_label(record["line"], 14)
+		record_line.name = "RecordLine"
+		record_line.add_theme_color_override("font_color", SUB_COLOR)
+		UI.fit_text(record_line, 14, 11)
+		frame.add_child(record_line)
+
+	var tab_row:= HBoxContainer.new()
+	tab_row.name = "Tabs"
+	tab_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	tab_row.add_theme_constant_override("separation", 6)
+	frame.add_child(tab_row)
+	var prev:= _make_arrow("◀", "Prev", KEY_LEFT)
+	prev.set_meta("no_click", true)
+	prev.pressed.connect(func():
+		Sfx.play("tab")
+		step_page(screen, -1))
+	tab_row.add_child(prev)
+	for i in ORDER:
+		var tab:= Button.new()
+		tab.name = "Tab%d" % i
+		tab.text = L.t(TABS[i])
+		tab.toggle_mode = true
+		tab.focus_mode = Control.FOCUS_NONE
+		tab.custom_minimum_size = Vector2(150, 36)
+		tab.add_theme_font_size_override("font_size", UI.fs(17))
+		tab.add_theme_color_override("font_pressed_color", accent)
+		tab.set_meta("no_click", true)
+		tab.pressed.connect(func(): Sfx.play("tab"))
+		tab.pressed.connect(show_page.bind(screen, i))
+		tab_row.add_child(tab)
+	var next:= _make_arrow("▶", "Next", KEY_RIGHT)
+	next.set_meta("no_click", true)
+	next.pressed.connect(func():
+		Sfx.play("tab")
+		step_page(screen, 1))
+	tab_row.add_child(next)
+	var rule:= ColorRect.new()
+	rule.color = Color(accent, 0.5)
+	rule.custom_minimum_size.y = 2
+	frame.add_child(rule)
+
+	var holder:= Control.new()
+	holder.name = "Pages"
+	holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	holder.clip_contents = true
+	frame.add_child(holder)
+
+	var veil:= ColorRect.new()
+	veil.name = "Veil"
+	veil.color = VEIL_COLOR
+	veil.set_anchors_preset(Control.PRESET_FULL_RECT)
+	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.add_child(veil)
+	var pages:= [_make_result(view, info, accent), _make_journey(view, info), _make_stats(view, accent), _make_ledger(view, info, accent), _make_fame(view, info, accent),
+		_make_kit(view, screen, accent)]
+	for i in pages.size():
+		var page: Control = pages[i]
+		page.name = "Page%d" % i
+		page.set_anchors_preset(Control.PRESET_FULL_RECT)
+		holder.add_child(page)
+
+		UI.wrap_wide_labels(page)
+
+	(screen.find_child("Tab%d" % KIT, true, false) as Button).visible = view.get("kit") is Dictionary
+
+	var bar: Control = info.get("bar")
+	if info.has("record"):
+		screen.add_child(_make_record_bar(screen, record))
+	elif bar != null:
+
+
+		bar.reparent(screen, false)
+	else:
+		screen.add_child(_make_bar(screen))
+	show_page(screen, RESULT)
+	return screen
+
+
+
+
+
+const VIEW_VERSION:= 1
+
+
+
+
+static func capture(info: Dictionary) -> Dictionary:
+	var survivors:= []
+	for merc in info.get("survivors", []):
+		if merc is Merc:
+			survivors.append({ "name": merc.display_name, "epithet": merc.epithet, "notable": merc.notable, "type_id": merc.type_id,
+				"tier": merc.tier, "look": merc.look, "kin": merc.kin, "battles": merc.battles_survived })
+	var fallen:= []
+	for entry in Run.fallen_log:
+		var one: Dictionary = entry.duplicate(true)
+		var pack = one.get("pack", {})
+		one["notable"] = String(pack.get("notable", "")) if pack is Dictionary else ""
+		one.erase("pack")
+		one.erase("journey")
+
+		one["heir"] = Heirlooms.fallen_note(str(entry.get("name", "")))
+		fallen.append(one)
+
+	var journey_box: VBoxContainer = info.get("journey")
+	var entries: Array = journey_box.get_meta("entries") if journey_box != null and journey_box.has_meta("entries") else journey_entries(info.get("survivors", []))
+	var goals: Label = info.get("goals")
+	var goals_text: String = (goals.text if goals.visible else "") if goals != null else String(info.get("goals_text", ""))
+	var run_book: Dictionary = Run.books.get("run", {})
+	return { "version": VIEW_VERSION, "kind": String(info.get("kind", "wipe")), "title": String(info.get("title", "")),
+		"heads": Array(info.get("heads", PackedStringArray())), "closing": Array(story_closing(info.get("story", PackedStringArray()))),
+		"epithets": Array(info.get("epithets", PackedStringArray())), "survivors": survivors, "fallen": fallen,
+		"journey": entries.duplicate(true), "heir_lines": Array(Heirlooms.bearer_lines(info.get("survivors", []))),
+		"stats": Tally.capture(), "play_seconds": float(Run.play_seconds),
+		"ledger": { "book": run_book.duplicate(), "start": int(Run.books.get("start", Run.START_GOLD)), "gold": Run.gold, "debt": Run.debt(), "omen_extra": Run.omen_extra },
+		"fame": Records.last_fame.duplicate(true), "notices": Array(rest_notices(info.get("notices", PackedStringArray()))),
+		"reveals": shown_reveals.duplicate(true), "goals_text": goals_text, "goals_at": int(info.get("goals_at", FAME)),
+
+		"kit": capture_kit(info.get("party", info.get("survivors", []))) }
+
+
+
+static func rest_notices(notices) -> PackedStringArray:
+	var rest: PackedStringArray = []
+	for line in notices:
+		if line.strip_edges() == "" or line.begins_with(L.t("run_end.filter.fame")) or line.begins_with(L.t("run_end.filter.medal")) or line.begins_with(L.t("run_end.filter.relic")) or line.begins_with(L.t("run_end.filter.difficulty")) \
+		or line.begins_with(L.t("run_end.filter.origin")) or line.begins_with(L.t("run_end.filter.vows")) or line.contains(L.t("run_end.filter.card")):
+			continue
+		rest.append(L.t("run_end.bullet") + line)
+	return rest
+
+
+
+static func record_kind(summary: Dictionary) -> String:
+	if summary.get("end_view") is Dictionary and KINDS.has(summary["end_view"].get("kind", "")):
+		return summary["end_view"]["kind"]
+	if summary.get("serpent") is Dictionary and summary["serpent"].get("slain", false):
+		return "true_clear"
+	if summary.get("cleared", false):
+		return "clear"
+	return "abandoned" if summary.get("abandoned", false) else "wipe"
+
+
+
+static func view_of_record(summary: Dictionary) -> Dictionary:
+	if summary.get("end_view") is Dictionary and int(summary["end_view"].get("version", 0)) >= 1:
+		return summary["end_view"]
+	var kind:= record_kind(summary)
+	var title:= L.t("battle.result.wiped")
+	match kind:
+		"true_clear":
+			title = L.t("battle.result.serpent")
+		"clear":
+			title = L.t("battle.result.repelled", { "calamity_name": Calamities.calamity_name(String(summary.get("calamity", "")), L.t("records_screen.unknown_short")) })
+		"abandoned":
+			title = L.t("options.given_up.title")
+	var survivors:= []
+	for entry in summary.get("survivors", []):
+		if not entry is Dictionary:
+			continue
+		var pack = entry.get("pack", {})
+		if not pack is Dictionary:
+			pack = {}
+		survivors.append({ "called": String(entry.get("name", "")), "job": String(entry.get("job", "")), "type_id": String(entry.get("type_id", pack.get("type_id", ""))),
+			"tier": int(entry.get("tier", 1)), "look": int(pack.get("look", 0)), "notable": String(pack.get("notable", "")), "battles": int(entry.get("survived", 0)) })
+	var fallen: Array = Array(summary.get("fallen", [])).filter(func(one): return one is Dictionary)
+	if summary.get("serpent") is Dictionary:
+		fallen.append_array(Array(summary["serpent"].get("fallen", [])).filter(func(one): return one is Dictionary))
+	return { "version": 0, "old": true, "kind": kind, "title": title, "survivors": survivors, "fallen": fallen,
+		"journey": Array(summary.get("journey", [])).filter(func(one): return one is Dictionary), "heir_lines": Array(summary.get("heir_lines", [])),
+		"old_stats": summary.get("stats", {}) if summary.get("stats") is Dictionary else {},
+		"play_seconds": float(summary["play_seconds"]) if summary.has("play_seconds") else -1.0,
+		"ledger": { "gold": int(summary.get("gold", 0)) } }
+
+
+
+static func _old_note() -> Label:
+	var note:= _wrapped(L.t("run_end.old_record"), 15, SUB_COLOR)
+	note.name = "OldNote"
+	return note
+
+
+
+static func _goals_for(view: Dictionary, info: Dictionary, page: int) -> Label:
+	if int(view.get("goals_at", FAME)) != page:
+		return null
+
+	if page == FAME and view.get("from_record", false):
+		return null
+	var goals: Label = info.get("goals")
+	if goals != null:
+		return goals
+	if String(view.get("goals_text", "")) == "":
+		return null
+	goals = UI.make_label(view["goals_text"], 16)
+	goals.add_theme_color_override("font_color", GOLD_COLOR)
+	return goals
+
+
+
+static func _make_record_bar(screen: Control, opts: Dictionary) -> Control:
+	var bar:= ColorRect.new()
+	bar.name = "ResultBar"
+	bar.color = Color(0.04, 0.04, 0.06, 1.0)
+	bar.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	bar.offset_top = -BAR_HEIGHT
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var buttons:= HBoxContainer.new()
+	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
+	buttons.add_theme_constant_override("separation", 12)
+	buttons.set_anchors_preset(Control.PRESET_FULL_RECT)
+	buttons.offset_top = 8
+	buttons.offset_bottom = -8
+	bar.add_child(buttons)
+	for one in [["Newer", "run_end.record.newer", "on_newer", KEY_PAGEUP], ["BackToRecords", "run_end.record.back", "on_back", KEY_NONE], ["Older", "run_end.record.older", "on_older", KEY_PAGEDOWN]]:
+		var button:= Button.new()
+		button.name = one[0]
+		button.text = L.t(one[1])
+		button.custom_minimum_size = Vector2(240 if one[0] == "BackToRecords" else 210, 46)
+		UI.fit_button(button, 16, 12)
+		var action = opts.get(one[2])
+		button.disabled = not (action is Callable and (action as Callable).is_valid())
+		if not button.disabled:
+			button.pressed.connect(action)
+		if one[3] != KEY_NONE:
+			var event:= InputEventKey.new()
+			event.keycode = one[3]
+			var shortcut:= Shortcut.new()
+			shortcut.events = [event]
+			button.shortcut = shortcut
+		button.tooltip_text = L.t(one[1] + "_tip")
+		buttons.add_child(button)
+	if String(opts.get("position", "")) != "":
+		var where:= UI.make_label(opts["position"], 15)
+		where.name = "RecordPosition"
+		where.add_theme_color_override("font_color", SUB_COLOR)
+		buttons.add_child(where)
+	return bar
+
+
+
+
+
+static var shown_reveals: Array = []
+
+static var reveals_enabled:= true
+
+
+
+static func reveal_texture(entry: Dictionary) -> Texture2D:
+	var id: String = entry["id"]
+	match entry["kind"]:
+		"supply":
+			return Icons.texture(id)
+		"crown":
+			return Icons.texture("crown_" + id)
+		"relic":
+			return Equipment.icon(id)
+
+		"old_relics":
+			return Equipment.icon("spiral_shield")
+
+		"renown":
+			return Renown.cover(id)
+		"origin":
+
+			if Origins.is_named_pick(id):
+				return load(Notables.image_path("siegbert", MercTypes.TYPES["peasant"]["image"]))
+			var party: Array = Origins.party_types(id)
+			return load(MercTypes.TYPES[party[0]]["image"]) if not party.is_empty() else null
+		"difficulty":
+			return Icons.texture("skull")
+
+		"line":
+			var jobs: Array = MercTypes.LINES.get(id, [])
+			return load(MercTypes.TYPES[jobs[1]]["image"]) if jobs.size() >= 2 else null
+		"card":
+			var card:= load(id) as CardData
+			var art:= CardView.art_path(card) if card != null else ""
+			return load(art) if art != "" and ResourceLoader.exists(art) else null
+	return load("res://images/ui/medal.png") if ResourceLoader.exists("res://images/ui/medal.png") else null
+
+
+
+static func reveal_color(entry: Dictionary) -> Color:
+	match entry["kind"]:
+		"supply":
+			return Supplies.grade_color(entry["id"]) if Supplies.SUPPLIES.has(entry["id"]) else GOLD_COLOR
+		"relic":
+			return Grades.color(Grades.RARE)
+		"old_relics":
+			return Grades.color(Grades.RELIC)
+		"difficulty":
+			return Color(1.0, 0.5, 0.45)
+	return GOLD_COLOR
+
+
+
+static func open_reveals(screen: Control, entries: Array) -> void:
+	if not reveals_enabled or entries.is_empty():
+		return
+	var layer:= ColorRect.new()
+	layer.name = "Reveals"
+	layer.color = Color(0.02, 0.02, 0.04, 0.94)
+	layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.mouse_filter = Control.MOUSE_FILTER_STOP
+	layer.z_index = 40
+	screen.add_child(layer)
+	layer.set_meta("index", 0)
+	_show_reveal(layer, entries, 0)
+	layer.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			_next_reveal(layer, entries))
+
+
+static func _next_reveal(layer: Control, entries: Array) -> void:
+	var index: int = int(layer.get_meta("index", 0)) + 1
+	if index >= entries.size() or layer.get_meta("all", false):
+		layer.queue_free()
+		return
+	layer.set_meta("index", index)
+	_show_reveal(layer, entries, index)
+
+
+static func _show_reveal(layer: Control, entries: Array, index: int) -> void:
+	for child in layer.get_children():
+		layer.remove_child(child)
+		child.queue_free()
+	var entry: Dictionary = entries[index]
+
+	Sfx.play("reveal")
+	var box:= VBoxContainer.new()
+	box.name = "Reveal"
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.set_anchors_preset(Control.PRESET_FULL_RECT)
+	box.add_theme_constant_override("separation", 10)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(box)
+	var head:= UI.make_label(entry["head"], 20)
+	head.add_theme_color_override("font_color", SUB_COLOR)
+	box.add_child(head)
+
+	var holder:= CenterContainer.new()
+	holder.custom_minimum_size = Vector2(0, 280)
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(holder)
+	var glow:= Panel.new()
+	glow.custom_minimum_size = Vector2(260, 260)
+	var glow_style:= StyleBoxFlat.new()
+	glow_style.bg_color = Color(reveal_color(entry), 0.16)
+	glow_style.set_corner_radius_all(130)
+	glow_style.shadow_color = Color(reveal_color(entry), 0.55)
+	glow_style.shadow_size = 40
+	glow.add_theme_stylebox_override("panel", glow_style)
+	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.add_child(glow)
+
+
+	var origin_view: bool = String(entry.get("kind", "")) == "origin" and Origins.ORIGINS.has(String(entry["id"])) and not Origins.is_named_pick(String(entry["id"]))
+	if origin_view:
+		head.text = L.t("run_end.origin_visit")
+		head.add_theme_color_override("font_color", GOLD_COLOR)
+		holder.custom_minimum_size.y = 230
+		glow.custom_minimum_size = Vector2(560, 200)
+		glow_style.set_corner_radius_all(100)
+		holder.add_child(origin_party_row(String(entry["id"])))
+	else:
+		var picture:= TextureRect.new()
+		picture.name = "Picture"
+		picture.texture = reveal_texture(entry)
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		picture.custom_minimum_size = Vector2(200, 200)
+		picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		holder.add_child(picture)
+	var title:= UI.make_title(entry["name"], 38)
+	title.name = "RevealName"
+	title.add_theme_color_override("font_color", reveal_color(entry))
+	box.add_child(title)
+	var text:= UI.make_label(entry["text"], 17)
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text.custom_minimum_size.x = 760
+	text.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	box.add_child(text)
+	if origin_view:
+		var supply_row:= origin_supply_row(String(entry["id"]))
+		if supply_row != null:
+			box.add_child(supply_row)
+
+	var foot:= HBoxContainer.new()
+	foot.name = "RevealFoot"
+	foot.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	foot.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	foot.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	foot.offset_right = -24
+	foot.offset_bottom = -20
+	foot.add_theme_constant_override("separation", 12)
+	layer.add_child(foot)
+	if entries.size() - index > 2:
+		var all_button:= _reveal_button(L.t("run_end.view_all"))
+		all_button.name = "RevealAll"
+		all_button.pressed.connect(func(): _show_all_reveals(layer, entries, index))
+		foot.add_child(all_button)
+	var next_button:= _reveal_button(L.t("run_end.next", { "now": index + 1, "all": entries.size() }) if index + 1 < entries.size() else L.t("run_end.close_count", { "now": index + 1, "all": entries.size() }))
+	next_button.name = "RevealNext"
+	next_button.pressed.connect(func(): _next_reveal(layer, entries))
+	foot.add_child(next_button)
+
+	if Effects.enabled:
+		box.modulate.a = 0.0
+		box.scale = Vector2(0.96, 0.96)
+		var tween:= box.create_tween()
+		tween.tween_property(box, "modulate:a", 1.0, Effects.t(0.35))
+		tween.parallel().tween_property(box, "scale", Vector2.ONE, Effects.t(0.35)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		var pulse:= glow.create_tween().set_loops(3)
+		pulse.tween_property(glow, "modulate:a", 0.55, Effects.t(0.5))
+		pulse.tween_property(glow, "modulate:a", 1.0, Effects.t(0.5))
+
+
+
+static func origin_party_row(origin: String) -> HBoxContainer:
+	var row:= HBoxContainer.new()
+	row.name = "RevealParty"
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 10)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var types: Array = Origins.ORIGINS[origin]["party"]
+	var kins: Array = Origins.ORIGINS[origin].get("kins", [])
+	var tile_width:= 130 if types.size() <= 4 else 104
+	for i in types.size():
+		var type: Dictionary = MercTypes.TYPES.get(types[i], {})
+		if type.is_empty():
+			continue
+		var kin: String = kins[i] if i < kins.size() else ""
+		var kin_picture: String = MercTypes.kin_image(kin, MercTypes.line_of(types[i]), int(type.get("tier", 1))) if kin != "" else ""
+		var tile:= VBoxContainer.new()
+		tile.custom_minimum_size.x = tile_width
+		tile.add_theme_constant_override("separation", 2)
+		tile.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(tile)
+		var picture:= TextureRect.new()
+		picture.name = "PartyPicture"
+		picture.texture = load(kin_picture if kin_picture != "" and ResourceLoader.exists(kin_picture) else type["image"])
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		picture.custom_minimum_size = Vector2(tile_width, 150)
+		picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tile.add_child(picture)
+		var job:= UI.make_job_line(MercTypes.job_name(types[i]), int(type.get("tier", 1)), 14, Color(0.9, 0.9, 0.85))
+		job.alignment = BoxContainer.ALIGNMENT_CENTER
+		job.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tile.add_child(job)
+	return row
+
+
+
+static func origin_supply_row(origin: String) -> HBoxContainer:
+	var id:= Supplies.origin_supply(origin)
+	if id == "":
+		return null
+	var row:= HBoxContainer.new()
+	row.name = "RevealSupply"
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 10)
+	row.mouse_filter = Control.MOUSE_FILTER_PASS
+	row.tooltip_text = "%s\n%s" % [Supplies.supply_name(id), Supplies.describe(id)]
+	var icon:= TextureRect.new()
+	icon.texture = Icons.texture(id)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2(44, 44)
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(icon)
+	var label:= UI.make_label(L.t("run_end.origin_supply", { "name": Supplies.supply_name(id) }), 18)
+	label.add_theme_color_override("font_color", Supplies.grade_color(id))
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(label)
+	return row
+
+
+static func _reveal_button(text: String) -> Button:
+	var button:= Button.new()
+	button.text = text
+	button.add_theme_font_size_override("font_size", UI.fs(18))
+	return button
+
+
+
+static func _show_all_reveals(layer: Control, entries: Array, from: int) -> void:
+	for child in layer.get_children():
+		layer.remove_child(child)
+		child.queue_free()
+	layer.set_meta("all", true)
+	var box:= VBoxContainer.new()
+	box.set_anchors_preset(Control.PRESET_FULL_RECT)
+	box.offset_left = 40
+	box.offset_right = -40
+	box.offset_top = 30
+	box.offset_bottom = -30
+	box.add_theme_constant_override("separation", 12)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(box)
+	box.add_child(UI.make_title(L.t("run_end.opened_title"), 30))
+	var grid:= HFlowContainer.new()
+	grid.name = "RevealGrid"
+	grid.alignment = FlowContainer.ALIGNMENT_CENTER
+	grid.add_theme_constant_override("h_separation", 18)
+	grid.add_theme_constant_override("v_separation", 14)
+	grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(grid)
+	for i in range(from, entries.size()):
+		var entry: Dictionary = entries[i]
+		var cell:= VBoxContainer.new()
+		cell.custom_minimum_size.x = 150
+		cell.mouse_filter = Control.MOUSE_FILTER_PASS
+		cell.tooltip_text = "%s\n%s\n%s" % [entry["head"], entry["name"], entry["text"]]
+		var picture:= TextureRect.new()
+		picture.texture = reveal_texture(entry)
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		picture.custom_minimum_size = Vector2(96, 96)
+		picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cell.add_child(picture)
+		var name_label:= UI.make_label(entry["name"], 15)
+		name_label.add_theme_color_override("font_color", reveal_color(entry))
+		name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		name_label.custom_minimum_size.x = 150
+		cell.add_child(name_label)
+		grid.add_child(cell)
+	var close:= _reveal_button(L.t("run_end.close"))
+	close.name = "RevealClose"
+	close.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	close.pressed.connect(layer.queue_free)
+	box.add_child(close)
+
+
+
+static func reveal_row(entries: Array, size: int = 44) -> HFlowContainer:
+	var row:= HFlowContainer.new()
+	row.name = "RevealRow"
+	row.add_theme_constant_override("h_separation", 8)
+	row.add_theme_constant_override("v_separation", 8)
+	for entry in entries:
+		var picture:= TextureRect.new()
+		picture.texture = reveal_texture(entry)
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		picture.custom_minimum_size = Vector2(size, size)
+
+		picture.tooltip_text = "%s\n%s\n%s" % [entry["head"], entry["name"], entry["text"]] + (L.t("run_end.cause", { "cause": entry["cause"] }) if entry.get("cause", "") != "" else "")
+		row.add_child(picture)
+	return row
+
+
+
+static func scenery_kind(kind: String) -> String:
+	return "end_clear" if kind in ["clear", "true_clear"] else "end_wipe"
+
+
+
+static func current(screen: Control) -> int:
+	return screen.get_meta("page", RESULT)
+
+
+
+static func step_page(screen: Control, dir: int) -> void:
+	var at:= ORDER.find(current(screen))
+	for _i in ORDER.size():
+		at = posmod(at + dir, ORDER.size())
+		var tab:= screen.find_child("Tab%d" % ORDER[at], true, false) as Button
+		if tab == null or tab.visible:
+			break
+	show_page(screen, ORDER[at])
+
+
+
+static func show_page(screen: Control, index: int) -> void:
+	index = posmod(index, TABS.size())
+	screen.set_meta("page", index)
+	for i in TABS.size():
+		(screen.find_child("Page%d" % i, true, false) as Control).visible = i == index
+		(screen.find_child("Tab%d" % i, true, false) as Button).set_pressed_no_signal(i == index)
+
+
+static func _make_arrow(text: String, node_name: String, key: Key) -> Button:
+	var button:= Button.new()
+	button.name = node_name
+	button.text = text
+	button.focus_mode = Control.FOCUS_NONE
+	button.custom_minimum_size = Vector2(44, 36)
+	var event:= InputEventKey.new()
+	event.keycode = key
+	var shortcut:= Shortcut.new()
+	shortcut.events = [event]
+	button.shortcut = shortcut
+	button.shortcut_in_tooltip = false
+	return button
+
+
+
+static func _make_bar(screen: Control) -> Control:
+	var bar:= ColorRect.new()
+	bar.name = "ResultBar"
+	bar.color = Color(0.04, 0.04, 0.06, 1.0)
+	bar.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	bar.offset_top = -BAR_HEIGHT
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var buttons:= HBoxContainer.new()
+	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
+	buttons.add_theme_constant_override("separation", 12)
+	buttons.set_anchors_preset(Control.PRESET_FULL_RECT)
+	buttons.offset_top = 8
+	buttons.offset_bottom = -8
+	bar.add_child(buttons)
+	var retry:= Button.new()
+	retry.name = "Retry"
+	retry.text = L.t(Battle.RETRY_TEXT)
+	retry.custom_minimum_size = Vector2(200, 46)
+
+	retry.pressed.connect(func(): FarewellView.then(screen, func():
+		Battle.new_run(Run.origin, Run.difficulty, Run.vows, Run.helps)
+		SceneSwap.go(screen.get_tree(), UI.CAMP_SCENE)))
+	buttons.add_child(retry)
+	var to_title:= Button.new()
+	to_title.name = "ToTitle"
+	to_title.text = L.t("run_end.to_title")
+	to_title.custom_minimum_size = Vector2(200, 46)
+	to_title.pressed.connect(func(): FarewellView.then(screen, func(): SceneSwap.go(screen.get_tree(), UI.TITLE_SCENE)))
+	buttons.add_child(to_title)
+	return bar
+
+
+
+
+static func _heading(text: String, color: Color, font_size: int = 18) -> Label:
+	var label:= UI.make_title(text, font_size)
+	label.add_theme_color_override("font_color", color)
+	return label
+
+
+static func _panel() -> PanelContainer:
+	var panel:= PanelContainer.new()
+	var style:= StyleBoxFlat.new()
+	style.bg_color = PANEL_COLOR
+	style.set_corner_radius_all(6)
+	style.set_content_margin_all(8)
+	panel.add_theme_stylebox_override("panel", style)
+	return panel
+
+
+static func _scroll(inner: Control) -> ScrollContainer:
+	var scroll:= ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	inner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(inner)
+	return scroll
+
+
+
+static func _portrait(type_id: String, look: int, notable: String, size: Vector2) -> TextureRect:
+	var picture:= TextureRect.new()
+	var path: String = Notables.image_path(notable, MercTypes.image_path(type_id, look)) if MercTypes.TYPES.has(type_id) else ""
+	if path != "" and ResourceLoader.exists(path):
+		picture.texture = load(path)
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	picture.custom_minimum_size = size
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return picture
+
+
+static func _left(label: Label) -> Label:
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	return label
+
+
+static func _wrapped(text: String, font_size: int, color: Color) -> Label:
+	var label:= UI.make_label(text, font_size)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_color_override("font_color", color)
+	return label
+
+
+
+
+
+static func _make_result(view: Dictionary, info: Dictionary, accent: Color) -> Control:
+	var box:= VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	var heads: Array = view.get("heads", [])
+	if not heads.is_empty():
+		var head:= _wrapped("\n".join(PackedStringArray(heads)), 16, SUB_COLOR)
+		head.name = "Heads"
+		box.add_child(head)
+	var closing: Array = view.get("closing", [])
+	if not closing.is_empty():
+		var story:= _wrapped("\n".join(PackedStringArray(closing)), 19, STORY_COLOR)
+		story.name = "Closing"
+		UI.use_title_font(story)
+		box.add_child(story)
+	var epithets: Array = view.get("epithets", [])
+	if not epithets.is_empty():
+		var named:= _wrapped("\n".join(PackedStringArray(epithets)), 19, GOLD_COLOR)
+		named.name = "Epithets"
+		box.add_child(named)
+
+	if view.get("old", false):
+		box.add_child(_old_note())
+
+	var goals:= _goals_for(view, info, RESULT)
+	if goals != null:
+		_adopt(goals, box)
+		goals.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var columns:= HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 12)
+	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	box.add_child(columns)
+
+	var survivors: Array = view.get("survivors", [])
+	var alive_panel:= _panel()
+	alive_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	alive_panel.size_flags_stretch_ratio = 1.35
+	columns.add_child(alive_panel)
+	var alive_box:= VBoxContainer.new()
+	alive_box.add_theme_constant_override("separation", 6)
+	alive_panel.add_child(alive_box)
+	alive_box.add_child(_heading(L.t("run_end.survivors", { "count": survivors.size() }) if not survivors.is_empty() else L.t("run_end.no_survivors"), accent))
+	var alive_flow:= HFlowContainer.new()
+	alive_flow.name = "Survivors"
+	alive_flow.alignment = FlowContainer.ALIGNMENT_CENTER
+	alive_flow.add_theme_constant_override("h_separation", 8)
+	alive_flow.add_theme_constant_override("v_separation", 6)
+	alive_box.add_child(_scroll(alive_flow))
+	for one in survivors:
+		var card:= VBoxContainer.new()
+		card.custom_minimum_size.x = 140
+		card.add_theme_constant_override("separation", 1)
+		card.add_child(_portrait(String(one.get("type_id", "")), int(one.get("look", 0)), String(one.get("notable", "")), Vector2(96, 112)))
+		var name_label:= UI.make_label(_called_of(one), 13)
+		name_label.custom_minimum_size.x = 140
+
+		UI.fit_text(name_label, 13, 11, true)
+		card.add_child(name_label)
+		card.add_child(UI.make_job_line(_job_of(one), int(one.get("tier", 1)), 13))
+		card.add_child(Icons.number("map_fight", L.t("run_end.battles_survived"), str(int(one.get("battles", 0))), "", 14, 13, SUB_COLOR))
+		alive_flow.add_child(card)
+
+	var fallen: Array = view.get("fallen", [])
+	var fallen_panel:= _panel()
+	fallen_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	columns.add_child(fallen_panel)
+	var fallen_box:= VBoxContainer.new()
+	fallen_box.add_theme_constant_override("separation", 6)
+	fallen_panel.add_child(fallen_box)
+	fallen_box.add_child(_heading(L.t("run_end.fallen", { "count": fallen.size() }) if not fallen.is_empty() else L.t("run_end.no_fallen"), accent))
+	var fallen_list:= VBoxContainer.new()
+	fallen_list.name = "Fallen"
+	fallen_list.add_theme_constant_override("separation", 3)
+	fallen_box.add_child(_scroll(fallen_list))
+	for entry in fallen:
+		var row:= HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		row.modulate = Color(1, 1, 1, 0.8)
+		row.add_child(_portrait(String(entry.get("type_id", "")), int(entry.get("look", 0)), String(entry.get("notable", "")), Vector2(34, 38)))
+
+		var lines:= VBoxContainer.new()
+		lines.add_theme_constant_override("separation", 0)
+		lines.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(lines)
+		var top_line:= HBoxContainer.new()
+		top_line.add_theme_constant_override("separation", 8)
+		lines.add_child(top_line)
+
+		var mood:= String(entry.get("personality", "")) if view.get("from_record", false) else ""
+		var name_label:= _left(UI.make_label(_fallen_called(entry) + Chatter.suffix(mood if mood in Chatter.MOODS else ""), 15))
+
+		name_label.custom_minimum_size.x = 220 if mood != "" else 160
+		UI.fit_text(name_label, 15, 11)
+		top_line.add_child(name_label)
+		var job:= UI.make_job_line(_job_of(entry), int(entry.get("tier", 1)), 13)
+		job.alignment = BoxContainer.ALIGNMENT_BEGIN
+		top_line.add_child(job)
+
+
+		var told: String = L.t("run_end.fell_where", { "land": entry["land"], "day": entry.get("day", 1) }) if entry.get("land", "") != "" else (entry["place"] + L.t("run_end.sep.dot") if entry.get("place", "") != "" else "")
+		var where:= _left(UI.make_label(L.t("run_end.fell_line", { "where": told, "battle": entry.get("battle", 0), "slayer": Records.slayer_suffix(entry) }), 13))
+		where.add_theme_color_override("font_color", SUB_COLOR)
+		where.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		where.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		where.custom_minimum_size.x = 240
+
+		var heir_note:= str(entry.get("heir", ""))
+		if heir_note != "":
+			where.text += L.t("run_end.sep.wide") + heir_note
+
+		if str(entry.get("keepsake", "")) != "":
+			where.text += L.t("run_end.sep.wide") + str(entry["keepsake"])
+		where.tooltip_text = where.text.strip_edges()
+		where.mouse_filter = Control.MOUSE_FILTER_PASS
+		lines.add_child(where)
+		fallen_list.add_child(row)
+	return box
+
+
+
+static func _called_of(one: Dictionary) -> String:
+	if one.has("name"):
+		return Merc.called_from(String(one["name"]), String(one.get("epithet", "")), String(one.get("notable", "")))
+	return String(one.get("called", ""))
+
+
+
+static func _fallen_called(entry: Dictionary) -> String:
+	if String(entry.get("merc", "")) != "":
+		return Merc.called_from(String(entry["merc"]), String(entry.get("epithet", "")), String(entry.get("notable", "")))
+	return String(entry.get("name", ""))
+
+
+
+static func _job_of(one: Dictionary) -> String:
+	var type_id:= String(one.get("type_id", ""))
+	return MercTypes.job_name(type_id) if MercTypes.TYPES.has(type_id) else String(one.get("job", ""))
+
+
+
+static func story_closing(story: PackedStringArray) -> PackedStringArray:
+	var kept: PackedStringArray = []
+	for line in story:
+		if line.strip_edges() != "":
+			kept.append(line)
+	return kept.slice(maxi(kept.size() - 2, 0))
+
+
+
+
+
+
+static func journey_entries(living: Array) -> Array:
+	var entries:= []
+	for merc in living:
+		var entry: Dictionary = merc.journey_entry()
+		entry["fallen"] = false
+		entries.append(entry)
+	for record in Run.fallen_log:
+		if record.has("journey"):
+			var entry: Dictionary = record["journey"].duplicate()
+			entry["fallen"] = true
+			entry["end"] = L.t("run_end.end_land", { "land": record["land"], "day": record.get("day", 1), "battle": record["battle"] }) if record.get("land", "") != "" else L.t("run_end.end_place", { "place": record.get("place", ""), "battle": record["battle"] })
+			entries.append(entry)
+	entries.sort_custom(func(a, b):
+		var grown_a: int = a["tier"] - a["from_tier"]
+		var grown_b: int = b["tier"] - b["from_tier"]
+		return grown_a > grown_b if grown_a != grown_b else a["kills"] > b["kills"])
+	return entries
+
+
+
+
+
+static func fill_journey(box: VBoxContainer, entries: Array) -> void:
+	for child in box.get_children():
+		child.queue_free()
+	box.set_meta("entries", entries)
+	if entries.is_empty():
+		return
+	var title:= UI.make_label(L.t("run_end.journey"), 20)
+	title.add_theme_color_override("font_color", GOLD_COLOR)
+	box.add_child(title)
+	for i in entries.size():
+		var entry: Dictionary = entries[i]
+		var big: bool = i == 0
+		var row:= HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		row.modulate = Color(1, 1, 1, 0.5) if entry.get("fallen", false) else Color.WHITE
+		box.add_child(row)
+		for pair in [[String(entry.get("from_type", "")), 0], [String(entry.get("type_id", "")), int(entry.get("look", 0))]]:
+			var picture:= TextureRect.new()
+			if MercTypes.TYPES.has(pair[0]):
+				picture.texture = load(MercTypes.image_path(pair[0], pair[1]))
+			picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			picture.custom_minimum_size = Vector2(52, 56) if big else Vector2(36, 38)
+			row.add_child(picture)
+			if pair[1] == 0 and row.get_child_count() == 1:
+				row.add_child(UI.make_label("→", 18))
+		var name_label:= UI.make_label(String(entry.get("name", "")), 20 if big else 15)
+		name_label.custom_minimum_size.x = 170
+		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		UI.fit_text(name_label, 20 if big else 15, 11)
+		row.add_child(name_label)
+		row.add_child(UI.make_job_line(String(entry.get("from_job", "")), int(entry.get("from_tier", 1)), 14, SUB_COLOR))
+		row.add_child(UI.make_label("→", 14))
+		row.add_child(UI.make_job_line(String(entry.get("job", "")), int(entry.get("tier", 1)), 14, Color.WHITE))
+		row.add_child(Icons.number("map_fight", L.t("run_end.battles_survived"), str(entry.get("survived", 0)), "", 16, 14))
+		row.add_child(Icons.number("finisher", L.t("run_end.kills"), str(entry.get("kills", 0)), "", 16, 14))
+		if entry.get("leaders", 0) > 0:
+			row.add_child(Icons.number("leader", L.t("run_end.leaders"), str(entry["leaders"]), "", 16, 14))
+		if entry.get("elites", 0) > 0:
+			row.add_child(Icons.number("map_elite", L.t("run_end.elites"), str(entry["elites"]), "", 16, 14))
+
+		var changes: Array = Array(entry.get("changes", [])).filter(func(one): return one is Dictionary)
+		if not changes.is_empty():
+			var change_label:= UI.make_label(L.t("run_end.changed"), 13)
+			change_label.name = "JourneyChange"
+			change_label.add_theme_color_override("font_color", GOLD_COLOR)
+			change_label.mouse_filter = Control.MOUSE_FILTER_PASS
+			change_label.tooltip_text = "\n".join(changes.map(func(one): return L.t("run_end.changed_line", { "from": Paths.path_name(String(one.get("from", ""))), "to": Paths.path_name(String(one.get("to", ""))) })))
+			row.add_child(change_label)
+		if entry.get("fallen", false):
+			var end_label:= UI.make_label(String(entry.get("end", L.t("run_end.fell"))), 13)
+			end_label.name = "JourneyEnd"
+			row.add_child(end_label)
+
+
+
+const JOURNEY_TOP_MARGIN:= 12
+
+
+static func _make_journey(view: Dictionary, info: Dictionary) -> Control:
+	var box: VBoxContainer = info.get("journey")
+	if box == null:
+		box = VBoxContainer.new()
+		box.add_theme_constant_override("separation", 4)
+		fill_journey(box, view.get("journey", []))
+	elif box.get_parent() != null:
+		box.get_parent().remove_child(box)
+	box.name = "Journey"
+	box.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var center:= VBoxContainer.new()
+	center.add_child(box)
+
+	for line in view.get("heir_lines", []):
+		var bearer:= _wrapped(String(line), 15, SUB_COLOR)
+		bearer.name = "HeirBearer"
+		center.add_child(bearer)
+	if box.get_child_count() == 0:
+		center.add_child(_old_note() if view.get("old", false) else _wrapped(L.t("run_end.no_journey"), 16, SUB_COLOR))
+
+	var extras: Array = view.get("extras", [])
+	if not extras.is_empty():
+		var extra_head:= _heading(L.t("run_end.record.extras"), GOLD_COLOR, 18)
+		extra_head.name = "ExtrasHead"
+		center.add_child(extra_head)
+		var extra_panel:= _panel()
+		extra_panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		center.add_child(extra_panel)
+		var extra:= _left(_wrapped("\n".join(PackedStringArray(extras)), 15, Color.WHITE))
+		extra.name = "Extras"
+		extra.custom_minimum_size.x = 900
+		extra_panel.add_child(extra)
+
+	var margin:= MarginContainer.new()
+	margin.name = "JourneyMargin"
+	margin.add_theme_constant_override("margin_top", JOURNEY_TOP_MARGIN)
+	margin.add_child(center)
+	return _scroll(margin)
+
+
+
+
+
+
+static func _make_stats(view: Dictionary, accent: Color) -> Control:
+	if not view.get("stats") is Dictionary:
+		return _make_old_stats(view, accent)
+	if view.get("from_record", false):
+		Tally.shown = view["stats"]
+	var box:= _stats_page(accent, float(view.get("play_seconds", 0.0)))
+	Tally.shown = {}
+	return box
+
+
+static func _stats_page(accent: Color, play_seconds: float) -> Control:
+	var box:= VBoxContainer.new()
+	box.add_theme_constant_override("separation", 2)
+	var word:= UI.make_title(L.t("run_end.word", { "word": Tally.word() }), 18)
+	word.name = "Word"
+	word.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	word.add_theme_color_override("font_color", STORY_COLOR)
+	box.add_child(word)
+
+	var play_time:= UI.make_label(L.t("run_end.play_time", { "time": Tally.time_text(play_seconds) }), 16)
+	play_time.name = "PlayTime"
+	play_time.add_theme_color_override("font_color", SUB_COLOR)
+	box.add_child(play_time)
+	var columns:= HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 14)
+	columns.alignment = BoxContainer.ALIGNMENT_CENTER
+	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	box.add_child(columns)
+	var left:= VBoxContainer.new()
+	left.add_theme_constant_override("separation", 2)
+	columns.add_child(left)
+
+	left.add_child(_left(_heading(L.t("run_end.merc_section"), accent, 16)))
+	var grid:= GridContainer.new()
+	grid.name = "MercBests"
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 6)
+	grid.add_theme_constant_override("v_separation", 6)
+	left.add_child(grid)
+	for pair in Tally.MERC_BESTS:
+		var best:= Tally.best_merc(pair[0])
+		grid.add_child(_merc_cell(L.t(pair[1]), best, "%d" % best.get(pair[0], 0), L.tn(Tally.MERC_UNITS[pair[0]], int(best.get(pair[0], 0)))))
+	var blow: Dictionary = Tally.data()["blow"]
+	var striker: Dictionary = Tally.data()["mercs"].get(blow.get("merc", ""), {})
+	grid.add_child(_merc_cell(L.t("run_end.biggest_blow"), striker if blow.get("amount", 0) > 0 else {}, "%d" % blow.get("amount", 0),
+		L.t("run_end.blow_target", { "card": L.t("run_end.blow_card", { "card": blow["card"] }) if blow.get("card", "") != "" else "", "foe": blow.get("foe", "") })))
+
+	left.add_child(_left(_heading(L.t("run_end.card_section"), accent, 16)))
+	var card_row:= HBoxContainer.new()
+	card_row.name = "CardBests"
+	card_row.add_theme_constant_override("separation", 6)
+	left.add_child(card_row)
+	for pair in Tally.CARD_BESTS:
+		card_row.add_child(_card_cell(L.t(pair[1]), Tally.best_card(pair[0], pair[2]), pair[0]))
+
+	var right:= VBoxContainer.new()
+	right.name = "Band"
+
+	right.custom_minimum_size.x = 320
+	right.add_theme_constant_override("separation", 6)
+	columns.add_child(right)
+	right.add_child(_left(_heading(L.t("run_end.band_section"), accent, 16)))
+	for pair in Tally.band_rows():
+		var line:= HBoxContainer.new()
+		line.add_theme_constant_override("separation", 8)
+		right.add_child(line)
+		var head:= _left(UI.make_label(pair[0], 12))
+		head.custom_minimum_size.x = 110
+		head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		head.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		head.add_theme_color_override("font_color", SUB_COLOR)
+		line.add_child(head)
+		var value:= _left(UI.make_label(pair[1], 13))
+		value.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		value.custom_minimum_size.x = 0
+		value.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		line.add_child(value)
+
+	return _scroll(box)
+
+
+
+static func _make_old_stats(view: Dictionary, accent: Color) -> Control:
+	var box:= VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	var lines:= Tally.lines(view.get("old_stats", {}))
+	if not lines.is_empty() and String(view["old_stats"].get("word", "")) != "":
+		var word:= UI.make_title(lines[0], 18)
+		word.name = "Word"
+		word.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		word.add_theme_color_override("font_color", STORY_COLOR)
+		box.add_child(word)
+		lines = lines.slice(1)
+	var play_time:= UI.make_label(L.t("run_end.play_time", { "time": Tally.time_text(float(view.get("play_seconds", -1.0))) }), 16)
+	play_time.name = "PlayTime"
+	play_time.add_theme_color_override("font_color", SUB_COLOR)
+	box.add_child(play_time)
+	if not lines.is_empty():
+		box.add_child(_left(_heading(L.t("run_end.old_bests"), accent, 16)))
+		var bests:= _left(_wrapped("\n".join(lines), 16, Color.WHITE))
+		bests.name = "OldBests"
+		box.add_child(bests)
+	box.add_child(_old_note())
+	return _scroll(box)
+
+
+
+const MERC_UNIT_SIDE_CHARS:= 6
+
+
+static func _merc_cell(label: String, best: Dictionary, value: String, unit: String) -> Control:
+	var panel:= _panel()
+	panel.custom_minimum_size = CELL_SIZE
+	var row:= HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	panel.add_child(row)
+	row.add_child(_portrait(best.get("type_id", ""), best.get("look", 0), best.get("notable", ""), Vector2(56, 66)))
+	var text:= VBoxContainer.new()
+	text.add_theme_constant_override("separation", 0)
+	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(text)
+	var head:= _left(UI.make_label(label, 12))
+	head.add_theme_color_override("font_color", SUB_COLOR)
+	text.add_child(head)
+	var name_label:= _left(UI.make_label(best.get("called", "—"), 16))
+	UI.fit_text(name_label, 16, 12)
+	text.add_child(name_label)
+	if best.is_empty():
+		return panel
+	var numbers:= HBoxContainer.new()
+	numbers.add_theme_constant_override("separation", 5)
+	text.add_child(numbers)
+	var number:= UI.make_label(value, 22)
+	number.add_theme_color_override("font_color", GOLD_COLOR)
+	numbers.add_child(number)
+	var unit_label:= _left(UI.make_label(unit, 12))
+	unit_label.add_theme_color_override("font_color", SUB_COLOR)
+	unit_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	unit_label.size_flags_vertical = Control.SIZE_SHRINK_END
+	unit_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+	if unit.length() > MERC_UNIT_SIDE_CHARS:
+		unit_label.name = "UnitBelow"
+		text.add_child(unit_label)
+	else:
+		unit_label.max_lines_visible = 2
+		numbers.add_child(unit_label)
+	return panel
+
+
+
+static func _card_cell(label: String, best: Dictionary, key: String) -> Control:
+	var panel:= _panel()
+	panel.custom_minimum_size = CARD_CELL_SIZE
+	var row:= HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	panel.add_child(row)
+	var path: String = best.get("path", "")
+	if path != "" and ResourceLoader.exists(path):
+		row.add_child(CardView.make_small(load(path) as CardData, best.get("tier", 1), CARD_RATIO))
+	else:
+		var blank:= Control.new()
+		blank.custom_minimum_size = CardView.SIZE * CARD_RATIO
+		row.add_child(blank)
+	var text:= VBoxContainer.new()
+	text.add_theme_constant_override("separation", 1)
+	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(text)
+	var head:= _left(UI.make_label(label, 12))
+	head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	head.add_theme_color_override("font_color", SUB_COLOR)
+	text.add_child(head)
+	if best.is_empty():
+		text.add_child(_left(UI.make_label("—", 16)))
+		return panel
+	var name_label:= _left(UI.make_label(L.t("run_end.card_name", { "name": best["name"] }), 16))
+	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text.add_child(name_label)
+	var owner:= _left(UI.make_label(L.t("run_end.card_owner", { "name": MercTypes.shown_name(best["owner"]) }), 13))
+	UI.fit_text(owner, 13, 11)
+	owner.add_theme_color_override("font_color", SUB_COLOR)
+	text.add_child(owner)
+	var numbers:= HBoxContainer.new()
+	numbers.add_theme_constant_override("separation", 5)
+	text.add_child(numbers)
+	var number:= UI.make_label(str(best.get(key, 0)), 22)
+	number.add_theme_color_override("font_color", GOLD_COLOR)
+	numbers.add_child(number)
+	var unit:= UI.make_label(L.tn("run_end.unit.uses", int(best.get(key, 0))) if key == "uses" else L.t("run_end.unit.damage"), 12)
+	unit.add_theme_color_override("font_color", SUB_COLOR)
+	unit.size_flags_vertical = Control.SIZE_SHRINK_END
+	numbers.add_child(unit)
+	return panel
+
+
+
+
+
+const LEDGER_ONE_COLUMN_ROWS:= 14
+
+
+
+static func _make_ledger(view: Dictionary, info: Dictionary, accent: Color) -> Control:
+	var ledger: Dictionary = view.get("ledger", {})
+	var center:= CenterContainer.new()
+	var columns:= HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 40)
+	center.add_child(columns)
+
+
+	var many:= false
+	if ledger.get("book") is Dictionary:
+		var run_book: Dictionary = ledger["book"]
+		many = run_book.keys().filter(func(key): return int(run_book[key]) > 0).size() > LEDGER_ONE_COLUMN_ROWS
+		var book:= _panel()
+		book.add_child(Ledger._make_page("run", L.t("run_end.ledger_page"), many, run_book))
+		columns.add_child(book)
+		center.resized.connect(func():
+			var holder:= center.get_parent() as Control
+			if holder != null and holder.size.y > 0.0:
+				Ledger.fit_rows(book, holder.size.y - 12.0))
+	var right:= VBoxContainer.new()
+	right.name = "Purse"
+	right.custom_minimum_size.x = 560 if not many else 380
+	right.alignment = BoxContainer.ALIGNMENT_CENTER
+	right.add_theme_constant_override("separation", 10)
+	columns.add_child(right)
+	if view.get("old", false):
+		right.add_child(_old_note())
+	var goals:= _goals_for(view, info, LEDGER)
+	if goals != null:
+		_adopt(goals, right)
+		goals.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		goals.custom_minimum_size.x = right.custom_minimum_size.x
+	right.add_child(_heading(L.t("run_end.final_purse"), accent))
+	var gold:= int(ledger.get("gold", 0))
+	var purse:= UI.make_title(Run.gold_text(gold), 44)
+	purse.name = "Gold"
+	purse.add_theme_color_override("font_color", Ledger.RED if gold < 0 else GOLD_COLOR)
+
+	var purse_row:= HBoxContainer.new()
+	purse_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	purse_row.add_theme_constant_override("separation", 8)
+	purse_row.add_child(Icons.chip("gold", L.t("run_end.final_purse"), "", 40))
+	purse_row.add_child(purse)
+	right.add_child(purse_row)
+	if ledger.has("start"):
+		var note:= L.t("run_end.start_gold", { "gold": Run.gold_text(int(ledger["start"])) })
+		if gold < 0:
+			note += L.t("run_end.debt_left", { "debt": int(ledger.get("debt", 0)) })
+		right.add_child(_wrapped(note, 15, SUB_COLOR))
+
+	if ledger.get("book") is Dictionary:
+		for side in [["in_", Run.INCOME_KINDS, "r497.ledger.top_income", "TopIncome"], ["out_", Run.EXPENSE_KINDS, "r497.ledger.top_expense", "TopExpense"]]:
+			var top:= top_book_kind(ledger["book"], side[0], side[1])
+			if top.is_empty():
+				continue
+			var top_label:= _wrapped(L.t(side[2], { "name": L.t(side[1][top[0]]), "amount": top[1] }), 16, Color.WHITE)
+			top_label.name = side[3]
+			top_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			right.add_child(top_label)
+
+	if int(ledger.get("omen_extra", 0)) > 0:
+		var extra:= _wrapped(L.t("run_end.omen_extra", { "count": int(ledger["omen_extra"]) }), 15, Omens.COLOR)
+		extra.name = "OmenExtra"
+		right.add_child(extra)
+	if gold < 0:
+		var red:= UI.make_title(L.t("run_end.in_the_red"), 26)
+		red.add_theme_color_override("font_color", Ledger.RED)
+		right.add_child(red)
+
+	return _scroll(center)
+
+
+
+
+static func top_book_kind(book: Dictionary, prefix: String, kinds: Dictionary) -> Array:
+	var best: Array = []
+	for kind in kinds:
+		var amount:= int(book.get(prefix + kind, 0))
+		if amount > 0 and (best.is_empty() or amount > int(best[1])):
+			best = [kind, amount]
+	return best
+
+
+
+static func _adopt(node: Control, parent: Control) -> void:
+	if node.get_parent() != null:
+		node.get_parent().remove_child(node)
+	parent.add_child(node)
+
+
+
+
+
+
+static func fill_fame(box: VBoxContainer, given = null) -> void:
+	var got: Dictionary = given if given is Dictionary else Records.last_fame
+	if got.is_empty() or box == null:
+		return
+	for child in box.get_children():
+		box.remove_child(child)
+		child.queue_free()
+	var parts: PackedStringArray = []
+	for part in got["parts"]:
+		parts.append(L.t("run_end.fame_part", { "name": part[0], "points": part[1] }))
+
+
+	var head:= UI.make_label(L.t("run_end.fame_total", { "total": got["total"] }) + (L.t("renown.capped") if got.get("capped", false) else ""), 22)
+	head.name = "FameTotal"
+	head.add_theme_color_override("font_color", GOLD_COLOR)
+	head.mouse_filter = Control.MOUSE_FILTER_PASS
+	head.tooltip_text = L.t("run_end.fame_tip", { "parts": ("\n".join(parts) if not parts.is_empty() else L.t("run_end.no_progress")) })
+	box.add_child(head)
+
+	var now:= Records.fame_progress(got["after"])
+	var was:= Records.fame_progress(got["before"]) if got["level_after"] == got["level_before"] else [0, now[1]]
+	var bar:= ProgressBar.new()
+	bar.custom_minimum_size = Vector2(420, 18)
+	bar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	bar.show_percentage = false
+	bar.max_value = maxi(now[1], 1)
+	bar.value = was[0] if now[1] > 0 else 1
+	box.add_child(bar)
+	if Effects.enabled and now[1] > 0:
+		bar.create_tween().tween_property(bar, "value", float(now[0]), 0.9).set_delay(0.4)
+	else:
+		bar.value = now[0] if now[1] > 0 else 1
+
+	var lines: PackedStringArray = []
+	lines.append(L.t("run_end.fame_level", { "level": got["level_after"], "next": L.t("run_end.fame_next", { "left": (now[1] - now[0]) }) if now[1] > 0 else L.t("run_end.fame_all") }))
+
+	lines.append(L.t("renown.fame_line", { "heading": Renown.heading(Renown.rank_id(int(got["after"]))), "next": Renown.next_text(int(got["after"])) }))
+	var foot:= UI.make_label("\n".join(lines), 14)
+	foot.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	foot.custom_minimum_size.x = 760
+	foot.add_theme_color_override("font_color", GOLD_COLOR)
+	box.add_child(foot)
+	box.show()
+
+
+
+
+static func _make_fame(view: Dictionary, info: Dictionary, accent: Color) -> Control:
+	var columns:= HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 12)
+	var left:= VBoxContainer.new()
+	left.custom_minimum_size.x = FAME_WIDTH + 20
+	left.add_theme_constant_override("separation", 8)
+	columns.add_child(left)
+	left.add_child(_heading(L.t("run_end.fame_head"), accent))
+	var fame: VBoxContainer = info.get("fame")
+	if fame == null:
+		fame = VBoxContainer.new()
+		fame.add_theme_constant_override("separation", 3)
+		if view.get("fame") is Dictionary:
+			fill_fame(fame, view["fame"])
+	_adopt(fame, left)
+	fame.name = "Fame"
+	fame.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+
+	for child in fame.get_children():
+		if child is Label:
+			child.custom_minimum_size.x = FAME_WIDTH
+	if fame.get_child_count() == 0:
+		left.add_child(_old_note() if view.get("old", false) else _wrapped(L.t("run_end.no_fame"), 15, SUB_COLOR))
+
+	var goals:= _goals_for(view, info, FAME)
+	if goals != null:
+		_adopt(goals, left)
+		goals.name = "Goals"
+		goals.add_theme_font_size_override("font_size", UI.fs(15))
+		goals.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		goals.custom_minimum_size.x = FAME_WIDTH
+
+		var goal_lines: Array = Array(goals.text.split("\n")).filter(func(line): return line.strip_edges() != "")
+		if goal_lines.size() > 2:
+			goals.text = "\n".join(goal_lines.slice(0, 2))
+
+	var rest: Array = view.get("notices", [])
+	var reveals: Array = view.get("reveals", [])
+	var panel:= _panel()
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	columns.add_child(panel)
+	var right:= VBoxContainer.new()
+	right.add_theme_constant_override("separation", 6)
+	panel.add_child(right)
+	right.add_child(_heading(L.t("run_end.medals_head"), accent))
+	if not reveals.is_empty():
+		right.add_child(reveal_row(reveals))
+	var nothing:= L.t("run_end.old_record") if view.get("old", false) else L.t("run_end.nothing_new")
+	var notices:= _left(_wrapped("\n".join(PackedStringArray(rest)) if not rest.is_empty() else ("" if not reveals.is_empty() else nothing), 15,
+		Color.WHITE if not rest.is_empty() else SUB_COLOR))
+	notices.name = "Notices"
+	right.add_child(_scroll(notices))
+	return columns
+
+
+
+
+
+const KIT_TEAM_RATIO:= 1.0
+const KIT_DECK_RATIO:= 1.45
+
+const KIT_FACE:= Vector2(40, 46)
+
+const FALLEN_COLOR:= Color(0.55, 0.56, 0.6)
+
+const KIT_CHIP:= 24
+
+
+
+
+
+static func capture_kit(mercs: Array) -> Dictionary:
+	var team:= []
+	var deck:= []
+	for merc in mercs:
+		if not merc is Merc or merc.escort:
+			continue
+		var one:= { "name": merc.display_name, "epithet": merc.epithet, "notable": merc.notable, "type_id": merc.type_id, "tier": merc.tier, "look": merc.look,
+			"dead": merc.is_dead(), "path": merc.path, "weapon": merc.weapon, "armor": merc.armor_item, "technique": merc.technique if merc.tier >= Techniques.FIRST_TIER else "",
+			"perks": Array(merc.perks).duplicate(), "path_perk": merc.path_perk() }
+		for slot in Equipment.SLOTS:
+			one[slot + "_heir"] = Heirlooms.merc_label(merc, slot) if merc.slot_item(slot) != "" and Heirlooms.of_merc(merc, slot) >= 0 else ""
+		team.append(one)
+
+		for card_path in merc.cards:
+			var left: int = merc.cards[card_path]
+			var fit: String = merc.fitting_on(card_path)
+			var fit2: String = merc.second_fitting_on(card_path)
+			var base:= { "path": card_path, "fit": "", "fit2": "", "keep": "", "tier": merc.tier, "owner": merc.display_name, "dead": merc.is_dead(),
+				"block_add": merc.weapon_stat("block") }
+			var kinds:= []
+			if fit != "" and left > 0:
+				kinds.append([fit, fit2, "", 1])
+				left -= 1
+			var kept_names: Array = merc.keepsake_names(card_path).slice(0, maxi(left, 0))
+			if left - kept_names.size() > 0:
+				kinds.append(["", "", "", left - kept_names.size()])
+			for from_name in kept_names:
+				kinds.append(["", "", String(from_name), 1])
+			for kind in kinds:
+				var entry: Dictionary = base.duplicate()
+				entry["fit"] = kind[0]
+				entry["fit2"] = kind[1]
+				entry["keep"] = kind[2]
+				entry["count"] = kind[3]
+				var card:= kit_card(entry)
+				if card == null:
+					continue
+				entry["hit"] = merc.card_damage(card) + merc.weapon_stat("damage") + merc.bonus_damage if card.damage > 0 else -1
+				entry["crown"] = merc.crown_card(card)
+				deck.append(entry)
+	return { "team": team, "deck": deck, "pouch": Run.pouch.duplicate(), "supplies": Run.supplies.duplicate() }
+
+
+
+static func kit_card(entry: Dictionary) -> CardData:
+	var card_path:= String(entry.get("path", ""))
+	if card_path == "" or not ResourceLoader.exists(card_path):
+		return null
+	var card:= load(card_path) as CardData
+	if card == null:
+		return null
+	card = Fittings.applied(Fittings.applied(card, String(entry.get("fit", ""))), String(entry.get("fit2", "")))
+	if String(entry.get("keep", "")) != "":
+		card = Merc.as_keepsake(card, String(entry["keep"]))
+	return card
+
+
+
+static func _make_kit(view: Dictionary, screen: Control, accent: Color) -> Control:
+	var kit = view.get("kit")
+	if not kit is Dictionary:
+
+		return VBoxContainer.new()
+	var columns:= HBoxContainer.new()
+	columns.name = "Kit"
+	columns.add_theme_constant_override("separation", 12)
+
+	var team: Array = Array(kit.get("team", [])).filter(func(one): return one is Dictionary)
+	var team_panel:= _panel()
+	team_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	team_panel.size_flags_stretch_ratio = KIT_TEAM_RATIO
+	columns.add_child(team_panel)
+	var team_box:= VBoxContainer.new()
+	team_box.add_theme_constant_override("separation", 6)
+	team_panel.add_child(team_box)
+	team_box.add_child(_heading(L.t("run_end.kit.team", { "count": team.size() }), accent))
+	var team_list:= VBoxContainer.new()
+	team_list.name = "KitTeam"
+	team_list.add_theme_constant_override("separation", 6)
+	team_box.add_child(_scroll(team_list))
+	for one in team:
+		team_list.add_child(_kit_merc_row(one))
+	if team.is_empty():
+		team_list.add_child(_wrapped(L.t("run_end.kit.no_team"), 15, SUB_COLOR))
+
+	var deck: Array = Array(kit.get("deck", [])).filter(func(one): return one is Dictionary)
+	var total:= 0
+	for entry in deck:
+		total += int(entry.get("count", 1))
+	var deck_panel:= _panel()
+	deck_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	deck_panel.size_flags_stretch_ratio = KIT_DECK_RATIO
+	columns.add_child(deck_panel)
+	var deck_box:= VBoxContainer.new()
+	deck_box.add_theme_constant_override("separation", 6)
+	deck_panel.add_child(deck_box)
+	deck_box.add_child(_heading(L.t("run_end.kit.deck", { "count": total }), accent))
+	var flow:= HFlowContainer.new()
+	flow.name = "KitDeck"
+	flow.add_theme_constant_override("h_separation", 6)
+	flow.add_theme_constant_override("v_separation", 6)
+	deck_box.add_child(_scroll(flow))
+	for entry in deck:
+		var shown:= _kit_card_view(entry, screen)
+		if shown != null:
+			flow.add_child(shown)
+	if flow.get_child_count() == 0:
+		flow.add_child(_wrapped(L.t("run_end.kit.no_deck"), 15, SUB_COLOR))
+
+	var pouch: Array = Array(kit.get("pouch", [])).filter(func(id): return Pouch.ITEMS.has(String(id)))
+	var supplies: Array = Array(kit.get("supplies", [])).filter(func(id): return Supplies.SUPPLIES.has(String(id)))
+	var goods:= HFlowContainer.new()
+	goods.name = "KitGoods"
+	goods.add_theme_constant_override("h_separation", 4)
+	goods.add_theme_constant_override("v_separation", 4)
+	deck_box.add_child(goods)
+	goods.add_child(_kit_small_head(L.t("run_end.kit.pouch", { "count": pouch.size() })))
+	for id in pouch:
+		goods.add_child(Icons.chip(String(Pouch.ITEMS[id]["icon"]), L.t("pouch.chip.title", { "grade": Grades.grade_name(Pouch.grade(id)), "name": Pouch.item_name(id) }),
+			Pouch.text(id), KIT_CHIP, Grades.SHAPES.get(Pouch.grade(id), Grades.SHAPES[Grades.COMMON]), Pouch.color(id)))
+	var gap:= Control.new()
+	gap.custom_minimum_size = Vector2(14, 1)
+	goods.add_child(gap)
+	goods.add_child(_kit_small_head(L.t("run_end.kit.supplies", { "count": supplies.size() })))
+	for id in supplies:
+		goods.add_child(Icons.chip(id, L.t("supply.chip_title", { "grade": Supplies.grade_label(id), "name": Supplies.supply_name(id) }), Supplies.text_with_flavor(id), KIT_CHIP,
+			Supplies.RARITY_SHAPES[Supplies.CURSE] if Supplies.is_curse(id) else Grades.SHAPES[Grades.of_supply(id)], Supplies.grade_color(id)))
+	return columns
+
+
+static func _kit_small_head(text: String) -> Label:
+	var head:= UI.make_label(text, 14)
+	head.add_theme_color_override("font_color", SUB_COLOR)
+	head.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return head
+
+
+
+static func _kit_merc_row(one: Dictionary) -> Control:
+	var dead: bool = one.get("dead", false)
+	var row:= HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	var face:= _portrait(String(one.get("type_id", "")), int(one.get("look", 0)), String(one.get("notable", "")), KIT_FACE)
+	if dead:
+		face.modulate = Color(0.6, 0.6, 0.6, 0.8)
+	row.add_child(face)
+	var lines:= VBoxContainer.new()
+	lines.add_theme_constant_override("separation", 1)
+	lines.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(lines)
+
+	var top:= HBoxContainer.new()
+	top.add_theme_constant_override("separation", 6)
+	lines.add_child(top)
+	var name_label:= _left(UI.make_label(_called_of(one) + (L.t("run_end.kit.fallen_mark") if dead else ""), 15))
+	name_label.name = "KitName"
+	name_label.custom_minimum_size.x = 150
+	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	UI.fit_text(name_label, 15, 11)
+	if dead:
+		name_label.add_theme_color_override("font_color", FALLEN_COLOR)
+	top.add_child(name_label)
+	top.add_child(UI.make_job_line(_job_of(one), int(one.get("tier", 1)), 13, FALLEN_COLOR if dead else SUB_COLOR))
+	var path_id:= String(one.get("path", ""))
+	if Paths.PATHS.has(path_id):
+		top.add_child(Paths.chip(path_id, 18))
+
+	var gear:= HBoxContainer.new()
+	gear.add_theme_constant_override("separation", 6)
+	lines.add_child(gear)
+	for slot in Equipment.SLOTS:
+		gear.add_child(_kit_gear(String(one.get(slot, "")), String(one.get(slot + "_heir", "")), slot))
+
+	var skills:= HBoxContainer.new()
+	skills.add_theme_constant_override("separation", 4)
+	lines.add_child(skills)
+	var technique:= String(one.get("technique", ""))
+	var known_tech:= Techniques.TECHNIQUES.has(technique)
+	var tech_label:= _left(UI.make_label(L.t("run_end.kit.technique", { "name": Techniques.technique_name(technique) }) if known_tech else L.t("run_end.kit.no_technique"), 13))
+	tech_label.add_theme_color_override("font_color", SUB_COLOR)
+	tech_label.custom_minimum_size.x = 120
+	tech_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	UI.fit_text(tech_label, 13, 11)
+	if known_tech:
+		tech_label.tooltip_text = Techniques.technique_summary(technique)
+		tech_label.mouse_filter = Control.MOUSE_FILTER_PASS
+	skills.add_child(tech_label)
+	var path_perk:= String(one.get("path_perk", ""))
+	if Perks.PERKS.has(path_perk):
+		skills.add_child(Perks.chip(path_perk, 20, true, int(one.get("tier", 1))))
+	for perk in one.get("perks", []):
+		if Perks.PERKS.has(String(perk)) and String(perk) != path_perk:
+			skills.add_child(Perks.chip(String(perk), 20, false, int(one.get("tier", 1))))
+	return row
+
+
+
+static func _kit_gear(id: String, heir_name: String, slot: String) -> Control:
+	var box:= HBoxContainer.new()
+	box.add_theme_constant_override("separation", 3)
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.custom_minimum_size.x = 100
+	var known:= id != "" and Equipment.ITEMS.has(id)
+	if known:
+		box.add_child(Grades.item_chip(id, 20))
+	var shown_name: String = (heir_name if heir_name != "" else Equipment.item_name(id)) if known else L.t("camp.none")
+	var name_label:= _left(UI.make_label("%s: %s" % [Equipment.slot_name(slot), shown_name], 13))
+	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name_label.custom_minimum_size.x = 80
+	UI.fit_text(name_label, 13, 11)
+	if known:
+		name_label.add_theme_color_override("font_color", Grades.color(Grades.of_item(id)))
+		name_label.tooltip_text = "%s\n%s" % [shown_name, Equipment.describe_with_flavor(id)]
+		name_label.mouse_filter = Control.MOUSE_FILTER_PASS
+	else:
+		name_label.add_theme_color_override("font_color", SUB_COLOR)
+	box.add_child(name_label)
+	return box
+
+
+
+static func _kit_card_view(entry: Dictionary, screen: Control) -> Control:
+	var card:= kit_card(entry)
+	if card == null:
+		return null
+	var tier:= int(entry.get("tier", 1))
+	var block_add:= int(entry.get("block_add", 0))
+	var shown_damage: int = int(entry.get("hit", -1)) if card.damage > 0 else -1
+	var shown_block:= func(base: int) -> int: return card.scaled(base, tier) + block_add
+	var column:= VBoxContainer.new()
+
+	column.add_theme_constant_override("separation", 5)
+	var owner_label:= UI.make_label(MercTypes.shown_name(String(entry.get("owner", ""))), 12)
+	owner_label.name = "KitOwner"
+	owner_label.add_theme_color_override("font_color", FALLEN_COLOR if entry.get("dead", false) else Color(0.5, 0.8, 1.0))
+	owner_label.custom_minimum_size.x = CardView.SIZE.x * DeckView.RATIO
+	owner_label.clip_text = true
+	column.add_child(owner_label)
+	var small:= CardView.make_small(card, tier, DeckView.RATIO, shown_damage, shown_block)
+	small.mouse_filter = Control.MOUSE_FILTER_STOP
+	small.tooltip_text = ""
+	column.add_child(small)
+	small.mouse_entered.connect(DeckView._show_zoom.bind(screen, small, card, tier, shown_damage, shown_block))
+	small.mouse_exited.connect(DeckView._hide_zoom.bind(screen))
+
+	if entry.get("crown", false):
+		var crown:= TextureRect.new()
+		crown.name = "CrownMark"
+		crown.texture = Icons.texture("crown_stunning")
+		crown.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		crown.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		crown.custom_minimum_size = Vector2(18, 18)
+		crown.position = Vector2(CardView.SIZE.x * DeckView.RATIO - 20, 2)
+		crown.mouse_filter = Control.MOUSE_FILTER_PASS
+		crown.tooltip_text = L.t("crown.ally.stunning.mark")
+		small.add_child(crown)
+
+	var marks:= 0
+	for fitting_id in [card.fitting, card.fitting2]:
+		if fitting_id == "":
+			continue
+		var mark:= DeckView.fitted_chip(fitting_id)
+		mark.name = "FittedMark" if marks == 0 else "FittedMark2"
+		mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		mark.position = Vector2(2 + marks * (DeckView.FITTED_MARK_SIZE + 2), CardView.SIZE.y * DeckView.RATIO - DeckView.FITTED_MARK_SIZE - 2)
+		small.add_child(mark)
+		marks += 1
+	if marks > 0:
+		for corner_name in ["FittingChip", "FittingChip2"]:
+			var corner:= small.find_child(corner_name, true, false)
+			if corner != null:
+				corner.hide()
+	var count:= int(entry.get("count", 1))
+	if count > 1:
+		var times:= UI.make_label("×%d" % count, 16)
+		times.add_theme_color_override("font_color", GOLD_COLOR)
+		times.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.08))
+		times.add_theme_constant_override("outline_size", 5)
+		times.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		times.position = CardView.SIZE * DeckView.RATIO - Vector2(34, 26)
+		small.add_child(times)
+	return column

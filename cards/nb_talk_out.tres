@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "語り尽くす"
+cost = 3
+exhaust = true
+nb_trick = "talk_out"
+extra_text = "敵全員（ボスも）が、次の2回の敵の番、何もしない。この戦闘のあいだ、自分のカードは使えない"

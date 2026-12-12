@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "蝙蝠になる"
+cost = 0
+draw = 1
+kin_trick = "bat"
+extra_text = "次の敵の番、受けるダメージは半分"

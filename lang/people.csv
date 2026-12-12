@@ -1,0 +1,1336 @@
+key,ja,en
+# ---------- notables.gd ----------
+notable.siegbert.title,"落ちぶれ騎士","the Fallen Knight"
+notable.siegbert.power,"酒びたり","Drink-Sodden"
+notable.siegbert.power_text,"強み: 先頭にいるあいだ、団全員の受けるダメージ −4（1発ごと。堅牢と同じ）\n弱み: 日当が 2倍。戦闘の最初の 2ターンは、自分のカードのコストが 1 高い",
+notable.siegbert.about,"へこんだ兜と、酒瓶。腕は、まだ錆びていない。","A dented helm and a bottle. The arm hasn't rusted yet."
+notable.siegbert.condition,"1枚目・2枚目の地図の町","Towns on the 1st and 2nd maps"
+notable.siegbert.hint,"戦の始まった町で、昼から飲んでいる","Drinking since noon in a town where the war just started"
+notable.siegbert.lines.hire,"昔は城があった。今は、この剣と、酒だけだ","I had a castle once. Now it's this sword and the drink."
+notable.siegbert.lines.promote,"ほう。まだ伸びるか、この腕も","Huh. Still room to grow in this arm."
+notable.siegbert.lines.ally_fall,"……若いのから、先に逝く。いつもそうだ","...The young ones go first. Always do."
+notable.siegbert.lines.fall,"城には、帰れなんだな","Never got back to the castle, did I."
+notable.ottmar.title,"隻眼の","One-Eye"
+notable.ottmar.power,"手ほどき","Tutelage"
+notable.ottmar.power_text,"強み: 団の ★1〜3 の傭兵は、生き延びたときの戦功が ＋3\n弱み: 年寄り。本人の攻撃のダメージ 0.6倍",
+notable.ottmar.about,"片目の年寄り。槍より、口のほうがよく動く。","A one-eyed old man. His mouth moves faster than his spear."
+notable.ottmar.condition,"どの町でも","Any town"
+notable.ottmar.hint,"どこの酒場にも、若いのに説教している年寄りがいる","Every tavern has an old man lecturing the young ones"
+notable.ottmar.lines.hire,"俺の言うとおりにすれば、三月は長生きできる","Do as I say and you'll live three months longer."
+notable.ottmar.lines.promote,"歳を取ると、こういうのは腰に来る","At my age, this sort of thing goes straight to the back."
+notable.ottmar.lines.ally_fall,"教えたはずだ。前に出すぎるなと","I told him. Don't push too far forward."
+notable.ottmar.lines.fall,"あとは、お前らでやれ。教えることは、もう無い","The rest is on you lot. Nothing left to teach."
+notable.heinz.title,"竜殺しの","the Dragonslayer"
+notable.heinz.power,"ほら吹き","Braggart"
+notable.heinz.power_text,"強み: 竜に自分でとどめを刺すか、頭目に自分で 2回とどめを刺すと（挑戦のあいだ数える）、本物になる（その場で ★5 まで昇進し、攻撃のダメージ 1.3倍）\n弱み: 言うほど強くない。本物になるまで、最大 HP 0.7倍・攻撃のダメージ 0.8倍",
+notable.heinz.about,"派手な羽根帽子と、大げさな剣。話は、聞くたびに大きくなる。","A gaudy plumed hat and an overblown sword. The story grows every time you hear it."
+notable.heinz.condition,"どの町でも（竜の目覚めの挑戦では、現れやすい）","Any town (more likely when the dragon wakes)"
+notable.heinz.hint,"竜のうわさが立つと、どこからか現れる","Wherever dragon rumors start, he turns up"
+notable.heinz.lines.hire,"竜？ ああ、三匹は殺したな。四匹だったかもしれん","Dragons? Sure, killed three. Might've been four."
+notable.heinz.lines.promote,"見たか。これが竜殺しの腕だ","See that? That's a dragonslayer's arm."
+notable.heinz.lines.ally_fall,"お、おい。話が違うぞ。こんなに危ないとは聞いてない","H-hey. That's not what we agreed. Nobody said it'd be this dangerous."
+notable.heinz.lines.fall,"……本当は、一匹も、殺してなかったんだ","...Truth is, I never killed a single one."
+notable.heinz.lines.fall_proven,"今度こそ、本当に殺した。そう書いておいてくれ","This time I really killed it. Write that down."
+notable.ilse.title,"黒旗の","of the Black Banner"
+notable.ilse.power,"元・副長","Former Lieutenant"
+notable.ilse.power_text,"強み: 人間の兵士・野盗・黒旗団に与えるダメージ ＋6（団のほかの者も ＋3）。自分が生きているあいだ、団の日当の合計が 3割安い\n弱み: それ以外の敵に与えるダメージ 0.7倍",
+notable.ilse.about,"黒い旗を、まだ手放さない。兵のまとめ方を知っている。","She still won't let go of the black banner. She knows how to keep soldiers in line."
+notable.ilse.condition,"黒旗団の襲来をクリアした記録があるとき。2枚目からあとの地図の町","When you have beaten the Black Banner calamity before. Towns from the 2nd map on"
+notable.ilse.hint,"黒い旗が折れたあと、行き場を無くした者がいる","After the black banner fell, someone was left with nowhere to go"
+notable.ilse.lines.hire,"負けた側に付く義理は無い。あんたは、勝った","I owe the losing side nothing. You won."
+notable.ilse.lines.promote,"副長より上は、初めてだ","Never been higher than lieutenant."
+notable.ilse.lines.ally_fall,"名簿に線を引け。泣くのは、仕事のあとだ","Strike the name off the roster. Cry after the job."
+notable.ilse.lines.fall,"黒い旗の下よりは、ましな死に場所だった","Better place to die than under the black banner."
+notable.gunhild.title,"熊殺しの","the Bearslayer"
+notable.gunhild.power,"厚い体","Thick Hide"
+notable.gunhild.power_text,"強み: 生まれつき、堅牢 3（ほかの堅牢と足し算）。最大 HP 1.5倍\n弱み: 鈍い。本人のカードのコスト ＋1（コスト 0 のカードは除く）",
+notable.gunhild.about,"北の女。熊の毛皮は、買った物ではない。","A woman of the north. She didn't buy that bearskin."
+notable.gunhild.condition,"北の民が現れるようになってから。どの町でも","Once the northerners have appeared. Any town"
+notable.gunhild.hint,"北の舟が来るようになってから、見かける","Seen around since the northern boats started coming"
+notable.gunhild.lines.hire,"……","..."
+notable.gunhild.lines.promote,"……ん","...Mm."
+notable.gunhild.lines.ally_fall,"……","..."
+notable.gunhild.lines.fall,"……熊のほうが、強かった","...The bear was stronger."
+notable.wenzel.title,"帳簿係の","the Bookkeeper"
+notable.wenzel.power,"元・徴税吏","Former Tax Collector"
+notable.wenzel.power_text,"強み: 団にいるあいだ、契約金が 5割増え、町で買う物が 3割安い\n弱み: 戦えない（昇進しない）。日当が 2倍。最大 HP が少なく、さらに半分",
+notable.wenzel.about,"痩せた男。帳簿と羽根ペンを、槍より大事に抱えている。","A thin man. He holds his ledger and quill dearer than his spear."
+notable.wenzel.condition,"どの町でも","Any town"
+notable.wenzel.hint,"どこの町にも、数を数えている男がいる","Every town has a man counting things"
+notable.wenzel.lines.hire,"戦は苦手だ。だが、あんたの帳簿は、見ていられない","I'm no good at war. But I can't stand to look at your books."
+notable.wenzel.lines.ally_fall,"……数は、合っている。合っているのが、嫌になる","...The numbers add up. I hate that they add up."
+notable.wenzel.lines.fall,"帳簿の、最後の頁は……自分で、付けてくれ","The last page of the ledger... you'll have to write it yourself."
+notable.lutz.title,"取り立て屋の","the Collector"
+notable.lutz.power,"金貸しの目付け","The Lender's Watchman"
+notable.lutz.power_text,"強み: 団が赤字のあいだは、日当が要らず（金貸しが払う）、本人の攻撃のダメージ ＋4。団にいるあいだ、借りられる限度が 3倍。去らない\n弱み: 団が黒字のあいだは、日当が 3倍",
+notable.lutz.about,"頭巾の男。短剣は、たいてい抜かずに済む。","A hooded man. His knife usually stays in its sheath."
+notable.lutz.condition,"団が赤字のときだけ","Only when the company is in the red"
+notable.lutz.hint,"帳簿の赤い団にだけ、寄ってくる","He only comes near companies with red ink in the books"
+notable.lutz.lines.hire,"金貸しの旦那に言われてね。あんたが死なないよう、見張れと","The moneylender sent me. Said to make sure you don't die."
+notable.lutz.lines.promote,"見張りのつもりが、すっかり団の人間だ","Came to watch you. Ended up one of the company."
+notable.lutz.lines.ally_fall,"……見張ってたのに、このざまだ","...I was watching, and still this."
+notable.lutz.lines.fall,"旦那には、うまく言っといてくれ。……利子は、まけないと思うが","Put in a good word with the boss. ...Don't think he'll waive the interest, though."
+notable.foundling.power,"恩義","Debt of Gratitude"
+notable.foundling.power_text,"強み: 団長の団でなら、日当が半分。昇進に要る戦功が 3少ない（1 より下にはならない）。最大 HP ＋2割\n弱み: ★1 で来る（育てないと弱い）",
+notable.foundling.about,"あの日の子供。もう、誰の後ろにも隠れない。","The child from that day. Hides behind no one now."
+notable.foundling.condition,"連続イベント「拾った子供」を、「一人前になる」まで進めた記録があるとき。どの町でも","When you have taken the chain event ""The Found Child"" as far as ""Grown Up"". Any town"
+notable.foundling.hint,"昔、道ばたで子供を拾ったことがあるなら","If you once picked up a child by the roadside"
+notable.foundling.lines.hire,"団長。今度は、荷物持ちじゃないよ","Captain. I'm not here to carry the bags this time."
+notable.foundling.lines.promote,"見てた？ ねえ、今の見てた？","Did you see? Hey, did you see that?"
+notable.foundling.lines.ally_fall,"……あの日、拾ってもらわなかったら、僕もああなってた","...If you hadn't picked me up that day, that'd be me."
+notable.foundling.lines.fall,"拾ってくれて、ありがとう。それだけ、言いたかった","Thanks for picking me up. That's all I wanted to say."
+notable.ekkehard.title,"百歩の","Hundred-Pace"
+notable.ekkehard.power,"的当て","Sharpshooter"
+notable.ekkehard.power_text,"強み: 遠隔の攻撃のダメージ ＋8\n弱み: ブロックのカードを持たない（基本のカードから外す）。最大 HP 0.7倍",
+notable.ekkehard.about,"酒場の的当てで、負けたことが無い。人を射るのは、的より簡単だと言う。","Never lost at tavern target-shooting. Says people are easier to hit than targets."
+notable.ekkehard.condition,"2枚目からの地図の町","Towns from the 2nd map on"
+notable.ekkehard.hint,"酒場の的当てに、だれも勝てない男がいる","There's a man nobody can beat at the tavern targets"
+notable.ekkehard.lines.hire,"的が大きくなるだけだ。外す理由が無い","The target just gets bigger. No reason to miss."
+notable.ekkehard.lines.promote,"弦を替えた。少し、遠くまで届く","New bowstring. Reaches a little farther."
+notable.ekkehard.lines.ally_fall,"……あの距離なら、止められた","...At that distance, I could have stopped it."
+notable.ekkehard.lines.fall,"近すぎた。最後まで、近いのは苦手だった","Too close. Never did like it close."
+notable.margarete.title,"戦場医の","the Field Surgeon"
+notable.margarete.power,"縫い針","Needle and Thread"
+notable.margarete.power_text,"強み: 団にいるあいだ、戦闘に勝つたび、生きている全員の HP が最大 HP の 25% 戻る\n弱み: 戦えない（昇進しない）。日当は ★4 と同じ。最大 HP が少なく、さらに半分",
+notable.margarete.about,"血の匂いのする所には、だいたいこの女がいる。縫い目は粗いが、よくふさがる。","Wherever there's the smell of blood, she's usually there. Rough stitches, but they hold."
+notable.margarete.condition,"どの町でも","Any town"
+notable.margarete.hint,"血の匂いのする町には、縫い針を持った女がいる","Towns that smell of blood have a woman with a needle"
+notable.margarete.lines.hire,"死なない程度に、縫ってあげる。死んだら知らない","I'll stitch you up enough to keep you alive. Die, and that's your business."
+notable.margarete.lines.promote,"あんたたち、よく生きてるわね","You lot are still alive. Good for you."
+notable.margarete.lines.ally_fall,"……間に合わなかった。次は、もっと早く呼んで","...Too late. Call me sooner next time."
+notable.margarete.lines.fall,"自分の傷は、縫えないのよ","Can't stitch my own."
+notable.bruno.title,"逃げ足の","the Runner"
+notable.bruno.power,"逃げ足","Fleet of Foot"
+notable.bruno.power_text,"強み: 雇う金が安く、日当は ★1 と同じ。逃げた次の戦闘では、恥を返すため本人に筋力 5\n弱み: HP が最大 HP の 5割を切ると、その戦闘から逃げる（死なない。その戦闘の戦功は入らない。次の戦闘には戻る）",
+notable.bruno.about,"三度の負け戦を、三度とも生きて帰った。理由は、聞かなくても分かる。","Lost three battles and walked home from all three. You don't need to ask how."
+notable.bruno.condition,"1枚目の地図の町","Towns on the 1st map"
+notable.bruno.hint,"負け戦の話になると、いちばん詳しい男がいる","When talk turns to lost battles, one man knows the most"
+notable.bruno.lines.hire,"生きて帰るのは得意だ。勝つのは、まあ、あんたらに任せる","Getting home alive is my specialty. Winning, well, I'll leave that to you."
+notable.bruno.lines.promote,"おかしいな。逃げてただけなのに","Funny. All I did was run."
+notable.bruno.lines.ally_fall,"だから言ったんだ。逃げろって","Told you. Run, I said."
+notable.bruno.lines.fall,"……逃げそびれた","...Didn't run fast enough."
+notable.bruno.lines.flee,"悪いな。今日は、ここまでだ","Sorry. That's it for me today."
+notable.joachim.title,"墓守の","the Grave Keeper"
+notable.joachim.power,"弔い","Last Rites"
+notable.joachim.power_text,"強み: 不死に与えるダメージ ＋10。仲間が死んだ戦闘では（★で増減）、そのあと本人に筋力 5（1戦に 1回）\n弱み: 不死でない敵に与えるダメージ 0.8倍",
+notable.joachim.about,"村の墓を、四十年掘ってきた。このところ、掘る前から土が割れている。","Forty years digging the village graves. Lately the earth splits before he digs."
+notable.joachim.condition,"不死が現れるようになってから。どの町でも","Once the undead have appeared. Any town"
+notable.joachim.hint,"墓の土が割れる村から、墓守が出てきた","A grave keeper came out of a village where the graves are cracking"
+notable.joachim.lines.hire,"死人の相手なら慣れてる。生きてる奴のほうが、よっぽど面倒だ","I'm used to the dead. The living are far more trouble."
+notable.joachim.lines.promote,"穴掘りの腕が、こんな所で役に立つとはな","Never thought grave-digging would come in handy here."
+notable.joachim.lines.ally_fall,"……ちゃんと埋めてやる。起きてこないように","...I'll bury you properly. So you don't get up."
+notable.joachim.lines.fall,"自分の穴は、だれが掘るんだろうな","Wonder who'll dig mine."
+notable.anselm.title,"双子の","the Twin"
+notable.anselm.power,"双子","Twins"
+notable.anselm.power_text,"強み: 2人で 1組（団の枠 2つ。雇うのも金も 2人いっしょ）。2人とも生きているあいだ、2人のカードはいつも【連携】がそろい、2人の攻撃のダメージ 1.2倍\n弱み: 片方が倒れると、もう片方は、その戦闘のあと団を去る",
+notable.anselm.about,"顔も、声も、剣の癖も同じ。見分けがつくのは、母親だけだったそうだ。","Same face, same voice, same habits with the sword. Only their mother could tell them apart, they say."
+notable.anselm.condition,"どの町でも","Any town"
+notable.anselm.hint,"酒場に、同じ顔が二つ並んでいる","Two identical faces side by side in the tavern"
+notable.anselm.lines.hire,"二人で一人前だ","Two of us make one proper man."
+notable.anselm.lines.promote,"おい、俺のほうが先だぞ","Hey, I got there first."
+notable.anselm.lines.ally_fall,"……おい。起きろ。起きろって","...Hey. Get up. I said get up."
+notable.anselm.lines.fall,"先に、行ってる","Going on ahead."
+notable.abel.title,"双子の","the Twin"
+notable.abel.power,"双子","Twins"
+notable.abel.power_text,"強み: 2人で 1組（アンゼルムと、いっしょに雇う）。2人とも生きているあいだ、2人のカードはいつも【連携】がそろい、2人の攻撃のダメージ 1.2倍\n弱み: 片方が倒れると、もう片方は、その戦闘のあと団を去る",
+notable.abel.about,"顔も、声も、斧の癖も同じ。見分けがつくのは、母親だけだったそうだ。","Same face, same voice, same habits with the axe. Only their mother could tell them apart, they say."
+notable.abel.condition,"アンゼルムといっしょに","Together with Anselm"
+notable.abel.hint,"酒場に、同じ顔が二つ並んでいる","Two identical faces side by side in the tavern"
+notable.abel.lines.hire,"一人で二人前だ","One of me is worth two."
+notable.abel.lines.promote,"おい、俺のほうが先だぞ","Hey, I got there first."
+notable.abel.lines.ally_fall,"……おい。起きろ。起きろって","...Hey. Get up. I said get up."
+notable.abel.lines.fall,"先に、行ってる","Going on ahead."
+notable.dorothea.title,"子守歌の","of the Lullaby"
+notable.dorothea.power,"子守歌","Lullaby"
+notable.dorothea.power_text,"強み: 戦闘の初めに、敵全員に弱体 3 と脆化 2\n弱み: 最大 HP が半分",
+notable.dorothea.about,"異端の村の生き残り。ばあさんに習った歌を、意味も知らずに歌う。","A survivor of a heretic village. Sings the songs her grandmother taught her without knowing what they mean."
+notable.dorothea.condition,"異端の徒が現れるようになってから。どの町でも","Once the heretics have appeared. Any town"
+notable.dorothea.hint,"焼けた村の生き残りが、町に流れてきた","A survivor of a burned village has drifted into town"
+notable.dorothea.lines.hire,"歌っていれば、いいんでしょう。ばあさんも、そう言ってた","I just have to sing, right? That's what Granny said too."
+notable.dorothea.lines.promote,"声が、前より遠くまで届く","My voice carries farther than before."
+notable.dorothea.lines.ally_fall,"……眠ったのよ。そう思うことにする","...They're asleep. That's what I'll tell myself."
+notable.dorothea.lines.fall,"まだ、最後の節を、教わってない","I never learned the last verse."
+notable.reinhard.title,"一発屋の","One-Shot"
+notable.reinhard.power,"一発屋","One-Shot Wonder"
+notable.reinhard.power_text,"強み: 戦闘ごとに、本人の最初の攻撃のダメージが 3.5倍\n弱み: それより後の攻撃のダメージ 0.6倍",
+notable.reinhard.about,"最初の一本だけは、だれにも負けない。二本目からは、ふつうの射手だ。","Nobody beats his first arrow. From the second on, he's an ordinary archer."
+notable.reinhard.condition,"2枚目からの地図の町","Towns from the 2nd map on"
+notable.reinhard.hint,"一本目だけ、やたらと当たる射手がいる","There's an archer whose first arrow always lands"
+notable.reinhard.lines.hire,"最初の一本を、見ててくれ。それで十分だ","Watch the first arrow. That's all you need."
+notable.reinhard.lines.promote,"二本目も、少しはましになったか","Second arrow's gotten a little better, maybe."
+notable.reinhard.lines.ally_fall,"一本目で、止めるべきだった","Should have stopped it with the first."
+notable.reinhard.lines.fall,"……二本目は、やっぱり、だめだな","...Second arrow's no good after all."
+notable.glick.title,"拾い屋の","the Scavenger"
+notable.glick.power,"拾い屋","Scavenger"
+notable.glick.power_text,"強み: 戦闘のあと、必ず、落とす物が 1つ増える（その戦闘の敵の物から）。日当は ★1 と同じ（干し肉でいい）\n弱み: 打たれ弱い。最大 HP が半分",
+notable.glick.about,"山が崩れて、群れからはぐれた小鬼。人の言葉を、半分くらい話す。","A goblin cut off from his pack when the mountain fell in. Speaks about half the human tongue."
+notable.glick.condition,"緑肌が現れるようになってから。どの町でも","Once the greenskins have appeared. Any town"
+notable.glick.hint,"酒場の裏で、小鬼が残飯をあさっている","Behind the tavern, a goblin picks through the scraps"
+notable.glick.lines.hire,"メシ、くれる？ なら、拾う。なんでも拾う","Food, you give? Then I pick. Pick anything."
+notable.glick.lines.promote,"グリック、えらくなった？","Glick, big now?"
+notable.glick.lines.ally_fall,"……あいつの靴、もらっていい？","...His boots, I take?"
+notable.glick.lines.fall,"山、帰りたかった","Mountain. Want go home."
+notable.gottfried.title,"無敗の","the Unbeaten"
+notable.gottfried.power,"無敗","Unbeaten"
+notable.gottfried.power_text,"強み: 敵が 1体だけのとき（一騎打ち・残り 1体になった戦闘）、本人の攻撃のダメージ 2倍、受けるダメージ 4割減\n弱み: 敵が 3体以上のとき、本人の攻撃のダメージ 0.7倍、受けるダメージ 1.3倍",
+notable.gottfried.about,"辺境の町の闘技の輪で、二十年負けなかった男。剣は古いが、手入れだけは誰より念入りだ。","Unbeaten for twenty years in a frontier town's fighting ring. Old sword, but nobody keeps a blade better."
+notable.gottfried.condition,"一騎打ちで無敗のゴットフリートを倒した記録があるとき。どの町でも","When you have beaten Gottfried the Unbeaten in a Duel. Any town"
+notable.gottfried.hint,"闘技の輪で、二十年負けなかった男がいるらしい","They say a man went twenty years unbeaten in the fighting ring"
+notable.gottfried.lines.hire,"負けたのは初めてだ。お前の下でなら、次も勝てそうだ","First time I've lost. Under you, I might win the next one."
+notable.gottfried.lines.promote,"まだ上があるのか。面白い","There's more above this? Interesting."
+notable.gottfried.lines.ally_fall,"……一騎打ちなら、あいつは勝っていた","...In a duel, he'd have won."
+notable.gottfried.lines.fall,"無敗、か。……名ばかりだったな","Unbeaten, eh. ...Just a name, in the end."
+notable.friend_lines.0,"また会ったな、団長","We meet again, Captain."
+notable.friend_lines.1,"まだ生きてたか。お互いにな","Still alive? Same here."
+notable.friend_lines.2,"あんたの団の飯は、まずかった。……席は、空いてるか","Your company's food was terrible. ...Got a seat open?"
+notable.friend_lines.3,"鎧は売っちまった。腕は、売ってない","Sold the armor. Didn't sell the arm."
+notable.friend_lines.4,"名簿の、前と同じ行に書いてくれ","Put me on the same line of the roster as before."
+notable.friend_lines.5,"墓に入りそこねてね。もう一働きするさ","Missed my grave. One more job, then."
+# ---------- traits.gd ----------
+trait.tough.name,"頑丈","Tough"
+trait.tough.text,"最大 HP ＋4","Max HP +4"
+trait.strong.name,"怪力","Strong"
+trait.strong.text,"カードの攻撃のダメージ ＋1","Card attack damage +1"
+trait.nimble.name,"俊敏","Nimble"
+trait.nimble.text,"この傭兵が関わる並び替えは、エナジーがかからない","Repositions involving this merc cost no Energy"
+trait.thrifty.name,"倹約家","Thrifty"
+trait.thrifty.text,"日当 −2（最低 1）","Wage −2 (min 1)"
+trait.learner.name,"物覚えが良い","Quick Learner"
+trait.learner.text,"戦闘を生き延びたときの戦功が ＋2（普通は ＋1）","+2 Merit when surviving a battle (normally +1)"
+trait.iron_stomach.name,"鉄の胃","Iron Stomach"
+trait.iron_stomach.text,"毒にならない","Immune to Poison"
+trait.big_boned.name,"骨太","Big-Boned"
+trait.big_boned.text,"生まれつきの装甲 ＋3","Natural Armor +3"
+trait.sharp_eyed.name,"目が良い","Sharp-Eyed"
+trait.sharp_eyed.text,"遠隔の攻撃のダメージ ＋1","Ranged attack damage +1"
+trait.sickly.name,"病弱","Sickly"
+trait.sickly.text,"最大 HP −3","Max HP −3"
+trait.coward.name,"臆病","Coward"
+trait.coward.text,"先頭にいるあいだ、カードの攻撃のダメージ −2","Card attack damage −2 while at the front"
+trait.clumsy.name,"鈍重","Clumsy"
+trait.clumsy.text,"この傭兵が関わる並び替えは、エナジーが 1 多くかかる","Repositions involving this merc cost 1 more Energy"
+trait.greedy.name,"欲張り","Greedy"
+trait.greedy.text,"日当 ＋3","Wage +3"
+trait.glutton.name,"大食い","Glutton"
+trait.glutton.text,"日当 ＋2","Wage +2"
+trait.drunk.name,"酒飲み","Drunkard"
+trait.drunk.text,"戦闘の最初のターン、カードのダメージとブロック −2","First turn of battle: card damage and Block −2"
+trait.awkward.name,"不器用","Ham-Fisted"
+trait.awkward.text,"コスト 2 以上のカードのダメージとブロック −2","Damage and Block of cards costing 2+ −2"
+trait.squeamish.name,"血が苦手","Squeamish"
+trait.squeamish.text,"味方が倒れると、自分に弱体 2","When an ally falls, gains Weak 2"
+trait.first_strike.name,"先手必勝","Strikes First"
+trait.first_strike.text,"自分のターンで最初に使われるカードがこの傭兵のものなら、ダメージとブロック ＋3","If the first card played on your turn is this merc's, its damage and Block +3"
+trait.rearguard.name,"しんがり","Rearguard"
+trait.rearguard.text,"この傭兵のカードを使ってエナジーがちょうど 0 になるなら、ダメージとブロック ＋3","If playing this merc's card leaves exactly 0 Energy, its damage and Block +3"
+trait.cornered.name,"追い込まれると強い","Cornered Beast"
+trait.cornered.text,"自分の HP が半分以下のあいだ、カードのダメージとブロック ＋2","While own HP is half or less, card damage and Block +2"
+trait.careful.name,"慎重","Careful"
+trait.careful.text,"自分の HP が満タンのあいだ、カードのダメージとブロック ＋2","While own HP is full, card damage and Block +2"
+trait.finisher.name,"止め刺し","Finisher"
+trait.finisher.text,"HP が半分以下の敵に与えるダメージ ＋3","+3 damage to enemies at half HP or less"
+trait.opener.name,"出鼻をくじく","Opener"
+trait.opener.text,"HP が満タンの敵に与えるダメージ ＋3","+3 damage to enemies at full HP"
+trait.teamwork.name,"連携好き","Team Player"
+trait.teamwork.text,"同じターンの直前に使われたカードが別の傭兵のものなら、ダメージとブロック ＋2","If the card just before it this turn was another merc's, damage and Block +2"
+trait.lone.name,"一匹狼","Loner"
+trait.lone.text,"列で隣に生きている味方がいないとき、カードのダメージとブロック ＋3","With no living ally next to them in line, card damage and Block +3"
+trait.enduring.name,"長丁場に強い","Stayer"
+trait.enduring.text,"4ターン目から、カードのダメージとブロック ＋2","From turn 4, card damage and Block +2"
+trait.firebrand.name,"火事場の力","Fire in the Blood"
+trait.firebrand.text,"味方が倒れるたび（★で増減）、その戦闘のあいだ筋力 ＋3","Each time an ally falls (scales with ★), +3 Strength for that battle"
+trait.showoff.name,"目立ちたがり","Show-Off"
+trait.showoff.text,"先頭にいるあいだ、カードのダメージとブロック ＋2","While at the front, card damage and Block +2"
+trait.support.name,"縁の下","Unsung"
+trait.support.text,"先頭にいないあいだ、ほかの味方に与えるブロック ＋3","While not at the front, Block given to other allies +3"
+trait.lonely.name,"寂しがり","Lonely"
+trait.lonely.text,"列で隣に生きている味方がいないとき、カードのダメージとブロック −2","With no living ally next to them in line, card damage and Block −2"
+trait.bored.name,"飽きっぽい","Easily Bored"
+trait.bored.text,"4ターン目から、カードのダメージとブロック −1","From turn 4, card damage and Block −1"
+# ---------- backgrounds.gd ----------
+background.farmer.name,"元農夫","Ex-Farmer"
+background.farmer.text,"最大 HP ＋3","Max HP +3"
+background.hunter.name,"猟師","Huntsman"
+background.woodcutter.name,"木こり","Woodcutter"
+background.smith.name,"鍛冶屋の息子","Smith's Son"
+background.smith.text,"持っている武器のダメージ ＋1（ブロック・装甲には足さない）","Carried weapon damage +1 (not Block or Armor)"
+background.woodcutter.text,"生まれつきの装甲 ＋2","Natural Armor +2"
+background.fisher.text,"道具袋の品が手に入る割合 ＋10%（団に何人いても 1人ぶん）","+10% chance to find Pouch items (just once, however many you have)"
+background.performer.text,"町で売る値段 ＋5%（団に何人いても 1人ぶん）","Town sell prices +5% (just once, however many you have)"
+background.shepherd.text,"獣と戦うとき、最初のターンに自分に 4ブロック","When fighting beasts, gains 4 Block on the first turn"
+background.sailor.text,"最大 HP ＋2","Max HP +2"
+background.fisher.name,"漁師","Fisher"
+background.gravedigger.name,"墓掘り","Gravedigger"
+background.gravedigger.text,"不死に与えるダメージ ＋2","+2 damage to the undead"
+background.deserter.name,"脱走兵","Deserter"
+background.deserter.text,"最初から戦功 1、日当 ＋2","Starts with 1 Merit, wage +2"
+background.noble.name,"没落貴族","Fallen Noble"
+background.noble.text,"並の武器を 1つ持って来る（自分の系統の物）、日当 ＋3","Brings one Common weapon (of their own Line), wage +3"
+background.performer.name,"旅芸人","Traveling Player"
+background.monk.name,"修道士くずれ","Lapsed Monk"
+background.monk.text,"魔法の使い手に与えるダメージ ＋2","+2 damage to magic users"
+background.convict.name,"元囚人","Ex-Convict"
+background.convict.text,"雇う金が 15% 安い","15% cheaper to hire"
+background.merc_child.name,"傭兵の子","Merc's Child"
+background.merc_child.text,"最初から戦功 1","Starts with 1 Merit"
+background.miner.name,"鉱夫","Miner"
+background.miner.text,"最大 HP ＋2","Max HP +2"
+background.guardsman.name,"元衛兵","Ex-Guardsman"
+background.guardsman.text,"生まれつきの装甲 ＋2","Natural Armor +2"
+background.peddler.name,"薬売り","Medicine Peddler"
+background.peddler.text,"戦闘に勝つたび、この傭兵の HP が 2 回復する","Recovers 2 HP after each battle won"
+background.shepherd.name,"羊飼い","Shepherd"
+background.sailor.name,"元船乗り","Ex-Sailor"
+background.cook.name,"料理番","Camp Cook"
+background.cook.text,"戦闘に勝つたび、全員の HP が 1 回復する","Everyone recovers 1 HP after each battle won"
+background.courier.name,"伝令","Courier"
+# ---------- epithets.gd ----------
+epithet.foundling.name,"拾われ子の","the Foundling"
+epithet.foundling.how,"拾われた子供が、団で一人前になる（連続イベント「拾った子供」）","A found child grows up in the company (chain event ""The Found Child"")"
+epithet.half_twin.name,"片割れの","the Other Half"
+epithet.half_twin.how,"双子の片方が倒れる（名のある傭兵の双子だけ）","One twin falls (Named Mercenary twins only)"
+epithet.dragon_slayer.name,"竜殺しの","the Dragonslayer"
+epithet.dragon_slayer.how,"古い竜の胴か若い飛竜に、とどめを刺す","Land the killing blow on an old dragon's body or a young wyvern"
+epithet.head_taker.name,"大将首の","the Headtaker"
+epithet.head_taker.how,"頭目に、とどめを刺す（竜を除く）","Land the killing blow on a leader (not dragons)"
+epithet.debt_dodger.name,"踏み倒しの","the Defaulter"
+epithet.debt_dodger.how,"取り立て人（鉄帳のアルブレヒト）に、とどめを刺す","Land the killing blow on a debt collector"
+epithet.undying.name,"不死身の","the Undying"
+epithet.undying.how,"自分の HP が 3 以下で戦闘に勝つ","Win a battle with 3 HP or less"
+epithet.hundred.name,"百人斬りの","the Hundred-Slayer"
+epithet.hundred.how,"とどめを刺した敵が、累計 20体に達する","Reach 20 killing blows in total"
+epithet.iron_wall.name,"鉄壁の","the Iron Wall"
+epithet.iron_wall.how,"1回の戦闘で、ブロックと装甲で合わせて 50 以上のダメージを防ぐ","Stop 50+ damage with Block and Armor in one battle"
+epithet.avenger.name,"仇討ちの","the Avenger"
+epithet.avenger.how,"その戦闘で味方を倒した敵に、とどめを刺す","Land the killing blow on the enemy that killed an ally in that battle"
+epithet.serpent_slayer.name,"蛇殺しの","the Serpent-Slayer"
+epithet.serpent_slayer.how,"？？？","???"
+epithet.tenacious.name,"しぶとい","the Stubborn"
+epithet.tenacious.how,"団で最後の 1人として戦闘に勝つ","Win a battle as the company's last one standing"
+epithet.mourner.name,"看取りの","the Mourner"
+epithet.mourner.how,"同じ戦闘で、味方が倒れるのを、合わせて 3回見る","See allies fall 3 times in one battle"
+epithet.witch_hunter.name,"魔女狩りの","the Witch-Hunter"
+epithet.witch_hunter.how,"魔法の使い手（森の魔女、死霊術師、吸血鬼）に、とどめを刺す","Land the killing blow on a magic user (forest witch, necromancer, vampire)"
+epithet.beast_slayer.name,"獣殺しの","the Beast-Slayer"
+epithet.beast_slayer.how,"熊か人食い熊に、とどめを刺す","Land the killing blow on a bear or a man-eater"
+epithet.quick.name,"早業の","the Quick-Handed"
+epithet.quick.how,"1ターンのうちに、自分で敵を 2体倒す","Kill 2 enemies yourself in one turn"
+epithet.first_spear.name,"一番槍の","the First Spear"
+epithet.first_spear.how,"戦闘の最初のターンに、自分で敵を倒す。これを 3回","Kill an enemy yourself on the first turn of battle. Do it 3 times"
+epithet.unscathed.name,"無傷の","the Unscathed"
+epithet.unscathed.how,"3回続けて、HP にダメージを受けずに戦闘に勝つ","Win 3 battles in a row without taking HP damage"
+epithet.penniless.name,"文無しの","the Penniless"
+epithet.penniless.how,"団が赤字のまま、3回続けて戦闘を生き延びる","Survive 3 battles in a row while the company is in the red"
+epithet.rearguard.name,"殿の","the Rearguard"
+epithet.rearguard.how,"団のいちばん後ろで、5回続けて戦闘を生き延びる","Survive 5 battles in a row at the very rear of the company"
+epithet.old_hand.name,"古強者の","the Grizzled"
+epithet.old_hand.how,"8回の戦闘を生き延びる","Survive 8 battles"
+epithet.duel_champion.name,"勝ち抜きの","the Champion"
+epithet.duel_champion.how,"町の一騎打ちで、5人を勝ち抜く","Win 5 Duels in a row in a town"
+# ---------- perks.gd ----------
+perk.shield_sense.name,"盾の心得","Shield Sense"
+perk.shield_sense.text,"自分が先頭にいるあいだ、攻撃で受けるダメージ −{n}（1回ごと）","While at the front, damage taken from attacks −{n} (each hit)"
+perk.cut_in.name,"斬り込み","Cut In"
+perk.cut_in.text,"敵の先頭に与えるダメージ ＋3","+3 damage to the enemy front"
+perk.spear_range.name,"間合い","Spacing"
+perk.spear_range.text,"自分が先頭にいないあいだ、攻撃のダメージ ＋2","While not at the front, attack damage +2"
+perk.raised_banner.name,"掲げた旗","Raised Banner"
+perk.raised_banner.text,"自分の隣にいる味方の、攻撃のダメージ ＋{n}","Allies next to them get +{n} attack damage"
+perk.long_range.name,"遠間","Long Range"
+perk.long_range.text,"自分が味方の列のいちばん後ろにいるあいだ、攻撃のダメージ ＋{n}（最初の 1発だけ）","While at the very rear of your line, attack damage +{n} (first hit only)"
+perk.poison_lore.name,"毒の心得","Poison Lore"
+perk.poison_lore.text,"毒を受けている敵に与えるダメージ ＋{n}","+{n} damage to poisoned enemies"
+perk.heavy_armor.name,"重装","Heavy Plate"
+perk.heavy_armor.text,"生まれつきの装甲 ＋10","Natural Armor +10"
+perk.unyielding.name,"不屈","Unyielding"
+perk.unyielding.text,"自分のターンの最初に、自分に 4 ブロック","At the start of your turn, gain 4 Block"
+perk.guardian.name,"庇護","Guardian"
+perk.guardian.text,"自分のカードで、ほかの味方に与えるブロック ＋4","Block their cards give other allies +4"
+perk.brawn.name,"剛力","Brawn"
+perk.brawn.text,"自分のカードの攻撃のダメージ ＋3","Their cards' attack damage +3"
+perk.follow_up.name,"追い打ち","Follow-Up"
+perk.follow_up.text,"自分のカードで敵を倒すと、エナジー ＋1（1ターンに 1回）","Killing an enemy with their card gives +1 Energy (once per turn)"
+perk.reckless_form.name,"捨て身の型","Reckless Stance"
+perk.reckless_form.text,"生まれつきの装甲が半分になり、攻撃のダメージ ＋6","Natural Armor halved, attack damage +6"
+perk.victory_cry.name,"勝ち鬨","Victory Cry"
+perk.victory_cry.text,"自分のカードで敵を倒すと、1枚引く（1ターンに 1回）","Killing an enemy with their card draws 1 card (once per turn)"
+perk.long_shaft.name,"長柄","Long Shaft"
+perk.long_shaft.text,"自分のカードの射程が 3 になる（先頭から 3番目まで届く）","Their cards' Reach becomes 3 (hits up to 3rd from the front)"
+perk.pierce.name,"盾抜き","Through the Guard"
+perk.pierce.text,"自分のカードの攻撃は、相手のブロックを半分だけ無視する","Their attacks ignore half of the target's Block"
+perk.vanguard.name,"先駆け","Spearhead"
+perk.vanguard.text,"戦闘の最初のターンだけ、攻撃のダメージ ＋5","First turn of battle only: attack damage +5"
+perk.standard.name,"旗印","Standard"
+perk.standard.text,"戦闘の開始時、味方全員に筋力 1","At the start of battle, all allies gain 1 Strength"
+perk.tactics.name,"采配","Tactics"
+perk.tactics.text,"自分のターンごとに、最初の並び替え 1回はエナジーがかからない","Each of your turns, the first Reposition costs no Energy"
+perk.protector.name,"守り手","Protector"
+perk.protector.text,"自分のカードで、ほかの味方に与えるブロック ＋4","Block their cards give other allies +4"
+perk.deft_command.name,"采配の妙","Deft Command"
+perk.deft_command.text,"味方が技のカードを使うたび、1枚引く（1ターンに 1度）","Each time an ally plays a Technique card, draw 1 (once per turn)"
+perk.hawk_eye.name,"鷹の目","Hawk Eye"
+perk.hawk_eye.text,"自分のカードの攻撃のダメージ ＋2","Their cards' attack damage +2"
+perk.bodkin.name,"貫き矢","Bodkin"
+perk.bodkin.text,"自分のカードの攻撃は、相手のブロックを無視する","Their attacks ignore the target's Block"
+perk.one_shot.name,"一射必殺","One Shot, One Kill"
+perk.one_shot.text,"コスト 2 以上のカードの攻撃のダメージ ＋6","Attack damage of cards costing 2+ +6"
+perk.venom.name,"毒使い","Venomous"
+perk.venom.text,"自分のカードで付ける毒 ＋2","Poison applied by their cards +1"
+perk.sleight.name,"早業","Quick Hands"
+perk.sleight.text,"自分のターンごとに、自分の最初のカード 1枚のコスト −1","Each of your turns, their first card costs 1 less"
+perk.weak_point.name,"弱点看破","Weak Point"
+perk.weak_point.text,"脆弱の相手に与えるダメージ ＋4","+4 damage to Vulnerable targets"
+perk.foresight.name,"先読み","Foresight"
+perk.foresight.text,"自分のターンの最初に、1枚多く引く","Draw 1 more card at the start of your turn"
+perk.wild_blood.name,"荒ぶる血","Wild Blood"
+perk.wild_blood.text,"HP が満タンでないあいだ、攻撃のダメージ ＋{n}","While HP isn't full, attack damage +{n}"
+perk.adversity.name,"逆境","Adversity"
+perk.adversity.text,"HP が半分以下のあいだ、攻撃のダメージ ＋5","While HP is half or less, attack damage +5"
+perk.blood_thirst.name,"血の渇き","Bloodthirst"
+perk.blood_thirst.text,"自分のカードで敵を倒すと、HP を 4 回復","Killing an enemy with their card restores 4 HP"
+perk.pain_power.name,"痛みを力に","Pain into Power"
+perk.pain_power.text,"敵の攻撃で HP にダメージを受けるたび、自分に筋力 1","Each time an enemy attack deals HP damage to them, gain 1 Strength"
+perk.mobility.name,"機動","Mobility"
+perk.mobility.text,"自分のカードで敵の位置を動かすたび、自分に 3 ブロック（1ターンに 1回）","Each time their card moves an enemy, gain 3 Block (once per turn)"
+perk.momentum.name,"勢い","Momentum"
+perk.momentum.text,"自分が位置を変えたターンのあいだ、攻撃のダメージ ＋4","On a turn they changed position, attack damage +4"
+perk.pursuit.name,"追撃","Pursuit"
+perk.pursuit.text,"自分のカードで敵の位置を動かすたび、その敵に 3 ダメージ（1ターンに 1回）","Each time their card moves an enemy, deal 3 damage to it (once per turn)"
+perk.nimble_feet.name,"身軽","Light-Footed"
+perk.nimble_feet.text,"自分が関わる並び替えは、エナジーがかからない","Repositions involving them cost no Energy"
+perk.ambush.name,"待ち伏せ","Ambush"
+perk.ambush.text,"戦闘の開始時に、集中 {n} を得る","At the start of battle, gain Concentration {n}"
+perk.composure.name,"沈着","Composure"
+perk.composure.text,"自分のターンの最初に、集中 4 を得る","At the start of their turn, gain Concentration 4"
+perk.honed.name,"研ぎ澄まし","Honed"
+perk.honed.text,"集中を得るたび、さらに ＋2","Whenever they gain Concentration, gain 2 more"
+perk.first_strike.name,"初太刀","First Cut"
+perk.first_strike.text,"HP が満タンの相手に与えるダメージ ＋6","+6 damage to targets at full HP"
+perk.rg_opening.name,"隙を突く","Opening"
+perk.rg_opening.text,"【動かされた】か【怯んだ】敵への攻撃のダメージ ＋2","+2 attack damage to [Moved] or [Staggered] enemies"
+perk.rg_many_hands.name,"手数","Many Hands"
+perk.rg_many_hands.text,"何回も当たる攻撃の、1発目のダメージ ＋2","First hit of a multi-hit attack +2 damage"
+perk.rg_light.name,"身軽","Light-Footed"
+perk.rg_light.text,"自分のターンごとに、最初の並び替え 1回はエナジーがかからない","Each of your turns, the first Reposition costs no Energy"
+perk.rg_vitals.name,"急所狙い","Go for the Vitals"
+perk.rg_vitals.text,"脆弱の相手に与えるダメージ ＋3","+3 damage to Vulnerable targets"
+perk.rg_venom_craft.name,"毒の扱い","Venom Craft"
+perk.rg_venom_craft.text,"自分のカードで付ける毒 ＋{n}","Poison applied by their cards +{n}"
+perk.rg_thick_venom.name,"濃い毒","Thick Venom"
+perk.rg_thick_venom.text,"自分のカードで付ける毒 ＋2","Poison applied by their cards +1"
+perk.rg_venom_body.name,"毒に慣れた体","Venom-Hardened"
+perk.rg_venom_body.text,"自分は毒を受けない","Immune to Poison"
+perk.rg_venom_eye.name,"毒の見立て","Venom Eye"
+perk.rg_venom_eye.text,"毒を受けている敵に与えるダメージ ＋2","+2 damage to poisoned enemies"
+perk.rg_sticky.name,"手癖","Sticky Fingers"
+perk.rg_sticky.text,"戦闘の始めに、盗品 ＋{n}","Win a battle: reward +{n}%"
+perk.rg_appraiser.name,"目利き","Appraiser"
+perk.rg_appraiser.text,"敵が物を落とす割合 ＋15%","Enemy drop chance for items +15%"
+perk.rg_quick.name,"すばしこさ","Quickness"
+perk.rg_quick.text,"戦闘の開始時に、回避 2 を得る","At the start of battle, gain Dodge 1"
+perk.rg_glib.name,"口八丁","Silver Tongue"
+perk.rg_glib.text,"町で買う物が 2割安い（団に 1人いれば効く）","Town purchases 10% cheaper (one in the company is enough)"
+perk.en_install.name,"据え付け","Well-Set"
+perk.en_install.text,"自分が置く柵の HP ＋{n}%","Fences they build +{n}% HP"
+perk.en_quick_build.name,"手早い普請","Quick Work"
+perk.en_quick_build.text,"柵を置くカードのコスト −1（自分のターンごとに 1回）","Fence cards cost 1 less (once per your turn)"
+perk.en_sturdy_timber.name,"頑丈な材","Tough Timber"
+perk.en_sturdy_timber.text,"自分が置く柵は、堅牢 1 を持つ（1発ごとに受けるダメージ −1）","Their fences have Sturdy 1 (−1 damage from each hit)"
+perk.en_defender.name,"籠城の構え","Hold the Walls"
+perk.en_defender.text,"柵が立っているあいだ、自分のターンの初めに、味方全員にブロック 2","While a fence stands, at the start of your turn, all allies gain 2 Block"
+perk.en_trap_hand.name,"仕込みの手","Trapsmith"
+perk.en_trap_hand.text,"自分が仕掛ける罠のダメージ ＋{n}","Their traps deal +{n} damage"
+perk.en_many_traps.name,"多く仕掛ける","More Traps"
+perk.en_many_traps.text,"1つのマスに、罠を 2つまで置ける","Up to 2 traps on one tile"
+perk.en_sharp_teeth.name,"鋭い歯","Sharp Teeth"
+perk.en_sharp_teeth.text,"自分の罠のダメージ ＋4","Their traps deal +4 damage"
+perk.en_lookout.name,"見張り","On Watch"
+perk.en_lookout.text,"罠が発動すると、次の自分のターンに 1枚多く引く","When a trap springs, draw 1 more card next turn"
+perk.en_fuse_line.name,"火薬の心得","Powder Lore"
+perk.en_fuse_line.text,"自分が置く火薬樽のダメージ ＋{n}","Their powder kegs deal +{n} damage"
+perk.en_fire_care.name,"火の扱い","Careful with Fire"
+perk.en_fire_care.text,"自分の火薬で、自分も味方も傷つかない","Their own powder never hurts them or their allies"
+perk.en_big_powder.name,"大きな火薬","Big Charge"
+perk.en_big_powder.text,"自分の火薬樽が爆ぜたとき、両隣のダメージが、その敵と同じになる","When their keg blows, both neighbors take the same damage as the target"
+perk.en_packing.name,"詰め込み","Packed Tight"
+perk.en_packing.text,"自分が置く火薬樽のダメージ ＋30%","Their powder kegs deal +30% damage"
+# 追加要素 350・351番: 作り直した道の特性
+perk.sw_parry_lore.name,"受け流しの心得","Parry Lore"
+perk.sw_parry_lore.text,"受け流しが働くと、次の自分のターンに 1枚多く引く（1ターンに {n}回まで）","When their Parry triggers, draw 1 more card next turn (up to {n} times per turn)"
+perk.sw_parry_lore.text5,"。働いたあと、受け流し ＋2",". After it triggers, gain 2 Parry"
+perk.cv_charge_lore.name,"突撃の心得","Charge Lore"
+perk.cv_charge_lore.text,"「先頭へ駆ける」とき、進んだマス 1つにつき、自分に {n} ブロック","When they Charge to the Front, gain {n} Block per space moved"
+perk.sp_break_lore.name,"崩しの心得","Breaker's Lore"
+perk.sp_break_lore.text,"自分のカードで敵を動かすたび、自分に {n} ブロック","Each time their card moves an enemy, gain {n} Block"
+perk.dg_back_lore.name,"背後の心得","Backstab Lore"
+perk.dg_back_lore.text,"【背後】のとき、攻撃のダメージ ＋{n}","While [Behind], attack damage +{n}"
+perk.sh_strike.name,"打ち据え","Beat Down"
+perk.sh_strike.text,"自分のカードで付ける昏倒 ＋1","Groggy applied by their cards +1"
+perk.sw_bare_edge.name,"斬り慣れ","Practiced Edge"
+perk.sw_bare_edge.text,"【守りなし】の敵への攻撃は、1発ごとにダメージ ＋2","Attacks on [Unguarded] enemies deal +2 per hit"
+perk.sw_read.name,"間合いの見切り","Reading the Distance"
+perk.sw_read.text,"自分のターンの最初に、受け流し 3","At the start of your turn, gain 3 Parry"
+perk.cv_gallop.name,"駆け足","At the Gallop"
+perk.cv_gallop.text,"「先頭へ駆ける」で進んだマスを ＋1 として数える","Charge to the Front counts as 1 more space moved"
+perk.sp_breaker.name,"崩し手","Line Breaker"
+perk.sp_breaker.text,"【動かされた】敵への攻撃のダメージ ＋6","+6 attack damage to [Moved] enemies"
+perk.bn_under.name,"旗のもとで","Beneath the Flag"
+perk.bn_under.text,"場にある自分の【持続】1つにつき、味方全員の攻撃 ＋1（最大 ＋3）","+1 attack damage for all allies per [Lasting] of theirs in play (max +3)"
+perk.sd_weak_spot.name,"弱り目","Weak Moment"
+perk.sd_weak_spot.text,"弱体の敵に与えるダメージ ＋4","+4 damage to Weak enemies"
+perk.lb_quiver.name,"矢筒持ち","Quiver Bearer"
+perk.lb_quiver.text,"戦闘の開始時、手札に【矢】を 3枚","At the start of battle, add 3 [Arrows] to your hand"
+perk.lb_rapid.name,"速射の心得","Rapid Shot"
+perk.lb_rapid.text,"【矢】のダメージ ＋1","[Arrow] damage +1"
+perk.dg_back.name,"背後取り","Get Behind"
+perk.dg_back.text,"【背後】のとき、攻撃のダメージ ＋4","While [Behind], attack damage +4"
+perk.dg_shadow_walk.name,"影歩き","Shadow Step"
+perk.dg_shadow_walk.text,"【背後】を数えるとき、自分の位置を 1つ後ろとして数える","For [Behind], count their position as one further back"
+perk.dg_blood.name,"血を嗅ぐ","Smell Blood"
+perk.dg_blood.text,"出血の敵に与えるダメージ ＋3","+3 damage to Bleeding enemies"
+perk.th_nose.name,"宝の嗅覚","Nose for Treasure"
+perk.th_nose.text,"1つの戦闘で溜まる上限: 宝の手がかり 7・盗品 12","Up to 6 Treasure Clues can be gathered in one battle"
+perk.tier_line,"★3 {a}／★4 {b}／★5 {c}","★3 {a} / ★4 {b} / ★5 {c}"
+perk.tier_paren,"（{line}）"," ({line})"
+perk.calc.vs_bare,"【守りなし】の敵に","vs. [Unguarded]"
+perk.calc.vs_weak,"弱体の敵に","vs. Weak"
+perk.calc.vs_bleed,"出血の敵に","vs. Bleeding"
+perk.calc.arrow,"【矢】","[Arrow]"
+perk.calc.banner_under,"旗のもとで（{name}）","Beneath the Flag ({name})"
+# ---------- origins.gd ----------
+origin.survivors.name,"生き残り","Survivors"
+origin.survivors.text,"壊滅した傭兵団の生き残り。標準の始まり方。","Survivors of a company that was wiped out. The standard start."
+origin.survivors.flavor,"前の団は、川向こうの丘で消えた。\n雨の三日目だった。前の団長は「明日には晴れる」と言って、その明日は来なかった。\n旗は泥に沈み、名簿は誰かの焚き付けになった。\n俺が目を覚ましたとき、丘の上で立っていたのは、カラスと、三人の顔見知りだけだった。\n一人は鍬を、一人は錆びた槍を、一人は折れた弓を持っていた。誰も、俺に何も聞かなかった。\n次の日、俺たちは死んだ連中の靴を脱がせて、履いた。それが最初の仕事だった。\n旗は新しく縫った。前のより小さい。名前はまだ無い。\n名前が要るほど、長く生きられるかは分からない。","The old company vanished on the hill across the river.\nIt was the third day of rain. The old captain said it would clear by tomorrow. Tomorrow never came.\nThe banner sank in the mud. The roster ended up as someone's kindling.\nWhen I came to, the only things standing on that hill were crows and three faces I knew.\nOne held a hoe, one a rusted spear, one a broken bow. None of them asked me anything.\nThe next day we pulled the boots off the dead and put them on. That was our first job.\nI sewed a new banner. Smaller than the last. It has no name yet.\nWhether we'll live long enough to need one, I can't say."
+origin.survivors.rule,"団は 3人まで","Company of up to 3 (can grow later)"
+origin.militia.name,"自警団","Militia"
+origin.militia.text,"素人の 5人。日当は半分。ただし ★4 より上には育たない","Five amateurs. Half wages. But they never grow past ★4"
+origin.militia.flavor,"五人とも、同じ村の生まれだ。村を守るために、領主から古い槍を五本もらった。\n守るはずの村は、ある秋の夜に焼けた。槍を使う暇も無かった。\n灰の中に立って、誰かが「どうする」と言った。誰も答えなかった。\n帰る所が無いなら、行く所を探すしかない。\n鍬の持ち方は知っている。羊の数え方も、屋根の葺き方も知っている。\n槍の持ち方は、これから覚える。人の斬り方も、たぶん覚える。\n覚えたくないことから先に、覚えていくのだろう。\n五人のうち、何人が村の話をできる年寄りになれるか。それは、俺の腕次第らしい。","All five were born in the same village. The lord gave them five old spears to guard it.\nThe village they were meant to guard burned one autumn night. There was no time to use the spears.\nStanding in the ash, someone asked, ""What now?"" No one answered.\nWith nowhere to go back to, you look for somewhere to go.\nThey know how to hold a hoe. How to count sheep, how to thatch a roof.\nHow to hold a spear, they'll learn. How to cut a man down, they'll probably learn too.\nI expect they'll learn the things they least want to first.\nHow many of the five live to be old men telling stories of the village? That's on me, apparently."
+origin.militia.rule,"団の日当が半分。★4 までしか昇進しない（鍛錬も無し）。肩を並べる: 両隣に味方がいる傭兵は、敵の攻撃で受けるダメージが 1発ごとに −2（ブロック・装甲のあと）","Company wages halved. Promotion only up to ★4 (no Drill)"
+origin.old_pair.name,"古参の二人","The Old Pair"
+origin.old_pair.text,"長く組んできた、腕の立つ二人。金は無い。","Two good hands who've worked together for years. No money."
+origin.old_pair.flavor,"二人とも、俺より長く戦場にいる。どちらが年上かは、本人たちも覚えていない。\n一人は無口で、もう一人はもっと無口だ。\n二十年、同じ焚き火を囲んできた。目配せ一つで、どちらが前に出るかが決まる。\n前の雇い主が夜逃げして、残ったのは錆びの浮いた鎧と、互いの背中だけだった。\n財布は空だ。酒代も、靴の修繕代も無い。\nそれでも、二人は俺の後ろを歩くと決めた。理由は聞いていない。\n一度だけ、片方が言った。「お前は、俺たちの最後の団長だ」\n褒め言葉なのか、ただの勘定なのかは、まだ分からない。","Both have been on the battlefield longer than I have. Which is older, even they don't remember.\nOne is quiet. The other is quieter.\nTwenty years around the same fire. One glance decides who steps forward.\nTheir last employer ran off in the night. All they had left was rust-flecked armor and each other's backs.\nThe purse is empty. Nothing for drink, nothing to mend boots.\nEven so, the two decided to walk behind me. I didn't ask why.\nOnly once, one of them said, ""You're our last captain.""\nWhether that was praise or just arithmetic, I still can't tell."
+origin.archers.name,"弓兵隊","Archer Squad"
+origin.archers.text,"弓だけの小隊。前に立つ者がいない。","A squad of bows only. Nobody to stand in front."
+origin.archers.flavor,"領主の狩りの供をしていた連中だ。鹿を、猪を、ときどき密猟者を射ってきた。\n領主が死んで、狩りが無くなった。弓だけが残った。\n「獲物が人に変わるだけだ」と、いちばん若いのが笑った。誰も笑い返さなかった。\n遠くから射るのは得意だ。風の読み方も、隠れ方も知っている。\nただ、前に立つ者がいない。剣を抜いて走ってくる相手を、止める盾が無い。\n近づかれる前に射る。それしか無い。\nいつか、前に立ってくれる馬鹿を雇えたら、こいつらはもっと長生きできるだろう。\nそれまでは、矢の数を数えながら眠ることになる。","They used to ride along on the lord's hunts. Deer, boar, and now and then a poacher.\nThe lord died, the hunts ended. Only the bows were left.\n""The game just turns into men,"" the youngest laughed. Nobody laughed back.\nThey're good at shooting from far off. They can read the wind and know how to hide.\nBut nobody stands in front. No shield to stop a man running at them with a drawn sword.\nShoot before they get close. That's all there is.\nIf I ever hire some fool willing to stand up front, these men might live longer.\nUntil then, we sleep counting arrows."
+origin.archers.rule,"弓の系統を雇う金が半額。一斉射撃: 1ターンに弓の系統の傭兵のカードを 3枚使うと、敵全員に「弓の系統の傭兵の ★ の合計 ×2」のダメージ（1ターンに 1回）","Hiring the bow Line costs half"
+origin.lone_wolf.name,"ローンウルフ","Lone Wolf"
+origin.lone_wolf.text,"名の知れた歩兵が、ひとりで始める。道・カード・技は、最初の野営で選ぶ。","A known footman starts alone. Path, cards and Technique are chosen at the first Camp."
+origin.lone_wolf.flavor,"団と呼ぶには、一人しかいない。\n前にいた団は、俺を残して全部死んだ。その前の団も、そうだった。\nそのせいで、名前だけが酒場で先に歩いている。「あいつと組むと死ぬ」と。\n間違ってはいない。ただ、俺のせいだと思ったことは一度も無い。\n剣と、鎧と、口の悪さ。持っている物はそれで全部だ。\n仲間は道で拾う。拾えなければ、それまでだ。\n拾った奴が死んだら、名簿に一行増えるだけだ。\n一人で旗を担ぐのは、思ったより重い。それを知っているのは、たぶん俺だけだ。","There's only one of me. Hardly a company.\nMy last company died to a man, except me. So did the one before it.\nSo my name walks into taverns ahead of me. ""Ride with him and you die.""\nThey're not wrong. I've just never once thought it was my fault.\nA sword, armor, and a foul mouth. That's everything I own.\nI'll pick up companions on the road. If I can't, that's that.\nIf the ones I pick up die, it's one more line on the roster.\nCarrying a banner alone is heavier than you'd think. I'm probably the only one who knows."
+origin.lone_wolf.rule,"最初の傭兵は専用の装備「孤狼の剣」と「孤狼の鎧」を持つ（外せる。持てるのは彼だけ）。彼が倒れたら敗北（ほかの傭兵が生きていても）","The first merc carries the unique Gear ""Lone Wolf's Sword"" and ""Lone Wolf's Armor"". If he falls, you lose (even if others still live)"
+origin.greenskin.name,"緑肌のはぐれ者","Greenskin Strays"
+origin.greenskin.text,"群れからはぐれた、ゴブリン 3人とオーク 1人。数が力。","Three goblins and an orc, cut off from their pack. Numbers are strength."
+origin.greenskin.flavor,"群れに置いていかれた四匹……いや、四人だ。そう呼ばないと、こいつらは怒る。\nゴブリンが三人、オークが一人。群れの長が替わったときに、追い出されたらしい。\n言葉は半分しか通じない。笑う所も、怒る所も、人とは少しずれている。\nゴブリンどもは、人と並べても見劣りしない。すばしこくて、手癖が悪い。\nオークは違う。一度、酒場で絡んできた傭兵の盾を、素手で二つに割った。それ以来、誰も絡んでこない。\n町の門番は、こいつらを見ると槍を構える。だから町には、俺が一人で入る。\n飯の量だけは、はっきり伝わる。オークは、三人分食う。\n群れに戻りたいかと聞いたら、オークが首を横に振った。それ以上は聞かなかった。","Four beasts left behind by their pack... no, four people. They get angry if you don't say it that way.\nThree goblins and one orc. Driven out, it seems, when the pack got a new chief.\nOnly half of what we say gets through. What makes them laugh, what makes them angry, sits a little off from us.\nThe goblins hold their own next to men. Quick, and light-fingered.\nThe orc is another matter. Once, in a tavern, a sellsword picked a fight. The orc split his shield in two bare-handed. No one has picked a fight since.\nTown guards level their spears when they see them. So I go into towns alone.\nHow much they eat, though, comes through clearly. The orc eats for three.\nI asked if they wanted to go back to the pack. The orc shook his head. I didn't ask again."
+origin.greenskin.rule,"団は 6人まで。ゴブリンは ★4 まで（鍛錬も無し。オークは ★5 まで）。群れ: 団の 1人につき、全員の攻撃 ＋1。日当が半分。雇えるのは緑肌だけ（名のある傭兵はグリックだけ）。町で買う物は 1.5倍","Up to 6 in the company. Promotion only up to ★4 (no Drill). Swarm: +1 attack for everyone per member. Half wages. Can only hire greenskins (Glick is the only Named Mercenary). Town purchases ×1.5"
+origin.deserters.name,"王国の脱走兵","Royal Deserters"
+origin.deserters.text,"王の軍を抜けた 3人。揃いの装備と、訓練された隊列。追っ手が付いている。道・カード・技は、最初の野営で選ぶ。","Three who left the King's army. Matching gear and drilled ranks. Hunted. Path, cards and Technique are chosen at the first Camp."
+origin.deserters.flavor,"三人とも、揃いの外套を裏返して着ている。表の紋章を見せないためだ。\n王の軍で、同じ隊にいた。隊長が、村を一つ焼けと命じた夜に抜けたと聞いた。\n本当かどうかは知らない。脱走兵は、だいたい皆そう言う。\nただ、隊列の組み方は本物だ。号令が無くても、足が揃う。\n盾の重ね方も、退き方も、体が覚えている。素人の団とは、立ち方が違う。\nその代わり、王の軍は抜けた者を忘れない。街道で、同じ紋章の騎兵を見かけたら、道を外れる。\n三人とも、夜はよく眠れていない。\n追っ手に捕まるのが先か、追っ手のほうが諦めるのが先か。賭けるなら、俺は前者だ。","All three wear matching cloaks turned inside out, to hide the crest.\nThey served in the same unit of the King's army. They say they left the night their captain ordered a village burned.\nWhether that's true, I don't know. Most deserters say something like it.\nBut the drill is real. Without an order, their feet fall in step.\nHow to lock shields, how to fall back: their bodies remember. They stand differently from amateurs.\nIn exchange, the King's army doesn't forget those who leave. When we see riders with that crest on the road, we leave the road.\nNone of the three sleeps well.\nWill the pursuers catch them first, or give up first? If I had to bet, the former."
+origin.deserters.rule,"軍律: 並び替えのエナジーが 0。追っ手: 地図 1枚ごとに、王国軍の追っ手の戦闘が 2つ（勝つと上質以上の装備を必ず落とす）。日当が 1.5倍\n重い鎧で疲労がたまりやすい。デッキの半分以上が疲労だと疲れ切り、疲労を引くたびに先頭が HP を失う","Discipline: Repositions cost 0 Energy. Pursuers: 2 battles against the King's pursuers per map (a win always drops Fine or better Gear). Wages ×1.5\nHeavy armor piles up Fatigue. With half or more of the deck Fatigue, you are Worn Out: each Fatigue drawn costs the front merc HP"
+origin.dead_band.name,"死者の団","Company of the Dead"
+origin.dead_band.text,"ネクロマンサー 1人と、その骸骨の傭兵 2人。ネクロマンサーも戦い、育つ。倒れれば、骸骨は崩れ、挑戦はそこで終わる。","Three skeleton mercenaries bound by a necromancer's contract. The necromancer travels with the company but doesn't fight."
+origin.dead_band.flavor,"二人とも、もう息をしていない。\n骨と、少しの干からびた肉と、錆びた鎧。それで歩き、剣を振る。眠りも、飯もいらない。\n文句も言わない。ただ、ときどき昔の名前を呼ばれたように、振り向くことがある。\n契約を結んだ男は、焚き火から少し離れて座る。戦いでは、いちばん後ろから骨を飛ばす。それ以外は、ずっと何かを書いている。\n何を書いているのかは、聞かないことにしている。聞けば、答えが返ってきそうだからだ。\n村に近づくと、犬が吠え続ける。子供が泣く。宿には、まず泊まれない。\nそれでも仕事はある。死者を恐れない雇い主は、どこにでも少しはいる。\n俺が死んだら、俺もこの列に加わるのだろうか。あの男は、まだ答えてくれない。","None of the three breathes anymore.\nBone, a little dried flesh, and rusted armor. With that they walk and swing swords. No sleep, no food.\nNo complaints either. Only, now and then, they turn around as if someone called an old name.\nThe man who made the contract sits a little apart from the fire. He doesn't fight. He's always writing something.\nI've decided not to ask what. If I asked, I think he'd answer.\nNear villages, the dogs won't stop barking. Children cry. Inns are out of the question.\nStill, there's work. Everywhere there are a few employers who don't fear the dead.\nWhen I die, will I join this line too? He hasn't answered that yet."
+origin.dead_band.rule,"ネクロマンサーが倒れたら、挑戦はその場で終わる（骸骨は全員崩れる）。戦闘に勝つと、倒した人間の敵を骸骨の傭兵として起こせる（★はその敵の強さ・★5 まで。1回に起こせる数はネクロマンサーの★で 1〜3体）。骸骨は日当 0・HP が戻らない・育たない・カードを強くできない・装甲は 3分の1。生きた傭兵を雇う金は 2倍。戦闘で誰かが倒れるたびに魂が集まり、15 ごとにネクロマンサーが強くなる（魂 30・60・90 で札が ★3・★4・★5 の強さに。使うと減る）","Skeletons: no wage, can't be healed, don't grow. After a win, raise one slain human enemy as a skeleton merc (up to ★3). Living mercs cost double to hire. Rest Sites offer ""Set Bones"""
+origin.debtors.name,"借金まみれの団","Debt-Ridden Company"
+origin.debtors.text,"金を借りて旗を上げた団。返済の日が来る。","A company that raised its banner on borrowed money. Payday is coming."
+origin.debtors.flavor,"旗も、剣も、靴も、借りた金で揃えた。\n金貸しは笑顔で証文を出し、俺は笑顔で名前を書いた。笑顔だったのは、あの日だけだ。\n団員たちは、自分の日当がどこから出ているかを知らない。知らないほうがいい。\n返済の日は、帳面に赤い丸で付けてある。見ないようにしている。\n見ないようにしても、日は勝手に近づいてくる。\n仕事を選んでいる余裕は無い。危ない仕事ほど、報酬が良い。\n赤い丸の日に、金があれば団は続く。無ければ、取り立て屋が来る。\n取り立て屋は、たいてい俺たちより強い。","The banner, the swords, the boots: all bought with borrowed money.\nThe moneylender smiled as he handed over the bond, and I smiled as I signed. That was the only day either of us smiled.\nThe men don't know where their wages come from. Better they don't.\nPayday is marked in the ledger with a red circle. I try not to look at it.\nLook or not, the day comes closer on its own.\nNo room to be picky about work. The more dangerous the job, the better it pays.\nIf there's money on the red-circle day, the company goes on. If not, the collectors come.\nThe collectors are usually stronger than we are."
+origin.debtors.rule,"借りている額 300 から始まる。地図 1枚の終わりごとに返済（100・150・200）。払えないと取り立ての戦闘になり、勝っても、いちばん★の高い傭兵を連れて行かれる","Starts owing 300. Repay at the end of each map (100, 150, 200). Can't pay, and the collectors come; even if you win, they take your highest-★ merc"
+origin.heretics.name,"異端の生き残り","Heretic Survivors"
+origin.heretics.text,"歌い手の娘と、異端の徒 2人。人目を避けて旅をする。","A singer's daughter and two heretics. They travel out of sight."
+origin.heretics.flavor,"娘は、夜にだけ小さく歌う。聞いたことの無い言葉で、聞いたことの無い節で。\n二人の男は、そのあいだ黙って火を見ている。歌が終わると、短く祈る。何に祈っているのかは知らない。\n三人が住んでいた村は、教会の者たちに焼かれた。理由は、歌のせいだと聞いた。\n町に入るときは、三人とも頭巾を深くかぶる。鐘の音がすると、娘の肩が強張る。\n剣の腕は、たいしたことは無い。だが二人の男は、娘の前からは決して退かない。\n一度、娘に歌の意味を聞いた。「昔の人が、星の数を数えた歌」だと言った。\n星を数えて、何が悪いのか、俺には分からない。\n分からないまま、俺はこの三人の団長をしている。","The girl sings softly, only at night. In words I've never heard, to a tune I've never heard.\nThe two men watch the fire in silence while she sings. When she stops, they pray briefly. To what, I don't know.\nTheir village was burned by men of the church. Because of the song, I'm told.\nEntering towns, all three pull their hoods low. When the bells ring, the girl's shoulders tighten.\nThey're no great hands with a sword. But the two men never step back from in front of her.\nOnce I asked her what the song meant. ""A song from the old days, counting the stars,"" she said.\nWhat's wrong with counting stars, I can't see.\nNot seeing it, I'm captain of these three all the same."
+origin.heretics.rule,"団は 3人まで。子守歌: こちらのターンが終わるたびに歌が 1つたまり、3つで敵全員が次の番を眠る（1戦闘に 1回。歌い手の娘の『深呼吸する』で、もう一度。歌い手が倒れると、たまらない）。町の品が 2つ少なく、酒場は 2人。異端の徒の戦闘は、戦わずに通してもらえる（契約金・戦功は無し）","Lullaby: each time your turn ends, a song builds; at 3, all enemies sleep through their next turn (once per battle; the singer girl's ""Deep Breath"" lets her sing it again. No build if the singer falls). 2 fewer town goods, 2 in the tavern. Heretic battles let you pass without fighting (no pay or Merit)"
+# ---------- vows.gd ----------
+vow.few.name,"少数の誓い","Oath of Few"
+vow.few.text,"団は 3人まで","Company of up to 3"
+vow.poverty.name,"清貧の誓い","Oath of Poverty"
+vow.poverty.text,"町で金を払わない（買い物も治療もしない。売るのはできる）","Pay nothing in towns (no buying, no Treatment; selling is fine)"
+vow.recruits.name,"新兵の誓い","Oath of Recruits"
+vow.recruits.text,"★2 以上の傭兵を雇わない（酒場の腕利き・昔の仲間・名のある傭兵も雇えない）","Hire no ★2+ mercs (no Veterans for Hire, Old Friends or Named Mercenaries either)"
+vow.one_line.name,"一系統の誓い","Oath of One Line"
+vow.one_line.text,"盾・槍・弓の、1つの系統だけで団を組む（最初の団の先頭の傭兵の系統）","Build the company from one Line: shield, spear or bow (the Line of the first merc at the front)"
+vow.bare.name,"素手の誓い","Oath of Bare Hands"
+vow.bare.text,"装備を持たせない（売るのはできる）","No Gear (selling is fine)"
+vow.no_rest.name,"不休の誓い","Oath of No Rest"
+vow.no_rest.text,"休息地で休まず、町の治療もしない（休息地のほかの手仕事はできる）","No resting at Rest Sites, no town Treatment (other Rest Site work is fine)"
+vow.no_deaths.name,"不殺生の誓い","Oath of No Fallen"
+vow.no_deaths.text,"誰も戦死させない（1人でも戦死したら、誓いは破れる）","Let no one die in battle (one death breaks the oath)"
+vow.no_debt.name,"無借金の誓い","Oath of No Debt"
+vow.no_debt.text,"借金をしない（所持金をマイナスにできない。払えない物は買えない・雇えない）","No debt (gold can't go below 0; can't buy or hire what you can't pay for)"
+vow.no_fit.name,"仕込まずの誓い","Oath of No Fittings"
+vow.no_fit.text,"カードに仕込みを付けない（売るのはできる）","No Fittings on cards (selling is fine)"
+vow.no_refill.name,"補充せずの誓い","Oath of No Reinforcements"
+vow.no_refill.text,"最初の団のあとは、傭兵を雇わない（出来事で加わる者も断る）","Hire no one after the first company (turn away those who'd join through Events too)"
+vow.no_notable.name,"名を求めずの誓い","Oath of No Names"
+vow.no_notable.text,"名のある傭兵を雇わない","Hire no Named Mercenaries"
+help.field_surgeon.name,"軍医の付き添い","Field Surgeon"
+help.field_surgeon.text,"戦闘に勝つたび、生き延びた全員の HP が 10% 戻る","After each battle won, every survivor recovers 10% HP"
+help.lord_advance.name,"領主の前金","Lord's Advance"
+help.lord_advance.text,"最初の所持金 ＋100","Starting gold +100"
+help.stubborn_rookies.name,"しぶとい新兵","Stubborn Recruits"
+help.stubborn_rookies.text,"古参の意地が、★1・★2 にも付く","Veteran's Grit also applies to ★1 and ★2"
+help.easy_job.name,"楽な仕事","Easy Job"
+help.easy_job.text,"敵の HP と攻撃が 15% 下がる","Enemy HP and attack −15%"
+help.inn_beds.name,"宿場の寝床","Inn Beds"
+help.inn_beds.text,"休息地の「休む」の回復が 30% → 50%","Rest Site ""Rest"" heals 50% instead of 30%"
+help.cheap_wages.name,"安い給金","Cheap Wages"
+help.cheap_wages.text,"日当が半分","Wages halved"
+help.grave_mercy.name,"墓守の情け","Grave Keeper's Mercy"
+help.grave_mercy.text,"1回の挑戦で 1度だけ、戦死した傭兵が、その戦闘のあとに HP 1 で戻る","Once per run, a merc who died in battle comes back with 1 HP after that battle"
+# ---------- merc_types.gd ----------
+job.peasant.name,"農民兵","Peasant"
+job.peasant.summary,"剣と盾。先頭で攻撃を受け止める。","Sword and shield. Takes the blows at the front."
+job.watchman.name,"夜警","Watchman"
+job.watchman.summary,"槍。2番目から突き、敵を弱らせる。","Spear. Thrusts from 2nd place and weakens enemies."
+job.hunter.name,"狩人","Hunter"
+job.hunter.summary,"弓。後ろにいる敵も狙える。守りは「身を伏せる」だけ。","Bow. Can hit enemies at the back. Only defense: ""Take Cover""."
+job.shieldbearer.name,"盾持ち","Shieldbearer"
+job.shieldbearer.summary,"剣と盾。先頭で攻撃を受け止める。","Sword and shield. Takes the blows at the front."
+job.militia.name,"民兵","Militiaman"
+job.militia.summary,"槍。2番目から突き、敵を弱らせる。","Spear. Thrusts from 2nd place and weakens enemies."
+job.ranger.name,"猟兵","Ranger"
+job.ranger.summary,"弓。後ろにいる敵も狙える。守りは「身を伏せる」だけ。","Bow. Can hit enemies at the back. Only defense: ""Take Cover""."
+job.footman.name,"歩兵","Footman"
+job.footman.summary,"剣と盾。先頭で攻撃を受け止める。","Sword and shield. Takes the blows at the front."
+job.spearman.name,"槍兵","Spearman"
+job.spearman.summary,"槍。2番目から突き、敵を弱らせる。","Spear. Thrusts from 2nd place and weakens enemies."
+job.archer.name,"弓兵","Archer"
+job.archer.summary,"弓。後ろにいる敵も狙える。守りは「身を伏せる」だけ。","Bow. Can hit enemies at the back. Only defense: ""Take Cover""."
+job.man_at_arms.name,"重装歩兵","Man-at-Arms"
+job.man_at_arms.summary,"剣と盾。先頭で攻撃を受け止める。","Sword and shield. Takes the blows at the front."
+job.halberdier.name,"斧槍兵","Halberdier"
+job.halberdier.summary,"槍。2番目から突き、敵を弱らせる。","Spear. Thrusts from 2nd place and weakens enemies."
+job.crossbowman.name,"弩兵","Crossbowman"
+job.crossbowman.summary,"弓。後ろにいる敵も狙える。守りは「身を伏せる」だけ。","Bow. Can hit enemies at the back. Only defense: ""Take Cover""."
+job.knight.name,"騎士","Knight"
+job.knight.summary,"剣と盾。先頭で攻撃を受け止める。","Sword and shield. Takes the blows at the front."
+job.guard.name,"近衛兵","Guard"
+job.guard.summary,"槍。2番目から突き、敵を弱らせる。","Spear. Thrusts from 2nd place and weakens enemies."
+job.marksman.name,"名射手","Marksman"
+job.marksman.summary,"弓。後ろにいる敵も狙える。守りは「身を伏せる」だけ。","Bow. Can hit enemies at the back. Only defense: ""Take Cover""."
+job.swordsman.name,"剣士","Swordsman"
+job.swordsman.summary,"大きな剣。盾を捨てて、先頭で斬る。","Big sword. Drops the shield and cuts at the front."
+job.greatswordsman.name,"両手剣兵","Greatswordsman"
+job.greatswordsman.summary,"大きな剣。盾を捨てて、先頭で斬る。","Big sword. Drops the shield and cuts at the front."
+job.sword_master.name,"剣豪","Swordmaster"
+job.sword_master.summary,"大きな剣。盾を捨てて、先頭で斬る。","Big sword. Drops the shield and cuts at the front."
+job.flag_bearer.name,"旗持ち","Flag Bearer"
+job.flag_bearer.summary,"旗。味方を強くし、守る。","Banner. Strengthens and guards allies."
+job.standard_bearer.name,"軍旗兵","Standard Bearer"
+job.standard_bearer.summary,"旗。味方を強くし、守る。","Banner. Strengthens and guards allies."
+job.banner_lord.name,"旗頭","Banner Lord"
+job.banner_lord.summary,"旗。味方を強くし、守る。","Banner. Strengthens and guards allies."
+job.scout.name,"斥候","Scout"
+job.scout.summary,"弓。毒と弱体で削る。守りは「身を伏せる」だけ。","Bow. Wears enemies down with Poison and Weak. Only defense: ""Take Cover""."
+job.poisoner.name,"毒矢使い","Poisoner"
+job.poisoner.summary,"弓。毒と弱体で削る。守りは「身を伏せる」だけ。","Bow. Wears enemies down with Poison and Weak. Only defense: ""Take Cover""."
+job.shadow_archer.name,"影の射手","Shadow Archer"
+job.shadow_archer.summary,"弓。毒と弱体で削る。守りは「身を伏せる」だけ。","Bow. Wears enemies down with Poison and Weak. Only defense: ""Take Cover""."
+job.axeman.name,"斧兵","Axeman"
+job.axeman.summary,"大きな斧。盾を捨て、傷つくほど強くなる。","Big axe. Drops the shield; the more hurt, the stronger."
+job.war_axeman.name,"戦斧兵","War Axeman"
+job.war_axeman.summary,"大きな斧。盾を捨て、傷つくほど強くなる。","Big axe. Drops the shield; the more hurt, the stronger."
+job.berserker.name,"狂戦士","Berserker"
+job.berserker.summary,"大きな斧。盾を捨て、傷つくほど強くなる。","Big axe. Drops the shield; the more hurt, the stronger."
+job.light_lancer.name,"軽槍兵","Light Lancer"
+job.light_lancer.summary,"長い槍と小さな盾。敵と自分の位置を動かす。","Long spear, small shield. Moves enemies and itself."
+job.charger.name,"突撃兵","Charger"
+job.charger.summary,"長い槍と小さな盾。敵と自分の位置を動かす。","Long spear, small shield. Moves enemies and itself."
+job.lance_knight.name,"槍騎士","Lance Knight"
+job.lance_knight.summary,"長い槍と小さな盾。敵と自分の位置を動かす。","Long spear, small shield. Moves enemies and itself."
+job.lookout.name,"物見","Lookout"
+job.lookout.summary,"大きな弩。狙いをためて、1発を大きくする。守りは「身を伏せる」だけ。","Big crossbow. Builds Aim for one big shot. Only defense: ""Take Cover""."
+job.sniper.name,"狙撃兵","Sniper"
+job.sniper.summary,"大きな弩。狙いをためて、1発を大きくする。守りは「身を伏せる」だけ。","Big crossbow. Builds Aim for one big shot. Only defense: ""Take Cover""."
+job.magic_archer.name,"魔弾の射手","Magic Archer"
+job.magic_archer.summary,"大きな弩。狙いをためて、1発を大きくする。守りは「身を伏せる」だけ。","Big crossbow. Builds Aim for one big shot. Only defense: ""Take Cover""."
+job.rg_vagrant.name,"宿無し","Vagrant"
+job.rg_vagrant.summary,"短剣。前に出て刺し、身をひるがえして下がる。","Dagger. Steps in to stab, then twists away."
+job.rg_vagrant.flavor,"寝る所が無いから、団の焚き火の脇で寝る。それで雇われたことにしている。","Has nowhere to sleep, so he sleeps by the company's fire. Calls that being hired."
+job.rg_rogue.name,"ならず者","Rogue"
+job.rg_rogue.summary,"短剣。前に出て刺し、身をひるがえして下がる。","Dagger. Steps in to stab, then twists away."
+job.rg_rogue.flavor,"町を追い出された理由は、本人に聞くと毎回ちがう。","Ask why the town threw him out, and you get a different answer every time."
+job.rg_knifer.name,"短刀使い","Knifer"
+job.rg_knifer.summary,"2本の短剣。隠れて、背後から仕留める。打たれ弱いが、回避でしのぐ。","Two daggers. Hides, then finishes from behind. Fragile; survives on Dodge."
+job.rg_knifer.flavor,"刃の短さは、間合いの短さだ。だから、誰よりも近くへ入る。","A short blade means short reach. So he gets in closer than anyone."
+job.rg_assassin.name,"刺客","Assassin"
+job.rg_assassin.summary,"2本の短剣。隠れて、背後から仕留める。打たれ弱いが、回避でしのぐ。","Two daggers. Hides, then finishes from behind. Fragile; survives on Dodge."
+job.rg_assassin.flavor,"前の雇い主の名は言わない。言えば、その雇い主の敵に高く売れるからだ。","Won't name his last employer. The name would sell high to that employer's enemies."
+job.rg_headhunter.name,"首狩り","Headhunter"
+job.rg_headhunter.summary,"2本の短剣。隠れて、背後から仕留める。打たれ弱いが、回避でしのぐ。","Two daggers. Hides, then finishes from behind. Fragile; survives on Dodge."
+job.rg_headhunter.flavor,"賞金首の手配書を、読めないのに集めている。顔の絵だけで足りるそうだ。","Collects bounty posters he can't read. The faces are enough, he says."
+job.rg_venom_mixer.name,"毒盛り","Venom Mixer"
+job.rg_venom_mixer.summary,"毒を塗った短剣。毒と弱体で、じわじわ削る。","Poisoned dagger. Grinds enemies down with Poison and Weak."
+job.rg_venom_mixer.flavor,"料理番をやらせてはいけない。本人もそう言っている。","Never let him cook. He says so himself."
+job.rg_venom_hand.name,"毒手","Venom Hand"
+job.rg_venom_hand.summary,"毒を塗った短剣。毒と弱体で、じわじわ削る。","Poisoned dagger. Grinds enemies down with Poison and Weak."
+job.rg_venom_hand.flavor,"握手を求められたら、断るのが礼儀になっている。","If he offers a handshake, it's polite to decline."
+job.rg_venom_master.name,"毒師","Venom Master"
+job.rg_venom_master.summary,"毒を塗った短剣。毒と弱体で、じわじわ削る。","Poisoned dagger. Grinds enemies down with Poison and Weak."
+job.rg_venom_master.flavor,"どの草が効くかより、どの草が足りないかを先に覚えた。","Learned which herbs were missing before he learned which ones worked."
+job.rg_pickpocket.name,"掏摸","Pickpocket"
+job.rg_pickpocket.summary,"短剣と袋。敵の手を写し、ほかの系統の札と盗品を集める。","Dagger and sack. Scrambles the enemy line and pockets gold from the fallen."
+job.rg_pickpocket.flavor,"団の財布の紐は、この男にだけは握らせない。それでも、なぜか減る。","Never let him hold the company purse. It shrinks anyway, somehow."
+job.rg_burglar.name,"盗賊","Burglar"
+job.rg_burglar.summary,"短剣と袋。敵の手を写し、ほかの系統の札と盗品を集める。","Dagger and sack. Scrambles the enemy line and pockets gold from the fallen."
+job.rg_burglar.flavor,"敵の陣の錠前は、味方の陣の錠前より開けやすいそうだ。","Says enemy camp locks open easier than ours."
+job.rg_master_thief.name,"大泥棒","Master Thief"
+job.rg_master_thief.summary,"短剣と袋。敵の手を写し、ほかの系統の札と盗品を集める。","Dagger and sack. Scrambles the enemy line and pockets gold from the fallen."
+job.rg_master_thief.flavor,"盗んだ物の数より、盗んで返した物の数を自慢する。どちらも数えきれないらしい。","Brags more about what he stole and gave back than what he stole. Both are past counting, apparently."
+job.en_laborer.name,"人足","Laborer"
+job.en_laborer.summary,"槌。2番目から打ち、材木を積んで柵を立てる。","Hammer. Strikes from 2nd place and stacks timber into fences."
+job.en_laborer.flavor,"給金は荷の重さで決まると思っていた。団では、荷は重いままで、給金は軽い。","Thought pay went by the weight of the load. In the company, the load stays heavy and the pay stays light."
+job.en_sapper.name,"工兵","Sapper"
+job.en_sapper.summary,"槌。2番目から打ち、材木を積んで柵を立てる。","Hammer. Strikes from 2nd place and stacks timber into fences."
+job.en_sapper.flavor,"剣は持たない。持たなくても、戦場の形を変えられるからだ。","Carries no sword. Doesn't need one to change the shape of a battlefield."
+job.en_stake.name,"杭打ち","Stake Driver"
+job.en_stake.summary,"槌と杭。柵を立てて、先頭への攻撃を受け止めさせる。","Hammer and stakes. Raises fences that take the hits meant for the front."
+job.en_stake.flavor,"一晩で杭を百本打つ。打った数だけ、朝まで生きている者が増える。","Drives a hundred stakes a night. Each one is another man alive at dawn."
+job.en_builder.name,"普請役","Builder"
+job.en_builder.summary,"槌と杭。柵を立てて、先頭への攻撃を受け止めさせる。","Hammer and stakes. Raises fences that take the hits meant for the front."
+job.en_builder.flavor,"陣の図を地面に描く。描き終わるころには、もう半分立っている。","Draws the camp plan in the dirt. By the time he's done, half of it's standing."
+job.en_castellan.name,"城取り","Castellan"
+job.en_castellan.summary,"槌と杭。柵を立てて、先頭への攻撃を受け止めさせる。","Hammer and stakes. Raises fences that take the hits meant for the front."
+job.en_castellan.flavor,"城を落とした数と、建てた数が同じだそうだ。どちらも雇い主は喜んだ。","Has taken as many castles as he's built, he says. The employers were happy either way."
+job.en_trapper.name,"罠師","Trapper"
+job.en_trapper.summary,"槌と罠。敵が動いた拍子に、仕掛けが噛みつく。","Hammer and traps. When an enemy moves, the trap bites."
+job.en_trapper.flavor,"獣を獲っていたころと、やることは変わらない。獲物が鎧を着ているだけだ。","Same work as when he trapped animals. Now the game wears armor."
+job.en_rigger.name,"仕掛け人","Rigger"
+job.en_rigger.summary,"槌と罠。敵が動いた拍子に、仕掛けが噛みつく。","Hammer and traps. When an enemy moves, the trap bites."
+job.en_rigger.flavor,"野営の周りには、本人しか知らない道がある。夜中に用を足すときは、必ず起こすこと。","Only he knows the safe paths around camp. If you need to piss at night, wake him first."
+job.en_huntmaster.name,"狩場の主","Huntmaster"
+job.en_huntmaster.summary,"槌と罠。敵が動いた拍子に、仕掛けが噛みつく。","Hammer and traps. When an enemy moves, the trap bites."
+job.en_huntmaster.flavor,"戦場に着くと、まず歩き回る。戻ってきたときには、そこはもう狩場になっている。","First thing on the field, he walks around. By the time he's back, it's a hunting ground."
+job.en_powder_carrier.name,"火薬運び","Powder Carrier"
+job.en_powder_carrier.summary,"槌と火薬樽。敵のそばで樽を爆ぜさせ、まとめて吹き飛ばす。","Hammer and powder kegs. Blows a keg next to the enemy to blast them together."
+job.en_powder_carrier.flavor,"火のつく粉を背負って歩く。誰も隣を歩きたがらない。","Carries a rare and dangerous powder on his back. Nobody wants to walk next to him."
+job.en_blaster.name,"爆破兵","Blaster"
+job.en_blaster.summary,"槌と火薬樽。敵のそばで樽を爆ぜさせ、まとめて吹き飛ばす。","Hammer and powder kegs. Blows a keg next to the enemy to blast them together."
+job.en_blaster.flavor,"眉毛が生えそろったことが無い。本人は、もう気にしていない。","His eyebrows have never fully grown back. He's stopped caring."
+job.en_powder_master.name,"火薬師","Powder Master"
+job.en_powder_master.summary,"槌と火薬樽。敵のそばで樽を爆ぜさせ、まとめて吹き飛ばす。","Hammer and powder kegs. Blows a keg next to the enemy to blast them together."
+job.en_powder_master.flavor,"火薬の配合は、紙に書かない。書いた紙ごと燃えた者を、何人も見てきたからだ。","Never writes the mix down. He's seen too many men burn along with the paper."
+# ---------- 関数の中の文（呼び名・説明・図鑑の名のある傭兵の欄・誓いの一覧）----------
+merc.called,{epithet}{name},"{name} {epithet}"
+merc.full_name,{name}（{job}）,"{name} ({job})"
+merc.growth,{from} {from_stars}・HP {from_hp} → {job} {stars}・HP {hp},"{from} {from_stars}, HP {from_hp} → {job} {stars}, HP {hp}"
+merc.kin_line,"{name}: {text}","{name}: {text}"
+merc.kin.orc.name,"オーク","Orc"
+merc.kin.orc.text,"最大 HP ＋3割、攻撃のダメージ ＋2（1発ごと）、日当 1.5倍","Max HP +30%, +2 attack damage (per hit), Wage ×1.5"
+merc.kin.goblin.name,"ゴブリン","Goblin"
+merc.kin.goblin.text,"最大 HP −1割、日当 2割安い","Max HP −10%, Wage 20% lower"
+merc.about.notable,名のある傭兵（{power}）,"Named Mercenary ({power})"
+merc.about.undead,骸骨（一度倒れ、戻った）,"Skeleton (fell once, came back)"
+merc.about.sep, ／ ," / "
+notable.called,{title}{name},"{name} {title}"
+notable.full_name.foundling,拾われ子の{name},"{name} the Foundling"
+notable.full_name.pair,{title}{name}と{pair},"{name} and {pair}, {title}s"
+notable.chip_title,【専用の力】{power},"Signature Power: {power}"
+notable.quote,「{text}」,"""{text}"""
+notable.codex.shape,{job} {stars}（{path}）,"{job} {stars} ({path})"
+notable.codex.shape_no_path,{job} {stars}（道は選ばない）,"{job} {stars} (no Path)"
+notable.codex.shape_foundling,"あのとき選んだ系統の ★1",
+notable.codex.shape_act3,"（3枚目の地図では {stars}）",
+notable.codex.no_cost,要らない,"None"
+notable.codex.condition,現れる条件: {text},"Appears: {text}"
+notable.codex.shape_line,加わるときの姿: {shape},"Joins as: {shape}"
+notable.codex.cost_line,雇う金: {cost},"Hire cost: {cost}"
+notable.codex.power_line,専用の力「{power}」: {text},"Signature Power ""{power}"": {text}"
+notable.codex.card_line,専用のカード「{card}」（コスト {cost}）: {text},"Signature Card ""{card}"" (Cost {cost}): {text}"
+notable.codex.summary,雇った回数 {hired}　　倒れた回数 {fallen}　　今: {status},"Hired {hired}    Fallen {fallen}    Now: {status}"
+notable.codex.tab_person,人となり,"Character"
+notable.codex.tab_power,力とカード,"Power & Card"
+notable.codex.power_name,専用の力「{power}」,"Signature Power ""{power}"""
+notable.codex.condition_name,現れる条件,"Appears"
+notable.codex.shape_name,加わるときの姿,"Joins as"
+notable.codex.cost_name,雇う金,"Hire cost"
+notable.codex.card_title,専用のカード「{card}」（コスト {cost}）,"Signature Card ""{card}"" (Cost {cost})"
+notable.status.down,傷を癒やしている。最初の中ボスを倒すと戻る,"Laid up. Back after you beat the first Warlord"
+notable.status.open,酒場に現れる,"Shows up in taverns"
+trait.sep,・,","
+trait.kind.good,良い素質,"Good Trait"
+trait.kind.bad,悪い素質,"Bad Trait"
+trait.describe,{name}（{kind}）: {text},"{name} ({kind}): {text}"
+trait.chip_title,{name}（{kind}）,"{name} ({kind})"
+background.describe.card,持ち込みのカード「{card}」（コスト {cost}。{text}）,"Brings the card ""{card}"" (Cost {cost}. {text})"
+background.describe.sep,。,". "
+epithet.describe,二つ名「{name}」: {how},"Epithet ""{name}"": {how}"
+perk.chip_path,【道の特性】{name},"[Path Perk] {name}"
+origin.unlock,「{name}」で、挑戦を 1回終えると開く,"Beat the Vanguard (the 1st map's Warlord) as ""{name}"" to unlock"
+help.summary,助け: {list},"Aid: {list}"
+vow.sep,、,", "
+vow.summary,誓い: {list},"Oaths: {list}"
+vow.summary_broken,[s]{name}[/s]（破れた）,"[s]{name}[/s] (broken)"
+vow.result,{name}（{state}）,"{name} ({state})"
+vow.state.broken,破れた,"broken"
+vow.state.kept,守った,"kept"
+vow.state.unfinished,果たせず,"unfulfilled"
+# ---------- 人の名前（英語版 2章）。名前は傭兵の目印として、スクリプトに日本語のまま残す。画面に出すときに MercTypes.shown_name がこの行で今の言語にする ----------
+person.hans,ハンス,Hans
+person.gerd,ゲルト,Gerd
+person.otto,オットー,Otto
+person.konrad,コンラート,Konrad
+person.lothar,ロータル,Lothar
+person.wim,ヴィム,Wim
+person.ernst,エルンスト,Ernst
+person.fritz,フリッツ,Fritz
+person.dirk,ディルク,Dirk
+person.jorg,ヨルグ,Jörg
+person.kurt,クルト,Kurt
+person.bernd,ベルント,Bernd
+person.uwe,ウーヴェ,Uwe
+person.rainer,ライナー,Rainer
+person.malte,マルテ,Malte
+person.johann,ヨハン,Johann
+person.franz,フランツ,Franz
+person.markus,マルクス,Markus
+person.lukas,ルーカス,Lukas
+person.paul,パウル,Paul
+person.hermann,ヘルマン,Hermann
+person.dieter,ディーター,Dieter
+person.horst,ホルスト,Horst
+person.walter,ヴァルター,Walter
+person.rudolf,ルドルフ,Rudolf
+person.leo,レオ,Leo
+person.max,マックス,Max
+person.felix,フェリクス,Felix
+person.thomas,トーマス,Thomas
+person.michael,ミヒャエル,Michael
+person.hein,ハイン,Hein
+person.sepp,ゼップ,Sepp
+person.ulrich,ウルリヒ,Ulrich
+person.benno,ベンノ,Benno
+person.theo,テオ,Theo
+person.erich,エーリヒ,Erich
+person.oskar,オスカー,Oskar
+person.willi,ヴィリ,Willi
+person.volker,フォルカー,Volker
+person.detlef,デトレフ,Detlef
+person.guido,ギード,Guido
+person.rolf,ロルフ,Rolf
+person.jakob,ヤーコプ,Jakob
+person.samuel,ザムエル,Samuel
+person.norbert,ノルベルト,Norbert
+person.luitz,ルイツ,Luitz
+person.karl,カール,Karl
+person.bruno,ブルーノ,Bruno
+person.wolf,ヴォルフ,Wolf
+person.georg,ゲオルク,Georg
+person.niklas,ニクラス,Niklas
+person.hugo,フーゴ,Hugo
+person.matthias,マティアス,Matthias
+person.arno,アルノ,Arno
+person.tobias,トビアス,Tobias
+person.klaus,クラウス,Klaus
+person.peter,ペーター,Peter
+person.jan,ヤン,Jan
+person.gunther,ギュンター,Günther
+person.ivo,イーヴォ,Ivo
+person.emil,エミール,Emil
+person.gruk,グルック,Gruk
+person.zag,ザグ,Zag
+person.blitz,ブリッツ,Blitz
+person.nog,ノグ,Nog
+person.raz,ラズ,Raz
+person.mog,モグ,Mog
+person.snik,スニク,Snik
+person.gorm,ゴルム,Gorm
+person.urg,ウルグ,Urg
+person.git,ギット,Git
+person.drab,ドラブ,Drab
+person.krag,クラグ,Krag
+person.yaz,ヤズ,Yaz
+person.bog,ボグ,Bog
+person.fink,フィンク,Fink
+person.grim,グリム,Grim
+person.liese,リーゼ,Liese
+person.anna,アンナ,Anna
+person.grete,グレーテ,Grete
+person.elsa,エルザ,Elsa
+person.hanna,ハンナ,Hanna
+person.mina,ミーナ,Mina
+person.rosa,ローザ,Rosa
+person.klara,クララ,Klara
+person.frieda,フリーダ,Frieda
+person.helena,ヘレナ,Helena
+person.siegbert,ジークベルト,Siegbert
+person.ottmar,オットマー,Ottmar
+person.heinz,ハインツ,Heinz
+person.ilse,イルゼ,Ilse
+person.gunhild,グンヒルド,Gunhild
+person.wenzel,ヴェンツェル,Wenzel
+person.lutz,ルッツ,Lutz
+person.foundling,拾われ子,the Foundling
+person.ekkehard,エッケハルト,Ekkehard
+person.margarete,マルガレーテ,Margarete
+person.joachim,ヨアヒム,Joachim
+person.anselm,アンゼルム,Anselm
+person.abel,アーベル,Abel
+person.dorothea,ドロテア,Dorothea
+person.reinhard,ラインハルト,Reinhard
+person.glick,グリック,Glick
+person.gottfried,ゴットフリート,Gottfried
+merc.drill_done,"鍛錬 {count}回済","Drills done: {count}"
+# ---------- 追加要素 261.1 ----------
+epithet.oath_heir.name,"誓いを継ぐ","the Oathkeeper"
+epithet.oath_heir.how,"戦友の誓いを交わした相手が倒れる（出来事「戦友の誓い」）","The comrade you swore with falls (event ""The Comrades' Oath"")"
+origin.thieves.name,"夜盗くずれ","Former Footpads"
+origin.thieves.text,"裏通り育ちのならず者が 2人と、前に立つ用心棒の夜警。剣の腕より、手癖のほうが確かだ。","Three back-alley rogues. They can't hold a sword, but they have light fingers."
+origin.thieves.rule,"手癖: 町の店で、1つの町に 1回、品を 1つただで持ち出せる（いちばん ★ の高いならず者の ★ で、くすねられる格が決まる）。2つ目もくすねられるが、指名手配され、次の 2つの町で衛兵に襲われる","Light Fingers: once per town, you can take 1 item from the shop for free (your highest-★ Rogue's ★ decides how fine an item you can lift). You can lift a 2nd, but then you're Wanted, and guards attack you in each of the next 2 towns"
+origin.thieves.flavor,"三人とも、町の裏通りで育った。表通りを歩いたことは、たぶん一度も無い。\n剣の握り方は知らない。財布の紐の切り方なら、目をつぶっていてもできる。\n前の頭は、縛り首になった。広場に人が集まったその日が、こいつらのいちばんの稼ぎ日だった。\n夜盗では先が無い、と言い出したのは、いちばん年下だった。傭兵なら、少なくとも昼間に歩ける。\n俺が団長を引き受けたのは、断ったら財布が無くなりそうだったからだ。\n正面からぶつかれば、ひとたまりもない。だから、正面には立たせない。\n後ろへ回り込む足だけは、誰よりも速い。\n旗を作った。翌朝、旗竿の金具が無くなっていた。誰がやったかは、聞かないことにしている。","All three grew up in the back alleys of towns. I doubt they've ever once walked the main street.\nThey don't know how to hold a sword. Cutting a purse string, they could do with their eyes shut.\nTheir old boss was hanged. The day the crowd gathered in the square was the best haul they ever had.\nIt was the youngest who said there was no future in thieving by night. As sellswords, at least they could walk by day.\nI agreed to be captain because if I'd refused, I think my purse would have gone missing.\nMeet anyone head-on and they'd be finished. So I don't put them up front.\nGetting around behind, though, nobody's faster.\nI made a banner. The next morning, the fittings on the pole were gone. I've decided not to ask who."
+origin.miners.name,"坑夫の組","The Mining Crew"
+origin.miners.text,"坑道の崩落を生き延びた 3人。番人の農民兵が前に立ち、人足と工兵が柵を組む。金は、道具に全部使った。","Three engineers who lived through a cave-in. Every coin went on tools."
+origin.miners.rule,"段取り: 戦闘の始めに柵が 1つ立っている（いちばん ★ の高い工兵が置いた物。★ が高いほど丈夫）。鎧の修理代が半分。最初の金は無い","Groundwork: each battle starts with 1 stake fence already up (placed by your highest-★ Engineer; sturdier at higher ★). Armor repairs cost half. No starting gold"
+origin.miners.flavor,"山の坑道が崩れて、組は半分になった。残ったのは、俺と、穴から這い出してきた三人だけだ。\n掘ることなら誰にも負けない。柱の組み方も、火薬の量も、体が覚えている。\n鉱山の持ち主は、崩れたのは俺たちの掘り方のせいだと言った。誰も言い返さなかった。言い返しても、坑道は元に戻らない。\nつるはしを担いで山を下りた。持ち出せたのは、道具と、湿った火薬が少しだけだ。\n傭兵の真似事を始めて、分かったことがある。柵を一本立てるだけで、人は案外死なない。\n剣を振るのは下手だ。そのかわり、敵が来る前に、来る道を変えてしまえばいい。\n夜、焚き火のそばで、一人が土の匂いを嗅いでいる。山が恋しいのかと聞くと、首を振った。\n「下から、何か鳴ってる」と言った。","The mine shaft caved in, and the crew was cut in half. All that's left is me and the three who crawled out of the hole.\nAt digging, nobody beats us. How to set the props, how much powder to use: our bodies remember.\nThe mine's owner said it caved in because of how we dug. No one argued. Arguing wouldn't put the shaft back.\nWe shouldered our picks and came down the mountain. All we carried out were our tools and a little damp powder.\nPlaying at sellswords, we've learned one thing. Put up a single stake fence, and people die less than you'd think.\nWe're poor hands with a sword. Instead, change the road the enemy comes by before they get there.\nAt night, by the fire, one of them sniffs at the soil. I asked if he missed the mountain. He shook his head.\n""Something's ringing, down below,"" he said."
+background.hunter.text,"獣に与えるダメージ ＋2","+2 damage to beasts"
+background.courier.text,"地図に入るたびに抜け道 1（団に何人いても 1つ）","1 Shortcut each time you enter a map (just 1, however many you have)"
+origin.hand_picked.name,"選り抜きの三人","Hand-Picked Three"
+origin.hand_picked.text,"誰を連れて行くか、自分で決めた三人。","Three you chose yourself to bring along."
+origin.hand_picked.rule,"団は 3人まで。最初の 3人を、★1 から自由に選ぶ（同じ職でもよい）。素質は系統ごとに決まっている（盾 骨太・槍 頑丈・弓 目が良い・ならず者 倹約家・工兵 物覚えが良い）","Choose your first 3 freely from ★1 (repeats allowed). Traits are fixed by Line (Shield: Big-Boned, Spear: Tough, Bow: Sharp-Eyed, Rogue: Thrifty, Engineer: Quick Learner)"
+origin.hand_picked.flavor,"広場に、仕事を探す連中が並んでいた。二十人はいたと思う。\n一人ずつ、手を見た。肩を見た。目を見た。それから、三人を選んだ。\n選ばれなかった連中は、何も言わずに散っていった。選ばれた三人も、何も言わなかった。\n腕が立つかどうかは、まだ分からない。分かっているのは、俺が選んだということだけだ。\n死なせたら、選んだ俺のせいだ。生き残れば、手柄は本人たちのものだ。\n割に合わないが、言い訳はできない。","The square was lined with men looking for work. Twenty of them, I think.\nI looked at their hands, one by one. Their shoulders. Their eyes. Then I picked three.\nThe ones I passed over drifted off without a word. The three I picked didn't say anything either.\nWhether they can fight, I don't know yet. All I know is that I chose them.\nIf they die, that's on me for choosing. If they live, my eye was good.\nEither way, there's no one else to blame."
+# ---------- 追加要素 444番: 名のある者の場面（notable_scenes.gd）----------
+n444.speaker.crew,"団の者たち",
+n444.speaker.both,"二人",
+n444.talk_sep,"と",
+n444.talk_row,"{who}: 「{text}」",
+n444.talk_heading,"焚き火のそばで　{title}",
+n444.next,"次へ ▸",
+n444.close,"閉じる",
+n444.heard.heading,"聞いたかけあい（{n}／{all}）",
+n444.heard.none,"まだ、焚き火のそばのかけあいを聞いていない。",
+n444.heard.title,"◆ {title}",
+n444.story_row,"・{text}",
+n444.story_twin,"（{name}の話）",
+n444.story.done,"— 身の上話を聞き終えた",
+n444.story.promoted,"身の上話: {text}",
+n444.story.after,"{name}が、身の上話をひとつした。「{text}」",
+n444.calc.sober,"酒を断ったジークベルト",
+# 444.A かけあい（1つ目）
+n444.talk.hg1.0,"その竜は、尾だけで家三軒ぶんあってな",
+n444.talk.hg1.1,"熊は",
+n444.talk.hg1.2,"……熊？",
+n444.talk.hg1.3,"熊のほうが、話が短い",
+n444.talk.sg1.0,"闘技の輪で、一度だけあんたに挑んだ",
+n444.talk.sg1.1,"覚えている。三合もった騎士だ",
+n444.talk.sg1.2,"……覚えてたのか",
+n444.talk.sg1.3,"三合もった者は、少ない",
+n444.talk.aa1.0,"どっちが兄だ？　賭けるぞ",
+n444.talk.aa1.1,"俺だ",
+n444.talk.aa1.2,"俺だ",
+n444.talk.aa1.3,"……母さんも、迷ってた",
+n444.talk.jm1.0,"あんたの所へ行く人を、私は減らしてる",
+n444.talk.jm1.1,"知ってる。だから、あんたの縫い目は見ればわかる",
+n444.talk.jm1.2,"粗いって言いたいのね",
+n444.talk.jm1.3,"生きてる奴の縫い目だ",
+n444.talk.of1.0,"腰が高い。槍は足で突け",
+n444.talk.of1.1,"片目で、よく見えるね",
+n444.talk.of1.2,"片目のほうが、余計な物を見ん",
+n444.talk.wd1.0,"あの村の名前を、昔、名簿に書いた",
+n444.talk.wd1.1,"……そう",
+n444.talk.wd1.2,"何のための名簿か、知らずにな",
+n444.talk.wd1.3,"ばあさんは、書いた人のことは恨むなって",
+n444.talk.er1.0,"一本勝負なら、負けない",
+n444.talk.er1.1,"じゃあ二本目は",
+n444.talk.er1.2,"……二本目の話はするな",
+n444.talk.bi1.0,"お前の顔、見たことがある。川の渡しで逃げた隊だ",
+n444.talk.bi1.1,"あれは逃げたんじゃない。生き残ったんだ",
+n444.talk.bi1.2,"……あの隊で残ったのは、お前だけだった",
+n444.talk.gj1.0,"山、くずれた。土、ふるえた",
+n444.talk.gj1.1,"墓の土もだ。掘る前から割れてる",
+n444.talk.gj1.2,"……下に、なにか、いる？",
+n444.talk.gj1.3,"寝てる奴を、起こすなよ",
+n444.talk.sl1.0,"騎士さま、酒ばかりだな",
+n444.talk.sl1.1,"見張りが要るほどではない",
+n444.talk.sl1.2,"見張ってるのは、あんたじゃない。あんたの酒瓶だ",
+# 444.F.3 組ごとの 2つ目
+n444.talk.hg2.0,"竜の話、また増えたな",
+n444.talk.hg2.1,"増えたんじゃない。思い出したんだ",
+n444.talk.hg2.2,"昨日は尾が家三軒。今日は五軒だ",
+n444.talk.hg2.3,"……竜も、育つ",
+n444.talk.sg2.0,"あの三合目、なぜ下がった",
+n444.talk.sg2.1,"酒が回っていた",
+n444.talk.sg2.2,"嘘だな。あの日のお前は素面だった",
+n444.talk.sg2.3,"……怖かったんだ。悪いか",
+n444.talk.aa2.0,"兄貴、寝言で母さんを呼んでたぞ",
+n444.talk.aa2.1,"お前もだ",
+n444.talk.aa2.2,"……同じ夢か",
+n444.talk.aa2.3,"たぶんな。同じ台所の夢だ",
+n444.talk.jm2.0,"今日は、一つも掘らずに済んだ",
+n444.talk.jm2.1,"私のおかげね",
+n444.talk.jm2.2,"半分はな。残りの半分は、運だ",
+n444.talk.of2.0,"槍、少しは上手くなった？",
+n444.talk.of2.1,"少しな",
+n444.talk.of2.2,"少しだけ？",
+n444.talk.of2.3,"わしが少しと言うのは、だいぶだ",
+n444.talk.wd2.0,"その歌、知ってるの？",
+n444.talk.wd2.1,"昔、あの村で聞いた。意味は知らん",
+n444.talk.wd2.2,"私も、まだ知らない",
+n444.talk.wd2.3,"なら、二人で探せばいい",
+n444.talk.er2.0,"的当て、やるか",
+n444.talk.er2.1,"一本だけならな",
+n444.talk.er2.2,"……当てたな。真ん中に",
+n444.talk.er2.3,"二本目は、やらないぞ",
+n444.talk.bi2.0,"あんた、あの川で俺を見てたのか",
+n444.talk.bi2.1,"向こう岸からな。追えと言われた",
+n444.talk.bi2.2,"追わなかったな",
+n444.talk.bi2.3,"生き残る奴は、追うだけ無駄だ",
+n444.talk.gj2.0,"ヨアヒム、なに、うめる？",
+n444.talk.gj2.1,"今日は、何も。シャベルを磨くだけだ",
+n444.talk.gj2.2,"ぴかぴか！",
+n444.talk.gj2.3,"……使わないのが、いちばんいい",
+n444.talk.sl2.0,"今夜は、一杯だけにする",
+n444.talk.sl2.1,"ほう",
+n444.talk.sl2.2,"見張らなくていいぞ",
+n444.talk.sl2.3,"そう言った夜が、いちばん危ない",
+# 444.F.3 3人のかけあい
+n444.talk.hgg.0,"この団で、一番強いのは誰だ",
+n444.talk.hgg.1,"熊を倒した者",
+n444.talk.hgg.2,"輪で負けなかった者",
+n444.talk.hgg.3,"……竜は、数に入らないのか",
+n444.talk.aao.0,"二人とも、同じ所で腰が浮く",
+n444.talk.aao.1,"弟のせいだ",
+n444.talk.aao.2,"兄貴のせいだ",
+n444.talk.aao.3,"母親のせいだ。直すぞ、二人とも",
+n444.talk.djg.0,"土、また、ふるえた",
+n444.talk.djg.1,"墓の下からだ。前より深い",
+n444.talk.djg.2,"……ばあさんの歌に、地の底で眠るものの話があった",
+n444.talk.djg.3,"ねてる。おこす、だめ",
+# 444.F.3 一人ごと（野営）
+n444.mono.siegbert.0,"今夜の酒は、薄いな",
+n444.mono.siegbert.1,"鎧を磨くのは、騎士の名残だ",
+n444.mono.siegbert.2,"夢に城が出た。門は閉まっていた",
+n444.mono.ottmar.0,"若い連中の足音が、揃ってきた",
+n444.mono.ottmar.1,"片目で見る焚き火も、悪くない",
+n444.mono.ottmar.2,"槍の穂先が鈍った。わしもだ",
+n444.mono.heinz.0,"次の酒場では、竜を二匹にしよう",
+n444.mono.heinz.1,"羽根帽子の羽根、一本抜けたな",
+n444.mono.heinz.2,"……星が多い夜は、空が広すぎる",
+n444.mono.ilse.0,"見張りの順を決めておけ。私は最後でいい",
+n444.mono.ilse.1,"旗の無い野営は、静かでいい",
+n444.mono.ilse.2,"刃こぼれは、今夜のうちに直す",
+n444.mono.gunhild.0,"……（黙って、火に薪をくべる）",
+n444.mono.gunhild.1,"北の夜は、もっと長い",
+n444.mono.gunhild.2,"肉が焼けた。食え",
+n444.mono.wenzel.0,"今日の名前を、一つずつ書いておく",
+n444.mono.wenzel.1,"インクが減った。名前は減っていない",
+n444.mono.wenzel.2,"静かな夜は、書くことが少なくていい",
+n444.mono.lutz.0,"見張りは俺がやる。寝てろ",
+n444.mono.lutz.1,"頭巾を縫い直さないとな",
+n444.mono.lutz.2,"焚き火の向こうに、誰もいないな。よし",
+n444.mono.foundling.0,"荷車の下より、ここのほうが暖かい",
+n444.mono.foundling.1,"旗、ちゃんと畳んでおいたよ",
+n444.mono.foundling.2,"明日も、前に出る",
+n444.mono.ekkehard.0,"弦を張り替えた。明日は外さない",
+n444.mono.ekkehard.1,"月が明るいと、的がよく見える",
+n444.mono.ekkehard.2,"矢羽根を揃えておく。癖だ",
+n444.mono.margarete.0,"糸と針は、足りている。今のところは",
+n444.mono.margarete.1,"傷を見せに来ないのが、一番怖い",
+n444.mono.margarete.2,"今夜は、誰も縫わずに眠れそう",
+n444.mono.bruno.0,"逃げ道は、もう見ておいた。癖でな",
+n444.mono.bruno.1,"今日も生きてる。それで十分だ",
+n444.mono.bruno.2,"火の明かりが届かない所は、見ないようにしてる",
+n444.mono.joachim.0,"シャベルは、磨いておくに限る",
+n444.mono.joachim.1,"土の匂いが、今夜は濃い",
+n444.mono.joachim.2,"誰も埋めない夜が、続けばいい",
+n444.mono.anselm.0,"弟のいびきは、母さん譲りだ",
+n444.mono.anselm.1,"剣の手入れは、弟より丁寧だ",
+n444.mono.anselm.2,"……弟はどこだ。ああ、いたか",
+n444.mono.abel.0,"兄貴のいびきは、母さん譲りだ",
+n444.mono.abel.1,"斧の手入れは、兄貴より丁寧だ",
+n444.mono.abel.2,"……兄貴はどこだ。ああ、いたか",
+n444.mono.dorothea.0,"（小さく、歌を口ずさんでいる）",
+n444.mono.dorothea.1,"この歌の続き、どこかにあるはず",
+n444.mono.dorothea.2,"みんなが眠るまで、歌っていようか",
+n444.mono.reinhard.0,"一本目のための、一晩だ",
+n444.mono.reinhard.1,"明日の一本目を、今から考えておく",
+n444.mono.reinhard.2,"……二本目のことは、考えない",
+n444.mono.glick.0,"メシ、まだ？",
+n444.mono.glick.1,"きょう、ひろった。ひかる、いし",
+n444.mono.glick.2,"やま、しずか。いい、よる",
+n444.mono.gottfried.0,"構えを、一度だけ確かめておく",
+n444.mono.gottfried.1,"今日の相手は、良い目をしていた",
+n444.mono.gottfried.2,"眠れる時に眠るのも、腕のうちだ",
+# 444.D 決まった場面のひとこと
+n444.d.dorothea,"ねんね、ねんね……ほら、聞いてる",
+n444.d.joachim,"……また掘り直しか",
+n444.d.gunhild,"熊よりは、軽い",
+n444.d.bruno,"左の岩陰。いざとなったら、あそこだ",
+n444.d.margarete,"まだ縫える。倒れるな",
+n444.d.reinhard,"一本目だ。よく見とけ",
+n444.d.ekkehard,"百歩のうちだ",
+n444.d.ottmar,"腰を落とせ。そうだ",
+n444.d.siegbert,"……鎧の継ぎ目は、脇だ",
+n444.d.anselm,"……おい。母さんに、何て言えばいい",
+n444.d.abel,"……おい。母さんに、何て言えばいい",
+n444.d.ilse,"旗の振り方で、次の手がわかる",
+n444.d.glick,"ひろう！",
+n444.d.gottfried,"首を取るのは、最後でいい",
+n444.d.heinz,"あれくらい、竜に比べりゃ",
+n444.d.foundling,"前は、私が出る",
+n444.d.wenzel,"記しておく。今日の名前を",
+n444.d.lutz,"見張りが、甘かったな",
+# 444.F.2 いつものひとこと（始め・倒す・傷・勝ち）
+n444.say.siegbert.start.0,"酒が抜ける前に、片付ける",
+n444.say.siegbert.start.1,"騎士の礼は、もう要らんな",
+n444.say.siegbert.kill.0,"……まだ、腕は錆びていない",
+n444.say.siegbert.kill.1,"次",
+n444.say.siegbert.wound.0,"兜がへこむのは、慣れている",
+n444.say.siegbert.wound.1,"ちっ、酒がこぼれた",
+n444.say.siegbert.win.0,"一杯、やってもいいか",
+n444.say.siegbert.win.1,"主君に見せたかったな",
+n444.say.ottmar.start.0,"よく見ろ。敵は、足から崩れる",
+n444.say.ottmar.start.1,"若いの、前に出すぎるな",
+n444.say.ottmar.kill.0,"見たか。今のが手本だ",
+n444.say.ottmar.kill.1,"槍は、口ほど動かんがな",
+n444.say.ottmar.wound.0,"年寄りを、いたわれ",
+n444.say.ottmar.wound.1,"片目のほうを狙うとは、卑怯な",
+n444.say.ottmar.win.0,"今日の手ほどきは、ここまでだ",
+n444.say.ottmar.win.1,"全員、生きてるな。よし",
+n444.say.heinz.start.0,"竜に比べりゃ、そよ風だ",
+n444.say.heinz.start.1,"歌にしてやる。覚えとけ",
+n444.say.heinz.kill.0,"これで千と一匹目だ",
+n444.say.heinz.kill.1,"今のは話に入れる",
+n444.say.heinz.wound.0,"……竜の時より、痛い",
+n444.say.heinz.wound.1,"羽根帽子は無事か",
+n444.say.heinz.win.0,"次の酒場で、三倍にして話す",
+n444.say.heinz.win.1,"当然だな",
+n444.say.ilse.start.0,"隊を崩すな。声を出せ",
+n444.say.ilse.start.1,"旗を見ろ。あれが崩れたら勝ちだ",
+n444.say.ilse.kill.0,"一人",
+n444.say.ilse.kill.1,"崩れた。押せ",
+n444.say.ilse.wound.0,"この程度、黒旗の頃は毎日だ",
+n444.say.ilse.wound.1,"……下がらない",
+n444.say.ilse.win.0,"損害を数えろ",
+n444.say.ilse.win.1,"悪くない隊だ",
+n444.say.gunhild.start.0,"……",
+n444.say.gunhild.start.1,"寒くない戦いは、楽だ",
+n444.say.gunhild.kill.0,"軽い",
+n444.say.gunhild.kill.1,"次",
+n444.say.gunhild.wound.0,"熊の爪よりは、浅い",
+n444.say.gunhild.wound.1,"血は、止まる",
+n444.say.gunhild.win.0,"腹が減った",
+n444.say.gunhild.win.1,"……悪くない",
+n444.say.wenzel.start.0,"数で負けている。動きで勝て",
+n444.say.wenzel.start.1,"名前を覚えておく。全員分だ",
+n444.say.wenzel.kill.0,"……記しておく",
+n444.say.wenzel.kill.1,"一人",
+n444.say.wenzel.wound.0,"ペンを持つ手は、やめてくれ",
+n444.say.wenzel.wound.1,"痛みも、記しておく",
+n444.say.wenzel.win.0,"今日の名前は、全員書ける",
+n444.say.wenzel.win.1,"誰も、名簿から消えなかった",
+n444.say.lutz.start.0,"見張りの時間だ",
+n444.say.lutz.start.1,"抜かずに済めば、いいが",
+n444.say.lutz.kill.0,"……抜いちまった",
+n444.say.lutz.kill.1,"悪いな",
+n444.say.lutz.wound.0,"見張りが見張られてどうする",
+n444.say.lutz.wound.1,"頭巾が裂けた",
+n444.say.lutz.win.0,"今日も、死なせなかった",
+n444.say.lutz.win.1,"旦那に、いい報告ができる",
+n444.say.foundling.start.0,"団長、後ろは任せて",
+n444.say.foundling.start.1,"もう、隠れない",
+n444.say.foundling.kill.0,"やった……！",
+n444.say.foundling.kill.1,"見てた？",
+n444.say.foundling.wound.0,"平気。あの日より、ずっと平気",
+n444.say.foundling.wound.1,"……まだ立てる",
+n444.say.foundling.win.0,"荷物持ちの頃より、ずっといい",
+n444.say.foundling.win.1,"みんな、無事？",
+n444.say.ekkehard.start.0,"的が多いな",
+n444.say.ekkehard.start.1,"風は、右からだ",
+n444.say.ekkehard.kill.0,"百歩のうち",
+n444.say.ekkehard.kill.1,"的より、簡単だ",
+n444.say.ekkehard.wound.0,"弓の弦を、狙うな",
+n444.say.ekkehard.wound.1,"射手を狙うとは、わかってる奴だ",
+n444.say.ekkehard.win.0,"矢を拾っとけ",
+n444.say.ekkehard.win.1,"今日は外さなかった",
+n444.say.margarete.start.0,"縫う糸は、足りてる",
+n444.say.margarete.start.1,"傷は、全部見せなさい",
+n444.say.margarete.kill.0,"縫うより、早いわね",
+n444.say.margarete.kill.1,"……医者のすることじゃない",
+n444.say.margarete.wound.0,"医者が倒れたら、誰が縫うの",
+n444.say.margarete.wound.1,"自分の傷は、後回し",
+n444.say.margarete.win.0,"さあ、並んで。順番に縫う",
+n444.say.margarete.win.1,"今日の縫い目は、少なくて済んだ",
+n444.say.bruno.start.0,"逃げ道は、三つ見つけた",
+n444.say.bruno.start.1,"……嫌な風だ",
+n444.say.bruno.kill.0,"逃げなくて、済んだな",
+n444.say.bruno.kill.1,"おっと",
+n444.say.bruno.wound.0,"ほら見ろ、だから言ったんだ",
+n444.say.bruno.wound.1,"まだ、走れる",
+n444.say.bruno.win.0,"四度目も、生きて帰った",
+n444.say.bruno.win.1,"……今日は、逃げなかったぞ",
+n444.say.joachim.start.0,"穴を掘る数を、減らそう",
+n444.say.joachim.start.1,"死人より、うるさい連中だ",
+n444.say.joachim.kill.0,"……一つ、掘る",
+n444.say.joachim.kill.1,"土に返れ",
+n444.say.joachim.wound.0,"まだ、自分の墓には早い",
+n444.say.joachim.wound.1,"掘る側でいたいんだがな",
+n444.say.joachim.win.0,"今日は、誰も埋めずに済んだ",
+n444.say.joachim.win.1,"静かになった",
+n444.say.anselm.start.0,"弟、右を頼む",
+n444.say.anselm.start.1,"同じ癖で、二倍だ",
+n444.say.anselm.kill.0,"弟の分も、一つ",
+n444.say.anselm.kill.1,"見たか、弟",
+n444.say.anselm.wound.0,"……弟には、言うなよ",
+n444.say.anselm.wound.1,"同じ所に、傷が増えた",
+n444.say.anselm.win.0,"弟、生きてるか",
+n444.say.anselm.win.1,"母さんに、土産話ができた",
+n444.say.abel.start.0,"兄貴、左を頼む",
+n444.say.abel.start.1,"同じ癖で、二倍だ",
+n444.say.abel.kill.0,"兄貴の分も、一つ",
+n444.say.abel.kill.1,"見たか、兄貴",
+n444.say.abel.wound.0,"……兄貴には、言うなよ",
+n444.say.abel.wound.1,"同じ所に、傷が増えた",
+n444.say.abel.win.0,"兄貴、生きてるか",
+n444.say.abel.win.1,"母さんに、土産話ができた",
+n444.say.dorothea.start.0,"歌っていれば、いいのよね",
+n444.say.dorothea.start.1,"ばあさん、見てて",
+n444.say.dorothea.kill.0,"……ごめんなさい",
+n444.say.dorothea.kill.1,"歌の邪魔をしないで",
+n444.say.dorothea.wound.0,"声だけは、守る",
+n444.say.dorothea.wound.1,"まだ、歌える",
+n444.say.dorothea.win.0,"歌、届いたかな",
+n444.say.dorothea.win.1,"ばあさんの歌は、強いでしょう",
+n444.say.reinhard.start.0,"一本目は、俺がもらう",
+n444.say.reinhard.start.1,"最初が肝心だ",
+n444.say.reinhard.kill.0,"一本目で十分だったろ",
+n444.say.reinhard.kill.1,"……二本目は言うな",
+n444.say.reinhard.wound.0,"二本目の時に狙うのは、やめてくれ",
+n444.say.reinhard.wound.1,"くそ、最初で決めとけば",
+n444.say.reinhard.win.0,"一本目の手柄、忘れるなよ",
+n444.say.reinhard.win.1,"今日は、一本で済んだ",
+n444.say.glick.start.0,"メシ、あと？　たたかう、さき？",
+n444.say.glick.start.1,"ひろう、たくさん、ある！",
+n444.say.glick.kill.0,"ひろう！",
+n444.say.glick.kill.1,"グリック、つよい！",
+n444.say.glick.wound.0,"いたい、いたい",
+n444.say.glick.wound.1,"……かくれる、だめ？",
+n444.say.glick.win.0,"メシ！",
+n444.say.glick.win.1,"ぜんぶ、ひろった！",
+n444.say.gottfried.start.0,"輪の中と、同じだ",
+n444.say.gottfried.start.1,"構えを見れば、わかる",
+n444.say.gottfried.kill.0,"まだ、負け方を知らん",
+n444.say.gottfried.kill.1,"浅い",
+n444.say.gottfried.wound.0,"……久しぶりに、痛い",
+n444.say.gottfried.wound.1,"良い腕だ",
+n444.say.gottfried.win.0,"これで、何勝目だ",
+n444.say.gottfried.win.1,"勝ちは、数えないことにしている",
+# 444.E 身の上話
+n444.story.siegbert.1,"主君は、戦で死んだのではない。宴で毒を盛られた",
+n444.story.siegbert.2,"毒を盛ったのは、同じ卓の騎士だった",
+n444.story.siegbert.3,"酒をやめないのは、あの日の味を消すためだ",
+n444.story.ottmar.1,"片目は、弟子の槍で失った",
+n444.story.ottmar.2,"弟子は、そのあと一度も槍を持たなかった",
+n444.story.ottmar.3,"だから、今度は最後まで教える",
+n444.story.heinz.1,"竜を見たことは、一度だけある。遠くの空に",
+n444.story.heinz.2,"逃げた。誰よりも先に",
+n444.story.heinz.3,"だから、話の中では、何度でも戦う",
+n444.story.ilse.1,"黒旗団を抜けたのは、団長が村を焼けと言った日",
+n444.story.ilse.2,"焼かなかった兵が、三人いた",
+n444.story.ilse.3,"三人とも、今は土の下だ",
+n444.story.gunhild.1,"熊は、子供のころ、村を襲った",
+n444.story.gunhild.2,"村で戦ったのは、私だけだった",
+n444.story.gunhild.3,"毛皮は、村へは持って帰らなかった",
+n444.story.wenzel.1,"徴税吏をやめたのは、名簿を書いた村が燃えた日",
+n444.story.wenzel.2,"書いた名前を、まだ全部覚えている",
+n444.story.wenzel.3,"今は、生きている者の名前を書きたい",
+n444.story.lutz.1,"金貸しの旦那に拾われたのは、十の時",
+n444.story.lutz.2,"短剣を抜いたのは、生涯に二度だけ",
+n444.story.lutz.3,"二度とも、誰かを守るためだった",
+n444.story.foundling.1,"あの日、隠れていた荷車の下で、団の旗を見ていた",
+n444.story.foundling.2,"旗の色を、ずっと覚えていた",
+n444.story.foundling.3,"大きくなったら、あの旗の下に立つと決めていた",
+n444.story.ekkehard.1,"的当てで勝った賞品で、初めて弓を買った",
+n444.story.ekkehard.2,"人を射たのは、村を襲った野盗が初めて",
+n444.story.ekkehard.3,"的のほうが、ずっと難しかった",
+n444.story.margarete.1,"父は床屋で、母は産婆だった",
+n444.story.margarete.2,"戦場で縫った数は、もう数えていない",
+n444.story.margarete.3,"縫えなかった数は、全部覚えている",
+n444.story.bruno.1,"最初の負け戦で、隊長が「逃げろ」と言った",
+n444.story.bruno.2,"二度目も、三度目も、誰かがそう言った",
+n444.story.bruno.3,"次は、自分が言う番だと思っている",
+n444.story.joachim.1,"墓守は、父も祖父もそうだった",
+n444.story.joachim.2,"このごろ、古い墓ほど、土が割れる",
+n444.story.joachim.3,"割れ目から、歌が聞こえた気がした",
+n444.story.anselm.1,"剣を選んだのは、弟が斧を選んだから",
+n444.story.anselm.2,"弟と違う物が、一つ欲しかった",
+n444.story.anselm.3,"……結局、癖は同じだった",
+n444.story.abel.1,"斧を選んだのは、兄が剣を選んだから",
+n444.story.abel.2,"兄と違う物が、一つ欲しかった",
+n444.story.abel.3,"……結局、癖は同じだった",
+n444.story.dorothea.1,"ばあさんは、歌の意味を知っていた",
+n444.story.dorothea.2,"教える前に、連れて行かれた",
+n444.story.dorothea.3,"だから、意味は、自分で探す",
+n444.story.reinhard.1,"一本目が強いのは、二本目を考えないから",
+n444.story.reinhard.2,"昔は、二本目まで考えていた",
+n444.story.reinhard.3,"考えた日に、一番の友を外した",
+n444.story.glick.1,"群れからはぐれたのは、山が揺れた夜",
+n444.story.glick.2,"揺れの前に、山の奥で、何かが寝返りを打った",
+n444.story.glick.3,"人の言葉を覚えたのは、それを伝えたかったから",
+n444.story.gottfried.1,"闘技の輪に立ったのは、借りを返すため",
+n444.story.gottfried.2,"借りは、三年で返し終わった",
+n444.story.gottfried.3,"残りの十七年は、負け方を忘れたせいだ",
+# 444.C 名のある敵との場面
+n444.c.ilse.0,"……副長。あんたが付いた団か",
+n444.c.ilse.1,"引きな。今日は、私の顔を立てて",
+n444.c.ilse.2,"次は、旗の下で会おう",
+n444.c.ilse.banner,"黒旗の頭目が引いた",
+n444.c.ilse.log,"{name}は、イルゼの顔を立てて引いた（勝ち。とどめは刺していない）",
+n444.c.ilse.after,"黒旗の頭目は、イルゼの顔を立てて引いた。",
+n444.c.heinz.0,"……本物だ",
+n444.c.heinz.1,"竜殺しなんだろ",
+n444.c.heinz.2,"……今日、本当になる",
+n444.c.heinz.log,"{name}が、古い竜を見上げた。",
+n444.c.heinz.result,"ハインツは、本当に竜を殺した。",
+n444.c.heinz.record,"— ほら話が、一つ本当になった",
+n444.c.gottfried.line,"あいつは、次に「{a}」、その次に「{b}」で来る",
+n444.c.gottfried.log,"{name}: 「{text}」",
+# 444.B 名のある者だけの出来事
+n444.fight.scouts,"黒旗の斥候",
+n444.fight.duel,"若い闘技者との一騎打ち",
+n444.fx.dig_advance,"遺跡「{site}」の掘りが、1層進む（断片 1つ）",
+n444.fx.dig_gift,"遺跡を掘る（団の記録）の断片を 1つ、掘らずに手に入れる",
+n444.fx.dig_fit,"名品の仕込み「{name}」を得る（掘れる遺跡が無いので）",
+n444.fx.pouch,"道具袋の品「{name}」（{grade}）を得る",
+n444.fx.sober,"{name}が、この地図のあいだ酒を断つ（攻撃 ＋{n}）",
+n444.fx.duel,"{name}が若い闘技者と一騎打ち。勝てば、戦功 ＋{m}",
+n444.fx.duel_lose,"負けても倒れない（HP が半分になる）",
+n444.fx.win_notable_merit,"勝てば、{name}に戦功 ＋{n}",
+n444.block.no_duel,"一騎打ちを受ける者がいない",
+n444.note.dig,"断片「{name}」を手に入れた（団の記録の「古い話」で読める）",
+n444.note.fit,"仕込み「{name}」を荷物に入れた",
+n444.note.pouch,"道具袋に「{name}」を入れた",
+n444.note.sober,"{name}は、酒瓶を荷物の底にしまった",
+n444.note.duel_won,"{name}が一騎打ちに勝った。戦功 ＋{m}",
+n444.note.duel_lost,"{name}は一騎打ちに負けた。倒れはしないが、HP が半分になった",
+event.nb_heinz.name,"竜を見た村",
+event.nb_heinz.text,"「竜を見た」という村に寄った。案内された洞穴にいたのは、牛ほどもある大きなトカゲだった。\n村人たちは、{a}の顔をじっと見ている。",
+event.nb_heinz.choices.0.name,"「竜だ」と言っておく",
+event.nb_heinz.choices.1.name,"「トカゲだ」と言う",
+event.nb_ilse.name,"黒旗の使い",
+event.nb_ilse.text,"黒旗団の古い仲間が、一人で野営に来た。{a}に、旗の下へ戻れと言う。\n男は、ほかの者には目もくれない。",
+event.nb_ilse.choices.0.name,"{a}に任せる",
+event.nb_ilse.choices.1.name,"一緒に追い返す",
+event.nb_siegbert.name,"軒の旗",
+event.nb_siegbert.text,"古道具屋の軒に、色の褪せた旗が下がっている。{a}が足を止めた。\n昔の主君の旗だ、と小さく言った。",
+event.nb_siegbert.choices.0.name,"旗を見に行かせる",
+event.nb_siegbert.choices.1.name,"旗の話を聞く",
+event.nb_glick.name,"はぐれた群れ",
+event.nb_glick.text,"山道で、痩せた小鬼の群れに会った。襲ってくる気配は無い。\n{a}が、群れの一匹の顔を見て、動かなくなった。昔の群れらしい。",
+event.nb_glick.choices.0.name,"食べ物を分ける",
+event.nb_glick.choices.1.name,"そっとしておく",
+event.nb_glick.said,"グリック「……げんき、なら、いい」",
+event.nb_dorothea.name,"壁の歌",
+event.nb_dorothea.text,"焼けた村の跡を通った。崩れた家の壁に、歌の文句が刻んである。\n{a}が、指でなぞりながら口ずさんだ。ばあさんの歌と、同じ節だった。",
+event.nb_dorothea.choices.0.name,"歌の続きを写す",
+event.nb_dorothea.choices.1.name,"村の墓に歌を手向ける",
+event.nb_joachim.name,"割れた墓地",
+event.nb_joachim.text,"古い墓地を通った。墓の土が、下から押し上げられたように割れている。\n{a}が、黙ってシャベルを肩から下ろした。",
+event.nb_joachim.choices.0.name,"掘ってみる",
+event.nb_joachim.choices.1.name,"埋め直す",
+event.nb_gottfried.name,"若い闘技者",
+event.nb_gottfried.text,"町はずれで、若い闘技者が{a}を呼び止めた。\n「あんたが負け知らずの男か。一度でいい、手合わせを」",
+event.nb_gottfried.choices.0.name,"受けさせる（一騎打ち）",
+event.nb_gottfried.choices.1.name,"稽古をつけさせる",
+event.nb_foundling.name,"生まれた村",
+event.nb_foundling.text,"道の先に、{a}の生まれた村があった。\n村の者たちが、立派な身なりの{a}を見て、目を丸くしている。",
+event.nb_foundling.choices.0.name,"挨拶に行かせる",
+event.nb_foundling.choices.1.name,"先を急ぐ",
+event.nb_foundling.said,"「……いいよ。今の家は、ここだから」",
+n444.fx.remove_bad_all,"団の全員の悪い素質が 1つずつ消える（あれば）",

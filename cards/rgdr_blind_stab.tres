@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "死角の一刺し"
+cost = 2
+rare = true
+damage = 20
+cond = "behind"
+cond_percent = 200
+cond_pierce = true
+exhaust = true
+axis = "heavy"
+role = "finish"

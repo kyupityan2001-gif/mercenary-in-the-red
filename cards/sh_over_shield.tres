@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "盾越しの一撃"
+cost = 1
+style = "bash"
+block_strike = 100
+block_strike_cap = 20
+axis = "wall"
+role = "finish"

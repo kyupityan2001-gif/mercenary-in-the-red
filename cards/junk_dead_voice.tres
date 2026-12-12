@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "死者の声"
+cost = 0
+unplayable = true
+scar = true
+junk = "junk_dead_voice"
+extra_text = "ターンの終わりに手札にあると、味方全員が弱体を1得る"

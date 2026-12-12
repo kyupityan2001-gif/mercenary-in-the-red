@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "抱きつけ"
+cost = 1
+reach = 99
+necro_trick = "cling"
+necro_num = 4
+necro_num2 = 4
+technique = true
+fixed_numbers = true
+extra_text = "骸骨が敵にしがみつき縛る。毎ターン敵に4、骸骨に4ダメージ。骸骨の札は締め上げるに変わる"

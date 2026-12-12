@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "雷返し"
+cost = 2
+exhaust = true
+nb_trick = "thunder_back"
+extra_text = "次の敵の番、自分への攻撃をすべて受け流す。受け流したダメージ（★3は×0.7・★4は×1・★5は×1.5）を、次のターンの始めに敵全員へ。次のターン、自分のカードは使えない"

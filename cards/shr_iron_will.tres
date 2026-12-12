@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "鉄の意地"
+cost = 1
+lasting = true
+lasting_guard_hit = 8
+rare = true
+axis = "wall"
+role = "finish"

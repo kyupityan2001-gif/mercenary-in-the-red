@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_name = "罠と柵の二段"
+cost = 1
+trap_damage = 6
+trap_count = 1
+cond = "fence"
+cond_extra_traps = 1
+partners = PackedStringArray("en_fort")
+axis = "works"
+role = "start"
