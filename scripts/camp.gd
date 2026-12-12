@@ -3283,6 +3283,7 @@ func _build_ui() -> void:
 		child_entered_tree.connect(_on_child_for_header)
 	add_child(margin)
 	screen_margin = margin
+	UI.guard_screen(margin)
 	if not get_viewport().size_changed.is_connected(_fit_quest_labels):
 		get_viewport().size_changed.connect(_fit_quest_labels)
 	var root:= VBoxContainer.new()
@@ -3562,7 +3563,9 @@ func _build_ui() -> void:
 
 	party_title.add_theme_font_size_override("font_size", UI.fs(13))
 	tabs.add_child(party_title)
-	tabs.add_child(quest_vow_row)
+
+	# 依頼と誓いは、折り返せる 2段目の行に置く（団の行に置くと、依頼の文字で画面が横に伸びていた）。
+	second_row.add_child(quest_vow_row)
 
 	repair_note = Icons.rich_label("", 12, Color(0.85, 0.85, 0.9), false, 14)
 	repair_note.name = "RepairNote"
@@ -3803,14 +3806,6 @@ func _party_title_right() -> float:
 	var rect:= party_title.get_global_rect()
 	var right: float = rect.position.x + minf(widest, rect.size.x)
 
-	if quest_vow_box != null and quest_vow_box.is_visible_in_tree():
-		if vows_label != null and vows_label.visible:
-			var vows_width: float = vows_label.get_theme_font("font").get_string_size(vows_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, vows_label.get_theme_font_size("font_size")).x
-			right = maxf(right, vows_label.get_global_rect().position.x + minf(vows_width, vows_label.size.x))
-		if quest_row != null:
-			for item in quest_row.get_children():
-				if item is Control and (item as Control).visible:
-					right = maxf(right, (item as Control).get_global_rect().end.x)
 	return right
 
 
@@ -4455,10 +4450,18 @@ func _refresh() -> void:
 		map_button.text = L.t("endless.depart", { "n": Run.endless_wave })
 		map_button.name = "EndlessDepart"
 	map_button.add_theme_font_size_override("font_size", UI.fs(18))
-	map_button.custom_minimum_size = Vector2(420, 80)
+	map_button.custom_minimum_size = MAP_BUTTON_SIZE
 	for state in ["normal", "hover", "pressed"]:
 		map_button.add_theme_stylebox_override(state, _glow_style(Color(0.45, 0.62, 0.9), state == "hover"))
-	contract_row.add_child(map_button)
+
+	# 「地図を開く」は画面の右下に固定する（ほかの表示が増えても動かない・画面の外に出ない）。
+	# 下の行には同じ幅の空きを置いて、ヒントの文字がボタンの下にもぐらないようにする。
+	var map_room:= Control.new()
+	map_room.name = "MapButtonRoom"
+	map_room.custom_minimum_size = MAP_BUTTON_SIZE
+	map_room.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	contract_row.add_child(map_room)
+	_dock_map_button(map_button)
 
 
 
@@ -10414,6 +10417,44 @@ var quest_row: HFlowContainer
 var quest_vow_box: HBoxContainer
 
 var quest_labels: Array[Label] = []
+
+const MAP_BUTTON_SIZE:= Vector2(420, 80)
+
+var map_dock: Control
+
+
+
+func _dock_map_button(map_button: Button) -> void:
+	if map_dock == null or not is_instance_valid(map_dock):
+		map_dock = Control.new()
+		map_dock.name = "MapDock"
+		map_dock.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		map_dock.set_anchors_preset(Control.PRESET_FULL_RECT)
+		add_child(map_dock)
+
+		if is_instance_valid(screen_margin):
+			move_child(map_dock, screen_margin.get_index() + 1)
+	for old in map_dock.get_children():
+		map_dock.remove_child(old)
+		old.queue_free()
+	var safe:= UI.safe_margins(get_viewport())
+	map_button.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	map_button.offset_right = -(8 + safe.size.x)
+	map_button.offset_bottom = -(8 + safe.size.y)
+	map_button.offset_left = map_button.offset_right - MAP_BUTTON_SIZE.x
+	map_button.offset_top = map_button.offset_bottom - MAP_BUTTON_SIZE.y
+	map_dock.add_child(map_button)
+
+
+
+# 右上の「地図」からも、「地図を開く」と同じように次の行き先を選べるようにする。
+func header_open_map() -> void:
+	if map_dock == null or not is_instance_valid(map_dock):
+		return
+	for button in map_dock.get_children():
+		if button is Button and not (button as Button).disabled:
+			(button as Button).pressed.emit()
+			return
 
 const VOWS_LABEL_MIN:= 120.0
 

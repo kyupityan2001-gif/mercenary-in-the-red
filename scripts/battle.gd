@@ -13095,6 +13095,7 @@ func _build_ui() -> void:
 	root.add_theme_constant_override("separation", 6)
 	margin.add_child(root)
 	content = margin
+	UI.guard_screen(margin)
 	if not get_viewport().size_changed.is_connected(_fit_top_marks):
 		get_viewport().size_changed.connect(_fit_top_marks)
 

@@ -501,6 +501,10 @@ func open_party_view() -> void:
 
 func open_map_view() -> void:
 
+	# 野営・町・休息地では、「地図を開く」と同じく行き先を選ぶ画面へ進む。
+	if here != "map" and is_instance_valid(host) and host.has_method("header_open_map") and host.get_node_or_null("MapView") == null:
+		host.header_open_map()
+		return
 	if here != "map" and not _toggle("MapView") and is_instance_valid(host):
 		load("res://scripts/map_screen.gd").open_view(host, room(self))
 

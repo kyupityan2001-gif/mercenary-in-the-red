@@ -191,6 +191,47 @@ static func fit_to_screen(outer: Control, groups: Array) -> void:
 					button.set_meta("fit_tip", button.text)
 
 
+# 最後の安全網。outer（画面全体を覆うコンテナ）の中身が画面より広くなってしまったら、
+# 画面全体を縮めて収める。右端のボタンが画面の外に出て進めなくなることを、どんな表示でも防ぐ。
+# ふだんは fit_to_screen で文字を縮めて収まるので、これが効くのは想定外のときだけ。
+static func guard_screen(outer: Control) -> void:
+	if not is_instance_valid(outer) or outer.has_meta("screen_guard"):
+		return
+	var check:= func(): _apply_guard.call_deferred(outer)
+	outer.set_meta("screen_guard", check)
+	outer.minimum_size_changed.connect(check)
+	outer.resized.connect(check)
+	var viewport:= outer.get_viewport()
+	if viewport != null:
+		viewport.size_changed.connect(check)
+		outer.tree_exiting.connect(func():
+			if is_instance_valid(viewport) and viewport.size_changed.is_connected(check):
+				viewport.size_changed.disconnect(check))
+	check.call()
+
+
+static func _apply_guard(outer: Control) -> void:
+	if not is_instance_valid(outer) or not outer.is_inside_tree():
+		return
+	var screen:= outer.get_viewport_rect().size
+	var need:= outer.get_combined_minimum_size()
+	var shrink:= 1.0
+	if need.x > screen.x + 0.5:
+		shrink = screen.x / need.x
+	var right:= screen.x / shrink - screen.x
+	var bottom:= screen.y / shrink - screen.y
+	if is_equal_approx(outer.scale.x, shrink) and is_equal_approx(outer.offset_right, right) and is_equal_approx(outer.offset_bottom, bottom):
+		return
+	if shrink < 1.0:
+		push_warning("画面からはみ出したので縮めて表示: %s (必要な幅 %d)" % [outer.get_path(), int(need.x)])
+	outer.pivot_offset = Vector2.ZERO
+	outer.scale = Vector2(shrink, shrink)
+	outer.offset_left = 0.0
+	outer.offset_top = 0.0
+	outer.offset_right = right
+	outer.offset_bottom = bottom
+
+
 static func _natural_width(control: Control) -> float:
 	if control.has_meta("fit_natural"):
 		return float(control.get_meta("fit_natural"))
