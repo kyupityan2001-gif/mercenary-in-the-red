@@ -149,3 +149,5 @@ ui2.bet.default_owner,団長,Captain
 ui2.bet.default_hitokoto,よろしく。,Nice to meet you.
 ui2.bet.boon_none,（まだ無い）,(none yet)
 ui2.bet.left_n,あと {n}つ,{n} left
+ui2.bet.wake_guard,起き上がり,Recovering
+ui2.bet.wake_guard_tip,朦朧が解けたばかり。次の自分の番が終わるまで、朦朧にならない（賭け試合だけ）。,"Just recovered from daze. Can't be dazed again until the end of its next turn (prize fights only)."

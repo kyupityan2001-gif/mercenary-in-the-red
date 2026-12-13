@@ -1074,3 +1074,15 @@ func admin_take_boon() -> void:
 	var take:= find_child("TakeBoon", true, false) as Button
 	if take != null:
 		take.pressed.emit()
+
+
+func admin_detail_first() -> void:
+	var all:= BetData.teams()
+	if not all.is_empty():
+		open_detail(all[0])
+
+
+func admin_start() -> void:
+	var start:= find_child("StartFight", true, false) as Button
+	if start != null:
+		start.pressed.emit()

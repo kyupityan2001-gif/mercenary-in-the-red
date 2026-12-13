@@ -1273,6 +1273,8 @@ func refresh(intent: Array, p_targetable: bool, is_front: bool) -> void:
 
 		if combatant is Enemy and combatant.pinned and not combatant.statuses.has("daze"):
 			status_box.add_child(_make_status_chip("daze", 1))
+		if combatant is Merc and BetFight.guarded(combatant):
+			status_box.add_child(Icons.chip("unbeaten_shield", L.t("ui2.bet.wake_guard"), L.t("ui2.bet.wake_guard_tip"), 18))
 
 		for card in lasting:
 			status_box.add_child(_make_lasting_chip(card))

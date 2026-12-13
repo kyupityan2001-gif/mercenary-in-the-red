@@ -56,25 +56,21 @@ static func setup_foes(enemies: Array, info: Dictionary) -> void:
 		enemy.no_surrender = true
 
 
-# 戦闘画面の背景を試合場にし、上に「酒場の賭け試合」「N戦目」と星取りを出す
+# 戦闘画面の背景を試合場にする（見出しは stage_text）
 static func dress_battle(battle: Control, background: Control, info: Dictionary) -> void:
 	var stage_info:= BetData.arena_stage(int(info.get("wins", 0)))
 	var art:= UI2.picture(UI2.ART + "arena/%s.png" % stage_info.get("bg", "arena_stage1"), TextureRect.STRETCH_KEEP_ASPECT_COVERED)
 	art.name = "ArenaBackdrop"
 	background.add_child(art)
 	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var strip:= Control.new()
-	strip.name = "BetStrip"
-	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	strip.z_index = 5
-	battle.add_child(strip)
-	strip.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	UI2.place(strip, 640 - 250, 0, 500, 34)
-	var bg:= UI2.panel(Color(0.12, 0.17, 0.24, 0.88), Color(UI2.GOLD, 0.6), 1, 4)
-	UI2.add(strip, bg, 0, 0, 500, 34)
-	UI2.add(strip, UI2.label(L.t("ui2.bet.title"), 15, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT, true), 10, 2, 150, 30)
-	UI2.add(strip, UI2.label(L.t("ui2.bet.nth", { "n": info.get("fight", 1) }), 14, UI2.GOLD_TEXT), 150, 2, 70, 30)
-	UI2.record_dots(strip, 214, 9, BetData.run().get("results", []), int(BetData.cfg("win_cap", 12)), 23.0, 8.0, false)
+
+
+# 戦闘画面の左上の見出し：「酒場の賭け試合　N戦目　○○×」
+static func stage_text(info: Dictionary) -> String:
+	var marks:= ""
+	for result in BetData.run().get("results", []):
+		marks += "○" if result else "×"
+	return "%s　%s　%s" % [L.t("ui2.bet.title"), L.t("ui2.bet.nth", { "n": info.get("fight", 1) }), marks]
 
 
 # 戦闘が終わったとき（battle.gd の _finish_battle から呼ぶ）
@@ -106,18 +102,29 @@ static func active() -> bool:
 	return Run.contract.has("bet2") and bool(BetData.cfg("stun_wakeup_immunity.enabled", true))
 
 
-# 動けなくなる効果が解けたとき：耐性を付ける
-static func on_wake(merc: Object) -> void:
-	if active():
+# 朦朧が解けた傭兵：起き上がり耐性を付ける（battle.gd の end_turn から）
+static func woke(mercs: Array) -> void:
+	if not active():
+		return
+	for merc in mercs:
 		wake_guard[merc] = int(BetData.cfg("stun_wakeup_immunity.turns", 1))
 
 
-# 傭兵の番が終わったとき：耐性を1つ減らす
-static func on_turn_end(merc: Object) -> void:
-	if wake_guard.has(merc):
-		wake_guard[merc] -= 1
-		if wake_guard[merc] < 0:
-			wake_guard.erase(merc)
+# 自分の番が終わったとき：耐性を1つ減らし、切れた傭兵を daze_rest から外す
+static func turn_over(daze_rest: Array, living: Array) -> Array:
+	for merc in living:
+		if wake_guard.has(merc):
+			wake_guard[merc] -= 1
+			if wake_guard[merc] <= 0:
+				wake_guard.erase(merc)
+	return daze_rest.filter(func(merc): return wake_guard.has(merc))
+
+
+# 自分の番の始め：ふだんは daze_rest を空にするが、賭け試合では耐性のある傭兵を残す
+static func keep_rest() -> Array:
+	if not active():
+		return []
+	return wake_guard.keys()
 
 
 static func guarded(merc: Object) -> bool:

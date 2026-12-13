@@ -2599,7 +2599,7 @@ func _start_player_turn() -> void:
 	dance_mercs = {}
 	attacks_by = {}
 
-	daze_rest = []
+	daze_rest = BetFight.keep_rest()
 	combo_streak = 0
 	acted = []
 	free_swap_used = false
@@ -6289,10 +6289,14 @@ func end_turn() -> void:
 
 		merc.statuses.erase("rally")
 		merc.statuses.erase("breath")
+	if contract.has("bet2"):
+		daze_rest = BetFight.turn_over(daze_rest, _living_mercs())
 	for merc in was_dazed:
 		merc.statuses.erase(DAZE)
 		if merc not in daze_rest:
 			daze_rest.append(merc)
+	if contract.has("bet2"):
+		BetFight.woke(was_dazed)
 
 	if Supplies.stat("rogue_turn_poison") > 0:
 		for merc in _living_mercs():
@@ -13366,6 +13370,8 @@ func _build_ui() -> void:
 		stage_text = L.t("battle.ui.duel_prefix") + stage_text
 	if Run.difficulty > 0:
 		stage_text += L.t("battle.ui.hardship", { "difficulty": Run.difficulty })
+	if contract.has("bet2"):
+		stage_text = BetFight.stage_text(contract["bet2"])
 
 	var stage_line:= Icons.skull_label("%s %s" % [stage_text, "☠".repeat(contract.get("skulls", 0))], 18)
 	stage_line.name = "StageLine"
