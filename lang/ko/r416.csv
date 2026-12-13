@@ -1,0 +1,150 @@
+key,ko
+mf.label,일품 소지
+mf.tip,"일품 ""{item}"": {turn}턴째에 ""{tech}""을(를) 쓴다.\n{tech}: {text}\nHP 1.3배·왕관 ＋1. 쓰러뜨리면 반드시 얻는다."
+mf.tip_plain,"일품 ""{item}""을(를) 가지고 있다(HP 1.3배·왕관 ＋1). 쓰러뜨리면 반드시 얻는다."
+mf.banner,"일품 ""{item}"" ── {tech}"
+mf.popup_title,일품
+mf.popup_line,일품: {item}／기술: {tech}({turn}턴째)
+mf.popup_plain,일품: {item}(기술은 2번째 지도부터)
+mf.popup_used,(이미 썼다)
+mf.msg.repair,{display_name}의 장갑이 원래대로 돌아왔다.
+mf.msg.smash,{display_name}이(가) 울타리를 전부 부쉈다.
+mf.msg.cleanse,{display_name}의 깃발 아래에서 동료의 약화와 취약이 사라졌다.
+mf.msg.heal,{display_name} 곁에서 동료의 HP가 {n} 회복되었다.
+mf.msg.poison,{display_name}이(가) 용병 전원에게 독을 퍼뜨렸다.
+mf.msg.reflect,{display_name}은(는) 소용돌이의 수호로 자세를 잡았다.
+mf.log.rushed,{display_name}이(가) 선두로 뛰쳐나갔다.
+mf.log.reflect,{display_name}의 소용돌이의 수호로 {merc}에게 {n} 되돌아갔다.
+mf.unbroken_plate.name,불괴
+mf.unbroken_plate.text,자신의 장갑을 처음 수치까지 되돌린다／다음 자신의 차례까지 받는 피해 절반
+mf.dragon_scale.name,용의 비늘
+mf.dragon_scale.text,자신에게 방어도 {block}·가시 3
+mf.headsman_axe.name,목 베기
+mf.headsman_axe.text,1명에게 {damage} 피해(HP가 절반 이하인 용병이면 2배)
+mf.kings_bow.name,왕의 사냥
+mf.kings_bow.text,가장 뒤의 용병에게 {damage} 피해×2회
+mf.giant_spear.name,거인 살해
+mf.giant_spear.text,앞 2명에게 {damage} 피해(견고 무시)
+mf.thief_cloak.name,어둠에 숨기
+mf.thief_cloak.text,회피를 2 얻는다
+mf.veteran_shield.name,백전의 자세
+mf.veteran_shield.text,적 전원에게 방어도 {allies_block}
+mf.nameless_blade.name,삼단 베기
+mf.nameless_blade.text,1명에게 {damage} 피해×3회
+mf.ambush_dagger.name,암습
+mf.ambush_dagger.text,1명에게 {damage} 피해(관통: 방어도도 장갑도 통과)
+mf.castle_mallet.name,때려 부수기
+mf.castle_mallet.text,울타리를 전부 부순다(울타리가 없으면 선두에게 {damage} 피해)
+mf.unfallen_banner.name,깃발 아래로
+mf.unfallen_banner.text,적 전원의 약화·취약을 없애고 힘 2
+mf.charge_lance.name,돌진
+mf.charge_lance.text,선두로 나서 선두의 용병에게 {damage} 피해
+mf.siege_crossbow.name,성문 쏘기
+mf.siege_crossbow.text,1명에게 {damage} 피해(관통: 방어도도 장갑도 통과)
+mf.viper_fang.name,독 퍼뜨리기
+mf.viper_fang.text,용병 전원에게 독 {poison_spread}(이미 독이 있는 용병은 독이 2배)
+mf.mirror_mail.name,내 몸으로 받아라
+mf.mirror_mail.text,"자신에게 방어도 {block}／다음 아군 턴, 양옆을 노리는 단일 대상 공격도 이 적이 받는다"
+mf.spiral_shield.name,소용돌이의 수호
+mf.spiral_shield.text,자신에게 방어도 {block}／다음 자신의 차례까지 받은 근접 공격의 절반을 되돌린다
+mf.rustless_sword.name,녹슬지 않는 칼날
+mf.rustless_sword.text,1명에게 {damage} 피해×2회(방어도 무시)
+mf.martyr_mail.name,순사의 맹세
+mf.martyr_mail.text,적 전원의 HP를 {heal_all} 회복
+mf.earth_splitter.name,땅 가르기
+mf.earth_splitter.text,앞 2명에게 {damage} 피해(갑옷 분쇄)
+mf.ram_head.name,파성
+mf.ram_head.text,선두에게 {damage} 피해(울타리가 있으면 울타리에 2배)
+mf.wp_moon_bow.name,월영의 세 화살
+mf.wp_moon_bow.text,1명에게 {damage} 피해×3회
+mf.wp_night_shriek.name,목을 찢다
+mf.wp_night_shriek.text,1명에게 {damage} 피해·출혈 4
+mf.wp_master_square.name,하룻밤 성
+mf.wp_master_square.text,자신에게 방어도 {block}
+mf.ar_night_wind.name,밤바람
+mf.ar_night_wind.text,회피를 2 얻는다
+mf.ar_old_warrior.name,노병의 오기
+mf.ar_old_warrior.text,다음 자신의 차례까지 받는 피해 절반·힘 2
+status.brace.enemy_text,받는 공격의 피해가 절반이 된다.\n자신의 차례가 오면 사라진다.
+status.bleed.ally_text,"적의 공격으로 HP를 잃을 때마다 수치만큼 HP를 더 잃는다(1발마다).\n붙은 다음 턴부터, 아군 턴 시작 시 절반이 된다(내림)."
+item.wield.anyone,누구나 들 수 있다
+item.wield.anyone_tag,누구나
+item.skill.fences,울타리를 {count}개 세운다(HP {n})
+item.cond.charged.0,자리 바꾸기로 앞에 나선 턴
+item.cond.charged.1,(앞에 나섰다)
+item.cond.rearmost.0,가장 뒤의 적에게
+item.cond.rearmost.1,(가장 뒤)
+battle.log.hidden_bind,{display_name}의 {item_name}(으)로 {enemy}을(를) 속박했다.
+battle.log.night_hide,{display_name}은(는) {item_name}(으)로 어둠에 사라졌다(은신).
+battle.log.old_warrior,{display_name}의 {item_name}: 이번 턴 받는 피해 절반.
+battle.fx.old_warrior,오기
+item.wp_village_bow.name,마을의 활
+item.wp_village_bow.flavor,축제의 과녁 맞히기에 쓰는 활이다. 전쟁에 나가는 건 이 활도 처음이다.
+item.wp_rusty_knife.name,녹슨 단도
+item.wp_rusty_knife.flavor,갈면 든다. 간 적은 아마 없다.
+item.wp_wolf_spear.name,낭아의 창
+item.wp_wolf_spear.perk_text,맞힌 적에게 출혈 1
+item.wp_wolf_spear.flavor,창끝의 미늘은 늑대 이빨을 본떴다고 한다. 뽑을 때가 더 아프다.
+item.wp_rider_spear.name,기병의 단창
+item.wp_rider_spear.flavor,말 위에서 휘두르는 짧은 창. 말이 없어도 파고들면 마찬가지다.
+item.wp_hunter_bow.name,사냥꾼의 활
+item.wp_hunter_bow.flavor,사냥감이 눈치채기 전에 쏜다. 사람이 상대여도 방식은 다르지 않다.
+item.wp_small_crossbow.name,소노
+item.wp_small_crossbow.perk_text,전투마다 첫 공격 ＋3
+item.wp_small_crossbow.flavor,장전이 느리다. 그래서 첫 화살은 미리 장전해 둔다.
+item.wp_skinning_knife.name,가죽 벗기는 단도
+item.wp_skinning_knife.perk_text,적을 쓰러뜨리면 골드 ＋3
+item.wp_skinning_knife.flavor,쓰러뜨린 상대에게서 쓸 만한 것을 재빨리 벗겨 낸다. 그것도 일이다.
+item.wp_venom_needle.name,독 바른 바늘
+item.wp_venom_needle.flavor,너무 가늘어서 찔려도 모른다. 알아챘을 땐 이미 퍼져 있다.
+item.wp_far_bow.name,원거리의 활
+item.wp_far_bow.flavor,대열 가장 안쪽을 노리기 위한 활. 앞쪽 녀석은 다른 누군가에게 맡긴다.
+item.wp_black_quiver.name,검은 깃의 화살통
+item.wp_black_quiver.flavor,검은 깃의 화살은 약해진 사냥감부터 처리한다. 그런 규칙을 가진 집안의 물건이다.
+item.wp_seam_knife.name,그림자 꿰매는 단도
+item.wp_seam_knife.perk_text,은신 중의 공격으로 맞힌 적에게 속박 1
+item.wp_seam_knife.flavor,그림자에 찌르면 상대는 움직이지 못한다. 그렇게 믿는 자가 많다.
+item.wp_twin_knives.name,한 쌍의 단도
+item.wp_twin_knives.flavor,오른쪽과 왼쪽의 무게가 조금 다르다. 주인만 아는 차이다.
+item.wp_flint_hammer.name,부싯돌 망치
+item.wp_flint_hammer.perk_text,이 용병이 설치하는 화약통의 폭발 피해 ＋3
+item.wp_flint_hammer.flavor,"머리에 부싯돌이 박혀 있다. 휘두르면 불꽃, 내리치면 불."
+item.wp_trapper_hatchet.name,덫꾼의 손도끼
+item.wp_trapper_hatchet.perk_text,이 용병이 설치하는 함정의 피해 ＋3
+item.wp_trapper_hatchet.flavor,말뚝을 깎고 용수철을 자른다. 함정을 만드는 데는 이것 하나면 충분하다.
+item.wp_builder_mallet.name,공사의 망치
+item.wp_builder_mallet.perk_text,이 용병이 세우는 울타리의 HP ＋5
+item.wp_builder_mallet.flavor,말뚝을 박는 건 힘보다 각도다. 이 망치는 각도를 기억하고 있다.
+item.wp_moon_bow.name,달의 활
+item.wp_moon_bow.perk_text,은신 중 【화살】의 피해 ＋2
+item.wp_moon_bow.skill.name,월영의 세 화살
+item.wp_moon_bow.flavor,달 없는 밤에만 시위를 건다. 건 밤에는 아무도 돌아오지 않았다.
+item.wp_night_shriek.name,밤울음의 단검
+item.wp_night_shriek.perk_text,【배후】로 적을 쓰러뜨리면 은신 1
+item.wp_night_shriek.skill.name,목을 찢다
+item.wp_night_shriek.flavor,뽑으면 희미하게 운다. 들은 자는 대개 두 번 다시 듣지 못한다.
+item.wp_master_square.name,명장의 곱자
+item.wp_master_square.perk_text,이 용병이 설치하는 울타리·함정·화약통의 수 ＋30%
+item.wp_master_square.skill.name,하룻밤 성
+item.wp_master_square.flavor,옛 나라의 목수가 쓰던 자. 이 눈금으로 하룻밤 만에 요새를 지었다고 한다.
+item.ar_padded_coat.name,누빈 동의
+item.ar_padded_coat.flavor,천을 몇 겹이고 겹쳐 꿰맸다. 칼날은 못 막아도 기세는 막는다.
+item.ar_rusty_mail.name,녹슨 사슬 갑옷
+item.ar_rusty_mail.flavor,고리 몇 개는 이미 녹슬어 굳었다. 그래도 없는 것보단 무겁다.
+item.ar_rivet_plate.name,리벳 흉갑
+item.ar_rivet_plate.perk_text,방어도 카드의 방어도 ＋1
+item.ar_rivet_plate.flavor,리벳으로 판을 고정한 흉갑. 방패를 들면 어깨와 가슴이 하나가 된다.
+item.ar_soldier_plate.name,병사의 판금 갑옷
+item.ar_soldier_plate.perk_text,전투마다 처음 받는 공격의 피해 −3
+item.ar_soldier_plate.flavor,나라가 병사에게 나눠 준 갑옷. 첫 일격만은 반드시 막는다. 두 번째는 모른다.
+item.ar_tarred_mail.name,기름 먹인 사슬 갑옷
+item.ar_tarred_mail.flavor,고리 하나하나에 기름을 먹였다. 맞아도 미끄러져 깨지지 않는다.
+item.ar_castellan_plate.name,성주 대리의 갑주
+item.ar_castellan_plate.skill.name,농성의 자세
+item.ar_castellan_plate.flavor,성을 맡았던 남자의 갑주. 성이 함락된 날에도 이 남자는 서 있었다.
+item.ar_night_wind.name,밤바람의 외투
+item.ar_night_wind.perk_text,은신 중 받는 피해 절반
+item.ar_night_wind.flavor,입으면 윤곽이 밤에 녹아든다. 바람 소리만 남는다.
+item.ar_old_warrior.name,노병의 동환
+item.ar_old_warrior.perk_text,"HP가 절반 아래로 떨어진 턴, 받는 피해 절반(1전투에 1회)"
+item.ar_old_warrior.flavor,상처투성이 동환. 상처의 수만큼 이 주인은 살아서 돌아왔다.

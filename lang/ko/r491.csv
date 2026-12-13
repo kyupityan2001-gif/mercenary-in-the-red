@@ -1,0 +1,133 @@
+key,ko
+r491.kind.wolf.name,늑대의 뼈
+r491.kind.wolf.ability,무리
+r491.kind.wolf.ability_text,다른 늑대의 뼈 1체당 공격 ＋1
+r491.kind.beast.name,큰 짐승의 뼈
+r491.kind.beast.ability,거구의 기세
+r491.kind.beast.ability_text,"전투 첫 턴, 이 뼈의 첫 공격은 2배"
+r491.kind.bird.name,새의 뼈
+r491.kind.bird.ability,하늘을 난다
+r491.kind.bird.ability_text,앞을 노리는 공격은 맞지 않는다(전체 공격·원거리만 맞는다. 이 뼈만 남아 있으면 맞는다)
+r491.kind.bug.name,독충의 뼈
+r491.kind.bug.ability,독의 몸
+r491.kind.bug.ability_text,이 뼈를 공격한 적에게 독 2
+r491.kind.goblin.name,고블린의 뼈
+r491.kind.goblin.ability,재빠름
+r491.kind.goblin.ability_text,"전투 첫 턴, 카드를 1장 더 뽑는다"
+r491.kind.orc.name,오크의 뼈
+r491.kind.orc.ability,분노
+r491.kind.orc.ability_text,HP가 절반 이하면 공격 ＋4
+r491.kind.troll.name,트롤의 뼈
+r491.kind.troll.ability,뼈의 재생
+r491.kind.troll.ability_text,턴 시작 시 HP ＋3(최대 HP까지)
+r491.kind.wraith.name,원령
+r491.kind.wraith.ability,빠져나가는 몸
+r491.kind.wraith.ability_text,받는 피해 −2. 방어도가 붙지 않는다
+r491.kind.vampire.name,흡혈귀의 뼈
+r491.kind.vampire.ability,피를 빤다
+r491.kind.vampire.ability_text,공격으로 준 피해의 30%만큼 HP가 회복된다(최대 HP까지)
+r491.kind.wyvern.name,비룡의 뼈
+r491.kind.wyvern.ability,용의 하늘
+r491.kind.wyvern.ability_text,앞을 노리는 공격은 맞지 않는다. 화상을 입지 않는다. 용병단에 1체만
+r491.kind.dead.name,죽은 자
+r491.kind.dead.ability,원래 죽은 자
+r491.kind.dead.ability_text,최대 HP ＋10
+r491.ability_line,{name}: {text}
+r491.popup.title,뼈의 능력
+r491.raise.button,일으킨다: {name} → {kind} ★{tier}
+r491.raise.button_swap,교체해 일으킨다: {name} → {kind} ★{tier}
+r491.extra.pack_bite,다른 늑대의 뼈 1체당 ＋{n} 피해
+r491.extra.pack_hunt,늑대의 뼈 전원이 고른 적에게 1회씩 {n} 피해. 쓰러지면 나머지는 다음 적에게
+r491.extra.blood_lord,고른 적에게서 HP를 {n} 빨아들여 해골 전원에게 똑같이 나눠 회복
+status.burn.name,화상
+status.burn.text,적의 차례 시작 시 수치만큼 HP를 잃는다(방어도와 장갑은 통과). 그 뒤 1 줄어든다.
+status.short.burn,화상: 차례 시작 시 HP를 잃는다
+r491.block.swallow,통째로 삼킬 수 있는 것은 보스·정예가 아닌 HP 20 이하의 선두 적뿐
+r491.block.no_wolves,늑대의 뼈가 없다
+r491.log.howl,{name}의 울부짖음: 이번 턴 해골 전원의 공격 ＋{n}
+r491.log.hunt,무리의 사냥: 늑대의 뼈가 {n}회 물어뜯었다
+r491.log.bulk,{name}이(가) 선두를 노리는 공격을 떠맡는다
+r491.log.scavenge,{name}의 시체 뒤지기: 1장 뽑고 에너지 ＋1
+r491.log.scavenge_none,{name}의 시체 뒤지기: 아직 쓰러진 적이 없다
+r491.log.nest,독의 둥지: 독이 걸린 적 전원의 독 ＋{n}
+r491.log.scheme,{name}의 잔꾀: {enemy}의 다음 공격은 옆의 적에게 향한다
+r491.log.skull,{enemy}의 장갑 −{n}
+r491.log.warcry,"{name}의 전투 함성: 다음 적의 차례, 공격은 전부 {name}에게 향한다"
+r491.log.endure,{name}은(는) 이번 전투에서 1회만 무너지지 않고 남는다
+r491.log.endured,{name}은(는) 무너지지 않고 HP 1로 남았다
+r491.log.swallow,{name}이(가) {enemy}을(를) 통째로 삼켰다(최대 HP ＋{n})
+r491.log.possess,{name}이(가) {enemy}에게 빙의했다(다음 2회의 행동에서 옆의 적을 공격한다)
+r491.log.turned,{enemy}의 공격이 {target}에게 향했다({n})
+r491.log.turned_none,{enemy}은(는) 공격을 돌릴 상대가 없었다
+r491.log.heal,{name}의 HP ＋{n}
+r491.log.bat,"{name}은(는) 박쥐가 되었다(다음 적의 차례, 받는 피해 절반)"
+r491.log.blood_lord,{name}이(가) {enemy}에게서 HP를 {n} 빨아들여 해골에게 나눴다
+r491.log.regen,{name}의 뼈의 재생: HP ＋{n}
+r491.log.burn,{name}은(는) 화상으로 {n}을(를) 잃었다
+r491.log.quick,고블린의 뼈의 재빠름으로 {n}장 더 뽑았다
+r491.calc.pack,무리
+r491.calc.rage,분노
+r491.calc.howl,울부짖음
+r491.calc.rush,거구의 기세
+r491.calc.warcry,전투 함성
+card.kb_wolf_a.name,달려들기
+card.kb_wolf_a.extra,다른 늑대의 뼈 1체당 ＋2 피해
+card.kb_wolf_b.name,목줄기를 노린다
+card.kb_wolf_c.name,울부짖음
+card.kb_wolf_c.extra,이번 턴 해골 전원의 공격 ＋2
+card.kb_wolf_d.name,무리의 사냥
+card.kb_wolf_d.extra,늑대의 뼈 전원이 고른 적에게 1회씩 8 피해. 쓰러지면 나머지는 다음 적에게
+card.kb_beast_a.name,돌진
+card.kb_beast_b.name,뼈의 거구
+card.kb_beast_b.extra,"다음 적의 차례, 선두 아군을 노리는 공격을 자신이 받는다"
+card.kb_beast_c.name,짓밟기
+card.kb_beast_d.name,난폭한 들이받기
+card.kb_bird_a.name,급강하
+card.kb_bird_b.name,눈 찌르기
+card.kb_bird_c.name,시체 뒤지기
+card.kb_bird_c.extra,이번 전투에서 적이 쓰러졌으면 1장 뽑고 에너지 ＋1
+card.kb_bird_d.name,몰려드는 까마귀
+card.kb_bug_a.name,독니
+card.kb_bug_b.name,뼈의 그물
+card.kb_bug_c.name,독 뱉기
+card.kb_bug_d.name,독의 둥지
+card.kb_bug_d.extra,턴 종료 시 독이 걸린 적 전원에게 독 2 부여
+card.kb_goblin_a.name,치사한 일격
+card.kb_goblin_a.extra,약화된 적에게는 2배
+card.kb_goblin_a_far.name,치사한 한 발
+card.kb_goblin_a_far.extra,약화된 적에게는 2배
+card.kb_goblin_b.name,불 지르기
+card.kb_goblin_c.name,줄행랑
+card.kb_goblin_d.name,잔꾀
+card.kb_goblin_d.extra,고른 적의 다음 공격을 옆의 적에게 향하게 한다. 전체 공격에는 통하지 않는다
+card.kb_orc_a.name,뼈의 큰 휘두르기
+card.kb_orc_b.name,미친 뼈
+card.kb_orc_c.name,두개골 쪼개기
+card.kb_orc_c.extra,그 적의 장갑을 2 줄인다
+card.kb_orc_d.name,전투 함성
+card.kb_orc_d.extra,"다음 적의 차례, 1명을 노리는 공격은 전부 자신에게 향한다. 받는 피해 절반. 다음 자신의 공격은 2배"
+card.kb_troll_a.name,뼈 주먹
+card.kb_troll_b.name,무너지지 않는다
+card.kb_troll_b.extra,"이번 전투에서 1회만, 무너질 피해를 받아도 HP 1로 남는다"
+card.kb_troll_c.name,바위 던지기
+card.kb_troll_d.name,통째로 삼키기
+card.kb_troll_d.extra,HP 20 이하의 선두 적을 통째로 삼켜 쓰러뜨린다(보스와 정예 제외). 그 적의 최대 HP만큼 자신의 최대 HP와 HP가 영구히 늘어난다
+card.kb_wraith_a.name,탄식
+card.kb_wraith_b.name,들러붙기
+card.kb_wraith_c.name,비쳐 빠져나가기
+card.kb_wraith_d.name,빙의
+card.kb_wraith_d.extra,고른 적에게 빙의한다. 그 적은 다음 2회의 행동에서 옆의 적을 공격한다. 그동안 자신은 노려지지 않는다
+card.kb_vampire_a.name,송곳니
+card.kb_vampire_a.extra,준 피해의 절반만큼 HP 회복
+card.kb_vampire_b.name,피의 안개
+card.kb_vampire_b.extra,준 피해 합계의 절반만큼 HP 회복
+card.kb_vampire_c.name,박쥐가 되다
+card.kb_vampire_c.extra,"다음 적의 차례, 받는 피해 절반"
+card.kb_vampire_d.name,피의 주인
+card.kb_vampire_d.extra,고른 적에게서 HP를 15 빨아들여 해골 전원에게 똑같이 나눠 회복
+card.kb_wyvern_a.name,뼈의 날개
+card.kb_wyvern_b.name,뼈의 발톱
+card.kb_wyvern_c.name,남은 불씨
+card.kb_wyvern_d.name,용뼈의 숨결
+r491.skip.burn_died,화상으로 쓰러졌다
+r491.block.beckon,해골로 만들 수 없는 적에게는 쓸 수 없다

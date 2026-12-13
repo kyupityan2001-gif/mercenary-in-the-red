@@ -32,7 +32,7 @@ card.necro_rebuild.extra,해골에게 쓴다
 card.necro_dead_line.name,죽은 자의 대열
 card.necro_dead_line.extra,이번 전투 동안 해골 전원의 공격 ＋3
 card.necro_carve.name,뼈에 새기다
-card.necro_carve.extra,해골 1체의 근력 ＋1. 이번 도전 동안 지속(1체에 3회까지)
+card.necro_carve.extra,해골 1체의 힘 ＋1. 이번 도전 동안 지속(1체에 3회까지)
 card.necro_knight_shield.name,흑골의 대방패
 card.necro_knight_shield.extra,뒤의 해골 전원에게 방어도 4
 card.necro_knight_charge.name,망자의 돌격
@@ -55,7 +55,7 @@ r487.block.carved,{name}에게는 이미 {n}회 새겼다
 r487.log.lord_block,뼈의 주인: 해골 전원에게 방어도 {n}
 r487.log.order,{card}: 해골 {n}체가 앞의 적에게 덤벼든다
 r487.log.dead_line,죽은 자의 대열: 이번 전투 동안 해골 전원의 공격 ＋{n}
-r487.log.carve,{name}의 뼈에 새겼다(근력 ＋1. {n}회째)
+r487.log.carve,{name}의 뼈에 새겼다(힘 ＋1. {n}회째)
 r487.log.knight_shield,{name}: 뒤의 해골 {count}체에게 방어도 {n}
 r487.log.knight_guard,{name}이(가) 네크로맨서에 대한 공격을 대신 맞는다
 r487.log.splash,{name}의 일격이 튄다: {names}에게 {n}

@@ -72,7 +72,7 @@ egg.msg.sneak,{name}이(가) 몰래 뒤로 돌아 들어갔다.
 egg.msg.stole,{name}이(가) 알에 손을 대고 도망쳤다.
 egg.skip.sneak,뒤로 돌아 들어갔다
 egg.skip.stole,알에 상처를 내고 도망쳤다
-egg.log.angry,{name}은(는) 미친 듯이 화가 나 있다(근력 ＋3).
+egg.log.angry,{name}은(는) 미친 듯이 화가 나 있다(힘 ＋3).
 egg.log.persuade,새끼 용이 어미 용 앞으로 나섰다.
 egg.msg.persuaded,어미 용은 새끼 용을 가만히 보더니 날개를 펼쳤다. 그리고 하늘로 떠나갔다.
 egg.ending.persuade,{name}은(는) 어미 용과 같은 하늘을 날면서도 용병단에게 돌아왔다. 용과 용병단의 이야기는 이렇게 시작되었다.
