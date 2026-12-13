@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # ブラウザ版を書き出して zip にする。
-#   tools/build_web.sh [版の名前（例: T1.3）]
+#   tools/build_web.sh [版の名前（例: T1.4）]
 # 1) 韓国語・中国語の追加の塊を作る（lang_ko.pck・lang_zh.pck と、その印 lang_packs.cfg）
 # 2) 本体を書き出す（追加の塊に入れた物は、本体から外す）
 # 3) zip にまとめる
 set -euo pipefail
 cd "$(dirname "$0")/.."
-VERSION="${1:-T1.3}"
+VERSION="${1:-T1.4}"
 OUT=build/web
 mkdir -p "$OUT"
 FILTER='exclude_filter="tools/*, lang/ko/*, lang/zh/*, fonts/notosanskr/*, fonts/notosanssc/*"'
