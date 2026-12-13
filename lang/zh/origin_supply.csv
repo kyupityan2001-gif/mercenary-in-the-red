@@ -44,3 +44,8 @@ supply.origin_heretics.name,摇篮曲的乐谱
 supply.origin_heretics.text,团最多 3人。摇篮曲: 每当我方回合结束积累 1首歌，积累 3首时敌人全员在下一轮沉睡（每场战斗 1次。歌手倒下的话，就不会积累）。城镇商品少 2件，酒馆 2人。异端信徒的战斗，可以不战而通过（没有契约金・战功）
 supply.origin_heretics.flavor,被禁止的曲调。只有歌手女儿，记到了最后。
 supply.origin_egg_bearers.name,龙蛋的货签
+supply.origin_egg_bearers.text,运送龙蛋（占货物 1格。不能卖・不能丢）。每张地图会混入 2〜3次觊觎龙蛋者。龙蛋在战斗中站在团的后面，HP 30。觊觎者每回合对龙蛋造成 6 伤害。碎了的话，该地图期间全员攻击 −2。积累温暖后孵化，加入幼龙（种类由喂的东西决定，喂食成长）
+supply.origin_egg_bearers.flavor,内容物: 蛋 1个。易碎品，小心轻放。
+supply.origin_cursed_blade.name,诅咒之剑的剑鞘
+supply.origin_cursed_blade.text,诅咒之刃: 无法从主人的武器栏卸下。主人每次用自己的攻击给予最后一击，就会积累血，最大 HP 减少（不会恢复。精英・首领的血 2倍）。靠血成长 5段，第 5段为魔剑。主人倒下后，选择下一个主人
+supply.origin_cursed_blade.flavor,只有剑鞘，还没吞噬过任何人。

@@ -1,0 +1,588 @@
+key,zh
+card.cond_word.weak_poison,虚弱和毒
+card.cond_phrase.weak_poison,若敌人同时有虚弱和毒
+card.cond_word.two_poisoned,中毒的敌人 2个
+card.cond_phrase.two_poisoned,若中毒的敌人有2个以上
+card.cond_word.foe_ailing,有毒或虚弱的敌人
+card.cond_phrase.foe_ailing,若有带毒或虚弱的敌人
+pr.line.burst_ticks,每次毒减1
+pr.line.next_poison_cut,下一张施毒卡的费用−{n}（使用前一直保留）
+pr.line.hidden_damage,若自己处于隐藏，再＋{n}
+pr.line.poison_execute,之后，若此敌人的毒不低于剩余HP，立即打倒该敌人（对头目无效）
+pr.line.poison_execute_part,之后，若此敌人的毒不低于剩余HP的{n}%，立即打倒该敌人（对头目无效）
+pr.line.poison_execute_half,之后，若此敌人的毒不低于剩余HP的一半，立即打倒该敌人（对头目无效）
+pr.line.poison_execute_short,毒≥剩余HP则立即打倒
+pr.line.poison_execute_part_short,毒≥剩余HP的{n}%则立即打倒
+pr.line.poison_execute_half_short,毒≥剩余HP一半则立即打倒
+pr.line.poison_level,把敌人全员的毒，提升到与毒最多的敌人相同（每个最多＋{n}）
+pr.line.poisoned_poison,对所有中毒的敌人施加毒{n}
+pr.line.per_poisoned_draw,每个中毒的敌人抽1张（最多{n}张）
+pr.line.contagion,每当中毒的敌人倒下，将其毒施加给其他所有敌人
+pr.line.contagion_half,每当中毒的敌人倒下，将其毒的一半施加给其他所有敌人
+pr.line.contagion_percent,每当中毒的敌人倒下，将其毒的{n}%施加给其他所有敌人
+pr.line.venom_cloak,每当自己闪避攻击，或隐藏时由同伴代为承受，对该敌人施加毒{n}
+pr.line.end_weak,回合结束时，对所有中毒的敌人施加虚弱{w}
+pr.line.end_weak_poison,回合结束时，对所有中毒的敌人施加虚弱{w}、毒{n}
+pr.line.miasma,每当同伴的攻击命中中毒的敌人，对其他所有敌人施加毒{n}（每回合最多{max}次）
+pr.line.hidden_double,自己隐藏期间，自己的攻击2倍
+pr.word.cure_all,所有负面状态
+pr.calc.hidden,{card}（隐藏中）
+pr.calc.while_hidden,隐藏期间
+pr.log.poison_execute,{card}: {enemy}毒发倒下
+pr.log.contagion,{card}: {enemy}的毒蔓延到了其他所有敌人（毒 {n}）
+pr.log.venom_cloak,{card}: 对{enemy}毒 {n}
+pr.log.end_veil,{card}: 削弱了 {n}个中毒的敌人
+card.rgv_burst_sac.name,爆裂毒囊
+card.rgv_smoke_screen.name,毒烟幕
+card.rgvr_venom_cloak.name,毒之衣
+card.sd_shadow_shot.name,影中一箭
+card.sd_melt.name,融入黑暗
+card.sdr_miasma_arrow.name,瘴气之箭
+card.sdr_night_hunter.name,夜之猎人
+technique.rg_venom_end.name,致命之毒
+technique.rg_venom_end.summary,用毒给予最后一击
+technique.rg_venom_end.flavor,不需要刀刃。等着就行。为了等不及的人，稍微调浓了一点。
+technique.rg_miasma_jar.name,瘴气之壶
+technique.rg_miasma_jar.summary,统一毒量
+technique.rg_miasma_jar.flavor,打开盖子，大家都变成一样的脸色。敌人，偶尔也有同伴。
+technique.rg_contagion.name,传染
+technique.rg_contagion.summary,倒下敌人的毒会蔓延
+technique.rg_contagion.flavor,这就是为什么有人说要收拾尸体。
+technique.rg_venom_swamp.name,毒沼
+technique.rg_venom_swamp.summary,每回合对敌人全员施毒
+technique.rg_venom_swamp.flavor,脚下泥泞。泥泞，一点点咬上来。
+technique.rg_venom_veil.name,毒雾隐身
+technique.rg_venom_veil.summary,闪避并叠加毒
+technique.rg_venom_veil.flavor,雾的另一边传来咳嗽声。这边屏着呼吸。
+technique.rg_scent_mask.name,消味香
+technique.rg_scent_mask.summary,我方全员闪避
+technique.rg_scent_mask.flavor,消除毒味的香。烦恼的是比毒还贵。
+technique.shadow_veil.name,毒烟之帐
+technique.shadow_veil.summary,持续削弱中毒的敌人
+technique.shadow_veil.flavor,烟中敌人的手变迟钝。我们的手，在烟外。
+technique.night_archer.name,暗夜射手
+technique.night_archer.summary,对虚弱的中毒敌人连射
+technique.night_archer.flavor,从看不见的地方，一次又一次。在对方数完之前。
+status.parrying.name,招架
+status.parrying.text,下次受到的攻击伤害减少数值，并对打来的敌人返还数值的伤害。\n生效 1次后消失。即使未生效，轮到自己回合时也会消失。
+status.short.parrying,招架: 下次攻击 −N，返还 N
+status.knock.name,昏倒
+status.knock.text,积累到 6 时，使敌人【昏迷】并归 0。战斗期间持续。\n首领头目不会昏迷。代之以每积累 6，受到最大 HP 10% 的伤害（无视护甲）。
+status.short.knock,昏倒: 积累 6 则昏迷
+status.resolve.name,斗志
+status.resolve.text,防止负面状态（毒・虚弱・易伤・脆化・昏迷・魅惑・束缚・流血・卷刃），次数为数值。\n每防止一次减 1。战斗期间持续。
+status.short.resolve,斗志: 防止负面状态 N次
+status.berserk.name,狂化
+status.berserk.text,攻击增加，防止负面状态。\n数值是剩余回合数。期间无法获得格挡。结束后的下一回合会【昏迷】。
+status.short.berserk,狂化: 攻击增加，无法防守
+pr.line.bare_hits,若无防护则{n}次
+pr.line.bare_damage,若无防护则＋{n}
+pr.line.bare_damage_each,若无防护则每一发＋{n}
+pr.line.bare_bleed,若无防护，流血＋{n}
+pr.line.parry_strike,若自己有招架，加上其数值攻击2次
+pr.line.parry_keep,本回合，招架生效也不会消失
+pr.line.kill_heal,若此攻击打倒敌人，自己恢复{n} HP
+pr.line.next_self_attack,自己下次使用的攻击＋{n}
+pr.line.break_stun,若削尽对方的格挡和护甲，使对方昏迷
+pr.line.berserk,{t}回合，自己狂化（攻击＋{n}%，无法获得格挡）。结束后的下一回合昏迷
+pr.line.knock_more,若对使用前已有昏倒的敌人，再施加昏倒{n}
+pr.line.cut_in_front,移动到所选同伴前方
+pr.line.challenge,下次敌人的回合，瞄准1人的敌人攻击全部打向自己。期间自己受到的伤害减半
+pr.line.parry_keep_lasting,招架生效也不会消失
+pr.line.attack_parry,每当同伴使用攻击卡，自己获得招架{n}
+pr.line.hit_dull,对同伴攻击命中的敌人施加卷刃{n}（每回合最多{max}次）
+pr.line.proxy_vow,每当相邻同伴受到攻击，若自己有格挡，则代为承受
+pr.line.knock_hit,每当同伴的攻击命中有昏倒的敌人，施加昏倒{n}（每回合最多{max}次）
+pr.line.turn_block_self,回合开始时，自己获得{n}格挡
+pr.line.armor_strike,造成等于自己护甲和格挡合计的伤害（最多{n}。护甲和格挡不减少）
+pr.line.execute_bare,若为无防护且HP在{n}以下的敌人，直接打倒
+pr.line.share_half,把自己格挡的一半，交给所选同伴
+pr.x.bonus_breaks,若X在{at}以上则【碎盾】【碎甲】
+pr.calc.bare,{card}（无防护）
+pr.calc.while_bare,对无防护的敌人
+pr.calc.parry_strike,{card}（招架）
+pr.calc.while_parry,有招架时
+pr.calc.parry,招架
+pr.calc.challenge,挑衅（受到伤害减半）
+pr.calc.berserk,狂化
+pr.log.parry,{name}的招架: 对{enemy} {n}
+pr.log.knock_boss,{enemy}昏倒积满，失去 HP {n}
+pr.log.knock_stun,{enemy}昏倒积满，昏迷了
+pr.fx.knock_stun,昏迷
+pr.log.break_stun,{card}: {enemy}防守被破而昏迷
+pr.log.kill_heal,{name}的{card}: HP ＋{n}
+pr.log.challenge,{name}挑衅了敌人
+pr.log.berserk,{name}狂化了（{t}回合）
+pr.log.berserk_end,{name}的狂化结束了。本回合昏迷
+pr.log.cut_in_front,{name}挡在了{ally}前面
+card.sw_parry_stance.name,招架架势
+card.sw_read_cut.name,看破斩
+card.sw_parry_cut.name,拨挡斩
+card.swr_flowing.name,流水架势
+card.ax_reckless.name,舍身一击
+card.ax_sweep.name,横扫之斧
+card.ax_weapon_hit.name,击打武器
+card.ax_bind_wounds.name,包扎伤口
+card.axr_blade_eater.name,噬刃
+card.sh_shield_hit.name,盾击
+card.sh_knock_down.name,击倒
+card.sh_entrust.name,托付守护
+card.sh_steady.name,冷静点
+card.shr_proxy_vow.name,替身之誓
+card.shr_heavy_shield.name,重盾
+technique.sw_mince.name,乱刀斩
+technique.sw_mince.summary,多次斩击使其流血
+technique.sw_mince.flavor,没有一刀了结的本事。所以，靠次数了结。
+technique.sw_bare_cut.name,斩无甲之处
+technique.sw_bare_cut.summary,对无防护的敌人多次攻击
+technique.sw_bare_cut.flavor,在铠甲上砍是铁匠的活。剑士，砍铠甲下面。
+technique.sw_dancing_blade.name,舞刃
+technique.sw_dancing_blade.summary,同伴每次斩击就架起姿势
+technique.sw_dancing_blade.flavor,每当同伴的剑响起，这边的剑也变换架势。
+technique.ax_skull_split.name,劈脑门
+technique.ax_skull_split.summary,破防并使其昏迷
+technique.ax_skull_split.flavor,头盔会凹下去。里面的东西，会安静一阵子。
+technique.ax_berserk.name,狂化
+technique.ax_berserk.summary,舍弃防守大闹
+technique.ax_berserk.flavor,什么都听不见。什么都不痛。明天早上，会一起找上门来。
+technique.ax_whirl.name,旋风斧
+technique.ax_whirl.summary,斩击敌人全员并使刀刃卷刃
+technique.ax_whirl.flavor,转着的时候谁也靠近不了。停下来之后，本人也站不住。
+technique.sh_unmoving.name,不动之阵
+technique.sh_unmoving.summary,每回合保护自己
+technique.sh_unmoving.flavor,一步也不退。不是没地方退。是没打算退。
+technique.sh_iron_charge.name,铁块突进
+technique.sh_iron_charge.summary,以防守的厚度打击
+technique.sh_iron_charge.flavor,连铠带盾，撞上去。要挡住得有城墙。
+technique.sh_cut_between.name,挺身而出
+technique.sh_cut_between.summary,站到同伴前面掩护
+technique.sh_cut_between.flavor,还没说「退下」，人已经在前面了。
+technique.sh_challenge.name,挑衅
+technique.sh_challenge.summary,吸引敌人的攻击
+technique.sh_challenge.flavor,越廉价的话，越扎人。从盾后面说，更是如此。
+pr.x.self_status,获得{status}{n}
+card.lc_hold_back.name,在后列待命
+card.lc_spur_on.name,策马加鞭
+card.lc_turn_back.name,调转马头
+card.lc_split_line.name,劈开敌阵
+card.lc_harass.name,扰乱突击
+card.lc_hit_run.name,一击脱离
+card.lc_make_way.name,让开道路
+card.lcr_first_glory.name,头功之誉
+card.lcr_maneuver.name,骑兵机动
+card.lcr_rut.name,蹂躏之辙
+card.sp_hook_pull.name,钩拉
+card.sp_disorder.name,趁乱突刺
+card.sp_long_sweep.name,长柄横扫
+card.sp_thrust_away.name,推刺
+card.sp_meet_tip.name,迎击枪尖
+card.spr_disarray.name,乱阵
+card.spr_breach.name,破绽
+card.spr_forest.name,枪林架势
+card.bn_pole_strike.name,旗杆击打
+card.bnr_sharp_order.name,号令之锐
+card.bnr_last_flag.name,最后的旗帜
+technique.lc_long_charge.name,长驱突击
+technique.lc_long_charge.summary,从后方冲刺，越远刺得越强
+technique.lc_long_charge.flavor,助跑越长越好。停在哪里，之后再想。
+technique.lc_hoof_wave.name,马蹄之浪
+technique.lc_hoof_wave.summary,冲了多远，就从前方踢多少敌人
+technique.lc_hoof_wave.flavor,一匹是兽，十匹是浪。我们只有一匹，但心是十匹。
+technique.lc_runup.name,助跑
+technique.lc_runup.summary,在后方积蓄助跑
+technique.lc_runup.flavor,在后面原地踏步，不是因为害怕。大概。
+technique.lc_circle.name,绕圈骑行
+technique.lc_circle.summary,退到后方重整架势
+technique.lc_circle.flavor,绕一圈回来。在敌人看来似乎像是逃跑。
+technique.lc_scatter.name,驱散
+technique.lc_scatter.summary,刺击后推回，越是崩溃的敌人刺得越强
+technique.lc_scatter.flavor,被驱散的羊是狼的食物。被驱散的兵，是我们的食物。
+technique.lc_hoof_strike.name,马蹄践踏
+technique.lc_hoof_strike.summary,回合内移动越多，践踏越强
+technique.lc_hoof_strike.flavor,马不挑践踏的对象。骑手，也不怎么挑。
+technique.sp_stir.name,搅乱阵型
+technique.sp_stir.summary,交换 2个敌人并刺击
+technique.sp_stir.flavor,排好的敌人，换个顺序就会生气。生气的敌人，满是破绽。
+technique.sp_hook_spear.name,钩枪拉拽
+technique.sp_hook_spear.summary,把后方的敌人拉到最前
+technique.sp_hook_spear.flavor,越是在后面摆架子的家伙，钩子越好挂。
+technique.sp_break_thrust.name,破势刺
+technique.sp_break_thrust.summary,对被移动的敌人 2倍
+technique.sp_break_thrust.flavor,踉跄的敌人脚步会停。停下的靶子，不会失手。
+technique.sp_chain_thrust.name,连环刺
+technique.sp_chain_thrust.summary,刺击所有被移动的敌人
+technique.sp_chain_thrust.flavor,一刺，再一刺。崩溃的队列像串珠一样。
+technique.sp_ready_thrust.name,架势刺
+technique.sp_ready_thrust.summary,一边防守，一边刺击蓄力的敌人
+technique.sp_ready_thrust.flavor,大幅抡起的家伙，怀里空空荡荡。
+technique.bn_under_flag.name,军旗之下
+technique.bn_under_flag.summary,立起旗帜，持续提升全员攻击
+technique.bn_under_flag.flavor,在旗下，谁都不是一个人。虽然薪水各不相同。
+technique.bn_rouse.name,振作起来
+technique.bn_rouse.summary,保护全员，赋予斗志
+technique.bn_rouse.flavor,害怕是理所当然的。所以，带着害怕站起来。
+status.runup.name,助跑
+status.runup.text,下次以「冲到最前」或「前进N格」前进时，前进格数加上数值后消失。\n战斗期间持续。
+status.short.runup,助跑: 下次突击格数 ＋N
+pr.line.charge,自己冲到最前
+pr.line.charge_step,每前进1格＋{n}
+pr.line.charge_with_step,自己冲到最前。每前进1格＋{n}
+pr.line.charge_wide,{a}格以上命中前2个，{b}格以上命中敌人全员
+pr.line.charge_per_foe,按前进格数，从前往后依次命中敌人
+pr.line.charge_swap,若前进{n}格，将敌人的排列前后颠倒
+pr.line.charge_dodge,每前进{n}格，获得闪避1
+pr.line.charge_return,攻击后，回到原位置
+pr.line.next_charge_plus,自己下次向前移动时，前进格数按＋{n}计算
+pr.line.back_steps,自己后退{n}格
+pr.line.pass_ally_block,交换位置的同伴获得{n}格挡
+pr.line.moved_extra,再对所有【被移动】的敌人造成{n}伤害
+pr.line.per_mover,本回合每有1个位置移动过的同伴和敌人＋{n}（最多＋{max}）
+pr.line.moved_vuln,若还带有易伤，再＋{n}
+pr.line.per_moved_foe,每个【被移动】的敌人＋{n}（最多＋{max}）
+pr.line.meet_tip,下次敌人的回合，对攻击自己或前方同伴的敌人造成{n}伤害和虚弱{w}
+pr.line.swap_pair,命中对方和其后的敌人，并交换这2个
+pr.line.ready_target,命中从前往后第一个蓄力中或昏迷中的敌人
+pr.line.front_ally_next,前方同伴的下次攻击＋{n}
+pr.line.drawn_other_cut,抽到的卡牌中，其他佣兵的1张卡费用−{n}（本回合）
+pr.line.allies_card_cut,{n}名同伴手牌中各1张卡，费用−{c}（本回合）
+pr.line.allies_card_free,{n}名同伴手牌中各1张卡，费用0（本回合）
+pr.line.ally_halved,下次敌人的回合，该同伴受到的伤害减半
+pr.line.rise_block,撑住的同伴获得{n}格挡
+pr.line.rise_percent,（不是HP1）以最大HP的{p}%撑住，获得{n}格挡
+pr.line.low_ally_block,HP在3成以下的同伴，再获得{n}格挡
+pr.line.runup,若自己在最后排，回合开始时获得助跑{n}（最多{max}）
+pr.line.charge_double,自己向前移动时，前进格数按2倍计算
+pr.line.end_back,回合结束时，自己移到最后排
+pr.line.moved_plus,每当同伴的攻击命中【被移动】的敌人，该攻击伤害＋{n}
+pr.line.pike,每当敌人攻击自己或前方同伴，对该敌人造成{n}伤害
+pr.line.pike_wind,每当敌人攻击自己或前方同伴，对该敌人造成{n}伤害（蓄力中则2倍）
+pr.line.moved_ping,每当敌人被移动，对该敌人造成{n}伤害
+pr.line.moved_percent,【被移动】的敌人受到的伤害＋{n}%
+pr.line.forest,每当同伴受到攻击，对该敌人造成{n}伤害（每回合最多{max}次）
+pr.line.team_attack,我方全员攻击＋{n}
+pr.line.outlive,即使此佣兵倒下，此【持续】也会保留
+pr.line.first_other,每回合，非此佣兵的同伴第一次使用的攻击＋{n}
+pr.line.half_guard,同伴HP降到一半以下时，给该同伴{n}格挡和斗志1（每人最多1次）
+pr.calc.charge,{card}（前进格数 {n}）
+pr.calc.per_mover,{card}（移动过的 {n}）
+pr.calc.per_moved_foe,{card}（被移动的敌人 {n}）
+pr.calc.moved_vuln,{card}（被移动且易伤）
+pr.calc.while_moved_vuln,对被移动且易伤的敌人
+pr.calc.while_moved,对被移动的敌人
+pr.calc.first_other,本回合第一次、其他佣兵的攻击
+pr.log.charge,{name}冲到了最前（{n}格）
+pr.log.split_line,敌阵被劈开了（{a}和{b}交换了位置）
+pr.log.drawn_cut,传令: {card}的费用 −1
+pr.log.pike,{card}: 对{enemy}{n}
+pr.log.meet_tip,{name}的枪尖迎击了{enemy}（{n}）
+pr.log.half_guard,{card}: 支撑了{name}
+card.bw_draw_taut.name,拉满弓
+card.bw_archer_guard.name,射手的守护
+card.bwr_sky.name,遮天之箭
+card.bwr_thousandth.name,第一千支箭
+card.sn_charged_shot.name,蓄力一射
+card.rgd_take_back.name,绕到背后
+card.rgd_wring.name,榨血
+card.rgt_scavenge.name,搜刮尸体
+card.rgt_treasure.name,寻宝
+technique.bw_taut.name,紧绷之弦
+technique.bw_taut.summary,瞄准保留到下回合
+technique.bw_taut.flavor,拉着，等待。在手臂开始发抖之前一决胜负。
+technique.rg_final_stab.name,致命一刺
+technique.rg_final_stab.summary,贯穿虚弱的敌人将其解决。【背后】时再 2倍
+technique.rg_final_stab.flavor,我可没有折磨人的爱好。只是想早点结束。
+status.concentration.name,集中
+status.concentration.text,叠加到下次使用的攻击卡的第 1发上，加上数值。\n使用后归 0。战斗期间持续。\n与瞄准不同，只叠加到下 1发上。
+status.short.concentration,集中: 叠加到下次攻击的第 1发
+card.cond_word.half,HP在一半以下
+card.cond_phrase.half,若敌人HP在一半以下
+card.cond_word.armored,护甲
+card.cond_phrase.armored,若还有护甲
+card.cond_word.hit_turn,本回合命中过的敌人
+card.cond_phrase.hit_turn,若为本回合同伴命中过的敌人
+card.cond_word.stab_low,HP在3成以下（【背后】则一半）
+card.cond_phrase.stab_low,若敌人HP在3成以下（【背后】则一半以下）
+pr.line.per_aim,自己每有瞄准1，再＋{n}
+pr.line.eat_arrows,用掉手牌中全部【箭】，每张增加1次
+pr.line.no_repeat,不会连续命中同一敌人
+pr.line.sure_next,自己下次使用的攻击不会被闪避
+pr.line.aim_keep,本回合的瞄准，保留到下回合
+pr.line.battle_arrows,＋本场战斗每使用1张【箭】{n}（合并为1发命中）
+pr.line.battle_arrows_now,当前: 【箭】{a}张为{n}
+pr.line.focus_double,集中的加成按2倍计算
+pr.line.focus_after,射击后，获得集中{n}
+pr.line.kill_focus,若此攻击打倒敌人，获得集中{n}
+pr.line.bleed_damage,若敌人流血则＋{n}
+pr.line.behind_damage,若【背后】则＋{n}
+pr.line.behind_damage_more,若【背后】则再＋{n}
+pr.line.per_bleed,对方每有流血1＋{n}（【背后】则＋{b}）。流血不减少
+pr.line.bleed_pierce,若敌人流血则【贯穿】
+pr.line.behind_more_hits,若【背后】，再{n}次
+pr.line.behind_hit_bleed,若【背后】，每次命中流血＋{n}
+pr.line.pre_back,先让自己后退{n}格
+pr.line.return_edge,下次敌人的回合，对攻击自己的敌人造成{n}伤害和流血{b}
+pr.line.steal,本场战斗的报酬（金币）＋{n}%
+pr.line.steal_behind,本场战斗的报酬（金币）＋{n}%（【背后】则＋{b}%）
+pr.line.steal_x,本场战斗的报酬（金币）＋（X×{n}）%（【背后】则（X×{b}）%）
+pr.line.steal_block_cap,夺取对方最多{n}格挡，变为自己的格挡
+pr.line.sly_damage,此卡被丢弃时，对最前的敌人造成{n}伤害，本场战斗的报酬＋{p}%
+pr.line.sly_steal,此卡被丢弃时，本场战斗的报酬＋{p}%
+pr.line.sly_block,此卡被丢弃时，自己获得{n}格挡
+pr.line.clues,宝藏线索＋{n}
+pr.line.clues_behind,宝藏线索＋{n}（【背后】则＋{b}）
+pr.line.kill_clues,若此攻击打倒敌人，宝藏线索＋{n}
+pr.line.clue_full,本场战斗不会再积累
+pr.line.steal_buffs,夺取对方{n}个正面状态，加到自己身上
+pr.line.front_bind,对从最前起{n}个敌人施加束缚1
+pr.line.hand_swap,丢弃全部手牌，抽丢弃数＋{n}张
+pr.line.arrow_plus,【箭】的伤害＋{n}
+pr.line.end_volley,回合结束时对敌人全员造成{n}伤害。手牌中每剩1张【箭】＋{m}（该【箭】消失）
+pr.line.idle_focus,此佣兵未攻击的回合结束时，获得集中{n}
+pr.line.focus_keep,集中在攻击使用后也保留一半
+pr.line.kill_focus_lasting,每当同伴打倒敌人，获得集中{n}
+pr.line.behind_first,【背后】时，攻击的第1发＋{n}
+pr.line.hit_bleed,每次攻击命中，施加流血{n}（每回合最多{max}次）
+pr.line.sly_ping,每当因卡牌效果丢弃手牌，对最前的敌人造成{n}伤害，本场战斗的报酬＋{p}%
+pr.line.kill_steal,每当同伴打倒敌人，报酬＋{n}%
+pr.line.draw_discard,回合开始时多抽{n}张，丢弃{n}张
+pr.line.bind_plus,对有束缚的敌人攻击＋{n}，每次命中报酬＋{p}%
+pr.x.focus,获得集中（{n}×X）
+pr.x.focus_now,获得集中{n}
+pr.calc.per_aim,{card}（瞄准 {n}）
+pr.calc.bleed,{card}（流血）
+pr.calc.while_bleed,对流血的敌人
+pr.calc.behind,{card}（背后）
+pr.calc.per_bleed,{card}（流血 {n}）
+pr.calc.while_bind,对束缚的敌人
+pr.log.steal,{card}: 报酬＋{n}%（偷取合计 {total}%）
+pr.log.clues,{card}: 宝藏线索＋{n}（{now}／{need}）
+pr.log.clue_full,{card}: 本场战斗，线索不会再积累
+pr.log.eat_arrows,{card}: 用掉了手牌中的【箭】{n}张
+pr.log.steal_buff,{name}夺取了{enemy}的{status}{n}
+pr.log.return_edge,{name}的回刃: 对{enemy}{n}
+pr.log.idle_focus,{card}: 集中＋{n}
+pr.log.end_volley,{card}: 对敌人全员{n}（剩余【箭】{a}张）
+pr.log.sly_hit,{card}: 对{enemy}{n}
+pr.card.steal,偷到的部分
+pr.card.steal_tip,用盗贼之道的卡牌，偷到了报酬的{n}%（金币 ＋{gold}）
+pr.after.steal,偷到的部分（报酬的 {n}%） 金币 +{gold}
+pr.card.treasure,找到了宝藏
+pr.card.treasure_text,顺着线索，找到了{name}（{grade}）
+pr.after.treasure,找到了宝藏: {name}
+pr.ui.stolen,偷取 ＋{n}%
+pr.ui.stolen_tip,获胜的话，报酬的金币加上 {n}%（每场战斗最多 {max}%）。
+pr.ui.clues,宝藏线索 {n}／{need}
+pr.ui.clues_tip,通过盗贼之道的「寻宝」「搜刮尸体」积累（每场战斗最多 4）。积满后，获胜后会找到 1件备品。每找到一次，下次所需数量和备品品阶都会上升。
+run.income_kinds.steal,偷来的钱
+cv.behind,背后
+cv.behind_tip,满足【背后】的敌人。无论射程都能打到。
+cv.moved,被移动
+cv.moved_tip,本回合移动过的敌人（包括被推开的敌人）。每受到同伴的攻击卡 ＋{n}（每张 1次）
+card.ent_drive.name,逼入
+card.enp_scatter.name,撒桶
+card.cond_word.trap_turn,中了陷阱
+card.cond_phrase.trap_turn,若为本回合中了陷阱的敌人
+pr.line.trap_boost_all,放置的陷阱伤害全部＋{n}
+pr.line.lure_any,把对方移到最前的陷阱格（没有陷阱则移到最前）
+pr.line.swap_trap,把所选敌人与最近陷阱格上的敌人交换
+pr.line.trap_chain_half,下次触发的陷阱，两侧的敌人也以一半强度触发（束缚除外）
+pr.line.trap_chain_full,下次触发的陷阱，两侧的敌人也以相同强度触发（束缚除外）
+pr.line.spring_all,让所有陷阱，对其格子上的敌人触发
+pr.line.fence_up,把兵器或栅栏提升1层
+pr.line.fence_reflect,下次敌人的回合，把栅栏受到伤害的{n}%，返还给攻击的敌人
+pr.line.fence_reflect_all,下次敌人的回合，把栅栏受到的伤害，返还给攻击的敌人
+pr.line.turn_block_strike,对任意1个敌人，造成本回合自己获得格挡一半的伤害
+pr.line.barrel_armor_break,爆炸时，对该敌人的部分为【碎甲】
+pr.line.barrel_grow,在爆炸前，每回合开始时＋{n}
+pr.line.barrel_boost_all,放置的火药桶伤害全部＋{n}
+pr.line.ignite,若敌人附有火药桶，使该桶伤害＋{n}并引爆
+pr.line.barrel_random,给随机{c}个敌人附着火药桶（{n}）（任何敌人）
+pr.line.chain_new_kegs,引爆所选敌人的火药桶，给两侧敌人附着新的火药桶（{n}）
+pr.line.side,对两侧敌人造成{n}伤害
+pr.line.side_x,对两侧敌人也造成（{n}×X）伤害
+pr.line.keg_double,对附有火药桶的敌人2倍
+pr.line.self_blast,自己也受到{n}伤害
+pr.line.powder_short,（对防守1.5倍）
+pr.line.ignite_short,若有桶则＋{n}并引爆
+pr.line.side_short,两侧{n}
+pr.line.self_blast_short,对自己{n}
+pr.line.focus_after_short,射击后集中{n}
+pr.line.eat_arrows_short,手牌每张【箭】＋1次
+pr.line.trap_ground,对中了陷阱的敌人，再造成{n}伤害和毒{p}
+pr.line.trap_ground_draw,每次触发抽{n}张（每回合最多{max}次）
+pr.line.trap_neighbor,每次放置陷阱，在相邻格也放置同样的陷阱
+pr.line.trap_random,对中了陷阱的敌人施加{n}个负面状态（哪个用光标查看）
+pr.line.trap_brittle,对中了陷阱的敌人施加脆化{n}。该敌人下次受到的攻击＋{m}
+pr.line.tower,回合开始时栅栏HP＋{n}（没有栅栏则放置HP{m}的栅栏）
+pr.line.fort_cut,若有栅栏，受到的伤害−{n}
+pr.line.fast_reload,兵器重新装填快1回合（2回合可射击1次）
+pr.line.end_fence_strike,回合结束时，对最前的敌人造成所有栅栏HP合计{n}%的伤害
+pr.line.turn_keg,回合开始时，给最前的敌人附着火药桶（{n}）
+pr.line.fuse_chain,火药桶爆炸时，两侧敌人的火药桶也接连爆炸
+pr.line.fuse_chain_plus,火药桶爆炸时，两侧敌人的火药桶也接连爆炸（该桶伤害＋{n}）
+pr.line.keg_plus,火药桶伤害＋{n}
+pr.line.keg_any_range,可以给任何敌人附着火药桶
+pr.line.keg_renew,给火药桶爆炸的敌人附着新的火药桶（{n}）（每回合最多{max}次）
+pr.log.trap_neighbor,陷阱名人: 第{n}格也有陷阱
+pr.log.trap_ground,{card} {n}
+pr.log.trap_net,脆化 {n}・下次攻击 ＋{m}
+pr.log.trap_chain,机关连锁: {enemy}也（{join}）
+pr.log.swap_trap,{a}和{b}交换了位置
+pr.log.fence_level,栅栏变为 {n}层
+pr.log.fuse_chain,接续火绳: {enemy}的桶也爆炸
+pr.log.keg_renew,{card}: 给{enemy}新的桶（{n}）
+pr.log.tower,{card}: 加固了栅栏
+pr.log.turn_keg,{card}: 给{enemy}桶（{n}）
+pr.log.overnight,{card}: 对{enemy} {n}
+pr.calc.trap_net,机关之网
+pr.calc.keg_double,{card}（有桶的敌人）
+pr.calc.while_keg,若敌人附有桶
+pr.calc.fort_cut,要塞
+pr.ui.trap_tile,第{n}格
+pr.fence.level_text,第 {n}层: 对攻击栅栏的敌人 {t}
+pr.fence.level_regen,，回合开始时恢复 HP {n}
+pr.x.self_hurt_per,自己也受到（{n}×X）伤害
+path.base_note,选择道路后，基本攻击卡 2张变为「{card}」和「{card2}」
+path.base_note_any,★2 选择道路后，基本攻击卡 2张变为该道路的 2张基本卡牌
+path.base_note_fort,选择道路后，「{from}」变为「{card}」，基本攻击卡 2张变为「{card2}」和「{card3}」
+pr.ui.trap_pick_tip,在第{n}个空格放置陷阱。敌人移动过来停下时触发。
+pr.ui.trap_pick_here,放在这里
+pr.line.powder,（对格挡和护甲1.5倍）
+pr.line.break_dull,削去的格挡和护甲合计每{n}，施加卷刃1
+pr.line.strip_keep_half,自己的护甲增加削去护甲的一半
+pr.line.strip_keep,自己的护甲增加削去护甲的{n}%
+pr.log.strip_keep,{name}的{card}: 用剥下的护甲，自己的护甲 ＋{n}（本场战斗期间）。
+pr.line.forward_steps,自己前进{n}格
+pr.line.forward_with_step,自己前进{steps}格。每前进1格＋{n}
+pr.log.forward,{name}前进了 {n}格
+pr.ui.now_head,以当前位置: 
+pr.ui.now_forward,前进{n}格
+pr.ui.now_back,后退{n}格
+pr.ui.now_charge,冲到最前 {n}格
+pr.ui.now_full,（可以全部移动）
+pr.ui.now_short,（不够{n}格）
+pr.ui.now_damage,。{n}伤害
+card.cond_word.advance_full,若能前进
+card.cond_word.retreat_full,若能后退
+card.cond_phrase.advance_full,若能全部前进
+card.cond_phrase.retreat_full,若能全部后退
+battle.calc.advance_full,能按写的数前进时
+battle.calc.retreat_full,能按写的数后退时
+card.lc_brace_back.name,后退架势
+card.lc_three_steps.name,三步突击
+card.lc_step_thrust.name,踏步刺
+card.lc_shoot_back.name,退射
+pr.line.behind_poison,若【背后】则毒＋{n}
+pr.line.behind_cap,若【背后】则最多{n}
+technique.rg_shadow_hide.name,影隐
+technique.rg_shadow_hide.summary,获得闪避 2 并隐藏，抽牌
+technique.rg_shadow_hide.flavor,原来的地方，只剩下影子了。
+card.rgd_creep.name,悄然逼近
+card.rgd_blend.name,混入黑暗
+card.rgd_one_stab.name,一刺解决
+card.rgdr_shadow_lord.name,影之主
+pr.line.behind_times,若【背后】则{n}倍（与其他倍率叠加时，增加的部分相加）
+card.tech_rg_venom_end_3.name,致命之毒
+card.tech_rg_venom_end_4.name,致命之毒
+card.tech_rg_venom_end_5.name,致命之毒
+card.tech_rg_miasma_jar_3.name,瘴气之壶
+card.tech_rg_miasma_jar_4.name,瘴气之壶
+card.tech_rg_miasma_jar_5.name,瘴气之壶
+card.tech_rg_contagion_3.name,传染
+card.tech_rg_contagion_4.name,传染
+card.tech_rg_contagion_5.name,传染
+card.tech_rg_venom_swamp_3.name,毒沼
+card.tech_rg_venom_swamp_4.name,毒沼
+card.tech_rg_venom_swamp_5.name,毒沼
+card.tech_rg_venom_veil_3.name,毒雾隐身
+card.tech_rg_venom_veil_4.name,毒雾隐身
+card.tech_rg_venom_veil_5.name,毒雾隐身
+card.tech_rg_scent_mask_3.name,消味香
+card.tech_rg_scent_mask_4.name,消味香
+card.tech_rg_scent_mask_5.name,消味香
+card.tech_shadow_veil_3.name,毒烟之帐
+card.tech_shadow_veil_4.name,毒烟之帐
+card.tech_shadow_veil_5.name,毒烟之帐
+card.tech_night_archer_3.name,暗夜射手
+card.tech_night_archer_4.name,暗夜射手
+card.tech_night_archer_5.name,暗夜射手
+card.tech_sw_mince_3.name,乱刀斩
+card.tech_sw_mince_4.name,乱刀斩
+card.tech_sw_mince_5.name,乱刀斩
+card.tech_sw_bare_cut_3.name,斩无甲之处
+card.tech_sw_bare_cut_4.name,斩无甲之处
+card.tech_sw_bare_cut_5.name,斩无甲之处
+card.tech_sw_dancing_blade_3.name,舞刃
+card.tech_sw_dancing_blade_4.name,舞刃
+card.tech_sw_dancing_blade_5.name,舞刃
+card.tech_ax_skull_split_3.name,劈脑门
+card.tech_ax_skull_split_4.name,劈脑门
+card.tech_ax_skull_split_5.name,劈脑门
+card.tech_ax_berserk_3.name,狂化
+card.tech_ax_berserk_4.name,狂化
+card.tech_ax_berserk_5.name,狂化
+card.tech_ax_whirl_3.name,旋风斧
+card.tech_ax_whirl_4.name,旋风斧
+card.tech_ax_whirl_5.name,旋风斧
+card.tech_sh_unmoving_3.name,不动之阵
+card.tech_sh_unmoving_4.name,不动之阵
+card.tech_sh_unmoving_5.name,不动之阵
+card.tech_sh_iron_charge_3.name,铁块突进
+card.tech_sh_iron_charge_4.name,铁块突进
+card.tech_sh_iron_charge_5.name,铁块突进
+card.tech_sh_cut_between_3.name,挺身而出
+card.tech_sh_cut_between_4.name,挺身而出
+card.tech_sh_cut_between_5.name,挺身而出
+card.tech_sh_challenge_3.name,挑衅
+card.tech_sh_challenge_4.name,挑衅
+card.tech_sh_challenge_5.name,挑衅
+card.tech_lc_long_charge_3.name,长驱突击
+card.tech_lc_long_charge_4.name,长驱突击
+card.tech_lc_long_charge_5.name,长驱突击
+card.tech_lc_hoof_wave_3.name,马蹄之浪
+card.tech_lc_hoof_wave_4.name,马蹄之浪
+card.tech_lc_hoof_wave_5.name,马蹄之浪
+card.tech_lc_runup_3.name,助跑
+card.tech_lc_runup_4.name,助跑
+card.tech_lc_runup_5.name,助跑
+card.tech_lc_circle_3.name,绕圈骑行
+card.tech_lc_circle_4.name,绕圈骑行
+card.tech_lc_circle_5.name,绕圈骑行
+card.tech_lc_scatter_3.name,驱散
+card.tech_lc_scatter_4.name,驱散
+card.tech_lc_scatter_5.name,驱散
+card.tech_lc_hoof_strike_3.name,马蹄践踏
+card.tech_lc_hoof_strike_4.name,马蹄践踏
+card.tech_lc_hoof_strike_5.name,马蹄践踏
+card.tech_sp_stir_3.name,搅乱阵型
+card.tech_sp_stir_4.name,搅乱阵型
+card.tech_sp_stir_5.name,搅乱阵型
+card.tech_sp_hook_spear_3.name,钩枪拉拽
+card.tech_sp_hook_spear_4.name,钩枪拉拽
+card.tech_sp_hook_spear_5.name,钩枪拉拽
+card.tech_sp_break_thrust_3.name,破势刺
+card.tech_sp_break_thrust_4.name,破势刺
+card.tech_sp_break_thrust_5.name,破势刺
+card.tech_sp_chain_thrust_3.name,连环刺
+card.tech_sp_chain_thrust_4.name,连环刺
+card.tech_sp_chain_thrust_5.name,连环刺
+card.tech_sp_ready_thrust_3.name,架势刺
+card.tech_sp_ready_thrust_4.name,架势刺
+card.tech_sp_ready_thrust_5.name,架势刺
+card.tech_bn_under_flag_3.name,军旗之下
+card.tech_bn_under_flag_4.name,军旗之下
+card.tech_bn_under_flag_5.name,军旗之下
+card.tech_bn_rouse_3.name,振作起来
+card.tech_bn_rouse_4.name,振作起来
+card.tech_bn_rouse_5.name,振作起来
+card.tech_bw_taut_3.name,紧绷之弦
+card.tech_bw_taut_4.name,紧绷之弦
+card.tech_bw_taut_5.name,紧绷之弦
+card.tech_rg_final_stab_3.name,致命一刺
+card.tech_rg_final_stab_4.name,致命一刺
+card.tech_rg_final_stab_5.name,致命一刺
+card.tech_rg_shadow_hide_3.name,影隐
+card.tech_rg_shadow_hide_4.name,影隐
+card.tech_rg_shadow_hide_5.name,影隐
+pr.line.kill_hide,若此攻击打倒敌人，自己隐藏
+pr.line.kill_hide_lasting,此佣兵每打倒一个敌人，就隐藏并获得闪避{n}

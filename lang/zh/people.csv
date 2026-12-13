@@ -1,0 +1,507 @@
+key,zh
+notable.siegbert.title,落魄骑士
+notable.siegbert.power,酒鬼
+notable.siegbert.power_text,优点: 在最前期间，团全员受到的伤害 −4（每一发。与坚固相同）\n缺点: 日薪 2倍。战斗最初 2回合，自己卡牌的费用高 1
+notable.siegbert.about,凹陷的头盔，和酒瓶。身手，还没生锈。
+notable.siegbert.condition,第 1・2张地图的城镇
+notable.siegbert.hint,在开战的城镇里，大白天就在喝酒
+notable.siegbert.lines.hire,以前有座城。现在，只有这把剑和酒了
+notable.siegbert.lines.promote,哦。这条胳膊，还能进步吗
+notable.siegbert.lines.ally_fall,……年轻的，先走。总是这样
+notable.siegbert.lines.fall,回不了城了啊
+notable.ottmar.title,独眼的
+notable.ottmar.power,指点
+notable.ottmar.power_text,优点: 团中 ★1〜3 的佣兵，存活时的战功 ＋3\n缺点: 年老。本人攻击伤害 0.6倍
+notable.ottmar.about,独眼的老人。比起枪，嘴更灵活。
+notable.ottmar.condition,任何城镇
+notable.ottmar.hint,哪个酒馆里，都有对年轻人说教的老人
+notable.ottmar.lines.hire,照我说的做，能多活三个月
+notable.ottmar.lines.promote,上了年纪，这种事伤腰
+notable.ottmar.lines.ally_fall,我教过的。别冲得太前
+notable.ottmar.lines.fall,剩下的，你们自己干。能教的，已经没有了
+notable.heinz.title,屠龙的
+notable.heinz.power,吹牛大王
+notable.heinz.power_text,优点: 亲手给龙最后一击，或亲手给头目最后一击 2次（挑战期间计数），就成为真货（当场晋升到 ★5，攻击伤害 1.3倍）\n缺点: 没说的那么强。成为真货之前，最大 HP 0.7倍・攻击伤害 0.8倍
+notable.heinz.about,花哨的羽毛帽，和夸张的剑。故事，每听一次就变大一次。
+notable.heinz.condition,任何城镇（在龙之苏醒的挑战中，容易出现）
+notable.heinz.hint,一有龙的传闻，就不知从哪冒出来
+notable.heinz.lines.hire,龙？啊，杀过三条。也许是四条
+notable.heinz.lines.promote,看到了吗。这就是屠龙的本事
+notable.heinz.lines.ally_fall,喂、喂。跟说好的不一样。没听说这么危险
+notable.heinz.lines.fall,……其实，一条，也没杀过
+notable.heinz.lines.fall_proven,这次，是真的杀了。给我这么写上
+notable.ilse.title,黑旗的
+notable.ilse.power,前・副队长
+notable.ilse.power_text,优点: 对人类士兵・盗贼・黑旗团造成的伤害 ＋6（团中其他人也 ＋3）。自己存活期间，团日薪合计便宜 3成\n缺点: 对其他敌人造成的伤害 0.7倍
+notable.ilse.about,还没放下黑色的旗帜。懂得如何统率士兵。
+notable.ilse.condition,有通关黑旗团来袭的记录时。第 2张地图之后的城镇
+notable.ilse.hint,黑旗折断之后，有人无处可去
+notable.ilse.lines.hire,没有义务跟着输的一方。你，赢了
+notable.ilse.lines.promote,比副队长更高，还是第一次
+notable.ilse.lines.ally_fall,在名册上画线。要哭，等干完活
+notable.ilse.lines.fall,比起黑旗之下，是更好的死处
+notable.gunhild.title,杀熊的
+notable.gunhild.power,厚实的身体
+notable.gunhild.power_text,优点: 天生坚固 3（与其他坚固相加）。最大 HP 1.5倍\n缺点: 迟钝。本人卡牌费用 ＋1（费用 0 的卡牌除外）
+notable.gunhild.about,北方的女人。熊皮，不是买来的。
+notable.gunhild.condition,北方民族开始出现之后。任何城镇
+notable.gunhild.hint,北方的船开始来之后，就能见到
+notable.gunhild.lines.hire,……
+notable.gunhild.lines.promote,……嗯
+notable.gunhild.lines.ally_fall,……
+notable.gunhild.lines.fall,……熊，更强
+notable.wenzel.title,记账的
+notable.wenzel.power,前・税吏
+notable.wenzel.power_text,优点: 在团期间，契约金增加 5成，在城镇购买的东西便宜 3成\n缺点: 不能战斗（不晋升）。日薪 2倍。最大 HP 很少，还再减半
+notable.wenzel.about,瘦削的男人。比起枪，更珍惜地抱着账本和羽毛笔。
+notable.wenzel.condition,任何城镇
+notable.wenzel.hint,哪个城镇，都有个在数数的男人
+notable.wenzel.lines.hire,我不擅长打仗。但是，你的账本，实在看不下去
+notable.wenzel.lines.ally_fall,……数，是对的。对得让人厌烦
+notable.wenzel.lines.fall,账本的，最后一页……你自己，记吧
+notable.lutz.title,讨债人
+notable.lutz.power,放贷人的监视
+notable.lutz.power_text,优点: 团处于赤字期间，不需要日薪（放贷人付），本人攻击伤害 ＋4。在团期间，可借的上限 3倍。不会离开\n缺点: 团处于黑字期间，日薪 3倍
+notable.lutz.about,戴头巾的男人。短剑，大多不用拔出来。
+notable.lutz.condition,仅限团处于赤字时
+notable.lutz.hint,只靠近账本发红的团
+notable.lutz.lines.hire,放贷的老爷吩咐的。叫我盯着你，别让你死了
+notable.lutz.lines.promote,本想当个看守，却完全成了团里的人
+notable.lutz.lines.ally_fall,……明明盯着的，却成了这副样子
+notable.lutz.lines.fall,跟老爷，替我好好说说。……利息，我看是不会减的
+notable.foundling.power,恩义
+notable.foundling.power_text,优点: 在团长的团里，日薪减半。晋升所需战功少 3（不会低于 1）。最大 HP ＋2成\n缺点: 以 ★1 加入（不培养就很弱）
+notable.foundling.about,那天的孩子。已经，不再躲在任何人身后。
+notable.foundling.condition,有将连续事件「捡到的孩子」推进到「独当一面」的记录时。任何城镇
+notable.foundling.hint,如果以前，曾在路边捡过孩子
+notable.foundling.lines.hire,团长。这次，可不是搬行李的了
+notable.foundling.lines.promote,看到了吗？喂，刚才看到了吗？
+notable.foundling.lines.ally_fall,……那天，如果没被捡到，我也会变成那样
+notable.foundling.lines.fall,谢谢你捡了我。就想说这个
+notable.ekkehard.title,百步的
+notable.ekkehard.power,打靶
+notable.ekkehard.power_text,优点: 远程攻击伤害 ＋8\n缺点: 不持有格挡卡（从基本卡中去掉）。最大 HP 0.7倍
+notable.ekkehard.about,在酒馆打靶，从没输过。他说射人，比射靶子简单。
+notable.ekkehard.condition,第 2张地图起的城镇
+notable.ekkehard.hint,酒馆的打靶，有个谁都赢不了的男人
+notable.ekkehard.lines.hire,只是靶子变大了。没有射偏的理由
+notable.ekkehard.lines.promote,换了弦。能射得稍远一点
+notable.ekkehard.lines.ally_fall,……那个距离的话，本能阻止的
+notable.ekkehard.lines.fall,太近了。直到最后，都不擅长近的
+notable.margarete.title,战地医生
+notable.margarete.power,缝针
+notable.margarete.power_text,优点: 在团期间，每赢得一场战斗，存活的全员恢复最大 HP 的 25%\n缺点: 不能战斗（不晋升）。日薪与 ★4 相同。最大 HP 很少，还再减半
+notable.margarete.about,有血腥味的地方，大多有这个女人。针脚粗糙，但伤口合得很好。
+notable.margarete.condition,任何城镇
+notable.margarete.hint,有血腥味的城镇，有个拿着缝针的女人
+notable.margarete.lines.hire,给你缝到死不了的程度。死了我就不管了
+notable.margarete.lines.promote,你们，还真能活啊
+notable.margarete.lines.ally_fall,……没赶上。下次，早点叫我
+notable.margarete.lines.fall,自己的伤，缝不了啊
+notable.bruno.title,飞毛腿
+notable.bruno.power,逃跑
+notable.bruno.power_text,优点: 雇用费便宜，日薪与 ★1 相同。逃跑后的下一场战斗，为了雪耻本人获得力量 5\n缺点: HP 低于最大 HP 的 5成时，会从该战斗逃走（不会死。得不到该战斗的战功。下一场战斗会回来）
+notable.bruno.about,三次败仗，三次都活着回来了。原因，不问也知道。
+notable.bruno.condition,第 1张地图的城镇
+notable.bruno.hint,一说到败仗，就有个最了解的男人
+notable.bruno.lines.hire,活着回来是我的强项。赢，嘛，交给你们了
+notable.bruno.lines.promote,奇怪了。我明明只是在逃
+notable.bruno.lines.ally_fall,所以我说了。快逃
+notable.bruno.lines.fall,……没逃掉
+notable.bruno.lines.flee,抱歉啊。今天，就到这里
+notable.joachim.title,守墓人
+notable.joachim.power,吊唁
+notable.joachim.power_text,优点: 对不死者造成的伤害 ＋10。在有同伴死亡的战斗中（随★增减），之后本人获得力量 5（每场战斗 1次）\n缺点: 对非不死者的敌人造成的伤害 0.8倍
+notable.joachim.about,挖村里的墓，挖了四十年。最近，还没挖土就自己裂开了。
+notable.joachim.condition,不死者开始出现之后。任何城镇
+notable.joachim.hint,从墓土裂开的村子里，守墓人出来了
+notable.joachim.lines.hire,对付死人我习惯了。活人才更麻烦
+notable.joachim.lines.promote,挖坑的手艺，竟然在这种地方派上用场
+notable.joachim.lines.ally_fall,……会好好埋了你的。让你别起来
+notable.joachim.lines.fall,我的坑，谁来挖呢
+notable.anselm.title,双子的
+notable.anselm.power,双子
+notable.anselm.power_text,优点: 2人 1组（占团的 2个位置。雇用和费用都是 2人一起）。2人都活着期间，2人的卡牌总能满足【连携】，2人的攻击伤害 1.2倍\n缺点: 一方倒下后，另一方会在该战斗后离开团
+notable.anselm.about,脸、声音、剑的习惯都一样。据说能分辨的，只有母亲。
+notable.anselm.condition,任何城镇
+notable.anselm.hint,酒馆里，并排坐着两张一样的脸
+notable.anselm.lines.hire,两个人才算一个人
+notable.anselm.lines.promote,喂，是我先的
+notable.anselm.lines.ally_fall,……喂。起来。快起来啊
+notable.anselm.lines.fall,我先，走了
+notable.abel.title,双子的
+notable.abel.power,双子
+notable.abel.power_text,优点: 2人 1组（和安塞尔姆一起雇用）。2人都活着期间，2人的卡牌总能满足【连携】，2人的攻击伤害 1.2倍\n缺点: 一方倒下后，另一方会在该战斗后离开团
+notable.abel.about,脸、声音、斧的习惯都一样。据说能分辨的，只有母亲。
+notable.abel.condition,和安塞尔姆一起
+notable.abel.hint,酒馆里，并排坐着两张一样的脸
+notable.abel.lines.hire,一个人顶两个人
+notable.abel.lines.promote,喂，是我先的
+notable.abel.lines.ally_fall,……喂。起来。快起来啊
+notable.abel.lines.fall,我先，走了
+notable.dorothea.title,摇篮曲的
+notable.dorothea.power,摇篮曲
+notable.dorothea.power_text,优点: 战斗开始时，对敌人全员施加虚弱 3 和脆化 2\n缺点: 最大 HP 减半
+notable.dorothea.about,异端村子的幸存者。唱着跟奶奶学的歌，却不知道意思。
+notable.dorothea.condition,异端信徒开始出现之后。任何城镇
+notable.dorothea.hint,被烧村子的幸存者，流落到了城镇
+notable.dorothea.lines.hire,只要唱歌就行了吧。奶奶也是这么说的
+notable.dorothea.lines.promote,声音，能传得比以前更远了
+notable.dorothea.lines.ally_fall,……是睡着了。就这么想吧
+notable.dorothea.lines.fall,最后一节，还没学到
+notable.reinhard.title,一发的
+notable.reinhard.power,一发屋
+notable.reinhard.power_text,优点: 每场战斗，本人第一次攻击的伤害 3.5倍\n缺点: 之后的攻击伤害 0.6倍
+notable.reinhard.about,只有第一箭，谁都比不过。从第二箭起，就是普通的射手。
+notable.reinhard.condition,第 2张地图起的城镇
+notable.reinhard.hint,有个只有第一箭特别准的射手
+notable.reinhard.lines.hire,看好第一箭。那就够了
+notable.reinhard.lines.promote,第二箭，也稍微像样点了吗
+notable.reinhard.lines.ally_fall,应该在第一箭就解决的
+notable.reinhard.lines.fall,……第二箭，果然，不行啊
+notable.glick.title,捡破烂的
+notable.glick.power,捡破烂
+notable.glick.power_text,优点: 战斗之后，掉落物必定多 1件（从该战斗敌人的物品中）。日薪与 ★1 相同（肉干就行）\n缺点: 不经打。最大 HP 减半
+notable.glick.about,山崩塌后，和群体走散的小鬼。会说一半左右的人话。
+notable.glick.condition,绿皮开始出现之后。任何城镇
+notable.glick.hint,酒馆后面，有个小鬼在翻剩饭
+notable.glick.lines.hire,给、给饭吗？那，捡。什么都捡
+notable.glick.lines.promote,格里克，变了不起了？
+notable.glick.lines.ally_fall,……他的鞋，能给我吗？
+notable.glick.lines.fall,想、回山里
+notable.gottfried.title,无败的
+notable.gottfried.power,无败
+notable.gottfried.power_text,优点: 敌人只有 1个时（一对一・只剩 1个的战斗），本人攻击伤害 2倍，受到伤害减少 4成\n缺点: 敌人 3个以上时，本人攻击伤害 0.7倍，受到伤害 1.3倍
+notable.gottfried.about,在边境城镇的角斗场，二十年未尝一败的男人。剑虽旧，保养却比谁都仔细。
+notable.gottfried.condition,有在一对一中打倒无败的戈特弗里德的记录时。任何城镇
+notable.gottfried.hint,据说有个在角斗场二十年没输过的男人
+notable.gottfried.lines.hire,输还是第一次。在你手下，下次也能赢
+notable.gottfried.lines.promote,还有更高的吗。有意思
+notable.gottfried.lines.ally_fall,……若是一对一，他会赢的
+notable.gottfried.lines.fall,无败，吗。……徒有其名啊
+notable.friend_lines.0,又见面了，团长
+notable.friend_lines.1,还活着吗。彼此彼此
+notable.friend_lines.2,你团里的饭，很难吃。……还有空位吗
+notable.friend_lines.3,铠甲卖掉了。本事，没卖
+notable.friend_lines.4,写在名册上，和以前同一行
+notable.friend_lines.5,没进成坟墓啊。再干一票吧
+trait.tough.name,结实
+trait.tough.text,最大 HP ＋4
+trait.strong.name,怪力
+trait.strong.text,卡牌攻击伤害 ＋1
+trait.nimble.name,敏捷
+trait.nimble.text,此佣兵相关的换位，不花费能量
+trait.thrifty.name,节俭
+trait.thrifty.text,日薪 −2（最低 1）
+trait.learner.name,记性好
+trait.learner.text,战斗存活时的战功 ＋2（通常 ＋1）
+trait.iron_stomach.name,铁胃
+trait.iron_stomach.text,不会中毒
+trait.big_boned.name,骨架粗壮
+trait.big_boned.text,天生护甲 ＋3
+trait.sharp_eyed.name,眼神好
+trait.sharp_eyed.text,远程攻击伤害 ＋1
+trait.sickly.name,体弱多病
+trait.sickly.text,最大 HP −3
+trait.coward.name,胆怯
+trait.coward.text,在最前期间，卡牌攻击伤害 −2
+trait.clumsy.name,笨重
+trait.clumsy.text,此佣兵相关的换位，多花费 1 能量
+trait.greedy.name,贪婪
+trait.greedy.text,日薪 ＋3
+trait.glutton.name,大胃王
+trait.glutton.text,日薪 ＋2
+trait.drunk.name,酒鬼
+trait.drunk.text,战斗第一回合，卡牌伤害和格挡 −2
+trait.awkward.name,手笨
+trait.awkward.text,费用 2 以上的卡牌伤害和格挡 −2
+trait.squeamish.name,怕血
+trait.squeamish.text,同伴倒下时，自己虚弱 2
+trait.first_strike.name,先发制人
+trait.first_strike.text,若自己回合第一张使用的卡是此佣兵的，伤害和格挡 ＋3
+trait.rearguard.name,殿后
+trait.rearguard.text,若使用此佣兵的卡后能量正好为 0，伤害和格挡 ＋3
+trait.cornered.name,背水一战
+trait.cornered.text,自己 HP 在一半以下期间，卡牌伤害和格挡 ＋2
+trait.careful.name,谨慎
+trait.careful.text,自己 HP 全满期间，卡牌伤害和格挡 ＋2
+trait.finisher.name,补刀
+trait.finisher.text,对 HP 在一半以下的敌人造成的伤害 ＋3
+trait.opener.name,先声夺人
+trait.opener.text,对 HP 全满的敌人造成的伤害 ＋3
+trait.teamwork.name,爱配合
+trait.teamwork.text,若同回合紧接之前使用的卡是其他佣兵的，伤害和格挡 ＋2
+trait.lone.name,独狼
+trait.lone.text,队列中相邻没有存活同伴时，卡牌伤害和格挡 ＋3
+trait.enduring.name,耐久战
+trait.enduring.text,从第 4回合起，卡牌伤害和格挡 ＋2
+trait.firebrand.name,急中生力
+trait.firebrand.text,每当同伴倒下（随★增减），该战斗期间力量 ＋3
+trait.showoff.name,爱出风头
+trait.showoff.text,在最前期间，卡牌伤害和格挡 ＋2
+trait.support.name,幕后功臣
+trait.support.text,不在最前期间，给其他同伴的格挡 ＋3
+trait.lonely.name,怕寂寞
+trait.lonely.text,队列中相邻没有存活同伴时，卡牌伤害和格挡 −2
+trait.bored.name,三分钟热度
+trait.bored.text,从第 4回合起，卡牌伤害和格挡 −1
+background.farmer.name,前农夫
+background.farmer.text,最大 HP ＋3
+background.hunter.name,猎人
+background.woodcutter.name,樵夫
+background.smith.name,铁匠之子
+background.smith.text,持有武器的伤害 ＋1（不加到格挡・护甲上）
+background.woodcutter.text,天生护甲 ＋2
+background.fisher.text,获得道具袋物品的几率 ＋10%（团中无论几人都只算 1人）
+background.performer.text,在城镇卖出的价格 ＋5%（团中无论几人都只算 1人）
+background.shepherd.text,与野兽战斗时，第一回合自己获得 4格挡
+background.sailor.text,最大 HP ＋2
+background.fisher.name,渔夫
+background.gravedigger.name,掘墓人
+background.gravedigger.text,对不死者造成的伤害 ＋2
+background.deserter.name,逃兵
+background.deserter.text,初始战功 1，日薪 ＋2
+background.noble.name,没落贵族
+background.noble.text,带来 1件普通武器（自己职系的），日薪 ＋3
+background.performer.name,江湖艺人
+background.monk.name,还俗修士
+background.monk.text,对魔法使用者造成的伤害 ＋2
+background.convict.name,前囚犯
+background.convict.text,雇用费便宜 15%
+background.merc_child.name,佣兵之子
+background.merc_child.text,初始战功 1
+background.miner.name,矿工
+background.miner.text,最大 HP ＋2
+background.guardsman.name,前卫兵
+background.guardsman.text,天生护甲 ＋2
+background.peddler.name,卖药的
+background.peddler.text,每赢得一场战斗，此佣兵恢复 2 HP
+background.shepherd.name,牧羊人
+background.sailor.name,前水手
+background.cook.name,伙夫
+background.cook.text,每赢得一场战斗，全员恢复 1 HP
+background.courier.name,传令兵
+epithet.foundling.name,被捡来的
+epithet.foundling.how,被捡来的孩子，在团中独当一面（连续事件「捡到的孩子」）
+epithet.half_twin.name,失伴的
+epithet.half_twin.how,双子的一方倒下（仅限知名佣兵的双子）
+epithet.dragon_slayer.name,屠龙的
+epithet.dragon_slayer.how,给古龙的躯干或年轻飞龙最后一击
+epithet.head_taker.name,斩将的
+epithet.head_taker.how,给头目最后一击（龙除外）
+epithet.debt_dodger.name,赖账的
+epithet.debt_dodger.how,给讨债人（铁账的阿尔布雷希特）最后一击
+epithet.undying.name,不死身的
+epithet.undying.how,在自己 HP 3 以下时赢得战斗
+epithet.hundred.name,百人斩的
+epithet.hundred.how,给予最后一击的敌人，累计达到 20个
+epithet.iron_wall.name,铁壁的
+epithet.iron_wall.how,在 1场战斗中，用格挡和护甲合计防住 50 以上的伤害
+epithet.avenger.name,复仇的
+epithet.avenger.how,给在该战斗中打倒同伴的敌人最后一击
+epithet.serpent_slayer.name,屠蛇的
+epithet.serpent_slayer.how,？？？
+epithet.tenacious.name,顽强的
+epithet.tenacious.how,作为团中最后 1人赢得战斗
+epithet.mourner.name,送终的
+epithet.mourner.how,在同一场战斗中，合计 3次目睹同伴倒下
+epithet.witch_hunter.name,猎巫的
+epithet.witch_hunter.how,给魔法使用者（森林魔女、死灵法师、吸血鬼）最后一击
+epithet.beast_slayer.name,杀兽的
+epithet.beast_slayer.how,给熊或食人熊最后一击
+epithet.quick.name,快手的
+epithet.quick.how,在 1回合内，亲手打倒 2个敌人
+epithet.first_spear.name,头功的
+epithet.first_spear.how,在战斗第一回合，亲手打倒敌人。达成 3次
+epithet.unscathed.name,无伤的
+epithet.unscathed.how,连续 3次，HP 未受伤害赢得战斗
+epithet.penniless.name,身无分文的
+epithet.penniless.how,团处于赤字状态，连续 3次在战斗中存活
+epithet.rearguard.name,殿后的
+epithet.rearguard.how,在团的最后排，连续 5次在战斗中存活
+epithet.old_hand.name,老兵的
+epithet.old_hand.how,在 8场战斗中存活
+epithet.duel_champion.name,连胜的
+epithet.duel_champion.how,在城镇的一对一中，连胜 5人
+perk.shield_sense.name,持盾心得
+perk.shield_sense.text,自己在最前期间，受到攻击的伤害 −{n}（每次）
+perk.cut_in.name,突入
+perk.cut_in.text,对最前的敌人造成的伤害 ＋3
+perk.spear_range.name,间距
+perk.spear_range.text,自己不在最前期间，攻击伤害 ＋2
+perk.raised_banner.name,高举的旗帜
+perk.raised_banner.text,自己相邻同伴的攻击伤害 ＋{n}
+perk.long_range.name,远距
+perk.long_range.text,自己在我方队列最后排期间，攻击伤害 ＋{n}（仅限第 1发）
+perk.poison_lore.name,用毒心得
+perk.poison_lore.text,对中毒的敌人造成的伤害 ＋{n}
+perk.heavy_armor.name,重装
+perk.heavy_armor.text,天生护甲 ＋10
+perk.unyielding.name,不屈
+perk.unyielding.text,自己回合开始时，自己获得 4 格挡
+perk.guardian.name,庇护
+perk.guardian.text,用自己的卡牌，给其他同伴的格挡 ＋4
+perk.brawn.name,刚力
+perk.brawn.text,自己卡牌的攻击伤害 ＋3
+perk.follow_up.name,追击
+perk.follow_up.text,用自己的卡牌打倒敌人时，能量 ＋1（每回合 1次）
+perk.reckless_form.name,舍身之型
+perk.reckless_form.text,天生护甲减半，攻击伤害 ＋6
+perk.victory_cry.name,胜利呐喊
+perk.victory_cry.text,用自己的卡牌打倒敌人时，抽 1张（每回合 1次）
+perk.long_shaft.name,长柄
+perk.long_shaft.text,自己卡牌的射程变为 3（能打到从最前数第 3个）
+perk.pierce.name,破盾
+perk.pierce.text,自己卡牌的攻击，无视对方一半的格挡
+perk.vanguard.name,先驱
+perk.vanguard.text,仅在战斗第一回合，攻击伤害 ＋5
+perk.standard.name,旗印
+perk.standard.text,战斗开始时，我方全员力量 1
+perk.tactics.name,指挥
+perk.tactics.text,每个自己的回合，第一次换位不花费能量
+perk.protector.name,守护者
+perk.protector.text,用自己的卡牌，给其他同伴的格挡 ＋4
+perk.deft_command.name,指挥之妙
+perk.deft_command.text,每当同伴使用技巧卡，抽 1张（每回合 1次）
+perk.hawk_eye.name,鹰眼
+perk.hawk_eye.text,自己卡牌的攻击伤害 ＋2
+perk.bodkin.name,穿甲箭
+perk.bodkin.text,自己卡牌的攻击，无视对方的格挡
+perk.one_shot.name,一射必杀
+perk.one_shot.text,费用 2 以上卡牌的攻击伤害 ＋6
+perk.venom.name,用毒者
+perk.venom.text,用自己的卡牌施加的毒 ＋2
+perk.sleight.name,快手
+perk.sleight.text,每个自己的回合，自己第一张卡的费用 −1
+perk.weak_point.name,看破弱点
+perk.weak_point.text,对易伤的对手造成的伤害 ＋4
+perk.foresight.name,预判
+perk.foresight.text,自己回合开始时，多抽 1张
+perk.wild_blood.name,狂野之血
+perk.wild_blood.text,HP 未满期间，攻击伤害 ＋{n}
+perk.adversity.name,逆境
+perk.adversity.text,HP 在一半以下期间，攻击伤害 ＋5
+perk.blood_thirst.name,嗜血
+perk.blood_thirst.text,用自己的卡牌打倒敌人时，恢复 4 HP
+perk.pain_power.name,化痛为力
+perk.pain_power.text,每当敌人的攻击对 HP 造成伤害，自己获得力量 1
+perk.mobility.name,机动
+perk.mobility.text,每当用自己的卡牌移动敌人位置，自己获得 3 格挡（每回合 1次）
+perk.momentum.name,势头
+perk.momentum.text,自己改变位置的回合期间，攻击伤害 ＋4
+perk.pursuit.name,追击
+perk.pursuit.text,每当用自己的卡牌移动敌人位置，对该敌人造成 3 伤害（每回合 1次）
+perk.nimble_feet.name,身轻
+perk.nimble_feet.text,每个自己的回合最多 1次，自己相关的换位不花费能量
+perk.ambush.name,埋伏
+perk.ambush.text,战斗开始时，获得集中 {n}
+perk.composure.name,沉着
+perk.composure.text,自己回合开始时，获得集中 4
+perk.honed.name,磨砺
+perk.honed.text,每次获得集中，再 ＋2
+perk.first_strike.name,第一刀
+perk.first_strike.text,对 HP 全满的对手造成的伤害 ＋6
+perk.rg_opening.name,乘虚而入
+perk.rg_opening.text,对【被移动】或【畏缩】的敌人攻击伤害 ＋2
+perk.rg_many_hands.name,手数
+perk.rg_many_hands.text,多次命中的攻击，第 1发伤害 ＋2
+perk.rg_light.name,身轻
+perk.rg_light.text,每个自己的回合，第一次换位不花费能量
+perk.rg_vitals.name,瞄准要害
+perk.rg_vitals.text,对易伤的对手造成的伤害 ＋3
+perk.rg_venom_craft.name,用毒手法
+perk.rg_venom_craft.text,用自己的卡牌施加的毒 ＋{n}
+perk.rg_thick_venom.name,浓毒
+perk.rg_thick_venom.text,用自己的卡牌施加的毒 ＋2
+perk.rg_venom_body.name,抗毒之躯
+perk.rg_venom_body.text,自己不会中毒
+perk.rg_venom_eye.name,毒的判断
+perk.rg_venom_eye.text,对中毒的敌人造成的伤害 ＋2
+perk.rg_sticky.name,手癖
+perk.rg_sticky.text,战斗开始时，赃物 ＋{n}
+perk.rg_appraiser.name,眼力
+perk.rg_appraiser.text,敌人掉落物品的几率 ＋15%
+perk.rg_quick.name,灵巧
+perk.rg_quick.text,战斗开始时，获得闪避 2
+perk.rg_glib.name,能说会道
+perk.rg_glib.text,在城镇购买的东西便宜 2成（团中有 1人即可生效）
+perk.en_install.name,安装
+perk.en_install.text,自己放置的栅栏 HP ＋{n}%
+perk.en_quick_build.name,快速施工
+perk.en_quick_build.text,放置栅栏卡的费用 −1（每个自己的回合 1次）
+perk.en_sturdy_timber.name,结实的木料
+perk.en_sturdy_timber.text,自己放置的栅栏，拥有坚固 1（每一发受到的伤害 −1）
+perk.en_defender.name,守城架势
+perk.en_defender.text,栅栏立着期间，自己回合开始时，我方全员格挡 2
+perk.en_trap_hand.name,机关之手
+perk.en_trap_hand.text,自己设下的陷阱伤害 ＋{n}
+perk.en_many_traps.name,多设陷阱
+perk.en_many_traps.text,1个格子，最多可放 2个陷阱
+perk.en_sharp_teeth.name,锐齿
+perk.en_sharp_teeth.text,自己陷阱的伤害 ＋4
+perk.en_lookout.name,放哨
+perk.en_lookout.text,陷阱触发后，下个自己的回合多抽 1张
+perk.en_fuse_line.name,火药心得
+perk.en_fuse_line.text,自己放置的火药桶伤害 ＋{n}
+perk.en_fire_care.name,用火手法
+perk.en_fire_care.text,自己的火药，不会伤到自己和同伴
+perk.en_big_powder.name,大火药
+perk.en_big_powder.text,自己的火药桶爆炸时，两侧的伤害与该敌人相同
+perk.en_packing.name,填装
+perk.en_packing.text,自己放置的火药桶伤害 ＋30%
+perk.sw_parry_lore.name,招架心得
+perk.sw_parry_lore.text,招架生效后，下个自己的回合多抽 1张（每回合最多 {n}次）
+perk.sw_parry_lore.text5,。生效后，招架 ＋2
+perk.cv_charge_lore.name,突击心得
+perk.cv_charge_lore.text,「冲到最前」时，每前进 1格，自己获得 {n} 格挡
+perk.sp_break_lore.name,破势心得
+perk.sp_break_lore.text,每当用自己的卡牌移动敌人，自己获得 {n} 格挡
+perk.dg_back_lore.name,背后心得
+perk.dg_back_lore.text,【背后】时，攻击伤害 ＋{n}
+perk.sh_strike.name,痛击
+perk.sh_strike.text,用自己的卡牌施加的昏倒 ＋1
+perk.sw_bare_edge.name,惯于斩击
+perk.sw_bare_edge.text,对【无防护】敌人的攻击，每一发伤害 ＋2
+perk.sw_read.name,看破间距
+perk.sw_read.text,自己回合开始时，招架 3
+perk.cv_gallop.name,疾驰
+perk.cv_gallop.text,「冲到最前」前进的格数按 ＋1 计算
+perk.sp_breaker.name,破阵手
+perk.sp_breaker.text,对【被移动】敌人的攻击伤害 ＋6
+perk.bn_under.name,旗帜之下
+perk.bn_under.text,场上自己的【持续】每有 1个，我方全员攻击 ＋1（最多 ＋3）
+perk.sd_weak_spot.name,趁虚
+perk.sd_weak_spot.text,对虚弱的敌人造成的伤害 ＋4
+perk.lb_quiver.name,箭筒手
+perk.lb_quiver.text,战斗开始时，手牌中有 3张【箭】
+perk.lb_rapid.name,速射心得
+perk.lb_rapid.text,【箭】的伤害 ＋1
+perk.dg_back.name,绕后
+perk.dg_back.text,【背后】时，攻击伤害 ＋4
+perk.dg_shadow_walk.name,影步
+perk.dg_shadow_walk.text,计算【背后】时，自己的位置按后退 1格计算
+perk.dg_blood.name,嗅血
+perk.dg_blood.text,对流血的敌人造成的伤害 ＋3
+perk.th_nose.name,寻宝嗅觉
+perk.th_nose.text,1场战斗的积累上限: 宝藏线索 7・赃物 12
+perk.tier_line,★3 {a}／★4 {b}／★5 {c}
+perk.tier_paren,（{line}）
+perk.calc.vs_bare,对【无防护】的敌人
+perk.calc.vs_weak,对虚弱的敌人
+perk.calc.vs_bleed,对流血的敌人
+perk.calc.arrow,【箭】
+perk.calc.banner_under,旗帜之下（{name}）
+origin.survivors.name,幸存者
+origin.survivors.text,覆灭的佣兵团的幸存者。标准的开局方式。
+origin.survivors.flavor,前一个团，消失在河对岸的山丘上。\n那是下雨的第三天。前任团长说「明天就会放晴」，而那个明天没有到来。\n旗帜沉入泥中，名册成了某人的引火柴。\n我醒来的时候，站在山丘上的，只有乌鸦和三个熟面孔。\n一个拿着锄头，一个拿着生锈的枪，一个拿着折断的弓。谁也没问我什么。\n第二天，我们脱下死去的那些人的鞋，穿上了。那是第一份工作。\n旗帜重新缝了一面。比以前的小。还没有名字。\n能不能活到需要名字的时候，还不知道。
+origin.survivors.rule,团最多 3人
+origin.militia.name,自卫团
+origin.militia.text,外行 5人。日薪减半。但不会成长到 ★4 以上
+origin.militia.flavor,五个人，都是同一个村子出生的。为了保护村子，从领主那里得到了五支旧枪。\n本该保护的村子，在某个秋夜被烧了。连用枪的工夫都没有。\n站在灰烬中，有人问「怎么办」。谁也没回答。\n没有能回的地方，就只能找要去的地方。\n锄头的拿法知道。数羊的方法、盖屋顶的方法也知道。\n枪的拿法，从现在开始学。砍人的方法，大概也会学会。\n大概是从不想学的东西开始，先学会吧。\n五个人中，有几个能成为能讲村子故事的老人。似乎取决于我的本事。
+origin.militia.rule,团的日薪减半。最多只能晋升到 ★4（也没有锻炼）。并肩: 两侧都有同伴的佣兵，受到敌人攻击的伤害每一发 −2（在格挡・护甲之后）
+origin.old_pair.name,老兵二人组
+origin.old_pair.text,长期搭档、身手了得的两人。没有钱。
+origin.old_pair.flavor,两个人，在战场上都比我久。谁年纪大，他们自己也不记得了。\n一个沉默寡言，另一个更沉默。\n二十年，围着同一堆篝火。一个眼神，就决定谁上前。\n前一个雇主连夜跑路，剩下的只有浮着锈的铠甲，和彼此的后背。\n钱包是空的。没有酒钱，也没有修鞋钱。\n即便如此，两人还是决定跟在我身后。理由没问。\n只有一次，其中一个说了。「你是我们最后的团长」\n是夸奖，还是单纯的算计，还不知道。
+origin.archers.name,弓兵队
+origin.archers.text,只有弓的小队。没有站在前面的人。
+origin.archers.flavor,是给领主打猎当随从的家伙们。射过鹿、野猪，偶尔也射偷猎者。\n领主死了，打猎没了。只剩下弓。\n「只不过是猎物换成人罢了」，最年轻的那个笑了。谁也没跟着笑。\n从远处射击是强项。会看风，也懂得隐藏。\n只是，没有站在前面的人。没有挡住拔剑冲过来的对手的盾。\n在被靠近之前射。只有这样。\n总有一天，若能雇到愿意站在前面的傻瓜，这些家伙能活得更久吧。\n在那之前，只能一边数着箭一边入睡。
