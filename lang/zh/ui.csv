@@ -1,0 +1,145 @@
+key,zh
+game.title,佣兵团，今天也是赤字
+ui.lang.ja,日本語
+ui.lang.en,English
+ui.lang.ko,한국어
+ui.lang.zh,简体中文
+ui.title.start,开始
+ui.title.start_confirm,进行中的挑战会消失。再按一次开始
+ui.title.continue,继续
+ui.title.how_to_play,玩法
+ui.title.records,佣兵团记录
+ui.title.codex,单位图鉴
+ui.title.codex_new,新增 {n}
+ui.title.options,选项
+ui.title.intro,开场叙述
+ui.title.quit,退出
+ui.title.version,版本 {version}
+ui.title.recovery_ok,知道了
+ui.credit.item,{name}（{author}）
+ui.credit.sep,、
+ui.credit.text,字体: {body}、{symbols}。均采用 SIL Open Font License 1.1\n标题字体: {titles}
+font.shipporimincho,Shippori Mincho
+font.zenantique,Zen Antique
+font.kaiseitokumin,Kaisei Tokumin
+font.cinzel,Cinzel
+ui.options.title,选项
+ui.options.tab_basic,基本
+ui.options.tab_detail,详细
+ui.options.language,语言 / Language
+ui.options.language_tip,切换画面语言。尚未翻译的部分显示为英文。
+ui.options.language_later,此画面将从下一个画面开始切换。
+ui.options.master_volume,总音量
+ui.options.sfx_volume,音效音量
+ui.options.music_volume,音乐音量
+ui.options.sfx_source,攻击音效
+ui.options.sfx_recorded,录音
+ui.options.sfx_synth,合成
+ui.options.sfx_source_tip,录音: 免费录音素材（Kenney、CC0）。合成: 以前自制的声音。
+ui.options.sound_bench,试听对比
+ui.options.sound_bench_tip,按武器、重量、次数、命中部位播放攻击声音进行对比。
+ui.options.window_size,窗口大小
+ui.options.window_fit,适应屏幕
+ui.options.fullscreen,全屏
+ui.options.fullscreen_long,全屏（无边框。F11 也可切换）
+ui.options.fast,加快演出
+ui.options.very_fast,大幅加快演出
+ui.options.mute_unfocused,窗口在后台时静音
+ui.options.shake,画面震动
+ui.options.card_fx,卡牌演出
+ui.options.background_motion,背景动态（飘雪或落灰）
+ui.options.card_detail,卡牌详情
+ui.options.card_terms,在卡牌上写出术语说明
+ui.options.confirm_end_turn,结束回合前确认
+ui.options.skip_narration,不显示叙述
+ui.options.skip_merc_lines,不显示佣兵台词
+ui.options.shouts,显示呐喊
+ui.options.boss_intro,每次都观看首领登场
+ui.options.auto_repair,出发时自动修理护甲
+ui.options.title_font,标题字体
+ui.options.title_font_tip,标题画面、标题栏和最终画面的标题使用{font}书写。
+ui.options.show_guide,显示引导
+ui.options.show_guide_tip,初次遇到的事物，由团里的老手当场简短讲解。
+ui.options.reset_guide,从头重新显示
+ui.options.reset_guide_tip,已显示过的引导，在下次初次遇到时再显示一次。
+ui.options.reset_guide_done,已设为重新显示
+ui.options.keys,操作（按键分配一览）
+ui.options.glossary,术语一览（F1）
+ui.options.codex,图鉴（已解锁内容一览）
+ui.options.dev_unlock,开发者用: 解除所有锁定
+ui.options.dev_unlocked,已解除所有锁定
+ui.options.give_up_note,放弃后，本次挑战结束。已取得的名声会入账，并记入佣兵团记录。无法继续游玩。
+ui.options.give_up,放弃挑战
+ui.options.give_up_confirm,真的要放弃吗？再按一次，挑战结束
+ui.options.to_title,返回标题（之后可以继续）
+ui.options.to_title_tip,当前挑战会保留在中途。可从标题的「继续」接着玩（战斗和事件从其开头开始）。
+ui.options.open_button,选项
+ui.options.open_button_tip,设置・术语一览・图鉴・返回标题・放弃挑战
+ui.options.more,画面与声音设置（详细）
+ui.options.backups,记录备份
+ui.options.erase,清除全部记录
+ui.options.erase_confirm1,真的要清除吗？再按一次进入下一步
+ui.options.erase_confirm2,勋章、图鉴、名声、过去的挑战将全部消失。再按一次即清除
+ui.options.erased,已清除记录（保留了一份清除前的备份）
+ui.options.close,关闭
+ui.options.tip_mode,说明的显示方式
+ui.options.tip_mode.wait,稍等后显示
+ui.options.tip_mode.now,立即显示
+ui.options.tip_mode.right,仅右键时
+ui.options.tip_mode_tip,光标悬停时说明的显示方式。「稍等后显示」在光标稍作停留时出现。「仅右键时」只显示右键的详细说明。
+cap.title,每人最多 {limit}张卡牌
+cap.left,（之后还有 {n}次）
+cap.note,{called}的卡牌达到了 {count}张。选 1张丢弃。丢弃的牌不会回来。
+cap.note_bad,{card}是不利的牌，无法丢弃。必须丢弃另外 1张牌。
+cap.note_technique,{card}是技巧卡，无法丢弃。必须丢弃另外 1张牌。
+cap.new_head,新加入的牌
+cap.held_head,持有的牌
+cap.drop_new,不加入（丢弃）
+cap.drop,丢弃
+cap.cannot,无法丢弃
+cap.cannot_bad_tip,不利的牌，要在休息地「削减」等处移除。这里无法丢弃。
+cap.cannot_tech_tip,技巧卡无法丢弃。
+cap.fitting_tip,附带的改装（{fitting}）也会失去。
+cap.foot,想减少持有的牌，请到休息地「削减」。只在战斗中加入手牌的卡（【箭】、疲劳等）不计数。
+cap.merc_line,卡牌 {count}／{limit}
+cap.drop_one,丢弃 1张
+cap.drop_one_tip,同样的牌有 {count}张。只丢弃 1张。
+dev.option,开发者模式
+dev.option_tip,测试用。战功不减少・全部解锁・野营和战斗中有「开发」按钮。游玩的挑战不留记录。
+dev.confirm,要开启开发者模式吗？\n\n开启期间游玩的挑战，不会记入佣兵团记录、解锁、勋章和最高连胜。\n（战功不减少・视为全部解锁・野营和战斗中有「开发」按钮）
+dev.confirm_ok,开启
+dev.confirm_cancel,取消
+dev.mark,开发者模式（不留记录）
+dev.fold,开发 ▾
+dev.fold_tip,开发者模式的按钮
+dev.picker.filter,按名称或 id 筛选
+dev.picker.hint,每按一次添加 1个（点击外部关闭）
+dev.picker.added,已添加: {name}
+dev.battle.win,击倒全部敌人（胜利）
+dev.battle.hit_one,对 1名敌人造成 {n} 伤害（选择）
+dev.battle.hit_all,对全体敌人造成 {n} 伤害
+dev.battle.block_all,我方全体获得格挡 {n}
+dev.battle.energy,补满能量
+dev.battle.draw1,抽 1张牌
+dev.battle.draw5,抽 5张牌
+dev.battle.heal,我方 HP 全部恢复
+dev.battle.card,向手牌添加卡牌
+dev.camp.gold,金币 ＋1000
+dev.camp.card,传授卡牌（最前的佣兵）
+dev.camp.card_for,传授卡牌: {name}
+dev.camp.card_short,牌
+dev.camp.gear,向行李添加装备
+dev.camp.supply,添加备品
+dev.camp.event,依次查看事件
+dev.camp.calamity,切换灾厄
+dev.camp.van,前往先锋
+dev.camp.mid,前往中首领
+dev.camp.final,前往最终首领
+dev.camp.true,前往第4张
+ui.options.guide_text,引导文字
+ui.options.guide_text.always,总是
+ui.options.guide_text.first,仅开始时
+ui.options.guide_text.never,不显示
+ui.options.guide_text_tip,画面操作的引导（按下即～・光标悬停即～ 等）。「仅开始时」在各显示 3次后改为简短文字。
+ui.options.guide_text_again,再次显示引导文字
+ui.options.guide_text_again_tip,将计数归 0（「仅开始时」的引导会再出现 3次）。

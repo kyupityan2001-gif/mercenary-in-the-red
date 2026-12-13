@@ -957,7 +957,7 @@ static func label_for(card: CardData, which: Array) -> String:
 	var names: Array = ids_on(card).filter(func(id): return id in which).map(func(id): return L.t("item.quoted", { "text": fitting_name(id) }))
 	if names.is_empty():
 		names = ids_on(card).map(func(id): return L.t("item.quoted", { "text": fitting_name(id) }))
-	return L.t("fitting.label_for", { "names": ("" if L.lang == L.SOURCE else " ").join(names) })
+	return L.t("fitting.label_for", { "names": ("" if not L.spaced() else " ").join(names) })
 
 
 

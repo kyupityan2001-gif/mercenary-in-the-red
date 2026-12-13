@@ -17,7 +17,7 @@ extends RefCounted
 
 static var table_dir:= "res://lang"
 
-const LANGS:= ["ja", "en", "ko"]
+const LANGS:= ["ja", "en", "ko", "zh"]
 
 const SOURCE:= "ja"
 
@@ -134,6 +134,7 @@ static func set_lang(code: String, tree: SceneTree = null) -> void:
 		code = SOURCE
 	lang = code
 	TranslationServer.set_locale(code)
+	UI.apply_lang_font()
 	UI.refresh_title_fonts(tree)
 	if DisplayServer.get_name() != "headless":
 		DisplayServer.window_set_title(t("game.title"))
@@ -154,9 +155,9 @@ static func os_lang() -> String:
 	return "en"
 
 
-# 単語の間を空白で区切る言葉か（英語・韓国語）。日本語は空白を入れない。
+# 単語の間を空白で区切る言葉か（英語・韓国語）。日本語と中国語は空白を入れない。
 static func spaced() -> bool:
-	return lang != SOURCE
+	return lang != SOURCE and lang != "zh"
 
 
 

@@ -1351,7 +1351,7 @@ static func _two_lines(text: String, font_size: int, width: float, max_lines: in
 	var cut:= false
 	var paragraphs:= text.split("\n")
 
-	var by_words:= L.lang != L.SOURCE
+	var by_words:= L.spaced()
 	for p in paragraphs.size():
 		var pieces: Array = Array(paragraphs[p].split(" ")).map(func(word): return word + " ") if by_words else Array(paragraphs[p].split(""))
 		if by_words and not pieces.is_empty():

@@ -92,7 +92,7 @@ static func story(index: int) -> String:
 	var lines: PackedStringArray = [L.t("heir.story.used", { "names": L.t("heir.story.then").join(PackedStringArray(Array(rec["chain"]).map(func(one): return MercTypes.shown_name(str(one))))) })]
 	for note in rec.get("notes", []):
 		lines.append(L.t("heir.story.note", { "text": note }))
-	return ("" if L.lang == L.SOURCE else " ").join(lines)
+	return ("" if not L.spaced() else " ").join(lines)
 
 
 

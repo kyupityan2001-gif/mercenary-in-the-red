@@ -5,6 +5,7 @@ game.title,傭兵団、本日も赤字,Mercenaries: In the Red Again
 ui.lang.ja,日本語,日本語
 ui.lang.en,English,English
 ui.lang.ko,한국어,한국어
+ui.lang.zh,简体中文,简体中文
 # タイトルの画面（title.gd）
 ui.title.start,スタート,Start
 ui.title.start_confirm,"途中の挑戦は消える。もう一度押すと始める",Your current run will be lost. Press again to start

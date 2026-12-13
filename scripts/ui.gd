@@ -583,6 +583,9 @@ const SYMBOL_FONT_INFO:= { "name": "Noto Sans Symbols 2", "author": "Google" }
 # 韓国語のための字（ハングルだけを抜き出した Noto Sans KR）。本文の字にない字をこれで出す。
 const HANGUL_FONT:= "res://fonts/notosanskr/NotoSansKR-Hangul.ttf"
 const HANGUL_FONT_INFO:= { "name": "Noto Sans KR", "author": "Adobe、Google" }
+# 中国語（簡体字）のための字（よく使う字だけを抜き出した Noto Sans SC）。中国語ではこれを本文の字の先頭にする。
+const HAN_SC_FONT:= "res://fonts/notosanssc/NotoSansSC-Subset.ttf"
+const HAN_SC_FONT_INFO:= { "name": "Noto Sans SC", "author": "Adobe、Google" }
 
 const TITLE_GROUP:= "title_font"
 
@@ -620,10 +623,37 @@ static func body_font() -> Font:
 		hangul.spacing_top = symbols.spacing_top
 		hangul.spacing_bottom = symbols.spacing_bottom
 		hangul.fallbacks = [symbols]
-		_font_cache[key] = _load_font(BODY_FONTS[body_choice], hangul)
+		var han:= FontVariation.new()
+		han.base_font = load(HAN_SC_FONT)
+		han.variation_opentype = { TextServerManager.get_primary_interface().name_to_tag("wght"): BODY_FONTS[body_choice]["weight"] }
+		han.spacing_top = symbols.spacing_top
+		han.spacing_bottom = symbols.spacing_bottom
+		han.fallbacks = [hangul]
+		_font_cache[key] = _load_font(BODY_FONTS[body_choice], han)
+		_font_cache[key + "_second"] = han
+		_match_fallback_metrics(_font_cache[key], han)
 		_match_fallback_metrics(_font_cache[key], hangul)
 		_match_fallback_metrics(_font_cache[key], symbols)
+		apply_lang_font()
 	return _font_cache[key]
+
+
+
+# 中国語では簡体字の字を先に、日本語の字をそのあとに使う（同じ漢字でも字の形が中国語のものになる）。
+static func apply_lang_font() -> void:
+	var key:= "body_" + body_choice
+	if not _font_cache.has(key):
+		return
+	var main: FontVariation = _font_cache[key]
+	var second: FontVariation = _font_cache[key + "_second"]
+	var body_file: Font = load(BODY_FONTS[body_choice]["file"])
+	var sc_file: Font = load(HAN_SC_FONT)
+	var want_main: Font = sc_file if L.lang == "zh" else body_file
+	if main.base_font == want_main:
+		return
+	main.base_font = want_main
+	second.base_font = body_file if L.lang == "zh" else sc_file
+	_match_fallback_metrics(main, second)
 
 
 
@@ -644,9 +674,9 @@ static func _match_fallback_metrics(main: Font, fallback: Font) -> void:
 
 
 static func title_font(id: String = "") -> Font:
-	# 題字の字はどれもハングルを持たないので、韓国語では本文の字を太くして使う。
-	if id == "" and L.lang == "ko":
-		var ko_key:= "title_ko_%s" % body_choice
+	# 題字の字はどれもハングルや簡体字を持たないので、韓国語と中国語では本文の字を太くして使う。
+	if id == "" and (L.lang == "ko" or L.lang == "zh"):
+		var ko_key:= "title_%s_%s" % [L.lang, body_choice]
 		if not _font_cache.has(ko_key):
 			var bold:= FontVariation.new()
 			bold.base_font = body_font()
@@ -707,7 +737,7 @@ static func font_credit() -> String:
 	for id in TITLE_FONTS:
 		titles.append(_credit_item(id, TITLE_FONTS[id]))
 	titles.append(_credit_item(EN_TITLE_FONT["id"], EN_TITLE_FONT))
-	return L.t("ui.credit.text", { "body": _credit_item("", BODY_FONTS[body_choice]), "symbols": _credit_item("", SYMBOL_FONT_INFO) + L.t("ui.credit.sep") + _credit_item("", HANGUL_FONT_INFO),
+	return L.t("ui.credit.text", { "body": _credit_item("", BODY_FONTS[body_choice]), "symbols": _credit_item("", SYMBOL_FONT_INFO) + L.t("ui.credit.sep") + _credit_item("", HANGUL_FONT_INFO) + L.t("ui.credit.sep") + _credit_item("", HAN_SC_FONT_INFO),
 		"titles": L.t("ui.credit.sep").join(titles) })
 
 
@@ -965,7 +995,8 @@ static func is_flavor_line(line: String) -> bool:
 static func is_flavor_note(line: String) -> bool:
 	var one:= line.strip_edges()
 	return (one.begins_with("（") and one.ends_with("読める）")) or (L.lang == "en" and one.begins_with("(readable")) \
-		or (L.lang == "ko" and one.begins_with("(") and one.ends_with("읽을 수 있다)"))
+		or (L.lang == "ko" and one.begins_with("(") and one.ends_with("읽을 수 있다)")) \
+		or (L.lang == "zh" and one.begins_with("（") and one.ends_with("可读）"))
 
 
 

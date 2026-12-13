@@ -162,6 +162,8 @@ const RICH_WORDS:= [["日当", "wage"], ["戦功", "merit"], ["HP", "hp"], ["休
 
 const RICH_WORDS_KO:= [["일당", "wage"], ["전공", "merit"], ["HP", "hp"], ["휴식처", "map_rest"], ["마을", "map_town"]]
 
+const RICH_WORDS_ZH:= [["日薪", "wage"], ["战功", "merit"], ["HP", "hp"], ["休息地", "map_rest"], ["城镇", "map_town"]]
+
 const RICH_WORDS_EN:= [["Wages", "wage"], ["Wage", "wage"], ["wages", "wage"], ["wage", "wage"], ["Merit", "merit"], ["HP", "hp"], ["Rest Site", "map_rest"], ["Town", "map_town"]]
 
 static func rich(text: String, size: int = 18, only_gold: bool = false) -> String:
@@ -175,8 +177,13 @@ static func rich(text: String, size: int = 18, only_gold: bool = false) -> Strin
 		result = _gold_after().sub(result, "\u0001gold\u0002$1", true)
 	elif L.lang == "ko":
 		result = _gold_after_ko().sub(result, "\u0001gold\u0002$1", true)
+	elif L.lang == "zh":
+		result = _gold_after_zh().sub(result, "\u0001gold\u0002$1", true)
 	if not only_gold:
-		if L.lang == "ko":
+		if L.lang == "zh":
+			for entry in RICH_WORDS_ZH:
+				result = result.replace(entry[0], "\u0001%s\u0002%s" % [entry[1], entry[0]])
+		elif L.lang == "ko":
 			for entry in RICH_WORDS_KO:
 				result = result.replace(entry[0], "\u0001%s\u0002%s" % [entry[1], entry[0]])
 		elif L.lang == "en":
@@ -198,7 +205,13 @@ static var _gold_word_en: RegEx = null
 static var _gold_after_en: RegEx = null
 static var _gold_word_ko: RegEx = null
 static var _gold_after_ko_re: RegEx = null
+static var _gold_word_zh: RegEx = null
+static var _gold_after_zh_re: RegEx = null
 static func gold_word() -> RegEx:
+	if L.lang == "zh":
+		if _gold_word_zh == null:
+			_gold_word_zh = RegEx.create_from_string("金币 ?(?=[0-9＋−+\\-])")
+		return _gold_word_zh
 	if L.lang == "ko":
 		if _gold_word_ko == null:
 			_gold_word_ko = RegEx.create_from_string("골드 ?(?=[0-9＋−+\\-])")
@@ -227,9 +240,17 @@ static func _gold_after_ko() -> RegEx:
 
 
 
+static func _gold_after_zh() -> RegEx:
+	if _gold_after_zh_re == null:
+		_gold_after_zh_re = RegEx.create_from_string("([0-9]+) ?金币")
+	return _gold_after_zh_re
+
+
+
 static func has_gold(text: String) -> bool:
 	return gold_word().search(text) != null or (L.lang == "en" and _gold_after().search(text) != null) \
-		or (L.lang == "ko" and _gold_after_ko().search(text) != null)
+		or (L.lang == "ko" and _gold_after_ko().search(text) != null) \
+		or (L.lang == "zh" and _gold_after_zh().search(text) != null)
 
 
 
