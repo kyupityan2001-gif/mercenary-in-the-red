@@ -316,7 +316,9 @@ func _build_ui() -> void:
 	version_label.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	version_label.offset_right = -12
 	version_label.offset_bottom = -8
-	version_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# 版の表示を続けて 5回押すと、開発者モードに入る（もう入っていれば切る）。
+	version_label.mouse_filter = Control.MOUSE_FILTER_STOP
+	version_label.gui_input.connect(_on_version_input.bind(version_label))
 	add_child(version_label)
 
 
@@ -672,6 +674,65 @@ func _on_language_picked(code: String) -> void:
 	reopen_options = true
 	get_tree().reload_current_scene()
 
+
+
+var version_clicks:= 0
+var version_click_at:= 0
+const VERSION_CLICKS:= 5
+const VERSION_CLICK_GAP_MS:= 1200
+
+
+func _on_version_input(event: InputEvent, label: Label) -> void:
+	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
+		return
+	label.accept_event()
+	var now:= Time.get_ticks_msec()
+	version_clicks = version_clicks + 1 if now - version_click_at <= VERSION_CLICK_GAP_MS else 1
+	version_click_at = now
+	if version_clicks < VERSION_CLICKS:
+		return
+	version_clicks = 0
+	Dev.unlock_tester()
+	if Dev.active():
+		Dev.set_mode(false)
+		_flash_dev_note(L.t("dev.title.off"))
+		return
+	_ask_dev_on(func(): _flash_dev_note(L.t("dev.title.on")), func(): pass)
+
+
+func _flash_dev_note(text: String) -> void:
+	var note:= UI.make_label(text, 18)
+	note.name = "DevNote"
+	note.add_theme_color_override("font_color", Dev.MARK_COLOR)
+	note.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	note.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	note.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	note.offset_right = -12
+	note.offset_bottom = -32
+	note.z_index = 100
+	add_child(note)
+	var tween:= note.create_tween()
+	tween.tween_interval(1.6)
+	tween.tween_property(note, "modulate:a", 0.0, 0.6)
+	tween.tween_callback(note.queue_free)
+
+
+func _ask_dev_on(done: Callable, cancelled: Callable) -> void:
+	var ask:= ConfirmationDialog.new()
+	ask.name = "DevConfirm"
+	ask.title = L.t("dev.option")
+	ask.dialog_text = L.t("dev.confirm")
+	ask.ok_button_text = L.t("dev.confirm_ok")
+	ask.cancel_button_text = L.t("dev.confirm_cancel")
+	ask.confirmed.connect(func():
+		Dev.set_mode(true)
+		done.call()
+		ask.queue_free())
+	ask.canceled.connect(func():
+		cancelled.call()
+		ask.queue_free())
+	add_child(ask)
+	ask.popup_centered()
 
 
 func _on_dev_toggled(pressed: bool, check: CheckButton) -> void:

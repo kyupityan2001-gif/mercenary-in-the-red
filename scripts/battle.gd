@@ -12888,7 +12888,7 @@ func _add_battle_options(overlay: Control) -> void:
 		flee.tooltip_text = L.t("battle.ui.retreat_tip")
 		flee.disabled = input_locked or enemy_phase
 
-	if Dev.available():
+	if Dev.available() and not Dev.active():
 		var candidates: Array = Contracts.stage_encounters(stage)
 		var entries: Array = [[L.t("battle.dev.prev"), _dev_change_stage.bind(-1)],
 			[L.t("battle.dev.variant", { "v1": candidates.find(encounter) + 1, "size": candidates.size() }), _dev_next_variant],
@@ -13343,6 +13343,12 @@ func _build_ui() -> void:
 	var help:= Guide.help_button(self, "battle")
 	help.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top_left.add_child(help)
+	# 開発者モードでは、開発者コマンドのタブを上の帯に出す。
+	if Dev.active():
+		var dev_tab:= _make_dev_fold()
+		dev_tab.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		dev_tab.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		top_left.add_child(dev_tab)
 
 	var stage_text:= L.t("battle.ui.stage", { "place_text": WorldMap.place_text(), "v2": stage + 1 }) if not Run.map.is_empty() else L.t("battle.ui.stage_plain", { "v1": (stage + 1) })
 
@@ -13985,17 +13991,23 @@ func _make_dev_panel() -> Control:
 func _make_dev_fold() -> Control:
 	var candidates: Array = Contracts.stage_encounters(stage)
 	var fold: Button = Dev.make_fold([
+		[L.t("dev.section.battle"), null],
 		[L.t("dev.battle.rewind"), _dev_rewind],
-		[L.t("dev.battle.adjust"), _dev_pick_adjust],
+		[L.t("dev.battle.restart_same"), _dev_restart.bind(true)],
+		[L.t("dev.battle.restart_new"), _dev_restart.bind(false)],
 		[L.t("dev.battle.win"), _dev_win],
+		[L.t("dev.section.units"), null],
+		[L.t("dev.battle.adjust"), _dev_pick_adjust],
 		[L.t("dev.battle.hit_one", { "n": DEV_HIT }), _dev_pick_hit],
 		[L.t("dev.battle.hit_all", { "n": DEV_HIT }), _act.bind("_dev_hit_all", [])],
 		[L.t("dev.battle.block_all", { "n": DEV_HIT }), _act.bind("_dev_block_all", [])],
+		[L.t("dev.battle.heal"), _act.bind("_dev_heal_all", [])],
+		[L.t("dev.section.cards"), null],
 		[L.t("dev.battle.energy"), _act.bind("_dev_fill_energy", [])],
 		[L.t("dev.battle.draw1"), _act.bind("_dev_draw", [1])],
 		[L.t("dev.battle.draw5"), _act.bind("_dev_draw", [5])],
-		[L.t("dev.battle.heal"), _act.bind("_dev_heal_all", [])],
 		[L.t("dev.battle.card"), _dev_pick_card],
+		[L.t("dev.section.stage"), null],
 		[L.t("battle.dev.prev"), _dev_change_stage.bind(-1)],
 		[L.t("battle.dev.variant", { "v1": candidates.find(encounter) + 1, "size": candidates.size() }), _dev_next_variant],
 	])
@@ -14122,7 +14134,30 @@ func _dev_rewind() -> void:
 	if not SaveGame.exists():
 		_dev_note(L.t("dev.battle.rewind_none"))
 		return
-	BattleSeed.keep_moves(keep)
+	_dev_reopen(keep)
+
+
+# 戦闘をはじめからやり直す。same_hand なら同じ乱数で（最初の手札も同じ）、
+# そうでなければ新しい乱数で（手札も引き直す）。
+func _dev_restart(same_hand: bool) -> void:
+	if replaying:
+		return
+	if not SaveGame.exists():
+		_dev_note(L.t("dev.battle.rewind_none"))
+		return
+	if same_hand:
+		_dev_reopen(0)
+		return
+	if not BattleSeed.records_at_start.is_empty():
+		Records.data = BattleSeed.records_at_start.duplicate(true)
+	BattleSeed.clear()
+	_dev_reopen(-1)
+
+
+# 戦闘前の途中セーブから開き直す。keep 手だけ打ち直す（-1 なら記録を消してあるので新しく始まる）。
+func _dev_reopen(keep: int) -> void:
+	if keep >= 0:
+		BattleSeed.keep_moves(keep)
 	# 開発用に場所や組み合わせを変えていたら、それを保ったまま開き直す。
 	var stage_now:= stage
 	var variant_now:= dev_variant

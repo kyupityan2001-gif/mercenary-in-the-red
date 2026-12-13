@@ -148,16 +148,16 @@ run.expense_kinds.gear_gamble,노름꾼의 단검
 run.expense_kinds.other,그 밖
 run.difficulty_rules.0,표준
 run.difficulty_rules.1,일당이 15% 늘어난다. 적의 HP·공격·장갑·방어도가 10% 늘어난다
-run.difficulty_rules.2,적 HP가 5% 늘어난다
+run.difficulty_rules.2,적 HP가 5% 늘어난다. 야영의 고용 후보가 2명
 run.difficulty_rules.3,고용 비용과 마을 치료비가 25% 늘어난다
 run.difficulty_rules.4,정예의 왕관이 1개 많다
-run.difficulty_rules.5,적의 공격이 5% 늘어난다. 보스의 졸개도 왕관을 1개 가진 정예가 된다
+run.difficulty_rules.5,적의 공격이 5% 늘어난다. 보스의 졸개도 왕관을 1개 가진 정예가 된다. 야영의 고용 후보가 1명
 run.difficulty_rules.6,휴식처 「쉬기」 회복이 절반
 run.difficulty_rules.7,전투 시작에 뽑을 더미에 피로가 1장 들어간다
 run.difficulty_rules.8,"보스 두목은 HP가 25% 많고, HP가 절반 아래로 떨어지면 분노한다 (공격 ＋20%)"
 run.difficulty_rules.9,처음 소지금이 0
 run.difficulty_rules.10,"거친 변경: 적 HP가 추가로 10%, 공격이 추가로 5% 늘어난다 (합쳐서 HP ＋25%・공격 ＋20%). 모든 지도의 선봉과 중간 보스에게 왕관이 1개 붙는다"
-run.difficulty_rules.11,야영의 고용 후보가 2명
+run.difficulty_rules.11,마을 주점의 고용 후보가 1명 줄어든다
 run.difficulty_rules.12,위험도 2 전투에도 5번에 1번 정도 정예가 나온다 (1번째 지도 4단째까지는 없음)
 run.difficulty_rules.13,일당이 추가로 10% 늘어난다 (합쳐서 ＋25%). 빚 한도가 4분의 3
 run.difficulty_rules.14,적이 물건을 잘 떨어뜨리지 않는다 (물건을 떨어뜨리는 확률의 시작이 15% 내려간다)

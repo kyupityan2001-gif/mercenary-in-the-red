@@ -109,8 +109,20 @@ dev.confirm,디버그 모드를 켤까?\n\n켜져 있는 동안 플레이한 도
 dev.confirm_ok,켜기
 dev.confirm_cancel,취소
 dev.mark,개발자 모드(기록에 남지 않음)
-dev.fold,개발 ▾
+dev.fold,개발자 명령
 dev.fold_tip,개발자 모드 버튼
+dev.tab.title,"개발자 명령"
+dev.tab.close,"닫기"
+dev.tab.note,"누를 때마다 적용된다 (목록은 열린 채)"
+dev.tab.done,"{name} ({n}번째)"
+dev.section.battle,"― 전투 ―"
+dev.section.units,"― 아군·적 ―"
+dev.section.cards,"― 카드 ―"
+dev.section.stage,"― 장소 ―"
+dev.battle.restart_new,"전투를 처음부터 (패도 다시 뽑기)"
+dev.battle.restart_same,"전투를 처음부터 (패는 그대로)"
+dev.title.on,"개발자 모드를 켰다"
+dev.title.off,"개발자 모드를 껐다"
 dev.picker.filter,이름이나 id로 거르기
 dev.picker.hint,누를 때마다 하나 추가(바깥을 누르면 닫힘)
 dev.picker.added,추가했다: {name}

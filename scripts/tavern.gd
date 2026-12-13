@@ -150,7 +150,11 @@ static func roll(node: Dictionary, act: int) -> Array:
 	var used_traits:= []
 	var count:= 0
 
-	while slots.size() < Origins.stat(Run.origin, "tavern_slots", SLOTS):
+	# 難しさ 11: 町の酒場の候補が 1人減る（ただし 1人は残す）。
+	var slot_count: int = Origins.stat(Run.origin, "tavern_slots", SLOTS)
+	if Run.rule(11):
+		slot_count = maxi(1, slot_count - 1)
+	while slots.size() < slot_count:
 		var ace:= make_ace(ace_tier(act), lines[count % lines.size()], taken, used_traits)
 		count += 1
 		taken.append(ace.display_name)

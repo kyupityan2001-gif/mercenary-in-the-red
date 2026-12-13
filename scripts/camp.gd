@@ -3123,6 +3123,15 @@ func shop_here() -> bool:
 	return merchant_here() or Market.merchant_open()
 
 
+# 野営の雇用の候補の数。難しさ 2 で 2人、難しさ 5 で 1人。
+static func recruit_count() -> int:
+	if Run.rule(5):
+		return 1
+	if Run.rule(2):
+		return 2
+	return RECRUIT_COUNT
+
+
 func _roll_recruits() -> void:
 
 	if Run.first_camp:
@@ -3134,7 +3143,7 @@ func _roll_recruits() -> void:
 	recruits.clear()
 
 
-	for i in (RECRUIT_COUNT - 1 if Run.rule(11) else RECRUIT_COUNT) + Equipment.party_stat("recruit_extra"):
+	for i in recruit_count() + Equipment.party_stat("recruit_extra"):
 		var merc:= MercTypes.make_recruit(taken)
 		taken.append(merc.display_name)
 		recruits.append(merc)

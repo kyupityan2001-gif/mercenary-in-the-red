@@ -151,16 +151,16 @@ run.expense_kinds.gear_gamble,"博打うちの短剣","Gambler's Dagger"
 run.expense_kinds.other,"そのほか","Other"
 run.difficulty_rules.0,"標準","Standard"
 run.difficulty_rules.1,日当が 15% 増える。敵の HP・攻撃・装甲・ブロックが 10% 増える,"Wages +15%. Enemy HP, attack, Armor and Block +10%"
-run.difficulty_rules.2,"敵の HP が 5% 増える",Enemy HP +5%
+run.difficulty_rules.2,"敵の HP が 5% 増える。野営の雇用の候補が 2人","Enemy HP +5%. Only 2 hiring candidates at camp"
 run.difficulty_rules.3,"雇う金と、町の治療が 25% 増える",Hiring and town healing cost +25%
 run.difficulty_rules.4,"精鋭の冠が 1つ多い",Elites have 1 more Crown
-run.difficulty_rules.5,"敵の攻撃が 5% 増える。ボスの手下も、冠を 1つ持つ精鋭になる",Enemy attack +5%. Boss minions also become Elites with 1 Crown
+run.difficulty_rules.5,"敵の攻撃が 5% 増える。ボスの手下も、冠を 1つ持つ精鋭になる。野営の雇用の候補が 1人","Enemy attack +5%. Boss minions also become Elites with 1 Crown. Only 1 hiring candidate at camp"
 run.difficulty_rules.6,"休息地の「休む」の回復が半分","""Rest"" at Rest Sites heals half as much"
 run.difficulty_rules.7,"戦闘の始めに、山札に疲労が 1枚入る",1 Fatigue is added to the draw pile at the start of battle
 run.difficulty_rules.8,"ボスの頭目は HP が 25% 多く、HP が半分を切ると怒る（攻撃 ＋20%）",Boss Leaders have 25% more HP and get enraged below half HP (attack +20%)
 run.difficulty_rules.9,"最初の所持金が 0",Starting gold is 0
 run.difficulty_rules.10,"荒れた辺境: 敵の HP がさらに 10%、攻撃がさらに 5% 増える（合わせて HP ＋25%・攻撃 ＋20%）。どの地図の先鋒と中ボスにも、冠が 1つ付く","Wild Frontier: enemy HP +10% more, attack +5% more (HP +25%, attack +20% in total). Every map's Vanguard and mid-boss gets 1 Crown"
-run.difficulty_rules.11,"野営の雇用の候補が 2人",Only 2 hiring candidates at camp
+run.difficulty_rules.11,"町の酒場の雇用の候補が 1人減る","1 fewer hiring candidate at town taverns"
 run.difficulty_rules.12,"危険度 2 の戦闘にも、5回に 1回ほど精鋭が出る（1枚目の地図の 4段目までは無し）",About 1 in 5 danger-2 battles also has an Elite (none up to row 4 of the 1st map)
 run.difficulty_rules.13,"日当がさらに 10% 増える（合わせて ＋25%）。借金の限度が 4分の3",Wages +10% more (+25% in total). Debt limit ×3/4
 run.difficulty_rules.14,"敵が物を落としにくい（物を落とす割合の始まりが 1割5分下がる）",Enemies drop items less often (starting drop rate −15%)

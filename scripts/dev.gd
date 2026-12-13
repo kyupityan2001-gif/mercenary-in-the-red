@@ -17,7 +17,12 @@ static func available() -> bool:
 		return build_override == 1
 
 
-	return OS.has_feature("editor") or tester()
+	return OS.has_feature("editor") or tester() or Settings.dev_mode
+
+
+# タイトルの版の表示を続けて 5回押したとき。この起動のあいだ、開発者モードを選べるようにする。
+static func unlock_tester() -> void:
+	_tester = 1
 
 
 # テスター用。書き出した版でも、起動の仕方で開発者（デバッグ）モードを選べるようにする。
@@ -64,21 +69,68 @@ static func free_merit() -> bool:
 
 
 
+# 開発者コマンド専用のタブ。押すと一覧が開き、閉じるまで開いたまま（押すたびに効く）。
+# entries: [[文字, Callable], ...]。Callable が無い（null）ものは見出しになる。
 static func make_fold(entries: Array, font_size: int = 14) -> Button:
 	var toggle:= Button.new()
 	toggle.name = "DevFold"
 	toggle.text = L.t("dev.fold")
 	toggle.tooltip_text = L.t("dev.fold_tip")
 	toggle.focus_mode = Control.FOCUS_NONE
+	toggle.toggle_mode = true
 	toggle.add_theme_font_size_override("font_size", UI.fs(font_size))
 	toggle.add_theme_color_override("font_color", MARK_COLOR)
-	var popup:= PopupPanel.new()
-	popup.name = "DevFoldList"
-	popup.add_theme_stylebox_override("panel", _panel_style())
+	toggle.add_theme_color_override("font_pressed_color", MARK_COLOR)
+
+	var panel:= PanelContainer.new()
+	panel.name = "DevTab"
+	panel.top_level = true
+	panel.z_index = 3000
+	panel.visible = false
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	panel.add_theme_stylebox_override("panel", _panel_style())
+	var outer:= VBoxContainer.new()
+	outer.add_theme_constant_override("separation", 4)
+	panel.add_child(outer)
+	var head_row:= HBoxContainer.new()
+	outer.add_child(head_row)
+	var head:= UI.make_label(L.t("dev.tab.title"), 16)
+	head.add_theme_color_override("font_color", MARK_COLOR)
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head_row.add_child(head)
+	var close:= Button.new()
+	close.text = "✕"
+	close.focus_mode = Control.FOCUS_NONE
+	close.tooltip_text = L.t("dev.tab.close")
+	close.pressed.connect(func():
+		toggle.button_pressed = false)
+	head_row.add_child(close)
+	var note:= UI.make_label(L.t("dev.tab.note"), 12)
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.custom_minimum_size.x = 300
+	outer.add_child(note)
+	var scroll:= ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	outer.add_child(scroll)
 	var box:= VBoxContainer.new()
 	box.add_theme_constant_override("separation", 2)
-	popup.add_child(box)
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(box)
+	var last_label:= UI.make_label("", 12)
+	last_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	last_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	last_label.custom_minimum_size.x = 300
+	outer.add_child(last_label)
 	for entry in entries:
+		if entry.size() < 2 or entry[1] == null:
+			var section:= UI.make_label(String(entry[0]), 13)
+			section.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			section.add_theme_color_override("font_color", MARK_COLOR.darkened(0.15))
+			box.add_child(section)
+			continue
 		var button:= Button.new()
 		button.text = entry[0]
 		button.name = "Dev_%d" % box.get_child_count()
@@ -86,21 +138,43 @@ static func make_fold(entries: Array, font_size: int = 14) -> Button:
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.add_theme_font_size_override("font_size", UI.fs(14))
 		var action: Callable = entry[1]
+		var count:= [0]
 		button.pressed.connect(func():
-			popup.hide()
+			# 一覧は閉じない。続けて押せば、そのたびに効く。
+			count[0] += 1
+			last_label.text = L.t("dev.tab.done", { "name": String(entry[0]), "n": count[0] })
 			action.call())
 		box.add_child(button)
-	toggle.add_child(popup)
-	toggle.pressed.connect(func():
+	toggle.add_child(panel)
+	var place:= func():
 		var rect:= toggle.get_global_rect()
 		var view: Vector2 = toggle.get_viewport_rect().size
-		var want: Vector2 = box.get_combined_minimum_size() + Vector2(16, 16)
+		var want: Vector2 = outer.get_combined_minimum_size() + Vector2(16, 16)
+		want.x = maxf(want.x, box.get_combined_minimum_size().x + 30.0)
+		var height: float = minf(box.get_combined_minimum_size().y + outer.get_combined_minimum_size().y + 24.0, view.y * 0.8)
+		panel.size = Vector2(want.x, height)
 		var x: float = clampf(rect.position.x + rect.size.x - want.x, 0.0, maxf(view.x - want.x, 0.0))
 		var y: float = rect.position.y + rect.size.y + 2.0
-		if y + want.y > view.y:
-			y = maxf(rect.position.y - want.y - 2.0, 0.0)
-		popup.popup(Rect2i(Vector2i(int(x), int(y)), Vector2i(want))))
+		if y + height > view.y:
+			y = maxf(view.y - height, 0.0)
+		panel.global_position = Vector2(x, y)
+	toggle.toggled.connect(func(on: bool):
+		tab_open = on
+		panel.visible = on
+		if on:
+			place.call.call_deferred())
+	# 巻き戻しなどで画面を開き直しても、タブは開いたままにする。
+	if tab_open:
+		toggle.ready.connect(func():
+			await toggle.get_tree().process_frame
+			if is_instance_valid(toggle) and tab_open:
+				toggle.button_pressed = true
+				panel.visible = true
+				place.call())
 	return toggle
+
+
+static var tab_open:= false
 
 
 

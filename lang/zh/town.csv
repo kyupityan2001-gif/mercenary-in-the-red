@@ -148,16 +148,16 @@ run.expense_kinds.gear_gamble,赌徒的短剑
 run.expense_kinds.other,其他
 run.difficulty_rules.0,标准
 run.difficulty_rules.1,日薪增加 15%。敌人的 HP・攻击・护甲・格挡增加 10%
-run.difficulty_rules.2,敌人的 HP 增加 5%
+run.difficulty_rules.2,敌人的 HP 增加 5%。野营的雇用候选为 2人
 run.difficulty_rules.3,雇用费和城镇的治疗费增加 25%
 run.difficulty_rules.4,精英的冠多 1个
-run.difficulty_rules.5,敌人的攻击增加 5%。首领的手下，也会成为带 1个冠的精英
+run.difficulty_rules.5,敌人的攻击增加 5%。首领的手下，也会成为带 1个冠的精英。野营的雇用候选为 1人
 run.difficulty_rules.6,休息地「休息」的回复减半
 run.difficulty_rules.7,战斗开始时，牌库加入 1张疲劳
 run.difficulty_rules.8,首领头目的 HP 多 25%，HP 低于一半时会发怒（攻击 ＋20%）
 run.difficulty_rules.9,最初持有金币为 0
 run.difficulty_rules.10,荒芜边境: 敌人的 HP 再增加 10%，攻击再增加 5%（合计 HP ＋25%・攻击 ＋20%）。所有地图的先锋和中首领，都带 1个冠
-run.difficulty_rules.11,野营的雇用候选为 2人
+run.difficulty_rules.11,城镇酒馆的雇用候选减少 1人
 run.difficulty_rules.12,危险度 2 的战斗中，大约每 5次也会出现 1次精英（第1张地图的第 4层之前没有）
 run.difficulty_rules.13,日薪再增加 10%（合计 ＋25%）。欠债上限为 4分之3
 run.difficulty_rules.14,敌人不容易掉落物品（掉落率的起始值降低 1成5）

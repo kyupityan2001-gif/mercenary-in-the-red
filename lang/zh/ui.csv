@@ -110,8 +110,20 @@ dev.confirm,要开启调试模式吗？\n\n开启期间游玩的挑战，不会�
 dev.confirm_ok,开启
 dev.confirm_cancel,取消
 dev.mark,开发者模式（不留记录）
-dev.fold,开发 ▾
+dev.fold,开发者命令
 dev.fold_tip,开发者模式的按钮
+dev.tab.title,"开发者命令"
+dev.tab.close,"关闭"
+dev.tab.note,"每次点击都会生效（列表保持打开）"
+dev.tab.done,"{name}（第 {n} 次）"
+dev.section.battle,"― 战斗 ―"
+dev.section.units,"― 我方与敌人 ―"
+dev.section.cards,"― 卡牌 ―"
+dev.section.stage,"― 场地 ―"
+dev.battle.restart_new,"从头开始战斗（重新抽手牌）"
+dev.battle.restart_same,"从头开始战斗（手牌相同）"
+dev.title.on,"已开启开发者模式"
+dev.title.off,"已关闭开发者模式"
 dev.picker.filter,按名称或 id 筛选
 dev.picker.hint,每按一次添加 1个（点击外部关闭）
 dev.picker.added,已添加: {name}
