@@ -100,15 +100,55 @@ static var recovery_note:= ""
 
 
 
+# 前の版の途中セーブを、この版で続けられる形に直す（タイトル画面で 1回呼ぶ）。
+# - 前の版のセーブは消さずに、この版の形に直して続けられるようにする。直す前のものは
+#   「savegame_before_v<版>.dat」として別に残す。
+# - どうしても読めない（中身が壊れている・今は無い職の傭兵がいる など）ときだけ、
+#   別名で残してから片付け、新しく始められるようにする。
+# - 新しい版のセーブ（古い版に戻して遊んだとき）は、消さずにそのまま残す。
+# セーブの形を変えるときは VERSION を 1つ上げ、_migrate_step に直し方を足すこと（消さない）。
 static func discard_old() -> bool:
 	if not FileAccess.file_exists(path):
 		return false
 	var state = Vault.read(path)
-	if not state is Dictionary or state.get("version", 0) == VERSION:
+	if not state is Dictionary:
 		return false
+	var version:= int(state.get("version", 0))
+	if version == VERSION:
+		return false
+	if version > VERSION:
+		recovery_note = L.t("save.load.newer_version")
+		return false
+	Vault.keep_named(path, "before_v%d" % VERSION)
+	var moved:= migrate(state)
+	if _usable(moved):
+		Vault.write(path, moved, 1)
+		recovery_note = L.t("save.load.migrated")
+		return false
+	Vault.keep_named(path, "unreadable_v%d" % version)
 	erase()
 	recovery_note = L.t("save.load.old_version")
 	return true
+
+
+# 古い版のセーブを、1版ずつこの版の形に直す。
+static func migrate(state: Dictionary) -> Dictionary:
+	var moved:= state.duplicate(true)
+	var version:= int(moved.get("version", 0))
+	while version < VERSION:
+		version = _migrate_step(moved, version)
+	moved["version"] = VERSION
+	return moved
+
+
+# version の形を、version + 1 の形に直す。足りない項目は読み込むときに決まった値で埋まる
+# （Run.restore・unpack_merc は無い項目を初期値にする。無くなったカード・特技も読み込むときに外す）。
+static func _migrate_step(state: Dictionary, version: int) -> int:
+	if not state.has("phase"):
+		state["phase"] = "map"
+	if not state.has("stage"):
+		state["stage"] = 0
+	return version + 1
 
 
 static func _read() -> Dictionary:
@@ -129,7 +169,26 @@ static func _read() -> Dictionary:
 
 static func _usable(state) -> bool:
 	return state is Dictionary and state.get("version", 0) == VERSION and state.has("party") and state.has("run") \
-		and not state["run"].get("map", {}).is_empty()
+		and not state["run"].get("map", {}).is_empty() and _sound_shape(state)
+
+
+# 読み込んでも止まらない形か（前の版のセーブを直したあとの確かめにも使う）。
+static func _sound_shape(state: Dictionary) -> bool:
+	if not state["party"] is Array or not state["run"] is Dictionary:
+		return false
+	for packed in state["party"]:
+		if not packed is Dictionary or not MercTypes.TYPES.has(String(packed.get("type_id", ""))) or not packed.has("name"):
+			return false
+	var map = state["run"].get("map", {})
+	if not map is Dictionary or not map.get("rows", null) is Array or (map["rows"] as Array).is_empty() or not map.get("boss", null) is Dictionary:
+		return false
+	for row in map["rows"]:
+		if not row is Array:
+			return false
+		for node in row:
+			if not node is Dictionary or not node.has("kind") or not node.has("row") or not node.has("col"):
+				return false
+	return true
 
 
 

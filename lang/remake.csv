@@ -101,7 +101,9 @@ remake.boss_rare.pick,"これにする","Take this"
 remake.boss_rare.skip,"選ばない","Take none"
 remake.boss_rare.taken,"{name}のデッキに「{card}」が入った。","{card} joins {name}'s deck."
 # 0.2 途中セーブ
-save.load.old_version,"前の版の途中セーブは、この版では続けられない。消したが、団の記録は残っている。","Your saved run is from an older version and can't be continued in this one, so it was removed. Your company records are kept."
+save.load.old_version,"前の版の途中セーブが読めなかったので、別に取っておいた。団の記録は残っている。","Your saved run from an older version couldn't be read, so it was set aside. Your company records are kept."
+save.load.migrated,"前の版の途中セーブを、この版で続けられるように引き継いだ。","Your saved run from an older version was carried over to this version."
+save.load.newer_version,"この途中セーブは新しい版のもの。この版では続けられないが、消さずに残してある。","This saved run is from a newer version. It can't be continued here, but it was kept."
 # v10 の書き出し前の点検: 入りきらないカードで、条件の行を言葉だけにした形
 card.cond.word_only,"{word}なら…","{word}: …"
 remake.line.pass_status_more,"{status}{n}","{status} {n}"
