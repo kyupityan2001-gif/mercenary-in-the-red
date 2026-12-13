@@ -1,0 +1,80 @@
+key,zh
+line.special.name,特殊
+special.path.necro.flavor,驱使死人的法术，不是学了就能掌握的。要看骨头听不听话。
+special.path.dragon.name,龙之道
+special.path.dragon.text,吃东西成长。成长后名字和卡牌会增加。不晋升。
+special.path.dragon.flavor,龙不属于团。只是团，在陪着龙的旅程。
+special.block.change,特殊职系的人，不能更换道路
+codex.special.line_note,只有出身决定的人才会成为的职系（死者之团的死灵法师＝死灵术之道，运送龙蛋之团的幼龙＝龙之道）。不能雇用，不出现在酒馆，也不能转职。
+codex.special.path_about,{summary}\n\n职业\n{jobs}
+codex.special.necro_rules,规则
+codex.special.necro_note,脆弱: 最大 HP 7成・天生护甲 0。倒下则挑战结束。\n★2 时总是成为死灵术之道。没有弓的卡牌・弓的技巧。\n战斗中每有人倒下就会聚集灵魂，每 15 变强一次（灵魂 30・60・90 时卡牌变为 ★3・★4・★5 的强度。使用会减少）。
+codex.special.own_cards,最初持有的卡牌
+codex.special.dragon_rules,规则
+codex.special.dragon_note,不晋升，靠吃成长（从 ★1 到 ★5 逐级。★3 成为年轻龙，★5 成为龙）。日薪 0。孵化前喂的东西，决定龙的种类。
+codex.special.dragon_base,一开始就有的卡牌（种类卡牌 1张）
+codex.special.dragon_food,吃后学会的卡牌（肉・毒・钢・火）
+codex.special.dragon_grow,成长后加入的卡牌（★3 年轻龙起有龙之咆哮，★5 的龙有从空中袭击和种类奥义）
+job.nc_necromancer.name,死灵法师
+job.nc_necromancer.summary,死灵术。崩塌骷髅，凑齐诅咒造成大伤害。身体脆弱。
+job.nc_necromancer.flavor,在篝火对面沉默着。骨头佣兵们，只听这个男人的话。
+job.nc_adept.name,死灵术师
+job.nc_adept.summary,死灵术。崩塌骷髅，凑齐诅咒造成大伤害。身体脆弱。
+job.nc_adept.flavor,记得的死人名字，比活人名字还多。
+job.nc_corpse_master.name,尸之将
+job.nc_corpse_master.summary,死灵术。崩塌骷髅，凑齐诅咒造成大伤害。身体脆弱。
+job.nc_corpse_master.flavor,尸体不会累。也不会抱怨。直到使用者倒下为止。
+job.nc_bone_lord.name,骸之王
+job.nc_bone_lord.summary,死灵术。崩塌骷髅，凑齐诅咒造成大伤害。身体脆弱。
+job.nc_bone_lord.flavor,骨之列在此人面前跪下。活着的兵看到这一幕，便让开道路。
+job.nc_hades_lord.name,冥府之主
+job.nc_hades_lord.summary,死灵术。崩塌骷髅，凑齐诅咒造成大伤害。身体脆弱。
+job.nc_hades_lord.flavor,冥府之门，以此人的信号开启，以此人的信号关闭。
+job.drj_hatchling.name,雏龙
+job.drj_hatchling.summary,龙。靠吃成长。不晋升・日薪 0。
+job.drj_hatchling.flavor,背上还粘着蛋壳碎片。
+job.drj_whelp.name,幼龙
+job.drj_whelp.summary,龙。靠吃成长。不晋升・日薪 0。
+job.drj_whelp.flavor,能吃，能咬。咬什么都不挑。
+job.drj_young.name,年轻龙
+job.drj_young.summary,龙。靠吃成长。不晋升・日薪 0。
+job.drj_young.flavor,翅膀超过了身高。一吼，马就逃了。
+job.drj_young_big.name,大年轻龙
+job.drj_young_big.summary,龙。靠吃成长。不晋升・日薪 0。
+job.drj_young_big.flavor,角长了，眼神锐利了。已经比团里任何人都大。
+job.drj_wyvern.name,飞龙
+job.drj_wyvern.summary,龙。靠吃成长。不晋升・日薪 0。
+job.drj_wyvern.flavor,影子从空中落下，敌人的队列就崩溃了。越来越像母龙的脸了。
+merc_flavor.texts.nc_necromancer.0,这个男人倒下，骨头佣兵们就会崩塌。所以团里所有人，都守护这个男人。
+merc_flavor.texts.nc_necromancer.1,晚上，在篝火对面对骨头说话。没有回应。大概。
+merc_flavor.texts.nc_necromancer.2,据说驱使死人的法术，会一点点削减使用者的生命。本人说，被削减的生命并不可惜。
+merc_flavor.texts.nc_adept.0,诅咒的话语，已经不看纸就能念出。
+merc_flavor.texts.nc_adept.1,看倒下之人的眼神，比看活人的眼神还温柔。
+merc_flavor.texts.nc_adept.2,在数灵魂的数量。收集了多少，不告诉任何人。
+merc_flavor.texts.nc_corpse_master.0,骷髅崩塌了，脸色也不变一下。骨头还能再捡。
+merc_flavor.texts.nc_corpse_master.1,敌兵看到此人，口中念起祈祷。从没灵验过。
+merc_flavor.texts.nc_corpse_master.2,把尸体放在前面，是因为知道自己的身体脆弱。
+merc_flavor.texts.nc_bone_lord.0,骨之列，不用吩咐就会行动。
+merc_flavor.texts.nc_bone_lord.1,城镇的守门人，只在此人经过时移开视线。
+merc_flavor.texts.nc_bone_lord.2,据说以前打开过王的墓。里面的王，现在还在团里。
+merc_flavor.texts.nc_hades_lord.0,知道如何打开冥府之门的人，已经没剩几个了。
+merc_flavor.texts.nc_hades_lord.1,在此人周围，烛火会变成蓝色。
+merc_flavor.texts.nc_hades_lord.2,说不怕死。因为那边的人，都是熟人。
+merc_flavor.texts.drj_hatchling.0,刚从蛋壳里出来，就已经在咬什么了。
+merc_flavor.texts.drj_hatchling.1,谁的手指都咬。被咬的人，有点得意。
+merc_flavor.texts.drj_hatchling.2,吐出火星般的气息，自己吓了一跳。
+merc_flavor.texts.drj_whelp.0,把肉扔出去，落地前就没了。
+merc_flavor.texts.drj_whelp.1,在货车上睡觉。拉车的马，一直不安。
+merc_flavor.texts.drj_whelp.2,敌人靠近时，比团里任何人都先低吼。
+merc_flavor.texts.drj_young.0,张开翅膀，就能把一顶帐篷吹飞。
+merc_flavor.texts.drj_young.1,吼声，已经不是孩子的声音了。
+merc_flavor.texts.drj_young.2,吃的量让团的账本变红。本来就是红的。
+merc_flavor.texts.drj_young_big.0,据说飞上天空，就能看见地图上的所有道路。
+merc_flavor.texts.drj_young_big.1,角长长了，进不去帐篷入口了。
+merc_flavor.texts.drj_young_big.2,把团里的人当成自己的族群。大概，确实如此。
+merc_flavor.texts.drj_wyvern.0,影子落下，敌人的队列就崩溃了。
+merc_flavor.texts.drj_wyvern.1,越来越像母龙的脸了。
+merc_flavor.texts.drj_wyvern.2,也许还记得运蛋那天的事。只在团里的人面前，低下头。
+egg.grew_star,{name}成为了 ★{tier}。
+codex.special.line_summary,只属于出身决定之人的职系。不能雇用。
+codex.special.technique_detail,{summary}\n成为 ★3 时从 3种中选 1种学会，在灵魂 30・60・90 时变强。

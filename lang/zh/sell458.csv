@@ -1,0 +1,19 @@
+key,zh
+sell458.col.pack,行李
+sell458.col.trade,交易品
+sell458.col.worn,佣兵的装备
+sell458.sec.gear,装备（{count}）
+sell458.sec.fit,素材・改装（{count}）
+sell458.sec.goods,只能卖的物品（{count}）
+sell458.sec.items,消耗品（{count}）
+sell458.bulk,全部{grade}  {worth}
+sell458.stack,{name} ×{n}
+sell458.no_cargo,没有货物
+sell458.pack_none,没有能卖的东西
+sell458.worn_none,没有能卸下出售的装备
+sell458.info.plain,售价 {price}
+sell458.info.premium,高价收购: 普通售价 {base} 的 1.5倍 → {price}
+sell458.info.camp,野营中为城镇的 6成: {price}（城镇为 {town}）
+sell458.touch_again,再点一次出售
+sell458.hint.camp,野营中为城镇的 6成。改装在「改装」页签出售。
+sell458.hint.merchant,连战的商人按城镇价格收购（没有高价收购）。

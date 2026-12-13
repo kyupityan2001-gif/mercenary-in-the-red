@@ -1,0 +1,26 @@
+key,zh
+narration.true_clear_dig.0,巢穴深处，新的坑道。黑金旗帜的碎片。
+narration.true_clear_dig.1,有人等着摇晃，来这里挖掘。
+endless.story.start,平息大蛇之团的传闻，越过了山脉。／团被山口的要塞雇用了。
+endless.story.w10,山口上，黑金之旗。／「听说北方有平息蛇的人。让我确认一下」／——{who}
+endless.story.w20,「蛇沉睡之下的钢，是帝国的东西」／——{who}／……是你们，挖了那片土地吗。
+endless.story.w30,「北方之人啊，报上名来」／——{who}
+endless.story.w30_after,帝国之旗退去了。要塞前的战斗，还未结束。
+endless.story.w50,山口的要塞上，团旗一直飘扬。
+frontier.title,边境地图
+frontier.sea,北方之海
+frontier.edge,大地尽头
+frontier.capital,领主之城
+frontier.empire,帝国
+frontier.unknown,？？？
+frontier.heading,目标: {goal}
+frontier.tip.act1,第1张的土地: 领主们总在争斗
+frontier.tip.act2,第2张的土地: 冬天来得早。古冢很多
+frontier.tip.act3,第3张的土地: 古国的遗迹，沉睡在雪下
+frontier.tip.edge,大地尽头: 地底，沉睡着某种东西
+frontier.tip.pass,山口要塞: 翻越山脉的，唯一道路
+frontier.tip.empire,山脉那边: 千年前，从北方逃出之人的国家
+frontier.tip.sea,北方之海: 北方民族的船会来
+frontier.tip.fog,还没去过
+frontier.page_note,只有去过的地方，才会画在地图上。点击画出的地方，会出现一句话。
+records_screen.tab.frontier,边境地图
