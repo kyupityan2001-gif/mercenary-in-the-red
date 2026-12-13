@@ -1,0 +1,514 @@
+key,zh
+status.vulnerable.name,易伤
+status.vulnerable.text,受到的攻击伤害增加50%。\n在持有者的回合结束时减 1。
+status.weak.name,虚弱
+status.weak.text,造成的攻击伤害减少33%。\n在持有者的回合结束时减 1。
+status.frail.name,脆化
+status.frail.text,从卡牌获得的格挡减少50%。\n在持有者的回合结束时减 1。
+status.poison.name,毒
+status.poison.text,回合开始时，失去数值等量的 HP。\n之后减 1。无法用格挡・护甲・坚固・闪避减少。
+status.charm.name,魅惑
+status.charm.text,卡牌费用增加 1。\n回合结束时减 1。
+status.aim.name,瞄准
+status.aim.text,攻击卡的每一击，伤害增加数值等量。\n回合结束时消失。使用 1张也不会消失。
+status.focus.name,必杀
+status.focus.text,下一张使用的攻击卡伤害变为 2倍。\n使用后消失。
+status.dodge.name,闪避
+status.dodge.text,使受到的攻击（连同效果）无效，次数等于数值。\n每防住 1次减 1。自己的回合到来时消失。\n敌人也会使用（后方的弓手等）。
+status.hide.name,隐藏
+status.hide.text,瞄准自己的攻击由前方 1位的队友代为承受。\n自己的回合到来时消失。\n无法防住全体攻击，位于最前时也无效。隐藏的敌人无法被单体攻击瞄准。
+status.strength.name,力量
+status.strength.text,造成的攻击伤害增加数值等量。\n在战斗期间持续。
+status.thorns.name,尖刺
+status.thorns.text,每次受到攻击，对对手返还数值等量的伤害。\n在战斗期间持续。
+status.steady.name,屏息
+status.steady.text,下一次使用的单段攻击伤害变为 1.5倍。\n使用后消失。
+status.brace.name,坚守
+status.brace.text,受到敌人攻击的伤害减半。\n自己的回合到来时消失。
+status.daze.name,昏迷
+status.daze.text,仅本回合封印卡牌和装备技巧。\n回合结束时消失。可以调整站位，也可以受其他佣兵保护。紧接着的敌方行动中不会连续昏迷。
+status.daze.enemy_text,停止下一轮的行动。蓄力的行动在再下一轮放出。【昏倒】积累到 6 时也会昏迷。\n对首领头目无效。恢复后，在下次行动前不会连续昏迷。
+status.bleed.name,流血
+status.bleed.text,每次因攻击失去 HP，每一击额外失去数值等量的 HP。\n在敌方行动结束时减半（舍去小数）。
+status.dull.name,卷刃
+status.dull.text,攻击伤害每一击减少数值等量。\n在战斗期间持续。可叠加。
+status.bind.name,束缚
+status.bind.text,只停止下一轮的攻击。\n蓄力・格挡・其他行动照常。对首领头目无效。
+status.spring.name,弹返
+status.spring.text,每次受到攻击，对攻击的敌人施加数值等量的易伤。\n自己的回合到来时消失。
+status.shroud.name,裹尸布
+status.shroud.text,抵挡 1次接下来受到的昏迷或虚弱。\n抵挡后消失。在战斗期间持续。叠加也最多为 1。
+status.taunt.name,承担
+status.taunt.text,承担瞄准自己及紧邻前后的攻击和异常状态。\n自己的回合到来时消失。无法防住更远位置的攻击和全体攻击。
+status.short.vulnerable,易伤: 受到伤害＋50%
+status.short.weak,虚弱: 造成伤害−33%
+status.short.frail,脆化: 格挡−50%
+status.short.poison,毒: 每回合失去 HP
+status.short.aim,瞄准: 回合中的攻击加成
+status.short.focus,必杀: 下次攻击 2倍
+status.short.dodge,闪避: 使攻击无效 1次
+status.short.hide,隐藏: 前方队友代为承受
+status.short.strength,力量: 攻击伤害增加
+status.short.thorns,尖刺: 反击攻击的敌人
+status.short.daze,昏迷: 无法使用卡牌
+status.short.bleed,流血: 每次失去 HP ＋N
+status.short.dull,卷刃: 攻击 −N
+status.short.bind,束缚: 下一轮不攻击
+status.short.spring,弹返: 对攻击者施加易伤
+status.short.shroud,裹尸布: 抵挡昏迷或虚弱
+technique.stand.name,仁王立
+technique.stand.summary,防守
+technique.rally.name,鼓舞
+technique.rally.summary,强化队友
+technique.shield_wall.name,盾墙
+technique.shield_wall.summary,保护全员
+technique.mighty.name,全力一击
+technique.mighty.summary,进攻
+technique.flurry.name,连击
+technique.flurry.summary,连续斩击
+technique.lion.name,狮子奋迅
+technique.lion.summary,强化自己
+technique.skewer.name,串刺
+technique.skewer.summary,进攻
+technique.vital.name,要害突刺
+technique.vital.summary,削弱
+technique.whirl.name,回旋
+technique.whirl.summary,攻击全体
+technique.pike_wall.name,枪林
+technique.pike_wall.summary,反刺来犯之敌
+technique.signal.name,进军信号
+technique.signal.summary,增加能量
+technique.aegis.name,庇护之旗
+technique.aegis.summary,1人受到的伤害减半
+technique.sure_shot.name,必中一矢
+technique.sure_shot.summary,积累瞄准，下次攻击必中
+technique.arrow_rain.name,箭雨
+technique.arrow_rain.summary,向敌人全员降下箭雨
+technique.rapid.name,速射
+technique.rapid.summary,每回合制作【箭】
+technique.cover_fire.name,掩护射击
+technique.cover_fire.summary,边攻边守
+technique.poison_rain.name,毒雨
+technique.poison_rain.summary,使全体中毒
+technique.shadow_bind.name,影缝
+technique.shadow_bind.summary,削弱
+technique.frenzy.name,狂乱
+technique.frenzy.summary,越受伤斩得越狠
+technique.take_down.name,同归
+technique.take_down.summary,舍身重斩
+technique.blood_oath.name,血之誓
+technique.blood_oath.summary,舍身变强
+technique.scatter.name,踢散
+technique.scatter.summary,将最前的敌人踢向后方
+technique.first_spear.name,头阵之枪
+technique.first_spear.summary,冲到最前突刺
+technique.lure.name,引诱
+technique.lure.summary,把任意敌人拉到最前
+technique.killing_stance.name,必杀架势
+technique.killing_stance.summary,不攻击的回合积累专注
+technique.one_arrow.name,一矢
+technique.one_arrow.summary,贯穿的沉重一击
+technique.head_hunt.name,取大将首级
+technique.head_hunt.summary,击倒后专注抽牌
+technique.rg_stabs.name,乱刺
+technique.rg_stabs.summary,连续刺击造成流血
+technique.rg_stabs.flavor,不必瞄准。靠数量命中。
+technique.rg_backstab.name,背刺
+technique.rg_backstab.summary,从【背后】贯穿 2倍
+technique.rg_backstab.flavor,从正面来的敌人，以为自己不会露出后背。
+technique.rg_throat.name,割喉
+technique.rg_throat.summary,造成深度流血
+technique.rg_throat.flavor,喊不出声的对手，叫不来同伴。
+technique.rg_venom_blade.name,毒刃
+technique.rg_venom_blade.summary,刺入并注毒
+technique.rg_venom_blade.flavor,浅伤就够了。刺深是毒的工作。
+technique.rg_venom_smoke.name,毒烟
+technique.rg_venom_smoke.summary,使敌人全员中毒
+technique.rg_venom_smoke.flavor,站在上风处。这就是这招的全部。
+technique.rg_corrode.name,腐蚀
+technique.rg_corrode.summary,让毒立即生效
+technique.rg_corrode.flavor,也有等不了的日子。为了那样的日子，随身带着烈性毒药。
+technique.rg_snatch.name,顺手掠取
+technique.rg_snatch.summary,每次丢弃都刺击并偷取
+technique.rg_snatch.flavor,死人的钱包不属于任何人。所以属于离得最近的人。
+technique.rg_confuse.name,扰乱
+technique.rg_confuse.summary,束缚最前的敌人并隐藏
+technique.rg_confuse.flavor,绊脚、推肩、叫错名字。队列就这么乱了。
+technique.rg_smoke_bomb.name,烟雾弹
+technique.rg_smoke_bomb.summary,我方全员获得闪避
+technique.rg_smoke_bomb.flavor,烟散去时，人已不在那里。逃跑也是本事。
+technique.en_big_fence.name,大栅
+technique.en_big_fence.summary,大栅栏，并给全员格挡
+technique.en_big_fence.flavor,粗圆木，深深打下。不考虑拔它的人。
+technique.en_abatis_camp.name,鹿砦之阵
+technique.en_abatis_camp.summary,把栅栏承受的量打回去
+technique.en_abatis_camp.flavor,削尖的树枝朝外架起。越是蜂拥而上的人，扎得越深。
+technique.en_fortress.name,不落之砦
+technique.en_fortress.summary,坏了也能重立的栅栏
+technique.en_fortress.flavor,坏了就再立。一直立到敌人厌烦为止。
+technique.en_hunting_ground.name,猎场
+technique.en_hunting_ground.summary,中陷阱时追加伤害与毒
+technique.en_hunting_ground.flavor,踩到哪里都有东西。这样的地方就叫猎场。
+technique.en_bear_trap.name,捕兽夹
+technique.en_bear_trap.summary,束缚并使其卷刃的大陷阱
+technique.en_bear_trap.flavor,能夹断熊腿的铁。人腿就更不用说了。
+technique.en_cornered.name,瓮中之鳖
+technique.en_cornered.summary,与陷阱格上的敌人换位
+technique.en_cornered.flavor,看着脚下的敌人，没在看前面。
+technique.en_demolish.name,大爆破
+technique.en_demolish.summary,对 1个及两侧重击
+technique.en_demolish.flavor,不需要信号。听声音就知道。
+technique.en_magazine.name,火药库
+technique.en_magazine.summary,给多个敌人装上火药桶
+technique.en_magazine.flavor,把团里的火药全放到敌阵去。回程的行李很轻。
+technique.en_scorch.name,焦土
+technique.en_scorch.summary,焚烧全员。有桶的敌人 2倍
+technique.en_scorch.flavor,之后什么都不剩。我们的刘海也会少一点。
+technique.parry.name,卸力
+technique.parry.summary,接下并回击
+technique.parry.flavor,硬接是三流。卸开顺便回击才是一流。
+technique.shield_strike.name,盾击
+technique.shield_strike.summary,用防守来打
+technique.shield_strike.flavor,盾是用来防守的。可没有哪本书写着不能拿它打人。
+technique.take_root.name,扎根
+technique.take_root.summary,保留防守
+technique.take_root.flavor,一旦站定，那里就是家。不付房租。
+technique.coup_de_grace.name,介错之刀
+technique.coup_de_grace.summary,解决虚弱的敌人
+technique.coup_de_grace.flavor,不让他受苦，是最后的慈悲。虽然没有津贴。
+technique.return_cut.name,回斩
+technique.return_cut.summary,被斩就斩回去
+technique.return_cut.flavor,让对方先砍。这是礼仪问题。也是找借口的问题。
+technique.sword_dance.name,剑舞
+technique.sword_dance.summary,边攻边守
+technique.sword_dance.flavor,说要我跳舞看看。报酬就用对方的命来付。
+technique.reap.name,割首
+technique.reap.summary,击倒后继续
+technique.reap.flavor,麦子和脑袋，割法都一样。腰要用力。
+technique.war_roar.name,舍身咆哮
+technique.war_roar.summary,吸引敌人
+technique.war_roar.flavor,「这边，胆小鬼们！」。说完以后，有点后悔。
+technique.shatter.name,粉碎
+technique.shatter.summary,粉碎防守
+technique.shatter.flavor,盾也好铠甲也好，在斧头面前都和柴火一样。
+technique.close_in.name,拉近间距
+technique.close_in.summary,刺向后方的敌人
+technique.close_in.flavor,前面的家伙打飞。要找的是在后面摆架子的家伙。
+technique.butt_strike.name,枪尾击
+technique.butt_strike.summary,打乱架势
+technique.butt_strike.flavor,枪的尾端也有用处。大多是对方的下巴。
+technique.javelin.name,投枪
+technique.javelin.summary,贯穿远处的敌人
+technique.javelin.flavor,投出去就得去捡回来。这才是最难的地方。
+technique.command.name,一锤定音
+technique.command.summary,减轻队友的卡牌费用
+technique.command.flavor,号令越短越好。太长的话，说着说着就死了。
+technique.war_cry.name,呐喊
+technique.war_cry.summary,本回合提升全员攻击
+technique.war_cry.flavor,用丹田出声。出不来的家伙，先往肚子里塞点东西再来。
+technique.rally_flag.name,再起之旗
+technique.rally_flag.summary,撑住倒下的队友一次
+technique.rally_flag.flavor,只要旗还立着，就规定还不许倒下。
+technique.make_way.name,让开道路
+technique.make_way.summary,打乱敌人的站位
+technique.make_way.flavor,马不会停。正因为不停，所以路会让开。
+technique.bowl_over.name,撞飞
+technique.bowl_over.summary,把最前撞向后方
+technique.bowl_over.flavor,最前的家伙飞了出去。在它前方的那些人，算他们倒霉。
+technique.overrun.name,践踏
+technique.overrun.summary,践踏溃乱的敌人
+technique.overrun.flavor,没有比乱了的队列更好踩的东西了。
+technique.scatter_shot.name,散射
+technique.scatter_shot.summary,随机连续射击
+technique.scatter_shot.flavor,不必瞄准。不瞄也总会射中谁。
+technique.quick_draw.name,连珠箭
+technique.quick_draw.summary,一并制作【箭】
+technique.quick_draw.flavor,第 1支是打招呼。到第 3支，话就说得通了。
+technique.pierce_arrow.name,贯穿箭
+technique.pierce_arrow.summary,射穿 2个敌人
+technique.pierce_arrow.flavor,1支 2人。省下箭钱，会计很高兴。
+technique.shadow_run.name,影走
+technique.shadow_run.summary,隐藏后重射
+technique.shadow_run.flavor,从影子到影子。脚步声留在了身后。
+technique.pin_arrow.name,钉住
+technique.pin_arrow.summary,使敌人停下
+technique.pin_arrow.flavor,脚被钉住的男人哪里都去不了。抱怨倒是可以。
+technique.shadow_net.name,影之网
+technique.shadow_net.summary,削弱全体
+technique.shadow_net.flavor,越是看不见的网，缠上了越麻烦。
+technique.read_move.name,看穿刀路
+technique.read_move.summary,边防守边专注
+technique.read_move.flavor,大动作之前必定有破绽。看出来就是工作。
+technique.ricochet.name,跳弹
+technique.ricochet.summary,贯穿并波及后方的敌人
+technique.ricochet.flavor,瞄准的是 1个人。结果如何，连本人都不知道。
+technique.vital_shot.name,要害射击
+technique.vital_shot.summary,对虚弱的敌人 2倍
+technique.vital_shot.flavor,先解决虚弱的猎物。这是狩猎的基本。
+technique.rg_twin_fang.name,双刀
+technique.rg_twin_fang.summary,攻击变为每次 2下
+technique.rg_twin_fang.flavor,有 2只手，却只用 1把短剑，太浪费了。
+technique.rg_vital_stab.name,要害刺
+technique.rg_vital_stab.summary,贯穿，因流血和【背后】而加重
+technique.rg_vital_stab.flavor,虚弱的地方越多，能刺的地方也越多。
+technique.rg_opening.name,乘隙而刺
+technique.rg_opening.summary,后退，从背后刺 2下
+technique.rg_opening.flavor,放大招之前，谁都破绽百出。
+technique.rg_venom_spread.name,毒性蔓延
+technique.rg_venom_spread.summary,增加全员的毒
+technique.rg_venom_spread.flavor,毒稍等一会儿就会自己起效。不适合不擅长等待的人。
+technique.rg_venom_shift.name,转毒
+technique.rg_venom_shift.summary,把毒转移给敌人
+technique.rg_venom_shift.flavor,我们的毒还给那边。借了东西就该还。
+technique.rg_deep_venom.name,剧毒
+technique.rg_deep_venom.summary,不会消失的毒
+technique.rg_deep_venom.flavor,说明书写着不要稀释使用。没人看，照样稀释。
+technique.rg_pickpocket.name,扒窃
+technique.rg_pickpocket.summary,刺击并收集赃物
+technique.rg_pickpocket.flavor,连盾后面的安心感一起拿走。
+technique.rg_switch.name,调包
+technique.rg_switch.summary,整个替换手牌
+technique.rg_switch.flavor,回过神来，已经和旁边的家伙换了位置。钱包也是。
+technique.rg_lift.name,抽取
+technique.rg_lift.summary,夺取敌人的强化，收集赃物
+technique.rg_lift.flavor,倒下之前，剑已经被抽走了。不再属于原主人了。
+technique.en_siege.name,据守
+technique.en_siege.summary,用栅栏反击
+technique.en_siege.flavor,想打就打吧。栅栏不疼，打的手疼。
+technique.en_rampart.name,堆土垒
+technique.en_rampart.summary,加固栅栏，化守为攻
+technique.en_rampart.flavor,土不会背叛。除了雨天。
+technique.en_stakes.name,打桩
+technique.en_stakes.summary,用栅栏保护最前
+technique.en_stakes.flavor,每打下 1根桩，心里就踏实一点。
+technique.en_trap_chain.name,机关连锁
+technique.en_trap_chain.summary,下一个陷阱也作用于两侧
+technique.en_trap_chain.flavor,中了 1个，旁边也中。这是陷阱师的梦想。
+technique.en_lure_in.name,拖入
+technique.en_lure_in.summary,拖到最近的陷阱格
+technique.en_lure_in.flavor,立了块写着「这边安全」的牌子。识字的敌人很少。
+technique.en_reset.name,重设机关
+technique.en_reset.summary,重新布置已触发的陷阱
+technique.en_reset.flavor,陷阱不是 1次就完。修好了，还会再咬。
+technique.en_time_keg.name,定时桶
+technique.en_time_keg.summary,每回合变强的桶
+technique.en_time_keg.flavor,导火索的长度凭感觉决定。感觉大体准。
+technique.en_fuse.name,接引信
+technique.en_fuse.summary,爆炸时邻近的桶也接连爆炸
+technique.en_fuse.flavor,火药要多放。还没有因为放太多而困扰过。还没有。
+technique.en_chain_blast.name,连锁爆破
+technique.en_chain_blast.summary,引爆，并在两侧放置新桶
+technique.en_chain_blast.flavor,炸了 1个，剩下的看着就行。把耳朵捂上。
+path.shield.name,盾之道
+path.shield.text,防守。在最前承受攻击。
+path.sword.name,剑之道
+path.sword.text,进攻。舍盾持大剑。能打的前卫。
+path.spear.name,枪之道
+path.spear.text,移动敌人，刺击被移动的敌人。从第 2位就能够到。
+path.banner.name,旗之道
+path.banner.text,支援。立起旗帜，持续强化全团。
+path.bow.name,强弓之道
+path.bow.text,以数取胜。靠【箭】的连射和箭雨，擅长对付成群和敏捷的敌人。不擅长重装。
+path.shadow.name,影之道
+path.shadow.text,技巧。用毒和虚弱削弱。
+path.axe.name,斧之道
+path.axe.text,劈裂之臂: 攻击对格挡和护甲 1.5倍。越受伤越强，舍弃防守。
+path.lance.name,骑兵之道
+path.lance.text,在后方待命，向前冲锋。前进的格数越多，突刺越强。
+path.sniper.name,狙击之道
+path.sniper.text,一击毙命。积累专注打出沉重一击、【贯穿】、解决虚弱的敌人。
+path.rg_dagger.name,短剑之道
+path.rg_dagger.text,暗杀: 隐藏时的一击 2倍。不耐打，但靠闪避和隐藏撑过去。
+path.rg_dagger.flavor,刺，退，再刺。只要数刺了几下就好。
+path.rg_venom.name,毒手之道
+path.rg_venom.text,毒和虚弱。影之道的前卫版。
+path.rg_venom.flavor,毒不会让厮杀更早结束。会让结束之后来得更早。
+path.rg_thief.name,盗贼之道
+path.rg_thief.text,把别人的东西变成自己的。复制敌人的招式，偷其他职系的牌，收集赃物和宝物。战斗力稍低。
+path.rg_thief.flavor,战场上满是失去主人的东西。区别只在于捡得快还是慢。
+path.en_fort.name,筑城之道
+path.en_fort.text,立栅栏防守，升级使其坚固。以技巧习得兵器。
+path.en_fort.flavor,厮杀的胜负，大体在厮杀前一晚就已决定。
+path.en_trap.name,陷阱师之道
+path.en_trap.text,在敌人队列的格子上设陷阱。推、拉，把敌人赶进陷阱格。
+path.en_trap.flavor,不知道敌人会做什么。但总会做点什么。这就够了。
+path.en_powder.name,火药之道
+path.en_powder.text,装上火药桶，攻击使其爆炸。对单体及两侧重击。
+path.en_powder.flavor,火药稀少、昂贵、危险。所以用的时候毫不吝惜。
+path.step_name.path,道路
+path.step_name.card,卡牌
+path.step_name.technique,技巧
+path.step_name.perk,特性
+path.step_note.path,决定成长方向。之后的卡牌・技巧・特性都出自这条道路。无法重选。
+path.step_note.card,加入持有牌 1张。
+path.step_note.technique,此佣兵专属的卡牌。阶级提升后会成长。
+path.step_note.perk,始终生效的力量。
+card.hint.card_exhaust,废弃: 从战斗中移除
+card.hint.card_pierce,贯穿: 无视盾和护甲
+card.hint.intent_armor_break,碎甲: 对护甲 1.5倍
+card.hint.card_ignore_block,无视格挡
+card.hint.card_ranged,远程: 可瞄准任意敌人
+card.hint.card_reach2,射程2: 可达敌方第2位
+card.hint.card_all,全体: 作用于敌人全员
+card.hint.card_any,可选择任意敌人
+card.hint.taunt,吸引瞄准自己及前后的攻击
+card.hint.cond_moved,被移动: 被推拉的敌人
+card.hint.cond_flinched,畏缩: 休息下一轮的敌人
+card.hint.cond_stripped,剥甲: 护甲为0的敌人
+card.hint.cond_no_guard,无防备: 格挡和护甲都为0的敌人
+card.hint.cond_combo,连携: 上一张属于其他佣兵
+card.hint.cond_wounded,HP半数以下: 最大HP的一半以下
+card.hint.cond_four,4人以上: 活着的团员4人以上
+card.hint.cond_five,5人以上: 活着的团员5人以上
+card.hint.cond_behind,背后: 自己的位置与瞄准的敌人相同或在其后
+card.hint.cond_fence,栅栏: 我方的栅栏立着
+card.cond_phrase.poison,若是中毒的敌人
+card.cond_phrase.vulnerable,若是易伤的敌人
+card.cond_phrase.weak,若是虚弱的敌人
+card.cond_phrase.weak_vuln,若是虚弱或易伤的敌人
+card.cond_phrase.poison_vuln,若是中毒或易伤的敌人
+card.cond_phrase.moved,若是【被移动】的敌人
+card.cond_phrase.flinched,若是畏缩的敌人
+card.cond_phrase.stripped,若是被剥甲的敌人
+card.cond_phrase.winding,若是蓄力中的敌人
+card.cond_phrase.moved_vuln,若是【被移动】的敌人且带有易伤
+card.cond_phrase.vuln_low,若是带有易伤且HP在3成以下的敌人
+card.cond_phrase.vuln_winding,若是带有易伤且蓄力中的敌人
+card.cond_phrase.all_three,若是同时带有毒・易伤・虚弱的敌人
+card.cond_phrase.wounded,若自己HP在一半以下
+card.cond_phrase.block,若使用前自己已有格挡，
+card.cond_phrase.hidden,若自己正在隐藏或持有闪避
+card.cond_phrase.second,若自己位于从前数第2位
+card.cond_phrase.no_attack,若手牌中没有攻击
+card.cond_phrase.three_users,若本回合其他2名同伴已使用过
+card.cond_phrase.ally_wounded,若该队友HP在一半以下
+card.cond_phrase.front_wounded,若最前队友HP在一半以下
+card.cond_phrase.ally_low,若该队友HP在3成以下，
+card.cond_phrase.moved_flinched,若是【被移动】或畏缩的敌人
+card.cond_phrase.low,若是HP在3成以下的敌人
+card.cond_phrase.fence,若栅栏立着
+card.cond_phrase.after_attack,若本回合上一张卡是攻击
+card.cond_phrase.first_use,若是本场战斗第一次使用
+card.cond_phrase.first_turn,若是战斗的第一回合
+card.cond_phrase.self_low,若自己HP在3成以下，
+card.cond_phrase.veteran,若自己是★4以上
+card.cond_phrase.young,若自己是★1・★2
+card.cond_phrase.no_trap,若是没有陷阱的敌人
+card.cond_phrase.no_guard,若无防备
+card.cond_part.moved_vuln.0,【被移动】
+card.cond_part.moved_vuln.1,若是【被移动】的敌人
+card.cond_part.moved_vuln.2,易伤
+card.cond_part.vuln_low.0,HP在3成以下
+card.cond_part.vuln_low.1,若是HP在3成以下的敌人
+card.cond_part.vuln_low.2,易伤
+card.cond_part.vuln_winding.0,蓄力中
+card.cond_part.vuln_winding.1,若是蓄力中的敌人
+card.cond_part.vuln_winding.2,易伤
+card.cond_part.all_three.0,毒与虚弱
+card.cond_part.all_three.1,若是同时带有毒与虚弱的敌人
+card.cond_part.all_three.2,易伤
+technique.none,（无）
+technique.form_line,{stars} {card}（费用 {cost}）{text}
+card.join,、
+path.pending_one,{step}（★{tier} 的份）
+path.steps.path,选择道路
+path.steps.card,卡牌 3选 1
+path.steps.technique,技巧 3选 1
+path.steps.perk,特性 3选 1
+path.steps.perk_last,特性 从剩下 2个中选 1
+path.common_every,盾・枪・弓任何职系都会出现的通用卡牌
+path.common_line,{line}职系（任何道路都会出现的通用卡牌）
+line.shield.name,盾
+line.spear.name,枪
+line.bow.name,弓
+line.rogue.name,无赖
+line.engineer.name,工兵
+card.dot,・
+lesson.block.pick,请选择佣兵
+lesson.block.undead,骷髅学不会
+lesson.block.rare,名品从 ★{tier} 起
+lesson.block.full,已经学了 {n}张
+lesson.pay_block.gold,金币不足
+lesson.pay_block.fittings,缺少素材 {n} 个
+lesson.pay_block.gear,行李中没有装备
+lesson.pay_block.gear_graded,行李中没有
+lesson.pay_block.fittings_graded,不足
+lesson.pay.fittings_graded,{grade}以上的素材 2个
+lesson.pay.gear_graded,{grade}装备 1件
+lesson.pay_block.merit,缺少战功 {n}
+lesson.pay.gold,金币 {n}
+lesson.pay.fittings_named,素材 2个（{items}）
+lesson.pay.fittings,素材 2个
+lesson.pay.gear_named,{grade}装备 1件（{item}）
+lesson.pay.gear,装备 1件
+lesson.pay.merit,该佣兵的战功 {n}
+lesson.codex.summary,传授技巧（{grade}）　费用 {cost}
+lesson.codex.tab,说明
+lesson.where.dojo,城镇的修炼场
+lesson.where.master,事件「年迈的剑术师父」
+lesson.where.event,旅途中的事件
+lesson.where.rare,名品仅限 ★{tier} 以上的佣兵。
+lesson.where.text,可学的地方: {places}。任何职系的佣兵都能学（每人最多 {n}张）。{rule}
+card.cond_word.poison,中毒的敌人
+card.cond_word.vulnerable,易伤的敌人
+card.cond_word.weak,虚弱的敌人
+card.cond_word.weak_vuln,虚弱或易伤
+card.cond_word.poison_vuln,毒或易伤
+card.cond_word.moved,【被移动】
+card.cond_word.flinched,畏缩的敌人
+card.cond_word.stripped,被剥甲的敌人
+card.cond_word.winding,蓄力中的敌人
+card.cond_word.moved_vuln,【被移动】且易伤
+card.cond_word.vuln_low,易伤且HP在3成以下
+card.cond_word.vuln_winding,易伤且蓄力中
+card.cond_word.all_three,毒・易伤・虚弱
+card.cond_word.combo,【连携】
+card.cond_word.wounded,自己HP在一半以下
+card.cond_word.block,自己有格挡
+card.cond_word.hidden,隐藏或闪避
+card.cond_word.second,位于第2位
+card.cond_word.no_attack,手牌中没有攻击
+card.cond_word.three_users,其他2人已使用
+card.cond_word.ally_wounded,队友HP在一半以下
+card.cond_word.front_wounded,最前HP在一半以下
+card.cond_word.ally_low,HP在3成以下
+card.cond_word.four,团员 4人以上
+card.cond_word.five,团员 5人以上
+card.cond_word.behind,【背后】
+card.cond_word.moved_flinched,【被移动】或畏缩
+card.cond_word.low,HP在3成以下的敌人
+card.cond_word.fence,栅栏
+card.cond_word.after_attack,上一张是攻击
+card.cond_word.first_use,本场战斗首次
+card.cond_word.first_turn,战斗的第一回合
+card.cond_word.self_low,自己HP在3成以下
+card.cond_word.veteran,★4以上
+card.cond_word.young,★1・★2
+card.cond_word.no_trap,没有陷阱的敌人
+card.cond_word.no_guard,无防备
+card.word.ranged,远程
+card.word.reach,射程{n}
+card.word.and,与
+card.cond.status,{status}{n}
+card.cond.pierce_plus,贯穿＋{n}
+card.cond.plus,＋{n}
+card.cond.dmg,{n}伤害
+card.cond.dmg_short,{n}
+card.cond.dmg_each,每次{n}伤害
+card.cond.dmg_each_short,每次{n}
+card.cond.hits,攻击{n}次
+card.cond.block_dmg_short,加上格挡数值
+card.cond.block_dmg_that,将该数值加到伤害上（最多＋{n}）
+card.cond.block_dmg_own,加上自己的格挡数值（最多＋{n}）
+card.cond.all,命中敌人全员
+card.cond.flinch_short,畏缩
+card.cond.flinch,使其畏缩
+card.cond.burst,生效{n}次
+card.cond.block_n,格挡{n}
+card.cond.block_times,格挡{times}
+card.cond.all_block_tight,我方全员获得{n}格挡
+card.cond.all_status,我方全员获得{status}{n}
+card.cond.self_status,获得{status}{n}
+card.cond.draw_more,再抽{n}张
+card.cond.next_cut,下一张使用的卡牌（无论谁的）费用−{n}
+card.cond.next_other,其他佣兵下一次使用的攻击＋{n}（保留到使用为止）

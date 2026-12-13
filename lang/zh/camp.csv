@@ -413,3 +413,499 @@ camp.stat.cards,持有牌
 camp.stat.card_count,{count}／{limit}
 camp.stat.cards_tip,放入团牌组的卡牌张数。每人最多 {limit}张。超出时丢弃 1张。内容显示在右栏。
 camp.technique_line,技巧 {card}
+camp.slot_none,无{slot}
+camp.slot_none.weapon,无武器
+camp.slot_none.armor,无铠甲
+camp.armor_worn,\n护甲 {now}/{max}（减少的量记在这件铠甲上）
+camp.slot_empty_tip,无{slot}。点击可让其装备行李中的{slot2}。
+camp.stat.merit,战功
+camp.stat.merit_max,{amount}（最高）
+camp.stat.merit_tip,攒到所需数量即可晋升（★5 为锻炼）。活过一场战斗 ＋1。
+camp.merit.give_room,给予 剩余{free}
+camp.merit.give,给予（剩余 {free}）
+camp.merit.camp_limit,本次野营最多 {limit}
+camp.merit.give_tip,给予战功\n把 1点可分配战功给予此佣兵。只能给予活过上一场战斗的佣兵。\n每次野营，每人最多 {limit}（此佣兵还可 {room}）。
+camp.merit.room,还可{room}
+camp.promote.to,晋升 → {job}
+camp.promote.cannot,无法晋升
+camp.promote.tip,晋升（★{tier} → ★{next}）\n晋升时要选择: {steps}\n全部选完之前，可以用「取消」撤销。
+camp.promote.tip_tail,\n{wage_line}\n也可以不晋升（战功保留，之后可以晋升）。
+camp.promote.pending,◆ 尚未选择: {text}
+camp.drill.tip,锻炼\n★5 的佣兵可以用战功提升体、臂、甲中的一项。\n{next}。再下一次需要战功 {amount}（每次增加 {step}）。
+camp.promote.capped,在本团只能到此为止
+camp.promote.capped_tip,出身「{origin}」的团，无法培养到 ★{tier} 以上（也没有锻炼）。
+camp.promote.capped_tip_goblin,哥布林最多到 ★{tier}（也没有锻炼）。兽人能升到 ★5。
+camp.forward,向前 ▶
+camp.dismiss,解雇
+camp.recruit.hired,已雇用
+camp.hire.button,雇用  {cost}{credit}
+camp.hire.percent,（{sign}{pct}%）
+camp.plus,＋
+camp.hire.full,\n团已满员
+camp.hire.wage_short,\n日薪不足 {short}
+camp.hire.word,雇用
+camp.hire.formation,雇用后: {gain}
+camp.hire.formation_tip,队列: 回合开始时活着的佣兵有 4人以上则手牌 ＋1，5人以上再加能量 ＋1。
+camp.technique_none,技巧 无
+camp.none,无
+camp.info.pick,点击佣兵牌显示详情（左键或右键）
+camp.info.rules,野营规则
+camp.info.merit,分配战功
+camp.info.merit_text,分配给活过战斗的佣兵
+camp.info.promote,晋升
+camp.info.promote_text,攒够战功即可。日薪会上涨
+camp.info.hp,恢复 HP
+camp.info.hp_text,在地图的休息地（野营时不恢复）
+camp.info.hp_win,。获胜后恢复 {percent}%
+camp.info.sell,出售
+camp.info.sell_text,城镇价格更高（野营时为城镇的 6成）
+camp.info.wage,日薪
+camp.info.wage_text,前往战斗时支付。付不起就解雇
+camp.info.merc,{called}　{job}
+camp.stat.wage_short_tip,每次前往战斗时支付。
+camp.stat.armor,护甲
+camp.stat.armor_tip,当前 {now}／最大 {max}。在格挡之后被削减，战斗后也保持减少的状态带到下一场。城镇・休息地可修满，野营每次最多修理 50%。天生 {innate}。
+camp.keystone,头
+camp.keystone_text,此佣兵倒下即败北。无法解雇。
+camp.history.title,战绩　{growth}
+camp.history.battles,存活的战斗
+camp.history.kills,击倒的敌人
+camp.history.leaders,击倒的头目
+camp.history.elites,击倒的精英
+camp.history.dealt,造成伤害合计
+camp.history.blocked,格挡和护甲抵挡的量合计
+camp.history.duels,赢得单挑 ×{count}
+camp.history.joined,加入: {text}
+camp.fitted_line,{card}上的 改装「{fitting}」: {text}
+camp.cards_title,卡牌 {count}／{limit} 张（悬停可放大）
+camp.promotion_wage,日薪 {wage} → {wage2}（{diff}）　团的日薪 {team_before} → {team_after}
+camp.promote.if,晋升后: 
+camp.promote.max,[color=#{color}]无法再晋升（最高阶级）。[/color]
+camp.promote.preview,[color=#{color}]▲ 晋升后: {job} {stars}[/color]（战功 {amount} / {needed}）
+camp.stat.innate_armor,天生护甲
+camp.promote.stat_line,{name} {before} → [color=#{color}]{after}（{diff}）[/color]
+camp.promote.team_wage,团的日薪合计 {team} → [color=#{color}]{after}[/color]（也可以不晋升。战功保留）
+camp.promote.technique_grows,[color=#{color}]技巧成长[/color] [color=#{color2}]{card}[/color]（★{tier}: {effects}）
+camp.promote.new_card,[color=#{color}]新卡牌[/color] {card}（{effects}）
+camp.promote.path_perk,[color=#{color}]获得道路特性[/color] {text}
+camp.promote.grit,[color=#{color}]老兵的骨气[/color] 每场战斗 1次，不倒下而以 HP 1 留下
+camp.promote.choices,[color=#{color}]要选择: {steps}[/color]
+camp.signature_tag,【拿手技】
+camp.card_line,・{mark}{card} ×{count}（费用 {cost}）{effects}
+camp.promoted.learned,学会了技巧: {card}（{effects}）
+camp.promoted.grew,技巧成长了: {card}（★{tier}: {effects}）
+camp.promoted.new_card,新卡牌: {card}（{effects}）
+camp.promoted.numbers,卡牌数值: {list}
+camp.promoted.path_perk,获得道路特性: 
+camp.promoted.grit,老兵的骨气: 每场战斗 1次，不倒下而以 HP 1 留下
+camp.promoted.title,晋升！
+camp.promoted.name,{name}　{job}
+camp.promoted.chosen,本次选择　
+camp.promoted.chosen_sep,　／　
+camp.stat.innate_armor_sp,天生护甲 
+camp.stat.wage_sp,日薪 
+camp.town_price_note,（城镇为 {price}）
+camp.back_to_camp,返回野营 ▶
+camp.gear.title,装备与行商
+camp.gear.party_col,佣兵团（武器取决于职系，铠甲取决于重量）
+camp.gear.stash_col,行李（点击选择。售价取决于品级）
+camp.gear.shop_col,购买・高价出售
+camp.gear.gold,持有金币 {gold}
+camp.gear.line,职系: {line}
+camp.gear.merc_tip,{name}　{job} {stars}
+camp.gear.stash_empty,（行李是空的）
+camp.gear.stash_item,{name}（{grade}）　{effect}
+camp.gear.stash_name,{name}（{grade}）
+camp.gear.repair,修理 {price}（{now}/{max}）
+camp.gear.repair_tip,点击修满。
+camp.gear.sell,出售 {price}{mark}
+camp.gear.premium_tip,高价收购（本城镇以 1.5倍收购{premium}）。
+camp.gear.camp_price_tip,野营时为城镇价格的 6成。在城镇出售可得 金币 {price}（高价收购的城镇更高）。
+camp.gear.worn_tip,磨损的铠甲会更便宜（{text}。下限 3成）。
+camp.gear.town_price,城镇为 {price}
+camp.gear.shop_note_camp,购买请到城镇的「商店」。\n出售也是城镇价格更高\n（野营为城镇的 6成）。
+camp.gear.shop_note_town,在本城镇的商店，\n可以购买・高价出售。
+camp.gear.open_shop,打开商店
+camp.gear.armor_value,护甲 {now}/{max}
+camp.gear.slot_empty_tip,无{slot}。先选择行李中的{slot2}再点击，即可装备。
+camp.gear.fixed,\n专用。无法卸下。
+camp.gear.click_remove,\n点击卸下。
+camp.heir.sell_title,出售{name}的遗物
+camp.heir.sell_item,出售物品: {item}
+camp.heir.sell_price,售价: 金币 {price}
+camp.heir.sell_yes,是，出售
+camp.gear.info,{name}　{describe}　售价 {price}
+camp.gear.pick_slot,选择让其装备「{item}」的栏位（再按一次取消）。
+camp.gear.pick_item,从行李中选择让{name}装备的{slot}。
+camp.gear.howto,先点击行李中的装备，再点击要装备的栏位（武器或铠甲）。光标悬停在装备上会显示效果。
+camp.choice_log,{step}（★{tier} 的份）: {choice}
+camp.drill.head,{name}　{job}
+camp.drill.nth,锻炼　第 {nth}次（战功 {amount}）
+camp.drill.purpose,{name}: 锻炼（★5 之后的成长。下次需要战功 {amount}）
+camp.drill.note,用战功 {amount}，从以下 3项中提升 1项。无法重选。每次所需战功增加 {step}。
+camp.drill.taken,至今 {count}次
+camp.drill.pick,锻炼{name}
+camp.drill.gain_hp,最大 HP {now} → {after}
+camp.drill.gain_armor,天生护甲 {now} → {after}
+camp.drill.gain_arm,攻击伤害 ＋{now}% → ＋{after}%
+camp.promote.head,{name}: ★{from} → ★{to} 的晋升（{before_job} → {job}）
+camp.promote.head_pending,{name}以 ★{tier} 入团，因此 {tiers} 要选择的东西在这里一并选择
+camp.step.path,选择道路
+camp.step.card,选择要加入的卡牌
+camp.step.technique,选择技巧
+camp.step.perk,选择特性
+camp.plan_line,{mark} {step}（★{tier} 的份）
+camp.plan_here, ← 当前
+camp.plan_tip_head,本次要选择:\n
+camp.step_head,（{total}项中的第 {current}项: ★{tier} 的{noun}）
+camp.pick.path,走{path}
+camp.pick.card,加入这张
+camp.pick.technique_title,{name}（{summary}）
+camp.pick.technique,学会这个
+camp.pick.perk,获得这个
+camp.details,详细
+camp.details_tip,点击查看全部。
+camp.pick.choose,选这个
+camp.pick.choose_short,选择
+camp.promote.wage_tip,晋升后日薪会上涨。
+camp.promote.cancel,取消
+camp.tactics.reroll,用{name}重选（还剩 {n}）
+camp.tactics.reroll_tip,重新选择列出的选项。少 1个选项。若是技巧，必定会出现之前未列出的技巧。
+camp.path.gain_at3,★3 获得: {text}
+camp.path.card,{card}（费用 {cost}）
+camp.path.grows,每次晋升自动变强。
+camp.path.growth,HP {hps}・护甲 {armors}（★{min} → ★{max}）
+camp.details_title,详细: {choice}
+camp.close_arrow,关闭 ▶
+camp.technique.detail,{name}（{summary}）。只能选择一次。之后每次晋升会自动变强（右侧为各 ★ 的数值）。倒下后技巧也会失去。\n{forms}
+camp.perk.detail,{text}\n\n无法重选。
+camp.stat.cost,费用
+camp.stat.cost_tip,使用所需的能量。
+camp.path.techniques_head,技巧（★3 时从中列出 3个，选择 1个。图为 ★5 的完成形态）
+camp.path.gain_at3_line,★3 获得　
+camp.path.cards_head,卡牌候选（已解锁 {count}／{all}张。每次晋升从中出现 3张）
+camp.path.face_cards,卡牌候选
+camp.path.face_more,上级职业・技巧・特性
+camp.path.locked_mark,？
+camp.path.locked_open_at,★5 解锁
+camp.path.locked_title,尚未解锁的卡牌
+camp.path.locked_how,每将这条道路的佣兵培养到 ★5，就解锁 1张（还剩 {left}张）
+camp.path.locked_raised,至今培养到 ★5 的人数: {count}
+camp.gear_pick.title,让{name}（{job}）装备的{slot}
+camp.gear_pick.current,当前的{slot}: {text}
+camp.gear_pick.current_item,{name}（{effects}）
+camp.gear_pick.none,行李中没有{slot}。
+camp.gear_pick.item,{name}　{text}{worn}
+camp.gear_pick.worn_sep,　
+camp.gear_pick.cannot,✕ 无法装备（{why}）　{text}
+camp.gear_pick.cannot_now,现在无法更换
+camp.gear_pick.remove,卸下（放回行李）
+camp.fit.sell_all_ask,要一并出售{grade}的素材吗？
+camp.fit.sell_items,出售物品: {list}
+camp.fit.sell_total,合计: 金币 {total}
+camp.sold_gone,卖掉的东西不会回来。
+camp.store.back,返回城镇 ▶
+camp.store.tavern,酒馆
+camp.store.dojo,修炼场
+camp.store.trade,交易
+camp.store.shop,商店
+camp.store.buy,购买
+camp.store.sell,出售
+camp.store.heal,治疗
+camp.store.sell_tip,只能卖的物品 {goods}・消耗品 {items}。装备・改装・物品・货物（交易品）在此标签出售。
+camp.store.trade_tip,货物 {used}／{capacity}。交易品在此标签买卖。
+camp.store.premium,高价收购: {premium}（售价 1.5倍）
+camp.store.note.heal_short,赤字期间贵 2成。变成骷髅的人无法治疗。
+camp.store.note.heal,治疗只能在城镇。每失去 1 HP 需金币 {unit}（地图越往后越贵）。赤字期间贵 2成。变成骷髅的人无法治疗。
+camp.store.note.dojo_short,卡牌数值随学会的佣兵的 ★ 提升。
+camp.store.note.dojo,传授的技巧，任何职系的佣兵都能学。每人最多 {max}张（在休息地削减后可以再学）。卡牌数值随学会的佣兵的★提升。
+camp.store.note.trade_short,在产地低价买入，到高价收购的城镇卖出（可装载 {capacity}件）。
+camp.store.note.trade,交易品在产地城镇低价买入，到高价收购的城镇卖出。其他物品各城镇价格也略有不同（±{spread}%）。最多装载 {capacity}件。在上一张地图得到的东西，在下一张地图的任何城镇出售都贵 1成。
+camp.store.note.tavern_short,雇用后加入团的最后排。在此城镇期间人员不变。
+camp.store.note.tavern_short.brief,在此城镇期间人员不变。
+camp.store.note.tavern,雇用后加入团的最后排。在此城镇期间人员不变（有可更换的道具时，用右下的按钮）。
+camp.store.note.buy_short,红色价格表示购买后会变成借款。特价品打 6折。右键查看详细说明。
+camp.store.note.buy_short.brief,红色价格表示购买后会变成借款。特价品打 6折。
+camp.store.note.buy,光标悬停在商品上会显示效果（右键查看详细）。红色价格表示购买后会变成借款。特价品打 6折（发光的边框和「原价 N」）。
+camp.store.note.sell_short,★ 为高价收购（1.5倍）。野营时为城镇的 6成。
+camp.store.note.sell,★ 为高价收购（1.5倍）。野营时也能卖，但价格为城镇的 6成。
+camp.store.poverty,（清贫之誓: 不在商店购物）
+camp.store.grudge,抢夺货物的事已经传到了城镇。商品贵 {up}%，售价低 {down}%。
+camp.store.col.gear,装备（购买后放入行李）
+camp.store.col.fitting,改装（装到卡牌上）
+camp.store.col.supply,备品（持有即生效）
+camp.store.sold_out_head,（售罄）
+camp.store.effect_sep,　
+camp.store.sale,特价！ 
+camp.store.buy_word,购买 
+camp.store.was,（原价 {price}）
+camp.store.debt_mark, ※会变成借款
+camp.store.left,剩余 {left}
+camp.store.pouch_tag,道具袋
+camp.trade.buy_tag,交易品・便宜
+camp.trade.load_short,交易品货物 {used}／{capacity}
+camp.store.info,［{grade}］{name}　{text}
+camp.store.col.consumable,消耗品・道具袋
+camp.store.consumable,{name}　剩余 {left}\n{price}
+camp.store.buy_price,购买 {price}
+camp.store.sold_out,售罄
+camp.store.consumable_info,［消耗品］{name}　{text}（{use}）{why}
+camp.store.cant_buy,　无法购买: 
+camp.store.junk,破烂「{name}」
+camp.store.junk_button,{name}\n购买 {price}
+camp.store.junk_info,［破烂］{name}　卖不掉。也没有其他用处。{stir}
+camp.store.bought,买了: 
+camp.store.tap_again,再按一次购买。
+camp.store.bought_sep,　
+camp.heal.head,请城镇的医生看诊（每失去 1 HP 需金币 {unit}）
+camp.heal.oath,立了誓，所以不接受治疗。
+camp.heal.who,{called}（{job}）
+camp.heal.undead,骷髅无法治疗
+camp.heal.unhurt,没有伤
+camp.heal.to_full,治满需 {price}
+camp.heal.unhurt_done,✓ 没有伤
+camp.heal.poor,金币不足
+camp.heal.all,全员治满需 {price}
+camp.heal.all_unhurt,全员都没有伤
+camp.heal.all_unhurt_done,✓ 全员都没有伤
+camp.dojo.head,任何职系的佣兵都能学的「传授技巧」。本城镇还可学 {left}次（每人最多 {max}张。名品从 ★{rare} 起）。
+camp.dojo.taught,（已学）
+camp.dojo.grade,传授技巧（{grade}）
+camp.dojo.info,［{grade}］{card}　{text}（数值为 ★1 时。随学会的佣兵的★提升）
+camp.dojo.learn,学习
+camp.dojo.no_more,在本城镇已经不能再学了
+camp.dojo.title,学习「{card}」（{grade}）
+camp.dojo.step1,1. 学习的佣兵（左侧卡牌为该佣兵★的数值）
+camp.dojo.step2,2. 替换（点击即学习）
+camp.dojo.pay_why,　（{why}）
+camp.dojo.merc_tip,传授技巧 {count}／{max}。点击让此佣兵学习。
+camp.dojo.merc_count,传授技巧 {count}／{max}
+camp.dojo.learned,{called}学会了「{card}」。
+camp.tavern.customer,酒馆的客人
+camp.tavern.rumor_tip,带颜色的行是前方的线索。地图的目的地会标上记号。其他是闲聊（积累在图鉴的「传闻」栏）。
+camp.dealer.say,{dealer}「那块石头，能给我看看吗」
+camp.dealer.sell,卖石头（金币 {price}）
+camp.dealer.sell_tip,以金币 {price} 出售刻字的石头（比普通出售贵得多）。
+camp.dealer.read,让他解读石头
+camp.dealer.read_tip,让古董商解读石头。没有金币收入。石头会消失。
+camp.stat.armor_short_tip,在格挡之后被削减。战斗后也保持减少的状态（修理可恢复）。
+camp.stat.sturdy_short_tip,受到的攻击伤害每一击减少 {hard}。
+camp.notable.power,【{power}】{text}
+camp.quote,「{text}」
+camp.friend.line,在「{origin}」的团中{result}「{calamity}」，幸存下来。
+camp.unknown_mark,？
+camp.friend.repelled,击退了
+camp.friend.faced,挑战了
+camp.hire.free_fee,雇用（不需要金币）
+camp.hire.full_inline,　团已满员
+camp.hire.wage_short_inline,　日薪不足 {short}
+camp.quests.head,委托\n告示
+camp.quests.head_tip,委托告示\n最多持有 {hold}份（悬赏也计入）。每个城镇最多接 {town}份。\n期限为离开本城镇后，抵达城镇 {towns}次为止。满足条件即当场送达报酬。\n主动放弃有预付金的委托会变成「{broken}」。\n脏活没有预付金，一出手就会受罚。
+camp.quests.none,没有告示
+camp.quests.held,委托 {count}／{max}
+camp.quests.held_none,尚未接受。
+camp.quests.take_alive,活捉「{name}」
+camp.quests.taken,已接受
+camp.quests.fight,战斗
+camp.quests.take,接受
+camp.quests.cant,无法接受: {reason}
+camp.quests.taken_tip,已接受。
+camp.quests.take_tip,接受这份告示。
+camp.quests.cant_line,\n无法接受: {reason}
+camp.quests.pick_duel,选择出战单挑的佣兵
+camp.quests.pick_loan,选择借给领主的佣兵
+camp.quests.pick_line,{name}　{job} ★{tier}　HP {hp}／{max_hp}
+camp.quests.vs,　对手: 
+camp.quests.pick_reason,{text}（{reason}）
+camp.quests.quit_title,放弃委托
+camp.quests.quit,放弃
+camp.quests.word,委托
+camp.quests.news,委托的消息
+camp.prize.head,{title}（{count}选 1）
+camp.prize.supply,{name}（{grade}）
+camp.prize.fitting,{name}（{grade}・改装）
+camp.prize.item,{name}（{grade}）
+camp.report.prize,奖赏: {got}
+camp.relic.head,获得了遗物
+camp.trade.load_line,交易品货物 {used}／{capacity}（产地商品在「购买」的备品架下方，货物在「出售」）
+camp.trade.buy_row,［交易品］{good}　便宜\n购买 {price}
+camp.trade.wanted_short,{good} ×{rate}
+camp.trade.wanted_here,本城镇高价收购: {list}
+camp.sell.cargo_only_head,仅交易品
+camp.trade.load,货物 {used}／{capacity}
+camp.trade.profit,本次挑战的交易利润 {sign}{amount}
+camp.trade.market_col,本城镇的行情
+camp.trade.local_head,低价出售的物品（产地）
+camp.trade.buy_button,{good}\n购买 {price}
+camp.trade.local_info,［交易品］{good}　高价收购的城镇: {towns}　「{text}」
+camp.trade.town_sep,・
+camp.trade.wanted_head,高价收购的物品
+camp.trade.wanted_line,{good}　×{rate}（金币 {price}）
+camp.trade.cargo_col,货物（{used}／{capacity}）
+camp.trade.no_cargo,（没有货物）
+camp.sell_all,全部出售  {worth}
+camp.trade.cargo_info,［交易品］{good}　产地: {home}　高价收购的城镇: {towns}　「{text}」
+camp.sell_marked,{mark}出售  {price}
+camp.note.wanted_prefix,高价
+camp.note.later_prefix,前图
+camp.fit.sell_grade_all,出售全部{grade}素材（{count}个）  {worth}
+camp.sell.stash_col,行李中的装备（{count}）
+camp.sell.fit_col,行李中的素材・改装（{count}）
+camp.sell.goods_head,只能卖的物品（{count}）
+camp.sell.items_head,消耗品（{count}）
+camp.sell.worn_col,佣兵持有的装备（卸下出售）
+camp.sell.armor_value,护甲 {now}／{max}
+camp.heir.sell_worn_title,出售{name}的遗物（{holder}持有中）
+camp.sell.worn_ask,要卸下并出售{name}的{slot}吗？
+camp.sell.worn_yes,是，卸下出售
+camp.sell.owner,（{owner}）
+camp.sell.note,　{note}
+camp.sell.premium_tip,高价收购: 原售价 {price} 的 1.5倍。
+camp.fit.title,改装
+camp.fit.title_packs,改装与行李
+camp.back,返回 ▶
+camp.fit.note_oath,立了不改装之誓，所以不装到卡牌上（可以出售）。
+camp.fit.note,选择行李中的改装，再选择要装上的卡牌。每张卡最多 1个。改装后无法卸下（覆盖会失去之前的）。佣兵倒下或被解雇，改装也会失去。
+camp.fit.note.brief,每张卡最多 1个。改装后无法卸下（覆盖会失去之前的）。佣兵倒下或被解雇，改装也会失去。
+camp.fit.stash_head,行李中的改装・素材（{count}）　装到卡牌上，或出售
+camp.fit.stash_none,行李中没有改装
+camp.fit.sell_grade,一并出售{grade}（{count}个）  {worth}
+camp.fit.pick,［{grade}］{name}　{text}
+camp.fit.pick_two,［{grade}］{name}\n{text}
+camp.fit.pick_tip,{name}（{grade}）\n{text}
+camp.fit.sell,出售  {price}{mark}{town}
+camp.sell.goods_note,无法装到卡牌上。只能出售（在城镇可得全额）
+camp.sell,出售  {price}
+camp.sell.cargo_note,野营出售为 {tenths}成。在城镇商店的「出售」卖更贵
+camp.sell.items_note,使用后消失。在酒馆・商店・修炼场・雇用牌上会出现「使用」按钮
+camp.sell.items_note.brief,使用后消失。
+camp.fit.fitting,要装的东西: {name}
+camp.fit.pick_card_note,选择要装上的卡牌。卡牌下方是当前装着的改装（改装 {slots}）。暗色卡牌无法装。
+camp.fit.pick_card_note.brief,选择要装上的卡牌（改装 {slots}）。
+camp.fit.slots2,N／2。每人最多 4张卡牌可以装 2个
+camp.fit.slots1,N／1
+camp.rest_pick.again_short,重新选择
+camp.fit.fitted_head,当前卡牌上装着的改装（{count}）
+camp.fit.fitted_none,当前卡牌上没有装改装
+camp.fit.fitted_line,{name}・{card}［{list}］
+camp.fit.count,{count}／{slots}
+camp.fit.count_tip,改装 {count}／{slots}
+camp.fit.cant_tip,{card}\n无法装上: {reason}
+camp.fit.result,改装后: {text}
+camp.fit.result_two,改装后: 「{first}」＋「{second}」
+camp.fit.together,2个合计: {list}
+camp.fit.cost,费用 {before} → {after}
+camp.fit.reach,射程 {reach}
+camp.fit.ranged,远程
+camp.fit.overwrite_one_of,覆盖会失去「{first}」或「{second}」（点击选择）
+camp.fit.overwrite,覆盖会失去「{name}」
+camp.fit.overwrite_title,覆盖改装
+camp.fit.overwrite_line,从{name}的「{card}」上失去「{old}」，装上「{new}」。
+camp.yes,是
+camp.fit.which,{name}的「{card}」上装着 2个。用「{new}」覆盖哪一个？
+camp.fit.replace,覆盖「{name}」
+camp.repair.oath,誓言禁止修理
+camp.repair.full,✓ 全员护甲已满
+camp.repair.done,✓ 本次野营能修的部分已修好
+camp.repair.poor,修理费不足
+camp.repair.partial,仅修理够钱的部分　金币 {price}
+camp.repair.all,修理全员　金币 {price}
+camp.repair.tip_head,护甲修理\n
+camp.repair.tip_none,没有任何佣兵的护甲减少。\n{unit}。
+camp.repair.auto,出发时自动修理（金币 {price}）
+camp.repair.auto_tip,出发时自动修理（可在选项中关闭）。\n
+camp.alert.short,不足
+camp.alert.cant_depart,无法出发
+camp.hint.split,。　
+camp.hint.end,。
+camp.hint.join,　
+camp.gear_button,装备（{count}）
+camp.gear_button_stash,装备（行李 {count}）
+camp.step_note.card,选择的卡牌会加入{name}的持有牌 1张。光标悬停查看详细，右键查看更详细。
+camp.step_note.other,{text}　光标悬停查看简短说明，「详细」查看全部。
+camp.fit_short.damage,仅攻击
+camp.fit_short.block,仅格挡
+camp.fit_short.ranged,仅远程
+camp.fit_short.target,仅单体
+camp.fit_short.short_reach,仅近战
+camp.fit_short.single,仅单段
+camp.fit_short.costly,费用1以上
+camp.fit_short.technique,技巧不可
+camp.fit_short.unplayable,不可用牌
+camp.fit_short.junk,商品
+save.load.from_backup,无法读取中途存档，已从上一份备份恢复。
+camp.bond.head,借据（每张金币 {n} 可销掉）
+camp.bond.pay,销掉{called}的借据 1张（剩余 {count}）　金币 {n}
+music.track_names.map_4,第4张: 地鸣之底
+music.track_names.camp_4,第4张: 最后的野营
+music.track_names.battle_kingdom,第4张: 王之军势
+camp.store.pilfer,顺走
+camp.store.pilfer_tip,顺手牵羊: 免费拿走这件商品（不会被发现）。在本城镇还能顺走第 2件，但会被通缉
+camp.store.pilfer_tip_wanted,顺手牵羊: 免费拿走这件商品。这是本城镇的第 2件，会被通缉（接下来的 {towns}个城镇，每次进入都会遭到卫兵袭击）
+camp.store.pilfer_line,顺手牵羊: 在本城镇可以免费拿走 1件（★最高的无赖为 ★{tier}，所以最高到{grade}）
+camp.store.pilfer_line_wanted,顺手牵羊: 还能再顺走 1件，但会被通缉（接下来 {towns}个城镇有卫兵。最高到{grade}）
+camp.store.pilfer_line_done,顺手牵羊: 在本城镇已经不能再顺走了
+camp.store.pilfer_line_none,顺手牵羊: 团里没有无赖，无法顺走
+camp.store.pilfered,顺走了: {name}
+camp.store.pilfered_wanted,　被通缉了（接下来 {towns}个城镇会遭到卫兵袭击）
+camp.pilfer.confirm_title,顺走第 2件
+camp.pilfer.confirm_item,商品: {name}（免费）
+camp.pilfer.confirm_line,会被通缉: 接下来的 {towns}个城镇，每次进入都要与城镇卫兵战斗（获胜即可进入）。在之后的城镇解除
+camp.pilfer.confirm_yes,顺走
+camp.pilfer.confirm_no,取消
+camp.crown.title,夺来的冠
+camp.crown.note,选择 1顶冠，戴到团中 1人头上。戴冠的佣兵在本次挑战期间拥有冠之力（倒下即失去）。
+camp.crown.pick_crown,① 选择冠
+camp.crown.pick_merc,② 选择戴冠的佣兵（数值由★决定的冠，光标悬停在佣兵上会显示数值）
+camp.crown.merc,{name}（{job} ★{tier}）
+camp.crown.later,稍后再选
+camp.crown.wear,戴上冠「{crown}」
+camp.crown.wear_none,选择冠和佣兵
+camp.report.crown,{name}戴上了冠「{crown}」。
+camp.head.row,{name}（备品中能卖的只有这个）
+camp.head.sell,出售  {price}
+camp.head.ask,要出售「{name}」吗？
+camp.head.ask_price,售价: 金币 {price}
+camp.head.ask_lose,出售后，让人类敌人在战斗开始时胆怯的力量（虚弱 2）也会消失。
+camp.head.yes,出售
+rumors.kind.way,捷径
+icons.win_master,逸品装备（精英持有）
+icons.win_master_tip,精英持有并使用逸品「{item_name}」。击倒后必定获得。让其逃跑或投降则不会掉落（扒光的话可以获得）。\n{effects}
+camp.change.button,转职（换道路）
+camp.change.button_done,转职: 本城镇已完成
+camp.change.button_tip,将 ★2 以上佣兵的道路换成同职系的其他道路（不能换到其他职系）。晋升时选择的卡牌・技巧・特性会移除，重新选择。\n价格: 金币 {path}×★。每个城镇最多 {n}人。
+camp.change.title,转职
+camp.change.note,★保持不变。晋升时选择的东西会移除，从 ★2 的卡牌开始重新选择。本城镇最多 {n}人。
+camp.change.note_tip,在同一职系内更换道路（不能换到其他职系）。\n保留的东西: 素质・经历・性格・绰号・战功・锻炼・传授技巧・装备・有名佣兵之力。\n移除的东西: 晋升时选择的卡牌・技巧・特性，以及其上的改装。\n当前 HP 按比例保持。
+camp.change.step1,1. 转职的佣兵
+camp.change.step2,2. 想走的道路（同职系的道路。点击确认会移除的东西）
+camp.change.kind_path,换道路
+camp.change.kind_line,换职系
+camp.change.path_button,{path}　金币 {n}
+camp.change.path_tip,{kind}: {path}（成为{job}）\n{text}{why}
+camp.change.confirm_title,要转职吗？
+camp.change.confirm_to,{called}: {from} → {to}（{job} ★{tier}）
+camp.change.confirm_lose,移除: {list}
+camp.change.confirm_lose_none,移除的东西: 无
+camp.change.confirm_base,★1 的 3张也会换成{line}职系的卡牌。
+camp.change.confirm_fittings,失去改装 {n}个: {list}
+camp.change.confirm_redo,之后要重新选择 ★2 到当前 ★ 的内容（选完前无法出发）。
+camp.change.confirm_price,支付: 金币 {n}
+camp.change.confirm_yes,转职
+camp.change.tech_word,技巧「{name}」
+camp.change.perk_word,特性「{name}」
+camp.change.done,{called}从{from}转职为{to}。重新选择。
+camp.change.purpose,{name}转职为{path}，所以在这里重新选择之前选过的东西
+camp.fit.before,当前
+camp.fit.after,改装后
+camp.fit.result_tag,「{name}」{tag} {text}
+camp.fit.changes,变化之处: {list}
+camp.fit.keepsake_copy,「{card}」的副本（无改装）会再加入持有牌 1张
+camp.fit_short.multi,仅连击
+camp.fit_short.x,仅X
+camp.fit_short.exhaust,仅废弃
+deck.focus_mark,（当前选择的佣兵）
+deck.choice_tip,打开当前牌组一览（关闭后回到此画面）
+camp.sell.pouch_head,道具袋（{count}／{limit}）
+camp.more_on_hover,　…（后续请悬停查看）
+camp.pick.final,必须选择其中 1个（看过候选后无法返回）。

@@ -1,0 +1,8 @@
+key,zh
+camp.pack_button_short,行李（{count}）
+camp.promote.team_wage_short,团的日薪 {team} → [color=#{color}]{after}[/color]
+camp.change.path_button2,{path}\n金币 {n}
+camp.cards_title_short,卡牌 {count}／{limit} 张
+camp.promote.pending_short,◆ 还有要选择的东西
+camp.name_break,的
+camp.party_title_short,{party}\n{formation}
