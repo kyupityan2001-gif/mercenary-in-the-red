@@ -1,0 +1,135 @@
+{
+  "_note": "数値はすべて仮。ここだけ変えれば調整できるようにする",
+  "tavern": {
+    "levels": [
+      {
+        "lv": 1,
+        "name": "ボロボロ",
+        "need_upgrades": 0
+      },
+      {
+        "lv": 2,
+        "name": "修繕",
+        "need_upgrades": 3
+      },
+      {
+        "lv": 3,
+        "name": "繁盛",
+        "need_upgrades": 6
+      },
+      {
+        "lv": 4,
+        "name": "豪華",
+        "need_upgrades": 10
+      }
+    ],
+    "_need_upgrades_note": "酒場の強化（施設）の合計がこの数に達すると見た目が上がる。仮の値",
+    "receptionist_rect": {
+      "x": 380,
+      "y": 210,
+      "w": 260,
+      "h": 338
+    },
+    "menu": {
+      "side": "right",
+      "x": 930,
+      "y": 84,
+      "w": 326
+    }
+  },
+  "origin_screen": {
+    "list_visible_rows": 9,
+    "list_rect": {
+      "x": 930,
+      "y": 72,
+      "w": 326
+    },
+    "roster_rect": {
+      "x": 32,
+      "y": 476,
+      "w": 868,
+      "h": 216
+    }
+  },
+  "bet": {
+    "entry_fee": 150,
+    "win_cap": 12,
+    "loss_cap": 3,
+    "pay_even": 50,
+    "hp_multiplier": 3,
+    "boon_medium_at_wins": [
+      3,
+      6,
+      9
+    ],
+    "milestone_only_even_or_stronger": [
+      3,
+      6,
+      9,
+      12
+    ],
+    "relic_max": 3,
+    "one_entry_per_team": true,
+    "stun_wakeup_immunity": {
+      "enabled": true,
+      "turns": 1,
+      "applies_to": [
+        "stun",
+        "sleep",
+        "and other cannot-act effects"
+      ],
+      "icon": "shield"
+    },
+    "profile": {
+      "owner_name_max": 10,
+      "hitokoto_max": 16,
+      "snapshot_on_entry": true,
+      "emblem_colors": [
+        "#6b2a26",
+        "#2f4a7a",
+        "#3a5a2a",
+        "#5a3a6a",
+        "#6b5a2a"
+      ]
+    },
+    "ranking": {
+      "sort": "best_single_run_earnings",
+      "update": "daily 24:00 (time zone undecided)",
+      "tabs": [
+        "this_week",
+        "last_week"
+      ]
+    },
+    "arena_stages": [
+      {
+        "wins_from": 0,
+        "wins_to": 3,
+        "bg": "arena_stage1",
+        "label": "1〜4戦目（昼）",
+        "crowd": 8
+      },
+      {
+        "wins_from": 4,
+        "wins_to": 7,
+        "bg": "arena_stage2",
+        "label": "5〜8戦目（夕方）",
+        "crowd": 26
+      },
+      {
+        "wins_from": 8,
+        "wins_to": 11,
+        "bg": "arena_stage3",
+        "label": "9〜12戦目（夜）",
+        "crowd": 60
+      }
+    ],
+    "_arena_note": "試合場は戦闘画面の背景。何戦目かで背景を切り替える（観客が増える）",
+    "start_gold": 420,
+    "_start_gold_note": "管理者モードの賭け試合で最初に持っている金（仮）",
+    "payout_ratio": {
+      "weak": 0.6,
+      "even": 1.0,
+      "strong": 1.8
+    }
+  }
+}

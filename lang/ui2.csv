@@ -1,0 +1,151 @@
+key,ja,en
+ui2.tavern.title,酒場,Tavern
+ui2.tavern.group_desk,受付,Front desk
+ui2.tavern.group_rooms,施設,Facilities
+ui2.tavern.expedition,遠征に出る,Set out on an expedition
+ui2.tavern.hire,傭兵を雇う,Hire mercenaries
+ui2.tavern.board,掲示板,Notice board
+ui2.tavern.bet,賭け試合,Prize fights
+ui2.tavern.fort,砦へ,To the stronghold
+ui2.speaker.receptionist,受付嬢,Receptionist
+ui2.speaker.bookie,受付嬢（胴元）,Receptionist (bookie)
+ui2.line.tavern_greet,ひさしぶり、団長さん！\n冒険する気になったの？,"Long time no see, Captain!\nFeeling adventurous?"
+ui2.origin.title,遠征の支度,Expedition prep
+ui2.origin.sub,出自を選ぶ,Choose an origin
+ui2.origin.back,◀ 酒場へ戻る,◀ Back to the tavern
+ui2.origin.list_head,◆ 出自,◆ Origins
+ui2.origin.more_up,▲ 上に {n}つ,▲ {n} above
+ui2.origin.more_down,▼ あと {n}つ,▼ {n} more
+ui2.origin.roster,団の名簿,Company roster
+ui2.origin.gold,所持金,Gold
+ui2.origin.cap,団の上限,Company limit
+ui2.origin.hardship,難しさ,Hardship
+ui2.origin.depart,この団で出発,Depart with this company
+ui2.origin.pick_free,★1 から,From ★1
+ui2.bet.title,酒場の賭け試合,Tavern prize fights
+ui2.bet.pick_team,試合に出す団を選べ,Choose a company to enter
+ui2.bet.picked_team,選んだ団,Chosen company
+ui2.bet.used,出場済み,Already entered
+ui2.bet.not_yet,まだ出ていない,Not entered yet
+ui2.bet.detail,詳しく見る ▶,Details ▶
+ui2.bet.relics_head,◆ 持っていく遺物（{n} / {max}）,◆ Relics to bring ({n} / {max})
+ui2.bet.relics_note,選んだ遺物は 12戦のあいだ変えられない,Chosen relics are fixed for all 12 fights
+ui2.bet.enter,この団で参加（{fee}金）,Enter this company ({fee} gold)
+ui2.bet.fee,参加料,Entry fee
+ui2.bet.my_best,自分の最高,Your best
+ui2.bet.ranking,ランキング ▶,Ranking ▶
+ui2.bet.top_week,今週の1位 {gold}金,This week's #1: {gold} gold
+ui2.bet.line_party,賭け試合ね！ 参加料は {fee}金。どの団を出す？\n出られるのは、どの団も一度きり。勝っても負けてもね。,"Prize fights! The entry fee is {fee} gold. Which company?\nEach company can enter only once, win or lose."
+ui2.bet.profile_head,団長のプロフィール,Captain profile
+ui2.bet.emblem,◆ 紋章,◆ Emblem
+ui2.bet.owner_name,◆ 団長名,◆ Captain name
+ui2.bet.hitokoto,◆ ひとこと,◆ Motto
+ui2.bet.examples,ひとことの例（押すと入る）,Motto examples (tap to use)
+ui2.bet.preview,◆ 相手からはこう見える,◆ How rivals see you
+ui2.bet.profile_note,試合に出たときの団長名とひとことが、その団に残る,The name and motto at entry stay with that company
+ui2.bet.profile_note2,あとで変えても、出場済みの団のひとことは変わらない,Later changes do not alter companies that already entered
+ui2.bet.mask_note,ふさわしくない言葉は、自動で伏せ字になる,Unsuitable words are masked automatically
+ui2.bet.cancel,やめる,Cancel
+ui2.bet.save,保存する,Save
+ui2.bet.team_detail,団の詳細,Company details
+ui2.bet.relics_had,◆ 持っていた遺物,◆ Relics carried
+ui2.bet.exp_record,◆ 遠征の記録,◆ Expedition record
+ui2.bet.fitting_note,金の縁のカードには仕込みが付いている（押すと仕込みの中身が出る）,Gold-edged cards have fittings (tap to see them)
+ui2.bet.rank_head,賭け試合ランキング,Prize fight ranking
+ui2.bet.this_week,今週,This week
+ui2.bet.last_week,先週,Last week
+ui2.bet.rank_note,1回の挑戦で稼いだ額の、いちばん良い記録で並ぶ。毎日 24時に更新,Ranked by the best earnings in a single challenge. Updated daily at 24:00
+ui2.bet.rank_cols,順位|団の名前　／　団長|出自|勝敗|稼ぎ,Rank|Company / Captain|Origin|Record|Earnings
+ui2.bet.rank_click,行を押すと、その団の詳細（顔ぶれ・カード・仕込み・遺物）が見られる,"Tap a row to see that company (roster, cards, fittings, relics)"
+ui2.bet.prep,控え室,Waiting room
+ui2.bet.pick_opp,次の相手を選べ,Choose your next opponent
+ui2.bet.owner,団長：{name},Captain: {name}
+ui2.bet.team_hardship,団の難しさ,Company hardship
+ui2.bet.payout,配当,Payout
+ui2.bet.weak,よわい,Weak
+ui2.bet.even,ふつう,Even
+ui2.bet.strong,つよい,Strong
+ui2.bet.fight,この相手と戦う,Fight this opponent
+ui2.bet.record,星取り,Record
+ui2.bet.lives,残り,Left
+ui2.bet.pick_boon,ごほうびを1つ選べ,Choose one reward
+ui2.bet.boon_small,小強化,Minor boost
+ui2.bet.boon_medium,中強化,Major boost
+ui2.bet.boon_change,変化,Change
+ui2.bet.boon_only_this,この賭け試合のあいだだけ,Only during this prize fight
+ui2.bet.target,対象,Target
+ui2.bet.choose,これにする,Take this
+ui2.bet.stun_guard,起き上がり：次の自分の番が終わるまで、気絶しない,Back on their feet: cannot be stunned until the end of their next turn
+ui2.admin.banner,管理者モード（試作）,Admin mode (prototype)
+ui2.admin.short,［管理者］,[Admin]
+ui2.admin.tools,管理者用,Admin tools
+ui2.admin.upgrade_plus,酒場の強化 ＋1,Tavern upgrade +1
+ui2.admin.upgrade_minus,酒場の強化 −1,Tavern upgrade −1
+ui2.admin.upgrades,酒場の強化 {n}（Lv{lv}・{name}）,Tavern upgrades {n} (Lv{lv}: {name})
+ui2.admin.win,勝ったことにする,Count as a win
+ui2.admin.lose,負けたことにする,Count as a loss
+ui2.admin.make_team,試し用の団を作る,Make a test company
+ui2.admin.reset_bet,賭け試合の記録を消す,Clear prize fight data
+ui2.tavern.gold,所持金 {n},Gold {n}
+ui2.tavern.fame,名声 {n},Renown {n}
+ui2.tavern.soon,準備中です。もう少し待っててね。,Not ready yet. Give us a little longer.
+ui2.tavern.title_back,◀ タイトルへ,◀ Title
+ui2.origin.other,そのほかの設定,Other settings
+ui2.origin.other_head,そのほかの設定,Other settings
+ui2.origin.close,閉じる,Close
+ui2.origin.locked,？？？,???
+ui2.origin.count,{n} / {all},{n} / {all}
+ui2.origin.member_line,{line}・★{tier}・HP {hp},{line}・★{tier}・HP {hp}
+ui2.origin.member_short,★{tier}・HP {hp},★{tier}・HP {hp}
+ui2.origin.choose,押して選ぶ,Tap to choose
+ui2.origin.lottery,くじで決まる,Decided by lot
+ui2.bet.owner_head,団長：{name},Captain: {name}
+ui2.bet.origin_of,出自：{name},Origin: {name}
+ui2.bet.finished_at,難しさ {n} で遠征を終えた,Finished an expedition at hardship {n}
+ui2.bet.finished_short,遠征を終えた難しさ　{n},Finished at hardship　{n}
+ui2.bet.result_none,賭け試合：まだ出ていない,Prize fights: not entered yet
+ui2.bet.result_line,賭け試合：{w}勝{l}敗・{gold}金,"Prize fights: {w}-{l}, {gold} gold"
+ui2.bet.detail_result_none,賭け試合：まだ出ていない（出ると、そのときのひとことが残る）,Prize fights: not entered yet (the motto at entry will be kept)
+ui2.bet.no_team,遠征を終えた団がまだありません。遠征を終えると、ここに旗が並びます。,No company has finished an expedition yet. Finished companies appear here as banners.
+ui2.bet.gold_n,{n} 金,{n} gold
+ui2.bet.wins_losses,{w}勝{l}敗,{w}-{l}
+ui2.bet.count_chars,{n} / {max}文字,{n} / {max} chars
+ui2.bet.examples_list,負けたら一杯おごる。|初めての賭け試合です。|盾は飾りじゃない。,Loser buys the next round.|My first prize fight.|Shields are not for show.
+ui2.bet.my_team,自分の団,Your company
+ui2.bet.relics,◆ 遺物,◆ Relics
+ui2.bet.boons_got,◆ この試合で得た強化,◆ Boosts gained here
+ui2.bet.nth,{n}戦目,Fight {n}
+ui2.bet.rank_mark,★ {text},★ {text}
+ui2.bet.stat_kills,倒した敵,Foes slain
+ui2.bet.stat_gold,稼いだ金,Gold earned
+ui2.bet.stat_fallen,倒れた仲間,Comrades lost
+ui2.bet.stat_date,遠征を終えた日,Finished on
+ui2.bet.date,{m}月{d}日,{m}/{d}
+ui2.bet.people,{n}人,{n}
+ui2.bet.hp_armor,HP {hp}・装甲 {armor},HP {hp}・Armor {armor}
+ui2.bet.you,あなた,you
+ui2.bet.no_relics,遺物を持っていない,No relics
+ui2.bet.short_gold,所持金が足りない,Not enough gold
+ui2.bet.line_opp,帳簿をめくって…「{team}」なら{word}。配当は {pay}金 ね。,"Checking the ledger... against ""{team}"" it is {word}. The payout is {pay} gold."
+ui2.bet.word_weak,分がいい,in your favor
+ui2.bet.word_even,互角,an even match
+ui2.bet.word_strong,分が悪い,against you
+ui2.bet.line_boon_medium,{n}勝目、おめでとう！ ごほうびは「中強化」か「変化」から1つ。\n効くのはこの賭け試合のあいだだけ。よく考えてね。,"Win number {n}, congratulations! Pick one Major boost or Change.\nIt lasts only for this prize fight, so choose well."
+ui2.bet.line_boon_small,{n}勝目！ ごほうびは「小強化」か「変化」から1つ選んでね。,Win number {n}! Pick one Minor boost or Change.
+ui2.bet.arena_head,試合場,Arena
+ui2.bet.arena_note,戦闘は、今の戦闘画面で仮の相手の団と戦います。,The fight uses the current battle screen against the mock company.
+ui2.bet.fight_now,試合を始める,Start the fight
+ui2.bet.result_head,賭け試合の結果,Prize fight result
+ui2.bet.result_body,{w}勝{l}敗。稼ぎは {gold}金。,"{w} wins, {l} losses. Earnings: {gold} gold."
+ui2.bet.result_back,酒場へ戻る,Back to the tavern
+ui2.bet.line_result_win,お見事！ 12勝で満願よ。今夜は団長さんのおごりね。,"Splendid! Twelve wins, a full card. Drinks are on you tonight."
+ui2.bet.line_result_end,おつかれさま。{w}勝{l}敗で、稼ぎは {gold}金 ね。,"Well fought. {w} wins, {l} losses, and {gold} gold earned."
+ui2.bet.line_won,勝ったね！ 配当の {pay}金 よ。,You won! Here is your {pay} gold payout.
+ui2.bet.line_lost,あら、負けちゃった。負けられるのは、あと {n}回 よ。,"Oh, a loss. You can lose only {n} more."
+ui2.bet.back,◀ 酒場へ戻る,◀ Back to the tavern
+ui2.bet.close,✕,✕
+ui2.bet.masked,＊,*
+ui2.bet.default_owner,団長,Captain
+ui2.bet.default_hitokoto,よろしく。,Nice to meet you.
+ui2.bet.boon_none,（まだ無い）,(none yet)
+ui2.bet.left_n,あと {n}つ,{n} left

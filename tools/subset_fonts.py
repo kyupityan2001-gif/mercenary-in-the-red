@@ -26,7 +26,7 @@ BODY_WEIGHT = 500
 
 def used_chars(skip_zh: bool = False) -> set:
     chars = set()
-    patterns = ["lang/**/*.csv", "scripts/**/*.gd", "**/*.tscn", "**/*.tres", "project.godot"]
+    patterns = ["lang/**/*.csv", "data/**/*.json", "scripts/**/*.gd", "**/*.tscn", "**/*.tres", "project.godot"]
     for pattern in patterns:
         for path in glob.glob(os.path.join(ROOT, pattern), recursive=True):
             if "/.godot/" in path or "/tools/" in path or "/build/" in path:

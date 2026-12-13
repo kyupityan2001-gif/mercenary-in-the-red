@@ -1,0 +1,1076 @@
+extends Control
+# 酒場の賭け試合（管理者モードだけの試作）。見本: ui_redesign/mockups/03_bet_1〜7
+# 1つのシーンで、ページ（団を選ぶ・次の相手を選ぶ・ごほうびを選ぶ・試合場・結果）を切り替える。
+# プロフィール・団の詳細・ランキングは、上に重ねる小窓で開く。
+# 画面はどれも同じ作り：木の枠、金の鋲、札の形の見出し。真ん中に大きな板、左下に受付嬢、
+# その右に会話枠、下に帯、右の列に団の情報。
+
+const ORIGIN_SCREEN:= "res://data/ui2/origin_screen.json"
+
+var hover_sound: AudioStreamPlayer
+var page:= "party"
+var stage: Control
+var overlay: Control
+
+# 団を選ぶページ
+var team_list: Array = []
+var team_at:= 0
+var chosen_team:= ""
+var chosen_relics: Array = []
+
+# 控え室
+var chosen_offer:= 1
+var said:= ""
+
+
+func _ready() -> void:
+	Music.play(self, "title")
+	theme = UI.make_theme()
+	hover_sound = UI.make_hover_sound()
+	add_child(hover_sound)
+	BetData.ensure()
+	said = BetData.last_line
+	BetData.last_line = ""
+	if BetData.in_run():
+		var phase:= String(BetData.run().get("phase", "opponent"))
+		page = { "opponent": "opponent", "boon": "boon", "done": "result", "arena": "arena" }.get(phase, "opponent")
+	show_page(page)
+
+
+func show_page(name_of_page: String) -> void:
+	page = name_of_page
+	for child in get_children():
+		if child != hover_sound:
+			child.queue_free()
+	stage = Control.new()
+	stage.name = "Stage"
+	stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(stage)
+	stage.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	match page:
+		"party":
+			_build_party()
+		"opponent":
+			_build_opponent()
+		"boon":
+			_build_boon()
+		"arena":
+			_build_arena()
+		"result":
+			_build_result()
+
+
+# ================================================================ 共通の作り
+
+func _wood_backdrop() -> void:
+	var back:= ColorRect.new()
+	back.color = Color("#3b2618")
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stage.add_child(back)
+	back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	back.draw.connect(func():
+		for i in 18:
+			var x:= i * 72.0 + 10.0
+			back.draw_line(Vector2(x, 0), Vector2(x, 720), Color(0, 0, 0, 0.18), 2.0)
+			back.draw_line(Vector2(x + 3, 0), Vector2(x + 3, 720), Color(1, 0.8, 0.5, 0.04), 1.0))
+
+
+# 大きな板（左上）。inner は板の中の色。返すのは板の中の面（座標は板の左上から）
+func _board(inner: Color) -> Panel:
+	return UI2.wood_frame(stage, 16, 16, 922, 458, inner)
+
+
+func _right_column(title: String) -> Panel:
+	var face:= UI2.wood_frame(stage, 948, 16, 316, 690, UI2.DARK2)
+	UI2.plaque(stage, title, 948 + 158, 26, 200, 34, 17)
+	return face
+
+
+func _receptionist_and_line(text: String) -> Label:
+	UI2.receptionist_bust(stage, 16, 486, 232, 220)
+	var box_x:= 258.0
+	var line:= UI2.dialog(stage, box_x, 494, 680, 100, L.t("ui2.speaker.bookie"), text, 19)
+	line.name = "BetLine"
+	return line
+
+
+func _bottom_band() -> Panel:
+	return UI2.wood_frame(stage, 258, 604, 680, 102, UI2.DARK2)
+
+
+func _team_color(origin: String) -> Color:
+	for one in Admin.json(ORIGIN_SCREEN).get("origins", []):
+		if one.get("origin", "") == origin:
+			return Color(String(one.get("banner_color", "#6b2a26")))
+	return Color("#6b2a26")
+
+
+func _origin_members(origin: String) -> Array:
+	for one in Admin.json(ORIGIN_SCREEN).get("origins", []):
+		if one.get("origin", "") == origin:
+			return one.get("members", [])
+	return []
+
+
+func _stars(tier: int) -> String:
+	return "★".repeat(clampi(tier, 1, 5))
+
+
+# 団の顔ぶれ（顔の小さな絵を横に並べる）
+func _portrait_row(parent: Node, keys: Array, cx: float, y: float, size: float, gap: float = 4.0) -> void:
+	var total:= keys.size() * size + maxf(keys.size() - 1, 0) * gap
+	var x:= cx - total / 2.0
+	for key in keys:
+		UI2.add(parent, UI2.portrait(String(key), size), x, y, size, size)
+		x += size + gap
+
+
+func _member_keys(team_view: Dictionary) -> Array:
+	var keys: Array = []
+	for member in team_view.get("members", []):
+		var pack: Dictionary = member.get("pack", {})
+		keys.append(UI2.portrait_key(String(member.get("type_id", pack.get("type_id", ""))), String(pack.get("kin", ""))))
+	return keys
+
+
+# 右の列の傭兵の行（顔・名前・兵種・★・HP）。hp_bar のときは HP の棒を出す。
+func _member_rows(face: Panel, team_view: Dictionary, top: float, hp_bar: bool, highlight: Array = []) -> float:
+	var y:= top
+	var members: Array = team_view.get("members", [])
+	var row_h:= 52.0 if members.size() <= 5 else maxf(40.0, 280.0 / members.size())
+	var mult:= int(BetData.cfg("hp_multiplier", 3))
+	for i in members.size():
+		var member: Dictionary = members[i]
+		var merc:= BetData.merc_of(member)
+		var lit:= i in highlight
+		var row:= UI2.panel(Color(1, 0.9, 0.7, 0.07) if not lit else Color(0.5, 0.38, 0.12, 0.45), UI2.GOLD if lit else Color(UI2.GOLD, 0.25), 2 if lit else 1, 4)
+		row.name = "Member%d" % i
+		UI2.add(face, row, 10, y, 280, row_h - 4)
+		var size:= row_h - 10
+		UI2.add(row, UI2.portrait(UI2.merc_portrait_key(merc), size), 4, 3, size, size)
+		var name_label:= UI2.label(MercTypes.shown_name(merc.display_name), 16, UI2.CREAM)
+		UI2.add(row, name_label, size + 12, 2, 120, 22)
+		var job:= UI2.label(merc.job_name if hp_bar else "%s・HP %d" % [merc.job_name, merc.max_hp * mult], 12, UI2.CREAM_DIM)
+		UI2.add(row, job, size + 12 + (name_label.get_minimum_size().x + 8 if hp_bar else 0), 4 if hp_bar else 24, 140, 18 if hp_bar else 18)
+		var stars:= UI2.label(_stars(merc.tier), 14, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT)
+		UI2.add(row, stars, 180, 2, 92, 20)
+		if lit:
+			var mark:= UI2.panel(Color("#3a7a4a"), UI2.GOLD, 1, 3)
+			UI2.add(row, mark, 218, -6, 50, 20)
+			UI2.add(mark, UI2.label(L.t("ui2.bet.target"), 12, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER), 0, 0, 50, 20)
+		if hp_bar:
+			var max_hp:= merc.max_hp * mult
+			var hp:= max_hp
+			var bar:= UI2.panel(Color("#1a1210"), Color(UI2.GOLD, 0.3), 1, 2)
+			UI2.add(row, bar, size + 12, 28, 160, 9)
+			var fill:= UI2.panel(Color("#c8463a"), Color.TRANSPARENT, 0, 2)
+			UI2.add(bar, fill, 0, 0, 160.0 * hp / maxf(max_hp, 1), 9)
+			UI2.add(row, UI2.label("%d/%d" % [hp, max_hp], 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT), 200, 22, 72, 18)
+		y += row_h
+	return y
+
+
+func _relic_name(id: String) -> String:
+	return Supplies.relic_name(id) if id != "" else ""
+
+
+func _relic_dot(parent: Node, id: String, x: float, y: float, r: float = 8.0) -> void:
+	var colors:= [Color("#8a6a4a"), Color("#a83a2a"), Color("#e8c04a"), Color("#6a7a8a"), Color("#5a8a5a"), Color("#7a5a9a")]
+	var dot:= Control.new()
+	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI2.add(parent, dot, x, y, r * 2, r * 2)
+	var color: Color = colors[absi(hash(id)) % colors.size()]
+	dot.draw.connect(func():
+		dot.draw_circle(Vector2(r, r), r, color)
+		dot.draw_arc(Vector2(r, r), r, 0, TAU, 24, Color(0, 0, 0, 0.4), 1.0, true))
+
+
+# ================================================================ 1. 出す団を選ぶ
+
+func _build_party() -> void:
+	_wood_backdrop()
+	team_list = BetData.teams()
+	if chosen_team == "" or not team_list.any(func(t): return t["id"] == chosen_team):
+		var open:= team_list.filter(func(t): return not t["entered"])
+		chosen_team = open[0]["id"] if not open.is_empty() else (team_list[0]["id"] if not team_list.is_empty() else "")
+		chosen_relics = []
+	var board:= _board(Color("#e9dcc0"))
+	board.draw.connect(func():
+		for i in 40:
+			board.draw_line(Vector2(i * 23.0, 0), Vector2(i * 23.0, 442), Color(0.55, 0.42, 0.28, 0.12), 2.0))
+	_captain_tag(board)
+	UI2.plaque(stage, L.t("ui2.bet.pick_team"), 16 + 461, 28, 300, 34, 17)
+	var rod:= UI2.panel(Color("#4a2e1c"), Color.TRANSPARENT, 0, 3)
+	UI2.add(board, rod, 40, 78, 826, 8)
+	if team_list.is_empty():
+		var none:= UI2.wrap_label(L.t("ui2.bet.no_team"), 20, UI2.INK, 600)
+		none.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		UI2.add(board, none, 153, 170, 600, 100)
+	else:
+		team_at = clampi(team_at, 0, maxi(team_list.size() - 3, 0))
+		for slot in 3:
+			var index:= team_at + slot
+			if index < team_list.size():
+				_banner(board, team_list[index], 80 + slot * 266, 90)
+		var left:= UI2.button("◀", "ghost", 26)
+		left.name = "PrevTeams"
+		left.disabled = team_at <= 0
+		left.pressed.connect(func():
+			team_at = maxi(0, team_at - 3)
+			show_page("party"))
+		UI2.add(board, left, 10, 190, 48, 80)
+		var right:= UI2.button("▶", "ghost", 26)
+		right.name = "NextTeams"
+		right.disabled = team_at + 3 >= team_list.size()
+		right.pressed.connect(func():
+			team_at = mini(team_at + 3, maxi(team_list.size() - 3, 0))
+			show_page("party"))
+		UI2.add(board, right, 848, 190, 48, 80)
+	_receptionist_and_line(said if said != "" else L.t("ui2.bet.line_party", { "fee": BetData.cfg("entry_fee", 150) }))
+	_party_band()
+	_party_column()
+	_admin_strip([[L.t("ui2.admin.make_team"), func():
+		BetData.make_test_team()
+		show_page("party")], [L.t("ui2.admin.reset_bet"), func():
+		BetData.reset()
+		chosen_team = ""
+		show_page("party")]])
+
+
+func _captain_tag(board: Panel) -> void:
+	var prof:= BetData.profile()
+	var tag:= UI2.panel(Color(UI2.DARK, 0.92), UI2.GOLD, 1, 4)
+	tag.name = "CaptainTag"
+	UI2.add(board, tag, 16, 12, 232, 50)
+	UI2.emblem(tag, BetData.emblem_color(int(prof["emblem"])), 22, 25, 15)
+	UI2.add(tag, UI2.label(L.t("ui2.bet.owner_head", { "name": prof["owner"] }), 15, UI2.CREAM), 44, 3, 170, 22)
+	UI2.add(tag, UI2.label("「%s」" % prof["hitokoto"], 12, UI2.CREAM_DIM), 44, 25, 170, 20)
+	UI2.add(tag, UI2.label("✎", 16, UI2.GOLD_TEXT), 210, 4, 20, 20)
+	UI2.hit_area(tag, 0, 0, 232, 50, open_profile).name = "EditProfile"
+
+
+func _banner(board: Panel, team_view: Dictionary, x: float, y: float) -> void:
+	var picked: bool = team_view["id"] == chosen_team
+	var used: bool = team_view["entered"]
+	var w:= 236.0
+	var h:= 340.0
+	var color:= _team_color(team_view["origin"])
+	if used:
+		color = color.darkened(0.45)
+	var node:= Control.new()
+	node.name = "Banner_%s" % team_view["id"]
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI2.add(board, node, x, y, w, h)
+	node.draw.connect(func():
+		var notch:= 34.0
+		var pts:= PackedVector2Array([Vector2(0, 0), Vector2(w, 0), Vector2(w, h), Vector2(w / 2.0, h - notch), Vector2(0, h)])
+		if picked:
+			var glow:= PackedVector2Array([Vector2(-6, -6), Vector2(w + 6, -6), Vector2(w + 6, h + 8), Vector2(w / 2.0, h - notch + 8), Vector2(-6, h + 8)])
+			node.draw_colored_polygon(glow, Color(UI2.GOLD, 0.55))
+		node.draw_colored_polygon(pts, color)
+		var closed:= pts.duplicate()
+		closed.append(pts[0])
+		node.draw_polyline(closed, UI2.GOLD if picked else Color(UI2.GOLD, 0.5), 3.0 if picked else 2.0, true)
+		var inner:= PackedVector2Array([Vector2(10, 10), Vector2(w - 10, 10), Vector2(w - 10, h - 14), Vector2(w / 2.0, h - notch - 6), Vector2(10, h - 14), Vector2(10, 10)])
+		node.draw_polyline(inner, Color(UI2.GOLD, 0.35), 1.0, true))
+	var state: Dictionary = BetData.data["teams"].get(team_view["id"], {})
+	UI2.emblem(node, BetData.emblem_color(int(state.get("emblem", BetData.profile()["emblem"]))), w / 2.0, 52, 26)
+	var name_label:= UI2.label(team_view["name"], 24, UI2.CREAM, HORIZONTAL_ALIGNMENT_CENTER, true)
+	UI2.add(node, name_label, 6, 88, w - 12, 36)
+	UI2.add(node, UI2.label(L.t("ui2.bet.origin_of", { "name": Origins.origin_name(team_view["origin"]) }), 13, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 6, 122, w - 12, 20)
+	var keys:= _member_keys(team_view)
+	_portrait_row(node, keys.slice(0, 6), w / 2.0, 150, 34 if keys.size() <= 5 else 30, 3)
+	UI2.add(node, UI2.label(L.t("ui2.bet.finished_short", { "n": team_view["difficulty"] }), 14, UI2.CREAM, HORIZONTAL_ALIGNMENT_CENTER), 6, 204, w - 12, 22)
+	var result: Dictionary = team_view.get("result", {})
+	var result_text:= L.t("ui2.bet.result_none") if result.is_empty() else L.t("ui2.bet.result_line", { "w": result["w"], "l": result["l"], "gold": result["gold"] })
+	if used and result.is_empty():
+		result_text = L.t("ui2.bet.used")
+	UI2.add(node, UI2.label(result_text, 13, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 6, 228, w - 12, 20)
+	var detail:= UI2.button(L.t("ui2.bet.detail"), "gold", 14)
+	detail.name = "Detail"
+	detail.custom_minimum_size = Vector2(124, 32)
+	detail.pressed.connect(open_detail.bind(team_view))
+	UI2.add(node, detail, w / 2.0 - 62, 258, 124, 32)
+	if used:
+		UI2.stamp(node, L.t("ui2.bet.used"), Color("#c0392b"), w / 2.0, 140, 170, 56, -14, 26)
+	else:
+		var pick:= UI2.hit_area(node, 0, 0, w, 250, func():
+			chosen_team = team_view["id"]
+			chosen_relics = []
+			show_page("party"))
+		pick.name = "PickTeam"
+		node.move_child(pick, 0)
+
+
+func _party_band() -> void:
+	var band:= _bottom_band()
+	var fee:= int(BetData.cfg("entry_fee", 150))
+	var cols:= [[L.t("ui2.bet.fee"), L.t("ui2.bet.gold_n", { "n": fee })], [L.t("ui2.origin.gold"), L.t("ui2.bet.gold_n", { "n": BetData.wallet() })],
+		[L.t("ui2.bet.my_best"), L.t("ui2.bet.gold_n", { "n": int(BetData.data.get("best", 0)) })]]
+	for i in cols.size():
+		var x:= 18.0 + i * 160.0
+		UI2.add(band, UI2.label(cols[i][0], 13, UI2.CREAM_DIM), x, 8, 140, 20)
+		UI2.add(band, UI2.label(cols[i][1], 24, UI2.GOLD_TEXT), x, 30, 150, 40)
+		if i > 0:
+			var sep:= UI2.panel(Color(UI2.GOLD, 0.25), Color.TRANSPARENT, 0, 0)
+			UI2.add(band, sep, x - 14, 12, 1, 60)
+	var rank:= UI2.button("", "gold", 17)
+	rank.name = "RankingButton"
+	UI2.add(band, rank, 500, 6, 152, 74)
+	UI2.add(rank, UI2.label(L.t("ui2.bet.ranking"), 18, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER), 0, 6, 152, 30)
+	var top: Array = BetData.ranking("this_week")
+	UI2.add(rank, UI2.label(L.t("ui2.bet.top_week", { "gold": top[0][5] if not top.is_empty() else 0 }), 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 40, 152, 22)
+	rank.pressed.connect(open_ranking)
+
+
+func _party_column() -> void:
+	var face:= _right_column(L.t("ui2.bet.picked_team"))
+	var team_view:= BetData.team(chosen_team) if chosen_team != "" else {}
+	if team_view.is_empty():
+		return
+	UI2.add(face, UI2.label(team_view["name"], 22, UI2.CREAM, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 30, 300, 32)
+	UI2.add(face, UI2.label("%s　%s" % [L.t("ui2.bet.origin_of", { "name": Origins.origin_name(team_view["origin"]) }), L.t("ui2.bet.finished_at", { "n": team_view["difficulty"] })], 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 62, 300, 18)
+	var y:= _member_rows(face, team_view, 88, false)
+	var relic_max:= int(BetData.cfg("relic_max", 3))
+	var relics: Array = team_view["relics"]
+	if chosen_relics.is_empty() and not relics.is_empty():
+		chosen_relics = relics.slice(0, relic_max)
+	UI2.add(face, UI2.label(L.t("ui2.bet.relics_head", { "n": chosen_relics.size(), "max": relic_max }), 15, UI2.GOLD_TEXT), 10, y + 2, 280, 22)
+	y += 28
+	if relics.is_empty():
+		UI2.add(face, UI2.label(L.t("ui2.bet.no_relics"), 13, UI2.CREAM_DIM), 14, y, 270, 22)
+		y += 26
+	for id in relics.slice(0, 6):
+		var on: bool = id in chosen_relics
+		var row:= UI2.button("", "ghost", 14)
+		row.name = "Relic_%s" % id
+		row.custom_minimum_size = Vector2(280, 30)
+		UI2.add(face, row, 10, y, 280, 30)
+		UI2.add(row, UI2.label("☑" if on else "☐", 18, UI2.GOLD_TEXT if on else UI2.CREAM_DIM), 8, 3, 22, 24)
+		_relic_dot(row, id, 34, 7)
+		UI2.add(row, UI2.label(_relic_name(id), 14, UI2.CREAM if on else UI2.CREAM_DIM), 58, 4, 210, 22)
+		row.tooltip_text = Relics.text_of(id)
+		row.pressed.connect(func():
+			if id in chosen_relics:
+				chosen_relics.erase(id)
+			elif chosen_relics.size() < relic_max:
+				chosen_relics.append(id)
+			show_page("party"))
+		y += 34
+	UI2.add(face, UI2.label(L.t("ui2.bet.relics_note"), 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 596, 300, 18)
+	_enter_button(face, team_view, 10, 618, 280, 50)
+
+
+func _enter_button(parent: Node, team_view: Dictionary, x: float, y: float, w: float, h: float) -> Button:
+	var enter:= UI2.button(L.t("ui2.bet.enter", { "fee": BetData.cfg("entry_fee", 150) }), "red", 19)
+	enter.name = "EnterButton"
+	var block:= BetData.can_enter(team_view)
+	enter.disabled = block != ""
+	if block == "gold":
+		enter.tooltip_text = L.t("ui2.bet.short_gold")
+	enter.pressed.connect(func():
+		if BetData.enter(team_view, chosen_relics):
+			chosen_offer = 1
+			show_page("opponent"))
+	UI2.add(parent, enter, x, y, w, h)
+	return enter
+
+
+# ================================================================ 2. 団長のプロフィール
+
+func open_profile() -> void:
+	var prof:= BetData.profile().duplicate()
+	var win:= _open_overlay(240, 70, 800, 576, L.t("ui2.bet.profile_head"))
+	var state:= { "emblem": int(prof["emblem"]) }
+	var colors: Array = BetData.cfg("profile.emblem_colors", [])
+	UI2.add(win, UI2.label(L.t("ui2.bet.emblem"), 16, UI2.GOLD_TEXT), 30, 52, 200, 24)
+	var preview_box:= Control.new()
+	var owner_max:= int(BetData.cfg("profile.owner_name_max", 10))
+	var word_max:= int(BetData.cfg("profile.hitokoto_max", 16))
+	var owner_edit:= LineEdit.new()
+	var word_edit:= LineEdit.new()
+	var refresh_preview:= func(): pass
+	for i in colors.size():
+		var dot:= UI2.hit_area(win, 30 + i * 62, 80, 52, 52, func():
+			state["emblem"] = i
+			refresh_preview.call())
+		dot.name = "Emblem%d" % i
+		UI2.emblem(dot, BetData.emblem_color(i), 26, 26, 22)
+	var ring:= Control.new()
+	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI2.add(win, ring, 0, 0, 800, 576)
+	ring.draw.connect(func():
+		ring.draw_arc(Vector2(30 + state["emblem"] * 62 + 26, 106), 27, 0, TAU, 40, UI2.CREAM, 3.0, true))
+	UI2.add(win, UI2.label(L.t("ui2.bet.owner_name"), 16, UI2.GOLD_TEXT), 30, 150, 200, 24)
+	var owner_count:= UI2.label("", 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT)
+	UI2.add(win, owner_count, 250, 152, 170, 20)
+	owner_edit.name = "OwnerEdit"
+	owner_edit.text = prof["owner"]
+	owner_edit.max_length = owner_max
+	_style_edit(owner_edit)
+	UI2.add(win, owner_edit, 30, 176, 390, 44)
+	UI2.add(win, UI2.label(L.t("ui2.bet.hitokoto"), 16, UI2.GOLD_TEXT), 30, 240, 200, 24)
+	var word_count:= UI2.label("", 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT)
+	UI2.add(win, word_count, 250, 242, 170, 20)
+	word_edit.name = "HitokotoEdit"
+	word_edit.text = prof["hitokoto"]
+	word_edit.max_length = word_max
+	_style_edit(word_edit)
+	UI2.add(win, word_edit, 30, 266, 390, 44)
+	UI2.add(win, UI2.label(L.t("ui2.bet.examples"), 13, UI2.CREAM_DIM), 30, 322, 300, 20)
+	var examples:= L.t("ui2.bet.examples_list").split("|")
+	for i in examples.size():
+		var ex:= UI2.button(examples[i], "ghost", 14)
+		ex.name = "Example%d" % i
+		ex.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		ex.pressed.connect(func():
+			word_edit.text = examples[i].left(word_max)
+			refresh_preview.call())
+		UI2.add(win, ex, 30, 346 + i * 36, 390, 32)
+	UI2.add(win, UI2.label(L.t("ui2.bet.mask_note"), 12, UI2.CREAM_DIM), 30, 466, 390, 20)
+	# 右：相手の張り紙での見え方
+	UI2.add(win, UI2.label(L.t("ui2.bet.preview"), 16, UI2.GOLD_TEXT), 440, 52, 300, 24)
+	UI2.add(win, preview_box, 0, 0, 800, 576)
+	preview_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	refresh_preview = func():
+		owner_count.text = L.t("ui2.bet.count_chars", { "n": owner_edit.text.length(), "max": owner_max })
+		word_count.text = L.t("ui2.bet.count_chars", { "n": word_edit.text.length(), "max": word_max })
+		for child in preview_box.get_children():
+			child.queue_free()
+		var team_view:= BetData.team(chosen_team) if chosen_team != "" else {}
+		var poster_data:= { "team": team_view.get("name", "—"), "owner": BetData.clean(owner_edit.text, owner_max),
+			"hitokoto": BetData.clean(word_edit.text, word_max), "difficulty": team_view.get("difficulty", 0), "strength": "even",
+			"keys": _member_keys(team_view) }
+		_poster(preview_box, poster_data, 470, 84, 236, 300, 3.0, false, true)
+		ring.queue_redraw()
+	owner_edit.text_changed.connect(func(_t): refresh_preview.call())
+	word_edit.text_changed.connect(func(_t): refresh_preview.call())
+	refresh_preview.call()
+	var note:= UI2.wrap_label("%s\n%s" % [L.t("ui2.bet.profile_note"), L.t("ui2.bet.profile_note2")], 12, UI2.CREAM_DIM, 330)
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UI2.add(win, note, 440, 418, 330, 40)
+	var cancel:= UI2.button(L.t("ui2.bet.cancel"), "dark", 17)
+	cancel.name = "ProfileCancel"
+	cancel.pressed.connect(close_overlay)
+	UI2.add(win, cancel, 440, 486, 158, 48)
+	var save:= UI2.button(L.t("ui2.bet.save"), "red", 17)
+	save.name = "ProfileSave"
+	save.pressed.connect(func():
+		BetData.set_profile(int(state["emblem"]), owner_edit.text, word_edit.text)
+		close_overlay()
+		show_page(page))
+	UI2.add(win, save, 612, 486, 158, 48)
+
+
+func _style_edit(edit: LineEdit) -> void:
+	edit.add_theme_font_size_override("font_size", 19)
+	edit.set_meta(UI.SMALL_OK, "プロフィールの入力")
+	edit.add_theme_stylebox_override("normal", UI2.box_style(UI2.PARCHMENT, UI2.GOLD, 2, 3, 10))
+	edit.add_theme_stylebox_override("focus", UI2.box_style(UI2.PARCHMENT, UI2.GOLD_TEXT, 2, 3, 10))
+	edit.add_theme_color_override("font_color", UI2.INK)
+	edit.add_theme_color_override("caret_color", UI2.INK)
+
+
+# ================================================================ 3. 団の詳細
+
+func open_detail(team_view: Dictionary) -> void:
+	var win:= _open_overlay(40, 20, 1200, 680, L.t("ui2.bet.team_detail"))
+	UI2.add(win, UI2.label(team_view.get("name", ""), 30, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT, true), 30, 46, 300, 44)
+	var result: Dictionary = team_view.get("result", {})
+	var result_text:= L.t("ui2.bet.detail_result_none") if result.is_empty() and not team_view.get("entered", false) else (L.t("ui2.bet.used") if result.is_empty() else L.t("ui2.bet.result_line", { "w": result["w"], "l": result["l"], "gold": result["gold"] }))
+	var sub:= "%s　｜　%s　｜　%s" % [L.t("ui2.bet.origin_of", { "name": Origins.origin_name(team_view.get("origin", "survivors")) }), L.t("ui2.bet.finished_at", { "n": team_view.get("difficulty", 0) }), result_text]
+	UI2.add(win, UI2.label(sub, 14, UI2.CREAM_DIM), 200, 54, 880, 30)
+	var scroll:= ScrollContainer.new()
+	scroll.name = "MemberScroll"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	UI2.add(win, scroll, 24, 96, 820, 500)
+	var list:= VBoxContainer.new()
+	list.add_theme_constant_override("separation", 6)
+	list.custom_minimum_size.x = 806
+	scroll.add_child(list)
+	var popup_label:= UI2.wrap_label("", 14, UI2.CREAM, 360)
+	var popup:= UI2.panel(Color(UI2.DARK, 0.97), UI2.GOLD, 2, 4)
+	popup.visible = false
+	for member in team_view.get("members", []):
+		list.add_child(_detail_row(BetData.merc_of(member), popup, popup_label))
+	UI2.add(win, UI2.label(L.t("ui2.bet.fitting_note"), 13, UI2.CREAM_DIM), 30, 604, 800, 22)
+	# 右：持っていた遺物と、遠征の記録
+	var side:= UI2.panel(Color(1, 0.9, 0.7, 0.05), Color(UI2.GOLD, 0.3), 1, 4)
+	UI2.add(win, side, 860, 96, 316, 420)
+	UI2.add(side, UI2.label(L.t("ui2.bet.relics_had"), 16, UI2.GOLD_TEXT), 12, 8, 290, 24)
+	var y:= 40.0
+	var relics: Array = team_view.get("relics", [])
+	if relics.is_empty():
+		UI2.add(side, UI2.label(L.t("ui2.bet.no_relics"), 13, UI2.CREAM_DIM), 14, y, 280, 22)
+		y += 30
+	for id in relics.slice(0, 3):
+		var row:= UI2.panel(Color(1, 0.9, 0.7, 0.06), Color(UI2.GOLD, 0.35), 1, 4)
+		UI2.add(side, row, 10, y, 296, 64)
+		_relic_dot(row, id, 10, 18, 13)
+		UI2.add(row, UI2.label(_relic_name(id), 15, UI2.CREAM), 46, 6, 240, 22)
+		var text:= UI2.label(Relics.text_of(id), 12, UI2.CREAM_DIM)
+		text.clip_text = true
+		UI2.add(row, text, 46, 32, 240, 22)
+		y += 72
+	y = maxf(y, 270.0)
+	UI2.add(side, UI2.label(L.t("ui2.bet.exp_record"), 16, UI2.GOLD_TEXT), 12, y - 22, 290, 24)
+	var stats: Dictionary = team_view.get("stats", {})
+	var date: Dictionary = stats.get("date", {})
+	var stat_rows:= [[L.t("ui2.bet.stat_kills"), str(stats.get("kills", 0))], [L.t("ui2.bet.stat_gold"), L.t("ui2.bet.gold_n", { "n": stats.get("gold", 0) })],
+		[L.t("ui2.bet.stat_fallen"), L.t("ui2.bet.people", { "n": stats.get("fallen", 0) })],
+		[L.t("ui2.bet.stat_date"), L.t("ui2.bet.date", { "m": date.get("month", "-"), "d": date.get("day", "-") }) if not date.is_empty() else "-"]]
+	for i in stat_rows.size():
+		UI2.add(side, UI2.label(stat_rows[i][0], 13, UI2.CREAM_DIM), 14, y + 6 + i * 24, 160, 22)
+		UI2.add(side, UI2.label(stat_rows[i][1], 13, UI2.CREAM, HORIZONTAL_ALIGNMENT_RIGHT), 150, y + 6 + i * 24, 150, 22)
+	if team_view.has("id") and BetData.team(team_view["id"]).size() > 0:
+		_enter_button(win, team_view, 860, 536, 316, 52)
+		var note:= UI2.label(L.t("ui2.bet.detail") .trim_suffix(" ▶"), 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER)
+		note.text = "出場済みの団も、この画面で中身は見られる" if L.lang == "ja" else ""
+		UI2.add(win, note, 860, 596, 316, 20)
+	win.add_child(popup)
+	UI2.add(popup, popup_label, 12, 10, 360, 60)
+	popup.gui_input.connect(func(event):
+		if event is InputEventMouseButton and event.pressed:
+			popup.visible = false)
+	popup.mouse_filter = Control.MOUSE_FILTER_STOP
+
+
+func _detail_row(merc: Merc, popup: Panel, popup_label: Label) -> Control:
+	var row:= PanelContainer.new()
+	row.add_theme_stylebox_override("panel", UI2.box_style(Color(1, 0.9, 0.7, 0.06), Color(UI2.GOLD, 0.3), 1, 4, 6))
+	var line:= HBoxContainer.new()
+	line.add_theme_constant_override("separation", 10)
+	row.add_child(line)
+	var who:= Control.new()
+	who.custom_minimum_size = Vector2(170, 66)
+	line.add_child(who)
+	UI2.add(who, UI2.portrait(UI2.merc_portrait_key(merc), 54), 0, 6, 54, 54)
+	UI2.add(who, UI2.label(MercTypes.shown_name(merc.display_name), 17, UI2.CREAM), 62, 0, 110, 24)
+	UI2.add(who, UI2.label("%s　%s" % [merc.job_name, _stars(merc.tier)], 13, UI2.CREAM_DIM), 62, 24, 120, 20)
+	var mult:= int(BetData.cfg("hp_multiplier", 3))
+	UI2.add(who, UI2.label(L.t("ui2.bet.hp_armor", { "hp": merc.max_hp * mult, "armor": merc.max_armor() }), 12, UI2.CREAM_DIM), 62, 44, 120, 20)
+	var cards:= HFlowContainer.new()
+	cards.add_theme_constant_override("h_separation", 6)
+	cards.add_theme_constant_override("v_separation", 6)
+	cards.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(cards)
+	for card_path in merc.cards:
+		var fitting:= merc.fitting_on(card_path)
+		var data:= load(card_path) as CardData
+		if data == null:
+			continue
+		for copy in int(merc.cards[card_path]):
+			var fitted: bool = copy == 0 and fitting != ""
+			var tile:= UI2.button("", "parchment", 14)
+			tile.custom_minimum_size = Vector2(98, 52 if fitted else 40)
+			if fitted:
+				tile.add_theme_stylebox_override("normal", UI2.box_style(UI2.PARCHMENT, UI2.GOLD, 3, 4, 4))
+				tile.add_theme_stylebox_override("hover", UI2.box_style(UI2.PARCHMENT.lightened(0.1), UI2.GOLD_TEXT, 3, 4, 4))
+			var name_label:= UI2.label(data.shown_name(), 13, UI2.INK, HORIZONTAL_ALIGNMENT_CENTER)
+			name_label.clip_text = true
+			UI2.add(tile, name_label, 2, 2, 94, 22 if fitted else 36)
+			tile.tooltip_text = UI.glue(data.shown_name())
+			if fitted:
+				var chip:= UI2.panel(Color("#6a4a1a"), UI2.GOLD, 1, 6)
+				UI2.add(tile, chip, 6, 26, 86, 20)
+				var chip_text:= UI2.label("＋" + Fittings.fitting_name(fitting), 11, UI2.CREAM, HORIZONTAL_ALIGNMENT_CENTER)
+				chip_text.clip_text = true
+				UI2.add(chip, chip_text, 2, 0, 82, 20)
+				tile.pressed.connect(func():
+					popup_label.text = "%s ＋ %s\n%s" % [data.shown_name(), Fittings.fitting_name(fitting), Fittings.describe(fitting)]
+					var at: Vector2 = tile.get_global_rect().position - (popup.get_parent() as Control).get_global_rect().position
+					popup.size = Vector2(384, 80)
+					popup.position = Vector2(clampf(at.x, 10, 800), clampf(at.y + 56, 60, 580))
+					popup.visible = true)
+			cards.add_child(tile)
+	return row
+
+
+# ================================================================ 4. ランキング
+
+func open_ranking(week: String = "this_week") -> void:
+	var win:= _open_overlay(130, 20, 1020, 680, L.t("ui2.bet.rank_head"))
+	for i in 2:
+		var key: String = ["this_week", "last_week"][i]
+		var tab:= UI2.button(L.t("ui2.bet.this_week" if i == 0 else "ui2.bet.last_week"), "gold" if key != week else "dark", 16)
+		tab.name = "Tab_%s" % key
+		if key == week:
+			tab.add_theme_stylebox_override("normal", UI2.box_style(Color("#e0a83a"), UI2.GOLD, 2, 16, 6))
+			tab.add_theme_color_override("font_color", UI2.INK)
+		else:
+			tab.add_theme_stylebox_override("normal", UI2.box_style(UI2.DARK, UI2.GOLD, 2, 16, 6))
+		tab.pressed.connect(func():
+			close_overlay()
+			open_ranking(key))
+		UI2.add(win, tab, 28 + i * 110, 48, 100, 36)
+	UI2.add(win, UI2.label(L.t("ui2.bet.rank_note"), 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT), 300, 54, 640, 24)
+	var cols:= L.t("ui2.bet.rank_cols").split("|")
+	var col_x:= [30, 116, 486, 666, 820]
+	for i in cols.size():
+		UI2.add(win, UI2.label(cols[i], 12, UI2.CREAM_DIM), col_x[i], 94, 200, 18)
+	var rows:= BetData.ranking(week)
+	var y:= 114.0
+	for row in rows.slice(0, 8):
+		_rank_row(win, row, y, false)
+		y += 54
+	UI2.add(win, UI2.label("⋮", 18, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, y - 4, 1000, 20)
+	var mine:= _my_rank_row()
+	if not mine.is_empty():
+		_rank_row(win, mine, y + 18, true)
+	UI2.add(win, UI2.label(L.t("ui2.bet.rank_click"), 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 640, 1000, 20)
+
+
+func _my_rank_row() -> Array:
+	var best:= 0
+	var best_team: Dictionary = {}
+	for one in BetData.teams():
+		var result: Dictionary = one.get("result", {})
+		if not result.is_empty() and int(result["gold"]) >= best:
+			best = int(result["gold"])
+			best_team = one
+	if best_team.is_empty():
+		return []
+	var result: Dictionary = best_team["result"]
+	return [42, best_team["name"], L.t("ui2.bet.you"), best_team["origin"], "%d-%d" % [result["w"], result["l"]], best, best_team.get("hitokoto", ""), best_team["id"]]
+
+
+func _rank_row(win: Panel, row: Array, y: float, mine: bool) -> void:
+	var panel:= UI2.panel(Color(1, 0.9, 0.7, 0.07) if not mine else Color(0.45, 0.33, 0.1, 0.5), UI2.GOLD if mine else Color(UI2.GOLD, 0.25), 2 if mine else 1, 4)
+	panel.name = "RankRow%d" % int(row[0])
+	UI2.add(win, panel, 20, y, 960, 48)
+	var rank:= int(row[0])
+	var rank_color: Color = { 1: Color("#e8b84a"), 2: Color("#c8ccd4"), 3: Color("#c87a3a") }.get(rank, UI2.CREAM_DIM)
+	UI2.add(panel, UI2.label(str(rank), 22 if rank <= 3 else 18, rank_color, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 4, 60, 40)
+	UI2.add(panel, UI2.label(String(row[1]), 17, UI2.CREAM), 96, 2, 360, 24)
+	var who:= L.t("ui2.bet.owner", { "name": row[2] }) + ("　「%s」" % row[6] if String(row[6]) != "" else "")
+	UI2.add(panel, UI2.label(who, 12, UI2.CREAM_DIM), 96, 24, 400, 20)
+	UI2.add(panel, UI2.label(Origins.origin_name(String(row[3])), 14, UI2.CREAM), 466, 12, 170, 24)
+	var wl:= String(row[4]).split("-")
+	UI2.add(panel, UI2.label(L.t("ui2.bet.wins_losses", { "w": wl[0], "l": wl[1] if wl.size() > 1 else "0" }), 14, UI2.CREAM), 646, 12, 150, 24)
+	UI2.add(panel, UI2.label("%s 金" % _commas(int(row[5])) if L.lang == "ja" else L.t("ui2.bet.gold_n", { "n": _commas(int(row[5])) }), 20, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT), 760, 6, 180, 36)
+	UI2.hit_area(panel, 0, 0, 960, 48, func():
+		var view: Dictionary = BetData.team(String(row[7])) if row.size() > 7 else _mock_team(row)
+		open_detail(view))
+
+
+func _commas(n: int) -> String:
+	var s:= str(n)
+	var out:= ""
+	while s.length() > 3:
+		out = "," + s.right(3) + out
+		s = s.left(s.length() - 3)
+	return s + out
+
+
+# 仮のランキングの団（顔ぶれは出自の最初の顔ぶれで作る）
+func _mock_team(row: Array) -> Dictionary:
+	var members: Array = []
+	for one in _origin_members(String(row[3])):
+		var type_id:= BetData._type_of_portrait(String(one.get("portrait", "peasant")))
+		var merc:= Merc.new(type_id if MercTypes.TYPES.has(type_id) else "peasant", "")
+		members.append({ "name": merc.called(), "type_id": merc.type_id, "pack": SaveGame.pack_merc(merc) })
+	var wl:= String(row[4]).split("-")
+	return { "name": row[1], "origin": row[3], "difficulty": 10, "members": members, "relics": Supplies.OLD_RELICS.slice(0, 3),
+		"entered": true, "result": { "w": int(wl[0]), "l": int(wl[1]) if wl.size() > 1 else 0, "gold": int(row[5]) },
+		"stats": { "kills": 0, "gold": 0, "fallen": 0, "date": {} } }
+
+
+# ================================================================ 5. 控え室：次の相手を選ぶ
+
+func _current_team() -> Dictionary:
+	return BetData.team(String(BetData.run().get("team", "")))
+
+
+func _build_opponent() -> void:
+	_wood_backdrop()
+	var board:= _board(Color("#c9a06a"))
+	_cork(board)
+	UI2.plaque(stage, L.t("ui2.bet.pick_opp"), 16 + 461, 28, 280, 34, 17)
+	var opps:= BetData.opponents()
+	chosen_offer = clampi(chosen_offer, 0, opps.size() - 1)
+	for i in opps.size():
+		var opp: Dictionary = opps[i]
+		var keys: Array = opp.get("members", []).map(func(m): return UI2.portrait_key(String(m)))
+		var poster_data:= { "team": opp.get("team", ""), "owner": opp.get("owner", ""), "hitokoto": opp.get("hitokoto", ""),
+			"difficulty": opp.get("difficulty", 0), "strength": opp.get("strength", "even"), "keys": keys, "pay": opp.get("pay", 0), "rank": opp.get("rank_badge", "") }
+		var poster:= _poster(board, poster_data, 30 + i * 296, 58, 262, 370, [-3.0, 1.5, -1.5][i % 3], i == chosen_offer, false)
+		UI2.hit_area(poster, 0, 0, 262, 370, func():
+			chosen_offer = i
+			show_page("opponent")).name = "Offer%d" % i
+	var opp_now: Dictionary = opps[chosen_offer]
+	var word:= L.t("ui2.bet.word_" + String(opp_now.get("strength", "even")))
+	var line:= said if said != "" else L.t("ui2.bet.line_opp", { "team": opp_now.get("team", ""), "word": word, "pay": opp_now.get("pay", 0) })
+	said = ""
+	_receptionist_and_line(line)
+	_record_band()
+	var face:= _own_column(L.t("ui2.bet.my_team"), [])
+	var fight:= UI2.button(L.t("ui2.bet.fight"), "red", 19)
+	fight.name = "FightButton"
+	fight.pressed.connect(func():
+		BetData.run()["opponent"] = opp_now
+		BetData.run()["phase"] = "arena"
+		BetData.save()
+		show_page("arena"))
+	UI2.add(face, fight, 10, 618, 280, 50)
+
+
+func _cork(board: Panel) -> void:
+	board.draw.connect(func():
+		var rng:= RandomNumberGenerator.new()
+		rng.seed = 7
+		for i in 900:
+			var p:= Vector2(rng.randf() * 906, rng.randf() * 442)
+			board.draw_circle(p, rng.randf_range(0.8, 2.2), Color(0.45, 0.3, 0.15, rng.randf_range(0.08, 0.25))))
+
+
+# 張り紙（相手の団・プロフィールの見え方）
+func _poster(parent: Node, info: Dictionary, x: float, y: float, w: float, h: float, angle: float, lit: bool, small: bool) -> Control:
+	var node:= Control.new()
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI2.add(parent, node, x, y, w, h)
+	node.pivot_offset = Vector2(w / 2.0, 20)
+	node.rotation_degrees = angle
+	node.draw.connect(func():
+		if lit:
+			node.draw_rect(Rect2(Vector2(-7, -7), Vector2(w + 14, h + 14)), Color(UI2.GOLD, 0.45), true)
+			node.draw_rect(Rect2(Vector2(-4, -4), Vector2(w + 8, h + 8)), UI2.GOLD_TEXT, false, 3.0)
+		node.draw_rect(Rect2(Vector2(3, 4), Vector2(w, h)), Color(0, 0, 0, 0.22), true)
+		node.draw_rect(Rect2(Vector2.ZERO, Vector2(w, h)), UI2.PARCHMENT, true)
+		node.draw_rect(Rect2(Vector2(6, 6), Vector2(w - 12, h - 12)), Color(UI2.INK_DIM, 0.25), false, 1.0)
+		node.draw_circle(Vector2(w / 2.0, 12), 6, Color("#b8322a"))
+		node.draw_circle(Vector2(w / 2.0 - 1.5, 10.5), 2, Color(1, 1, 1, 0.5))
+		var dash_y:= 186.0 if not small else 176.0
+		var dx:= 20.0
+		while dx < w - 20:
+			node.draw_line(Vector2(dx, dash_y), Vector2(dx + 6, dash_y), Color(UI2.INK_DIM, 0.6), 1.0)
+			dx += 11.0)
+	UI2.add(node, UI2.label(String(info.get("team", "")), 22, UI2.INK, HORIZONTAL_ALIGNMENT_CENTER, true), 8, 26, w - 16, 34)
+	UI2.add(node, UI2.label(L.t("ui2.bet.owner", { "name": info.get("owner", "") }), 14, UI2.INK_DIM.darkened(0.2), HORIZONTAL_ALIGNMENT_CENTER), 8, 60, w - 16, 22)
+	var word:= UI2.label("「%s」" % info.get("hitokoto", ""), 13, UI2.INK, HORIZONTAL_ALIGNMENT_CENTER)
+	word.clip_text = true
+	UI2.add(node, word, 8, 82, w - 16, 22)
+	var keys: Array = info.get("keys", [])
+	_portrait_row(node, keys.slice(0, 6), w / 2.0, 116, 46 if keys.size() <= 4 else 38, 3)
+	UI2.add(node, UI2.label(L.t("ui2.bet.team_hardship"), 14, UI2.INK_DIM.darkened(0.2)), 20, 196, 120, 24)
+	UI2.add(node, UI2.label(str(info.get("difficulty", 0)), 18, UI2.INK, HORIZONTAL_ALIGNMENT_RIGHT), w - 80, 194, 60, 26)
+	if info.has("pay"):
+		UI2.add(node, UI2.label(L.t("ui2.bet.payout"), 14, UI2.INK_DIM.darkened(0.2)), 20, 228, 120, 24)
+		var pay:= UI2.label(L.t("ui2.bet.gold_n", { "n": info["pay"] }), 22, Color("#a8781a"), HORIZONTAL_ALIGNMENT_RIGHT)
+		UI2.add(node, pay, w - 130, 222, 110, 32)
+	if String(info.get("rank", "")) != "":
+		var badge:= UI2.panel(Color("#e0b84a"), Color("#8a6a1a"), 1, 10)
+		UI2.add(node, badge, 26, 262, 110, 24)
+		UI2.add(badge, UI2.label(L.t("ui2.bet.rank_mark", { "text": info["rank"] }), 12, UI2.INK, HORIZONTAL_ALIGNMENT_CENTER), 0, 0, 110, 24)
+	var strength:= String(info.get("strength", "even"))
+	UI2.stamp(node, L.t("ui2.bet." + strength), UI2.STRENGTH_COLORS.get(strength, UI2.GOLD), w / 2.0, h - 54 if not small else h - 48, 136, 54, -10, 28)
+	return node
+
+
+func _record_band() -> void:
+	var band:= _bottom_band()
+	UI2.add(band, UI2.label(L.t("ui2.bet.record"), 15, UI2.GOLD_TEXT), 16, 18, 80, 24)
+	var results: Array = BetData.run().get("results", [])
+	UI2.record_dots(band, 100, 14, results, int(BetData.cfg("win_cap", 12)), 40.0, 12.0)
+	UI2.add(band, UI2.label(L.t("ui2.bet.lives"), 13, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER), 592, 8, 60, 18)
+	var lives:= Control.new()
+	lives.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI2.add(band, lives, 592, 30, 60, 30)
+	var cap:= int(BetData.cfg("loss_cap", 3))
+	var left:= cap - BetData.losses()
+	lives.draw.connect(func():
+		for i in cap:
+			var c:= Vector2(10 + i * 20, 14)
+			var pts:= PackedVector2Array([c + Vector2(0, -10), c + Vector2(7, 0), c + Vector2(0, 10), c + Vector2(-7, 0)])
+			lives.draw_colored_polygon(pts, Color("#d8463a") if i < left else Color("#4a3a30")))
+
+
+# 右の列（自分の団）。遺物と、この試合で得た強化を出す。
+func _own_column(title: String, highlight: Array) -> Panel:
+	var face:= _right_column(title)
+	var team_view:= _current_team()
+	if team_view.is_empty():
+		return face
+	UI2.add(face, UI2.label(team_view["name"], 22, UI2.CREAM, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 30, 300, 32)
+	UI2.add(face, UI2.label("%s　%s" % [L.t("ui2.bet.origin_of", { "name": Origins.origin_name(team_view["origin"]) }), "%s %d" % [L.t("ui2.origin.hardship"), team_view["difficulty"]]], 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 62, 300, 18)
+	var y:= _member_rows(face, team_view, 88, true, highlight)
+	UI2.add(face, UI2.label(L.t("ui2.bet.relics"), 15, UI2.GOLD_TEXT), 10, y, 200, 22)
+	y += 26
+	var relics: Array = BetData.run().get("relics", [])
+	for i in relics.size():
+		var tile:= UI2.panel(Color(1, 0.9, 0.7, 0.06), Color(UI2.GOLD, 0.35), 1, 4)
+		UI2.add(face, tile, 10 + i * 94, y, 88, 52)
+		_relic_dot(tile, relics[i], 34, 6, 10)
+		var name_label:= UI2.label(_relic_name(relics[i]), 11, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER)
+		name_label.clip_text = true
+		UI2.add(tile, name_label, 2, 28, 84, 20)
+	if not relics.is_empty():
+		y += 58
+	UI2.add(face, UI2.label(L.t("ui2.bet.boons_got"), 15, UI2.GOLD_TEXT), 10, y, 280, 22)
+	y += 24
+	var boons: Array = BetData.run().get("boons", [])
+	if boons.is_empty():
+		UI2.add(face, UI2.label(L.t("ui2.bet.boon_none"), 13, UI2.CREAM_DIM), 16, y, 270, 20)
+	for boon in boons.slice(maxi(0, boons.size() - 4)):
+		var text:= "・%s：%s" % [L.t("ui2.bet.boon_" + String(boon.get("kind", "small"))), boon.get("title", "")]
+		var row:= UI2.label(text, 13, UI2.CREAM)
+		row.clip_text = true
+		UI2.add(face, row, 14, y, 276, 20)
+		y += 20
+	return face
+
+
+# ================================================================ 6. 控え室：ごほうびを選ぶ
+
+func _build_boon() -> void:
+	_wood_backdrop()
+	var board:= _board(Color("#c9a06a"))
+	_cork(board)
+	UI2.plaque(stage, L.t("ui2.bet.pick_boon"), 16 + 461, 28, 280, 34, 17)
+	var offers:= _boons_for_team()
+	chosen_offer = clampi(chosen_offer, 0, offers.size() - 1)
+	for i in offers.size():
+		var poster:= _boon_poster(board, offers[i], 30 + i * 296, 58, 262, 370, [-2.0, 1.5, -1.0][i % 3], i == chosen_offer)
+		UI2.hit_area(poster, 0, 0, 262, 370, func():
+			chosen_offer = i
+			show_page("boon")).name = "Boon%d" % i
+	var medium:= BetData.boon_medium_now()
+	_receptionist_and_line(L.t("ui2.bet.line_boon_medium" if medium else "ui2.bet.line_boon_small", { "n": BetData.wins() }))
+	_record_band()
+	var face:= _own_column(L.t("ui2.bet.my_team"), offers[chosen_offer].get("targets", []) if not offers.is_empty() else [])
+	var take:= UI2.button(L.t("ui2.bet.choose"), "red", 19)
+	take.name = "TakeBoon"
+	take.pressed.connect(func():
+		if not offers.is_empty():
+			var boon: Dictionary = offers[chosen_offer].duplicate()
+			boon.erase("targets")
+			boon.erase("keys")
+			BetData.take_boon(boon)
+		chosen_offer = 1
+		show_page("opponent"))
+	UI2.add(face, take, 10, 618, 280, 50)
+
+
+# 仮のごほうびの「対象」を、自分の団の顔ぶれに当てはめる
+func _boons_for_team() -> Array:
+	var team_view:= _current_team()
+	var members: Array = team_view.get("members", [])
+	var mercs: Array = members.map(func(m): return BetData.merc_of(m))
+	var offers: Array = []
+	var i:= 0
+	for boon in BetData.boon_offers():
+		var one: Dictionary = (boon as Dictionary).duplicate()
+		var targets: Array = []
+		var target_text:= String(one.get("target", ""))
+		if target_text.contains("盾") or target_text.contains("全員"):
+			for j in mercs.size():
+				if mercs[j].line() == "盾":
+					targets.append(j)
+		if targets.is_empty() and not mercs.is_empty():
+			var j:= (i + 1) % mercs.size()
+			targets = [j]
+			var old_name:= target_text
+			var new_name:= MercTypes.shown_name(mercs[j].display_name)
+			one["text"] = String(one.get("text", "")).replace(old_name, new_name)
+			one["target"] = new_name
+		one["targets"] = targets
+		one["keys"] = targets.map(func(j): return UI2.merc_portrait_key(mercs[j]))
+		offers.append(one)
+		i += 1
+	return offers
+
+
+func _boon_poster(parent: Node, boon: Dictionary, x: float, y: float, w: float, h: float, angle: float, lit: bool) -> Control:
+	var node:= _poster_frame(parent, x, y, w, h, angle, lit)
+	var kind:= String(boon.get("kind", "small"))
+	var tag:= UI2.panel(UI2.BOON_COLORS.get(kind, UI2.GOLD), Color.TRANSPARENT, 0, 12)
+	UI2.add(node, tag, w / 2.0 - 50, 30, 100, 28)
+	UI2.add(tag, UI2.label(L.t("ui2.bet.boon_" + kind), 14, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER), 0, 0, 100, 28)
+	UI2.add(node, UI2.label(String(boon.get("title", "")), 26, UI2.INK, HORIZONTAL_ALIGNMENT_CENTER, true), 8, 66, w - 16, 40)
+	_portrait_row(node, boon.get("keys", []).slice(0, 4), w / 2.0, 118, 60, 6)
+	var text:= UI2.wrap_label("%s\n%s" % [boon.get("target", ""), boon.get("text", "")], 16, UI2.INK, w - 40)
+	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UI2.add(node, text, 20, 214, w - 40, 96)
+	UI2.add(node, UI2.label(L.t("ui2.bet.boon_only_this"), 12, UI2.INK_DIM, HORIZONTAL_ALIGNMENT_CENTER), 8, h - 40, w - 16, 20)
+	return node
+
+
+func _poster_frame(parent: Node, x: float, y: float, w: float, h: float, angle: float, lit: bool) -> Control:
+	var node:= Control.new()
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI2.add(parent, node, x, y, w, h)
+	node.pivot_offset = Vector2(w / 2.0, 20)
+	node.rotation_degrees = angle
+	node.draw.connect(func():
+		if lit:
+			node.draw_rect(Rect2(Vector2(-7, -7), Vector2(w + 14, h + 14)), Color(UI2.GOLD, 0.45), true)
+			node.draw_rect(Rect2(Vector2(-4, -4), Vector2(w + 8, h + 8)), UI2.GOLD_TEXT, false, 3.0)
+		node.draw_rect(Rect2(Vector2(3, 4), Vector2(w, h)), Color(0, 0, 0, 0.22), true)
+		node.draw_rect(Rect2(Vector2.ZERO, Vector2(w, h)), UI2.PARCHMENT, true)
+		node.draw_rect(Rect2(Vector2(6, 6), Vector2(w - 12, h - 12)), Color(UI2.INK_DIM, 0.25), false, 1.0)
+		node.draw_circle(Vector2(w / 2.0, 12), 6, Color("#b8322a"))
+		var dx:= 20.0
+		while dx < w - 20:
+			node.draw_line(Vector2(dx, 196), Vector2(dx + 6, 196), Color(UI2.INK_DIM, 0.6), 1.0)
+			dx += 11.0)
+	return node
+
+
+# ================================================================ 7. 試合場
+
+func _build_arena() -> void:
+	var wins:= BetData.wins()
+	var stage_info:= BetData.arena_stage(wins)
+	UI2.full_picture(stage, UI2.ART + "arena/%s.png" % stage_info.get("bg", "arena_stage1")).name = "ArenaBg"
+	_arena_bar(stage)
+	var opp: Dictionary = BetData.run().get("opponent", {})
+	var panel:= UI2.gold_double(stage, 340, 250, 600, 230, Color(0.1, 0.07, 0.05, 0.9))
+	panel.name = "ArenaPanel"
+	UI2.add(panel, UI2.label(String(opp.get("team", "")), 28, UI2.CREAM, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 18, 600, 40)
+	UI2.add(panel, UI2.label(L.t("ui2.bet.owner", { "name": opp.get("owner", "") }) + "　" + L.t("ui2.bet.payout") + " " + L.t("ui2.bet.gold_n", { "n": opp.get("pay", 0) }), 15, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 58, 600, 24)
+	_portrait_row(panel, opp.get("members", []).map(func(m): return UI2.portrait_key(String(m))), 300, 88, 52, 6)
+	var fight:= UI2.button(L.t("ui2.bet.fight_now"), "red", 19)
+	fight.name = "StartFight"
+	fight.pressed.connect(func():
+		if not BetFight.start(opp, get_tree()):
+			fight.disabled = true)
+	UI2.add(panel, fight, 190, 158, 220, 52)
+	_admin_strip([[L.t("ui2.admin.win"), _admin_result.bind(true)], [L.t("ui2.admin.lose"), _admin_result.bind(false)]], 640)
+
+
+func _arena_bar(parent: Node) -> void:
+	var bar:= Control.new()
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI2.add(parent, bar, 0, 0, 1280, 52)
+	bar.draw.connect(func():
+		bar.draw_polygon(PackedVector2Array([Vector2(0, 0), Vector2(1280, 0), Vector2(1280, 52), Vector2(0, 52)]),
+			PackedColorArray([Color("#1e2a3a"), Color("#1e2a3a").lightened(0.15), Color("#2e4a6a"), Color("#2e4a6a")])))
+	UI2.add(parent, UI2.label(L.t("ui2.bet.title"), 22, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT, true), 32, 6, 260, 40)
+	UI2.add(parent, UI2.label(L.t("ui2.bet.nth", { "n": BetData.run().get("results", []).size() + 1 }), 16, UI2.GOLD_TEXT), 210, 8, 120, 36)
+	UI2.add(parent, UI2.label(L.t("ui2.bet.record"), 13, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT), 820, 14, 110, 24)
+	UI2.record_dots(parent, 946, 15, BetData.run().get("results", []), int(BetData.cfg("win_cap", 12)), 24.0, 9.0, false)
+
+
+func _admin_result(won: bool) -> void:
+	var opp: Dictionary = BetData.run().get("opponent", {})
+	BetFight.after_fight(won, int(opp.get("pay", 0)))
+	said = BetData.last_line
+	BetData.last_line = ""
+	_ready_page_from_phase()
+
+
+func _ready_page_from_phase() -> void:
+	var phase:= String(BetData.run().get("phase", "opponent"))
+	chosen_offer = 1
+	show_page({ "opponent": "opponent", "boon": "boon", "done": "result", "arena": "arena" }.get(phase, "opponent"))
+
+
+# ================================================================ 結果
+
+func _build_result() -> void:
+	_wood_backdrop()
+	var board:= _board(Color("#e9dcc0"))
+	UI2.plaque(stage, L.t("ui2.bet.result_head"), 16 + 461, 28, 280, 34, 17)
+	var w:= BetData.wins()
+	var l:= BetData.losses()
+	var gold:= int(BetData.run().get("earned", 0))
+	UI2.add(board, UI2.label(L.t("ui2.bet.result_body", { "w": w, "l": l, "gold": gold }), 30, UI2.INK, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 120, 906, 60)
+	UI2.record_dots(board, 213, 220, BetData.run().get("results", []), int(BetData.cfg("win_cap", 12)), 40.0, 13.0)
+	var line:= L.t("ui2.bet.line_result_win") if w >= int(BetData.cfg("win_cap", 12)) else L.t("ui2.bet.line_result_end", { "w": w, "l": l, "gold": gold })
+	_receptionist_and_line(line)
+	_record_band()
+	_own_column(L.t("ui2.bet.my_team"), [])
+	var back:= UI2.button(L.t("ui2.bet.result_back"), "red", 19)
+	back.name = "ResultBack"
+	back.pressed.connect(func():
+		BetData.close_run()
+		SceneSwap.go(get_tree(), UI2.TAVERN_SCENE))
+	UI2.add(stage, back, 948 + 18, 640, 280, 50)
+
+
+# ================================================================ 小窓・管理者用
+
+func _open_overlay(x: float, y: float, w: float, h: float, title: String) -> Panel:
+	close_overlay()
+	overlay = Control.new()
+	overlay.name = "Overlay"
+	add_child(overlay)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var dim:= ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.6)
+	overlay.add_child(dim)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.gui_input.connect(func(event):
+		if event is InputEventMouseButton and event.pressed:
+			close_overlay())
+	var face:= UI2.wood_frame(overlay, x, y, w, h, UI2.DARK2)
+	face.mouse_filter = Control.MOUSE_FILTER_STOP
+	UI2.plaque(overlay, title, x + w / 2.0, y + 10, 260, 34, 17)
+	var close:= UI2.button(L.t("ui2.bet.close"), "gold", 20)
+	close.name = "CloseOverlay"
+	close.pressed.connect(close_overlay)
+	UI2.add(face, close, w - 76, 10, 52, 44)
+	return face
+
+
+func close_overlay() -> void:
+	if overlay != null and is_instance_valid(overlay):
+		overlay.queue_free()
+	overlay = null
+
+
+func _admin_strip(entries: Array, y: float = 0.0) -> void:
+	var box:= HBoxContainer.new()
+	box.name = "AdminStrip"
+	box.add_theme_constant_override("separation", 6)
+	UI2.add(stage, box, 24, y, 0, 0)
+	var tag:= UI2.label(L.t("ui2.admin.tools"), 12, Color(1, 0.7, 0.4))
+	box.add_child(tag)
+	var back:= UI2.button(L.t("ui2.bet.back"), "ghost", 12)
+	back.name = "BackToTavern"
+	back.custom_minimum_size = Vector2(0, 26)
+	back.pressed.connect(func(): SceneSwap.go(get_tree(), UI2.TAVERN_SCENE))
+	box.add_child(back)
+	for entry in entries:
+		var b:= UI2.button(entry[0], "ghost", 12)
+		b.custom_minimum_size = Vector2(0, 26)
+		b.pressed.connect(entry[1])
+		box.add_child(b)
+
+
+# ---------------------------------------------------------------- 確かめ用（管理者の道具と、画面の撮影で使う）
+
+func admin_make_team() -> void:
+	BetData.make_test_team()
+	show_page("party")
+
+
+func admin_reset() -> void:
+	BetData.reset()
+	chosen_team = ""
+	show_page("party")
+
+
+func admin_enter() -> void:
+	var team_view:= BetData.team(chosen_team)
+	if BetData.enter(team_view, chosen_relics):
+		show_page("opponent")
+
+
+func admin_win() -> void:
+	_admin_result(true)
+
+
+func admin_lose() -> void:
+	_admin_result(false)
+
+
+func admin_fight() -> void:
+	BetData.run()["opponent"] = BetData.opponents()[chosen_offer]
+	BetData.run()["phase"] = "arena"
+	show_page("arena")
+
+
+func admin_take_boon() -> void:
+	var take:= find_child("TakeBoon", true, false) as Button
+	if take != null:
+		take.pressed.emit()

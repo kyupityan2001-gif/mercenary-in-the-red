@@ -175,7 +175,8 @@ func _on_start_pressed() -> void:
 		start_confirmed = true
 		start_button.text = L.t("ui.title.start_confirm")
 		return
-	SceneSwap.go(get_tree(), UI.SETUP_SCENE)
+	# 管理者モードでは、新しい酒場の画面から始める
+	SceneSwap.go(get_tree(), UI2.TAVERN_SCENE if Admin.on else UI.SETUP_SCENE)
 
 
 
@@ -409,6 +410,8 @@ func _build_ui() -> void:
 	add_child(fame_corner)
 
 	_keep_menu_above_credit.call_deferred(row, menu_grid, credit, title_label)
+	if Admin.on:
+		UI2.dress_admin_title(self, title_label, version_label)
 	_build_options()
 
 
@@ -737,18 +740,10 @@ func _on_version_input(event: InputEvent, label: Label) -> void:
 	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
 		return
 	label.accept_event()
-	var now:= Time.get_ticks_msec()
-	version_clicks = version_clicks + 1 if now - version_click_at <= VERSION_CLICK_GAP_MS else 1
-	version_click_at = now
-	if version_clicks < VERSION_CLICKS:
-		return
-	version_clicks = 0
-	Dev.unlock_tester()
-	if Dev.active():
-		Dev.set_mode(false)
-		_flash_dev_note(L.t("dev.title.off"))
-		return
-	_ask_dev_on(func(): _flash_dev_note(L.t("dev.title.on")), func(): pass)
+	# 1秒以内の間隔で 5回押すと、管理者モードが切り替わる（Admin が画面を作り直す）。
+	# 開発者モードは、そのあとオプションから選べる（?debug / --debug でも選べる）。
+	if Admin.tap_version(get_tree()):
+		Dev.unlock_tester()
 
 
 func _flash_dev_note(text: String) -> void:

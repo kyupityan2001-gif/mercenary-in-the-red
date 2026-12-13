@@ -1,0 +1,149 @@
+extends Control
+# 酒場（新）。管理者モードだけで開く。見本: ui_redesign/mockups/01_tavern_lv1〜4
+# 絵は奥から「back」「受付嬢」「front」「light」の順に重ねる。段階（Lv1〜4）は酒場の強化の合計で決める。
+
+var hover_sound: AudioStreamPlayer
+var line_label: Label
+var layers: Control
+var admin_note: Label
+
+
+func _ready() -> void:
+	Music.play(self, "title")
+	theme = UI.make_theme()
+	hover_sound = UI.make_hover_sound()
+	add_child(hover_sound)
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	_build()
+
+
+func _build() -> void:
+	for child in get_children():
+		if child != hover_sound:
+			child.queue_free()
+	var stage:= Control.new()
+	stage.name = "Stage"
+	stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(stage)
+	stage.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_build_layers(stage)
+	_build_top(stage)
+	_build_menu(stage)
+	var greet:= L.t("ui2.line.tavern_greet")
+	line_label = UI2.dialog(stage, 32, 720 - 28 - 132, 1280 - 64, 132, L.t("ui2.speaker.receptionist"), greet, 20)
+	line_label.name = "TavernLine"
+	_build_admin_tools(stage)
+
+
+func _build_layers(stage: Control) -> void:
+	layers = Control.new()
+	layers.name = "Layers"
+	layers.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stage.add_child(layers)
+	layers.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var lv:= int(BetData.tavern_level().get("lv", 1))
+	var base:= UI2.ART + "tavern/tavern_lv%d_" % lv
+	UI2.full_picture(layers, base + "back.png").name = "Back"
+	var rect: Dictionary = Admin.cfg("tavern.receptionist_rect", { "x": 380, "y": 210, "w": 260, "h": 338 })
+	var lady:= UI2.picture(UI2.ART + "receptionist/receptionist.png", TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
+	lady.name = "Receptionist"
+	UI2.add(layers, lady, float(rect["x"]), float(rect["y"]), float(rect["w"]), float(rect["h"]))
+	UI2.full_picture(layers, base + "front.png").name = "Front"
+	UI2.full_picture(layers, base + "light.png").name = "Light"
+
+
+func _build_top(stage: Control) -> void:
+	var bar:= Control.new()
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI2.add(stage, bar, 0, 0, 1280, 56)
+	bar.draw.connect(func():
+		bar.draw_polygon(PackedVector2Array([Vector2(0, 0), Vector2(1280, 0), Vector2(1280, 56), Vector2(0, 56)]),
+			PackedColorArray([Color(0.08, 0.05, 0.03, 0.92), Color(0.08, 0.05, 0.03, 0.92), Color(0.08, 0.05, 0.03, 0.0), Color(0.08, 0.05, 0.03, 0.0)])))
+	var title:= UI2.label(L.t("ui2.tavern.title"), 24, CREAM_TITLE, HORIZONTAL_ALIGNMENT_LEFT, true)
+	title.name = "TavernTitle"
+	UI2.add(stage, title, 32, 8, 200, 40)
+	var gold:= UI2.label(L.t("ui2.tavern.gold", { "n": BetData.wallet() }), 18, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT)
+	gold.name = "Gold"
+	UI2.add(stage, gold, 900, 8, 260, 40)
+	var fame:= UI2.label(L.t("ui2.tavern.fame", { "n": Renown.points() }), 18, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT)
+	fame.name = "Fame"
+	UI2.add(stage, fame, 1176, 8, 100, 40)
+
+const CREAM_TITLE:= Color("#f3ead8")
+
+
+func _build_menu(stage: Control) -> void:
+	var m: Dictionary = Admin.cfg("tavern.menu", { "x": 930, "y": 84, "w": 326 })
+	var x:= float(m["x"])
+	var y:= float(m["y"])
+	var w:= float(m["w"])
+	var head1:= UI2.label(L.t("ui2.tavern.group_desk"), 14, UI2.GOLD_TEXT)
+	head1.text = "◆ " + head1.text
+	UI2.add(stage, head1, x, y + 2, w, 24)
+	_menu_button(stage, "Expedition", L.t("ui2.tavern.expedition"), x, y + 38, w, 52, true, _go.bind(UI.SETUP_SCENE))
+	_menu_button(stage, "Hire", L.t("ui2.tavern.hire"), x, y + 96, w, 48, false, _soon)
+	var head2:= UI2.label("◆ " + L.t("ui2.tavern.group_rooms"), 14, UI2.GOLD_TEXT)
+	UI2.add(stage, head2, x, y + 158, w, 24)
+	_menu_button(stage, "Board", L.t("ui2.tavern.board"), x, y + 192, w, 48, false, _soon)
+	_menu_button(stage, "Bet", L.t("ui2.tavern.bet"), x, y + 248, w, 48, false, _go.bind(UI2.BET_SCENE))
+	_menu_button(stage, "Fort", L.t("ui2.tavern.fort"), x, y + 304, w, 48, false, _go.bind(UI.BASE_SCENE))
+
+
+func _menu_button(stage: Control, button_name: String, text: String, x: float, y: float, w: float, h: float, strong: bool, action: Callable) -> Button:
+	if strong:
+		var red:= UI2.panel(UI2.RED, UI2.RED_LIGHT, 0, 0)
+		UI2.add(stage, red, x, y, w, h)
+		red.draw.connect(func():
+			red.draw_line(Vector2(0, 0.5), Vector2(w, 0.5), Color(UI2.GOLD, 0.8), 1.0)
+			red.draw_line(Vector2(0, h - 0.5), Vector2(w, h - 0.5), Color(UI2.GOLD, 0.8), 1.0))
+	else:
+		UI2.band(stage, x, y, w, h, 0.45, 0.92)
+	var button:= Button.new()
+	button.name = button_name
+	button.text = text
+	button.flat = true
+	button.focus_mode = Control.FOCUS_NONE
+	button.set_meta(UI.SMALL_OK, "酒場のメニュー（見本の高さ）")
+	button.add_theme_font_size_override("font_size", 18 if strong else 17)
+	for state in ["normal", "pressed", "focus", "disabled"]:
+		button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	var hover:= UI2.box_style(Color(1, 0.85, 0.5, 0.12), Color(UI2.GOLD, 0.9), 1, 0, 0)
+	button.add_theme_stylebox_override("hover", hover)
+	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		button.add_theme_color_override(state, Color.WHITE if strong else UI2.CREAM)
+	button.mouse_entered.connect(hover_sound.play)
+	button.pressed.connect(action)
+	UI2.add(stage, button, x, y, w, h)
+	return button
+
+
+func _go(scene: String) -> void:
+	SceneSwap.go(get_tree(), scene)
+
+
+func _soon() -> void:
+	line_label.text = UI2.lines(L.t("ui2.tavern.soon"))
+
+
+# 管理者用の小さな道具（酒場の強化を変えて、見た目の段階を確かめる）
+func _build_admin_tools(stage: Control) -> void:
+	var box:= HBoxContainer.new()
+	box.name = "AdminTools"
+	box.add_theme_constant_override("separation", 6)
+	UI2.add(stage, box, 120, 10, 0, 0)
+	var back:= UI2.button(L.t("ui2.tavern.title_back"), "ghost", 13)
+	back.name = "ToTitle"
+	back.custom_minimum_size = Vector2(0, 34)
+	back.pressed.connect(_go.bind(UI.TITLE_SCENE))
+	box.add_child(back)
+	for pair in [["−", -1], ["＋", 1]]:
+		var step:= UI2.button(pair[0], "ghost", 13)
+		step.custom_minimum_size = Vector2(34, 34)
+		step.tooltip_text = L.t("ui2.admin.upgrade_plus" if pair[1] > 0 else "ui2.admin.upgrade_minus")
+		step.pressed.connect(func():
+			BetData.add_tavern_upgrades(pair[1])
+			_build())
+		box.add_child(step)
+	var level:= BetData.tavern_level()
+	admin_note = UI2.label(L.t("ui2.admin.upgrades", { "n": BetData.tavern_upgrades(), "lv": int(level.get("lv", 1)), "name": level.get("name", "") }), 13, Color(1, 0.75, 0.45))
+	box.add_child(admin_note)

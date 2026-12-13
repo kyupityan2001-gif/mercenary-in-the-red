@@ -27,6 +27,7 @@ driver/output_latency.web=200
 [autoload]
 
 Hotkeys="*res://scripts/hotkeys.gd"
+AdminInput="*res://scripts/admin_input.gd"
 
 [display]
 

@@ -11622,6 +11622,12 @@ func _finish_battle(won: bool) -> void:
 	battle_over = true
 	battle_won = won
 
+	# 酒場の賭け試合（管理者モードの試作）：結果を記録して賭け試合の画面へ戻る
+	if contract.has("bet2"):
+		Music.duck(self)
+		BetFight.finish(self, won, contract["bet2"])
+		return
+
 	_necro_finish_490(won or escaped)
 
 	if won:
@@ -13305,6 +13311,8 @@ func scenery_id() -> String:
 func _build_ui() -> void:
 	theme = UI.make_theme()
 	add_child(UI.make_background(scenery_id()))
+	if contract.has("bet2"):
+		BetFight.dress_battle(self, get_child(get_child_count() - 1), contract["bet2"])
 
 	var margin:= MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -17735,6 +17743,8 @@ func _setup_quest_enemies() -> void:
 			leader.display_name = L.t("battle.word.guard_captain", { "prefix": Crowns.prefix(leader.crowns) })
 	if contract.has("town_duel") and not enemies.is_empty():
 		Quests.setup_duel_foe(enemies[0], contract["town_duel"])
+	if contract.has("bet2"):
+		BetFight.setup_foes(enemies, contract["bet2"])
 
 	_setup_relic_fights()
 	if Quests.pursuer_joins(contract) and _living_enemies().size() < SUMMON_LIMIT and not enemies.is_empty():

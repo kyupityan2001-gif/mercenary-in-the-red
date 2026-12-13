@@ -1,0 +1,691 @@
+{
+  "_note": "出自を選ぶ画面の表示用。顔ぶれ・所持金・決まりの正本は origins.gd。ここは画面の見た目（場面・旗の色・短い決まり・顔の絵）だけを持つ。debtors は引退扱いのため入れていない",
+  "origins": [
+    {
+      "origin": "survivors",
+      "name": "生き残り",
+      "banner_color": "#6b2a26",
+      "scene": "origin_survivors.png",
+      "narration_key": "narration.origins.survivors",
+      "narration_lines_ja": [
+        "前の団は、川のそばで終わった。",
+        "残ったのは三人と、錆びた武器と、",
+        "半分焼けた名簿だけだ。"
+      ],
+      "summary_lines_ja": [
+        "壊滅した傭兵団の生き残り。標準の始まり方。"
+      ],
+      "rule_short_ja": "決まり：団は 3人まで（あとで増やせる）",
+      "start_gold": 30,
+      "party_cap_text": "3 → 5",
+      "members": [
+        {
+          "portrait": "peasant",
+          "line": "盾",
+          "label": "農民兵",
+          "tier": 1,
+          "hp": 15
+        },
+        {
+          "portrait": "watchman",
+          "line": "槍",
+          "label": "夜警",
+          "tier": 1,
+          "hp": 11
+        },
+        {
+          "portrait": "hunter",
+          "line": "弓",
+          "label": "狩人",
+          "tier": 1,
+          "hp": 9
+        }
+      ]
+    },
+    {
+      "origin": "militia",
+      "name": "自警団",
+      "banner_color": "#5a6b3a",
+      "scene": "origin_militia.png",
+      "narration_key": "narration.origins.militia",
+      "narration_lines_ja": [
+        "村を守るために鍬を置いた連中だ。",
+        "剣の握り方は、これから覚える。",
+        "数だけはいる。数が減る前に、",
+        "何人かは使えるようにしたい。"
+      ],
+      "summary_lines_ja": [
+        "素人の 5人。日当は半分。",
+        "ただし ★4 より上には育たない。"
+      ],
+      "rule_short_ja": "決まり：日当が半分。★4までしか育たない",
+      "start_gold": 10,
+      "party_cap_text": "5",
+      "members": [
+        {
+          "portrait": "peasant",
+          "line": "盾",
+          "label": "農民兵",
+          "tier": 1,
+          "hp": 15
+        },
+        {
+          "portrait": "peasant",
+          "line": "盾",
+          "label": "農民兵",
+          "tier": 1,
+          "hp": 15
+        },
+        {
+          "portrait": "watchman",
+          "line": "槍",
+          "label": "夜警",
+          "tier": 1,
+          "hp": 11
+        },
+        {
+          "portrait": "watchman",
+          "line": "槍",
+          "label": "夜警",
+          "tier": 1,
+          "hp": 11
+        },
+        {
+          "portrait": "hunter",
+          "line": "弓",
+          "label": "狩人",
+          "tier": 1,
+          "hp": 9
+        }
+      ]
+    },
+    {
+      "origin": "old_pair",
+      "name": "古参の二人",
+      "banner_color": "#3f4a5a",
+      "scene": "origin_old_pair.png",
+      "narration_key": "narration.origins.old_pair",
+      "narration_lines_ja": [
+        "十年、背中を預けてきた。",
+        "二人なら、たいていの仕事は片付く。",
+        "問題は、たいていでない仕事のほうが、",
+        "金になることだ。"
+      ],
+      "summary_lines_ja": [
+        "長く組んできた、腕の立つ二人。金は無い。"
+      ],
+      "rule_short_ja": "決まり：団は 4人まで",
+      "start_gold": 0,
+      "party_cap_text": "2 → 4",
+      "members": [
+        {
+          "portrait": "shieldbearer",
+          "line": "盾",
+          "label": "盾持ち",
+          "tier": 2,
+          "hp": 23,
+          "old": true
+        },
+        {
+          "portrait": "militia",
+          "line": "槍",
+          "label": "民兵",
+          "tier": 2,
+          "hp": 17,
+          "old": true
+        }
+      ]
+    },
+    {
+      "origin": "archers",
+      "name": "弓兵隊",
+      "banner_color": "#2f5a4a",
+      "scene": "origin_archers.png",
+      "narration_key": "narration.origins.archers",
+      "narration_lines_ja": [
+        "近づかれる前に終わらせる。",
+        "それがうちのやり方だ。",
+        "近づかれたら、どうするか。",
+        "それは、近づかれてから考える。"
+      ],
+      "summary_lines_ja": [
+        "弓だけの小隊。前に立つ者がいない。"
+      ],
+      "rule_short_ja": "決まり：弓の傭兵を雇う金が半額。一斉射撃",
+      "start_gold": 30,
+      "party_cap_text": "3 → 5",
+      "members": [
+        {
+          "portrait": "ranger",
+          "line": "弓",
+          "label": "猟兵",
+          "tier": 2,
+          "hp": 13
+        },
+        {
+          "portrait": "hunter",
+          "line": "弓",
+          "label": "狩人",
+          "tier": 1,
+          "hp": 9
+        },
+        {
+          "portrait": "hunter",
+          "line": "弓",
+          "label": "狩人",
+          "tier": 1,
+          "hp": 9
+        }
+      ]
+    },
+    {
+      "origin": "lone_wolf",
+      "name": "ローンウルフ",
+      "banner_color": "#4a4a52",
+      "scene": "origin_lone_wolf.png",
+      "narration_key": "narration.origins.lone_wolf",
+      "narration_lines_ja": [
+        "団と呼ぶには、一人足りない。",
+        "いや、だいぶ足りない。",
+        "こいつが倒れたら、そこで終わりだ。",
+        "分かりやすくていい。"
+      ],
+      "summary_lines_ja": [
+        "名の知れた歩兵が、ひとりで始める。",
+        "道・カード・技は、最初の野営で選ぶ。"
+      ],
+      "rule_short_ja": "決まり：彼が倒れたら負け。専用の剣と鎧",
+      "start_gold": 30,
+      "party_cap_text": "1 → 3",
+      "members": [
+        {
+          "portrait": "footman",
+          "line": "盾",
+          "label": "歩兵",
+          "tier": 3,
+          "hp": 30
+        }
+      ]
+    },
+    {
+      "origin": "thieves",
+      "name": "夜盗くずれ",
+      "banner_color": "#3a2f4a",
+      "scene": "origin_thieves.png",
+      "narration_key": "narration.origins.thieves",
+      "narration_lines_ja": [
+        "表通りを歩くのは、",
+        "これが初めてだという。",
+        "財布は、紐を短くして",
+        "懐の奥へ入れておけ。"
+      ],
+      "summary_lines_ja": [
+        "裏通り育ちのならず者 2人と、",
+        "前に立つ用心棒の夜警。"
+      ],
+      "rule_short_ja": "決まり：町の店で 1回、品を 1つくすねられる",
+      "start_gold": 50,
+      "party_cap_text": "3 → 5",
+      "members": [
+        {
+          "portrait": "vagrant",
+          "line": "賊",
+          "label": "宿無し",
+          "tier": 1,
+          "hp": 13
+        },
+        {
+          "portrait": "watchman",
+          "line": "槍",
+          "label": "夜警",
+          "tier": 1,
+          "hp": 11
+        },
+        {
+          "portrait": "vagrant",
+          "line": "賊",
+          "label": "宿無し",
+          "tier": 1,
+          "hp": 13
+        }
+      ]
+    },
+    {
+      "origin": "miners",
+      "name": "坑夫の組",
+      "banner_color": "#6b5a3a",
+      "scene": "origin_miners.png",
+      "narration_key": "narration.origins.miners",
+      "narration_lines_ja": [
+        "道具は揃っている。",
+        "金は一枚も無い。",
+        "柵を立てる場所なら、",
+        "どこでも見つけてみせる。"
+      ],
+      "summary_lines_ja": [
+        "坑道の崩落を生き延びた 3人。",
+        "金は、道具に全部使った。"
+      ],
+      "rule_short_ja": "決まり：戦闘の始めに柵が 1つ立つ。金は無い",
+      "start_gold": 0,
+      "party_cap_text": "3 → 5",
+      "members": [
+        {
+          "portrait": "peasant",
+          "line": "盾",
+          "label": "農民兵",
+          "tier": 1,
+          "hp": 15
+        },
+        {
+          "portrait": "laborer",
+          "line": "工",
+          "label": "人足",
+          "tier": 1,
+          "hp": 11
+        },
+        {
+          "portrait": "sapper",
+          "line": "工",
+          "label": "工兵",
+          "tier": 2,
+          "hp": 17
+        }
+      ]
+    },
+    {
+      "origin": "hand_picked",
+      "name": "選り抜きの三人",
+      "banner_color": "#6b5a2a",
+      "scene": "origin_hand_picked.png",
+      "narration_key": "narration.origins.hand_picked",
+      "narration_lines_ja": [
+        "三人とも、俺が選んだ。",
+        "だから、誰のせいにもできない。"
+      ],
+      "summary_lines_ja": [
+        "誰を連れて行くか、",
+        "自分で決めた三人。"
+      ],
+      "rule_short_ja": "決まり：最初の 3人を ★1 から自由に選ぶ",
+      "start_gold": 30,
+      "party_cap_text": "3 → 5",
+      "members": [
+        {
+          "portrait": "unknown",
+          "line": "？",
+          "label": "自由に選ぶ",
+          "tier": "1",
+          "hp": null
+        },
+        {
+          "portrait": "unknown",
+          "line": "？",
+          "label": "自由に選ぶ",
+          "tier": "1",
+          "hp": null
+        },
+        {
+          "portrait": "unknown",
+          "line": "？",
+          "label": "自由に選ぶ",
+          "tier": "1",
+          "hp": null
+        }
+      ]
+    },
+    {
+      "origin": "lottery",
+      "name": "くじ引きの三人",
+      "banner_color": "#7a6a3a",
+      "scene": "origin_lottery.png",
+      "narration_key": "narration.origins.lottery",
+      "narration_lines_ja": [
+        "三人とも、くじで来た。",
+        "誰を恨めばいいのかも、",
+        "くじで決めたい。"
+      ],
+      "summary_lines_ja": [
+        "酒場で引いたくじのとおりに、",
+        "3人を連れて出る。"
+      ],
+      "rule_short_ja": "決まり：顔ぶれはくじ。クリアで名声 ＋20％",
+      "start_gold": 60,
+      "party_cap_text": "3 → 5",
+      "members": [
+        {
+          "portrait": "unknown",
+          "line": "？",
+          "label": "くじで決まる",
+          "tier": "1",
+          "hp": null
+        },
+        {
+          "portrait": "unknown",
+          "line": "？",
+          "label": "くじで決まる",
+          "tier": "1",
+          "hp": null
+        },
+        {
+          "portrait": "unknown",
+          "line": "？",
+          "label": "くじで決まる",
+          "tier": "1",
+          "hp": null
+        }
+      ]
+    },
+    {
+      "origin": "named_band",
+      "name": "名のある者だけの団",
+      "banner_color": "#8a6a2a",
+      "scene": "origin_named_band.png",
+      "narration_key": "narration.origins.named_band",
+      "narration_lines_ja": [
+        "昔の名前だけを持って、",
+        "もう一度、一から。",
+        "名前は、腹の足しにならない。"
+      ],
+      "summary_lines_ja": [
+        "出会った名のある傭兵から",
+        "3人を選ぶ。全員 ★1 から。"
+      ],
+      "rule_short_ja": "決まり：専用の力とカードはそのまま",
+      "start_gold": 30,
+      "party_cap_text": "3 → 5",
+      "members": [
+        {
+          "portrait": "unknown",
+          "line": "？",
+          "label": "名のある傭兵",
+          "tier": "1",
+          "hp": null
+        },
+        {
+          "portrait": "unknown",
+          "line": "？",
+          "label": "名のある傭兵",
+          "tier": "1",
+          "hp": null
+        },
+        {
+          "portrait": "unknown",
+          "line": "？",
+          "label": "名のある傭兵",
+          "tier": "1",
+          "hp": null
+        }
+      ]
+    },
+    {
+      "origin": "greenskin",
+      "name": "緑肌のはぐれ者",
+      "banner_color": "#3a5a2a",
+      "scene": "origin_greenskin.png",
+      "narration_key": "narration.origins.greenskin",
+      "narration_lines_ja": [
+        "群れからはぐれた。",
+        "戻る場所は、もう無い。",
+        "数が減れば弱くなる。",
+        "だから、減らさない。"
+      ],
+      "summary_lines_ja": [
+        "群れからはぐれた、",
+        "ゴブリン 3人とオーク 1人。"
+      ],
+      "rule_short_ja": "決まり：1人ごとに全員の攻撃 ＋1。日当半分",
+      "start_gold": 30,
+      "party_cap_text": "4 → 6",
+      "members": [
+        {
+          "portrait": "goblin_s",
+          "line": "盾",
+          "label": "ゴブリン",
+          "tier": 1,
+          "hp": 15,
+          "job": "農民兵"
+        },
+        {
+          "portrait": "goblin_p",
+          "line": "槍",
+          "label": "ゴブリン",
+          "tier": 1,
+          "hp": 11,
+          "job": "夜警"
+        },
+        {
+          "portrait": "goblin_b",
+          "line": "弓",
+          "label": "ゴブリン",
+          "tier": 1,
+          "hp": 9,
+          "job": "狩人"
+        },
+        {
+          "portrait": "orc",
+          "line": "盾",
+          "label": "オーク",
+          "tier": 2,
+          "hp": 23,
+          "job": "盾持ち"
+        }
+      ]
+    },
+    {
+      "origin": "deserters",
+      "name": "王国の脱走兵",
+      "banner_color": "#2a3a6a",
+      "scene": "origin_deserters.png",
+      "narration_key": "narration.origins.deserters",
+      "narration_lines_ja": [
+        "王の旗を捨てた日から、",
+        "追っ手が付いている。",
+        "隊列の組み方だけは、",
+        "体が覚えている。"
+      ],
+      "summary_lines_ja": [
+        "王の軍を抜けた 3人。",
+        "揃いの装備と、訓練された隊列。"
+      ],
+      "rule_short_ja": "決まり：並び替えが無料。追っ手が来る",
+      "start_gold": 30,
+      "party_cap_text": "3 → 5",
+      "members": [
+        {
+          "portrait": "k_footman",
+          "line": "盾",
+          "label": "歩兵",
+          "tier": 3,
+          "hp": 30
+        },
+        {
+          "portrait": "k_spearman",
+          "line": "槍",
+          "label": "槍兵",
+          "tier": 3,
+          "hp": 25
+        },
+        {
+          "portrait": "k_archer",
+          "line": "弓",
+          "label": "弓兵",
+          "tier": 3,
+          "hp": 22
+        }
+      ]
+    },
+    {
+      "origin": "dead_band",
+      "name": "死者の団",
+      "banner_color": "#3a3a3a",
+      "scene": "origin_dead_band.png",
+      "narration_key": "narration.origins.dead_band",
+      "narration_lines_ja": [
+        "ネクロマンサーは、焚き火の向こうで",
+        "黙っている。倒れるわけにはいかない。",
+        "骨の傭兵は、文句を言わない。",
+        "日当も取らない。"
+      ],
+      "summary_lines_ja": [
+        "ネクロマンサー 1人と、",
+        "その骸骨の傭兵 2人。"
+      ],
+      "rule_short_ja": "決まり：術者が倒れたら終わり。敵を骸骨に",
+      "start_gold": 30,
+      "party_cap_text": "3 → 5",
+      "members": [
+        {
+          "portrait": "skel_s",
+          "line": "盾",
+          "label": "骸骨",
+          "tier": 1,
+          "hp": 15,
+          "job": "農民兵"
+        },
+        {
+          "portrait": "skel_p",
+          "line": "槍",
+          "label": "骸骨",
+          "tier": 1,
+          "hp": 11,
+          "job": "夜警"
+        },
+        {
+          "portrait": "necro",
+          "line": "術",
+          "label": "ネクロマンサー",
+          "tier": 1,
+          "hp": 9
+        }
+      ]
+    },
+    {
+      "origin": "heretics",
+      "name": "異端の生き残り",
+      "banner_color": "#4a3a6a",
+      "scene": "origin_heretics.png",
+      "narration_key": "narration.origins.heretics",
+      "narration_lines_ja": [
+        "娘の歌は、人前では歌わせない。",
+        "人目を避けて、裏道を行く。"
+      ],
+      "summary_lines_ja": [
+        "歌い手の娘と、異端の徒 2人。",
+        "人目を避けて旅をする。"
+      ],
+      "rule_short_ja": "決まり：子守歌で敵が眠る。町の品が少ない",
+      "start_gold": 30,
+      "party_cap_text": "3 → 5",
+      "members": [
+        {
+          "portrait": "singer",
+          "line": "弓",
+          "label": "歌い手の娘",
+          "tier": 2,
+          "hp": 13,
+          "job": "猟兵"
+        },
+        {
+          "portrait": "heretic",
+          "line": "盾",
+          "label": "異端の徒",
+          "tier": 1,
+          "hp": 15,
+          "job": "農民兵"
+        },
+        {
+          "portrait": "heretic",
+          "line": "槍",
+          "label": "異端の徒",
+          "tier": 2,
+          "hp": 17,
+          "job": "民兵"
+        }
+      ]
+    },
+    {
+      "origin": "egg_bearers",
+      "name": "竜の卵を運ぶ団",
+      "banner_color": "#8a7a4a",
+      "scene": "origin_egg_bearers.png",
+      "narration_key": "narration.origins.egg_bearers",
+      "narration_lines_ja": [
+        "卵は、まだ温かい。",
+        "かえるまで、誰にも渡さない。"
+      ],
+      "summary_lines_ja": [
+        "竜を退けた団に託された大きな卵。",
+        "かえるまで運び、守り、育てる。"
+      ],
+      "rule_short_ja": "決まり：卵を守る。割れると攻撃 −2",
+      "start_gold": 30,
+      "party_cap_text": "3 → 5",
+      "members": [
+        {
+          "portrait": "peasant",
+          "line": "盾",
+          "label": "農民兵",
+          "tier": 1,
+          "hp": 15
+        },
+        {
+          "portrait": "watchman",
+          "line": "槍",
+          "label": "夜警",
+          "tier": 1,
+          "hp": 11
+        },
+        {
+          "portrait": "hunter",
+          "line": "弓",
+          "label": "狩人",
+          "tier": 1,
+          "hp": 9
+        }
+      ]
+    },
+    {
+      "origin": "cursed_blade",
+      "name": "呪いの剣の担い手",
+      "banner_color": "#7a2a2a",
+      "scene": "origin_cursed_blade.png",
+      "narration_key": "narration.origins.cursed_blade",
+      "narration_lines_ja": [
+        "剣を拾ったのは、俺だ。",
+        "だから、剣に払うのも、俺からだ。"
+      ],
+      "summary_lines_ja": [
+        "錆びた呪いの剣を拾った男と、",
+        "仲間 2人。剣は、血を吸って育つ。"
+      ],
+      "rule_short_ja": "決まり：とどめのたびに剣が育ち HP が減る",
+      "start_gold": 30,
+      "party_cap_text": "3 → 5",
+      "members": [
+        {
+          "portrait": "cursed",
+          "line": "盾",
+          "label": "剣の持ち主",
+          "tier": 1,
+          "hp": 15,
+          "job": "農民兵"
+        },
+        {
+          "portrait": "watchman",
+          "line": "槍",
+          "label": "夜警",
+          "tier": 1,
+          "hp": 11
+        },
+        {
+          "portrait": "hunter",
+          "line": "弓",
+          "label": "狩人",
+          "tier": 1,
+          "hp": 9
+        }
+      ]
+    }
+  ]
+}

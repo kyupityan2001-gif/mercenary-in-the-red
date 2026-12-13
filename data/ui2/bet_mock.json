@@ -1,0 +1,151 @@
+{
+  "_note": "サーバーなしで動かすための仮データ",
+  "opponents": [
+    {
+      "team": "泥まみれの三羽烏",
+      "owner": "まめだいふく",
+      "hitokoto": "初めての賭け試合です。",
+      "strength": "weak",
+      "difficulty": 2,
+      "members": [
+        "peasant",
+        "watchman",
+        "hunter"
+      ]
+    },
+    {
+      "team": "鉄の鍋蓋団",
+      "owner": "Tetsu_88",
+      "hitokoto": "盾は鍋蓋じゃない。",
+      "strength": "even",
+      "difficulty": 9,
+      "members": [
+        "shieldbearer",
+        "militia",
+        "ranger",
+        "hunter"
+      ]
+    },
+    {
+      "team": "赤い葡萄酒",
+      "owner": "葡萄酒の樽",
+      "hitokoto": "負けたら一杯おごる。",
+      "strength": "strong",
+      "difficulty": 16,
+      "rank_badge": "先週 3位",
+      "members": [
+        "footman",
+        "shieldbearer",
+        "militia",
+        "ranger",
+        "ranger"
+      ]
+    }
+  ],
+  "boons": [
+    {
+      "kind": "medium",
+      "title": "盾の壁",
+      "target": "盾の系統の傭兵 全員",
+      "text": "装甲 ＋6"
+    },
+    {
+      "kind": "medium",
+      "title": "鍛えた槍",
+      "target": "フーゴ",
+      "text": "「突き」2枚が「鋭い突き」になる"
+    },
+    {
+      "kind": "change",
+      "title": "弓を持ち替える",
+      "target": "リーネ",
+      "text": "系統が 弓 → 槍 に変わる（カードも入れ替わる）"
+    },
+    {
+      "kind": "small",
+      "title": "装甲の継ぎ当て",
+      "target": "ガルド",
+      "text": "装甲 ＋3"
+    }
+  ],
+  "ranking": [
+    [
+      1,
+      "黒鉄の旅団",
+      "ルーク",
+      "deserters",
+      "12-0",
+      1860,
+      "負けた覚えがない。"
+    ],
+    [
+      2,
+      "赤い葡萄酒",
+      "葡萄酒の樽",
+      "survivors",
+      "12-1",
+      1720,
+      "負けたら一杯おごる。"
+    ],
+    [
+      3,
+      "灰色の大鴉",
+      "KURO",
+      "archers",
+      "12-2",
+      1540,
+      "近づくな。"
+    ],
+    [
+      4,
+      "月夜の盃",
+      "つきみ",
+      "heretics",
+      "11-3",
+      1310,
+      ""
+    ],
+    [
+      5,
+      "泥と鉄",
+      "どろ団長",
+      "miners",
+      "11-3",
+      1240,
+      ""
+    ],
+    [
+      6,
+      "骨折り損",
+      "ほねほね",
+      "dead_band",
+      "10-3",
+      1120,
+      ""
+    ],
+    [
+      7,
+      "鉄の鍋蓋団",
+      "Tetsu_88",
+      "old_pair",
+      "10-3",
+      1090,
+      ""
+    ],
+    [
+      8,
+      "三本角",
+      "サイ",
+      "greenskin",
+      "9-3",
+      980,
+      ""
+    ]
+  ],
+  "receptionist_lines": {
+    "bet_party": "賭け試合ね！ 参加料は 150金。どの団を出す？／出られるのは、どの団も一度きり。勝っても負けてもね。",
+    "bet_opponent": "帳簿をめくって…「{team}」なら{strength_word}。配当は {pay}金 ね。",
+    "bet_boon_medium": "{n}勝目、おめでとう！ ごほうびは「中強化」か「変化」から1つ。／効くのはこの賭け試合のあいだだけ。よく考えてね。",
+    "tavern_greet": "ひさしぶり、団長さん！／冒険する気になったの？"
+  }
+}

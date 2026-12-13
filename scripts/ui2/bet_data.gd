@@ -1,0 +1,355 @@
+class_name BetData
+extends RefCounted
+# 酒場の賭け試合（管理者モードだけの試作）のデータと決まり。
+# - 遠征を終えた団は、団の記録の「遠征の記録」（history）にある、生き残った傭兵の情報から作る。
+# - 試合の相手・ごほうび・ランキングは、サーバーが無いので data/ui2/bet_mock.json の仮のもの。
+# - どの団も出られるのは一度だけ。団長名とひとことは、出たときのものをその団に残す。
+# - 数値は ui_config.json の bet から読む。
+
+const PATH:= "user://admin_bet.dat"
+const MOCK_PATH:= "res://data/ui2/bet_mock.json"
+const ORIGIN_SCREEN_PATH:= "res://data/ui2/origin_screen.json"
+# ふさわしくない言葉（今は簡単な一覧で伏せ字にする）
+const BANNED:= ["死ね", "殺す", "バカ", "ばか", "クソ", "くそ", "fuck", "shit", "kill yourself"]
+const TEAM_NAMES:= ["灰色の狼", "鉄槌の兄弟", "緑の大口", "錆びた鍋", "夜明けの梟", "泥と麦", "赤い外套", "三本の槍", "古い樽", "風見の鶏"]
+
+static var data:= {}
+# 戦闘のあとに受付嬢が言う台詞（賭け試合の画面を開いたときに出す）
+static var last_line:= ""
+
+
+static func cfg(key: String, fallback: Variant = null) -> Variant:
+	return Admin.cfg("bet." + key, fallback)
+
+
+static func mock() -> Dictionary:
+	return Admin.json(MOCK_PATH)
+
+
+static func fresh() -> Dictionary:
+	return {
+		"profile": { "emblem": 0, "owner": L.t("ui2.bet.default_owner"), "hitokoto": L.t("ui2.bet.default_hitokoto") },
+		"teams": {}, "wallet": int(cfg("start_gold", 420)), "best": 0, "tavern_upgrades": 0, "run": {}, "made": 0,
+	}
+
+
+static func ensure() -> void:
+	if not data.is_empty():
+		return
+	data = fresh()
+	if FileAccess.file_exists(PATH):
+		var file:= FileAccess.open(PATH, FileAccess.READ)
+		var loaded: Variant = file.get_var() if file != null else null
+		if loaded is Dictionary:
+			for key in loaded:
+				data[key] = loaded[key]
+
+
+static func save() -> void:
+	var file:= FileAccess.open(PATH, FileAccess.WRITE)
+	if file != null:
+		file.store_var(data)
+
+
+static func reset() -> void:
+	data = fresh()
+	save()
+
+
+# ---------------------------------------------------------------- 酒場の見た目の段階
+
+static func tavern_upgrades() -> int:
+	ensure()
+	return int(data.get("tavern_upgrades", 0))
+
+
+static func add_tavern_upgrades(n: int) -> void:
+	ensure()
+	data["tavern_upgrades"] = maxi(0, tavern_upgrades() + n)
+	save()
+
+
+static func tavern_level() -> Dictionary:
+	var best: Dictionary = { "lv": 1, "name": "", "need_upgrades": 0 }
+	for level in Admin.cfg("tavern.levels", []):
+		if tavern_upgrades() >= int(level.get("need_upgrades", 0)):
+			best = level
+	return best
+
+
+# ---------------------------------------------------------------- 団長のプロフィール
+
+static func profile() -> Dictionary:
+	ensure()
+	return data["profile"]
+
+
+static func set_profile(emblem: int, owner: String, hitokoto: String) -> void:
+	ensure()
+	data["profile"] = { "emblem": emblem, "owner": clean(owner, int(cfg("profile.owner_name_max", 10))),
+		"hitokoto": clean(hitokoto, int(cfg("profile.hitokoto_max", 16))) }
+	save()
+
+
+static func emblem_color(index: int) -> Color:
+	var colors: Array = cfg("profile.emblem_colors", ["#6b2a26"])
+	return Color(String(colors[clampi(index, 0, colors.size() - 1)]))
+
+
+# 長さをそろえ、ふさわしくない言葉を伏せ字にする
+static func clean(text: String, limit: int) -> String:
+	var out:= text.strip_edges().replace("\n", " ").left(limit)
+	for word in BANNED:
+		var at:= out.to_lower().find(word.to_lower())
+		while at >= 0:
+			out = out.substr(0, at) + L.t("ui2.bet.masked").repeat(word.length()) + out.substr(at + word.length())
+			at = out.to_lower().find(word.to_lower())
+	return out
+
+
+# ---------------------------------------------------------------- 遠征を終えた団
+
+# 出せる団の一覧（新しい順）。遠征の記録から作り、出場済みかどうかなどは data["teams"] に持つ。
+static func teams() -> Array:
+	ensure()
+	Records._ensure_loaded()
+	var list: Array = []
+	var index:= 0
+	for summary in Records.data.get("history", []):
+		if not (summary is Dictionary) or (summary as Dictionary).get("survivors", []).is_empty():
+			continue
+		var id:= team_id(summary)
+		list.append(_team_view(id, summary, index))
+		index += 1
+	for id in data.get("made_teams", {}):
+		list.append(_team_view(id, data["made_teams"][id], index))
+		index += 1
+	return list
+
+
+static func team_id(summary: Dictionary) -> String:
+	var names: Array = summary.get("survivors", []).map(func(one): return String(one.get("name", "")))
+	return "t%d" % hash([summary.get("origin", ""), summary.get("difficulty", 0), summary.get("ended", {}), summary.get("play_seconds", 0), names])
+
+
+static func _team_view(id: String, summary: Dictionary, index: int) -> Dictionary:
+	var state: Dictionary = data["teams"].get(id, {})
+	var name: String = state.get("name", TEAM_NAMES[absi(hash(id)) % TEAM_NAMES.size()])
+	var relics: Array = []
+	for id_relic in summary.get("supplies", []):
+		if id_relic in Supplies.OLD_RELICS and id_relic not in relics:
+			relics.append(id_relic)
+	for one in summary.get("survivors", []):
+		var pack: Dictionary = one.get("pack", {})
+		for key in ["weapon", "armor_item"]:
+			var gear_id:= String(pack.get(key, ""))
+			if gear_id in Supplies.OLD_RELICS and gear_id not in relics:
+				relics.append(gear_id)
+	var date: Dictionary = summary.get("date", summary.get("ended", {}))
+	return {
+		"id": id, "name": name, "origin": String(summary.get("origin", "survivors")), "difficulty": int(summary.get("difficulty", 0)),
+		"members": summary.get("survivors", []), "relics": relics, "cleared": summary.get("cleared", false),
+		"stats": { "kills": _kills(summary), "gold": int(summary.get("gold", 0)), "fallen": summary.get("fallen", []).size(), "date": date },
+		"entered": state.get("entered", false), "result": state.get("result", {}),
+		"owner": state.get("owner", ""), "hitokoto": state.get("hitokoto", ""), "emblem": int(state.get("emblem", -1)),
+		"order": index,
+	}
+
+
+static func _kills(summary: Dictionary) -> int:
+	var stats: Variant = summary.get("stats", {})
+	if stats is Dictionary and (stats as Dictionary).get("kills") is Dictionary:
+		var total:= 0
+		for value in (stats["kills"] as Dictionary).values():
+			total += int(value) if (value is int or value is float) else 0
+		if total > 0:
+			return total
+	return int(summary.get("squares", 0))
+
+
+static func team(id: String) -> Dictionary:
+	for one in teams():
+		if one["id"] == id:
+			return one
+	return {}
+
+
+# 傭兵の情報（記録の pack）から Merc を作り直す
+static func merc_of(member: Dictionary) -> Merc:
+	var pack: Dictionary = member.get("pack", {})
+	if pack.is_empty() or not pack.has("type_id"):
+		var merc:= Merc.new(String(member.get("type_id", "peasant")), String(member.get("name", "")))
+		return merc
+	return SaveGame.unpack_merc(pack.duplicate(true))
+
+
+# 管理者用：試し用の団を作る（遠征の記録がまだ無いときのため）
+static func make_test_team() -> void:
+	ensure()
+	var origins: Array = Admin.json(ORIGIN_SCREEN_PATH).get("origins", [])
+	var pick: Dictionary = origins[int(data.get("made", 0)) % origins.size()] if not origins.is_empty() else {}
+	var survivors: Array = []
+	var taken: Array = []
+	for member in pick.get("members", [{ "portrait": "peasant" }]):
+		var type_id:= _type_of_portrait(String(member.get("portrait", "peasant")))
+		var merc:= MercTypes.make_recruit(taken, clampi(int(member.get("tier", 1)) + 1, 1, 5))
+		if MercTypes.TYPES.has(type_id):
+			merc = Merc.new(type_id, merc.display_name)
+		taken.append(merc.display_name)
+		survivors.append({ "name": merc.called(), "type_id": merc.type_id, "tier": merc.tier, "pack": SaveGame.pack_merc(merc) })
+	var made: Dictionary = data.get("made_teams", {})
+	var id:= "m%d" % int(data.get("made", 0))
+	made[id] = { "origin": pick.get("origin", "survivors"), "difficulty": 3 + int(data.get("made", 0)) % 6, "survivors": survivors,
+		"supplies": Supplies.OLD_RELICS.slice(0, 4), "gold": 300, "fallen": [], "ended": Records.today(), "squares": 40 + randi() % 120, "cleared": true }
+	data["made_teams"] = made
+	data["made"] = int(data.get("made", 0)) + 1
+	save()
+
+
+static func _type_of_portrait(portrait: String) -> String:
+	for type_id in UI2.PORTRAIT_OF:
+		if UI2.PORTRAIT_OF[type_id] == portrait:
+			return type_id
+	return { "k_footman": "footman", "k_spearman": "militia", "k_archer": "ranger", "goblin_s": "shieldbearer", "goblin_p": "militia",
+		"goblin_b": "ranger", "orc": "footman", "skel_s": "shieldbearer", "skel_p": "militia", "necro": "watchman", "singer": "hunter",
+		"heretic": "watchman", "cursed": "footman" }.get(portrait, "peasant")
+
+
+# ---------------------------------------------------------------- 挑戦（12戦）
+
+static func wallet() -> int:
+	ensure()
+	return int(data.get("wallet", 0))
+
+
+static func run() -> Dictionary:
+	ensure()
+	return data.get("run", {})
+
+
+static func in_run() -> bool:
+	return not run().is_empty()
+
+
+static func can_enter(team_view: Dictionary) -> String:
+	if team_view.is_empty():
+		return "none"
+	if team_view.get("entered", false) and cfg("one_entry_per_team", true):
+		return "used"
+	if wallet() < int(cfg("entry_fee", 150)):
+		return "gold"
+	return ""
+
+
+# 参加する。参加料を払い、団長名とひとことをその団に残す。
+static func enter(team_view: Dictionary, relics: Array) -> bool:
+	if can_enter(team_view) != "":
+		return false
+	data["wallet"] = wallet() - int(cfg("entry_fee", 150))
+	var prof:= profile()
+	data["teams"][team_view["id"]] = { "entered": true, "name": team_view["name"], "owner": prof["owner"], "hitokoto": prof["hitokoto"],
+		"emblem": prof["emblem"], "result": {} }
+	data["run"] = { "team": team_view["id"], "relics": relics.slice(0, int(cfg("relic_max", 3))), "results": [], "earned": 0,
+		"boons": [], "phase": "opponent", "offer_seed": randi(), "chosen": 1, "hp": {} }
+	save()
+	return true
+
+
+static func wins() -> int:
+	return run().get("results", []).filter(func(r): return r).size()
+
+
+static func losses() -> int:
+	return run().get("results", []).filter(func(r): return not r).size()
+
+
+static func finished() -> bool:
+	return wins() >= int(cfg("win_cap", 12)) or losses() >= int(cfg("loss_cap", 3))
+
+
+# 次の相手の候補（仮の相手から3つ）。節目の試合では「ふつう」より弱い相手を出さない。
+static func opponents() -> Array:
+	var all: Array = mock().get("opponents", [])
+	var next_fight: int = run().get("results", []).size() + 1
+	var milestone: bool = next_fight in cfg("milestone_only_even_or_stronger", [])
+	var shown: Array = []
+	for one in all:
+		var opp: Dictionary = (one as Dictionary).duplicate(true)
+		if milestone and opp.get("strength", "") == "weak":
+			opp["strength"] = "even"
+		opp["pay"] = payout(String(opp.get("strength", "even")))
+		shown.append(opp)
+	return shown
+
+
+static func payout(strength: String) -> int:
+	var even:= int(cfg("pay_even", 50))
+	return int(round(even * float(cfg("payout_ratio." + strength, 1.0))))
+
+
+# ごほうびの候補（3つ）。3・6・9勝目は中強化か変化、ほかの勝ちは小強化か変化。
+static func boon_offers() -> Array:
+	var medium: bool = wins() in cfg("boon_medium_at_wins", [])
+	var pool: Array = []
+	for one in mock().get("boons", []):
+		var kind:= String(one.get("kind", "small"))
+		if kind == "change" or (kind == "medium") == medium:
+			pool.append(one)
+	# 仮のごほうびが足りないときは、同じ種類の形を少し変えて埋める
+	var base: Array = pool.duplicate()
+	while pool.size() < 3 and not base.is_empty():
+		pool.append(base[pool.size() % base.size()])
+	return pool.slice(0, 3)
+
+
+static func boon_medium_now() -> bool:
+	return wins() in cfg("boon_medium_at_wins", [])
+
+
+# 試合の結果を記録する。勝てば配当をもらい、ごほうびを選ぶ番になる。
+static func note_result(won: bool, pay: int) -> void:
+	var state:= run()
+	state["results"].append(won)
+	if won:
+		state["earned"] = int(state.get("earned", 0)) + pay
+		data["wallet"] = wallet() + pay
+	state["phase"] = "done" if finished() else ("boon" if won else "opponent")
+	state["offer_seed"] = randi()
+	save()
+
+
+static func take_boon(boon: Dictionary) -> void:
+	var state:= run()
+	state["boons"].append(boon)
+	state["phase"] = "opponent"
+	save()
+
+
+# 挑戦を終える。結果を団に残し、自分の最高を更新する。
+static func close_run() -> Dictionary:
+	var state:= run()
+	var result:= { "w": wins(), "l": losses(), "gold": int(state.get("earned", 0)) }
+	if data["teams"].has(state.get("team", "")):
+		data["teams"][state["team"]]["result"] = result
+	data["best"] = maxi(int(data.get("best", 0)), result["gold"])
+	data["run"] = {}
+	save()
+	return result
+
+
+static func arena_stage(wins_now: int) -> Dictionary:
+	for stage in cfg("arena_stages", []):
+		if wins_now >= int(stage.get("wins_from", 0)) and wins_now <= int(stage.get("wins_to", 99)):
+			return stage
+	var stages: Array = cfg("arena_stages", [{ "bg": "arena_stage1" }])
+	return stages[stages.size() - 1]
+
+
+# 自分の団の今のHP（賭け試合のあいだ持ち越す）。無ければ満タン×倍率
+static func ranking(week: String) -> Array:
+	var rows: Array = mock().get("ranking", []).duplicate(true)
+	if week == "last_week":
+		rows.reverse()
+		for i in rows.size():
+			rows[i][0] = i + 1
+	return rows
