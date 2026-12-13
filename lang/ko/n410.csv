@@ -1,0 +1,68 @@
+key,ko
+card.nb_trail.name,짐승길
+card.nb_secret_keg.name,비장의 통
+card.nb_last_stab.name,여운의 일격
+card.nb_pilfer.name,슬쩍하기
+notable.elsa.title,사냥꾼 우두머리
+notable.elsa.power,산의 규율
+notable.elsa.power_text,강점: 전투 시작 시 가장 앞의 적 칸과 그 뒤 칸에 덫(걸리면 10 피해·속박 1)을 놓는다. 본인 함정의 피해 ＋6\n약점: 사람 싫음. 최대 HP 0.6배. 공격 카드를 갖지 않는다(기본 카드의 공격을 뺀다)
+notable.elsa.about,곰도 늑대도 이 여자의 덫이 어디 있는지 모른다. 알았을 땐 이미 늦다.
+notable.elsa.condition,어느 마을에서나
+notable.elsa.hint,덫 냄새가 나는 여자가 있다고 한다
+notable.elsa.lines.hire,발밑을 보며 걸어. 내 덫은 적과 아군을 가리지 않으니까
+notable.elsa.lines.promote,산짐승보다 사람이 더 잘 걸리네
+notable.elsa.lines.ally_fall,……그래서 무리 짓는 게 싫다니까
+notable.elsa.lines.fall,이번엔 내가 걸렸나
+notable.klaus.title,외귀
+notable.klaus.power,화약광
+notable.klaus.power_text,"강점: 본인이 단 화약통의 폭발 피해 1.6배. 전투 시작 시 손패에 ""화약통""을 1장 더한다(그 전투만·비용 0·소멸)\n약점: 본인이 단 통이 터질 때마다 본인도 4 피해를 받는다(방어도로 막을 수 있다)"
+notable.klaus.about,왼쪽 귀는 젊을 때 통에 두고 왔다. 오른쪽 귀도 슬슬 수상하다.
+notable.klaus.condition,2번째 지도부터의 마을
+notable.klaus.hint,주점 뒤에서 가끔 뭔가가 터진다
+notable.klaus.lines.hire,"뭐? 안 들려. ……고용? 좋아, 화끈하게 가자고"
+notable.klaus.lines.promote,더 큰 통을 내놔
+notable.klaus.lines.ally_fall,……미안. 너무 가까웠나
+notable.klaus.lines.fall,마지막 통은…… 나한테 달아 버렸군
+notable.nina.title,그림자 없는
+notable.nina.power,그림자 없음
+notable.nina.power_text,강점: 전투 시작 시 은신을 2 얻는다. 【배후】로 주는 피해 1.7배\n약점: 【배후】가 아닌 공격의 피해 0.5배. 은신하지 않았을 때 받는 피해 1.5배
+notable.nina.about,이름을 들은 자는 많다. 얼굴을 보고 살아 있는 자는 적다.
+notable.nina.condition,2번째 지도부터의 마을
+notable.nina.hint,얼굴을 본 자가 없는 여자가 있다고 한다
+notable.nina.lines.hire,돈은 먼저. 얼굴은 안 보는 게 좋아
+notable.nina.lines.promote,그림자가 또 조금 짙어졌어
+notable.nina.lines.ally_fall,앞에 서니까 그렇게 되는 거야
+notable.nina.lines.fall,……얼굴을 보여 버렸네
+notable.benno.title,일곱 손가락
+notable.benno.power,도벽
+notable.benno.power_text,강점: 용병단에 있는 동안 전투에서 이기면 계약금과 별도로 계약금의 20%를 가져온다. 마을에 들어갈 때마다 가게 물건을 1개 공짜로 가져온다(가장 싼 것)\n약점: 손버릇이 나쁘다. 마을에 들어갈 때마다 용병단 골드의 10%가 사라진다
+notable.benno.about,손가락이 1개 모자란 건 옛날에 실수해서다. 그래도 누구보다 손이 빠르다.
+notable.benno.condition,어느 마을에서나
+notable.benno.hint,지갑이 가벼워지는 주점이 있다고 한다
+notable.benno.lines.hire,고용해 주는 거야? 그럼 이건 돌려줄게
+notable.benno.lines.promote,손가락이 모자라도 위로 올라갈 수 있는 법이지
+notable.benno.lines.ally_fall,"저 녀석 지갑…… 아니, 아무것도 아냐"
+notable.benno.lines.fall,마지막에 털려 버렸네
+n410.twin_leave.anselm,혼자선 한 사람 몫도 안 돼. ……잘 있어라
+n410.twin_leave.abel,그 녀석 없는 용병단에는 있을 수 없어
+n410.after.twin_left,{name}은(는) 짝을 잃고 용병단을 떠났다
+n410.calc.first_turns,처음 {n}턴
+n410.calc.not_zero_cost,비용 0 카드는 제외
+n410.calc.vs_dragon_leader,용이나 두목이면
+n410.calc.vs_risen_undead,언데드거나 쓰러진 적이 있는 적이면
+n410.calc.party_faction,{name}의 세력의 적
+n410.calc.in_debt,용병단이 적자인 동안
+n410.calc.proven,진짜가 되었다
+n410.calc.unproven,진짜가 될 때까지
+n410.calc.off_faction,인간·산적·흑기단이 아닌 적
+n410.calc.not_undead,언데드가 아닌 적
+n410.calc.both_twins,2명 모두 살아 있는 동안
+n410.calc.crowd,적이 3체 이상
+n410.calc.not_behind,【배후】가 아닌 공격
+n410.log.start_traps,{name}이(가) 덫을 {n}개 설치해 두었다
+n410.log.keg_self,{name}도 터진 통에 {n}의 상처를 입었다
+n410.card.lifted,벤노의 손버릇
+n410.after.lifted,{name}이(가) 어디선가 {gold} 가져왔다(계약금의 {percent}%)
+n410.benno.heading,벤노의 손버릇
+n410.benno.town_loss,마을에 들어가니 용병단의 골드가 {gold} 줄어 있었다({name}의 손버릇)
+n410.benno.town_take,"{name}이(가) 가게에서 ""{item}""을(를) 가져왔다(공짜)"

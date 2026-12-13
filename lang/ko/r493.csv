@@ -1,0 +1,68 @@
+key,ko
+r493.line.loot,장물 ＋{n}
+r493.line.loot_behind,장물 ＋{n}(【배후】면 ＋{b})
+r493.line.loot_x,장물 ＋X
+r493.line.sly_damage,이 카드가 버려지면 선두의 적에게 {n} 피해
+r493.line.sly_damage_loot,이 카드가 버려지면 선두의 적에게 {n} 피해와 장물 ＋{p}
+r493.line.sly_loot,이 카드가 버려지면 장물 ＋{p}
+r493.line.loot_full,이번 전투에서는 장물이 더 쌓이지 않는다
+r493.line.sly_ping,카드 효과로 손패를 버릴 때마다 선두의 적에게 {n} 피해와 장물 ＋{p}(장물은 1턴에 {max}회까지)
+r493.line.sly_ping_plain,카드 효과로 손패를 버릴 때마다 선두의 적에게 {n} 피해
+r493.line.kill_loot,아군이 적을 쓰러뜨릴 때마다 장물 ＋{n}
+r493.line.bind_plus,속박이 걸린 적에 대한 공격 ＋{n}
+r493.cond.loot,장물 ＋{n}
+r493.line.copy_move,고른 적의 다음 행동을 베껴 사본을 손패에 넣는다
+r493.line.line_pick,계통을 1개 골라 그 계통의 카드를 무작위로 {n}장 손패에 넣는다
+r493.line.line_peek,무작위 계통의 카드를 {n}장 보고 1장을 손패에 넣는다
+r493.line.sleeve,턴 시작 시 무작위 계통의 카드를 {n}장 손패에 넣는다
+r493.line.sleeve_draw,턴 시작 시 무작위 계통의 카드를 {n}장 손패에 넣고 {d}장 뽑는다
+r493.line.mirror,자신이 사본을 쓰면 같은 사본이 1장 손패로 돌아온다(돌아온 사본은 돌아오지 않는다)
+r493.line.temp,이번 턴에만 쓸 수 있다. 쓰지 않고 턴이 끝나면 사라진다
+r493.calc.max_tier,★5의 주인
+r493.calc.at_max_tier,★5라면
+r493.log.vanish,{card}은(는) 사라졌다
+r493.log.loot,{card}: 장물 ＋{n}({now}／{need})
+r493.log.loot_full,{card}: 이번 전투에서는 장물이 더 쌓이지 않는다
+r493.log.gain,{card}: {made}을(를) 손패에 넣었다
+r493.copy_name,사본: {name}
+r493.face_tag.copy,사본
+r493.face_tag.loot,장물
+r493.pick.line_head,{card}: 카드를 훔칠 계통을 고른다
+r493.pick.card_head,{card}: 손패에 넣을 1장을 고른다
+r493.card.sale,장물을 처분한다
+r493.card.sale_text,장물 자루가 가득 찼다. 다음 야영에서 골드·약·희귀한 카드 중 1개를 고른다
+r493.after.sale,장물 자루가 가득 찼다. 다음 야영에서 처분한다
+r493.ui.loot,장물 {n}／{need}
+r493.ui.full_battle,(이번 전투에서는 더 쌓이지 않는다)
+r493.sale.head,장물을 처분한다
+r493.sale.gold,골드 {n}
+r493.sale.gold_text,장물을 팔아 골드로 바꾼다
+r493.sale.potion,약: {name}
+r493.sale.potion_full,도구 자루가 가득 찼다
+r493.sale.card,희귀한 카드
+r493.sale.card_text,3장 중 1장을 도둑의 덱에
+r493.sale.card_head,도둑의 덱에 넣을 카드를 고른다
+r493.sale.back,돌아가기
+r493.sale.who_head,{card}을(를) 넣을 덱을 고른다
+r493.sale.who,{name} ★{tier}
+r493.sale.got_gold,장물을 처분했다: 골드 ＋{n}
+r493.sale.got_potion,장물을 처분했다: {name}
+r493.sale.got_card,장물을 처분했다: {name}의 덱에 {card}
+card.rgt_lift_move.name,가로채는 손
+card.rgt_reach.name,손을 뻗는다
+card.rgt_appraise.name,물건 감정
+card.rgtr_mirror.name,거울 베끼기
+card.tech_rg_sleeve_3.name,숨긴 소매
+card.tech_rg_sleeve_4.name,숨긴 소매
+card.tech_rg_sleeve_5.name,숨긴 소매
+card.tech_rg_scavenge_3.name,시체를 뒤진다
+card.tech_rg_scavenge_4.name,시체를 뒤진다
+card.tech_rg_scavenge_5.name,시체를 뒤진다
+technique.rg_sleeve.name,숨긴 소매
+technique.rg_sleeve.summary,매 턴 다른 계통의 카드를 훔친다
+technique.rg_sleeve.flavor,소매 속에는 늘 누군가의 손이 들어 있다. 주인은 기억하지 못한다.
+technique.rg_scavenge.name,시체를 뒤진다
+technique.rg_scavenge.summary,쓰러뜨려 보물의 단서를 모은다
+technique.rg_scavenge.flavor,죽은 자는 불평하지 않는다. 지도 조각은 대개 품속 깊은 곳에 있다.
+glossary.stolen_card.name,사본
+glossary.stolen_card.text,"도적의 길이 손패에 넣는 적 행동의 사본과 다른 계통의 카드. 이번 턴에만 비용 0으로 쓸 수 있고, 쓰면 소멸한다. 쓰지 않고 턴이 끝나면 사라진다."
