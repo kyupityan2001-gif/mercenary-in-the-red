@@ -1,0 +1,88 @@
+key,ko
+technique.necro_cling.name,달라붙어라
+technique.necro_cling.summary,해골을 적에게 달라붙게 해 속박한다(영혼으로 강해진다)
+technique.necro_cling.flavor,뼈의 팔은 피로를 모른다. 놓으라는 명령이 있을 때까지 절대 놓지 않는다.
+technique.necro_mad_bone.name,미쳐 날뛰는 뼈
+technique.necro_mad_bone.summary,해골 1체를 폭주시켜 공격 횟수를 늘린다(영혼으로 강해진다)
+technique.necro_mad_bone.flavor,부서질 때까지 휘두른다. 부서지면 그걸로 끝이다.
+technique.necro_beckon.name,죽은 자의 부름
+technique.necro_beckon.summary,영혼을 써서 적을 해골 아군으로 만든다(영혼으로 강해진다)
+technique.necro_beckon.flavor,죽기를 기다릴 필요는 없다. 이리 오라고 부르면 된다.
+technique.necro_veil.name,시체의 장막
+technique.necro_veil.summary,양옆을 해골로 굳히면 노려지지 않는다(영혼으로 강해진다)
+technique.necro_veil.flavor,뼈의 벽 너머로 술자의 모습은 보이지 않는다.
+technique.necro_drain.name,생명을 옮기다
+technique.necro_drain.summary,적의 생명을 빨아들여 자신의 HP를 회복한다(영혼으로 강해진다)
+technique.necro_drain.flavor,줄어든 만큼은 다른 데서 채우면 된다.
+technique.necro_bone_storm.name,뼈의 폭풍
+technique.necro_bone_storm.summary,해골 전원이 적 전원에게 베어 든다(영혼으로 강해진다)
+technique.necro_bone_storm.flavor,호령 한 번에 뼈란 뼈가 일제히 튀어 오른다.
+status.necro_cling.name,달라붙기
+status.necro_cling.text,"카드가 ""조르기""로 바뀌어 달라붙은 적에게 맞는다.\n적의 차례 시작 시 달라붙은 적과 자신에게 피해. 어느 한쪽이 쓰러지면 떨어진다."
+status.necro_cling.enemy_text,해골이 달라붙어 공격이 멈춘다(보스 두목은 멈추지 않는다).\n차례 시작 시 이 적과 해골에게 피해. 어느 한쪽이 쓰러지면 떨어진다.
+status.short.necro_cling,달라붙기: 공격하지 않는다
+status.necro_mad.name,폭주
+status.necro_mad.text,"공격이 1회 더 맞고, 맞을 때마다 수치만큼 HP가 준다.\n전투 동안 지속된다. HP 0이면 무너진다."
+status.short.necro_mad,폭주: 1회 더 맞는다
+r489.calc.mad,미쳐 날뛰는 뼈
+r489.block.no_cling,달라붙어 있는 적이 없다
+r489.block.beckon_boss,보스 두목에게는 통하지 않는다
+r489.block.beckon_elite,보스 두목과 정예에게는 통하지 않는다
+r489.pick.cling_head,{card}: 달라붙을 해골을 고른다
+r489.log.mad,{name}이(가) 폭주했다(공격이 1회 더 맞는다. 맞을 때마다 HP −{n})
+r489.log.bone_storm,{card}: 해골들이 {n}회 베어 들었다
+r489.log.cling,{name}이(가) {enemy}에게 달라붙었다
+r489.fx.cling,달라붙기
+r489.log.cling_tick,{name}이(가) {enemy}을(를) 조른다({enemy}에게 {n}·{name}에게 {m})
+r489.log.release,{name}이(가) {enemy}에게서 떨어졌다
+r489.log.drain,{name}의 HP가 {n} 회복되었다
+r489.log.beckon,{enemy}이(가) 해골이 되어 {name}(으)로 합류했다
+r489.log.beckon_temp,{enemy}이(가) 해골이 되어 {name}(으)로 합류했다(용병단이 가득 차서 이번 전투 동안만)
+r489.skip.beckoned,해골이 되었다
+r489.skip.cling_died,졸려서 쓰러졌다
+r489.log.veil_block,시체의 장막: 양옆의 해골에게 방어도 {n}
+r489.camp.button_tip_bone,영혼을 쓴다(해골의 HP 회복·카드 강화·★ 올리기·뼈 거인 만들기·키우기)
+r489.camp.giant_hint,거인을 만들 수 있다
+r489.camp.giant_hint_tip,"뼈 거인을 만들 수 있다(해골 2체와 영혼으로. 눌러서 ""뼈를 꿰매 붙인다"")"
+card.tech_necro_cling_3.name,달라붙어라
+card.tech_necro_cling_3.extra,"해골이 적에게 달라붙어 속박한다. 매 턴 적에게 4, 해골에게 4 피해. 해골의 카드는 조르기로 바뀐다"
+card.tech_necro_cling_4.name,달라붙어라
+card.tech_necro_cling_4.extra,"해골이 적에게 달라붙어 속박한다. 매 턴 적에게 6, 해골에게 3 피해. 해골의 카드는 조르기로 바뀐다"
+card.tech_necro_cling_5.name,달라붙어라
+card.tech_necro_cling_5.extra,"해골이 적에게 달라붙어 속박한다. 매 턴 적에게 8, 해골에게 2 피해. 해골의 카드는 조르기로 바뀐다"
+card.tech_necro_mad_bone_3.name,미쳐 날뛰는 뼈
+card.tech_necro_mad_bone_3.extra,해골 1체가 폭주해 공격이 1회 더 맞는다. 맞을 때마다 해골의 HP −3
+card.tech_necro_mad_bone_4.name,미쳐 날뛰는 뼈
+card.tech_necro_mad_bone_4.extra,"해골 1체가 폭주해 공격 ＋2, 1회 더 맞는다. 맞을 때마다 해골의 HP −2"
+card.tech_necro_mad_bone_5.name,미쳐 날뛰는 뼈
+card.tech_necro_mad_bone_5.extra,"해골 1체가 폭주해 공격 ＋3, 1회 더 맞는다. 맞을 때마다 해골의 HP −1"
+card.tech_necro_beckon_3.name,죽은 자의 부름
+card.tech_necro_beckon_3.extra,영혼을 15 쓴다. 보스와 정예 이외의 적 1체를 해골로 만들어 아군으로 삼는다
+card.tech_necro_beckon_4.name,죽은 자의 부름
+card.tech_necro_beckon_4.extra,영혼을 12 쓴다. 보스와 정예 이외의 적 1체를 해골로 만들어 아군으로 삼는다
+card.tech_necro_beckon_5.name,죽은 자의 부름
+card.tech_necro_beckon_5.extra,영혼을 9 쓴다. 보스 이외의 적 1체를 해골로 만들어 아군으로 삼는다
+card.tech_necro_veil_3.name,시체의 장막
+card.tech_necro_veil_3.extra,"양옆이 해골이면 네크로맨서는 노려지지 않고, 전체 공격도 맞지 않는다"
+card.tech_necro_veil_4.name,시체의 장막
+card.tech_necro_veil_4.extra,"양옆이 해골이면 네크로맨서는 노려지지 않고, 전체 공격도 맞지 않는다. 턴 시작 시 양옆의 해골에게 방어도 4"
+card.tech_necro_veil_5.name,시체의 장막
+card.tech_necro_veil_5.extra,"양옆이 해골이면 네크로맨서는 노려지지 않고, 전체 공격도 맞지 않는다. 턴 시작 시 양옆의 해골에게 방어도 4"
+card.tech_necro_drain_3.name,생명을 옮기다
+card.tech_necro_drain_3.extra,준 만큼 HP가 회복된다. 피해를 올리는 효과는 절반만 적용된다
+card.tech_necro_drain_4.name,생명을 옮기다
+card.tech_necro_drain_4.extra,준 만큼 HP가 회복된다. 피해를 올리는 효과는 절반만 적용된다
+card.tech_necro_drain_5.name,생명을 옮기다
+card.tech_necro_drain_5.extra,준 만큼 HP가 회복된다. 피해를 올리는 효과는 절반만 적용된다
+card.tech_necro_bone_storm_3.name,뼈의 폭풍
+card.tech_necro_bone_storm_3.extra,해골 전원이 적 전원에게 1회씩 3 피해
+card.tech_necro_bone_storm_4.name,뼈의 폭풍
+card.tech_necro_bone_storm_4.extra,해골 전원이 적 전원에게 1회씩 4 피해
+card.tech_necro_bone_storm_5.name,뼈의 폭풍
+card.tech_necro_bone_storm_5.extra,해골 전원이 적 전원에게 1회씩 5 피해
+card.tech_necro_strangle_3.name,조르기
+card.tech_necro_strangle_3.extra,달라붙은 적에게 맞는다
+card.tech_necro_strangle_4.name,조르기
+card.tech_necro_strangle_4.extra,달라붙은 적에게 맞는다
+card.tech_necro_strangle_5.name,조르기
+card.tech_necro_strangle_5.extra,달라붙은 적에게 맞는다

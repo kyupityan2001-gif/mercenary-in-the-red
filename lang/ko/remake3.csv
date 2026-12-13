@@ -1,0 +1,81 @@
+key,ko
+card.cond_word.self_rear,자신이 최후미
+card.cond_phrase.self_rear,자신이 가장 뒤면
+remake.cond.arrows,손패에 【화살】 {n}장
+remake.cond.push_one,맞은 적을 1칸 뒤로
+remake.cond.poison_all,적 전원에게 독 {n} 부여
+remake.cond.poison_others,다른 적 전원에게도 독 {n} 부여
+remake.cond.per_mark,＋급소 표식의 수×{n}(표식은 남는다)
+remake.x.hits1,같은 적에게 {n} 피해를 (X＋1)회
+remake.x.hits1_face,X＋1회 공격
+remake.line.arrows_crew,손패에 【화살】을 ({who}의 인원수＋{n})장 더한다
+remake.line.arrows_times,이번 턴 쓴 【화살】의 수를 곱한다(최대 {max})
+remake.line.bundle,"손패의 【화살】을 전부 같은 적에게 쏜다. 1발째는 {n} 피해, 2발째부터 1발마다 ＋1"
+remake.line.spread,다른 적 전원에게 이 적과 같은 만큼의 독을 부여(1체에 최대 {n})
+remake.line.choke,이번 턴 아군이 카드를 쓸 때마다 이 적은 HP를 {n} 잃는다
+remake.line.random_poison,무작위 적에게 독 {n}을(를) {times}회 부여
+remake.line.pass_status,맞힌 적에게 {status}을(를) {n} 부여
+remake.line.pass_hit_status,맞을 때마다 {status}을(를) {n} 부여
+remake.line.trap_poison,다음에 함정에 다친 적에게 독 {n} 부여(쓸 때까지 남는다)
+remake.line.corpse_burst,이번 전투에서 이 적이 쓰러지면 그 적 최대 HP 절반의 피해를 다른 적 전원에게
+remake.line.marks_crew,급소 표식을 (용병단 인원수×{n}) 단다
+remake.line.marks_times,급소 표식의 수를 곱한다(표식은 사라진다)
+remake.line.arrow_ping,【화살】을 쓸 때마다 무작위 적에게 {n} 피해
+remake.line.poison_keep,적의 독은 효과가 나도 줄지 않는다
+remake.line.poison_weak,아군이 적에게 독을 걸 때마다 그 적에게 약화 {n} 부여
+remake.line.hit_mark,자신의 공격이 맞을 때마다 급소 표식을 {n} 단다
+remake.line.true_sight,자신의 공격은 은신·회피·견고를 무시한다
+remake.line.bow_ping,활 계통 아군이 공격 카드를 쓸 때마다 적 전원에게 (활 계통 인원수×{n}) 피해(1턴에 {max}회까지)
+remake.calc.arrows_times,{card}(【화살】 {n})
+remake.log.spread,{card}: 다른 적 전원에게 독 {n}
+remake.log.bundle,{name}은(는) 【화살】을 {n}발 한꺼번에 쏘았다
+remake.log.ping,{card}: {enemy}에게 {n}
+remake.log.choke,{card}: {enemy}은(는) HP를 {n} 잃었다
+remake.log.trap_poison,독 함정: {enemy}에게 독 {n}
+remake.log.burst,{enemy}의 시체가 파열했다(다른 적 전원에게 {n})
+card.bw_open_quiver.name,화살통을 연다
+card.bw_rain.name,쏟아지는 화살
+card.bw_hurry.name,화살을 서두른다
+card.bwc_shield_cover.name,방패 그늘에서 쏜다
+card.bwc_broken_line.name,무너진 대열로
+card.bwc_banner_volley.name,호령의 일제 사격
+card.bwc_sword_cover.name,베어 들기 엄호
+card.bwc_hobble.name,발을 쏘아 멈춘다
+card.bwc_over_fence.name,울타리 위에서
+card.bwc_share.name,화살을 나눈다
+card.bwc_rain_like.name,비처럼
+card.bwc_rear.name,후열의 화살
+card.bwr_quiver.name,다함 없는 화살통
+card.bwr_bundle.name,묶음 쏘기
+card.bwr_rain_bow.name,비를 부르는 활
+card.sd_spread_wide.name,독을 퍼뜨린다
+card.sd_choke.name,조여드는 독
+card.sd_splash.name,독 튀기기
+card.sdc_pouch.name,독 주머니를 건넨다
+card.sdc_spear_tip.name,창끝에 독
+card.sdc_blade.name,칼날에 독
+card.sdc_rot.name,썩은 상처
+card.sdc_arrows.name,독화살을 나눠 준다
+card.sdc_trap.name,독 함정
+card.sdc_shield_shade.name,수비 그늘에서 다진다
+card.sdc_share.name,독 돌려 쓰기
+card.sdc_eye.name,독으로 멈추고 눈으로 쏜다
+card.sdr_abyss.name,독의 늪
+card.sdr_burst.name,시체의 파열
+card.sdr_eclipse.name,좀먹는 그림자
+card.sn_see_vital.name,급소를 꿰뚫어 보다
+card.sn_pierce_mark.name,표식을 꿰뚫다
+card.snc_guarded.name,보호받으며 노린다
+card.snc_see_break.name,무너짐을 본다
+card.snc_signal.name,조준의 신호
+card.snc_cut_mark.name,벤 상처를 노린다
+card.snc_crack.name,갈라진 틈을 쏜다
+card.snc_tell_back.name,배후를 알려 준다
+card.snc_two_aim.name,둘이서 노린다
+card.snc_cross.name,십자 사선
+card.snc_all_mark.name,모두의 눈
+card.snr_hawk.name,매의 눈빛
+card.snr_last.name,마지막 한 발
+card.snr_sight.name,천리안
+card.cm_pick_arrows.name,화살 줍기
+card.cmr_sky.name,하늘을 덮다

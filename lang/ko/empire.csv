@@ -1,0 +1,88 @@
+key,ko
+enemy.faction.empire,제국 기사단
+enemy.im_knight.name,제국 기사
+enemy.im_black_knight.name,흑철의 기사
+enemy.im_cuirassier.name,제국 중기병
+enemy.im_arbalest.name,제국 연노병
+enemy.im_artificer.name,제국 공장
+enemy.im_eagle.name,제국 독수리 기수
+enemy.im_grandmaster.name,기사단장
+enemy.im_knight.pattern.0.label,횡베기
+enemy.im_knight.pattern.2.label,판금 쪼개기
+enemy.im_black_knight.pattern.0.label,흑철의 대횡베기
+enemy.im_black_knight.pattern.2.label,갑옷 관통 삼연격
+enemy.im_cuirassier.pattern.0.label,돌격
+enemy.im_arbalest.pattern.0.label,연사
+enemy.im_artificer.pattern.0.label,리벳을 다시 박다
+enemy.im_artificer.pattern.1.label,톱니바퀴 쇠뇌
+enemy.im_artificer.pattern.2.label,갑옷을 잇다
+enemy.im_eagle.pattern.0.label,독수리 깃발을 든다
+enemy.im_grandmaster.pattern.0.label,호령
+enemy.im_grandmaster.pattern.2.label,단장의 검
+enemy.trait.veteran,역전: 매 턴 시작 시 힘 ＋1. 약화·취약·혼절·속박은 절반(내림)만 들어간다
+enemy.trait_name.veteran,역전
+enemy.trait.riposte,반격 {n}: 근접 공격으로 맞을 때마다 때린 용병에게 {n} 피해. 원거리·함정·화약통·독에는 반격하지 않는다
+enemy.trait_name.riposte,반격
+empire.trait.veteran,역전: 매 턴 시작 시 힘 ＋1. 약화·취약·혼절·속박은 절반(내림)만 들어간다
+empire.trait.riposte,반격 {n}: 근접 공격으로 맞을 때마다 때린 용병에게 {n} 피해. 원거리·함정·화약통·독에는 반격하지 않는다
+empire.aim.front,앞 {n}명
+empire.aim.back,뒤 {n}명
+empire.aim.scatter,무작위
+empire.act.spread,조준: {aim}
+empire.act.push_front,선두를 1칸 뒤로
+empire.act.allies_armor,동료 전원의 장갑을 {n} 회복
+empire.act.ally_armor,장갑이 가장 줄어든 동료의 장갑을 {n} 회복
+empire.act.command_all,호령(다른 동료 전원이 한 번 더 움직인다)
+empire.intent.spread_text.front,용병단의 선두부터 {n}명에게 각각 같은 공격을 맞힌다. 울타리는 통과한다.
+empire.intent.spread_text.back,용병단의 최후미부터 {n}명에게 각각 같은 공격을 맞힌다. 울타리는 통과한다.
+empire.intent.spread_text.scatter,1발마다 살아 있는 용병 중에서 무작위로 상대를 고른다. 울타리는 통과한다.
+empire.intent.push_front_text,공격 후 용병단 선두의 용병을 1칸 뒤로 물린다(2번째와 자리를 바꾼다).
+empire.intent.allies_armor_text,동료 전원의 장갑을 처음 수치를 상한으로 회복한다.
+empire.intent.ally_armor_text,장갑이 가장 줄어든 동료 1체의 장갑을 처음 수치를 상한으로 회복한다.
+empire.intent.command_all_text,다른 동료 전원을 즉시 한 번 더 움직인다.
+empire.msg.pushed,{name}이(가) 뒤로 밀려났다.
+empire.msg.allies_armor,{display_name}이(가) 동료의 갑옷을 고쳤다.
+empire.msg.no_mend,{display_name}은(는) 고칠 갑옷을 찾았다.
+empire.msg.command_all,{display_name}의 호령!
+empire.log.ordered,(호령으로)
+empire.log.riposte,{enemy}의 반격: {name}에게 {n}
+empire.named,{type} {name}
+empire.short.im_knight,제국 기사
+empire.short.im_black_knight,흑철의 기사
+empire.short.im_cuirassier,중기병
+empire.short.im_arbalest,연노병
+empire.short.im_artificer,공장
+empire.short.im_eagle,독수리 기수
+empire.short.im_grandmaster,기사단장
+empire.notice,"제국 기사단——한 명 한 명이 역전의 용사다. 장갑이 두껍고, 공장이 갑옷을 고친다. 공장부터 쓰러뜨리는 것이 좋다."
+empire.camp_hint,"장갑이 두껍고, 공장이 장갑을 회복시킨다. 공장부터 쓰러뜨리는 것이 좋다. 모두 역전(상태 이상 절반·매 턴 힘 ＋1)"
+empire.codex_appears,등장 장소: 끝없는 연전(10·20·30전째와 그 회차)
+empire.codex_veil,끝없는 연전 너머에서
+endless.power_note,. 적의 강함 ×{power}
+endless.info.power,적의 강함
+endless.info.power_text,×{power}(최대 HP·공격·장갑. 1전마다 ×1.06)
+endless.info.power_surge,×{power}(최대 HP·공격·장갑. 여기서부터는 1전마다 2배)
+endless.info.loop_only,{loop}회차(표의 1전째부터 같은 면면)
+endless.notice.title,알림
+endless.surge_notice,여기서부터는 1전마다 적이 2배가 된다.
+empire.flavor.im_knight.1,산맥 너머 제국에서 온 기사. 검은 판금에 금 테두리. 녹슬지 않는 강철이라고 한다. 왕국의 갑옷보다 한 단계 새롭다.
+empire.flavor.im_knight.2,"한 명이 한 부대 몫이라 생각하고 맞서라. 횡베기는 앞의 두 명을 동시에 베고, 때리면 되받아친다. 갑옷을 부수는 수나 멀리서 쏘는 수를 준비하라."
+empire.flavor.im_knight.3,제국의 갑옷 기술은 천 년 전 옛 나라에서 전해진 것이라 한다. 왕국이 잃어버린 것을 산 너머는 계속 갈고닦아 왔다.
+empire.flavor.im_black_knight.1,제국 기사 중에서도 이름난 자만이 입는 흑철의 갑옷. 보통 기사보다 머리 하나는 크다.
+empire.flavor.im_black_knight.2,앞의 세 명을 한꺼번에 벤다. 싸움이 길어질수록 솜씨가 오르는 건 다른 제국 사람과 같다. 먼저 갑옷을 벗겨 내지 못하면 진다.
+empire.flavor.im_black_knight.3,흑철의 기사는 이름을 버리고 번호로 불린다고 한다. 이름이 불리는 건 죽었을 때뿐이다.
+empire.flavor.im_cuirassier.1,흉갑을 입은 제국 중기병. 말까지 판금으로 감쌌다. 밀어도 당겨도 움직이지 않는다.
+empire.flavor.im_cuirassier.2,"돌격은 용병단 전원에게 닿고, 선두를 뒤로 밀어낸다. 대열이 흐트러진 뒤의 대비를 먼저 생각해 둬라."
+empire.flavor.im_cuirassier.3,북쪽의 재앙을 잠재운 용병단의 소문을 제국은 반신반의하며 들었다. 그리고 이 기병들을 산 너머에서 보내왔다.
+empire.flavor.im_arbalest.1,톱니바퀴로 감아올리는 제국의 연노. 한 번에 여러 발을 쏜다. 조준은 하지 않는다. 수로 맞힌다.
+empire.flavor.im_arbalest.2,화살은 1발마다 누구에게 날아갈지 모른다. 수비를 1명에게 굳혀도 다른 자가 깎인다. 몸이 약한 자부터 쓰러뜨리는 것이 좋다.
+empire.flavor.im_arbalest.3,연노의 톱니바퀴는 옛 나라 유물의 톱니바퀴와 이의 수까지 같다고 한다. 우연이 아니라고 공병은 말했다.
+empire.flavor.im_artificer.1,제국의 공장. 전장에서 리벳을 다시 박고 동료의 갑옷을 잇는다. 톱니바퀴 장치의 쇠뇌도 지녔다.
+empire.flavor.im_artificer.2,공장이 살아 있는 동안은 깎은 장갑이 다시 돌아온다. 가장 먼저 쓰러뜨려야 할 것은 가장 약해 보이는 이 자다.
+empire.flavor.im_artificer.3,공장의 공구함에는 읽을 수 없는 글자의 메모가 들어 있었다. 옛 나라의 글자와 무척 닮아 있었다.
+empire.flavor.im_eagle.1,금 독수리를 드는 제국의 기수. 깃발이 오를 때마다 기사들의 팔에 힘이 들어간다.
+empire.flavor.im_eagle.2,동료 전원에게 힘과 수비를 나눠 준다. 내버려 두면 기사들을 감당할 수 없게 된다. 기수부터 쓰러뜨릴 수단이 있다면 써라.
+empire.flavor.im_eagle.3,독수리 깃발은 제국 밖으로 나간 적이 한 번도 없다고 한다. 그것이 북쪽 변경까지 와 있다.
+empire.flavor.im_grandmaster.1,제국 기사단의 장. 한 번 호령하면 모든 기사가 한 번 더 움직인다. 자신도 두 번 움직인다.
+empire.flavor.im_grandmaster.2,"호령의 차례를 세어 둬라. 두목을 쓰러뜨리면 이기지만, 갑옷이 두꺼워 좀처럼 쓰러지지 않는다. 뒤의 두 명을 지킬 수단을 먼저 준비하라."
+empire.flavor.im_grandmaster.3,"단장은 검을 거두며 말했다. ""북쪽의 힘이라는 걸 확인하러 왔다."" 확인한 뒤 어떻게 할지는 말하지 않았다."
