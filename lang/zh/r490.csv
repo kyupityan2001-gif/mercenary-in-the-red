@@ -1,0 +1,123 @@
+key,zh
+technique.necro_last_cry.name,临终呐喊
+technique.necro_last_cry.summary,让骷髅崩塌，免费使用该骷髅的全部牌（随灵魂变强）
+technique.necro_last_cry.flavor,在碎裂之前，让它把所有能用的都使出来。骨头毫不吝惜。
+technique.necro_bone_bullet.name,骨弹
+technique.necro_bone_bullet.summary,让骷髅崩塌并射出。骷髅越大越痛（随灵魂变强）
+technique.necro_bone_bullet.flavor,子弹不够，就装填骨头。
+technique.necro_reaper_scythe.name,死神之镰
+technique.necro_reaper_scythe.summary,收割敌人全员。越虚弱的敌人砍得越深，获得的灵魂也越多（随灵魂变强）
+technique.necro_reaper_scythe.flavor,收割时节的麦子，被镰刀的重量压倒。
+technique.necro_death_chain.name,死亡连锁
+technique.necro_death_chain.summary,致命一击跳向下一个敌人（随灵魂变强）
+technique.necro_death_chain.flavor,一个死亡，会呼唤旁边的死亡。
+technique.necro_hades_avatar.name,冥府化身
+technique.necro_hades_avatar.summary,使用灵魂，本场战斗期间牌变为 1.5倍（随灵魂变强）
+technique.necro_hades_avatar.flavor,脱下人皮，冥府的颜色就透了出来。
+technique.necro_bone_proxy.name,替身之骨
+technique.necro_bone_proxy.summary,本该倒下的一击，由骷髅代为承受并崩塌（随灵魂变强）
+technique.necro_bone_proxy.flavor,施术者倒下，骨头也就完了。所以骨头先倒下。
+status.necro_bell.name,终焉之钟
+status.necro_bell.text,钟响就会倒下（首领头目 HP 减半）。数值为钟响前的回合数。
+status.short.necro_bell,钟: 响起就倒下
+status.necro_host.name,附身
+status.necro_host.text,死灵法师的灵魂附身，用其牌战斗。\n获胜的话，死灵法师以 HP 1 回来，这个骷髅崩塌。倒下的话挑战结束。
+status.short.necro_host,附身: 倒下就结束
+status.necro_fused.name,大合体
+status.necro_fused.text,攻击牌命中敌人全员。\n战斗结束后恢复原状（减少的 HP 按人数分摊）。倒下的话全员崩塌。
+status.short.necro_fused,大合体: 攻击打全员
+status.necro_avatar.name,冥府化身
+status.necro_avatar.text,牌的伤害和格挡变为 1.5倍。使用灵魂的牌灵魂 −2。战斗期间持续。
+status.short.necro_avatar,化身: 牌 1.5倍
+r490.block.pick_bone,选择骷髅
+r490.block.rebirth_top,不能用于 ★5 骷髅・黑骨骑士・骨巨人
+r490.block.no_room,队列没有空位
+r490.block.two_bones,没有 2个以上骷髅无法使用
+r490.log.last_cry,{name} 的临终呐喊: 使用了 {n}张牌后崩塌
+r490.log.bullet_back,骨弹碎片也命中了 {enemy}（{n}）
+r490.log.chain,死亡连锁: {n} 跳向了 {enemy}
+r490.log.avatar,{name} 变成了冥府化身（牌的伤害・格挡 ×1.5，使用灵魂的牌灵魂 −2）
+r490.log.proxy,替身之骨: {bone} 代替 {name} 崩塌了
+r490.log.legion,不死军团: 本场战斗期间，崩塌的骷髅会在下回合站起来
+r490.log.legion_rise,不死军团: {names} 站了起来
+r490.log.fusion,骨之大合体: {n}个合体为 {name}（HP {hp}）
+r490.log.fusion_fell,骨之大合体崩塌，合体的骷髅全部崩塌
+r490.log.march,死者行军歌: {name} 使用了 {card}
+r490.log.copies,骨之分身: {name} 的 {n}个分身站了起来
+r490.log.rebirth,骨之转生: {name} 变为 ★{tier} 重新站起（学会了 {card}）
+r490.log.bell,终焉之钟开始鸣响（{n}回合后响起）
+r490.log.bell_ring,终焉之钟响了
+r490.log.scale,灵魂天秤: {name} 的 HP {a} ⇄ {enemy} 的 HP {b}
+r490.log.possess,灵魂附身: {necro} 的灵魂附在了 {name} 身上
+r490.log.possess_none,灵魂附身: 没有可附身的骷髅
+r490.log.kingdom,尸之王国: 本场战斗期间，倒下的敌人会作为同伴站起来
+r490.log.kingdom_rise,尸之王国: {name} 作为同伴站了起来
+r490.log.kingdom_act,{name}（尸之王国）对 {enemy} {n}
+r490.log.dance,死亡之舞: 本回合，崩塌的骷髅立即站起来
+r490.log.dance_rise,死亡之舞: {names} 站了起来
+r490.log.dance_end,死亡之舞结束，{names} 崩塌了
+r490.fx.proxy,替身
+r490.fx.possess,附身
+r490.fx.bell,终焉之钟
+r490.fx.fusion,大合体
+r490.after.legion,不死军团: {names} 以一半 HP 回到了团中
+r490.after.fusion,骨之大合体解除，骷髅恢复了原状
+r490.after.possess,{necro} 以 HP 1 回来，{name} 崩塌了
+r490.pick.lastcry_head,{card}: 选择要崩塌的骷髅
+r490.pick.rebirth_head,选择给 {name} 增加的牌
+card.tech_necro_last_cry_3.extra,把1个骷髅的牌全部无费用各使用1次，然后让该骷髅崩塌
+card.tech_necro_last_cry_4.extra,把1个骷髅的牌全部无费用各使用1次，然后让该骷髅崩塌
+card.tech_necro_last_cry_5.extra,把1个骷髅的牌全部无费用各使用1次，然后让该骷髅崩塌。每使用1张牌灵魂＋1
+card.tech_necro_bone_bullet_3.extra,造成崩塌骷髅最大HP 5成的伤害（尸兵则为10）
+card.tech_necro_bone_bullet_4.extra,造成崩塌骷髅最大HP 6成的伤害（尸兵则为10）
+card.tech_necro_bone_bullet_5.extra,造成崩塌骷髅最大HP 7成的伤害。对后方敌人也造成一半
+card.tech_necro_reaper_scythe_3.extra,对HP在一半以下的敌人2倍，4分之1以下则3倍。以此每打倒1个敌人灵魂＋2
+card.tech_necro_reaper_scythe_4.extra,对HP在一半以下的敌人2倍，4分之1以下则3倍。以此每打倒1个敌人灵魂＋2
+card.tech_necro_reaper_scythe_5.extra,对HP在一半以下的敌人2倍，4分之1以下则3倍。以此每打倒1个敌人灵魂＋3
+card.tech_necro_death_chain_3.extra,每当死灵法师或骷髅给予最后一击，该击伤害的一半跳向下一个敌人
+card.tech_necro_death_chain_4.extra,每当死灵法师或骷髅给予最后一击，该击伤害的7成跳向下一个敌人
+card.tech_necro_death_chain_5.extra,每当死灵法师或骷髅给予最后一击，该击伤害的全部跳向下一个敌人
+card.tech_necro_hades_avatar_3.extra,使用20灵魂。本场战斗期间，死灵法师牌的伤害和格挡1.5倍。使用灵魂的牌灵魂−2
+card.tech_necro_hades_avatar_4.extra,使用15灵魂。本场战斗期间，死灵法师牌的伤害和格挡1.5倍。使用灵魂的牌灵魂−2
+card.tech_necro_hades_avatar_5.extra,使用10灵魂。本场战斗期间，死灵法师牌的伤害和格挡1.5倍。使用灵魂的牌灵魂−2。能量＋1
+card.tech_necro_bone_proxy_3.extra,本场战斗中1次，死灵法师受到致命伤害时，HP最多的骷髅代为崩塌
+card.tech_necro_bone_proxy_4.extra,本场战斗中最多2次，死灵法师受到致命伤害时，HP最多的骷髅代为崩塌
+card.tech_necro_bone_proxy_5.extra,本场战斗中最多2次，死灵法师受到致命伤害时，HP最多的骷髅代为崩塌。获得该骷髅最大HP一半的格挡
+card.necro_r_copies.name,骨之分身
+card.necro_r_copies.extra,选择1个骷髅。本场战斗期间，队列所有空位都站上该骷髅的分身。HP减半，牌相同
+card.necro_r_death_dance.name,死亡之舞
+card.necro_r_death_dance.extra,本回合，崩塌的骷髅立即以HP1站起来。回合结束时，站起来的骷髅全部崩塌
+card.necro_r_doom_bell.name,终焉之钟
+card.necro_r_doom_bell.extra,3回合后，敌人全员和骷髅全员倒下（首领HP减半）
+card.necro_r_fusion.name,骨之大合体
+card.necro_r_fusion.extra,本场战斗期间，骷髅全员合体为1个巨大骷髅。HP为合计，牌为全员的牌，攻击命中敌人全员
+card.necro_r_kingdom.name,尸之王国
+card.necro_r_kingdom.extra,本场战斗期间，倒下的敌人以原样作为同伴站起来（HP减半）
+card.necro_r_legion.name,不死军团
+card.necro_r_legion.extra,本场战斗期间，骷髅即使崩塌，也会在下回合开始时以一半HP站起来（无限次）
+card.necro_r_march_song.name,死者行军歌
+card.necro_r_march_song.extra,每回合敌人回合前，骷髅自动使用1张自己的牌
+card.necro_r_possess.name,灵魂附身
+card.necro_r_possess.extra,死灵法师倒下后，附身到1个骷髅上继续战斗。获胜的话，死灵法师以HP1回来，该骷髅崩塌
+card.necro_r_rebirth.name,骨之转生
+card.necro_r_rebirth.extra,让1个骷髅崩塌，当场★＋1重新唤起。HP全部恢复，增加1张牌。永久保留
+card.necro_r_soul_scale.name,灵魂天秤
+card.necro_r_soul_scale.extra,交换死灵法师和1个敌人的HP比例（对首领也有效）
+card.tech_necro_last_cry_3.name,临终呐喊
+card.tech_necro_last_cry_4.name,临终呐喊
+card.tech_necro_last_cry_5.name,临终呐喊
+card.tech_necro_bone_bullet_3.name,骨弹
+card.tech_necro_bone_bullet_4.name,骨弹
+card.tech_necro_bone_bullet_5.name,骨弹
+card.tech_necro_reaper_scythe_3.name,死神之镰
+card.tech_necro_reaper_scythe_4.name,死神之镰
+card.tech_necro_reaper_scythe_5.name,死神之镰
+card.tech_necro_death_chain_3.name,死亡连锁
+card.tech_necro_death_chain_4.name,死亡连锁
+card.tech_necro_death_chain_5.name,死亡连锁
+card.tech_necro_hades_avatar_3.name,冥府化身
+card.tech_necro_hades_avatar_4.name,冥府化身
+card.tech_necro_hades_avatar_5.name,冥府化身
+card.tech_necro_bone_proxy_3.name,替身之骨
+card.tech_necro_bone_proxy_4.name,替身之骨
+card.tech_necro_bone_proxy_5.name,替身之骨

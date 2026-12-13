@@ -1,0 +1,133 @@
+key,zh
+r491.kind.wolf.name,狼骨
+r491.kind.wolf.ability,群体
+r491.kind.wolf.ability_text,每有其他 1个狼骨，攻击 ＋1
+r491.kind.beast.name,巨兽骨
+r491.kind.beast.ability,巨体之势
+r491.kind.beast.ability_text,战斗第一回合，此骨的第一次攻击 2倍
+r491.kind.bird.name,鸟骨
+r491.kind.bird.ability,飞翔
+r491.kind.bird.ability_text,瞄准前方的攻击打不到（只有全体攻击・远程能打到。只剩此骨时会被打到）
+r491.kind.bug.name,毒虫骨
+r491.kind.bug.ability,毒体
+r491.kind.bug.ability_text,对攻击此骨的敌人施加毒 2
+r491.kind.goblin.name,小鬼骨
+r491.kind.goblin.ability,灵巧
+r491.kind.goblin.ability_text,战斗第一回合，多抽 1张牌
+r491.kind.orc.name,兽人骨
+r491.kind.orc.ability,愤怒
+r491.kind.orc.ability_text,HP 在一半以下时，攻击 ＋4
+r491.kind.troll.name,巨魔骨
+r491.kind.troll.ability,骨之再生
+r491.kind.troll.ability_text,回合开始时 HP ＋3（至最大 HP）
+r491.kind.wraith.name,怨灵
+r491.kind.wraith.ability,穿透之体
+r491.kind.wraith.ability_text,受到伤害 −2。不会获得格挡
+r491.kind.vampire.name,吸血鬼骨
+r491.kind.vampire.ability,吸血
+r491.kind.vampire.ability_text,恢复攻击造成伤害的 3成 HP（至最大 HP）
+r491.kind.wyvern.name,飞龙骨
+r491.kind.wyvern.ability,龙之天空
+r491.kind.wyvern.ability_text,瞄准前方的攻击打不到。不受灼烧。团中只能有 1个
+r491.kind.dead.name,死者
+r491.kind.dead.ability,本来就是死者
+r491.kind.dead.ability_text,最大 HP ＋10
+r491.ability_line,{name}: {text}
+r491.popup.title,骨的能力
+r491.raise.button,唤起: {name} → {kind} ★{tier}
+r491.raise.button_swap,交换唤起: {name} → {kind} ★{tier}
+r491.extra.pack_bite,每有其他1个狼骨＋{n}伤害
+r491.extra.pack_hunt,狼骨全员对所选敌人各造成1次{n}伤害。倒下后剩余的转向下一个敌人
+r491.extra.blood_lord,从所选敌人吸取{n} HP，平均分给骷髅全员恢复
+status.burn.name,灼烧
+status.burn.text,敌人回合开始时，失去数值的 HP（穿过格挡和护甲）。之后减 1。
+status.short.burn,灼烧: 回合开始时失去 HP
+r491.block.swallow,能整个吞下的，只有非首领・精英且 HP 20 以下的最前敌人
+r491.block.no_wolves,没有狼骨
+r491.log.howl,{name} 的嚎叫: 本回合，骷髅全员攻击 ＋{n}
+r491.log.hunt,群体狩猎: 狼骨咬了 {n}次
+r491.log.bulk,{name} 承担瞄准最前的攻击
+r491.log.scavenge,{name} 的食腐: 抽 1张，能量 ＋1
+r491.log.scavenge_none,{name} 的食腐: 还没有倒下的敌人
+r491.log.nest,毒巢: 中毒的敌人全员毒 ＋{n}
+r491.log.scheme,{name} 的诡计: {enemy} 的下次攻击，转向相邻的敌人
+r491.log.skull,{enemy} 的护甲 −{n}
+r491.log.warcry,{name} 的战吼: 下次敌人的回合，攻击全部打向 {name}
+r491.log.endure,{name} 在本场战斗中仅 1次不会崩塌
+r491.log.endured,{name} 没有崩塌，以 HP 1 撑住了
+r491.log.swallow,{name} 把 {enemy} 整个吞下了（最大 HP ＋{n}）
+r491.log.possess,{name} 附身在 {enemy} 上（接下来的 2次行动，攻击相邻的敌人）
+r491.log.turned,{enemy} 的攻击转向了 {target}（{n}）
+r491.log.turned_none,{enemy} 没有可转向的对象
+r491.log.heal,{name} 的 HP ＋{n}
+r491.log.bat,{name} 变成了蝙蝠（下次敌人的回合，受到伤害减半）
+r491.log.blood_lord,{name} 从 {enemy} 吸取了 {n} HP，分给了骷髅
+r491.log.regen,{name} 的骨之再生: HP ＋{n}
+r491.log.burn,{name} 因灼烧失去了 {n}
+r491.log.quick,凭小鬼骨的灵巧，多抽了 {n}张
+r491.calc.pack,群体
+r491.calc.rage,愤怒
+r491.calc.howl,嚎叫
+r491.calc.rush,巨体之势
+r491.calc.warcry,战吼
+card.kb_wolf_a.name,撕咬
+card.kb_wolf_a.extra,每有其他1个狼骨＋2伤害
+card.kb_wolf_b.name,咬喉
+card.kb_wolf_c.name,嚎叫
+card.kb_wolf_c.extra,本回合，骷髅全员攻击＋2
+card.kb_wolf_d.name,群体狩猎
+card.kb_wolf_d.extra,狼骨全员对所选敌人各造成1次8伤害。倒下后剩余的转向下一个敌人
+card.kb_beast_a.name,冲撞
+card.kb_beast_b.name,骨之巨体
+card.kb_beast_b.extra,下次敌人的回合，瞄准最前同伴的攻击由自己承受
+card.kb_beast_c.name,践踏
+card.kb_beast_d.name,狂暴冲刺
+card.kb_bird_a.name,俯冲
+card.kb_bird_b.name,啄眼
+card.kb_bird_c.name,食腐
+card.kb_bird_c.extra,若本场战斗有敌人倒下，抽1张并能量＋1
+card.kb_bird_d.name,鸦群
+card.kb_bug_a.name,毒牙
+card.kb_bug_b.name,骨网
+card.kb_bug_c.name,吐毒
+card.kb_bug_d.name,毒巢
+card.kb_bug_d.extra,回合结束时，对所有中毒的敌人施加毒2
+card.kb_goblin_a.name,卑鄙一击
+card.kb_goblin_a.extra,对有虚弱的敌人2倍
+card.kb_goblin_a_far.name,卑鄙一箭
+card.kb_goblin_a_far.extra,对有虚弱的敌人2倍
+card.kb_goblin_b.name,放火
+card.kb_goblin_c.name,逃跑
+card.kb_goblin_d.name,诡计
+card.kb_goblin_d.extra,让所选敌人的下次攻击转向相邻的敌人。对全体攻击无效
+card.kb_orc_a.name,骨之猛挥
+card.kb_orc_b.name,狂乱之骨
+card.kb_orc_c.name,碎颅
+card.kb_orc_c.extra,使该敌人的护甲减2
+card.kb_orc_d.name,战吼
+card.kb_orc_d.extra,下次敌人的回合，瞄准1人的攻击全部打向自己。受到伤害减半。自己下次攻击2倍
+card.kb_troll_a.name,骨拳
+card.kb_troll_b.name,不崩
+card.kb_troll_b.extra,本场战斗仅1次，受到崩塌伤害也以HP1撑住
+card.kb_troll_c.name,投石
+card.kb_troll_d.name,整个吞下
+card.kb_troll_d.extra,整个吞下并打倒HP在20以下的最前敌人（首领和精英除外）。自己的最大HP和HP永久增加该敌人的最大HP
+card.kb_wraith_a.name,哀叹
+card.kb_wraith_b.name,纠缠
+card.kb_wraith_c.name,透体穿过
+card.kb_wraith_d.name,凭依
+card.kb_wraith_d.extra,附身到所选敌人。该敌人接下来的2次行动攻击相邻的敌人。期间自己不会被瞄准
+card.kb_vampire_a.name,獠牙
+card.kb_vampire_a.extra,恢复造成伤害一半的HP
+card.kb_vampire_b.name,血雾
+card.kb_vampire_b.extra,恢复造成伤害合计一半的HP
+card.kb_vampire_c.name,化为蝙蝠
+card.kb_vampire_c.extra,下次敌人的回合，受到伤害减半
+card.kb_vampire_d.name,血之主
+card.kb_vampire_d.extra,从所选敌人吸取15 HP，平均分给骷髅全员恢复
+card.kb_wyvern_a.name,骨翼
+card.kb_wyvern_b.name,骨爪
+card.kb_wyvern_c.name,余火
+card.kb_wyvern_d.name,龙骨之息
+r491.skip.burn_died,因灼烧倒下了
+r491.block.beckon,不能对无法变成骷髅的敌人使用

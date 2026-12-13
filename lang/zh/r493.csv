@@ -1,0 +1,68 @@
+key,zh
+r493.line.loot,赃物＋{n}
+r493.line.loot_behind,赃物＋{n}（【背后】则＋{b}）
+r493.line.loot_x,赃物＋X
+r493.line.sly_damage,此卡被丢弃时，对最前的敌人造成{n}伤害
+r493.line.sly_damage_loot,此卡被丢弃时，对最前的敌人造成{n}伤害并赃物＋{p}
+r493.line.sly_loot,此卡被丢弃时，赃物＋{p}
+r493.line.loot_full,本场战斗赃物不会再积累
+r493.line.sly_ping,每当因卡牌效果丢弃手牌，对最前的敌人造成{n}伤害并赃物＋{p}（赃物每回合最多{max}次）
+r493.line.sly_ping_plain,每当因卡牌效果丢弃手牌，对最前的敌人造成{n}伤害
+r493.line.kill_loot,每当同伴打倒敌人，赃物＋{n}
+r493.line.bind_plus,对有束缚的敌人攻击＋{n}
+r493.cond.loot,赃物＋{n}
+r493.line.copy_move,抄下所选敌人的下次行动，把抄本加入手牌
+r493.line.line_pick,选择1个职系，随机把该职系的{n}张牌加入手牌
+r493.line.line_peek,查看随机职系的{n}张牌，把1张加入手牌
+r493.line.sleeve,回合开始时，把随机职系的{n}张牌加入手牌
+r493.line.sleeve_draw,回合开始时，把随机职系的{n}张牌加入手牌，抽{d}张
+r493.line.mirror,自己使用抄本后，同样的抄本回到手牌1张（回来的抄本不再回来）
+r493.line.temp,只能在本回合使用。不使用而结束回合就会消失
+r493.calc.max_tier,★5的主人
+r493.calc.at_max_tier,若为★5
+r493.log.vanish,{card}消失了
+r493.log.loot,{card}: 赃物＋{n}（{now}／{need}）
+r493.log.loot_full,{card}: 本场战斗，赃物不会再积累
+r493.log.gain,{card}: 把{made}加入了手牌
+r493.copy_name,抄本: {name}
+r493.face_tag.copy,抄本
+r493.face_tag.loot,赃物
+r493.pick.line_head,{card}: 选择偷牌的职系
+r493.pick.card_head,{card}: 选择加入手牌的1张
+r493.card.sale,处理赃物
+r493.card.sale_text,赃物袋已满。在下次野营，从金币・药・稀有牌中选1个
+r493.after.sale,赃物袋满了。在下次野营处理
+r493.ui.loot,赃物 {n}／{need}
+r493.ui.full_battle,（本场战斗不会再积累）
+r493.sale.head,处理赃物
+r493.sale.gold,金币 {n}
+r493.sale.gold_text,卖掉赃物换钱
+r493.sale.potion,药: {name}
+r493.sale.potion_full,道具袋已满
+r493.sale.card,稀有牌
+r493.sale.card_text,从3张中选1张加入盗贼的牌库
+r493.sale.card_head,选择加入盗贼牌库的牌
+r493.sale.back,返回
+r493.sale.who_head,选择放入{card}的牌库
+r493.sale.who,{name} ★{tier}
+r493.sale.got_gold,处理了赃物: 金币 ＋{n}
+r493.sale.got_potion,处理了赃物: {name}
+r493.sale.got_card,处理了赃物: {name}的牌库加入{card}
+card.rgt_lift_move.name,顺手牵羊之手
+card.rgt_reach.name,伸手
+card.rgt_appraise.name,鉴定
+card.rgtr_mirror.name,镜像
+technique.rg_sleeve.name,暗袖
+technique.rg_sleeve.summary,每回合偷其他职系的牌
+technique.rg_sleeve.flavor,袖子里，总有谁的手伸着。主人不记得了。
+technique.rg_scavenge.name,搜刮尸体
+technique.rg_scavenge.summary,打倒敌人收集宝藏线索
+technique.rg_scavenge.flavor,死人不会抱怨。地图碎片，大多在怀里深处。
+glossary.stolen_card.name,抄本
+glossary.stolen_card.text,盗贼之道加入手牌的，敌人行动的抄本和其他职系的牌。只能在本回合以费用0使用，使用后废弃。不使用而结束回合就会消失。
+card.tech_rg_sleeve_3.name,暗袖
+card.tech_rg_sleeve_4.name,暗袖
+card.tech_rg_sleeve_5.name,暗袖
+card.tech_rg_scavenge_3.name,搜刮尸体
+card.tech_rg_scavenge_4.name,搜刮尸体
+card.tech_rg_scavenge_5.name,搜刮尸体

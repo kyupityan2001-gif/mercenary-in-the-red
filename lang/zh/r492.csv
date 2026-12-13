@@ -1,0 +1,7 @@
+key,zh
+r492.rule.overflow,若此攻击打倒敌人，溢出的伤害转向下一个敌人
+r492.line.pain_break,若增加的部分在{n}以上则【碎盾】
+r492.glossary.overflow.name,溢出伤害
+r492.glossary.overflow.text,超过被打倒敌人剩余HP的部分。命中紧接其后的敌人（没有则为前面的敌人）。
+r492.log.overflow,{name}的溢出伤害对{enemy}造成{n}
+r492.face.pass_shield,{who}的下次攻击变为【碎盾】

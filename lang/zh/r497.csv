@@ -1,0 +1,5 @@
+key,zh
+r497.knight.hp_half,一半
+r497.knight.hp_full,全部
+r497.ledger.top_income,赚得最多的: {name} {amount}
+r497.ledger.top_expense,花得最多的: {name} {amount}

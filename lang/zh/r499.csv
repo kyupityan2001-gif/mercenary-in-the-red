@@ -1,0 +1,5 @@
+key,zh
+fitting.block.pin,无法装到持续・废弃卡上
+camp.fit_short.pin_lasting,持续×
+camp.fit_short.pin_exhaust,废弃×
+fitting.pin_dead,（在持续・废弃牌上不生效）

@@ -1,0 +1,319 @@
+key,zh
+records.world_steps.1.rumor,据说山那边，绿皮部族开始行动了。
+records.world_steps.2.rumor,据说北方墓地，死者在行走。
+records.world_steps.3.rumor,据说北方的海上，出现了陌生的船。
+records.world_steps.4.rumor,据说森林深处祭祀古神的人增多了，山上的龙醒了。
+medal.first_blood.name,初阵
+medal.first_blood.text,首次打倒第一个中首领（先锋）
+medal.dragon_slayer.name,屠龙
+medal.dragon_slayer.text,通关龙之苏醒
+medal.banner_breaker.name,折旗
+medal.banner_breaker.text,通关黑旗团来袭
+medal.tribe_bane.name,灭族
+medal.tribe_bane.text,通关绿皮大迁徙
+medal.grave_keeper.name,守墓人
+medal.grave_keeper.text,通关死者行进
+medal.four_calamities.name,四大灾厄
+medal.four_calamities.text,通关全部四大灾厄
+medal.defy_king.name,向王拉弓
+medal.defy_king.text,战胜王国军的大本营
+medal.surpass_self.name,超越自我
+medal.surpass_self.text,战胜镜之团
+medal.serpent_slayer.name,屠蛇
+medal.serpent_slayer.text,讨伐缠绕大地之蛇
+medal.serpent_calmed.name,平息者
+medal.serpent_calmed.text,首次平息缠绕大地之蛇
+medal.second_lullaby.name,第二首摇篮曲
+medal.second_lullaby.text,平息缠绕大地之蛇 2次
+medal.deep_sleep.name,深眠
+medal.deep_sleep.text,在难度 10 以上，平息缠绕大地之蛇
+medal.calmed_today.name,今天，也平息了
+medal.calmed_today.text,在难度 20，平息缠绕大地之蛇
+medal.no_losses.name,全员生还
+medal.no_losses.text,无人战死通关
+medal.chosen_few.name,少数精锐
+medal.chosen_few.text,在团 3人以下的状态下战胜最终首领
+medal.lone_wolf.name,独狼
+medal.lone_wolf.text,以出身「独狼」通关
+medal.veterans.name,身经百战
+medal.veterans.text,带着 3名以上 ★5 佣兵通关
+medal.miser.name,守财奴
+medal.miser.text,持有金币 300 以上通关
+medal.hardened.name,百战磨砺
+medal.hardened.text,在难度 5 以上通关
+medal.red_forever.name,明天，也是赤字
+medal.red_forever.text,在难度 20 通关
+medal.frontier_crossed.name,越过荒芜边境
+medal.frontier_crossed.text,在难度 10 以上通关
+medal.war_crossed.name,越过战乱
+medal.war_crossed.text,在难度 15 以上通关
+medal.trial_crossed.name,越过众神的试炼
+medal.trial_crossed.text,在难度 20 通关
+medal.debt_victory.name,赤字凯旋
+medal.debt_victory.text,持有金币处于赤字状态通关
+medal.in_the_black.name,黑字
+medal.in_the_black.text,一次都没变成赤字通关
+medal.deadbeat.name,赖账
+medal.deadbeat.text,赶走讨债人
+medal.full_conquest.name,全制霸
+medal.full_conquest.text,填满制霸表（出身 × 灾厄）的全部 20格
+medal.path_shield.name,骑士之誉
+medal.path_shield.text,带着盾之道的 ★5 通关
+medal.path_sword.name,剑豪
+medal.path_sword.text,带着剑之道的 ★5 通关
+medal.path_axe.name,嗜血
+medal.path_axe.text,带着斧之道的 ★5 通关
+medal.path_spear.name,枪之极
+medal.path_spear.text,带着枪之道的 ★5 通关
+medal.path_banner.name,旗帜之下
+medal.path_banner.text,带着旗之道的 ★5 通关
+medal.path_lance.name,疾风
+medal.path_lance.text,带着骑兵之道的 ★5 通关
+medal.path_bow.name,百发百中
+medal.path_bow.text,带着强弓之道的 ★5 通关
+medal.path_shadow.name,潜于黑暗
+medal.path_shadow.text,带着影之道的 ★5 通关
+medal.path_sniper.name,魔弹
+medal.path_sniper.text,带着狙击之道的 ★5 通关
+medal.nine_paths.name,九条道路
+medal.nine_paths.text,获得全部 9个道路勋章
+medal.hunt_bandit.name,猎贼
+medal.hunt_bandit.text,累计打倒 50个盗贼
+medal.hunt_beast.name,猎兽
+medal.hunt_beast.text,累计打倒 50只野兽
+medal.hunt_greenskin.name,猎绿皮
+medal.hunt_greenskin.text,累计打倒 50个绿皮
+medal.hunt_undead.name,盗墓者
+medal.hunt_undead.text,累计打倒 50个不死者
+medal.hunt_north.name,北方之盾
+medal.hunt_north.text,累计打倒 50个北方民族
+medal.hunt_cult.name,猎异端
+medal.hunt_cult.text,累计打倒 50个异端信徒
+medal.big_game.name,猎大物
+medal.big_game.text,打倒 1个阶段 5 的敌人（盗贼骑士・食人熊・巨魔・古冢之主・首领・古神祭司）
+medal.big_game_all.name,大物齐聚
+medal.big_game_all.text,打倒全部 6种阶段 5 的敌人
+medal.witch_hunter.name,猎巫
+medal.witch_hunter.text,打倒森林魔女
+medal.vampire_slayer.name,屠吸血鬼
+medal.vampire_slayer.text,打倒吸血鬼
+medal.exorcist.name,驱灵
+medal.exorcist.text,打倒死灵术士
+medal.knows_magic.name,知魔者
+medal.knows_magic.text,获得全部猎巫・屠吸血鬼・驱灵
+medal.plunder.name,缴获
+medal.plunder.text,累计从敌人那里夺取 10件武器
+medal.bounty_hunter.name,赏金猎人
+medal.bounty_hunter.text,累计打倒 10名悬赏犯
+medal.no_escape.name,不让逃
+medal.no_escape.text,在小偷逃走前打倒他
+medal.retreat_win.name,逃跑为上
+medal.retreat_win.text,从战斗中成功逃脱，并通关该挑战
+medal.trader.name,生意高手
+medal.trader.text,1次挑战中，交易利润超过 300
+medal.captor.name,生擒
+medal.captor.text,1次挑战中，俘获 3名投降的敌人（赎金）
+medal.swarm_slayer.name,灭群
+medal.swarm_slayer.text,无人战死战胜 5个敌人的群体
+medal.clean_sweep.name,一网打尽
+medal.clean_sweep.text,1回合内打倒 3个敌人
+medal.head_hunter.name,斩将
+medal.head_hunter.text,首领战中，一个手下都不打倒就打倒头目
+medal.tireless.name,不知疲倦
+medal.tireless.text,在有 5张以上疲劳的状态下赢得战斗
+medal.by_a_thread.name,千钧一发
+medal.by_a_thread.text,仅剩 1名幸存者、HP 5 以下赢得战斗
+medal.three_arrows.name,三支箭
+medal.three_arrows.text,以盾・枪・弓 3个职系齐全的团通关
+medal.from_the_ranks.name,白手起家
+medal.from_the_ranks.text,把以 ★1 加入的佣兵培养到 ★5
+medal.relic_collector.name,名品收藏
+medal.relic_collector.text,开放全部名品
+medal.old_hand.name,老兵
+medal.old_hand.text,完成 10次挑战
+medal.commander.name,百战团长
+medal.commander.text,完成 30次挑战
+medal.hill_of_graves.name,墓碑之丘
+medal.hill_of_graves.text,战死者累计达到 50人
+medal.learned.name,博学
+medal.learned.text,图鉴填满 50%
+medal.living_dictionary.name,活字典
+medal.living_dictionary.text,图鉴填满 100%
+medal.make_a_name.name,扬名
+medal.make_a_name.text,首次有佣兵获得称号
+medal.named_company.name,知名之团
+medal.named_company.text,带着 3名有称号的佣兵通关
+medal.legend.name,传为佳话
+medal.legend.text,见到全部 17种称号
+medal.lay_to_rest.name,吊唁
+medal.lay_to_rest.text,让 1名昔日同伴安息
+medal.memorial.name,供养
+medal.memorial.text,让 10名昔日同伴安息
+medal.vow_few.name,少数之誓
+medal.vow_few.text,遵守少数之誓通关
+medal.vow_poverty.name,清贫之誓
+medal.vow_poverty.text,遵守清贫之誓通关
+medal.vow_recruits.name,新兵之誓
+medal.vow_recruits.text,遵守新兵之誓通关
+medal.vow_one_line.name,单一职系之誓
+medal.vow_one_line.text,遵守单一职系之誓通关
+medal.vow_bare.name,空手之誓
+medal.vow_bare.text,遵守空手之誓通关
+medal.vow_no_rest.name,不休之誓
+medal.vow_no_rest.text,遵守不休之誓通关
+medal.vow_no_deaths.name,不杀生之誓
+medal.vow_no_deaths.text,遵守不杀生之誓通关
+medal.vow_no_debt.name,无欠债之誓
+medal.vow_no_debt.text,遵守无欠债之誓通关
+medal.vow_no_fit.name,不改装之誓
+medal.vow_no_fit.text,遵守不改装之誓通关
+medal.vow_no_refill.name,不补充之誓
+medal.vow_no_refill.text,遵守不补充之誓通关
+medal.vow_no_notable.name,不求名之誓
+medal.vow_no_notable.text,遵守不求名之誓通关
+medal.three_vows.name,三重誓约
+medal.three_vows.text,同时遵守 3个以上誓约通关
+records.opened_filters.0.0,全部
+records.opened_filters.1.0,备品
+records.opened_filters.2.0,装备
+records.opened_filters.3.0,卡牌
+records.opened_filters.4.0,出身
+records.opened_filters.5.0,其他
+records.hidden_hints.greenskin.0,穿越「{p0}」的团，带着「{p1}」，打倒「{p2}」
+records.hidden_hints.greenskin.1.0.1,绿皮大迁徙
+records.hidden_hints.greenskin.1.1.1,格里克
+records.hidden_hints.greenskin.1.2.1,先锋
+records.hidden_hints.deserters.0,在「{p0}」，击破「{p1}」
+records.hidden_hints.deserters.1.0.1,大地尽头
+records.hidden_hints.deserters.1.1.1,王国军大本营
+records.hidden_hints.dead_band.0,完成「{p0}」的委托
+records.hidden_hints.dead_band.1.0.1,盗墓
+records.hidden_hints.debtors.0,「{p0}」借着，「{p1}」
+records.hidden_hints.debtors.1.0.1,借到上限
+records.hidden_hints.debtors.1.1.1,击退灾厄
+records.hidden_hints.heretics.0,在世界扩展最大（4）时，一个「{p0}」都不杀，打倒「{p1}」
+records.hidden_hints.heretics.1.0.1,异端信徒
+records.hidden_hints.heretics.1.1.1,先锋
+records.line_lock_text,击退四大灾厄
+tally.merc_bests.0.1,造成伤害最多
+tally.merc_bests.1.1,打倒敌人最多
+tally.merc_bests.2.1,受到攻击最多
+tally.merc_bests.3.1,防守最多
+tally.merc_bests.4.1,战斗最久
+tally.merc_units.dealt,伤害
+tally.merc_units.kills,个
+tally.merc_units.taken,伤害
+tally.merc_units.guard,防住
+tally.merc_units.fights,战
+tally.card_bests.0.1,使用最多的卡牌
+tally.card_bests.1.1,造成伤害最多的卡牌
+tally.card_bests.2.1,使用最多的技巧
+run_end.tabs.0,结果
+run_end.tabs.1,团的历程
+run_end.tabs.2,成绩
+run_end.tabs.3,账目
+run_end.tabs.4,名声与开放
+codex.relic_veil,千年前之物，还沉睡在某处
+records.load.fresh,无法读取记录，也没有备份。以新记录开始（无法读取的文件，已改名保留）。
+records.load.from_backup,无法读取记录，已从上一个备份恢复（无法读取的文件，已改名保留）。
+records.load.missing,找不到记录文件，已从备份恢复。
+records.team_member,{name}（{job}）
+records.serpent_noted,载入团的记录: 平息了缠绕大地之蛇。
+records.fame.map4_squares,第4张地图前进的格数 {count}
+records.fame.gate_calmed,平息了
+records.fame.gate_beaten,战胜了
+records.fame.difficulty,难度 {level}
+records.sep.list,、
+records.slayer.poison,毒
+records.slayer.mirror,镜之团
+records.slain_by,　被{who}打倒
+records.raised.card,{path}的卡牌有 1张开始流通了: {card}
+records.raised.card_text,{path}的卡牌
+records.head.new_circulation,新开始流通
+records.raised.cause,把{path}的佣兵培养到了 ★5
+records.medal_notice,勋章: {name}
+records.head.medal,获得了勋章
+records.cause.medal,勋章「{name}」
+records.cause.before,以前就已开放
+records.head.new_crown,敌人开始带有新的冠
+records.difficulty_name,难度 {level}
+records.head.difficulty,可以选择难度 {level} 了
+records.head.new_origin,新出身
+records.line_name,新兵种「{line}」
+records.period,。
+records.head.new_line,可以雇用新兵种了
+records.taught_text,传授技巧（与{line}搭配）。可在修炼场或事件中学习。
+records.head.taught,传授技巧开始在修炼场上架
+records.vows_name,誓约
+records.vows_text,在挑战准备时，可以给自己加上限制挑战。坚守到底可获得勋章。
+records.head.vows,可以立誓约了
+records.cause.cleared_at,在难度 {level} 通关
+records.notice.new_relic,新的名品开始流通: {name}
+records.cause.vanguard,打倒了先锋
+records.notice.world,传闻: {rumor}（{what}开始出现）
+records.notice.origin,可以选择新出身了: 「{name}」（在挑战准备中选择）
+records.cause.prev_origin,以前一个出身完成了 1次挑战
+records.notice.line,可以雇用新兵种了: 「{line}」（{how}）
+records.cause.four_text,击退了四大灾厄。
+records.cause.four,击退了四大灾厄
+records.notice.vows,可以立誓约了（在挑战准备时，可以给自己加上限制挑战。坚守到底可获得勋章）
+records.cause.first_clear,首次通关
+records.unknown,？？？
+records.notice.hidden_origin,在某处，另一个团报上了名号: 「{name}」（在挑战准备中选择）
+records.cause.hidden,满足了隐藏条件
+records.fame_unlock.supply,备品「{name}」: {text}
+records.fame_unlock.crown,冠「{name}」: {text}
+records.line_unlock,{names}开始出现在雇用候选・酒馆・事件中
+records.sep.dot,・
+records.lock.fame,名声 Lv.{level}
+records.lock.medal,勋章: {name}
+records.fame.squares,前进的格数 {count}
+records.fame.elites,精英 {count}个
+records.fame.storyteller_bow,说书人之弓
+records.fame.spared,放过的敌人 {count}人
+records.fame.duel,一对一连胜
+records.fame.vanguard,打倒了先锋
+records.fame.warlord,打倒了中首领
+records.fame.final,打倒了最终首领
+records.fame.vows,誓约 {count} 个（＋{percent}%）
+records.fame.helps,援助 {count} 个（−{percent}%）
+records.fame.epithets,称号（{list}）
+records.cause.fame,名声 Lv {level}
+records.notice.fame,名声提升了。开始流通: {what}
+records.unlocks.world,■ 世界的扩展　{world} / {last}（每完成一次打倒第一个中首领的挑战，扩展 1个）
+records.unlocks.relics,■ 名品　{have} / {all}（每完成一次打倒第一个中首领的挑战，流通 1个）
+records.unlocks.difficulty,■ 难度　可选到 {level}（通关后，开放下一阶段）
+records.unlocks.fame,■ 名声　Lv.{level} / {levels}（每次挑战结束，获得到达位置为止的点数。无论胜负都会积累）
+records.unlocks.fame_next,　距下一个 Lv 还差 {left}点 →　{what}
+records.unlocks.fame_level,　{mark} Lv.{level}: {what}
+records.mark.locked,・
+records.unlocks.lines,■ 新兵种（{how}）
+records.unlocks.line,　{mark} {line}
+records.unlocks.medal_supplies,■ 因勋章流通的备品
+records.unlocks.medal_supply,　{mark} 勋章「{medal}」（{text}）→ 备品「{supply}」
+records.unlocks.path_cards,■ 道路卡牌（最初 {count}张。每把该道路的佣兵培养到 ★5，增加 1张）
+records.unlocks.path_card,　{path}　{have} / {all}张
+records.goal.medal_close,距勋章「{name}」只差一点（{text}: {now} / {need}）
+records.goal.fame,名声: 距下一个 Lv 还差 {left}点（开放{what}）
+records.goal.medal_supply,获得勋章「{name}」（{text}）后，备品「{supply}」开始流通
+records.goal.world,打倒第一个中首领，世界就会扩展（未见的势力，还有 {count} 个）
+records.goal.difficulty,通关难度 {level} 后，可以选择难度 {next}
+records.goal.grid,制霸表: 还没有以「{origin}」通关「{calamity}」
+records.goal.path,还没有把{path}的佣兵培养到 ★5
+records.goal.codex,图鉴: 当前世界中，还有 {count}种未遇到的敌人（图鉴 {percent}%）
+records.notables_back,伤愈的人，又开始在酒馆露面了: {names}
+records_screen.none_yet,还没有
+records_screen.fastest,　　最快通关: {time}
+records_screen.stats,挑战 {runs} 次　　通关 {clears} 次　　通关的最高难度: {best}\n各灾厄通关: {per_calamity}\n{world}
+records_screen.sep.wide,　
+records_screen.unknown,？？？
+records_screen.world_full,所有势力和灾厄都已出现。
+records_screen.world_next,完成打倒第一个中首领的挑战后，世界就会扩展。
+records_screen.world,世界的扩展 {world} / {last}（势力: {factions}）　{next}
+records_screen.sep.list,、
+records_screen.wiped_at,在第{battle}战全灭
+records_screen.wiped_place,在{place}全灭（第{battle}战）
+records_screen.wiped_word,全灭
+records_screen.gave_up_word,放弃
+records_screen.cleared,通关
+records_screen.with_aid,（有援助）

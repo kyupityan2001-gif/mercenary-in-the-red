@@ -1,0 +1,109 @@
+key,zh
+notable.takaya.title,独战场的
+notable.takaya.power,独占
+notable.takaya.power_text,优点: 本人每次给予最后一击，该战斗期间本人力量 ＋2（可叠加）\n缺点: 一肩扛。每当本人以外的人打倒敌人，该战斗期间本人力量 −1
+notable.takaya.about,十二年来，一个人站在战场上的男人。输的原因，大多在旁边的某人身上。本人如是说。
+notable.takaya.condition,第 2・3张地图的城镇
+notable.takaya.hint,据说有个一直独自战斗的男人
+notable.takaya.lines.hire,要雇我吗。明智的判断。赢不了的话，那不是我的错。
+notable.takaya.lines.promote,看吧。从一开始全都是我干的。
+notable.takaya.lines.ally_fall,……刚才的，不是我。不是我吧？
+notable.takaya.lines.fall,骗人的吧……到这里为止，明明只有我在打倒敌人……
+notable.raijin.title,雷鸣的
+notable.raijin.power,单骑突击
+notable.raijin.power_text,优点: 敌人只有 1个时，造成的伤害 1.5倍。战斗开始时，招架架势（招架下次受到的攻击）\n缺点: 嘴坏。给同伴的格挡 0.5倍（给自己的格挡不变）
+notable.raijin.about,独自杀入敌阵，独自回来。一开口只有毒舌，但剑不会说谎。
+notable.raijin.condition,第 2・3张地图的城镇
+notable.raijin.hint,像雷一样杀入敌阵的剑士的传闻
+notable.raijin.lines.hire,钱的份我会砍。别指望更多。
+notable.raijin.lines.promote,太慢了。早点提拔我也行啊。
+notable.raijin.lines.ally_fall,所以我说了别冲太前。
+notable.raijin.lines.fall,……一个人，冲得太深了吗。
+notable.charles.title,说书人
+notable.charles.power,最老资格
+notable.charles.power_text,优点: 战斗开始时多抽 2张。晋升所需战功少 2成（仅本人）\n缺点: 很贵。日薪 1.5倍
+notable.charles.about,在这片边境，看战争看得最久的男人。在哪里赢、在哪里输，讲得比谁都明白。
+notable.charles.condition,第 2・3张地图的城镇
+notable.charles.hint,据说有个讲打仗故事特别好的老兵
+notable.charles.lines.hire,看清了形势。这个团，还能赢。
+notable.charles.lines.promote,以前，见过同样的形。从这里开始会变强。
+notable.charles.lines.ally_fall,开始崩了。这里撤退。理由有三个。
+notable.charles.lines.fall,……是场好仗。谁来，把这个故事讲下去。
+card.nb_the_game.name,The Game
+card.nb_the_game.extra,抽到手牌上限。本回合，自己的攻击费用0命中2次，力量＋5。不能使用其他佣兵的卡牌。回合结束时，昏迷直到本场战斗结束
+card.nb_thunder_back.name,雷返
+card.nb_thunder_back.extra,下次敌人的回合，招架所有对自己的攻击。把招架的伤害（★3×0.7・★4×1・★5×1.5），在下回合开始时打向敌人全员。下回合，自己的卡牌不能用
+card.nb_talk_out.name,讲个痛快
+card.nb_talk_out.extra,敌人全员（包括首领），接下来2次敌人回合什么都不做。本场战斗期间，自己的卡牌不能用
+r502.card.thunder_extra,下次敌人的回合，招架所有对自己的攻击。把招架的伤害×{x}，在下回合开始时打向敌人全员。下回合，自己的卡牌不能用
+r502.face.the_game,抽到上限。本回合，自己的攻击费用0・2次・力量＋5。其他佣兵不能用。结束时昏迷
+r502.face.thunder,下次敌人回合全部招架。伤害×{x}在下回合打向敌人全员。下回合不能用
+r502.face.talk_out,敌人全员（包括首领）2个回合什么都不做。本场战斗期间，自己不能用
+status.r502_game.name,The Game 进行中
+status.r502_game.text,本回合，自己的攻击费用 0 命中 2次，力量 ＋5。回合结束时燃尽。
+status.r502_out.name,燃尽
+status.r502_out.text,昏迷中。不能使用自己的卡牌。战斗期间持续。
+status.r502_parry.name,招架架势
+status.r502_parry.text,把下次受到的攻击，整个招架掉。招架后消失。
+status.r502_thunder.name,雷返架势
+status.r502_thunder.text,把受到的攻击全部招架积蓄起来。数值是积蓄的伤害。下个自己的回合开始时，落向敌人全员。
+status.r502_tired.name,讲累了
+status.r502_tired.text,不能使用自己的卡牌。仍会被瞄准。战斗期间持续。
+status.r502_listen.name,听入迷
+status.r502_listen.text,听故事入了迷，回合中什么都不做。数值是剩余回合数。
+r502.block.game,{name}的 The Game 进行中
+r502.block.out,{name}已经燃尽了
+r502.block.thunder,{name}降下了雷
+r502.block.tired,{name}讲累了
+r502.calc.lone,独占・一肩扛
+r502.calc.game,The Game
+r502.calc.solo,敌人只有 1个
+r502.calc.ally_block,嘴坏（给同伴的格挡）
+r502.log.own_kill,{name}的独占: 力量 ＋{n}（本场战斗）
+r502.log.other_kill,{name}的一肩扛: 力量 −{n}（本场战斗）
+r502.log.the_game,{name}的 The Game: 抽了 {n}张手牌
+r502.log.game_out,{name}燃尽昏迷了（本场战斗期间）
+r502.log.parry,{name}招架了{enemy}的攻击
+r502.log.thunder_on,{name}摆出了雷返架势
+r502.log.thunder_drop,{name}的雷返: 对敌人全员 {n}伤害（积蓄的 {stored} ×{x}）
+r502.log.talk_out,{name}开始讲故事了。敌人全员都听入迷了
+r502.log.talk_end,敌人回过神来了
+r502.fx.parry,招架
+r502.fx.stored,＋{n} 积蓄
+r502.fx.listen,听入迷
+r502.intent.listen,听入迷
+r502.intent.listen_text,听故事入了迷，这个回合什么都不做（还剩 {n}次）。之后: {next}
+r502.card_use.takaya,从这里开始，是我的游戏。
+r502.card_end.takaya,……剩下的，交给你们了。
+r502.card_use.raijin,来吧。全部还给你们。
+r502.card_end.raijin,落下吧。
+r502.card_use.charles,听好了，仔细听。这场仗啊——
+r502.card_end.charles,……说太多了。休息一下。
+n444.talk.tr1.0,喂，用剑的。刚才那个，本该是我打倒的
+n444.talk.tr1.1,太慢了。能打倒的时候不打倒的人不对
+n444.talk.tr1.2,……下次我先上。赢了的话，是我的功劳
+n444.talk.tr1.3,输了呢？
+n444.talk.tr1.4,是旁边某人的错
+n444.talk.tr2.0,喂。你也是一个人战斗过来的吧
+n444.talk.tr2.1,嗯。和你不同，我不怪任何人
+n444.talk.tr2.2,……我偶尔，也会怪自己
+n444.talk.tr2.3,我知道。大概十二年一次吧
+n444.talk.tc1.0,塔卡亚。你的战斗方式，总是同样的形
+n444.talk.tc1.1,当然。是我全包的形
+n444.talk.tc1.2,对。然后最后，变成一个人的形
+n444.talk.tc1.3,……吵死了。去看篝火吧
+n444.talk.tc2.0,以前，见过一个很像你的男人。很强
+n444.talk.tc2.1,那家伙，后来怎样了
+n444.talk.tc2.2,在相信身边人的那天，第一次赢到了最后
+n444.talk.tc2.3,……是编的吧
+n444.talk.tc2.4,一半吧。另一半，看你了
+n444.talk.rc1.0,雷神。今天的冲杀，早了三步
+n444.talk.rc1.1,赶上了。这就够了
+n444.talk.rc1.2,能赶上，是因为旗降下了。理由有三个
+n444.talk.rc1.3,……一个就够了
+n444.talk.rc2.0,年轻时，听过一个像雷一样的剑士的故事
+n444.talk.rc2.1,不是我
+n444.talk.rc2.2,我知道。那个男人，故事讲到一半也没闭嘴
+n444.talk.rc2.3,……刚才那是，夸我吗
+n444.talk.rc2.4,说书人，两边都不说
+r502.codex.cost_up,{cost}（以 {stars} 加入时为 {up}）
