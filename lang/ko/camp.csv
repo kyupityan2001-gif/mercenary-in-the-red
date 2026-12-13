@@ -205,7 +205,7 @@ camp.rest.leave_ask,휴식처를 떠날까?
 camp.rest.leave_left,앞으로 {left}개 고를 수 있다.
 camp.rest.leave_ok,고르지 않고 출발해도 된다.
 camp.rest.leave_yes,출발한다
-camp.report.forage,들풀을 뜯고 사냥감을 쫓았다.
+camp.report.forage,들풀과 사냥감: {goods}
 camp.report.mended,용병단 사람들이 밤새 손질했다. {who}{item}이(가) {new_item}(으)로 바뀌었다.
 camp.rest_pick.again,◀ 다시 고르기
 camp.rest_pick.train_note,누르면 그 용병을 단련시킨다 (전공).

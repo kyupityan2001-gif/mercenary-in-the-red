@@ -2030,6 +2030,8 @@ func _build_rest_board() -> void:
 	var box:= VBoxContainer.new()
 	box.add_theme_constant_override("separation", 8)
 	margin.add_child(box)
+	rest_box = box
+	rest_compact = false
 	var top:= HBoxContainer.new()
 	top.add_theme_constant_override("separation", 16)
 	box.add_child(top)
@@ -2052,6 +2054,7 @@ func _build_rest_board() -> void:
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sub.custom_minimum_size.x = 10
 	box.add_child(sub)
+	rest_sub_label = sub
 	rest_note_label = UI.make_label("", 17)
 	rest_note_label.name = "RestNote"
 	rest_note_label.add_theme_color_override("font_color", GROW_COLOR)
@@ -2127,6 +2130,44 @@ func _refresh_rest_board() -> void:
 	for state in ["normal", "hover", "pressed"]:
 		depart.add_theme_stylebox_override(state, _glow_style(Color(0.45, 0.62, 0.9), state == "hover"))
 	rest_bottom.add_child(depart)
+	_fit_rest_board.call_deferred()
+
+
+var rest_box: VBoxContainer
+var rest_sub_label: Label
+# 休息地の札を絵なしで小さく出すか（画面に収まらないとき）。
+var rest_compact:= false
+var rest_fitting:= false
+
+
+# 休息地の板が画面に収まるように詰める（下の「出発」が押し出されないように）。
+# 収まらなければ、札の絵を外す → 上の説明を隠す → 結果の文を 2行までにする、の順に詰める。
+func _fit_rest_board() -> void:
+	if rest_fitting or rest_box == null or not is_instance_valid(rest_box):
+		return
+	rest_fitting = true
+	for step in 4:
+		await get_tree().process_frame
+		if not is_instance_valid(rest_box):
+			break
+		var margin: MarginContainer = rest_box.get_parent()
+		# 枠は中身に合わせて伸びるので、画面いっぱいの板の高さと比べる。
+		var room: float = rest_overlay.size.y - margin.get_theme_constant("margin_top") - margin.get_theme_constant("margin_bottom")
+		if rest_box.get_combined_minimum_size().y <= room + 0.5:
+			break
+		match step:
+			0:
+				if not rest_compact:
+					rest_compact = true
+					_clear_children(rest_grid)
+					for id in RestSite.shown(WorldMap.current()):
+						rest_grid.add_child(_make_rest_tile(id))
+			1:
+				rest_sub_label.visible = false
+			2:
+				rest_note_label.max_lines_visible = 2
+				rest_note_label.tooltip_text = rest_note_label.text
+	rest_fitting = false
 
 
 
@@ -2217,7 +2258,7 @@ func _make_rest_tile(id: String) -> Button:
 	var done:= why == L.t("rest.block.done")
 	var tile:= _make_action("", _press_rest_tile.bind(id), why == "")
 	tile.name = "RestTile_" + id
-	tile.custom_minimum_size = REST_TILE_SIZE
+	tile.custom_minimum_size = _rest_tile_size()
 
 	if id == RestSite.REST and why == "":
 		tile.mouse_entered.connect(_show_rest_hp_gain.bind("all"))
@@ -2256,6 +2297,7 @@ func _make_rest_tile(id: String) -> Button:
 	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	picture.custom_minimum_size = Vector2(0, REST_TILE_PICTURE)
 	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	picture.visible = not rest_compact
 	inside.add_child(picture)
 	var name_label:= _dojo_line(L.t(RestSite.NAMES[id]), 24, Color.WHITE)
 	name_label.name = "RestTileName"
@@ -2282,10 +2324,14 @@ func _make_rest_tile(id: String) -> Button:
 
 
 
+func _rest_tile_size() -> Vector2:
+	return REST_TILE_SIZE - Vector2(0, REST_TILE_PICTURE + 2) if rest_compact else REST_TILE_SIZE
+
+
 func _fit_rest_tile(tile: Control, inside: Control) -> void:
 	var grow:= func():
 		if is_instance_valid(tile) and is_instance_valid(inside):
-			tile.custom_minimum_size.y = maxf(REST_TILE_SIZE.y, inside.get_combined_minimum_size().y + REST_TILE_PAD * 2.0 - 4.0)
+			tile.custom_minimum_size.y = maxf(_rest_tile_size().y, inside.get_combined_minimum_size().y + REST_TILE_PAD * 2.0 - 4.0)
 	inside.minimum_size_changed.connect(grow)
 	grow.call_deferred()
 
@@ -2338,8 +2384,7 @@ func forage() -> void:
 	if not can_pick_rest(RestSite.FORAGE):
 		return
 	_mark_rest(RestSite.FORAGE)
-	var lines:= RestSite.forage()
-	Run.report = L.t("camp.report.forage") + L.t("camp.report.sep").join(lines)
+	Run.report = RestSite.forage()
 	rest_note = Run.report
 	Sfx.play("buy")
 	_refresh()

@@ -267,11 +267,18 @@ static func talk(merc: Merc, trait_id: String, node: Dictionary = {}) -> String:
 
 
 
-static func forage() -> PackedStringArray:
-	var lines: PackedStringArray = []
+# 野草と獲物。手に入れた物を 1行にまとめる（積み荷がいっぱいなら、そのことを 1度だけ添える）。
+static func forage() -> String:
+	var names: PackedStringArray = []
+	var waiting_before: int = Run.cargo_waiting.size()
 	for i in FORAGE_COUNT:
-		lines.append(Trade.gain_drop(FORAGE_GOODS.pick_random(), L.t("rest.forage.source")))
-	return lines
+		var id: String = FORAGE_GOODS.pick_random()
+		Trade.gain_drop(id)
+		names.append(Trade.good_name(id))
+	var text:= L.t("camp.report.forage", { "goods": L.t("rest.forage.join").join(names) })
+	if Run.cargo_waiting.size() > waiting_before:
+		text += L.t("rest.forage.full")
+	return text
 
 
 

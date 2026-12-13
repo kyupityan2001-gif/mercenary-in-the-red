@@ -211,7 +211,7 @@ camp.rest.leave_ask,要离开休息地吗？
 camp.rest.leave_left,还可选 {left} 个。
 camp.rest.leave_ok,不选也可以出发。
 camp.rest.leave_yes,出发
-camp.report.forage,采了野菜，追了猎物。
+camp.report.forage,野草与猎物：{goods}
 camp.report.sep,　
 camp.report.mended,团里的人熬夜打磨。{who}{item}变成了{new_item}。
 camp.report.mended_who,{name}的 

@@ -300,7 +300,8 @@ rest.block.max_good,좋은 소질이 {max}개 있다
 rest.block.no_trait,더할 수 있는 소질이 없다
 rest.talk.bad_gone,나쁜 소질 「{name}」이(가) 사라졌다.
 rest.talk.good_added,좋은 소질 「{name}」이(가) 붙었다.
-rest.forage.source,휴식처의 들풀과 사냥감
+rest.forage.join,", "
+rest.forage.full," (적재물이 가득. 야영에서 교체)"
 rest.kind.armor,갑옷
 rest.kind.weapon,무기
 rest.mend.heirloom,유품은 손질하지 않는다

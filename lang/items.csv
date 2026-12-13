@@ -1240,7 +1240,7 @@ trade.block.vow,"清貧の誓い（買わない）","Oath of Poverty (no buying)
 trade.block.full,"積み荷がいっぱい（{now}／{of}）","Cargo full ({now}/{of})"
 trade.block.gold,"金が足りない","Not enough gold"
 trade.gain.from,"（{from}）"," ({from})"
-trade.gain.full,"交易品: {name}{from}　積み荷がいっぱい。野営で、どれかを売って入れ替えるか、拾った物を売るかを選ぶ。","Trade Goods: {name}{from}. Cargo is full: at camp, sell something to make room, or sell what you found."
+trade.gain.full,"交易品: {name}{from}（積み荷がいっぱい。野営で入れ替える）","Trade Goods: {name}{from} (cargo full: swap at camp)"
 trade.gain,"交易品: {name}{from}","Trade Goods: {name}{from}"
 trade.chip.home,"交易品（売るだけ）。産地: {town}（金 {price}）","Trade Goods (sell only). Made in: {town} ({price} gold)"
 trade.chip.buyers,"高く買う町: {towns}","Pays well in: {towns}"

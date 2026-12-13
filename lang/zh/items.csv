@@ -1216,7 +1216,7 @@ trade.block.vow,清贫之誓（不买）
 trade.block.full,货物已满（{now}／{of}）
 trade.block.gold,金币不足
 trade.gain.from,（{from}）
-trade.gain.full,交易品: {name}{from}　货物已满。在野营选择卖掉哪个换上，或者卖掉捡到的东西。
+trade.gain.full,交易品: {name}{from}（货物已满，在野营替换）
 trade.gain,交易品: {name}{from}
 trade.chip.home,交易品（只能卖）。产地: {town}（金币 {price}）
 trade.chip.buyers,高价收购的城镇: {towns}

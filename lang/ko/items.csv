@@ -1214,7 +1214,7 @@ trade.block.vow,청빈의 맹세(사지 않는다)
 trade.block.full,적재물이 가득 찼다({now}／{of})
 trade.block.gold,골드가 부족하다
 trade.gain.from,({from})
-trade.gain.full,"교역품: {name}{from}　적재물이 가득 찼다. 야영에서 무언가를 팔아 바꿀지, 주운 것을 팔지 고른다."
+trade.gain.full,"교역품: {name}{from} (적재물이 가득. 야영에서 교체)"
 trade.gain,교역품: {name}{from}
 trade.chip.home,교역품(팔기만 함). 산지: {town}(골드 {price})
 trade.chip.buyers,비싸게 사는 마을: {towns}

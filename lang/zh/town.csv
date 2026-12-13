@@ -303,7 +303,8 @@ rest.block.max_good,已有 {max} 个好素质
 rest.block.no_trait,没有可添加的素质
 rest.talk.bad_gone,坏素质「{name}」消失了。
 rest.talk.good_added,获得了好素质「{name}」。
-rest.forage.source,休息地的野草与猎物
+rest.forage.join,、
+rest.forage.full,（货物已满，在野营替换）
 rest.kind.armor,铠甲
 rest.kind.weapon,武器
 rest.mend.heirloom,遗物不保养
