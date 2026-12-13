@@ -1,0 +1,919 @@
+key,ko
+enemy.faction.human,인간 병사
+enemy.faction.bandit,산적
+enemy.faction.north,북방민
+enemy.faction.cult,이단의 무리
+enemy.faction.beast,짐승
+enemy.faction.greenskin,녹색 피부
+enemy.faction.undead,언데드
+enemy.faction.black_banner,흑기단
+enemy.faction.dragon,용
+enemy.faction.kingdom,왕국군
+enemy.faction.serpent,대지를 감는 뱀
+enemy.faction.mirror,거울의 용병단
+enemy.faction.quest,의뢰에서 만나는 자
+enemy.faction.ruin,옛 왕국의 파수꾼
+enemy.peasant.name,농민병
+enemy.watchman.name,야경꾼
+enemy.hunter.name,사냥꾼
+enemy.shieldbearer.name,방패잡이
+enemy.militia.name,민병
+enemy.ranger.name,엽병
+enemy.footman.name,보병
+enemy.spearman.name,창병
+enemy.archer.name,궁병
+enemy.man_at_arms.name,중장보병
+enemy.halberdier.name,도끼창병
+enemy.halberdier.pattern.0.label,갈고리로 걷어내기
+enemy.crossbowman.name,쇠뇌병
+enemy.crossbowman.pattern.1.label,굵은 화살
+enemy.knight.name,기사
+enemy.guard.name,근위병
+enemy.marksman.name,명사수
+enemy.marksman.pattern.0.label,이음매 사격
+enemy.goblin.name,고블린
+enemy.orc.name,오크 전사
+enemy.skeleton.name,해골병
+enemy.necromancer.name,사령술사
+enemy.bb_soldier.name,흑기단 병사
+enemy.bb_crossbow.name,흑기단 쇠뇌병
+enemy.bb_veteran.name,흑기단 고참
+enemy.bb_bannerman.name,기수 볼프
+enemy.bb_bannerman.pattern.1.label,창 물미
+enemy.bb_bannerman.pattern.4.label,깃발의 호령
+enemy.bb_captain.name,대장 게르하르트
+enemy.gs_wolf_rider.name,늑대 탄 고블린
+enemy.gs_berserker.name,오크 광전사
+enemy.gs_shaman.name,고블린 주술사
+enemy.gs_shaman.pattern.0.label,흥분의 약
+enemy.gs_shaman.pattern.1.label,마비약 바람총
+enemy.gs_shaman.pattern.2.label,독연기
+enemy.gs_warchief.name,전사장 그룸
+enemy.gs_warchief.pattern.4.label,함성과 함께 휩쓸기
+enemy.gs_warlord.name,대족장
+enemy.gs_warlord.pattern.0.label,방패째 쪼개기
+enemy.ud_corpse.name,시체병
+enemy.ud_archer.name,해골 사수
+enemy.ud_headless.name,머리 없는 기사
+enemy.ud_acolyte.name,수제자 모르그
+enemy.ud_acolyte.pattern.1.label,녹슨 손가락
+enemy.ud_acolyte.pattern.4.label,뼛조각 흩뿌리기
+enemy.ud_king.name,죽은 자의 왕
+enemy.dr_cultist.name,용의 신도
+enemy.dr_wyvern.name,어린 비룡
+enemy.dr_wyvern.pattern.0.label,급강하
+enemy.dr_head.name,늙은 용의 머리
+enemy.dr_head.pattern.1.label,숨을 들이쉰다
+enemy.dr_head.pattern.2.label,화염 숨결
+enemy.dr_body.name,늙은 용의 몸통
+enemy.dr_body.pattern.1.label,몸을 비튼다
+enemy.dr_body.pattern.2.label,발톱으로 찢기
+enemy.dr_tail.name,늙은 용의 꼬리
+enemy.kg_footman.name,왕국 보병
+enemy.kg_footman.pattern.1.label,방패를 늘어세운다
+enemy.kg_pikeman.name,왕국 장창병
+enemy.kg_pikeman.pattern.0.label,2단 찌르기
+enemy.kg_crossbow.name,왕국 쇠뇌병
+enemy.kg_crossbow.pattern.0.label,시위를 감는다
+enemy.kg_crossbow.pattern.1.label,큰 화살
+enemy.kg_knight.name,근위 기사
+enemy.kg_knight.pattern.0.label,무거운 일격
+enemy.kg_drummer.name,군악대 고수
+enemy.kg_drummer.pattern.0.label,진군의 북
+enemy.kg_bannerman.name,군기수
+enemy.kg_bannerman.pattern.0.label,깃발을 든다
+enemy.kg_bannerman.pattern.2.label,창 물미
+enemy.kg_bannerman.pattern.3.label,깃발의 호령
+enemy.kg_marshal.name,원수
+enemy.kg_marshal.pattern.0.label,돌격 명령
+enemy.kg_marshal.pattern.2.label,지휘봉으로 가리킨다
+enemy.kg_marshal.pattern.3.label,총공격 명령
+enemy.kg_marshal.pattern.4.label,일제 사격 명령
+enemy.mr_merc.name,거울의 용병단 용병
+enemy.sp_tail.name,언덕 같은 꼬리
+enemy.sp_tail.pattern.0.label,휩쓸기
+enemy.sp_tail.pattern.1.label,휘감기
+enemy.sp_heart.name,울리는 몸통
+enemy.sp_heart.pattern.0.label,조이기
+enemy.sp_heart.pattern.1.label,똬리를 튼다
+enemy.sp_heart.pattern.2.label,비늘로 긁기
+enemy.sp_body.name,창이 솟은 등
+enemy.sp_body.pattern.0.label,창을 곤두세운다
+enemy.sp_body.pattern.2.label,탈피
+enemy.sp_neck.name,엎드린 목
+enemy.sp_neck.pattern.0.label,목을 쳐든다
+enemy.sp_neck.pattern.1.label,졸라매기
+enemy.sp_head.name,금빛 눈의 머리
+enemy.sp_head.pattern.0.label,들이마신다
+enemy.sp_head.pattern.1.label,독 숨결
+enemy.sp_head.pattern.2.label,물어뜯기
+enemy.sp_core.name,뱀의 심장
+enemy.sp_core.pattern.0.label,조이며 위액을 끼얹는다
+enemy.sp_core.pattern.1.label,맥동하며 모은다
+enemy.sp_core.pattern.2.label,거대한 박동
+enemy.sp_core.pattern.3.label,조이며 맥동한다
+enemy.bb_scout.name,흑기단 척후
+enemy.bb_scout_chief.name,척후장 랄프
+enemy.bb_scout_chief.pattern.0.label,쇠뇌의 굵은 화살
+enemy.bb_scout_chief.pattern.3.label,화살비
+enemy.gs_forest_wolf.name,숲늑대
+enemy.gs_wolf_master.name,늑대 조련사 스나그
+enemy.gs_wolf_master.pattern.3.label,돌팔매
+enemy.gs_wolf_master.pattern.4.label,늑대를 부추긴다
+enemy.ud_dug_corpse.name,파헤쳐진 시체
+enemy.ud_bell_ringer.name,종지기 망자
+enemy.ud_bell_ringer.pattern.0.label,귀를 찢는 종
+enemy.ud_bell_ringer.pattern.1.label,종을 울린다
+enemy.ud_bell_ringer.pattern.2.label,종 망치
+enemy.ud_bell_ringer.pattern.3.label,종을 울린다
+enemy.ud_bell_ringer.pattern.4.label,깨진 종의 울림
+enemy.dr_priest.name,용의 제사장
+enemy.dr_priest.pattern.1.label,제구 망치
+enemy.dr_priest.pattern.4.label,모닥불 재를 뿌린다
+enemy.plate_knight.name,판금 기사
+enemy.plate_knight.pattern.0.label,자세를 잡는다
+enemy.plate_knight.pattern.1.label,크게 휘두르기
+enemy.army_smith.name,종군 대장장이
+enemy.rusted_armor.name,녹슨 갑주
+enemy.scrap_orc.name,고철 오크
+enemy.scrap_orc.pattern.1.label,뜯어낸다
+enemy.resin_boar.name,송진 늙은 멧돼지
+enemy.resin_boar.pattern.1.label,돌진
+enemy.bison.name,들소
+enemy.bison.pattern.0.label,뿔로 들이받기
+enemy.bison.pattern.1.label,돌진
+enemy.bison.pattern.2.label,날뛴다
+enemy.great_stag.name,큰뿔사슴
+enemy.great_stag.pattern.1.label,발굽을 긁는다
+enemy.great_stag.pattern.2.label,돌진
+enemy.bone_heap.name,뼈무덤 파수꾼
+enemy.bone_heap.pattern.2.label,무너져 덮친다
+enemy.siege_bowman.name,공성 쇠뇌 사수
+enemy.siege_bowman.pattern.0.label,시위를 감는다
+enemy.siege_bowman.pattern.1.label,큰 화살
+enemy.maul_orc.name,큰망치 오크
+enemy.maul_orc.pattern.1.label,치켜든다
+enemy.maul_orc.pattern.2.label,내려찍기
+enemy.maul_orc.pattern.3.label,큰망치를 휘두른다
+enemy.horn_blower.name,뿔피리 부는 자
+enemy.horn_blower.pattern.0.label,숨을 들이쉰다
+enemy.horn_blower.pattern.1.label,뿔피리
+enemy.horn_blower.pattern.2.label,귓가에 뿔피리
+enemy.wolf.name,늑대
+enemy.boar.name,멧돼지
+enemy.great_eagle.name,큰수리
+enemy.great_eagle.pattern.2.label,날아오른다
+enemy.giant_spider.name,큰거미
+enemy.giant_spider.pattern.1.label,실을 뿜는다
+enemy.dire_wolf.name,큰늑대
+enemy.dire_wolf.pattern.0.label,울부짖음
+enemy.bear.name,곰
+enemy.bear.pattern.3.label,날뛴다
+enemy.man_eater.name,식인곰
+enemy.man_eater.pattern.2.label,날뛴다
+enemy.thug.name,불량배
+enemy.thief.name,좀도둑
+enemy.brigand.name,산적
+enemy.brigand.pattern.2.label,눈가림 모래
+enemy.poacher.name,밀렵꾼
+enemy.bandit_chief.name,노상강도 두목
+enemy.debt_collector.name,빚쟁이
+enemy.debt_collector.pattern.0.label,"""갚게 해"""
+enemy.deserter.name,탈영병
+enemy.robber_knight.name,도적 기사
+enemy.raider.name,약탈자
+enemy.shield_warrior.name,둥근 방패 전사
+enemy.shield_warrior.pattern.0.label,방패벽
+enemy.axe_thrower.name,도끼 투척병
+enemy.bearskin.name,곰가죽 전사
+enemy.bearskin.pattern.0.label,머리를 친다
+enemy.bearskin.pattern.2.label,방패를 깨문다
+enemy.skald.name,전가의 이야기꾼
+enemy.skald.pattern.0.label,전쟁의 노래
+enemy.skald.pattern.1.label,조롱의 노래
+enemy.skald.pattern.2.label,귀를 먹게 하는 전가
+enemy.huscarl.name,친위 전사
+enemy.huscarl.pattern.0.label,수염도끼로 긁기
+enemy.huscarl.pattern.1.label,방패벽
+enemy.jarl.name,수령
+enemy.jarl.pattern.4.label,총공격 호령
+enemy.goblin_archer.name,고블린 궁수
+enemy.orc_crusher.name,오크 분쇄자
+enemy.orc_crusher.pattern.2.label,정수리를 부순다
+enemy.orc_crusher.pattern.3.label,쓸어 쓰러뜨린다
+enemy.troll.name,트롤
+enemy.troll.pattern.0.label,곤봉으로 머리를
+enemy.troll.pattern.3.label,곤봉을 휘두른다
+enemy.rotting_corpse.name,썩은 시체
+enemy.skeleton_archer.name,해골 궁병
+enemy.wraith.name,망령
+enemy.wailing_woman.name,통곡하는 여인
+enemy.wailing_woman.pattern.1.label,귓가의 울음소리
+enemy.wailing_woman.pattern.2.label,울음소리
+enemy.barrow_warrior.name,무덤의 전사
+enemy.barrow_lord.name,무덤의 주인
+enemy.vampire.name,흡혈귀
+enemy.vampire.pattern.1.label,매혹
+enemy.vampire.pattern.3.label,안개에 숨는다
+enemy.zealot.name,광신자
+enemy.flagellant.name,고행자
+enemy.flagellant.pattern.0.label,고행
+enemy.herb_woman.name,약초 여인
+enemy.altar_guard.name,제물의 파수꾼
+enemy.witch.name,숲의 마녀
+enemy.witch.pattern.1.label,저주
+enemy.high_priest.name,옛 신의 사제
+enemy.high_priest.pattern.3.label,투석 신호
+enemy.conscript.name,징집병
+enemy.slinger.name,투석병
+enemy.slinger.pattern.0.label,돌을 던진다
+enemy.porter.name,짐꾼 인부
+enemy.porter.pattern.0.label,짐을 방패로 삼는다
+enemy.porter.pattern.1.label,짐을 나눠 준다
+enemy.porter.pattern.2.label,짐을 방패로 삼는다
+enemy.messenger.name,전령
+enemy.messenger.pattern.1.label,원군을 부른다
+enemy.squire.name,기사의 종자
+enemy.squire.pattern.1.label,주인을 본받는다
+enemy.mounted_scout.name,기마 척후
+enemy.mounted_scout.pattern.0.label,내달린다
+enemy.field_captain.name,전장의 대장
+enemy.field_captain.pattern.0.label,격문을 날린다
+enemy.field_captain.pattern.2.label,격문을 날린다
+enemy.rival_captain.name,경쟁 용병단의 단장
+enemy.rival_captain.pattern.0.label,용병단에 호령
+enemy.rival_captain.pattern.3.label,총공격
+enemy.bandit_lookout.name,망꾼
+enemy.bandit_lookout.pattern.0.label,호루라기를 분다
+enemy.lackey.name,졸개
+enemy.lackey.pattern.0.label,모래를 뿌린다
+enemy.dog_handler.name,개 부리는 자
+enemy.dog_handler.pattern.0.label,개를 푼다
+enemy.trapper.name,덫꾼
+enemy.trapper.pattern.0.label,덫을 놓는다
+enemy.trapper.pattern.2.label,덫을 놓는다
+enemy.poison_blade.name,독칼의 여인
+enemy.machete.name,마체테꾼
+enemy.machete.pattern.1.label,치켜든다
+enemy.machete.pattern.2.label,크게 휘두르기
+enemy.bouncer.name,경호꾼
+enemy.bouncer.pattern.0.label,끈을 끊는다
+enemy.bouncer.pattern.1.label,감싼다
+enemy.noble_bandit.name,의적 두목
+enemy.noble_bandit.pattern.0.label,치료
+enemy.noble_bandit.pattern.3.label,신호 화살
+enemy.wild_dog.name,들개
+enemy.raven.name,큰까마귀
+enemy.raven.pattern.0.label,눈을 쪼다
+enemy.raven.pattern.2.label,날아오른다
+enemy.badger.name,오소리
+enemy.lynx.name,스라소니
+enemy.lynx.pattern.0.label,몸을 피한다
+enemy.giant_toad.name,큰두꺼비
+enemy.giant_toad.pattern.0.label,독땀을 흘린다
+enemy.old_raven.name,늙은 큰까마귀
+enemy.old_raven.pattern.0.label,눈을 쪼다
+enemy.old_raven.pattern.1.label,무리를 부른다
+enemy.old_raven.pattern.3.label,날아오른다
+enemy.young_bear.name,어린 곰
+enemy.young_bear.pattern.0.label,무거운 일격
+enemy.toad_lord.name,큰두꺼비의 주인
+enemy.toad_lord.pattern.0.label,독침
+enemy.toad_lord.pattern.1.label,혀로 끌어당긴다
+enemy.toad_lord.pattern.2.label,독땀을 흘린다
+enemy.lynx_leader.name,스라소니 무리 우두머리
+enemy.lynx_leader.pattern.0.label,몸을 피한다
+enemy.lynx_leader.pattern.1.label,뒤로 돌아 들어간다
+enemy.snow_eagle.name,설산의 큰수리
+enemy.snow_eagle.pattern.0.label,하늘에서 낚아챈다
+enemy.snow_eagle.pattern.1.label,구름에 숨는다
+enemy.snow_eagle.pattern.2.label,날아오른다
+enemy.sow.name,새끼 딸린 어미 멧돼지
+enemy.sow.pattern.1.label,새끼 멧돼지를 부른다
+enemy.sow.pattern.2.label,돌진
+enemy.white_wolf.name,안개의 흰 늑대
+enemy.white_wolf.pattern.1.label,안개에 숨는다
+enemy.old_wolf.name,늙은 늑대
+enemy.old_wolf.pattern.0.label,울부짖음
+enemy.old_wolf.pattern.1.label,송곳니를 드러낸다
+enemy.young_rower.name,젊은 노잡이
+enemy.net_thrower.name,그물 투척꾼
+enemy.net_thrower.pattern.0.label,그물을 던진다
+enemy.goblin_firestarter.name,고블린 방화범
+enemy.goblin_firestarter.pattern.0.label,횃불을 던진다
+enemy.young_orc.name,오크 애송이
+enemy.grave_dog.name,묘지의 들개
+enemy.hanged_ghost.name,목매단 망령
+enemy.hanged_ghost.pattern.0.label,밧줄이 삐걱인다
+enemy.singer_girl.name,노래하는 처녀
+enemy.singer_girl.pattern.0.label,자장가
+enemy.singer_girl.pattern.2.label,자장가
+enemy.offering_bearer.name,공물 나르는 자
+enemy.quest_hostage.name,묶인 인질
+enemy.quest_hostage.pattern.0.label,묶여 있다
+enemy.quest_pursuer.name,추격자 자객
+enemy.quest_pursuer.pattern.0.label,배후에서
+enemy.quest_pursuer.pattern.2.label,그림자에 숨는다
+enemy.duel_gottfried.name,무패의 고트프리트
+enemy.duel_gottfried.pattern.1.label,2단 베기
+enemy.duel_gottfried.pattern.2.label,자세를 고친다
+enemy.duel_gottfried.pattern.3.label,혼신의 일도
+enemy.duel_roderich.name,외팔의 로데리히
+enemy.duel_roderich.pattern.1.label,한 팔로 자세를 잡는다
+enemy.duel_roderich.pattern.2.label,되받아 베기
+enemy.duel_roderich.pattern.3.label,필사의 찌르기
+enemy.bw_golden_corpse.name,황금 유해
+enemy.bw_golden_corpse.pattern.0.label,황금의 호령
+enemy.bw_golden_corpse.pattern.1.label,족장의 일격
+enemy.bw_golden_corpse.pattern.2.label,무덤의 냉기
+enemy.bw_martyr.name,순장자
+enemy.bw_martyr.pattern.1.label,주인을 지킨다
+enemy.ru_gatekeeper.name,옛 왕국의 문지기
+enemy.ru_gatekeeper.pattern.1.label,톱니바퀴가 으르렁댄다
+enemy.ru_gatekeeper.pattern.2.label,휩쓸기
+enemy.ru_stone_sentry.name,돌 보초
+enemy.ru_stone_sentry.pattern.1.label,돌 주먹
+enemy.ru_gear_ballista.name,톱니바퀴 노포
+enemy.ru_gear_ballista.pattern.0.label,화살을 흩뿌린다
+enemy.ru_gear_ballista.pattern.1.label,맨 뒤를 꿰뚫는다
+enemy.guard_break.shield_break,방패 분쇄
+enemy.guard_break.armor_break,갑옷 분쇄
+enemy.guard_break.armor_shave,장갑 깎기
+enemy.guard_break.phase,통과
+enemy.double_act_line,1턴에 2번 움직인다. 행동 순서를 2개 연속으로 진행한다. 모으는 차례는 1개뿐
+enemy.immovable_line,너무 커서 위치를 움직이는 효과가 듣지 않는다
+trick.name.banner,깃발 아래
+trick.name.hide,두꺼운 가죽
+trick.name.undying,불사
+trick.name.scales,비늘
+trick.name.music,군악
+trick.name.mirror,비친 몸
+trick.role.banner,기수
+trick.role.music,고수
+trick.cap_line,1턴에 최대 HP의 50%까지만 깎을 수 있다
+counter.name.snipe,저격
+counter.name.horde,수로 밀어붙이기
+counter.name.shake,떨쳐내기
+counter.name.wrath,역린
+counter.name.break_line,진형 붕괴
+surrender.name.ransom,몸값
+surrender.name.strip,알몸으로 벗기기
+surrender.name.hire,고용
+surrender.name.spare,놓아주기
+surrender.rumor_name,자비를 아는 용병단
+contract.human_swarm_name,패잔병 대부대
+contract.monster_swarms.greenskin.0,고블린 무리
+contract.monster_swarms.undead.0,해골 일당
+contract.monster_swarms.beast.0,늑대 무리
+contract.monster_swarms.bandit.0,불량배 대부대
+contract.monster_swarms.north.0,약탈자 선단
+contract.monster_swarms.cult.0,광신자 행렬
+contract.monster_swarms.undead_corpses.0,썩은 시체 무리
+contract.human_names.0,가도의 산적 퇴치
+contract.human_names.1,탈영병 토벌
+contract.human_names.2,대상 호위
+contract.human_names.3,요새 탈환
+contract.human_names.4,영주의 사투
+contract.human_names.5,국경 소규모 충돌
+contract.human_names.6,마을 경호
+contract.human_names.7,징세리 호위
+contract.faction_contract_names.bandit.0,가도의 노상강도
+contract.faction_contract_names.bandit.1,산적 소굴
+contract.faction_contract_names.bandit.2,습격당한 대상
+contract.faction_contract_names.north.0,해변에 닿은 배
+contract.faction_contract_names.north.1,불탄 마을
+contract.faction_contract_names.north.2,북방의 약탈자
+contract.faction_contract_names.cult.0,숲의 집회
+contract.faction_contract_names.cult.1,사라진 마을 사람
+contract.faction_contract_names.cult.2,옛 신의 제단
+contract.faction_contract_names.beast.0,가축을 습격하는 늑대
+contract.faction_contract_names.beast.1,숲의 짐승 사냥
+contract.faction_contract_names.beast.2,식인 소문
+contract.faction_contract_names.greenskin.0,녹색 피부 소굴 소탕
+contract.faction_contract_names.greenskin.1,녹색 피부 척후 사냥
+contract.faction_contract_names.greenskin.2,망가진 밭
+contract.faction_contract_names.undead.0,묘지 정화
+contract.faction_contract_names.undead.1,무덤의 소동
+contract.faction_contract_names.undead.2,밤에 걷는 죽은 자
+contract.faction_contract_names.kingdom.0,왕국군 관문
+contract.faction_contract_names.kingdom.1,왕국군 순찰
+contract.faction_contract_names.kingdom.2,봉쇄된 가도
+contract.magic_contract_names.witch,마녀의 숲
+contract.magic_contract_names.necromancer,사령술사의 은신처
+contract.magic_contract_names.vampire,흡혈귀의 저택
+contract.faction_trait.human.1,장비가 잘 나온다
+contract.faction_trait.bandit.1,골드를 많이 떨어뜨린다. 계약금은 적은 편
+contract.faction_trait.beast.1,소재와 팔 물건이 많다 (장비는 떨어뜨리지 않는다)
+contract.faction_trait.north.1,팔 물건이 나온다 (약탈품)
+contract.faction_trait.greenskin.1,소재가 많다
+contract.faction_trait.undead.1,물건이 적다・계약금이 높다
+contract.faction_trait.cult.1,소재가 많다
+calamity.kind.van,선봉
+calamity.kind.mid,중간 보스
+calamity.kind.final,결전
+calamity.black_banner.name,흑기단의 내습
+calamity.black_banner.edict,악명 높은 용병단 「흑기단」이 이 마을을 치기 위해 고용되었다.\n본대가 도착하기까지 열흘 남짓. 맞서 싸울 자를 구한다.
+calamity.black_banner.omen,요즘 땅이 자주 흔들린다. 우물물은 쓰고 밭은 말랐다. 먹고살 길이 막힌 병사들이 검은 깃발 아래 모이고 있다.
+calamity.black_banner.aftershock,"검은 깃발이 쓰러졌을 때, 발밑에서 무언가가 움직인 것 같았다."
+calamity.black_banner.story,흑기단이 변경을 침공했다. 놈들을 물리쳐라.
+calamity.black_banner.van.name,척후장 랄프
+calamity.black_banner.mid.name,기수 볼프
+calamity.black_banner.final.name,대장 게르하르트
+calamity.green_tide.name,녹색 피부의 대이동
+calamity.green_tide.edict,산 너머에서 녹색 피부 부족들이 하나로 뭉쳐 남쪽으로 움직이기 시작했다.\n대족장이 마을에 닿기까지 열흘 남짓.
+calamity.green_tide.omen,산 너머에서 무언가 무너지는 소리가 났다. 녹색 피부들은 공격하러 왔다기보다 도망쳐 온 것처럼 보인다.
+calamity.green_tide.aftershock,대족장은 쓰러지기 전에 산 쪽을 돌아보았다. 발밑이 희미하게 흔들렸다.
+calamity.green_tide.story,녹색 피부 무리가 산을 넘어 남쪽으로 온다. 밀어내라.
+calamity.green_tide.van.name,늑대 조련사 스나그
+calamity.green_tide.mid.name,전사장 그룸
+calamity.green_tide.final.name,대족장
+calamity.dead_march.name,죽은 자의 행진
+calamity.dead_march.edict,"북쪽 묘소에서 죽은 자들이 일어나, 왕을 자처하는 자에게 이끌려 남쪽으로 나아가고 있다.\n마을에 닿기까지 열흘 남짓."
+calamity.dead_march.omen,땅이 갈라져 오래된 무덤이 입을 벌렸다고 한다. 묘지기는 밤마다 땅울림을 듣고 있다.
+calamity.dead_march.aftershock,왕이 무너진 뒤에도 무덤 밑바닥에서 낮은 소리가 계속된다. 아직 무언가가 밑에 있다.
+calamity.dead_march.story,북쪽 묘소에서 죽은 자들이 일어났다. 마을에 닿기 전에 잠재워라.
+calamity.dead_march.van.name,종지기 망자
+calamity.dead_march.mid.name,수제자 모르그
+calamity.dead_march.final.name,죽은 자의 왕
+calamity.dragon.name,용의 각성
+calamity.dragon.edict,산에서 늙은 용이 깨어났다.\n다음 보름달에 마을로 내려온다. 용 사냥꾼을 구한다.
+calamity.dragon.omen,용이 깨어나기 전부터 산은 울리고 있었다. 무엇이 그것을 깨웠는지는 아무도 모른다.
+calamity.dragon.aftershock,용은 잠을 방해받은 짐승의 얼굴을 하고 있었다. 쓰러진 뒤에도 땅은 아직 흔들린다.
+calamity.dragon.story,산의 늙은 용이 깨어났다. 마을로 내려오기 전에 토벌하라.
+calamity.dragon.van.name,용의 제사장
+calamity.dragon.mid.name,어린 비룡
+calamity.dragon.final.name,늙은 용
+calamity.unknown_name,???
+calamity.unknown_hint,아직 싸워 본 적이 없다. 싸우면 다음부터 정체를 알 수 있다.
+calamity.unseen_line,아직 보지 못한 상대. 무엇을 해 올지는 싸워 보기 전까지 모른다
+crown.armored.name,중장의
+crown.armored.text,최대 HP의 40%만큼 장갑을 얻는다
+crown.giant.name,거구의
+crown.giant.text,최대 HP가 2배. 날려 보내기나 끌어당기기 등 위치를 움직이는 효과가 듣지 않는다
+crown.tenacious.name,끈질긴
+crown.tenacious.text,자신의 턴마다 최대 HP의 10%를 회복한다
+crown.wary.name,조심성 많은
+crown.wary.text,자신의 턴마다 최대 HP의 15%만큼 블록을 얻는다
+crown.nimble.name,날렵한
+crown.nimble.text,자신의 턴마다 회피 1을 얻는다
+crown.unyielding.name,불굴의
+crown.unyielding.text,"1회만, HP가 0이 되는 피해를 받아도 HP 1로 버틴다"
+crown.frenzied.name,미쳐 날뛰는
+crown.frenzied.text,자신의 턴마다 공격이 원래의 10%씩 강해진다
+crown.venomous.name,독수의
+crown.venomous.text,공격에 독이 붙는다 (단계로 정해진다)
+crown.thorny.name,가시의
+crown.thorny.text,가시를 가진다 (단계로 정해진다). 근접으로 공격한 자에게 피해를 돌려준다
+crown.sundering.name,갑옷 분쇄의
+crown.sundering.text,공격이 모두 갑옷 분쇄가 된다 (장갑에 1.5배 피해)
+crown.cunning.name,교활한
+crown.cunning.text,공격은 가장 뒤의 용병을 노린다
+crown.sweeping.name,휩쓰는
+crown.sweeping.text,공격이 선두와 2번째 모두에게 맞는다 (피해는 70%)
+crown.flurry.name,연타의
+crown.flurry.text,공격이 2회로 나뉜다 (1회분은 60%)
+crown.commanding.name,지휘하는
+crown.commanding.text,동료 전원의 공격이 20% 강해진다. 이 적을 쓰러뜨리면 사라진다
+crown.vanguard.name,선봉의
+crown.vanguard.text,전투 처음에 이쪽 턴보다 먼저 1번 움직인다
+crown.bounty.name,현상금이 걸린
+crown.bounty.text,모든 강함이 15% 증가한다. 쓰러뜨리면 이 전투 보상 골드가 1.5배
+crown.thick.name,두꺼운
+crown.thick.text,견고를 얻는다 (단계로 정해진다). 받는 공격 피해를 한 발마다 줄인다
+crown.shield_split.name,방패 쪼개는
+crown.shield_split.text,공격이 모두 방패 분쇄가 된다 (블록에 1.5배 피해)
+crown.stunning.name,머리 치는
+crown.stunning.text,"왕관 표시가 붙은 행동이 맞으면 기절한다. 다음 이쪽 턴, 그 용병은 카드를 쓸 수 없다"
+true.name,대지를 감는 뱀
+true.gate.kingdom,왕국군 본진
+true.gate.mirror,거울의 용병단
+true.gate.serpent,대지의 끝
+true.again_line,전에도 누군가 여기까지 온 모양이다. 발자국이 아직 새롭다.
+true.map_text,"네 재앙의 근원을 쫓는다. 왕국군이 길을 막고, 옛날의 내 용병단이 앞서간다. 그 너머, 대지의 끝에 무언가가 있다."
+spoils.name.beast,해체
+spoils.name.greenskin,토벌의 증표
+spoils.name.undead,부장품
+spoils.short.beast,"가죽과 고기 값, 그리고 모피나 소재 1개"
+spoils.short.greenskin,다음 마을에서 포상금
+spoils.short.undead,골드 또는 옛 장비
+omen.lines.0,우물물이 미지근하다
+omen.lines.1,산이 딱 한 번 울렸다
+omen.lines.2,노인이 모르는 노래를 흥얼거리고 있다
+omen.lines.3,겨울인데 개구리가 울었다
+omen.lines.4,땅의 갈라진 틈에서 김이 올라오고 있었다
+omen.junk.0,소용돌이가 새겨진 돌
+omen.junk.1,미지근한 우물물을 담은 병
+omen.junk.2,모르는 노래를 적은 쪽지
+omen.junk.3,갈라진 틈에서 주운 따뜻한 돌
+omen.junk.4,소용돌이 무늬의 이 빠진 접시
+omen.junk.5,겨울에 운 개구리 말린 것
+omen.stir,무언가가 꿈틀대고 있다.
+omen.hint,셋이 겹치면 무언가가 일어난다.
+omen.quiet,발밑은 조용했다.
+bounty.names.person.0,외귀 한스
+bounty.names.person.1,세손가락 그레타
+bounty.names.person.2,붉은수염 오토
+bounty.names.person.3,매부리코 베르타
+bounty.names.person.4,외눈 루돌프
+bounty.names.person.5,웃는 마티아스
+bounty.names.person.6,그을린 요르크
+bounty.names.person.7,이빠진 클라우스
+bounty.names.person.8,입 없는 엘자
+bounty.names.person.9,두 혀 프리츠
+bounty.names.person.10,잿빛 빌마
+bounty.names.person.11,물어뜯는 보도
+bounty.names.person.12,교수형 게오르크
+bounty.names.person.13,주정뱅이 카스파
+bounty.names.person.14,은니 아그네스
+bounty.names.person.15,흉터 얼굴 디타
+bounty.names.person.16,쥐새끼 페터
+bounty.names.person.17,방화범 리젤
+bounty.names.person.18,긴다리 토비아스
+bounty.names.person.19,검은 장갑 위르겐
+bounty.names.person.20,울보 아르민
+bounty.names.person.21,종지기 울리히
+bounty.names.person.22,소백정 하이케
+bounty.names.person.23,뱀눈 콘라트
+bounty.names.person.24,까까머리 테오
+bounty.names.person.25,뼈부수기 고트프리트
+bounty.names.person.26,열 명 베기 에리히
+bounty.names.person.27,거짓말쟁이 마르타
+bounty.names.person.28,도굴꾼 후고
+bounty.names.person.29,썩은 손가락 레오
+bounty.names.greenskin.0,쇠턱 그룸
+bounty.names.greenskin.1,귀 수집가 자그
+bounty.names.greenskin.2,큰입 보르그
+bounty.names.greenskin.3,세 엄니 우르크
+bounty.names.greenskin.4,뼈 씹는 가즈
+bounty.names.greenskin.5,붉은 눈 스나가
+bounty.names.beast.0,식인 큰늑대
+bounty.names.beast.1,외눈 늙은 곰
+bounty.names.beast.2,흰 송곳니
+bounty.names.beast.3,마을 포식자
+bounty.names.beast.4,검은 등 큰멧돼지
+bounty.names.beast.5,밤에 우는 짐승
+bounty.names.undead.0,이름 없는 묘지기
+bounty.names.undead.1,머리 없는 기사
+bounty.names.undead.2,녹슨 종의 망자
+bounty.names.undead.3,일곱 번 죽은 남자
+bounty.names.undead.4,잿빛 신부
+enemy.act.reach_note,({reach})
+enemy.act.flee,도망친다
+enemy.act.windup,모으기
+enemy.act.wait,자세 잡기
+enemy.act.repair,장갑 수리 {n}
+enemy.act.self_damage,자신 HP -{n}
+enemy.act.attack,공격 {n}{times}{reach}
+enemy.act.armor_break,갑옷 분쇄
+enemy.act.phase,통과
+enemy.act.shield_break,방패 분쇄
+enemy.act.armor_shave,장갑 깎기 {n}
+enemy.act.steal,골드 훔치기 {n}
+enemy.act.knockback,날려 보내기
+enemy.act.sweep,선두와 2번째 모두에게
+enemy.act.daze,기절
+enemy.act.target_back,뒤 노리기
+enemy.act.damage_all,전체 공격 {n}
+enemy.act.block,방어 {n}
+enemy.act.allies_block,전원 보호 {n}
+enemy.act.player_status,{status} {n} 부여{reach}
+enemy.act.all_status,전원에게 {status} {n}
+enemy.act.self_status,{status} +{n}
+enemy.act.allies_status,동료에게 {status} +{n}
+enemy.act.revive,소생
+enemy.act.call,동료 부르기
+enemy.act.ally,동료
+enemy.act.call_type,{name} 부르기{times}
+enemy.act.heal_ally,동료 치료 {n}
+enemy.act.fatigue,피로 {n} 떠넘기기
+enemy.act.neighbor_block,옆 보호 {n}
+enemy.act.command,명령 (동료 1체가 한 번 더 움직인다)
+enemy.act.snipe,저격
+enemy.act.shake,떨쳐내기 (약화・취약・쇠약・독을 없앤다)
+enemy.act.break_line,진형 붕괴 (차례 시작에 전원의 블록과 장갑을 벗긴다)
+enemy.act.molt,전원의 장갑을 {n}% 회복
+enemy.act.label,({label})
+enemy.act.target,→ {name}
+enemy.trait.sturdy,견고 {n}: 받는 공격 피해를 한 발마다 {n} 줄인다. 연타보다 한 발의 무게가 잘 듣는다
+enemy.trait.pack,무리: 같은 종류의 동료 1체당 공격 피해 ＋{n}
+enemy.trait.rise,일어서기: 쓰러져도 다음 차례에 최대 HP의 절반으로 1번만 일어선다
+enemy.trait.regen,재생: 자신의 차례 처음에 HP를 {n} 회복
+enemy.trait.rage,상처 입은 분노: HP에 피해를 받을 때마다 힘 ＋1
+enemy.trait.death_all,이쪽 전원에게 {status} {n}
+enemy.trait.death_allies,동료 전원에게 {status} +{n}
+enemy.trait.death,"임종: 쓰러졌을 때, {parts}"
+enemy.trait.coward,겁쟁이: 동료가 자신뿐이 되면 다음 차례에 도망친다
+enemy.trait.drain,흡혈: HP에 통한 피해만큼 자신의 HP를 회복
+enemy.trait.hollow,텅 빈 몸: 장갑이 0이 되면 HP가 남아 있어도 무너져 쓰러진다
+enemy.trait.bare_rage,드러난 분노: 장갑이 처음 0이 되었을 때 힘 ＋{n}
+enemy.trait_name.pack,무리
+enemy.trait_name.rise,일어서기
+enemy.trait_name.regen,재생
+enemy.trait_name.rage,상처 입은 분노
+enemy.trait_name.death,임종
+enemy.trait_name.coward,겁쟁이
+enemy.trait_name.drain,흡혈
+enemy.trait_name.hollow,텅 빈 몸
+enemy.trait_name.bare_rage,드러난 분노
+enemy.trait_name.sturdy,견고
+enemy.intent.windup,모으는 중
+enemy.intent.windup_text,"다음 차례에 큰 행동을 한다. 이번 차례에 한 발로 「경직」 수치 이상의 피해를 HP에 통하면, 경직되어 모은 행동이 사라진다."
+enemy.intent.wait_text,상황을 본다. 다음 차례에 대비하고 있다.
+enemy.intent.repair_text,장갑이 가장 많이 줄어든 동료 1체의 장갑을 처음 값까지 되돌린다. 고칠 상대가 없으면 공격한다.
+enemy.intent.flee_text,"전장에서 도망친다. 쓰러뜨린 수에 들어가지 않고, 무기도 빼앗을 수 없다."
+enemy.intent.self_damage_text,자신을 상처 입힌다.
+enemy.intent.attack_text,"선 끝의 용병을 공격한다. 블록, 장갑, HP 순으로 깎는다."
+enemy.intent.armor_break_text,장갑에 1.5배 피해를 준다. 장갑으로 막을 수 있는 양은 3분의 2가 된다.
+enemy.intent.phase_text,블록을 무시하고 맞는다. 장갑은 듣는다.
+enemy.intent.shield_break_text,블록에 1.5배 피해를 준다. 블록으로 막을 수 있는 양은 3분의 2가 된다. 다 깎고 남은 것은 장갑과 HP로 통한다.
+enemy.intent.armor_shave_text,맞으면 상대의 장갑을 추가로 {n} 줄인다. 전투 동안 지속된다.
+enemy.intent.steal_text,맞으면 골드를 훔친다. 이 적을 쓰러뜨리면 돌아온다.
+enemy.intent.daze_text,"맞으면 블록이나 장갑으로 받아도 기절시킨다. 다음 이쪽 턴, 그 용병은 카드와 장비 기술을 쓸 수 없다. 회피로 피하면 붙지 않는다."
+enemy.intent.target_back_text,사거리나 위치와 상관없이 열의 가장 뒤 용병을 노린다. 바로 옆에 대신 받는 용병이 있으면 그쪽이 받는다.
+enemy.intent.knockback_text,노린 용병을 열의 가장 뒤로 움직인다.
+enemy.intent.sweep_text,선두와 2번째 용병 모두에게 맞는다.
+enemy.intent.damage_all_text,용병 전원을 공격한다.
+enemy.intent.block_text,블록을 얻는다.
+enemy.intent.allies_block_text,적 전원에게 블록을 나눠 준다.
+enemy.intent.revive_text,쓰러진 동료 1체를 최대 HP의 절반으로 일으킨다.
+enemy.intent.call_text,"1번만, 쓰러진 동료 대신 새 동료 1체를 부른다. 부를 상대가 없으면 몸을 지킨다."
+enemy.intent.call_type_text,1번만 {name}을(를) {n}체 부른다. 적이 너무 많아 부를 수 없으면 몸을 지킨다. 빨리 쓰러뜨리면 불리지 않는다.
+enemy.intent.heal_ally_text,HP가 줄어든 동료를 회복한다.
+enemy.intent.fatigue_text,이쪽 버린 더미에 쓸 수 없는 카드 「피로」를 넣는다.
+enemy.intent.neighbor_block_text,옆 동료에게 블록을 준다.
+enemy.intent.molt_text,동료 전원의 장갑을 처음 값의 {n}%만큼 되돌린다.
+enemy.intent.snipe_text,이전 턴에 두목을 가장 많이 깎은 용병을 위치나 대신 받기와 상관없이 노린다.
+enemy.intent.shake,떨쳐내기
+enemy.intent.shake_text,차례 시작에 자신의 약화・취약・쇠약・독을 모두 없앤다.
+enemy.intent.break_line,진형 붕괴
+enemy.intent.break_line_text,적 차례 시작에 이쪽 전원의 블록과 장갑을 모두 벗긴다.
+enemy.intent.command,명령
+enemy.intent.command_text,가장 앞의 동료 1체를 곧바로 한 번 더 움직인다. 상대가 없으면 아무 일도 일어나지 않는다.
+trick.line.banner,{keeper}이(가) 살아 있는 동안 HP는 절반까지만 줄어든다
+trick.line.banner_light,{keeper}이(가) 살아 있는 동안 HP는 3분의 1까지만 줄어든다
+trick.line.banner_keeper,기수 역할의 졸개
+trick.line.hide,처음 받는 {n}번의 공격은 피해가 절반
+trick.line.undying,HP가 0이 되어도 졸개가 살아 있으면 1번만 최대 HP의 {n}%로 일어선다
+trick.line.scales_light,처음 {n}턴은 받는 피해가 절반
+trick.line.scales,받는 피해가 절반. 머리나 꼬리를 쓰러뜨리면 비늘이 벗겨진다
+trick.line.music,{keeper}이(가) 살아 있는 동안 매 턴 왕국 병사를 1명 부른다 (적은 5체까지)
+trick.line.music_keeper,고수
+trick.line.mirror,"이쪽이 이전 턴에 쓴 카드 1장을, 다음 차례에 거울의 용병단 1명이 흉내 내어 쓴다"
+trick.heading,장치 「{name}」: {line}
+trick.short_row,{name}: {line}
+trick.chip.off,(더는 작동하지 않는다)
+trick.chip.hits_left,앞으로 {n}번
+trick.chip.can_rise,아직 일어설 수 있다
+trick.chip.used,이미 썼다
+trick.chip.floor,HP {n}에서 멈춘다
+trick.chip.turns_left,앞으로 {n}턴
+trick.role_text.banner,{role}\n살아 있는 동안 {leader}의 HP는 일정 이하로 줄지 않는다 (장치 「깃발 아래」). 쓰러뜨리면 평소대로 줄어든다.
+trick.role_text.music,{role}\n살아 있는 동안 {leader}이(가) 매 턴 왕국 병사를 부른다 (장치 「군악」). 쓰러뜨리면 멈춘다.
+trick.codex.row,◆ {text}{note}
+trick.codex.light,(선봉・중간 보스의 가벼운 판)
+trick.codex.counter_light,(중간 보스의 가벼운 판)
+trick.codex.cap,◆ 버티기: {line} (보스전일 때)
+trick.codex.keeper_banner,◆ 결전에서는 기수: 살아 있는 동안 두목의 장치 「{trick}」이(가) 작동한다
+trick.codex.keeper_music,◆ 왕국군 본진에서는 고수: 살아 있는 동안 두목의 장치 「{trick}」이(가) 작동한다
+counter.line.snipe,이전 턴에 두목을 가장 많이 깎은 용병을 다음 차례에 반드시 노린다. 맞으면 기절
+counter.line.snipe_light,이전 턴에 두목을 가장 많이 깎은 용병을 다음 차례에 반드시 노린다
+counter.line.horde,졸개가 쓰러지면 적 차례 끝에 1체씩 보충한다 (적은 {n}체까지)
+counter.line.shake,"{n}턴에 1번, 차례 시작에 약화・취약・쇠약・독을 모두 없앤다"
+counter.line.wrath,한 발에 최대 HP의 {n}% 이상을 잃으면 곧바로 전체에 화염 숨결 (1턴에 1번)
+counter.line.break_line,{n}턴마다 이쪽 전원의 블록과 장갑을 모두 벗긴다
+counter.now,지금
+counter.text.snipe,다음 차례에 노린다: {name}
+counter.text.snipe_none,아직 아무도 노리지 않았다
+counter.text.horde,보충 대기 중인 졸개: {n}체
+counter.text.horde_none,보충 대기 중인 졸개는 없다
+counter.text.this_turn,이번 턴의 적 차례에 작동한다
+counter.text.wrath_used,이번 턴에는 이미 뿜었다
+counter.text.wrath_ready,이번 턴에는 아직 뿜지 않았다
+trick.cap_label,이번 턴 앞으로 {n}
+trick.cap_label_short,앞으로 {n}
+trick.cap_word,버티기
+surrender.sep.names,・
+surrender.block.captives,포로는 {n}명까지 ({names}을(를) 데리고 있다)
+surrender.block.greenskin,녹색 피부 용병단은 인간을 고용할 수 없다
+surrender.block.full,용병단이 가득 찼다 ({n}명)
+surrender.block.no_refill,보충 금지의 맹세
+surrender.block.recruits,신병의 맹세
+surrender.block.one_line,단일 계통의 맹세
+surrender.short.ransom,다음 마을에서 골드 {n}
+surrender.short.strip,지금 바로 골드 {n}・장비
+surrender.short.hire,{job} ★{tier}(으)로 합류 (HP {hp})
+surrender.short.spare,명성 ＋{fame}・소문으로 HP {hp} 이하에서 항복
+surrender.detail.ransom,포로로 데리고 다니다가 다음 마을에서 몸값으로 바뀐다 (골드 {gold}. ★{tier}{elite}).
+surrender.detail.ransom_elite,・정예는 2배
+surrender.detail.ransom_limit,포로는 {n}명까지. 마을에 도착하기 전에 전멸하면 없어진다.
+surrender.detail.strip,그 자리에서 장비와 골드를 받는다:
+surrender.detail.strip_gear,・장비: {gear}
+surrender.detail.strip_gear_none,{grade} 상당의 장비 1개 (갖고 있지 않음)
+surrender.detail.elite,정예
+surrender.detail.strip_gold,・골드 {n}{elite}
+surrender.detail.strip_gold_elite,(정예는 1.5배)
+surrender.detail.strip_item,・교역품이나 소재 1개{item}
+surrender.detail.strip_item_known,({name})
+surrender.detail.strip_item_faction,({faction}이(가) 잘 떨어뜨리는 것)
+surrender.detail.hire,{line} 계통의 {job} ★{tier}(으)로 용병단에 합류한다 (단계는 ★{max}까지).
+surrender.detail.hire_traits,좋은 소질 1개와 나쁜 소질 1개를 가진다. HP는 지금 그대로 ({hp}).
+surrender.detail.hire_wage,고용 비용은 필요 없다. 일당 {n}은(는) 든다.
+surrender.detail.spare,명성 ＋{n}.
+surrender.detail.spare_rumor,「{rumor}」 소문이 난다: 이 지도 동안 {faction}은(는) HP {hp} 이하에서 항복한다 (놓아줄 때마다 ＋{step}).
+surrender.detail.rumor_gone,{faction}의 「{rumor}」 소문은 사라진다.
+surrender.detail.blocked,고를 수 없음: {why}
+surrender.result.captured,{name}을(를) 포로로 삼았다. 다음 마을에서 몸값 골드 {n}(으)로 바뀐다.
+surrender.result.captured_wanted,{name}을(를) 포로로 삼았다. 다음 마을에서 넘기면 생포 보상 골드 {n}.
+surrender.result.handed_wanted,포로 {name}을(를) 넘겼다.
+surrender.result.ransomed,포로 {name}을(를) 넘겼다. 몸값 골드 {n}.
+surrender.result.from,{name}에게서
+surrender.result.strip_gear,벗겨낸 것: {item} ({grade}. {from})
+surrender.result.strip_gold,벗겨낸 것: 골드 +{n}
+surrender.result.strip_thing,벗겨낸 것: {item} ({from})
+surrender.joined,{where} (항복한 {name})
+surrender.result.spared,{name}을(를) 놓아주었다. 명성 ＋{n}.
+surrender.result.rumor_spread,「{rumor}」 소문이 났다. 이 지도 동안 {faction}은(는) HP {hp} 이하에서 항복한다.
+surrender.result.rumor_cleared,{faction}의 「{rumor}」 소문은 사라졌다.
+surrender.rumor_line,{rumor} 소문 (항복하기 쉬움: HP {hp} 이하)
+surrender.flag_text,마지막 1체. HP {hp} 이하에서 항복한다.\n항복하면 몸값・알몸으로 벗기기・고용・놓아주기 중에서 고른다.
+contract.trade_drop,{goods}이(가) 나온다
+contract.sep.goods,・
+contract.leader_mark,【두목】
+contract.weapon_line,{foe}이(가) {item}을(를) 갖고 있다
+calamity.boss_name,{kind}: {name}
+calamity.gate,관문
+calamity.appears_in.van,{name}의 선봉전
+calamity.appears_in.mid,{name}의 중간 보스전
+calamity.appears_in.final,{name}의 결전
+crown.sep,・
+crown.elite_name,{crowns} {name}
+crown.venomous.tier_text,공격에 독 {n}이(가) 붙는다
+crown.thorny.tier_text,가시 {n}을(를) 가진다. 근접으로 공격한 자에게 피해를 돌려준다
+crown.chip_title,왕관 「{name}」
+enemy.revenant_name,{name}의 유해
+enemy.label.all_at_once,일제히 덤벼라
+true.gate_contract,관문: {name}
+true.gate_detachment,관문: 왕국군 별동대
+true.ledger.bounty,뱀 머리의 현상금
+true.ledger.kingdom,왕국군 본진을 어지럽힌 배상
+true.ledger.mirror,거울의 용병단 몫 (먼저 찾은 건 저쪽이다)
+true.ledger.wages,오늘의 일당
+true.ledger.funeral,장례비 ({n}명)
+true.ledger.advance,영주에게 가불한 돈 상환
+true.ledger.left,남은 돈
+true.reveal.0,변경 밑바닥에서 무언가가 움직였다.
+true.reveal.1,{names}.
+true.reveal.2,모두 무언가가 몸을 뒤척였을 뿐인 일이었는지도 모른다. 변경 밑바닥에는 아직 무언가가 있다.
+true.reveal.3,다음 도전부터는 최종 보스를 쓰러뜨린 뒤 「더 깊이 나아간다」를 고를 수 있다.
+true.pursue_again.1,"징조가 셋 겹쳤다. 영주들은 다시 현상금을 걸고, 왕의 군대도 다시 가도를 올라온다. 같은 사냥감을 옛날의 당신 용병단도 쫓고 있다."
+true.pursue.0,발밑에서 아직 무언가가 움직이고 있다. 네 재앙은 모두 그 뒤척임에 지나지 않았는지도 모른다.
+true.pursue.1,변경의 영주들은 땅 밑의 것에 현상금을 걸었다. 왕은 그것을 구실로 변경에 군대를 들였다. 같은 사냥감을 옛날의 당신 용병단도 쫓고 있다.
+true.pursue.2,「더 깊이 나아간다」: 용병단・장비・비품・골드를 그대로 가지고 4번째 지도로 나아간다. 여기까지의 클리어는 이후 전멸해도 기록에 남는다.
+spoils.line,{name}: {short}
+spoils.sep,・
+spoils.detail.beast,해체: 쓰러뜨린 짐승 1체마다 그 자리에서 가죽과 고기 값 골드 {gold} (정예는 2배). 모피나 짐승 소재도 1개 더 나온다
+spoils.detail.greenskin,토벌의 증표: 쓰러뜨린 녹색 피부 1체마다 1개. 다음 마을에서 포상금 (1개 골드 {gold}. 정예는 2배)
+spoils.detail.undead,"부장품: 언데드 전투에 이기면 60%로 골드 ({gold}), 40%로 옛 장비 「무덤의 물건」 1개"
+spoils.butchered,짐승을 해체했다
+spoils.beast_material,해체: {item} ({grade}. 짐승을 해체했다)
+spoils.trophy_gain,토벌의 증표 ×{n} (다음 마을에서 포상금 골드 {gold}. 가진 증표 {held})
+spoils.trophy_card,다음 마을에서 골드 {gold}
+spoils.grave_gold,부장품: 골드 +{n} (무덤 깊은 곳에서{keys})
+spoils.grave_keys,. 묘지기의 열쇠 꾸러미로 2배
+spoils.grave_gear,부장품: {item} ({grade}. 무덤의 물건)
+spoils.redeem,영주의 관리가 토벌의 증표 {n}개를 세었다. 포상금 골드 {gold}.
+spoils.trophy_line,토벌의 증표 {n}개 (다음 마을에서 골드 {gold})
+spoils.butcher_gold,해체: 가죽과 고기 값 골드 +{gold} ({n}마리)
+spoils.butcher_title,해체 대금
+omen.gain,징조: 「{line}」 (징조 {n}／{need})
+omen.gain_full,징조: 「{line}」 (징조 {n}／{need}. 더는 겹치지 않는다)
+omen.quiet_line,{quiet} 징조는 {n}／{need}. {hint}
+omen.title,징조
+omen.badge,징조 {n}／{need}
+mirror.nameless,이름 없는 용병
+mirror.contract_name,관문: 거울의 용병단 ({heading})
+mirror.no_origin,이름 없는 출신
+mirror.no_calamity,재앙
+mirror.newest,가장 새 기록
+mirror.nth,용병단 기록 {n}번째
+mirror.heading,{origin}(으)로 {calamity}을(를) 물리친 용병단. {when}
+mirror.short_heading,거울의 용병단: {origin}・{calamity}・{when}
+mirror.short_newest,최신 기록
+mirror.short_nth,기록 {n}번째
+mirror.member,・{leader}{name} ({job} {stars}) HP {hp}{armor}
+mirror.member_armor,　장갑 {n}
+bounty.line.capture,생포: {name}　보상 골드 {n} (항복시켜 포로로. 쓰러뜨리면 반값)
+bounty.line.bounty,현상범: {name}　현상금 골드 {n} (쓰러뜨리면 계약금과 별도로)
+bounty.wanted_prefix,수배자
+bounty.result.surrendered,수배자 「{name}」이(가) 항복했다. 포로로 삼으면 다음 마을에서 넘길 수 있다.
+bounty.result.killed_wanted,{name}을(를) 죽여 버렸다. 생포 보상은 반값 (골드 {n}).
+bounty.result.got_away_reason,놓쳤다
+bounty.result.taken_surrendered,현상범 「{name}」을(를) 항복시켰다. 현상금 골드 {n}.
+bounty.result.taken_killed,현상범 「{name}」을(를) 처치했다. 현상금 골드 {n}.
+bounty.result.fled,현상범 「{name}」에게 도망당했다. 현상금은 없다.
+bounty.result.missed_wanted,수배자 「{name}」을(를) 놓쳤다.
+bounty.result.missed,현상범 「{name}」을(를) 놓쳤다.
+chest.title,보물 상자
+chest.supply_grade,비품 ({grade})
+chest.supply_note,용병단이 갖고만 있어도 계속 효과가 있다.
+chest.gold,골드
+chest.gold_value,＋{n}
+chest.empty,비품은 더 남아 있지 않았다.
+chest.plus,＋ {text}
+chest.consumable,＋ 일회용 물품 「{name}」
+chest.continue,앞으로 나아간다
+enemy.act.provoke,끌어들이기 (옆)
+enemy.act.provoke_all,끌어들이기 (전원)
+enemy.intent.provoke_text,"다음 턴, 자신과 양옆의 적을 노리는 단일 대상 공격은 모두 자신이 받는다. 블록도 얻는다. 공격은 하지 않는다."
+enemy.intent.provoke_all_text,"다음 턴, 1체를 노리는 공격은 모두 자신이 받는다. 블록도 얻는다. 공격은 하지 않는다."
+true.scene.barrier.title,왕의 관문
+true.scene.barrier.0,골짜기 출구에 새 울타리가 짜여 있었다. 펄럭이는 것은 왕의 문장 깃발이다.
+true.scene.barrier.1,광을 낸 흉갑의 전령이 말 위에서 우리를 내려다보았다.
+true.scene.barrier.2,"""이 앞은 왕의 군대가 맡는다. 영주들의 현상범 따위는 왕의 어전에서는 없는 것과 같다. 용병은 돌아가라"""
+true.scene.barrier.3,뒤의 병사들은 이미 창을 내렸다. 온 길을 돌아보는 자는 없었다.
+true.scene.barrier.4,누군가가 작게 웃었다.
+true.scene.barrier.deserters.2,"""이 앞은 왕의 군대가 맡는다. ……기다려. 그 외투 안쪽의 문장, 본 적이 있다. 돌아가라고는 하지 않겠다. 거기서 움직이지 마라"""
+true.scene.barrier.deserters.3,뒤의 병사들은 이미 창을 내렸다. 돌아갈 길은 이제 없다.
+true.scene.barrier.choice,밀고 지나간다
+true.scene.end.title,대지의 끝
+true.scene.end.0,길이 끝났다. 그 너머는 땅째 도려낸 골짜기였다.
+true.scene.end.1,골짜기 바닥의 바위가 천천히 움직이고 있다. 바위가 아니다. 비늘이다. 끝이 안개 너머로 사라져 있다.
+true.scene.end.2,땅울림의 정체를 우리는 지금 위에서 내려다보고 있다.
+true.scene.end.3,골짜기 가장자리에 오래된 돌기둥이 늘어서 있었다. 천 년 전의 누군가가 무언가를 새기다 만 흔적이 있다.
+true.scene.end.4,거울의 용병단 녀석들도 여기까지는 왔겠지. 가장자리 흙에 되돌아간 발자국이 남아 있었다.
+true.scene.end.5,아무도 입을 열지 않았다. 현상금 액수를 입에 올리는 녀석도 없다.
+true.scene.end.6,나는 깃발을 땅에 꽂고 골짜기로 내려가는 길을 찾았다.
+true.scene.end.heretics.0,"노래하는 처녀가 골짜기를 향해 작게 노래하기 시작했다. 늘 부르던, 별을 세는 노래다."
+true.scene.end.heretics.1,골짜기 바닥의 비늘이 한순간 움직임을 멈춘 것 같았다.
+true.scene.end.dead_band.0,계약을 맺은 남자가 처음으로 쓰던 손을 멈췄다.
+true.scene.end.choice,골짜기로 내려간다
+true.scene.to_battle,(그대로 전투가 된다)
+crown.ally.chip_title,왕관 「{name}」 (아군)
+crown.ally.armored.text,전투 시작에 최대 HP의 40% 장갑을 얻는다 (그 전투만)
+crown.ally.giant.text,최대 HP가 2배. 적의 공격에 날려 가지 않는다
+crown.ally.tenacious.text,자신의 턴마다 최대 HP의 10%를 회복한다
+crown.ally.wary.text,자신의 턴마다 최대 HP의 15%만큼 블록을 얻는다
+crown.ally.nimble.text,자신의 턴마다 회피 1을 얻는다
+crown.ally.unyielding.text,"1전투에 1번, 쓰러질 피해를 받아도 HP 1로 버틴다"
+crown.ally.frenzied.text,2턴째부터 이 용병의 공격이 턴마다 원래의 10%씩 강해진다
+crown.ally.venomous.text,이 용병의 공격 카드가 맞은 적에게 독 (★로 정해진다)
+crown.ally.venomous.tier_text,이 용병의 공격 카드가 맞은 적에게 독 {n}
+crown.ally.thorny.text,전투 시작에 가시를 얻는다 (★로 정해진다). 근접으로 공격해 온 적에게 피해를 돌려준다
+crown.ally.thorny.tier_text,전투 시작에 가시 {n}을(를) 얻는다. 근접으로 공격해 온 적에게 피해를 돌려준다
+crown.ally.sundering.text,이 용병의 공격이 모두 갑옷 분쇄가 된다 (장갑에 1.5배 피해)
+crown.ally.sweeping.text,이 용병의 단일 대상 공격은 그 뒤의 적에게도 맞는다 (피해는 70%)
+crown.ally.flurry.text,이 용병의 1회만 맞는 공격은 2회로 나뉜다 (1회분은 60%)
+crown.ally.commanding.text,다른 아군 전원의 공격이 20% 강해진다. 이 용병이 쓰러지면 사라진다
+crown.ally.shield_split.text,이 용병의 공격이 모두 방패 분쇄가 된다 (블록에 1.5배 피해)
+crown.ally.thick.text,견고를 얻는다 (★로 정해진다). 받는 공격 피해를 한 발마다 줄인다
+crown.ally.thick.tier_text,견고 {n}. 받는 공격 피해를 한 발마다 {n} 줄인다
+crown.ally.stunning.text,왕관 표시 카드가 맞은 적은 기절하여 다음 차례에 아무것도 하지 않는다. 1턴에 1번까지. 보스 두목에게는 대신 약화 2
+surrender.short.spare_way,명성 ＋{fame}・샛길 1개
+surrender.short.spare_full,명성 ＋{fame} (샛길은 더 가질 수 없다)
+surrender.detail.spare_way,명성 ＋{n}. 답례로 현지인만 아는 길을 알려 준다 (샛길 1개).
+surrender.result.shortcut,답례로 현지인만 아는 길을 알려 주었다. {text}
+enemy.act.tend,치료 {n} (독을 절반으로)
+enemy.act.purge,해독 (자신의 독을 모두 없앤다)
+enemy.act.lick,상처 핥기 {n} (독 −{cut})
+enemy.intent.tend_text,가장 다친 동료 (자신 포함)의 HP를 회복하고 독을 절반으로 만든다.
+enemy.intent.purge_text,자신의 독을 모두 없앤다. 이번 차례는 공격하지 않는다.
+enemy.intent.lick_text,자신의 HP를 회복하고 독을 {cut} 줄인다.
+enemy.trait.purge_at,해독: 독이 {n} 이상이 되면 그 차례는 공격하지 않고 독을 모두 없앤다
+enemy.trait.spit_poison,독 토해내기: 자신의 차례 시작에 독이 {n} 이상이면 독을 절반으로 만든다 (1전투에 {times}번까지)
+enemy.trait_name.purge_at,해독
+enemy.trait_name.spit_poison,독 토해내기
+enemy.sep.dot,・
+enemy.kind.line,{name}: {text}
+enemy.kind.heavy.name,중장
+enemy.kind.heavy.text,장갑이 두껍거나 견고가 있다. 평범한 공격은 먼저 장갑에 흡수된다
+enemy.kind.shield.name,방패잡이
+enemy.kind.shield.text,블록을 자주 치거나 이쪽을 끌어들인다
+enemy.kind.swarm.name,무리
+enemy.kind.swarm.text,1체는 약하지만 수로 온다. 무리 지으면 강해지는 것도
+enemy.kind.big.name,거물
+enemy.kind.big.text,HP가 많거나 모으는 큰 기술을 가진다
+enemy.kind.quick.name,재빠름
+enemy.kind.quick.text,회피나 은신으로 공격을 피한다
+enemy.kind.summoner.name,부르는 자
+enemy.kind.summoner.text,동료를 부르거나 일으켜 수를 늘린다
+enemy.kind.regen.name,재생
+enemy.kind.regen.text,HP가 회복되거나 1번만 일어선다
+enemy.kind.thorns.name,가시
+enemy.kind.thorns.text,가시나 반격으로 때린 쪽도 다친다
+enemy.kind.command.name,지휘
+enemy.kind.command.text,동료를 강하게 하거나 지키거나 움직인다
+enemy.kind.singer.name,노래꾼
+enemy.kind.singer.text,잠재우거나 약하게 하거나 저주한다. 드물다
+enemy.kind.common,{kinds}이(가) 많다
+enemy.kind.codex,유형: {kinds}
+enemy.trait.thorns,가시: 전투 시작부터 가시 {n}을(를) 가진다
+enemy.act.gather_label,힘을 모은다
+enemy.act.watching,상황을 보고 있다
+enemy.intent.watching_text,불려 나온 지 얼마 안 됐다. 다음 차례는 아무것도 하지 않는다.
+enemy.act.breath,숨을 고르고 있다
+enemy.intent.breath_text,2턴 연속으로 공격했다. 이번 차례는 공격하지 않는다.
+surrender.result.strip_head,벗겨낸 것: 
+spoils.head,{name}: 
+spoils.plus_one, ＋1
+enemy.sep.list,", "
+true.sep,", "
