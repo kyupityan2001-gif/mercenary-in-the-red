@@ -1,0 +1,115 @@
+key,ko
+card.cond_word.combo_with,직전이 {who}의 카드
+card.cond_word.crew,{who}이(가) {n}명
+card.cond_word.front_with,선두가 {who}
+card.cond_word.hit_by,{who}이(가) 공격한 적
+card.cond_phrase.front_with,"선두가 {who}이면,"
+card.cond_phrase.hit_by,"이번 턴 {who} 아군이 공격한 적이면,"
+remake.cond_explain.combo_with,1장 전에 자신이 아닌 {who} 용병의 카드를 썼을 것. 턴의 첫 카드는 해당하지 않는다.
+remake.cond_explain.crew,용병단에 {who} 용병이 살아서 {n}명 이상 있을 것.
+remake.cond_explain.front_with,선두 아군이 {who} 용병일 것. 자신이 몇 번째부터인지는 카드에 적는다.
+remake.cond_explain.hit_by,이번 턴 {who} 용병이 공격한 적. 이 카드의 공격은 세지 않는다.
+remake.key.poison,독
+remake.key.poison_long,그림자의 길이나 독수의 길
+remake.key.line,{line} 계통
+remake.sep,·
+remake.or, 또는 
+remake.path_short.shield,방패의 길
+remake.path_short.sword,검
+remake.path_short.axe,도끼
+remake.path_short.spear,창의 길
+remake.path_short.banner,깃발
+remake.path_short.lance,기병
+remake.path_short.bow,강궁
+remake.path_short.shadow,그림자
+remake.path_short.sniper,저격
+remake.path_short.rg_dagger,단검
+remake.path_short.rg_venom,독수
+remake.path_short.rg_thief,도적
+remake.path_short.en_fort,축성
+remake.path_short.en_trap,덫꾼
+remake.path_short.en_powder,화약
+remake.combo_badge,{who}와(과) 조합
+remake.partner_title,조합하면 강하다
+remake.partner_line,조합하면 강하다: {who}
+remake.partner_line_more,조합하면 강하다: {who} 등
+remake.hire_combo,덱의 {n}장과 조합
+remake.hire_combo_tip,조합 카드: {cards}
+remake.glow_head,덱의 조합 카드:
+remake.popup.partners,조합 상대
+remake.partner_here,{who}(용병단에 있다)
+remake.partner_away,{who}(용병단에 없다)
+remake.tip.partners,조합 상대: {who}
+remake.fx.combo,연계
+remake.log.combo,{name}의 {card}: {cond}이(가) 갖춰졌다(조합 카드)
+remake.rule.lasting,지속
+remake.line.turn_block_all,턴 시작 시 아군 전원에게 방어도 {n}
+remake.line.turn_strength_all,턴 시작 시 아군 전원이 힘을 {n} 얻는다
+remake.line.turn_arrows,턴 시작 시 손패에 【화살】을 {n}장 더한다
+remake.line.end_poison_all,턴 종료 시 적 전원에게 독 {n} 부여
+remake.line.make_arrows,손패에 【화살】을 {n}장 더한다
+remake.line.arrow_status,그 【화살】은 맞으면 {status}도 {n} 부여
+remake.line.arrow_bonus,이번 턴 【화살】의 피해 ＋{n}
+remake.line.per_mark,＋급소 표식의 수×{n}(표식은 남는다)
+remake.line.per_mark_spend,＋급소 표식의 수×{n}(표식은 사라진다)
+remake.line.sly,이 카드가 버려지면 {effects}
+remake.line.sly_energy,에너지 ＋{n}
+remake.line.sly_dodge,1칸 뒤로 움직이고 회피를 {n} 얻는다
+remake.lasting_chip,필드에 나와 있는 【지속】 카드
+remake.log.lasting,{name}의 {card}이(가) 필드에 남았다(지속)
+remake.log.arrows,{name}의 손패에 【화살】이 {n}장
+remake.log.end_poison,{card}: 적 전원에게 독 {n}
+remake.log.sly,{card}을(를) 버렸다(버리면)
+battle.calc.vital_marks,{shown_name}(급소 표식 {n})
+battle.calc.arrow_bonus,이번 턴 【화살】의 추가분
+card.rm_arrow.name,화살
+status.vital_mark.name,급소 표식
+status.vital_mark.text,표식을 쓰는 카드로 한꺼번에 피해로 바뀐다.\n전투 동안 지속된다. 누가 단 표식이든 쓸 수 있다.
+status.short.vital_mark,급소 표식: 표식을 쓰는 카드로 큰 피해
+glossary.lasting.name,지속
+glossary.lasting.text,"쓰면 필드에 남아 계속 효과를 낸다. 전투 동안 지속되며, 주인이 쓰러지면 사라진다. 주인의 카드 아래에 표시로 늘어선다."
+glossary.arrow.name,【화살】
+glossary.arrow.text,"손패에 만들어지는 비용 0의 작은 카드. 원거리 2 피해, 소멸. 주인은 만든 카드의 주인. 전투가 끝나면 사라진다. 덱에는 들어가지 않는다."
+glossary.sly.name,【버리면】
+glossary.sly.text,카드의 효과로 손패에서 버려졌을 때 작동한다. 턴 종료 시 한꺼번에 버릴 때는 작동하지 않는다.
+glossary.partner_card.name,조합 카드
+glossary.partner_card.text,"다른 길의 용병과 조합하면 강해진다. ""○○의 길""·""○○ 계통"" 용병이 용병단에 있는지, 직전에 그 카드를 썼는지를 본다. 갖춰지지 않아도 쓸 수 있다."
+glossary.rare.name,레어
+glossary.rare.text,"잘 나오지 않는 강한 카드. 승진 후보에 드물게 나오며, ☠3에서 이기면 나오기 쉬워진다. 보스를 쓰러뜨리면 4장 중 1장을 고를 수 있다. 같은 레어는 용병단에 1장까지."
+remake.tip.rare,레어\n잘 나오지 않는 카드. 같은 레어는 용병단에 1장까지.
+remake.origin.rare,레어 카드
+remake.origin.rare_line,레어 카드({line} 계통)
+remake.elite_rare,다음 승진에서 레어 카드가 나오기 쉽다
+remake.card.rare_title,레어가 나오기 쉽다
+remake.card.boss_rare_title,레어 카드
+remake.card.boss_rare_text,4장 중 1장(다음 야영)
+remake.boss_rare_note,"보스의 전리품: 레어 카드를 4장 중 1장, 다음 야영에서 고를 수 있다."
+remake.boss_rare.title,보스의 전리품: 레어 카드
+remake.boss_rare.note,1장만 고를 수 있다(고르지 않아도 된다). 얻은 카드는 그 용병의 덱에 들어간다.
+remake.boss_rare.owner,{name}(★{tier})
+remake.boss_rare.pick,이걸로 한다
+remake.boss_rare.skip,고르지 않는다
+remake.boss_rare.taken,"{name}의 덱에 ""{card}""이(가) 들어갔다."
+save.load.old_version,이전 버전의 중간 저장을 읽을 수 없어서 따로 보관해 두었다. 용병단의 기록은 남아 있다.
+save.load.migrated,이전 버전의 중간 저장을 이 버전에서 이어 할 수 있도록 넘겨받았다.
+save.load.newer_version,"이 중간 저장은 새 버전의 것이다. 이 버전에서는 이어 할 수 없지만, 지우지 않고 남겨 두었다."
+card.cond.word_only,{word}이면…
+remake.line.pass_status_more,{status}{n}
+card.cond.status_plus,추가로 {status}을(를) {n} 부여
+card.cond.all_status_plus,아군 전원이 추가로 {status}을(를) {n} 얻는다
+card.cond.self_status_plus,추가로 {status}을(를) {n} 얻는다
+card.cond_word.any_moved,【움직여진】 적이 있다
+card.cond_phrase.any_moved,"【움직여진】 적이 있으면,"
+remake.cond.trap_double,함정을 2배의 강함으로 곧바로 발동한다
+remake.cond.block_match,직전 용병과 자신의 방어도를 많은 쪽으로 맞춘다
+remake.cond.prev_status,{status}{n}도 부여
+remake.cond.partners_status,{who} 아군 전원이 {status}을(를) {n} 얻는다
+remake.cond.pull_front,상대를 선두까지 움직인다
+remake.cond.push_more,{n}칸 뒤로
+remake.cond.steal,이번 전투의 보수 ＋{n}%(훔친 몫)
+remake.cond.focus_after,쏜 뒤 집중을 {n} 얻는다
+remake.cond.focus_first,먼저 집중을 {n} 얻고 나서 쏜다
+remake.cond.focus_double,집중의 추가분을 2배로 센다
+remake.cond.bare,무방비면 1발마다 ＋{n}
+remake.line.focus_crew,집중을 (용병단 인원수×{n}) 얻는다
+remake.cond_phrase.or_moved,{word}이거나 【움직여진】 적이면

@@ -1,0 +1,121 @@
+key,ko
+records_screen.tab.dig,발굴
+records_screen.tab.old_story,옛 나라의 이야기
+ruins.stock,명성 비축 {stock}
+ruins.stock_note,대를 보낼 때는 비축만 지불한다.
+ruins.sites_head,유적　발굴 수 {n} / {all}
+ruins.site_line,{site}　{n} / {all}
+ruins.site_line_party,{site}　{n} / {all}　(대)
+ruins.site_line_locked,{site}\n{need}
+ruins.chapter_head,"{n}장　{site} ""{title}"""
+ruins.chapter_head_locked,{n}장　{site}
+ruins.teller,이야기꾼: {who}
+ruins.locked_note,아직 열리지 않은 유적. {need}
+ruins.layer,제{n}층
+ruins.layer.done,발굴함: {name}
+ruins.layer.digging,대가 파고 있다(다음 도전이 끝날 때)
+ruins.layer.send,대를 보낸다　비축 {cost}
+ruins.layer.deep,아직 깊다
+ruins.layer.busy,"대는 ""{site}""을(를) 파고 있다"
+ruins.layer.short,비축이 모자라다({cost} 필요)
+ruins.layer.all_done,이 유적은 다 팠다.
+ruins.frags_head,파낸 단편
+ruins.frag_unknown,?
+ruins.frag_pick,단편을 누르면 글을 읽을 수 있다.
+ruins.need.act1,1번째 지도에 가면 열린다
+ruins.need.act2,2번째 지도에 가면 열린다
+ruins.need.act3,3번째 지도에 가면 열린다
+ruins.need.edge,4번째 지도에 가면 열린다
+ruins.need.pass,끝없는 연전을 하면 열린다
+ruins.need.sea,북방민과 싸우면 열린다
+ruins.find.head,단편을 파냈다
+ruins.find.count,{site}의 단편 {n} / {all}
+ruins.find.close,누르면 닫힘
+ruins.story.head,옛 나라의 이야기　파낸 단편 {n} / {all}
+ruins.story.note,"파낸 단편은 장 순서대로 놓인다. 유적의 ""발굴""에서 판다."
+ruins.story.whole,모든 단편이 모였다. 옛 나라의 이야기를 처음부터 끝까지 읽을 수 있다.
+ruins.story.chapter_unknown,{n}장　아직 파지 않은 유적
+ruins.story.missing,?　아직 파지 않았다
+ruins.site.barrow.name,오래된 무덤
+ruins.site.barrow.title,겨울 없는 나라
+ruins.site.barrow.teller,묘지기
+ruins.site.road.name,묻힌 가도
+ruins.site.road.title,뱀과 산다
+ruins.site.road.teller,뱀 돌보미
+ruins.site.fort.name,무너진 요새
+ruins.site.fort.title,눈을 뜨는 신
+ruins.site.fort.teller,요새의 병사
+ruins.site.city.name,옛 나라의 도시
+ruins.site.city.title,신이 날뛴 날
+ruins.site.city.teller,석공의 딸
+ruins.site.temple.name,대지 끝의 신전
+ruins.site.temple.title,자장가
+ruins.site.temple.teller,마지막 돌보미
+ruins.site.pass.name,고개의 옛길
+ruins.site.pass.title,동쪽으로
+ruins.site.pass.teller,동쪽으로 달아난 서기
+ruins.site.port.name,가라앉은 항구
+ruins.site.port.title,밖에서 본 옛 나라
+ruins.site.port.teller,남쪽의 상인
+ruins.frag.barrow_1.name,묘비
+ruins.frag.barrow_1.text,"""이번 겨울에도 눈은 쌓이지 않았다. 보리는 두 번 여물었다"""
+ruins.frag.barrow_2.name,부장된 잔
+ruins.frag.barrow_2.text,잔 바닥에 똬리를 튼 뱀. 북쪽 집이라면 어디에나 있던 무늬라고 한다
+ruins.frag.barrow_3.name,묘지기의 기록
+ruins.frag.barrow_3.text,"""북쪽 끝까지 사람이 살 수 있게 되었다. 죽는 자보다 태어나는 자가 많다"""
+ruins.frag.barrow_4.name,아이의 장난감
+ruins.frag.barrow_4.text,"나무로 깎은 뱀. 곁들인 쪽지에 아이 글씨로 ""신님은 땅 밑에서 땅을 데워 줘요"""
+ruins.frag.road_1.name,이정표
+ruins.frag.road_1.text,"""따뜻한 땅까지 앞으로 이레"". 화살표는 북쪽을 가리키고 있다"
+ruins.frag.road_2.name,돌보미의 장부
+ruins.frag.road_2.text,"""오늘 밤도 잠자리에서 노래했다. 노래 도중에 벌써 눈을 감는다. 아직 팔에 감을 수 있을 만큼 작다"""
+ruins.frag.road_3.name,돌보미의 장부
+ruins.frag.road_3.text,"""가도를 하나 늘릴 때마다 이 아이는 조금 커진다. 이 아이가 기어간 뒤에는 봄이 온다"""
+ruins.frag.road_4.name,돌보미의 장부
+ruins.frag.road_4.text,"""이제 팔에는 감을 수 없다. 잠자리는 땅 밑으로 옮겼다. 그래도 자기 전 노래는 거르지 않는다. 노래가 없으면 언제까지고 잠들지 않는다"""
+ruins.frag.road_5.name,가도의 비석
+ruins.frag.road_5.text,"""북쪽 끝까지 가도가 뚫렸다"""
+ruins.frag.fort_1.name,문의 명문
+ruins.frag.fort_1.text,"""북쪽의 수호""라고만 읽힌다"
+ruins.frag.fort_2.name,병사의 일지
+ruins.frag.fort_2.text,"""한밤중에 땅이 울렸다. 우물물이 더운물처럼 미지근하다. 신이 깨어나려 한다고 고참이 말한다"""
+ruins.frag.fort_3.name,병사의 일지
+ruins.frag.fort_3.text,"""신의 잠자리가 이제 나라 밑에 다 들어가지 않는다고 한다. 도읍에서는 더 키우지 말라는 자와 북쪽 마을을 버릴 셈이냐는 자가 다투고 있다"""
+ruins.frag.fort_4.name,병사의 일지(마지막 페이지)
+ruins.frag.fort_4.text,"""땅 밑에서 신이 기어 나왔다. 요새의 절반이 이미 없다"""
+ruins.frag.city_1.name,시장의 저울
+ruins.frag.city_1.text,추에 잔 눈금. 이 도시에는 먼 나라의 상인까지 왔었다
+ruins.frag.city_2.name,벽화
+ruins.frag.city_2.text,밭에서 춤추는 사람들. 하늘에 눈은 그려져 있지 않다
+ruins.frag.city_3.name,물이 흐르는 돌도랑
+ruins.frag.city_3.text,집집의 바닥 밑을 도랑이 지나고 있다. 신이 기어간 자국이라고 한다. 만지면 돌이 아직 조금 따뜻하다
+ruins.frag.city_4.name,석공 딸의 편지
+ruins.frag.city_4.text,"""아버지, 흔들림 때문에 공방 벽이 갈라졌어요. 다들 신님 기분이 나쁠 뿐이래요"""
+ruins.frag.city_5.name,쓰다 만 편지
+ruins.frag.city_5.text,"""신님이 기지개를 켰을 뿐인데 거리가 가라앉았다. 동문으로""──거기서 끊겨 있다"
+ruins.frag.temple_1.name,제단
+ruins.frag.temple_1.text,잠자리 같은 얕은 움푹한 자리
+ruins.frag.temple_2.name,돌보미의 메모
+ruins.frag.temple_2.text,"""나라는 무너졌다. 신은 아직 넓은 곳을 찾아 기어 다닌다. 아무도 막을 수 없다"""
+ruins.frag.temple_3.name,돌보미의 메모
+ruins.frag.temple_3.text,"""옛날 자기 전에 불러 주던 노래를 신을 향해 불렀다. 신은 움직임을 멈추고 땅 밑으로 돌아가 눈을 감았다. 어릴 때와 똑같다"""
+ruins.frag.temple_4.name,맹세의 석판
+ruins.frag.temple_4.text,"""노래를 멈추면 신은 깨어난다. 노래를 멈추지 마라. 자식에게, 손주에게 전하라"""
+ruins.frag.temple_5.name,노래의 한 구절
+ruins.frag.temple_5.text,"""자거라 자거라 땅의 아이야／내일의 봄은 아직 멀단다"""
+ruins.frag.pass_1.name,바퀴 자국
+ruins.frag.pass_1.text,동쪽으로 향하는 수많은 바퀴 자국. 길가에 버려진 톱니바퀴
+ruins.frag.pass_2.name,서기의 기록
+ruins.frag.pass_2.text,"""남는 자들은 노래를 지키겠다고 했다. 우리는 기술을 지킨다. 그 노래의 의미는 우리로서는 알 수 없었다"""
+ruins.frag.pass_3.name,서기의 기록
+ruins.frag.pass_3.text,"""고개 너머는 춥다. 신이 없는 땅이다. 그래도 여기까지 흔들림은 닿지 않는다"""
+ruins.frag.pass_4.name,고개의 비석(동쪽 면)
+ruins.frag.pass_4.text,"""언젠가 북쪽으로 돌아간다. 신이 잠든 땅은 우리 것이다"""
+ruins.frag.port_1.name,교역 장부
+ruins.frag.port_1.text,"""북쪽 나라에서 녹슬지 않는 쇠 열 자루. 대신 남쪽 모피 삼백"""
+ruins.frag.port_2.name,상인의 장부
+ruins.frag.port_2.text,"""북쪽 녀석들은 겨울을 모른다. 모피를 신기한 듯 쓰다듬고 있었다"""
+ruins.frag.port_3.name,상인의 장부
+ruins.frag.port_3.text,"""북쪽과의 거래가 끊겼다. 항구에 이제 배는 오지 않는다"""
+ruins.frag.port_4.name,남쪽 족장의 편지
+ruins.frag.port_4.text,"""북쪽은 텅 비었다. 언젠가 우리 아이들이 그 땅을 일구겠지"""

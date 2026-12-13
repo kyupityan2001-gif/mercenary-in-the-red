@@ -1,0 +1,119 @@
+key,ko
+card.cond_word.trap_sprung,함정이 걸렸다
+card.cond_word.keg_blew,화약통이 터졌다
+card.cond_word.trap_hurt,함정에 다쳤다
+card.cond_word.keg_hurt,화약통에 다쳤다
+card.cond_phrase.trap_sprung,직전 적의 차례나 이번 턴에 함정이 걸렸으면
+card.cond_phrase.keg_blew,이번 턴 화약통이 터졌으면
+card.cond_phrase.trap_hurt,함정에 다친 적이면
+card.cond_phrase.keg_hurt,이번 턴 화약통에 다친 적이면
+remake.cond.fire_engines,병기를 {n}개 쏜다
+remake.cond.fence_heal,모든 울타리의 HP ＋{n}
+remake.cond.trap_trigger,그 함정을 곧바로 발동한다
+remake.cond.trap_status,걸린 적에게 {status}도 {n} 부여
+remake.cond.trap_bow_aim,걸리면 활 계통 아군 전원이 조준을 {n} 얻는다
+remake.cond.extra_traps,함정을 {n}개
+remake.cond.extra_barrels,화약통을 {n}개
+remake.cond.detonate_all,전부 터진다
+remake.line.fence_keep_block,울타리가 서 있으면 이 방어도는 다음 턴까지 남는다
+remake.line.fence_strike,모든 울타리 HP 합계와 같은 피해(최대 {n})
+remake.line.turn_block,이번 턴 아군이 얻은 방어도 합계의 절반을 더한다(최대 {n})
+remake.line.works_card_cut,손패의 설치 카드 1장의 비용 −{n}(이번 턴)
+remake.line.fire_engines,병기를 {n}개 쏜다(탄이 떨어져도)
+remake.line.fence_break_pass,울타리를 1개 부순다. 다음에 {who} 아군이 쓰는 공격에 그 울타리의 남은 HP를 더한다(최대 {n})
+remake.line.fence_break_blast,"울타리를 1개 부수고, 적 전원에게 그 울타리 남은 HP 절반의 피해"
+remake.line.spring_all,함정을 전부 곧바로 발동한다. 발동한 함정 1개당 1장 뽑는다(최대 {n}장)
+remake.line.trap_double,"함정이 있는 적이면, 그 함정을 2배의 강함으로 곧바로 발동한다"
+remake.line.next_barrel,다음에 다는 화약통의 피해 ＋{n}(쓸 때까지 남는다)
+remake.line.chain_detonate,화약통을 전부 곧바로 터뜨린다. 2개 이상이면 각각 ＋{n}
+remake.line.allies_next_attack,아군 전원의 다음 공격 ＋{n}
+remake.line.next_works_cut,다음에 쓰는 설치 카드의 비용 −{n}(쓸 때까지 남는다)
+remake.line.self_hp_percent,자신은 최대 HP의 {n}%를 잃는다
+remake.line.fort_block,울타리가 서 있는 동안 턴 종료 시 전원에게 방어도 {n}
+remake.line.engine_twice,병기가 쏠 때마다 한 번 더 쏜다(1턴에 1회까지. 탄은 줄지 않는다)
+remake.line.trap_twice,함정은 걸려도 1번만 남아서 한 번 더 걸린다
+remake.line.net_trap,적이 움직여질 때마다 그 적의 칸에 함정(걸리면 {n} 피해)
+remake.line.keg_double,화약통의 피해는 2배
+remake.line.death_chain,적이 쓰러질 때마다 그 양옆에 {n} 피해
+remake.line.works_draw,"공병 계통 아군이 설치 카드를 쓸 때마다 {d}장 뽑고, 놓은 것을 (공병 계통 인원수×{n}) 강화(1턴에 {max}회까지)"
+remake.line.works_boost,"울타리는 HP, 함정과 화약통은 피해에 더한다. 병기는 1단계 올린다(1전투에 1회까지)"
+remake.line.works_draw_short,"공병 계통 아군이 설치할 때마다 {d}장 뽑고, 놓은 것을 (인원수×{n}) 강화(1턴에 {max}회)"
+remake.line.works_boost_short,병기는 1단계 올린다(1전투에 1회)
+remake.work.trap_armor_break,【갑옷 분쇄】
+remake.work.trap_front_blast,가장 앞의 적 2체에게 {n} 피해
+remake.work.trap_all,적 전원의 칸에 함정: 걸리면 {effects}
+remake.calc.turn_block,{card}(이번 턴 방어도의 절반)
+remake.log.fort_block,{card}: 전원에게 방어도 {n}
+remake.log.fence_torn,{card}: 울타리를 부쉈다(남은 HP {n})
+remake.log.self_hp,{name}: HP를 {n} 잃었다
+remake.log.bow_aim,활 계통에 조준 {n}
+remake.log.death_chain,{card}: {enemy}에게 {n}
+remake.log.engine_again,병기의 명장: {engine}이(가) 한 번 더 쏜다
+technique.en_ballista.name,대노를 설치하다
+technique.en_ballista.summary,대노로 1체를 꿰뚫는다
+technique.en_ballista.flavor,"설치에 반나절, 쏘는 건 한순간. 그 한순간을 위해 반나절을 들인다."
+technique.en_catapult.name,투석기를 조립하다
+technique.en_catapult.summary,투석기로 적 전원을 친다
+technique.en_catapult.flavor,조준은 대충. 그거면 된다. 돌은 어딘가의 누군가에게 떨어진다.
+technique.en_ram.name,충차를 밀어내다
+technique.en_ram.summary,충차로 선두의 방어를 깬다
+technique.en_ram.flavor,문을 열기 위한 물건이다. 문이 아니어도 대개는 열린다.
+card.tech_en_ballista_3.name,대노를 설치하다
+card.tech_en_ballista_4.name,대노를 설치하다
+card.tech_en_ballista_5.name,대노를 설치하다
+card.tech_en_catapult_3.name,투석기를 조립하다
+card.tech_en_catapult_4.name,투석기를 조립하다
+card.tech_en_catapult_5.name,투석기를 조립하다
+card.tech_en_ram_3.name,충차를 밀어내다
+card.tech_en_ram_4.name,충차를 밀어내다
+card.tech_en_ram_5.name,충차를 밀어내다
+card.enf_order.name,수비 지시
+card.enf_push.name,울타리째 밀기
+card.enf_sortie.name,출격
+card.enf_patrol.name,순찰
+card.enf_toolbag.name,공구 자루
+card.enf_tower.name,망루
+card.enfc_shield.name,울타리와 방패
+card.enfc_spear.name,울타리 너머의 창
+card.enfc_archers.name,사수와 대노
+card.enfc_battery.name,깃발 아래의 포열
+card.enfc_gate.name,출격구
+card.enfc_trap.name,울타리 앞의 함정
+card.enfc_powder.name,울타리에 화약을
+card.enfc_split.name,공병의 분담
+card.enfc_bastion.name,견진
+card.ent_snap_all.name,일제히 튕기기
+card.ent_tend.name,함정 손질
+card.ent_wait.name,사냥감을 기다린다
+card.entc_drive.name,몰아넣기
+card.entc_shove.name,함정으로 밀쳐내기
+card.entc_spear.name,발을 묶고 찌르기
+card.entc_bow.name,사냥감을 쏜다
+card.entc_bite.name,무는 함정
+card.entc_poison.name,독을 심는다
+card.entc_fence.name,함정과 울타리의 이중
+card.entc_ground.name,함정의 들판
+card.entc_band.name,사냥 일행
+card.enp_ready.name,화약 대비
+card.enp_chain.name,연쇄 폭발
+card.enp_cover.name,폭풍에 숨기
+card.enpc_fire.name,불화살을 쏴라
+card.enpc_roll.name,통 굴리기
+card.enpc_shield.name,방패 그늘에 엎드리기
+card.enpc_signal.name,신호 폭발
+card.enpc_charge.name,터진 곳으로 돌격
+card.enpc_axe.name,연기 속의 도끼
+card.enpc_trap.name,화약 함정
+card.enpc_row.name,통 늘어놓기
+card.enpc_burn.name,불태우기
+card.enc_blueprint.name,도면을 그리다
+card.enfr_fortress.name,요새
+card.enfr_overnight.name,하룻밤 성
+card.enfr_master.name,병기의 명장
+card.entr_master.name,함정의 명인
+card.entr_lord.name,사냥터의 주인
+card.entr_net.name,장치의 그물
+card.enpr_child.name,화약의 총아
+card.enpr_big.name,대폭발
+card.enpr_chain.name,불의 연쇄
+card.cmr_works.name,총공사
