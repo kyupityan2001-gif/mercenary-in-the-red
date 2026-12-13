@@ -4,9 +4,9 @@ status.vulnerable.text,공격으로 받는 피해가 50% 늘어난다.\n걸린 �
 status.weak.name,약화
 status.weak.text,공격으로 주는 피해가 33% 줄어든다.\n걸린 자의 턴이 끝날 때 1 줄어든다.
 status.frail.name,쇠약
-status.frail.text,카드로 얻는 블록이 50% 줄어든다.\n걸린 자의 턴이 끝날 때 1 줄어든다.
+status.frail.text,카드로 얻는 방어도가 50% 줄어든다.\n걸린 자의 턴이 끝날 때 1 줄어든다.
 status.poison.name,독
-status.poison.text,턴이 시작될 때 HP를 수치만큼 잃는다.\n그 뒤 1 줄어든다. 블록·장갑·견고·회피로는 줄일 수 없다.
+status.poison.text,턴이 시작될 때 HP를 수치만큼 잃는다.\n그 뒤 1 줄어든다. 방어도·장갑·견고·회피로는 줄일 수 없다.
 status.charm.name,매혹
 status.charm.text,카드 코스트가 1 늘어난다.\n턴이 끝날 때 1 줄어든다.
 status.aim.name,조준
@@ -33,7 +33,7 @@ status.bleed.text,공격으로 HP를 잃을 때마다 한 방마다 추가로 �
 status.dull.name,이 빠짐
 status.dull.text,공격 피해를 한 방마다 수치만큼 줄인다.\n전투 동안 지속된다. 겹치면 늘어난다.
 status.bind.name,속박
-status.bind.text,다음 차례의 공격만 멈춘다.\n모으기·블록·그 밖의 행동은 한다. 보스 두목에게는 듣지 않는다.
+status.bind.text,다음 차례의 공격만 멈춘다.\n모으기·방어도·그 밖의 행동은 한다. 보스 두목에게는 듣지 않는다.
 status.spring.name,용수철 반격
 status.spring.text,공격을 받을 때마다 때린 적에게 취약을 수치만큼 건다.\n내 턴이 오면 사라진다.
 status.shroud.name,매장 천
@@ -42,7 +42,7 @@ status.taunt.name,도맡기
 status.taunt.text,자신과 바로 앞·바로 뒤를 노린 공격과 상태 이상을 도맡는다.\n내 턴이 오면 사라진다. 그보다 먼 위치로의 공격과 전체 공격은 막을 수 없다.
 status.short.vulnerable,취약: 받는 피해 +50%
 status.short.weak,약화: 주는 피해 −33%
-status.short.frail,쇠약: 블록 −50%
+status.short.frail,쇠약: 방어도 −50%
 status.short.poison,독: 매 턴 HP를 잃는다
 status.short.aim,조준: 턴 중 공격에 추가
 status.short.focus,필살: 다음 공격 2배
@@ -138,7 +138,7 @@ technique.rg_smoke_bomb.name,연막탄
 technique.rg_smoke_bomb.summary,아군 전원에게 회피
 technique.rg_smoke_bomb.flavor,연기가 걷혔을 때 그 자리에 없을 것. 도망치는 발도 실력이다.
 technique.en_big_fence.name,큰 울타리
-technique.en_big_fence.summary,큰 울타리와 전원에게 블록
+technique.en_big_fence.summary,큰 울타리와 전원에게 방어도
 technique.en_big_fence.flavor,굵은 통나무를 깊이 박는다. 뽑을 자의 사정은 생각하지 않는다.
 technique.en_abatis_camp.name,녹채 진
 technique.en_abatis_camp.summary,울타리가 받은 만큼 되때린다
@@ -312,7 +312,7 @@ path.bow.text,수로 밀어붙인다. 【화살】 연사와 화살비로 무리
 path.shadow.name,그림자의 길
 path.shadow.text,기교. 독과 약화로 깎는다.
 path.axe.name,도끼의 길
-path.axe.text,쪼개는 팔: 공격은 블록과 장갑에 1.5배. 다칠수록 강해지고 방어는 버린다.
+path.axe.text,쪼개는 팔: 공격은 방어도와 장갑에 1.5배. 다칠수록 강해지고 방어는 버린다.
 path.lance.name,기병의 길
 path.lance.text,뒤에서 대기하다가 앞으로 돌진한다. 나아간 칸 수만큼 강하게 찌른다.
 path.sniper.name,저격의 길
@@ -346,7 +346,7 @@ path.step_note.perk,항상 효과가 있는 힘.
 card.hint.card_exhaust,소멸: 전투에서 제외
 card.hint.card_pierce,관통: 방패도 장갑도 그대로 통과
 card.hint.intent_armor_break,갑옷 분쇄: 장갑에 1.5배
-card.hint.card_ignore_block,블록을 그대로 통과한다
+card.hint.card_ignore_block,방어도를 그대로 통과한다
 card.hint.card_ranged,원거리: 어느 적이든 노릴 수 있다
 card.hint.card_reach2,사거리2: 적의 2번째까지
 card.hint.card_all,전체: 적 전원에게 효과
@@ -355,7 +355,7 @@ card.hint.taunt,자신과 앞뒤로의 공격을 모은다
 card.hint.cond_moved,움직여짐: 밀리거나 당겨진 적
 card.hint.cond_flinched,경직됨: 다음 차례를 쉬는 적
 card.hint.cond_stripped,갑옷 벗겨짐: 장갑이 0인 적
-card.hint.cond_no_guard,방어 없음: 블록도 장갑도 0인 적
+card.hint.cond_no_guard,무방비: 방어도도 장갑도 0인 적
 card.hint.cond_combo,연계: 직전이 다른 용병
 card.hint.cond_wounded,HP 절반 이하: 최대 HP의 절반 이하
 card.hint.cond_four,4명 이상: 살아 있는 단원이 4명 이상
@@ -376,7 +376,7 @@ card.cond_phrase.vuln_low,취약에 걸려 있고 HP가 30% 이하인 적이라�
 card.cond_phrase.vuln_winding,취약에 걸려 있고 힘을 모으는 적이라면
 card.cond_phrase.all_three,독·취약·약화가 모두 걸린 적이라면
 card.cond_phrase.wounded,자신의 HP가 절반 이하라면
-card.cond_phrase.block,쓰기 전부터 자신에게 블록이 있으면
+card.cond_phrase.block,쓰기 전부터 자신에게 방어도가 있으면
 card.cond_phrase.hidden,자신이 은신 중이거나 회피를 가지고 있으면
 card.cond_phrase.second,자신이 앞에서 2번째라면
 card.cond_phrase.no_attack,손패에 공격이 없으면
@@ -463,7 +463,7 @@ card.cond_word.vuln_winding,취약이고 모으는 중
 card.cond_word.all_three,독·취약·약화
 card.cond_word.combo,【연계】
 card.cond_word.wounded,자신의 HP가 절반 이하
-card.cond_word.block,자신에게 블록
+card.cond_word.block,자신에게 방어도
 card.cond_word.hidden,은신이나 회피
 card.cond_word.second,2번째에 있다
 card.cond_word.no_attack,손패에 공격이 없다
@@ -484,7 +484,7 @@ card.cond_word.self_low,자신의 HP가 30% 이하
 card.cond_word.veteran,★4 이상
 card.cond_word.young,★1·★2
 card.cond_word.no_trap,함정이 없는 적
-card.cond_word.no_guard,방어 없음
+card.cond_word.no_guard,무방비
 card.word.ranged,원거리
 card.word.reach,사거리{n}
 card.word.and,·
@@ -496,16 +496,16 @@ card.cond.dmg_short,{n}
 card.cond.dmg_each,1회 {n} 피해
 card.cond.dmg_each_short,1회 {n}
 card.cond.hits,{n}회 공격
-card.cond.block_dmg_short,블록 수치를 더한다
+card.cond.block_dmg_short,방어도 수치를 더한다
 card.cond.block_dmg_that,그 수치를 피해에 더한다(최대 +{n})
-card.cond.block_dmg_own,자신의 블록 수치를 더한다(최대 +{n})
+card.cond.block_dmg_own,자신의 방어도 수치를 더한다(최대 +{n})
 card.cond.all,적 전원에게 맞는다
 card.cond.flinch_short,경직
 card.cond.flinch,경직시킨다
 card.cond.burst,{n}번 발동시킨다
-card.cond.block_n,블록 {n}
-card.cond.block_times,블록 {times}
-card.cond.all_block_tight,아군 전원에게 블록 {n}
+card.cond.block_n,방어도 {n}
+card.cond.block_times,방어도 {times}
+card.cond.all_block_tight,아군 전원에게 방어도 {n}
 card.cond.all_status,아군 전원이 {status} {n} 얻는다
 card.cond.self_status,{status} {n} 얻는다
 card.cond.draw_more,추가로 {n}장 뽑는다
@@ -525,12 +525,12 @@ card.rule.keepsake,{name}의 유품
 card.rule.lure_mark,"이번 턴, 이 적에 대한 아군의 공격 +{n}"
 card.rule.push_one,상대를 한 칸 뒤로
 card.rule.pull_one,상대를 한 칸 앞으로
-card.rule.lasting_block,이 블록은 다음 턴까지 남는다
+card.rule.lasting_block,이 방어도는 다음 턴까지 남는다
 card.rule.flinch_easy,경직시키기 쉽다
 card.rule.neighbor,옆의 아군에게
-card.rule.share_half,자신의 블록 절반을 옆의 아군에게 건넨다
-card.rule.share_percent,자신의 블록 {n}%를 옆의 아군에게 건넨다
-card.rule.swap_block,자리를 바꾼 2명에게 블록 {n}씩
+card.rule.share_half,자신의 방어도 절반을 옆의 아군에게 건넨다
+card.rule.share_percent,자신의 방어도 {n}%를 옆의 아군에게 건넨다
+card.rule.swap_block,자리를 바꾼 2명에게 방어도 {n}씩
 card.rule.per_weak,약화에 걸린 적 1체당 +{n}
 card.rule.strength_times,힘을 {n}배로 센다
 card.rule.hit_moved,【움직여진】 적 전원에게
@@ -544,9 +544,9 @@ card.rule.burst_percent_all,적 전원이 걸린 독의 {n}%만큼 즉시 HP를 
 card.rule.burst_times_all,적 전원의 독을 지금 바로 {n}번 발동시킨다
 card.rule.poison_double_all,적 전원의 독을 2배로 한다(최대 +{n})
 card.rule.poison_double_full_all,적 전원의 독을 2배로 한다
-card.tech.block_strike,자신의 블록 수치만큼 피해
-card.tech.block_strike_percent,자신의 블록 {n}%의 피해
-card.tech.armor_double,블록과 장갑에는 2배
+card.tech.block_strike,자신의 방어도 수치만큼 피해
+card.tech.block_strike_percent,자신의 방어도 {n}%의 피해
+card.tech.armor_double,방어도와 장갑에는 2배
 card.tech.execute,HP가 {n} 이하인 적이라면 그대로 쓰러뜨린다
 card.tech.finisher,HP가 절반 이하인 적에게는 피해 {x}
 card.tech.force_flinch,힘을 모으는 적이라면 경직시킨다
@@ -560,13 +560,13 @@ card.tech.pin,맞힌 적을 기절시킨다
 card.tech.kill_return,이 공격으로 쓰러뜨리면 이 카드가 손패로 돌아온다(1턴에 1번까지)
 card.tech.kill_loot,이 공격으로 쓰러뜨리면 장비를 반드시 빼앗는다
 card.tech.kill_loot_gold,장비가 없으면 골드 +{n}
-card.tech.steal_block,상대의 블록을 빼앗아 자신의 블록으로 한다
+card.tech.steal_block,상대의 방어도를 빼앗아 자신의 방어도로 한다
 card.tech.deep_poison,줄지 않는 독 {n} 부여
 card.tech.transfer,아군 전원의 독을 이 적에게 옮긴다
 card.tech.transfer_times,아군 전원의 독을 {x}배로 해서 이 적에게 옮긴다
 card.tech.riposte,"다음 적 차례, 받은 피해의 {n}%를 때린 적에게 돌려준다"
 card.tech.counter,공격받을 때마다 {n} 피해로 반격
-card.tech.sword_dance,"다음 자신의 턴까지, 자신이 공격할 때마다 자신에게 블록 {n}"
+card.tech.sword_dance,"다음 자신의 턴까지, 자신이 공격할 때마다 자신에게 방어도 {n}"
 card.tech.roar,"다음 적 차례, 적 전원이 자신을 노린다"
 card.tech.next_double,자신이 다음에 쓰는 공격은 피해 2배
 card.tech.twin_turn,"이번 턴, 자신의 공격은 한 방마다 절반 피해로 한 방 더"
@@ -576,7 +576,7 @@ card.tech.rotate,적의 대열을 한 칸 민다(선두가 맨 뒤로)
 card.tech.front_status,새로 선두가 된 적에게 {status} {n} 부여
 card.tech.throw_lock,"다음 자신의 턴, 이 용병은 공격할 수 없다"
 card.tech.fence_riposte,울타리가 받은 피해의 {n}%를 때린 적에게 돌려준다
-card.tech.stake_block,울타리가 서 있으면 턴 시작에 선두 아군에게 블록 {n}(이 전투 동안)
+card.tech.stake_block,울타리가 서 있으면 턴 시작에 선두 아군에게 방어도 {n}(이 전투 동안)
 card.tech.trap_chain,함정이 발동하면 옆에도 붙는다
 card.tech.lure_to_trap,상대를 가장 가까운 함정 칸으로 옮긴다
 card.tech.trap_reset,이번 턴 발동한 함정을 {n}개 다시 놓는다
@@ -598,18 +598,18 @@ card.rule.kill_draw,이 공격으로 쓰러뜨리면 {n}장 뽑는다
 card.rule.users_hits,이번 턴 카드를 쓴 용병 수만큼 맞는다(최대 {n}회)
 card.rule.five_block,용병단이 5명 이상이면 추가로 +{n}
 card.taught.push_first,먼저 상대를 한 칸 뒤로
-card.taught.shield_break,방패 분쇄(블록에 1.5배)
+card.taught.shield_break,방패 분쇄(방어도에 1.5배)
 card.taught.per_status,상대의 상태 이상 1종당 +{n}
 card.taught.burst_cap,상대에게 걸린 독 수치와 같은 피해(최대 {n})
 card.taught.heal_owner,자신의 HP를 {n} 회복
 card.taught.self_cleanse,자신의 약화·취약·쇠약을 {n}개 지운다
 card.taught.next_draw,"다음 턴, {n}장 더 뽑는다"
-card.taught.next_turn_block,다음 턴 시작에 블록 {n}
+card.taught.next_turn_block,다음 턴 시작에 방어도 {n}
 card.taught.echo,다음에 쓰는 코스트 1 이하의 카드(누구 것이든)가 한 번 더 발동한다
 card.taught.grit_again,이 전투에서 자신의 고참의 오기가 한 번 더 발동한다
-card.taught.grit_block,고참의 오기가 아직 남아 있는 아군 1명당 아군 전원에게 블록 {n}(최대 {max})
+card.taught.grit_block,고참의 오기가 아직 남아 있는 아군 1명당 아군 전원에게 방어도 {n}(최대 {max})
 card.taught.ally_hp,고른 아군은 HP를 {n} 잃는다
-card.taught.drop_block,자신의 블록을 0으로 한다
+card.taught.drop_block,자신의 방어도를 0으로 한다
 card.taught.add_fatigue,뽑을 더미에 피로를 {n}장 넣는다
 card.taught.no_attack,"이번 턴, 자신은 공격할 수 없다"
 card.work.fence,울타리를 놓는다(HP {n})
@@ -617,7 +617,7 @@ card.work.fence_thorns,울타리를 때린 적에게 {n} 피해
 card.work.fence_rebuild,울타리가 부서지면 {n}번까지 다시 세운다
 card.work.fence_heal,모든 울타리의 HP +{n}
 card.work.fence_repair,울타리 하나의 HP를 가득 채운다
-card.work.fence_clear,울타리 하나를 부수고 그 남은 HP를 선두 아군의 블록으로 한다
+card.work.fence_clear,울타리 하나를 부수고 그 남은 HP를 선두 아군의 방어도로 한다
 card.work.fence_restore,부서진 울타리를 HP 절반으로 되돌린다
 card.work.place_boost,다음에 놓는 울타리·함정·화약통의 HP나 피해 +{n}%(쓸 때까지 남는다)
 card.work.armor_all,아군 전원의 장갑 +{n}
@@ -643,7 +643,7 @@ card.line.damage_front,앞 {count}체에 {n} 피해
 card.line.damage_front_hits,앞 {count}체에 {n} 피해×{hits}회
 card.line.damage_behind,선두보다 뒤의 적 전원에게 {n} 피해
 card.line.damage_behind_hits,선두보다 뒤의 적 전원에게 {n} 피해×{hits}회
-card.line.ignore_block,블록 무시
+card.line.ignore_block,방어도 무시
 card.line.guard_proof,방어 무시
 card.line.ignore_sturdy,견고 무시
 card.line.windup,힘을 모으는 적에게는 {x}배
@@ -654,13 +654,13 @@ card.line.apply,{status} {n} 부여
 card.line.apply_all,적 전원에게 {status} {n} 부여
 card.line.apply_front,앞 {count}체에 {status} {n} 부여
 card.line.apply_behind,선두보다 뒤의 적 전원에게 {status} {n} 부여
-card.line.block,블록 {n}
-card.line.self_block,자신에게 블록
-card.line.front_block,선두 아군에게 블록
-card.line.all_block,아군 전원에게 블록
-card.line.self_block_n,자신에게 블록 {n}
-card.line.front_block_n,선두 아군에게 블록 {n}
-card.line.all_block_n,아군 전원에게 블록 {n}
+card.line.block,방어도 {n}
+card.line.self_block,자신에게 방어도
+card.line.front_block,선두 아군에게 방어도
+card.line.all_block,아군 전원에게 방어도
+card.line.self_block_n,자신에게 방어도 {n}
+card.line.front_block_n,선두 아군에게 방어도 {n}
+card.line.all_block_n,아군 전원에게 방어도 {n}
 card.line.receiver_gain,고른 아군이 {status} {n} 얻는다
 card.line.energy,에너지 +{n}
 card.line.draw,{n}장 뽑는다
@@ -669,7 +669,7 @@ card.line.allies_gain,아군 전원이 {status} {n} 얻는다
 card.line.all_enemy_status,적 전원에게 {status} {n} 부여
 card.line.target_rear,맨 뒤의 적에게
 card.line.any_target,어느 적이든
-card.line.strip_block,블록을 지운다
+card.line.strip_block,방어도를 지운다
 card.line.lost_hp,자신이 잃은 HP {per}당 +{n}
 card.line.hp_cost,HP를 {n} 잃는다
 card.line.call_out,고른 적은 다음 적 차례에 자신만 노린다
@@ -700,13 +700,13 @@ card.kw.rear.text,대열 맨 뒤의 적에게 맞는다.
 card.kw.any.name,어느 적이든
 card.kw.any.text,사거리와 상관없이 고를 수 있다.
 card.kw.guard_proof.name,방어 무시
-card.kw.guard_proof.text,블록·장갑·회피·은신을 무시하고 맞는다.
+card.kw.guard_proof.text,방어도·장갑·회피·은신을 무시하고 맞는다.
 card.kw.pierce.name,관통
-card.kw.pierce.text,블록과 장갑을 그대로 통과해 HP에 들어간다. 둘 다 줄이지 않는다.
+card.kw.pierce.text,방어도와 장갑을 그대로 통과해 HP에 들어간다. 둘 다 줄이지 않는다.
 card.kw.armor_break.name,갑옷 분쇄
 card.kw.armor_break.text,장갑에 1.5배 피해. 막을 수 있는 양이 3분의 2가 된다.
-card.kw.ignore_block.name,블록 무시
-card.kw.ignore_block.text,블록을 그대로 통과한다.
+card.kw.ignore_block.name,방어도 무시
+card.kw.ignore_block.text,방어도를 그대로 통과한다.
 card.kw.ignore_sturdy.name,견고 무시
 card.kw.ignore_sturdy.text,견고를 그대로 통과해 맞는다.
 card.kw.windup.name,모으기에 {x}배
@@ -716,9 +716,9 @@ card.kw.fresh.text,자신이 이번 턴 처음 공격하는 거라면 피해가 
 card.kw.swap.name,아군과 자리를 바꾼다
 card.kw.swap.text,고른 아군과 위치를 바꾼다. 에너지는 들지 않는다.
 card.kw.cure.name,{statuses} 제거
-card.kw.cure.text,블록을 준 아군의 그 상태를 지운다.
-card.kw.strip.name,블록을 지운다
-card.kw.strip.text,공격 전에 상대의 블록을 지운다.
+card.kw.cure.text,방어도를 준 아군의 그 상태를 지운다.
+card.kw.strip.name,방어도를 지운다
+card.kw.strip.text,공격 전에 상대의 방어도를 지운다.
 card.kw.push.name,상대를 뒤로
 card.kw.push.text,맞은 적을 대열 맨 뒤로 옮긴다.
 card.kw.pull.name,상대를 선두로
@@ -759,21 +759,21 @@ card.tip.ranged,원거리\n어느 적이든 노릴 수 있다.
 card.tip.reach,사거리{n}\n적의 선두에서 {n}번째까지 노릴 수 있다.
 card.tip.reach1,사거리1\n적의 선두만 노릴 수 있다.
 card.tip.front,앞 {n}체\n적의 선두에서 {n}체에 효과가 있다. 대상은 고르지 않는다.
-card.tip.guard_proof,방어 무시\n블록·장갑·회피·은신을 무시하고 맞는다.
-card.tip.pierce,관통\n블록과 장갑을 그대로 통과해 HP에 들어간다. 둘 다 줄이지 않는다.
+card.tip.guard_proof,방어 무시\n방어도·장갑·회피·은신을 무시하고 맞는다.
+card.tip.pierce,관통\n방어도와 장갑을 그대로 통과해 HP에 들어간다. 둘 다 줄이지 않는다.
 card.tip.aim_double,조준 2배 적용\n조준 추가치가 2배가 된다. 필살의 자세 뒤에 쏘면 크다.
 card.tip.leader_rear,두목·맨 뒤\n어느 적이든 노릴 수 있다. 두목이나 맨 뒤의 적이라면 피해가 {x}배.
 card.tip.hunt_merit,이걸로 쓰러뜨리면 전공\n적을 쓰러뜨리면 이겼을 때 주인의 전공 +{n}(1전투에 1번).
 card.tip.armor_break,갑옷 분쇄\n장갑에 1.5배 피해. 막을 수 있는 양이 3분의 2가 된다.
-card.tip.ignore_block,블록 무시\n블록을 그대로 통과한다. 장갑에는 막힌다.
-card.tip.shield_break,방패 분쇄\n블록에 1.5배 피해. 막을 수 있는 양이 3분의 2가 된다.
+card.tip.ignore_block,방어도 무시\n방어도를 그대로 통과한다. 장갑에는 막힌다.
+card.tip.shield_break,방패 분쇄\n방어도에 1.5배 피해. 막을 수 있는 양이 3분의 2가 된다.
 card.tip.grit,고참의 오기
 card.tip.fatigue,피로
-card.tip.block_front,선두에게 블록\n지금 맨 앞에 있는 아군이 블록을 얻는다.
+card.tip.block_front,선두에게 방어도\n지금 맨 앞에 있는 아군이 방어도를 얻는다.
 card.tip.all,전원\n아군 전원이 얻는다.
-card.tip.block_ally,블록\n아군 1명을 골라 준다(자신이어도 된다).
+card.tip.block_ally,방어도\n아군 1명을 골라 준다(자신이어도 된다).
 card.tip.taunt,앞뒤 공격을 도맡는다\n자신과 바로 앞·바로 뒤를 노린 공격과 상태 이상을 도맡는다. 내 턴이 오면 사라진다. 그보다 먼 위치로의 공격과 전체 공격은 막을 수 없다.
-card.tip.hp_cost,HP를 잃는다\n블록과 장갑을 통과해 HP가 줄어든다. 카드로 내는 HP는 1 아래로 내려가지 않는다. 독으로 잃는 HP로는 쓰러질 수도 있다.
+card.tip.hp_cost,HP를 잃는다\n방어도와 장갑을 통과해 HP가 줄어든다. 카드로 내는 HP는 1 아래로 내려가지 않는다. 독으로 잃는 HP로는 쓰러질 수도 있다.
 card.tip.lost_hp,잃은 HP로 강해진다\n줄어든 HP에 따라 피해가 늘어난다.
 card.tip.move_enemy,적을 움직인다\n맞은 적을 카드에 적힌 곳으로 옮긴다. 사거리로 닿는 상대가 바뀐다.
 card.tip.self_move,자신이 선두로／맨 뒤로\n대열의 선두나 맨 뒤로 움직인다. 적이 노리는 상대가 바뀐다.
@@ -791,7 +791,7 @@ card.tip.keepsake,{name}의 유품\n쓰러진 {name}에게서 유품 끈으로 �
 card.tip.fitting,개조 「{name}」\n{text}
 card.tip.fitting_total,개조 2개의 합계(「{first}」+「{second}」)\n{text}
 card.tip.cond,조건
-card.tip.instead,대신\n조건이 갖춰지면 조건 줄의 효과만 발동한다. 자신에게 주는 블록과 상태는 붙지 않는다.
+card.tip.instead,대신\n조건이 갖춰지면 조건 줄의 효과만 발동한다. 자신에게 주는 방어도와 상태는 붙지 않는다.
 card.advance.name,전진
 card.aimed_shot.name,겨냥 사격
 card.armor_piercer.name,갑옷 꿰뚫는 화살
@@ -962,7 +962,7 @@ card.nb_low_song.extra,힘을 모으는 적의 모으기를 1턴 늦춘다
 card.nb_mimic.name,어깨너머 흉내
 card.nb_mimic.extra,아군이 마지막으로 쓴 공격을 자신이 한 번 더 쓴다
 card.nb_name_arrow.name,이름 외침의 화살
-card.nb_name_arrow.extra,이 전투에서 자신의 첫 공격이라면 블록 무시
+card.nb_name_arrow.extra,이 전투에서 자신의 첫 공격이라면 방어도 무시
 card.nb_name_call.name,이름을 외치다
 card.nb_scavenged.name,주운 칼붙이
 card.nb_shaky_thrust.name,엉거주춤 찌르기
@@ -1133,7 +1133,7 @@ card.weak_shot.name,급소 노리기
 card.wild_swing.name,크게 휘두르기
 card.wink.name,눈짓
 card.view.attack,공격
-card.view.block,블록
+card.view.block,방어도
 card.view.block_to.self,자신에게
 card.view.block_to.ally,아군 1명
 card.view.block_to.front,선두에게
@@ -1219,7 +1219,7 @@ card.x.stab,{n} 피해를 (X×2)회
 card.x.stab_behind,【배후】라면 (X×3)회
 card.x.times_one,({n}×X) 피해를 1회
 card.x.times_all,적 전원에게 ({n}×X) 피해
-card.x.block_all,아군 전원에게 ({n}×X) 블록
+card.x.block_all,아군 전원에게 ({n}×X) 방어도
 card.x.status,{status} ({n}×X) 부여
 card.x.fence,울타리를 놓는다(HP {n}×X)
 card.x.bonus_shield,X가 {at} 이상이면 【방패 분쇄】
@@ -1286,18 +1286,18 @@ card.rule.poison_add_percent,상대 독의 {n}%를 더한다
 card.cond.poison_full,절반이 아니라 전부를 더한다
 card.rule.pass_venom,다른 용병이 다음에 쓰는 공격에 독 {n}을(를) 싣는다
 card.rule.pass_venom_bow,(활 계통이라면 독 {bow})
-card.tip.powder,화약\n블록과 장갑에 1.5배 피해를 준다. 【갑옷 분쇄】도 붙어 있으면 장갑에는 2배.
+card.tip.powder,화약\n방어도와 장갑에 1.5배 피해를 준다. 【갑옷 분쇄】도 붙어 있으면 장갑에는 2배.
 path.innate.nimble,몸놀림: 자신이 관련된 자리 바꾸기는 1턴에 1번 에너지가 들지 않는다
 path.innate.nimble_left,(이번 턴 아직 쓸 수 있다)
 path.innate.nimble_used,(이번 턴은 썼다)
-path.innate.splitter,쪼개는 팔: 공격은 블록과 장갑에 1.5배
+path.innate.splitter,쪼개는 팔: 공격은 방어도와 장갑에 1.5배
 card.taught.kick_to_trap,상대를 한 칸 옮긴다(함정 칸으로)
 card.taught.spark_keg,화약통이 붙은 적이라면 통 피해를 +{n} 해서 폭발시킨다
 path.innate.assassinate,"암살: 숨어 있을 때의 공격은 1턴에 1번, 첫 한 방이 2배"
 card.cond.pierce_tag,【관통】
-card.line.block_ally,고른 아군에게 블록 {n}
-card.line.block_neighbor,옆의 아군에게 블록 {n}
-card.line.neighbor_block,옆의 아군에게 블록
+card.line.block_ally,고른 아군에게 방어도 {n}
+card.line.block_neighbor,옆의 아군에게 방어도 {n}
+card.line.neighbor_block,옆의 아군에게 방어도
 card.cond.status_give,{status} {n} 부여
 card.work.barrel_same,화약통을 붙인다(폭발하면 그 적과 양옆에 {damage} 피해)
 card.work.barrel_count_same,적 {n}체에 화약통을 붙인다(폭발하면 그 적과 양옆에 {damage} 피해)
@@ -1307,7 +1307,7 @@ card.word.half,절반
 card.word.tenths,{n}할
 pr.line.charge_dodge_short,1칸당 회피 1
 pr.line.charge_swap_short,{n}칸이면 적의 앞뒤를 거꾸로
-pr.line.turn_block_strike_short,얻은 블록의 절반을 적에게
+pr.line.turn_block_strike_short,얻은 방어도의 절반을 적에게
 pr.line.charge_wide_short,"{a}칸이면 앞 2체, {b}칸이면 전원"
 remake.line.poison_add_cap_behind,독 몫은 최대 {n}(【배후】라면 {b})
 card.cond.plus_instead,+{old}가 아니라 +{n}
@@ -1316,7 +1316,7 @@ remake.cond.poison_all_more,적 전원에게 추가로 독 {n} 부여
 card.cond_phrase.advance_one,전진했다면
 remake.cond.deal_damage,피해를 준다
 card.tip.daze_enemy,기절\n다음 차례의 행동을 멈춘다. 모아 둔 행동은 그다음 차례에 낸다.
-card.tip.good_status,빼앗을 수 있는 좋은 상태\n힘·가시·회피·블록. 상대에게 있는 것을 이 순서로 빼앗는다.
+card.tip.good_status,빼앗을 수 있는 좋은 상태\n힘·가시·회피·방어도. 상대에게 있는 것을 이 순서로 빼앗는다.
 card.tip.reward,보수\n전투에서 이기면 받는 골드.
 card.tech_aegis_3.name,비호의 깃발
 card.tech_aegis_4.name,비호의 깃발

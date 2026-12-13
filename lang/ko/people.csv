@@ -81,7 +81,7 @@ notable.foundling.lines.ally_fall,……그날 주워 주지 않았다면 저도
 notable.foundling.lines.fall,주워 줘서 고마워요. 그 말만 하고 싶었어요
 notable.ekkehard.title,백보의
 notable.ekkehard.power,과녁 맞히기
-notable.ekkehard.power_text,강점: 원거리 공격 피해 +8\n약점: 블록 카드를 갖지 않는다(기본 카드에서 뺀다). 최대 HP 0.7배
+notable.ekkehard.power_text,강점: 원거리 공격 피해 +8\n약점: 방어도 카드를 갖지 않는다(기본 카드에서 뺀다). 최대 HP 0.7배
 notable.ekkehard.about,주점 과녁 맞히기에서 진 적이 없다. 사람 쏘는 건 과녁보다 쉽다고 한다.
 notable.ekkehard.condition,2번째부터의 지도 마을
 notable.ekkehard.hint,주점 과녁 맞히기에서 아무도 못 이기는 남자가 있다
@@ -213,49 +213,49 @@ trait.greedy.text,일당 +3
 trait.glutton.name,대식가
 trait.glutton.text,일당 +2
 trait.drunk.name,술꾼
-trait.drunk.text,"전투의 첫 턴, 카드의 피해와 블록 −2"
+trait.drunk.text,"전투의 첫 턴, 카드의 피해와 방어도 −2"
 trait.awkward.name,서투름
-trait.awkward.text,코스트 2 이상 카드의 피해와 블록 −2
+trait.awkward.text,코스트 2 이상 카드의 피해와 방어도 −2
 trait.squeamish.name,피를 무서워함
 trait.squeamish.text,아군이 쓰러지면 자신에게 약화 2
 trait.first_strike.name,선수필승
-trait.first_strike.text,자신의 턴에 처음 쓰이는 카드가 이 용병의 것이라면 피해와 블록 +3
+trait.first_strike.text,자신의 턴에 처음 쓰이는 카드가 이 용병의 것이라면 피해와 방어도 +3
 trait.rearguard.name,후미
-trait.rearguard.text,이 용병의 카드를 써서 에너지가 딱 0이 된다면 피해와 블록 +3
+trait.rearguard.text,이 용병의 카드를 써서 에너지가 딱 0이 된다면 피해와 방어도 +3
 trait.cornered.name,몰리면 강함
-trait.cornered.text,자신의 HP가 절반 이하인 동안 카드의 피해와 블록 +2
+trait.cornered.text,자신의 HP가 절반 이하인 동안 카드의 피해와 방어도 +2
 trait.careful.name,신중
-trait.careful.text,자신의 HP가 가득 찬 동안 카드의 피해와 블록 +2
+trait.careful.text,자신의 HP가 가득 찬 동안 카드의 피해와 방어도 +2
 trait.finisher.name,마무리꾼
 trait.finisher.text,HP가 절반 이하인 적에게 주는 피해 +3
 trait.opener.name,기선 제압
 trait.opener.text,HP가 가득 찬 적에게 주는 피해 +3
 trait.teamwork.name,연계를 좋아함
-trait.teamwork.text,같은 턴 직전에 쓰인 카드가 다른 용병의 것이라면 피해와 블록 +2
+trait.teamwork.text,같은 턴 직전에 쓰인 카드가 다른 용병의 것이라면 피해와 방어도 +2
 trait.lone.name,외톨이 늑대
-trait.lone.text,대열에서 옆에 살아 있는 아군이 없을 때 카드의 피해와 블록 +3
+trait.lone.text,대열에서 옆에 살아 있는 아군이 없을 때 카드의 피해와 방어도 +3
 trait.enduring.name,장기전에 강함
-trait.enduring.text,4턴째부터 카드의 피해와 블록 +2
+trait.enduring.text,4턴째부터 카드의 피해와 방어도 +2
 trait.firebrand.name,불난 집의 괴력
 trait.firebrand.text,아군이 쓰러질 때마다(★에 따라 증감) 그 전투 동안 힘 +3
 trait.showoff.name,관종
-trait.showoff.text,선두에 있는 동안 카드의 피해와 블록 +2
+trait.showoff.text,선두에 있는 동안 카드의 피해와 방어도 +2
 trait.support.name,숨은 공로자
-trait.support.text,선두에 있지 않은 동안 다른 아군에게 주는 블록 +3
+trait.support.text,선두에 있지 않은 동안 다른 아군에게 주는 방어도 +3
 trait.lonely.name,외로움을 탐
-trait.lonely.text,대열에서 옆에 살아 있는 아군이 없을 때 카드의 피해와 블록 −2
+trait.lonely.text,대열에서 옆에 살아 있는 아군이 없을 때 카드의 피해와 방어도 −2
 trait.bored.name,싫증을 잘 냄
-trait.bored.text,4턴째부터 카드의 피해와 블록 −1
+trait.bored.text,4턴째부터 카드의 피해와 방어도 −1
 background.farmer.name,전직 농부
 background.farmer.text,최대 HP +3
 background.hunter.name,사냥꾼
 background.woodcutter.name,나무꾼
 background.smith.name,대장장이 아들
-background.smith.text,가진 무기의 피해 +1(블록·장갑에는 더하지 않는다)
+background.smith.text,가진 무기의 피해 +1(방어도·장갑에는 더하지 않는다)
 background.woodcutter.text,타고난 장갑 +2
 background.fisher.text,도구 주머니 물품을 얻을 확률 +10%(용병단에 몇 명이 있어도 1명분)
 background.performer.text,마을에서 파는 값 +5%(용병단에 몇 명이 있어도 1명분)
-background.shepherd.text,짐승과 싸울 때 첫 턴에 자신에게 블록 4
+background.shepherd.text,짐승과 싸울 때 첫 턴에 자신에게 방어도 4
 background.sailor.text,최대 HP +2
 background.fisher.name,어부
 background.gravedigger.name,무덤꾼
@@ -297,7 +297,7 @@ epithet.undying.how,자신의 HP가 3 이하인 채로 전투에서 이긴다
 epithet.hundred.name,백인참
 epithet.hundred.how,마무리한 적이 누계 20체에 이른다
 epithet.iron_wall.name,철벽의
-epithet.iron_wall.how,한 번의 전투에서 블록과 장갑으로 합계 50 이상의 피해를 막는다
+epithet.iron_wall.how,한 번의 전투에서 방어도와 장갑으로 합계 50 이상의 피해를 막는다
 epithet.avenger.name,복수의
 epithet.avenger.how,그 전투에서 아군을 쓰러뜨린 적에게 마무리 일격을 가한다
 epithet.serpent_slayer.name,뱀 사냥꾼
@@ -339,9 +339,9 @@ perk.poison_lore.text,독에 걸린 적에게 주는 피해 +{n}
 perk.heavy_armor.name,중장
 perk.heavy_armor.text,타고난 장갑 +10
 perk.unyielding.name,불굴
-perk.unyielding.text,자신의 턴 시작에 자신에게 블록 4
+perk.unyielding.text,자신의 턴 시작에 자신에게 방어도 4
 perk.guardian.name,비호
-perk.guardian.text,자신의 카드로 다른 아군에게 주는 블록 +4
+perk.guardian.text,자신의 카드로 다른 아군에게 주는 방어도 +4
 perk.brawn.name,강력
 perk.brawn.text,자신의 카드 공격 피해 +3
 perk.follow_up.name,추가타
@@ -353,7 +353,7 @@ perk.victory_cry.text,자신의 카드로 적을 쓰러뜨리면 1장 뽑는다(
 perk.long_shaft.name,긴 자루
 perk.long_shaft.text,자신의 카드 사거리가 3이 된다(선두에서 3번째까지 닿는다)
 perk.pierce.name,방패 뚫기
-perk.pierce.text,자신의 카드 공격은 상대 블록의 절반을 무시한다
+perk.pierce.text,자신의 카드 공격은 상대 방어도의 절반을 무시한다
 perk.vanguard.name,선봉
 perk.vanguard.text,전투의 첫 턴만 공격 피해 +5
 perk.standard.name,깃발 표지
@@ -361,13 +361,13 @@ perk.standard.text,전투 시작 시 아군 전원에게 힘 1
 perk.tactics.name,지휘
 perk.tactics.text,자신의 턴마다 첫 자리 바꾸기 1번은 에너지가 들지 않는다
 perk.protector.name,수호자
-perk.protector.text,자신의 카드로 다른 아군에게 주는 블록 +4
+perk.protector.text,자신의 카드로 다른 아군에게 주는 방어도 +4
 perk.deft_command.name,절묘한 지휘
 perk.deft_command.text,아군이 기술 카드를 쓸 때마다 1장 뽑는다(1턴에 1번)
 perk.hawk_eye.name,매의 눈
 perk.hawk_eye.text,자신의 카드 공격 피해 +2
 perk.bodkin.name,관통 화살
-perk.bodkin.text,자신의 카드 공격은 상대의 블록을 무시한다
+perk.bodkin.text,자신의 카드 공격은 상대의 방어도를 무시한다
 perk.one_shot.name,일사필살
 perk.one_shot.text,코스트 2 이상 카드의 공격 피해 +6
 perk.venom.name,독술사
@@ -387,7 +387,7 @@ perk.blood_thirst.text,자신의 카드로 적을 쓰러뜨리면 HP를 4 회복
 perk.pain_power.name,고통을 힘으로
 perk.pain_power.text,적의 공격으로 HP에 피해를 받을 때마다 자신에게 힘 1
 perk.mobility.name,기동
-perk.mobility.text,자신의 카드로 적의 위치를 움직일 때마다 자신에게 블록 3(1턴에 1번)
+perk.mobility.text,자신의 카드로 적의 위치를 움직일 때마다 자신에게 방어도 3(1턴에 1번)
 perk.momentum.name,기세
 perk.momentum.text,자신이 위치를 바꾼 턴 동안 공격 피해 +4
 perk.pursuit.name,추격
@@ -433,7 +433,7 @@ perk.en_quick_build.text,울타리를 놓는 카드의 코스트 −1(자신의 
 perk.en_sturdy_timber.name,튼튼한 목재
 perk.en_sturdy_timber.text,자신이 놓는 울타리는 견고 1을 가진다(한 방마다 받는 피해 −1)
 perk.en_defender.name,농성 태세
-perk.en_defender.text,울타리가 서 있는 동안 자신의 턴 시작에 아군 전원에게 블록 2
+perk.en_defender.text,울타리가 서 있는 동안 자신의 턴 시작에 아군 전원에게 방어도 2
 perk.en_trap_hand.name,장치의 손
 perk.en_trap_hand.text,자신이 설치하는 함정의 피해 +{n}
 perk.en_many_traps.name,많이 설치하기
@@ -454,15 +454,15 @@ perk.sw_parry_lore.name,흘려 넘기기의 소양
 perk.sw_parry_lore.text,흘려 넘기기가 발동하면 다음 자신의 턴에 1장 더 뽑는다(1턴에 {n}번까지)
 perk.sw_parry_lore.text5,. 발동한 뒤 흘려 넘기기 +2
 perk.cv_charge_lore.name,돌격의 소양
-perk.cv_charge_lore.text,「선두로 달린다」할 때 나아간 칸 1개당 자신에게 블록 {n}
+perk.cv_charge_lore.text,「선두로 달린다」할 때 나아간 칸 1개당 자신에게 방어도 {n}
 perk.sp_break_lore.name,무너뜨리기의 소양
-perk.sp_break_lore.text,자신의 카드로 적을 움직일 때마다 자신에게 블록 {n}
+perk.sp_break_lore.text,자신의 카드로 적을 움직일 때마다 자신에게 방어도 {n}
 perk.dg_back_lore.name,배후의 소양
 perk.dg_back_lore.text,【배후】일 때 공격 피해 +{n}
 perk.sh_strike.name,내려치기
 perk.sh_strike.text,자신의 카드로 거는 혼절 +1
 perk.sw_bare_edge.name,베기에 익숙함
-perk.sw_bare_edge.text,【방어 없음】 적에 대한 공격은 한 방마다 피해 +2
+perk.sw_bare_edge.text,【무방비】 적에 대한 공격은 한 방마다 피해 +2
 perk.sw_read.name,간격 간파
 perk.sw_read.text,자신의 턴 시작에 흘려 넘기기 3
 perk.cv_gallop.name,구보
@@ -487,7 +487,7 @@ perk.th_nose.name,보물 후각
 perk.th_nose.text,한 전투에서 쌓이는 상한: 보물 단서 7·장물 12
 perk.tier_line,★3 {a}／★4 {b}／★5 {c}
 perk.tier_paren,({line})
-perk.calc.vs_bare,【방어 없음】 적에게
+perk.calc.vs_bare,【무방비】 적에게
 perk.calc.vs_weak,약화된 적에게
 perk.calc.vs_bleed,출혈된 적에게
 perk.calc.arrow,【화살】
@@ -499,7 +499,7 @@ origin.survivors.rule,용병단은 3명까지
 origin.militia.name,자경단
 origin.militia.text,풋내기 5명. 일당은 절반. 단 ★4보다 위로는 성장하지 않는다
 origin.militia.flavor,"다섯 모두 같은 마을 출신이다. 마을을 지키라고 영주에게서 낡은 창 다섯 자루를 받았다.\n지켜야 할 마을은 어느 가을밤에 불탔다. 창을 쓸 틈도 없었다.\n잿더미 속에 서서 누군가가 「어쩌지」라고 했다. 아무도 대답하지 않았다.\n돌아갈 곳이 없다면 갈 곳을 찾을 수밖에 없다.\n괭이 쥐는 법은 안다. 양 세는 법도, 지붕 이는 법도 안다.\n창 쥐는 법은 이제부터 배운다. 사람 베는 법도 아마 배우겠지.\n배우고 싶지 않은 것부터 먼저 배워 가겠지.\n다섯 중 몇 명이 마을 이야기를 할 수 있는 늙은이가 될 수 있을까. 그건 내 솜씨에 달렸다고 한다."
-origin.militia.rule,용병단 일당이 절반. ★4까지만 승진한다(단련도 없음). 어깨를 나란히: 양옆에 아군이 있는 용병은 적의 공격으로 받는 피해가 한 방마다 −2(블록·장갑 다음)
+origin.militia.rule,용병단 일당이 절반. ★4까지만 승진한다(단련도 없음). 어깨를 나란히: 양옆에 아군이 있는 용병은 적의 공격으로 받는 피해가 한 방마다 −2(방어도·장갑 다음)
 origin.old_pair.name,고참 두 사람
 origin.old_pair.text,오래 짝을 이뤄 온 솜씨 좋은 두 사람. 돈은 없다.
 origin.old_pair.flavor,"둘 다 나보다 오래 전장에 있었다. 누가 연상인지는 본인들도 기억하지 못한다.\n한 명은 말이 없고, 다른 한 명은 더 말이 없다.\n이십 년 동안 같은 모닥불을 둘러싸 왔다. 눈짓 하나로 누가 앞에 나설지가 정해진다.\n전 고용주가 야반도주하고 남은 건 녹이 슨 갑옷과 서로의 등뿐이었다.\n지갑은 비었다. 술값도 신발 수선비도 없다.\n그래도 두 사람은 내 뒤를 걷기로 했다. 이유는 묻지 않았다.\n한 번, 한쪽이 말했다. 「너는 우리의 마지막 단장이다」\n칭찬인지 그냥 계산인지는 아직 모른다."

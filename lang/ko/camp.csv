@@ -35,7 +35,7 @@ music.track_names.true_belly,4번째: 뱀의 뱃속
 music.track_names.defeat,전멸
 deck.sorts.owner,용병별
 deck.sorts.damage,공격력 높은 순
-deck.sorts.block,블록 높은 순
+deck.sorts.block,방어도 높은 순
 deck.sorts.cost,비용 낮은 순
 deck.sorts.kind,종류별
 deck.kind_names.attack,공격
@@ -445,7 +445,7 @@ camp.info.wage_text,싸우러 갈 때 낸다. 낼 수 없으면 해고
 camp.info.merc,{called}　{job}
 camp.stat.wage_short_tip,싸우러 갈 때마다 낸다.
 camp.stat.armor,장갑
-camp.stat.armor_tip,"현재 {now}／최대 {max}. 블록 다음에 깎이며, 전투 후에도 줄어든 채로 넘어간다. 마을・휴식처에서는 가득 찰 때까지, 야영에서는 1회에 50%까지 수리할 수 있다. 타고난 수치 {innate}."
+camp.stat.armor_tip,"현재 {now}／최대 {max}. 방어도 다음에 깎이며, 전투 후에도 줄어든 채로 넘어간다. 마을・휴식처에서는 가득 찰 때까지, 야영에서는 1회에 50%까지 수리할 수 있다. 타고난 수치 {innate}."
 camp.keystone,우두머리
 camp.keystone_text,이 용병이 쓰러지면 패배. 해고할 수 없다.
 camp.history.title,전적　{growth}
@@ -454,7 +454,7 @@ camp.history.kills,쓰러뜨린 적
 camp.history.leaders,쓰러뜨린 두목
 camp.history.elites,쓰러뜨린 정예
 camp.history.dealt,준 피해 합계
-camp.history.blocked,블록과 장갑으로 막은 양 합계
+camp.history.blocked,방어도와 장갑으로 막은 양 합계
 camp.history.duels,일대일 대결 승리 ×{count}
 camp.history.joined,합류: {text}
 camp.fitted_line,{card}에 개조 「{fitting}」: {text}
@@ -688,7 +688,7 @@ camp.store.effect_sep,　
 camp.store.bought_sep,　
 camp.gear_pick.worn_sep,　
 camp.contract.indent_mark,　
-camp.stat.armor_short_tip,블록 다음에 깎인다. 전투 후에도 줄어든 채로 넘어간다 (수리로 회복).
+camp.stat.armor_short_tip,방어도 다음에 깎인다. 전투 후에도 줄어든 채로 넘어간다 (수리로 회복).
 camp.stat.sturdy_short_tip,받는 공격 피해를 한 발마다 {hard} 줄인다.
 camp.notable.power,【{power}】{text}
 camp.quote,"""{text}"""
@@ -821,7 +821,7 @@ camp.gear_button_stash,장비 (짐 {count})
 camp.step_note.card,"고른 카드가 {name}의 카드에 1장 더해진다. 카드에 커서로 자세히, 우클릭으로 더 자세히."
 camp.step_note.other,"{text}　커서로 짧은 설명, 「자세히」로 전부."
 camp.fit_short.damage,공격만
-camp.fit_short.block,블록만
+camp.fit_short.block,방어도만
 camp.fit_short.ranged,원거리만
 camp.fit_short.target,단일 대상만
 camp.fit_short.short_reach,근접만

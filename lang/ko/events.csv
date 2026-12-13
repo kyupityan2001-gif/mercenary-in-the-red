@@ -432,7 +432,7 @@ event.fx.seize_debt,적자 {from} → {to} (한도 {limit}의 절반 이하가 �
 event.fx.hand_over_debt,적자 −{n} ({from} → {to})
 event.fx.hand_over_any,단계 × {n}이(가) 상환에 충당된다
 event.fx.final_vulnerable,"결전의 첫 턴, 적 전원이 취약 {n}"
-event.fx.night_watch,"다음 전투의 첫 턴, 전원에게 블록 (최대 HP의 {n}%). 모으는 중인 적의 목표와 수치도 보인다"
+event.fx.night_watch,"다음 전투의 첫 턴, 전원에게 방어도 (최대 HP의 {n}%). 모으는 중인 적의 목표와 수치도 보인다"
 event.fx.give_trait,{who}에게 좋은 소질 「{trait}」이(가) 붙는다 ({text})
 event.fx.supply,비품 「{name}」 ({grade})을(를) 얻는다: {text}
 event.fx.max_hp_percent_up,{who}의 최대 HP ＋{n}% (영구)

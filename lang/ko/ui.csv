@@ -117,7 +117,7 @@ dev.picker.added,추가했다: {name}
 dev.battle.win,적을 모두 쓰러뜨린다(승리)
 dev.battle.hit_one,적 1체에 {n} 피해(선택)
 dev.battle.hit_all,적 전원에게 {n} 피해
-dev.battle.block_all,아군 전원에게 블록 {n}
+dev.battle.block_all,아군 전원에게 방어도 {n}
 dev.battle.energy,에너지 채우기
 dev.battle.draw1,카드 1장 뽑기
 dev.battle.draw5,카드 5장 뽑기

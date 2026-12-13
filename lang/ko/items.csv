@@ -114,7 +114,7 @@ item.stone_maul.flavor,석공의 망치. 금이 간 곳을 한 번 더 두드린
 item.venom_dagger.name,독날 단검
 item.venom_dagger.flavor,칼날에 홈이 파여 있다. 독이 퍼진 곳을 한 번 더 찌르기 위한 홈이다.
 item.comrade_shield.name,동료 방패
-item.comrade_shield.perk_text,블록 카드를 쓰면 양옆의 아군에게도 블록 2
+item.comrade_shield.perk_text,방어도 카드를 쓰면 양옆의 아군에게도 방어도 2
 item.comrade_shield.flavor,옆 사람 어깨까지 덮는 가로로 긴 방패. 혼자 들면 그냥 무겁다.
 item.backstab_dagger.name,배후의 단검
 item.backstab_dagger.flavor,칼날이 손잡이와 반대 방향으로 달려 있다. 정면에서 찌르기에는 맞지 않는다.
@@ -140,7 +140,7 @@ item.heavy_maul.name,너무 무거운 대망치
 item.heavy_maul.drawback,주인의 자리 바꾸기에 에너지가 +1 든다
 item.heavy_maul.flavor,내려치기는 쉽다. 들어 올리는 게 한바탕 일이다.
 item.berserker_axe.name,광전사의 도끼
-item.berserker_axe.drawback,주인은 블록 카드를 쓸 수 없다
+item.berserker_axe.drawback,주인은 방어도 카드를 쓸 수 없다
 item.berserker_axe.flavor,"방패를 버린 남자의 도끼. 버린 건지, 주울 틈이 없었던 건지."
 item.cracked_blade.name,금 간 명검
 item.cracked_blade.drawback,1전투에서 3번 공격하면 그 전투 나머지 동안 추가치가 0
@@ -180,7 +180,7 @@ item.heavy_cloak.name,무거운 외투
 item.heavy_cloak.drawback,피로 1
 item.heavy_cloak.flavor,비를 머금으면 갑옷보다 무거워진다. 화살도 잘 머금는다.
 item.patron_armor.name,고용주의 갑옷
-item.patron_armor.perk_text,전투 시작에 자신에게 블록 6
+item.patron_armor.perk_text,전투 시작에 자신에게 방어도 6
 item.patron_armor.drawback,주인의 일당 +50%
 item.patron_armor.flavor,고용주가 입을 예정이던 갑옷. 입은 자는 고용주 같은 얼굴로 일당을 조른다.
 item.sacrifice_amulet.name,제물의 목걸이
@@ -325,7 +325,7 @@ item.heavy_hauberk.flavor,요즘 사슬 갑옷의 두 배 무게가 있다. 옛 
 item.chieftain_spear.name,족장의 창
 item.chieftain_spear.flavor,족장은 전사한 자의 수만큼 창끝에 표시를 새겼다. 표시는 자루 중간까지 이어진다.
 item.barrow_shield.name,무덤지기의 방패
-item.barrow_shield.perk_text,아군이 쓰러졌을 때(★에 따라 증감) 전원에게 블록 12(1전투에 1번)
+item.barrow_shield.perk_text,아군이 쓰러졌을 때(★에 따라 증감) 전원에게 방어도 12(1전투에 1번)
 item.barrow_shield.flavor,무덤 입구에 세워져 있었다. 쓰러진 자 앞에 먼저 서는 방패다.
 item.death_shroud.name,수의
 item.death_shroud.perk_text,쓰러질 일격을 받아도 HP 1로 남는다(1전투에 1번)
@@ -400,10 +400,10 @@ item.kind_name.shield,방패
 item.kind_text.sword,특기: 방어 없는 적에게 +{n}
 item.kind_text.spear,특기: 【움직여진】 적에게 +{n}
 item.kind_text.bow,특기: 자신이 대열 맨 뒤라면 +{n}(첫 한 방만)
-item.kind_text.axe,특기: 장갑이나 블록이 남은 적에게 +{n}
+item.kind_text.axe,특기: 장갑이나 방어도가 남은 적에게 +{n}
 item.kind_text.mace,특기: 울타리·함정·화약통이 전장에 있으면 +{n}
 item.kind_text.dagger,특기: 【배후】라면 +{n}
-item.kind_text.shield,특기: 선두라면 블록 카드의 블록 +{n}
+item.kind_text.shield,특기: 선두라면 방어도 카드의 방어도 +{n}
 item.once_note,(1턴에 1번)
 item.cond.combo.0,【연계】라면
 item.cond.combo.1,【연계】
@@ -433,8 +433,8 @@ item.cond.first_turn.0,전투의 첫 턴에는
 item.cond.first_turn.1,(첫 턴)
 item.cond.full_hp.0,HP가 가득 찬 적에게
 item.cond.full_hp.1,(HP 가득 찬 적)
-item.cond.block.0,자신이 【블록】을 가지고 있으면
-item.cond.block.1,【블록】
+item.cond.block.0,자신이 【방어도】을 가지고 있으면
+item.cond.block.1,【방어도】
 item.cond.fallen.0,이 전투에서 아군이 쓰러졌다면(★에 따라 증감)
 item.cond.fallen.1,(아군이 쓰러짐)
 supply.rarity.start,상질
@@ -454,7 +454,7 @@ supply.mark.old,·옛 왕국
 supply.mark.duel,·일기토
 supply.mark.barrow,·무덤의 물건
 supply.company_banner.name,단기
-supply.company_banner.text,전투 시작에 전원이 최대 HP의 10%만큼 블록을 얻는다
+supply.company_banner.text,전투 시작에 전원이 최대 HP의 10%만큼 방어도를 얻는다
 supply.cauldron.name,큰 솥
 supply.cauldron.text,전투에서 이길 때마다 전원의 HP가 최대 HP의 5% 회복된다
 supply.ledger.name,장부
@@ -504,7 +504,7 @@ supply.loot_sack.text,마지막에 쓰러뜨린 적 외의 적이 장비나 소�
 supply.iron_wedge.name,쇠쐐기
 supply.iron_wedge.text,선두 용병은 날아가지 않는다
 supply.mail_scraps.name,사슬 갑옷 자투리
-supply.mail_scraps.text,장갑이 0이 된 용병은 즉시 최대 HP의 10%만큼 블록을 얻는다(1명 1전투에 1번)
+supply.mail_scraps.text,장갑이 0이 된 용병은 즉시 최대 HP의 10%만큼 방어도를 얻는다(1명 1전투에 1번)
 supply.gambling_tiles.name,노름패
 supply.gambling_tiles.text,확률이 붙은 선택지의 성공 확률이 10% 늘어난다
 supply.key_ring.name,열쇠 꾸러미
@@ -514,7 +514,7 @@ supply.maul_head.text,단발 공격(1번만 맞는 공격)의 피해가 20% 늘�
 supply.thick_cloak.name,두꺼운 외투
 supply.thick_cloak.text,선두 용병에게 견고 1(받는 공격 피해를 한 방마다 1 줄인다)
 supply.banner_pole.name,단기의 깃대
-supply.banner_pole.text,"용병단이 4명 이상이면 전투의 첫 턴, 전원이 블록 3을 얻는다"
+supply.banner_pole.text,"용병단이 4명 이상이면 전투의 첫 턴, 전원이 방어도 3을 얻는다"
 supply.stew_pot.name,배식용 큰 솥
 supply.stew_pot.text,용병단이 4명 이상이면 전투에서 이길 때마다 살아 있는 전원의 HP가 최대 HP의 5% 회복된다
 supply.long_tent.name,긴 천막
@@ -549,7 +549,7 @@ supply.field_hospital.text,전투에서 이길 때마다 HP 비율이 가장 낮
 supply.drill_manual.name,교련서
 supply.drill_manual.text,승진에 필요한 전공이 모든 단계에서 1 줄어든다
 supply.veteran_oath.name,고참의 맹세
-supply.veteran_oath.text,★4 이상의 용병이 용병단에 있는 동안 전원이 얻는 블록이 10% 늘어난다
+supply.veteran_oath.text,★4 이상의 용병이 용병단에 있는 동안 전원이 얻는 방어도가 10% 늘어난다
 supply.spare_horse.name,예비 말
 supply.spare_horse.text,자리 바꾸기를 한 턴에는 그 뒤 처음 쓰는 카드 1장(누구 것이든)의 코스트가 1 줄어든다
 supply.war_drum.name,군고
@@ -559,7 +559,7 @@ supply.poison_cask.text,용병단 누군가가 카드로 거는 독이 모두 +1
 supply.funeral_bell.name,조종
 supply.funeral_bell.text,동료가 쓰러지면(★에 따라 증감) 남은 전원이 그 전투 동안 힘 4를 얻는다
 supply.siege_shield.name,공성 대방패
-supply.siege_shield.text,선두 용병은 자신의 턴 시작 시 최대 HP의 10%만큼 블록을 얻는다
+supply.siege_shield.text,선두 용병은 자신의 턴 시작 시 최대 HP의 10%만큼 방어도를 얻는다
 supply.muster_notice.name,징모 포고문
 supply.muster_notice.text,용병 고용 비용이 20% 싸진다. 고용 후보 교체가 야영마다 1번 무료
 supply.smith_tools.name,종군 대장장이의 도구
@@ -598,7 +598,7 @@ supply.unbeaten_shield.text,전투마다 선두 용병이 처음 받는 공격 1
 supply.last_stand_banner.name,사지의 군기
 supply.last_stand_banner.text,"용병단 인원이 상한보다 적을 때, 빈자리 1명당 전원의 공격 피해가 15% 늘어난다"
 supply.piercing_head.name,관통 화살촉
-supply.piercing_head.text,자신의 턴마다 용병단의 첫 공격은 1체에게만 관통이 된다(블록도 장갑도 통과)
+supply.piercing_head.text,자신의 턴마다 용병단의 첫 공격은 1체에게만 관통이 된다(방어도도 장갑도 통과)
 supply.veteran_pot.name,고참병의 솥
 supply.veteran_pot.text,단련에 필요한 전공이 매번 2 줄어든다
 supply.crown_taker.name,왕관 사냥
@@ -612,13 +612,13 @@ supply.iron_discipline.text,전원에게 견고 2(받는 공격 피해를 한 �
 supply.command_drum.name,호령의 북
 supply.command_drum.text,용병단이 5명 이상이면 매 턴 용병단이 처음 쓰는 공격(누구 것이든)의 피해 +4
 supply.head_bag.name,수급 자루
-supply.head_bag.text,보스나 정예를 쓰러뜨릴 때마다 목이 1개 늘어난다. 전투 시작에 목 1개당 전원에게 블록 +2(상한 없음)
+supply.head_bag.text,보스나 정예를 쓰러뜨릴 때마다 목이 1개 늘어난다. 전투 시작에 목 1개당 전원에게 방어도 +2(상한 없음)
 supply.unfallen_line.name,불락의 진
 supply.unfallen_line.text,"전원, 받는 공격 피해가 한 방마다 25% 줄어든다"
 supply.standing_orders.name,상비군의 군율
 supply.standing_orders.text,전원의 장갑이 전투 시작 시 50% 많다. 자신의 턴 시작 시 장갑이 최대의 10% 회복된다
 supply.second_arrow.name,두 번째 화살
-supply.second_arrow.text,자신의 턴마다 용병단이 처음 쓴 카드(누구 것이든)가 한 번 더 발동한다. 두 번째는 피해와 블록이 절반이고 다른 효과는 같다
+supply.second_arrow.text,자신의 턴마다 용병단이 처음 쓴 카드(누구 것이든)가 한 번 더 발동한다. 두 번째는 피해와 방어도가 절반이고 다른 효과는 같다
 supply.muster_writ.name,영주의 모병장
 supply.muster_writ.text,"용병단 상한이 1명 늘어난다(5명까지. 2번 얻을 수 있다). 얻었을 때 3명 중 1명을 무료로 고용할 수 있다(1번째 지도에서 ★2, 2번째부터 ★3). 그 야영에서는 고용 후보를 1번 무료로 교체할 수 있다"
 supply.captured_banner.name,빼앗은 군기
@@ -678,7 +678,7 @@ supply.old_signpost.name,옛 왕국의 이정표
 supply.old_signpost.text,"지도 목적지의 내용이 사건도 보물상자도 모두 보인다. 지도 하나에서 2번, 목적지를 원하는 종류로 바꿀 수 있다(보스와 보스 앞 휴식처는 바꿀 수 없다)"
 supply.old_signpost.flavor,읽을 수 없는 글자로 길이 새겨져 있다. 새겨진 길은 지금의 지도와 조금도 다르지 않다.
 supply.duel_cup.name,연승의 은잔
-supply.duel_cup.text,혼자서 싸우는 전투(일기토·용병단이 1명이 되었을 때)에서 그 용병의 피해와 블록이 50% 늘어난다
+supply.duel_cup.text,혼자서 싸우는 전투(일기토·용병단이 1명이 되었을 때)에서 그 용병의 피해와 방어도가 50% 늘어난다
 supply.duel_cup.flavor,다섯 이름이 새겨져 있다. 여섯 번째를 새길 자리는 이제 없다.
 supply.dead_whisper.name,죽은 자의 속삭임
 supply.dead_whisper.text,전투 시작에 누군가 1명이 기절한다(뗄 수 없다)
@@ -687,7 +687,7 @@ supply.lullaby_flute.name,옛 왕국의 자장가 피리
 supply.lullaby_flute.text,전투의 처음 2턴 동안 적 전원이 잠든다(아무것도 하지 않는다). 보스 두목도 1턴째만 잠든다
 supply.lullaby_flute.flavor,불면 모르는 가락이 나온다. 누구에게 배웠는지 손가락만이 기억하고 있다.
 supply.ancestor_flute.name,선조의 뼈피리
-supply.ancestor_flute.text,전투 시작에 전원에게 블록 4
+supply.ancestor_flute.text,전투 시작에 전원에게 방어도 4
 supply.ancestor_flute.flavor,불면 무덤 깊은 곳에서 대답하는 듯한 소리가 돌아온다. 돌아오는 건 아마 메아리다.
 supply.chieftain_horn.name,족장의 뿔잔
 supply.chieftain_horn.text,전투에서 이길 때마다 나눠 줄 전공 +1(한 번의 야영에서 1명당 3까지라는 규칙은 같다)
@@ -761,7 +761,7 @@ fitting.long_shaft.text,"사거리가 1 늘어난다(1 → 2, 2 → 원거리)"
 fitting.iron_studs.name,쇠징
 fitting.iron_studs.text,쓰면 자신에게 가시 2
 fitting.thick_hide.name,두꺼운 가죽
-fitting.thick_hide.text,이 카드로 얻은 블록의 절반이 다음 턴에 남는다
+fitting.thick_hide.text,이 카드로 얻은 방어도의 절반이 다음 턴에 남는다
 fitting.old_charm.name,낡은 부적
 fitting.old_charm.text,【천부】가 된다(전투의 첫 손패에 반드시 온다)
 fitting.banner_scrap.name,전기 조각
@@ -773,7 +773,7 @@ fitting.tallow_oil.text,코스트가 1 줄어든다
 fitting.lead_weight.name,납추
 fitting.lead_weight.text,힘을 모으는 적에게 맞히면 반드시 경직시킨다
 fitting.bear_pelt.name,곰 모피
-fitting.bear_pelt.text,쓰면 전원에게 블록 3도
+fitting.bear_pelt.text,쓰면 전원에게 방어도 3도
 fitting.eagle_feather.name,독수리 칼깃
 fitting.eagle_feather.text,"맞는 횟수 +1, 맞을 때마다 피해 +1"
 fitting.spider_silk.name,거미줄
@@ -803,7 +803,7 @@ fitting.lynx_whisker.text,그 턴에 처음 쓰는 카드(용병단 누구 것�
 fitting.toad_fat.name,큰두꺼비 기름
 fitting.toad_fat.text,맞힌 적의 독을 즉시 1번 발동시킨다(독 수치만큼 피해)
 fitting.trap_spring.name,함정 용수철
-fitting.trap_spring.text,【방패 분쇄】가 된다(상대의 블록에 1.5배 피해)
+fitting.trap_spring.text,【방패 분쇄】가 된다(상대의 방어도에 1.5배 피해)
 fitting.cloth_grip.name,천 감은 자루
 fitting.cloth_grip.text,"이 카드의 피해는 항복할 수 있는 마지막 1체를 HP 1에서 멈춘다. 설치한 함정·화약통·울타리, 【지속】, 즉시 처치 효과도 마찬가지. 두목·짐승·불사 등에게는 듣지 않는다(지도 하나에 2번까지). 독 피해는 멈추지 않는다"
 fitting.weighted_head.name,추 달린 화살촉
@@ -827,23 +827,23 @@ fitting.burial_cloth.text,쓰면 자신의 나쁜 상태를 전부 지운다
 fitting.golden_clasp.name,황금 걸쇠
 fitting.golden_clasp.text,이 카드로 적을 쓰러뜨리면 1장 뽑는다(1턴에 1번)
 fitting.ancestor_shard.name,조상의 뼛조각
-fitting.ancestor_shard.text,이 카드로 적을 쓰러뜨리면 전원에게 블록 5(1턴에 1번)
+fitting.ancestor_shard.text,이 카드로 적을 쓰러뜨리면 전원에게 방어도 5(1턴에 1번)
 fitting.rough_grit.name,거친 숫돌 조각
 fitting.rough_grit.text,피해 +3
 fitting.leather_patch.name,덧댄 가죽
-fitting.leather_patch.text,블록 +4
+fitting.leather_patch.text,방어도 +4
 fitting.iron_core.name,쇠심
 fitting.iron_core.text,피해 +4
 fitting.bear_fat.name,곰 기름
-fitting.bear_fat.text,이 카드의 블록이 1.5배(올림)
+fitting.bear_fat.text,이 카드의 방어도가 1.5배(올림)
 fitting.master_mark.name,명장의 각인
-fitting.master_mark.text,이 카드의 피해와 블록이 2배(무기·개조의 +N을 더한 뒤에 곱한다). 이 카드는 소멸된다
+fitting.master_mark.text,이 카드의 피해와 방어도가 2배(무기·개조의 +N을 더한 뒤에 곱한다). 이 카드는 소멸된다
 fitting.dragonbone_pin.name,용골 바늘
 fitting.dragonbone_pin.text,쓴 뒤 1번만 손패로 돌아온다(1턴에 1번)
 fitting.blood_oath.name,피의 맹약
 fitting.blood_oath.text,준 HP 피해의 절반(버림)만큼 주인의 HP가 회복된다. 이 카드는 소멸된다
 fitting.veteran_sash.name,백전의 띠
-fitting.veteran_sash.text,이 카드로 얻은 블록은 전투 동안 남는다(적의 공격으로 줄어들 뿐)
+fitting.veteran_sash.text,이 카드로 얻은 방어도는 전투 동안 남는다(적의 공격으로 줄어들 뿐)
 fitting.powder_pouch.name,화약 꾸러미
 fitting.powder_pouch.text,이 카드의 공격이 적 전원에게 맞는다(피해는 절반)
 fitting.tactician_piece.name,군사의 말
@@ -986,7 +986,7 @@ grade.relic,유물
 item.none,(없음)
 item.quoted,「{text}」
 item.short.damage,피해 +{n}
-item.short.block,블록 +{n}
+item.short.block,방어도 +{n}
 item.short.armor,장갑 {n}
 item.short.sturdy,견고 {n}
 item.short.trap,함정 피해 ×{n}
@@ -994,8 +994,8 @@ item.describe.kind,{grade} {slot}
 item.describe.line,{kind}　{effects}
 item.fx.kind_damage,{kind}: 피해 +{n}
 item.fx.damage,피해 +{n}
-item.fx.shield_block,방패: 블록 +{n}
-item.fx.block,블록 +{n}
+item.fx.shield_block,방패: 방어도 +{n}
+item.fx.block,방어도 +{n}
 item.fx.poison_on_hit,공격에 독 {n}
 item.fx.guard_on_hit,공격으로 방어 {n}
 item.fx.armor,장갑 {n}
@@ -1009,37 +1009,37 @@ item.fx.first_turn_status,첫 턴에 {status} {n}
 item.fx.lone_damage,용병단이 2명 이하면 추가로 피해 +{n}
 item.fx.kill_energy,적을 쓰러뜨리면 에너지 +{n}(1턴에 1번)
 item.fx.reach,사거리 +{n}
-item.fx.start_block_all,전투 시작에 전원에게 블록 {n}
-item.fx.pierce_all,주인의 공격은 블록·장갑·견고를 모두 통과해 HP에 들어간다
+item.fx.start_block_all,전투 시작에 전원에게 방어도 {n}
+item.fx.pierce_all,주인의 공격은 방어도·장갑·견고를 모두 통과해 HP에 들어간다
 item.fx.ignore_sturdy,견고 무시
-item.fx.keep_block,용병단 전원의 블록이 전투 동안 남는다(적의 공격으로 줄어들 뿐)
+item.fx.keep_block,용병단 전원의 방어도가 전투 동안 남는다(적의 공격으로 줄어들 뿐)
 item.fx.skill,기술 「{text}」
-item.armor.shatter_block_all,장갑이 깨지면 전원에게 블록 {n}(1전투에 1번)
+item.armor.shatter_block_all,장갑이 깨지면 전원에게 방어도 {n}(1전투에 1번)
 item.armor.shatter_strength,장갑이 깨지면 이 전투 동안 힘 {n}(1전투에 1번)
 item.armor.shatter_retreat,장갑이 깨지면 한 칸 뒤로 물러나고 회피 {n}(1전투에 1번)
 item.armor.shatter_weak_all,장갑이 깨지면 적 전원에게 약화 {n}(1전투에 1번)
 item.armor.turn_armor_regen,자신의 턴 시작에 장갑이 {n} 회복된다(최대까지)
-item.armor.block_card_armor,블록 카드를 쓸 때마다 장갑이 {n} 회복된다(최대까지. 1턴에 1번)
+item.armor.block_card_armor,방어도 카드를 쓸 때마다 장갑이 {n} 회복된다(최대까지. 1턴에 1번)
 item.armor.kill_armor,적을 쓰러뜨릴 때마다 장갑이 {n} 회복된다(최대까지. 1턴에 1번)
 item.armor.front_armor,선두에 있는 동안 장갑 +{n}과 견고 {sturdy}
-item.armor.rear_block,맨 뒤에 있는 동안 턴 시작에 자신에게 블록 {n}
+item.armor.rear_block,맨 뒤에 있는 동안 턴 시작에 자신에게 방어도 {n}
 item.armor.rear_dodge,맨 뒤에 있는 동안 매 턴 회피 {n}
-item.armor.middle_block,선두도 맨 뒤도 아닌 동안 매 턴 시작에 블록 {n}
+item.armor.middle_block,선두도 맨 뒤도 아닌 동안 매 턴 시작에 방어도 {n}
 item.armor.guard_share,옆의 아군이 공격을 받으면 그 피해의 {part}을(를) 대신 받는다
 item.armor.melee_cut,근접 공격 피해 −{part}
 item.armor.ranged_cut,원거리 공격 피해 −{part}
 item.armor.no_break,갑옷 분쇄·방패 분쇄를 받지 않는다
 item.armor.wounded_armor,HP가 절반 이하면 장갑 +{n}
-item.armor.four_block,【4명 이상】이면 전투 시작에 블록 {n}
-item.armor.combo_block,【연계】할 때마다 자신에게 블록 {n}
-item.armor.swap_block,자리를 바꿀 때마다 자신에게 블록 {n}
-item.armor.start_block,전투 시작에 자신에게 블록 {n}
+item.armor.four_block,【4명 이상】이면 전투 시작에 방어도 {n}
+item.armor.combo_block,【연계】할 때마다 자신에게 방어도 {n}
+item.armor.swap_block,자리를 바꿀 때마다 자신에게 방어도 {n}
+item.armor.start_block,전투 시작에 자신에게 방어도 {n}
 item.armor.snow_armor,3번째 지도(눈)에서는 장갑 +{n}
 item.armor.repair_half,이 갑옷의 수리비가 절반
 item.armor.daze_ward,1전투에 1번 기절을 막는다
 item.armor.ranged_flat,원거리 공격 피해 −{n}
 item.armor.four_armor,【4명 이상】이면 장갑 +{n}
-item.armor.half_armor_block,장갑이 절반 아래로 떨어지면 자신에게 블록 {n}(1전투에 1번)
+item.armor.half_armor_block,장갑이 절반 아래로 떨어지면 자신에게 방어도 {n}(1전투에 1번)
 item.armor.heal_percent,주인이 HP를 회복할 때 {times}배(올림)
 item.once_word,1턴에
 item.tenths,{n}할
@@ -1054,8 +1054,8 @@ item.skill.hits, × {n}회
 item.skill.ignore_sturdy,(견고 무시)
 item.skill.status,{status} {n}
 item.skill.status_to,{whom} {status} {n}
-item.skill.block_self,자신에게 블록 {n}
-item.skill.block_all,아군 전원에게 블록 {n}
+item.skill.block_self,자신에게 방어도 {n}
+item.skill.block_all,아군 전원에게 방어도 {n}
 item.skill.allies_status,아군 전원에게 {status} {n}
 item.skill.pull,적의 2번째를 선두로 끌어낸다
 item.skill.neighbor_status,옆의 아군에게 {status} {n}
@@ -1119,7 +1119,7 @@ fitting.block.vow,무개조의 맹세
 fitting.block.unplayable,쓸 수 없는 카드에는 개조할 수 없다
 fitting.block.ranged,원거리 공격 카드에만 개조할 수 있다
 fitting.block.damage,피해가 있는 카드에만 개조할 수 있다
-fitting.block.block,블록을 주는 카드에만 개조할 수 있다
+fitting.block.block,방어도를 주는 카드에만 개조할 수 있다
 fitting.block.target,대상을 1체 고르는 카드에만 개조할 수 있다
 fitting.block.short_reach,사거리 1이나 2인 카드에만 개조할 수 있다
 fitting.block.single,1번만 맞는 공격 카드에만 개조할 수 있다
@@ -1134,7 +1134,7 @@ fitting.drop_short.fitting,{name}(개조·{grade}·판매가 {price})
 fitting.drop_line,떨어뜨리는 물건: {text}　마지막에 쓰러뜨리면 반드시 손에 들어온다
 fitting.label_for,개조 {names}
 fitting.total.whom.hit,맞힌 적에게
-fitting.total.whom.guard,블록을 얻은 아군에게
+fitting.total.whom.guard,방어도를 얻은 아군에게
 fitting.total.whom.self,자신에게
 fitting.total.status,{whom} {status} +{n}
 fitting.total.draw,{n}장 뽑는다
@@ -1146,16 +1146,16 @@ fitting.total.cleanse,나쁜 상태를 {n}종류 지운다
 fitting.total.clear_fatigue,피로를 {n}장 제거한다
 fitting.total.energy_gain,에너지 +{n}
 fitting.total.combo_draw,【연계】라면 {n}장 뽑는다
-fitting.total.fatigue_block,피로가 없으면 블록 {n}
+fitting.total.fatigue_block,피로가 없으면 방어도 {n}
 fitting.total.heal_wounded,HP 절반 이하라면 HP를 {n} 회복
 fitting.total.far_bonus,2번째보다 뒤의 적에게 +{n}
 fitting.total.ember_cut,다음 카드 코스트 −{n}
 fitting.total.fit_kill_draw,쓰러뜨리면 {n}장 뽑는다
 fitting.total.kill_merit,쓰러뜨리면 전공 +{n}
 fitting.total.fit_gold,쓰면 골드 +{n}
-fitting.total.fit_kill_block,쓰러뜨리면 전원에게 블록 {n}
+fitting.total.fit_kill_block,쓰러뜨리면 전원에게 방어도 {n}
 fitting.total.fit_damage,피해 +{n}
-fitting.total.fit_block,블록 +{n}
+fitting.total.fit_block,방어도 +{n}
 fitting.total.oath_percent,준 HP 피해의 {n}%를 회복
 fitting.total.tactic_skip,적의 행동을 {n}개 앞으로
 fitting.total.seal_cut,전원의 다음 카드 코스트 −{n}
@@ -1174,11 +1174,11 @@ fitting.total.retain,보류
 fitting.total.twin_hit,절반으로 한 번 더
 fitting.total.keepsake,유품이 된다
 fitting.total.return_once,1번만 손패로 돌아온다
-fitting.total.sash_block,블록이 사라지지 않는다
+fitting.total.sash_block,방어도가 사라지지 않는다
 fitting.total.target_all,전체 공격
 fitting.total.finisher,HP가 절반 이하인 적에게 ×{times}
-fitting.total.lasting,블록의 {n}%가 다음 턴에 남는다
-fitting.total.power,피해와 블록 ×{times}
+fitting.total.lasting,방어도의 {n}%가 다음 턴에 남는다
+fitting.total.power,피해와 방어도 ×{times}
 fitting.total.cure,{statuses} 제거
 fitting.total.flinch,경직시키기 쉽다
 fitting.total.reach,사거리 {reach}
@@ -1186,7 +1186,7 @@ fitting.total.ranged,원거리
 fitting.chip_title,{grade}　개조 「{name}」
 fitting.chip_text,{text}\n{fit}\n판매가 {price}
 fitting.mark.attack,공격 카드에 붙일 수 있다
-fitting.mark.block,블록을 주는 카드에 붙일 수 있다
+fitting.mark.block,방어도를 주는 카드에 붙일 수 있다
 fitting.mark.any,어느 카드에든 붙일 수 있다
 fitting.mark.ranged,원거리 공격만
 fitting.mark.short_reach,사거리 1이나 2인 카드만
@@ -1312,7 +1312,7 @@ supply.saving_glass.name,비축의 모래시계
 supply.saving_glass.text,쓰고 남은 에너지를 다음 턴으로 넘긴다(3까지). 넘긴 턴에는 카드를 1장 더 뽑는다
 supply.saving_glass.flavor,서두르지 마라. 모래가 다 떨어질 때까지 기다려라.
 supply.now.war_chest,현재: 이긴 전투 {now}／{of}
-supply.now.head_bag,목: {n}(전투 시작에 전원에게 블록 +{block})
+supply.now.head_bag,목: {n}(전투 시작에 전원에게 방어도 +{block})
 supply.badge.heads,{n}
 supply.now.crown_worn,현재: {name}이(가) 왕관 「{crown}」을(를) 쓰고 있다
 supply.now.crown_waiting,현재: 아직 아무에게도 씌우지 않았다(야영에서 고른다)
@@ -1365,7 +1365,7 @@ fitting.mark.multi,2번 이상 맞는 공격(연격)만
 fitting.mark.x,코스트 X 카드만
 fitting.mark.exhaust,소멸 카드만
 fitting.tag.attack,【공격】
-fitting.tag.block,【블록】
+fitting.tag.block,【방어도】
 fitting.tag.multi,【연격】
 fitting.tag.single,【단발】
 fitting.tag.ranged,【원거리】
@@ -1374,7 +1374,7 @@ fitting.tag.exhaust,【소멸】
 fitting.tag.any,【아무거나】
 fitting.total.hits,맞는 횟수 +{n}
 fitting.total.x_plus,X +{n}
-fitting.total.block_all,전원에게 블록 +{n}
+fitting.total.block_all,전원에게 방어도 +{n}
 fitting.total.heal_percent,HP를 최대 HP의 {n}% 회복
 fitting.total.innate,【천부】
 fitting.total.shield_break,【방패 분쇄】
@@ -1383,7 +1383,7 @@ fitting.total.force_flinch,힘을 모으는 적을 반드시 경직시킨다
 fitting.total.fit_twice,2번 발동(2번째는 절반)
 fitting.total.no_exhaust,소멸되지 않게 된다
 fitting.total.power_damage,피해 ×{times}
-fitting.total.power_block,블록 ×{times}
+fitting.total.power_block,방어도 ×{times}
 fitting.total.first_card,턴의 첫 카드라면 ×{times}
 fitting.total.self_cure,자신의 {statuses} 제거
 fitting.total.self_cure_all,자신의 나쁜 상태를 전부 지운다
@@ -1410,7 +1410,7 @@ pouch.pc_bandage.text,아군 1명의 HP를 8 회복하고 출혈을 지운다
 pouch.pc_jerky.name,육포
 pouch.pc_jerky.text,아군 전원의 HP를 3 회복
 pouch.pc_splint.name,부목
-pouch.pc_splint.text,아군 1명에게 블록 12
+pouch.pc_splint.text,아군 1명에게 방어도 12
 pouch.pc_knife.name,투척용 단도
 pouch.pc_knife.text,어느 적이든 1체에 10 피해
 pouch.pc_stone.name,투석
@@ -1436,7 +1436,7 @@ pouch.pc_smoke.text,아군 전원에게 회피 1
 pouch.pc_bomb.name,화약 구슬
 pouch.pc_bomb.text,"적 1체에 8 피해, 양옆에 4(화약통을 폭발시킨다)"
 pouch.pc_shield.name,일회용 방패
-pouch.pc_shield.text,"아군 1명에게 블록 6(방패 계통이면 10). 다음 적 차례, 그 아군 양옆으로의 공격을 그 아군이 도맡는다"
+pouch.pc_shield.text,"아군 1명에게 방어도 6(방패 계통이면 10). 다음 적 차례, 그 아군 양옆으로의 공격을 그 아군이 도맡는다"
 pouch.pc_stakes.name,말뚝 다발
 pouch.pc_stakes.text,울타리를 놓는다(HP 10. 공병 계통 아군이 있으면 HP 14)
 pouch.pc_soot.name,그을음 가루
@@ -1542,9 +1542,9 @@ item.ram_head.skill.name,공성 채비
 item.cond.own_moved.0,이번 턴 자신의 카드로 움직인 적에게
 item.cond.own_moved.1,(직접 움직였다)
 item.skill.whom.front2,적의 앞 2체에
-item.skill.bare_plus,【방어 없음】 적이라면 한 방마다 +{n}
-item.skill.break_double,블록과 장갑에 2배
-item.skill.halve_guard,적 1체의 장갑과 블록을 절반으로 만든다
+item.skill.bare_plus,【무방비】 적이라면 한 방마다 +{n}
+item.skill.break_double,방어도와 장갑에 2배
+item.skill.halve_guard,적 1체의 장갑과 방어도를 절반으로 만든다
 item.skill.siege_up,병기가 있으면 하나를 1단계 올린다
 item.sep.list,", "
 heir.story.then,", 그 뒤 "
