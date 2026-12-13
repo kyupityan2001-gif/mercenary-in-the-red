@@ -445,3 +445,475 @@ calamity.dragon.mid.name,年轻飞龙
 calamity.dragon.final.name,古龙
 calamity.unknown_name,？？？
 calamity.unknown_hint,还没有交战过。交战后，下次就会知道其真面目。
+calamity.unseen_line,未曾见过的对手。会做什么，要打过才知道
+crown.armored.name,重装的
+crown.armored.text,获得相当于最大 HP 4成的护甲
+crown.giant.name,巨躯的
+crown.giant.text,最大 HP 2倍。击飞、拉近等移动位置的效果无效
+crown.tenacious.name,顽强的
+crown.tenacious.text,每个自己的回合，恢复最大 HP 的 1成
+crown.wary.name,谨慎的
+crown.wary.text,每个自己的回合，获得最大 HP 1成5的格挡
+crown.nimble.name,轻巧的
+crown.nimble.text,每个自己的回合，获得闪避 1
+crown.unyielding.name,不屈的
+crown.unyielding.text,仅 1次，即使受到使 HP 变为 0 的伤害，也以 HP 1 撑住
+crown.frenzied.name,狂乱的
+crown.frenzied.text,每个自己的回合，攻击按原值的 1成递增
+crown.venomous.name,毒手的
+crown.venomous.text,攻击带毒（由阶级决定）
+crown.thorny.name,荆棘的
+crown.thorny.text,拥有尖刺（由阶级决定）。对近战攻击者返还伤害
+crown.sundering.name,碎甲的
+crown.sundering.text,攻击全部变为碎甲（对护甲 1.5倍伤害）
+crown.cunning.name,狡猾的
+crown.cunning.text,攻击瞄准最后排的佣兵
+crown.sweeping.name,横扫的
+crown.sweeping.text,攻击同时打到最前和第 2位（伤害 7成）
+crown.flurry.name,手快的
+crown.flurry.text,攻击分为 2次（每次 6成）
+crown.commanding.name,指挥的
+crown.commanding.text,同伴全员攻击增强 2成。击倒此敌人即消失
+crown.vanguard.name,先驱的
+crown.vanguard.text,战斗开始时，先于我方回合行动 1次
+crown.bounty.name,悬赏的
+crown.bounty.text,各项强度增加 15%。击倒后，本场战斗的报酬金币 1.5倍
+crown.thick.name,厚实的
+crown.thick.text,获得坚固（由阶级决定）。受到的攻击伤害每一击减少
+crown.shield_split.name,破盾的
+crown.shield_split.text,攻击全部变为碎盾（对格挡 1.5倍伤害）
+crown.stunning.name,击头的
+crown.stunning.text,带冠标记的行动命中时会昏迷。下个我方回合，该佣兵无法使用卡牌
+true.name,缠绕大地之蛇
+true.gate.kingdom,王国军本阵
+true.gate.mirror,镜之团
+true.gate.serpent,大地尽头
+true.again_line,以前好像也有人来到过这里。脚印还很新。
+true.map_text,追寻四大灾厄的根源。王国军封锁道路，昔日自己的佣兵团走在前面。前方，在大地尽头，有什么东西。
+spoils.name.beast,解体
+spoils.name.greenskin,讨伐凭证
+spoils.name.undead,陪葬品
+spoils.short.beast,皮肉的价钱，以及毛皮或素材 1个
+spoils.short.greenskin,在下一个城镇领取赏金
+spoils.short.undead,金币或旧装备
+omen.lines.0,井水是温的
+omen.lines.1,山只鸣响了一次
+omen.lines.2,老人哼着没听过的歌
+omen.lines.3,明明是冬天，青蛙却叫了
+omen.lines.4,地面的裂缝里冒着热气
+omen.junk.0,刻着漩涡的石头
+omen.junk.1,装着温井水的瓶子
+omen.junk.2,陌生歌曲的笔记
+omen.junk.3,从裂缝中捡来的温热石头
+omen.junk.4,带漩涡纹的破盘子
+omen.junk.5,冬天鸣叫的青蛙干
+omen.stir,有什么东西在蠢动。
+omen.hint,三个叠在一起，就会发生什么。
+omen.quiet,脚下很安静。
+bounty.names.person.0,独耳汉斯
+bounty.names.person.1,三指格蕾塔
+bounty.names.person.2,红胡子奥托
+bounty.names.person.3,鹰钩鼻贝尔塔
+bounty.names.person.4,独眼鲁道夫
+bounty.names.person.5,笑面马蒂亚斯
+bounty.names.person.6,煤脸约克
+bounty.names.person.7,缺牙克劳斯
+bounty.names.person.8,无口艾尔莎
+bounty.names.person.9,两面派弗里茨
+bounty.names.person.10,灰发维尔玛
+bounty.names.person.11,咬人博多
+bounty.names.person.12,吊死者格奥尔格
+bounty.names.person.13,醉鬼卡斯帕
+bounty.names.person.14,银牙阿格妮丝
+bounty.names.person.15,伤脸迪塔
+bounty.names.person.16,老鼠彼得
+bounty.names.person.17,纵火犯莉泽尔
+bounty.names.person.18,长腿托比亚斯
+bounty.names.person.19,黑手套于尔根
+bounty.names.person.20,爱哭鬼阿尔明
+bounty.names.person.21,敲钟人乌尔里希
+bounty.names.person.22,屠牛者海克
+bounty.names.person.23,蛇眼康拉德
+bounty.names.person.24,和尚提奥
+bounty.names.person.25,断骨者戈特弗里德
+bounty.names.person.26,斩十人埃里希
+bounty.names.person.27,骗子玛尔塔
+bounty.names.person.28,盗墓者胡戈
+bounty.names.person.29,烂指莱奥
+bounty.names.greenskin.0,铁颚格鲁姆
+bounty.names.greenskin.1,收耳者扎格
+bounty.names.greenskin.2,大嘴博格
+bounty.names.greenskin.3,三獠牙乌尔克
+bounty.names.greenskin.4,啃骨者加兹
+bounty.names.greenskin.5,红眼斯纳加
+bounty.names.beast.0,食人巨狼
+bounty.names.beast.1,独眼老熊
+bounty.names.beast.2,白牙
+bounty.names.beast.3,吞村者
+bounty.names.beast.4,黑背大野猪
+bounty.names.beast.5,夜啼之兽
+bounty.names.undead.0,无名守墓人
+bounty.names.undead.1,无头骑士
+bounty.names.undead.2,锈钟亡者
+bounty.names.undead.3,死过七次的男人
+bounty.names.undead.4,灰色新娘
+enemy.act.reach_note,（{reach}）
+enemy.act.flee,逃跑
+enemy.act.windup,蓄力
+enemy.act.wait,摆架势
+enemy.act.repair,修理护甲 {n}
+enemy.act.self_damage,自身 HP -{n}
+enemy.act.attack,攻击 {n}{times}{reach}
+enemy.act.armor_break,碎甲
+enemy.act.phase,穿透
+enemy.act.shield_break,碎盾
+enemy.act.armor_shave,削减护甲 {n}
+enemy.act.steal,偷金币 {n}
+enemy.act.knockback,击飞
+enemy.act.sweep,同时打到最前和第2位
+enemy.act.daze,昏迷
+enemy.act.target_back,瞄准后方
+enemy.act.damage_all,全体攻击 {n}
+enemy.act.block,防御 {n}
+enemy.act.allies_block,保护全员 {n}
+enemy.act.player_status,施加{status} {n}{reach}
+enemy.act.all_status,对全员施加{status} {n}
+enemy.act.self_status,{status} +{n}
+enemy.act.allies_status,给同伴{status} +{n}
+enemy.act.revive,复活
+enemy.act.call,召唤同伴
+enemy.act.ally,同伴
+enemy.act.call_type,召唤{name}{times}
+enemy.act.heal_ally,治疗同伴 {n}
+enemy.act.fatigue,塞入疲劳 {n}
+enemy.act.neighbor_block,保护相邻 {n}
+enemy.act.command,命令（同伴 1个再行动 1次）
+enemy.act.snipe,狙击
+enemy.act.shake,甩开（消除虚弱・易伤・脆化・毒）
+enemy.act.break_line,破阵（行动开始时，剥除全员的格挡和护甲）
+enemy.act.molt,恢复全员护甲的 {n}％
+enemy.act.label,（{label}）
+enemy.act.target,→ {name}
+enemy.sep.list,、
+enemy.trait.sturdy,坚固 {n}: 受到的攻击伤害每一击减少 {n}。一击的分量比次数更有效
+enemy.trait.pack,成群: 每有 1个同种同伴，攻击伤害 ＋{n}
+enemy.trait.rise,站起: 倒下后，下一轮以最大 HP 的一半站起 1次
+enemy.trait.regen,再生: 自己行动开始时，恢复 {n} HP
+enemy.trait.rage,负伤之怒: 每次 HP 受到伤害，力量 ＋1
+enemy.trait.death_all,对我方全员施加{status} {n}
+enemy.trait.death_allies,给同伴全员{status} +{n}
+enemy.trait.death,临死: 倒下时，{parts}
+enemy.trait.coward,胆小: 同伴只剩自己时，下一轮逃跑
+enemy.trait.drain,吸血: 按打到 HP 的伤害量恢复自身 HP
+enemy.trait.hollow,空壳: 护甲变为 0 时，即使 HP 尚存也会崩塌倒下
+enemy.trait.bare_rage,赤裸之怒: 护甲首次变为 0 时，力量 ＋{n}
+enemy.trait_name.pack,成群
+enemy.trait_name.rise,站起
+enemy.trait_name.regen,再生
+enemy.trait_name.rage,负伤之怒
+enemy.trait_name.death,临死
+enemy.trait_name.coward,胆小
+enemy.trait_name.drain,吸血
+enemy.trait_name.hollow,空壳
+enemy.trait_name.bare_rage,赤裸之怒
+enemy.trait_name.sturdy,坚固
+enemy.intent.windup,蓄力中
+enemy.intent.windup_text,下一轮会做大动作。在这一轮中一击对 HP 造成「畏缩」数值以上的伤害，就会使其畏缩，蓄力的行动消失。
+enemy.intent.wait_text,观望。为下一轮做准备。
+enemy.intent.repair_text,将护甲减少最多的 1名同伴的护甲恢复到初始值。没有可修的对象则攻击。
+enemy.intent.flee_text,逃离战场。不计入击倒数，也无法夺得武器。
+enemy.intent.self_damage_text,伤害自己。
+enemy.intent.attack_text,攻击线条前方的佣兵。按格挡、护甲、HP 的顺序削减。
+enemy.intent.armor_break_text,对护甲造成 1.5倍伤害。护甲可抵挡的量变为 3分之2。
+enemy.intent.phase_text,无视格挡命中。护甲有效。
+enemy.intent.shield_break_text,对格挡造成 1.5倍伤害。格挡可抵挡的量变为 3分之2。削尽后的剩余部分打到护甲和 HP。
+enemy.intent.armor_shave_text,命中后，再减少对方护甲 {n}。在战斗期间持续。
+enemy.intent.steal_text,命中后偷取金币。击倒此敌人即可拿回。
+enemy.intent.daze_text,命中后，即使被格挡或护甲挡住也会昏迷。下个我方回合，该佣兵无法使用卡牌和装备技巧。用闪避躲开则不会附加。
+enemy.intent.target_back_text,无论射程和位置，瞄准队列最后排的佣兵。若紧邻有承担的佣兵，则由其承受。
+enemy.intent.knockback_text,将瞄准的佣兵移到队列最后排。
+enemy.intent.sweep_text,同时打到最前和第 2位的佣兵。
+enemy.intent.damage_all_text,攻击全体佣兵。
+enemy.intent.block_text,获得格挡。
+enemy.intent.allies_block_text,给敌人全员分配格挡。
+enemy.intent.revive_text,让 1名倒下的同伴以最大 HP 的一半站起。
+enemy.intent.call_text,仅 1次，召唤 1名新同伴代替倒下的同伴。没有可召唤的对象则防护自身。
+enemy.intent.call_type_text,仅 1次，召唤 {n}个{name}。敌人太多无法召唤时，防护自身。尽早击倒就不会被召唤。
+enemy.intent.heal_ally_text,恢复 HP 减少的同伴。
+enemy.intent.fatigue_text,往我方弃牌堆放入无法使用的卡牌「疲劳」。
+enemy.intent.neighbor_block_text,给予相邻同伴格挡。
+enemy.intent.molt_text,将同伴全员的护甲恢复初始值的 {n}％。
+enemy.intent.snipe_text,无论位置和承担，瞄准上回合对头目削减最多的佣兵。
+enemy.intent.shake,甩开
+enemy.intent.shake_text,行动开始时，消除自身全部的虚弱・易伤・脆化・毒。
+enemy.intent.break_line,破阵
+enemy.intent.break_line_text,敌方行动开始时，剥除我方全员的全部格挡和护甲。
+enemy.intent.command,命令
+enemy.intent.command_text,让最前的 1名同伴立即再行动 1次。没有对象则什么也不会发生。
+trick.line.banner,{keeper}活着期间，HP 最多只减到一半
+trick.line.banner_light,{keeper}活着期间，HP 最多只减到3分之1
+trick.line.banner_keeper,担任旗手的手下
+trick.line.hide,最初受到的 {n}次攻击，伤害减半
+trick.line.undying,HP 变为 0 时，若手下还活着，以最大 HP 的 {n}% 站起 1次
+trick.line.scales_light,最初 {n}回合，受到的伤害减半
+trick.line.scales,受到的伤害减半。击倒头或尾，鳞片就会剥落
+trick.line.music,{keeper}活着期间，每回合召唤 1名王国士兵（敌人最多 5个）
+trick.line.music_keeper,鼓手
+trick.line.mirror,我方上回合使用的卡牌中的 1张，会在下一轮被镜之团的 1人模仿使用
+trick.heading,机关「{name}」: {line}
+trick.short_row,{name}: {line}
+trick.chip.off,（已不再起作用）
+trick.chip.hits_left,还剩 {n}次
+trick.chip.can_rise,还能站起
+trick.chip.used,已经使用
+trick.chip.floor,停在 HP {n}
+trick.chip.turns_left,还剩 {n}回合
+trick.role_text.banner,{role}\n活着期间，{leader}的 HP 不会减少到一定值以下（机关「旗帜之下」）。击倒后正常减少。
+trick.role_text.music,{role}\n活着期间，{leader}每回合召唤王国士兵（机关「军乐」）。击倒后停止。
+trick.codex.row,◆ {text}{note}
+trick.codex.light,（先锋・中首领的轻量版）
+trick.codex.counter_light,（中首领的轻量版）
+trick.codex.cap,◆ 扛住: {line}（首领战时）
+trick.codex.keeper_banner,◆ 决战中的旗手: 活着期间，头目的机关「{trick}」生效
+trick.codex.keeper_music,◆ 王国军本阵中的鼓手: 活着期间，头目的机关「{trick}」生效
+counter.line.snipe,下一轮必定瞄准上回合对头目削减最多的佣兵。命中后昏迷
+counter.line.snipe_light,下一轮必定瞄准上回合对头目削减最多的佣兵
+counter.line.horde,手下倒下后，在敌方行动结束时逐个补充（敌人最多 {n}个）
+counter.line.shake,每 {n}回合 1次，在行动开始时消除全部的虚弱・易伤・脆化・毒
+counter.line.wrath,一击失去最大 HP 的 {n}% 以上时，立即对全体喷出火焰吐息（每回合 1次）
+counter.line.break_line,每 {n}回合，剥除我方全员的全部格挡和护甲
+counter.now,当前
+counter.text.snipe,下一轮瞄准: {name}
+counter.text.snipe_none,还没有瞄准任何人
+counter.text.horde,等待补充的手下: {n}个
+counter.text.horde_none,没有等待补充的手下
+counter.text.this_turn,在本回合的敌方行动中生效
+counter.text.wrath_used,本回合已经喷过了
+counter.text.wrath_ready,本回合还没有喷
+trick.cap_label,本回合 还剩 {n}
+trick.cap_label_short,还剩 {n}
+trick.cap_word,扛住
+surrender.sep.names,・
+surrender.block.captives,俘虏最多 {n}人（正带着{names}）
+surrender.block.greenskin,绿皮的团无法雇用人类
+surrender.block.full,团已满员（{n}人）
+surrender.block.no_refill,不补充之誓
+surrender.block.recruits,新兵之誓
+surrender.block.one_line,单一职系之誓
+surrender.short.ransom,在下一个城镇 金币 {n}
+surrender.short.strip,立即 金币 {n}・装备
+surrender.short.hire,以{job} ★{tier} 加入（HP {hp}）
+surrender.short.spare,名声 ＋{fame}・传闻使其在 HP {hp} 以下投降
+surrender.detail.ransom,作为俘虏带着走，在下一个城镇换成赎金（金币 {gold}。★{tier}{elite}）。
+surrender.detail.ransom_elite,・精英 2倍
+surrender.detail.ransom_limit,俘虏最多 {n}人。抵达城镇前全灭则消失。
+surrender.detail.strip,当场拿走装备和金币:
+surrender.detail.strip_gear,・装备: {gear}
+surrender.detail.strip_gear_none,与{grade}相当的装备 1件（没有持有）
+surrender.detail.elite,精英
+surrender.detail.strip_gold,・金币 {n}{elite}
+surrender.detail.strip_gold_elite,（精英 1.5倍）
+surrender.detail.strip_item,・交易品或素材 1个{item}
+surrender.detail.strip_item_known,（{name}）
+surrender.detail.strip_item_faction,（{faction}容易掉落的物品）
+surrender.detail.hire,作为{line}职系的 {job} ★{tier} 加入佣兵团（阶级最高到 ★{max}）。
+surrender.detail.hire_traits,拥有良好素质 1个和不良素质 1个。HP 保持现状（{hp}）。
+surrender.detail.hire_wage,不需要雇用费。需要日薪 {n}。
+surrender.detail.spare,名声 ＋{n}。
+surrender.detail.spare_rumor,传出「{rumor}」的传闻: 在这张地图上，{faction}在 HP {hp} 以下会投降（每放过一次 ＋{step}）。
+surrender.detail.rumor_gone,{faction}关于「{rumor}」的传闻会消失。
+surrender.detail.blocked,无法选择: {why}
+surrender.result.captured,俘虏了{name}。在下一个城镇换成赎金 金币 {n}。
+surrender.result.captured_wanted,俘虏了{name}。在下一个城镇交出，可得活捉报酬 金币 {n}。
+surrender.result.handed_wanted,交出了俘虏{name}。
+surrender.result.ransomed,交出了俘虏{name}。赎金 金币 {n}。
+surrender.result.from,来自{name}
+surrender.result.strip_gear,扒光: {item}（{grade}。{from}）
+surrender.result.strip_gold,扒光: 金币 +{n}
+surrender.result.strip_head,扒光: 
+surrender.result.strip_thing,扒光: {item}（{from}）
+surrender.joined,{where}（投降的{name}）
+surrender.result.spared,放过了{name}。名声 ＋{n}。
+surrender.result.rumor_spread,传出了「{rumor}」的传闻。在这张地图上，{faction}在 HP {hp} 以下会投降。
+surrender.result.rumor_cleared,{faction}关于「{rumor}」的传闻消失了。
+surrender.rumor_line,{rumor}的传闻（容易投降: HP {hp} 以下）
+surrender.flag_text,最后 1个。HP {hp} 以下会投降。\n投降后，从赎金・扒光・雇用・放过中选择。
+contract.trade_drop,会掉落{goods}
+contract.sep.goods,・
+contract.leader_mark,【头目】
+contract.weapon_line,{foe}持有{item}
+calamity.boss_name,{kind}: {name}
+calamity.gate,关卡
+calamity.appears_in.van,{name}的先锋之战
+calamity.appears_in.mid,{name}的中首领战
+calamity.appears_in.final,{name}的决战
+crown.sep,・
+crown.elite_name,{crowns} {name}
+crown.venomous.tier_text,攻击带毒 {n}
+crown.thorny.tier_text,拥有尖刺 {n}。对近战攻击者返还伤害
+crown.chip_title,冠「{name}」
+enemy.revenant_name,{name}的遗骸
+enemy.label.all_at_once,一齐上
+true.gate_contract,关卡: {name}
+true.gate_detachment,关卡: 王国军别动队
+true.ledger.bounty,蛇首的赏金
+true.ledger.kingdom,扰乱王国军本阵的赔偿
+true.ledger.mirror,镜之团的份额（先发现的是他们）
+true.ledger.wages,今天的日薪
+true.ledger.funeral,丧葬费（{n}人）
+true.ledger.advance,偿还向领主的预支
+true.ledger.left,剩余
+true.sep,、
+true.reveal.0,边境深处，有什么东西动了。
+true.reveal.1,{names}。
+true.reveal.2,这些或许都只是某种东西翻了个身而已。边境深处，还有什么东西。
+true.reveal.3,从下次挑战起，击倒最终首领后可以选择「继续深入」。
+true.pursue_again.1,征兆叠满了三个。领主们又悬了赏，国王的军队也又沿街道北上。昔日你的佣兵团也在追同一个猎物。
+true.pursue.0,脚下还有什么东西在动。四大灾厄，或许都只是它的翻身而已。
+true.pursue.1,边境的领主们对地底之物悬了赏。国王以此为借口，派军进入边境。昔日你的佣兵团也在追同一个猎物。
+true.pursue.2,「继续深入」: 带着团・装备・备品・金币原样前往第 4张地图。此前的通关，即使在前方全灭也会留在记录中。
+spoils.line,{name}: {short}
+spoils.sep,・
+spoils.detail.beast,解体: 每击倒 1只野兽，当场获得皮肉价钱 金币 {gold}（精英 2倍）。毛皮或野兽素材也多出 1个
+spoils.detail.greenskin,讨伐凭证: 每击倒 1个绿皮获得 1个。在下一个城镇领取赏金（每个 金币 {gold}。精英 2倍）
+spoils.detail.undead,陪葬品: 赢得不死者战斗后，6成几率得金币（{gold}），4成几率得 1件旧装备「古冢之物」
+spoils.head,{name}: 
+spoils.butchered,解体了野兽
+spoils.beast_material,解体: {item}（{grade}。解体了野兽）
+spoils.trophy_gain,讨伐凭证 ×{n}（在下一个城镇领取赏金 金币 {gold}。持有凭证 {held}）
+spoils.trophy_card,在下一个城镇 金币 {gold}
+spoils.grave_gold,陪葬品: 金币 +{n}（来自古冢深处{keys}）
+spoils.grave_keys,。凭守墓人的钥匙串 2倍
+spoils.grave_gear,陪葬品: {item}（{grade}。古冢之物）
+spoils.redeem,领主的官员清点了讨伐凭证 {n}个。赏金 金币 {gold}。
+spoils.trophy_line,讨伐凭证 {n}个（在下一个城镇 金币 {gold}）
+spoils.plus_one, ＋1
+spoils.butcher_gold,解体: 皮肉价钱 金币 +{gold}（{n}头）
+spoils.butcher_title,解体所得
+omen.gain,征兆: 「{line}」（征兆 {n}／{need}）
+omen.gain_full,征兆: 「{line}」（征兆 {n}／{need}。不会再叠加）
+omen.quiet_line,{quiet} 征兆 {n}／{need}。{hint}
+omen.title,征兆
+omen.badge,征兆 {n}／{need}
+mirror.nameless,无名佣兵
+mirror.contract_name,关卡: 镜之团（{heading}）
+mirror.no_origin,无名出身
+mirror.no_calamity,灾厄
+mirror.newest,最新的记录
+mirror.nth,团的记录第 {n}条
+mirror.heading,以{origin}击退了{calamity}的团。{when}
+mirror.short_heading,镜之团: {origin}・{calamity}・{when}
+mirror.short_newest,最新记录
+mirror.short_nth,记录第 {n}条
+mirror.member,・{leader}{name}（{job} {stars}）HP {hp}{armor}
+mirror.member_armor,　护甲 {n}
+bounty.line.capture,活捉: {name}　报酬 金币 {n}（使其投降并俘虏。击倒则半价）
+bounty.line.bounty,悬赏目标: {name}　赏金 金币 {n}（击倒即可，与契约金分开）
+bounty.wanted_prefix,通缉犯
+bounty.result.surrendered,通缉犯「{name}」投降了。收为俘虏，可在下一个城镇交出。
+bounty.result.killed_wanted,把{name}杀了。活捉报酬减半（金币 {n}）。
+bounty.result.got_away_reason,让其逃脱了
+bounty.result.taken_surrendered,使悬赏目标「{name}」投降了。赏金 金币 {n}。
+bounty.result.taken_killed,讨伐了悬赏目标「{name}」。赏金 金币 {n}。
+bounty.result.fled,悬赏目标「{name}」逃走了。没有赏金。
+bounty.result.missed_wanted,让通缉犯「{name}」逃脱了。
+bounty.result.missed,让悬赏目标「{name}」逃脱了。
+chest.title,宝箱
+chest.supply_grade,备品（{grade}）
+chest.supply_note,只要团持有，就一直有效。
+chest.gold,金币
+chest.gold_value,＋{n}
+chest.empty,已经没有备品了。
+chest.plus,＋ {text}
+chest.consumable,＋ 消耗品「{name}」
+chest.continue,继续前进
+enemy.act.provoke,吸引（相邻）
+enemy.act.provoke_all,吸引（全员）
+enemy.intent.provoke_text,下回合，瞄准自己及两侧敌人的单体攻击全部由自己承受。也获得格挡。不攻击。
+enemy.intent.provoke_all_text,下回合，所有单体攻击全部由自己承受。也获得格挡。不攻击。
+true.scene.barrier.title,国王的关卡
+true.scene.barrier.0,山谷出口处，搭起了崭新的栅栏。飘扬着的是王家纹章的旗帜。
+true.scene.barrier.1,身穿锃亮胸甲的传令兵，从马上俯视着我们。
+true.scene.barrier.2,「前方由王军接管。领主们的悬赏目标，在国王面前根本不算什么。佣兵，回去吧」
+true.scene.barrier.3,后面的士兵们已经放下了长枪。没有人回头看来时的路。
+true.scene.barrier.4,有人轻轻笑了一声。
+true.scene.barrier.deserters.2,「前方由王军接管。……等等。那件斗篷里的纹章，我见过。我不说让你们回去了。站在那里别动」
+true.scene.barrier.deserters.3,后面的士兵们已经放下了长枪。已经没有回头路了。
+true.scene.barrier.choice,强行通过
+true.scene.end.title,大地尽头
+true.scene.end.0,路到头了。前方是连地面一起被剜去的山谷。
+true.scene.end.1,谷底的岩石在缓缓移动。不是岩石，是鳞片。边缘消失在雾的另一边。
+true.scene.end.2,地鸣的真面目，我们此刻正从上方俯视着。
+true.scene.end.3,谷边排列着古老的石柱。千年前的某人，有刻到一半就停下的痕迹。
+true.scene.end.4,镜之团的那些人，大概也来到过这里。边缘的土上留着折返的脚印。
+true.scene.end.5,谁都没有开口。也没有人提起赏金的数额。
+true.scene.end.6,我把旗帜插在地上，寻找下到山谷的路。
+true.scene.end.heretics.0,歌姬对着山谷轻声唱了起来。是平时那首数星星的歌。
+true.scene.end.heretics.1,谷底的鳞片，似乎有一瞬间停止了动作。
+true.scene.end.dead_band.0,订下契约的男人，第一次停下了书写的手。
+true.scene.end.choice,下到山谷
+true.scene.to_battle,（直接进入战斗）
+crown.ally.chip_title,冠「{name}」（我方）
+crown.ally.armored.text,战斗开始时，获得最大 HP 4成的护甲（仅限该场战斗）
+crown.ally.giant.text,最大 HP 2倍。不会被敌人的攻击击飞
+crown.ally.tenacious.text,每个自己的回合，恢复最大 HP 的 1成
+crown.ally.wary.text,每个自己的回合，获得最大 HP 1成5的格挡
+crown.ally.nimble.text,每个自己的回合，获得闪避 1
+crown.ally.unyielding.text,每场战斗 1次，即使受到致命伤害，也以 HP 1 撑住
+crown.ally.frenzied.text,从第 2回合起，此佣兵的攻击每回合按原值的 1成递增
+crown.ally.venomous.text,此佣兵的攻击卡命中的敌人，获得毒（由★决定）
+crown.ally.venomous.tier_text,此佣兵的攻击卡命中的敌人，获得毒 {n}
+crown.ally.thorny.text,战斗开始时获得尖刺（由★决定）。对近战攻击而来的敌人返还伤害
+crown.ally.thorny.tier_text,战斗开始时获得尖刺 {n}。对近战攻击而来的敌人返还伤害
+crown.ally.sundering.text,此佣兵的攻击全部变为碎甲（对护甲 1.5倍伤害）
+crown.ally.sweeping.text,此佣兵的单体攻击也会打到其后方的敌人（伤害 7成）
+crown.ally.flurry.text,此佣兵的单段攻击分为 2次（每次 6成）
+crown.ally.commanding.text,其他队友全员攻击增强 2成。此佣兵倒下即消失
+crown.ally.shield_split.text,此佣兵的攻击全部变为碎盾（对格挡 1.5倍伤害）
+crown.ally.thick.text,获得坚固（由★决定）。受到的攻击伤害每一击减少
+crown.ally.thick.tier_text,坚固 {n}。受到的攻击伤害每一击减少 {n}
+crown.ally.stunning.text,带冠标记的卡牌命中的敌人会昏迷，下一轮什么也不做。每回合最多 1次。对首领头目改为虚弱 2
+surrender.short.spare_way,名声 ＋{fame}・捷径 1条
+surrender.short.spare_full,名声 ＋{fame}（捷径已经拿不下了）
+surrender.detail.spare_way,名声 ＋{n}。作为谢礼，会告诉你只有当地人才知道的路（捷径 1条）。
+surrender.result.shortcut,作为谢礼，告诉了只有当地人才知道的路。{text}
+enemy.act.tend,包扎 {n}（毒减半）
+enemy.act.purge,排毒（消除自身全部的毒）
+enemy.act.lick,舔伤口 {n}（毒 −{cut}）
+enemy.intent.tend_text,恢复伤得最重的同伴（含自己）的 HP，并将毒减半。
+enemy.intent.purge_text,消除自身全部的毒。这一轮不攻击。
+enemy.intent.lick_text,恢复自身 HP，并将毒减少 {cut}。
+enemy.trait.purge_at,排毒: 毒达到 {n} 以上时，该轮不攻击而消除全部的毒
+enemy.trait.spit_poison,吐毒: 自己行动开始时毒在 {n} 以上，则将毒减半（每场战斗最多 {times}次）
+enemy.trait_name.purge_at,排毒
+enemy.trait_name.spit_poison,吐毒
+enemy.sep.dot,・
+enemy.kind.line,{name}: {text}
+enemy.kind.heavy.name,重装
+enemy.kind.heavy.text,护甲厚重，或有坚固。普通攻击会先被护甲吸收
+enemy.kind.shield.name,持盾
+enemy.kind.shield.text,经常展开格挡，或吸引我方攻击
+enemy.kind.swarm.name,成群
+enemy.kind.swarm.text,单个很弱，但成群而来。有的成群后会变强
+enemy.kind.big.name,大家伙
+enemy.kind.big.text,HP 很多，或者有蓄力的大招
+enemy.kind.quick.name,敏捷
+enemy.kind.quick.text,以闪避或隐藏躲开攻击
+enemy.kind.summoner.name,召唤者
+enemy.kind.summoner.text,召唤・唤醒同伴，增加数量
+enemy.kind.regen.name,再生
+enemy.kind.regen.text,HP 会恢复，或会站起 1次
+enemy.kind.thorns.name,荆棘
+enemy.kind.thorns.text,以尖刺或反击，让打人的一方也受伤
+enemy.kind.command.name,指挥
+enemy.kind.command.text,强化・保护・驱使同伴
+enemy.kind.singer.name,歌者
+enemy.kind.singer.text,催眠・削弱・诅咒。很少见
+enemy.kind.common,{kinds}较多
+enemy.kind.codex,类型: {kinds}
+enemy.trait.thorns,尖刺: 战斗开始时就拥有尖刺 {n}
+enemy.act.gather_label,积蓄力量
+enemy.act.watching,正在观望
+enemy.intent.watching_text,刚被召唤出来。下一轮什么也不做。
+enemy.act.breath,正在调整呼吸
+enemy.intent.breath_text,连续攻击了 2回合。这一轮不攻击。
