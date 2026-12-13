@@ -252,6 +252,9 @@ var free_swap_used:= false
 
 var rogue_swap_used: Array = []
 
+# 騎兵の「身軽」で、このターンに並び替えをただにした傭兵（1人につき 1ターン 1回まで）。
+var nimble_swap_used: Array = []
+
 var moved_this_turn: Array[Merc] = []
 
 var supply_swaps_left:= 0
@@ -2063,7 +2066,7 @@ func swap_mercs(index: int) -> bool:
 		return false
 
 	swap_undo.append({ "mercs": mercs.duplicate(), "energy": energy, "supply_swaps_left": supply_swaps_left,
-		"free_swap_used": free_swap_used, "rogue_swap": rogue_swap_used.duplicate(), "moved": moved_this_turn.duplicate(), "discount": swap_discount_ready, "charged": charged_mercs.duplicate(),
+		"free_swap_used": free_swap_used, "rogue_swap": rogue_swap_used.duplicate(), "nimble_swap": nimble_swap_used.duplicate(), "moved": moved_this_turn.duplicate(), "discount": swap_discount_ready, "charged": charged_mercs.duplicate(),
 
 		"guards": _guard_snapshot(), "gear_armor_on": gear_armor_on.duplicate(),
 
@@ -2073,6 +2076,8 @@ func swap_mercs(index: int) -> bool:
 		_flash_supply("free_swaps")
 	elif _free_swap_available():
 		free_swap_used = true
+	elif _nimble_free_merc(index) != null:
+		nimble_swap_used.append(_nimble_free_merc(index))
 	else:
 
 		var rogue:= _rogue_free_merc(index)
@@ -2133,6 +2138,8 @@ func undo_swap() -> bool:
 	free_swap_used = snap["free_swap_used"]
 	if snap.has("rogue_swap"):
 		rogue_swap_used.assign(snap["rogue_swap"])
+	if snap.has("nimble_swap"):
+		nimble_swap_used.assign(snap["nimble_swap"])
 	moved_this_turn.assign(snap["moved"])
 	swap_discount_ready = snap["discount"]
 	if snap.has("charged"):
@@ -2198,7 +2205,7 @@ func _swap_base_cost(index: int) -> int:
 	var cost:= SWAP_COST
 	var pair:= [mercs[index], mercs[index + 1]]
 
-	if pair.any(func(merc: Merc) -> bool: return merc.perk_stat("own_swap_free") > 0):
+	if _nimble_free_merc(index) != null:
 		return 0
 	if pair.any(func(merc): return Traits.any(merc.traits, "swap", "free")):
 		cost = 0
@@ -2217,12 +2224,29 @@ func _rogue_free_merc(index: int) -> Merc:
 	if Supplies.stat("swap_free") > 0 or supply_swaps_left > 0 or Origins.stat(Run.origin, "swap_free", 0) > 0 or _free_swap_available():
 		return null
 	var pair:= [mercs[index], mercs[index + 1]]
-	if pair.any(func(merc: Merc) -> bool: return merc.perk_stat("own_swap_free") > 0):
+	if _nimble_free_merc(index) != null:
 		return null
 	if pair.any(func(merc): return Traits.any(merc.traits, "swap", "free")):
 		return null
 	for merc in pair:
 		if rogue_swap_left(merc):
+			return merc
+	return null
+
+
+
+# 騎兵の「身軽」: 自分が関わる並び替えは、自分のターンごとに 1回まで、エナジーがかからない。
+# ほかの理由（備品・特性など）でただになる並び替えでは使わない。
+func _nimble_free_merc(index: int) -> Merc:
+	if index < 0 or index + 1 >= mercs.size():
+		return null
+	if Supplies.stat("swap_free") > 0 or supply_swaps_left > 0 or Origins.stat(Run.origin, "swap_free", 0) > 0 or _free_swap_available():
+		return null
+	var pair:= [mercs[index], mercs[index + 1]]
+	if pair.any(func(merc): return Traits.any(merc.traits, "swap", "free")):
+		return null
+	for merc in pair:
+		if merc != null and not merc.is_dead() and merc.perk_stat("own_swap_free") > 0 and merc not in nimble_swap_used:
 			return merc
 	return null
 
@@ -2558,6 +2582,7 @@ func _start_player_turn() -> void:
 	acted = []
 	free_swap_used = false
 	rogue_swap_used = []
+	nimble_swap_used = []
 	gear_kill_used = []
 
 	nameless_kills = {}
@@ -24435,6 +24460,7 @@ func merc_drag_cost_of(from: int, to: int) -> int:
 	var keep_supply:= supply_swaps_left
 	var keep_free:= free_swap_used
 	var keep_rogue:= rogue_swap_used.duplicate()
+	var keep_nimble:= nimble_swap_used.duplicate()
 	var total:= 0
 	var at:= from
 	while at != to:
@@ -24445,6 +24471,8 @@ func merc_drag_cost_of(from: int, to: int) -> int:
 			supply_swaps_left -= 1
 		elif _free_swap_available():
 			free_swap_used = true
+		elif _nimble_free_merc(index) != null:
+			nimble_swap_used.append(_nimble_free_merc(index))
 		else:
 			var rogue:= _rogue_free_merc(index)
 			if rogue != null:
@@ -24457,6 +24485,7 @@ func merc_drag_cost_of(from: int, to: int) -> int:
 	supply_swaps_left = keep_supply
 	free_swap_used = keep_free
 	rogue_swap_used.assign(keep_rogue)
+	nimble_swap_used.assign(keep_nimble)
 	return total
 
 

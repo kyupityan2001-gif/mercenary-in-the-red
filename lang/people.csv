@@ -397,7 +397,7 @@ perk.momentum.text,"自分が位置を変えたターンのあいだ、攻撃の
 perk.pursuit.name,"追撃","Pursuit"
 perk.pursuit.text,"自分のカードで敵の位置を動かすたび、その敵に 3 ダメージ（1ターンに 1回）","Each time their card moves an enemy, deal 3 damage to it (once per turn)"
 perk.nimble_feet.name,"身軽","Light-Footed"
-perk.nimble_feet.text,"自分が関わる並び替えは、エナジーがかからない","Repositions involving them cost no Energy"
+perk.nimble_feet.text,"自分のターンごとに 1回まで、自分が関わる並び替えはエナジーがかからない","Once per turn, a Reposition involving them costs no Energy"
 perk.ambush.name,"待ち伏せ","Ambush"
 perk.ambush.text,"戦闘の開始時に、集中 {n} を得る","At the start of battle, gain Concentration {n}"
 perk.composure.name,"沈着","Composure"
