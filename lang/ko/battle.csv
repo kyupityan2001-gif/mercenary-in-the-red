@@ -387,7 +387,7 @@ battle.change.plus,+
 battle.change.gone,{display_name}이(가) 사라졌다
 battle.change.silenced,침묵했다
 battle.change.fell,쓰러졌다
-battle.sep.slash,　／
+battle.sep.slash,　／　
 battle.log.and_more,{lines}　외 {v2}
 battle.log.arrow,{text}　→　{summary}
 battle.belly.fade,어둡다. 따뜻하다. ……움직이고 있다.
@@ -799,7 +799,7 @@ popup.kind.effect,그 밖의 카드
 popup.kind.useless,쓸 수 없는 카드
 popup.owner_tier,★{tier}의 주인
 popup.technique,기술
-popup.sub_sep,　·
+popup.sub_sep,　·　
 popup.technique_note,수치는 해당 ★의 것.
 popup.damage,피해
 popup.block,블록

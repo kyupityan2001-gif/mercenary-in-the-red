@@ -479,7 +479,7 @@ camp.promoted.numbers,카드 수치: {list}
 camp.promoted.grit,"고참의 오기: 1전투에 1번, 쓰러지지 않고 HP 1로 남는다"
 camp.promoted.title,승진!
 camp.promoted.name,{name}　{job}
-camp.promoted.chosen_sep,　／
+camp.promoted.chosen_sep,　／　
 camp.town_price_note,(마을이라면 {price})
 camp.back_to_camp,야영으로 돌아가기 ▶
 camp.gear.title,장비와 행상인

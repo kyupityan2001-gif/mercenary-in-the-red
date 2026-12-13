@@ -1,0 +1,713 @@
+key,ko
+quest.kind.bounty,현상범
+quest.kind.capture,생포
+quest.kind.escort,호위
+quest.kind.courier,배달
+quest.kind.hunt,토벌
+quest.kind.scout,조사
+quest.kind.defend,방어
+quest.kind.lend,용병 대여
+quest.kind.rescue,구출
+quest.kind.duel,일대일 대결
+quest.kind.raid,마을 습격
+quest.kind.witness,증인 제거
+quest.kind.well,우물에 독
+quest.kind.grave,도굴
+quest.gottfried_parting,……기억해 두지. 다음에 만날 때는 주점에서다
+quest.duel_epithets.0,무쇠 주먹
+quest.duel_epithets.1,외눈
+quest.duel_epithets.2,붉은 수염
+quest.duel_epithets.3,쌍검
+quest.duel_epithets.4,돌대가리
+quest.duel_epithets.5,질풍
+quest.duel_epithets.6,발도
+quest.duel_epithets.7,사슬
+quest.duel_epithets.8,곰 사냥꾼
+quest.duel_epithets.9,불굴
+quest.duel_epithets.10,웃는
+quest.duel_epithets.11,진흙투성이
+quest.broken_name,약속을 깬 용병단
+quest.broken_steps.0,다음에 방문하는 2개 마을에서 의뢰를 받을 수 없다
+quest.broken_steps.1,마을 가격이 모두 1.5배 (구매・치료・수리・수련장・교역 매입・주점 고용 비용・일회용 물품)
+quest.broken_steps.2,의뢰를 받을 수 없게 된다 (현상범도)
+quest.broken_steps.3,마을에 들어갈 때마다 경비병이 습격해 온다
+quest.hostage_rule,"구해 낼 상대. 적을 전부 쓰러뜨릴 때까지 살려 두면 성공. 단일 대상 공격으로는 고를 수 없지만, 전체 공격이나 움직이는 효과는 맞는다."
+quest.flavors.bounty.0,이 얼굴을 보면 목을 가져와라. 몸통은 필요 없다.
+quest.flavors.bounty.1,마을 셋을 불태운 남자다. 넷째는 당신들이 막아 줘.
+quest.flavors.bounty.2,현상금은 영주의 금고에서 나온다. 값을 깎지는 않는다.
+quest.flavors.bounty.3,살려 둘 이유는 없다. 아무도 울지 않을 거야.
+quest.flavors.capture.0,죽이지 마라. 밧줄로 묶어 데려와. 목매다는 건 우리 일이다.
+quest.flavors.capture.1,산 채로 넘기면 전액이다. 시체라면 그 절반.
+quest.flavors.capture.2,재판정에 끌어내고 싶다. 말을 할 수 있는 상태로.
+quest.flavors.capture.3,발 빠른 놈이다. 밧줄은 두 겹으로 묶어 둬.
+quest.flavors.escort.0,가는 길에 지켜 주시오. 나는 검을 쥐어 본 적도 없소.
+quest.flavors.escort.1,다음 마을까지 살아서 도착하면 그걸로 된다.
+quest.flavors.escort.2,짐은 가볍다. 목숨이 훨씬 무겁다.
+quest.flavors.escort.3,"용병은 믿을 수 없지만, 달리 기댈 사람도 없소."
+quest.flavors.courier.0,봉인은 뜯지 마라. 내용을 알면 당신도 노려진다.
+quest.flavors.courier.1,급한 짐이다. 늦으면 받는 쪽 주인이 시끄럽다.
+quest.flavors.courier.2,"안은 보지 마라, 묻지 마라, 팔지 마라. 그것만 지켜."
+quest.flavors.courier.3,길에 도적이 나온다. 그래서 당신들에게 부탁하는 거지.
+quest.flavors.hunt.0,가도에 나오는 놈들을 좀 줄여 줘. 수만큼 낸다.
+quest.flavors.hunt.1,밭을 망쳐 놨다. 더는 못 참겠다.
+quest.flavors.hunt.2,몇 마리 쓰러뜨렸는지는 귀든 뭐든 좋다. 보여 줘.
+quest.flavors.hunt.3,행상인 셋이 돌아오지 않았다. 원수를 갚아 줘.
+quest.flavors.scout.0,그 근처에서 이상한 불빛을 봤다. 뭐가 있는지 보고 와 줘.
+quest.flavors.scout.1,돌아온 자가 없다. 하다못해 무슨 일이 있었는지만이라도.
+quest.flavors.scout.2,"보고, 돌아와서, 말해라. 그것만으로 돈이 된다."
+quest.flavors.scout.3,지도에 없는 길이 있다. 확인하고 와.
+quest.flavors.defend.0,마을에 울타리는 있다. 일손이 없다.
+quest.flavors.defend.1,새벽까지 버티면 영주의 병사가 온다. 그때까지 부탁한다.
+quest.flavors.defend.2,여자와 아이는 헛간에 숨겼다. 나머지는 당신들 솜씨에 달렸다.
+quest.flavors.defend.3,도망치는 건 쉽다. 하지만 여기는 우리 땅이다.
+quest.flavors.lend.0,한 명 빌려 다오. 전장 경험이 많은 자가 좋다.
+quest.flavors.lend.1,솜씨 좋은 자를 한 명 잠시 빌리고 싶다. 나쁘게 하지는 않겠다.
+quest.flavors.lend.2,병사들의 본보기가 될 자가 필요하다. 급료는 이쪽에서 낸다.
+quest.flavors.lend.3,성의 수비에 구멍이 있다. 메워 줄 자가 필요하다.
+quest.flavors.rescue.0,딸이 납치당했다. 몸값을 낼 돈은 없다. 그래서 당신들에게 낸다.
+quest.flavors.rescue.1,살려서 데려와 줘. 그것만이면 된다.
+quest.flavors.rescue.2,밧줄을 풀어 줘. 그 애는 아무 잘못도 없다.
+quest.flavors.rescue.3,놈들은 인질을 방패로 삼는다. 조심해 줘.
+quest.flavors.duel.0,"솜씨에 자신 있는 자, 앞으로 나와라. 구경꾼은 이미 모였다."
+quest.flavors.duel.1,일대일이다. 도망칠 수도 숨을 수도 없다.
+quest.flavors.duel.2,이기면 이름이 알려진다. 지면 웃음거리다.
+quest.flavors.duel.3,주점의 내기는 이미 시작됐다.
+quest.flavors.raid.0,저 마을의 창고는 그득하다. 경비병은 적다.
+quest.flavors.raid.1,누구 짓인지는 모르는 편이 낫다. 몫은 그쪽 거다.
+quest.flavors.raid.2,마을 놈들에게 본때를 보여 주고 싶은 자가 있다.
+quest.flavors.raid.3,불태우라고는 하지 않겠다. 빼앗으면 된다.
+quest.flavors.witness.0,봐서는 안 될 것을 본 남자가 있다. 입을 다물게 해 줘.
+quest.flavors.witness.1,증언이 나오면 곤란한 분이 계신다. 돈은 두둑이 준다.
+quest.flavors.witness.2,입을 막아라. 방법은 맡기겠다.
+quest.flavors.witness.3,아무에게도 들키지 마라. ……당신들이 다음 증인이 된다.
+quest.flavors.well.0,저 우물의 물을 마실 수 없게 해 줘. 이유는 묻지 마라.
+quest.flavors.well.1,작은 병 하나면 충분하다. 나머지는 시간이 일을 한다.
+quest.flavors.well.2,마을 하나가 비면 땅이 손에 들어온다. 그런 거다.
+quest.flavors.well.3,독의 출처는 아무도 모른다. 알아서는 안 된다.
+quest.flavors.grave.0,무덤 깊은 곳에 왕의 보물이 잠들어 있다. 파수꾼 딸린 채로.
+quest.flavors.grave.1,죽은 자의 물건을 훔친다. 저주는 당신들이 짊어져라.
+quest.flavors.grave.2,밤이 되면 무덤에서 갑옷 소리가 난다. 그래도 가겠나.
+quest.flavors.grave.3,황금은 죽은 자에게는 필요 없겠지.
+map.kind_names.fight,전투
+map.kind_names.elite,강적
+map.kind_names.skirmish,소규모 충돌
+map.kind_names.event,사건
+map.kind_names.town,마을
+map.kind_names.rest,휴식처
+map.kind_names.boss,보스
+map.kind_names.chest,보물 상자
+map.kind_texts.fight,"평범한 적과 싸운다. 갈 때 일당을 내고, 이기면 골드와 전공을 받고 야영이 된다."
+map.kind_texts.elite,"강한 적과 싸운다 (1체가 한 단계 위). 보수와 전공이 많고, 무기를 가진 적이 반드시 있다."
+map.kind_texts.skirmish,약하거나 수가 적은 적과 싸운다. 보수는 적은 편.
+map.kind_texts.event,"가는 길에 무슨 일이 일어난다. 무언가를 내주고 무언가를 얻을지, 그냥 지나칠지 고른다."
+map.kind_texts.town,상점에서 장비・개조・비품・교역품・일회용 물품을 살 수 있다. 팔려면 야영보다 비싸다.
+map.kind_texts.rest,6개 (쉬기・단련・덜어내기・이야기 나누기・들풀과 사냥감・손질) 중 2개를 고를 수 있다.
+map.kind_texts.boss,이 지도의 종점. 두목을 쓰러뜨리면 승리.
+map.kind_texts.chest,"열면 비품을 1개 얻는다 (용병단에 붙는 것으로, 계속 효과가 있다)."
+map.act_names.0,1번째
+map.act_names.1,2번째
+map.act_names.2,3번째
+map.act_names.3,4번째
+map.story_lands.0,가을 들판
+map.story_lands.1,초겨울 산길
+map.story_lands.2,눈 덮인 북방
+map.story_lands.3,얼어붙은 북쪽 끝
+run.income_kinds.contract,계약금
+run.income_kinds.gear,무구를 판 돈
+run.income_kinds.material,소재를 판 돈
+run.income_kinds.goods,물건을 판 돈
+run.income_kinds.plunder,적이 가진 돈
+run.income_kinds.bounty,현상범 현상금
+run.income_kinds.quest,의뢰 보수
+run.income_kinds.deposit,의뢰 선금
+run.income_kinds.dirty,더러운 일
+run.income_kinds.loot,약탈품
+run.income_kinds.trade,교역품을 판 돈
+run.income_kinds.ransom,몸값
+run.income_kinds.trophy,토벌 포상금
+run.income_kinds.grave,부장품
+run.income_kinds.butcher,해체 대금
+run.income_kinds.gear_lender,대금업자의 망치
+run.income_kinds.gear_gamble,노름꾼의 단검
+run.income_kinds.gear_spade,무덤 파는 삽
+run.income_kinds.event,사건
+run.income_kinds.chest,보물 상자나 비품
+run.income_kinds.other,그 밖
+run.expense_kinds.wage,일당
+run.expense_kinds.hire,고용
+run.expense_kinds.shop,쇼핑
+run.expense_kinds.heal,치료
+run.expense_kinds.repair,수리
+run.expense_kinds.dojo,수련장
+run.expense_kinds.trade,교역품 매입
+run.expense_kinds.interest,이자
+run.expense_kinds.loan,상환
+run.expense_kinds.event,사건
+run.expense_kinds.gear_rent,빌린 명검의 대여료
+run.expense_kinds.gear_gamble,노름꾼의 단검
+run.expense_kinds.other,그 밖
+run.difficulty_rules.0,표준
+run.difficulty_rules.1,일당이 15% 늘어난다
+run.difficulty_rules.2,적 HP가 5% 늘어난다
+run.difficulty_rules.3,고용 비용과 마을 치료비가 25% 늘어난다
+run.difficulty_rules.4,정예의 왕관이 1개 많다
+run.difficulty_rules.5,적의 공격이 5% 늘어난다. 보스의 졸개도 왕관을 1개 가진 정예가 된다
+run.difficulty_rules.6,휴식처 「쉬기」 회복이 절반
+run.difficulty_rules.7,전투 시작에 뽑을 더미에 피로가 1장 들어간다
+run.difficulty_rules.8,"보스 두목은 HP가 25% 많고, HP가 절반 아래로 떨어지면 분노한다 (공격 ＋20%)"
+run.difficulty_rules.9,처음 소지금이 0
+run.difficulty_rules.10,"거친 변경: 적 HP가 추가로 10%, 공격이 추가로 5% 늘어난다 (합쳐서 HP ＋15%・공격 ＋10%). 모든 지도의 선봉과 중간 보스에게 왕관이 1개 붙는다"
+run.difficulty_rules.11,야영의 고용 후보가 2명
+run.difficulty_rules.12,위험도 2 전투에도 5번에 1번 정도 정예가 나온다 (1번째 지도 4단째까지는 없음)
+run.difficulty_rules.13,일당이 추가로 10% 늘어난다 (합쳐서 ＋25%). 빚 한도가 4분의 3
+run.difficulty_rules.14,적이 물건을 잘 떨어뜨리지 않는다 (물건을 떨어뜨리는 확률의 시작이 15% 내려간다)
+run.difficulty_rules.15,전란: 위험도 2〜3 전투에 적이 1체 더 나온다 (1번째 지도 4단째까지는 없음)
+map_screen.early_grace,초반 유예: 정예・늘어난 적은 나오지 않는다
+run.difficulty_rules.16,위험도 3 전투에 정예가 2체 나온다
+run.difficulty_rules.17,마을 물건이 10% 비싸다
+run.difficulty_rules.18,휴식처에서 고를 수 있는 것이 1개 줄어든다 (「쉬기」 외의 1개가 무작위로 나오지 않는다)
+run.difficulty_rules.19,전투 시작의 피로가 2장
+run.difficulty_rules.20,"신들의 시험: 적 HP가 추가로 10%, 공격이 추가로 10% 늘어난다 (합쳐서 HP ＋25%・공격 ＋20%). 보스는 HP가 10% 많고, 결전의 두목에게는 왕관이 1개 붙는다"
+run.difficulty_milestone,여기서부터 확실히 어려워진다
+run.party_grows,(나중에 늘릴 수 있다)
+tavern.kind_names.ace,실력자
+tavern.ace_tip,"실력자: 야영에서 고용하는 것보다 확실한 실력 (좋은 소질 2개, 나쁜 소질 없음). 가격은 야영에서 같은 ★를 고용할 때의 가장 비싼 가격"
+tavern.kind_names.friend,옛 동료
+tavern.kind_names.notable,이름 있는 용병
+rest.names.rest,쉬기
+rest.names.train,단련
+rest.names.prune,덜어내기
+rest.names.talk,이야기 나누기
+rest.names.forage,들풀과 사냥감
+rest.names.mend,손질
+rest.names.bones,뼈 맞추기
+rest.talk_lines.0,모닥불 앞에서 {name}와(과) 늦게까지 이야기했다.
+rest.talk_lines.1,{name}이(가) 고향 이야기를 했다. 용병단 누구도 모르는 이야기였다.
+rest.talk_lines.2,{name}와(과) 술을 나눴다. 말은 적었지만 그걸로 충분했다.
+rest.talk_lines.3,{name}이(가) 옛 전쟁 이야기를 했다. 조금 자랑이 섞여 있었다.
+rest.talk_lines.4,{name}의 옛 상처 이야기를 들었다. 웃음거리로 삼고 있었지만 눈은 웃고 있지 않았다.
+rest.talk_lines.5,{name}와(과) 내일 날씨 이야기만 했다. 그게 좋았다.
+rest.talk_lines.6,{name}이(가) 부모 얼굴이 이제 기억나지 않는다고 했다. 나도 비슷하다.
+rest.talk_lines.7,{name}에게 왜 용병이 되었는지 물었다. 대답은 세 번 바뀌었다.
+rest.talk_lines.8,{name}이(가) 모닥불에 잔가지를 넣으며 고향 노래를 조금 불렀다.
+rest.talk_lines.9,{name}와(과) 누가 먼저 잠드나 말없이 겨뤘다. 승부는 나지 않았다.
+rest.talk_lines.10,{name}이(가) 무기를 손질하는 것을 옆에서 보았다. 손놀림에서 사람됨이 보인다.
+rest.talk_lines.11,{name}이(가) 옛 동료의 이름을 하나씩 들었다. 마지막 이름에서 목소리가 멎었다.
+rest.talk_lines.12,"{name}에게 이 용병단에 와서 좋았냐고 물었다. ""아직 모르겠다""는 대답이 돌아왔다."
+rest.talk_lines.13,{name}와(과) 별을 셌다. 도중에 둘 다 수를 속였다.
+rest.talk_lines.14,{name}이(가) 언젠가 가 보고 싶은 마을 이야기를 했다. 바다가 보이는 마을이라고 한다.
+map_screen.message_start,행선지를 누르면 오른쪽 칸에 고정된다. 「여기로 간다」 (빠르게 2번 눌러도)로 진행한다. 우클릭으로 경로.
+run.party_size,용병단 {size} / {max}
+run.wage.merc_line,{name} ({job} {stars})　{wage}{note}
+run.wage.skeleton,(해골은 받지 않는다)
+run.wage.lender_pays,(적자인 동안은 대금업자가 낸다)
+run.wage.subtotal,소계　{total}
+run.wage.difficulty,난이도 규칙 (일당 {percent}% 증가)　＋{amount}
+run.wage.drifters,"떠돌이 일당 (앞으로 {left}전, 일당 2배)　＋{amount}"
+run.wage.supply_cut,비품 「{supply}」 ({percent}% 저렴)　−{amount}
+run.wage.origin_cut,출신 「{origin}」 ({percent}% 저렴)　−{amount}
+run.wage.other_cut,{source} ({percent}% 저렴)　−{amount}
+run.wage.notable_cut,{holder} ({percent}% 저렴)　−{amount}
+run.wage.found_child,주운 아이　＋1
+run.wage.total,합계　{total}
+run.wage.free_next,(다음에 싸우러 갈 때는 내지 않아도 된다)
+run.wage.supply_source,비품 「{name}」
+run.wage.aid_source,도움 「{name}」
+run.loan.repaid,상환일. 골드 {due}를 갚았다 (빌린 금액 {loan}).
+run.loan.unpaid,상환일. 골드 {due}를 낼 수 없다. 다음에 야영을 떠나면 빚쟁이가 온다.
+tavern.preview_notable,주점에 이름 있는 자가 있는 모양이다
+tavern.block.hired,고용 완료
+tavern.block.full,용병단 만원
+tavern.block.need_two,용병단에 빈자리가 2명분 필요하다
+tavern.block.vow_recruits,신병의 맹세
+tavern.block.no_gold,골드가 부족하다
+options.fame.part,{name} ＋{points}
+options.fame.total,명성 ＋{total} ({parts})
+options.fame.no_progress,진행하지 않았다
+options.fame.unlocked,명성이 올랐다 → 나돌게 되었다: {what}
+options.fame.level_next,명성 Lv.{level}. 다음 개방까지 앞으로 {left}점 ({next})
+options.fame.level_all,명성 Lv.{level}. 명성으로 열리는 것은 모두 열렸다
+options.given_up.head,"여행을 떠난 지 {day}일째, {land}까지 나아갔다."
+options.given_up.goals,다음 목표\n・
+options.given_up.goal_sep,\n・
+options.given_up.title,도전을 포기했다
+ledger.purse,소지금 {gold}
+ledger.can_use,쓸 수 있는 것은 {amount}까지
+ledger.limit_plain,빌릴 수 있는 것은 −{limit}까지
+ledger.room,앞으로 {room}까지 쓸 수 있다
+ledger.no_more_credit,더는 빌릴 수 없다
+ledger.interest,이자 ＋{amount}
+ledger.no_collector_here,빚쟁이는 이 지도에서는 오지 않는다
+ledger.collector_coming,야영을 떠나면 빚쟁이가 온다
+ledger.credit_left,앞으로 {amount}이면 빚 독촉
+ledger.debt_help,빚 (적자)\n한도는 {limit} (다음 지도로 나아가면 넓어진다). 골드가 들어오면 먼저 적자가 메워진다.\n・이자: 적자인 채로 싸우러 갈 때마다 적자의 {percent}% (최소 {minimum})가 늘어난다.\n・신용: 적자인 동안 마을 물건・고용 비용이 {credit}% 비싸다.\n・빚 독촉: 적자가 한도에 닿으면 다음에 야영을 떠날 때 빚쟁이가 온다.
+ledger.no_debt_oath,빚을 질 수 없다 (맹세)
+ledger.no_debt,빚을 질 수 없다
+ledger.limit,빌릴 수 있는 것은 골드 −{limit}까지
+ledger.income,수입
+ledger.expenses,지출
+ledger.parts,({list})
+ledger.net_line,차감 {sign}{amount}　{word}
+ledger.plus,＋
+ledger.in_black,흑자
+ledger.in_red,적자
+ledger.trade_line,교역 이익 {sign}{amount} (판 금액 {sold} − 매입 {bought})
+ledger.title_last,이 층의 수지
+ledger.title,장부
+ledger.page_last,{act} 지도
+ledger.page_now,현재 층 ({act} 지도)
+ledger.page_run,도전 전체
+ledger.purse_line,소지금 {gold}{debt}
+ledger.purse_debt,　　{lines}
+ledger.purse_word,소지금
+ledger.close,닫기
+ledger.none_yet,　아직 없다
+ledger.net_big,차감　{sign}{amount}
+ledger.net_word,차감
+ledger.trade_big,교역 이익　{sign}{amount}
+rest.line.rest,전원 {percent}%／1명 {one}% 회복
+rest.line.train,1명에게 전공 ＋{amount}
+rest.line.prune,1명의 카드를 1장 뺀다
+rest.line.talk,1명의 나쁜 소질을 없앤다
+rest.line.forage,약초나 모피를 2개
+rest.line.mend,보통이나 양품 장비 1개를 상질로
+rest.line.bones,해골 1명의 HP를 50% 회복
+rest.detail.rest,전원을 쉬게 한다: 전원이 최대 HP의 {percent}% 회복.\n1명을 정성껏 돌본다: 고른 1명이 최대 HP의 {one}% 회복.\n어느 쪽이든 선택 1개분. 해골은 치료되지 않는다. 휴식 금지의 맹세에서는 고를 수 없다.
+rest.detail.train,용병 1명에게 전공 {amount} (★5는 단련을 향해 {amount5}).{bonus}\n해골은 성장하지 않는다.
+rest.detail.train_bonus,　비품으로 ＋{amount}.
+rest.detail.prune,용병 1명의 카드에서 카드를 1장 뺀다. 영영 돌아오지 않는다.\n기술 카드는 뺄 수 없다. 카드는 {min}장보다 적게 할 수 없다. 붙어 있던 개조도 잃는다.
+rest.detail.talk,용병 1명과 이야기를 나눈다. 나쁜 소질이 있으면 고른 1개가 사라진다.\n나쁜 소질이 없으면 좋은 소질을 1개 더한다 (후보 {offers}개 중에서. 좋은 소질은 1명 {max}개까지).\n이름 있는 용병은 소질을 갖지 않으므로 이야기를 나눌 수 없다.
+rest.detail.forage,교역품 「약초」나 「모피」를 합쳐서 {count}개 얻는다 (하나씩 운으로 정해진다).\n짐칸이 가득 차 있으면 팔 물건을 고른다. 청빈의 맹세에서도 고를 수 있다.
+rest.detail.mend,보통이나 양품 장비 1개를 같은 종류의 상질 장비로 바꾼다 (후보 {offers}개 중에서). 착용한 것도 짐 속 것도 고를 수 있다.\n유품은 고를 수 없다.
+rest.detail.bones,죽은 자의 용병단만. HP가 가장 많이 줄어든 해골 용병 1명의 HP를 최대 HP의 50% 회복.
+rest.block.done,완료
+rest.block.picked,이미 {picks}개 골랐다
+rest.block.hidden,이 휴식처에는 없다 (난이도 18)
+rest.block.no_rest,휴식 금지의 맹세
+rest.block.no_hurt,HP가 줄어든 자가 없다
+rest.block.undead,해골은 치료되지 않는다
+rest.block.full,HP가 가득 차 있다
+rest.block.no_train,단련할 수 있는 자가 없다
+rest.block.no_prune,덜어낼 수 있는 자가 없다
+rest.block.no_talk,이야기를 나눌 수 있는 자가 없다
+rest.block.no_mend,손질할 수 있는 보통이나 양품 장비가 없다
+rest.block.no_bones,맞출 해골이 없다
+rest.block.few_cards,카드가 {count}장밖에 없다
+rest.block.no_removable,뺄 수 있는 카드가 없다
+rest.block.skeleton,해골은 성장하지 않는다
+rest.block.notable,이름 있는 용병은 소질을 갖지 않는다
+rest.block.max_good,좋은 소질이 {max}개 있다
+rest.block.no_trait,더할 수 있는 소질이 없다
+rest.talk.bad_gone,나쁜 소질 「{name}」이(가) 사라졌다.
+rest.talk.good_added,좋은 소질 「{name}」이(가) 붙었다.
+rest.forage.source,휴식처의 들풀과 사냥감
+rest.kind.armor,갑옷
+rest.kind.weapon,무기
+rest.mend.heirloom,유품은 손질하지 않는다
+rest.mend.signature,전용 장비
+rest.mend.common_good,보통이나 양품 장비만
+rest.mend.no_fine,같은 종류의 상질이 없다
+setup.back,◀ 타이틀로
+setup.title,도전 준비
+setup.origin_head,출신 (용병단의 시작)
+setup.difficulty_head,난이도 단계 (클리어하면 다음을 고를 수 있다)
+setup.possible,이번에 있을 수 있는 재앙: {list}\n{world}
+setup.depart,출발
+setup.fame_note,이번 도전의 명성 {sign}{amount}%{aid}
+setup.plus,＋
+setup.with_aid,(도움 있음)
+setup.vows_word,맹세
+setup.vows_about,맹세: 스스로 거는 제약. 1개당 명성 ＋{percent}%. 끝까지 지키고 클리어하면 훈장.
+setup.helps_word,도움
+setup.helps_about,도움: 스스로 쉽게 한다. 1개당 명성 −{percent}%. 붙이면 다음 난이도 단계와 맹세 훈장은 열리지 않는다.
+setup.popup_button,{word} ({count})
+setup.bullet,・
+setup.chosen,고른 {word}:\n{list}
+setup.press_to_pick,{about}\n누르면 고르는 창이 열린다.
+setup.unknown,???
+setup.hidden_origin,숨겨진 출신\n{text}
+setup.hidden_origin_name,??? (숨겨진 출신)
+setup.unlock_condition,여는 조건: {text}
+setup.rule,규칙: {rule}
+setup.trial_mark,(시험 중)
+setup.trial_line,시험 중: 밸런스는 아직 조정 중. 감상 환영.
+setup.origin_tip,{name}\n{text}\n\n특별한 규칙: {rule}
+setup.none,없음
+setup.start_gold,처음 소지금
+setup.party_cap,용병단 인원 상한
+setup.party_grows,나중에 늘릴 수 있다.
+setup.difficulty,난이도 {level}
+setup.standard,표준.
+setup.added_rule,＋ {rule}
+setup.added_rule_tip,난이도 {level}에서 추가되는 규칙:\n{rule}
+setup.earlier_rules,그때까지의 규칙 ({count}개)
+setup.next_level,난이도 {level}을(를) 클리어하면 {next}을(를) 고를 수 있다.
+setup.close,닫기 ▶
+setup.vows_title,맹세 (스스로 거는 제약)
+setup.vows_popup_note,1개당 명성 ＋{percent}%. 끝까지 지키고 클리어하면 훈장.
+setup.helps_title,도움 (스스로 쉽게 한다)
+setup.helps_popup_note,"1개당 명성 −{percent}%. 붙이면 다음 난이도 단계가 열리지 않고, 맹세 훈장도 붙지 않는다."
+setup.fame_line,이번 도전의 명성 {sign}{amount}% (맹세 {vows}・도움 {helps})
+setup.rules_title,난이도 {level}의 규칙
+setup.rules_this,이 단계에서 추가되는 규칙:
+setup.rules_line,　{level}: {rule}
+setup.rules_before,그때까지 추가된 규칙 (모두 적용):
+map.signpost_name,옛 왕국의 이정표
+map.pursuer_contract,왕국의 추격자
+map.place.entrance,{act} 입구
+map.place.end,{act} 종점
+map.place.row,{act} {row}／{rows}
+map.story.boss,{boss}와(과)의 싸움
+map.story.boss_named,{kind} {name}와(과)의 싸움
+map.story.where,"{land}, 여행을 떠난 지 {day}일째"
+map.describe.ruin,{name} ({skulls})
+map.describe.barrow,무덤 깊은 곳 ({skulls})
+map.describe.revenant,　낯익은 얼굴이 있다
+map.describe.fight,{kind} ({faction} {skulls}){mark}
+tally.time.hours,{hours}시간 {minutes}분
+tally.time.minutes,{minutes}분
+tally.time.under_minute,1분 미만
+tally.avg_turns,　이긴 전투는 평균 {turns}턴
+tally.row.fights,싸운 횟수
+tally.row.fights_value,{count}회{turns}
+tally.row.longest,가장 길었던 전투
+tally.row.longest_value,{turns}턴 ({foe})
+tally.row.kills,쓰러뜨린 적
+tally.row.kills_value,{count}체{parts}
+tally.parts,({list})
+tally.row.elites,쓰러뜨린 정예
+tally.row.elites_value,{count}체
+tally.row.mercs,용병
+tally.row.mercs_value,고용 {hired}명　쓰러짐 {fallen}명　떠남 {left}명
+tally.row.gained,손에 넣은 것
+tally.row.gained_value,적 장비 {gear}　소재 {materials}　비품 {supplies}
+tally.row.sold,팔아서 얻은 돈
+tally.row.best_sale,(가장 비싸게 팔린 것: {name} {gold})
+tally.row.visits,밟은 행선지
+tally.row.debt,적자였던 전투
+tally.row.debt_value,{count}회　낸 이자 {interest}
+tally.word.no_dead,명부에 줄이 하나도 없다. 이런 일은 두 번 다시 없겠지
+tally.word.no_town,마을에는 한 번도 들르지 않았다. 들를 틈이 없었다고 하는 게 맞다
+tally.word.many_dead,명부에 그은 줄은 {count}개. 써넣는 것보다 지우는 게 많았다
+tally.word.dealer,{name}이(가) 없었다면 진작 끝났을 것이다. 본인은 그렇게 생각하지 않는 모양이지만
+tally.word.killer,쓰러뜨린 적의 절반은 {name}의 공이다. 나머지는 세는 게 일이었다
+tally.word.blow,{name}의 일격으로 {amount}. 그걸 보고 저쪽 대열이 반걸음 물러났다
+tally.word.taker,{name}은(는) 맞는 게 일이었다. 용케도 서 있었다
+tally.word.card,{name}은(는) 「{card}」을(를) {count}회 썼다. 다른 재주는 없냐고 물었더니 이걸로 충분하다고 했다
+tally.word.longest,가장 긴 싸움은 {turns}턴. 끝났을 때 아무도 아무 말도 하지 않았다
+tally.word.debt,적자인 채로 싸운 날이 {count}일. 대금업자는 우리보다 열심히 우리의 무사를 빌었다
+tally.word.sold,주운 물건을 팔아 골드 {gold}. 검을 휘두르는 것보다 짐을 나르는 게 더 벌렸다
+tally.word.fights,{count}번 싸웠다. 세어 보니 생각보다 적다. 더 길었던 것 같은데
+tally.blow,{who}이(가) {card}{foe}에게 {amount}
+tally.blow_card,「{card}」(으)로
+tally.quote,"""{word}"""
+tally.merc_line,{label}: {name}　{value}{unit}
+tally.biggest_blow,최대의 일격: {text}
+tally.card_line,{label}: {owner}의 「{card}」　{value}{unit}
+tally.unit.uses,회
+tally.unit.damage,피해
+map_screen.msg.selected,{kind}을(를) 오른쪽 칸에 고정했다. 「여기로 간다」를 누르거나 한 번 더 빠르게 누르면 그곳으로 나아간다.
+map_screen.msg.cannot_go,그곳으로는 갈 수 없다. 선으로 이어진 곳으로만 나아갈 수 있다.
+map_screen.route.none,지금 있는 곳에서는 그곳으로 갈 수 없다.
+map_screen.route.none_way,(샛길을 써도 닿지 않는다)
+map_screen.route.shown,{kind}까지의 경로 (빛나는 선). 우클릭・바깥 클릭・Esc로 사라진다.
+map_screen.route.shown_touch,{kind}까지의 경로 (빛나는 선). 오른쪽 칸의 「×」로 사라진다.
+map_screen.route.way,선으로는 이어져 있지 않다. 샛길을 1개 써서 점선 너머로 나아가면 {kind}에 갈 수 있다 (샛길 남은 수 {count}).
+map_screen.msg.short_wages,일당이 골드 {amount} 부족하다 (빚 한도까지 빌려도). 야영에서 내보낼 용병을 고를 것.
+map_screen.msg.nothing,아무 일도 일어나지 않았다.
+map_screen.msg.heretics_pass,이단의 무리는 말없이 길을 비켜 주었다. 노래하는 처녀에게 눈을 내리까는 자도 있었다.
+map_screen.node.deadly,매우 위험: 적의 공격과 HP가 평소 전투보다 강하다.
+map_screen.node.faction,{faction}　{trait}
+map_screen.node.trade,교역품: {goods}
+map_screen.node.unseen,적의 면면은 바로 앞까지 오면 보인다.
+map_screen.node.pay_wages,갈 때 일당을 낸다. 이기면 야영이 된다.
+map_screen.node.event,가는 길에 무슨 일이 일어난다.
+map_screen.node.mark,"{title}: ""{text}"""
+map_screen.node.town,상점에서 사고판다 (야영보다 비싸게 팔린다).
+map_screen.node.old_item,낯선 옛 물건이 1개 진열되어 있는 모양이다.
+map_screen.node.chest_seen,열면 비품을 1개 얻는다. {by}: 내용물은 「{supply}」.
+map_screen.node.chest,열면 비품을 1개 얻는다. 무엇이 나올지는 열기 전까지 모른다.
+map_screen.node.rest,6개 중 2개를 고른다 (같은 것은 1번).
+map_screen.node.rest_rest,・쉬기: 전원 HP {percent}% 회복
+map_screen.node.rest_train,・단련: 1명에게 전공 ＋{amount}
+map_screen.node.rest_prune,・덜어내기: 카드를 1장 뺀다
+map_screen.node.rest_talk,・이야기 나누기: 나쁜 소질을 없앤다 (없으면 좋은 소질)
+map_screen.node.rest_forage,・들풀과 사냥감: 약초나 모피를 2개
+map_screen.node.rest_mend,・손질: 보통・양품 장비 1개를 상질로
+map_screen.to_title,◀ 타이틀로
+map_screen.options,옵션
+map_screen.heading,지도　{place}　　종점: {boss}
+map_screen.heading_true,지도　{place}　　목적지: {name}
+map_screen.dev_jump,개발자용: 어디로든 날아간다
+map_screen.legend,지도 표시 (커서로 이름):
+map_screen.back_town,마을로 돌아가기
+map_screen.back_rest,휴식처로 돌아가기
+map_screen.open_camp,야영 열기 (장비・배치・승진・고용)
+map_screen.deck,덱 보기
+map_screen.ledger,장부 보기
+map_screen.msg.tip,행선지에 커서를 올리면 오른쪽에 내용이 나온다. 지도는 위아래로 넘겨 앞까지 볼 수 있다.
+map_screen.purse,소지금
+map_screen.minus_wages,−　일당
+map_screen.wages_next,다음 전투에서 낼 일당
+map_screen.wages_tip,싸우는 곳 (전투・강적・소규모 충돌・보스)으로 갈 때 낸다.\n\n{lines}
+map_screen.eq_short,＝　부족
+map_screen.eq_left,＝　남은 돈
+map_screen.cant_pay,일당을 낼 수 없다. 야영에서 내보낼 용병을 고를 것.
+map_screen.after_pay,싸우러 가면 일당을 내고 골드는 {gold}이(가) 된다{debt}.
+map_screen.in_debt,(빚)
+map_screen.party_size,용병단 인원과 상한
+map_screen.paren_open,(
+map_screen.paren_close,)
+map_screen.repair,수리 골드 {amount}
+map_screen.repair_tip,"전원의 장갑을 가득 채우는 금액 (마을・휴식처라면 가득 찰 때까지, 야영은 1회에 50%까지).\n{unit} ({act}번째 지도)."
+map_screen.cancel,그만두기
+map_screen.period,.
+map_screen.formation_tip,"대열: 턴 시작에 살아 있는 용병이 4명 이상이면 손패 ＋1, 5명 이상이면 추가로 에너지 ＋1."
+map_screen.merc_name,{name} ({job})
+map_screen.armor,장갑
+map_screen.armor_tip,현재 {now}／최대 {max}. 전투 후에도 줄어든 채로 넘어간다.
+map_screen.wage,일당
+map_screen.wage_tip,싸우러 갈 때마다 낸다.
+map_screen.barrow,무덤 깊은 곳
+map_screen.faction_trait,세력의 특기
+map_screen.bounty,현상범 「{name}」
+map_screen.bounty_tip,쓰러뜨리면 현상금 {reward} (계약금과 별도로)
+map_screen.bounty_node,현상범 「{name}」 (현상금 {reward})\n\n{tip}
+map_screen.guards_node,경비병이 기다리고 있다 (들어가기 전에 마을 경비병과 싸운다)\n\n{tip}
+map_screen.rumor_mark,"{title}\n""{text}"""
+map_screen.rumor_node,"{title}: ""{text}""\n\n{tip}"
+map_screen.reshape,이정표로 이 행선지를 바꾼다 (남은 수 {left}회)
+map_screen.reshape_tip,옛 왕국의 이정표: 이 행선지를 원하는 종류로 바꾼다. 내용은 다시 만든다 (한 지도에서 {count}회까지. 보스와 보스 앞 휴식처는 바꿀 수 없다).
+map_screen.reshape_head,어느 행선지로 바꿀까? (남은 수 {left}회)
+map_screen.msg.reshaped,이정표의 글자를 따라 쓰자 행선지가 {kind}(으)로 바뀌어 있었다.
+map_screen.lineup,면면
+map_screen.lineup_unseen,면면은 바로 앞까지 오면 보인다
+map_screen.faction_line,{faction}　{trait}{trade}
+map_screen.loot_start,이 세력의 적이 물건을 떨어뜨리는 확률의 시작: {rate}% (떨어뜨리지 않는 적이 나올 때마다 오른다)
+map_screen.pursuer,왕국의 추격자. 이기면 상질 이상의 장비를 반드시 떨어뜨린다.
+map_screen.bounty_word,현상범
+map_screen.guards_waiting,경비병이 기다리고 있다 (들어가기 전에 마을 경비병과 싸운다. ☠3 정도)
+map_screen.town_barred,이 마을에는 더 이상 들어갈 수 없다
+map_screen.surrender,항복
+map_screen.pass,길을 비켜 받는다 (싸우지 않고 지나간다. 계약금・전공은 없음)
+map_screen.wage_line,가면 일당 {wages}　이기면 야영
+map_screen.wage_line_tip,싸우러 갈 때 용병단의 일당을 낸다. 이기면 야영이 된다.
+map_screen.more,▼ 계속 있음 (휠로 넘기기)
+map_screen.here,\n★ 현재 위치
+map_screen.here_short,\n★ 현재 위치
+map_screen.at_entrance,입구에 있다. 첫 칸은 원하는 행선지에서 고를 수 있다.
+map_screen.mirror,거울의 용병단: {heading}
+map_screen.cancel_quest,의뢰 그만두기
+map_screen.keep_quest,그만두지 않는다
+map_screen.drop_quest,그만둔다
+quest.hunt_name,{faction} 토벌
+quest.block.no_deals,이 용병단에게는 맡길 수 없다 ({name})
+quest.block.no_deals_broken,이 용병단에게는 맡길 수 없다 (약속을 깼다)
+quest.block.no_poster,게시물이 없다
+quest.block.taken,받았다
+quest.block.vow_poverty,청빈의 맹세 (더러운 일은 하지 않는다)
+quest.block.dueled,이 마을에서는 이미 싸웠다
+quest.block.no_fighter,싸울 수 있는 용병이 없다
+quest.block.town_limit,이 마을에서는 더 받을 수 없다 (한 마을에서 {count}장까지)
+quest.block.hold_limit,가질 수 있는 것은 {count}개까지
+quest.block.unreachable,더는 그곳에 갈 수 없다
+quest.block.has_job,이미 다른 의뢰가 붙어 있다
+quest.block.cargo,짐칸에 빈자리가 {count}개 필요하다
+quest.block.dest_unreachable,더는 배달처에 갈 수 없다
+quest.block.too_few,용병단이 2명보다 적어진다
+quest.block.cant_lend,그 용병은 빌려줄 수 없다
+quest.witness_name,증인 {name}
+quest.barrow,무덤 깊은 곳
+quest.duel.swordmaster,검호
+quest.duel.line_soldier,{line} 병사
+quest.duel.called,『{epithet}』 {name}
+quest.duel.foe_line,{round}번째　{name}　{job}
+quest.duel.contract,일대일 대결
+quest.duel.lost,{name}은(는) 일대일 대결에서 졌다 (HP 1로 돌아왔다). 연승은 0으로 돌아갔다.
+quest.duel.won,"일대일 대결에서 이겼다 (연승 {wins}／{need}). 상금 골드 {prize}, {name}에게 전공 ＋1."
+quest.duel.prize_title,연승의 포상
+quest.duel.epithet,{plain}은(는) {called}(이)라고 불리게 되었다.
+quest.duel.five,5명을 연달아 이겼다. 명성 ＋{fame}. 포상을 3개 중 1개 고를 수 있다 (마을에서).
+quest.duel.gottfried,"고트프리트 ""{line}"""
+quest.duel.next,다음 마을에도 일대일 대결 게시물이 붙는다.
+quest.done,의뢰 「{name}」을(를) 완수했다.
+quest.done_rest,의뢰 「{name}」을(를) 완수했다. 영주의 사자가 남은 돈 {pay}을(를) 가져왔다.
+quest.done_pay,의뢰 「{name}」을(를) 완수했다. 영주의 사자가 약속한 돈 {pay}을(를) 가져왔다.
+quest.failed,의뢰 「{name}」은(는) 실패했다 ({why}).
+quest.cancel.ask,의뢰 「{name}」을(를) 그만둔다.
+quest.cancel.deposit,선금이 있는 의뢰. 받은 선금은 돌려주지 않아도 되지만 {name} ({count}회째)이(가) 된다.
+quest.cancel.step,이것으로 {count}회째: {penalty}
+quest.cancel.lend,빌려준 {name}은(는) 다음 야영에서 돌아온다. 보수는 없다.
+quest.cancel.started,이미 손을 댔으므로 벌은 사라지지 않는다.
+quest.cancel.no_deposit,선금이 없는 의뢰이므로 아무 일도 일어나지 않는다.
+quest.cancel.done,의뢰 「{name}」을(를) 그만두었다.
+quest.cancel.lend_back,{name}은(는) 다음 야영에서 돌아온다.
+quest.cancel.broken,{name} ({count}회째): {penalty}
+quest.fail.parcel,봉인한 짐을 배달하지 못했다
+quest.expired,의뢰 「{name}」은(는) 기한이 지났다.
+quest.town_guard,마을 경비병
+quest.scout_rumor,조사한 소문: {text}
+quest.well_nightmare,용병단 전원의 카드에 「악몽」이 1장씩 더해졌다.
+quest.client_name,의뢰인 상인
+quest.fail.client_fell,의뢰인이 쓰러졌다
+quest.fail.client_lost,의뢰인을 지켜 내지 못했다
+quest.fail.no_hold,버티지 못했다
+quest.fail.hostage_fell,인질이 쓰러졌다
+quest.fail.no_rescue,구해 내지 못했다
+quest.fail.witness_fled,증인을 놓쳤다
+quest.barrow_prize_title,무덤 깊은 곳의 물건
+quest.barrow_prize,무덤 깊은 곳에서 물건을 1개 가져갈 수 있다 (야영에서 3개 중에서 고른다).
+quest.barrow_curse,비품 「{name}」이(가) 붙었다 (뺄 수 없다). 밤새 누군가가 이름을 부르고 있었다.
+quest.fail.barrow_retreat,무덤 깊은 곳에서 되돌아갔다
+quest.fail.guards,경비병에게 쫓겨났다
+quest.guards_barred,경비병에게 쫓겨났다. {town}에는 들어갈 수 없다.
+quest.hunt_progress,토벌 「{name}」 {count}／{need}
+quest.fail.parcel_stolen,봉인한 짐을 도둑맞았다
+quest.hostage_full,"구한 사람이 용병단에 들어오고 싶어 했지만, 용병단이 가득 차서 거절했다."
+quest.hostage_joined_at,{where} (구해 낸 인질)
+quest.hostage_joined,구한 {name}이(가) 용병단에 들어왔다 (★1).
+quest.raid_loot,마을 상점에서 빼앗았다 (가치 합계 {worth}): {list}
+quest.raid_nothing,아무것도 없었다
+quest.fail.dest_lost,배달처 마을에는 더 이상 갈 수 없다
+quest.lend.back_cancel,빌려준 {name}이(가) 돌아왔다 (의뢰는 그만뒀다. 보수는 없다).
+quest.lend.back,빌려준 {name}이(가) 돌아왔다 (전공 ＋{amount}).
+quest.lend.line,"{name} (대여 중, 앞으로 {count}전)"
+quest.line.named,{kind} 「{name}」
+quest.line.bounty,현상범 「{name}」
+quest.line.count,{count}／{need}
+quest.line.battles,앞으로 {count}전
+quest.line.dest,배달처 {town}
+quest.line.stolen,짐을 도둑맞았다
+quest.line.captive,포로를 데리고 있다
+quest.line.towns,앞으로 마을 {count}
+quest.detail.deposit,선금 {deposit}은(는) 받았다. 완수하면 나머지 {rest}.
+quest.detail.reward,보수 {reward}.
+quest.detail.deadline,기한: 마을에 앞으로 {count}번 도착할 때까지.
+quest.flavor,"""{text}"""
+quest.goal.bounty,현상범 「{name}」을(를) 쓰러뜨린다
+quest.goal.capture,"수배자를 항복시켜 붙잡고, 다음 마을에서 넘긴다"
+quest.goal.escort,다음 전투에서 의뢰인을 지켜 낸다
+quest.goal.courier,봉인한 짐을 {town}까지 나른다
+quest.some_town,지정된 마을
+quest.goal.hunt,{faction}을(를) {count}체 쓰러뜨린다
+quest.some_faction,지정된 세력
+quest.goal.scout,지정된 사건 칸으로 간다
+quest.goal.defend,그 전투에서 {turns}턴 버틴다
+quest.goal.lend,용병단 1명을 {battles}전 동안 영주에게 빌려준다
+quest.goal.rescue,인질을 살린 채로 적을 전부 쓰러뜨린다
+quest.goal.duel,일대일로 이긴다 (5승으로 특별한 물건과 별명)
+quest.goal.raid,다음에 도착한 마을을 습격해 상점 물건을 빼앗는다
+quest.goal.witness,그 전투의 「증인」을 쓰러뜨리고 이긴다
+quest.goal.well,지정된 사건 칸에서 우물에 독을 넣는다
+quest.goal.grave,「무덤 깊은 곳」의 언데드 강적에게 이긴다
+quest.penalty.raid,"그 마을은 쓸 수 없게 되고, 그 뒤 2개 마을에서 경비병이 습격해 온다"
+quest.penalty.witness,마을에 2번 도착할 때까지 전투에 추격자 정예가 더해진다
+quest.penalty.well,전원의 카드에 「악몽」
+quest.penalty.grave,저주의 비품 「죽은 자의 속삭임」
+quest.rule.bounty,그 전투의 적 1체가 이름이 붙은 정예 (왕관 「현상금이 걸린」)가 된다. 쓰러뜨리면 현상금.
+quest.rule.capture,인간 수배자를 항복시켜 포로 (몸값)로 삼으면 다음 마을에서 넘기고 보수. 쓰러뜨려 버리면 그 자리에서 반값.
+quest.rule.escort,"다음 전투 1회, 의뢰인 (HP {hp}. 싸울 수 없다)이 대열 맨 뒤에 더해진다. 이기고 의뢰인이 살아 있으면 성공."
+quest.rule.courier,봉인한 짐 (짐칸 {slots}개를 쓴다. 팔 수 없다)을 {town}에 배달한다. 도둑맞으면 훔친 적을 쓰러뜨리면 돌아온다.
+quest.rule.hunt,{faction}을(를) {count}체 쓰러뜨린다 (받은 뒤부터 센다). 다 모인 전투 후 그 자리에서 보수.
+quest.rule.scout,지정된 사건 칸으로 가면 그 자리에서 보수와 소문 1개 (사건은 평소대로 일어난다).
+quest.rule.defend,그 전투가 방어전이 된다 (적이 1체 많다). {turns}턴 버티면 승리 (전부 쓰러뜨려도 승리). 계약금에 더해 보수.
+quest.rule.lend,용병단 1명을 다음 {battles}전 동안 영주에게 빌려준다 (싸우지 않는다・일당 없음・죽지 않는다). 돌아오면 보수와 전공 ＋{amount}.
+quest.rule.rescue,"그 전투 적 열의 2번째에 묶인 인질 (HP {hp}). 단일 대상 공격으로는 고를 수 없지만, 전체 공격이나 움직이는 효과는 맞는다. 적을 전부 쓰러뜨리고 인질이 살아 있으면 성공."
+quest.rule.duel,"받으면 곧바로 이 마을에서 일대일. 덱은 그 용병의 카드만. 져도 죽지 않는다 (HP 1로 돌아온다). 이길 때마다 상대가 강해지고, 5승으로 특별한 물건과 별명."
+quest.rule.raid,"다음에 도착한 마을에서 마을 경비병과 싸운다. 이기면 상점 물건의 절반을 빼앗는다. 벌: 그 마을은 쓸 수 없게 되고, 그 뒤 2개 마을에서 들어갈 때마다 경비병이 습격해 온다 (이겨도 전공 ＋1뿐, 가격 1.8배)."
+quest.rule.witness,그 전투의 「증인」을 쓰러뜨리고 이기면 골드 {reward}. 벌: 그곳에 도착하면 마을에 2번 도착할 때까지 전투에 추격자 정예가 1체 더해진다.
+quest.rule.well,지정된 사건 칸에서 우물에 독을 넣는다. 골드 {reward}. 벌: 전원의 카드에 「악몽」 (쓸 수 없는 카드. 휴식처의 「덜어내기」로 뺄 수 있다).
+quest.rule.grave,지정된 「무덤 깊은 곳」 (황금 유해와 순장자. 언데드 강적)에서 이기면 골드 {reward}와 진귀한 무덤의 물건을 3개 중 1개. 벌: 저주의 비품 「죽은 자의 속삭임」 (전투 시작에 누군가 1명이 기절. 뺄 수 없다).
+quest.poster.where,{steps}칸 앞의 {kind} {skulls}
+quest.poster.count,{count}체
+quest.poster.next_battle,다음 전투 1회
+quest.poster.lend,1명을 {battles}전
+quest.poster.next_town,다음에 도착한 마을
+quest.poster.duel,{line} (연승 {wins}／{need})
+quest.poster.reward,보수 골드 {gold}
+quest.poster.half_shop,상점 물건의 절반
+quest.poster.deposit,(선금 {gold})
+quest.poster.line,{where}　{pay}
+quest.poster.duel_note,상대의 직종은 고르는 용병의 ★로 정해진다.
+quest.poster.dirty,더러운 일 (선금 없음). 손을 댄 시점에 벌: {penalty}
+quest.poster.deposit_note,선금 {deposit}. 스스로 그만두면 {name} ({count}회째): {penalty}
+quest.poster.deadline,기한: 이 마을을 떠난 뒤 마을에 {count}번 도착할 때까지.
+quest.bullet,・
+quest.badge.ban_left,(앞으로 마을 {count})
+quest.badge.worst,이보다 무거운 벌은 없다
+quest.badge.broken,{name} ({count}회)
+quest.badge.broken_tip,{name} ({count}회)\n현재 걸려 있는 벌:\n{list}\n{next}
+quest.badge.guards,경비병의 추격: 앞으로 마을 {count}
+quest.badge.guards_tip,마을을 습격했다. 다음에 방문하는 {count}개 마을에서 들어갈 때 경비병이 습격해 온다 (이겨도 전공 ＋1뿐. 그 마을의 가격은 1.8배).
+quest.badge.pursuers,추격자: 앞으로 마을 {count}
+quest.badge.pursuers_tip,증인을 제거했다. 마을에 앞으로 {count}번 도착할 때까지 전투에 추격자 정예가 1체 더해진다.
+quest.badge.streak,연승 {wins}
+quest.badge.streak_tip,일대일 대결 연승 {wins}／{need}. {note}
+quest.badge.streak_next,다음 마을에도 일대일 대결 게시물이 반드시 붙는다.
+quest.kind.default,의뢰
+map.kind_texts.world_end,이 지도의 종점. 무엇이 기다리는지는 가 보기 전까지 모른다.
+quest.wanted.last,지명 수배는 이 마을까지. 다음 마을부터는 경비병에게 쫓기지 않는다.
+quest.badge.wanted,지명 수배: 앞으로 {count}마을
+quest.badge.wanted_tip,상점에서 2번째 물건을 슬쩍했다 (손버릇). 다음에 방문하는 {count}개 마을에서 들어갈 때 마을 경비병이 습격해 온다 (이기면 들어갈 수 있다).
+run.income_kinds.head,수급을 팔았다
+run.income_kinds.war_chest,군자금 상자 내용물
+run.expense_kinds.momentum,기세를 샀다
+map_screen.at_entrance_town,입구에 있다. 이 지도는 마을에서 시작한다. 마을을 나선 곳에서 길이 갈라진다.
+map_screen.shortcut_count,샛길 {count}／{max}
+map_screen.shortcut_node,샛길로 갈 수 있다 (쓰면 남은 수 {left})
+map_screen.shortcut_head,샛길을 쓴다 (현재 {left})
+map_screen.shortcut_body,{place}(으)로 샛길로 나아간다. 선으로 이어져 있지 않아도 갈 수 있다.\n샛길이 1개 줄어든다 ({now} → {after}).
+map_screen.shortcut_yes,샛길로 나아간다
+map_screen.quest_lost_word,의뢰
+quest.no_road,의뢰 「{name}」: 행선지를 지나쳤다. 벌 없이 사라졌다.
+quest.lost_by,이 길로 가면 의뢰 「{name}」이(가) 사라진다 (행선지를 지나친다. 벌 없음)
+quest.need_way,이 길로 가면 의뢰 「{name}」에는 샛길이 필요하다 (현재 {count})
+quest.poster.where_side,{steps}칸 앞・{side}의 {kind} {skulls}
+quest.poster.need_way,(샛길이 필요하다)
+quest.poster.need_way_note,선으로는 이어져 있지 않다. 샛길로 들를 수 있다 (현재 {count}).
+quest.side.left,왼쪽
+quest.side.middle,가운데
+quest.side.right,오른쪽
+quest.map.button,지도에서 보기
+quest.map.button_short,지도
+quest.map.button_tip,이 의뢰의 행선지를 지도에서 본다
+quest.map.here,현재 위치
+quest.map.target,행선지
+quest.map.dest,배달처
+quest.map.legend,빛나는 고리가 행선지. 밝은 선이 지금 있는 곳에서의 길.
+quest.map.no_line,선으로는 이어져 있지 않다. 샛길로 들를 수 있다 (현재 {count}).
+quest.map.no_spot,이 의뢰는 지도의 행선지를 가리키지 않는다.
+quest.map.row_tip,누르면 행선지를 지도에서 본다
+quest.with_shortcut,　{text}
+quest.poster.shortcut,・샛길 1
+quest.detail.shortcut,완수하면 샛길을 1개 (배달처 땅의 사람에게 길을 묻는다).
+quest.duel.shortcut,진 상대가 길을 알려 주었다. {text}
+shortcut.full,샛길은 더 가질 수 없다 ({max}개까지)
+shortcut.gained,샛길 ＋1 (현재 {count})
+shortcut.from,{from}: {text}
+shortcut.from_background,{name} ({background})
+map_screen.peek,(보기만 하는 중. 누르면 오른쪽 칸에 고정한다)
+map_screen.master_mark,정예가 일품 「{item_name}」을(를) 갖고 있다. 쓰러뜨리면 손에 넣는다
+setup.pick.title,{n}번째 고르기
+setup.pick.note,★1 직업 중 1개. 소질은 계통마다 정해져 있다 (나쁜 소질은 없음)
+setup.pick.line,{line} 계통\n소질 {trait}
+setup.pick.choose,고르기
+setup.pick.change,바꾸기
+setup.pick.empty,{n}번째\n(아직)
+setup.pick.need,3명을 고를 때까지 출발할 수 없다
+setup.pick.closed,아직 열리지 않은 계통: {list}
+map_screen.promise,◆ 약속: 
+map_screen.promise_tip,약속: 
+map_screen.trade_part,\n교역품: 
+map_screen.win_part,\n이기면 
+map_screen.win_prefix,이기면　
+quest.detail.penalty,벌: 
+quest.badge.next,다음에 깨면: 
+ledger.sep.wide,　
+map_screen.wide_space,　
+quest.sep.wide,　
+options.sep.list,", "
+ledger.sep.list,", "
+setup.sep.list,", "
+tally.sep.list,", "
+quest.sep.list,", "
