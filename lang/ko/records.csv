@@ -1,0 +1,669 @@
+key,ko
+records.world_steps.1.rumor,산 너머에서 녹색 피부 부족이 움직이기 시작한 모양이다.
+records.world_steps.2.rumor,북쪽 묘소에서 죽은 자가 걸어 다닌다고 한다.
+records.world_steps.3.rumor,북쪽 바다에 낯선 배가 나타났다고 한다.
+records.world_steps.4.rumor,"숲 깊은 곳에서 옛 신을 모시는 자들이 늘고, 산에서는 용이 깨어났다고 한다."
+medal.first_blood.name,첫 출전
+medal.first_blood.text,처음으로 첫 중간 보스 (선봉)를 쓰러뜨린다
+medal.dragon_slayer.name,용 사냥꾼
+medal.dragon_slayer.text,용의 각성을 클리어
+medal.banner_breaker.name,깃발 꺾기
+medal.banner_breaker.text,흑기단의 내습을 클리어
+medal.tribe_bane.name,부족 섬멸
+medal.tribe_bane.text,녹색 피부의 대이동을 클리어
+medal.grave_keeper.name,묘지기
+medal.grave_keeper.text,죽은 자의 행진을 클리어
+medal.four_calamities.name,네 가지 재앙
+medal.four_calamities.text,네 가지 재앙을 모두 클리어
+medal.defy_king.name,왕에게 활을 겨누다
+medal.defy_king.text,왕국군 본진에 이긴다
+medal.surpass_self.name,자신을 넘어서다
+medal.surpass_self.text,거울의 용병단에 이긴다
+medal.serpent_slayer.name,뱀 사냥꾼
+medal.serpent_slayer.text,대지를 감는 뱀을 토벌한다
+medal.serpent_calmed.name,잠재운 자
+medal.serpent_calmed.text,처음으로 대지를 감는 뱀을 잠재운다
+medal.second_lullaby.name,두 번째 자장가
+medal.second_lullaby.text,대지를 감는 뱀을 2번 잠재운다
+medal.deep_sleep.name,깊은 잠
+medal.deep_sleep.text,난이도 10 이상에서 대지를 감는 뱀을 잠재운다
+medal.calmed_today.name,오늘도 잠재웠다
+medal.calmed_today.text,난이도 20에서 대지를 감는 뱀을 잠재운다
+medal.no_losses.name,전원 생환
+medal.no_losses.text,아무도 전사시키지 않고 클리어
+medal.chosen_few.name,소수 정예
+medal.chosen_few.text,용병단이 3명 이하인 상태로 최종 보스에게 이긴다
+medal.lone_wolf.name,외로운 늑대
+medal.lone_wolf.text,출신 「외로운 늑대」로 클리어
+medal.veterans.name,역전
+medal.veterans.text,★5 용병을 3명 이상 데리고 클리어
+medal.miser.name,수전노
+medal.miser.text,소지금 300 이상으로 클리어
+medal.hardened.name,백전노장
+medal.hardened.text,난이도 5 이상으로 클리어
+medal.red_forever.name,내일도 적자
+medal.red_forever.text,난이도 20으로 클리어
+medal.frontier_crossed.name,거친 변경을 넘었다
+medal.frontier_crossed.text,난이도 10 이상으로 클리어
+medal.war_crossed.name,전란을 넘었다
+medal.war_crossed.text,난이도 15 이상으로 클리어
+medal.trial_crossed.name,신들의 시험을 넘었다
+medal.trial_crossed.text,난이도 20으로 클리어
+medal.debt_victory.name,적자인 채로 개선
+medal.debt_victory.text,소지금이 적자인 채로 클리어
+medal.in_the_black.name,흑자
+medal.in_the_black.text,한 번도 적자가 되지 않고 클리어
+medal.deadbeat.name,떼먹기
+medal.deadbeat.text,빚쟁이를 쫓아낸다
+medal.full_conquest.name,전체 제패
+medal.full_conquest.text,제패표 (출신 × 재앙)의 20칸을 모두 채운다
+medal.path_shield.name,기사의 명예
+medal.path_shield.text,방패의 길 ★5를 데리고 클리어
+medal.path_sword.name,검호
+medal.path_sword.text,검의 길 ★5를 데리고 클리어
+medal.path_axe.name,피에 취하다
+medal.path_axe.text,도끼의 길 ★5를 데리고 클리어
+medal.path_spear.name,창의 극치
+medal.path_spear.text,창의 길 ★5를 데리고 클리어
+medal.path_banner.name,깃발 아래에
+medal.path_banner.text,깃발의 길 ★5를 데리고 클리어
+medal.path_lance.name,질풍
+medal.path_lance.text,기병의 길 ★5를 데리고 클리어
+medal.path_bow.name,백발백중
+medal.path_bow.text,강궁의 길 ★5를 데리고 클리어
+medal.path_shadow.name,어둠에 숨다
+medal.path_shadow.text,그림자의 길 ★5를 데리고 클리어
+medal.path_sniper.name,마탄
+medal.path_sniper.text,저격의 길 ★5를 데리고 클리어
+medal.nine_paths.name,아홉 갈래 길
+medal.nine_paths.text,길의 훈장을 9개 모두 얻는다
+medal.hunt_bandit.name,도적 사냥
+medal.hunt_bandit.text,산적을 누계 50체 쓰러뜨린다
+medal.hunt_beast.name,짐승 사냥
+medal.hunt_beast.text,짐승을 누계 50체 쓰러뜨린다
+medal.hunt_greenskin.name,녹색 피부 사냥
+medal.hunt_greenskin.text,녹색 피부를 누계 50체 쓰러뜨린다
+medal.hunt_undead.name,무덤 파헤치기
+medal.hunt_undead.text,언데드를 누계 50체 쓰러뜨린다
+medal.hunt_north.name,북방의 방패
+medal.hunt_north.text,북방민을 누계 50체 쓰러뜨린다
+medal.hunt_cult.name,이단 사냥
+medal.hunt_cult.text,이단의 무리를 누계 50체 쓰러뜨린다
+medal.big_game.name,거물 사냥
+medal.big_game.text,단계 5의 적을 1체 쓰러뜨린다 (도적 기사・식인곰・트롤・무덤의 주인・수령・옛 신의 사제)
+medal.big_game_all.name,거물 총집합
+medal.big_game_all.text,단계 5의 적 6종류를 모두 쓰러뜨린다
+medal.witch_hunter.name,마녀 사냥
+medal.witch_hunter.text,숲의 마녀를 쓰러뜨린다
+medal.vampire_slayer.name,흡혈귀 사냥꾼
+medal.vampire_slayer.text,흡혈귀를 쓰러뜨린다
+medal.exorcist.name,사령 퇴치
+medal.exorcist.text,사령술사를 쓰러뜨린다
+medal.knows_magic.name,마를 아는 자
+medal.knows_magic.text,마녀 사냥・흡혈귀 사냥꾼・사령 퇴치를 모두 얻는다
+medal.plunder.name,노획
+medal.plunder.text,적에게서 무기를 누계 10개 빼앗는다
+medal.bounty_hunter.name,현상금 사냥꾼
+medal.bounty_hunter.text,현상범을 누계 10명 쓰러뜨린다
+medal.no_escape.name,놓치지 않는다
+medal.no_escape.text,좀도둑을 도망치기 전에 쓰러뜨린다
+medal.retreat_win.name,도망이 이기는 길
+medal.retreat_win.text,전투에서 도망쳐 내고 그 도전을 클리어한다
+medal.trader.name,장사 수완
+medal.trader.text,한 번의 도전에서 교역 이익이 300을 넘는다
+medal.captor.name,생포
+medal.captor.text,한 번의 도전에서 항복한 적을 3명 붙잡는다 (몸값)
+medal.swarm_slayer.name,무리 사냥
+medal.swarm_slayer.text,적 5체의 무리에게 아무도 전사시키지 않고 이긴다
+medal.clean_sweep.name,일망타진
+medal.clean_sweep.text,1턴 안에 적을 3체 쓰러뜨린다
+medal.head_hunter.name,대장의 목
+medal.head_hunter.text,보스전에서 졸개를 1체도 쓰러뜨리지 않고 두목을 쓰러뜨린다
+medal.tireless.name,지칠 줄 모름
+medal.tireless.text,피로가 5장 이상 있는 상태로 전투에서 이긴다
+medal.by_a_thread.name,종이 한 장 차이
+medal.by_a_thread.text,생존자가 1명뿐이고 HP 5 이하로 전투에서 이긴다
+medal.three_arrows.name,세 개의 화살
+medal.three_arrows.text,방패・창・활의 3계통이 갖춰진 용병단으로 클리어
+medal.from_the_ranks.name,밑바닥부터
+medal.from_the_ranks.text,★1로 합류한 용병을 ★5까지 키운다
+medal.relic_collector.name,명품 수집
+medal.relic_collector.text,명품을 모두 개방한다
+medal.old_hand.name,노련한 용사
+medal.old_hand.text,도전을 10회 마친다
+medal.commander.name,역전의 단장
+medal.commander.text,도전을 30회 마친다
+medal.hill_of_graves.name,묘비의 언덕
+medal.hill_of_graves.text,전사자가 누계 50명에 달한다
+medal.learned.name,박식
+medal.learned.text,도감을 50% 채운다
+medal.living_dictionary.name,살아 있는 사전
+medal.living_dictionary.text,도감을 100% 채운다
+medal.make_a_name.name,이름을 떨치다
+medal.make_a_name.text,처음으로 용병에게 별명이 붙는다
+medal.named_company.name,이름 있는 용병단
+medal.named_company.text,별명을 가진 용병을 3명 데리고 클리어
+medal.legend.name,전설
+medal.legend.text,17종류의 별명을 모두 본다
+medal.lay_to_rest.name,애도
+medal.lay_to_rest.text,예전의 동료를 1명 잠재운다
+medal.memorial.name,공양
+medal.memorial.text,예전의 동료를 10명 잠재운다
+medal.vow_few.name,소수의 맹세
+medal.vow_few.text,소수의 맹세를 지키고 클리어
+medal.vow_poverty.name,청빈의 맹세
+medal.vow_poverty.text,청빈의 맹세를 지키고 클리어
+medal.vow_recruits.name,신병의 맹세
+medal.vow_recruits.text,신병의 맹세를 지키고 클리어
+medal.vow_one_line.name,단일 계통의 맹세
+medal.vow_one_line.text,단일 계통의 맹세를 지키고 클리어
+medal.vow_bare.name,맨손의 맹세
+medal.vow_bare.text,맨손의 맹세를 지키고 클리어
+medal.vow_no_rest.name,휴식 금지의 맹세
+medal.vow_no_rest.text,휴식 금지의 맹세를 지키고 클리어
+medal.vow_no_deaths.name,불살생의 맹세
+medal.vow_no_deaths.text,불살생의 맹세를 지키고 클리어
+medal.vow_no_debt.name,무차입의 맹세
+medal.vow_no_debt.text,무차입의 맹세를 지키고 클리어
+medal.vow_no_fit.name,개조 금지의 맹세
+medal.vow_no_fit.text,개조 금지의 맹세를 지키고 클리어
+medal.vow_no_refill.name,보충 금지의 맹세
+medal.vow_no_refill.text,보충 금지의 맹세를 지키고 클리어
+medal.vow_no_notable.name,이름을 구하지 않는 맹세
+medal.vow_no_notable.text,이름을 구하지 않는 맹세를 지키고 클리어
+medal.three_vows.name,세 가지 맹세
+medal.three_vows.text,3개 이상의 맹세를 동시에 지키고 클리어
+records.opened_filters.0.0,전부
+records.opened_filters.1.0,비품
+records.opened_filters.2.0,장비
+records.opened_filters.3.0,카드
+records.opened_filters.4.0,출신
+records.opened_filters.5.0,그 밖
+records.hidden_hints.greenskin.0,「{p0}」을(를) 헤쳐 나온 용병단이 「{p1}」을(를) 데리고 「{p2}」을(를) 쓰러뜨린다
+records.hidden_hints.greenskin.1.0.1,녹색 피부의 대이동
+records.hidden_hints.greenskin.1.1.1,글릭
+records.hidden_hints.greenskin.1.2.1,선봉
+records.hidden_hints.deserters.0,「{p0}」에서 「{p1}」을(를) 격파한다
+records.hidden_hints.deserters.1.0.1,대지의 끝
+records.hidden_hints.deserters.1.1.1,왕국군 본진
+records.hidden_hints.dead_band.0,「{p0}」 의뢰를 완수한다
+records.hidden_hints.dead_band.1.0.1,도굴
+records.hidden_hints.debtors.0,「{p0}」 빌린 채로 「{p1}」
+records.hidden_hints.debtors.1.0.1,빌릴 수 있는 만큼
+records.hidden_hints.debtors.1.1.1,재앙을 물리친다
+records.hidden_hints.heretics.0,"세계의 확장이 최대 (4)일 때, 「{p0}」을(를) 한 명도 해치지 않고 「{p1}」을(를) 쓰러뜨린다"
+records.hidden_hints.heretics.1.0.1,이단의 무리
+records.hidden_hints.heretics.1.1.1,선봉
+records.line_lock_text,네 가지 재앙을 물리친다
+tally.merc_bests.0.1,가장 많은 피해를 낸
+tally.merc_bests.1.1,가장 많은 적을 쓰러뜨린
+tally.merc_bests.2.1,가장 많은 공격을 받은
+tally.merc_bests.3.1,가장 많이 지킨
+tally.merc_bests.4.1,가장 오래 싸운
+tally.merc_units.dealt,피해
+tally.merc_units.kills,체
+tally.merc_units.taken,피해
+tally.merc_units.guard,막음
+tally.merc_units.fights,전
+tally.card_bests.0.1,가장 많이 쓴 카드
+tally.card_bests.1.1,가장 많은 피해를 낸 카드
+tally.card_bests.2.1,가장 많이 쓴 기술
+run_end.tabs.0,결과
+run_end.tabs.1,용병단의 발자취
+run_end.tabs.2,성적
+run_end.tabs.3,회계
+run_end.tabs.4,명성과 개방
+codex.relic_veil,천 년 전의 물건은 아직 어딘가에 잠들어 있다
+records.load.fresh,기록을 읽을 수 없었고 사본도 없었다. 새 기록으로 시작한다 (읽을 수 없던 파일은 이름을 바꿔 남겼다).
+records.load.from_backup,기록을 읽을 수 없어 하나 전의 사본에서 되돌렸다 (읽을 수 없던 파일은 이름을 바꿔 남겼다).
+records.load.missing,기록 파일을 찾을 수 없어 사본에서 되돌렸다.
+records.team_member,{name} ({job})
+records.serpent_noted,용병단 기록에 남았다: 대지를 감는 뱀을 잠재웠다.
+records.fame.map4_squares,4번째에서 나아간 칸 {count}
+records.fame.gate_calmed,을(를) 잠재웠다
+records.fame.gate_beaten,에 이겼다
+records.fame.difficulty,난이도 {level}
+records.slayer.poison,독
+records.slayer.mirror,거울의 용병단
+records.slain_by,　{who}에게 당했다
+records.raised.card,{path}의 카드가 1장 나돌게 되었다: {card}
+records.raised.card_text,{path}의 카드
+records.head.new_circulation,새로 나돌게 되었다
+records.raised.cause,{path} 용병을 ★5까지 키웠다
+records.medal_notice,훈장: {name}
+records.head.medal,훈장을 얻었다
+records.cause.medal,훈장 「{name}」
+records.cause.before,전부터 열려 있었다
+records.head.new_crown,적에게 새 왕관이 붙게 되었다
+records.difficulty_name,난이도 {level}
+records.head.difficulty,난이도 {level}을(를) 고를 수 있게 되었다
+records.head.new_origin,새로운 출신
+records.line_name,새로운 병종 「{line}」
+records.period,.
+records.head.new_line,새로운 병종을 고용할 수 있게 되었다
+records.taught_text,배우는 기술 ({line}와(과) 짝을 이룬다). 수련장이나 사건에서 배울 수 있다.
+records.head.taught,배우는 기술이 수련장에 진열되게 되었다
+records.vows_name,맹세
+records.vows_text,도전 준비에서 자신에게 제약을 걸고 도전할 수 있다. 끝까지 지키면 훈장.
+records.head.vows,맹세를 세울 수 있게 되었다
+records.cause.cleared_at,난이도 {level}(으)로 클리어했다
+records.notice.new_relic,새로운 명품이 나돌게 되었다: {name}
+records.cause.vanguard,선봉을 쓰러뜨렸다
+records.notice.world,소문: {rumor} ({what}이(가) 나타나게 되었다)
+records.notice.origin,새로운 출신을 고를 수 있게 되었다: 「{name}」 (도전 준비에서 고를 수 있다)
+records.cause.prev_origin,하나 전의 출신으로 도전을 1회 마쳤다
+records.notice.line,새로운 병종을 고용할 수 있게 되었다: 「{line}」 ({how})
+records.cause.four_text,네 가지 재앙을 물리쳤다.
+records.cause.four,네 가지 재앙을 물리쳤다
+records.notice.vows,맹세를 세울 수 있게 되었다 (도전 준비에서 자신에게 제약을 걸고 도전할 수 있다. 끝까지 지키면 훈장)
+records.cause.first_clear,처음으로 클리어했다
+records.unknown,???
+records.notice.hidden_origin,어딘가에서 다른 용병단이 이름을 걸었다: 「{name}」 (도전 준비에서 고를 수 있다)
+records.cause.hidden,숨겨진 조건을 채웠다
+records.fame_unlock.supply,비품 「{name}」: {text}
+records.fame_unlock.crown,왕관 「{name}」: {text}
+records.line_unlock,{names}이(가) 고용 후보・주점・사건에 나오게 되었다
+records.sep.dot,・
+records.lock.fame,명성 Lv.{level}
+records.lock.medal,훈장: {name}
+records.fame.squares,나아간 칸 {count}
+records.fame.elites,정예 {count}체
+records.fame.storyteller_bow,이야기꾼의 활
+records.fame.spared,놓아준 적 {count}명
+records.fame.duel,일대일 대결 연승
+records.fame.vanguard,선봉을 쓰러뜨렸다
+records.fame.warlord,중간 보스를 쓰러뜨렸다
+records.fame.final,최종 보스를 쓰러뜨렸다
+records.fame.vows,맹세 {count}개 (＋{percent}%)
+records.fame.helps,도움 {count}개 (−{percent}%)
+records.fame.epithets,별명 ({list})
+records.cause.fame,명성 Lv {level}
+records.notice.fame,명성이 올랐다. 나돌게 되었다: {what}
+records.unlocks.world,■ 세계의 확장　{world} / {last} (첫 중간 보스를 쓰러뜨린 도전이 끝날 때마다 1개 넓어진다)
+records.unlocks.relics,■ 명품　{have} / {all} (첫 중간 보스를 쓰러뜨린 도전이 끝날 때마다 1개 나돈다)
+records.unlocks.difficulty,■ 난이도　{level}까지 고를 수 있다 (클리어하면 다음 단계가 열린다)
+records.unlocks.fame,■ 명성　Lv.{level} / {levels} (도전이 끝날 때마다 나아간 곳까지의 점수가 들어온다. 이기든 지든 쌓인다)
+records.unlocks.fame_next,　다음 Lv까지 앞으로 {left}점 →　{what}
+records.unlocks.fame_level,　{mark} Lv.{level}: {what}
+records.mark.locked,・
+records.unlocks.lines,■ 새로운 병종 ({how})
+records.unlocks.line,　{mark} {line}
+records.unlocks.medal_supplies,■ 훈장으로 나도는 비품
+records.unlocks.medal_supply,　{mark} 훈장 「{medal}」 ({text}) → 비품 「{supply}」
+records.unlocks.path_cards,■ 길의 카드 (처음에는 {count}장. 그 길의 용병을 ★5까지 키울 때마다 1장씩 늘어난다)
+records.unlocks.path_card,　{path}　{have} / {all}장
+records.goal.medal_close,훈장 「{name}」까지 조금 남았다 ({text}: {now} / {need})
+records.goal.fame,명성: 다음 Lv까지 앞으로 {left}점 (열리는 것은 {what})
+records.goal.medal_supply,훈장 「{name}」 ({text})을(를) 얻으면 비품 「{supply}」이(가) 나돈다
+records.goal.world,첫 중간 보스를 쓰러뜨리면 세계가 넓어진다 (아직 보지 못한 세력이 앞으로 {count}개)
+records.goal.difficulty,난이도 {level}을(를) 클리어하면 난이도 {next}을(를) 고를 수 있게 된다
+records.goal.grid,제패표: 「{origin}」(으)로 「{calamity}」을(를) 아직 클리어하지 않았다
+records.goal.path,{path} 용병을 아직 ★5까지 키우지 않았다
+records.goal.codex,도감: 현재 세계에 아직 만나지 않은 적이 {count}종류 있다 (도감 {percent}%)
+records.notables_back,상처가 나은 자가 다시 주점에 얼굴을 내밀게 되었다: {names}
+records_screen.none_yet,아직 없다
+records_screen.fastest,　　최단 클리어: {time}
+records_screen.stats,도전 {runs}회　　클리어 {clears}회　　클리어한 최고 난이도: {best}\n재앙별 클리어: {per_calamity}\n{world}
+records_screen.unknown,???
+records_screen.world_full,모든 세력과 재앙이 나타나 있다.
+records_screen.world_next,첫 중간 보스를 쓰러뜨린 도전을 마치면 세계가 넓어진다.
+records_screen.world,세계의 확장 {world} / {last} (세력: {factions})　{next}
+records_screen.wiped_at,{battle}번째 전투에서 전멸
+records_screen.wiped_place,{place}에서 전멸 ({battle}번째 전투)
+records_screen.wiped_word,전멸
+records_screen.gave_up_word,포기했다
+records_screen.cleared,클리어
+records_screen.with_aid,(도움 있음)
+records_screen.fastest_mark,(최단)
+records_screen.run_title,{origin}　{calamity}　난이도 {level}　{result}　생존 {alive}명・전사 {dead}명　{time}
+records_screen.unknown_short,?
+records_screen.vows,맹세: 
+records_screen.helps,도움 있음: 
+records_screen.stats_head,성적
+records_screen.survivors,생존자
+records_screen.no_survivors,생존자는 없다
+records_screen.survivor_line,{name} ({job} {stars})　살아남은 전투 {battles}
+records_screen.sep.dot,・
+records_screen.fallen,전사자
+records_screen.no_fallen,전사자는 없다
+records_screen.fallen_line,{name} ({job} {stars})　살아남은 전투 {battles}　{battle}번째 전투에서 전사
+records_screen.indent,　　{text}
+records_screen.fled_trade,도망쳐 낸 전투 {fled}　　교역 이익 {sign}{amount}
+records_screen.plus,＋
+records_screen.captured_spared,　　붙잡은 적 {captured}　　놓아준 적 {spared}
+records_screen.dirty,더러운 일: {list}
+records_screen.omens,징조 {have}／{need}{extra}
+records_screen.omens_extra,(남음 {count})
+records_screen.supplies,비품: {list}
+records_screen.journey,용병단의 발자취
+records_screen.journey_line,{name}　{from_job} {from_stars} → {job} {stars}　살아남은 전투 {battles}　쓰러뜨린 적 {kills}{end}
+records_screen.back,◀ 타이틀로
+records_screen.title,용병단의 기록
+records_screen.dev_unlock,개발자용: 전부 개방
+records_screen.dev_erase,개발자용: 기록 지우기
+records_screen.tab.summary,요약
+records_screen.tab.medals,훈장 {have} / {all}
+records_screen.tab.unlocks,개방
+records_screen.tab.conquest,제패표
+records_screen.tab.history,과거의 도전
+records_screen.fame_head,명성 Lv.{level}　{next}
+records_screen.fame_next,다음 Lv까지 {now} / {need}점
+records_screen.fame_all,모든 Lv에 도달했다
+records_screen.totals,전사자 누계 {fallen}명　　적에게서 빼앗은 무기 {looted}개　　잠재운 예전 동료 {rested}명　　도망쳐 낸 전투 {fled}　　붙잡은 적 {captured}
+records_screen.relics_head,명품 (도전에서 첫 중간 보스를 쓰러뜨릴 때마다 1개 나돌게 된다)
+records_screen.relic_line,{name} ({effects})
+records_screen.medal_line,{name} ({text})
+records_screen.medal_progress,　{now} / {need}
+records_screen.medal_supply,　→ 얻으면 비품 「{name}」이(가) 나돌게 된다
+records_screen.medal_group,{group}　{have} / {all}
+records_screen.grid_cell,난이도 {level}
+records_screen.grid_head,출신 × 재앙　{have} / {all}칸 (클리어한 최고 난이도. 커서를 올리면 마지막으로 클리어한 용병단의 면면)
+records_screen.last_team,마지막으로 클리어한 용병단\n
+records_screen.serpent_team,뱀을 잠재운 용병단 ({count}회)\n{team}
+records_screen.paths_head,길 (★5까지 키움 / 그 길의 용병을 데리고 클리어)
+records_screen.path_line,{path}　키움 {raised}　클리어 {cleared}
+records_screen.done_mark,완료
+records_screen.no_history,아직 도전 기록이 없다. 도전이 끝나면 (클리어・전멸・포기) 여기에 남는다.
+run_end.view_all,한꺼번에 보기
+run_end.next,다음 ({now}／{all})
+run_end.close_count,닫기 ({now}／{all})
+run_end.opened_title,이번 도전에서 열린 것
+run_end.close,닫기
+run_end.cause,\n({cause})
+run_end.to_title,타이틀로
+run_end.survivors,살아남은 용병　{count}명
+run_end.no_survivors,생존자는 없다
+run_end.battles_survived,살아남은 전투
+run_end.fallen,전사자　{count}명
+run_end.no_fallen,전사자는 없다
+run_end.fell_where,{land}・여행을 떠난 지 {day}일째・
+run_end.sep.dot,・
+run_end.fell_line,{where}{battle}번째 전투{slayer}
+run_end.end_land,"{land}에서 전사 (여행을 떠난 지 {day}일째, {battle}번째 전투)"
+run_end.end_place,{place} ({battle}번째 전투)에서 전사
+run_end.journey,용병단의 발자취
+run_end.kills,쓰러뜨린 적
+run_end.leaders,쓰러뜨린 두목
+run_end.elites,쓰러뜨린 정예
+run_end.fell,전사
+run_end.no_journey,이 용병단에는 아직 발자취가 없다.
+run_end.word,"""{word}"""
+run_end.play_time,걸린 시간　{time}
+run_end.merc_section,용병 부문
+run_end.biggest_blow,최대의 일격
+run_end.blow_target,{card}{foe}에게
+run_end.blow_card,「{card}」(으)로
+run_end.card_section,카드 부문
+run_end.band_section,용병단 부문
+run_end.card_name,「{name}」
+run_end.card_owner,{name}의 카드
+run_end.unit.uses,회
+run_end.unit.damage,피해
+run_end.ledger_page,도전 전체의 수지
+run_end.final_purse,마지막 소지금
+run_end.start_gold,처음 소지금은 {gold}.
+run_end.debt_left,대금업자에게 진 빚이 {debt} 남아 있다.
+run_end.omen_extra,남은 징조 {count} (셋보다 많이는 겹치지 않았다)
+run_end.in_the_red,오늘도 적자.
+run_end.fame_part,{name} ＋{points}
+run_end.fame_total,명성 ＋{total}
+run_end.fame_tip,명성 내역\n{parts}
+run_end.no_progress,진행하지 않았다
+run_end.fame_level,명성 Lv.{level}. {next}
+run_end.fame_next,다음 개방까지 앞으로 {left}점
+run_end.fame_all,명성으로 열리는 것은 모두 열렸다
+run_end.fame_head,명성
+run_end.no_fame,명성은 들어오지 않았다.
+run_end.filter.fame,명성
+run_end.filter.medal,훈장: 
+run_end.filter.relic,새로운 명품
+run_end.filter.difficulty,난이도 
+run_end.filter.origin,새로운 출신
+run_end.filter.vows,맹세를 세울
+run_end.filter.card,의 카드가 1장 나돌게 되었다
+run_end.bullet,・
+run_end.medals_head,훈장과 개방
+run_end.nothing_new,새로 얻은 훈장이나 열린 것은 없다.
+codex.opened_list,열린 것 목록
+codex.path_summary,{line} 계통의 길. {text}
+codex.technique_summary,{path}의 기술 ({text})
+codex.trait_summary,용병이 1〜3개 가진 타고난 개성
+codex.trait_plain,{text}\n\n고용 비용: {cost}
+codex.trait_cost_good,＋20%
+codex.background_summary,용병이 되기 전에 무엇을 했는가. 전원이 1개 가진다
+codex.sentence_end,.
+codex.sentence_break,.\n
+codex.tab.about,설명
+codex.tab.starting_card,가져온 카드
+codex.epithet_summary,싸움 속에서 붙는 호칭
+codex.epithet_plain,붙는 조건: {how}\n이름과 이야기만 남는다 (붙은 도전이 끝날 때 명성 ＋{fame}). 강해지지는 않는다.
+codex.bounty_rule,"마을 주점의 게시물에서 받는다. 받으면 그 지도 앞쪽 전투에 이름이 붙은 정예 (왕관 「현상금이 걸린」)가 들어간다. 쓰러뜨리면 계약금과 별도로 현상금 (1번째 {map1}, 2번째 {map2}, 3번째 {map3}). 쓰러뜨리지 못한 채 지도를 벗어나도 벌은 없다."
+codex.bounties_list,쓰러뜨린 현상범 (새로운 순)\n{list}
+codex.bullet,・
+codex.none_yet,아직 없다
+codex.bounty_name,현상범 수배서
+codex.bounties_count,쓰러뜨린 현상범 {count}명
+codex.tab.bounties,쓰러뜨린 현상범
+codex.bounties_text,쓰러뜨린 수 {count}\n\n{list}
+codex.tab.rules,규칙
+codex.quest_line,{dirty}{kind}　받음 {taken}　완수 {done}
+codex.dirty_prefix,더러운 일・
+codex.duel_best,일대일 대결의 최장 연승 {best}／{need}
+codex.quest_name,의뢰 게시물
+codex.quests_count,받은 의뢰 {count}
+codex.tab.counts,수
+codex.appears_true,등장 장소: 4번째 (진정한 재앙)
+codex.appears_boss,등장: {list}
+codex.appears_none,아직 어느 전투에도 등장하지 않는다.
+codex.place.map1_early,1번째 전반
+codex.place.map1_late,1번째 후반
+codex.place.map2_early,2번째 전반
+codex.place.map2_late,2번째 후반
+codex.place.map3,3번째
+codex.appears_places,등장 장소: {list}
+codex.met_killed,\n만난 전투 {met}회　　쓰러뜨린 수 {killed}
+codex.spoils_prefix,\n이겼을 때의 이득: 
+codex.event_times,일어난 횟수 {count}
+codex.event_plain,{text}\n\n고를 수 있는 것\n{choices}
+codex.tab.picture,그림과 글
+codex.tab.choices,선택지
+codex.event_choices,고를 수 있는 것\n{choices}
+codex.renowned_kind,명품 {kind}
+codex.armor,갑옷
+codex.flavor_part,"\n\n""{flavor}"""
+codex.barrow_summary,{grade} {kind}. {where}　판매가 {price}
+codex.barrow_rare,도굴 포상만 (진귀한 무덤의 물건)
+codex.barrow_common,언데드의 부장품과 해골・무덤의 자의 소지품만
+codex.barrow_supply,비품 ({grade}). 도굴 포상만 (진귀한 무덤의 물건)
+codex.barrow_fitting,개조 ({grade}). 도굴 포상만 (진귀한 무덤의 물건)　판매가 {price}
+codex.relic_summary,유물 ({kind}). 천 년 전 기술의 물건
+codex.relic_gear,장비
+codex.relic_supply,비품
+codex.fitting_summary,카드에 붙이는 소품 (적이 떨어뜨린다. 팔 수 있다)　등급: {grade}　판매가 {price}
+codex.fitting_plain,{text}\n{fit}\n떨어뜨리는 적: {droppers}\n{grade}
+codex.deadly_foes,강적
+codex.loot_summary,팔기만 하는 물건　등급: {grade}　마을 판매가 {price}
+codex.loot_plain,"""{text}""\n\n떨어뜨리는 적: {droppers}"
+codex.loot_northmen,북방민 (장비를 갖지 않은 자)
+codex.supply_summary,비품 ({grade}). 용병단이 갖고만 있어도 계속 효과가 있다
+codex.crown_summary,정예 (강적 행선지에 있는 한 단계 위의 적)에게 붙는 왕관
+codex.term_summary,용어
+codex.calamity_summary,물리친 횟수 {count}　　물리친 최고 난이도 {best}
+codex.calamity_plain,{edict}\n{omen}\n\n선봉: {van}\n중간 보스: {mid}\n마지막 적: {final}
+codex.tab.story,줄거리
+codex.tab.bosses,졸개와 두목
+codex.tab.effect,효과
+codex.tab.text,글
+codex.quote,"""{text}"""
+codex.minions,　졸개: {list}
+codex.progress,도감 {percent}% ({parts})
+codex.progress_head,도감 {percent}%
+codex.unknown,???
+codex.unseen,{group}\n아직 보지 못했다. 도전 중에 만나면 여기에 실린다.
+codex.unmet_notable,{group}\n아직 만나지 못했다. 마을 주점에서 만나면 여기에 실린다.\n단서: {hint}
+codex.locked,{group}\n아직 나돌지 않았다. 여는 법: {how}
+codex.raised_mark,　◎ ★5까지 키웠다
+codex.grade_suffix,　({grade})
+codex.natural_armor,타고난 장갑
+codex.technique_detail,{summary}\n★3에서 길의 6개 중 나온 3개에서 1개를 익힌다. 승진할 때마다 자란다.
+codex.path_detail,{group} ({line} 계통)
+codex.natural_armor_part,　타고난 장갑 {armor}
+codex.detail_line,{group}　　{text}
+codex.tech_flavor,"""{text}""\n"
+codex.tech_lost,쓰러지면 그 용병의 기술도 잃는다.
+codex.note_locked,(앞으로 {count}체면 읽을 수 있다)
+codex.killed_by_this,이놈에게 당했다: {names}
+codex.killed_more,", 외 {count}명"
+codex.magic_user,✦ 마법 사용자 (좀처럼 나오지 않는다)
+codex.braces,◆ 매 턴 몸을 굳힌다
+codex.actions_head,행동 (위부터 순서대로 반복)
+codex.status_note,【{name}】{text}
+codex.drops,떨어뜨리는 것: {list}{note}
+codex.drops_no_gear,(장비를 갖지 않을 때)
+codex.fitting_grades,떨어뜨리는 개조의 등급: {odds} (정예는 {elite}. 그 등급의 것이 없으면 세력의 것에서)
+codex.next_note,다음 메모까지 앞으로 {count}체
+codex.notes_all,메모는 모두 읽을 수 있다
+codex.tab.notes,메모
+codex.tab.actions,행동
+codex.tab.record,기록
+codex.tab.cards,가진 카드
+codex.note_join,(용병단에 넣으면 읽을 수 있다)
+codex.note_battles,(앞으로 {count}전이면 읽을 수 있다)
+codex.job_line,"{name} ★{tier} (HP {hp}, 장갑 {armor})"
+codex.path_about,{summary}\n\n상위 직업\n{jobs}
+codex.path_perks,길의 특성 (★3에서 얻는다)
+codex.perks,특성 (★4와 ★5에서 1개씩 고른다)
+codex.tab.path_cards,카드
+codex.card_choices,카드 후보 (승진할 때마다 4장 중에서. ???는 이 길의 용병을 ★5까지 키우면 1장 열린다)
+codex.line_cards,{line} 계통의 공통 카드 (어느 길에서든 후보로 나온다)
+codex.tab.tech_perks,기술과 특성
+codex.tech_cards,기술 (★3에서 3개가 나오고 1개를 고른다. 승진할 때마다 자란다. 수치는 ★3 형태)
+codex.card_locked,이 길의 용병을 ★5까지 키우면 1장 열린다.
+codex.card_tip,{name} (비용 {cost})\n{text}{extra}
+codex.opened,열린 것
+codex.opened_summary,지금까지 열린 것 {count}{new}. 새로운 순.\n누르면 그것의 도감으로.
+codex.opened_new,(새로운 것 {count})
+codex.opened_before,전부터 열려 있던 것
+codex.opened_none,"아직 없다. 명성을 올리거나, 훈장을 얻거나, 선봉을 쓰러뜨리거나, 클리어하는 등으로 새로운 것이 열린다."
+codex.new,새로운
+codex.close,◀ 닫기
+codex.to_title,◀ 타이틀로
+codex.title,도감
+codex.quote_empty,""""""
+codex.locked_tile,???\n{how}
+codex.new_count,새로운 것 {count}
+medal.group.challenge,도전
+medal.group.path,길
+medal.group.enemy,적
+medal.group.tactics,싸우는 법
+medal.group.company,용병단
+medal.group.oath,맹세
+records.codex_count.enemies,적
+records.codex_count.events,이벤트
+records.codex_count.relics,명품
+records.codex_count.crowns,왕관
+records.codex_count.fittings,개조
+records.codex_count.supplies,비품
+records.codex_count.techniques,기술 완성형
+records.codex_count.jobs,상위 직업 (★5)
+records.codex_count.calamities,재앙
+records.codex_count.epithets,별명
+codex.group.opened,열린 것
+codex.group.mercs,용병 (아군)
+codex.group.paths,길
+codex.group.techniques,기술
+codex.group.taught,배우는 기술
+codex.group.good_traits,소질 (좋음)
+codex.group.bad_traits,소질 (나쁨)
+codex.group.backgrounds,경력
+codex.group.epithets,별명
+codex.group.notables,이름 있는 용병
+codex.group.rumors,소문
+codex.group.jobs,의뢰
+codex.group.tips,길잡이
+codex.group.events,이벤트
+codex.group.renowned,명품
+codex.group.barrow,무덤의 물건
+codex.group.relics,유물
+codex.group.fittings,개조
+codex.group.loot,팔기만 하는 물건
+codex.group.trade,교역품
+codex.group.consumables,일회용 물품
+codex.group.curses,저주
+codex.group.supplies,비품
+codex.group.crowns,왕관
+codex.group.terms,용어
+codex.group.calamities,재앙
+records.lost_in_mine,　갱도로 사라졌다
+records_screen.kind.clear,클리어
+records_screen.kind.true_clear,진정한 클리어
+records_screen.kind.wipe,전멸
+records_screen.kind.abandoned,포기했다
+records_screen.row.head,{origin}　{calamity}　난이도 {level}
+records_screen.row.vows,　맹세 {count}
+records_screen.row.helps,　도움 있음
+records_screen.row.where,{place}까지
+records_screen.row.battles,{battle}번째 전투까지
+records_screen.row.people,생존 {alive}명・전사 {dead}명
+records_screen.row.tip,누르면 이 도전의 마지막 화면을 자세히 볼 수 있다.
+records_screen.date,{year}년 {month}월 {day}일
+records_screen.history_hint,새로운 순. 줄을 누르면 그 도전의 마지막 화면 (결과・용병단의 발자취・성적・회계・명성과 개방)이 열린다.
+records_screen.history_hint.brief,새로운 순.
+records_screen.position,{now} / {all}번째
+records_screen.record_line,{origin}・{calamity}・난이도 {level}{date}
+records_screen.record_date,・{date}에 마침
+run_end.record.newer,◀ 하나 새로운 도전
+run_end.record.newer_tip,하나 새로운 도전의 마지막 화면으로 (PageUp)
+run_end.record.back,기록으로 돌아가기
+run_end.record.back_tip,과거 도전 목록으로 돌아간다 (Esc・우클릭으로도 돌아간다)
+run_end.record.older,하나 오래된 도전 ▶
+run_end.record.older_tip,하나 오래된 도전의 마지막 화면으로 (PageDown)
+run_end.record.extras,그 밖의 기록
+run_end.old_record,이 도전은 옛 버전의 기록이라 여기는 남아 있지 않다.
+run_end.old_bests,남아 있는 성적 (1위만)
+codex.tab.singer_card,노래하는 처녀의 카드
+records.line_lock.one,최종 보스에게 다다른다
+records.line_lock.two,최종 보스를 2번 쓰러뜨린다
+records.cause.line_one,최종 보스에게 다다랐다
+records.cause.line_two,최종 보스를 2번 쓰러뜨렸다
+records.cause.sentence,{cause}.
+records.unlocks.lines_head,■ 새로운 병종
+records.unlocks.line_how,　{mark} {line} ({how})
+run_end.changed,전직
+run_end.changed_line,{from}에서 {to}(으)로
+records_screen.next_short,다음 「{word}」까지 {left}점
+records_screen.tile.runs,도전
+records_screen.tile.clears,클리어
+records_screen.tile.best,최고 난이도
+records_screen.tile.fastest,최단 클리어
+records_screen.tile.world,세계의 확장
+records_screen.tile.codex,도감
+records_screen.tile.fallen,전사자
+records_screen.tile.looted,빼앗은 무기
+records_screen.tile.rested,잠재운 동료
+records_screen.tile.rested_tip,잠재운 예전 동료의 수
+records_screen.tile.fled,도망쳐 냄
+records_screen.tile.fled_tip,도망쳐 낸 전투의 수
+records_screen.tile.captured,붙잡은 적
+records_screen.tile.relics,명품
+records_screen.tile.difficulty,고를 수 있는 난이도
+records_screen.tile.streak,{wins}연승
+records_screen.tile.level,난이도 {level}
+records_screen.head.calamities,재앙별 클리어
+records_screen.head.relics,명품　{have} / {all}
+records_screen.relics_how,도전에서 첫 중간 보스를 쓰러뜨릴 때마다 1개 나돌게 된다
+records_screen.head.fame_unlocks,명성 Lv로 열리는 것
+records_screen.head.path_cards,길의 카드
+records_screen.medal_tip,훈장 「{medal}」: {text}
+records_screen.grid_head_short,출신 × 재앙　{have} / {all}
+records_screen.grid_tip,칸은 클리어한 최고 난이도. 커서를 올리면 마지막으로 클리어한 용병단의 면면.
+records_screen.head.paths,길
+records_screen.renown_points,명성 {fame} / {cap}
+records_screen.chapter.first,첫 페이지
+records_screen.chapter_locked,{chapter}　명성 {fame}
+records.sep.list,", "
+records_screen.sep.list,", "
+codex.sep.list,", "
+records_screen.sep.wide,　
+run_end.sep.wide,　
+records_screen.row.sep,　

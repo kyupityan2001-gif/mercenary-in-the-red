@@ -688,3 +688,224 @@ camp.store.effect_sep,　
 camp.store.bought_sep,　
 camp.gear_pick.worn_sep,　
 camp.contract.indent_mark,　
+camp.stat.armor_short_tip,블록 다음에 깎인다. 전투 후에도 줄어든 채로 넘어간다 (수리로 회복).
+camp.stat.sturdy_short_tip,받는 공격 피해를 한 발마다 {hard} 줄인다.
+camp.notable.power,【{power}】{text}
+camp.quote,"""{text}"""
+camp.friend.line,"「{origin}」 용병단에서 「{calamity}」{result}, 살아남은 자."
+camp.unknown_mark,?
+camp.friend.repelled,을(를) 물리쳤고
+camp.friend.faced,에 도전했고
+camp.hire.free_fee,고용 (비용 없음)
+camp.hire.full_inline,　용병단 만원
+camp.hire.wage_short_inline,　일당이 {short} 부족
+camp.quests.head,의뢰\n게시물
+camp.quests.head_tip,"의뢰 게시물\n가질 수 있는 것은 {hold}개까지 (현상범도 센다). 한 마을에서 받을 수 있는 것도 {town}장까지.\n기한은 이 마을을 떠난 뒤 마을에 {towns}번 도착할 때까지. 조건을 채우면 그 자리에서 보수가 온다.\n선금이 있는 의뢰를 스스로 그만두면 「{broken}」이(가) 된다.\n더러운 일은 선금이 없고, 손을 댄 시점에 벌이 붙는다."
+camp.quests.none,게시물이 없다
+camp.quests.held,의뢰 {count}／{max}
+camp.quests.held_none,아직 받지 않았다.
+camp.quests.take_alive,생포 「{name}」
+camp.quests.taken,받았다
+camp.quests.fight,싸운다
+camp.quests.take,받는다
+camp.quests.cant,받을 수 없음: {reason}
+camp.quests.taken_tip,받았다.
+camp.quests.take_tip,이 게시물을 받는다.
+camp.quests.cant_line,\n받을 수 없음: {reason}
+camp.quests.pick_duel,일대일 대결에 나갈 용병을 고른다
+camp.quests.pick_loan,영주에게 빌려줄 용병을 고른다
+camp.quests.pick_line,{name}　{job} ★{tier}　HP {hp}／{max_hp}
+camp.quests.vs,　상대: 
+camp.quests.pick_reason,{text} ({reason})
+camp.quests.quit_title,의뢰 그만두기
+camp.quests.quit,그만두기
+camp.quests.word,의뢰
+camp.quests.news,의뢰 소식
+camp.prize.head,{title} ({count}개 중 1개)
+camp.prize.supply,{name} ({grade})
+camp.prize.fitting,{name} ({grade}・개조)
+camp.prize.item,{name} ({grade})
+camp.report.prize,포상: {got}
+camp.relic.head,유물을 손에 넣었다
+camp.trade.load_line,"교역품 짐칸 {used}／{capacity} (산지의 물건은 「사기」의 비품 선반 아래, 짐은 「팔기」에서)"
+camp.trade.buy_row,[교역품] {good}　저렴\n사기 {price}
+camp.trade.wanted_short,{good} ×{rate}
+camp.trade.wanted_here,이 마을이 비싸게 사는 것: {list}
+camp.sell.cargo_only_head,교역품만
+camp.trade.load,짐칸 {used}／{capacity}
+camp.trade.profit,이번 도전의 교역 이익 {sign}{amount}
+camp.trade.market_col,이 마을의 시세
+camp.trade.local_head,싸게 파는 것 (산지)
+camp.trade.buy_button,{good}\n사기 {price}
+camp.trade.local_info,"[교역품] {good}　비싸게 사는 마을: {towns}　""{text}"""
+camp.trade.town_sep,・
+camp.trade.wanted_head,비싸게 사들이는 것
+camp.trade.wanted_line,{good}　×{rate} (골드 {price})
+camp.trade.cargo_col,짐 ({used}／{capacity})
+camp.trade.no_cargo,(짐은 없다)
+camp.sell_all,전부 팔기  {worth}
+camp.trade.cargo_info,"[교역품] {good}　산지: {home}　비싸게 사는 마을: {towns}　""{text}"""
+camp.sell_marked,{mark}팔기  {price}
+camp.fit.sell_grade_all,{grade} 소재를 전부 팔기 ({count}개)  {worth}
+camp.sell.stash_col,짐 속 장비 ({count})
+camp.sell.fit_col,짐 속 소재・개조 ({count})
+camp.sell.goods_head,팔기만 하는 물건 ({count})
+camp.sell.items_head,일회용 물품 ({count})
+camp.sell.worn_col,용병이 가진 장비 (빼서 판다)
+camp.sell.armor_value,장갑 {now}／{max}
+camp.heir.sell_worn_title,{name}의 유품 팔기 ({holder}이(가) 갖고 있다)
+camp.sell.worn_ask,{name}의 {slot}을(를) 빼서 팔까?
+camp.sell.worn_yes,"예, 빼서 판다"
+camp.sell.owner,({owner})
+camp.sell.note,　{note}
+camp.sell.premium_tip,고가 매입: 원래 판매가 {price}의 1.5배.
+camp.fit.title,개조
+camp.fit.title_packs,개조와 짐
+camp.back,돌아가기 ▶
+camp.fit.note_oath,개조 금지의 맹세가 있으므로 카드에는 붙이지 않는다 (팔 수 있다).
+camp.fit.note,"짐 속 개조를 고르고, 붙일 카드를 고른다. 카드 1장에 1개까지. 한 번 개조하면 뺄 수 없다 (덮어쓰면 이전 것은 잃는다). 용병이 쓰러지거나 해고되면 개조도 잃는다."
+camp.fit.note.brief,카드 1장에 1개까지. 한 번 개조하면 뺄 수 없다 (덮어쓰면 이전 것은 잃는다). 용병이 쓰러지거나 해고되면 개조도 잃는다.
+camp.fit.stash_head,짐 속 개조・소재 ({count})　카드에 개조하거나 판다
+camp.fit.stash_none,짐에 개조가 없다
+camp.fit.sell_grade,{grade}을(를) 한꺼번에 팔기 ({count}개)  {worth}
+camp.fit.pick,[{grade}] {name}　{text}
+camp.fit.pick_two,[{grade}] {name}\n{text}
+camp.fit.pick_tip,{name} ({grade})\n{text}
+camp.fit.sell,팔기  {price}{mark}{town}
+camp.sell.goods_note,카드에는 붙일 수 없다. 팔기만 한다 (마을이라면 전액)
+camp.sell,팔기  {price}
+camp.sell.cargo_note,야영에서 팔면 {tenths}할. 마을 상점의 「팔기」에서 파는 것이 더 비싸다
+camp.sell.items_note,쓰면 사라진다. 주점・상점・수련장・고용 패에서 「사용」 버튼이 나온다
+camp.sell.items_note.brief,쓰면 사라진다.
+camp.fit.fitting,붙일 것: {name}
+camp.fit.pick_card_note,붙일 카드를 고른다. 카드 아래에 현재 붙어 있는 개조 (개조 {slots}). 어두운 카드에는 붙일 수 없다.
+camp.fit.pick_card_note.brief,붙일 카드를 고른다 (개조 {slots}).
+camp.fit.slots2,N／2. 2개 붙일 수 있는 것은 1명당 카드 4장까지
+camp.fit.slots1,N／1
+camp.rest_pick.again_short,다시 고르기
+camp.fit.fitted_head,현재 카드에 붙어 있는 개조 ({count})
+camp.fit.fitted_none,현재 카드에 붙어 있는 개조는 없다
+camp.fit.fitted_line,{name}・{card} [{list}]
+camp.fit.count,{count}／{slots}
+camp.fit.count_tip,개조 {count}／{slots}
+camp.fit.cant_tip,{card}\n붙일 수 없음: {reason}
+camp.fit.result,개조하면: {text}
+camp.fit.result_two,개조하면: 「{first}」＋「{second}」
+camp.fit.together,2개 합쳐서: {list}
+camp.fit.cost,비용 {before} → {after}
+camp.fit.reach,사거리 {reach}
+camp.fit.ranged,원거리
+camp.fit.overwrite_one_of,덮어쓰면 「{first}」 또는 「{second}」을(를) 잃는다 (누르면 고른다)
+camp.fit.overwrite,덮어쓰면 「{name}」을(를) 잃는다
+camp.fit.overwrite_title,개조 덮어쓰기
+camp.fit.overwrite_line,{name}의 「{card}」에서 「{old}」을(를) 잃고 「{new}」을(를) 붙인다.
+camp.yes,예
+camp.fit.which,{name}의 「{card}」에는 2개 붙어 있다. 「{new}」(으)로 어느 쪽을 덮어쓸까?
+camp.fit.replace,「{name}」 덮어쓰기
+camp.repair.oath,수리는 맹세로 금하고 있다
+camp.repair.full,✓ 장갑은 전원 가득 참
+camp.repair.done,✓ 이번 야영에서 고칠 수 있는 만큼 고쳤다
+camp.repair.poor,수리비가 부족하다
+camp.repair.partial,가능한 만큼 수리　골드 {price}
+camp.repair.all,전원 수리　골드 {price}
+camp.repair.tip_head,장갑 수리\n
+camp.repair.tip_none,어느 용병도 장갑이 줄지 않았다.\n{unit}.
+camp.repair.auto,출발할 때 자동으로 수리한다 (골드 {price})
+camp.repair.auto_tip,출발할 때 자동으로 수리한다 (옵션에서 끌 수 있다).\n
+camp.alert.short,부족
+camp.alert.cant_depart,출발할 수 없다
+camp.hint.split,.　
+camp.hint.end,.
+camp.gear_button,장비 ({count})
+camp.gear_button_stash,장비 (짐 {count})
+camp.step_note.card,"고른 카드가 {name}의 카드에 1장 더해진다. 카드에 커서로 자세히, 우클릭으로 더 자세히."
+camp.step_note.other,"{text}　커서로 짧은 설명, 「자세히」로 전부."
+camp.fit_short.damage,공격만
+camp.fit_short.block,블록만
+camp.fit_short.ranged,원거리만
+camp.fit_short.target,단일 대상만
+camp.fit_short.short_reach,근접만
+camp.fit_short.single,단발만
+camp.fit_short.costly,비용 1 이상
+camp.fit_short.technique,기술 불가
+camp.fit_short.unplayable,쓸 수 없는 카드
+camp.fit_short.junk,팔 물건
+save.load.from_backup,중간 저장을 읽을 수 없어 하나 전의 사본에서 되돌렸다.
+camp.bond.head,빚 증서 (1장 골드 {n}(으)로 지울 수 있다)
+camp.bond.pay,{called}의 증서를 1장 지운다 (남은 수 {count})　골드 {n}
+music.track_names.map_4,4번째: 땅울림의 밑바닥
+music.track_names.camp_4,4번째: 마지막 야영
+music.track_names.battle_kingdom,4번째: 왕의 군세
+camp.store.pilfer,슬쩍하기
+camp.store.pilfer_tip,손버릇: 이 물건을 공짜로 가지고 나간다 (들키지 않는다). 이 마을에서 2개째도 슬쩍할 수 있지만 수배된다
+camp.store.pilfer_tip_wanted,손버릇: 이 물건을 공짜로 가지고 나간다. 이 마을에서 2개째이므로 수배된다 (다음 {towns}개 마을에서 들어갈 때마다 경비병에게 습격당한다)
+camp.store.pilfer_line,손버릇: 이 마을에서 1개 공짜로 가지고 나갈 수 있다 (★가 가장 높은 무뢰배가 ★{tier}이므로 {grade}까지)
+camp.store.pilfer_line_wanted,손버릇: 1개 더 슬쩍할 수 있지만 수배된다 (다음 {towns}개 마을에서 경비병. {grade}까지)
+camp.store.pilfer_line_done,손버릇: 이 마을에서는 더 슬쩍할 수 없다
+camp.store.pilfer_line_none,손버릇: 용병단에 무뢰배가 없어서 슬쩍할 수 없다
+camp.store.pilfered,슬쩍했다: {name}
+camp.store.pilfered_wanted,　수배되었다 (다음 {towns}개 마을에서 경비병에게 습격당한다)
+camp.pilfer.confirm_title,2개째 슬쩍하기
+camp.pilfer.confirm_item,물건: {name} (공짜)
+camp.pilfer.confirm_line,수배된다: 다음 {towns}개 마을은 들어갈 때마다 마을 경비병과 싸운다 (이기면 들어갈 수 있다). 그다음 마을에서 풀린다
+camp.pilfer.confirm_yes,슬쩍하기
+camp.pilfer.confirm_no,그만두기
+camp.crown.title,빼앗은 왕관
+camp.crown.note,왕관을 1개 골라 용병단 1명에게 씌운다. 쓴 용병은 이번 도전 동안 왕관의 힘을 가진다 (쓰러지면 잃는다).
+camp.crown.pick_crown,① 왕관 고르기
+camp.crown.pick_merc,② 씌울 용병 고르기 (★로 수치가 정해지는 왕관은 용병에게 커서를 올리면 그 수치가 나온다)
+camp.crown.merc,{name} ({job} ★{tier})
+camp.crown.later,나중에 고른다
+camp.crown.wear,왕관 「{crown}」 씌우기
+camp.crown.wear_none,왕관과 용병을 고른다
+camp.report.crown,{name}이(가) 왕관 「{crown}」을(를) 썼다.
+camp.head.row,{name} (비품 중 팔 수 있는 것은 이것뿐)
+camp.head.sell,팔기  {price}
+camp.head.ask,「{name}」을(를) 팔까?
+camp.head.ask_price,판매가: 골드 {price}
+camp.head.ask_lose,팔면 인간 적이 전투 시작에 겁먹는 힘 (약화 2)도 사라진다.
+camp.head.yes,판다
+rumors.kind.way,샛길
+icons.win_master,일품 장비 (정예가 가짐)
+icons.win_master_tip,정예가 일품 「{item_name}」을(를) 갖고 사용해 온다. 쓰러뜨리면 반드시 손에 넣는다. 도망치거나 항복시키면 떨어뜨리지 않는다 (알몸으로 벗기면 손에 넣는다).\n{effects}
+camp.change.button,전직 (길 바꾸기)
+camp.change.button_done,전직: 이 마을에서는 끝났다
+camp.change.button_tip,★2 이상 용병의 길을 같은 계통의 다른 길로 바꾼다 (다른 계통으로는 바꿀 수 없다). 승진으로 고른 카드・기술・특성은 빠지고 다시 고른다.\n가격: 골드 {path}×★. 한 마을에서 {n}명까지.
+camp.change.title,전직
+camp.change.note,★는 그대로. 승진으로 고른 것은 빠지고 ★2 카드부터 다시 고른다. 이 마을에서 {n}명까지.
+camp.change.note_tip,같은 계통 안에서 길을 바꾼다 (다른 계통으로는 바꿀 수 없다).\n그대로 남는 것: 소질・경력・성격・별명・전공・단련・배우는 기술・장비・이름 있는 용병의 힘.\n빠지는 것: 승진으로 고른 카드・기술・특성과 거기 붙어 있던 개조.\n현재 HP는 비율 그대로.
+camp.change.step1,1. 전직할 용병
+camp.change.step2,2. 되고 싶은 길 (같은 계통의 길. 누르면 빠지는 것을 확인한다)
+camp.change.kind_path,길 바꾸기
+camp.change.kind_line,계통 바꾸기
+camp.change.path_button,{path}　골드 {n}
+camp.change.path_tip,{kind}: {path} ({job}이(가) 된다)\n{text}{why}
+camp.change.confirm_title,전직할까?
+camp.change.confirm_to,{called}: {from} → {to} ({job} ★{tier})
+camp.change.confirm_lose,빠지는 것: {list}
+camp.change.confirm_lose_none,빠지는 것: 없음
+camp.change.confirm_base,★1의 3장도 {line} 계통의 것으로 바뀐다.
+camp.change.confirm_fittings,개조 {n}개를 잃는다: {list}
+camp.change.confirm_redo,이후 ★2부터 현재 ★까지 다시 고른다 (고를 때까지 출발할 수 없다).
+camp.change.confirm_price,지불: 골드 {n}
+camp.change.confirm_yes,전직한다
+camp.change.tech_word,기술 「{name}」
+camp.change.perk_word,특성 「{name}」
+camp.change.done,{called}은(는) {from}에서 {to}(으)로 전직했다. 다시 고른다.
+camp.change.purpose,{name}은(는) {path}(으)로 전직했으므로 고른 것을 여기서 다시 고른다
+camp.fit.before,현재
+camp.fit.after,개조하면
+camp.fit.result_tag,「{name}」{tag} {text}
+camp.fit.changes,바뀌는 곳: {list}
+camp.fit.keepsake_copy,「{card}」의 사본 (개조 없음)이 카드에 1장 더 들어간다
+camp.fit_short.multi,연격만
+camp.fit_short.x,X만
+camp.fit_short.exhaust,소멸만
+deck.focus_mark,(현재 고른 용병)
+deck.choice_tip,현재 덱 목록을 연다 (닫으면 이 화면으로 돌아온다)
+camp.sell.pouch_head,도구 주머니 ({count}／{limit})
+camp.more_on_hover,　… (나머지는 커서로)
+camp.pick.final,반드시 1개를 고른다 (후보를 본 뒤에는 되돌릴 수 없다).
+camp.hint.join,　
+camp.note.wanted_prefix,고가 
+camp.note.later_prefix,이전 
