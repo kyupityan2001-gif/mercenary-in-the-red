@@ -1627,7 +1627,7 @@ static func first_foes(row: int, skulls: int) -> Array:
 	var foes: Array = FIRST_FIGHTS[mini(row, 2)]["encounter"].duplicate()
 	if skulls < 2:
 		return foes
-	var extra: String = FIRST_EXTRA[mini(row, 2)].pick_random()
+	var extra: String = VisualRng.pick(FIRST_EXTRA[mini(row, 2)])
 	match mini(row, 2):
 		0:
 

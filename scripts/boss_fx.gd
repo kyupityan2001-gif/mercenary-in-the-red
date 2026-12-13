@@ -600,7 +600,7 @@ func _release(enemy: Enemy, motif: String, from: Rect2) -> void:
 	var area:= _merc_area()
 	var col:= color_of(motif)
 	_add({ "kind": "release", "front": false, "motif": motif, "from": from.get_center(), "area": area, "color": col,
-		"life": 0.75, "seed": randi() % 1000 })
+		"life": 0.75, "seed": VisualRng.rng.randi() % 1000 })
 
 	_add({ "kind": "ring", "front": false, "at": from.get_center(), "r0": from.size.x * 0.3, "r1": from.size.x * 1.3, "color": col, "width": 6.0, "life": 0.35 })
 	_shake(10.0 if motif in ["warchief", "warlord", "dragon", "captain"] else 6.0, 0.3)
@@ -743,12 +743,12 @@ func _end_slow() -> void:
 
 func _shards(rect: Rect2, col: Color, count: int) -> void:
 	for i in count:
-		var side:= randf() * TAU
+		var side:= VisualRng.rng.randf() * TAU
 		var dir:= Vector2.RIGHT.rotated(side)
 		var at:= rect.get_center() + Vector2(dir.x * rect.size.x * 0.5, dir.y * rect.size.y * 0.5)
-		_add({ "kind": "shard", "front": true, "at": at, "vel": dir * randf_range(160.0, 360.0) + Vector2(0, -120.0),
-			"size": randf_range(5.0, 11.0), "spin": randf_range(-8.0, 8.0),
-			"color": col.lerp(Color(0.95, 0.92, 0.85), randf() * 0.6), "life": randf_range(0.7, 1.1) })
+		_add({ "kind": "shard", "front": true, "at": at, "vel": dir * VisualRng.rng.randf_range(160.0, 360.0) + Vector2(0, -120.0),
+			"size": VisualRng.rng.randf_range(5.0, 11.0), "spin": VisualRng.rng.randf_range(-8.0, 8.0),
+			"color": col.lerp(Color(0.95, 0.92, 0.85), VisualRng.rng.randf() * 0.6), "life": VisualRng.rng.randf_range(0.7, 1.1) })
 
 
 func _tick_finale(delta: float) -> void:

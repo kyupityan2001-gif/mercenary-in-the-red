@@ -66,6 +66,9 @@ func _ready() -> void:
 	add_child(hover_sound)
 	_build_ui()
 
+	if context.has("done_text"):
+		_show_done.call_deferred()
+		return
 	if context.get("id", "") != "collector" and not Run.preview_event and not is_scene():
 		Guide.notice(self, "event")
 	_refresh_status()
@@ -153,8 +156,25 @@ func choose(index: int) -> void:
 			_show_head()
 		_fill_choices()
 		_refresh_status()
+		_save_now()
 		return
 	result_label.text = "\n".join(lines)
+	# 選んだ結果をすぐ書き残す。ブラウザを更新しても、選び直しはできない。
+	context["done_text"] = result_label.text
+	_save_now()
+	_show_done()
+
+
+# 選んだ後の今を途中セーブに書く（出来事の画面はこの続きから開き直す）。
+func _save_now() -> void:
+	if Run.preview_event or is_scene():
+		return
+	SaveGame.save("departed")
+
+
+# 選び終えた結果と「先へ」を見せる。読み込み直したときも、ここから続く。
+func _show_done() -> void:
+	result_label.text = String(context.get("done_text", ""))
 	choice_row.hide()
 
 	if head_row != null:

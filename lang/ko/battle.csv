@@ -1159,3 +1159,4 @@ popup.merc_perks,특성
 popup.merc_cards,카드({n}장)
 log.line_icons.16.0,공격 
 battle.fc.sep, ／ 
+battle.replay.restoring,지난번에 이어서 준비하는 중……

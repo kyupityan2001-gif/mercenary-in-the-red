@@ -729,6 +729,15 @@ func _ready() -> void:
 
 	add_to_group(UI.BRIEF_GROUP)
 
+	# 戦闘の乱数と手の記録。更新して始め直したときは、戦闘を始めたときの「団の記録」に戻し、
+	# 記録した手をあとで打ち直す（_replay_moves）。
+	move_count = 0
+	replay_queue = []
+	if BattleSeed.begin(_battle_key()):
+		if not BattleSeed.records_at_start.is_empty():
+			Records.data = BattleSeed.records_at_start.duplicate(true)
+		replay_queue = BattleSeed.moves.duplicate(true)
+
 	Supplies.fallen_now = 0
 
 	Supplies.battle_turn = 0
@@ -1083,7 +1092,7 @@ func _ready() -> void:
 
 	if contract.get("boss", "") == "final":
 		Records.note_final_reached()
-	var intro_info: Dictionary = BOSS_INTRO.plan(contract, enemies, Run.calamity) if Effects.enabled and not contract.get("belly", false) else {}
+	var intro_info: Dictionary = BOSS_INTRO.plan(contract, enemies, Run.calamity) if Effects.enabled and not contract.get("belly", false) and replay_queue.is_empty() else {}
 
 	if intro_info.is_empty():
 		Music.play(self, Music.for_battle(contract))
@@ -1091,6 +1100,9 @@ func _ready() -> void:
 	if contract.get("gate", "") == "kingdom" and Origins.stat(Run.origin, "pursuers", 0) > 0:
 		_old_comrades.call_deferred()
 	_start_battle()
+
+	if not replay_queue.is_empty():
+		_replay_moves.call_deferred()
 	if not intro_info.is_empty():
 		_play_boss_intro(intro_info)
 
@@ -1137,6 +1149,11 @@ func wants_right_click() -> bool:
 
 func _input(event: InputEvent) -> void:
 
+	# 記録した手を打ち直しているあいだは、手を受け付けない。
+	if replaying:
+		get_viewport().set_input_as_handled()
+		return
+
 	if _merc_drag_input(event):
 		return
 
@@ -1159,7 +1176,7 @@ func _input(event: InputEvent) -> void:
 		return
 
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_Z and event.is_command_or_control_pressed():
-		undo_swap()
+		_act("undo_swap", [])
 		get_viewport().set_input_as_handled()
 		return
 
@@ -1171,18 +1188,24 @@ func _input(event: InputEvent) -> void:
 	var esc_cancel: bool = event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE and not preload("res://scripts/detail_popup.gd").is_open(get_tree())
 	if (selected_card >= 0 or selected_skill != null or selected_siege >= 0 or pouch_picking >= 0) and (esc_cancel or (event is InputEventMouseButton \
 		and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT)):
-		pouch_picking = -1
-		selected_card = -1
-		selected_skill = null
-		selected_siege = -1
-		siege_kind_choice = ""
-		message_label.text = ""
-		Guide.close_hint(self)
-		_refresh_ui()
+		_act("_cancel_pick", [])
 
 		if is_inside_tree():
 			get_viewport().set_input_as_handled()
 
+
+
+
+# 選んでいたカード・技・兵器・腰袋の品を取り消す（Esc・右クリック）。
+func _cancel_pick() -> void:
+	pouch_picking = -1
+	selected_card = -1
+	selected_skill = null
+	selected_siege = -1
+	siege_kind_choice = ""
+	message_label.text = ""
+	Guide.close_hint(self)
+	_refresh_ui()
 
 
 
@@ -2295,8 +2318,6 @@ func is_duel() -> bool:
 
 
 func _start_battle() -> void:
-
-	BattleSeed.begin(_seed_key())
 
 	CardData.live_arrows = 0
 	CardData.live_clue_full = false
@@ -5824,12 +5845,12 @@ func press_end_turn() -> void:
 	var no_button:= Button.new()
 	no_button.text = L.t("battle.ui.no_back")
 	no_button.custom_minimum_size = Vector2(190, 48)
-	no_button.pressed.connect(answer_end_turn.bind(false))
+	no_button.pressed.connect(_act.bind("answer_end_turn", [false]))
 	buttons.add_child(no_button)
 	var yes_button:= Button.new()
 	yes_button.text = L.t("battle.ui.yes_end")
 	yes_button.custom_minimum_size = Vector2(190, 48)
-	yes_button.pressed.connect(answer_end_turn.bind(true))
+	yes_button.pressed.connect(_act.bind("answer_end_turn", [true]))
 	buttons.add_child(yes_button)
 
 
@@ -5919,13 +5940,13 @@ func press_retreat() -> void:
 	no_button.name = "No"
 	no_button.text = L.t("battle.ui.cancel")
 	no_button.custom_minimum_size = Vector2(190, 48)
-	no_button.pressed.connect(answer_retreat.bind(false))
+	no_button.pressed.connect(_act.bind("answer_retreat", [false]))
 	buttons.add_child(no_button)
 	var yes_button:= Button.new()
 	yes_button.name = "Yes"
 	yes_button.text = L.t("battle.ui.yes_retreat")
 	yes_button.custom_minimum_size = Vector2(190, 48)
-	yes_button.pressed.connect(answer_retreat.bind(true))
+	yes_button.pressed.connect(_act.bind("answer_retreat", [true]))
 	buttons.add_child(yes_button)
 
 
@@ -6134,7 +6155,7 @@ func _make_surrender_option(kind: String, enemy: Enemy) -> PanelContainer:
 	button.custom_minimum_size = Vector2(SURRENDER_OPTION_WIDTH - 20, 44)
 	button.disabled = why != ""
 	button.tooltip_text = option.tooltip_text
-	button.pressed.connect(choose_surrender.bind(kind))
+	button.pressed.connect(_act.bind("choose_surrender", [kind]))
 	column.add_child(button)
 	return option
 
@@ -7000,7 +7021,7 @@ func _summon(type_id: String) -> Enemy:
 	enemies.append(fresh)
 	Records.note_met([type_id])
 	var view:= _make_combatant_view(fresh, true)
-	view.clicked.connect(_on_enemy_clicked)
+	view.clicked.connect(func(clicked_view): _act("_on_enemy_clicked", [_ref(clicked_view)]))
 	enemy_views.append(view)
 	enemy_row.add_child(view)
 	return fresh
@@ -11267,7 +11288,7 @@ func _enter_belly(resumed: bool = false) -> void:
 	if not Records.boss_known("sp_core") and core.display_name not in Run.new_bosses:
 		Run.new_bosses.append(core.display_name)
 	var core_view:= _make_combatant_view(core, true)
-	core_view.clicked.connect(_on_enemy_clicked)
+	core_view.clicked.connect(func(clicked_view): _act("_on_enemy_clicked", [_ref(clicked_view)]))
 	enemy_views.append(core_view)
 	enemy_row.add_child(core_view)
 	_show_belly()
@@ -11279,7 +11300,7 @@ func _enter_belly(resumed: bool = false) -> void:
 			if merc not in fallen:
 				living.append(merc)
 		party = living
-		SaveGame.save("departed")
+
 		party = whole
 		fx.banner(L.t("battle.fx.swallowed"), Color(0.9, 0.3, 0.3), 44, 0.6, 0.5)
 	message_label.text = L.t("battle.belly.swallowed")
@@ -11440,8 +11461,160 @@ func _exit_tree() -> void:
 
 
 # どの戦闘かを表す文字列。ページを更新して同じ戦闘を始め直したときに同じになるもの。
-func _seed_key() -> String:
-	return "%d|%s|%s" % [stage, str(encounter), str(contract.get("name", ""))]
+# ---- 手の記録と打ち直し ----
+# 戦闘の中で状態を変える操作（カードを押す・敵や味方を押す・ターンを終える・入れ替える・
+# 腰袋の品を使う など）は、すべて _act を通す。_act は手を記録して保存し、手ごとに乱数を
+# 決め直してから、その操作を呼ぶ。ページを更新して戻ったときは、同じ戦闘を始め直して、
+# 記録した手を同じ順に打ち直す（_replay_moves）。最後の 1手のあとと同じ所に戻る。
+
+var move_count:= 0
+var replay_queue: Array = []
+var replaying:= false
+var replay_driving:= false
+var replay_cover: Control = null
+var replay_saved_delay:= 0.0
+var replay_saved_scale:= 1.0
+
+const REPLAY_SPEED:= 12.0
+# 1手を打てる状態になるまで待つ上限（フレーム）。これを越えたら打ち直しをやめる。
+const REPLAY_WAIT_FRAMES:= 2400
+
+
+func _act(move_name: String, args: Array = []) -> void:
+	if replaying and not replay_driving:
+		return
+	move_count += 1
+	BattleSeed.seed_move(move_count)
+	if not replaying:
+		BattleSeed.note(move_name, args)
+	callv(move_name, args.map(func(value): return _deref(value)))
+
+
+# 記録に書ける形にする（味方・敵・画面の駒は、並びの番号にする）。
+func _ref(value) -> Variant:
+	if value is CombatantView:
+		return { "_view": _ref((value as CombatantView).combatant) }
+	if value is Merc:
+		if value == egg_unit:
+			return { "_egg": true }
+		if mercs.has(value):
+			return { "_merc": mercs.find(value) }
+		if party.has(value):
+			return { "_party": party.find(value) }
+		return { "_fallen": fallen.find(value) }
+	if value is Enemy:
+		return { "_enemy": enemies.find(value) }
+	return value
+
+
+func _deref(value) -> Variant:
+	if not value is Dictionary or value.size() != 1:
+		return value
+	if value.has("_view"):
+		var who = _deref(value["_view"])
+		if who == null:
+			return null
+		if who == egg_unit:
+			return egg_view if egg_view != null and is_instance_valid(egg_view) else null
+		if who is Merc:
+			return merc_views.get(who)
+		var at: int = enemies.find(who)
+		return enemy_views[at] if at >= 0 and at < enemy_views.size() else null
+	if value.has("_egg"):
+		return egg_unit
+	if value.has("_merc"):
+		return _at(mercs, int(value["_merc"]))
+	if value.has("_party"):
+		return _at(party, int(value["_party"]))
+	if value.has("_fallen"):
+		return _at(fallen, int(value["_fallen"]))
+	if value.has("_enemy"):
+		return _at(enemies, int(value["_enemy"]))
+	if value.has("_offer"):
+		var pair: Array = value["_offer"]
+		if int(pair[0]) < 0 or int(pair[0]) >= hand.size():
+			return null
+		return _at(_peek_offers(hand[int(pair[0])]), int(pair[1]))
+	return value
+
+
+static func _at(list: Array, index: int) -> Variant:
+	return list[index] if index >= 0 and index < list.size() else null
+
+
+# 打ち直しを始められる所まで来たら呼ぶ（_ready の終わり）。
+func _replay_moves() -> void:
+	if replay_queue.is_empty():
+		return
+	replaying = true
+	replay_saved_delay = step_delay
+	replay_saved_scale = Engine.time_scale
+	step_delay = 0.0
+	Engine.time_scale = REPLAY_SPEED
+	AudioServer.set_bus_mute(0, true)
+	replay_cover = ColorRect.new()
+	replay_cover.name = "ReplayCover"
+	(replay_cover as ColorRect).color = Color(0.05, 0.05, 0.07, 1.0)
+	replay_cover.mouse_filter = Control.MOUSE_FILTER_STOP
+	replay_cover.set_anchors_preset(Control.PRESET_FULL_RECT)
+	replay_cover.z_index = 4000
+	var label:= UI.make_label(L.t("battle.replay.restoring"), 26)
+	label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	replay_cover.add_child(label)
+	add_child(replay_cover)
+	var queue: Array = replay_queue
+	replay_queue = []
+	for move in queue:
+		if not await _replay_wait_ready(String(move[0])):
+			push_warning("打ち直しを途中でやめた: %s" % [move])
+			break
+		replay_driving = true
+		_act(String(move[0]), move[1] if move.size() > 1 and move[1] is Array else [])
+		replay_driving = false
+		if not is_inside_tree():
+			return
+	await _replay_wait_ready("")
+	_end_replay()
+
+
+func _end_replay() -> void:
+	replaying = false
+	replay_driving = false
+	step_delay = replay_saved_delay
+	Engine.time_scale = replay_saved_scale
+	AudioServer.set_bus_mute(0, false)
+	if replay_cover != null and is_instance_valid(replay_cover):
+		replay_cover.queue_free()
+	replay_cover = null
+	if is_inside_tree():
+		_refresh_ui()
+
+
+# 次の手を打てる状態か（敵の番が終わった・演出の待ちが無い）。
+func _replay_wait_ready(next_move: String) -> bool:
+	for i in REPLAY_WAIT_FRAMES:
+		if not is_inside_tree():
+			return false
+		var surrender_open: bool = surrender_enemy != null and surrender_choice == ""
+		if next_move == "choose_surrender":
+			if surrender_open:
+				return true
+		elif not swallow_wait.is_empty():
+			_swallow_wait_press()
+		elif (not input_locked and not enemy_phase) or (battle_over and next_move == "") or surrender_open:
+			if i >= 2:
+				return true
+		await get_tree().process_frame
+	return false
+
+
+# どの戦闘か（記録が今の戦闘の物かを確かめる）。途中セーブを書くたびに記録は消えるので、
+# これは念のための確かめ。
+func _battle_key() -> String:
+	return "%d|%s|%s|%s|%s" % [stage, str(Run.contract.get("name", "")), str(Run.contract.get("encounter", [])),
+		str(dev_variant), ",".join(party.map(func(merc): return merc.display_name))]
 
 
 
@@ -12711,7 +12884,7 @@ func _add_battle_options(overlay: Control) -> void:
 	if can_retreat_here() and not battle_over and not fleeing:
 		var flee: Button = add.call(L.t("battle.ui.retreat"), func():
 			shut.call()
-			press_retreat(), "OptionsRetreat")
+			_act("press_retreat", []), "OptionsRetreat")
 		flee.tooltip_text = L.t("battle.ui.retreat_tip")
 		flee.disabled = input_locked or enemy_phase
 
@@ -13357,7 +13530,7 @@ func _build_ui() -> void:
 	for merc in mercs:
 		var view:= _make_combatant_view(merc, false)
 		merc_views[merc] = view
-		view.clicked.connect(_on_merc_clicked)
+		view.clicked.connect(func(clicked_view): _act("_on_merc_clicked", [_ref(clicked_view)]))
 		ally_row.add_child(view)
 
 	if egg_unit != null:
@@ -13371,7 +13544,7 @@ func _build_ui() -> void:
 		egg_view = _make_combatant_view(egg_unit, false)
 		egg_view.name = "EggView"
 		merc_views[egg_unit] = egg_view
-		egg_view.clicked.connect(_on_merc_clicked)
+		egg_view.clicked.connect(func(clicked_view): _act("_on_merc_clicked", [_ref(clicked_view)]))
 		egg_side.add_child(egg_view)
 
 	if DeadBand.soul_path(mercs):
@@ -13428,7 +13601,7 @@ func _build_ui() -> void:
 	enemy_side.add_child(enemy_row)
 	for enemy in enemies:
 		var view:= _make_combatant_view(enemy, true)
-		view.clicked.connect(_on_enemy_clicked)
+		view.clicked.connect(func(clicked_view): _act("_on_enemy_clicked", [_ref(clicked_view)]))
 		enemy_views.append(view)
 		enemy_row.add_child(view)
 
@@ -13489,7 +13662,7 @@ func _build_ui() -> void:
 	end_turn_button.name = "EndTurn"
 	end_turn_button.text = L.t("battle.ui.end_turn")
 	end_turn_button.custom_minimum_size = END_TURN_SIZE
-	end_turn_button.pressed.connect(press_end_turn)
+	end_turn_button.pressed.connect(_act.bind("press_end_turn", []))
 	right.add_child(end_turn_button)
 
 	var right_low:= HBoxContainer.new()
@@ -13510,7 +13683,7 @@ func _build_ui() -> void:
 	keep_button.custom_minimum_size.x = FORMATION_TABLE_WIDTH
 
 	keep_button.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
-	keep_button.pressed.connect(toggle_keeping)
+	keep_button.pressed.connect(_act.bind("toggle_keeping", []))
 	keep_button.visible = false
 	left.add_child(keep_button)
 
@@ -13523,7 +13696,7 @@ func _build_ui() -> void:
 	hold_done_button.clip_text = true
 	hold_done_button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	hold_done_button.focus_mode = Control.FOCUS_NONE
-	hold_done_button.pressed.connect(finish_holding)
+	hold_done_button.pressed.connect(_act.bind("finish_holding", []))
 	hold_done_button.visible = false
 	right_buttons.add_child(hold_done_button)
 
@@ -13534,7 +13707,7 @@ func _build_ui() -> void:
 	undo_swap_button.clip_text = true
 	undo_swap_button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	undo_swap_button.focus_mode = Control.FOCUS_NONE
-	undo_swap_button.pressed.connect(undo_swap)
+	undo_swap_button.pressed.connect(_act.bind("undo_swap", []))
 	undo_swap_button.mouse_entered.connect(func(): _show_tooltip(undo_swap_button, L.t("battle.ui.undo_swap_tip")))
 	undo_swap_button.mouse_exited.connect(_hide_tooltip)
 	undo_swap_button.visible = false
@@ -13544,7 +13717,7 @@ func _build_ui() -> void:
 	retreat_button.name = "Retreat"
 	retreat_button.text = L.t("battle.ui.retreat")
 	retreat_button.focus_mode = Control.FOCUS_NONE
-	retreat_button.pressed.connect(press_retreat)
+	retreat_button.pressed.connect(_act.bind("press_retreat", []))
 	retreat_button.visible = false
 	hidden_buttons.add_child(retreat_button)
 
@@ -14064,8 +14237,8 @@ func _make_combatant_view(who: Combatant, show_intent: bool) -> CombatantView:
 
 	view.tooltip_requested.connect(_note_skill_hover)
 	view.tooltip_hidden.connect(_clear_skill_hover)
-	view.skill_pressed.connect(_on_skill_pressed)
-	view.flee_pressed.connect(func(_view): flee_back())
+	view.skill_pressed.connect(func(pressed_view, slot = Equipment.WEAPON): _act("_on_skill_pressed", [_ref(pressed_view), slot]))
+	view.flee_pressed.connect(func(_view): _act("flee_back", []))
 
 	if who is Enemy:
 		view.mouse_entered.connect(_set_hovered_enemy.bind(who, true))
@@ -14573,7 +14746,7 @@ func _make_card_button(instance: CardInstance, index: int) -> Button:
 
 	if button.disabled and not hand_picking() and user != null and card_block_reason(card, user) != "":
 		button.gui_input.connect(_on_blocked_card_input.bind(card, user))
-	button.pressed.connect(_on_card_pressed.bind(index))
+	button.pressed.connect(_act.bind("_on_card_pressed", [index]))
 
 	button.pivot_offset = Vector2(CARD_SIZE.x / 2, CARD_SIZE.y)
 	button.mouse_entered.connect(_zoom_card.bind(button, true))
@@ -14824,7 +14997,7 @@ func _make_swap_button(index: int) -> Button:
 		face.modulate = Color(1, 1, 1, 0.45)
 	button.mouse_entered.connect(func(): face_style.border_color = Color(1.0, 0.85, 0.45))
 	button.mouse_exited.connect(func(): face_style.border_color = Color(0.55, 0.62, 0.75))
-	button.pressed.connect(swap_mercs.bind(index))
+	button.pressed.connect(_act.bind("swap_mercs", [index]))
 	var swap_tip:= L.t("battle.ui.swap_tip", { "cost": cost })
 
 	var rogue:= _rogue_free_merc(index)
@@ -15490,7 +15663,7 @@ func _make_fence_view(fence: Dictionary, front: bool, under: float) -> Control:
 		label.add_theme_color_override("font_color", CombatantView.TARGET_COLOR)
 	box.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			_on_fence_clicked(fences.find(fence)))
+			_act("_on_fence_clicked", [fences.find(fence)]))
 	return box
 
 
@@ -18218,7 +18391,7 @@ func _make_boss_loot_buttons(right: VBoxContainer) -> void:
 	baton_button.custom_minimum_size.x = 130
 	baton_button.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	baton_button.focus_mode = Control.FOCUS_NONE
-	baton_button.pressed.connect(toggle_baton)
+	baton_button.pressed.connect(_act.bind("toggle_baton", []))
 	baton_button.mouse_entered.connect(func(): _show_tooltip(baton_button, _baton_tip()))
 	baton_button.mouse_exited.connect(_hide_tooltip)
 	baton_button.set_meta("detail", { "kind": "info", "title": Supplies.supply_name("generals_baton"), "text": Supplies.text_of("generals_baton"), "icon": "generals_baton" })
@@ -18233,7 +18406,7 @@ func _make_boss_loot_buttons(right: VBoxContainer) -> void:
 	purse_button.icon = Icons.texture("gold")
 	purse_button.expand_icon = false
 	purse_button.add_theme_constant_override("icon_max_width", 18)
-	purse_button.pressed.connect(buy_energy)
+	purse_button.pressed.connect(_act.bind("buy_energy", []))
 	purse_button.mouse_entered.connect(func(): _show_tooltip(purse_button, _purse_tip()))
 	purse_button.mouse_exited.connect(_hide_tooltip)
 	purse_button.set_meta("detail", { "kind": "info", "title": Supplies.supply_name("war_purse"), "text": Supplies.text_of("war_purse"), "icon": "war_purse" })
@@ -18929,7 +19102,7 @@ func _open_siege_kind(index: int) -> void:
 	layer.mouse_filter = Control.MOUSE_FILTER_STOP
 	layer.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed:
-			_close_siege_kind())
+			_act("_close_siege_kind", []))
 	add_child(layer)
 	siege_kind_popup = layer
 	var panel:= PanelContainer.new()
@@ -18986,7 +19159,7 @@ func _open_siege_kind(index: int) -> void:
 		what.add_theme_color_override("font_color", Color(0.82, 0.85, 0.92))
 		what.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		inner.add_child(what)
-		option.pressed.connect(_choose_siege_kind.bind(index, kind))
+		option.pressed.connect(_act.bind("_choose_siege_kind", [index, kind]))
 		row.add_child(option)
 
 	if Settings.guide_long("battle.ui.siege_kind_note"):
@@ -19141,7 +19314,7 @@ func _make_siege_view(index: int, choosable: bool) -> Control:
 	fire.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	fire.disabled = not usable
 	fire.modulate = CombatantView.TARGET_COLOR if selected_siege == index else (CombatantView.SKILL_USED_TINT if not engine["loaded"] else Color.WHITE)
-	fire.pressed.connect(press_siege.bind(index))
+	fire.pressed.connect(_act.bind("press_siege", [index]))
 	var tip:= _siege_tip(engine)
 	fire.mouse_entered.connect(func():
 		_show_tooltip(fire, tip)
@@ -19170,7 +19343,7 @@ func _make_siege_view(index: int, choosable: bool) -> Control:
 	box.set_meta("detail", { "kind": "info", "title": siege_name(engine["kind"]), "text": tip, "texture": picture.texture })
 	box.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			_on_siege_clicked(index))
+			_act("_on_siege_clicked", [index]))
 	return box
 
 
@@ -22964,7 +23137,7 @@ func _open_thief_pick(index: int, target: Enemy, ally: Merc) -> void:
 	layer.mouse_filter = Control.MOUSE_FILTER_STOP
 	layer.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed:
-			_close_thief_pick())
+			_act("_close_thief_pick", []))
 	add_child(layer)
 	thief_pick_popup = layer
 	var panel:= PanelContainer.new()
@@ -23001,7 +23174,7 @@ func _open_thief_pick(index: int, target: Enemy, ally: Merc) -> void:
 				button.icon = icon_tex
 				button.expand_icon = false
 				button.add_theme_constant_override("icon_max_width", 28)
-			button.pressed.connect(_choose_thief_pick.bind(index, target, ally, line))
+			button.pressed.connect(func(): _act("_choose_thief_pick", [index, _ref(target), _ref(ally), line]))
 			row.add_child(button)
 	else:
 		for offer in _peek_offers(instance):
@@ -23015,7 +23188,8 @@ func _open_thief_pick(index: int, target: Enemy, ally: Merc) -> void:
 				(child as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
 			button.add_child(small)
 			button.tooltip_text = "%s\n%s" % [offer.shown_name(), offer.describe_for_tier(user.tier if user != null else 0)]
-			button.pressed.connect(_choose_thief_pick.bind(index, target, ally, offer))
+			var offer_at: int = _peek_offers(instance).find(offer)
+			button.pressed.connect(func(): _act("_choose_thief_pick", [index, _ref(target), _ref(ally), { "_offer": [index, offer_at] }]))
 			row.add_child(button)
 	panel.reset_size()
 	panel.position = ((Vector2(1280, 720) - panel.get_combined_minimum_size()) / 2.0).floor()
@@ -23890,7 +24064,7 @@ func _trap_pick_frame(tile: int, spot: Array) -> Button:
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inner.add_child(hint)
 	frame.add_child(inner)
-	frame.pressed.connect(func(): pick_trap_tile(tile))
+	frame.pressed.connect(func(): _act("pick_trap_tile", [tile]))
 	return frame
 
 
@@ -23948,7 +24122,7 @@ func _make_pouch_column() -> PanelContainer:
 		button.focus_mode = Control.FOCUS_NONE
 		button.expand_icon = true
 		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		button.pressed.connect(press_pouch.bind(i))
+		button.pressed.connect(_act.bind("press_pouch", [i]))
 		button.mouse_entered.connect(func():
 			if i < Run.pouch.size():
 				_show_tooltip(button, _pouch_tip(Run.pouch[i]))
@@ -24352,7 +24526,7 @@ func _merc_drag_input(event: InputEvent) -> bool:
 			get_viewport().set_input_as_handled()
 			return true
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
-			merc_drag_drop(merc_drag_to)
+			_act("_drag_swap", [_ref(merc_drag_from), merc_drag_to])
 			get_viewport().set_input_as_handled()
 			return true
 		return false
@@ -24530,6 +24704,16 @@ func merc_drag_drop(to: int) -> bool:
 	if swap_undo.size() > undo_before + 1:
 		swap_undo.resize(undo_before + 1)
 	return at != from
+
+
+
+# 味方をドラッグして並びを替える（記録する手）。
+func _drag_swap(merc: Merc, to: int) -> void:
+	if merc == null:
+		merc_drag_cancel()
+		return
+	merc_drag_from = merc
+	merc_drag_drop(to)
 
 
 
@@ -24849,7 +25033,7 @@ func _card_drag_input(event: InputEvent) -> bool:
 			card_drag_press = (event as InputEventMouseButton).position
 
 			if card_drag_index < 0 and Settings.touch_mode() and _touch_on_nothing(card_drag_press):
-				_touch_cancel_pick()
+				_act("_touch_cancel_pick", [])
 		else:
 			card_drag_index = -1
 		return false
@@ -25113,28 +25297,44 @@ func card_drag_drop(at: Vector2) -> bool:
 		return false
 	if card.siege_card() or card.fence_up:
 
-		selected_card = -1
-		siege_kind_choice = ""
-		_on_card_pressed(index)
+		_act("_drag_play", [index, "press", null])
 		if selected_card == index and hand.has(instance):
 			_card_drag_click_at.call_deferred(at)
 		return not hand.has(instance)
 	if trap_tile_card(card):
-		selected_card = index
-		pick_trap_tile(int(spot["tile"]))
+		_act("_drag_play", [index, "tile", int(spot["tile"])])
 	elif card.needs_target():
-		selected_card = index
-		play_card(index, spot["enemy"])
+		_act("_drag_play", [index, "enemy", _ref(spot["enemy"])])
 	elif card.needs_ally_target():
-		selected_card = index
-		play_card(index, null, spot["merc"])
+		_act("_drag_play", [index, "ally", _ref(spot["merc"])])
 	else:
-		play_card(index)
+		_act("_drag_play", [index, "", null])
 	if hand.has(instance) and hand.find(instance) == index:
 
 		_card_drag_back(index, message_label.text, true)
 		return false
 	return true
+
+
+
+# カードをドラッグして使う（記録する手）。
+func _drag_play(index: int, kind: String, what) -> void:
+	match kind:
+		"press":
+			selected_card = -1
+			siege_kind_choice = ""
+			_on_card_pressed(index)
+		"tile":
+			selected_card = index
+			pick_trap_tile(int(what))
+		"enemy":
+			selected_card = index
+			play_card(index, what)
+		"ally":
+			selected_card = index
+			play_card(index, null, what)
+		_:
+			play_card(index)
 
 
 
@@ -26109,7 +26309,7 @@ func _open_bone_pick(index: int, target: Enemy, ally: Merc) -> void:
 	layer.mouse_filter = Control.MOUSE_FILTER_STOP
 	layer.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed:
-			_close_bone_pick())
+			_act("_close_bone_pick", []))
 	add_child(layer)
 	bone_pick_popup = layer
 	var panel:= PanelContainer.new()
@@ -26164,7 +26364,7 @@ func _open_bone_pick(index: int, target: Enemy, ally: Merc) -> void:
 		info.add_theme_color_override("font_color", Color(0.82, 0.85, 0.92))
 		info.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		inner.add_child(info)
-		button.pressed.connect(_choose_bone_pick.bind(index, target, ally, option))
+		button.pressed.connect(func(): _act("_choose_bone_pick", [index, _ref(target), _ref(ally), _ref(option)]))
 		row.add_child(button)
 	panel.reset_size()
 	panel.position = ((Vector2(1280, 720) - panel.get_combined_minimum_size()) / 2.0).floor()
@@ -26728,7 +26928,7 @@ func _necro_beckon_489(card: CardData, _user: Merc, enemy: Enemy) -> void:
 	if is_inside_tree() and ally_row != null:
 		var view:= _make_combatant_view(bone, false)
 		merc_views[bone] = view
-		view.clicked.connect(_on_merc_clicked)
+		view.clicked.connect(func(clicked_view): _act("_on_merc_clicked", [_ref(clicked_view)]))
 		ally_row.add_child(view)
 	_sync_party()
 	_log(L.t("r489.log.beckon" if not bone.history.get("beckon_temp", false) else "r489.log.beckon_temp",
@@ -27181,7 +27381,7 @@ func _necro_add_ally_490(merc: Merc) -> void:
 	if is_inside_tree() and ally_row != null:
 		var view:= _make_combatant_view(merc, false)
 		merc_views[merc] = view
-		view.clicked.connect(_on_merc_clicked)
+		view.clicked.connect(func(clicked_view): _act("_on_merc_clicked", [_ref(clicked_view)]))
 		ally_row.add_child(view)
 	_sync_party()
 

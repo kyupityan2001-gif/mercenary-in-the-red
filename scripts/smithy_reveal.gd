@@ -128,7 +128,7 @@ func _place() -> void:
 		var at:= start.lerp(center, ease_in)
 
 		at.y -= sin(fmod(t, 0.25) / 0.25 * PI) * 10.0 * (1.0 - ease_in * 0.6) if t < BURST_AT else 0.0
-		view.position = at - view.size / 2 + Vector2(randf_range(-_shake, _shake), randf_range(-_shake, _shake))
+		view.position = at - view.size / 2 + Vector2(VisualRng.rng.randf_range(-_shake, _shake), VisualRng.rng.randf_range(-_shake, _shake))
 		view.modulate.a = 1.0 - clampf((t - BURST_AT + 0.1) / 0.1, 0.0, 1.0)
 		view.scale = Vector2.ONE * (1.0 - 0.4 * ease_in)
 		view.pivot_offset = view.size / 2

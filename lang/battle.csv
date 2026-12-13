@@ -1196,3 +1196,4 @@ battle.msg.breath,"{display_name}は息を整えている。",{display_name} is 
 popup.merc_traits,"素質","Traits"
 popup.merc_perks,"特性","Perks"
 popup.merc_cards,"カード（{n}枚）","Cards ({n})"
+battle.replay.restoring,前回の続きを用意している……,Restoring where you left off...

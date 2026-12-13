@@ -1159,3 +1159,4 @@ battle.msg.breath,{display_name}正在调整呼吸。
 popup.merc_traits,素质
 popup.merc_perks,特性
 popup.merc_cards,卡牌（{n}张）
+battle.replay.restoring,正在恢复上次的进度……

@@ -59,6 +59,8 @@ const VERSION:= 7
 static func save(phase: String) -> void:
 	if not enabled:
 		return
+	# 途中セーブを書くと、戦闘の手の記録は役目を終える（ここが新しい区切り）。
+	BattleSeed.clear()
 	var state:= { "version": VERSION, "phase": phase, "stage": Battle.stage, "run": Run.snapshot(), "party": [] }
 	for merc in Battle.party:
 		state["party"].append(pack_merc(merc))
@@ -88,6 +90,7 @@ static func exists() -> bool:
 
 
 static func erase() -> void:
+	BattleSeed.clear()
 	if FileAccess.file_exists(path):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 

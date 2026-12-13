@@ -155,7 +155,7 @@ func _ready() -> void:
 		eye.draw.connect(_draw_eye)
 		slices["sp_head"].add_child(eye)
 	front = _layer("FrontCoil", FRONT)
-	dust_at = randf_range(DUST_EVERY.x, DUST_EVERY.y)
+	dust_at = VisualRng.rng.randf_range(DUST_EVERY.x, DUST_EVERY.y)
 	_place()
 
 
@@ -330,7 +330,7 @@ func _tick_blink(delta: float) -> void:
 	blink = sin(clampf(t, 0.0, 1.0) * PI)
 	if t >= 1.0:
 		blink = 0.0
-		blink_at = randf_range(BLINK_EVERY.x, BLINK_EVERY.y)
+		blink_at = VisualRng.rng.randf_range(BLINK_EVERY.x, BLINK_EVERY.y)
 	eye.queue_redraw()
 
 
@@ -339,10 +339,10 @@ func _tick_blink(delta: float) -> void:
 func _tick_dust(delta: float) -> void:
 	dust_at -= delta
 	if dust_at <= 0.0:
-		dust_at = randf_range(DUST_EVERY.x, DUST_EVERY.y)
-		var at:= Vector2(randf_range(80, 1200), ground_y + randf_range(-4, 6))
+		dust_at = VisualRng.rng.randf_range(DUST_EVERY.x, DUST_EVERY.y)
+		var at:= Vector2(VisualRng.rng.randf_range(80, 1200), ground_y + VisualRng.rng.randf_range(-4, 6))
 		for i in 6:
-			puffs.append({ "at": at + Vector2(randf_range(-40, 40), randf_range(-6, 4)), "age": -i * 0.12, "size": randf_range(14, 26) })
+			puffs.append({ "at": at + Vector2(VisualRng.rng.randf_range(-40, 40), VisualRng.rng.randf_range(-6, 4)), "age": -i * 0.12, "size": VisualRng.rng.randf_range(14, 26) })
 
 		if far != null:
 			var tween:= far.create_tween()

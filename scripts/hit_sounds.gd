@@ -341,11 +341,11 @@ static func _entry(part: String, pitch: float, db: float, at: float, weight: Str
 	if not Settings.sfx_recorded:
 		var head:= synth_head(part)
 		if head != "":
-			var file:= "%s%s_%s_%d.wav" % [SYNTH_HITS_DIR, head, weight if weight in WEIGHTS else "normal", randi() % SYNTH_VARIANTS]
-			return { "part": part, "file": file, "pitch": pitch * randf_range(0.98, 1.02), "db": db - 2.0, "at": at }
+			var file:= "%s%s_%s_%d.wav" % [SYNTH_HITS_DIR, head, weight if weight in WEIGHTS else "normal", VisualRng.rng.randi() % SYNTH_VARIANTS]
+			return { "part": part, "file": file, "pitch": pitch * VisualRng.rng.randf_range(0.98, 1.02), "db": db - 2.0, "at": at }
 	var choices: Array = PARTS[part]["rec" if Settings.sfx_recorded else "syn"]
-	var choice: Array = choices[randi() % choices.size()]
-	return { "part": part, "file": choice[0], "pitch": choice[1] * pitch * randf_range(0.96, 1.04), "db": choice[2] + db, "at": at }
+	var choice: Array = choices[VisualRng.rng.randi() % choices.size()]
+	return { "part": part, "file": choice[0], "pitch": choice[1] * pitch * VisualRng.rng.randf_range(0.96, 1.04), "db": choice[2] + db, "at": at }
 
 
 
