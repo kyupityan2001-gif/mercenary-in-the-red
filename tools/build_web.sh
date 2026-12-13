@@ -9,6 +9,8 @@ cd "$(dirname "$0")/.."
 VERSION="${1:-T1.4}"
 OUT=build/web
 mkdir -p "$OUT"
+# 書き出し設定は git に入れていないので、無ければ控えから作る
+[ -f export_presets.cfg ] || cp tools/export_presets.web.cfg export_presets.cfg
 FILTER='exclude_filter="tools/*, lang/ko/*, lang/zh/*, fonts/notosanskr/*, fonts/notosanssc/*"'
 if ! grep -qF "$FILTER" export_presets.cfg; then
 	sed -i "0,/^exclude_filter=.*/s##${FILTER//\//\\/}#" export_presets.cfg
