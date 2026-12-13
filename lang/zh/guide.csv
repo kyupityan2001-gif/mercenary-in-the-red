@@ -1,0 +1,533 @@
+key,zh
+glossary.energy.name,能量
+glossary.energy.text,使用卡牌的力量。每回合回到 3（也有能增加的东西）。全团共享。
+glossary.cost.name,费用
+glossary.cost.text,使用卡牌所需的能量。
+glossary.reach.name,射程
+glossary.reach.text,攻击能打到对方队列的第几位。射程 1 只打最前，2 打到第 2位，远程谁都能打到。
+glossary.ranged.name,远程
+glossary.ranged.text,可以瞄准对方队列中的任何人。
+glossary.all_enemies.name,全体
+glossary.all_enemies.text,对敌人全员有效。
+glossary.front.name,最前
+glossary.front.text,队列的最前面。射程 1 的攻击只能打到这里。
+glossary.targets_rear.name,瞄准后方
+glossary.targets_rear.text,瞄准队列最后排的佣兵。无论射程和位置都能打到。
+glossary.attack_all.name,全体攻击
+glossary.attack_all.text,攻击所有存活的佣兵。承担无法防住。
+glossary.reposition.name,换位
+glossary.reposition.text,与相邻佣兵交换位置。消耗 1 能量。敌人瞄准的是位置，所以能改变被瞄准的佣兵。有无赖参与时，每人每回合 1次免费（身法）。把牌拖到另一名佣兵的牌上，就会进入那个位置。能量按连续与相邻交换的次数计算。
+glossary.block.name,格挡
+glossary.block.text,按数值防住攻击伤害。轮到自己的回合时消失。
+glossary.armor.name,护甲
+glossary.armor.text,在格挡之后防住伤害。战斗后也保持减少的状态带到下场战斗。城镇・休息地可修到满，野营可修到 50%（每 1 护甲 1 金币）。敌人的护甲每场战斗都会复原。对毒和贯穿无效。
+glossary.repair.name,修理
+glossary.repair.text,用金币修复减少的护甲。每 1 护甲 1 金币。城镇・休息地可修到满，野营每次可修到 1人最大护甲的 50%。按团栏上方的「全员修理」，或按佣兵牌上的护甲数字。在选项中可设置出发时自动修理。自动修理不会产生欠债。
+glossary.sturdy.name,坚固
+glossary.sturdy.text,受到的攻击伤害，每一击减少相应数值。
+glossary.pierce.name,贯穿
+glossary.pierce.text,直接穿过格挡和护甲，打到 HP。
+glossary.enemy_kind.name,敌人类型
+glossary.enemy_kind.text,表示敌人战斗方式的标记。在敌人牌的名字下方，每个出现 1〜2个（重装・持盾・成群・大家伙・敏捷・召唤者・再生・荆棘・指挥・歌者 共10种）。地图的去处上也会显示较多的类型。
+glossary.stacking.name,倍率叠加
+glossary.stacking.text,多个倍率叠加时，把增加的部分相加。20 遇到 2倍和 1.5倍，就是 20 ＋ 20 ＋ 10 ＝ 50（原数值是加上 ＋N 后的数）。碎甲・碎盾也加到增加的部分上。只有虚弱・脆化等减少的效果，最后再乘。
+glossary.armor_break.name,碎甲
+glossary.armor_break.text,对护甲造成 1.5倍伤害。护甲可抵挡的量变为 3分之2。
+glossary.shield_break.name,碎盾
+glossary.shield_break.text,对格挡造成 1.5倍伤害。格挡可抵挡的量变为 3分之2。削尽后的剩余部分正常打到护甲和 HP。
+glossary.slip_through.name,穿透
+glossary.slip_through.text,无视格挡命中。亡灵使用。护甲有效。
+glossary.shred_armor.name,削减护甲
+glossary.shred_armor.text,使被命中佣兵的护甲再减少攻击值的约 3成。减少的护甲在战斗后也保持减少，直到修理。
+glossary.single_hit.name,单发
+glossary.single_hit.text,1张卡牌只对 1个敌人命中 1次的攻击。
+glossary.first_hit.name,首击
+glossary.first_hit.text,若该佣兵本回合还没有攻击过，伤害增加。不计其他佣兵的攻击。
+glossary.windup.name,蓄力
+glossary.windup.text,敌人积蓄力量，在下一轮放出大动作。头上显示「蓄力中」。在这一轮中，一击对 HP 造成「畏缩」数值以上的伤害，就会使其崩溃停止。会放出什么，把光标移到预告上就会显示。装了「铅坠」的卡牌等，命中必定使其畏缩。重击对蓄力中的对手很强。不计合计伤害。
+glossary.stagger.name,畏缩
+glossary.stagger.text,打乱蓄力中敌人的架势，消除蓄力的行动。在这一轮中，一击对 HP 造成规定数值以上的伤害就会发生。崩溃的敌人，下一轮休息。数值为最大 HP 的 2〜4成，头上显示「一击 N 即崩溃」。装了铅坠的卡牌等，命中必定使其畏缩。不计合计伤害，命中也不会减少数值。
+glossary.scales_with_star.name,随★增减
+glossary.scales_with_star.text,在同伴倒下时生效的东西，大小随倒下同伴的 ★ 而变。★1 50%・★2 75%・★3 100%（写着的数值）・★4 150%・★5 200%（向上取整）。护送的委托人，以及变成骷髅的人再次倒下时不计。
+glossary.acts_twice.name,2次行动
+glossary.acts_twice.text,在1轮中连续进行 2个行动。预告显示 2个。蓄力的一轮只有 1个。
+glossary.veterans_grit.name,老兵的骨气
+glossary.veterans_grit.text,即使受到本该倒下的伤害，也以 HP 1 撑住。★3 以上的佣兵，每场战斗仅 1次。第 2次会倒下，HP 1 时不生效。
+glossary.formation.name,队列
+glossary.formation.text,在我方回合开始时，若存活佣兵有 4人以上则抽牌数 ＋1，5人以上则再加能量 ＋1。人数减少时，从下回合起减少。
+glossary.fatigue.name,疲劳
+glossary.fatigue.text,只会占手牌的卡牌。每次重洗牌库增加 1张，战斗结束后消失。\n牌组的一半以上变成疲劳时为「精疲力竭」: 每次抽到疲劳，最前的佣兵失去 HP。失去的量每次重洗都会增加，无法防御。
+glossary.exhaust.name,废弃
+glossary.exhaust.text,使用后，直到战斗结束都从场上消失。
+glossary.draw.name,抽牌
+glossary.draw.text,从牌库把卡牌加入手牌。牌库用尽时，重洗弃牌堆（疲劳 ＋1）。手牌最多 10张。
+glossary.draw_pile.name,牌库
+glossary.draw_pile.text,接下来要抽的卡牌。用尽时，往弃牌堆加 1张疲劳，再重洗。
+glossary.leader.name,头目
+glossary.leader.text,首领战中敌人的头。打倒它，即使还剩其他敌人也算获胜。
+glossary.elite.name,精英
+glossary.elite.text,高 1阶的敌人，最大 HP 更多。拥有冠的力量。
+glossary.crown.name,冠
+glossary.crown.text,精英拥有的特殊力量。按地图张数附加。从第 3张后半起，普通敌人也会有 1个拥有 1个。
+glossary.silenced.name,沉默
+glossary.silenced.text,大型敌人的部位停在 HP 1。视同倒下的敌人。不会站起。
+glossary.merit.name,战功
+glossary.merit.text,在战斗中幸存即可获得。积累后可在野营晋升。获胜后可分配的战功，每次野营每人最多 3。剩余的分给其他人，若还有剩余就带到下次野营。
+glossary.promotion.name,晋升
+glossary.promotion.text,使用战功提升佣兵的阶级（★）。卡牌数值增长，并选择道路・卡牌・技巧・特性。日薪也会上涨。即使暂不晋升，战功也会保留，之后可以晋升。
+glossary.drill.name,锻炼
+glossary.drill.text,使用战功，提升 ★5 佣兵的体魄・臂力・铠甲中的一项。所需战功为 10・12・14…每次增加 2。没有次数上限。
+glossary.path.name,道路
+glossary.path.text,升到 ★2 时选择的佣兵成长方向。之后的卡牌・技巧・特性，全部出自所选道路。选择道路后，1张基础攻击卡会变成该道路的基础卡。
+glossary.technique.name,技巧
+glossary.technique.text,★3 时选择的、各道路的强力卡牌。★5 时成为完成形态。
+glossary.gear_technique.name,装备技巧
+glossary.gear_technique.text,名品装备拥有的技巧。用主人脚下的按钮，每场战斗使用 1次。使用后按钮变淡。不消耗能量。
+glossary.perk.name,特性
+glossary.perk.text,★4 和 ★5 时选择的常驻能力。此外，各道路固定的「道路特性」在 ★3 时获得，★4・★5 时强化（右键点击查看各 ★ 的数值）。
+glossary.trait.name,素质
+glossary.trait.text,天生的个性。有好的，也有坏的。
+glossary.background.name,经历
+glossary.background.text,成为佣兵前的工作。带有 1张自带卡牌（费用 0・废弃）。也有像猎人对野兽更强这样带有小优势的经历。
+glossary.tavern.name,酒馆
+glossary.tavern.text,花钱可以雇到比野营候选更好的佣兵。在城镇里，总有 3人。只有在持有换人的备品或消耗品时才能更换。
+glossary.veteran_for_hire.name,高手
+glossary.veteran_for_hire.text,酒馆里比该层基准高 1阶的佣兵。拥有 2个良好素质。雇用费是野营雇用同 ★ 时的最高价（普通候选的 1.4倍）。没有不良素质。
+glossary.old_friend.name,昔日同伴
+glossary.old_friend.text,在之前的挑战中存活到最后的佣兵。偶尔会在酒馆。阶级保持原样（有每张地图的上限）。只有良好素质，雇用费是普通的 6成。
+glossary.named_mercenary.name,知名佣兵
+glossary.named_mercenary.text,名字和内容总是相同的佣兵。偶尔会在酒馆。代替素质和经历，拥有专属的能力和卡牌。
+glossary.epithet.name,绰号
+glossary.epithet.text,因战斗中的事件而得到的称呼。每人 1个。
+glossary.wage.name,日薪
+glossary.wage.text,每次前往战斗时，为全员支付的钱。
+glossary.gear.name,装备
+glossary.gear.text,改变主人的数值。每名佣兵可持有武器和铠甲各 1件。武器按职系、铠甲按重量（轻・中・重）决定谁能装备。名品的技巧，武器和铠甲的都能使用。在商店购买，或打倒持有装备的敌人获得。
+glossary.fitting.name,改装
+glossary.fitting.text,敌人掉落的小物件（素材）。可以装到 1张卡牌上（每张 1个），或者卖掉。越强的敌人掉落的品阶越好（★1 为普通，★5 和精英为上等和名品）。城镇的商店也有卖。
+glossary.loot.name,只能卖的物品
+glossary.loot.text,敌人掉落的、用来卖的物品（毛皮・掠夺品・陪葬品等）。在城镇按全价、在野营按 6成卖出。不能装到卡牌上。
+glossary.faction_strength.name,势力特长
+glossary.faction_strength.text,每个势力能赚到的东西不同。人类士兵容易掉装备。山贼打倒后掉金币，但契约金较少。野兽素材和卖品多。北方民族是掠夺品卖品。绿皮和异端之徒素材多。不死者东西少，但契约金高。地图上战斗去处的右上会显示标记。非人类（野兽・绿皮・不死者）的 ★1・★2 HP 多 1成，但获胜后收获好。野兽有「解体」，皮肉价钱外加多 1个毛皮或素材。绿皮有「讨伐凭证」，在下一个城镇领赏金。不死者有「陪葬品」，金币或旧装备「古冢之物」。
+glossary.victory_spoils.name,获胜所得
+glossary.victory_spoils.text,战胜非人类势力时自动获得。野兽为「解体」: 每打倒 1只获得皮肉价钱，并多 1个毛皮或素材。绿皮为「讨伐凭证」: 每 1个获得 1个，在下一个城镇领赏金。不死者为「陪葬品」: 6成得金币，4成得旧装备「古冢之物」。人类势力有投降。地图上野兽・绿皮的契约，在契约金旁显示预估（「＋N 解体」「＋N 讨伐凭证」）。
+glossary.barrow_goods.name,古冢之物
+glossary.barrow_goods.text,来自不死者陪葬品，以及骷髅・古冢之人所持物品的旧装备。比同品阶的稍强，但有 1个怪癖（条件或不利之处）。不会出现在商店・宝箱里。
+glossary.trade_goods.name,交易品
+glossary.trade_goods.text,在城镇低价买入、到高价收购的城镇卖出的物品（盐・麦・毛皮・废铁・酒・草药・异国布匹）。从城镇的名字能看出便宜的商品。其他商品，每个城镇的价格也稍有不同（±25%）。最多装 6个（大货车 10个）。满了时，可以卖掉旧货换装。在野营按城镇的 6成，在城镇按该城镇的价格出售。在之前地图得到的物品，在下一张地图的城镇，无论在哪卖都贵 1成。敌人也会掉落。从山贼那里逃跑，会被偷走 1个。
+glossary.job.name,委托
+glossary.job.text,在城镇酒馆的告示上接的工作（悬赏目标・活捉・护送・运送・讨伐・调查・防卫・出借佣兵・救援・单挑・脏活）。最多持有 2个，每个城镇只能接 1张。期限是离开接受的城镇后，到达城镇 2次为止。满足条件，当场就会送来报酬。主动放弃有预付款的委托（运送・护送・防卫・救援），就会成为「违背口头约定的团」。每违背一次惩罚就叠加（无法接委托的城镇・城镇价格 1.5倍・无法接委托・每次进城都有卫兵）。救援的人质被绑在敌人队列的第 2位。全体攻击和移动效果也会打到人质。打倒全部敌人且人质存活即成功。脏活没有预付款，一出手就会受罚。瞄准 1个敌人的攻击无法选择人质。失败没有惩罚。
+glossary.retreat.name,撤退
+glossary.retreat.text,被敌人任意打 1回合后，脱离战斗。视为失败，契约金・战功・敌人的持有物都得不到。首领战和单挑无法撤退。
+glossary.surrender.name,投降
+glossary.surrender.text,人类敌人（士兵・山贼・北方民族・异端之徒・王国军）剩最后 1个且 HP 3 以下时会投降。从赎金（在下一个城镇得金币）・扒光（装备・金币）・雇用・放过（名声，以及捷径 1条）中选择。缠布柄・未开刃的剑・棍棒等，会让最后 1个停在 HP 1。投降每张地图最多 2次（城镇委托的活捉另计）。头目和镜之团不会投降。
+glossary.supply.name,备品
+glossary.supply.text,只要团持有，就一直有效。无法出售。
+glossary.consumable.name,消耗品
+glossary.consumable.text,使用后可将候选更换 1次的物品（给地头蛇的打点・行商的符契・练习的谢礼・募兵告示）。在城镇的酒馆・商店・修炼场，以及野营的雇用牌上会出现「使用」按钮。用后消失。数量不限。可在部分城镇的商店（有库存）、宝箱・事件・敌人的货物中获得。卖价为买价的一半。
+glossary.pouch.name,道具袋
+glossary.pouch.text,装着战斗中无需能量即可使用的物品的袋子。最多装 3个。在自己的回合按下使用。可在战斗胜利后・宝箱・城镇商店获得。数值不随 ★ 增长，不带到下次挑战。
+glossary.grade.name,品阶
+glossary.grade.text,物品的稀有度和强度。普通・良品・上等・名品・逸品・遗物 共6级，遗物最高。从名字的颜色和边框的形状可以看出。
+glossary.relic.name,遗物
+glossary.relic.text,最高的品阶（红色）。千年前的物品，拥有改变团规则本身的力量。不会从普通商店・宝箱・敌人那里出现。
+glossary.duel.name,单挑
+glossary.duel.text,我方 1人与敌人 1个战斗。卡牌只有出场佣兵的部分。城镇委托的单挑，输了也以 HP 1 留下。事件的单挑输了就会倒下。两者都无法撤退。
+glossary.debt.name,欠债
+glossary.debt.text,持有金币可以负到限度为止。有钱进来时，先填补赤字。
+glossary.interest.name,利息
+glossary.interest.text,在赤字状态下每次前往战斗，赤字的 15%（最低 2）会加到赤字上。
+glossary.credit.name,信用
+glossary.credit.text,赤字期间，城镇的商品・治疗・雇用费贵 2成。
+glossary.treatment.name,治疗
+glossary.treatment.text,在城镇付钱把 HP 恢复到满。每失去 1 HP，第1张 2 金币，第2张 3，第3张起 4。在野营和休息地无法进行。
+glossary.collection.name,催债
+glossary.collection.text,赤字达到限度时，下次离开野营时，催债人会来。
+glossary.pay.name,契约金
+glossary.pay.text,赢得战斗后获得的钱。
+glossary.renown.name,名声
+glossary.renown.text,每次挑战结束时获得的点数。Lv 提升后，备品和冠会开始出现。
+glossary.calamity.name,灾厄
+glossary.calamity.text,每次挑战的敌人。3张地图的最后，有灾厄之首。
+glossary.wasting.name,侵蚀
+glossary.wasting.text,每当我方回合结束，全员失去最大 HP 的若干%。每回合增加。无法防御。
+glossary.condition.name,条件
+glossary.condition.text,「若〜」「若有〜」是条件。满足时变强，在手牌中发绿光。
+glossary.moved.name,被移动
+glossary.moved.text,受到的攻击伤害 ＋2（每张攻击卡 1次）。附加给本回合因我方卡牌或技巧的推・拉・交换而改变位置的敌人。被挤开的敌人也算。回合结束时消失。前面的敌人倒下而补位的不算。
+glossary.staggered.name,已畏缩
+glossary.staggered.text,下一轮休息。附加给因攻击而畏缩的敌人。「易使畏缩」的卡牌，使其畏缩的可能性高（详见「畏缩」）。
+glossary.stripped.name,被剥甲
+glossary.stripped.text,战斗开始时有护甲、现在护甲为 0 的敌人。原本就没有护甲的敌人不算。
+glossary.no_guard.name,无防护
+glossary.no_guard.text,格挡和护甲都为 0 的敌人。格挡是该敌人在其回合获得的防护，护甲是铠甲等防护。先削尽格挡和护甲再攻击，就会变成无防护。次数的说明见「无防护次数」。只要有一项剩 1，就不是无防护。
+glossary.combo.name,连携
+glossary.combo.text,若前一张使用的卡牌是其他佣兵的卡牌，则满足。回合的第一张卡不满足。
+glossary.hp_half.name,HP半数以下
+glossary.hp_half.text,HP 在最大 HP 的一半以下。正好一半也算。
+glossary.four_plus.name,4人以上
+glossary.four_plus.text,当前存活的团员有 4人以上（5人、6人也算）。
+glossary.five_plus.name,5人以上
+glossary.five_plus.text,当前存活的团员有 5人以上（6人也算）。
+glossary.behind.name,背后
+glossary.behind.text,自己的位置（从前数第几位）与瞄准的敌人相同或在其后方，则满足。对最前的敌人，无论在哪都满足。对深处的敌人，通过换位往后移就满足。对满足的敌人，无赖的攻击从哪里都能打到。拿起卡牌时，满足的敌人上会显示标记。不问是否移动过。
+glossary.fleet_of_foot.name,脚底抹油
+glossary.fleet_of_foot.text,使用攻击卡后，可以不消耗能量与后方 1名同伴交换。每回合 1次，按脚下出现的「后退」。无赖职系的规则。与换位分开计算，无赖参与的换位也每回合 1次免费。无法撤销。
+glossary.works.name,设置物
+glossary.works.text,用工兵的卡牌在战场上放置的东西（栅栏・陷阱・火药桶）。数值随放置的工兵的阶级增长。战斗结束后消失。不是团员，所以不计入团人数・队列・日薪・上限。
+glossary.fence.name,栅栏
+glossary.fence.text,代替最前的佣兵承受瞄准最前的攻击（先于承担）。立在我方队列的最前面。同时最多 2个，第2个在第1个更前方。HP 为 0 时损坏，没能承受住的部分打到最前的佣兵。碎盾・碎甲以 2倍命中。层的说明见「栅栏层」。对瞄准后方・全体攻击・瞄准最前以后的攻击无效。没有格挡・护甲。
+glossary.trap.name,陷阱
+glossary.trap.text,放在敌人队列的格子上，对移动到该格停下的敌人生效后消失。被推・被拉・补位・交换・被召唤进入，都会触发。最前的敌人倒下、后面的补位时，也算作移动。也可以放在没有敌人的空格。每格最多 1个，重放就会替换。移动多格的敌人，只触发停下那格的陷阱。伤害可被格挡和护甲防住。
+glossary.powder_keg.name,火药桶
+glossary.powder_keg.text,爆炸时，对附着的敌人及其两侧造成伤害（对格挡和护甲 1.5倍）。附着的敌人被攻击或受到伤害，或使用引爆卡时爆炸。附着的敌人无论因何倒下都会爆炸。每个敌人最多 1个，1个桶只爆炸 1次。详见「火药桶（详细）」。仅仅放置不会爆炸。
+glossary.counter.name,反击
+glossary.counter.text,受到攻击时，对打来的敌人返还伤害（道路技巧「卸力」「回斩」「固守」等）。持续到下次敌人的回合，或整场战斗。
+glossary.finish_off.name,了结
+glossary.finish_off.text,立即打倒 HP 低于规定比例的敌人（道路技巧「介错之刀」）。对首领头目无效，改为伤害 2倍。
+glossary.timed.name,定时
+glossary.timed.text,放置后数回合生效。道路技巧「定时桶」在 2回合后的我方回合开始时，对敌人全员造成伤害。
+glossary.trick.name,机关
+glossary.trick.text,灾厄首领和第 4张关卡的头目拥有的固定防护或行动。把光标移到牌上的标记就会显示内容。先锋・中首领拥有决战头目的轻量版。中首领・决战头目和元帅，还各有 1个针对团战法的对策（狙击・人海・甩开・逆鳞・破阵）。中首领的对策是轻量版。
+glossary.endure_boss.name,扛住（首领）
+glossary.endure_boss.text,1回合（我方回合和之后的敌方回合）失去的 HP，最多为最大 HP 的 50%。超出的部分消失。首领战的头目（先锋・中首领・决战・第4张的关卡。也包括身体部位）拥有。毒和尖刺也计入，在我方回合开始时重新计数。HP 条上方显示还能削多少。
+glossary.oath.name,誓约
+glossary.oath.text,在挑战准备中给自己加上的束缚。坚守到通关可得勋章。每个名声 ＋10%。
+glossary.aid.name,援助
+glossary.aid.text,在挑战准备中可选的、降低难度的手段。每个名声 −15%。附加了的挑战，不会解锁下一阶难度和誓约勋章。
+glossary.taught_card.name,传授技巧
+glossary.taught_card.text,任何职系・任何道路的佣兵都能学会的卡牌。在城镇的修炼场和旅途事件中学习。品阶为普通・上等・名品（名品从 ★3 起）。每人最多 2张，在休息地删除后，可以再学。学会的佣兵倒下就会失去。
+glossary.training_yard.name,修炼场
+glossary.training_yard.text,在城镇里。排着 4张传授技巧，每个城镇最多学 2次。代价是金币・素材 2个・行李中的装备 1件・该佣兵的战功中的一种。技巧品阶越高，所需金币和战功越多，素材和装备也需要高品阶的（装备与技巧同品阶）。最上方的「转职」可把 ★2 以上佣兵的道路，换成同一职系的另一条道路（金币 90×★）。
+glossary.line_card.name,职系通用卡
+glossary.line_card.text,在职系（盾・枪・弓・无赖等）的任何道路中，都会出现在晋升卡牌候选里的卡牌。
+glossary.swarm.name,成群
+glossary.swarm.text,团中每有 1人，全员攻击伤害 ＋1。绿皮流浪者的规则。
+glossary.lullaby.name,摇篮曲
+glossary.lullaby.text,歌积满 3首，敌人全员下一轮睡着。每当我方回合结束，歌积 1首。每场战斗仅 1次，歌者之女的「深呼吸」可以再唱一次。异端幸存者的规则。歌者倒下，就不再积累。
+glossary.pursuers.name,追兵
+glossary.pursuers.text,追捕王国逃兵的王国军战斗。每张地图 2个。获胜必定掉落上等以上的装备。
+glossary.repayment.name,还款
+glossary.repayment.text,每张地图结束时，偿还借款（100・150・200）。负债累累之团的规则。还不起就会变成催债战斗。
+glossary.rest_site.name,休息地
+glossary.rest_site.text,从 6项（休息・锻炼・删除・交谈・野草与猎物・保养）中选 2项的地图去处。同一项不能选 2次，不付日薪。
+glossary.set_bones.name,接骨
+glossary.set_bones.text,恢复 1名骷髅佣兵最大 HP 一半的 HP。死者之团在休息地可选（可选的 2项之一）。
+glossary.notes_head,— 用语 —
+glossary.note_line,{word}: {text}
+glossary.sentence_end,。
+glossary.link_detail,（右键点击查看详细说明）
+glossary.link_list,（右键点击跳到用语一览中的这个词）
+glossary.title,用语
+glossary.search,按词搜索
+glossary.close,关闭（F1）
+glossary.list_line,[color=#ffd87a]{word}[/color]　{text}
+glossary.cond_word,【{word}】
+guide.tip.play.title,卡牌的用法
+guide.tip.play.text,团长。按下**①的牌**，再按对手，就能对那家伙使用。左下**②的圆形数字**，是本回合可用的量。牌左上的数字，是使用所需的量。
+guide.tip.intent.title,敌人的预告
+guide.tip.intent.text,敌人头上的标记，是它接下来要做的事。是剑就会打过来。瞄准谁，看线就知道。
+guide.tip.end_turn.title,结束回合
+guide.tip.end_turn.text,没事可做了，就按右下的「结束回合」。没用的牌，会丢掉重抽。
+guide.tip.block.title,防守的牌
+guide.tip.block.text,防守的牌，对同伴中谁用都行。给快要挨打的家伙加上。下一轮就消失。
+guide.tip.reach.title,射程
+guide.tip.reach.text,剑只能打到最前。枪打到第 2位。弓哪里都能打到。对手也一样。
+guide.tip.swap.title,换位
+guide.tip.swap.text,最前撑不住了，就和旁边的换。中间的「⇄」。不过，会少 1份行动。
+guide.tip.hover.title,不懂的标记
+guide.tip.hover.text,不懂的标记或词语，把光标移上去，就会显示说明。**右键点击的话，显示得更详细。** 什么都是这样。
+guide.tip.loot_mark.title,持有物的标记
+guide.tip.loot_mark.text,带标记的家伙，身上有东西。**最后打倒的那家伙的东西，一定能到手。** 把带着想要东西的家伙留到最后。
+guide.tip.reshuffle.title,疲劳
+guide.tip.reshuffle.text,牌库用尽了，就把丢掉的牌重洗。每次都会混进「疲劳」。是用不了的牌。拖得越久，越不利。
+guide.tip.fallen.title,倒下的同伴
+guide.tip.fallen.text,……{name}回不来了。那家伙的牌，也一起消失了。这就是这一行。
+guide.tip.armor.title,铠甲
+guide.tip.armor.text,是穿着铠甲的家伙。有多少护甲，就要多打多少才能打到肉。毒会直接穿过护甲。**我们的铠甲，打完仗也还是破损着的。**
+guide.tip.leader.title,瞄准头目
+guide.tip.leader.text,带冠标记的家伙，就是头目。**只要打倒头目，剩下的就会逃跑。** 是从前面瓦解，还是直接瞄准头目，交给你。
+guide.tip.map.title,地图
+guide.tip.map.text,选择去处。骷髅越多，对手越强，回报也越多。**一开始，最好从骷髅 1个的小冲突开始。** 习惯了，就去更赚钱的地方。首领之前，一定有能休息的地方。
+guide.tip.merit.title,战功
+guide.tip.merit.text,活下来的家伙会得到战功。剩余的，由团长来分。每次野营每人最多能分 3。攒够了，就能晋升。
+guide.tip.promote.title,晋升
+guide.tip.promote.text,{name}可以晋升了。不要钱，但日薪会上涨。每次晋升，都要选点什么。
+guide.tip.hire.title,雇用
+guide.tip.hire.text,可以增加人手。牌变多，行动也变多。不过，每次上战场，都要给全员付日薪。持有金币右边的「日薪」，就是那个。
+guide.tip.loot.title,捡到的东西
+guide.tip.loot.text,捡到的东西，要么给谁带着，要么改装到牌上，要么卖掉。要卖的话，城镇更贵。
+guide.tip.town.title,城镇
+guide.tip.town.text,到了城镇，先去酒馆打听传闻。然后再购物。发橙光的商品，便宜。在修炼场，谁都能学技巧。
+guide.tip.rest.title,休息地
+guide.tip.rest.text,休息、锻炼，还是删牌。交谈、采野草、保养兵器也不错。能选 2项。要治伤，就在这里休息。城镇也能缝伤，但要花钱。
+guide.tip.event.title,事件
+guide.tip.event.text,选什么，团长来定。选之前，能看到会发生什么。不划算的话，拒绝就好。
+guide.tip.supply.title,备品
+guide.tip.supply.text,是团的持有物。只要带着，就一直有效。谁倒下了，都不会失去。
+guide.tip.wipe.title,全灭
+guide.tip.wipe.text,……常有的事。团，再组一个就行。名册会留下。下次，能走得更远一点。
+guide.tip.borrow.title,钱不够时
+guide.tip.borrow.text,团长。钱不够，也能买。放贷人会借给你，直到限度为止。金币数字变红了，就说明在借钱。
+guide.tip.debt.title,欠债
+guide.tip.debt.text,借了啊。记住。**每次上战场，都会产生利息。借钱期间，东西都会变贵。到了限度，催债的就会来。** 还差多少会来，显示在野营金币的旁边。
+guide.tip.collector.title,催债
+guide.tip.collector.text,团长。快不妙了。不卖掉能卖的东西，或者在下一仗里赚钱，催债的就要来了。
+guide.tip.heal.title,城镇的治疗
+guide.tip.heal.text,在城镇，花钱就能让人缝伤。**可贵了。** 如果是新人，有时重新雇人反倒更便宜。
+guide.tip.goods.title,只能卖的物品
+guide.tip.goods.text,那玩意儿没用处。**卖了就能换钱。** 在城镇是全价，在野营就会被压价。
+guide.tip.grit.title,老兵的骨气
+guide.tip.grit.text,看到了吧。老兵啊，可没那么容易死。**从 ★3 起，每场战斗 1次，不倒下而坚守住。**
+guide.tip.formation.title,队列
+guide.tip.formation.text,人凑齐了，手也转得开。**4人以上手牌多 1张，5人以上能量也多 1。** 生效的部分，会在这张小牌上发光。
+guide.tip.help.title,援助
+guide.tip.help.text,吃力的话，借助援助也是个办法。不丢人。
+guide.tip.gear_skill.title,装备技巧
+guide.tip.gear_skill.text,{name}的装备上有技巧。**按下画像右端的武器或铠甲标记，每场战斗 1次，不费工夫就能使用。** 金色边框就是能用。两件都有的话，标记也有 2个。在关键时刻用。
+guide.tip.cond.title,条件牌
+guide.tip.cond.text,发绿光的牌，条件已经满足了。**现在用，比平时更有效。** 条件在牌的【】里。
+guide.tip.windup.title,蓄力与畏缩
+guide.tip.windup.text,那家伙在蓄什么力。**狠狠打上 1发大的，也许就会崩溃。** 是头上数值以上的 1发。小的打多少发都不会崩。会来什么，把光标移到标记上看看。
+guide.tip.sturdy.title,坚固
+guide.tip.sturdy.text,那家伙很硬。**每一击，伤害都会减少固定的量。** 与其零碎地削，不如来沉重的一击。毒的话，会直接穿透。
+guide.tip.poison.title,毒
+guide.tip.poison.text,中毒了啊。**毒会直接穿过防护和铠甲。** 每轮到一次就削一次，然后逐层变淡。
+guide.tip.guard_break.title,削减防护的攻击
+guide.tip.guard_break.text,那家伙的攻击会削我们的防护。**碎盾的话格挡只有 3分之2 有效，碎甲的话铠甲也只有 3分之2 有效。** 削什么，看预告的标记就知道。
+guide.tip.reach_back.title,对后方的攻击
+guide.tip.reach_back.text,那家伙连后面的人都打得到。**瞄准后方和全体攻击，就算加固了最前也挡不住。** 后面的人也要安排防护。
+guide.tip.undo_swap.title,撤销换位
+guide.tip.undo_swap.text,重新排列，在使用牌之前可以撤回。**按右边的「撤销」，或者 Ctrl＋Z。** 用掉的行动也会返还。
+guide.tip.rise.title,会站起的敌人
+guide.tip.rise.text,还没完。**那家伙会站起来 1次。** 下一轮，会以一半的身体站起来。
+guide.tip.elite.title,精英
+guide.tip.elite.text,{name}是精英。**身体更大，名字前的每个词都对应一个麻烦的习性。** 把光标移到标记上，就知道是什么习性。
+guide.tip.flee.title,脚底抹油
+guide.tip.flee.text,{name}溜得快。**打完之后，可以免费往后退 1格。** 退了的话，【背后】的牌就能生效。
+guide.tip.fence.title,栅栏
+guide.tip.fence.text,立起栅栏了啊。**瞄准最前的攻击，先由栅栏承受。** 瞄准后方和全体攻击会直接穿过。用「加固」，选中的栅栏会一层层变坚固。
+guide.tip.trap_keg.title,陷阱与火药桶
+guide.tip.trap_keg.text,布置好了啊。陷阱放在格子上。**敌人移动到那格，就会咬上去。** 推、拉、打倒让它补位。火药桶光放着不会爆。**一打就连两边一起炸飞。**
+guide.tip.drill.title,锻炼
+guide.tip.drill.text,{name}已经升到顶了。**★5 可以用战功锻炼体魄・臂力・铠甲。** 每锻炼一次，所需战功就会增加。练哪一项，好好想想。
+guide.tip.tavern.title,酒馆
+guide.tip.tavern.text,酒馆里有本事好的家伙。有名的人物或昔日同伴，有时也会露面。**也听听客人的传闻。能成为今后的线索。**
+guide.tip.rumor.title,传闻标记
+guide.tip.rumor.text,是在酒馆里听到的传闻的去处。**标记的去处，应该有传闻中的回报在等着。** 去不去，团长来定。
+guide.tip.retreat.title,撤退
+guide.tip.retreat.text,打不赢的时候，转身逃跑也是工作的一部分。**不过，不会白白放过你。** 决定要逃，就会被敌人任意打 1次。
+guide.tip.trade.title,交易
+guide.tip.trade.text,这里的{goods}便宜。**到{town}的话，能卖高价。** 看城镇的名字，就知道什么便宜。最多能装 {count}个。满了时捡到新货，卖掉旧货换上就行。
+guide.tip.surrender.title,投降
+guide.tip.surrender.text,杀人不是唯一的活儿。**留活口卖掉，也是佣兵的收入。**
+guide.tip.items.title,消耗品
+guide.tip.items.text,那东西用了就没了。**在酒馆、商店、修炼场、雇用牌、晋升画面，会出现「使用」按钮。** 可以把人选或商品重新选 1次。
+guide.tip.daze.title,昏迷
+guide.tip.daze.text,{name}脑袋被打，摇摇晃晃的。**本回合，那家伙的牌和装备技巧都用不了。** 换位和其他人的防护有效。下一轮就恢复。
+guide.tip.boss_cap.title,扛打的首领
+guide.tip.boss_cap.text,大家伙，一次打不垮。**要反复地打。**
+guide.tip.repair.title,修理护甲
+guide.tip.repair.text,铠甲的损伤，放着不管下一场就会受影响。**城镇和休息地可修到满，野营也能修到一半。** 出发时，付得起的部分会自动修好。
+guide.tip.quests.title,委托
+guide.tip.quests.text,酒馆的告示，是别人的请求。**犹豫的话，先接下再说。失败了也没有惩罚。** 最多持有 2个，期限是到达城镇 2次为止。不过，主动放弃收了预付款的活，就会被叫作违背口头约定的团。脏活钱多，但后患可怕。
+guide.tip.setup_origin.title,出身
+guide.tip.setup_origin.text,可选的出身增加了啊。用什么样的团开局，**可以在左边的「出身」里选。** 经验多了，还会再增加。
+guide.tip.setup_band.title,阵容与规则
+guide.tip.setup_band.text,中间会显示带去的阵容和持有金币。**每个出身都有规则。** 好好读一读。
+guide.tip.setup_level.title,难度
+guide.tip.setup_level.text,右边是难度。**可以选上一阶了。** 越往上越难对付，但赢了，又会开启下一阶。
+guide.tip.setup_help.title,援助与誓约
+guide.tip.setup_help.text,习惯了的话，也看看「援助」{oath}。**援助会让挑战变轻松，但获得的名声会减少。**{oath_more}
+guide.tip.setup_go.title,出发
+guide.tip.setup_go.text,定好了就「出发」。**一按，你的佣兵团就开始了。**
+guide.tip.grades.title,物品的品阶
+guide.tip.grades.text,名字的颜色和边框的形状，就是物品的品阶。**从白色的普通，到绿色的良品、蓝色的上等、紫色的名品、金色的逸品依次上升。** 品阶越高，越有带怪癖的力量。据说在那之上，某处还有。
+guide.tip.gear_slots.title,武器与铠甲
+guide.tip.gear_slots.text,每人能带的，是**武器 1件和铠甲 1件**。**武器只能用符合职系的，铠甲按轻・中・重决定谁能穿。** 看名字旁边的牌。从行李里选好东西，再按格子。铠甲的损伤，取下放回行李也保持原样。
+guide.tip.relic.title,遗物
+guide.tip.relic.text,那是千年前的东西。**遗物会改变团的规则本身。** 会改变什么，把光标移上去，好好读一读。
+guide.tip.duel.title,单挑
+guide.tip.duel.text,单挑。**出场的只有 {name} 1人，牌也只有那家伙的。没有退路。** 好好看对手的预告。
+guide.tip.setup_hello.title,打招呼
+guide.tip.setup_hello.text,生面孔啊。……哦，你就是新的团长吧。**我是老手。在这个团待得最久。** 你大概什么都不懂，就让我先带你一阵吧。
+guide.first_fight.border,边境的小冲突
+guide.first_fight.village,村子的保镖
+guide.first_fight.road,街道的拦路贼
+guide.speaker,老手
+guide.keys.0.0,F11 ／ Alt＋Enter
+guide.keys.0.1,切换窗口与全屏（无边框）
+guide.keys.0.2,任何画面
+guide.keys.1.1,打开・关闭用语一览
+guide.keys.1.2,战斗・野营・城镇・休息地・地图
+guide.keys.2.1,打开战斗记录（本场战斗中发生的事）
+guide.keys.2.2,战斗
+guide.keys.3.1,卡牌详情（数值明细）的开・关
+guide.keys.3.2,战斗
+guide.keys.4.0,Ctrl＋Z
+guide.keys.4.1,撤销换位（仅限使用卡牌前）
+guide.keys.4.2,战斗
+guide.keys.5.0,Shift（按住期间）
+guide.keys.5.1,移动光标显示的说明不会消失
+guide.keys.5.2,战斗
+guide.keys.6.0,← ／ →
+guide.keys.6.1,切换标签
+guide.keys.6.2,挑战的最终画面
+guide.keys.7.0,右键点击
+guide.keys.7.1,重新选择选中的卡牌或技巧（选择对象前）
+guide.keys.7.2,战斗
+guide.keys.8.0,右键点击
+guide.keys.8.1,打开详细说明（卡牌・备品・装备・改装・敌人・状态标记等。也包括出现的用语的意思）。再次右键点击或 Esc 关闭
+guide.keys.8.2,任何画面
+guide.keys.9.0,点击 ／ Enter ／ 空格
+guide.keys.9.1,推进叙述或首领登场（滚轮不推进）。跳过宝箱打开的动画、战功条・胜利画面的动画
+guide.keys.9.2,叙述・首领登场・宝箱・战斗结果
+guide.keys.10.1,高亮从当前位置到该去处的路线。再次右键点击・点击外部・Esc 消除
+guide.keys.10.2,地图（去处的牌）
+guide.help.title.0,开始画面
+guide.help.title.1.0,开始: 开始新的挑战（选择出身・难度）。继续: 继续中途的挑战。
+guide.help.title.1.1,玩法: 重温老手的指导。团的记录: 查看以往的挑战。佣兵团的据点: 以建筑的形式查看已解锁的东西（图鉴在书库里）。
+guide.help.title.1.2,选项: 音量、演出速度、是否显示引导、操作一览、记录备份。
+guide.help.setup.0,挑战的准备
+guide.help.setup.1.0,按下左边的出身，初始的团就会改变。中间显示阵容和持有金币。用前一个出身完成 1次挑战，就会解锁下一个出身。也可以支付名声积蓄来解锁。
+guide.help.setup.1.1,用 ◀ ▶ 改变难度（通关后可选择下一阶）。「此前的规则」会打开生效规则的一览。
+guide.help.setup.1.2,按下「援助（N）」「誓约（N）」会打开选择小窗（誓约需通关一次后才能立）。说明在光标移上去时显示。
+guide.help.setup.1.3,按「出发」开始挑战。
+guide.help.map.0,地图
+guide.help.map.1.0,按下去处，会停留在右边的栏里。按「前往此处」，或快速按 2次即可前进。
+guide.help.map.1.1,把光标移到去处上，右边会显示内容（敌人阵容要到跟前才看得到）。
+guide.help.map.1.2,地图可以用鼠标滚轮上下滚动。下方是入口，上方是终点。
+guide.help.map.1.3,右边的栏: 打开野营（装备・排列・晋升・雇用）、查看牌组、查看账簿。接下的城镇委托也显示在这里（也可以放弃）。
+guide.help.map.1.4,F1: 用语一览。
+guide.help.map.1.5,右键点击去处，会高亮从当前位置到那里的路线（再次右键点击・点击外部・Esc 消除）。右键点击牌上的小标记，和以前一样显示详细说明。
+guide.help.camp.0,野营・城镇・休息地
+guide.help.camp.1.0,左键或右键点击佣兵牌（没有按钮的地方），说明栏会显示数值和卡牌（「雇用」的候选也一样）。再按一次・按其他地方・Esc 关闭。
+guide.help.camp.1.1,佣兵牌的按钮: 分配战功、晋升、向前（换位）、解雇。雇用候选为「雇用」。
+guide.help.camp.1.2,上方的按钮: 装备（每人武器和铠甲各 1件。更换与出售）、改装与货物（把改装装到卡牌上・出售物品、货物、消耗品）、牌组、查看灾厄、账簿。在城镇是「商店・酒馆」（到达后先打开酒馆。用标签进行购买・出售・治疗・前往修炼场。交易品摆在「购买」的架子上，货物摆在「出售」里）。
+guide.help.camp.1.3,休息地: 从中间的 6张牌（休息・锻炼・删除・交谈・野草与猎物・保养）中选 2张。「查看团」打开野营画面，「出发」前往地图。
+guide.help.camp.1.4,修理护甲: 按团栏上方的「全员修理」，或按佣兵牌上的护甲数字。城镇・休息地可修到满，野营每次每人可修到 50%（在选项中可设为出发时自动）。行李中的铠甲，在城镇・休息地从装备小窗的「修理」进行。
+guide.help.camp.1.5,城镇委托: 接酒馆的告示（最多持有 2个，期限是到达城镇 2次为止）。接下的委托显示在上一栏下方的行中，可以在那里放弃（放弃有预付款的委托会受罚）。
+guide.help.camp.1.6,备品右边一列是消耗品。在可用的地方（酒馆・商店・修炼场・雇用牌・晋升画面）会出现「使用」按钮。
+guide.help.camp.1.7,物品的品阶（名字的颜色和边框的形状）: 普通（白）・良品（绿）・上等（蓝）・名品（紫）・逸品（金）・遗物（红）。越靠右越稀有越强。
+guide.help.camp.1.10,每名佣兵的卡牌最多 8张。加入第 9张时，要选 1张丢掉（佣兵牌上的「8／8」是当前张数）。
+guide.help.camp.1.8,把光标移到标记或数字上会显示说明（右键点击查看详细说明）。按下方的「打开地图」选择去处。
+guide.help.camp.1.9,F1: 用语一览。
+guide.help.battle.0,战斗
+guide.help.battle.1.0,按下牌（卡牌），再按对象（敌人或同伴）即可使用。不需选择对象的牌，按下就会使用。
+guide.help.battle.1.1,右键点击: 正在选牌时会重新选择（再按一次同一张牌也能取消）。否则会打开详细说明（也包括用语的意思。卡牌的话还有各 ★ 的数值表）。
+guide.help.battle.1.2,牌左上的数字是使用所需的能量。左下的圆圈是本回合剩余的能量。下方的队列表: 4人以上手牌 ＋1，5人以上再加能量 ＋1。
+guide.help.battle.1.3,佣兵之间的「⇄」: 与相邻者交换（消耗 1 能量）。在使用牌之前，可用右边的「撤销」或 Ctrl＋Z 撤回。按右下的「结束回合」，进入敌人的回合。
+guide.help.battle.1.4,右下的「撤退」: 被敌人打 1回合后脱离战斗（视为失败。首领战和单挑中不显示）。
+guide.help.battle.1.5,佣兵脚下的武器・铠甲标记: 装备技巧（每场战斗 1次，不需能量）。金色边框表示可用，灰色带勾表示已用。名字和内容用光标或右键点击查看。
+guide.help.battle.1.6,头上显示「蓄力中」的敌人: 在本回合内，用一击对 HP 造成头上数值以上的伤害，它的架势就会崩溃停下（不是合计）。
+guide.help.battle.1.7,把光标移到敌人・标记・牌・牌库・弃牌堆上，会显示说明或内容。按住 Shift 期间，说明不会消失。
+guide.help.battle.1.8,上方的按钮: 牌组（团的牌一览）、卡牌详情（Tab）、记录（L。本场战斗中发生的事）。
+guide.help.battle.1.9,F1: 用语一览。
+guide.help.event.0,事件
+guide.help.event.1.0,按下选项就会确定。选择之前，能看到失去的东西（红）和得到的东西（绿）。
+guide.help.event.1.1,要选佣兵的选项，选好对象后按「确定」。按「返回」可以重新选。
+guide.help.event.1.2,读完结果后，按「继续前进」。
+guide.help.chest.0,宝箱
+guide.help.chest.1.0,箱子打开，出现 1件备品（有时是道具袋的物品）。按画面可跳过打开的动画。
+guide.help.chest.1.1,按「继续前进」回到地图。
+guide.help.codex.0,图鉴
+guide.help.codex.1.0,从左边的一览中按下，右边会显示图像和内容。一览可以用滚轮上下滚动。
+guide.help.codex.1.1,还没遇到的东西，显示为剪影和「？？？」。在挑战中遇到后，就会收录。
+guide.help.codex.1.2,在「指导」栏，可以重温老手教的东西。
+guide.help.codex.1.3,在最上方的「已解锁」栏，可以按新旧顺序查看至今解锁的东西。按下即可前往该物品的栏目。
+guide.help.records.0,团的记录
+guide.help.records.1.0,按上方的标签（过去的挑战・汇总・勋章・解锁・制霸表）切换。
+guide.help.records.1.1,过去的挑战，按下某一行，就会打开那次挑战的最终画面（结果・团的历程・成绩・账目・名声与解锁）。
+guide.help.records.1.2,在最终画面，用 ← → 切换标签，用 PageUp・PageDown 切换前后的挑战。按 Esc 或右键点击回到一览。
+guide.click_close,点击关闭
+guide.codex_summary,老手的指导（{no}）
+guide.codex_quote,「{plain}」
+guide.codex_unmet,还没遇到。在挑战中遇到那个场面时，老手会告诉你。
+guide.list_title,玩法（老手的指导）
+guide.list_note,在挑战中老手教过的东西，会积累在这里。还没遇到的，只能看到标题。操作可从任何画面右上角的「？」查看。
+guide.list_battle,战斗
+guide.list_outside,战斗之外
+guide.close,关闭
+guide.help_button,？
+guide.help_tip,查看此画面中可进行的操作。
+guide.help_common,任何画面
+guide.help_common.hover,光标・右键点击: 不懂的标记或词语，把光标移上去就会显示说明。右键点击会打开详细说明（也包括出现的用语的意思）。
+guide.help_common.window,F11 ／ Alt＋Enter: 切换窗口与全屏。所有按键都在选项的「操作」里。
+guide.help_common.options,选项: 从上方的「选项」进入设置、用语一览、返回标题、放弃挑战。
+guide.keys_title,操作（按键分配）
+guide.keys_mouse,其他操作用鼠标: 按下（左键点击）、移动光标查看说明、右键点击打开详细说明、用滚轮滚动一览或地图。
+guide.keys_screens,各画面的操作，从各画面右上角的「？」查看。
+guide.right_click_hint,右键点击可重新选择
+guide.shelf.name,〇〇
+guide.shelf.goods,盐
+guide.shelf.town,锻冶镇
+guide.oath_part,和「誓约」
+guide.oath_more,誓约是自己加上的束缚。坚守到底，就能得到勋章，名声也会增加。
+guide.other_town,别的城镇
+guide.unmet_row,[color=#8a8f9c]{title}　（还没遇到）[/color]
+guide.help_default,操作
+guide.help_title,操作: {screen}
+glossary.hand_limit.name,手牌上限
+glossary.hand_limit.text,最多 10张。10张时抽到的卡牌进入弃牌堆。回到手牌的效果也一样。
+glossary.held.name,保留
+glossary.held.text,在使用之前，无论多少回合都会留在手牌中。使用后正常进入弃牌堆。计入手牌张数。丢弃手牌的效果，也能丢弃保留的卡牌。战斗结束后消失。
+glossary.light_fingers.name,手痒
+glossary.light_fingers.text,在城镇商店，每个城镇 1次，可以免费拿走 1件商品（顺手牵羊）。夜盗出身的规则。能顺走的品阶，由团中 ★ 最高的无赖决定（★1 普通・★2 良品・★3 上等・★4 名品・★5 最高到逸品）。在同一城镇也能顺走第 2件，但会被通缉。没有无赖就无法顺手牵羊。
+glossary.wanted.name,通缉
+glossary.wanted.text,在接下来造访的 2个城镇，每次进入都要与城镇卫兵战斗。获胜就能进入，在第 3个城镇解除。在同一城镇的商店顺走第 2件商品时附加。通缉期间再顺走第 2件，就从那时重新计数。价格不会上涨。
+glossary.groundwork.name,准备工作
+glossary.groundwork.text,战斗开始时，立着 1个栅栏。HP 与团中 ★ 最高的工兵用「堆木材」放置的栅栏相同。铠甲修理费减半。矿工组的规则。没有工兵就不会立起。
+guide.tip.fit_once.title,改装无法拆下
+guide.tip.fit_once.text,①的改装，**一旦装上就拆不下来。** 在上面重新装的话，之前的就会消失。装到谁的哪张牌上，好好想想。\n作为代价，**不要的东西用②的「出售」尽管卖掉。** 放着也填不饱肚子。要卖的话，城镇更贵。
+guide.help.battle.1.11,右栏的「调度」「购买势头」，以及能量圆圈的「积蓄」: 只有持有首领战利品（将领的调度・敌将的钱袋・积蓄沙漏）时才显示。用法用光标查看。
+glossary.cost_x.name,费用 X
+glossary.cost_x.text,使用时，用掉当前全部能量。用掉的量为 X，X 越大次数或伤害越多。与购买・保留能量的东西搭配很强。能量为 0 也能用，但几乎什么都不会发生。降低费用的东西和将领的调度无效。
+glossary.siege_engine.name,攻城兵器
+glossary.siege_engine.text,用兵器牌下方的按钮，不需能量射出一击。用工兵筑城之道的卡牌，安置在团的后方（大弩・投石机・冲车）。最多放 2个，第 3个会替换。强度随安置工兵的 ★ 增长。用「加固」等最多可强化到第 3层，层级在战斗期间保留。战斗结束后消失。不会被敌人瞄准，也不是团员，所以不计入人数・队列・日薪。
+glossary.empty_engine.name,弹尽
+glossary.empty_engine.text,射击后的攻城兵器，在重新装填前休息。从射击的回合算起，第 3个自己回合开始时自动装填（例: 第 1回合射击，第 4回合可以射。3回合 1次）。用「装弹」「快速装填」可以立即射击。「齐射」即使弹尽也能射。
+guide.tip.siege.title,攻城兵器
+guide.tip.siege.text,把②的兵器安置好了啊。**按下①的标记，不需能量就能射一击。** 射了就会弹尽，但等 3回合会自动装填。用加固练到第 3层，可就不得了了。
+guide.tip.cost_x.title,费用 X
+guide.tip.cost_x.text,那张牌，费用是「X」。**一用，就把现有的能量全部投进去。投入多少就强多少。** 先用其他牌，最后把剩下的全部砸进去。
+guide.help.battle.1.12,我方队列左边的攻城兵器（工兵安置的）: 按下方的标记射一击（不需能量）。★☆ 是层级，「还剩 N 回合」是弹尽。费用为「X」的牌会用掉当前全部能量，按用掉的量变强。
+glossary.shortcut.name,捷径
+glossary.shortcut.text,下次前进时，若是前方 1格的去处，即使没有连线也能前进。使用后减少 1条。最多持有 3条，带到下一张地图。可通过放过投降的敌人・运送和护送委托・单挑获胜・事件・旧测量图・经历「猎人」「传令兵」获得。
+guide.tip.shortcut.title,捷径
+guide.tip.shortcut.text,学到**捷径**了啊。下次前进时，**即使是没有连线的去处，只要是前方 1格，哪里都能去。** 发光的地方就是。用了会减少 1条。最多持有 3条，也能带到下一张地图。
+guide.tip.pouch.title,道具袋
+guide.tip.pouch.text,道具袋里装着什么啊。**道具袋里的东西，在战斗中不费工夫就能用。** 不需要能量。按右上角「道具袋」的格子。需要选对象的东西，按下后再选。
+glossary.tend.name,包扎
+glossary.tend.text,恢复伤得最重的同伴（含自己）的 HP，并将毒减半。义贼头目・草药婆・军乐队鼓手使用。
+glossary.purge.name,排毒
+glossary.purge.text,消除自身全部的毒。重装步兵在毒达到 5 以上时使用。该轮不攻击。
+glossary.spit_poison.name,吐毒
+glossary.spit_poison.text,自己的回合开始时若毒在 6 以上，就将毒减半（每场战斗最多 2次）。巨魔拥有。熊用「舔伤口」将毒减少 3。
+glossary.steal.name,赃物
+glossary.steal.text,用盗贼之道的牌积累、全团共用 1个的袋子。装满后，在获胜后的野营中，从金币・药・稀有卡牌中选 1个。每场战斗最多积 8，装满所需的大小依次为 10・14・18・22。团中没有盗贼之道的佣兵时不会积累。
+glossary.treasure_clue.name,宝藏线索
+glossary.treasure_clue.text,积满后，赢得战斗时会找到 1件备品。用盗贼之道的「寻宝」「搜刮尸体」积累、全团共用的数值（每场战斗最多 4）。每找到一次，下次所需的数值（3・4・5・7，之后 8・9・10）和备品的品阶（普通・良品・上等・名品・逸品）都会上升。
+glossary.card_limit.name,卡牌上限
+glossary.card_limit.text,每名佣兵的持有牌最多 8张。加入第 9张时，包括新牌在内选 1张丢掉。加入旧伤・噩梦等不利卡牌时，必须丢掉其他 1张牌。只在战斗中进入手牌的卡牌（【箭】・疲劳等）不计。
+glossary.splitter.name,劈裂之臂
+glossary.splitter.text,攻击全部对格挡和护甲造成 1.5倍伤害（与【碎盾】【碎甲】作用相同）。斧之道佣兵的天生能力（从 ★2 选择斧之道时起）。与卡牌的【碎盾】【碎甲】以及磨刀石・磨粉等，增加的部分相加（劈裂之臂加【碎甲】对护甲 2倍）。对无防护的敌人不增加任何东西。
+glossary.nimble.name,身法
+glossary.nimble.text,自己参与的换位（自己移动・与相邻者交换），每回合 1次免费。无赖职系佣兵的天生能力。战斗中，把光标移到道路图标上，会显示本回合是否还能使用。
+guide.tip.ailment.title,施加给敌人的负面状态
+guide.tip.ailment.text,生效了啊。施加给敌人的负面状态，不只是易伤和虚弱。**流血让它每挨一下就多流血，卷刃让敌人的攻击变钝，束缚会阻止下一轮的攻击。** 昏倒积满 6 就会昏迷。内容把光标移到标记上确认。
+guide.tip.innate.title,天生的规则
+guide.tip.innate.text,{name}有**道路或职系的天生规则**。无赖的话换位每回合 1次免费，斧之道的话攻击会劈开防护。**把光标移到牌下方的道路图标上就会显示。** 还没有道路的家伙，看职业那一行。
+guide.tip.advance.title,向前・向后
+guide.tip.advance.text,那张牌会「向前几格」「向后几格」移动。**能按写的格数全部移动的话，会有额外效果。** 靠近最前就没法向前。把光标移上去，会显示在当前位置能动几格、造成多少伤害。
+guide.tip.dojo.title,修炼场与转职
+guide.tip.dojo.text,是修炼场。**付钱的话，谁都能学技巧。** 最上方的「转职」，可以把 ★2 以上家伙的道路，换成同一职系的另一条道路。不能换成别的职系，选过的牌要重新选。
+guide.tip.lasting.title,持续
+guide.tip.lasting.text,那张牌是【持续】。**一用就会留在场上，在这场战斗中一直有效。** 主人脚下的这个标记就是。主人倒下的话，就会消失。
+guide.tip.egg_thief.title,偷蛋贼
+guide.tip.egg_thief.text,那家伙是来偷蛋的。**不会打我们，但每回合对蛋造成 6 伤害。** 蛋的 HP 为 0 就会碎。最先解决它，或者给蛋加上格挡。
+guide.tip.cursed_blade.title,诅咒之剑
+guide.tip.cursed_blade.text,那把剑渴求血。**{name}每给出最后一击，它就吸取最大 HP 成长。** 被吸干的话，就会被剑吞噬。
+guide.tip.smithy.title,铁匠铺
+guide.tip.smithy.text,装备多余了啊。**带上 3件同品阶的装备，就能在铁匠铺重打成别的东西，或者合成高 1级的品阶。** 铁匠铺在城镇的商店里。
+guide.tip.boss_trick.title,头目的机关
+guide.tip.boss_trick.text,头目各有各的麻烦机关。**把光标移到标记上，就能读到内容。** 读完了，再决定怎么瓦解它。
