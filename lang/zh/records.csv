@@ -317,3 +317,353 @@ records_screen.wiped_word,全灭
 records_screen.gave_up_word,放弃
 records_screen.cleared,通关
 records_screen.with_aid,（有援助）
+records_screen.fastest_mark,（最快）
+records_screen.run_title,{origin}　{calamity}　难度 {level}　{result}　幸存 {alive}人・战死 {dead}人　{time}
+records_screen.unknown_short,？
+records_screen.vows,誓约: 
+records_screen.helps,有援助: 
+records_screen.stats_head,成绩
+records_screen.survivors,幸存者
+records_screen.no_survivors,没有幸存者
+records_screen.survivor_line,{name}（{job} {stars}）　存活的战斗 {battles}
+records_screen.sep.dot,・
+records_screen.fallen,战死者
+records_screen.no_fallen,没有战死者
+records_screen.fallen_line,{name}（{job} {stars}）　存活的战斗 {battles}　在第{battle}战战死
+records_screen.indent,　　{text}
+records_screen.fled_trade,逃脱的战斗 {fled}　　交易利润 {sign}{amount}
+records_screen.plus,＋
+records_screen.captured_spared,　　俘获的敌人 {captured}　　放过的敌人 {spared}
+records_screen.dirty,脏活: {list}
+records_screen.omens,征兆 {have}／{need}{extra}
+records_screen.omens_extra,（多余 {count}）
+records_screen.supplies,备品: {list}
+records_screen.journey,团的历程
+records_screen.journey_line,{name}　{from_job} {from_stars} → {job} {stars}　存活的战斗 {battles}　打倒的敌人 {kills}{end}
+records_screen.back,◀ 返回标题
+records_screen.title,团的记录
+records_screen.dev_unlock,开发者用: 全部开放
+records_screen.dev_erase,开发者用: 删除记录
+records_screen.tab.summary,总览
+records_screen.tab.medals,勋章 {have} / {all}
+records_screen.tab.unlocks,开放
+records_screen.tab.conquest,制霸表
+records_screen.tab.history,过去的挑战
+records_screen.fame_head,名声 Lv.{level}　{next}
+records_screen.fame_next,距下一个 Lv {now} / {need}点
+records_screen.fame_all,已达到所有 Lv
+records_screen.totals,战死者累计 {fallen} 人　　从敌人夺取的武器 {looted} 件　　安息的昔日同伴 {rested} 人　　逃脱的战斗 {fled}　　俘获的敌人 {captured}
+records_screen.relics_head,名品（每次在挑战中打倒第一个中首领，流通 1个）
+records_screen.relic_line,{name}（{effects}）
+records_screen.medal_line,{name}（{text}）
+records_screen.medal_progress,　{now} / {need}
+records_screen.medal_supply,　→ 获得后，备品「{name}」开始流通
+records_screen.medal_group,{group}　{have} / {all}
+records_screen.grid_cell,难度 {level}
+records_screen.grid_head,出身 × 灾厄　{have} / {all} 格（通关的最高难度。悬停可查看最后通关的团的成员）
+records_screen.last_team,最后通关的团\n
+records_screen.serpent_team,平息蛇的团（{count}次）\n{team}
+records_screen.paths_head,道路（培养到 ★5 / 带着该道路的佣兵通关）
+records_screen.path_line,{path}　培养 {raised}　通关 {cleared}
+records_screen.done_mark,已
+records_screen.no_history,还没有挑战记录。挑战结束（通关・全灭・放弃）后，会留在这里。
+run_end.view_all,一并查看
+run_end.next,下一个（{now}／{all}）
+run_end.close_count,关闭（{now}／{all}）
+run_end.opened_title,本次挑战开放的东西
+run_end.close,关闭
+run_end.cause,\n（{cause}）
+run_end.to_title,返回标题
+run_end.survivors,幸存的佣兵　{count}人
+run_end.no_survivors,没有幸存者
+run_end.battles_survived,存活的战斗
+run_end.fallen,战死者　{count}人
+run_end.no_fallen,没有战死者
+run_end.fell_where,{land}・出发第 {day}天・
+run_end.sep.dot,・
+run_end.fell_line,{where}第{battle}战{slayer}
+run_end.sep.wide,　
+run_end.end_land,在{land}战死（出发第 {day}天，第{battle}战）
+run_end.end_place,在{place}（第{battle}战）战死
+run_end.journey,团的历程
+run_end.kills,打倒的敌人
+run_end.leaders,打倒的头目
+run_end.elites,打倒的精英
+run_end.fell,战死
+run_end.no_journey,这个团，还没有历程。
+run_end.word,「{word}」
+run_end.play_time,用时　{time}
+run_end.merc_section,佣兵部门
+run_end.biggest_blow,最大一击
+run_end.blow_target,{card}对{foe}
+run_end.blow_card,用「{card}」，
+run_end.card_section,卡牌部门
+run_end.band_section,团部门
+run_end.card_name,「{name}」
+run_end.card_owner,{name}的卡牌
+run_end.unit.uses,次
+run_end.unit.damage,伤害
+run_end.ledger_page,整个挑战的收支
+run_end.final_purse,最终持有金币
+run_end.start_gold,最初持有金币 {gold}。
+run_end.debt_left,欠放贷人的 {debt}，还没还清。
+run_end.omen_extra,多余的征兆 {count}（超过三个不会叠加）
+run_end.in_the_red,今天也是赤字。
+run_end.fame_part,{name} ＋{points}
+run_end.fame_total,名声 ＋{total}
+run_end.fame_tip,名声明细\n{parts}
+run_end.no_progress,没有前进
+run_end.fame_level,名声 Lv.{level}。{next}
+run_end.fame_next,距下一次开放，还差 {left}点
+run_end.fame_all,名声能开放的东西，已全部开放
+run_end.fame_head,名声
+run_end.no_fame,没有获得名声。
+run_end.filter.fame,名声
+run_end.filter.medal,勋章: 
+run_end.filter.relic,新的名品
+run_end.filter.difficulty,难度 
+run_end.filter.origin,新的出身
+run_end.filter.vows,可以立誓约
+run_end.filter.card,的卡牌有 1张开始流通了
+run_end.bullet,・
+run_end.medals_head,勋章与开放
+run_end.nothing_new,没有新获得的勋章或开放的东西。
+codex.opened_list,开放物一览
+codex.path_summary,{line}职系的道路。{text}
+codex.technique_summary,{path}的技巧（{text}）
+codex.trait_summary,佣兵拥有 1〜3个的天生个性
+codex.trait_plain,{text}\n\n雇用费: {cost}
+codex.trait_cost_good,＋20%
+codex.background_summary,成为佣兵之前在做什么。每人都有 1个
+codex.sentence_end,。
+codex.sentence_break,。\n
+codex.tab.about,说明
+codex.tab.starting_card,自带的卡牌
+codex.epithet_summary,在战斗中获得的称呼
+codex.epithet_plain,获得条件: {how}\n只留下名字和故事（在获得的那次挑战结束时，名声 ＋{fame}）。不会变强。
+codex.bounty_rule,在城镇酒馆的告示上接取。接取后，该地图前方的战斗中，会出现有名字的精英（冠「悬赏犯」）。打倒后，除契约金外另得赏金（第1张 {map1}，第2张 {map2}，第3张 {map3}）。没打倒就离开地图，也没有惩罚。
+codex.bounties_list,打倒的悬赏犯（由新到旧）\n{list}
+codex.bullet,・
+codex.none_yet,还没有
+codex.bounty_name,悬赏通缉令
+codex.bounties_count,打倒的悬赏犯 {count}人
+codex.tab.bounties,打倒的悬赏犯
+codex.bounties_text,打倒数 {count}\n\n{list}
+codex.tab.rules,规则
+codex.quest_line,{dirty}{kind}　接取 {taken}　完成 {done}
+codex.dirty_prefix,脏活・
+codex.duel_best,一对一的最长连胜 {best}／{need}
+codex.quest_name,委托告示
+codex.quests_count,接取的委托 {count}
+codex.tab.counts,数量
+codex.appears_true,出现地点: 第4张（真正的灾厄）
+codex.appears_boss,出现: {list}
+codex.sep.list,、
+codex.appears_none,还没有在任何战斗中出现。
+codex.place.map1_early,第1张前半
+codex.place.map1_late,第1张后半
+codex.place.map2_early,第2张前半
+codex.place.map2_late,第2张后半
+codex.place.map3,第3张
+codex.appears_places,出现地点: {list}
+codex.met_killed,\n遭遇的战斗 {met} 次　　打倒数 {killed}
+codex.spoils_prefix,\n胜利时所得: 
+codex.event_times,发生次数 {count}
+codex.event_plain,{text}\n\n可选项\n{choices}
+codex.tab.picture,图与文
+codex.tab.choices,选项
+codex.event_choices,可选项\n{choices}
+codex.renowned_kind,名品{kind}
+codex.armor,铠甲
+codex.flavor_part,\n\n「{flavor}」
+codex.barrow_summary,{grade}的{kind}。{where}　售价 {price}
+codex.barrow_rare,只在盗墓奖励中（稀有的古冢之物）
+codex.barrow_common,只在不死者的陪葬品，以及骷髅・古冢之人的随身物中
+codex.barrow_supply,备品（{grade}）。只在盗墓奖励中（稀有的古冢之物）
+codex.barrow_fitting,改装（{grade}）。只在盗墓奖励中（稀有的古冢之物）　售价 {price}
+codex.relic_summary,遗物（{kind}）。千年前技艺之物
+codex.relic_gear,装备
+codex.relic_supply,备品
+codex.fitting_summary,装在卡牌上的小物件（敌人掉落。可出售）　品级: {grade}　售价 {price}
+codex.fitting_plain,{text}\n{fit}\n掉落的敌人: {droppers}\n{grade}
+codex.deadly_foes,强敌
+codex.loot_summary,只能卖的物品　品级: {grade}　城镇售价 {price}
+codex.loot_plain,「{text}」\n\n掉落的敌人: {droppers}
+codex.loot_northmen,北方民族（不带装备的人）
+codex.supply_summary,备品（{grade}）。团持有就一直有效
+codex.crown_summary,附在精英（强敌目的地中，高一阶段的敌人）身上的冠
+codex.term_summary,术语
+codex.calamity_summary,击退次数 {count}　　击退的最高难度 {best}
+codex.calamity_plain,{edict}\n{omen}\n\n先锋: {van}\n中首领: {mid}\n最后的敌人: {final}
+codex.tab.story,剧情
+codex.tab.bosses,手下与头目
+codex.tab.effect,效果
+codex.tab.text,文字
+codex.quote,「{text}」
+codex.minions,　手下: {list}
+codex.progress,图鉴 {percent}%（{parts}）
+codex.progress_head,图鉴 {percent}%
+codex.unknown,？？？
+codex.unseen,{group}\n还没见过。在挑战中遇到后，会记录在这里。
+codex.unmet_notable,{group}\n还没遇到。在城镇酒馆遇到后，会记录在这里。\n线索: {hint}
+codex.locked,{group}\n还没开始流通。开放方式: {how}
+codex.raised_mark,　◎ 已培养到 ★5
+codex.grade_suffix,　（{grade}）
+codex.natural_armor,天生的护甲
+codex.technique_detail,{summary}\n★3 时，从道路 6种中排出的 3种里学会 1种。每次晋升都会成长。
+codex.path_detail,{group}（{line}职系）
+codex.natural_armor_part,　天生的护甲 {armor}
+codex.detail_line,{group}　　{text}
+codex.tech_flavor,「{text}」\n
+codex.tech_lost,倒下后，该佣兵的技巧也会失去。
+codex.note_locked,（再打倒 {count}个可读）
+codex.killed_by_this,被这家伙打倒的: {names}
+codex.killed_more,，另外 {count}人
+codex.magic_user,✦ 魔法使用者（很少出现）
+codex.braces,◆ 每回合加固自身
+codex.actions_head,行动（从上到下循环）
+codex.status_note,【{name}】{text}
+codex.drops,掉落物: {list}{note}
+codex.drops_no_gear,（不带装备时）
+codex.fitting_grades,掉落改装的品级: {odds}（精英为 {elite}。没有该品级的物品时，从势力的物品中）
+codex.next_note,距下一条笔记，还差 {count}个
+codex.notes_all,笔记已全部可读
+codex.tab.notes,笔记
+codex.tab.actions,行动
+codex.tab.record,记录
+codex.tab.cards,持有的卡牌
+codex.note_join,（加入团后可读）
+codex.note_battles,（再 {count}战可读）
+codex.job_line,{name} ★{tier}（HP {hp}，护甲 {armor}）
+codex.path_about,{summary}\n\n高级职业\n{jobs}
+codex.path_perks,道路的特性（★3 获得）
+codex.perks,特性（★4 和 ★5 各选 1个）
+codex.tab.path_cards,卡牌
+codex.card_choices,卡牌候选（每次晋升从 4张中选。？？？在把该道路的佣兵培养到 ★5 后开放 1张）
+codex.line_cards,{line}职系的通用卡牌（任何道路都会出现在候选中）
+codex.tab.tech_perks,技巧与特性
+codex.tech_cards,技巧（★3 时排出 3种，选 1种。每次晋升都会成长。数字为 ★3 的形态）
+codex.card_locked,把该道路的佣兵培养到 ★5 后，开放 1张。
+codex.card_tip,{name}（费用 {cost}）\n{text}{extra}
+codex.opened,开放物
+codex.opened_summary,至今开放的东西 {count}{new}。由新到旧。\n点击后，前往该物的图鉴。
+codex.opened_new,（新 {count}）
+codex.opened_before,以前就已开放的东西
+codex.opened_none,还没有。提升名声・获得勋章・打倒先锋・通关等，会开放新的东西。
+codex.new,新
+codex.close,◀ 关闭
+codex.to_title,◀ 返回标题
+codex.title,图鉴
+codex.quote_empty,「」
+codex.locked_tile,？？？\n{how}
+codex.new_count,新 {count}
+medal.group.challenge,挑战
+medal.group.path,道路
+medal.group.enemy,敌人
+medal.group.tactics,战法
+medal.group.company,团
+medal.group.oath,誓约
+records.codex_count.enemies,敌人
+records.codex_count.events,事件
+records.codex_count.relics,名品
+records.codex_count.crowns,冠
+records.codex_count.fittings,改装
+records.codex_count.supplies,备品
+records.codex_count.techniques,技巧的完成形
+records.codex_count.jobs,高级职业（★5）
+records.codex_count.calamities,灾厄
+records.codex_count.epithets,称号
+codex.group.opened,开放物
+codex.group.mercs,佣兵（友方）
+codex.group.paths,道路
+codex.group.techniques,技巧
+codex.group.taught,传授技巧
+codex.group.good_traits,素质（好）
+codex.group.bad_traits,素质（坏）
+codex.group.backgrounds,经历
+codex.group.epithets,称号
+codex.group.notables,有名的佣兵
+codex.group.rumors,传闻
+codex.group.jobs,委托
+codex.group.tips,指南
+codex.group.events,事件
+codex.group.renowned,名品
+codex.group.barrow,古冢之物
+codex.group.relics,遗物
+codex.group.fittings,改装
+codex.group.loot,只能卖的物品
+codex.group.trade,交易品
+codex.group.consumables,消耗品
+codex.group.curses,作祟
+codex.group.supplies,备品
+codex.group.crowns,冠
+codex.group.terms,术语
+codex.group.calamities,灾厄
+records.lost_in_mine,　消失在坑道中
+records_screen.kind.clear,通关
+records_screen.kind.true_clear,真正通关
+records_screen.kind.wipe,全灭
+records_screen.kind.abandoned,放弃
+records_screen.row.head,{origin}　{calamity}　难度 {level}
+records_screen.row.vows,　誓约 {count}
+records_screen.row.helps,　有援助
+records_screen.row.where,到{place}
+records_screen.row.battles,到第{battle}战
+records_screen.row.people,幸存 {alive}人・战死 {dead}人
+records_screen.row.sep,　
+records_screen.row.tip,点击后，可以详细查看该挑战的最终画面。
+records_screen.date,{year}年{month}月{day}日
+records_screen.history_hint,由新到旧。点击行，会打开该挑战的最终画面（结果・团的历程・成绩・账目・名声与开放）。
+records_screen.history_hint.brief,由新到旧。
+records_screen.position,第 {now} / {all}条
+records_screen.record_line,{origin}・{calamity}・难度 {level}{date}
+records_screen.record_date,・于{date}结束
+run_end.record.newer,◀ 新一个的挑战
+run_end.record.newer_tip,前往新一个挑战的最终画面（PageUp）
+run_end.record.back,返回记录
+run_end.record.back_tip,返回过去挑战的一览（Esc・右键也可返回）
+run_end.record.older,旧一个的挑战 ▶
+run_end.record.older_tip,前往旧一个挑战的最终画面（PageDown）
+run_end.record.extras,其他记录
+run_end.old_record,这个挑战是旧版本的记录，这里没有保留。
+run_end.old_bests,保留的成绩（仅第1名）
+codex.tab.singer_card,歌女的卡牌
+records.line_lock.one,到达最终首领
+records.line_lock.two,打倒最终首领 2次
+records.cause.line_one,到达了最终首领
+records.cause.line_two,打倒了最终首领 2次
+records.cause.sentence,{cause}。
+records.unlocks.lines_head,■ 新兵种
+records.unlocks.line_how,　{mark} {line}（{how}）
+run_end.changed,转职
+run_end.changed_line,从{from}到{to}
+records_screen.next_short,距下一个「{word}」 {left}点
+records_screen.tile.runs,挑战
+records_screen.tile.clears,通关
+records_screen.tile.best,最高难度
+records_screen.tile.fastest,最快通关
+records_screen.tile.world,世界的扩展
+records_screen.tile.codex,图鉴
+records_screen.tile.fallen,战死者
+records_screen.tile.looted,夺取的武器
+records_screen.tile.rested,安息的同伴
+records_screen.tile.rested_tip,让其安息的昔日同伴人数
+records_screen.tile.fled,逃脱
+records_screen.tile.fled_tip,逃脱的战斗数
+records_screen.tile.captured,俘获的敌人
+records_screen.tile.relics,名品
+records_screen.tile.difficulty,可选难度
+records_screen.tile.streak,{wins} 连胜
+records_screen.tile.level,难度 {level}
+records_screen.head.calamities,各灾厄的通关
+records_screen.head.relics,名品　{have} / {all}
+records_screen.relics_how,每次在挑战中打倒第一个中首领，流通 1个
+records_screen.head.fame_unlocks,名声 Lv 开放的东西
+records_screen.head.path_cards,道路卡牌
+records_screen.medal_tip,勋章「{medal}」: {text}
+records_screen.grid_head_short,出身 × 灾厄　{have} / {all}
+records_screen.grid_tip,格子为通关的最高难度。悬停可查看最后通关的团的成员。
+records_screen.head.paths,道路
+records_screen.renown_points,名声 {fame} / {cap}
+records_screen.chapter.first,第一页
+records_screen.chapter_locked,{chapter}　名声 {fame}

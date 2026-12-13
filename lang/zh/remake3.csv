@@ -1,0 +1,12 @@
+key,zh
+card.cond_word.self_rear,自己在最后排
+card.cond_phrase.self_rear,若自己在最后排
+remake.cond.arrows,手牌加入{n}张【箭】
+remake.cond.push_one,把命中的敌人向后移1位
+remake.cond.poison_all,给敌人全员施加{n}毒
+remake.cond.poison_others,也给其他敌人全员施加{n}毒
+remake.cond.per_mark,＋要害印记数×{n}（印记保留）
+remake.x.hits1,对同一敌人造成{n}伤害（X＋1）次
+remake.x.hits1_face,X＋1次攻击
+remake.line.arrows_crew,向手牌加入（{who}人数＋{n}）张【箭】
+remake.line.arrows_times,乘以本回合使用的【箭】数（最多{max}）

@@ -1,0 +1,115 @@
+key,zh
+card.cond_word.combo_with,上一张是{who}的卡牌
+card.cond_word.crew,{who}有 {n}人
+card.cond_word.front_with,最前是{who}
+card.cond_word.hit_by,{who}攻击过的敌人
+card.cond_phrase.front_with,若最前是{who}，
+card.cond_phrase.hit_by,若是本回合{who}的友方攻击过的敌人，
+remake.cond_explain.combo_with,上一张使用了不是自己的{who}佣兵的卡牌。回合的第一张卡不算。
+remake.cond_explain.crew,团里有 {n}人以上存活的{who}佣兵。
+remake.cond_explain.front_with,最前的友方是{who}的佣兵。自己从第几位开始写在卡牌上。
+remake.cond_explain.hit_by,本回合，{who}的佣兵攻击过的敌人。这张卡的攻击不算。
+remake.key.poison,毒
+remake.key.poison_long,影之道或毒手之道
+remake.key.line,{line}职系
+remake.sep,・
+remake.or,或
+remake.path_short.shield,盾之道
+remake.path_short.sword,剑
+remake.path_short.axe,斧
+remake.path_short.spear,枪之道
+remake.path_short.banner,旗
+remake.path_short.lance,骑兵
+remake.path_short.bow,强弓
+remake.path_short.shadow,影
+remake.path_short.sniper,狙击
+remake.path_short.rg_dagger,短剑
+remake.path_short.rg_venom,毒手
+remake.path_short.rg_thief,盗贼
+remake.path_short.en_fort,筑城
+remake.path_short.en_trap,陷阱师
+remake.path_short.en_powder,火药
+remake.combo_badge,与{who}搭配
+remake.partner_title,搭配更强
+remake.partner_line,搭配更强: {who}
+remake.partner_line_more,搭配更强: {who} 等
+remake.hire_combo,与牌库中 {n}张搭配
+remake.hire_combo_tip,搭配的卡牌: {cards}
+remake.glow_head,牌库中的搭配卡牌:
+remake.popup.partners,搭配对象
+remake.partner_here,{who}（在团里）
+remake.partner_away,{who}（不在团里）
+remake.tip.partners,搭配对象: {who}
+remake.fx.combo,连携
+remake.log.combo,{name}的{card}: {cond}已满足（搭配卡牌）
+remake.rule.lasting,持续
+remake.line.turn_block_all,回合开始时，给友方全员{n}格挡
+remake.line.turn_strength_all,回合开始时，友方全员获得{n}力量
+remake.line.turn_arrows,回合开始时，向手牌加入{n}张【箭】
+remake.line.end_poison_all,回合结束时给敌人全员施加{n}毒
+remake.line.make_arrows,向手牌加入{n}张【箭】
+remake.line.arrow_status,那些【箭】命中时还会施加{n}{status}
+remake.line.arrow_bonus,本回合【箭】的伤害＋{n}
+remake.line.per_mark,＋要害印记数×{n}（印记保留）
+remake.line.per_mark_spend,＋要害印记数×{n}（印记消失）
+remake.line.sly,这张卡被弃掉时，{effects}
+remake.line.sly_energy,能量＋{n}
+remake.line.sly_dodge,向后移动1位，获得{n}闪避
+remake.lasting_chip,场上的【持续】卡牌
+remake.log.lasting,{name}的{card}留在了场上（持续）
+remake.log.arrows,{name}的手牌中加入 {n}张【箭】
+remake.log.end_poison,{card}: 敌人全员 毒 {n}
+remake.log.sly,弃掉了{card}（弃掉时）
+battle.calc.vital_marks,{shown_name}（要害印记 {n}）
+battle.calc.arrow_bonus,本回合【箭】的加成
+card.rm_arrow.name,箭
+status.vital_mark.name,要害印记
+status.vital_mark.text,用会使用印记的卡牌，一并转化为伤害。\n战斗期间持续。不论谁打的印记都能用。
+status.short.vital_mark,要害印记: 用使用印记的卡牌造成大伤害
+glossary.lasting.name,持续
+glossary.lasting.text,使用后留在场上，持续生效。战斗期间持续，持有者倒下就消失。以印记排列在持有者的牌下。
+glossary.arrow.name,【箭】
+glossary.arrow.text,在手牌中生成的费用 0 小卡牌。远程 2伤害，废弃。持有者为生成它的卡牌的持有者。战斗结束后消失。不进入牌库。
+glossary.sly.name,【弃掉时】
+glossary.sly.text,因卡牌效果从手牌被弃掉时生效。回合结束时一并弃牌时不生效。
+glossary.partner_card.name,搭配卡牌
+glossary.partner_card.text,与其他道路的佣兵搭配会变强。看团里是否有「〇〇之道」「〇〇职系」的佣兵，或上一张是否用了那张卡。条件不满足也能使用。
+glossary.rare.name,稀有
+glossary.rare.text,不易出现的强力卡牌。偶尔出现在晋升候选中，战胜 ☠3 后更容易出现。打倒首领可从 4张中选 1张。同一张稀有卡团里最多 1张。
+remake.tip.rare,稀有\n不易出现的卡牌。同一张稀有卡团里最多1张。
+remake.origin.rare,稀有卡牌
+remake.origin.rare_line,稀有卡牌（{line}职系）
+remake.elite_rare,下次晋升时，稀有卡牌更容易出现
+remake.card.rare_title,稀有易出
+remake.card.boss_rare_title,稀有卡牌
+remake.card.boss_rare_text,4张选 1张（下次野营）
+remake.boss_rare_note,首领的战利品: 下次野营时，可从 4张稀有卡牌中选 1张。
+remake.boss_rare.title,首领的战利品: 稀有卡牌
+remake.boss_rare.note,只能选 1张（也可以不选）。拿到的卡牌，进入该佣兵的牌库。
+remake.boss_rare.owner,{name}（★{tier}）
+remake.boss_rare.pick,选这个
+remake.boss_rare.skip,不选
+remake.boss_rare.taken,「{card}」加入了{name}的牌库。
+save.load.old_version,无法读取旧版本的中途存档，已另行保存。团的记录还在。
+save.load.migrated,已将旧版本的中途存档转换，可在此版本继续。
+save.load.newer_version,这个中途存档来自新版本。此版本无法继续，但没有删除，保留着。
+card.cond.word_only,若{word}…
+remake.line.pass_status_more,{status}{n}
+card.cond.status_plus,再施加{n}{status}
+card.cond.all_status_plus,友方全员再获得{n}{status}
+card.cond.self_status_plus,再获得{n}{status}
+card.cond_word.any_moved,有【被移动】的敌人
+card.cond_phrase.any_moved,若有【被移动】的敌人，
+remake.cond.trap_double,以2倍强度立即设下陷阱
+remake.cond.block_match,把上一个佣兵和自己的格挡统一为较多的一方
+remake.cond.prev_status,也施加{n}{status}
+remake.cond.partners_status,{who}的友方全员获得{n}{status}
+remake.cond.pull_front,把对方移到最前
+remake.cond.push_more,向后{n}位
+remake.cond.steal,本场战斗奖励＋{n}%（偷到的部分）
+remake.cond.focus_after,射击后，获得{n}集中
+remake.cond.focus_first,先获得{n}集中再射击
+remake.cond.focus_double,集中的加成按2倍计算
+remake.cond.bare,若无防护，每次命中＋{n}
+remake.line.focus_crew,获得（团的人数×{n}）集中
+remake.cond_phrase.or_moved,若是{word}或【被移动】的敌人

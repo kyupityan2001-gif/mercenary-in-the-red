@@ -1,0 +1,94 @@
+key,zh
+card.cond_word.crew_all,{who}齐全
+card.cond_word.crew_one,有{who}
+card.cond_phrase.crew_one,若团里有{who}，
+remake.line.force_flinch,正在蓄力的敌人，当场畏缩
+card.cond_word.trapped,中了陷阱
+card.cond_phrase.crew_all,若团里{who}齐全，
+card.cond_phrase.trapped,若是中了陷阱的敌人
+card.cond_phrase.front_with_rear,若最前是{who}，且自己在从前数第{rank}位以后，
+remake.cond_explain.crew_all,团里{who}的佣兵，各有 1人以上存活。
+remake.cond_explain.rear,自己在从前数第 {rank}位以后。
+remake.cond.team_strike,把盾之道友方的格挡合计，打向前2个（最多{n}）
+remake.cond.block_prev,也给那个佣兵同样的格挡
+remake.cond.allies_next_attack,友方全员下次攻击＋{n}
+remake.cond.prev_block,把那张卡的格挡数加到伤害上（最多{n}）
+remake.cond.strength_first,先获得{n}力量
+remake.cond.replay,再生效1次
+remake.cond.armor_break,【碎甲】
+remake.cond.shield_break,【碎盾】
+remake.line.block_strike_cap,造成等同自己格挡数的伤害（最多{n}）
+remake.line.half_lasting,格挡的一半保留到下回合
+remake.line.part_lasting,格挡的{n}%保留到下回合
+remake.line.strip_all,先清除敌人的全部格挡和护甲
+remake.line.per_crew_block,团里每有1个{who}＋{n}
+remake.line.per_fence_block,每有1个栅栏＋{n}
+remake.line.block_partners,给{who}的友方全员{n}格挡
+remake.line.hide_rogue,若该友方是无赖职系，本回合该友方的攻击视为【背后】
+remake.line.share_move,把自己的格挡全部交给相邻的友方
+remake.line.lines_hits,命中次数等于团里职系的种类数（最多{n}次）
+remake.line.break_draw,打穿格挡后抽{n}张
+remake.line.pain,加上从上个敌人回合起{who}的友方受到的伤害（最多＋{n}）
+remake.line.kill_power,若这次攻击打倒敌人，本场战斗期间自己的攻击＋{n}
+remake.line.combo2_draw,若【与{who}连携】则抽{n}张
+remake.line.keep_block,自己的格挡，在回合开始时不消失
+remake.line.guard_hit,每次用格挡完全挡住攻击，对该敌人造成{n}伤害
+remake.line.last_stand,受到会让自己倒下的攻击时，以HP1撑住并获得{n}格挡（每场战斗限1次）
+remake.line.third_hits,该回合使用的第3张以后的攻击，命中次数＋{n}
+remake.line.play_ping,友方每使用一张卡，对敌人全员造成{n}伤害（剑之道为{sword}）
+remake.line.kill_rush,自己每打倒一个敌人，能量＋1，抽1张（每回合最多{n}次）
+remake.line.frenzy,自己HP在一半以下时，自己攻击伤害2倍。回合开始时自己失去{n}HP
+remake.line.unity,回合开始时，给盾职系的友方全员（盾职系人数×{n}）格挡
+remake.log.frenzy,{name}的{card}: HP −{n}
+remake.log.head_power,{name}: 本场战斗期间攻击 ＋{n}
+remake.log.kill_rush,{name}的{card}: 能量 ＋1，抽1张
+remake.log.play_ping,{card}: 敌人全员 {n}
+remake.log.replay,{card}再次生效了
+remake.log.guard_hit,{name}的{card}: 对{enemy} {n}
+remake.log.last_stand,{name}靠{card}撑住了（HP 1）
+remake.calc.pain,{card}（受到的伤害）
+remake.calc.head_power,猎首之斧（本场战斗）
+remake.calc.next_attack,守护军旗（下次攻击）
+remake.calc.per_crew,{card}（{n}人）
+remake.calc.per_fence,{card}（栅栏 {n}）
+card.shc_huddle.name,叠盾
+card.shc_spear_wall.name,盾与枪之墙
+card.shc_guard_archers.name,在盾后放箭
+card.shc_hide_rogue.name,藏在盾后
+card.shc_by_fence.name,与栅栏并肩
+card.shc_guard_flag.name,守护军旗
+card.shc_shield_charge.name,盾之突击
+card.shc_ranks.name,连盾
+card.shc_square.name,方阵
+card.swc_from_shield.name,从盾后
+card.swc_after_thrust.name,紧随突刺
+card.swc_shot_spot.name,斩向射穿之处
+card.swc_flank.name,配合包抄
+card.swc_under_flag.name,在旗下斩击
+card.swc_poisoned.name,斩向毒发之处
+card.swc_with_axe.name,与斧并肩斩
+card.swc_dance.name,剑之舞
+card.swc_mixed.name,混编部队
+card.axc_shield_pain.name,回报盾之痛
+card.axc_after_thrust.name,打入破绽
+card.axc_marked_prey.name,被瞄准的猎物
+card.axc_moved.name,敲击移动之处
+card.axc_trapped.name,中陷阱的猎物
+card.axc_roar_together.name,呐喊与斧
+card.axc_cut_in.name,插入剑战
+card.axc_pack.name,斧之群
+card.axc_van_rear.name,先阵与后援
+card.shr_unbroken.name,不破之墙
+card.shr_iron_will.name,钢铁意志
+card.shr_last_bastion.name,最后堡垒
+card.swr_mastery.name,剑之极致
+card.swr_flurry_art.name,乱斩心得
+card.swr_demon.name,剑鬼
+card.axr_blood_mad.name,血之狂乱
+card.axr_split.name,竹劈
+card.axr_head_hunter.name,猎首之斧
+card.cmr_steel_unity.name,钢铁团结
+remake.codex.combo_cards,搭配卡牌（与其他职系・道路搭配）
+remake.codex.rare_cards,稀有（偶尔出现）
+card.shc_back.name,托付后背
+card.shc_knock.name,击溃
