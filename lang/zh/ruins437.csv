@@ -1,0 +1,121 @@
+key,zh
+records_screen.tab.dig,发掘
+records_screen.tab.old_story,古国的故事
+ruins.stock,名声储备 {stock}
+ruins.stock_note,派出队伍时只支付储备。
+ruins.sites_head,遗迹　已挖掘 {n} / {all}
+ruins.site_line,{site}　{n} / {all}
+ruins.site_line_party,{site}　{n} / {all}　（队伍）
+ruins.site_line_locked,{site}\n{need}
+ruins.chapter_head,第{n}章　{site}「{title}」
+ruins.chapter_head_locked,第{n}章　{site}
+ruins.teller,讲述者: {who}
+ruins.locked_note,尚未开放的遗迹。{need}
+ruins.layer,第{n}层
+ruins.layer.done,已挖掘: {name}
+ruins.layer.digging,队伍正在挖掘（下次挑战结束时）
+ruins.layer.send,派出队伍　储备 {cost}
+ruins.layer.deep,还很深
+ruins.layer.busy,队伍正在挖掘「{site}」
+ruins.layer.short,储备不足（需要 {cost}）
+ruins.layer.all_done,这个遗迹已挖掘完毕。
+ruins.frags_head,挖到的碎片
+ruins.frag_unknown,？
+ruins.frag_pick,点击碎片，可阅读文字。
+ruins.need.act1,前往第1张地图后开放
+ruins.need.act2,前往第2张地图后开放
+ruins.need.act3,前往第3张地图后开放
+ruins.need.edge,前往第4张地图后开放
+ruins.need.pass,进行无尽连战后开放
+ruins.need.sea,与北方民族战斗后开放
+ruins.find.head,挖到了碎片
+ruins.find.count,{site}的碎片 {n} / {all}
+ruins.find.close,点击关闭
+ruins.story.head,古国的故事　已挖掘碎片 {n} / {all}
+ruins.story.note,挖到的碎片按章节顺序排列。在遗迹的「发掘」中挖掘。
+ruins.story.whole,所有碎片已齐全。可以从头到尾通读古国的故事。
+ruins.story.chapter_unknown,第{n}章　尚未挖掘的遗迹
+ruins.story.missing,？　尚未挖掘
+ruins.site.barrow.name,古冢
+ruins.site.barrow.title,没有冬天的国家
+ruins.site.barrow.teller,守墓人
+ruins.site.road.name,埋没的街道
+ruins.site.road.title,与蛇同住
+ruins.site.road.teller,照料蛇的人
+ruins.site.fort.name,崩塌的要塞
+ruins.site.fort.title,苏醒之神
+ruins.site.fort.teller,要塞的士兵
+ruins.site.city.name,古国的城市
+ruins.site.city.title,神暴怒之日
+ruins.site.city.teller,石匠的女儿
+ruins.site.temple.name,大地尽头的神殿
+ruins.site.temple.title,摇篮曲
+ruins.site.temple.teller,最后的照料人
+ruins.site.pass.name,山口古道
+ruins.site.pass.title,向东
+ruins.site.pass.teller,逃往东方的书记
+ruins.site.port.name,沉没的港口
+ruins.site.port.title,从外面看古国
+ruins.site.port.teller,南方商人
+ruins.frag.barrow_1.name,墓碑
+ruins.frag.barrow_1.text,「这个冬天，雪也没有积起来。麦子结了两次」
+ruins.frag.barrow_2.name,陪葬之杯
+ruins.frag.barrow_2.text,杯底，盘踞着一条蛇。据说北方人家里，到处都有这种花纹
+ruins.frag.barrow_3.name,守墓人的笔记
+ruins.frag.barrow_3.text,「人能一直住到北方尽头了。出生的人，比死去的人多」
+ruins.frag.barrow_4.name,孩子的玩具
+ruins.frag.barrow_4.text,木雕的蛇。附带的牌子上是孩子的字「神明 在土底下 给土 暖着」
+ruins.frag.road_1.name,路标
+ruins.frag.road_1.text,「距温暖之地，还有七天」。箭头指向北方
+ruins.frag.road_2.name,照料人的账本
+ruins.frag.road_2.text,「今晚也在床边唱了歌。歌还没唱完，就已经闭上眼了。还小得能缠在手臂上」
+ruins.frag.road_3.name,照料人的账本
+ruins.frag.road_3.text,「每延长一条街道，这孩子就长大一点。这孩子爬过的地方，春天就会来」
+ruins.frag.road_4.name,照料人的账本
+ruins.frag.road_4.text,「已经缠不到手臂上了。床移到了地下。即便如此，睡前的歌从没断过。没有歌，它就一直不睡」
+ruins.frag.road_5.name,街道之碑
+ruins.frag.road_5.text,「街道，一直通到了北方尽头」
+ruins.frag.fort_1.name,门上的铭文
+ruins.frag.fort_1.text,只能读出「北方之守」
+ruins.frag.fort_2.name,士兵的日志
+ruins.frag.fort_2.text,「半夜大地在响。井水温得像热水。老兵说，神快要醒了」
+ruins.frag.fort_3.name,士兵的日志
+ruins.frag.fort_3.text,「据说神的床，已经容不进国土之下了。都城里，说别再让它长大的人，和说难道要抛弃北方村子的人，正在争吵」
+ruins.frag.fort_4.name,士兵的日志（最后一页）
+ruins.frag.fort_4.text,「神从地底爬出来了。要塞的一半，已经没了」
+ruins.frag.city_1.name,市场的秤
+ruins.frag.city_1.text,秤砣上，有细密的刻纹。这座城，连遥远国度的商人都会来
+ruins.frag.city_2.name,壁画
+ruins.frag.city_2.text,在田里跳舞的人们。天空中，没有画雪
+ruins.frag.city_3.name,通水的石沟
+ruins.frag.city_3.text,家家户户的地板下，都有沟渠穿过。据说是神爬过的痕迹。摸上去，石头还有一点点温暖
+ruins.frag.city_4.name,石匠女儿的信
+ruins.frag.city_4.text,「爸爸，摇晃让工坊的墙裂开了。大家都说，只是神明心情不好而已」
+ruins.frag.city_5.name,写到一半的信
+ruins.frag.city_5.text,「神明只是伸了个懒腰，街道就沉下去了。往东门去」──到这里就断了
+ruins.frag.temple_1.name,祭坛
+ruins.frag.temple_1.text,像床一样的，浅浅的凹陷
+ruins.frag.temple_2.name,照料人的字条
+ruins.frag.temple_2.text,「国家崩塌了。神还在寻找宽阔的地方到处爬。谁也阻止不了」
+ruins.frag.temple_3.name,照料人的字条
+ruins.frag.temple_3.text,「把从前睡前唱的歌，对着神唱了。神停下动作，回到地底，闭上了眼。和小时候，一样」
+ruins.frag.temple_4.name,誓约石板
+ruins.frag.temple_4.text,「若停止歌唱，神就会醒来。不要停止歌唱。传给子孙」
+ruins.frag.temple_5.name,歌的一节
+ruins.frag.temple_5.text,「睡吧 睡吧 土之子／明天的春天 还很远」
+ruins.frag.pass_1.name,车辙
+ruins.frag.pass_1.text,向东而去的，无数车辙。路边，被丢弃的齿轮
+ruins.frag.pass_2.name,书记的记录
+ruins.frag.pass_2.text,「留下的人们说，要守护歌。我们，守护技艺。那首歌的意义，我们不明白」
+ruins.frag.pass_3.name,书记的记录
+ruins.frag.pass_3.text,「山口那边很冷。是没有神的土地。即便如此，摇晃到不了这里」
+ruins.frag.pass_4.name,山口之碑（朝东的一面）
+ruins.frag.pass_4.text,「总有一天要回北方。神沉睡之地，是属于我们的」
+ruins.frag.port_1.name,交易账本
+ruins.frag.port_1.text,「来自北国，不锈之铁 十根。换取，南方毛皮 三百」
+ruins.frag.port_2.name,商人的账本
+ruins.frag.port_2.text,「北方的人不知道冬天。他们好奇地抚摸着毛皮」
+ruins.frag.port_3.name,商人的账本
+ruins.frag.port_3.text,「和北方的交易断了。港口，再也没有船来」
+ruins.frag.port_4.name,南方族长的信
+ruins.frag.port_4.text,「北方空了。总有一天我们的子孙，会去耕种那片土地吧」

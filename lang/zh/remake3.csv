@@ -10,3 +10,72 @@ remake.x.hits1,对同一敌人造成{n}伤害（X＋1）次
 remake.x.hits1_face,X＋1次攻击
 remake.line.arrows_crew,向手牌加入（{who}人数＋{n}）张【箭】
 remake.line.arrows_times,乘以本回合使用的【箭】数（最多{max}）
+remake.line.bundle,把手牌中的【箭】全部射向同一敌人。第1支{n}伤害，从第2支起每支＋1
+remake.line.spread,给其他敌人全员施加与这个敌人同等的毒（每个最多{n}）
+remake.line.choke,本回合，友方每使用一张卡，这个敌人失去{n}HP
+remake.line.random_poison,对随机敌人施加{n}毒，共{times}次
+remake.line.pass_status,对命中的敌人施加{n}{status}
+remake.line.pass_hit_status,每次命中施加{n}{status}
+remake.line.trap_poison,对下一个被陷阱伤到的敌人施加{n}毒（保留到使用为止）
+remake.line.corpse_burst,若本场战斗中这个敌人倒下，对其他敌人全员造成其最大HP一半的伤害
+remake.line.marks_crew,打上（团的人数×{n}）个要害印记
+remake.line.marks_times,乘以要害印记数（印记消失）
+remake.line.arrow_ping,每使用一支【箭】，对随机敌人造成{n}伤害
+remake.line.poison_keep,敌人的毒生效后也不减少
+remake.line.poison_weak,友方每给敌人施毒，对该敌人施加{n}虚弱
+remake.line.hit_mark,自己的攻击每次命中，打上{n}个要害印记
+remake.line.true_sight,自己的攻击无视隐藏・闪避・坚固
+remake.line.bow_ping,弓职系友方每使用一张攻击卡，对敌人全员造成（弓职系人数×{n}）伤害（每回合最多{max}次）
+remake.calc.arrows_times,{card}（【箭】 {n}）
+remake.log.spread,{card}: 其他敌人全员 毒 {n}
+remake.log.bundle,{name}一并射出了 {n}支【箭】
+remake.log.ping,{card}: 对{enemy} {n}
+remake.log.choke,{card}: {enemy}失去了 {n} HP
+remake.log.trap_poison,毒陷阱: {enemy} 毒 {n}
+remake.log.burst,{enemy}的尸骸爆裂了（其他敌人全员 {n}）
+card.bw_open_quiver.name,打开箭筒
+card.bw_rain.name,倾泻之箭
+card.bw_hurry.name,急射
+card.bwc_shield_cover.name,从盾后射击
+card.bwc_broken_line.name,射向溃散之列
+card.bwc_banner_volley.name,号令齐射
+card.bwc_sword_cover.name,掩护斩入
+card.bwc_hobble.name,射住双脚
+card.bwc_over_fence.name,从栅栏上方
+card.bwc_share.name,分箭
+card.bwc_rain_like.name,如雨
+card.bwc_rear.name,后列之箭
+card.bwr_quiver.name,无尽箭筒
+card.bwr_bundle.name,束射
+card.bwr_rain_bow.name,唤雨之弓
+card.sd_spread_wide.name,扩散毒
+card.sd_choke.name,绞杀之毒
+card.sd_splash.name,毒溅
+card.sdc_pouch.name,递毒袋
+card.sdc_spear_tip.name,枪尖淬毒
+card.sdc_blade.name,刃上淬毒
+card.sdc_rot.name,腐烂的伤口
+card.sdc_arrows.name,分发毒箭
+card.sdc_trap.name,毒陷阱
+card.sdc_shield_shade.name,在守护阴影下调制
+card.sdc_share.name,轮流施毒
+card.sdc_eye.name,以毒定住，以目射杀
+card.sdr_abyss.name,毒之渊
+card.sdr_burst.name,尸骸爆裂
+card.sdr_eclipse.name,侵蚀之影
+card.sn_see_vital.name,看穿要害
+card.sn_pierce_mark.name,射穿印记
+card.snc_guarded.name,受护而瞄
+card.snc_see_break.name,看准破绽
+card.snc_signal.name,瞄准的信号
+card.snc_cut_mark.name,瞄准斩伤
+card.snc_crack.name,射向裂缝
+card.snc_tell_back.name,指出背后
+card.snc_two_aim.name,两人瞄准
+card.snc_cross.name,十字射线
+card.snc_all_mark.name,众人之眼
+card.snr_hawk.name,鹰之目光
+card.snr_last.name,终末一射
+card.snr_sight.name,千里眼
+card.cm_pick_arrows.name,捡箭
+card.cmr_sky.name,遮天蔽日
