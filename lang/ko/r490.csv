@@ -1,0 +1,123 @@
+key,ko
+technique.necro_last_cry.name,최후의 외침
+technique.necro_last_cry.summary,"해골을 무너뜨리고, 그 해골의 카드를 전부 공짜로 쓴다(영혼으로 강해진다)"
+technique.necro_last_cry.flavor,부서지기 전에 가진 것을 전부 쏟아내게 한다. 뼈는 아끼지 않는다.
+technique.necro_bone_bullet.name,뼈의 탄환
+technique.necro_bone_bullet.summary,해골을 무너뜨려 쏘아 낸다. 큰 해골일수록 아프다(영혼으로 강해진다)
+technique.necro_bone_bullet.flavor,탄이 모자라면 뼈를 장전하면 된다.
+technique.necro_reaper_scythe.name,사신의 낫
+technique.necro_reaper_scythe.summary,적 전원을 벤다. 약해진 적일수록 깊이 들어가고 영혼도 많이 얻는다(영혼으로 강해진다)
+technique.necro_reaper_scythe.flavor,벨 때가 된 보리는 낫의 무게로 쓰러진다.
+technique.necro_death_chain.name,죽음의 연쇄
+technique.necro_death_chain.summary,숨통을 끊는 일격이 다음 적에게 튄다(영혼으로 강해진다)
+technique.necro_death_chain.flavor,하나의 죽음은 이웃의 죽음을 부른다.
+technique.necro_hades_avatar.name,명부의 화신
+technique.necro_hades_avatar.summary,영혼을 써서 이번 전투 동안 카드가 1.5배가 된다(영혼으로 강해진다)
+technique.necro_hades_avatar.flavor,사람의 껍질을 벗으면 명부의 색이 비쳐 보인다.
+technique.necro_bone_proxy.name,대신하는 뼈
+technique.necro_bone_proxy.summary,쓰러질 일격을 해골이 대신 받고 무너진다(영혼으로 강해진다)
+technique.necro_bone_proxy.flavor,술자가 쓰러지면 뼈도 끝난다. 그래서 뼈가 먼저 쓰러진다.
+status.necro_bell.name,종언의 종
+status.necro_bell.text,종이 울리면 쓰러진다(보스 두목은 HP가 절반이 된다). 숫자는 울릴 때까지의 턴.
+status.short.necro_bell,종: 울리면 쓰러진다
+status.necro_host.name,빙의
+status.necro_host.text,"네크로맨서의 영혼이 빙의해 그 카드로 싸운다.\n이기면 네크로맨서는 HP 1로 돌아오고, 이 해골은 무너진다. 쓰러지면 도전이 끝난다."
+status.short.necro_host,빙의: 쓰러지면 끝
+status.necro_fused.name,대합체
+status.necro_fused.text,공격 카드가 적 전원에게 맞는다.\n전투가 끝나면 원래대로 돌아간다(줄어든 HP는 인원수로 나눈다). 쓰러지면 전원이 무너진다.
+status.short.necro_fused,대합체: 공격이 전원에게
+status.necro_avatar.name,명부의 화신
+status.necro_avatar.text,카드의 피해와 방어도가 1.5배가 된다. 영혼을 쓰는 카드의 영혼 −2. 전투 동안 지속된다.
+status.short.necro_avatar,화신: 카드 1.5배
+r490.block.pick_bone,해골을 고른다
+r490.block.rebirth_top,★5 해골·흑골 기사·뼈 거인에게는 쓸 수 없다
+r490.block.no_room,대열에 빈자리가 없다
+r490.block.two_bones,해골이 2체 이상 없으면 쓸 수 없다
+r490.log.last_cry,{name}의 최후의 외침: 카드를 {n}장 쓰고 무너졌다
+r490.log.bullet_back,뼈의 탄환 파편이 {enemy}에게도 맞았다({n})
+r490.log.chain,죽음의 연쇄: {enemy}에게 {n}이(가) 튀었다
+r490.log.avatar,"{name}이(가) 명부의 화신이 되었다(카드의 피해·방어도 ×1.5, 영혼을 쓰는 카드의 영혼 −2)"
+r490.log.proxy,대신하는 뼈: {bone}이(가) {name} 대신 무너졌다
+r490.log.legion,불사의 군단: 이번 전투 동안 무너진 해골은 다음 턴에 일어난다
+r490.log.legion_rise,불사의 군단: {names}이(가) 일어났다
+r490.log.fusion,뼈의 대합체: {n}체가 {name}에게 합체했다(HP {hp})
+r490.log.fusion_fell,"뼈의 대합체가 무너져, 합체했던 해골이 전원 무너졌다"
+r490.log.march,죽은 자의 행군가: {name}이(가) {card}을(를) 썼다
+r490.log.copies,뼈의 분신: {name}의 분신이 {n}체 섰다
+r490.log.rebirth,뼈의 환생: {name}이(가) ★{tier}이(가) 되어 다시 일어났다({card}을(를) 익혔다)
+r490.log.bell,종언의 종이 울리기 시작했다({n}턴 뒤에 울린다)
+r490.log.bell_ring,종언의 종이 울렸다
+r490.log.scale,영혼의 천칭: {name}의 HP {a} ⇄ {enemy}의 HP {b}
+r490.log.possess,영혼 빙의: {necro}의 영혼이 {name}에게 빙의했다
+r490.log.possess_none,영혼 빙의: 빙의할 수 있는 해골이 없었다
+r490.log.kingdom,시체의 왕국: 이번 전투 동안 쓰러진 적은 아군으로 일어선다
+r490.log.kingdom_rise,시체의 왕국: {name}이(가) 아군으로 일어섰다
+r490.log.kingdom_act,{name}(시체의 왕국)이(가) {enemy}에게 {n}
+r490.log.dance,"죽음의 무도: 이번 턴, 무너진 해골은 곧바로 일어난다"
+r490.log.dance_rise,죽음의 무도: {names}이(가) 일어났다
+r490.log.dance_end,죽음의 무도가 끝나 {names}이(가) 무너졌다
+r490.fx.proxy,대신
+r490.fx.possess,빙의
+r490.fx.bell,종언의 종
+r490.fx.fusion,대합체
+r490.after.legion,불사의 군단: {names}이(가) HP 절반으로 용병단에 돌아왔다
+r490.after.fusion,뼈의 대합체가 풀려 해골이 원래대로 돌아왔다
+r490.after.possess,"{necro}이(가) HP 1로 돌아오고, {name}은(는) 무너졌다"
+r490.pick.lastcry_head,{card}: 무너뜨릴 해골을 고른다
+r490.pick.rebirth_head,{name}에게 더할 카드를 고른다
+card.tech_necro_last_cry_3.name,최후의 외침
+card.tech_necro_last_cry_3.extra,"해골 1체의 카드를 전부 비용 없이 1회씩 쓴 뒤, 그 해골을 무너뜨린다"
+card.tech_necro_last_cry_4.name,최후의 외침
+card.tech_necro_last_cry_4.extra,"해골 1체의 카드를 전부 비용 없이 1회씩 쓴 뒤, 그 해골을 무너뜨린다"
+card.tech_necro_last_cry_5.name,최후의 외침
+card.tech_necro_last_cry_5.extra,"해골 1체의 카드를 전부 비용 없이 1회씩 쓴 뒤, 그 해골을 무너뜨린다. 쓴 카드 1장당 영혼 ＋1"
+card.tech_necro_bone_bullet_3.name,뼈의 탄환
+card.tech_necro_bone_bullet_3.extra,무너뜨린 해골의 최대 HP 50%만큼 피해(시체병이면 10)
+card.tech_necro_bone_bullet_4.name,뼈의 탄환
+card.tech_necro_bone_bullet_4.extra,무너뜨린 해골의 최대 HP 60%만큼 피해(시체병이면 10)
+card.tech_necro_bone_bullet_5.name,뼈의 탄환
+card.tech_necro_bone_bullet_5.extra,무너뜨린 해골의 최대 HP 70%만큼 피해. 뒤의 적에게도 절반
+card.tech_necro_reaper_scythe_3.name,사신의 낫
+card.tech_necro_reaper_scythe_3.extra,"HP가 절반 이하인 적에게는 2배, 4분의 1 이하면 3배. 이것으로 쓰러뜨린 적 1체당 영혼 ＋2"
+card.tech_necro_reaper_scythe_4.name,사신의 낫
+card.tech_necro_reaper_scythe_4.extra,"HP가 절반 이하인 적에게는 2배, 4분의 1 이하면 3배. 이것으로 쓰러뜨린 적 1체당 영혼 ＋2"
+card.tech_necro_reaper_scythe_5.name,사신의 낫
+card.tech_necro_reaper_scythe_5.extra,"HP가 절반 이하인 적에게는 2배, 4분의 1 이하면 3배. 이것으로 쓰러뜨린 적 1체당 영혼 ＋3"
+card.tech_necro_death_chain_3.name,죽음의 연쇄
+card.tech_necro_death_chain_3.extra,네크로맨서나 해골이 숨통을 끊을 때마다 그 일격 피해의 절반이 다음 적에게 튄다
+card.tech_necro_death_chain_4.name,죽음의 연쇄
+card.tech_necro_death_chain_4.extra,네크로맨서나 해골이 숨통을 끊을 때마다 그 일격 피해의 70%가 다음 적에게 튄다
+card.tech_necro_death_chain_5.name,죽음의 연쇄
+card.tech_necro_death_chain_5.extra,네크로맨서나 해골이 숨통을 끊을 때마다 그 일격 피해의 전부가 다음 적에게 튄다
+card.tech_necro_hades_avatar_3.name,명부의 화신
+card.tech_necro_hades_avatar_3.extra,영혼을 20 쓴다. 이번 전투 동안 네크로맨서 카드의 피해와 방어도가 1.5배. 영혼을 쓰는 카드의 영혼 −2
+card.tech_necro_hades_avatar_4.name,명부의 화신
+card.tech_necro_hades_avatar_4.extra,영혼을 15 쓴다. 이번 전투 동안 네크로맨서 카드의 피해와 방어도가 1.5배. 영혼을 쓰는 카드의 영혼 −2
+card.tech_necro_hades_avatar_5.name,명부의 화신
+card.tech_necro_hades_avatar_5.extra,영혼을 10 쓴다. 이번 전투 동안 네크로맨서 카드의 피해와 방어도가 1.5배. 영혼을 쓰는 카드의 영혼 −2. 에너지 ＋1
+card.tech_necro_bone_proxy_3.name,대신하는 뼈
+card.tech_necro_bone_proxy_3.extra,"이번 전투에서 1회, 네크로맨서가 쓰러질 피해를 받으면 HP가 가장 많은 해골이 대신 무너진다"
+card.tech_necro_bone_proxy_4.name,대신하는 뼈
+card.tech_necro_bone_proxy_4.extra,"이번 전투에서 2회까지, 네크로맨서가 쓰러질 피해를 받으면 HP가 가장 많은 해골이 대신 무너진다"
+card.tech_necro_bone_proxy_5.name,대신하는 뼈
+card.tech_necro_bone_proxy_5.extra,"이번 전투에서 2회까지, 네크로맨서가 쓰러질 피해를 받으면 HP가 가장 많은 해골이 대신 무너진다. 그 해골 최대 HP 절반의 방어도"
+card.necro_r_copies.name,뼈의 분신
+card.necro_r_copies.extra,"해골 1체를 고른다. 이번 전투 동안 대열의 빈자리 전부에 그 해골의 분신이 선다. HP는 절반, 카드는 같다"
+card.necro_r_death_dance.name,죽음의 무도
+card.necro_r_death_dance.extra,"이번 턴, 무너진 해골은 곧바로 HP 1로 일어난다. 턴 종료 시 일어난 해골은 전원 무너진다"
+card.necro_r_doom_bell.name,종언의 종
+card.necro_r_doom_bell.extra,"3턴 뒤, 적 전원과 해골 전원이 쓰러진다(보스는 HP 절반)"
+card.necro_r_fusion.name,뼈의 대합체
+card.necro_r_fusion.extra,"이번 전투 동안 해골 전원이 1체의 거대한 해골로 합체한다. HP는 합계, 카드는 전원의 카드, 공격은 적 전원에게 맞는다"
+card.necro_r_kingdom.name,시체의 왕국
+card.necro_r_kingdom.extra,이번 전투 동안 쓰러진 적은 그 모습 그대로 아군으로 일어선다(HP 절반)
+card.necro_r_legion.name,불사의 군단
+card.necro_r_legion.extra,이번 전투 동안 해골은 무너져도 다음 턴 시작 시 HP 절반으로 일어난다(몇 번이든)
+card.necro_r_march_song.name,죽은 자의 행군가
+card.necro_r_march_song.extra,매 턴 적의 차례 전에 해골이 자신의 카드를 1장 자동으로 쓴다
+card.necro_r_possess.name,영혼 빙의
+card.necro_r_possess.extra,"네크로맨서가 쓰러지면 해골 1체에 빙의해 계속 싸운다. 이기면 네크로맨서는 HP 1로 돌아오고, 그 해골은 무너진다"
+card.necro_r_rebirth.name,뼈의 환생
+card.necro_r_rebirth.extra,"해골 1체를 무너뜨리고 그 자리에서 ★＋1로 다시 일으킨다. HP는 전부 회복, 카드를 1장 더한다. 영구히 남는다"
+card.necro_r_soul_scale.name,영혼의 천칭
+card.necro_r_soul_scale.extra,네크로맨서와 적 1체의 HP 비율을 맞바꾼다(보스에게도 통한다)

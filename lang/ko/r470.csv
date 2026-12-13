@@ -1,0 +1,126 @@
+key,ko
+dead470.path.name,사령술의 길
+dead470.path.text,"해골을 무너뜨려 영혼을 모으고, 저주로 큰 상처를 입힌다."
+dead470.block.souls,영혼이 모자라다({n} 필요)
+dead470.block.change,네크로맨서는 사령술의 길에서 바꿀 수 없다
+dead470.block.doom_boss,보스와 정예에게는 통하지 않는다(죽은 자의 왕을 쓰면 통한다)
+dead470.soul.line,영혼: {n}(다음 단계까지 {m})
+dead470.soul.line_max,영혼: {n}(단계는 최고)
+dead470.soul.tier_row,{step}: {text}
+dead470.soul.none,단계 없음(영혼 15에서 1단계)
+dead470.tier.15,해골 전원의 최대 HP ＋5
+dead470.tier.30,카드의 강함이 ★3이 된다. 기술이 1단계가 된다
+dead470.tier.45,일으키는 해골의 ★ ＋1(★5까지)
+dead470.tier.60,카드의 강함이 ★4가 된다. 기술이 2단계가 된다
+dead470.tier.75,"네크로맨서의 최대 HP ＋10, 전투 시작 시 해골 전원의 힘 ＋3"
+dead470.tier.90,카드의 강함이 ★5가 된다. 기술이 3단계가 된다
+dead470.tier.105,"해골을 무너뜨릴 때마다 네크로맨서에게 방어도 8, 영혼 ＋1"
+dead470.tier.120,해골을 무너뜨리는 카드를 1턴에 1회만 해골을 무너뜨리지 않고 쓸 수 있다
+dead470.tech_now,기술 {name}({lv}단계): {text}
+dead470.tech.necro_dark_pact.lv0,해골을 무너뜨릴 때마다 1장 뽑는다
+dead470.tech.necro_dark_pact.lv1,해골을 무너뜨릴 때마다 1장 뽑고 영혼 ＋1
+dead470.tech.necro_dark_pact.lv2,해골을 무너뜨릴 때마다 1장 뽑고 영혼 ＋1. 뽑은 카드는 이번 턴 비용 −1
+dead470.tech.necro_dark_pact.lv3,해골을 무너뜨릴 때마다 2장 뽑고 영혼 ＋1. 뽑은 카드는 이번 턴 비용 −1
+dead470.tech.necro_grudge.lv0,해골을 무너뜨릴 때마다 적 전원에게 취약 1
+dead470.tech.necro_grudge.lv1,해골을 무너뜨릴 때마다 적 전원에게 취약 1·약화 1
+dead470.tech.necro_grudge.lv2,해골을 무너뜨릴 때마다 적 전원에게 취약 2·약화 2
+dead470.tech.necro_grudge.lv3,해골을 무너뜨릴 때마다 적 전원에게 취약 2·약화 2·6 피해
+dead470.tech.necro_soul_eater.lv0,전투에서 이길 때마다 영혼 ＋2
+dead470.tech.necro_soul_eater.lv1,전투에서 이길 때마다 영혼 ＋3
+dead470.tech.necro_soul_eater.lv2,전투에서 이길 때마다 영혼 ＋4
+dead470.tech.necro_soul_eater.lv3,전투에서 이길 때마다 영혼 ＋6
+dead470.fx.gain,영혼 ＋{n}
+dead470.log.gain,영혼 ＋{n}({total})
+dead470.log.up,영혼이 {n}이(가) 되었다. 단계가 올랐다: {text}
+dead470.log.down,영혼이 {n}이(가) 되었다. 단계가 내려갔다({text}이(가) 사라졌다)
+dead470.log.spend,{card}: 영혼을 {n} 썼다(남은 {left})
+dead470.log.free_bone,{card}: 영혼 {step}의 힘으로 해골을 무너뜨리지 않고 썼다
+dead470.log.bone_block,해골이 무너져 {name}에게 방어도 {n}
+dead470.log.pact,어두운 계약: {n}장 뽑았다
+dead470.log.grudge,죽은 자의 원한: 적 전원에게 취약 {vuln}{weak}{damage}
+dead470.log.grudge_weak,·약화 {n}
+dead470.log.grudge_damage,·{n} 피해
+dead470.log.shroud,{card}: 해골이 무너졌으므로 방어도 ＋{n}
+dead470.log.king,죽은 자의 왕: 해골 전원의 힘 ＋{n}. 이번 전투 동안 {name}의 카드 비용 −1
+dead470.log.deepen,저주를 깊게: {name}의 취약 {vuln}·약화 {weak}
+dead470.log.deepen_hit,저주를 깊게: {name}에게 {n} 관통 피해
+dead470.log.mark,죽음의 표식: {name}에게 표식을 달았다
+dead470.log.mark_raise,죽음의 표식이 달린 적이 쓰러져 일으킬 수 있는 해골 ＋{n}
+dead470.log.doom,죽음의 선고: {name}이(가) 쓰러졌다
+dead470.log.gate,명부의 문: {names}이(가) 일어났다
+dead470.log.gate_none,명부의 문: 다시 일으킬 해골이 없었다
+dead470.log.undying,"불사의 계약: 이번 전투 동안 1회만, {name}이(가) 쓰러질 피해를 받으면 HP가 절반까지 회복된다"
+dead470.log.undying_saved,불사의 계약: {name}의 HP가 {n}까지 회복되었다
+dead470.log.eater,영혼을 먹다: 영혼 ＋{n}
+dead470.log.end_gain,전투가 끝났다: 영혼 ＋{n}({total})
+dead470.log.bone_strength,영혼 {step}: 해골 전원의 힘 ＋{n}
+dead470.calc.king,죽은 자의 왕
+dead470.glossary.soul.name,영혼
+dead470.glossary.soul.text,"전투에서 누군가 쓰러질 때마다 늘어난다. 보통 적과 아군은 1, 정예는 3, 보스는 5. 도전 동안 남는다. 15마다 네크로맨서가 강해지며, 영혼 30·60·90에서 카드가 ★3·★4·★5의 강함이 된다(단계는 120까지). 카드나 야영에서 쓰면 줄고 강함도 내려간다."
+dead470.camp.button,영혼 {n}
+dead470.camp.button_tip,영혼을 쓴다(해골의 HP 회복·카드 강화·★ 올리기)
+dead470.camp.title,영혼을 쓴다
+dead470.camp.note,쓴 영혼은 돌아오지 않는다. 영혼이 줄면 단계도 내려간다.
+dead470.camp.mend,뼈를 잇는다(영혼 {n}): 해골 전원의 HP를 전부 회복
+dead470.camp.infuse,영혼을 붓는다(영혼 {n}): 해골 1체의 카드 2장을 강화
+dead470.camp.forge,뼈를 단련한다(영혼 {n}): 해골 1체의 ★ ＋1(★5까지). HP도 전부 회복
+dead470.camp.pick_infuse,어느 해골에 영혼을 부을까?
+dead470.camp.pick_forge,어느 해골을 단련할까?
+dead470.camp.bone_row,"{name}({line} ★{tier}, HP {hp}／{max})"
+dead470.camp.back,돌아가기
+dead470.camp.close,닫기
+dead470.camp.done_mend,뼈를 이었다. 해골 {n}체의 HP가 회복되었다.
+dead470.camp.done_infuse,{name}에게 영혼을 부었다: {cards}
+dead470.camp.done_infuse_none,{name}에게는 강화할 수 있는 카드가 없었다(영혼은 쓰지 않았다).
+dead470.camp.done_forge,{name}을(를) 단련했다(★{tier}).
+dead470.camp.fit_pair,{card}에 {fitting}
+merc.kin.necromancer.name,네크로맨서
+merc.kin.necromancer.text,약함: 최대 HP 70%·타고난 장갑 0
+technique.necro_dark_pact.name,어두운 계약
+technique.necro_dark_pact.summary,해골을 무너뜨릴 때마다 뽑는다(영혼으로 강해진다)
+technique.necro_dark_pact.flavor,무너진 뼈의 수만큼 다음 수가 보인다.
+technique.necro_grudge.name,죽은 자의 원한
+technique.necro_grudge.summary,무너뜨릴 때마다 적 전원을 취약하게 한다(영혼으로 강해진다)
+technique.necro_grudge.flavor,부서진 자는 부순 자를 원망하지 않는다. 살아 있는 자를 원망한다.
+technique.necro_soul_eater.name,영혼을 먹다
+technique.necro_soul_eater.summary,이길 때마다 영혼이 늘어난다(영혼으로 강해진다)
+technique.necro_soul_eater.flavor,전장에 남은 영혼은 주운 자의 것이다.
+card.necro_bone_bolt.extra,적이 취약하면 2배
+card.necro_shroud.name,죽은 자의 옷
+card.necro_shroud.extra,이번 턴에 해골이 무너졌으면 ＋5
+card.necro_soul_sip.name,영혼을 들이켜다
+card.necro_soul_sip.extra,영혼 10당 ＋2(영혼은 줄지 않는다)
+card.necro_dead_king.name,죽은 자의 왕
+card.necro_dead_king.extra,"영혼을 10 쓴다. 이번 전투 동안 해골 전원의 힘 ＋4, 자신의 카드 비용 −1. 죽음의 선고가 보스와 정예에게도 통한다"
+card.necro_bone_spear.name,뼈의 창
+card.necro_bone_spear.extra,무너뜨린 해골의 HP만큼 피해
+card.necro_bone_blast.name,뼈가 터진다
+card.necro_bone_blast.extra,무너뜨린 해골의 ★×4를 적 전원에게
+card.necro_final_curse.name,숨통을 끊는 저주
+card.necro_final_curse.extra,약화와 취약이 걸린 적이면 18
+card.necro_dead_march.name,죽은 자의 행진
+card.necro_dead_march.extra,살아 있는 해골 1체당 4 피해
+card.necro_deepen.name,저주를 깊게
+card.necro_deepen.extra,"적 1체의 취약과 약화를 2배로 하고, 그 합계만큼 관통 피해"
+card.necro_grave_chill.name,무덤의 냉기
+card.necro_dead_shield.name,죽은 자의 방패
+card.necro_death_mark.name,죽음의 표식
+card.necro_death_mark.extra,표식을 단다. 이번 전투에서 그 적이 쓰러지면 승리 후 일으킬 수 있는 해골 ＋1
+card.necro_soul_vessel.name,영혼의 그릇
+card.necro_soul_vessel.extra,영혼 ＋2
+card.necro_doom.name,죽음의 선고
+card.necro_doom.extra,영혼을 5 쓴다. 보스와 정예 이외의 적 1체를 쓰러뜨린다
+card.necro_soul_storm.name,영혼의 폭풍
+card.necro_soul_storm.extra,영혼을 5 쓴다
+card.necro_hades_gate.name,명부의 문
+card.necro_hades_gate.extra,영혼을 10 쓴다. 이번 전투에서 무너진 해골을 전원 HP를 전부 회복시켜 다시 일으킨다
+card.necro_undying.name,불사의 계약
+card.necro_undying.extra,"영혼을 5 쓴다. 이번 전투에서 1회만, 쓰러질 피해를 받으면 HP가 최대 HP의 절반까지 회복된다"
+card.tech_necro_dark_pact_3.name,어두운 계약
+card.tech_necro_dark_pact_3.extra,해골을 무너뜨릴 때마다 1장 뽑는다. 영혼 30·60·90에서 강해진다
+card.tech_necro_grudge_3.name,죽은 자의 원한
+card.tech_necro_grudge_3.extra,해골을 무너뜨릴 때마다 적 전원에게 취약 1 부여. 영혼 30·60·90에서 강해진다
+card.tech_necro_soul_eater_3.name,영혼을 먹다
+card.tech_necro_soul_eater_3.extra,전투에서 이길 때마다 영혼 ＋2. 영혼 30·60·90에서 강해진다
+dead470.rule.bone_cost_short,해골을 1체 무너뜨린다
+dead470.fx.spend,영혼 −{n}
