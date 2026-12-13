@@ -147,7 +147,7 @@ run.expense_kinds.gear_rent,빌린 명검의 대여료
 run.expense_kinds.gear_gamble,노름꾼의 단검
 run.expense_kinds.other,그 밖
 run.difficulty_rules.0,표준
-run.difficulty_rules.1,일당이 15% 늘어난다
+run.difficulty_rules.1,일당이 15% 늘어난다. 적의 HP·공격·장갑·방어도가 10% 늘어난다
 run.difficulty_rules.2,적 HP가 5% 늘어난다
 run.difficulty_rules.3,고용 비용과 마을 치료비가 25% 늘어난다
 run.difficulty_rules.4,정예의 왕관이 1개 많다
@@ -156,7 +156,7 @@ run.difficulty_rules.6,휴식처 「쉬기」 회복이 절반
 run.difficulty_rules.7,전투 시작에 뽑을 더미에 피로가 1장 들어간다
 run.difficulty_rules.8,"보스 두목은 HP가 25% 많고, HP가 절반 아래로 떨어지면 분노한다 (공격 ＋20%)"
 run.difficulty_rules.9,처음 소지금이 0
-run.difficulty_rules.10,"거친 변경: 적 HP가 추가로 10%, 공격이 추가로 5% 늘어난다 (합쳐서 HP ＋15%・공격 ＋10%). 모든 지도의 선봉과 중간 보스에게 왕관이 1개 붙는다"
+run.difficulty_rules.10,"거친 변경: 적 HP가 추가로 10%, 공격이 추가로 5% 늘어난다 (합쳐서 HP ＋25%・공격 ＋20%). 모든 지도의 선봉과 중간 보스에게 왕관이 1개 붙는다"
 run.difficulty_rules.11,야영의 고용 후보가 2명
 run.difficulty_rules.12,위험도 2 전투에도 5번에 1번 정도 정예가 나온다 (1번째 지도 4단째까지는 없음)
 run.difficulty_rules.13,일당이 추가로 10% 늘어난다 (합쳐서 ＋25%). 빚 한도가 4분의 3
@@ -167,7 +167,7 @@ run.difficulty_rules.16,위험도 3 전투에 정예가 2체 나온다
 run.difficulty_rules.17,마을 물건이 10% 비싸다
 run.difficulty_rules.18,휴식처에서 고를 수 있는 것이 1개 줄어든다 (「쉬기」 외의 1개가 무작위로 나오지 않는다)
 run.difficulty_rules.19,전투 시작의 피로가 2장
-run.difficulty_rules.20,"신들의 시험: 적 HP가 추가로 10%, 공격이 추가로 10% 늘어난다 (합쳐서 HP ＋25%・공격 ＋20%). 보스는 HP가 10% 많고, 결전의 두목에게는 왕관이 1개 붙는다"
+run.difficulty_rules.20,"신들의 시험: 적 HP가 추가로 10%, 공격이 추가로 10% 늘어난다 (합쳐서 HP ＋35%・공격 ＋30%). 보스는 HP가 10% 많고, 결전의 두목에게는 왕관이 1개 붙는다"
 run.difficulty_milestone,여기서부터 확실히 어려워진다
 run.party_grows,(나중에 늘릴 수 있다)
 tavern.kind_names.ace,실력자

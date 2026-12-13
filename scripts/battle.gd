@@ -954,6 +954,7 @@ func _ready() -> void:
 				enemy.max_hp = (enemy.max_hp * FactionSpoils.tough_hp_percent(enemy.faction, enemy.tier) + 99) / 100
 
 		enemy.max_hp = (enemy.max_hp * Run.enemy_hp_percent() + 99) / 100
+		enemy.apply_guard_percent(Run.enemy_guard_percent())
 
 		if enemy.is_leader and contract.get("leader_hp", 0) > 0:
 			enemy.max_hp = contract["leader_hp"]
@@ -6990,6 +6991,7 @@ func _summon(type_id: String) -> Enemy:
 
 		fresh.max_hp = (fresh.max_hp * FactionSpoils.tough_hp_percent(fresh.faction, fresh.tier) + 99) / 100
 	fresh.max_hp = (fresh.max_hp * Run.enemy_hp_percent() + 99) / 100
+	fresh.apply_guard_percent(Run.enemy_guard_percent())
 	fresh.hp = fresh.max_hp
 	fresh.called_once = true
 
@@ -11254,6 +11256,7 @@ func _enter_belly(resumed: bool = false) -> void:
 		var damp: Array = Enemy.boss_fight_damp(contract)
 		core.apply_power(power[0] * step[0] * damp[0], power[1] * step[1] * Enemy.boss_hit_extra(contract) * damp[1])
 	core.max_hp = (core.max_hp * Run.enemy_hp_percent() + 99) / 100
+	core.apply_guard_percent(Run.enemy_guard_percent())
 	if Run.rule(8):
 		core.max_hp = (core.max_hp * 125 + 99) / 100
 	core.hp = core.max_hp

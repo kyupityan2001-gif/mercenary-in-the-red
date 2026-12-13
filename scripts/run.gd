@@ -471,14 +471,23 @@ const NORMAL_ELITE_CHANCE:= 20
 
 
 
+# 難しさ 1 から: 敵の HP・攻撃・装甲・ブロックがそろって増える割合。
+const HARDSHIP_ONE_PERCENT:= 10
+
+
+# 敵の装甲とブロック（守り）の倍率。HP と攻撃は enemy_hp_percent・enemy_attack_percent が持つ。
+static func enemy_guard_percent() -> int:
+	return 100 + HARDSHIP_ONE_PERCENT * int(rule(1))
+
+
 static func enemy_hp_percent() -> int:
 
-	return 100 + (5 if rule(2) else 0) + (10 if rule(10) else 0) + (10 if rule(20) else 0) - Vows.help_stat("enemy_power_cut")
+	return 100 + HARDSHIP_ONE_PERCENT * int(rule(1)) + (5 if rule(2) else 0) + (10 if rule(10) else 0) + (10 if rule(20) else 0) - Vows.help_stat("enemy_power_cut")
 
 
 
 static func enemy_attack_percent() -> int:
-	return 100 + (5 if rule(5) else 0) + (5 if rule(10) else 0) + (10 if rule(20) else 0) - Vows.help_stat("enemy_power_cut")
+	return 100 + HARDSHIP_ONE_PERCENT * int(rule(1)) + (5 if rule(5) else 0) + (5 if rule(10) else 0) + (10 if rule(20) else 0) - Vows.help_stat("enemy_power_cut")
 
 
 

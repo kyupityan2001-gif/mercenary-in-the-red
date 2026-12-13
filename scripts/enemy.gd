@@ -504,6 +504,25 @@ func apply_power(hp_scale: float, hit_scale: float) -> void:
 
 
 
+# 難しさで、装甲と守りの行動（ブロック・仲間の装甲を戻す）だけを増やす。HP と攻撃は別に掛かる。
+func apply_guard_percent(percent: int) -> void:
+	if percent == 100:
+		return
+	var scale:= percent / 100.0
+	var full_armor:= armor == base_armor
+	armor = power_scaled(armor, scale)
+	base_armor = armor if full_armor else power_scaled(base_armor, scale)
+	var scaled_pattern:= []
+	for action: Dictionary in pattern:
+		var copy:= action.duplicate(true)
+		for key in ARMOR_KEYS + GUARD_KEYS:
+			if copy.has(key):
+				copy[key] = power_scaled(int(copy[key]), scale)
+		scaled_pattern.append(copy)
+	pattern = scaled_pattern
+
+
+
 func ensure_boss_reach() -> void:
 
 	pattern = EnemyTypes.with_shield_split(pattern)
