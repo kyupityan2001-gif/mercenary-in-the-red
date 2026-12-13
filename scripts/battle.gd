@@ -6073,6 +6073,21 @@ func _open_surrender() -> void:
 	foot.add_theme_color_override("font_color", Color(0.7, 0.7, 0.76))
 	box.add_child(foot)
 
+	# 捕虜にするか決める前に、地図（次の町までの道のりなど）を確かめられるようにする。見るだけ。
+	var map_button:= Button.new()
+	map_button.text = L.t("battle.surrender.map")
+	map_button.focus_mode = Control.FOCUS_NONE
+	map_button.add_theme_font_size_override("font_size", UI.fs(18))
+	map_button.name = "SurrenderMap"
+	map_button.tooltip_text = L.t("battle.surrender.map_tip")
+	map_button.custom_minimum_size = Vector2(200, 44)
+	map_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	map_button.pressed.connect(func():
+		var view: Control = load("res://scripts/map_screen.gd").open_view(self)
+		if view != null:
+			view.z_index = surrender_overlay.z_index + 20 if is_instance_valid(surrender_overlay) else view.z_index)
+	box.add_child(map_button)
+
 	Guide.notice(self, "surrender", {}, panel)
 
 	UI.raise_by_z(self)
