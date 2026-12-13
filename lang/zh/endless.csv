@@ -1,0 +1,36 @@
+key,zh
+endless.button,前往无尽连战
+endless.button_tip,以当前的团・持有牌・装备・改装・道具袋・金币，挑战只有战斗的连战。敌人不掉落物品，每次获胜得少量金币。每 5战会有商人来。持续到全灭或放弃为止。讨伐蛇的记录已经保存了。
+endless.contract,无尽连战 第{n}战
+endless.title,无尽连战 第{n}战（连胜 {wins}）
+endless.camp_heading,{title}　野营
+endless.sep,・
+endless.next,下一战: {names}
+endless.loop,（第{loop}周。敌人 HP 和攻击 ＋{percent}%）
+endless.boss_mark,（首领级）
+endless.win,胜利！ 连胜 {wins}
+endless.rest_next,下次野营小憩（恢复 HP，修理护甲，腰袋获得 1件物品。商人会来）
+endless.depart,前往第{n}战
+endless.hint.rest_left,。距离小憩还有 {left}战
+endless.hint.rest_soon,。下次获胜即小憩
+endless.info.next,下一个敌人
+endless.info.rest,小憩
+endless.info.rest_text,还有 {left}战。全员 HP 恢复最大值的 {percent}%。用持有的金币修理护甲，腰袋获得 1件物品。商人也会来
+endless.info.rare,稀有卡牌
+endless.info.rare_text,还有 {left}战。可从 4张中选 1张
+endless.info.loop,周回
+endless.info.loop_text,第{loop}周。敌人最大 HP 和攻击 ＋{percent}%
+endless.repair_block,连战中，护甲只能在小憩时修理
+endless.rest.title,小憩
+endless.rest.heal,全员 HP 恢复了最大值的 {percent}%。
+endless.rest.repair,修理了护甲（金币 {gold}）。
+endless.rest.no_repair,没有要修理的护甲（没有金币，或没有减少）。
+endless.rest.pouch,腰袋里放入了「{item}」。
+endless.rest.pouch_full,腰袋已满，放不进「{item}」。
+endless.end_title,连胜 {wins}
+endless.end_head,倒在了无尽连战的第 {n}战。连胜 {wins}。
+endless.end_best,难度 {level} 的最高: 连胜 {wins}
+endless.record_new,无尽连战的最高连胜（难度 {level}）: {wins}
+endless.records.head,无尽连战的最高连胜
+endless.records.line,难度 {level}: 连胜 {wins}（{origin}・{date}）　{team}
+endless.records.member,{name}（{path}{stars}）

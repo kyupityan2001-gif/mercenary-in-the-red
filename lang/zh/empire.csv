@@ -1,0 +1,88 @@
+key,zh
+enemy.faction.empire,帝国骑士团
+enemy.im_knight.name,帝国骑士
+enemy.im_black_knight.name,黑铁骑士
+enemy.im_cuirassier.name,帝国重骑兵
+enemy.im_arbalest.name,帝国连弩兵
+enemy.im_artificer.name,帝国工匠
+enemy.im_eagle.name,帝国鹰旗手
+enemy.im_grandmaster.name,骑士团长
+enemy.im_knight.pattern.0.label,横扫
+enemy.im_knight.pattern.2.label,劈板甲
+enemy.im_black_knight.pattern.0.label,黑铁大横扫
+enemy.im_black_knight.pattern.2.label,穿甲三连
+enemy.im_cuirassier.pattern.0.label,突击
+enemy.im_arbalest.pattern.0.label,连射
+enemy.im_artificer.pattern.0.label,重打铆钉
+enemy.im_artificer.pattern.1.label,齿轮弩
+enemy.im_artificer.pattern.2.label,修补铠甲
+enemy.im_eagle.pattern.0.label,高举鹰旗
+enemy.im_grandmaster.pattern.0.label,号令
+enemy.im_grandmaster.pattern.2.label,团长之剑
+enemy.trait.veteran,身经百战: 每回合开始时力量 ＋1。虚弱・易伤・昏倒・束缚只生效一半（舍去小数）
+enemy.trait_name.veteran,身经百战
+enemy.trait.riposte,反击 {n}: 每次被近战攻击击中，对攻击的佣兵造成 {n} 伤害。不反击远程・陷阱・火药桶・毒
+enemy.trait_name.riposte,反击
+empire.trait.veteran,身经百战: 每回合开始时力量 ＋1。虚弱・易伤・昏倒・束缚只生效一半（舍去小数）
+empire.trait.riposte,反击 {n}: 每次被近战攻击击中，对攻击的佣兵造成 {n} 伤害。不反击远程・陷阱・火药桶・毒
+empire.aim.front,前 {n}人
+empire.aim.back,后 {n}人
+empire.aim.scatter,散射
+empire.act.spread,目标: {aim}
+empire.act.push_front,将最前后推 1格
+empire.act.allies_armor,恢复同伴全员的护甲 {n}
+empire.act.ally_armor,恢复护甲减少最多的同伴的护甲 {n}
+empire.act.command_all,号令（其他同伴全员再行动 1次）
+empire.intent.spread_text.front,对团的最前起 {n}人，各打出同样的攻击。无视栅栏。
+empire.intent.spread_text.back,对团的最后排起 {n}人，各打出同样的攻击。无视栅栏。
+empire.intent.spread_text.scatter,每一击从活着的佣兵中抽签选择目标。无视栅栏。
+empire.intent.push_front_text,攻击后，将团最前的佣兵后推 1格（与第2位交换）。
+empire.intent.allies_armor_text,将同伴全员的护甲恢复，以初始值为上限。
+empire.intent.ally_armor_text,将护甲减少最多的 1名同伴的护甲恢复，以初始值为上限。
+empire.intent.command_all_text,让其他同伴全员立即再行动 1次。
+empire.msg.pushed,{name}被推到了后面。
+empire.msg.allies_armor,{display_name}修好了同伴的铠甲。
+empire.msg.no_mend,{display_name}寻找要修的铠甲。
+empire.msg.command_all,{display_name}的号令！
+empire.log.ordered,（因号令）
+empire.log.riposte,{enemy}的反击: 对{name}造成 {n}
+empire.named,{type} {name}
+empire.short.im_knight,帝国骑士
+empire.short.im_black_knight,黑铁骑士
+empire.short.im_cuirassier,重骑兵
+empire.short.im_arbalest,连弩兵
+empire.short.im_artificer,工匠
+empire.short.im_eagle,鹰旗手
+empire.short.im_grandmaster,骑士团长
+empire.notice,帝国骑士团——每一个都是身经百战的猛将。护甲厚重，工匠会修理铠甲。最好先击倒工匠。
+empire.camp_hint,护甲厚重，工匠会恢复护甲。最好先击倒工匠。每个人都身经百战（异常状态减半・每回合力量 ＋1）
+empire.codex_appears,出现地点: 无尽连战（第10・20・30战及其后续周回）
+empire.codex_veil,在无尽连战的前方
+endless.power_note,。敌人强度 ×{power}
+endless.info.power,敌人强度
+endless.info.power_text,×{power}（最大 HP・攻击・护甲。每战 ×1.06）
+endless.info.power_surge,×{power}（最大 HP・攻击・护甲。此后每战 2倍）
+endless.info.loop_only,第{loop}周（从表中第 1战开始，同样的阵容）
+endless.notice.title,通知
+endless.surge_notice,此后每一战敌人都会变为 2倍。
+empire.flavor.im_knight.1,来自山脉另一边帝国的骑士。黑色板甲镶金边。据说是不会生锈的钢。比王国的铠甲新了一代。
+empire.flavor.im_knight.2,要当作一人抵一队来对付。横扫能同时撕开前面两人，打它还会打回来。要备好碎甲的手段，或从远处射击的手段。
+empire.flavor.im_knight.3,据说帝国的铠甲技术是千年前从古国传来的。王国遗失的东西，山的那边一直在打磨。
+empire.flavor.im_black_knight.1,帝国骑士中，只有声名在外者才能穿的黑铁铠甲。比普通骑士高出一头。
+empire.flavor.im_black_knight.2,一并横扫前面三人。战斗拖得越久手越狠，这和其他帝国人一样。不先剥掉铠甲，就会输。
+empire.flavor.im_black_knight.3,据说黑铁骑士舍弃名字，以编号相称。只有死的时候才会被叫出名字。
+empire.flavor.im_cuirassier.1,身穿胸甲的帝国重骑兵。连马都包着板甲。推也好拉也好，纹丝不动。
+empire.flavor.im_cuirassier.2,突击能打到团的全员，并把最前者推到后面。要事先想好站位被打乱后的对策。
+empire.flavor.im_cuirassier.3,关于平定北方灾厄的佣兵团的传闻，帝国半信半疑地听着。然后从山那边派来了这些骑兵。
+empire.flavor.im_arbalest.1,用齿轮上弦的帝国连弩。一次射出好几支。不瞄准。靠数量命中。
+empire.flavor.im_arbalest.2,每一支箭飞向谁都不知道。即使把防守集中在 1人身上，其他人也会被削。最好先击倒身体脆弱的。
+empire.flavor.im_arbalest.3,据说连弩的齿轮，和古国遗物的齿轮连齿数都一样。工兵说，这不是偶然。
+empire.flavor.im_artificer.1,帝国的工匠。在战场上重打铆钉，修补同伴的铠甲。也带着齿轮机关的弩。
+empire.flavor.im_artificer.2,工匠活着的时候，削掉的护甲会再恢复。最先要击倒的，就是看起来最弱的这个人。
+empire.flavor.im_artificer.3,工匠的工具箱里装着写着读不懂的字的笔记。和古国的文字很像。
+empire.flavor.im_eagle.1,高举金鹰的帝国旗手。旗每举起一次，骑士们的手臂就更有力。
+empire.flavor.im_eagle.2,给同伴全员分配力量与防守。放着不管，骑士们会变得难以对付。若有能先击倒旗手的手段，就用吧。
+empire.flavor.im_eagle.3,据说鹰旗从未出过帝国。它却来到了北方边境。
+empire.flavor.im_grandmaster.1,帝国骑士团之长。一旦下令，所有骑士都会再行动一次。自己也行动两次。
+empire.flavor.im_grandmaster.2,数好号令的轮次。击倒头目即获胜，但铠甲厚重，很难倒下。先准备好保护后方二人的手段。
+empire.flavor.im_grandmaster.3,团长收剑说道:「我来确认所谓北方的力量」。确认之后要做什么，他没有说。

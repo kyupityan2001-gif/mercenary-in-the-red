@@ -1,0 +1,6 @@
+key,zh
+endless.card.pay,连战收入
+endless.card.pay_tip,每次获胜获得少量金币（当前持有金币 {gold_text}）。
+endless.merchant.notice,商人来了。在野营的「商人」处，可以像城镇商店一样买卖（出发后离开）。
+endless.merchant.button,商人
+endless.merchant.head,商人来了（售价与城镇相同。出发后离开，下次在 5战之后）

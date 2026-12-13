@@ -1,0 +1,26 @@
+key,zh
+deed.kind_names.one_blow,一击击倒大物
+deed.kind_names.big_kill,猎杀了大物
+deed.kind_names.streak,接连击倒
+deed.kind_names.last_stand,独自站立
+deed.kind_names.hairline,千钧一发
+deed.kind_names.flawless,守护到底
+deed.kind_names.duel_won,赢得单挑
+deed.kind_names.collector,赶走了讨债的
+deed.kind_names.epithet,有了绰号
+deed.kind_names.boss_kill,击倒了头目
+deed.kind_names.fallen,倒下了
+deed.line.one_blow,{who}一击击倒了{foe}
+deed.line.big_kill,{who}猎杀了{foe}
+deed.line.streak,{who}在 1回合内击倒了 {count}个
+deed.line.last_stand,{who}作为最后一人获胜
+deed.line.hairline,{who}以 HP {hp} 以下取胜存活
+deed.line.flawless,无人受伤取得胜利
+deed.line.duel_won,{who}赢得了与{foe}的单挑
+deed.line.collector,赶走了讨债人
+deed.line.epithet,开始被称为{who}
+deed.line.boss_kill,{who}给了{foe}最后一击
+deed.line.boss_kill.no_one,击倒了{foe}
+deed.line.fallen,{who}被{foe}击倒了
+deed.line.fallen.no_foe,{who}倒下了
+deed.line.with_place,{text}（{place}）
