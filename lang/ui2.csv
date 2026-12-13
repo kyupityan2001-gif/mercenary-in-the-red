@@ -158,3 +158,19 @@ ui2.bet.word_slightly_strong,やや分が悪い,slightly against you
 ui2.bet.line_bonus,12勝おめでとう！ 別に {gold}金 をどうぞ。,"Twelve wins, congratulations! Here is an extra {gold} gold."
 ui2.bet.armor_n,装甲 {a}/{max},Armor {a}/{max}
 ui2.bet.recovered,＋{n}%,+{n}%
+ui2.lord.title,領主の支度,The Lord's Provisions
+ui2.lord.sub,机の上から、ひとつだけ,"Take one thing from the desk"
+ui2.lord.gold,所持金 {n},Gold {n}
+ui2.lord.spoils_title,中ボスの戦利品,Warlord's Spoils
+ui2.lord.spoils_sub,討ち取った頭目の陣から、ひとつを持ち帰る,"Carry one thing back from the fallen warlord's camp"
+ui2.lord.again,もう一度押して決定,Tap again to choose
+ui2.lord.gold_line,金 {n},Gold {n}
+ui2.lord.recruit,{name}（{job} ★{tier}） が,{name} ({job} ★{tier})
+ui2.lord.joins,団に加わる,joins the company
+ui2.lord.traits,素質：{traits},Traits: {traits}
+ui2.lord.item,{name} を得る,Get {name}
+ui2.lord.speaker,領主,The Lord
+ui2.lord.line,よく来た、傭兵。支度は机の上だ。ひとつだけ持っていけ。／……名前？ 傭兵の名など、いちいち覚えておらんよ。,"Welcome, sellsword. Your provisions are on the desk. Take one.／...Your name? I don't bother remembering sellswords' names."
+ui2.lord.merc_tag,{name}（{job}）,{name} ({job})
+ui2.lord.band,団の者,A company member
+ui2.lord.spoils_line,団長、荷車にはひとつしか積めねえ。／残りは……まあ、置いてくしかねえな。,"Captain, the cart only fits one.／The rest... well, we'll have to leave it."

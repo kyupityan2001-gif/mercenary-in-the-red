@@ -11,7 +11,8 @@
         "peasant",
         "watchman",
         "hunter"
-      ]
+      ],
+      "payout_example_5th_win": 50
     },
     {
       "team": "鉄の鍋蓋団",
@@ -24,7 +25,8 @@
         "militia",
         "ranger",
         "hunter"
-      ]
+      ],
+      "payout_example_5th_win": 80
     },
     {
       "team": "赤い葡萄酒",
@@ -39,7 +41,8 @@
         "militia",
         "ranger",
         "ranger"
-      ]
+      ],
+      "payout_example_5th_win": 120
     }
   ],
   "boons": [
@@ -143,7 +146,7 @@
     ]
   ],
   "receptionist_lines": {
-    "bet_party": "賭け試合ね！ 参加料は 100金。どの団を出す？／出られるのは、どの団も一度きり。勝っても負けてもね。",
+    "bet_party": "賭け試合ね！ 参加料は 150金。どの団を出す？／出られるのは、どの団も一度きり。勝っても負けてもね。",
     "bet_opponent": "帳簿をめくって…「{team}」なら{strength_word}。配当は {pay}金 ね。",
     "bet_boon_medium": "{n}勝目、おめでとう！ ごほうびは「中強化」か「変化」から1つ。／効くのはこの賭け試合のあいだだけ。よく考えてね。",
     "tavern_greet": "ひさしぶり、団長さん！／冒険する気になったの？"

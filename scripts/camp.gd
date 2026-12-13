@@ -4791,6 +4791,9 @@ static func calamity_shown_kind() -> String:
 
 func _show_calamity_page(page_id: String) -> void:
 	calamity_page = page_id
+	# 管理者モード（試作）：領主の支度と頭目の戦利品は、新しい見た目の画面で選ぶ
+	if page_id == "provisions" and Admin.on and not Run.provisions.is_empty():
+		LordScreen.open(self)
 	var calamity: Dictionary = Calamities.shown(Run.calamity)
 	calamity_columns.visible = page_id == "full"
 

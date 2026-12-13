@@ -227,11 +227,12 @@ static func hit_area(parent: Node, x: float, y: float, w: float, h: float, on_pr
 
 # ---------------------------------------------------------------- 会話枠・受付嬢
 
-static func dialog(parent: Node, x: float, y: float, w: float, h: float, speaker: String, text: String, size: int = 18) -> Label:
+static func dialog(parent: Node, x: float, y: float, w: float, h: float, speaker: String, text: String, size: int = 18,
+		tag_bg: Color = Color("#b8862e"), tag_ink: Color = Color("#2a1a0e")) -> Label:
 	var box:= gold_double(parent, x, y, w, h)
-	var tag:= panel(Color("#b8862e"), GOLD.lightened(0.2), 1, 2)
+	var tag:= panel(tag_bg, GOLD.lightened(0.2), 1, 2)
 	add(parent, tag, x + 22, y - 16, 0, 0)
-	var tag_text:= label(speaker, 15, Color("#2a1a0e"), HORIZONTAL_ALIGNMENT_CENTER)
+	var tag_text:= label(speaker, 15, tag_ink, HORIZONTAL_ALIGNMENT_CENTER)
 	tag.add_child(tag_text)
 	var tag_w:= maxf(96.0, tag_text.get_minimum_size().x + 28.0)
 	place(tag, x + 22, y - 16, tag_w, 30)

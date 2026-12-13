@@ -53,27 +53,6 @@
   },
   "bet": {
     "entry_fee": 100,
-    "payout": {
-      "base": 30,
-      "step": 10,
-      "strength_mult": {
-        "weak": 0.6,
-        "slightly_weak": 0.8,
-        "even": 1.0,
-        "slightly_strong": 1.25,
-        "strong": 1.5
-      },
-      "twelve_win_bonus": 200,
-      "round_to": 5
-    },
-    "between_matches": {
-      "carry_hp": true,
-      "carry_armor": true,
-      "recover_percent_of_max": 25,
-      "reset_status_effects": true,
-      "fallen_merc_returns": true,
-      "ghost_uses_snapshot_hp": true
-    },
     "win_cap": 12,
     "loss_cap": 3,
     "hp_multiplier": 3,
@@ -144,7 +123,48 @@
       }
     ],
     "_arena_note": "試合場は戦闘画面の背景。何戦目かで背景を切り替える（観客が増える）",
+    "payout": {
+      "_note": "n勝目の配当 = (base + step×n) × 相手の強さの倍率。5金単位で丸める",
+      "base": 30,
+      "step": 10,
+      "strength_mult": {
+        "weak": 0.6,
+        "slightly_weak": 0.8,
+        "even": 1.0,
+        "slightly_strong": 1.25,
+        "strong": 1.5
+      },
+      "twelve_win_bonus": 200,
+      "round_to": 5,
+      "_check": "ふつうの相手に3勝で 40+50+60=150。12勝（全部ふつう）で 1,140＋200"
+    },
+    "between_matches": {
+      "carry_hp": true,
+      "carry_armor": true,
+      "recover_percent_of_max": 25,
+      "recover_targets": [
+        "hp",
+        "armor"
+      ],
+      "recover_when": "every match (win or loss)",
+      "reset_status_effects": true,
+      "fallen_merc": "comes back with the 25% recovery (仮)",
+      "ghost_starts_with": "snapshot HP/armor at that point (仮)",
+      "_note": "最大値は賭け試合のHP倍率をかけたあとの値。回復は最大値の25%を足し、最大値は超えない",
+      "fallen_merc_returns": true,
+      "ghost_uses_snapshot_hp": true
+    },
     "start_gold": 420,
     "_start_gold_note": "管理者モードの賭け試合で最初に持っている金（仮）"
+  },
+  "economy_reference": {
+    "expedition_gold_by_difficulty": {
+      "0": 200,
+      "5": 300,
+      "10": 400,
+      "15": 500,
+      "20": 600
+    },
+    "_note": "遠征1回で手に入る金の目安（200＋難しさ×20）。賭け試合の稼ぎはこれと比べて決めた"
   }
 }
