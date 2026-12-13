@@ -17,7 +17,26 @@ static func available() -> bool:
 		return build_override == 1
 
 
-	return OS.has_feature("editor")
+	return OS.has_feature("editor") or tester()
+
+
+# テスター用。書き出した版でも、起動の仕方で開発者（デバッグ）モードを選べるようにする。
+#   ブラウザ版: アドレスの末尾に ?debug を付けて開く（例: index.html?debug）
+#   PC 版: 起動の引数に --debug を付ける
+static var _tester:= -1
+
+
+static func tester() -> bool:
+	if _tester < 0:
+		var on:= OS.get_cmdline_user_args().has("--debug") or OS.get_cmdline_args().has("--debug")
+		if not on and OS.has_feature("web"):
+			# ブラウザからは数（1.0 / 0.0）で返ってくる。
+			var found = JavaScriptBridge.eval("new URLSearchParams(window.location.search).has('debug') ? 1 : 0", true)
+			on = (found is float or found is int) and found > 0.5
+		_tester = 1 if on else 0
+		if on:
+			print("Debug mode is available (tester start).")
+	return _tester == 1
 
 
 

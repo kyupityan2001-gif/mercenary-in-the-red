@@ -57,8 +57,14 @@ static func start_fresh(key: String) -> void:
 
 
 # 1手を記録する（打ち直しのときは呼ばない）。
-static func note(move_name: String, args: Array) -> void:
-	moves.append([move_name, args])
+static func note(move_name: String, args: Array, turn: int = 0) -> void:
+	moves.append([move_name, args, turn])
+	_write_moves()
+
+
+# 記録した手を、前から count 手だけ残して書き直す（デバッグの巻き戻し）。
+static func keep_moves(count: int) -> void:
+	moves = moves.slice(0, clampi(count, 0, moves.size()))
 	_write_moves()
 
 

@@ -104,9 +104,9 @@ cap.foot,想减少持有的牌，请到休息地「削减」。只在战斗中�
 cap.merc_line,卡牌 {count}／{limit}
 cap.drop_one,丢弃 1张
 cap.drop_one_tip,同样的牌有 {count}张。只丢弃 1张。
-dev.option,开发者模式
+dev.option,调试模式
 dev.option_tip,测试用。战功不减少・全部解锁・野营和战斗中有「开发」按钮。游玩的挑战不留记录。
-dev.confirm,要开启开发者模式吗？\n\n开启期间游玩的挑战，不会记入佣兵团记录、解锁、勋章和最高连胜。\n（战功不减少・视为全部解锁・野营和战斗中有「开发」按钮）
+dev.confirm,要开启调试模式吗？\n\n开启期间游玩的挑战，不会记入佣兵团记录、解锁、勋章和最高连胜。\n（战功不减少・视为全部解锁・野营和战斗中有「开发」按钮）
 dev.confirm_ok,开启
 dev.confirm_cancel,取消
 dev.mark,开发者模式（不留记录）
@@ -123,6 +123,23 @@ dev.battle.energy,补满能量
 dev.battle.draw1,抽 1张牌
 dev.battle.draw5,抽 5张牌
 dev.battle.heal,我方 HP 全部恢复
+dev.battle.rewind,"回退 1 回合"
+dev.battle.rewind_busy,"现在无法回退（敌方回合或动作进行中）"
+dev.battle.rewind_none,"没有可回退的中途存档"
+dev.battle.adjust,"更改 HP、格挡、状态"
+dev.adjust.for,"更改 {name}（每次点击都会生效）"
+dev.adjust.hp,"HP {n}"
+dev.adjust.hp_one,"HP 设为 1"
+dev.adjust.hp_full,"HP 全部恢复"
+dev.adjust.max_hp,"最大 HP {n}"
+dev.adjust.block,"格挡 {n}"
+dev.adjust.block_zero,"格挡设为 0"
+dev.adjust.armor,"护甲 {n}"
+dev.adjust.armor_zero,"护甲设为 0"
+dev.adjust.clear,"清除所有状态"
+dev.adjust.status,"{name} {n}"
+dev.adjust.status_off,"移除 {name}"
+dev.adjust.log,"〔调试〕{name}: {what}"
 dev.battle.card,向手牌添加卡牌
 dev.camp.gold,金币 ＋1000
 dev.camp.card,传授卡牌（最前的佣兵）

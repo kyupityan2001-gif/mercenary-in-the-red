@@ -11486,7 +11486,7 @@ func _act(move_name: String, args: Array = []) -> void:
 	move_count += 1
 	BattleSeed.seed_move(move_count)
 	if not replaying:
-		BattleSeed.note(move_name, args)
+		BattleSeed.note(move_name, args, turn_number)
 	callv(move_name, args.map(func(value): return _deref(value)))
 
 
@@ -12894,11 +12894,12 @@ func _add_battle_options(overlay: Control) -> void:
 			[L.t("battle.dev.variant", { "v1": candidates.find(encounter) + 1, "size": candidates.size() }), _dev_next_variant],
 			[L.t("battle.dev.next"), _dev_change_stage.bind(1)]]
 
-		entries.append_array([[L.t("dev.battle.hit_one", { "n": DEV_HIT }), _dev_pick_hit], [L.t("dev.battle.hit_all", { "n": DEV_HIT }), _dev_hit_all],
-			[L.t("dev.battle.block_all", { "n": DEV_HIT }), _dev_block_all]])
+		entries.append_array([[L.t("dev.battle.hit_one", { "n": DEV_HIT }), _dev_pick_hit], [L.t("dev.battle.hit_all", { "n": DEV_HIT }), _act.bind("_dev_hit_all", [])],
+			[L.t("dev.battle.block_all", { "n": DEV_HIT }), _act.bind("_dev_block_all", [])]])
 		if Dev.active():
-			entries.append_array([[L.t("dev.battle.energy"), _dev_fill_energy], [L.t("dev.battle.draw1"), _dev_draw.bind(1)],
-				[L.t("dev.battle.draw5"), _dev_draw.bind(5)], [L.t("dev.battle.heal"), _dev_heal_all], [L.t("dev.battle.card"), _dev_pick_card]])
+			entries.append_array([[L.t("dev.battle.rewind"), _dev_rewind], [L.t("dev.battle.adjust"), _dev_pick_adjust],
+				[L.t("dev.battle.energy"), _act.bind("_dev_fill_energy", [])], [L.t("dev.battle.draw1"), _act.bind("_dev_draw", [1])],
+				[L.t("dev.battle.draw5"), _act.bind("_dev_draw", [5])], [L.t("dev.battle.heal"), _act.bind("_dev_heal_all", [])], [L.t("dev.battle.card"), _dev_pick_card]])
 		for entry in entries:
 			var action: Callable = entry[1]
 			add.call(entry[0], func():
@@ -13984,14 +13985,16 @@ func _make_dev_panel() -> Control:
 func _make_dev_fold() -> Control:
 	var candidates: Array = Contracts.stage_encounters(stage)
 	var fold: Button = Dev.make_fold([
-		[L.t("dev.battle.win"), _dev_change_stage.bind(1)],
+		[L.t("dev.battle.rewind"), _dev_rewind],
+		[L.t("dev.battle.adjust"), _dev_pick_adjust],
+		[L.t("dev.battle.win"), _dev_win],
 		[L.t("dev.battle.hit_one", { "n": DEV_HIT }), _dev_pick_hit],
-		[L.t("dev.battle.hit_all", { "n": DEV_HIT }), _dev_hit_all],
-		[L.t("dev.battle.block_all", { "n": DEV_HIT }), _dev_block_all],
-		[L.t("dev.battle.energy"), _dev_fill_energy],
-		[L.t("dev.battle.draw1"), _dev_draw.bind(1)],
-		[L.t("dev.battle.draw5"), _dev_draw.bind(5)],
-		[L.t("dev.battle.heal"), _dev_heal_all],
+		[L.t("dev.battle.hit_all", { "n": DEV_HIT }), _act.bind("_dev_hit_all", [])],
+		[L.t("dev.battle.block_all", { "n": DEV_HIT }), _act.bind("_dev_block_all", [])],
+		[L.t("dev.battle.energy"), _act.bind("_dev_fill_energy", [])],
+		[L.t("dev.battle.draw1"), _act.bind("_dev_draw", [1])],
+		[L.t("dev.battle.draw5"), _act.bind("_dev_draw", [5])],
+		[L.t("dev.battle.heal"), _act.bind("_dev_heal_all", [])],
 		[L.t("dev.battle.card"), _dev_pick_card],
 		[L.t("battle.dev.prev"), _dev_change_stage.bind(-1)],
 		[L.t("battle.dev.variant", { "v1": candidates.find(encounter) + 1, "size": candidates.size() }), _dev_next_variant],
@@ -14043,9 +14046,12 @@ func _dev_pick_hit() -> void:
 		if not enemy.is_dead():
 			items.append([str(index), "%s（HP %d）" % [enemy.display_name, enemy.hp]])
 	Dev.picker(self, L.t("dev.battle.hit_one", { "n": DEV_HIT }), items, func(id: String):
-		var index:= int(id)
-		if index < enemies.size():
-			dev_hit(enemies[index]))
+		_act("_dev_hit_index", [int(id)]))
+
+
+func _dev_hit_index(index: int) -> void:
+	if index >= 0 and index < enemies.size():
+		dev_hit(enemies[index])
 
 
 
@@ -14071,13 +14077,141 @@ func _dev_heal_all() -> void:
 
 
 func _dev_pick_card() -> void:
-	Dev.picker(self, L.t("dev.battle.card"), Dev.card_items(), func(id: String):
-		var living:= _living_mercs()
-		var card:= load(Paths.card_path(id)) as CardData
-		if card == null or battle_over:
-			return
-		hand.append(CardInstance.new(card, living[0] if not living.is_empty() else null))
-		_refresh_ui())
+	Dev.picker(self, L.t("dev.battle.card"), Dev.card_items(), func(id: String): _act("_dev_add_card", [id]))
+
+
+func _dev_add_card(id: String) -> void:
+	var living:= _living_mercs()
+	var card:= load(Paths.card_path(id)) as CardData
+	if card == null or battle_over:
+		return
+	hand.append(CardInstance.new(card, living[0] if not living.is_empty() else null))
+	_refresh_ui()
+
+
+# 「勝つ」: 敵をみな倒す（記録に残す）。決着の後なら結果へ進む。
+func _dev_win() -> void:
+	if battle_over:
+		_on_result_button_pressed()
+		return
+	_act("_dev_kill_all", [])
+
+
+func _dev_kill_all() -> void:
+	for enemy in enemies:
+		enemy.hp = 0
+	_resolve_deaths()
+	_refresh_ui()
+
+
+# --- デバッグ: 1ターン巻き戻し -------------------------------------------
+# 戦闘の手は1手ずつ記録してあるので、戦闘前の途中セーブから、巻き戻したいターンの
+# 始めまでの手だけを打ち直す。このターンに何か打っていればこのターンの始めへ、
+# まだ何も打っていなければ1つ前のターンの始めへ戻る。
+func _dev_rewind() -> void:
+	if replaying or enemy_phase or input_locked and not battle_over:
+		_dev_note(L.t("dev.battle.rewind_busy"))
+		return
+	var moves: Array = BattleSeed.moves
+	var target:= turn_number
+	if not moves.any(func(move): return _move_turn(move) >= turn_number):
+		target = turn_number - 1
+	var keep:= 0
+	while keep < moves.size() and _move_turn(moves[keep]) < target:
+		keep += 1
+	if not SaveGame.exists():
+		_dev_note(L.t("dev.battle.rewind_none"))
+		return
+	BattleSeed.keep_moves(keep)
+	# 開発用に場所や組み合わせを変えていたら、それを保ったまま開き直す。
+	var stage_now:= stage
+	var variant_now:= dev_variant
+	SaveGame.load_game()
+	stage = stage_now
+	dev_variant = variant_now
+	Run.place = "battle"
+	SceneSwap.go(get_tree(), UI.BATTLE_SCENE)
+
+
+static func _move_turn(move: Array) -> int:
+	return int(move[2]) if move.size() > 2 else 0
+
+
+func _dev_note(text: String) -> void:
+	if message_label != null:
+		message_label.text = text
+
+
+# --- デバッグ: HP・防御・状態異常を変える ---------------------------------
+func _dev_pick_adjust() -> void:
+	var items: Array = []
+	for index in mercs.size():
+		var merc: Merc = mercs[index]
+		if not merc.is_dead():
+			items.append(["m%d" % index, "%s（HP %d/%d）" % [MercTypes.shown_name(merc.display_name), merc.hp, merc.max_hp]])
+	for index in enemies.size():
+		var enemy: Enemy = enemies[index]
+		if not enemy.is_dead():
+			items.append(["e%d" % index, "%s（HP %d/%d）" % [enemy.display_name, enemy.hp, enemy.max_hp]])
+	Dev.picker(self, L.t("dev.battle.adjust"), items, func(id: String):
+		var index:= int(id.substr(1))
+		var who: Combatant = (mercs[index] if index < mercs.size() else null) if id.begins_with("m") else (enemies[index] if index < enemies.size() else null)
+		if who != null:
+			_dev_pick_change(who))
+
+
+func _dev_pick_change(who: Combatant) -> void:
+	var items: Array = [
+		["hp:-10", L.t("dev.adjust.hp", { "n": "-10" })], ["hp:+10", L.t("dev.adjust.hp", { "n": "+10" })],
+		["hp:=1", L.t("dev.adjust.hp_one")], ["hp:full", L.t("dev.adjust.hp_full")],
+		["max:+10", L.t("dev.adjust.max_hp", { "n": "+10" })], ["max:-10", L.t("dev.adjust.max_hp", { "n": "-10" })],
+		["block:+10", L.t("dev.adjust.block", { "n": "+10" })], ["block:=0", L.t("dev.adjust.block_zero")],
+		["armor:+5", L.t("dev.adjust.armor", { "n": "+5" })], ["armor:=0", L.t("dev.adjust.armor_zero")],
+		["clear", L.t("dev.adjust.clear")],
+	]
+	var ids: Array = Status.INFO.keys()
+	ids.sort_custom(func(a, b): return Status.display_name(a) < Status.display_name(b))
+	for id in ids:
+		var shown:= Status.display_name(id)
+		items.append(["st:%s:+1" % id, L.t("dev.adjust.status", { "name": shown, "n": "+1" })])
+		items.append(["st:%s:+5" % id, L.t("dev.adjust.status", { "name": shown, "n": "+5" })])
+		items.append(["st:%s:=0" % id, L.t("dev.adjust.status_off", { "name": shown })])
+	var title:= L.t("dev.adjust.for", { "name": MercTypes.shown_name(who.display_name) if who is Merc else who.display_name })
+	Dev.picker(self, title, items, func(code: String): _act("_dev_adjust", [_ref(who), code]))
+
+
+func _dev_adjust(who: Combatant, code: String) -> void:
+	if who == null or battle_over:
+		return
+	var parts:= code.split(":")
+	var value:= parts[parts.size() - 1]
+	var amount:= int(value.trim_prefix("="))
+	var set_to:= value.begins_with("=")
+	match parts[0]:
+		"hp":
+			if value == "full":
+				who.hp = who.max_hp
+			elif set_to:
+				who.hp = clampi(amount, 0, who.max_hp)
+			else:
+				who.hp = clampi(who.hp + amount, 0, who.max_hp)
+		"max":
+			who.max_hp = maxi(1, who.max_hp + amount)
+			who.hp = mini(who.hp, who.max_hp)
+		"block":
+			who.block = amount if set_to else maxi(0, who.block + amount)
+		"armor":
+			who.armor = amount if set_to else maxi(0, who.armor + amount)
+		"clear":
+			who.statuses.clear()
+		"st":
+			if set_to:
+				who.statuses.erase(parts[1])
+			else:
+				who.add_status(parts[1], amount)
+	_log(L.t("dev.adjust.log", { "name": MercTypes.shown_name(who.display_name) if who is Merc else who.display_name, "what": code }), "", true)
+	_resolve_deaths()
+	_refresh_ui()
 
 
 

@@ -103,9 +103,9 @@ cap.foot,보유 카드를 줄이려면 휴식처의 「깎기」. 전투 중에�
 cap.merc_line,카드 {count}/{limit}
 cap.drop_one,1장 버리기
 cap.drop_one_tip,같은 카드를 {count}장 가지고 있다. 버리는 것은 1장뿐.
-dev.option,개발자 모드
+dev.option,디버그 모드
 dev.option_tip,테스트용. 전공이 줄지 않음·모두 열림·야영과 전투에 「개발」 버튼. 플레이한 도전은 기록에 남지 않는다.
-dev.confirm,개발자 모드를 켤까?\n\n켜져 있는 동안 플레이한 도전은 용병단 기록·해금·훈장·최고 연승에 남지 않는다.\n(전공이 줄지 않음·모두 연 것으로 취급·야영과 전투에 「개발」 버튼)
+dev.confirm,디버그 모드를 켤까?\n\n켜져 있는 동안 플레이한 도전은 용병단 기록·해금·훈장·최고 연승에 남지 않는다.\n(전공이 줄지 않음·모두 연 것으로 취급·야영과 전투에 「개발」 버튼)
 dev.confirm_ok,켜기
 dev.confirm_cancel,취소
 dev.mark,개발자 모드(기록에 남지 않음)
@@ -122,6 +122,23 @@ dev.battle.energy,에너지 채우기
 dev.battle.draw1,카드 1장 뽑기
 dev.battle.draw5,카드 5장 뽑기
 dev.battle.heal,아군 HP 완전 회복
+dev.battle.rewind,"1턴 되감기"
+dev.battle.rewind_busy,"지금은 되감을 수 없다 (적의 차례이거나 동작 중)"
+dev.battle.rewind_none,"되돌아갈 중간 저장이 없다"
+dev.battle.adjust,"HP·방어·상태 바꾸기"
+dev.adjust.for,"{name} 바꾸기 (누를 때마다 적용)"
+dev.adjust.hp,"HP {n}"
+dev.adjust.hp_one,"HP를 1로"
+dev.adjust.hp_full,"HP 완전 회복"
+dev.adjust.max_hp,"최대 HP {n}"
+dev.adjust.block,"방어 {n}"
+dev.adjust.block_zero,"방어를 0으로"
+dev.adjust.armor,"장갑 {n}"
+dev.adjust.armor_zero,"장갑을 0으로"
+dev.adjust.clear,"상태를 모두 지우기"
+dev.adjust.status,"{name} {n}"
+dev.adjust.status_off,"{name} 지우기"
+dev.adjust.log,"〔디버그〕{name}: {what}"
 dev.battle.card,카드를 손패에 추가
 dev.camp.gold,골드 +1000
 dev.camp.card,카드 가르치기(선두 용병)
