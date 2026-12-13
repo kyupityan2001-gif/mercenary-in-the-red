@@ -1,0 +1,109 @@
+key,ko
+notable.takaya.title,홀로 전장의
+notable.takaya.power,독차지
+notable.takaya.power_text,강점: 본인이 숨통을 끊을 때마다 그 전투 동안 본인의 힘 ＋2(중첩)\n약점: 혼자 떠안기. 본인 외의 누군가가 적을 쓰러뜨릴 때마다 그 전투 동안 본인의 힘 −1
+notable.takaya.about,12년 동안 홀로 전장에 서 온 남자. 진 이유는 대개 옆의 누군가에게 있다. 본인 말로는.
+notable.takaya.condition,2번째·3번째 지도의 마을
+notable.takaya.hint,홀로 계속 싸우는 남자가 있다고 한다
+notable.takaya.lines.hire,날 고용하는 거야? 좋은 판단이야. 못 이기면 그건 내 탓이 아니고.
+notable.takaya.lines.promote,봐. 처음부터 전부 내가 하고 있었다니까.
+notable.takaya.lines.ally_fall,……방금 건 내가 아니야. 내가 아니지?
+notable.takaya.lines.fall,말도 안 돼…… 여기까지 나만 쓰러뜨렸는데……
+notable.raijin.title,뇌명의
+notable.raijin.power,단기 돌격
+notable.raijin.power_text,강점: 적이 1체뿐일 때 주는 피해 1.5배. 전투 시작 시 흘려내기 자세(다음에 받는 공격을 흘려낸다)\n약점: 험한 입. 아군에게 주는 방어도 0.5배(자신에게 주는 방어도는 그대로)
+notable.raijin.about,홀로 적진에 베고 들어가 홀로 돌아온다. 입을 열면 독설뿐이지만 검은 거짓말을 하지 않는다.
+notable.raijin.condition,2번째·3번째 지도의 마을
+notable.raijin.hint,번개처럼 베고 드는 검사의 소문
+notable.raijin.lines.hire,돈만큼은 벤다. 그 이상은 기대하지 마.
+notable.raijin.lines.promote,늦다. 더 빨리 올려 줬어도 됐다.
+notable.raijin.lines.ally_fall,그러니까 너무 앞에 나서지 말라고 했지.
+notable.raijin.lines.fall,……혼자서 너무 밀어붙였나.
+notable.charles.title,이야기꾼
+notable.charles.power,최고참
+notable.charles.power_text,강점: 전투 시작 시 2장 더 뽑는다. 승진에 필요한 전공이 20% 적다(본인만)\n약점: 비싸다. 일당 1.5배
+notable.charles.about,이 변경에서 가장 오래 전쟁을 지켜본 남자. 어디서 이기고 어디서 졌는지를 누구보다 알기 쉽게 이야기한다.
+notable.charles.condition,2번째·3번째 지도의 마을
+notable.charles.hint,전쟁 이야기를 유난히 잘하는 고참이 있다고 한다
+notable.charles.lines.hire,흐름은 읽었다. 이 용병단은 아직 이길 수 있다.
+notable.charles.lines.promote,옛날에 같은 형태를 봤지. 여기서부터가 강하다.
+notable.charles.lines.ally_fall,무너지기 시작했다. 여기선 물러난다. 이유는 세 가지다.
+notable.charles.lines.fall,……좋은 싸움이었다. 누가 이 이야기를 이어 다오.
+card.nb_the_game.name,더 게임
+card.nb_the_game.extra,손패가 상한이 될 때까지 뽑는다. 이번 턴 자신의 공격은 비용 0으로 2회 맞고 힘 ＋5. 다른 용병의 카드는 쓸 수 없다. 턴 종료 시 이번 전투가 끝날 때까지 기절한다
+card.nb_thunder_back.name,뇌반
+card.nb_thunder_back.extra,"다음 적의 차례, 자신에 대한 공격을 모두 흘려낸다. 흘려낸 피해(★3은 ×0.7·★4는 ×1·★5는 ×1.5)를 다음 턴 시작 시 적 전원에게. 다음 턴 자신의 카드는 쓸 수 없다"
+card.nb_talk_out.name,다 털어놓기
+card.nb_talk_out.extra,적 전원(보스도)이 다음 2번의 적 차례에 아무것도 하지 않는다. 이번 전투 동안 자신의 카드는 쓸 수 없다
+r502.card.thunder_extra,"다음 적의 차례, 자신에 대한 공격을 모두 흘려낸다. 흘려낸 피해×{x}를 다음 턴 시작 시 적 전원에게. 다음 턴 자신의 카드는 쓸 수 없다"
+r502.face.the_game,상한까지 뽑는다. 이번 턴 자신의 공격은 비용 0·2회·힘 ＋5. 다른 용병은 쓸 수 없다. 끝나면 기절
+r502.face.thunder,다음 적의 차례는 전부 흘려낸다. 피해×{x}를 다음 턴에 적 전원에게. 다음 턴 쓸 수 없다
+r502.face.talk_out,적 전원(보스도)이 2번의 차례에 아무것도 하지 않는다. 이번 전투 동안 자신은 쓸 수 없다
+status.r502_game.name,더 게임 진행 중
+status.r502_game.text,이번 턴 자신의 공격은 비용 0으로 2회 맞고 힘 ＋5. 턴 종료 시 불타 버린다.
+status.r502_out.name,불타 버림
+status.r502_out.text,기절해 있다. 자신의 카드를 쓸 수 없다. 전투 동안 지속된다.
+status.r502_parry.name,흘려내기 자세
+status.r502_parry.text,다음에 받는 공격을 통째로 흘려낸다. 흘려내면 사라진다.
+status.r502_thunder.name,뇌반의 자세
+status.r502_thunder.text,받는 공격을 모두 흘려내며 모은다. 숫자는 모은 피해. 다음 자신의 턴 시작 시 적 전원에게 떨어뜨린다.
+status.r502_tired.name,말하다 지침
+status.r502_tired.text,자신의 카드를 쓸 수 없다. 노려지기는 한다. 전투 동안 지속된다.
+status.r502_listen.name,경청
+status.r502_listen.text,이야기에 빠져 차례에 아무것도 하지 않는다. 숫자는 남은 차례의 수.
+r502.block.game,{name}의 더 게임 진행 중
+r502.block.out,{name}은(는) 불타 버렸다
+r502.block.thunder,{name}은(는) 벼락을 떨어뜨렸다
+r502.block.tired,{name}은(는) 말하다 지쳤다
+r502.calc.lone,독차지·혼자 떠안기
+r502.calc.game,더 게임
+r502.calc.solo,적이 1체뿐
+r502.calc.ally_block,험한 입(아군에게 주는 방어도)
+r502.log.own_kill,{name}의 독차지: 힘 ＋{n}(이번 전투)
+r502.log.other_kill,{name}의 혼자 떠안기: 힘 −{n}(이번 전투)
+r502.log.the_game,{name}의 더 게임: 손패를 {n}장 뽑았다
+r502.log.game_out,{name}은(는) 불타 버려 기절했다(이번 전투 동안)
+r502.log.parry,{name}이(가) {enemy}의 공격을 흘려냈다
+r502.log.thunder_on,{name}이(가) 뇌반의 자세를 취했다
+r502.log.thunder_drop,{name}의 뇌반: 적 전원에게 {n} 피해(모은 {stored} ×{x})
+r502.log.talk_out,{name}이(가) 이야기를 시작했다. 적 전원이 귀를 기울이고 있다
+r502.log.talk_end,적이 정신을 차렸다
+r502.fx.parry,흘려내기
+r502.fx.stored,＋{n} 모았다
+r502.fx.listen,경청 중
+r502.intent.listen,경청 중
+r502.intent.listen_text,이야기에 빠져 이번 차례는 아무것도 하지 않는다(앞으로 {n}회). 그다음: {next}
+r502.card_use.takaya,여기서부턴 내 게임이다.
+r502.card_end.takaya,……나머진 맡긴다.
+r502.card_use.raijin,와라. 전부 돌려주마.
+r502.card_end.raijin,떨어져라.
+r502.card_use.charles,잘 들어라. 이 싸움은 말이지——
+r502.card_end.charles,……말이 너무 많았군. 좀 쉬겠다.
+n444.talk.tr1.0,"어이, 검쟁이. 방금 그건 내가 쓰러뜨릴 녀석이었다고"
+n444.talk.tr1.1,늦어. 쓰러뜨릴 수 있을 때 안 쓰러뜨린 놈이 잘못이지
+n444.talk.tr1.2,……다음엔 내가 먼저 간다. 이기면 내 덕이다
+n444.talk.tr1.3,지면?
+n444.talk.tr1.4,옆의 누군가 탓이지
+n444.talk.tr2.0,있잖아. 너도 혼자 싸워 온 부류지?
+n444.talk.tr2.1,그래. 너와 달리 누구 탓도 안 한다
+n444.talk.tr2.2,……나도 가끔은 내 탓을 해
+n444.talk.tr2.3,알고 있다. 12년에 한 번쯤이겠지
+n444.talk.tc1.0,타카야. 자네 싸움 방식에는 늘 같은 형태가 있네
+n444.talk.tc1.1,당연하지. 내가 전부 하는 형태야
+n444.talk.tc1.2,그렇지. 그리고 마지막엔 혼자가 되는 형태지
+n444.talk.tc1.3,……시끄러워. 모닥불 지키기나 해
+n444.talk.tc2.0,옛날에 자네를 꼭 닮은 남자를 봤지. 강했어
+n444.talk.tc2.1,"그 녀석, 어떻게 됐는데"
+n444.talk.tc2.2,옆 사람을 믿은 날에 처음으로 끝까지 이겼지
+n444.talk.tc2.3,……지어낸 얘기지
+n444.talk.tc2.4,절반은. 나머지 절반은 자네 하기 나름이네
+n444.talk.rc1.0,라이진. 오늘의 돌입은 세 걸음 빨랐네
+n444.talk.rc1.1,늦지 않았다. 그거면 충분하다
+n444.talk.rc1.2,늦지 않은 건 깃발이 물러났기 때문이지. 이유는 세 가지네
+n444.talk.rc1.3,……하나면 된다
+n444.talk.rc2.0,젊었을 때 번개 같은 검사 이야기를 들었지
+n444.talk.rc2.1,나 아니다
+n444.talk.rc2.2,알고 있네. 그 남자는 이야기 도중에 입을 다물지 않았거든
+n444.talk.rc2.3,……방금 그건 칭찬한 건가
+n444.talk.rc2.4,이야기꾼은 어느 쪽이라고도 말하지 않네
+r502.codex.cost_up,{cost}({stars}(으)로 올 때는 {up})

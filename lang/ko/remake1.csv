@@ -1,0 +1,94 @@
+key,ko
+card.cond_word.crew_all,{who}이(가) 모인다
+card.cond_word.crew_one,{who}이(가) 있다
+card.cond_phrase.crew_one,"용병단에 {who}이(가) 있으면,"
+remake.line.force_flinch,힘을 모으고 있는 적은 그 자리에서 경직시킨다
+card.cond_word.trapped,함정에 걸렸다
+card.cond_phrase.crew_all,"용병단에 {who}이(가) 모이면,"
+card.cond_phrase.trapped,함정에 걸린 적이면
+card.cond_phrase.front_with_rear,"선두가 {who}이고 자신이 앞에서 {rank}번째 이후면,"
+remake.cond_explain.crew_all,용병단에 {who} 용병이 살아서 각각 1명 이상 있을 것.
+remake.cond_explain.rear,자신이 앞에서 {rank}번째 이후에 있을 것.
+remake.cond.team_strike,방패의 길 아군 방어도의 합계를 앞 2체에게(최대 {n})
+remake.cond.block_prev,그 용병에게도 같은 만큼의 방어도
+remake.cond.allies_next_attack,아군 전원의 다음 공격 ＋{n}
+remake.cond.prev_block,그 카드의 방어도 수치를 피해에 더한다(최대 {n})
+remake.cond.strength_first,먼저 힘을 {n} 얻는다
+remake.cond.replay,한 번 더 작동한다
+remake.cond.armor_break,【갑옷 분쇄】
+remake.cond.shield_break,【방패 분쇄】
+remake.line.block_strike_cap,자신의 방어도 수치만큼 피해(최대 {n})
+remake.line.half_lasting,방어도의 절반은 다음 턴까지 남는다
+remake.line.part_lasting,방어도의 {n}%는 다음 턴까지 남는다
+remake.line.strip_all,먼저 적의 방어도와 장갑을 전부 없앤다
+remake.line.per_crew_block,용병단의 {who} 1명당 ＋{n}
+remake.line.per_fence_block,울타리 1개당 ＋{n}
+remake.line.block_partners,{who} 아군 전원에게 방어도 {n}
+remake.line.hide_rogue,그 아군이 무뢰배 계통이면 이번 턴 그 아군의 공격은 【배후】 취급
+remake.line.share_move,자신의 방어도를 전부 옆의 아군에게 넘긴다
+remake.line.lines_hits,용병단에 있는 계통 종류 수만큼 맞는다(최대 {n}회)
+remake.line.break_draw,방어도를 다 깨면 {n}장 뽑는다
+remake.line.pain,직전 적의 차례부터 {who} 아군이 받은 피해를 더한다(최대 ＋{n})
+remake.line.kill_power,이 공격으로 쓰러뜨리면 이번 전투 동안 자신의 공격 ＋{n}
+remake.line.combo2_draw,【{who}와(과) 연계】라면 {n}장 뽑는다
+remake.line.keep_block,자신의 방어도는 턴 시작 시 사라지지 않는다
+remake.line.guard_hit,공격을 방어도로 다 받아낼 때마다 그 적에게 {n} 피해
+remake.line.last_stand,자신이 쓰러질 만한 공격을 받으면 HP 1로 버티고 방어도 {n}(1전투에 1회까지)
+remake.line.third_hits,그 턴에 쓰는 3장째 이후의 공격은 맞는 횟수 ＋{n}
+remake.line.play_ping,아군이 카드를 쓸 때마다 적 전원에게 {n} 피해(검의 길이면 {sword})
+remake.line.kill_rush,"자신이 적을 쓰러뜨릴 때마다 에너지 ＋1, 1장 뽑는다(1턴에 {n}회까지)"
+remake.line.frenzy,자신의 HP가 절반 이하면 자신의 공격 피해 2배. 턴 시작 시 자신의 HP를 {n} 잃는다
+remake.line.unity,턴 시작 시 방패 계통 아군 전원에게 (방패 계통 인원수×{n}) 방어도
+remake.log.frenzy,{name}의 {card}: HP −{n}
+remake.log.head_power,{name}: 이번 전투 동안 공격 ＋{n}
+remake.log.kill_rush,"{name}의 {card}: 에너지 ＋1, 1장 뽑는다"
+remake.log.play_ping,{card}: 적 전원에게 {n}
+remake.log.replay,{card}이(가) 한 번 더 작동했다
+remake.log.guard_hit,{name}의 {card}: {enemy}에게 {n}
+remake.log.last_stand,{name}은(는) {card}(으)로 버텼다(HP 1)
+remake.calc.pain,{card}(받은 피해)
+remake.calc.head_power,목 베는 도끼(이번 전투)
+remake.calc.next_attack,깃발을 지켜라(다음 공격)
+remake.calc.per_crew,{card}({n}명)
+remake.calc.per_fence,{card}(울타리 {n})
+card.shc_huddle.name,방패를 겹치다
+card.shc_spear_wall.name,방패와 창의 벽
+card.shc_guard_archers.name,방패 그늘에서 쏘게 하다
+card.shc_hide_rogue.name,방패 그늘에 숨기다
+card.shc_by_fence.name,울타리와 어깨를 나란히
+card.shc_guard_flag.name,깃발을 지켜라
+card.shc_shield_charge.name,방패 돌격
+card.shc_ranks.name,방패를 잇다
+card.shc_square.name,방진
+card.swc_from_shield.name,방패 그늘에서
+card.swc_after_thrust.name,찌르기에 이어
+card.swc_shot_spot.name,꿰뚫린 곳을 벤다
+card.swc_flank.name,돌아 들기에 맞춰
+card.swc_under_flag.name,깃발 아래서 벤다
+card.swc_poisoned.name,독이 퍼진 곳을
+card.swc_with_axe.name,도끼와 나란히 벤다
+card.swc_dance.name,검무
+card.swc_mixed.name,혼성 부대
+card.axc_shield_pain.name,방패의 아픔을 되돌린다
+card.axc_after_thrust.name,무너짐에 내리친다
+card.axc_marked_prey.name,노려진 사냥감
+card.axc_moved.name,움직인 곳을 친다
+card.axc_trapped.name,함정에 걸린 사냥감
+card.axc_roar_together.name,함성과 도끼
+card.axc_cut_in.name,검극에 끼어든다
+card.axc_pack.name,도끼의 무리
+card.axc_van_rear.name,선진과 후위
+card.shr_unbroken.name,무너지지 않는 벽
+card.shr_iron_will.name,강철의 오기
+card.shr_last_bastion.name,최후의 요새
+card.swr_mastery.name,검의 극의
+card.swr_flurry_art.name,난도질의 비결
+card.swr_demon.name,검귀
+card.axr_blood_mad.name,피의 광기
+card.axr_split.name,정수리 쪼개기
+card.axr_head_hunter.name,목 베는 도끼
+card.cmr_steel_unity.name,강철의 단결
+remake.codex.combo_cards,조합 카드(다른 계통·길과 조합)
+remake.codex.rare_cards,레어(드물게 나온다)
+card.shc_back.name,등을 맡기다
+card.shc_knock.name,쳐서 무너뜨리기

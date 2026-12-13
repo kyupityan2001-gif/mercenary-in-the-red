@@ -1,0 +1,98 @@
+key,ko
+card.cond_word.self_moved,자신이 움직였다
+card.cond_word.either_moved,움직였다
+card.cond_word.flag_up,깃발의 【지속】
+card.cond_word.works_up,울타리나 함정
+card.cond_word.self_front,자신이 선두
+card.cond_word.lasting_n,【지속】 {n}개
+card.cond_phrase.self_moved,이번 턴 자신이 움직였으면
+card.cond_phrase.either_moved,이번 턴 자신이나 상대가 움직였으면
+card.cond_phrase.flag_up,필드에 깃발의 【지속】이 있으면
+card.cond_phrase.works_up,울타리가 서 있거나 함정이 있는 적이 있으면
+card.cond_phrase.self_front,자신이 선두면
+card.cond_phrase.lasting_n,필드에 【지속】이 {n}개 이상 있으면
+remake.cond.turn_buff,추가분이 ＋{n}이(가) 된다
+remake.cond.fence_twice,울타리를 2개
+remake.cond.push_back,상대를 가장 뒤로
+remake.line.halve_block,먼저 적의 방어도를 절반으로 한다
+remake.line.per_break,상대의 취약·약화·취화 1종당 ＋{n}
+remake.line.vuln_times,상대의 취약 수치를 곱한다(그 뒤 취약은 사라진다)
+remake.line.cond_only,조건이 갖춰지지 않으면 피해는 없다
+remake.line.counter_weak,"다음 적의 차례, 자신을 공격해 온 적에게 약화 {n} 부여"
+remake.line.behind_mark,이번 턴 이 적에 대한 공격은 【배후】 취급
+remake.line.disarm,적의 공격을 이번 전투 동안 −{n}
+remake.line.rotate_back,적 전원을 1칸 뒤로(가장 뒤의 적은 선두로)
+remake.line.pass_hits,맞는 횟수 ＋{n}
+remake.line.pass_behind,【배후】 취급
+remake.line.pass,다음에 {who} 아군이 쓰는 공격은 {effects}(쓸 때까지 남는다)
+remake.line.pass_on,다음에 {who} 아군이 이 적에게 쓰는 공격은 {effects}
+remake.line.buff_target,이 적에게 ＋{n}
+remake.line.buff_moved,【움직여진】 적에게는 ＋{n}
+remake.line.buff_status,맞힌 적에게 {status}을(를) {n} 부여
+remake.line.buff,이번 턴 {who}의 공격은 {effects}
+remake.line.pass_keep,(쓸 때까지 남는다)
+remake.line.buff_short,이번 턴 {who}은(는) {effects}
+remake.line.buff_all,이번 턴 아군 전원의 공격 {effects}
+remake.line.partners_status,{who} 아군 전원이 {status}을(를) {n} 얻는다
+remake.line.lines_block_all,아군 전원에게 (용병단에 있는 계통 종류 수×{n}) 방어도
+remake.line.per_lasting,"필드의 【지속】 1개당 {draw}장 뽑고, 아군 전원에게 방어도 {n}"
+remake.line.drum,아군이 공격 카드를 쓸 때마다 그 공격 ＋{n}(1턴에 {max}회까지)
+remake.line.line_vuln,창 계통 아군의 공격이 맞은 적에게 취약 {n} 부여
+remake.line.team_stand,아군이 쓰러질 만한 공격을 받으면 HP 1로 버틴다(1전투에 용병단 전체 1회까지)
+remake.line.move_power,자신이 움직일 때마다 다음 자신의 공격 ＋{n}(중첩)
+remake.line.hedge,적이 아군을 공격할 때마다 그 적에게 (창 계통 인원수×{n}) 피해. 힘을 모으던 적이면 2배
+remake.x.storm_vuln,취약이 걸린 적이면 1회 더
+remake.log.disarm,{enemy}의 공격은 이번 전투 동안 −{n}
+remake.log.hedge,{card}: {enemy}에게 {n}
+remake.log.counter_weak,창끝의 자세: {enemy}에게 약화 {n}
+remake.log.team_stand,{name}은(는) {card} 아래에서 버텼다(HP 1)
+remake.calc.per_break,{card}(무너짐 {n})
+remake.calc.pass,다음 공격(아군의 카드)
+remake.calc.drum,진군의 북
+remake.calc.move_power,기사의 긍지(움직인 만큼)
+remake.calc.turn_buff,이번 턴의 호령
+remake.calc.vuln_times,{card}(취약 {n})
+remake.calc.cond_only,조건이 갖춰지지 않았다
+card.sp_exploit.name,무너짐을 파고들기
+card.sp_tip_guard.name,창끝의 자세
+card.spc_shield_gap.name,방패 틈새로
+card.spc_invite_sword.name,베어 들기를 유도
+card.spc_axe_gap.name,내리쳐 쪼갤 틈
+card.spc_open_line.name,사선을 연다
+card.spc_clear_charge.name,돌격의 길잡이
+card.spc_hold_down.name,눌러 붙잡기
+card.spc_grove.name,창의 숲
+card.spc_long_line.name,장창의 열
+card.spc_shield_tier.name,방패와 창의 단
+card.bn_raise_flag.name,깃발을 세운다
+card.bn_drum.name,진군의 북
+card.bn_all_out.name,총공격의 함성
+card.bnc_shield_under.name,깃발 아래의 방패
+card.bnc_cut_in.name,베어 들어라
+card.bnc_smash.name,쳐부숴라
+card.bnc_push_on.name,돌진하라
+card.bnc_loose.name,쏴라
+card.bnc_flank.name,돌아 들어가라
+card.bnc_build.name,진을 쌓아라
+card.bnc_grove.name,깃발의 숲
+card.bnc_motley.name,오합지졸의 군기
+card.lc_rush_strike.name,질주의 일격
+card.lcc_drive_hunt.name,몰이사냥
+card.lcc_into_fence.name,함정으로 차 넣기
+card.lcc_axe_front.name,도끼 앞으로 끌어내기
+card.lcc_melee.name,난전으로 유인
+card.lcc_shield_side.name,방패 옆을 달린다
+card.lcc_hound.name,몰아세우기
+card.lcc_spear_breath.name,창기병의 호흡
+card.lcc_wave.name,기마의 물결
+card.lcc_vanguard.name,선진을 끊다
+card.spr_tip_lesson.name,창끝의 가르침
+card.spr_disarm.name,무장을 깎다
+card.spr_heaven.name,하늘을 찌르는 창
+card.bnr_king.name,왕의 깃발
+card.bnr_under.name,깃발 아래에
+card.bnr_unfallen.name,쓰러지지 않는 대기
+card.lcr_honor.name,기사의 긍지
+card.lcr_break.name,중앙 돌파
+card.lcr_hooves.name,말발굽의 굉음
+card.cmr_hedge.name,창벽의 진
