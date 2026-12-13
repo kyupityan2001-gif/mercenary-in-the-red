@@ -5,6 +5,7 @@ extends RefCounted
 
 const TAVERN_SCENE:= "res://tavern2.tscn"
 const BET_SCENE:= "res://bet2.tscn"
+const ORIGIN_SCENE:= "res://origin2.tscn"
 const ART:= "res://images/ui2/"
 
 # 色（見本から拾ったもの）
@@ -39,6 +40,9 @@ static func label(text: String, size: int = 16, color: Color = CREAM, align: int
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if title:
 		UI.use_title_font(node)
+	# 明るい紙の上の濃い字には、影を付けない（にじんで太って見えるため）
+	if color.get_luminance() < 0.45:
+		node.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
 	# 見本どおりの大きさで出す（いちばん小さい字でも 12）
 	node.set_meta(UI.SMALL_OK, "酒場まわりの新しい画面（見本の大きさに合わせる）")
 	return node
@@ -394,5 +398,5 @@ static func dress_admin_title(title: Control, title_label: Label, version_label:
 	var text:= label(L.t("ui2.admin.banner"), 18, GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER)
 	add(tag, text, 0, 0, 250, 44)
 	title_label.add_theme_color_override("font_color", Color("#ffd98a"))
-	version_label.text = "%s  %s" % [version_label.text, L.t("ui2.admin.short")]
+	# 版の文字は長さを変えずに色だけ変える（下のクレジットと重ならないように）
 	version_label.add_theme_color_override("font_color", GOLD_TEXT)
