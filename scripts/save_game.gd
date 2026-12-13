@@ -82,6 +82,17 @@ static func save(phase: String) -> void:
 		return packed)
 
 	Vault.write(path, state, 1)
+	reseed_from(state)
+
+
+# 書いた中身から乱数の種を決め直す。読み込み直して同じ手を打てば、同じ結果が出る
+# （合成・目利き・野営地の運試しを、更新で引き直せないようにするため）。遊んだ時間は外す。
+static func reseed_from(state: Dictionary) -> void:
+	var run: Dictionary = state.get("run", {}).duplicate()
+	run.erase("play_seconds")
+	var shape:= state.duplicate()
+	shape["run"] = run
+	seed(hash([hash(var_to_bytes(shape)), "after_save"]))
 
 
 

@@ -422,6 +422,8 @@ static func forge_now(camp, mode: String) -> String:
 	if made == "":
 		Sfx.play("deny")
 		return ""
+	# 押した瞬間に書き残す。結果を見てから更新しても、合成はなかったことにならない。
+	SaveGame.save("camp")
 	camp.smith_picks.clear()
 	camp._refresh_store()
 	camp._refresh()
