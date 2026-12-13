@@ -1,88 +1,88 @@
 key,ja,en
-enemy.faction.empire,"帝国騎士団",
-enemy.im_knight.name,"帝国騎士",
-enemy.im_black_knight.name,"黒鉄の騎士",
-enemy.im_cuirassier.name,"帝国の重騎兵",
-enemy.im_arbalest.name,"帝国の連弩兵",
-enemy.im_artificer.name,"帝国の工匠",
-enemy.im_eagle.name,"帝国の鷲旗手",
-enemy.im_grandmaster.name,"騎士団長",
-enemy.im_knight.pattern.0.label,"横薙ぎ",
-enemy.im_knight.pattern.2.label,"板金割り",
-enemy.im_black_knight.pattern.0.label,"黒鉄の大薙ぎ",
-enemy.im_black_knight.pattern.2.label,"鎧通しの三連",
-enemy.im_cuirassier.pattern.0.label,"突撃",
-enemy.im_arbalest.pattern.0.label,"連射",
-enemy.im_artificer.pattern.0.label,"鋲を打ち直す",
-enemy.im_artificer.pattern.1.label,"歯車の弩",
-enemy.im_artificer.pattern.2.label,"鎧を継ぐ",
-enemy.im_eagle.pattern.0.label,"鷲旗を掲げる",
-enemy.im_grandmaster.pattern.0.label,"号令",
-enemy.im_grandmaster.pattern.2.label,"団長の剣",
-enemy.trait.veteran,"歴戦: 毎ターンの始めに筋力 ＋1。弱体・脆弱・昏倒・縛りは、半分（切り捨て）しか入らない",
-enemy.trait_name.veteran,"歴戦",
-enemy.trait.riposte,"反撃 {n}: 近接の攻撃で殴られるたび、殴った傭兵に {n} ダメージ。遠隔・罠・火薬樽・毒には返さない",
-enemy.trait_name.riposte,"反撃",
-empire.trait.veteran,"歴戦: 毎ターンの始めに筋力 ＋1。弱体・脆弱・昏倒・縛りは、半分（切り捨て）しか入らない",
-empire.trait.riposte,"反撃 {n}: 近接の攻撃で殴られるたび、殴った傭兵に {n} ダメージ。遠隔・罠・火薬樽・毒には返さない",
-empire.aim.front,"前 {n}人",
-empire.aim.back,"後ろ {n}人",
-empire.aim.scatter,"ばらばら",
-empire.act.spread,"狙い: {aim}",
-empire.act.push_front,"先頭を 1つ後ろへ",
-empire.act.allies_armor,"仲間全員の装甲を {n} 戻す",
-empire.act.ally_armor,"装甲のいちばん減った仲間の装甲を {n} 戻す",
-empire.act.command_all,"号令（ほかの仲間が全員、もう 1回動く）",
-empire.intent.spread_text.front,"団の先頭から {n}人に、それぞれ同じ攻撃を当てる。柵は素通りする。",
-empire.intent.spread_text.back,"団の最後尾から {n}人に、それぞれ同じ攻撃を当てる。柵は素通りする。",
-empire.intent.spread_text.scatter,"1発ごとに、生きている傭兵からくじで相手を選ぶ。柵は素通りする。",
-empire.intent.push_front_text,"攻撃のあと、団の先頭の傭兵を 1つ後ろへ下げる（2番目と入れ替わる）。",
-empire.intent.allies_armor_text,"仲間の全員の装甲を、最初の値を上限に戻す。",
-empire.intent.ally_armor_text,"装甲のいちばん減った仲間 1体の装甲を、最初の値を上限に戻す。",
-empire.intent.command_all_text,"ほかの仲間の全員を、すぐにもう 1回動かす。",
-empire.msg.pushed,"{name}が後ろへ押しのけられた。",
-empire.msg.allies_armor,"{display_name}が仲間の鎧を直した。",
-empire.msg.no_mend,"{display_name}は直す鎧を探した。",
-empire.msg.command_all,"{display_name}の号令！",
-empire.log.ordered,"（号令で）",
-empire.log.riposte,"{enemy}の反撃: {name}に {n}",
-empire.named,"{type} {name}",
-empire.short.im_knight,"帝国騎士",
-empire.short.im_black_knight,"黒鉄の騎士",
-empire.short.im_cuirassier,"重騎兵",
-empire.short.im_arbalest,"連弩兵",
-empire.short.im_artificer,"工匠",
-empire.short.im_eagle,"鷲旗手",
-empire.short.im_grandmaster,"騎士団長",
-empire.notice,"帝国騎士団——一人一人が歴戦の猛者だ。装甲が厚く、工匠が鎧を直す。工匠から倒すとよい。",
-empire.camp_hint,"装甲が厚く、工匠が装甲を戻す。工匠から倒すとよい。どの者も歴戦（状態異常が半分・毎ターン筋力 ＋1）",
-empire.codex_appears,"登場する場所: 果てなき連戦（10・20・30戦目と、その周回）",
-empire.codex_veil,"果てなき連戦の先で",
-endless.power_note,"。敵の強さ ×{power}",
-endless.info.power,"敵の強さ",
-endless.info.power_text,"×{power}（最大 HP・攻撃・装甲。1戦ごとに ×1.06）",
-endless.info.power_surge,"×{power}（最大 HP・攻撃・装甲。ここから先は、1戦ごとに 2倍）",
-endless.info.loop_only,"{loop}周目（表の 1戦目から、同じ顔ぶれ）",
-endless.notice.title,"知らせ",
-endless.surge_notice,"ここから先は、1戦ごとに敵が 2倍になる。",
-empire.flavor.im_knight.1,"山脈の向こうの帝国から来た騎士。黒い板金に金の縁。錆びない鋼だという。王国の鎧より、ひと回り新しい。",
-empire.flavor.im_knight.2,"一人で一隊ぶん、と思って当たれ。横薙ぎは前の二人を同時に裂き、殴れば殴り返してくる。鎧を砕く手か、遠くから射る手を持て。",
-empire.flavor.im_knight.3,"帝国の鎧の技は、千年前に古い国から伝わったものだという。王国が失くした物を、山の向こうはずっと磨き続けていた。",
-empire.flavor.im_black_knight.1,"帝国騎士の中でも、名の通った者だけが着る黒鉄の鎧。並の騎士より頭一つ大きい。",
-empire.flavor.im_black_knight.2,"前の三人をまとめて薙ぐ。戦いが長引くほど腕が上がるのは、ほかの帝国の者と同じだ。先に鎧を剥がせなければ、負ける。",
-empire.flavor.im_black_knight.3,"黒鉄の騎士は、名を捨てて番号で呼ばれるという。名を呼ばれるのは、死んだときだけだ。",
-empire.flavor.im_cuirassier.1,"胸甲を着た帝国の重騎兵。馬まで板金で包んである。押しても引いても、動かない。",
-empire.flavor.im_cuirassier.2,"突撃は団の全員に届き、先頭を後ろへ押しのける。並びを崩されたあとの備えを、先に考えておけ。",
-empire.flavor.im_cuirassier.3,"北の災いを鎮めた団の噂を、帝国は半信半疑で聞いた。そして、この騎兵たちを山の向こうから送ってきた。",
-empire.flavor.im_arbalest.1,"歯車で巻き上げる帝国の連弩。一度に何本も放つ。狙いはつけない。数で当てる。",
-empire.flavor.im_arbalest.2,"矢は 1本ごとに、だれに飛ぶか分からない。守りを 1人に固めても、ほかの者が削られる。体の脆い者から倒すとよい。",
-empire.flavor.im_arbalest.3,"連弩の歯車は、古い国の遺物の歯車と、歯の数まで同じだという。偶然ではない、と工兵は言った。",
-empire.flavor.im_artificer.1,"帝国の工匠。戦場で鋲を打ち直し、仲間の鎧を継ぐ。歯車仕掛けの弩も持つ。",
-empire.flavor.im_artificer.2,"工匠が生きているうちは、削った装甲がまた戻る。最初に倒すべきは、いちばん弱そうに見えるこの者だ。",
-empire.flavor.im_artificer.3,"工匠の道具箱には、読めない字の書き付けが入っていた。古い国の字に、よく似ていた。",
-empire.flavor.im_eagle.1,"金の鷲を掲げる帝国の旗手。旗が上がるたび、騎士たちの腕に力がこもる。",
-empire.flavor.im_eagle.2,"仲間の全員に力と守りを配る。放っておくと、騎士たちが手に負えなくなる。旗手から倒せる手があれば、使え。",
-empire.flavor.im_eagle.3,"鷲の旗は、帝国の外へ出たことが一度もないという。それが、北の辺境まで来ている。",
-empire.flavor.im_grandmaster.1,"帝国騎士団の長。ひとたび号令をかければ、全ての騎士がもう一度動く。自分も、二度動く。",
-empire.flavor.im_grandmaster.2,"号令の番を数えておけ。頭目を倒せば勝ちだが、鎧が厚く、なかなか倒れない。後ろの二人を守る手を、先に用意せよ。",
-empire.flavor.im_grandmaster.3,"団長は剣を収めて言った。「北の力とやらを、確かめに来た」。確かめたあと、どうするのかは言わなかった。",
+enemy.faction.empire,"帝国騎士団",Imperial Knights
+enemy.im_knight.name,"帝国騎士",Imperial Knight
+enemy.im_black_knight.name,"黒鉄の騎士",Black Iron Knight
+enemy.im_cuirassier.name,"帝国の重騎兵",Imperial Cuirassier
+enemy.im_arbalest.name,"帝国の連弩兵",Imperial Arbalester
+enemy.im_artificer.name,"帝国の工匠",Imperial Artificer
+enemy.im_eagle.name,"帝国の鷲旗手",Imperial Eagle-Bearer
+enemy.im_grandmaster.name,"騎士団長",Grand Master
+enemy.im_knight.pattern.0.label,"横薙ぎ",Sweeping Cut
+enemy.im_knight.pattern.2.label,"板金割り",Plate Splitter
+enemy.im_black_knight.pattern.0.label,"黒鉄の大薙ぎ",Black Iron Sweep
+enemy.im_black_knight.pattern.2.label,"鎧通しの三連",Triple Armor-Piercer
+enemy.im_cuirassier.pattern.0.label,"突撃",Charge
+enemy.im_arbalest.pattern.0.label,"連射",Volley
+enemy.im_artificer.pattern.0.label,"鋲を打ち直す",Re-rivet
+enemy.im_artificer.pattern.1.label,"歯車の弩",Geared Crossbow
+enemy.im_artificer.pattern.2.label,"鎧を継ぐ",Patch Armor
+enemy.im_eagle.pattern.0.label,"鷲旗を掲げる",Raise the Eagle
+enemy.im_grandmaster.pattern.0.label,"号令",Command
+enemy.im_grandmaster.pattern.2.label,"団長の剣",Grand Master's Sword
+enemy.trait.veteran,"歴戦: 毎ターンの始めに筋力 ＋1。弱体・脆弱・昏倒・縛りは、半分（切り捨て）しか入らない","Veteran: Strength +1 at the start of each turn. Weak, Vulnerable, Groggy and Bound only take half effect (rounded down)"
+enemy.trait_name.veteran,"歴戦",Veteran
+enemy.trait.riposte,"反撃 {n}: 近接の攻撃で殴られるたび、殴った傭兵に {n} ダメージ。遠隔・罠・火薬樽・毒には返さない","Riposte {n}: Each time it's hit by a melee attack, deals {n} damage to the attacking mercenary. Doesn't answer ranged, Traps, Powder Kegs or Poison"
+enemy.trait_name.riposte,"反撃",Riposte
+empire.trait.veteran,"歴戦: 毎ターンの始めに筋力 ＋1。弱体・脆弱・昏倒・縛りは、半分（切り捨て）しか入らない","Veteran: Strength +1 at the start of each turn. Weak, Vulnerable, Groggy and Bound only take half effect (rounded down)"
+empire.trait.riposte,"反撃 {n}: 近接の攻撃で殴られるたび、殴った傭兵に {n} ダメージ。遠隔・罠・火薬樽・毒には返さない","Riposte {n}: Each time it's hit by a melee attack, deals {n} damage to the attacking mercenary. Doesn't answer ranged, Traps, Powder Kegs or Poison"
+empire.aim.front,"前 {n}人",Front {n}
+empire.aim.back,"後ろ {n}人",Rear {n}
+empire.aim.scatter,"ばらばら",Scattered
+empire.act.spread,"狙い: {aim}",Target: {aim}
+empire.act.push_front,"先頭を 1つ後ろへ",Push the front one back
+empire.act.allies_armor,"仲間全員の装甲を {n} 戻す",Restore {n} Armor to all allies
+empire.act.ally_armor,"装甲のいちばん減った仲間の装甲を {n} 戻す",Restore {n} Armor to the ally with the most Armor lost
+empire.act.command_all,"号令（ほかの仲間が全員、もう 1回動く）",Command (all other allies act once more)
+empire.intent.spread_text.front,"団の先頭から {n}人に、それぞれ同じ攻撃を当てる。柵は素通りする。",Hits each of the {n} frontmost Company members with the same attack. Passes through the fence.
+empire.intent.spread_text.back,"団の最後尾から {n}人に、それぞれ同じ攻撃を当てる。柵は素通りする。",Hits each of the {n} rearmost Company members with the same attack. Passes through the fence.
+empire.intent.spread_text.scatter,"1発ごとに、生きている傭兵からくじで相手を選ぶ。柵は素通りする。",Each shot picks a living mercenary at random. Passes through the fence.
+empire.intent.push_front_text,"攻撃のあと、団の先頭の傭兵を 1つ後ろへ下げる（2番目と入れ替わる）。","After attacking, pushes the Company's front mercenary back 1 (swapping with the 2nd)."
+empire.intent.allies_armor_text,"仲間の全員の装甲を、最初の値を上限に戻す。","Restores Armor for all allies, up to its starting value."
+empire.intent.ally_armor_text,"装甲のいちばん減った仲間 1体の装甲を、最初の値を上限に戻す。","Restores Armor for the 1 ally with the most Armor lost, up to its starting value."
+empire.intent.command_all_text,"ほかの仲間の全員を、すぐにもう 1回動かす。",Makes all other allies act once more immediately.
+empire.msg.pushed,"{name}が後ろへ押しのけられた。",{name} was shoved back.
+empire.msg.allies_armor,"{display_name}が仲間の鎧を直した。",{display_name} repaired its allies' armor.
+empire.msg.no_mend,"{display_name}は直す鎧を探した。",{display_name} looked for armor to repair.
+empire.msg.command_all,"{display_name}の号令！",{display_name} gives the command!
+empire.log.ordered,"（号令で）",(on command)
+empire.log.riposte,"{enemy}の反撃: {name}に {n}",{enemy}'s Riposte: {n} to {name}
+empire.named,"{type} {name}",{type} {name}
+empire.short.im_knight,"帝国騎士",Imperial Knight
+empire.short.im_black_knight,"黒鉄の騎士",Black Iron Knight
+empire.short.im_cuirassier,"重騎兵",Cuirassier
+empire.short.im_arbalest,"連弩兵",Arbalester
+empire.short.im_artificer,"工匠",Artificer
+empire.short.im_eagle,"鷲旗手",Eagle-Bearer
+empire.short.im_grandmaster,"騎士団長",Grand Master
+empire.notice,"帝国騎士団——一人一人が歴戦の猛者だ。装甲が厚く、工匠が鎧を直す。工匠から倒すとよい。","The Imperial Knights — every one a battle-hardened veteran. Their Armor is thick, and the Artificer repairs it. Take out the Artificer first."
+empire.camp_hint,"装甲が厚く、工匠が装甲を戻す。工匠から倒すとよい。どの者も歴戦（状態異常が半分・毎ターン筋力 ＋1）","Thick Armor, and the Artificer restores it. Take out the Artificer first. All are Veterans (statuses halved, Strength +1 each turn)"
+empire.codex_appears,"登場する場所: 果てなき連戦（10・20・30戦目と、その周回）","Appears in: Endless Gauntlet (battles 10, 20, 30 and their loops)"
+empire.codex_veil,"果てなき連戦の先で",Deep in the Endless Gauntlet
+endless.power_note,"。敵の強さ ×{power}",. Enemy strength ×{power}
+endless.info.power,"敵の強さ",Enemy Strength
+endless.info.power_text,"×{power}（最大 HP・攻撃・装甲。1戦ごとに ×1.06）","×{power} (max HP, attack, Armor. ×1.06 each battle)"
+endless.info.power_surge,"×{power}（最大 HP・攻撃・装甲。ここから先は、1戦ごとに 2倍）","×{power} (max HP, attack, Armor. From here on, ×2 each battle)"
+endless.info.loop_only,"{loop}周目（表の 1戦目から、同じ顔ぶれ）",Loop {loop} (same lineup from battle 1 of the table)
+endless.notice.title,"知らせ",Notice
+endless.surge_notice,"ここから先は、1戦ごとに敵が 2倍になる。","From here on, enemies double with every battle."
+empire.flavor.im_knight.1,"山脈の向こうの帝国から来た騎士。黒い板金に金の縁。錆びない鋼だという。王国の鎧より、ひと回り新しい。","A knight from the empire beyond the mountains. Black plate with gold trim, of a steel said never to rust. A generation newer than the kingdom's armor."
+empire.flavor.im_knight.2,"一人で一隊ぶん、と思って当たれ。横薙ぎは前の二人を同時に裂き、殴れば殴り返してくる。鎧を砕く手か、遠くから射る手を持て。","Treat each one as a whole squad. The sweeping cut slashes the front two at once, and hit it and it hits back. Bring something to break armor, or something to shoot from afar."
+empire.flavor.im_knight.3,"帝国の鎧の技は、千年前に古い国から伝わったものだという。王国が失くした物を、山の向こうはずっと磨き続けていた。","The empire's armorcraft is said to have come from the Old Kingdom a thousand years ago. What the kingdom lost, the far side of the mountains kept polishing all along."
+empire.flavor.im_black_knight.1,"帝国騎士の中でも、名の通った者だけが着る黒鉄の鎧。並の騎士より頭一つ大きい。","Black iron armor, worn only by the most famous of the Imperial Knights. A head taller than an ordinary knight."
+empire.flavor.im_black_knight.2,"前の三人をまとめて薙ぐ。戦いが長引くほど腕が上がるのは、ほかの帝国の者と同じだ。先に鎧を剥がせなければ、負ける。","Cuts down the front three at once. Like the other Imperials, it grows stronger the longer the fight lasts. If you can't strip its armor first, you lose."
+empire.flavor.im_black_knight.3,"黒鉄の騎士は、名を捨てて番号で呼ばれるという。名を呼ばれるのは、死んだときだけだ。",Black Iron Knights are said to give up their names and be called by numbers. They're called by name only when they die.
+empire.flavor.im_cuirassier.1,"胸甲を着た帝国の重騎兵。馬まで板金で包んである。押しても引いても、動かない。","An Imperial heavy cavalryman in a breastplate. Even the horse is clad in plate. Push or pull, it doesn't budge."
+empire.flavor.im_cuirassier.2,"突撃は団の全員に届き、先頭を後ろへ押しのける。並びを崩されたあとの備えを、先に考えておけ。",Its charge reaches the whole Company and shoves the front one back. Plan ahead for when your formation gets broken.
+empire.flavor.im_cuirassier.3,"北の災いを鎮めた団の噂を、帝国は半信半疑で聞いた。そして、この騎兵たちを山の向こうから送ってきた。","The empire heard the rumor of the company that calmed the northern calamity, and only half believed it. Then it sent these cavalry over the mountains."
+empire.flavor.im_arbalest.1,"歯車で巻き上げる帝国の連弩。一度に何本も放つ。狙いはつけない。数で当てる。","The empire's repeating crossbow, wound up with gears. It fires many bolts at once. It doesn't aim. It hits by numbers."
+empire.flavor.im_arbalest.2,"矢は 1本ごとに、だれに飛ぶか分からない。守りを 1人に固めても、ほかの者が削られる。体の脆い者から倒すとよい。","There's no telling who each bolt will fly at. Even if you fortify one member, the others get whittled down. Take out your frailest first."
+empire.flavor.im_arbalest.3,"連弩の歯車は、古い国の遺物の歯車と、歯の数まで同じだという。偶然ではない、と工兵は言った。","The crossbow's gears match those of Old Kingdom relics, down to the number of teeth. No coincidence, said the engineer."
+empire.flavor.im_artificer.1,"帝国の工匠。戦場で鋲を打ち直し、仲間の鎧を継ぐ。歯車仕掛けの弩も持つ。",An Imperial artificer. Re-rivets on the battlefield and patches its allies' armor. Carries a geared crossbow too.
+empire.flavor.im_artificer.2,"工匠が生きているうちは、削った装甲がまた戻る。最初に倒すべきは、いちばん弱そうに見えるこの者だ。","While the artificer lives, the Armor you strip comes back. The one to take down first is this one, who looks the weakest."
+empire.flavor.im_artificer.3,"工匠の道具箱には、読めない字の書き付けが入っていた。古い国の字に、よく似ていた。",The artificer's toolbox held notes in an unreadable script. It looked a lot like Old Kingdom writing.
+empire.flavor.im_eagle.1,"金の鷲を掲げる帝国の旗手。旗が上がるたび、騎士たちの腕に力がこもる。","An Imperial standard-bearer holding aloft the golden eagle. Each time the standard rises, strength surges into the knights' arms."
+empire.flavor.im_eagle.2,"仲間の全員に力と守りを配る。放っておくと、騎士たちが手に負えなくなる。旗手から倒せる手があれば、使え。","Hands out power and protection to all its allies. Leave it be and the knights get out of hand. If you have a way to take out the bearer first, use it."
+empire.flavor.im_eagle.3,"鷲の旗は、帝国の外へ出たことが一度もないという。それが、北の辺境まで来ている。","The eagle standard has never once left the empire, they say. Now it's come all the way to the northern frontier."
+empire.flavor.im_grandmaster.1,"帝国騎士団の長。ひとたび号令をかければ、全ての騎士がもう一度動く。自分も、二度動く。","Head of the Imperial Knights. One command, and every knight moves again. It moves twice itself."
+empire.flavor.im_grandmaster.2,"号令の番を数えておけ。頭目を倒せば勝ちだが、鎧が厚く、なかなか倒れない。後ろの二人を守る手を、先に用意せよ。","Count the turns to its command. Killing the Leader wins, but its armor is thick and it's slow to fall. Prepare a way to protect your rear two first."
+empire.flavor.im_grandmaster.3,"団長は剣を収めて言った。「北の力とやらを、確かめに来た」。確かめたあと、どうするのかは言わなかった。","The Grand Master sheathed its sword and said, ""I came to see this power of the north for myself."" What it would do after seeing, it didn't say."

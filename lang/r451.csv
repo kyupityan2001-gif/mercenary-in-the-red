@@ -1,167 +1,167 @@
 key,ja,en
-origin.cursed_blade.name,"呪いの剣の担い手",
-origin.cursed_blade.text,"錆びた呪いの剣を拾った男と、仲間 2人。剣は、血を吸って育つ。",
-origin.cursed_blade.flavor,"戦場跡の泥の中で、その剣だけが錆びずに光っていた。\n拾った夜から、夢に知らない男たちが出てくる。みな、この剣の前の持ち主だという。\n斬るたびに、剣は重く、俺は軽くなる。体の芯から、何かが抜けていく。\n手放そうとした。捨てても、朝には枕もとにある。\n仲間の二人は、剣のことを聞かない。聞かないでいてくれる。\n剣は強くなる。俺は弱くなる。どちらが先に尽きるかは、まだ分からない。",
-origin.cursed_blade.rule,"呪いの刃: 持ち主の武器の欄から外せない。持ち主が自分の攻撃でとどめを刺すたびに血がたまり、持ち主の最大 HP が減る（戻らない。精鋭・ボスは血が 2倍）。血で 5段に育ち、段 5 は魔剣。持ち主が倒れたら、次の持ち主を選ぶ（形はその者の系統の武器）",
-narration.origins.cursed_blade,"剣を拾ったのは、俺だ。／だから、剣に払うのも、俺からだ。",
-records.hidden_hints.cursed_blade.0,"「{p0}」を 1つ背負ったまま、旅を終える",
-records.hidden_hints.cursed_blade.1.0.1,"祟り",
-blade.item,"呪いの刃",
-blade.stage.1,"錆びた剣",
-blade.stage.2,"血を吸う剣",
-blade.stage.3,"呻く剣",
-blade.stage.4,"名を持つ剣",
-blade.stage.5,"魔剣",
-blade.engraved.0,"渇き",
-blade.engraved.1,"二人喰らい",
-blade.engraved.2,"三つ墓",
-blade.engraved.3,"群れ喰らい",
-blade.name.plain,"呪いの刃（{shape}）",
-blade.name.named,"名を持つ刃「{engraved}」（{shape}）",
-blade.name.demon,"魔剣「{engraved}」（{shape}）",
-blade.skill.2,"血を啜る",
-blade.skill.3,"呻きの斬撃",
-blade.skill.4,"名の一閃",
-blade.skill.5,"魔剣の一閃",
-blade.perk.demon,"魔剣: 持ち主の攻撃は、ブロックと装甲を半分無視する",
-blade.log.drink,"呪いの刃が血を吸った（{name}の最大 HP −{n}。血 {blood}）。",
-blade.log.eaten,"{name}は、剣に食われた。",
-blade.log.stage_up,"呪いの刃が「{stage}」になった。",
-blade.fx.drink,"血を吸った",
-blade.after.fallen,"呪いの刃の持ち主、{name}が倒れた。次の野営で、次の持ち主を選ぶ。",
-blade.detail.stage,"段 {n}: {stage}",
-blade.detail.blood,"血 {n}",
-blade.detail.next,"（次の段まで {n}）",
-blade.detail.drain,"持ち主が自分の攻撃でとどめを刺すたび、血 ＋1・持ち主の最大 HP −{n}（精鋭・ボスは血が 2倍）。吸われた最大 HP は戻らない",
-blade.detail.sealed,"封じてある（もう血を吸わない。技とほかの力は使えない）",
-blade.detail.owner,"{name}（{n}体）",
-blade.detail.owners,"歴代の持ち主: {list}",
-blade.pick.title,"呪いの刃の、次の持ち主",
-blade.pick.note,"持ち主が倒れても、剣は残った。誰かが持つしかない。{stage}・血 {blood} のまま、形は持つ者の系統の武器になる。",
-blade.pick.button,"{name}（{line} ★{tier}・最大 HP {hp}）が持つ → {blade}",
-blade.pick.none,"剣を持てる者がいない。持てる者が加われば、そのとき選ぶ。",
-blade.pick.later,"あとで",
-blade.fate.title,"呪いの刃をどうする",
-blade.fate.text,"夜、{name}の枕もとで、剣が低く鳴っている（{stage}）。終わりが近い。この剣と、どう別れるかを決める時だ。",
-blade.fate.break,"壊す（剣は砕け、最大 HP の一部と金が戻る）",
-blade.fate.seal,"封じる（もう吸われないが、代償に最大 HP が減る）",
-blade.fate.accept,"受け入れる（今までどおり。剣は育ち続ける）",
-blade.fate.tip.break,"剣は砕ける。持ち主は同じ形の並の武器を持つ。吸われた最大 HP は戻らない。",
-blade.fate.tip.seal,"剣の強さはそのまま。もう血を吸わず、最大 HP も減らない（段も上がらない）。",
-blade.fate.tip.accept,"今までどおり。血を吸い、育ち続ける。",
-blade.fate.done.break,"剣を岩に打ちつけた。刃は、悲鳴のような音を立てて砕けた。",
-blade.fate.done.seal,"剣を布で巻き、鞘を鎖で縛った。剣は、黙った。",
-blade.fate.done.accept,"{name}は、剣を握り直した。剣は、満足げに鳴った。",
-blade.ending.break,"砕けた剣の欠片は、旅の終わりに土へ埋めた。もう誰の夢にも出てこない。",
-blade.ending.seal,"封じた剣は、名も無い祠に納めた。いつか誰かが、また拾うかもしれない。",
-blade.ending.accept,"{name}は、{stage}の主として語られる。剣が次に誰を選ぶかは、誰も知らない。",
-blade.glossary.name,"呪いの刃",
-blade.glossary.text,"持ち主が自分の攻撃でとどめを刺すたびに血がたまり、持ち主の最大 HP が減る。血で段が上がる（錆びた剣 → 血を吸う剣 4 → 呻く剣 10 → 名を持つ剣 18 → 魔剣 28）。精鋭・ボスは血が 2倍。持ち主が倒れたら、次の持ち主を選ぶ（形はその者の系統の武器）。外せない・売れない。減った最大 HP は戻らず、尽きると倒れる。",
-origin.egg_bearers.name,"竜の卵を運ぶ団",
-origin.egg_bearers.text,"竜を退けた団に託された、大きな卵。かえるまで運び、守り、育てる。",
-origin.egg_bearers.flavor,"竜の巣の跡で、それは灰に埋もれて、まだ温かかった。\n置いていけば、誰かが割る。売れば、誰かが竜にする。だから運ぶことにした。\n荷車の一番いい場所は、卵のものだ。仲間の寝床より、いい場所だ。\n夜になると、殻の中で何かが動く。火のそばに寄せると、静かになる。\n卵を狙う者は、どこにでもいる。竜も、まだ卵を探している。\nかえったら、何を食わせればいいのか。誰も知らない。",
-origin.egg_bearers.rule,"竜の卵を運ぶ（荷の 1枠。売れない・捨てられない）。地図ごとに 2〜3回、卵狙いが混ざる。卵は戦闘で団の後ろに立つ（HP 30）。卵狙いは卵に毎ターン 6。HP 0 で割れ、その地図のあいだ全員の攻撃 −2。温もりがたまるとかえり、子竜が加わる。与えた物で竜の種類が決まり、食べさせて育つ",
-narration.origins.egg_bearers,"卵は、まだ温かい。／かえるまで、誰にも渡さない。",
-records.hidden_hints.egg_bearers.0,"「{p0}」を退けた団に、卵が託される",
-records.hidden_hints.egg_bearers.1.0.1,"竜",
-egg.calamity_fixed,"噂は聞いたが、卵の親は竜だ。行く先は変わらない。",
-egg.wounded,"竜の卵に傷が付いた（{n}／{max}）。",
-egg.broken,"竜の卵が割れた。団の誰もが、しばらく口をきかなかった（この地図のあいだ、攻撃 −2）。",
-egg.calc.despair,"失意（卵が割れた）",
-egg.msg.sneak,"{name}が、こっそり後ろへ回り込んだ。",
-egg.msg.stole,"{name}が、卵に手をかけて逃げた。",
-egg.skip.sneak,"後ろへ回り込んだ",
-egg.skip.stole,"卵に傷を付けて逃げた",
-egg.log.angry,"{name}は、怒り狂っている（筋力 ＋3）。",
-egg.log.persuade,"子竜が、母竜の前に進み出た。",
-egg.msg.persuaded,"母竜は、子竜をじっと見て、翼を広げた。そして、空へ去った。",
-egg.ending.persuade,"{name}は、母竜と同じ空を飛び、それでも団のもとへ戻ってきた。竜と傭兵団の話は、こうして始まった。",
-egg.ending.slayer,"母竜にとどめを刺したのは、{name}だった。子は親を越え、団の旗の上で吼えた。",
-egg.leaning.fire,"卵の殻が、赤く光っている。",
-egg.leaning.poison,"卵の殻に、緑の筋が浮いている。",
-egg.leaning.steel,"卵の殻が、鉄のように冷たく硬い。",
-egg.dragon_name.fire,"炎の子竜",
-egg.dragon_name.poison,"毒の子竜",
-egg.dragon_name.steel,"鋼の子竜",
-egg.joined,"竜の卵からかえった",
-egg.kind.fire,"火",
-egg.kind.poison,"毒",
-egg.kind.steel,"鋼",
-egg.kind.meat,"肉",
-egg.kind.goods,"そのほか",
-egg.button.egg,"竜の卵",
-egg.button.dragon,"子竜",
-egg.button.tip,"竜の卵（かえったあとは子竜）の様子を見る。温める・与える・食べさせる",
-egg.panel.title,"竜の卵",
-egg.panel.warmth,"温もり: {n}／{max}（たまりきると、次の野営でかえる）",
-egg.panel.wounds,"傷: {n}／{max}",
-egg.panel.note,"勝つと温もり ＋5。2枚目のボスを倒すと、足りなくてもかえる。かえる前に与えた物（火・毒の荷・鉄くずと鎧）で、生まれる竜が変わる。",
-egg.panel.warm,"火を焚いて温める（温もり ＋{n}・HP ＋{heal}。野営ごとに 1回）",
-egg.panel.stone,"火の石を買って与える（金 {gold}・温もり ＋{n}）",
-egg.panel.give,"与える: {name}（{kind}）",
-egg.panel.close,"閉じる",
-egg.dragon.title,"{name}（{kind}）",
-egg.dragon.stage,"★{tier}・食べた量 {food}",
-egg.dragon.next,"（次の段まで {n}）",
-egg.dragon.learned,"食べて覚えた技: {list}",
-egg.dragon.note,"子竜は、勝つと ＋1、食べると育つ（肉は 2、ほかは 1）。初めて食べた種類（肉・毒・鋼・火）ごとに、技が 1つ増える。",
-egg.dragon.stone,"火の石を買って食べさせる（金 {gold}）",
-egg.dragon.feed,"食べさせる: {name}（{kind}）",
-egg.hatch.title,"卵がかえった",
-egg.hatch.text,"殻が割れ、{name}が顔を出した（{kind}の竜）。団の仲間になった（日当 0・昇進しない。食べて育つ）。",
-egg.scene.title,"母竜",
-egg.scene.text,"山の向こうで、母竜が吼えている。{name}が、じっとその方を見ている。戦うか、それとも、この子に母竜の前へ出てもらうか。",
-egg.scene.fight,"戦う",
-egg.scene.fight_tip,"ふつうの最後の戦い。子竜が母竜にとどめを刺すと、終わりの場面が変わる。",
-egg.scene.persuade,"説き伏せる（子竜が母竜の前に出る）",
-egg.scene.persuade_tip,"子竜が先頭に出る。母竜の HP を半分まで削ると、母竜が子竜を認めて去る（勝ちの扱い）。",
-egg.glossary.egg.text,"温もりがたまるとかえる（勝つ・野営で温める・火の石）。2枚目のボスを倒すと必ずかえる。荷の 1枠を取る。戦闘では団の後ろに立つ（HP 30）。HP 0 で割れ、その地図のあいだ攻撃 −2。温めると HP ＋10、町と休息地で全部戻る。動かない。売れない・捨てられない。",
-egg.glossary.thief.text,"後ろへ回り込み、毎ターン卵に 6 のダメージを与える。卵を割ると逃げる。地図ごとに 2〜3回来る。",
-egg.glossary.dragon.text,"戦闘に勝つ（＋1）か、野営で食べさせると育つ。3段で ★2 → ★4 → ★5（子竜 → 若竜 → 竜）。初めて食べた種類ごとに技が増える。段 2 で竜の咆哮、段 3 で空から襲うと奥義（炎 劫火・毒 腐れの吐息・鋼 鋼の竜鱗）を覚える。日当 0。昇進しない。\n性質（いつも働く）: 炎「竜の血」戦闘の始めに敵全員に脆弱 1／毒「毒の血」この竜を攻撃した敵に毒 2／鋼「鋼の鱗」装甲 ＋6・＋10・＋15（段 1・2・3）。",
-enemy.egg_thief.name,"卵狙い",
-enemy.egg_drake.name,"母竜の使い",
-enemy.egg_thief.pattern.0.label,"回り込む",
-enemy.egg_thief.pattern.1.label,"卵を狙う",
-enemy_flavor.texts.egg_thief,"袋だけ持って、武器は持たない。竜の卵ひとつで、一生遊んで暮らせると聞いたらしい。",
-enemy_flavor.texts_2.egg_thief,"後ろへ回り込んで、毎ターン卵に 6 のダメージ。傭兵は殴ってこない。先に倒すか、卵にブロックを。",
-enemy_flavor.texts_3.egg_thief,"捕まえた一人に、誰に頼まれたかを聞いた。知らない男だったという。金払いだけは、やけに良かったそうだ。",
-enemy_flavor.texts.egg_drake,"母竜の匂いがする。卵を探して、空から降りてきた。",
-enemy_flavor.texts_2.egg_drake,"後ろへ回り込んで、毎ターン卵に 6 のダメージ。傭兵は殴ってこない。先に倒すか、卵にブロックを。",
-enemy_flavor.texts_3.egg_drake,"使いの竜は、卵に爪をかけるとき、どこか迷っているように見えた。持ち帰りたかったのは、割るためではないのかもしれない。",
-card.dr_bite.name,"噛みつく",
-card.dr_wing.name,"翼で打つ",
-card.dr_scale.name,"鱗で受ける",
-card.dr_fire_sweep.name,"焼き払う",
-card.dr_poison_spread.name,"毒をまく",
-card.dr_steel_stand.name,"立ちはだかる",
-card.dr_crush.name,"噛み砕く",
-card.dr_venom_breath.name,"毒の息",
-card.dr_scale_guard.name,"鱗の守り",
-card.dr_fire_breath.name,"火の息",
-card.dr_sky_dive.name,"空から襲う",
-egg.job.1,"子竜",
-egg.job.2,"若竜",
-egg.job.3,"飛竜",
-egg.promote.no,"食べて育つ",
-egg.promote.tip,"子竜は昇進しない。野営で食べさせて育つ（上の「子竜」のボタン）。",
-egg.dragon_name.fire_2,"炎の若竜",
-egg.dragon_name.fire_3,"炎の竜",
-egg.dragon_name.poison_2,"毒の若竜",
-egg.dragon_name.poison_3,"毒の竜",
-egg.dragon_name.steel_2,"鋼の若竜",
-egg.dragon_name.steel_3,"鋼の竜",
-egg.grew,"{old}は、{name}に育った。",
-egg.trait.fire,"性質「竜の血」: 戦闘の始めに、敵全員に脆弱 {n}",
-egg.trait.poison,"性質「毒の血」: この竜を攻撃した敵に、毒 {poison}",
-egg.trait.steel,"性質「鋼の鱗」: 装甲 ＋{armor}（子竜・若竜・竜で ＋6・＋10・＋15）",
-egg.log.blood,"{name}の竜の血が、敵をひるませた（敵全員に脆弱 {n}）。",
-card.dr_roar.name,"竜の咆哮",
-card.dr_inferno.name,"劫火",
-card.dr_rot_breath.name,"腐れの吐息",
-card.dr_steel_scales.name,"鋼の竜鱗",
-card.dr_bite.extra,"HPが半分以下の敵には2倍",
-card.dr_scale.extra,"次の自分のターンまで、受ける攻撃が1発ごとに3減る",
-card.dr_poison_spread.extra,"毒のある敵には、さらに毒を1付与",
-card.dr_steel_stand.extra,"次の自分のターンまで、トゲ4",
-card.dr_crush.extra,"これで倒すと、子竜の食べた量＋1",
-card.dr_steel_scales.extra,"この戦闘のあいだ、自分の装甲＋10、受けるダメージ−2",
+origin.cursed_blade.name,"呪いの剣の担い手",Bearer of the Cursed Blade
+origin.cursed_blade.text,"錆びた呪いの剣を拾った男と、仲間 2人。剣は、血を吸って育つ。","A man who picked up a rusted cursed sword, and 2 companions. The sword grows by drinking blood."
+origin.cursed_blade.flavor,"戦場跡の泥の中で、その剣だけが錆びずに光っていた。\n拾った夜から、夢に知らない男たちが出てくる。みな、この剣の前の持ち主だという。\n斬るたびに、剣は重く、俺は軽くなる。体の芯から、何かが抜けていく。\n手放そうとした。捨てても、朝には枕もとにある。\n仲間の二人は、剣のことを聞かない。聞かないでいてくれる。\n剣は強くなる。俺は弱くなる。どちらが先に尽きるかは、まだ分からない。","In the mud of an old battlefield, only that sword shone without rust.\nSince the night I picked it up, strange men appear in my dreams. They say they're the sword's former owners.\nEvery time I cut, the sword grows heavier and I grow lighter. Something drains out from my core.\nI tried to let it go. Throw it away, and by morning it's by my pillow.\nMy two companions don't ask about the sword. They're kind enough not to.\nThe sword grows stronger. I grow weaker. Which runs out first, I don't know yet."
+origin.cursed_blade.rule,"呪いの刃: 持ち主の武器の欄から外せない。持ち主が自分の攻撃でとどめを刺すたびに血がたまり、持ち主の最大 HP が減る（戻らない。精鋭・ボスは血が 2倍）。血で 5段に育ち、段 5 は魔剣。持ち主が倒れたら、次の持ち主を選ぶ（形はその者の系統の武器）","Cursed Edge: Can't be removed from the bearer's weapon slot. Each finishing blow the bearer lands with their own attack builds blood and lowers the bearer's max HP (permanently; Elites and Bosses give double blood). Blood grows it through 5 stages; stage 5 is a demon sword. If the bearer falls, choose the next bearer (it takes the form of that person's Line weapon)"
+narration.origins.cursed_blade,"剣を拾ったのは、俺だ。／だから、剣に払うのも、俺からだ。",I'm the one who picked up the sword. / So the sword collects from me first.
+records.hidden_hints.cursed_blade.0,"「{p0}」を 1つ背負ったまま、旅を終える","Finish the journey carrying one ""{p0}"""
+records.hidden_hints.cursed_blade.1.0.1,"祟り",Curse
+blade.item,"呪いの刃",Cursed Edge
+blade.stage.1,"錆びた剣",Rusted Sword
+blade.stage.2,"血を吸う剣",Bloodsucking Sword
+blade.stage.3,"呻く剣",Groaning Sword
+blade.stage.4,"名を持つ剣",Named Sword
+blade.stage.5,"魔剣",Demon Sword
+blade.engraved.0,"渇き",Thirst
+blade.engraved.1,"二人喰らい",Twin-Eater
+blade.engraved.2,"三つ墓",Three Graves
+blade.engraved.3,"群れ喰らい",Pack-Eater
+blade.name.plain,"呪いの刃（{shape}）",Cursed Edge ({shape})
+blade.name.named,"名を持つ刃「{engraved}」（{shape}）","Named Edge ""{engraved}"" ({shape})"
+blade.name.demon,"魔剣「{engraved}」（{shape}）","Demon Sword ""{engraved}"" ({shape})"
+blade.skill.2,"血を啜る",Sip Blood
+blade.skill.3,"呻きの斬撃",Groaning Slash
+blade.skill.4,"名の一閃",Flash of the Name
+blade.skill.5,"魔剣の一閃",Demon Flash
+blade.perk.demon,"魔剣: 持ち主の攻撃は、ブロックと装甲を半分無視する",Demon Sword: the bearer's attacks ignore half of Block and Armor
+blade.log.drink,"呪いの刃が血を吸った（{name}の最大 HP −{n}。血 {blood}）。",The Cursed Edge drank blood ({name}'s max HP −{n}. Blood {blood}).
+blade.log.eaten,"{name}は、剣に食われた。",{name} was devoured by the sword.
+blade.log.stage_up,"呪いの刃が「{stage}」になった。","The Cursed Edge became a ""{stage}""."
+blade.fx.drink,"血を吸った",Drank Blood
+blade.after.fallen,"呪いの刃の持ち主、{name}が倒れた。次の野営で、次の持ち主を選ぶ。","{name}, bearer of the Cursed Edge, has fallen. Choose the next bearer at the next camp."
+blade.detail.stage,"段 {n}: {stage}",Stage {n}: {stage}
+blade.detail.blood,"血 {n}",Blood {n}
+blade.detail.next,"（次の段まで {n}）",({n} to the next stage)
+blade.detail.drain,"持ち主が自分の攻撃でとどめを刺すたび、血 ＋1・持ち主の最大 HP −{n}（精鋭・ボスは血が 2倍）。吸われた最大 HP は戻らない","Each finishing blow the bearer lands with their own attack: Blood +1, bearer's max HP −{n} (Elites and Bosses give double blood). Drained max HP never returns"
+blade.detail.sealed,"封じてある（もう血を吸わない。技とほかの力は使えない）",Sealed (no longer drinks blood. Its Technique and other powers can't be used)
+blade.detail.owner,"{name}（{n}体）",{name} ({n} kills)
+blade.detail.owners,"歴代の持ち主: {list}",Past bearers: {list}
+blade.pick.title,"呪いの刃の、次の持ち主",The Next Bearer of the Cursed Edge
+blade.pick.note,"持ち主が倒れても、剣は残った。誰かが持つしかない。{stage}・血 {blood} のまま、形は持つ者の系統の武器になる。","The bearer fell, but the sword remained. Someone has to carry it. It stays {stage} with {blood} blood, and takes the form of the new bearer's Line weapon."
+blade.pick.button,"{name}（{line} ★{tier}・最大 HP {hp}）が持つ → {blade}","{name} ({line} ★{tier}, max HP {hp}) takes it → {blade}"
+blade.pick.none,"剣を持てる者がいない。持てる者が加われば、そのとき選ぶ。","No one can carry the sword. When someone who can joins, choose then."
+blade.pick.later,"あとで",Later
+blade.fate.title,"呪いの刃をどうする",What to Do with the Cursed Edge
+blade.fate.text,"夜、{name}の枕もとで、剣が低く鳴っている（{stage}）。終わりが近い。この剣と、どう別れるかを決める時だ。","At night, the sword hums low by {name}'s pillow ({stage}). The end is near. It's time to decide how to part with this sword."
+blade.fate.break,"壊す（剣は砕け、最大 HP の一部と金が戻る）",Break it (the sword shatters; some max HP and gold return)
+blade.fate.seal,"封じる（もう吸われないが、代償に最大 HP が減る）","Seal it (no more draining, but max HP drops as the price)"
+blade.fate.accept,"受け入れる（今までどおり。剣は育ち続ける）",Accept it (as before. The sword keeps growing)
+blade.fate.tip.break,"剣は砕ける。持ち主は同じ形の並の武器を持つ。吸われた最大 HP は戻らない。",The sword shatters. The bearer gets a Common weapon of the same form. Drained max HP doesn't return.
+blade.fate.tip.seal,"剣の強さはそのまま。もう血を吸わず、最大 HP も減らない（段も上がらない）。",The sword keeps its strength. It drinks no more blood and max HP no longer drops (stage won't rise either).
+blade.fate.tip.accept,"今までどおり。血を吸い、育ち続ける。",As before. It drinks blood and keeps growing.
+blade.fate.done.break,"剣を岩に打ちつけた。刃は、悲鳴のような音を立てて砕けた。",I struck the sword against a rock. The blade shattered with a sound like a scream.
+blade.fate.done.seal,"剣を布で巻き、鞘を鎖で縛った。剣は、黙った。",I wrapped the sword in cloth and chained the scabbard shut. The sword fell silent.
+blade.fate.done.accept,"{name}は、剣を握り直した。剣は、満足げに鳴った。","{name} took a fresh grip on the sword. It hummed, satisfied."
+blade.ending.break,"砕けた剣の欠片は、旅の終わりに土へ埋めた。もう誰の夢にも出てこない。","At journey's end, the shards of the broken sword were buried in the earth. It appears in no one's dreams anymore."
+blade.ending.seal,"封じた剣は、名も無い祠に納めた。いつか誰かが、また拾うかもしれない。","The sealed sword was laid in a nameless shrine. Someday, someone may pick it up again."
+blade.ending.accept,"{name}は、{stage}の主として語られる。剣が次に誰を選ぶかは、誰も知らない。","{name} is spoken of as master of the {stage}. Whom the sword chooses next, no one knows."
+blade.glossary.name,"呪いの刃",Cursed Edge
+blade.glossary.text,"持ち主が自分の攻撃でとどめを刺すたびに血がたまり、持ち主の最大 HP が減る。血で段が上がる（錆びた剣 → 血を吸う剣 4 → 呻く剣 10 → 名を持つ剣 18 → 魔剣 28）。精鋭・ボスは血が 2倍。持ち主が倒れたら、次の持ち主を選ぶ（形はその者の系統の武器）。外せない・売れない。減った最大 HP は戻らず、尽きると倒れる。","Each finishing blow the bearer lands with their own attack builds blood and lowers the bearer's max HP. Blood raises its stage (Rusted Sword → Bloodsucking Sword 4 → Groaning Sword 10 → Named Sword 18 → Demon Sword 28). Elites and Bosses give double blood. If the bearer falls, choose the next bearer (it takes the form of their Line weapon). Can't be removed or sold. Lost max HP never returns, and when it runs out, the bearer falls."
+origin.egg_bearers.name,"竜の卵を運ぶ団",The Egg-Bearers
+origin.egg_bearers.text,"竜を退けた団に託された、大きな卵。かえるまで運び、守り、育てる。","A great egg entrusted to the company that drove off the dragon. Carry it, protect it, and raise it until it hatches."
+origin.egg_bearers.flavor,"竜の巣の跡で、それは灰に埋もれて、まだ温かかった。\n置いていけば、誰かが割る。売れば、誰かが竜にする。だから運ぶことにした。\n荷車の一番いい場所は、卵のものだ。仲間の寝床より、いい場所だ。\n夜になると、殻の中で何かが動く。火のそばに寄せると、静かになる。\n卵を狙う者は、どこにでもいる。竜も、まだ卵を探している。\nかえったら、何を食わせればいいのか。誰も知らない。","In the ruins of a dragon's nest, it lay buried in ash, still warm.\nLeave it and someone will crack it. Sell it and someone will make a dragon of it. So we decided to carry it.\nThe best spot on the wagon belongs to the egg. Better than any of our beds.\nAt night, something moves inside the shell. Bring it near the fire and it goes quiet.\nThere are egg thieves everywhere. The dragon is still looking for its egg, too.\nWhat do you feed it when it hatches? Nobody knows."
+origin.egg_bearers.rule,"竜の卵を運ぶ（荷の 1枠。売れない・捨てられない）。地図ごとに 2〜3回、卵狙いが混ざる。卵は戦闘で団の後ろに立つ（HP 30）。卵狙いは卵に毎ターン 6。HP 0 で割れ、その地図のあいだ全員の攻撃 −2。温もりがたまるとかえり、子竜が加わる。与えた物で竜の種類が決まり、食べさせて育つ","Carry a dragon egg (1 cargo slot; can't sell or discard). 2–3 egg thieves mix in per map. In battle, the egg stands behind the Company (HP 30). Egg thieves deal 6 to it every turn. At 0 HP it cracks, and everyone's attack is −2 for the rest of that map. Build up warmth and it hatches, and a hatchling joins. What you give it decides the kind of dragon, and it grows by feeding"
+narration.origins.egg_bearers,"卵は、まだ温かい。／かえるまで、誰にも渡さない。","The egg is still warm. / Until it hatches, we hand it to no one."
+records.hidden_hints.egg_bearers.0,"「{p0}」を退けた団に、卵が託される","An egg is entrusted to the company that repels ""{p0}"""
+records.hidden_hints.egg_bearers.1.0.1,"竜",Dragon
+egg.calamity_fixed,"噂は聞いたが、卵の親は竜だ。行く先は変わらない。","We heard the rumors, but the egg's parent is a dragon. Our destination doesn't change."
+egg.wounded,"竜の卵に傷が付いた（{n}／{max}）。",The dragon egg was damaged ({n}/{max}).
+egg.broken,"竜の卵が割れた。団の誰もが、しばらく口をきかなかった（この地図のあいだ、攻撃 −2）。",The dragon egg cracked. No one in the Company spoke for a while (attack −2 for the rest of this map).
+egg.calc.despair,"失意（卵が割れた）",Despair (the egg cracked)
+egg.msg.sneak,"{name}が、こっそり後ろへ回り込んだ。",{name} snuck around to the rear.
+egg.msg.stole,"{name}が、卵に手をかけて逃げた。",{name} laid hands on the egg and fled.
+egg.skip.sneak,"後ろへ回り込んだ",Snuck around to the rear
+egg.skip.stole,"卵に傷を付けて逃げた",Damaged the egg and fled
+egg.log.angry,"{name}は、怒り狂っている（筋力 ＋3）。",{name} is in a rage (Strength +3).
+egg.log.persuade,"子竜が、母竜の前に進み出た。",The hatchling stepped out before the mother dragon.
+egg.msg.persuaded,"母竜は、子竜をじっと見て、翼を広げた。そして、空へ去った。","The mother dragon stared at the hatchling, then spread her wings. And she left for the sky."
+egg.ending.persuade,"{name}は、母竜と同じ空を飛び、それでも団のもとへ戻ってきた。竜と傭兵団の話は、こうして始まった。","{name} flew the same sky as the mother dragon, and still came back to the Company. This is how the tale of the dragon and the mercenary company began."
+egg.ending.slayer,"母竜にとどめを刺したのは、{name}だった。子は親を越え、団の旗の上で吼えた。",It was {name} who dealt the mother dragon the finishing blow. The child surpassed the parent and roared above the Company's banner.
+egg.leaning.fire,"卵の殻が、赤く光っている。",The eggshell is glowing red.
+egg.leaning.poison,"卵の殻に、緑の筋が浮いている。",Green streaks are rising on the eggshell.
+egg.leaning.steel,"卵の殻が、鉄のように冷たく硬い。",The eggshell is cold and hard as iron.
+egg.dragon_name.fire,"炎の子竜",Fire Hatchling
+egg.dragon_name.poison,"毒の子竜",Poison Hatchling
+egg.dragon_name.steel,"鋼の子竜",Steel Hatchling
+egg.joined,"竜の卵からかえった",Hatched from the dragon egg
+egg.kind.fire,"火",Fire
+egg.kind.poison,"毒",Poison
+egg.kind.steel,"鋼",Steel
+egg.kind.meat,"肉",Meat
+egg.kind.goods,"そのほか",Other
+egg.button.egg,"竜の卵",Dragon Egg
+egg.button.dragon,"子竜",Hatchling
+egg.button.tip,"竜の卵（かえったあとは子竜）の様子を見る。温める・与える・食べさせる","Check on the dragon egg (the hatchling, once hatched). Warm, give, feed"
+egg.panel.title,"竜の卵",Dragon Egg
+egg.panel.warmth,"温もり: {n}／{max}（たまりきると、次の野営でかえる）","Warmth: {n}/{max} (when full, it hatches at the next camp)"
+egg.panel.wounds,"傷: {n}／{max}",Damage: {n}/{max}
+egg.panel.note,"勝つと温もり ＋5。2枚目のボスを倒すと、足りなくてもかえる。かえる前に与えた物（火・毒の荷・鉄くずと鎧）で、生まれる竜が変わる。","Wins give warmth +5. Defeating the boss of the 2nd map hatches it even if warmth is short. What you give it before hatching (fire, poison cargo, scrap iron and armor) changes the dragon that's born."
+egg.panel.warm,"火を焚いて温める（温もり ＋{n}・HP ＋{heal}。野営ごとに 1回）","Build a fire to warm it (warmth +{n}, HP +{heal}. Once per camp)"
+egg.panel.stone,"火の石を買って与える（金 {gold}・温もり ＋{n}）","Buy a fire stone and give it (gold {gold}, warmth +{n})"
+egg.panel.give,"与える: {name}（{kind}）",Give: {name} ({kind})
+egg.panel.close,"閉じる",Close
+egg.dragon.title,"{name}（{kind}）",{name} ({kind})
+egg.dragon.stage,"★{tier}・食べた量 {food}",★{tier} · Amount eaten {food}
+egg.dragon.next,"（次の段まで {n}）",({n} to the next stage)
+egg.dragon.learned,"食べて覚えた技: {list}",Techniques learned by eating: {list}
+egg.dragon.note,"子竜は、勝つと ＋1、食べると育つ（肉は 2、ほかは 1）。初めて食べた種類（肉・毒・鋼・火）ごとに、技が 1つ増える。","The hatchling grows +1 per win and by eating (meat 2, others 1). Each new kind it eats for the first time (meat, poison, steel, fire) teaches 1 more Technique."
+egg.dragon.stone,"火の石を買って食べさせる（金 {gold}）",Buy a fire stone to feed it (gold {gold})
+egg.dragon.feed,"食べさせる: {name}（{kind}）",Feed: {name} ({kind})
+egg.hatch.title,"卵がかえった",The Egg Hatched
+egg.hatch.text,"殻が割れ、{name}が顔を出した（{kind}の竜）。団の仲間になった（日当 0・昇進しない。食べて育つ）。","The shell cracked and {name} poked its head out (a {kind} dragon). It joined the Company (Wage 0, never promoted. Grows by eating)."
+egg.scene.title,"母竜",The Mother Dragon
+egg.scene.text,"山の向こうで、母竜が吼えている。{name}が、じっとその方を見ている。戦うか、それとも、この子に母竜の前へ出てもらうか。","Beyond the mountain, the mother dragon roars. {name} stares that way. Fight, or have this little one step out before its mother?"
+egg.scene.fight,"戦う",Fight
+egg.scene.fight_tip,"ふつうの最後の戦い。子竜が母竜にとどめを刺すと、終わりの場面が変わる。","The usual final battle. If the hatchling deals the mother dragon the finishing blow, the ending scene changes."
+egg.scene.persuade,"説き伏せる（子竜が母竜の前に出る）",Persuade (the hatchling steps out before the mother)
+egg.scene.persuade_tip,"子竜が先頭に出る。母竜の HP を半分まで削ると、母竜が子竜を認めて去る（勝ちの扱い）。",The hatchling goes to the front. Bring the mother dragon down to half HP and she acknowledges the hatchling and leaves (counts as a win).
+egg.glossary.egg.text,"温もりがたまるとかえる（勝つ・野営で温める・火の石）。2枚目のボスを倒すと必ずかえる。荷の 1枠を取る。戦闘では団の後ろに立つ（HP 30）。HP 0 で割れ、その地図のあいだ攻撃 −2。温めると HP ＋10、町と休息地で全部戻る。動かない。売れない・捨てられない。","Hatches when warmth builds up (wins, warming at camp, fire stones). Always hatches when you defeat the 2nd map's boss. Takes 1 cargo slot. In battle it stands behind the Company (HP 30). At 0 HP it cracks: attack −2 for the rest of that map. Warming gives HP +10; fully restored at towns and Rest Sites. Doesn't move. Can't sell or discard."
+egg.glossary.thief.text,"後ろへ回り込み、毎ターン卵に 6 のダメージを与える。卵を割ると逃げる。地図ごとに 2〜3回来る。",Sneaks around to the rear and deals 6 damage to the egg every turn. Flees once the egg cracks. Comes 2–3 times per map.
+egg.glossary.dragon.text,"戦闘に勝つ（＋1）か、野営で食べさせると育つ。3段で ★2 → ★4 → ★5（子竜 → 若竜 → 竜）。初めて食べた種類ごとに技が増える。段 2 で竜の咆哮、段 3 で空から襲うと奥義（炎 劫火・毒 腐れの吐息・鋼 鋼の竜鱗）を覚える。日当 0。昇進しない。\n性質（いつも働く）: 炎「竜の血」戦闘の始めに敵全員に脆弱 1／毒「毒の血」この竜を攻撃した敵に毒 2／鋼「鋼の鱗」装甲 ＋6・＋10・＋15（段 1・2・3）。","Grows by winning battles (+1) or being fed at camp. 3 stages: ★2 → ★4 → ★5 (Hatchling → Young Dragon → Dragon). Each new kind it eats teaches a Technique. Stage 2 learns Dragon's Roar, stage 3 learns Sky Dive and an ultimate (Fire: Inferno, Poison: Rotting Breath, Steel: Steel Dragonscale). Wage 0. Never promoted.\nNature (always active): Fire ""Dragon's Blood"" Vulnerable 1 to all enemies at the start of battle / Poison ""Venom Blood"" Poison 2 to enemies that attack this dragon / Steel ""Steel Scales"" Armor +6, +10, +15 (stages 1, 2, 3)."
+enemy.egg_thief.name,"卵狙い",Egg Thief
+enemy.egg_drake.name,"母竜の使い",Mother Dragon's Envoy
+enemy.egg_thief.pattern.0.label,"回り込む",Circle Around
+enemy.egg_thief.pattern.1.label,"卵を狙う",Go for the Egg
+enemy_flavor.texts.egg_thief,"袋だけ持って、武器は持たない。竜の卵ひとつで、一生遊んで暮らせると聞いたらしい。","Carries only a sack, no weapon. Seems they heard one dragon egg would let them live in leisure for life."
+enemy_flavor.texts_2.egg_thief,"後ろへ回り込んで、毎ターン卵に 6 のダメージ。傭兵は殴ってこない。先に倒すか、卵にブロックを。","Sneaks around to the rear and deals 6 damage to the egg every turn. Doesn't hit mercenaries. Kill it first, or put Block on the egg."
+enemy_flavor.texts_3.egg_thief,"捕まえた一人に、誰に頼まれたかを聞いた。知らない男だったという。金払いだけは、やけに良かったそうだ。","We asked one we caught who hired them. A man they didn't know, they said. Paid awfully well, though."
+enemy_flavor.texts.egg_drake,"母竜の匂いがする。卵を探して、空から降りてきた。",It smells of the mother dragon. It came down from the sky looking for the egg.
+enemy_flavor.texts_2.egg_drake,"後ろへ回り込んで、毎ターン卵に 6 のダメージ。傭兵は殴ってこない。先に倒すか、卵にブロックを。","Sneaks around to the rear and deals 6 damage to the egg every turn. Doesn't hit mercenaries. Kill it first, or put Block on the egg."
+enemy_flavor.texts_3.egg_drake,"使いの竜は、卵に爪をかけるとき、どこか迷っているように見えた。持ち帰りたかったのは、割るためではないのかもしれない。","When the envoy dragon set its claws on the egg, it seemed somehow hesitant. Maybe it wanted to take it home, not to crack it."
+card.dr_bite.name,"噛みつく",Bite
+card.dr_wing.name,"翼で打つ",Wing Strike
+card.dr_scale.name,"鱗で受ける",Take It on the Scales
+card.dr_fire_sweep.name,"焼き払う",Scorch
+card.dr_poison_spread.name,"毒をまく",Spread Poison
+card.dr_steel_stand.name,"立ちはだかる",Stand in the Way
+card.dr_crush.name,"噛み砕く",Crunch
+card.dr_venom_breath.name,"毒の息",Venom Breath
+card.dr_scale_guard.name,"鱗の守り",Scale Guard
+card.dr_fire_breath.name,"火の息",Fire Breath
+card.dr_sky_dive.name,"空から襲う",Sky Dive
+egg.job.1,"子竜",Hatchling
+egg.job.2,"若竜",Young Dragon
+egg.job.3,"飛竜",Wyvern
+egg.promote.no,"食べて育つ",Grows by Eating
+egg.promote.tip,"子竜は昇進しない。野営で食べさせて育つ（上の「子竜」のボタン）。","The hatchling isn't promoted. Feed it at camp to grow it (the ""Hatchling"" button above)."
+egg.dragon_name.fire_2,"炎の若竜",Young Fire Dragon
+egg.dragon_name.fire_3,"炎の竜",Fire Dragon
+egg.dragon_name.poison_2,"毒の若竜",Young Poison Dragon
+egg.dragon_name.poison_3,"毒の竜",Poison Dragon
+egg.dragon_name.steel_2,"鋼の若竜",Young Steel Dragon
+egg.dragon_name.steel_3,"鋼の竜",Steel Dragon
+egg.grew,"{old}は、{name}に育った。",{old} grew into {name}.
+egg.trait.fire,"性質「竜の血」: 戦闘の始めに、敵全員に脆弱 {n}","Nature ""Dragon's Blood"": Vulnerable {n} to all enemies at the start of battle"
+egg.trait.poison,"性質「毒の血」: この竜を攻撃した敵に、毒 {poison}","Nature ""Venom Blood"": Poison {poison} to enemies that attack this dragon"
+egg.trait.steel,"性質「鋼の鱗」: 装甲 ＋{armor}（子竜・若竜・竜で ＋6・＋10・＋15）","Nature ""Steel Scales"": Armor +{armor} (+6, +10, +15 for Hatchling, Young Dragon, Dragon)"
+egg.log.blood,"{name}の竜の血が、敵をひるませた（敵全員に脆弱 {n}）。",{name}'s dragon blood made the enemies flinch (Vulnerable {n} to all enemies).
+card.dr_roar.name,"竜の咆哮",Dragon's Roar
+card.dr_inferno.name,"劫火",Inferno
+card.dr_rot_breath.name,"腐れの吐息",Rotting Breath
+card.dr_steel_scales.name,"鋼の竜鱗",Steel Dragonscale
+card.dr_bite.extra,"HPが半分以下の敵には2倍",×2 vs enemies at half HP or less
+card.dr_scale.extra,"次の自分のターンまで、受ける攻撃が1発ごとに3減る","Until your next turn, each attack hit taken is reduced by 3"
+card.dr_poison_spread.extra,"毒のある敵には、さらに毒を1付与",Apply 1 more Poison to enemies already poisoned
+card.dr_steel_stand.extra,"次の自分のターンまで、トゲ4",Thorns 4 until your next turn
+card.dr_crush.extra,"これで倒すと、子竜の食べた量＋1","If this kills, the hatchling's amount eaten +1"
+card.dr_steel_scales.extra,"この戦闘のあいだ、自分の装甲＋10、受けるダメージ−2","For this battle, own Armor +10 and damage taken −2"

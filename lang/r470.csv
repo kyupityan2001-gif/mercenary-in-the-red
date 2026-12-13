@@ -1,126 +1,126 @@
 key,ja,en
-dead470.path.name,"死霊術の道",
-dead470.path.text,"骸骨を崩して魂を集め、呪いで大きな傷を負わせる。",
-dead470.block.souls,"魂が足りない（{n} 要る）",
-dead470.block.change,"ネクロマンサーは、死霊術の道から替えられない",
-dead470.block.doom_boss,"ボスと精鋭には効かない（死者の王を使えば効く）",
-dead470.soul.line,"魂: {n}（次の段階まで {m}）",
-dead470.soul.line_max,"魂: {n}（段階はいちばん上）",
-dead470.soul.tier_row,"{step}: {text}",
-dead470.soul.none,"段階なし（魂 15 で 1段目）",
-dead470.tier.15,"骸骨全員の最大 HP ＋5",
-dead470.tier.30,"札の強さが ★3 になる。技が段階 1 になる",
-dead470.tier.45,"起こす骸骨の★ ＋1（★5 まで）",
-dead470.tier.60,"札の強さが ★4 になる。技が段階 2 になる",
-dead470.tier.75,"ネクロマンサーの最大 HP ＋10、戦闘の始めに骸骨全員の筋力 ＋3",
-dead470.tier.90,"札の強さが ★5 になる。技が段階 3 になる",
-dead470.tier.105,"骸骨を崩すたびに、ネクロマンサーにブロック 8、魂 ＋1",
-dead470.tier.120,"骸骨を崩す札を、1ターンに 1回だけ、骸骨を崩さずに使える",
-dead470.tech_now,"技 {name}（段階 {lv}）: {text}",
-dead470.tech.necro_dark_pact.lv0,"骸骨を崩すたびに 1枚引く",
-dead470.tech.necro_dark_pact.lv1,"骸骨を崩すたびに 1枚引き、魂 ＋1",
-dead470.tech.necro_dark_pact.lv2,"骸骨を崩すたびに 1枚引き、魂 ＋1。引いた札はこのターン、コスト −1",
-dead470.tech.necro_dark_pact.lv3,"骸骨を崩すたびに 2枚引き、魂 ＋1。引いた札はこのターン、コスト −1",
-dead470.tech.necro_grudge.lv0,"骸骨を崩すたびに、敵全員に脆弱 1",
-dead470.tech.necro_grudge.lv1,"骸骨を崩すたびに、敵全員に脆弱 1・弱体 1",
-dead470.tech.necro_grudge.lv2,"骸骨を崩すたびに、敵全員に脆弱 2・弱体 2",
-dead470.tech.necro_grudge.lv3,"骸骨を崩すたびに、敵全員に脆弱 2・弱体 2・6 のダメージ",
-dead470.tech.necro_soul_eater.lv0,"戦闘に勝つたびに魂 ＋2",
-dead470.tech.necro_soul_eater.lv1,"戦闘に勝つたびに魂 ＋3",
-dead470.tech.necro_soul_eater.lv2,"戦闘に勝つたびに魂 ＋4",
-dead470.tech.necro_soul_eater.lv3,"戦闘に勝つたびに魂 ＋6",
-dead470.fx.gain,"魂 ＋{n}",
-dead470.log.gain,"魂 ＋{n}（{total}）",
-dead470.log.up,"魂が {n} になった。段階が上がった: {text}",
-dead470.log.down,"魂が {n} になった。段階が下がった（{text} が消えた）",
-dead470.log.spend,"{card}: 魂を {n} 使った（残り {left}）",
-dead470.log.free_bone,"{card}: 魂 {step} の力で、骸骨を崩さずに使った",
-dead470.log.bone_block,"骸骨が崩れ、{name}にブロック {n}",
-dead470.log.pact,"冥い契り: {n}枚引いた",
-dead470.log.grudge,"死者の怨み: 敵全員に脆弱 {vuln}{weak}{damage}",
-dead470.log.grudge_weak,"・弱体 {n}",
-dead470.log.grudge_damage,"・{n} のダメージ",
-dead470.log.shroud,"{card}: 骸骨が崩れていたので、ブロック ＋{n}",
-dead470.log.king,"死者の王: 骸骨全員の筋力 ＋{n}。この戦闘のあいだ、{name}の札のコスト −1",
-dead470.log.deepen,"呪いを深める: {name}の脆弱 {vuln}・弱体 {weak}"
-dead470.log.deepen_hit,"呪いを深める: {name}に {n} の貫通のダメージ",
-dead470.log.mark,"死の印: {name}に印を付けた",
-dead470.log.mark_raise,"死の印の敵が倒れたので、起こせる骸骨 ＋{n}",
-dead470.log.doom,"死の宣告: {name}が倒れた",
-dead470.log.gate,"冥府の門: {names}が起き上がった",
-dead470.log.gate_none,"冥府の門: 起こし直す骸骨がいなかった",
-dead470.log.undying,"不死の契り: この戦闘のあいだ 1回だけ、{name}が倒れるダメージを受けると HP が半分まで戻る",
-dead470.log.undying_saved,"不死の契り: {name}の HP が {n} まで戻った",
-dead470.log.eater,"魂を喰らう: 魂 ＋{n}",
-dead470.log.end_gain,"戦闘が終わった: 魂 ＋{n}（{total}）",
-dead470.log.bone_strength,"魂 {step}: 骸骨全員の筋力 ＋{n}",
-dead470.calc.king,"死者の王",
-dead470.glossary.soul.name,"魂",
-dead470.glossary.soul.text,"戦闘で誰かが倒れるたびに増える。ふつうの敵と味方は 1、精鋭は 3、ボスは 5。挑戦のあいだ残る。15 ごとにネクロマンサーが強くなり、魂 30・60・90 で札が ★3・★4・★5 の強さになる（段階は 120 まで）。札や野営で使うと減り、強さも下がる。",
-dead470.camp.button,"魂 {n}",
-dead470.camp.button_tip,"魂を使う（骸骨の HP を戻す・カードを強くする・★を上げる）",
-dead470.camp.title,"魂を使う",
-dead470.camp.note,"使った魂は戻らない。魂が減ると、段階も下がる。",
-dead470.camp.mend,"骨を継ぐ（魂 {n}）: 骸骨全員の HP を全部戻す",
-dead470.camp.infuse,"魂を注ぐ（魂 {n}）: 骸骨 1体のカードを 2枚強くする",
-dead470.camp.forge,"骨を鍛える（魂 {n}）: 骸骨 1体の★ ＋1（★5 まで）。HP も全部戻る",
-dead470.camp.pick_infuse,"どの骸骨に魂を注ぐ？",
-dead470.camp.pick_forge,"どの骸骨を鍛える？",
-dead470.camp.bone_row,"{name}（{line} ★{tier}、HP {hp}／{max}）",
-dead470.camp.back,"戻る",
-dead470.camp.close,"閉じる",
-dead470.camp.done_mend,"骨を継いだ。骸骨 {n}体の HP が戻った。",
-dead470.camp.done_infuse,"{name}に魂を注いだ: {cards}",
-dead470.camp.done_infuse_none,"{name}には、強くできるカードが無かった（魂は使わなかった）。",
-dead470.camp.done_forge,"{name}を鍛えた（★{tier}）。",
-dead470.camp.fit_pair,"{card}に{fitting}",
-merc.kin.necromancer.name,"ネクロマンサー",
-merc.kin.necromancer.text,"脆い: 最大 HP 7割・生まれつきの装甲 0",
-technique.necro_dark_pact.name,"冥い契り",
-technique.necro_dark_pact.summary,"骸骨を崩すたびに引く（魂で強くなる）",
-technique.necro_dark_pact.flavor,"崩れた骨の数だけ、次の手が見える。",
-technique.necro_grudge.name,"死者の怨み",
-technique.necro_grudge.summary,"崩すたびに敵全員を脆くする（魂で強くなる）",
-technique.necro_grudge.flavor,"砕かれた者は、砕いた者を恨まない。生きている者を恨む。",
-technique.necro_soul_eater.name,"魂を喰らう",
-technique.necro_soul_eater.summary,"勝つたびに魂が増える（魂で強くなる）",
-technique.necro_soul_eater.flavor,"戦場に残った魂は、拾った者の物だ。",
-card.necro_bone_bolt.extra,"敵が脆弱なら2倍",
-card.necro_shroud.name,"死者の衣",
-card.necro_shroud.extra,"このターンに骸骨が崩れていれば＋5",
-card.necro_soul_sip.name,"魂を啜る",
-card.necro_soul_sip.extra,"魂10につき＋2（魂は減らない）",
-card.necro_dead_king.name,"死者の王",
-card.necro_dead_king.extra,"魂を10使う。この戦闘のあいだ、骸骨全員の筋力＋4、自分の札のコスト−1。死の宣告がボスと精鋭にも効く",
-card.necro_bone_spear.name,"骨の槍",
-card.necro_bone_spear.extra,"崩した骸骨のHPぶんダメージ",
-card.necro_bone_blast.name,"骨が爆ぜる",
-card.necro_bone_blast.extra,"崩した骸骨の★×4を敵全員に",
-card.necro_final_curse.name,"とどめの呪い",
-card.necro_final_curse.extra,"弱体と脆弱の付いた敵なら18",
-card.necro_dead_march.name,"死者の行進",
-card.necro_dead_march.extra,"生きている骸骨1体につき4ダメージ",
-card.necro_deepen.name,"呪いを深める",
-card.necro_deepen.extra,"敵1体の脆弱と弱体を2倍にし、その合計ぶん貫通のダメージ",
-card.necro_grave_chill.name,"墓の冷気",
-card.necro_dead_shield.name,"死者の盾",
-card.necro_death_mark.name,"死の印",
-card.necro_death_mark.extra,"印を付ける。この戦闘でその敵が倒れたら、勝ったあとに起こせる骸骨＋1",
-card.necro_soul_vessel.name,"魂の器",
-card.necro_soul_vessel.extra,"魂＋2",
-card.necro_doom.name,"死の宣告",
-card.necro_doom.extra,"魂を5使う。ボスと精鋭以外の敵1体を倒す",
-card.necro_soul_storm.name,"魂の嵐",
-card.necro_soul_storm.extra,"魂を5使う",
-card.necro_hades_gate.name,"冥府の門",
-card.necro_hades_gate.extra,"魂を10使う。この戦闘で崩れた骸骨を全員、HPを全部戻して起こし直す",
-card.necro_undying.name,"不死の契り",
-card.necro_undying.extra,"魂を5使う。この戦闘で1回だけ、倒れるダメージを受けたら、HPが最大HPの半分まで戻る",
-card.tech_necro_dark_pact_3.name,"冥い契り",
-card.tech_necro_dark_pact_3.extra,"骸骨を崩すたびに1枚引く。魂30・60・90で強くなる",
-card.tech_necro_grudge_3.name,"死者の怨み",
-card.tech_necro_grudge_3.extra,"骸骨を崩すたびに、敵全員に脆弱を1付与。魂30・60・90で強くなる",
-card.tech_necro_soul_eater_3.name,"魂を喰らう",
-card.tech_necro_soul_eater_3.extra,"戦闘に勝つたびに魂＋2。魂30・60・90で強くなる",
-dead470.rule.bone_cost_short,"骸骨を 1体崩す",
-dead470.fx.spend,"魂 −{n}",
+dead470.path.name,"死霊術の道",Path of Necromancy
+dead470.path.text,"骸骨を崩して魂を集め、呪いで大きな傷を負わせる。","Crumble Skeletons to gather Souls, and deal heavy wounds with curses."
+dead470.block.souls,"魂が足りない（{n} 要る）",Not enough Souls (need {n})
+dead470.block.change,"ネクロマンサーは、死霊術の道から替えられない",The Necromancer can't change from the Path of Necromancy
+dead470.block.doom_boss,"ボスと精鋭には効かない（死者の王を使えば効く）",Doesn't work on Bosses and Elites (works if you use King of the Dead)
+dead470.soul.line,"魂: {n}（次の段階まで {m}）",Souls: {n} ({m} to the next tier)
+dead470.soul.line_max,"魂: {n}（段階はいちばん上）",Souls: {n} (top tier)
+dead470.soul.tier_row,"{step}: {text}",{step}: {text}
+dead470.soul.none,"段階なし（魂 15 で 1段目）",No tier (tier 1 at 15 Souls)
+dead470.tier.15,"骸骨全員の最大 HP ＋5",All Skeletons' max HP +5
+dead470.tier.30,"札の強さが ★3 になる。技が段階 1 になる",Card strength becomes ★3. Technique becomes tier 1
+dead470.tier.45,"起こす骸骨の★ ＋1（★5 まで）",★ of raised Skeletons +1 (up to ★5)
+dead470.tier.60,"札の強さが ★4 になる。技が段階 2 になる",Card strength becomes ★4. Technique becomes tier 2
+dead470.tier.75,"ネクロマンサーの最大 HP ＋10、戦闘の始めに骸骨全員の筋力 ＋3",Necromancer's max HP +10; all Skeletons get Strength +3 at the start of battle
+dead470.tier.90,"札の強さが ★5 になる。技が段階 3 になる",Card strength becomes ★5. Technique becomes tier 3
+dead470.tier.105,"骸骨を崩すたびに、ネクロマンサーにブロック 8、魂 ＋1","Each time a Skeleton crumbles, the Necromancer gets 8 Block and Souls +1"
+dead470.tier.120,"骸骨を崩す札を、1ターンに 1回だけ、骸骨を崩さずに使える","Once per turn, a card that crumbles a Skeleton can be played without crumbling one"
+dead470.tech_now,"技 {name}（段階 {lv}）: {text}",Technique {name} (tier {lv}): {text}
+dead470.tech.necro_dark_pact.lv0,"骸骨を崩すたびに 1枚引く",Draw 1 each time a Skeleton crumbles
+dead470.tech.necro_dark_pact.lv1,"骸骨を崩すたびに 1枚引き、魂 ＋1",Draw 1 and Souls +1 each time a Skeleton crumbles
+dead470.tech.necro_dark_pact.lv2,"骸骨を崩すたびに 1枚引き、魂 ＋1。引いた札はこのターン、コスト −1",Draw 1 and Souls +1 each time a Skeleton crumbles. Drawn cards cost −1 this turn
+dead470.tech.necro_dark_pact.lv3,"骸骨を崩すたびに 2枚引き、魂 ＋1。引いた札はこのターン、コスト −1",Draw 2 and Souls +1 each time a Skeleton crumbles. Drawn cards cost −1 this turn
+dead470.tech.necro_grudge.lv0,"骸骨を崩すたびに、敵全員に脆弱 1","Each time a Skeleton crumbles, Vulnerable 1 to all enemies"
+dead470.tech.necro_grudge.lv1,"骸骨を崩すたびに、敵全員に脆弱 1・弱体 1","Each time a Skeleton crumbles, Vulnerable 1 and Weak 1 to all enemies"
+dead470.tech.necro_grudge.lv2,"骸骨を崩すたびに、敵全員に脆弱 2・弱体 2","Each time a Skeleton crumbles, Vulnerable 2 and Weak 2 to all enemies"
+dead470.tech.necro_grudge.lv3,"骸骨を崩すたびに、敵全員に脆弱 2・弱体 2・6 のダメージ","Each time a Skeleton crumbles, Vulnerable 2, Weak 2 and 6 damage to all enemies"
+dead470.tech.necro_soul_eater.lv0,"戦闘に勝つたびに魂 ＋2",Souls +2 for each battle won
+dead470.tech.necro_soul_eater.lv1,"戦闘に勝つたびに魂 ＋3",Souls +3 for each battle won
+dead470.tech.necro_soul_eater.lv2,"戦闘に勝つたびに魂 ＋4",Souls +4 for each battle won
+dead470.tech.necro_soul_eater.lv3,"戦闘に勝つたびに魂 ＋6",Souls +6 for each battle won
+dead470.fx.gain,"魂 ＋{n}",Souls +{n}
+dead470.log.gain,"魂 ＋{n}（{total}）",Souls +{n} ({total})
+dead470.log.up,"魂が {n} になった。段階が上がった: {text}",Souls reached {n}. Tier up: {text}
+dead470.log.down,"魂が {n} になった。段階が下がった（{text} が消えた）",Souls fell to {n}. Tier down ({text} lost)
+dead470.log.spend,"{card}: 魂を {n} 使った（残り {left}）",{card}: spent {n} Souls ({left} left)
+dead470.log.free_bone,"{card}: 魂 {step} の力で、骸骨を崩さずに使った","{card}: played without crumbling a Skeleton, by the power of {step} Souls"
+dead470.log.bone_block,"骸骨が崩れ、{name}にブロック {n}",A Skeleton crumbled; {n} Block to {name}
+dead470.log.pact,"冥い契り: {n}枚引いた",Dark Pact: drew {n}
+dead470.log.grudge,"死者の怨み: 敵全員に脆弱 {vuln}{weak}{damage}",Grudge of the Dead: Vulnerable {vuln}{weak}{damage} to all enemies
+dead470.log.grudge_weak,"・弱体 {n}",", Weak {n}"
+dead470.log.grudge_damage,"・{n} のダメージ",", {n} damage"
+dead470.log.shroud,"{card}: 骸骨が崩れていたので、ブロック ＋{n}","{card}: a Skeleton crumbled, so Block +{n}"
+dead470.log.king,"死者の王: 骸骨全員の筋力 ＋{n}。この戦闘のあいだ、{name}の札のコスト −1","King of the Dead: all Skeletons' Strength +{n}. For this battle, {name}'s cards cost −1"
+dead470.log.deepen,"呪いを深める: {name}の脆弱 {vuln}・弱体 {weak}","Deepen the Curse: {name}'s Vulnerable {vuln}, Weak {weak}"
+dead470.log.deepen_hit,"呪いを深める: {name}に {n} の貫通のダメージ",Deepen the Curse: {n} pierce damage to {name}
+dead470.log.mark,"死の印: {name}に印を付けた",Death Mark: marked {name}
+dead470.log.mark_raise,"死の印の敵が倒れたので、起こせる骸骨 ＋{n}","A Death-Marked enemy fell, so raisable Skeletons +{n}"
+dead470.log.doom,"死の宣告: {name}が倒れた",Death Sentence: {name} fell
+dead470.log.gate,"冥府の門: {names}が起き上がった",Gate of the Underworld: {names} rose again
+dead470.log.gate_none,"冥府の門: 起こし直す骸骨がいなかった",Gate of the Underworld: no Skeletons to raise again
+dead470.log.undying,"不死の契り: この戦闘のあいだ 1回だけ、{name}が倒れるダメージを受けると HP が半分まで戻る","Undying Pact: once this battle, when {name} takes damage that would fell them, HP returns to half"
+dead470.log.undying_saved,"不死の契り: {name}の HP が {n} まで戻った",Undying Pact: {name}'s HP returned to {n}
+dead470.log.eater,"魂を喰らう: 魂 ＋{n}",Soul Eater: Souls +{n}
+dead470.log.end_gain,"戦闘が終わった: 魂 ＋{n}（{total}）",Battle over: Souls +{n} ({total})
+dead470.log.bone_strength,"魂 {step}: 骸骨全員の筋力 ＋{n}",{step} Souls: all Skeletons' Strength +{n}
+dead470.calc.king,"死者の王",King of the Dead
+dead470.glossary.soul.name,"魂",Souls
+dead470.glossary.soul.text,"戦闘で誰かが倒れるたびに増える。ふつうの敵と味方は 1、精鋭は 3、ボスは 5。挑戦のあいだ残る。15 ごとにネクロマンサーが強くなり、魂 30・60・90 で札が ★3・★4・★5 の強さになる（段階は 120 まで）。札や野営で使うと減り、強さも下がる。","Increase each time someone falls in battle. Ordinary enemies and allies 1, Elites 3, Bosses 5. They last for the run. Every 15 makes the Necromancer stronger; at 30, 60, 90 Souls, cards reach ★3, ★4, ★5 strength (tiers go up to 120). Spending them on cards or at camp lowers the count, and the strength with it."
+dead470.camp.button,"魂 {n}",Souls {n}
+dead470.camp.button_tip,"魂を使う（骸骨の HP を戻す・カードを強くする・★を上げる）","Spend Souls (restore Skeleton HP, improve cards, raise ★)"
+dead470.camp.title,"魂を使う",Spend Souls
+dead470.camp.note,"使った魂は戻らない。魂が減ると、段階も下がる。",Spent Souls don't come back. Fewer Souls means a lower tier.
+dead470.camp.mend,"骨を継ぐ（魂 {n}）: 骸骨全員の HP を全部戻す",Mend Bones ({n} Souls): fully restore all Skeletons' HP
+dead470.camp.infuse,"魂を注ぐ（魂 {n}）: 骸骨 1体のカードを 2枚強くする",Infuse Soul ({n} Souls): improve 2 cards of 1 Skeleton
+dead470.camp.forge,"骨を鍛える（魂 {n}）: 骸骨 1体の★ ＋1（★5 まで）。HP も全部戻る",Temper Bones ({n} Souls): 1 Skeleton's ★ +1 (up to ★5). HP fully restored too
+dead470.camp.pick_infuse,"どの骸骨に魂を注ぐ？",Infuse which Skeleton?
+dead470.camp.pick_forge,"どの骸骨を鍛える？",Temper which Skeleton?
+dead470.camp.bone_row,"{name}（{line} ★{tier}、HP {hp}／{max}）","{name} ({line} ★{tier}, HP {hp}/{max})"
+dead470.camp.back,"戻る",Back
+dead470.camp.close,"閉じる",Close
+dead470.camp.done_mend,"骨を継いだ。骸骨 {n}体の HP が戻った。",Mended the bones. HP restored for {n} Skeletons.
+dead470.camp.done_infuse,"{name}に魂を注いだ: {cards}",Infused {name} with Souls: {cards}
+dead470.camp.done_infuse_none,"{name}には、強くできるカードが無かった（魂は使わなかった）。",{name} had no cards to improve (no Souls spent).
+dead470.camp.done_forge,"{name}を鍛えた（★{tier}）。",Tempered {name} (★{tier}).
+dead470.camp.fit_pair,"{card}に{fitting}",{fitting} on {card}
+merc.kin.necromancer.name,"ネクロマンサー",Necromancer
+merc.kin.necromancer.text,"脆い: 最大 HP 7割・生まれつきの装甲 0","Fragile: max HP 70%, natural Armor 0"
+technique.necro_dark_pact.name,"冥い契り",Dark Pact
+technique.necro_dark_pact.summary,"骸骨を崩すたびに引く（魂で強くなる）",Draw each time a Skeleton crumbles (grows with Souls)
+technique.necro_dark_pact.flavor,"崩れた骨の数だけ、次の手が見える。","For every crumbled bone, the next move comes into view."
+technique.necro_grudge.name,"死者の怨み",Grudge of the Dead
+technique.necro_grudge.summary,"崩すたびに敵全員を脆くする（魂で強くなる）",Each crumble makes all enemies Vulnerable (grows with Souls)
+technique.necro_grudge.flavor,"砕かれた者は、砕いた者を恨まない。生きている者を恨む。",The shattered don't hate the one who shattered them. They hate the living.
+technique.necro_soul_eater.name,"魂を喰らう",Soul Eater
+technique.necro_soul_eater.summary,"勝つたびに魂が増える（魂で強くなる）",Gain Souls with each win (grows with Souls)
+technique.necro_soul_eater.flavor,"戦場に残った魂は、拾った者の物だ。",Souls left on the battlefield belong to whoever picks them up.
+card.necro_bone_bolt.extra,"敵が脆弱なら2倍",×2 if the enemy is Vulnerable
+card.necro_shroud.name,"死者の衣",Shroud of the Dead
+card.necro_shroud.extra,"このターンに骸骨が崩れていれば＋5",+5 if a Skeleton crumbled this turn
+card.necro_soul_sip.name,"魂を啜る",Sip Souls
+card.necro_soul_sip.extra,"魂10につき＋2（魂は減らない）",+2 per 10 Souls (Souls aren't spent)
+card.necro_dead_king.name,"死者の王",King of the Dead
+card.necro_dead_king.extra,"魂を10使う。この戦闘のあいだ、骸骨全員の筋力＋4、自分の札のコスト−1。死の宣告がボスと精鋭にも効く","Spend 10 Souls. For this battle, all Skeletons' Strength +4 and your cards cost −1. Death Sentence works on Bosses and Elites too"
+card.necro_bone_spear.name,"骨の槍",Bone Spear
+card.necro_bone_spear.extra,"崩した骸骨のHPぶんダメージ",Damage equal to the crumbled Skeleton's HP
+card.necro_bone_blast.name,"骨が爆ぜる",Bone Burst
+card.necro_bone_blast.extra,"崩した骸骨の★×4を敵全員に",Crumbled Skeleton's ★ ×4 to all enemies
+card.necro_final_curse.name,"とどめの呪い",Final Curse
+card.necro_final_curse.extra,"弱体と脆弱の付いた敵なら18",18 vs an enemy with Weak and Vulnerable
+card.necro_dead_march.name,"死者の行進",March of the Dead
+card.necro_dead_march.extra,"生きている骸骨1体につき4ダメージ",4 damage per living Skeleton
+card.necro_deepen.name,"呪いを深める",Deepen the Curse
+card.necro_deepen.extra,"敵1体の脆弱と弱体を2倍にし、その合計ぶん貫通のダメージ","Double 1 enemy's Vulnerable and Weak, and deal their total as pierce damage"
+card.necro_grave_chill.name,"墓の冷気",Grave Chill
+card.necro_dead_shield.name,"死者の盾",Shield of the Dead
+card.necro_death_mark.name,"死の印",Death Mark
+card.necro_death_mark.extra,"印を付ける。この戦闘でその敵が倒れたら、勝ったあとに起こせる骸骨＋1","Mark an enemy. If it falls this battle, raisable Skeletons after the win +1"
+card.necro_soul_vessel.name,"魂の器",Soul Vessel
+card.necro_soul_vessel.extra,"魂＋2",Souls +2
+card.necro_doom.name,"死の宣告",Death Sentence
+card.necro_doom.extra,"魂を5使う。ボスと精鋭以外の敵1体を倒す",Spend 5 Souls. Kill 1 enemy that isn't a Boss or Elite
+card.necro_soul_storm.name,"魂の嵐",Soul Storm
+card.necro_soul_storm.extra,"魂を5使う",Spend 5 Souls
+card.necro_hades_gate.name,"冥府の門",Gate of the Underworld
+card.necro_hades_gate.extra,"魂を10使う。この戦闘で崩れた骸骨を全員、HPを全部戻して起こし直す","Spend 10 Souls. Raise again every Skeleton that crumbled this battle, at full HP"
+card.necro_undying.name,"不死の契り",Undying Pact
+card.necro_undying.extra,"魂を5使う。この戦闘で1回だけ、倒れるダメージを受けたら、HPが最大HPの半分まで戻る","Spend 5 Souls. Once this battle, when you take damage that would fell you, HP returns to half of max HP"
+card.tech_necro_dark_pact_3.name,"冥い契り",Dark Pact
+card.tech_necro_dark_pact_3.extra,"骸骨を崩すたびに1枚引く。魂30・60・90で強くなる","Draw 1 each time a Skeleton crumbles. Grows stronger at 30, 60, 90 Souls"
+card.tech_necro_grudge_3.name,"死者の怨み",Grudge of the Dead
+card.tech_necro_grudge_3.extra,"骸骨を崩すたびに、敵全員に脆弱を1付与。魂30・60・90で強くなる","Each time a Skeleton crumbles, apply Vulnerable 1 to all enemies. Grows stronger at 30, 60, 90 Souls"
+card.tech_necro_soul_eater_3.name,"魂を喰らう",Soul Eater
+card.tech_necro_soul_eater_3.extra,"戦闘に勝つたびに魂＋2。魂30・60・90で強くなる","Souls +2 for each battle won. Grows stronger at 30, 60, 90 Souls"
+dead470.rule.bone_cost_short,"骸骨を 1体崩す",Crumble 1 Skeleton
+dead470.fx.spend,"魂 −{n}",Souls −{n}

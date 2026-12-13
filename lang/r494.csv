@@ -1,7 +1,7 @@
 key,ja,en
-r494.rename.tip,"名前を付け直す",
-r494.rename.title,"名前を付け直す",
-r494.rename.placeholder,"名前",
-r494.rename.hint,"{limit}文字まで。",
-r494.rename.ok,"決める",
-r494.rename.cancel,"やめる",
+r494.rename.tip,"名前を付け直す",Rename
+r494.rename.title,"名前を付け直す",Rename
+r494.rename.placeholder,"名前",Name
+r494.rename.hint,"{limit}文字まで。",Up to {limit} characters.
+r494.rename.ok,"決める",OK
+r494.rename.cancel,"やめる",Cancel

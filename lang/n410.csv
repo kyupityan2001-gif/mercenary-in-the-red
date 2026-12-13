@@ -1,72 +1,72 @@
 key,ja,en
-card.nb_trail.name,獣道,
-card.nb_secret_keg.name,秘蔵の樽,
-card.nb_last_stab.name,名残の一刺し,
-card.nb_pilfer.name,くすねる,
-notable.elsa.title,猟師頭の,
-notable.elsa.power,山の掟,
+card.nb_trail.name,獣道,Game Trail
+card.nb_secret_keg.name,秘蔵の樽,Secret Keg
+card.nb_last_stab.name,名残の一刺し,Parting Stab
+card.nb_pilfer.name,くすねる,Pilfer
+notable.elsa.title,猟師頭の,the Head Huntress
+notable.elsa.power,山の掟,Mountain Law
 notable.elsa.power_text,"強み: 戦闘の初めに、いちばん前の敵のマスとその後ろのマスに、とらばさみ（かかると 10ダメージ・縛り 1）を置く。本人の罠のダメージ ＋6
-弱み: 人嫌い。最大 HP 0.6倍。攻撃のカードを持たない（基本のカードの攻撃を外す）",
-notable.elsa.about,熊も狼も、この女の罠の場所を知らない。知ったときには、もう遅い。,
-notable.elsa.condition,どの町でも,
-notable.elsa.hint,罠の匂いのする女がいるらしい,
-notable.elsa.lines.hire,足元を見て歩きな。あたしの罠は、敵と味方を選ばない,
-notable.elsa.lines.promote,山の獣より、人のほうが掛かりやすいね,
-notable.elsa.lines.ally_fall,……だから、群れるのは嫌いなんだ,
-notable.elsa.lines.fall,今度は、あたしが掛かったか,
-notable.klaus.title,片耳の,
-notable.klaus.power,火薬狂い,
+弱み: 人嫌い。最大 HP 0.6倍。攻撃のカードを持たない（基本のカードの攻撃を外す）","Strength: At the start of battle, places bear traps (10 damage and Bound 1 when sprung) on the front enemy's space and the space behind it. Her Trap damage +6\nWeakness: Dislikes people. Max HP ×0.6. Has no attack cards (attacks removed from her basic cards)"
+notable.elsa.about,熊も狼も、この女の罠の場所を知らない。知ったときには、もう遅い。,"Neither bear nor wolf knows where this woman's traps lie. By the time they do, it's too late."
+notable.elsa.condition,どの町でも,Any town
+notable.elsa.hint,罠の匂いのする女がいるらしい,There's said to be a woman who smells of traps
+notable.elsa.lines.hire,足元を見て歩きな。あたしの罠は、敵と味方を選ばない,Watch your step. My traps don't pick between friend and foe
+notable.elsa.lines.promote,山の獣より、人のほうが掛かりやすいね,People spring easier than mountain beasts
+notable.elsa.lines.ally_fall,……だから、群れるのは嫌いなんだ,...This is why I hate running in packs
+notable.elsa.lines.fall,今度は、あたしが掛かったか,"So this time, I'm the one caught"
+notable.klaus.title,片耳の,One-Ear
+notable.klaus.power,火薬狂い,Powder Mad
 notable.klaus.power_text,"強み: 本人の付けた火薬樽の爆ぜるダメージ 1.6倍。戦闘の初めに、手札に「火薬樽」を 1枚加える（その戦闘だけ・コスト 0・廃棄）
-弱み: 本人の付けた樽が爆ぜるたび、本人も 4ダメージを受ける（ブロックで防げる）",
-notable.klaus.about,左の耳は、若いころ樽に置いてきた。右の耳も、そろそろ怪しい。,
-notable.klaus.condition,2枚目からの地図の町,
-notable.klaus.hint,酒場の裏で、ときどき何かが爆ぜる,
-notable.klaus.lines.hire,なに？ 聞こえん。……雇う？ よし、景気よくいこう,
-notable.klaus.lines.promote,もっと大きい樽を寄こせ,
-notable.klaus.lines.ally_fall,……すまん。近すぎたか,
-notable.klaus.lines.fall,最後の樽は……自分で、付けちまったな,
-notable.nina.title,影無しの,
-notable.nina.power,影無し,
+弱み: 本人の付けた樽が爆ぜるたび、本人も 4ダメージを受ける（ブロックで防げる）","Strength: Powder Kegs he attaches deal ×1.6 blast damage. At the start of battle, adds 1 ""Powder Keg"" to his hand (this battle only, cost 0, Exhaust)\nWeakness: Each time a keg he attached blows, he takes 4 damage too (Block can stop it)"
+notable.klaus.about,左の耳は、若いころ樽に置いてきた。右の耳も、そろそろ怪しい。,He left his left ear in a keg when he was young. The right one's getting doubtful too.
+notable.klaus.condition,2枚目からの地図の町,Towns from the 2nd map on
+notable.klaus.hint,酒場の裏で、ときどき何かが爆ぜる,Something blows up behind the tavern now and then
+notable.klaus.lines.hire,なに？ 聞こえん。……雇う？ よし、景気よくいこう,"What? Can't hear you. ...Hire me? Right, let's make it a big one"
+notable.klaus.lines.promote,もっと大きい樽を寄こせ,Give me a bigger keg
+notable.klaus.lines.ally_fall,……すまん。近すぎたか,"...Sorry. Too close, was it"
+notable.klaus.lines.fall,最後の樽は……自分で、付けちまったな,"That last keg... I set it on myself, didn't I"
+notable.nina.title,影無しの,the Shadowless
+notable.nina.power,影無し,Shadowless
 notable.nina.power_text,"強み: 戦闘の初めに、隠れるを 2得る。【背後】から与えるダメージ 1.7倍
-弱み: 【背後】でない攻撃のダメージ 0.5倍。隠れていないときに受けるダメージ 1.5倍",
-notable.nina.about,名前を聞いた者は多い。顔を見て生きている者は少ない。,
-notable.nina.condition,2枚目からの地図の町,
-notable.nina.hint,顔を見た者のいない女がいるらしい,
-notable.nina.lines.hire,金は先に。顔は、見ないほうがいい,
-notable.nina.lines.promote,影が、また少し濃くなった,
-notable.nina.lines.ally_fall,前に立つから、そうなる,
-notable.nina.lines.fall,……顔を、見られちまった,
-notable.benno.title,七本指の,
-notable.benno.power,盗み癖,
+弱み: 【背後】でない攻撃のダメージ 0.5倍。隠れていないときに受けるダメージ 1.5倍","Strength: At the start of battle, gains Hide 2. Damage dealt from [Behind] ×1.7\nWeakness: Attacks not from [Behind] deal ×0.5 damage. Damage taken while not hidden ×1.5"
+notable.nina.about,名前を聞いた者は多い。顔を見て生きている者は少ない。,Many have heard her name. Few who've seen her face are alive.
+notable.nina.condition,2枚目からの地図の町,Towns from the 2nd map on
+notable.nina.hint,顔を見た者のいない女がいるらしい,There's said to be a woman whose face no one has seen
+notable.nina.lines.hire,金は先に。顔は、見ないほうがいい,Money first. And better not to look at my face
+notable.nina.lines.promote,影が、また少し濃くなった,The shadow got a little darker
+notable.nina.lines.ally_fall,前に立つから、そうなる,That's what you get for standing in front
+notable.nina.lines.fall,……顔を、見られちまった,...They saw my face
+notable.benno.title,七本指の,Seven-Fingers
+notable.benno.power,盗み癖,Sticky Fingers
 notable.benno.power_text,"強み: 団にいるあいだ、戦闘に勝つと、契約金とは別に契約金の 20% を持って来る。町に入るたび、店の品を 1つ、ただで持って来る（いちばん安い物）
-弱み: 手癖が悪い。町に入るたび、団の金の 1割が消える",
-notable.benno.about,指が 1本足りないのは、昔しくじったから。それでも、ほかの誰より手が早い。,
-notable.benno.condition,どの町でも,
-notable.benno.hint,財布の軽くなる酒場があるらしい,
-notable.benno.lines.hire,雇ってくれるのかい。じゃあ、これは返しとくよ,
-notable.benno.lines.promote,指が足りなくても、上には行けるもんだ,
-notable.benno.lines.ally_fall,あいつの財布……いや、なんでもない,
-notable.benno.lines.fall,最後に、盗られちまったな,
-n410.twin_leave.anselm,一人じゃ、一人前にもならん。……あばよ,
-n410.twin_leave.abel,あいつのいない団には、いられない,
-n410.after.twin_left,{name}は、相方を失って団を去った,
-n410.calc.first_turns,最初の {n}ターン,
-n410.calc.not_zero_cost,コスト 0 のカードは除く,
-n410.calc.vs_dragon_leader,竜か頭目なら,
-n410.calc.vs_risen_undead,不死か、倒れたことのある敵なら,
-n410.calc.party_faction,{name}の勢力の敵,
-n410.calc.in_debt,団が赤字のあいだ,
-n410.calc.proven,本物になった,
-n410.calc.unproven,本物になるまで,
-n410.calc.off_faction,人間・野盗・黒旗でない敵,
-n410.calc.not_undead,不死でない敵,
-n410.calc.both_twins,2人とも生きているあいだ,
-n410.calc.crowd,敵が 3体以上,
-n410.calc.not_behind,【背後】でない攻撃,
-n410.log.start_traps,{name}が、とらばさみを {n}つ仕掛けておいた,
-n410.log.keg_self,{name}も、爆ぜた樽で {n} の傷を負った,
-n410.card.lifted,ベンノの手癖,
-n410.after.lifted,{name}が、どこからか {gold} 持って来た（契約金の {percent}%）,
-n410.benno.heading,ベンノの手癖,
-n410.benno.town_loss,"町に入ったら、団の金が {gold} 減っていた（{name}の手癖）",
-n410.benno.town_take,{name}が、店から「{item}」を持って来た（ただ）,
+弱み: 手癖が悪い。町に入るたび、団の金の 1割が消える","Strength: While in the Company, each battle won he brings back 20% of the Pay on top of the Pay. Each time you enter a town, he brings back 1 item from the shop for free (the cheapest)\nWeakness: Light-fingered. Each time you enter a town, 10% of the Company's gold vanishes"
+notable.benno.about,指が 1本足りないのは、昔しくじったから。それでも、ほかの誰より手が早い。,One finger short from a job gone wrong long ago. Still quicker with his hands than anyone.
+notable.benno.condition,どの町でも,Any town
+notable.benno.hint,財布の軽くなる酒場があるらしい,There's said to be a tavern where purses get lighter
+notable.benno.lines.hire,雇ってくれるのかい。じゃあ、これは返しとくよ,You'll hire me? Then I'll give this back
+notable.benno.lines.promote,指が足りなくても、上には行けるもんだ,"Short a finger, and still you can climb"
+notable.benno.lines.ally_fall,あいつの財布……いや、なんでもない,"His purse... no, never mind"
+notable.benno.lines.fall,最後に、盗られちまったな,"Got robbed at the very end, eh"
+n410.twin_leave.anselm,一人じゃ、一人前にもならん。……あばよ,"Alone, I'm not even half a man. ...Farewell"
+n410.twin_leave.abel,あいつのいない団には、いられない,I can't stay in a company without him
+n410.after.twin_left,{name}は、相方を失って団を去った,{name} lost their partner and left the Company
+n410.calc.first_turns,最初の {n}ターン,First {n} turns
+n410.calc.not_zero_cost,コスト 0 のカードは除く,Except 0-cost cards
+n410.calc.vs_dragon_leader,竜か頭目なら,vs dragons or Leaders
+n410.calc.vs_risen_undead,不死か、倒れたことのある敵なら,vs the Dead or enemies that have fallen before
+n410.calc.party_faction,{name}の勢力の敵,Enemies of {name}'s faction
+n410.calc.in_debt,団が赤字のあいだ,While the Company is in the red
+n410.calc.proven,本物になった,Became the real thing
+n410.calc.unproven,本物になるまで,Until becoming the real thing
+n410.calc.off_faction,人間・野盗・黒旗でない敵,"Enemies that aren't humans, Bandits or Black Banner"
+n410.calc.not_undead,不死でない敵,Enemies that aren't Dead
+n410.calc.both_twins,2人とも生きているあいだ,While both live
+n410.calc.crowd,敵が 3体以上,3 or more enemies
+n410.calc.not_behind,【背後】でない攻撃,Attacks not from [Behind]
+n410.log.start_traps,{name}が、とらばさみを {n}つ仕掛けておいた,{name} set {n} bear traps in advance
+n410.log.keg_self,{name}も、爆ぜた樽で {n} の傷を負った,{name} also took {n} from the exploding keg
+n410.card.lifted,ベンノの手癖,Benno's Sticky Fingers
+n410.after.lifted,{name}が、どこからか {gold} 持って来た（契約金の {percent}%）,{name} brought back {gold} from somewhere ({percent}% of the Pay)
+n410.benno.heading,ベンノの手癖,Benno's Sticky Fingers
+n410.benno.town_loss,"町に入ったら、団の金が {gold} 減っていた（{name}の手癖）","On entering town, the Company's gold was {gold} lighter ({name}'s sticky fingers)"
+n410.benno.town_take,{name}が、店から「{item}」を持って来た（ただ）,"{name} brought ""{item}"" from the shop (free)"

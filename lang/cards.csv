@@ -966,28 +966,28 @@ card.nb_appraise.name,"値踏み","Appraise"
 card.nb_appraise.extra,"選んだ敵を最後の1体として倒したら、落とす物＋1","If this enemy dies last, +1 drop"
 card.nb_black_order.name,"黒旗の号令","Black Banner Order"
 card.nb_breath.name,"呼吸を合わせる","In Step"
-card.nb_breath.extra,"このターン、すぐ前に相方がカードを使っていれば2回攻撃",
+card.nb_breath.extra,"このターン、すぐ前に相方がカードを使っていれば2回攻撃","Attack twice if your partner played a card right before, this turn"
 card.nb_challenge.name,"名乗り","Challenge"
 card.nb_dragon_sword.name,"竜を斬った剣","Dragonslayer Blade"
-card.nb_dragon_sword.extra,"竜か頭目なら2倍",
+card.nb_dragon_sword.extra,"竜か頭目なら2倍",×2 vs dragons or Leaders
 card.nb_grapple.name,"組み付く","Grapple"
-card.nb_grapple.extra,"溜めている敵なら、必ず怯ませる",
+card.nb_grapple.extra,"溜めている敵なら、必ず怯ませる",Always Staggers an enemy in Windup
 card.nb_grave.name,"墓穴を掘る","Dig a Grave"
-card.nb_grave.extra,"不死か、倒れたことのある敵なら2倍",
+card.nb_grave.extra,"不死か、倒れたことのある敵なら2倍",×2 vs the Dead or enemies that have fallen before
 card.nb_hundred_paces.name,"百歩の矢","Hundred-Pace Arrow"
-card.nb_hundred_paces.extra,"いちばん後ろの敵なら＋8",
+card.nb_hundred_paces.extra,"いちばん後ろの敵なら＋8",+8 vs the rearmost enemy
 card.nb_low_song.name,"低い歌","Low Song"
 card.nb_low_song.extra,"溜めている敵の溜めを1ターン遅らせる","Delays an enemy's Windup 1 turn"
 card.nb_mimic.name,"見よう見まね","Monkey See"
 card.nb_mimic.extra,"味方が最後に使った攻撃を、自分でもう1度使う","Replay an ally's last attack yourself"
 card.nb_name_arrow.name,"名乗りの一矢","Herald's Arrow"
-card.nb_name_arrow.extra,"この戦闘で自分の最初の攻撃なら、ブロックを無視",
+card.nb_name_arrow.extra,"この戦闘で自分の最初の攻撃なら、ブロックを無視",Ignores Block if it's your first attack this battle
 card.nb_name_call.name,"名乗りを上げる","Name Yourself"
 card.nb_scavenged.name,"拾った刃物","Scavenged Blade"
 card.nb_shaky_thrust.name,"腰が引けた突き","Shaky Thrust"
-card.nb_shaky_thrust.extra,"自分が先頭でなければ＋6",
+card.nb_shaky_thrust.extra,"自分が先頭でなければ＋6",+6 if you're not in front
 card.nb_stitch.name,"止血","Stanch"
-card.nb_stitch.extra,"選んだ味方のHPを10回復",
+card.nb_stitch.extra,"選んだ味方のHPを10回復",Heal the chosen ally for 10 HP
 card.nb_threat.name,"脅し文句","Threats"
 card.nb_watch.name,"見ておけ","Watch This"
 card.nb_watch.extra,"選んだ味方が次に使うカードのコスト−1（使うまで残る）","Chosen ally's next card −1 cost (until used)"
@@ -1532,8 +1532,8 @@ card.view.x_stab,"{n} ×2X","{n} ×2X"
 card.view.x_times,"{n}×X","{n}×X"
 card.siege.place_one,"{engine}を置く","Place a {engine}"
 card.siege.place,"{engine}を{stage}段目で置く","Place a {engine} (Stage {stage})"
-card.siege.place_raise,"同じ兵器があれば、それを1段上げて込め直す",
-card.siege.place_raise_short,"同じ兵器なら1段上げて込め直す",
+card.siege.place_raise,"同じ兵器があれば、それを1段上げて込め直す","If the same siege engine is there, raise it by 1 and reload"
+card.siege.place_raise_short,"同じ兵器なら1段上げて込め直す",Same engine: raise by 1 and reload
 card.siege.place_any,"好きな種類の兵器を1つ、{stage}段目で置く","Place 1 engine at Stage {stage}. Pick the kind"
 card.siege.tighten,"兵器1つを{n}段強くする","Upgrade 1 engine by {n} Stage"
 card.siege.tighten.plural,"","Upgrade 1 engine by {n} Stages"
@@ -1591,26 +1591,26 @@ card.taught.spark_keg,"火薬樽の付いた敵なら、樽のダメージを＋
 path.innate.assassinate,"暗殺: 隠れているときの攻撃は、1ターンに 1回、最初の 1発が 2倍","Assassinate: once per turn, an attack used while Hidden deals double on its first hit"
 card.cond.pierce_tag,"【貫通】","[Pierce]"
 # 追加要素 409番: カードの文の見直し（宛先のあるブロック・付与する状態・同じ数の火薬樽・【連携】の中身・毒の倍）
-card.line.block_ally,"選んだ味方に{n}ブロック",
-card.line.block_neighbor,"隣の味方に{n}ブロック",
-card.line.neighbor_block,"隣の味方にブロック",
-card.cond.status_give,"{status}を{n}付与",
-card.work.barrel_same,"火薬樽を付ける（爆ぜると、その敵と両隣に{damage}ダメージ）",
-card.work.barrel_count_same,"敵{n}体に火薬樽を付ける（爆ぜると、その敵と両隣に{damage}ダメージ）",
-card.cond_phrase.combo,"直前が別の傭兵のカードなら、",
-card.rule.poison_add_times,"相手の毒の{x}倍を足す",
-card.word.half,"半分",
-card.word.tenths,"{n}割",
-pr.line.charge_dodge_short,"1マスにつき回避1",
-pr.line.charge_swap_short,"{n}マスで敵の前後を逆に",
-pr.line.turn_block_strike_short,"得たブロックの半分を敵に",
-pr.line.charge_wide_short,"{a}マスで前2体、{b}マスで全員",
-remake.line.poison_add_cap_behind,"毒のぶんは最大{n}（【背後】なら{b}）",
-card.cond.plus_instead,"＋{old}でなく＋{n}",
-remake.cond.trap_status_plus,"罠の{status}＋{n}",
-remake.cond.poison_all_more,"敵全員に、さらに毒を{n}付与",
-card.cond_phrase.advance_one,"進めたら",
-remake.cond.deal_damage,"ダメージを与える",
-card.tip.daze_enemy,"気絶\n次の番の行動を止める。溜めていた行動は、その次の番に出す。",
-card.tip.good_status,"奪える良い状態\n筋力・トゲ・回避・ブロック。相手にある物を、この順に奪う。",
-card.tip.reward,"報酬\n戦闘に勝つともらう金。",
+card.line.block_ally,"選んだ味方に{n}ブロック",{n} Block to the chosen ally
+card.line.block_neighbor,"隣の味方に{n}ブロック",{n} Block to an adjacent ally
+card.line.neighbor_block,"隣の味方にブロック",Block to an adjacent ally
+card.cond.status_give,"{status}を{n}付与",Apply {n} {status}
+card.work.barrel_same,"火薬樽を付ける（爆ぜると、その敵と両隣に{damage}ダメージ）","Attach a Powder Keg (when it blows, {damage} damage to that enemy and both neighbors)"
+card.work.barrel_count_same,"敵{n}体に火薬樽を付ける（爆ぜると、その敵と両隣に{damage}ダメージ）","Attach Powder Kegs to {n} enemies (when one blows, {damage} damage to that enemy and both neighbors)"
+card.cond_phrase.combo,"直前が別の傭兵のカードなら、","If the previous card was another mercenary's,"
+card.rule.poison_add_times,"相手の毒の{x}倍を足す",Add {x}× the target's Poison
+card.word.half,"半分",half
+card.word.tenths,"{n}割",{n}0%
+pr.line.charge_dodge_short,"1マスにつき回避1",1 Dodge per space
+pr.line.charge_swap_short,"{n}マスで敵の前後を逆に",{n} spaces: swap enemy front and back
+pr.line.turn_block_strike_short,"得たブロックの半分を敵に",Half the Block gained hits an enemy
+pr.line.charge_wide_short,"{a}マスで前2体、{b}マスで全員","{a} spaces: front 2, {b} spaces: all"
+remake.line.poison_add_cap_behind,"毒のぶんは最大{n}（【背後】なら{b}）",Poison part up to {n} ([Behind]: {b})
+card.cond.plus_instead,"＋{old}でなく＋{n}",+{n} instead of +{old}
+remake.cond.trap_status_plus,"罠の{status}＋{n}",Trap {status} +{n}
+remake.cond.poison_all_more,"敵全員に、さらに毒を{n}付与",Apply {n} more Poison to all enemies
+card.cond_phrase.advance_one,"進めたら","If moved forward,"
+remake.cond.deal_damage,"ダメージを与える",Deal damage
+card.tip.daze_enemy,"気絶\n次の番の行動を止める。溜めていた行動は、その次の番に出す。",Stunned\nStops its next action. A Windup action goes off the turn after.
+card.tip.good_status,"奪える良い状態\n筋力・トゲ・回避・ブロック。相手にある物を、この順に奪う。","Stealable good statuses\nStrength, Thorns, Dodge, Block. Steals whichever the target has, in that order."
+card.tip.reward,"報酬\n戦闘に勝つともらう金。",Reward\nGold received for winning a battle.

@@ -1,112 +1,112 @@
 key,ja,en
-notable.takaya.title,独り戦場の,
-notable.takaya.power,独り占め,
+notable.takaya.title,独り戦場の,the One-Man Army
+notable.takaya.power,独り占め,All Mine
 notable.takaya.power_text,"強み: 本人がとどめを刺すたび、その戦闘のあいだ本人の筋力 ＋2（重なる）
-弱み: 背負い込み。本人以外が敵を倒すたび、その戦闘のあいだ本人の筋力 −1",
-notable.takaya.about,十二年、ひとりで戦場に立ち続けた男。負けた理由は、たいてい隣の誰かにある。本人いわく。,
-notable.takaya.condition,2枚目・3枚目の地図の町,
-notable.takaya.hint,ひとりで戦い続けている男がいるらしい,
-notable.takaya.lines.hire,俺を雇うのか。いい判断だ。勝てなかったら、それは俺のせいじゃない。,
-notable.takaya.lines.promote,ほらな。最初から全部、俺がやってたんだよ。,
-notable.takaya.lines.ally_fall,……今のは、俺じゃない。俺じゃないよな？,
-notable.takaya.lines.fall,嘘だろ……ここまで、俺しか倒してなかったのに……,
-notable.raijin.title,雷鳴の,
-notable.raijin.power,一騎駆け,
+弱み: 背負い込み。本人以外が敵を倒すたび、その戦闘のあいだ本人の筋力 −1","Strength: Each finishing blow he lands gives him Strength +2 for that battle (stacks)\nWeakness: Takes it all on himself. Each time someone else kills an enemy, his Strength −1 for that battle"
+notable.takaya.about,十二年、ひとりで戦場に立ち続けた男。負けた理由は、たいてい隣の誰かにある。本人いわく。,"A man who stood alone on battlefields for twelve years. When he loses, it's usually the fault of whoever's next to him. In his words."
+notable.takaya.condition,2枚目・3枚目の地図の町,Towns on the 2nd and 3rd maps
+notable.takaya.hint,ひとりで戦い続けている男がいるらしい,There's said to be a man who keeps fighting alone
+notable.takaya.lines.hire,俺を雇うのか。いい判断だ。勝てなかったら、それは俺のせいじゃない。,"You're hiring me? Good call. If we lose, it won't be my fault."
+notable.takaya.lines.promote,ほらな。最初から全部、俺がやってたんだよ。,See? I was doing everything from the start.
+notable.takaya.lines.ally_fall,……今のは、俺じゃない。俺じゃないよな？,"...That wasn't me. That wasn't me, right?"
+notable.takaya.lines.fall,嘘だろ……ここまで、俺しか倒してなかったのに……,No way... I was the only one taking anyone down...
+notable.raijin.title,雷鳴の,the Thunderclap
+notable.raijin.power,一騎駆け,Lone Charge
 notable.raijin.power_text,"強み: 敵が 1体だけのとき、与えるダメージ 1.5倍。戦闘の初めに、受け流しの構え（次に受ける攻撃を受け流す）
-弱み: 口の悪さ。味方に付けるブロック 0.5倍（自分へのブロックはそのまま）",
-notable.raijin.about,ひとりで敵の陣へ斬り込み、ひとりで帰ってくる。口を開けば毒しか出ないが、剣は嘘をつかない。,
-notable.raijin.condition,2枚目・3枚目の地図の町,
-notable.raijin.hint,雷のように斬り込む剣士の噂,
-notable.raijin.lines.hire,金の分は斬る。それ以上は期待するな。,
-notable.raijin.lines.promote,遅い。もっと早く上げてくれてよかった。,
-notable.raijin.lines.ally_fall,だから前に出すぎるなと言った。,
-notable.raijin.lines.fall,……ひとりで、押し込みすぎたか。,
-notable.charles.title,語り部の,
-notable.charles.power,最古参,
+弱み: 口の悪さ。味方に付けるブロック 0.5倍（自分へのブロックはそのまま）","Strength: When there's only 1 enemy, damage dealt ×1.5. At the start of battle, takes a Parry stance (parries the next attack taken)\nWeakness: Foul mouth. Block given to allies ×0.5 (Block to self unchanged)"
+notable.raijin.about,ひとりで敵の陣へ斬り込み、ひとりで帰ってくる。口を開けば毒しか出ないが、剣は嘘をつかない。,"Cuts into the enemy lines alone, and comes back alone. Nothing but venom comes out of his mouth, but his sword doesn't lie."
+notable.raijin.condition,2枚目・3枚目の地図の町,Towns on the 2nd and 3rd maps
+notable.raijin.hint,雷のように斬り込む剣士の噂,Rumors of a swordsman who cuts in like lightning
+notable.raijin.lines.hire,金の分は斬る。それ以上は期待するな。,I'll cut what you pay for. Don't expect more.
+notable.raijin.lines.promote,遅い。もっと早く上げてくれてよかった。,Slow. You could've raised me sooner.
+notable.raijin.lines.ally_fall,だから前に出すぎるなと言った。,I told you not to push so far forward.
+notable.raijin.lines.fall,……ひとりで、押し込みすぎたか。,"...Pushed in too far alone, did I."
+notable.charles.title,語り部の,the Storyteller
+notable.charles.power,最古参,Oldest Hand
 notable.charles.power_text,"強み: 戦闘の初めに 2枚多く引く。昇進に要る戦功が 2割少ない（本人だけ）
-弱み: 高くつく。日当 1.5倍",
-notable.charles.about,この辺境で、いちばん長く戦を見てきた男。どこで勝ち、どこで負けたかを、誰より分かりやすく語る。,
-notable.charles.condition,2枚目・3枚目の地図の町,
-notable.charles.hint,戦の話がやたら上手い古参がいるらしい,
-notable.charles.lines.hire,流れは読めた。この団は、まだ勝てる。,
-notable.charles.lines.promote,昔、同じ形を見た。ここからが強い。,
-notable.charles.lines.ally_fall,崩れ始めた。ここは引く。理由は三つある。,
-notable.charles.lines.fall,……いい戦だった。誰か、この話を続けてくれ。,
-card.nb_the_game.name,ザ・ゲーム,
-card.nb_the_game.extra,手札が上限になるまで引く。このターン、自分の攻撃はコスト0で2回当たり、筋力＋5。ほかの傭兵のカードは使えない。ターンの終わりに、この戦闘が終わるまで気絶する,
-card.nb_thunder_back.name,雷返し,
-card.nb_thunder_back.extra,次の敵の番、自分への攻撃をすべて受け流す。受け流したダメージ（★3は×0.7・★4は×1・★5は×1.5）を、次のターンの始めに敵全員へ。次のターン、自分のカードは使えない,
-card.nb_talk_out.name,語り尽くす,
-card.nb_talk_out.extra,敵全員（ボスも）が、次の2回の敵の番、何もしない。この戦闘のあいだ、自分のカードは使えない,
-r502.card.thunder_extra,次の敵の番、自分への攻撃をすべて受け流す。受け流したダメージ×{x}を、次のターンの始めに敵全員へ。次のターン、自分のカードは使えない,
-r502.face.the_game,上限まで引く。このターン、自分の攻撃はコスト0・2回・筋力＋5。ほかの傭兵は使えない。終わりに気絶,
-r502.face.thunder,次の敵の番は全部受け流す。ダメージ×{x}を次のターンに敵全員へ。次のターン使えない,
-r502.face.talk_out,敵全員（ボスも）が2回の番、何もしない。この戦闘のあいだ、自分は使えない,
-status.r502_game.name,ザ・ゲームの最中,
-status.r502_game.text,このターン、自分の攻撃はコスト 0 で 2回当たり、筋力 ＋5。ターンの終わりに燃え尽きる。,
-status.r502_out.name,燃え尽き,
-status.r502_out.text,気絶している。自分のカードを使えない。戦闘のあいだ続く。,
-status.r502_parry.name,受け流しの構え,
-status.r502_parry.text,次に受ける攻撃を、まるごと受け流す。受け流すと消える。,
-status.r502_thunder.name,雷返しの構え,
-status.r502_thunder.text,受ける攻撃を、すべて受け流してためる。数字はためたダメージ。次の自分のターンの始めに、敵全員へ落とす。,
-status.r502_tired.name,語り疲れ,
-status.r502_tired.text,自分のカードを使えない。狙われはする。戦闘のあいだ続く。,
-status.r502_listen.name,聞き入り,
-status.r502_listen.text,話に聞き入って、番に何もしない。数字は残りの番の数。,
-r502.block.game,{name}のザ・ゲームの最中,
-r502.block.out,{name}は燃え尽きている,
-r502.block.thunder,{name}は雷を落とした,
-r502.block.tired,{name}は語り疲れている,
-r502.calc.lone,独り占め・背負い込み,
-r502.calc.game,ザ・ゲーム,
-r502.calc.solo,敵が 1体だけ,
-r502.calc.ally_block,口の悪さ（味方へのブロック）,
-r502.log.own_kill,{name}の独り占め: 筋力 ＋{n}（この戦闘）,
-r502.log.other_kill,{name}の背負い込み: 筋力 −{n}（この戦闘）,
-r502.log.the_game,{name}のザ・ゲーム: 手札を {n}枚引いた,
-r502.log.game_out,{name}は燃え尽きて気絶した（この戦闘のあいだ）,
-r502.log.parry,{name}が {enemy}の攻撃を受け流した,
-r502.log.thunder_on,{name}が雷返しの構えを取った,
-r502.log.thunder_drop,{name}の雷返し: 敵全員に {n}ダメージ（ためた {stored} ×{x}）,
-r502.log.talk_out,{name}が語り始めた。敵全員が聞き入っている,
-r502.log.talk_end,敵が我に返った,
-r502.fx.parry,受け流し,
-r502.fx.stored,＋{n} ためた,
-r502.fx.listen,聞き入っている,
-r502.intent.listen,聞き入っている,
-r502.intent.listen_text,話に聞き入って、この番は何もしない（あと {n}回）。このあと: {next},
-r502.card_use.takaya,ここからは、俺のゲームだ。,
-r502.card_end.takaya,……あとは、任せた。,
-r502.card_use.raijin,来いよ。全部返してやる。,
-r502.card_end.raijin,落ちろ。,
-r502.card_use.charles,いいか、よく聞け。この戦はな——,
-r502.card_end.charles,……喋りすぎた。少し、休む。,
-n444.talk.tr1.0,おい、剣の。今の、俺が倒すはずだった奴だぞ,
-n444.talk.tr1.1,遅い。倒せる時に倒さない奴が悪い,
-n444.talk.tr1.2,……次は俺が先に行く。勝ったら、俺のおかげな,
-n444.talk.tr1.3,負けたら？,
-n444.talk.tr1.4,隣の誰かのせいだ,
-n444.talk.tr2.0,なあ。お前も、ひとりで戦ってきた口だろ,
-n444.talk.tr2.1,ああ。お前と違って、誰のせいにもしない,
-n444.talk.tr2.2,……俺だって、たまには自分のせいにする,
-n444.talk.tr2.3,知っている。十二年に一度くらいだろう,
-n444.talk.tc1.0,タカヤ。君の戦い方には、いつも同じ形がある,
-n444.talk.tc1.1,当たり前だ。俺が全部やる形だ,
-n444.talk.tc1.2,そう。そして最後に、ひとりになる形だ,
-n444.talk.tc1.3,……うるさい。焚き火の番でもしてろ,
-n444.talk.tc2.0,昔、君によく似た男を見た。強かった,
-n444.talk.tc2.1,そいつ、どうなった,
-n444.talk.tc2.2,隣の者を信じた日に、初めて勝ちきった,
-n444.talk.tc2.3,……作り話だろ,
-n444.talk.tc2.4,半分はな。残りの半分は、君しだいだ,
-n444.talk.rc1.0,ライジン。今日の斬り込み、三歩早かった,
-n444.talk.rc1.1,間に合った。それで十分だ,
-n444.talk.rc1.2,間に合ったのは、旗が下がったからだ。理由は三つある,
-n444.talk.rc1.3,……一つでいい,
-n444.talk.rc2.0,若いころ、雷のような剣士の話を聞いた,
-n444.talk.rc2.1,俺じゃない,
-n444.talk.rc2.2,知っている。その男は、話の途中で黙らなかった,
-n444.talk.rc2.3,……今のは、褒めたのか,
-n444.talk.rc2.4,語り部は、どちらとも言わない,
-r502.codex.cost_up,{cost}（{stars} で来るときは {up}）,
+弱み: 高くつく。日当 1.5倍",Strength: Draw 2 extra at the start of battle. Needs 20% less Merit to promote (himself only)\nWeakness: Expensive. Wage ×1.5
+notable.charles.about,この辺境で、いちばん長く戦を見てきた男。どこで勝ち、どこで負けたかを、誰より分かりやすく語る。,The man who's watched war on this frontier the longest. He explains where battles were won and lost more clearly than anyone.
+notable.charles.condition,2枚目・3枚目の地図の町,Towns on the 2nd and 3rd maps
+notable.charles.hint,戦の話がやたら上手い古参がいるらしい,There's said to be a veteran awfully good at telling war stories
+notable.charles.lines.hire,流れは読めた。この団は、まだ勝てる。,I've read the flow. This company can still win.
+notable.charles.lines.promote,昔、同じ形を見た。ここからが強い。,I saw the same shape long ago. This is where it gets strong.
+notable.charles.lines.ally_fall,崩れ始めた。ここは引く。理由は三つある。,It's starting to crumble. We pull back here. For three reasons.
+notable.charles.lines.fall,……いい戦だった。誰か、この話を続けてくれ。,"...It was a good battle. Someone, carry on this story."
+card.nb_the_game.name,ザ・ゲーム,The Game
+card.nb_the_game.extra,手札が上限になるまで引く。このターン、自分の攻撃はコスト0で2回当たり、筋力＋5。ほかの傭兵のカードは使えない。ターンの終わりに、この戦闘が終わるまで気絶する,"Draw until your hand is full. This turn, your attacks cost 0, hit twice, and you gain Strength +5. Other mercenaries' cards can't be played. At end of turn, you're Stunned until this battle ends"
+card.nb_thunder_back.name,雷返し,Thunder Return
+card.nb_thunder_back.extra,次の敵の番、自分への攻撃をすべて受け流す。受け流したダメージ（★3は×0.7・★4は×1・★5は×1.5）を、次のターンの始めに敵全員へ。次のターン、自分のカードは使えない,"On the next enemy turn, parry all attacks on you. At the start of next turn, the parried damage (★3 ×0.7, ★4 ×1, ★5 ×1.5) hits all enemies. Your cards can't be played next turn"
+card.nb_talk_out.name,語り尽くす,Talk Them Out
+card.nb_talk_out.extra,敵全員（ボスも）が、次の2回の敵の番、何もしない。この戦闘のあいだ、自分のカードは使えない,All enemies (Bosses too) do nothing for the next 2 enemy turns. Your cards can't be played for the rest of this battle
+r502.card.thunder_extra,次の敵の番、自分への攻撃をすべて受け流す。受け流したダメージ×{x}を、次のターンの始めに敵全員へ。次のターン、自分のカードは使えない,"On the next enemy turn, parry all attacks on you. At the start of next turn, the parried damage ×{x} hits all enemies. Your cards can't be played next turn"
+r502.face.the_game,上限まで引く。このターン、自分の攻撃はコスト0・2回・筋力＋5。ほかの傭兵は使えない。終わりに気絶,"Draw to full. This turn, your attacks cost 0, hit twice, Strength +5. Others can't play. Stunned at the end"
+r502.face.thunder,次の敵の番は全部受け流す。ダメージ×{x}を次のターンに敵全員へ。次のターン使えない,Parry everything on the next enemy turn. Damage ×{x} to all enemies next turn. Can't play next turn
+r502.face.talk_out,敵全員（ボスも）が2回の番、何もしない。この戦闘のあいだ、自分は使えない,All enemies (Bosses too) do nothing for 2 turns. You can't play for this battle
+status.r502_game.name,ザ・ゲームの最中,Playing The Game
+status.r502_game.text,このターン、自分の攻撃はコスト 0 で 2回当たり、筋力 ＋5。ターンの終わりに燃え尽きる。,"This turn, your attacks cost 0, hit twice, and Strength +5. Burns out at end of turn."
+status.r502_out.name,燃え尽き,Burned Out
+status.r502_out.text,気絶している。自分のカードを使えない。戦闘のあいだ続く。,Stunned. Can't play own cards. Lasts for the battle.
+status.r502_parry.name,受け流しの構え,Parry Stance
+status.r502_parry.text,次に受ける攻撃を、まるごと受け流す。受け流すと消える。,Completely parries the next attack taken. Gone once it parries.
+status.r502_thunder.name,雷返しの構え,Thunder Return Stance
+status.r502_thunder.text,受ける攻撃を、すべて受け流してためる。数字はためたダメージ。次の自分のターンの始めに、敵全員へ落とす。,Parries and stores all attacks taken. The number is stored damage. Unleashed on all enemies at the start of your next turn.
+status.r502_tired.name,語り疲れ,Talked Out
+status.r502_tired.text,自分のカードを使えない。狙われはする。戦闘のあいだ続く。,Can't play own cards. Can still be targeted. Lasts for the battle.
+status.r502_listen.name,聞き入り,Spellbound
+status.r502_listen.text,話に聞き入って、番に何もしない。数字は残りの番の数。,Absorbed in the story; does nothing on its turn. The number is turns remaining.
+r502.block.game,{name}のザ・ゲームの最中,{name} is playing The Game
+r502.block.out,{name}は燃え尽きている,{name} is burned out
+r502.block.thunder,{name}は雷を落とした,{name} brought down the thunder
+r502.block.tired,{name}は語り疲れている,{name} is talked out
+r502.calc.lone,独り占め・背負い込み,All Mine / Takes It All On
+r502.calc.game,ザ・ゲーム,The Game
+r502.calc.solo,敵が 1体だけ,Only 1 enemy
+r502.calc.ally_block,口の悪さ（味方へのブロック）,Foul mouth (Block to allies)
+r502.log.own_kill,{name}の独り占め: 筋力 ＋{n}（この戦闘）,{name}'s All Mine: Strength +{n} (this battle)
+r502.log.other_kill,{name}の背負い込み: 筋力 −{n}（この戦闘）,{name} takes it all on himself: Strength −{n} (this battle)
+r502.log.the_game,{name}のザ・ゲーム: 手札を {n}枚引いた,{name}'s The Game: drew {n}
+r502.log.game_out,{name}は燃え尽きて気絶した（この戦闘のあいだ）,{name} burned out and is Stunned (for this battle)
+r502.log.parry,{name}が {enemy}の攻撃を受け流した,{name} parried {enemy}'s attack
+r502.log.thunder_on,{name}が雷返しの構えを取った,{name} took the Thunder Return stance
+r502.log.thunder_drop,{name}の雷返し: 敵全員に {n}ダメージ（ためた {stored} ×{x}）,{name}'s Thunder Return: {n} damage to all enemies (stored {stored} ×{x})
+r502.log.talk_out,{name}が語り始めた。敵全員が聞き入っている,{name} began to talk. All enemies are spellbound
+r502.log.talk_end,敵が我に返った,The enemies came to their senses
+r502.fx.parry,受け流し,Parry
+r502.fx.stored,＋{n} ためた,+{n} stored
+r502.fx.listen,聞き入っている,Spellbound
+r502.intent.listen,聞き入っている,Spellbound
+r502.intent.listen_text,話に聞き入って、この番は何もしない（あと {n}回）。このあと: {next},Absorbed in the story; does nothing this turn ({n} more). After that: {next}
+r502.card_use.takaya,ここからは、俺のゲームだ。,"From here on, it's my game."
+r502.card_end.takaya,……あとは、任せた。,...The rest is yours.
+r502.card_use.raijin,来いよ。全部返してやる。,Come on. I'll give it all back.
+r502.card_end.raijin,落ちろ。,Fall.
+r502.card_use.charles,いいか、よく聞け。この戦はな——,"Listen closely. This battle, you see—"
+r502.card_end.charles,……喋りすぎた。少し、休む。,...Talked too much. I'll rest a bit.
+n444.talk.tr1.0,おい、剣の。今の、俺が倒すはずだった奴だぞ,"Hey, swordsman. That was the one I was going to take down"
+n444.talk.tr1.1,遅い。倒せる時に倒さない奴が悪い,Too slow. It's on whoever doesn't take them down when they can
+n444.talk.tr1.2,……次は俺が先に行く。勝ったら、俺のおかげな,"...Next time I go first. If we win, it's thanks to me"
+n444.talk.tr1.3,負けたら？,And if we lose?
+n444.talk.tr1.4,隣の誰かのせいだ,Whoever's next to me
+n444.talk.tr2.0,なあ。お前も、ひとりで戦ってきた口だろ,"Say. You're the type who's fought alone too, right"
+n444.talk.tr2.1,ああ。お前と違って、誰のせいにもしない,"Yes. Unlike you, I don't blame anyone"
+n444.talk.tr2.2,……俺だって、たまには自分のせいにする,"...I blame myself too, once in a while"
+n444.talk.tr2.3,知っている。十二年に一度くらいだろう,I know. About once every twelve years
+n444.talk.tc1.0,タカヤ。君の戦い方には、いつも同じ形がある,Takaya. Your fighting always has the same shape
+n444.talk.tc1.1,当たり前だ。俺が全部やる形だ,Of course. The shape where I do everything
+n444.talk.tc1.2,そう。そして最後に、ひとりになる形だ,"Yes. And the shape where, in the end, you're alone"
+n444.talk.tc1.3,……うるさい。焚き火の番でもしてろ,...Shut up. Go mind the campfire
+n444.talk.tc2.0,昔、君によく似た男を見た。強かった,Long ago I saw a man much like you. He was strong
+n444.talk.tc2.1,そいつ、どうなった,What happened to him
+n444.talk.tc2.2,隣の者を信じた日に、初めて勝ちきった,"The day he trusted the one beside him, he won outright for the first time"
+n444.talk.tc2.3,……作り話だろ,...You made that up
+n444.talk.tc2.4,半分はな。残りの半分は、君しだいだ,Half of it. The other half is up to you
+n444.talk.rc1.0,ライジン。今日の斬り込み、三歩早かった,Raijin. Today's charge was three steps early
+n444.talk.rc1.1,間に合った。それで十分だ,I made it in time. That's enough
+n444.talk.rc1.2,間に合ったのは、旗が下がったからだ。理由は三つある,You made it because their banner dipped. For three reasons
+n444.talk.rc1.3,……一つでいい,...One is plenty
+n444.talk.rc2.0,若いころ、雷のような剣士の話を聞いた,"When I was young, I heard of a swordsman like thunder"
+n444.talk.rc2.1,俺じゃない,Not me
+n444.talk.rc2.2,知っている。その男は、話の途中で黙らなかった,I know. That man didn't fall silent midway through a story
+n444.talk.rc2.3,……今のは、褒めたのか,...Was that a compliment?
+n444.talk.rc2.4,語り部は、どちらとも言わない,A storyteller never says either way
+r502.codex.cost_up,{cost}（{stars} で来るときは {up}）,{cost} ({up} when arriving at {stars})

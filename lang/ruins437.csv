@@ -1,121 +1,121 @@
 key,ja,en
-records_screen.tab.dig,"発掘",
-records_screen.tab.old_story,"古い国の物語",
-ruins.stock,"名声の蓄え {stock}",
-ruins.stock_note,隊を出すときは蓄えだけを払う。,
-ruins.sites_head,"遺跡　掘った数 {n} / {all}",
-ruins.site_line,"{site}　{n} / {all}",
-ruins.site_line_party,"{site}　{n} / {all}　（隊）",
-ruins.site_line_locked,"{site}\n{need}",
-ruins.chapter_head,"{n}章　{site}「{title}」",
-ruins.chapter_head_locked,"{n}章　{site}",
-ruins.teller,"語り手: {who}",
-ruins.locked_note,"まだ開いていない遺跡。{need}",
-ruins.layer,"第{n}層",
-ruins.layer.done,"掘った: {name}",
-ruins.layer.digging,"隊が掘っている（次の挑戦の終わりに）",
-ruins.layer.send,"隊を出す　蓄え {cost}",
-ruins.layer.deep,"まだ深い",
-ruins.layer.busy,"隊は「{site}」を掘っている",
-ruins.layer.short,"蓄えが足りない（{cost} 要る）",
-ruins.layer.all_done,"この遺跡は掘り切った。",
-ruins.frags_head,"掘り当てた断片",
-ruins.frag_unknown,"？",
-ruins.frag_pick,"断片を押すと、文が読める。",
-ruins.need.act1,"1枚目の地図へ行くと開く",
-ruins.need.act2,"2枚目の地図へ行くと開く",
-ruins.need.act3,"3枚目の地図へ行くと開く",
-ruins.need.edge,"4枚目の地図へ行くと開く",
-ruins.need.pass,"果てなき連戦をすると開く",
-ruins.need.sea,"北の民と戦うと開く",
-ruins.find.head,"断片を掘り当てた",
-ruins.find.count,"{site}の断片 {n} / {all}",
-ruins.find.close,"押すと閉じる",
-ruins.story.head,"古い国の物語　掘った断片 {n} / {all}",
-ruins.story.note,"掘り当てた断片は、章の順に並ぶ。遺跡の「発掘」で掘る。",
-ruins.story.whole,"すべての断片がそろった。古い国の物語を、はじめから通して読める。",
-ruins.story.chapter_unknown,"{n}章　まだ掘っていない遺跡",
-ruins.story.missing,"？　まだ掘っていない",
-ruins.site.barrow.name,"古い塚",
-ruins.site.barrow.title,"冬のない国",
-ruins.site.barrow.teller,"墓守",
-ruins.site.road.name,"埋もれた街道",
-ruins.site.road.title,"蛇と暮らす",
-ruins.site.road.teller,"蛇の世話役",
-ruins.site.fort.name,"崩れた砦",
-ruins.site.fort.title,"目を覚ます神",
-ruins.site.fort.teller,"砦の兵",
-ruins.site.city.name,"古い国の街",
-ruins.site.city.title,"神が暴れた日",
-ruins.site.city.teller,"石工の娘",
-ruins.site.temple.name,"大地の果ての神殿",
-ruins.site.temple.title,"子守歌",
-ruins.site.temple.teller,"最後の世話役",
-ruins.site.pass.name,"峠の古道",
-ruins.site.pass.title,"東へ",
-ruins.site.pass.teller,"東へ逃れた書記",
-ruins.site.port.name,"沈んだ港",
-ruins.site.port.title,"外から見た古い国",
-ruins.site.port.teller,"南の商人",
-ruins.frag.barrow_1.name,"墓碑",
-ruins.frag.barrow_1.text,"「この冬も、雪は積もらなかった。麦は二度実った」",
-ruins.frag.barrow_2.name,"副葬の杯",
-ruins.frag.barrow_2.text,"杯の底に、とぐろを巻く蛇。北の家なら、どこにでもあった模様だという",
-ruins.frag.barrow_3.name,"墓守の覚え書き",
-ruins.frag.barrow_3.text,"「北の果てまで、人が住めるようになった。死ぬ者より、生まれる者が多い」",
-ruins.frag.barrow_4.name,"子の玩具",
-ruins.frag.barrow_4.text,"木彫りの蛇。添えた札に子どもの字で「かみさまは つちのしたで つちをあっためてくれる」",
-ruins.frag.road_1.name,"道標",
-ruins.frag.road_1.text,"「温かき地まで、あと七日」。矢印は北を指している",
-ruins.frag.road_2.name,"世話役の帳面",
-ruins.frag.road_2.text,"「今夜も寝床で歌った。歌の途中で、もう目を閉じている。まだ腕に巻けるほど小さい」",
-ruins.frag.road_3.name,"世話役の帳面",
-ruins.frag.road_3.text,"「街道を一本延ばすたび、この子は少し大きくなる。この子が這った後には、春が来る」",
-ruins.frag.road_4.name,"世話役の帳面",
-ruins.frag.road_4.text,"「もう腕には巻けない。寝床は地の下に移した。それでも、寝る前の歌は欠かさない。歌が無いと、いつまでも眠らない」",
-ruins.frag.road_5.name,"街道の碑",
-ruins.frag.road_5.text,"「北の果てまで、街道は通った」",
-ruins.frag.fort_1.name,"門の銘",
-ruins.frag.fort_1.text,"「北の守り」とだけ読める",
-ruins.frag.fort_2.name,"兵の日誌",
-ruins.frag.fort_2.text,"「夜中に地が鳴った。井戸の水が湯のように温い。神が目を覚ましかけている、と古参が言う」",
-ruins.frag.fort_3.name,"兵の日誌",
-ruins.frag.fort_3.text,"「神の寝床が、もう国の下に収まらないそうだ。都では、もう大きくするなと言う者と、北の村を見捨てるのかと言う者が言い争っている」",
-ruins.frag.fort_4.name,"兵の日誌（最後の頁）",
-ruins.frag.fort_4.text,"「地の底から、神が這い出してきた。砦の半分が、もう無い」",
-ruins.frag.city_1.name,"市場の秤",
-ruins.frag.city_1.text,"錘に、細かい刻み。この街には、遠い国の商人まで来ていた",
-ruins.frag.city_2.name,"壁画",
-ruins.frag.city_2.text,"畑で踊る人々。空に、雪は描かれていない",
-ruins.frag.city_3.name,"水の通る石の溝",
-ruins.frag.city_3.text,"家々の床の下を、溝が走っている。神が這った跡だという。触ると、石がまだ少しだけ温かい",
-ruins.frag.city_4.name,"石工の娘の手紙",
-ruins.frag.city_4.text,"「父さん、揺れで工房の壁が割れました。みんな、神さまの機嫌が悪いだけだと言います」",
-ruins.frag.city_5.name,"書きかけの手紙",
-ruins.frag.city_5.text,"「神さまが伸びをしただけで、通りが沈んだ。東の門へ」──そこで途切れている",
-ruins.frag.temple_1.name,"祭壇",
-ruins.frag.temple_1.text,"寝床のような、浅いくぼみ",
-ruins.frag.temple_2.name,"世話役の書き付け",
-ruins.frag.temple_2.text,"「国は崩れた。神は、まだ広い所を探して這い回っている。誰にも止められない」",
-ruins.frag.temple_3.name,"世話役の書き付け",
-ruins.frag.temple_3.text,"「昔、寝る前に歌った歌を、神に向けて歌った。神は動きを止め、地の底へ戻って、目を閉じた。小さい頃と、同じだ」",
-ruins.frag.temple_4.name,"誓いの石板",
-ruins.frag.temple_4.text,"「歌をやめれば、神は目を覚ます。歌をやめるな。子に、孫に伝えよ」",
-ruins.frag.temple_5.name,"歌の一節",
-ruins.frag.temple_5.text,"「ねむれ ねむれ つちのこよ／あしたのはるは まだとおい」",
-ruins.frag.pass_1.name,"轍",
-ruins.frag.pass_1.text,"東へ向かう、無数の轍。道ばたに、捨てられた歯車",
-ruins.frag.pass_2.name,"書記の記録",
-ruins.frag.pass_2.text,"「残る者たちは、歌を守ると言った。我らは、技を守る。あの歌の意味は、我らには分からなかった」",
-ruins.frag.pass_3.name,"書記の記録",
-ruins.frag.pass_3.text,"「峠の向こうは寒い。神のいない土地だ。それでも、ここまで揺れは届かない」",
-ruins.frag.pass_4.name,"峠の碑（東向きの面）",
-ruins.frag.pass_4.text,"「いつか北へ帰る。神の眠る地は、我らのものだ」",
-ruins.frag.port_1.name,"交易の帳面",
-ruins.frag.port_1.text,"「北の国より、錆びぬ鉄 十本。代わりに、南の毛皮 三百」",
-ruins.frag.port_2.name,"商人の帳面",
-ruins.frag.port_2.text,"「北の連中は冬を知らない。毛皮を、不思議そうに撫でていた」",
-ruins.frag.port_3.name,"商人の帳面",
-ruins.frag.port_3.text,"「北との取引が途絶えた。港に、もう船は来ない」",
-ruins.frag.port_4.name,"南の族長の手紙",
-ruins.frag.port_4.text,"「北は空になった。いつか我らの子らが、あの地を耕すだろう」",
+records_screen.tab.dig,"発掘",Dig
+records_screen.tab.old_story,"古い国の物語",Tales of the Old Kingdom
+ruins.stock,"名声の蓄え {stock}",Renown stock {stock}
+ruins.stock_note,隊を出すときは蓄えだけを払う。,Sending a party costs only stock.
+ruins.sites_head,"遺跡　掘った数 {n} / {all}",Ruins  dug {n} / {all}
+ruins.site_line,"{site}　{n} / {all}",{site}  {n} / {all}
+ruins.site_line_party,"{site}　{n} / {all}　（隊）",{site}  {n} / {all}  (party)
+ruins.site_line_locked,"{site}\n{need}",{site}\n{need}
+ruins.chapter_head,"{n}章　{site}「{title}」","Chapter {n}  {site} ""{title}"""
+ruins.chapter_head_locked,"{n}章　{site}",Chapter {n}  {site}
+ruins.teller,"語り手: {who}",Told by: {who}
+ruins.locked_note,"まだ開いていない遺跡。{need}",A ruin not yet unlocked. {need}
+ruins.layer,"第{n}層",Layer {n}
+ruins.layer.done,"掘った: {name}",Dug: {name}
+ruins.layer.digging,"隊が掘っている（次の挑戦の終わりに）",A party is digging (done at the end of the next run)
+ruins.layer.send,"隊を出す　蓄え {cost}",Send a Party  stock {cost}
+ruins.layer.deep,"まだ深い",Still deep
+ruins.layer.busy,"隊は「{site}」を掘っている","The party is digging at ""{site}"""
+ruins.layer.short,"蓄えが足りない（{cost} 要る）",Not enough stock (need {cost})
+ruins.layer.all_done,"この遺跡は掘り切った。",This ruin has been fully dug.
+ruins.frags_head,"掘り当てた断片",Fragments Unearthed
+ruins.frag_unknown,"？",?
+ruins.frag_pick,"断片を押すと、文が読める。",Press a fragment to read its text.
+ruins.need.act1,"1枚目の地図へ行くと開く",Unlocks when you reach the 1st map
+ruins.need.act2,"2枚目の地図へ行くと開く",Unlocks when you reach the 2nd map
+ruins.need.act3,"3枚目の地図へ行くと開く",Unlocks when you reach the 3rd map
+ruins.need.edge,"4枚目の地図へ行くと開く",Unlocks when you reach the 4th map
+ruins.need.pass,"果てなき連戦をすると開く",Unlocks when you play the Endless Gauntlet
+ruins.need.sea,"北の民と戦うと開く",Unlocks when you fight the Northfolk
+ruins.find.head,"断片を掘り当てた",Fragment Unearthed
+ruins.find.count,"{site}の断片 {n} / {all}",{site} fragments {n} / {all}
+ruins.find.close,"押すと閉じる",Press to close
+ruins.story.head,"古い国の物語　掘った断片 {n} / {all}",Tales of the Old Kingdom  fragments dug {n} / {all}
+ruins.story.note,"掘り当てた断片は、章の順に並ぶ。遺跡の「発掘」で掘る。","Unearthed fragments are ordered by chapter. Dig them via ""Dig"" at the ruins."
+ruins.story.whole,"すべての断片がそろった。古い国の物語を、はじめから通して読める。",All fragments are collected. The tale of the Old Kingdom can be read from beginning to end.
+ruins.story.chapter_unknown,"{n}章　まだ掘っていない遺跡",Chapter {n}  a ruin not yet dug
+ruins.story.missing,"？　まだ掘っていない",?  Not yet dug
+ruins.site.barrow.name,"古い塚",Old Barrow
+ruins.site.barrow.title,"冬のない国",The Land Without Winter
+ruins.site.barrow.teller,"墓守",The Grave Keeper
+ruins.site.road.name,"埋もれた街道",Buried Highway
+ruins.site.road.title,"蛇と暮らす",Living with the Serpent
+ruins.site.road.teller,"蛇の世話役",The Serpent's Keeper
+ruins.site.fort.name,"崩れた砦",Ruined Fort
+ruins.site.fort.title,"目を覚ます神",The God Awakens
+ruins.site.fort.teller,"砦の兵",A Soldier of the Fort
+ruins.site.city.name,"古い国の街",Old Kingdom City
+ruins.site.city.title,"神が暴れた日",The Day the God Raged
+ruins.site.city.teller,"石工の娘",The Stonemason's Daughter
+ruins.site.temple.name,"大地の果ての神殿",Temple at the End of the Earth
+ruins.site.temple.title,"子守歌",Lullaby
+ruins.site.temple.teller,"最後の世話役",The Last Keeper
+ruins.site.pass.name,"峠の古道",Old Mountain Pass Road
+ruins.site.pass.title,"東へ",Eastward
+ruins.site.pass.teller,"東へ逃れた書記",The Scribe Who Fled East
+ruins.site.port.name,"沈んだ港",Sunken Port
+ruins.site.port.title,"外から見た古い国",The Old Kingdom from Outside
+ruins.site.port.teller,"南の商人",A Southern Merchant
+ruins.frag.barrow_1.name,"墓碑",Gravestone
+ruins.frag.barrow_1.text,"「この冬も、雪は積もらなかった。麦は二度実った」","""This winter, too, no snow settled. The wheat bore twice."""
+ruins.frag.barrow_2.name,"副葬の杯",Burial Cup
+ruins.frag.barrow_2.text,"杯の底に、とぐろを巻く蛇。北の家なら、どこにでもあった模様だという","A coiled serpent at the bottom of the cup. A pattern found in every northern home, they say"
+ruins.frag.barrow_3.name,"墓守の覚え書き",Grave Keeper's Notes
+ruins.frag.barrow_3.text,"「北の果てまで、人が住めるようになった。死ぬ者より、生まれる者が多い」","""People can now live all the way to the far north. More are born than die."""
+ruins.frag.barrow_4.name,"子の玩具",Child's Toy
+ruins.frag.barrow_4.text,"木彫りの蛇。添えた札に子どもの字で「かみさまは つちのしたで つちをあっためてくれる」","A wooden serpent. The tag in a child's hand reads ""god warms the earth from under the earth"""
+ruins.frag.road_1.name,"道標",Signpost
+ruins.frag.road_1.text,"「温かき地まで、あと七日」。矢印は北を指している","""Seven days to the warm lands."" The arrow points north"
+ruins.frag.road_2.name,"世話役の帳面",Keeper's Notebook
+ruins.frag.road_2.text,"「今夜も寝床で歌った。歌の途中で、もう目を閉じている。まだ腕に巻けるほど小さい」","""Sang it to sleep again tonight. Halfway through the song, its eyes were already closed. Still small enough to coil around my arm."""
+ruins.frag.road_3.name,"世話役の帳面",Keeper's Notebook
+ruins.frag.road_3.text,"「街道を一本延ばすたび、この子は少し大きくなる。この子が這った後には、春が来る」","""Each time we extend the highway, the little one grows a bit. Where it crawls, spring follows."""
+ruins.frag.road_4.name,"世話役の帳面",Keeper's Notebook
+ruins.frag.road_4.text,"「もう腕には巻けない。寝床は地の下に移した。それでも、寝る前の歌は欠かさない。歌が無いと、いつまでも眠らない」","""It no longer fits around my arm. We moved its bed under the earth. Still, I never skip the bedtime song. Without the song, it never sleeps."""
+ruins.frag.road_5.name,"街道の碑",Highway Monument
+ruins.frag.road_5.text,"「北の果てまで、街道は通った」","""The highway reached the far north."""
+ruins.frag.fort_1.name,"門の銘",Gate Inscription
+ruins.frag.fort_1.text,"「北の守り」とだけ読める","Only ""Guardian of the North"" is legible"
+ruins.frag.fort_2.name,"兵の日誌",Soldier's Diary
+ruins.frag.fort_2.text,"「夜中に地が鳴った。井戸の水が湯のように温い。神が目を覚ましかけている、と古参が言う」","""The ground rumbled in the night. The well water is warm as a bath. The old hands say the god is starting to wake."""
+ruins.frag.fort_3.name,"兵の日誌",Soldier's Diary
+ruins.frag.fort_3.text,"「神の寝床が、もう国の下に収まらないそうだ。都では、もう大きくするなと言う者と、北の村を見捨てるのかと言う者が言い争っている」","""They say the god's bed no longer fits beneath the kingdom. In the capital, those who say stop making it bigger argue with those who ask if we'll abandon the northern villages."""
+ruins.frag.fort_4.name,"兵の日誌（最後の頁）",Soldier's Diary (last page)
+ruins.frag.fort_4.text,"「地の底から、神が這い出してきた。砦の半分が、もう無い」","""The god crawled out from the bottom of the earth. Half the fort is gone."""
+ruins.frag.city_1.name,"市場の秤",Market Scales
+ruins.frag.city_1.text,"錘に、細かい刻み。この街には、遠い国の商人まで来ていた",Fine notches on the weights. Merchants from distant lands came to this city
+ruins.frag.city_2.name,"壁画",Mural
+ruins.frag.city_2.text,"畑で踊る人々。空に、雪は描かれていない",People dancing in the fields. No snow is painted in the sky
+ruins.frag.city_3.name,"水の通る石の溝",Stone Water Channel
+ruins.frag.city_3.text,"家々の床の下を、溝が走っている。神が這った跡だという。触ると、石がまだ少しだけ温かい","Channels run beneath the floors of the houses. Traces of where the god crawled, they say. Touch the stone, and it's still a little warm"
+ruins.frag.city_4.name,"石工の娘の手紙",Letter from the Stonemason's Daughter
+ruins.frag.city_4.text,"「父さん、揺れで工房の壁が割れました。みんな、神さまの機嫌が悪いだけだと言います」","""Father, the shaking cracked the workshop wall. Everyone says the god is just in a bad mood."""
+ruins.frag.city_5.name,"書きかけの手紙",Unfinished Letter
+ruins.frag.city_5.text,"「神さまが伸びをしただけで、通りが沈んだ。東の門へ」──そこで途切れている","""The god only stretched, and the street sank. To the east gate""— it breaks off there"
+ruins.frag.temple_1.name,"祭壇",Altar
+ruins.frag.temple_1.text,"寝床のような、浅いくぼみ","A shallow hollow, like a bed"
+ruins.frag.temple_2.name,"世話役の書き付け",Keeper's Notes
+ruins.frag.temple_2.text,"「国は崩れた。神は、まだ広い所を探して這い回っている。誰にも止められない」","""The kingdom has fallen. The god still crawls about seeking somewhere wider. No one can stop it."""
+ruins.frag.temple_3.name,"世話役の書き付け",Keeper's Notes
+ruins.frag.temple_3.text,"「昔、寝る前に歌った歌を、神に向けて歌った。神は動きを止め、地の底へ戻って、目を閉じた。小さい頃と、同じだ」","""I sang the god the song I used to sing at bedtime long ago. The god stopped, returned to the bottom of the earth, and closed its eyes. Just like when it was little."""
+ruins.frag.temple_4.name,"誓いの石板",Stone Tablet of the Oath
+ruins.frag.temple_4.text,"「歌をやめれば、神は目を覚ます。歌をやめるな。子に、孫に伝えよ」","""Stop the song, and the god awakens. Never stop singing. Pass it to your children, and theirs."""
+ruins.frag.temple_5.name,"歌の一節",A Verse of the Song
+ruins.frag.temple_5.text,"「ねむれ ねむれ つちのこよ／あしたのはるは まだとおい」","""Sleep now, sleep, child of the earth / tomorrow's spring is far away still"""
+ruins.frag.pass_1.name,"轍",Wheel Ruts
+ruins.frag.pass_1.text,"東へ向かう、無数の轍。道ばたに、捨てられた歯車",Countless ruts heading east. Discarded gears by the roadside
+ruins.frag.pass_2.name,"書記の記録",Scribe's Record
+ruins.frag.pass_2.text,"「残る者たちは、歌を守ると言った。我らは、技を守る。あの歌の意味は、我らには分からなかった」","""Those who stay said they would guard the song. We will guard the craft. We never understood what that song meant."""
+ruins.frag.pass_3.name,"書記の記録",Scribe's Record
+ruins.frag.pass_3.text,"「峠の向こうは寒い。神のいない土地だ。それでも、ここまで揺れは届かない」","""Beyond the pass it is cold. A land without a god. Still, the shaking doesn't reach this far."""
+ruins.frag.pass_4.name,"峠の碑（東向きの面）",Pass Monument (east face)
+ruins.frag.pass_4.text,"「いつか北へ帰る。神の眠る地は、我らのものだ」","""Someday we will return north. The land where the god sleeps is ours."""
+ruins.frag.port_1.name,"交易の帳面",Trade Ledger
+ruins.frag.port_1.text,"「北の国より、錆びぬ鉄 十本。代わりに、南の毛皮 三百」","""From the northern kingdom, ten rods of rustless iron. In exchange, three hundred southern furs."""
+ruins.frag.port_2.name,"商人の帳面",Merchant's Ledger
+ruins.frag.port_2.text,"「北の連中は冬を知らない。毛皮を、不思議そうに撫でていた」","""The northerners don't know winter. They stroked the furs as if puzzled."""
+ruins.frag.port_3.name,"商人の帳面",Merchant's Ledger
+ruins.frag.port_3.text,"「北との取引が途絶えた。港に、もう船は来ない」","""Trade with the north has stopped. No more ships come to port."""
+ruins.frag.port_4.name,"南の族長の手紙",Letter from a Southern Chieftain
+ruins.frag.port_4.text,"「北は空になった。いつか我らの子らが、あの地を耕すだろう」","""The north has emptied. Someday our children will till that land."""

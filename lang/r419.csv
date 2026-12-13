@@ -1,8 +1,8 @@
 key,ja,en
-ui.touch.quit_title,ゲームを終える,
-ui.touch.quit_text,"ゲームを終える？",
-ui.touch.quit_yes,終える,
-ui.touch.quit_no,続ける,
-battle.msg.drag_cancel,カードを手札に戻した。,
-battle.msg.touch_play_again,"{shown_name}: もう一度押すか、上へ引っぱると使う。",
-camp.fit.touch_hint,"2回すばやく押すと付ける。",
+ui.touch.quit_title,ゲームを終える,Quit Game
+ui.touch.quit_text,"ゲームを終える？",Quit the game?
+ui.touch.quit_yes,終える,Quit
+ui.touch.quit_no,続ける,Continue
+battle.msg.drag_cancel,カードを手札に戻した。,Returned the card to your hand.
+battle.msg.touch_play_again,"{shown_name}: もう一度押すか、上へ引っぱると使う。","{shown_name}: press again, or pull it upward, to play."
+camp.fit.touch_hint,"2回すばやく押すと付ける。",Double-tap quickly to attach.

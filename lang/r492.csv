@@ -1,7 +1,7 @@
 key,ja,en
-r492.rule.overflow,"この攻撃で倒したら、余ったダメージを次の敵へ",
-r492.line.pain_break,"足した分が{n}以上なら【盾砕き】",
-r492.glossary.overflow.name,"余ったダメージ",
-r492.glossary.overflow.text,"倒した敵の残りのHPを超えた分。すぐ後ろの敵（いなければ前の敵）に当たる。",
-r492.log.overflow,"{name}の余ったダメージが{enemy}に{n}",
-r492.face.pass_shield,"{who}の次の攻撃に【盾砕き】",
+r492.rule.overflow,"この攻撃で倒したら、余ったダメージを次の敵へ","If this attack kills, excess damage goes to the next enemy"
+r492.line.pain_break,"足した分が{n}以上なら【盾砕き】",[Shield Break] if the added amount is {n} or more
+r492.glossary.overflow.name,"余ったダメージ",Excess Damage
+r492.glossary.overflow.text,"倒した敵の残りのHPを超えた分。すぐ後ろの敵（いなければ前の敵）に当たる。","Damage beyond the killed enemy's remaining HP. It hits the enemy right behind (or in front, if none)."
+r492.log.overflow,"{name}の余ったダメージが{enemy}に{n}",{name}'s excess damage dealt {n} to {enemy}
+r492.face.pass_shield,"{who}の次の攻撃に【盾砕き】",[Shield Break] on {who}'s next attack

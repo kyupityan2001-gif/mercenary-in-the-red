@@ -579,7 +579,7 @@ battle.formation.hand_plus,"手札 +1","Hand +1"
 battle.formation.energy_plus,"エナジー +1","Energy +1"
 battle.formation.at_least,"{line}人以上","{line}+"
 battle.formation.title_count,"隊列 {count}人","Formation {count}"
-battle.formation.count_short,"{count}人",
+battle.formation.count_short,"{count}人",{count}
 battle.ui.close,"閉じる","Close"
 battle.ui.deck_title,"デッキ（{_deck_size} 枚）","Deck ({_deck_size} card)"
 battle.ui.deck_title.plural,,"Deck ({_deck_size} cards)"
@@ -852,9 +852,9 @@ popup.breakdown,"数字の内訳（今の戦闘）","Number Breakdown (this batt
 popup.terms,"用語","Terms"
 popup.term_row,"[color=#{to_html}]{replace}[/color]　{replace3}","[color=#{to_html}]{replace}[/color]  {replace3}"
 popup.per_tier,"★ごとの数字","Numbers by ★"
-popup.card_only,"カードだけの数字（武器・仕込み・筋力などは入れない）。★を押すと、その★のカードを出す",""
-popup.card_only.brief,カードだけの数字（武器・仕込み・筋力などは入れない）,
-popup.tier_now,"今",""
+popup.card_only,"カードだけの数字（武器・仕込み・筋力などは入れない）。★を押すと、その★のカードを出す","The card's own numbers (without weapons, fittings, Strength, etc.). Press a ★ to show the card at that ★"
+popup.card_only.brief,カードだけの数字（武器・仕込み・筋力などは入れない）,"The card's own numbers (without weapons, fittings, Strength, etc.)"
+popup.tier_now,"今",Now
 popup.no_tier_change,"★ で変わる数字は無い","No numbers change with ★"
 sounds.compare_title,"効果音の聴き比べ","Compare Hit Sounds"
 sounds.compare_note,"武器・重さ・回数を選び、当たった所のボタンを押すと鳴る。録音と合成は下で切り替える。合成は、武器・重さ・当たった所ごとに作り分けた音（113番）。","Pick a weapon, weight, and number of hits, then press where it lands to hear it. Switch between recorded and synth below. Synth sounds are made separately for each weapon, weight, and surface (#113)."
@@ -873,7 +873,7 @@ sounds.music_note,"押すと鳴る。閉じると、元の曲に戻る。","Pres
 sounds.no_track,"（無し: 代わりの曲）"," (none: fallback track)"
 log.title,"戦闘の記録","Battle Log"
 log.note,"新しい順。行を押すと、数字の動きが開く。左の帯: 青＝こちら・赤＝敵","Newest first. Click a row to see the numbers. Left stripe: blue = us, red = enemy"
-log.note.brief,新しい順。,
+log.note.brief,新しい順。,Newest first.
 log.close,"閉じる（L）","Close (L)"
 log.empty,"まだ、何も起きていない。","Nothing has happened yet."
 log.head_start,"戦闘の始め","Start of Battle"
@@ -964,7 +964,7 @@ intro.lines.dead_march,"起きたなら、もう一度眠らせるまでだ","If
 intro.lines.dragon,"山だと思っていた物が、息をしていた","What I took for a mountain was breathing."
 intro.lines.kingdom,"王は、北には近づくなと言った。王は、何も分かっていない","The King said stay away from the north. The King doesn't understand a thing."
 intro.lines.mirror,"見覚えのある顔ばかりだ","Nothing but familiar faces."
-intro.lines.serpent,"地平の先まで、全部こいつだ",
+intro.lines.serpent,"地平の先まで、全部こいつだ","All the way to the horizon, it's all this thing"
 intro.lines.bb_scout_chief,"黒旗の先触れだ。本隊は、もっと黒い","The Black Banner's outriders. The main force is blacker still."
 intro.lines.bb_bannerman,"あの旗を折れば、少しは静かになる","Break that banner and it'll get a little quieter."
 intro.lines.gs_wolf_master,"狼の後ろに、もっと腹を空かせた奴がいる","Behind the wolves is something hungrier."
@@ -998,8 +998,8 @@ battle.log.play,"{user}『{card}』","{user} uses {card}"
 battle.log.play_on,"{user}『{card}』 → {target}","{user} uses {card} on {target}"
 cv.fc.word.dies,"戦死","Dies"
 cv.fc.word.kill,"撃破","Kill"
-cv.fc.word.execute,"倒せる",
-cv.fc.execute,"止めの毒で、すぐ倒せる",
+cv.fc.word.execute,"倒せる",Killable
+cv.fc.execute,"止めの毒で、すぐ倒せる",The finishing poison can kill it right away
 cv.fc.word.stagger,"怯む","Stagger"
 cv.fc.word.cap,"耐える","Endure"
 cv.fc.word.daze,"気絶","Stunned"
@@ -1079,7 +1079,7 @@ battle.msg.siege_empty,"{engine}は弾切れ。あと{n}ターン。","The {engi
 battle.msg.siege_empty.plural,"","The {engine} is Out of Shot. {n} turns to go."
 battle.msg.siege_aim,"大弩で狙う敵を選ぶ。","Pick a foe for the Ballista."
 battle.msg.siege_pick,"使う兵器の札を押す。","Click the engine to use it on."
-battle.msg.siege_pick_raise,"1段上げて込め直す兵器の札を押す。",
+battle.msg.siege_pick_raise,"1段上げて込め直す兵器の札を押す。",Press the siege engine card to raise by 1 and reload.
 battle.msg.siege_pick_replace,"入れ替える兵器の札を押す。","Click the engine to replace."
 battle.msg.tighten_pick,"上げる兵器か柵を押す（右クリックでやめる）。","Click the engine or fence to raise (right-click to cancel)."
 battle.block.no_engine,"攻城兵器が置かれていない。","No siege engine is set up."
@@ -1093,7 +1093,7 @@ battle.siege.wait,"あと{n}ターン","In {n} turn"
 battle.siege.wait.plural,"","In {n} turns"
 battle.siege.head,"{engine}（{stage}/{max}段目）","{engine} (Stage {stage}/{max})"
 battle.siege.ready_line,"撃てる（下のボタンを押す。エナジーは要らない）","Ready (press the button below; no Energy needed)"
-battle.siege.ready_line.brief,撃てる（エナジーは要らない）,
+battle.siege.ready_line.brief,撃てる（エナジーは要らない）,Ready to fire (no Energy needed)
 battle.siege.wait_line,"弾切れ。あと{n}ターンで、自動で込め直す（「弾を込める」「早込め」なら、すぐ）","Out of Shot. Reloads itself in {n} turn (""Load Another Shot"" or ""Quick Reload"" do it at once)"
 battle.siege.wait_line.plural,"","Out of Shot. Reloads itself in {n} turns (""Load Another Shot"" or ""Quick Reload"" do it at once)"
 battle.siege.shot_line,"一撃: {text}","Shot: {text}"
@@ -1106,7 +1106,7 @@ battle.intent.rammed_text,"衝車に打たれて気絶し、次の番を休む�
 battle.msg.siege_volley_aim,"大弩で狙う敵を選ぶ。","Pick a foe for the Ballista."
 battle.siege.wait_short,"あと{n}","In {n}"
 popup.held_row,"保留","Held"
-popup.poison_execute_row,"すぐ倒せる毒（残りHPのN%以上）",
+popup.poison_execute_row,"すぐ倒せる毒（残りHPのN%以上）",Poison that kills outright (N% or more of remaining HP)
 popup.held_yes,"○","Yes"
 popup.held_no,"×","No"
 # 追加要素 309番: 敵の毒への対処
@@ -1190,9 +1190,9 @@ cv.fc.moved,"敵に動かされる","Moved by the enemy"
 cv.fc.word.guess,"目安","Rough"
 battle.fc.moved_note,"敵に位置を動かされる見込み（吹き飛ばす・突撃など）。動いたあとの攻撃は、動いた先の並びで数えている。","Expected to be moved by the enemy (knockback, charge). Later attacks are counted from the new position."
 battle.fc.guess_note,"くじで相手が決まる攻撃（ばらばら）を含む。前から順に 1発ずつ配った目安。","Includes random-target hits (scatter). Rough estimate dealing one hit to each in order."
-battle.msg.watching,"{display_name}は様子を見ている。",""
-battle.skip.watching,"出てきたばかりで、様子を見ていた",""
-battle.msg.breath,"{display_name}は息を整えている。",""
+battle.msg.watching,"{display_name}は様子を見ている。",{display_name} is sizing things up.
+battle.skip.watching,"出てきたばかりで、様子を見ていた","Just arrived, so it was sizing things up"
+battle.msg.breath,"{display_name}は息を整えている。",{display_name} is catching its breath.
 popup.merc_traits,"素質","Traits"
 popup.merc_perks,"特性","Perks"
 popup.merc_cards,"カード（{n}枚）","Cards ({n})"

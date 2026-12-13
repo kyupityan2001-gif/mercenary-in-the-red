@@ -13,10 +13,10 @@ pr.line.next_poison_cut,"次に使う、毒を付けるカード1枚のコスト
 pr.line.hidden_damage,"自分が隠れていれば、さらに＋{n}","If Hidden: +{n} more"
 pr.line.poison_execute,"そのあと、この敵の毒が残りHP以上なら、その敵をすぐ倒す（頭目には効かない）","If its Poison ≥ its HP, it dies (not leaders)"
 pr.line.poison_execute_part,"そのあと、この敵の毒が残りHPの{n}%以上なら、その敵をすぐ倒す（頭目には効かない）","If its Poison ≥ {n}% of its HP, it dies (not leaders)"
-pr.line.poison_execute_half,"そのあと、この敵の毒が残りHPの半分以上なら、その敵をすぐ倒す（頭目には効かない）",
-pr.line.poison_execute_short,"毒≥残りHPならすぐ倒す",
-pr.line.poison_execute_part_short,"毒≥残りHPの{n}%ならすぐ倒す",
-pr.line.poison_execute_half_short,"毒≥残りHPの半分ならすぐ倒す",
+pr.line.poison_execute_half,"そのあと、この敵の毒が残りHPの半分以上なら、その敵をすぐ倒す（頭目には効かない）","Then, if this enemy's Poison is half its remaining HP or more, kill it outright (doesn't work on Leaders)"
+pr.line.poison_execute_short,"毒≥残りHPならすぐ倒す",Kill outright if Poison ≥ remaining HP
+pr.line.poison_execute_part_short,"毒≥残りHPの{n}%ならすぐ倒す",Kill outright if Poison ≥ {n}% of remaining HP
+pr.line.poison_execute_half_short,"毒≥残りHPの半分ならすぐ倒す",Kill outright if Poison ≥ half of remaining HP
 pr.line.poison_level,"敵全員の毒を、いちばん毒の多い敵と同じにする（1体に最大＋{n}）","Raise every foe's Poison to the highest foe's (up to +{n} each)"
 pr.line.poisoned_poison,"毒の付いた敵全員に、毒を{n}付与","Poison {n} to every Poisoned foe"
 pr.line.per_poisoned_draw,"毒の付いた敵1体につき1枚引く（最大{n}枚）","Draw 1 per Poisoned foe (max {n})"

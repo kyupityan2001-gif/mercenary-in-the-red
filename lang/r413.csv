@@ -1,5 +1,5 @@
 key,ja,en
-surrender.no_spare.kind_word,降参しない,
-surrender.no_spare.kind,"HP 1 で止めない: この敵は降参しない（頭目・獣・不死など）",
-surrender.no_spare.map_word,降参2回済み,
-surrender.no_spare.map,"HP 1 で止めない: この地図では、もう降参しない（{max}回まで）",
+surrender.no_spare.kind_word,降参しない,Won't surrender
+surrender.no_spare.kind,"HP 1 で止めない: この敵は降参しない（頭目・獣・不死など）","No stop at 1 HP: this enemy won't surrender (Leaders, beasts, the Dead, etc.)"
+surrender.no_spare.map_word,降参2回済み,2 surrenders used
+surrender.no_spare.map,"HP 1 で止めない: この地図では、もう降参しない（{max}回まで）",No stop at 1 HP: no more surrenders on this map (up to {max})

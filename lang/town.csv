@@ -150,28 +150,28 @@ run.expense_kinds.gear_rent,"借り物の名剣の借り賃","Rent for the borro
 run.expense_kinds.gear_gamble,"博打うちの短剣","Gambler's Dagger"
 run.expense_kinds.other,"そのほか","Other"
 run.difficulty_rules.0,"標準","Standard"
-run.difficulty_rules.1,"日当が 15% 増える",""
-run.difficulty_rules.2,"敵の HP が 5% 増える",""
-run.difficulty_rules.3,"雇う金と、町の治療が 25% 増える",""
-run.difficulty_rules.4,"精鋭の冠が 1つ多い",""
-run.difficulty_rules.5,"敵の攻撃が 5% 増える。ボスの手下も、冠を 1つ持つ精鋭になる",""
-run.difficulty_rules.6,"休息地の「休む」の回復が半分",""
-run.difficulty_rules.7,"戦闘の始めに、山札に疲労が 1枚入る",""
-run.difficulty_rules.8,"ボスの頭目は HP が 25% 多く、HP が半分を切ると怒る（攻撃 ＋20%）",""
-run.difficulty_rules.9,"最初の所持金が 0",""
-run.difficulty_rules.10,"荒れた辺境: 敵の HP がさらに 10%、攻撃がさらに 5% 増える（合わせて HP ＋15%・攻撃 ＋10%）。どの地図の先鋒と中ボスにも、冠が 1つ付く",""
-run.difficulty_rules.11,"野営の雇用の候補が 2人",""
-run.difficulty_rules.12,"危険度 2 の戦闘にも、5回に 1回ほど精鋭が出る（1枚目の地図の 4段目までは無し）",""
-run.difficulty_rules.13,"日当がさらに 10% 増える（合わせて ＋25%）。借金の限度が 4分の3",""
-run.difficulty_rules.14,"敵が物を落としにくい（物を落とす割合の始まりが 1割5分下がる）",""
-run.difficulty_rules.15,"戦乱: 危険度 2〜3 の戦闘に、敵が 1体多く出る（1枚目の地図の 4段目までは無し）",""
-map_screen.early_grace,"序盤の猶予: 精鋭・増えた敵は出ない",""
-run.difficulty_rules.16,"危険度 3 の戦闘に、精鋭が 2体出る",""
-run.difficulty_rules.17,"町の品が 10% 高い",""
-run.difficulty_rules.18,"休息地で選べる物が 1つ減る（「休む」のほかの 1つが、ランダムに出ない）",""
-run.difficulty_rules.19,"戦闘の始めの疲労が 2枚",""
-run.difficulty_rules.20,"神々の試し: 敵の HP がさらに 10%、攻撃がさらに 10% 増える（合わせて HP ＋25%・攻撃 ＋20%）。ボスは HP が 10% 多く、決戦の頭目には冠が 1つ付く",""
-run.difficulty_milestone,"ここから、はっきり難しくなる",""
+run.difficulty_rules.1,"日当が 15% 増える",Wages +15%
+run.difficulty_rules.2,"敵の HP が 5% 増える",Enemy HP +5%
+run.difficulty_rules.3,"雇う金と、町の治療が 25% 増える",Hiring and town healing cost +25%
+run.difficulty_rules.4,"精鋭の冠が 1つ多い",Elites have 1 more Crown
+run.difficulty_rules.5,"敵の攻撃が 5% 増える。ボスの手下も、冠を 1つ持つ精鋭になる",Enemy attack +5%. Boss minions also become Elites with 1 Crown
+run.difficulty_rules.6,"休息地の「休む」の回復が半分","""Rest"" at Rest Sites heals half as much"
+run.difficulty_rules.7,"戦闘の始めに、山札に疲労が 1枚入る",1 Fatigue is added to the draw pile at the start of battle
+run.difficulty_rules.8,"ボスの頭目は HP が 25% 多く、HP が半分を切ると怒る（攻撃 ＋20%）",Boss Leaders have 25% more HP and get enraged below half HP (attack +20%)
+run.difficulty_rules.9,"最初の所持金が 0",Starting gold is 0
+run.difficulty_rules.10,"荒れた辺境: 敵の HP がさらに 10%、攻撃がさらに 5% 増える（合わせて HP ＋15%・攻撃 ＋10%）。どの地図の先鋒と中ボスにも、冠が 1つ付く","Wild Frontier: enemy HP +10% more, attack +5% more (HP +15%, attack +10% in total). Every map's Vanguard and mid-boss gets 1 Crown"
+run.difficulty_rules.11,"野営の雇用の候補が 2人",Only 2 hiring candidates at camp
+run.difficulty_rules.12,"危険度 2 の戦闘にも、5回に 1回ほど精鋭が出る（1枚目の地図の 4段目までは無し）",About 1 in 5 danger-2 battles also has an Elite (none up to row 4 of the 1st map)
+run.difficulty_rules.13,"日当がさらに 10% 増える（合わせて ＋25%）。借金の限度が 4分の3",Wages +10% more (+25% in total). Debt limit ×3/4
+run.difficulty_rules.14,"敵が物を落としにくい（物を落とす割合の始まりが 1割5分下がる）",Enemies drop items less often (starting drop rate −15%)
+run.difficulty_rules.15,"戦乱: 危険度 2〜3 の戦闘に、敵が 1体多く出る（1枚目の地図の 4段目までは無し）",Wars: danger 2–3 battles have 1 extra enemy (none up to row 4 of the 1st map)
+map_screen.early_grace,"序盤の猶予: 精鋭・増えた敵は出ない",Early grace: no Elites or extra enemies
+run.difficulty_rules.16,"危険度 3 の戦闘に、精鋭が 2体出る",Danger-3 battles have 2 Elites
+run.difficulty_rules.17,"町の品が 10% 高い",Town goods cost 10% more
+run.difficulty_rules.18,"休息地で選べる物が 1つ減る（「休む」のほかの 1つが、ランダムに出ない）","1 fewer choice at Rest Sites (one option besides ""Rest"" randomly doesn't appear)"
+run.difficulty_rules.19,"戦闘の始めの疲労が 2枚",2 Fatigue at the start of battle
+run.difficulty_rules.20,"神々の試し: 敵の HP がさらに 10%、攻撃がさらに 10% 増える（合わせて HP ＋25%・攻撃 ＋20%）。ボスは HP が 10% 多く、決戦の頭目には冠が 1つ付く","Gods' Trial: enemy HP +10% more, attack +10% more (HP +25%, attack +20% in total). Bosses have 10% more HP, and the final battle's Leader gets 1 Crown"
+run.difficulty_milestone,"ここから、はっきり難しくなる","From here, it gets noticeably harder"
 run.party_grows,"（あとで増やせる）"," (can be raised later)"
 # ---------- tavern.gd ----------
 tavern.kind_names.ace,"腕利き","Veteran for Hire"
@@ -189,18 +189,18 @@ rest.names.bones,"骨を継ぐ","Set Bones"
 rest.talk_lines.0,"焚き火の前で、{name}と遅くまで話した。","We talked late into the night by the fire, {name} and I."
 rest.talk_lines.1,"{name}が、故郷の話をした。団の誰も知らない話だった。","{name} told a story from home. No one in the company had heard it before."
 rest.talk_lines.2,"{name}と酒を分けた。言葉は少なかったが、それで足りた。","I shared a drink with {name}. Few words, but enough."
-rest.talk_lines.3,"{name}が、昔の戦の話をした。少しだけ、自慢が混じっていた。",
-rest.talk_lines.4,"{name}の古傷の話を聞いた。笑い話にしていたが、目は笑っていなかった。",
-rest.talk_lines.5,"{name}と、明日の天気の話だけをした。それがよかった。",
-rest.talk_lines.6,"{name}が、親の顔をもう思い出せないと言った。俺も、似たようなものだ。",
-rest.talk_lines.7,"{name}に、なぜ傭兵になったのかを聞いた。答えは、三度変わった。",
-rest.talk_lines.8,"{name}が、焚き火に小枝をくべながら、故郷の歌を少しだけ歌った。",
-rest.talk_lines.9,"{name}と、どちらが先に寝るか、黙って張り合った。勝負はつかなかった。",
-rest.talk_lines.10,"{name}が得物を手入れするのを、横で見ていた。手つきで、人となりがわかる。",
-rest.talk_lines.11,"{name}が、昔の仲間の名前を一つずつ挙げた。最後の名前で、声が止まった。",
-rest.talk_lines.12,"{name}に、この団に来て良かったかと聞いた。「まだ分からない」と言われた。",
-rest.talk_lines.13,"{name}と、星を数えた。途中で、どちらも数をごまかした。",
-rest.talk_lines.14,"{name}が、いつか行ってみたい町の話をした。海の見える町だそうだ。",
+rest.talk_lines.3,"{name}が、昔の戦の話をした。少しだけ、自慢が混じっていた。",{name} talked about an old battle. With just a bit of bragging mixed in.
+rest.talk_lines.4,"{name}の古傷の話を聞いた。笑い話にしていたが、目は笑っていなかった。","I heard about {name}'s old wound. They made a joke of it, but their eyes weren't laughing."
+rest.talk_lines.5,"{name}と、明日の天気の話だけをした。それがよかった。",{name} and I talked only about tomorrow's weather. That was nice.
+rest.talk_lines.6,"{name}が、親の顔をもう思い出せないと言った。俺も、似たようなものだ。","{name} said they can't remember their parents' faces anymore. Neither can I, really."
+rest.talk_lines.7,"{name}に、なぜ傭兵になったのかを聞いた。答えは、三度変わった。",I asked {name} why they became a mercenary. The answer changed three times.
+rest.talk_lines.8,"{name}が、焚き火に小枝をくべながら、故郷の歌を少しだけ歌った。","Tossing twigs on the fire, {name} sang a little of a song from home."
+rest.talk_lines.9,"{name}と、どちらが先に寝るか、黙って張り合った。勝負はつかなかった。",{name} and I silently competed over who'd fall asleep first. Nobody won.
+rest.talk_lines.10,"{name}が得物を手入れするのを、横で見ていた。手つきで、人となりがわかる。",I watched {name} tend their weapon. You can tell someone's nature by their hands.
+rest.talk_lines.11,"{name}が、昔の仲間の名前を一つずつ挙げた。最後の名前で、声が止まった。","{name} named old comrades one by one. At the last name, their voice stopped."
+rest.talk_lines.12,"{name}に、この団に来て良かったかと聞いた。「まだ分からない」と言われた。","I asked {name} if they were glad they joined this company. ""Don't know yet,"" they said."
+rest.talk_lines.13,"{name}と、星を数えた。途中で、どちらも数をごまかした。","{name} and I counted stars. Partway through, we both fudged the count."
+rest.talk_lines.14,"{name}が、いつか行ってみたい町の話をした。海の見える町だそうだ。","{name} talked about a town they'd like to visit someday. A town with a view of the sea, apparently."
 # ---------- map_screen.gd ----------
 map_screen.message_start,"行き先を押すと、右の欄に留まる。「ここへ向かう」（すばやく 2回押しても）で進む。右クリックで道すじ。","Click a glowing node to select it, then click again to go. Right-click for the route."
 # ---------- 関数の中の文（6組） ----------
@@ -292,7 +292,7 @@ rest.detail.mend,並か良品の装備 1つを、同じ種類の上質の装備�
 rest.detail.bones,"死者の団だけ。いちばん HP の減った骸骨の傭兵 1人の HP を、最大 HP の 50% 戻す。","Company of the Dead only. The skeleton merc with the most HP lost heals 50% of max HP."
 rest.block.done,"済","Done"
 rest.block.picked,"もう {picks} つ選んだ","Already picked {picks}"
-rest.block.hidden,"この休息地には無い（難しさ 18）",""
+rest.block.hidden,"この休息地には無い（難しさ 18）",Not available at this Rest Site (Hardship 18)
 rest.block.no_rest,"不休の誓い","Oath of No Rest"
 rest.block.no_hurt,"HP の減った者がいない","No one is hurt"
 rest.block.undead,"骸骨は治らない","Skeletons don't heal"
@@ -340,8 +340,8 @@ setup.hidden_origin,"隠された出自\n{text}","Hidden Origin\n{text}"
 setup.hidden_origin_name,"？？？（隠された出自）","??? (Hidden Origin)"
 setup.unlock_condition,"開く条件: {text}","To unlock: {text}"
 setup.rule,"決まり: {rule}","Rule: {rule}"
-setup.trial_mark,"（お試し中）",
-setup.trial_line,"お試し中: バランスはまだ調整中。感想歓迎。",
+setup.trial_mark,"（お試し中）",(trial)
+setup.trial_line,"お試し中: バランスはまだ調整中。感想歓迎。",Trial: balance is still being tuned. Feedback welcome.
 setup.origin_tip,"{name}\n{text}\n\n特別な決まり: {rule}","{name}\n{text}\n\nSpecial rule: {rule}"
 setup.none,"なし","None"
 setup.start_gold,"最初の所持金","Starting gold"
@@ -699,23 +699,23 @@ map_screen.shortcut_yes,"抜け道で進む","Take the Shortcut"
 map_screen.quest_lost_word,"依頼","Job"
 quest.no_road,"依頼「{name}」: 行き先を通り過ぎた。罰なしで消えた。","Job ""{name}"": you passed its destination. Dropped with no penalty."
 quest.lost_by,"この道を行くと、依頼「{name}」が消える（行き先を通り過ぎる。罰なし）","This road passes Job ""{name}"" by (dropped, no penalty)"
-quest.need_way,"この道を行くと、依頼「{name}」へは抜け道が要る（今 {count}）",
-quest.poster.where_side,"{steps}マス先・{side}の{kind} {skulls}",
-quest.poster.need_way,"（抜け道が要る）",
-quest.poster.need_way_note,"線ではつながっていない。抜け道で寄れる（今 {count}）。",
-quest.side.left,"左寄り",
-quest.side.middle,"真ん中",
-quest.side.right,"右寄り",
-quest.map.button,"地図で見る",
-quest.map.button_short,"地図",
-quest.map.button_tip,この依頼の行き先を、地図で見る,
-quest.map.here,"今いる所",
-quest.map.target,"行き先",
-quest.map.dest,"届け先",
-quest.map.legend,"光る輪が行き先。明るい線が、今いる所からの道。",
-quest.map.no_line,"線ではつながっていない。抜け道で寄れる（今 {count}）。",
-quest.map.no_spot,"この依頼は、地図の行き先を指さない。",
-quest.map.row_tip,"押すと、行き先を地図で見る",
+quest.need_way,"この道を行くと、依頼「{name}」へは抜け道が要る（今 {count}）","Taking this road means you'll need a shortcut to reach the quest ""{name}"" (you have {count})"
+quest.poster.where_side,"{steps}マス先・{side}の{kind} {skulls}",{steps} spaces ahead · {kind} on the {side} {skulls}
+quest.poster.need_way,"（抜け道が要る）",(shortcut needed)
+quest.poster.need_way_note,"線ではつながっていない。抜け道で寄れる（今 {count}）。",Not connected by a line. You can reach it by shortcut (you have {count}).
+quest.side.left,"左寄り",left
+quest.side.middle,"真ん中",middle
+quest.side.right,"右寄り",right
+quest.map.button,"地図で見る",View on Map
+quest.map.button_short,"地図",Map
+quest.map.button_tip,この依頼の行き先を、地図で見る,View this quest's destination on the map
+quest.map.here,"今いる所",You are here
+quest.map.target,"行き先",Destination
+quest.map.dest,"届け先",Delivery point
+quest.map.legend,"光る輪が行き先。明るい線が、今いる所からの道。",The glowing ring is the destination. The bright line is the road from where you are.
+quest.map.no_line,"線ではつながっていない。抜け道で寄れる（今 {count}）。",Not connected by a line. You can reach it by shortcut (you have {count}).
+quest.map.no_spot,"この依頼は、地図の行き先を指さない。",This quest doesn't point to a place on the map.
+quest.map.row_tip,"押すと、行き先を地図で見る",Press to view the destination on the map
 quest.with_shortcut,"　{text}"," {text}"
 quest.poster.shortcut,"・抜け道 1",", 1 Shortcut"
 quest.detail.shortcut,"成し遂げると、抜け道を 1つ（届け先の土地の者に道を聞く）。","On success, gain 1 Shortcut (the locals there show you a path)."

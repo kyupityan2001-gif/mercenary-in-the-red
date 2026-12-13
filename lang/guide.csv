@@ -466,7 +466,7 @@ guide.shelf.name,"〇〇","So-and-so"
 guide.shelf.goods,"塩","Salt"
 guide.shelf.town,"鍛冶町","Smithton"
 guide.oath_part,"と「誓い」"," and ""Oath"""
-guide.oath_more,"誓いは、自分で付ける縛りだ。守り抜けば、勲章がもらえて、名声も増える。",
+guide.oath_more,"誓いは、自分で付ける縛りだ。守り抜けば、勲章がもらえて、名声も増える。",An Oath is a restriction you put on yourself. Keep it to the end and you earn a Medal and more Renown.
 guide.other_town,"よその町","another town"
 guide.unmet_row,"[color=#8a8f9c]{title}　（まだ出会っていない）[/color]","[color=#8a8f9c]{title}  (not met yet)[/color]"
 guide.help_default,"操作","Controls"
@@ -527,23 +527,23 @@ guide.tip.advance.title,"前へ・後ろへ","Forward and Back"
 guide.tip.advance.text,"その札は「何マス前へ」「何マス後ろへ」動く。**書いた数だけ全部動けりゃ、おまけが付く。** 先頭に近けりゃ前へは進めん。カーソルを合わせりゃ、今の位置で何マス動けて、何ダメージかが出る。","That card says ""Advance N"" or ""Fall back N"". **Move the full distance and you get a bonus.** You can't advance far if you're already near the front. Hover over it to see how far you can move from here, and the damage."
 guide.tip.dojo.title,"修練場と転職","The Training Yard"
 guide.tip.dojo.text,"修練場だ。**金を払えば、誰でも技を教われる。** 一番上の「転職」なら、★2 からの奴の道を、同じ系統の別の道に替えられる。別の系統には替えられんし、選んだ札は選び直しだ。","The Training Yard. **Pay, and anyone can learn a technique.** The ""Change Path"" button at the top swaps a ★2-or-higher merc to another path in the same line. You can't switch lines, and the picks get made over."
-guide.tip.lasting.title,"持続",
-guide.tip.lasting.text,"その札は【持続】だ。**使えば場に残って、この戦いのあいだ、ずっと効く。** 持ち主の足元の、この印がそれだ。持ち主が倒れりゃ、消えちまう。",
-guide.tip.egg_thief.title,"卵狙い",
-guide.tip.egg_thief.text,"あいつは卵狙いだ。**俺たちを殴ってはこねえが、毎ターン卵に 6 食らわせる。** 卵の HP が 0 で割れる。真っ先に仕留めるか、卵にブロックを張れ。",
-guide.tip.cursed_blade.title,"呪いの剣",
-guide.tip.cursed_blade.text,"その剣は、血を欲しがる。**{name}がとどめを刺すたびに、最大 HP を吸って育つ。** 吸い尽くされりゃ、剣に食われるぞ。",
-guide.tip.smithy.title,"鍛冶屋",
-guide.tip.smithy.text,"装備が余ってきたな。**同じ格の装備を 3つ持っていけば、鍛冶屋で別の物に打ち直すか、1つ上の格にまとめられる。** 鍛冶屋は、町の店の中だ。",
-guide.tip.boss_trick.title,"頭目の仕掛け",
-guide.tip.boss_trick.text,"頭目は、それぞれ厄介な仕掛けを持っている。**印にカーソルを合わせれば、中身が読める。** 読んでから、どう崩すか決めろ。",
-guide.tip.card_cap.title,"札の上限",
-guide.tip.card_cap.text,"{name}の札が増えてきたな。**1人が持てる札は {limit}枚までだ。** 越えたら、1枚選んで捨てることになる。傭兵の札の「何枚／{limit}」を見ておけ。",
-guide.tip.wager.title,"名声を賭ける",
-guide.tip.wager.text,"「名声を賭ける」では、今回の挑戦で入る名声を賭けられる。**目標に届けば、入る名声が増える。** 届かなければ、入る名声が減ることもある。今まで貯めた名声は減らない。",
-guide.tip.exhausted.title,"疲れ切った",
-guide.tip.exhausted.text,"疲れが溜まりすぎた。**デッキの半分以上が疲労だと、疲労を引くたびに、先頭の奴が HP を失う。** 長引かせずに片を付けろ。",
-guide.secret_title,"？？？",
+guide.tip.lasting.title,"持続",Lasting
+guide.tip.lasting.text,"その札は【持続】だ。**使えば場に残って、この戦いのあいだ、ずっと効く。** 持ち主の足元の、この印がそれだ。持ち主が倒れりゃ、消えちまう。","That card's [Lasting]. **Play it and it stays on the field, working for the rest of the battle.** This mark at its owner's feet is the one. If the owner falls, it's gone."
+guide.tip.egg_thief.title,"卵狙い",Egg Thief
+guide.tip.egg_thief.text,"あいつは卵狙いだ。**俺たちを殴ってはこねえが、毎ターン卵に 6 食らわせる。** 卵の HP が 0 で割れる。真っ先に仕留めるか、卵にブロックを張れ。","That one's an egg thief. **It won't hit us, but it hits the egg for 6 every turn.** The egg cracks at 0 HP. Take it out first, or put Block on the egg."
+guide.tip.cursed_blade.title,"呪いの剣",Cursed Blade
+guide.tip.cursed_blade.text,"その剣は、血を欲しがる。**{name}がとどめを刺すたびに、最大 HP を吸って育つ。** 吸い尽くされりゃ、剣に食われるぞ。","That sword wants blood. **Every time {name} lands a finishing blow, it drinks max HP and grows.** Get drained dry and the sword eats you."
+guide.tip.smithy.title,"鍛冶屋",Smithy
+guide.tip.smithy.text,"装備が余ってきたな。**同じ格の装備を 3つ持っていけば、鍛冶屋で別の物に打ち直すか、1つ上の格にまとめられる。** 鍛冶屋は、町の店の中だ。","Gear's piling up. **Take 3 pieces of the same grade to the smithy and you can reforge them into something else, or combine them into one of the next grade up.** The smithy's among the town shops."
+guide.tip.boss_trick.title,"頭目の仕掛け",Leader's Tricks
+guide.tip.boss_trick.text,"頭目は、それぞれ厄介な仕掛けを持っている。**印にカーソルを合わせれば、中身が読める。** 読んでから、どう崩すか決めろ。","Every Leader has some nasty trick. **Hover over the mark to read what it does.** Read it, then decide how to break it."
+guide.tip.card_cap.title,"札の上限",Card Limit
+guide.tip.card_cap.text,"{name}の札が増えてきたな。**1人が持てる札は {limit}枚までだ。** 越えたら、1枚選んで捨てることになる。傭兵の札の「何枚／{limit}」を見ておけ。","{name}'s cards are piling up. **One person can hold up to {limit} cards.** Go over and you'll have to pick one to throw away. Keep an eye on ""N/{limit}"" on the mercenary's cards."
+guide.tip.wager.title,"名声を賭ける",Wager Renown
+guide.tip.wager.text,"「名声を賭ける」では、今回の挑戦で入る名声を賭けられる。**目標に届けば、入る名声が増える。** 届かなければ、入る名声が減ることもある。今まで貯めた名声は減らない。","With ""Wager Renown"" you can bet the Renown you'll earn this run. **Reach the goal and you earn more Renown.** Fall short and you may earn less. Renown you've already saved never goes down."
+guide.tip.exhausted.title,"疲れ切った",Exhausted
+guide.tip.exhausted.text,"疲れが溜まりすぎた。**デッキの半分以上が疲労だと、疲労を引くたびに、先頭の奴が HP を失う。** 長引かせずに片を付けろ。","Too much Fatigue built up. **With Fatigue making up half your deck or more, the front one loses HP every time you draw Fatigue.** Finish it before it drags on."
+guide.secret_title,"？？？",???
 guide.help.battle.1.13,"右上の「道具袋」: 戦闘で使える品（3つまで）。押して使う（エナジー無し。相手を選ぶ物は、押してから相手を押す。右クリックでやめる）。","""Pouch"" at the top left: items usable in battle (up to 3). Click to use (no Energy; if it needs a target, click it and then the target; right-click to cancel)."
 guide.help.battle.1.14,"罠のカードを選ぶと、置ける敵のマスが光る。押して置く。「増し締め」は、上げる兵器か柵を押して選ぶ。","Pick a trap card and the enemy tiles you can use light up (empty tiles behind their line show a faint frame). Click one to set it. ""Tighten the Bolts"" asks you to click the engine or fence to raise."
 guide.help.camp.1.11,"町の修練場: 教わる技（金・素材・装備・戦功のどれかで払う）と、いちばん上の「転職」（同じ系統の中で道を替える）。積み荷がいっぱいで新しい荷が入るときは、古い荷を売って積み替えられる。","Town Training Yard: learn techniques (pay with gold, materials, gear or Merit) and ""Change Path"" at the top (switch to another path in the same line). If your Cargo is full when a new load comes in, you can sell an old load to make room."
@@ -561,23 +561,23 @@ glossary.job_change.text,"★2 以上の傭兵の道を、同じ系統の別の�
 glossary.assassinate.name,"暗殺","Assassinate"
 glossary.assassinate.text,"隠れているときに使う攻撃の、最初の 1発が 2倍になる（1ターンに 1回まで）。短剣の道の傭兵の生まれつき（★2 で短剣の道を選んだときから）。【背後】の 2倍などとは、増える分を足し合わせる（2倍と 2倍で 3倍）。攻撃しても隠れは解けない。","Innate to Dagger Path mercs (from choosing the path at ★2). An attack used while Hidden deals double on its first hit (once per turn). Stacks with [Behind] doubles by adding the extra (2x and 2x make 3x). Attacking does not end Hide."
 # 追加要素 409番: 用語の説明を分けた・足した
-glossary.fence_level.name,"柵の段",
-glossary.fence_level.text,"「増し締め」で、選んだ柵の段が上がる。段 2 で HP 1.5倍・殴った敵に 3、段 3 でターンの始めに HP 4 戻り・殴った敵に 6。段は柵ごとに 3段まで。新しく置いた柵は段 1。",
-glossary.powder_keg_more.name,"火薬樽（くわしく）",
-glossary.powder_keg_more.text,"付けられるのは前から 2番目まで（どの敵にも付けられると書いた物は、どこでも）。爆ぜるきっかけは、誰の攻撃でもダメージでもよい（全体攻撃・両隣へのダメージ・兵器・罠・ほかの樽も）。攻撃で爆ぜるときは、その攻撃のダメージが入ってから。両隣は、攻撃を始めたときの並びで決まる。途中で敵が倒れても押されても変わらない。大樽の【鎧砕き】は装甲に足し合わせて 2倍。置いた傭兵の筋力と腕の鍛錬が乗る（置いたときの数）。敵の札に、樽の印と爆ぜたときのダメージが出る。倒れた隣には当たらず、その先の敵にも届かない。",
-glossary.bare_hits.name,"守りなしの回数",
-glossary.bare_hits.text,"「守りなしなら N回」の回数は、カードを使ったとき（最初の1発の前）に決まる。途中でブロックや装甲を削りきっても増えない。",
-glossary.deep_poison.name,"減らない毒",
-glossary.deep_poison.text,"毒と同じく、付いた者のターンの初めに HP を失わせる。この戦闘のあいだ、数字は減らない。",
-glossary.endless.name,果てなき連戦,
-glossary.endless.text,"最後の戦いのあとに選べる連戦。敵は物を落とさない。勝つたびに少しの金が入る。5戦ごとの小休止に商人が来る。",
-glossary.smithy.name,鍛冶屋,
-glossary.smithy.text,"等級のそろった装備を 3つ選んで、鍛え直す（同じ等級の別の装備 1つ。武器は武器、防具は防具から。剣・槍・軽い鎧などの種類を選ぶと、その種類の中からくじ）か、合わせる（1つ上の等級の装備 1つ。何ができるかは、くじ）。できる物は、今の団のだれかが使える物から。身に付けている物も材料にできる（外れて無くなる）。名品 3つ → 逸品は、1回の挑戦で 1度だけ。鍛え直しの金: 並 {r0}・良品 {r1}・上質 {r2}・名品 {r3}。合わせる金: （できる等級の店の値段 − 材料 3つの売値）の {percent}%（{min} より安くしない）。逸品・遺物・専用の物は材料にできない。",
-guide.tip.fit_got.title,"仕込みを手に入れた",
-guide.tip.fit_got.text,"仕込みを手に入れたな。そいつは**光っている「仕込み」のボタンから、傭兵の札に付けて、ずっと強くできる。** 誰のどの札に付けるかは、よく考えろ。",
-guide.tag.play_hand,"① 札",
-guide.tag.play_energy,"② 使える分",
-guide.tag.fit_row,"① 仕込み",
-guide.tag.fit_sell,"② 売る",
-guide.tag.siege_fire,"① 撃つ",
-guide.tag.siege_engine,"② 兵器",
+glossary.fence_level.name,"柵の段",Fence Level
+glossary.fence_level.text,"「増し締め」で、選んだ柵の段が上がる。段 2 で HP 1.5倍・殴った敵に 3、段 3 でターンの始めに HP 4 戻り・殴った敵に 6。段は柵ごとに 3段まで。新しく置いた柵は段 1。","""Tighten"" raises the chosen fence's level. Level 2: HP ×1.5, deals 3 to enemies that hit it. Level 3: restores 4 HP at turn start, deals 6 to enemies that hit it. Up to level 3 per fence. Newly placed fences start at level 1."
+glossary.powder_keg_more.name,"火薬樽（くわしく）",Powder Keg (details)
+glossary.powder_keg_more.text,"付けられるのは前から 2番目まで（どの敵にも付けられると書いた物は、どこでも）。爆ぜるきっかけは、誰の攻撃でもダメージでもよい（全体攻撃・両隣へのダメージ・兵器・罠・ほかの樽も）。攻撃で爆ぜるときは、その攻撃のダメージが入ってから。両隣は、攻撃を始めたときの並びで決まる。途中で敵が倒れても押されても変わらない。大樽の【鎧砕き】は装甲に足し合わせて 2倍。置いた傭兵の筋力と腕の鍛錬が乗る（置いたときの数）。敵の札に、樽の印と爆ぜたときのダメージが出る。倒れた隣には当たらず、その先の敵にも届かない。","Can be attached up to the 2nd from the front (anywhere, for ones that say any enemy). Any attack or damage from anyone sets it off (including attacks on all, damage to both neighbors, siege engines, Traps and other kegs). When an attack sets it off, it blows after that attack's damage lands. Neighbors are decided by the lineup when the attack began, unchanged even if enemies fall or get pushed midway. A large keg's [Armor Break] adds to Armor damage ×2. The placing mercenary's Strength and Arm Drill apply (as of placement). The enemy's card shows the keg mark and its blast damage. It doesn't hit a fallen neighbor, nor reach past it."
+glossary.bare_hits.name,"守りなしの回数",Unguarded Hits
+glossary.bare_hits.text,"「守りなしなら N回」の回数は、カードを使ったとき（最初の1発の前）に決まる。途中でブロックや装甲を削りきっても増えない。","The count for ""N times if unguarded"" is set when the card is played (before the first hit). Stripping Block or Armor midway doesn't add more."
+glossary.deep_poison.name,"減らない毒",Lasting Poison
+glossary.deep_poison.text,"毒と同じく、付いた者のターンの初めに HP を失わせる。この戦闘のあいだ、数字は減らない。","Like Poison, makes the bearer lose HP at the start of their turn. The number doesn't go down for this battle."
+glossary.endless.name,果てなき連戦,Endless Gauntlet
+glossary.endless.text,"最後の戦いのあとに選べる連戦。敵は物を落とさない。勝つたびに少しの金が入る。5戦ごとの小休止に商人が来る。",A gauntlet you can choose after the final battle. Enemies drop nothing. Each win brings a little gold. A merchant comes at the short break every 5 battles.
+glossary.smithy.name,鍛冶屋,Smithy
+glossary.smithy.text,"等級のそろった装備を 3つ選んで、鍛え直す（同じ等級の別の装備 1つ。武器は武器、防具は防具から。剣・槍・軽い鎧などの種類を選ぶと、その種類の中からくじ）か、合わせる（1つ上の等級の装備 1つ。何ができるかは、くじ）。できる物は、今の団のだれかが使える物から。身に付けている物も材料にできる（外れて無くなる）。名品 3つ → 逸品は、1回の挑戦で 1度だけ。鍛え直しの金: 並 {r0}・良品 {r1}・上質 {r2}・名品 {r3}。合わせる金: （できる等級の店の値段 − 材料 3つの売値）の {percent}%（{min} より安くしない）。逸品・遺物・専用の物は材料にできない。","Choose 3 pieces of gear of the same grade to reforge (into 1 other piece of the same grade — weapon from weapons, armor from armor; choose a type like sword, spear or light armor to roll within that type) or combine (into 1 piece one grade higher, rolled at random). Results are from what someone in the current Company can use. Equipped gear can be used as material too (it comes off and is gone). 3 Renowned → 1 Masterpiece only once per run. Reforge cost: Common {r0} · Good {r1} · Fine {r2} · Renowned {r3}. Combine cost: {percent}% of (shop price of the result grade − sell price of the 3 materials), at least {min}. Masterpieces, Relics and signature items can't be used as material."
+guide.tip.fit_got.title,"仕込みを手に入れた",Got a Fitting
+guide.tip.fit_got.text,"仕込みを手に入れたな。そいつは**光っている「仕込み」のボタンから、傭兵の札に付けて、ずっと強くできる。** 誰のどの札に付けるかは、よく考えろ。","You got a Fitting. **Use the glowing ""Fitting"" button to attach it to a mercenary's card and make it stronger for good.** Think hard about whose card gets it."
+guide.tag.play_hand,"① 札",① Cards
+guide.tag.play_energy,"② 使える分",② Available
+guide.tag.fit_row,"① 仕込み",① Fittings
+guide.tag.fit_sell,"② 売る",② Sell
+guide.tag.siege_fire,"① 撃つ",① Fire
+guide.tag.siege_engine,"② 兵器",② Engine

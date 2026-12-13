@@ -1,154 +1,154 @@
 key,ja,en
 # 追加要素 416番: 逸品を持つ精鋭（MasterFoes）
-mf.label,"逸品持ち",
+mf.label,"逸品持ち",Masterpiece Holder
 mf.tip,"逸品「{item}」: {turn}ターン目に『{tech}』を使う。
 {tech}: {text}
-HP 1.3倍・冠 ＋1。倒すと必ず手に入る。",
-mf.tip_plain,"逸品「{item}」を持っている（HP 1.3倍・冠 ＋1）。倒すと必ず手に入る。",
-mf.banner,"逸品『{item}』── {tech}",
-mf.popup_title,"逸品",
-mf.popup_line,"逸品: {item}／技: {tech}（{turn}ターン目）",
-mf.popup_plain,"逸品: {item}（技は 2枚目の地図から）",
-mf.popup_used,"（もう使った）",
-mf.msg.repair,"{display_name}の装甲が、元に戻った。",
-mf.msg.smash,"{display_name}が、柵を全部打ち壊した。",
-mf.msg.cleanse,"{display_name}の旗のもとで、仲間の弱体と脆弱が消えた。",
-mf.msg.heal,"{display_name}のもとで、仲間の HP が {n} 戻った。",
-mf.msg.poison,"{display_name}が、傭兵全員に毒を回した。",
-mf.msg.reflect,"{display_name}は、渦の守りで構えた。",
-mf.log.rushed,"{display_name}が、先頭へ駆け出した。",
-mf.log.reflect,"{display_name}の渦の守りで、{merc}に {n} 返った。",
-mf.unbroken_plate.name,"不壊",
-mf.unbroken_plate.text,"自分の装甲を最初の数まで戻す／次の自分の番まで、受けるダメージ半分",
-mf.dragon_scale.name,"竜の鱗",
-mf.dragon_scale.text,"自分に {block}ブロック・トゲ 3",
-mf.headsman_axe.name,"首狩り",
-mf.headsman_axe.text,"1人に {damage}ダメージ（HP が半分以下の傭兵なら 2倍）",
-mf.kings_bow.name,"王の狩り",
-mf.kings_bow.text,"いちばん後ろの傭兵に {damage}ダメージ×2回",
-mf.giant_spear.name,"巨人殺し",
-mf.giant_spear.text,"前 2人に {damage}ダメージ（堅牢を無視）",
-mf.thief_cloak.name,"闇に紛れる",
-mf.thief_cloak.text,"回避を 2得る",
-mf.veteran_shield.name,"百戦の構え",
-mf.veteran_shield.text,"敵の全員に {allies_block}ブロック",
-mf.nameless_blade.name,"三段斬り",
-mf.nameless_blade.text,"1人に {damage}ダメージ×3回",
-mf.ambush_dagger.name,"闇討ち",
-mf.ambush_dagger.text,"1人に {damage}ダメージ（貫通: ブロックも装甲も素通り）",
-mf.castle_mallet.name,"打ち壊し",
-mf.castle_mallet.text,"柵を全部壊す（柵が無ければ、先頭に {damage}ダメージ）",
-mf.unfallen_banner.name,"旗のもとへ",
-mf.unfallen_banner.text,"敵の全員の弱体・脆弱を消し、筋力 2",
-mf.charge_lance.name,"駆け出し",
-mf.charge_lance.text,"先頭へ出て、先頭の傭兵に {damage}ダメージ",
-mf.siege_crossbow.name,"城門射ち",
-mf.siege_crossbow.text,"1人に {damage}ダメージ（貫通: ブロックも装甲も素通り）",
-mf.viper_fang.name,"毒を回す",
-mf.viper_fang.text,"傭兵全員に毒 {poison_spread}（もう毒がある傭兵は、毒が 2倍）",
-mf.mirror_mail.name,"我が身に受けよ",
-mf.mirror_mail.text,"自分に {block}ブロック／次のこちらのターン、両隣を狙う 1体狙いの攻撃も、この敵が受ける",
-mf.spiral_shield.name,"渦の守り",
-mf.spiral_shield.text,"自分に {block}ブロック／次の自分の番まで、受けた近接の攻撃の半分を返す",
-mf.rustless_sword.name,"錆びぬ刃",
-mf.rustless_sword.text,"1人に {damage}ダメージ×2回（ブロックを無視）",
-mf.martyr_mail.name,"殉死の誓い",
-mf.martyr_mail.text,"敵の全員の HP を {heal_all}回復",
-mf.earth_splitter.name,"地割れ",
-mf.earth_splitter.text,"前 2人に {damage}ダメージ（鎧砕き）",
-mf.ram_head.name,"破城",
-mf.ram_head.text,"先頭に {damage}ダメージ（柵があれば、柵に 2倍）",
-mf.wp_moon_bow.name,"月影の三矢",
-mf.wp_moon_bow.text,"1人に {damage}ダメージ×3回",
-mf.wp_night_shriek.name,"喉を裂く",
-mf.wp_night_shriek.text,"1人に {damage}ダメージ・出血 4",
-mf.wp_master_square.name,"一夜城",
-mf.wp_master_square.text,"自分に {block}ブロック",
-mf.ar_night_wind.name,"夜風",
-mf.ar_night_wind.text,"回避を 2得る",
-mf.ar_old_warrior.name,"古強者の意地",
-mf.ar_old_warrior.text,"次の自分の番まで、受けるダメージ半分・筋力 2",
-status.brace.enemy_text,"受ける攻撃のダメージが半分になる。\n自分の番が来ると消える。",
-status.bleed.ally_text,"敵の攻撃で HP を失うたびに、さらに数字ぶん HP を失う（1発ごと）。\n付いた次のターンから、こちらのターンの始めに半分になる（切り捨て）。",
+HP 1.3倍・冠 ＋1。倒すと必ず手に入る。","Masterpiece ""{item}"": uses ""{tech}"" on turn {turn}.\n{tech}: {text}\nHP ×1.3, Crown +1. Always obtained when defeated."
+mf.tip_plain,"逸品「{item}」を持っている（HP 1.3倍・冠 ＋1）。倒すと必ず手に入る。","Holds the Masterpiece ""{item}"" (HP ×1.3, Crown +1). Always obtained when defeated."
+mf.banner,"逸品『{item}』── {tech}","Masterpiece ""{item}"" — {tech}"
+mf.popup_title,"逸品",Masterpiece
+mf.popup_line,"逸品: {item}／技: {tech}（{turn}ターン目）",Masterpiece: {item} / Technique: {tech} (turn {turn})
+mf.popup_plain,"逸品: {item}（技は 2枚目の地図から）",Masterpiece: {item} (Technique from the 2nd map on)
+mf.popup_used,"（もう使った）",(already used)
+mf.msg.repair,"{display_name}の装甲が、元に戻った。",{display_name}'s Armor was restored.
+mf.msg.smash,"{display_name}が、柵を全部打ち壊した。",{display_name} smashed every fence.
+mf.msg.cleanse,"{display_name}の旗のもとで、仲間の弱体と脆弱が消えた。","Under {display_name}'s banner, its allies' Weak and Vulnerable vanished."
+mf.msg.heal,"{display_name}のもとで、仲間の HP が {n} 戻った。","Under {display_name}, its allies recovered {n} HP."
+mf.msg.poison,"{display_name}が、傭兵全員に毒を回した。",{display_name} spread Poison to all mercenaries.
+mf.msg.reflect,"{display_name}は、渦の守りで構えた。",{display_name} braced behind the Spiral Guard.
+mf.log.rushed,"{display_name}が、先頭へ駆け出した。",{display_name} dashed to the front.
+mf.log.reflect,"{display_name}の渦の守りで、{merc}に {n} 返った。",{display_name}'s Spiral Guard returned {n} to {merc}.
+mf.unbroken_plate.name,"不壊",Unbreakable
+mf.unbroken_plate.text,"自分の装甲を最初の数まで戻す／次の自分の番まで、受けるダメージ半分",Restore own Armor to its starting amount / Halve damage taken until its next turn
+mf.dragon_scale.name,"竜の鱗",Dragon Scale
+mf.dragon_scale.text,"自分に {block}ブロック・トゲ 3",{block} Block and Thorns 3 to self
+mf.headsman_axe.name,"首狩り",Headhunt
+mf.headsman_axe.text,"1人に {damage}ダメージ（HP が半分以下の傭兵なら 2倍）",{damage} damage to 1 (×2 vs a mercenary at half HP or less)
+mf.kings_bow.name,"王の狩り",King's Hunt
+mf.kings_bow.text,"いちばん後ろの傭兵に {damage}ダメージ×2回",{damage} damage ×2 to the rearmost mercenary
+mf.giant_spear.name,"巨人殺し",Giantslayer
+mf.giant_spear.text,"前 2人に {damage}ダメージ（堅牢を無視）",{damage} damage to the front 2 (ignores Sturdy)
+mf.thief_cloak.name,"闇に紛れる",Melt into Darkness
+mf.thief_cloak.text,"回避を 2得る",Gain Dodge 2
+mf.veteran_shield.name,"百戦の構え",Hundred-Battle Stance
+mf.veteran_shield.text,"敵の全員に {allies_block}ブロック",{allies_block} Block to all enemies
+mf.nameless_blade.name,"三段斬り",Triple Cut
+mf.nameless_blade.text,"1人に {damage}ダメージ×3回",{damage} damage ×3 to 1
+mf.ambush_dagger.name,"闇討ち",Ambush
+mf.ambush_dagger.text,"1人に {damage}ダメージ（貫通: ブロックも装甲も素通り）",{damage} damage to 1 (Pierce: passes through Block and Armor)
+mf.castle_mallet.name,"打ち壊し",Smash Down
+mf.castle_mallet.text,"柵を全部壊す（柵が無ければ、先頭に {damage}ダメージ）","Destroy all fences (if none, {damage} damage to the front)"
+mf.unfallen_banner.name,"旗のもとへ",To the Banner
+mf.unfallen_banner.text,"敵の全員の弱体・脆弱を消し、筋力 2","Remove Weak and Vulnerable from all enemies, and Strength 2"
+mf.charge_lance.name,"駆け出し",Dash Forward
+mf.charge_lance.text,"先頭へ出て、先頭の傭兵に {damage}ダメージ","Move to the front, {damage} damage to the front mercenary"
+mf.siege_crossbow.name,"城門射ち",Gatebreaker Shot
+mf.siege_crossbow.text,"1人に {damage}ダメージ（貫通: ブロックも装甲も素通り）",{damage} damage to 1 (Pierce: passes through Block and Armor)
+mf.viper_fang.name,"毒を回す",Spread Poison
+mf.viper_fang.text,"傭兵全員に毒 {poison_spread}（もう毒がある傭兵は、毒が 2倍）",Poison {poison_spread} to all mercenaries (mercenaries already poisoned get their Poison doubled)
+mf.mirror_mail.name,"我が身に受けよ",Take It Upon Me
+mf.mirror_mail.text,"自分に {block}ブロック／次のこちらのターン、両隣を狙う 1体狙いの攻撃も、この敵が受ける","{block} Block to self / On your next turn, single-target attacks aimed at its neighbors also hit this enemy"
+mf.spiral_shield.name,"渦の守り",Spiral Guard
+mf.spiral_shield.text,"自分に {block}ブロック／次の自分の番まで、受けた近接の攻撃の半分を返す","{block} Block to self / Until its next turn, returns half of melee attack damage taken"
+mf.rustless_sword.name,"錆びぬ刃",Rustless Edge
+mf.rustless_sword.text,"1人に {damage}ダメージ×2回（ブロックを無視）",{damage} damage ×2 to 1 (ignores Block)
+mf.martyr_mail.name,"殉死の誓い",Martyr's Oath
+mf.martyr_mail.text,"敵の全員の HP を {heal_all}回復",Heal all enemies for {heal_all} HP
+mf.earth_splitter.name,"地割れ",Earthsplitter
+mf.earth_splitter.text,"前 2人に {damage}ダメージ（鎧砕き）",{damage} damage to the front 2 (Armor Break)
+mf.ram_head.name,"破城",Battering Ram
+mf.ram_head.text,"先頭に {damage}ダメージ（柵があれば、柵に 2倍）",{damage} damage to the front (×2 to a fence if there is one)
+mf.wp_moon_bow.name,"月影の三矢",Three Moonshadow Arrows
+mf.wp_moon_bow.text,"1人に {damage}ダメージ×3回",{damage} damage ×3 to 1
+mf.wp_night_shriek.name,"喉を裂く",Slit the Throat
+mf.wp_night_shriek.text,"1人に {damage}ダメージ・出血 4",{damage} damage and Bleed 4 to 1
+mf.wp_master_square.name,"一夜城",Overnight Castle
+mf.wp_master_square.text,"自分に {block}ブロック",{block} Block to self
+mf.ar_night_wind.name,"夜風",Night Wind
+mf.ar_night_wind.text,"回避を 2得る",Gain Dodge 2
+mf.ar_old_warrior.name,"古強者の意地",Old Warrior's Pride
+mf.ar_old_warrior.text,"次の自分の番まで、受けるダメージ半分・筋力 2","Until its next turn, halve damage taken, and Strength 2"
+status.brace.enemy_text,"受ける攻撃のダメージが半分になる。\n自分の番が来ると消える。",Attack damage taken is halved.\nGone when its own turn comes.
+status.bleed.ally_text,"敵の攻撃で HP を失うたびに、さらに数字ぶん HP を失う（1発ごと）。\n付いた次のターンから、こちらのターンの始めに半分になる（切り捨て）。","Each time an enemy attack makes them lose HP, they lose that many more HP (per hit).\nFrom the turn after it's applied, halves at the start of your turn (rounded down)."
 # 追加要素 418番: 装備の数をそろえる
-item.wield.anyone,"だれでも持てる",
-item.wield.anyone_tag,"だれでも",
-item.skill.fences,"柵を {count}つ立てる（HP {n}）",
-item.cond.charged.0,"並び替えで前へ出たターン",
-item.cond.charged.1,"（前へ出た）",
-item.cond.rearmost.0,"いちばん後ろの敵に",
-item.cond.rearmost.1,"（いちばん後ろ）",
-battle.log.hidden_bind,"{display_name}の{item_name}で、{enemy}を縛った。",
-battle.log.night_hide,"{display_name}は、{item_name}で闇に消えた（隠れる）。",
-battle.log.old_warrior,"{display_name}の{item_name}: このターン、受けるダメージ半分。",
-battle.fx.old_warrior,"意地",
-item.wp_village_bow.name,"村の弓",
-item.wp_village_bow.flavor,"祭りの的当てに使う弓だ。戦に出るのは、この弓も初めてだ。",
-item.wp_rusty_knife.name,"錆びた小刀",
-item.wp_rusty_knife.flavor,"研げば切れる。研いだことは、たぶん無い。",
-item.wp_wolf_spear.name,"狼牙の槍",
-item.wp_wolf_spear.perk_text,"当てた敵に出血 1",
-item.wp_wolf_spear.flavor,"穂先の返しは、狼の牙を写したそうだ。抜くときのほうが痛い。",
-item.wp_rider_spear.name,"騎兵の短槍",
-item.wp_rider_spear.flavor,"馬上で振るう短い槍。馬が無くても、踏み込めば同じことだ。",
-item.wp_hunter_bow.name,"猟師の弓",
-item.wp_hunter_bow.flavor,"獲物に気づかれる前に射る。人が相手でも、やり方は変わらない。",
-item.wp_small_crossbow.name,"小弩",
-item.wp_small_crossbow.perk_text,"戦闘ごとに、最初の攻撃 ＋3",
-item.wp_small_crossbow.flavor,"込めるのは遅い。だから、最初の一矢は先に込めておく。",
-item.wp_skinning_knife.name,"剥ぎ取りの短刀",
-item.wp_skinning_knife.perk_text,"敵を倒すと、金 ＋3",
-item.wp_skinning_knife.flavor,"倒した相手から、使える物を手早く剥ぐ。それも仕事のうちだ。",
-item.wp_venom_needle.name,"毒塗りの針",
-item.wp_venom_needle.flavor,"細すぎて、刺されても気づかない。気づいたころには、回っている。",
-item.wp_far_bow.name,"遠当ての弓",
-item.wp_far_bow.flavor,"列のいちばん奥を狙うための弓。手前の者は、ほかの誰かに任せる。",
-item.wp_black_quiver.name,"黒羽の矢筒",
-item.wp_black_quiver.flavor,"黒い羽の矢は、弱った獲物から仕留める。そういう決まりの家の物だ。",
-item.wp_seam_knife.name,"影縫いの短刀",
-item.wp_seam_knife.perk_text,"隠れているときの攻撃で、当てた敵に縛り 1",
-item.wp_seam_knife.flavor,"影に刺すと、相手は動けなくなる。そう信じている者が多い。",
-item.wp_twin_knives.name,"対の小刀",
-item.wp_twin_knives.flavor,"右と左で、重さが少し違う。持ち主にしか分からない違いだ。",
-item.wp_flint_hammer.name,"火打ちの槌",
-item.wp_flint_hammer.perk_text,"この傭兵が仕掛ける火薬樽の爆ぜるダメージ ＋3",
-item.wp_flint_hammer.flavor,"頭に火打ち石がはめてある。振れば火花、叩けば火。",
-item.wp_trapper_hatchet.name,"罠師の鉈",
-item.wp_trapper_hatchet.perk_text,"この傭兵が仕掛ける罠のダメージ ＋3",
-item.wp_trapper_hatchet.flavor,"杭を削り、ばねを切る。罠を作るには、これ一本で足りる。",
-item.wp_builder_mallet.name,"普請の槌",
-item.wp_builder_mallet.perk_text,"この傭兵が置く柵の HP ＋5",
-item.wp_builder_mallet.flavor,"杭を打つのは、力より角度だ。この槌は、角度を覚えている。",
-item.wp_moon_bow.name,"月弓",
-item.wp_moon_bow.perk_text,"隠れているあいだ、【矢】のダメージ ＋2",
-item.wp_moon_bow.skill.name,"月影の三矢",
-item.wp_moon_bow.flavor,"月の無い夜にだけ弦を張る。張った夜は、誰も帰ってこなかった。",
-item.wp_night_shriek.name,"夜鳴きの短剣",
-item.wp_night_shriek.perk_text,"【背後】で敵を倒すと、隠れる 1",
-item.wp_night_shriek.skill.name,"喉を裂く",
-item.wp_night_shriek.flavor,"抜くと、かすかに鳴る。聞いた者は、たいてい二度と聞かない。",
-item.wp_master_square.name,"名工の曲尺",
-item.wp_master_square.perk_text,"この傭兵が置く柵・罠・火薬樽の数 ＋30%",
-item.wp_master_square.skill.name,"一夜城",
-item.wp_master_square.flavor,"古い国の大工が使った物差し。この目盛りで、ひと晩で砦を建てたという。",
-item.ar_padded_coat.name,"刺し子の胴衣",
-item.ar_padded_coat.flavor,"布を何枚も重ねて縫った。刃は止まらないが、勢いは止まる。",
-item.ar_rusty_mail.name,"錆びた鎖鎧",
-item.ar_rusty_mail.flavor,"輪のいくつかは、もう錆びて固まっている。それでも、無いよりは重い。",
-item.ar_rivet_plate.name,"鋲打ちの胸甲",
-item.ar_rivet_plate.perk_text,"ブロックのカードのブロック ＋1",
-item.ar_rivet_plate.flavor,"鋲で板を留めた胸甲。盾を構えると、肩と胸がひとつになる。",
-item.ar_soldier_plate.name,"兵の板金鎧",
-item.ar_soldier_plate.perk_text,"戦闘ごとに、最初に受ける攻撃のダメージ −3",
-item.ar_soldier_plate.flavor,"国が兵に配った鎧。最初の一撃だけは、きっと防ぐ。二撃目は知らない。",
-item.ar_tarred_mail.name,"油引きの鎖鎧",
-item.ar_tarred_mail.flavor,"輪の一つずつに油を引いた。打たれても、滑って割れない。",
-item.ar_castellan_plate.name,"城代の甲冑",
-item.ar_castellan_plate.skill.name,"籠城の構え",
-item.ar_castellan_plate.flavor,"城を預かった男の甲冑。城が落ちた日も、この男は立っていた。",
-item.ar_night_wind.name,"夜風の外套",
-item.ar_night_wind.perk_text,"隠れているあいだ、受けるダメージ半分",
-item.ar_night_wind.flavor,"着ると、輪郭が夜に溶ける。風の音しか残らない。",
-item.ar_old_warrior.name,"古強者の胴丸",
-item.ar_old_warrior.perk_text,"HP が半分を切ったターン、受けるダメージ半分（1戦闘に 1回）",
-item.ar_old_warrior.flavor,"傷だらけの胴丸。傷の数だけ、この持ち主は生きて帰った。",
+item.wield.anyone,"だれでも持てる",Anyone can hold
+item.wield.anyone_tag,"だれでも",Anyone
+item.skill.fences,"柵を {count}つ立てる（HP {n}）",Put up {count} fences (HP {n})
+item.cond.charged.0,"並び替えで前へ出たターン",On a turn when they moved forward by Reposition
+item.cond.charged.1,"（前へ出た）",(moved forward)
+item.cond.rearmost.0,"いちばん後ろの敵に",vs the rearmost enemy
+item.cond.rearmost.1,"（いちばん後ろ）",(rearmost)
+battle.log.hidden_bind,"{display_name}の{item_name}で、{enemy}を縛った。",{display_name}'s {item_name} Bound {enemy}.
+battle.log.night_hide,"{display_name}は、{item_name}で闇に消えた（隠れる）。",{display_name} vanished into the dark with {item_name} (Hide).
+battle.log.old_warrior,"{display_name}の{item_name}: このターン、受けるダメージ半分。",{display_name}'s {item_name}: damage taken halved this turn.
+battle.fx.old_warrior,"意地",Pride
+item.wp_village_bow.name,"村の弓",Village Bow
+item.wp_village_bow.flavor,"祭りの的当てに使う弓だ。戦に出るのは、この弓も初めてだ。","A bow used for target practice at festivals. This is its first time going to war, too."
+item.wp_rusty_knife.name,"錆びた小刀",Rusty Knife
+item.wp_rusty_knife.flavor,"研げば切れる。研いだことは、たぶん無い。",It'll cut if you sharpen it. It's probably never been sharpened.
+item.wp_wolf_spear.name,"狼牙の槍",Wolf-Fang Spear
+item.wp_wolf_spear.perk_text,"当てた敵に出血 1",Bleed 1 to the enemy hit
+item.wp_wolf_spear.flavor,"穂先の返しは、狼の牙を写したそうだ。抜くときのほうが痛い。","The barbs on the head are modeled on a wolf's fangs, they say. It hurts more coming out."
+item.wp_rider_spear.name,"騎兵の短槍",Cavalry Short Spear
+item.wp_rider_spear.flavor,"馬上で振るう短い槍。馬が無くても、踏み込めば同じことだ。",A short spear swung from horseback. No horse? Step in and it's the same thing.
+item.wp_hunter_bow.name,"猟師の弓",Hunter's Bow
+item.wp_hunter_bow.flavor,"獲物に気づかれる前に射る。人が相手でも、やり方は変わらない。",Shoot before the prey notices. It works the same on people.
+item.wp_small_crossbow.name,"小弩",Small Crossbow
+item.wp_small_crossbow.perk_text,"戦闘ごとに、最初の攻撃 ＋3",First attack each battle +3
+item.wp_small_crossbow.flavor,"込めるのは遅い。だから、最初の一矢は先に込めておく。",Slow to load. So the first bolt is loaded ahead of time.
+item.wp_skinning_knife.name,"剥ぎ取りの短刀",Skinning Knife
+item.wp_skinning_knife.perk_text,"敵を倒すと、金 ＋3",Gold +3 when you kill an enemy
+item.wp_skinning_knife.flavor,"倒した相手から、使える物を手早く剥ぐ。それも仕事のうちだ。",Quickly strip anything useful from the fallen. That's part of the job too.
+item.wp_venom_needle.name,"毒塗りの針",Venom Needle
+item.wp_venom_needle.flavor,"細すぎて、刺されても気づかない。気づいたころには、回っている。","So thin you won't notice being stuck. By the time you do, it's spread."
+item.wp_far_bow.name,"遠当ての弓",Far-Reaching Bow
+item.wp_far_bow.flavor,"列のいちばん奥を狙うための弓。手前の者は、ほかの誰かに任せる。",A bow for aiming at the very back of the line. Leave the near ones to someone else.
+item.wp_black_quiver.name,"黒羽の矢筒",Black-Feather Quiver
+item.wp_black_quiver.flavor,"黒い羽の矢は、弱った獲物から仕留める。そういう決まりの家の物だ。",Black-feathered arrows finish off the weakened prey first. It belonged to a house with that rule.
+item.wp_seam_knife.name,"影縫いの短刀",Shadow-Stitch Knife
+item.wp_seam_knife.perk_text,"隠れているときの攻撃で、当てた敵に縛り 1",Attacks while hidden apply Bound 1 to the enemy hit
+item.wp_seam_knife.flavor,"影に刺すと、相手は動けなくなる。そう信じている者が多い。",Stab someone's shadow and they can't move. Many believe so.
+item.wp_twin_knives.name,"対の小刀",Twin Knives
+item.wp_twin_knives.flavor,"右と左で、重さが少し違う。持ち主にしか分からない違いだ。",The right and left differ slightly in weight. A difference only the owner can tell.
+item.wp_flint_hammer.name,"火打ちの槌",Flint Hammer
+item.wp_flint_hammer.perk_text,"この傭兵が仕掛ける火薬樽の爆ぜるダメージ ＋3",Powder Kegs this mercenary sets deal +3 blast damage
+item.wp_flint_hammer.flavor,"頭に火打ち石がはめてある。振れば火花、叩けば火。","A flint is set in its head. Swing it, sparks. Strike, fire."
+item.wp_trapper_hatchet.name,"罠師の鉈",Trapper's Hatchet
+item.wp_trapper_hatchet.perk_text,"この傭兵が仕掛ける罠のダメージ ＋3",Traps this mercenary sets deal +3 damage
+item.wp_trapper_hatchet.flavor,"杭を削り、ばねを切る。罠を作るには、これ一本で足りる。","Whittle stakes, cut springs. This one tool is all you need to make a trap."
+item.wp_builder_mallet.name,"普請の槌",Builder's Mallet
+item.wp_builder_mallet.perk_text,"この傭兵が置く柵の HP ＋5",Fences this mercenary places get +5 HP
+item.wp_builder_mallet.flavor,"杭を打つのは、力より角度だ。この槌は、角度を覚えている。","Driving stakes is about angle, not strength. This mallet remembers the angle."
+item.wp_moon_bow.name,"月弓",Moon Bow
+item.wp_moon_bow.perk_text,"隠れているあいだ、【矢】のダメージ ＋2","While hidden, [Arrow] damage +2"
+item.wp_moon_bow.skill.name,"月影の三矢",Three Moonshadow Arrows
+item.wp_moon_bow.flavor,"月の無い夜にだけ弦を張る。張った夜は、誰も帰ってこなかった。","Strung only on moonless nights. On the nights it was strung, no one came back."
+item.wp_night_shriek.name,"夜鳴きの短剣",Night-Shriek Dagger
+item.wp_night_shriek.perk_text,"【背後】で敵を倒すと、隠れる 1",Killing an enemy from [Behind] grants Hide 1
+item.wp_night_shriek.skill.name,"喉を裂く",Slit the Throat
+item.wp_night_shriek.flavor,"抜くと、かすかに鳴る。聞いた者は、たいてい二度と聞かない。",It rings faintly when drawn. Most who hear it never hear it again.
+item.wp_master_square.name,"名工の曲尺",Master Builder's Square
+item.wp_master_square.perk_text,"この傭兵が置く柵・罠・火薬樽の数 ＋30%","Number of fences, Traps and Powder Kegs this mercenary places +30%"
+item.wp_master_square.skill.name,"一夜城",Overnight Castle
+item.wp_master_square.flavor,"古い国の大工が使った物差し。この目盛りで、ひと晩で砦を建てたという。","A ruler used by Old Kingdom carpenters. With these markings, they say, a fort went up in one night."
+item.ar_padded_coat.name,"刺し子の胴衣",Quilted Gambeson
+item.ar_padded_coat.flavor,"布を何枚も重ねて縫った。刃は止まらないが、勢いは止まる。","Many layers of cloth stitched together. It won't stop a blade, but it stops the force."
+item.ar_rusty_mail.name,"錆びた鎖鎧",Rusty Mail
+item.ar_rusty_mail.flavor,"輪のいくつかは、もう錆びて固まっている。それでも、無いよりは重い。","Some of the rings have rusted solid. Still, it's heavier than nothing."
+item.ar_rivet_plate.name,"鋲打ちの胸甲",Riveted Breastplate
+item.ar_rivet_plate.perk_text,"ブロックのカードのブロック ＋1",Block cards give +1 Block
+item.ar_rivet_plate.flavor,"鋲で板を留めた胸甲。盾を構えると、肩と胸がひとつになる。",A breastplate with riveted plates. Raise a shield and shoulder and chest become one.
+item.ar_soldier_plate.name,"兵の板金鎧",Soldier's Plate
+item.ar_soldier_plate.perk_text,"戦闘ごとに、最初に受ける攻撃のダメージ −3",First attack taken each battle deals −3 damage
+item.ar_soldier_plate.flavor,"国が兵に配った鎧。最初の一撃だけは、きっと防ぐ。二撃目は知らない。","Armor the state issued to its soldiers. It'll surely stop the first blow. The second, who knows."
+item.ar_tarred_mail.name,"油引きの鎖鎧",Oiled Mail
+item.ar_tarred_mail.flavor,"輪の一つずつに油を引いた。打たれても、滑って割れない。","Every ring was oiled. Struck, it slides rather than splits."
+item.ar_castellan_plate.name,"城代の甲冑",Castellan's Armor
+item.ar_castellan_plate.skill.name,"籠城の構え",Siege Stance
+item.ar_castellan_plate.flavor,"城を預かった男の甲冑。城が落ちた日も、この男は立っていた。","The armor of the man entrusted with a castle. The day the castle fell, he was still standing."
+item.ar_night_wind.name,"夜風の外套",Night Wind Cloak
+item.ar_night_wind.perk_text,"隠れているあいだ、受けるダメージ半分","While hidden, damage taken is halved"
+item.ar_night_wind.flavor,"着ると、輪郭が夜に溶ける。風の音しか残らない。",Wear it and your outline melts into the night. Only the sound of wind remains.
+item.ar_old_warrior.name,"古強者の胴丸",Old Warrior's Cuirass
+item.ar_old_warrior.perk_text,"HP が半分を切ったターン、受けるダメージ半分（1戦闘に 1回）","On the turn HP drops below half, damage taken is halved (once per battle)"
+item.ar_old_warrior.flavor,"傷だらけの胴丸。傷の数だけ、この持ち主は生きて帰った。",A scarred cuirass. Each scar is a time its owner came home alive.

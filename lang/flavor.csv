@@ -302,10 +302,10 @@ enemy_flavor.texts.kg_bannerman,"王の紋の旗を掲げている。あれが�
 enemy_flavor.texts.kg_marshal,"後ろの天幕から動かない。指を差すだけで、兵が余計に一度働く。賞金を独り占めする算段の主だ。","Never leaves the tent at the back. He points, and the men work one extra time. The man scheming to keep the bounty all to himself."
 enemy_flavor.texts.sp_tail,"丘だと思っていたものが、動いた。これが蛇の尾の先なら、頭は隣の領まで届いている。","What you took for a hill just moved. If this is only the tip of the tail, the head is in the next fief."
 enemy_flavor.texts.sp_heart,"いちばん太い胴。鱗の下で、何かが太鼓のように鳴っている。蛇は、斬っても黙るだけで、死なない。","The thickest part of the body. Under the scales, something pounds like a drum. Cut the serpent and it only goes quiet. It doesn't die."
-enemy_flavor.texts.sp_body,"背に、折れた槍が林のように刺さっている。先に挑んだ者たちの物だ。うかつに斬りかかれば、こちらに刺さる。",
-enemy_flavor.texts.sp_neck,"地に伏せた首。これが持ち上がるたびに、辺境の地が揺れていたのだ。黙らせれば、頭は起きない。",
+enemy_flavor.texts.sp_body,"背に、折れた槍が林のように刺さっている。先に挑んだ者たちの物だ。うかつに斬りかかれば、こちらに刺さる。",Broken spears stick out of its back like a forest — left by those who challenged it before. Slash carelessly and they'll stick into you.
+enemy_flavor.texts.sp_neck,"地に伏せた首。これが持ち上がるたびに、辺境の地が揺れていたのだ。黙らせれば、頭は起きない。","A neck lying on the ground. Every time it lifted, the frontier shook. Silence it, and the head won't rise."
 enemy_flavor.texts.sp_core,"蛇の心臓。腹の中で、家ほどの大きさで脈打っている。温かい。妙に、落ち着く温かさだ。","The serpent's heart. Beating in its belly, big as a house. Warm. Strangely calming, that warmth."
-enemy_flavor.texts.sp_head,"地に伏せた頭だけで、砦ほどある。金の眼が、半分だけ開いている。喉が膨らんだら、毒の息を吐く前に殴れ。",
+enemy_flavor.texts.sp_head,"地に伏せた頭だけで、砦ほどある。金の眼が、半分だけ開いている。喉が膨らんだら、毒の息を吐く前に殴れ。","The head alone, lying on the ground, is the size of a fort. Its golden eyes are half open. When its throat swells, hit it before it breathes poison."
 enemy_flavor.texts.quest_hostage,"縛られて、敵の列に立たされている。猿ぐつわの奥で、何か言っている。たぶん「早く」だ。","Tied up and stood in the enemy's formation. Saying something through the gag. Probably ""Hurry."""
 enemy_flavor.texts.quest_pursuer,"誰かに雇われて、後をつけてくる。顔を見た者は、たいてい次の朝を見ない。","Hired by someone to follow you. Those who see his face rarely see the next morning."
 enemy_flavor.texts.duel_gottfried,"辺境の町の闘技の輪で、二十年負けなかった男。剣は古いが、手入れだけは誰より念入りだ。","Went twenty years unbeaten in a frontier town's fighting ring. His sword is old, but no one keeps one better."
@@ -424,9 +424,9 @@ enemy_flavor.texts_2.kg_bannerman,"王の旗が立っているうちは、兵は
 enemy_flavor.texts_2.kg_marshal,"元帥が指を差すと、兵が余計に一度働く。前の兵をいくら倒しても、指が動くかぎり同じだ。遠くから、指を黙らせろ。","When the marshal points, his men act one extra time. Kill as many in front as you like; as long as the finger moves, it's the same. Silence that finger from afar."
 enemy_flavor.texts_2.sp_tail,"斬っても死なない。黙るだけだ。黙らせたら、次へ行け。","Cut it and it doesn't die. It just goes quiet. Once it's quiet, move on."
 enemy_flavor.texts_2.sp_heart,"鱗の下で鳴っている音に合わせて、こちらの手が重くなる気がする。気のせいだと思いたい。太鼓が鳴りやむまで、殴り続けろ。","My hands seem to grow heavier in time with the sound beating under the scales. I'd like to think I'm imagining it. Keep hitting until the drum stops."
-enemy_flavor.texts_2.sp_body,"刺さった槍の林は、前に来た団の墓標だ。斬っても斬っても、まだ途中だ。近い所から斬れ。",
-enemy_flavor.texts_2.sp_neck,"首がもたげるたびに、地が揺れる。伏せているうちに黙らせれば、頭は持ち上がらない。",
-enemy_flavor.texts_2.sp_head,"喉が膨らんだら、毒の息を吐く前に殴れ。金の眼がこちらを見てもいないのが、かえって腹立たしい。",
+enemy_flavor.texts_2.sp_body,"刺さった槍の林は、前に来た団の墓標だ。斬っても斬っても、まだ途中だ。近い所から斬れ。","The forest of spears is the grave markers of the companies that came before. Cut and cut, and you're still only partway. Start with what's closest."
+enemy_flavor.texts_2.sp_neck,"首がもたげるたびに、地が揺れる。伏せているうちに黙らせれば、頭は持ち上がらない。","Each time the neck rises, the earth shakes. Silence it while it's down and the head won't lift."
+enemy_flavor.texts_2.sp_head,"喉が膨らんだら、毒の息を吐く前に殴れ。金の眼がこちらを見てもいないのが、かえって腹立たしい。","When its throat swells, hit it before it breathes poison. That its golden eyes aren't even looking at you is all the more infuriating."
 enemy_flavor.texts_2.sp_core,"腹の中では、遠くも近くも無い。誰の刃でも届く。ぐずぐずしていると、溶かされる。外から来る昔の仲間を、信じて待て。","In the belly, there's no near or far. Anyone's blade reaches. Dawdle and you'll be dissolved. Trust the Old Friends coming from outside, and wait."
 enemy_flavor.texts_2.quest_hostage,"人質は、敵の後ろではなく、敵の間に立たされる。薙ぎ払えば、巻き込む。一人ずつ、狙って倒せ。","Hostages are placed among the enemy, not behind them. Sweep, and you hit them too. Pick off the enemies one at a time."
 enemy_flavor.texts_2.quest_pursuer,"いつも列の後ろを狙ってくる。後ろに弱い者を置くな。町を二つ越えれば、諦めて帰る。","Always going for the back of our line. Don't put the weak in the rear. Get two towns away and they give up and go home."
@@ -546,9 +546,9 @@ enemy_flavor.texts_3.kg_bannerman,"王の紋は、もとは古い国の紋を写
 enemy_flavor.texts_3.kg_marshal,"元帥は、辺境の北に、王の知らない何かがあると考えている。それを手に入れれば、帝国にも勝てると。手に入れられる物なのかどうかは、考えていないらしい。","The marshal believes something the king doesn't know of lies in the frontier's north. Get it, and they could beat even the Empire. Whether it's something that can be gotten, he doesn't seem to have thought."
 enemy_flavor.texts_3.sp_tail,"尾の先の鱗に、古い字が彫ってあった。彫った者がいたのだ。蛇がまだ、人の手が届く大きさだった頃に。","Old letters were carved into the scales at the tail's tip. Someone carved them. Back when the serpent was still small enough for human hands to reach."
 enemy_flavor.texts_3.sp_heart,"いちばん太い胴の鱗には、苔が生え、木が根を張っていた。その上に、昔は畑があったのかもしれない。誰かが、ここに住んでいた。","Moss grew on the scales of the thickest stretch, and trees had rooted there. Maybe there were fields up there once. Someone lived here."
-enemy_flavor.texts_3.sp_body,"背の鱗に、古い石段の跡があった。登った先に何があったのかは、もう分からない。石段は、背が身じろぎしたときに、半分が谷へ落ちていた。",
+enemy_flavor.texts_3.sp_body,"背の鱗に、古い石段の跡があった。登った先に何があったのかは、もう分からない。石段は、背が身じろぎしたときに、半分が谷へ落ちていた。","There were traces of old stone steps on the scales of its back. What lay at the top, no one knows anymore. Half the steps fell into the valley when the back stirred."
 enemy_flavor.texts_3.sp_neck,"首の鱗の継ぎ目から、温かい息が漏れていた。北の凍った土地の中で、ここだけ雪が解けていた。","Warm breath leaked from the seams between the neck scales. In all that frozen northern land, only here had the snow melted."
-enemy_flavor.texts_3.sp_head,"伏せた頭の前に、古い祭壇が並んでいた。供え物の器は、どれも空だった。最後に供えたのが誰かは、器に書いていない。",
+enemy_flavor.texts_3.sp_head,"伏せた頭の前に、古い祭壇が並んでいた。供え物の器は、どれも空だった。最後に供えたのが誰かは、器に書いていない。",Before the lowered head stood rows of old altars. Every offering bowl was empty. Who made the last offering isn't written on the bowls.
 enemy_flavor.texts_3.sp_core,"心臓の脈に合わせて、どこかで歌が聞こえる気がした。異端の連中が歌っていた、あの歌だ。蛇は、あれを聞いて眠っていたのだろうか。","I thought I heard a song somewhere, in time with the heartbeat. That song the heretics used to sing. Was the serpent sleeping to it?"
 enemy_flavor.texts_3.quest_hostage,"助けた商人は、礼を言って去った。三つ先の町で、同じ商人がまた縛られていたという噂を聞いた。よほど運が無いのか、何か運んでいるのか。","The merchant we saved thanked us and left. Three towns on, I heard the same merchant was tied up again. Either very unlucky, or carrying something."
 enemy_flavor.texts_3.quest_pursuer,"刺客の懐に、雇い主の名は無かった。前金の受け取りだけが入っていた。額は、こちらがもらった金より多かった。","The assassin carried no employer's name. Only a receipt for the advance. It was more than we'd been paid."

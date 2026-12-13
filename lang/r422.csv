@@ -1,23 +1,23 @@
 key,ja,en
-supply.row.more,＋{n},
-supply.row.more_tip,"押すと、備品を全部見られる",
-supply.row.all_title,持っている備品（{n}）,
-supply.row.all_close,閉じる,
-battle.options.head,この戦闘,
-map.status.gold_press,押すと帳簿,
-map.status.wage,日当 {n},
-map.status.party_tip,"団の人数。押すと、傭兵の HP・装甲・日当、借りられる金・修理・受けた依頼が見られる",
-map.status.quest_tip,受けた依頼。押すと、中身と「やめる」,
-map.party.title,団の様子（{n} / {max}人）,
-map.party.close,閉じる,
-map.button.camp,野営を開く,
-map.button.back_town,町へ戻る,
-map.button.back_rest,休息地へ戻る,
-map.button.deck,デッキ,
-map.button.ledger,帳簿,
-camp.calamity_cut,の,
-camp.calamity_short,{name} あと{left},
-camp.calamity_short_next,{name} 次がボス,
-camp.more_actions,…,
-camp.more_actions_tip,解雇など（押すと並ぶ）,
-camp.merit.give_short,与える,
+supply.row.more,＋{n},+{n}
+supply.row.more_tip,"押すと、備品を全部見られる",Press to see all Supplies
+supply.row.all_title,持っている備品（{n}）,Supplies held ({n})
+supply.row.all_close,閉じる,Close
+battle.options.head,この戦闘,This Battle
+map.status.gold_press,押すと帳簿,Press for the ledger
+map.status.wage,日当 {n},Wages {n}
+map.status.party_tip,"団の人数。押すと、傭兵の HP・装甲・日当、借りられる金・修理・受けた依頼が見られる","Company size. Press to see mercenaries' HP, Armor and Wages, borrowable gold, repairs and accepted quests"
+map.status.quest_tip,受けた依頼。押すと、中身と「やめる」,"Accepted quests. Press for details and ""Abandon"""
+map.party.title,団の様子（{n} / {max}人）,Company Status ({n} / {max})
+map.party.close,閉じる,Close
+map.button.camp,野営を開く,Open Camp
+map.button.back_town,町へ戻る,Back to Town
+map.button.back_rest,休息地へ戻る,Back to Rest Site
+map.button.deck,デッキ,Deck
+map.button.ledger,帳簿,Ledger
+camp.calamity_cut,の, 
+camp.calamity_short,{name} あと{left},{name}: {left} left
+camp.calamity_short_next,{name} 次がボス,{name}: Boss next
+camp.more_actions,…,…
+camp.more_actions_tip,解雇など（押すと並ぶ）,"Dismiss, etc. (press to show)"
+camp.merit.give_short,与える,Give

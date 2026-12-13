@@ -2,7 +2,7 @@ key,ja,en
 # ---------- notables.gd ----------
 notable.siegbert.title,"落ちぶれ騎士","the Fallen Knight"
 notable.siegbert.power,"酒びたり","Drink-Sodden"
-notable.siegbert.power_text,"強み: 先頭にいるあいだ、団全員の受けるダメージ −4（1発ごと。堅牢と同じ）\n弱み: 日当が 2倍。戦闘の最初の 2ターンは、自分のカードのコストが 1 高い",
+notable.siegbert.power_text,"強み: 先頭にいるあいだ、団全員の受けるダメージ −4（1発ごと。堅牢と同じ）\n弱み: 日当が 2倍。戦闘の最初の 2ターンは、自分のカードのコストが 1 高い","Strength: While in front, damage the whole Company takes −4 (per hit, same as Sturdy)\nWeakness: Wage ×2. For the first 2 turns of a battle, his cards cost 1 more"
 notable.siegbert.about,"へこんだ兜と、酒瓶。腕は、まだ錆びていない。","A dented helm and a bottle. The arm hasn't rusted yet."
 notable.siegbert.condition,"1枚目・2枚目の地図の町","Towns on the 1st and 2nd maps"
 notable.siegbert.hint,"戦の始まった町で、昼から飲んでいる","Drinking since noon in a town where the war just started"
@@ -12,7 +12,7 @@ notable.siegbert.lines.ally_fall,"……若いのから、先に逝く。いつ�
 notable.siegbert.lines.fall,"城には、帰れなんだな","Never got back to the castle, did I."
 notable.ottmar.title,"隻眼の","One-Eye"
 notable.ottmar.power,"手ほどき","Tutelage"
-notable.ottmar.power_text,"強み: 団の ★1〜3 の傭兵は、生き延びたときの戦功が ＋3\n弱み: 年寄り。本人の攻撃のダメージ 0.6倍",
+notable.ottmar.power_text,"強み: 団の ★1〜3 の傭兵は、生き延びたときの戦功が ＋3\n弱み: 年寄り。本人の攻撃のダメージ 0.6倍",Strength: ★1–3 mercenaries in the Company gain +3 Merit when they survive\nWeakness: Old. His attack damage ×0.6
 notable.ottmar.about,"片目の年寄り。槍より、口のほうがよく動く。","A one-eyed old man. His mouth moves faster than his spear."
 notable.ottmar.condition,"どの町でも","Any town"
 notable.ottmar.hint,"どこの酒場にも、若いのに説教している年寄りがいる","Every tavern has an old man lecturing the young ones"
@@ -22,7 +22,7 @@ notable.ottmar.lines.ally_fall,"教えたはずだ。前に出すぎるなと","
 notable.ottmar.lines.fall,"あとは、お前らでやれ。教えることは、もう無い","The rest is on you lot. Nothing left to teach."
 notable.heinz.title,"竜殺しの","the Dragonslayer"
 notable.heinz.power,"ほら吹き","Braggart"
-notable.heinz.power_text,"強み: 竜に自分でとどめを刺すか、頭目に自分で 2回とどめを刺すと（挑戦のあいだ数える）、本物になる（その場で ★5 まで昇進し、攻撃のダメージ 1.3倍）\n弱み: 言うほど強くない。本物になるまで、最大 HP 0.7倍・攻撃のダメージ 0.8倍",
+notable.heinz.power_text,"強み: 竜に自分でとどめを刺すか、頭目に自分で 2回とどめを刺すと（挑戦のあいだ数える）、本物になる（その場で ★5 まで昇進し、攻撃のダメージ 1.3倍）\n弱み: 言うほど強くない。本物になるまで、最大 HP 0.7倍・攻撃のダメージ 0.8倍","Strength: Finish off a dragon himself, or finish off a Leader himself twice (counted over the run), and he becomes the real thing (promoted to ★5 on the spot, attack damage ×1.3)\nWeakness: Not as strong as he says. Until he's the real thing, max HP ×0.7 and attack damage ×0.8"
 notable.heinz.about,"派手な羽根帽子と、大げさな剣。話は、聞くたびに大きくなる。","A gaudy plumed hat and an overblown sword. The story grows every time you hear it."
 notable.heinz.condition,"どの町でも（竜の目覚めの挑戦では、現れやすい）","Any town (more likely when the dragon wakes)"
 notable.heinz.hint,"竜のうわさが立つと、どこからか現れる","Wherever dragon rumors start, he turns up"
@@ -33,7 +33,7 @@ notable.heinz.lines.fall,"……本当は、一匹も、殺してなかったん
 notable.heinz.lines.fall_proven,"今度こそ、本当に殺した。そう書いておいてくれ","This time I really killed it. Write that down."
 notable.ilse.title,"黒旗の","of the Black Banner"
 notable.ilse.power,"元・副長","Former Lieutenant"
-notable.ilse.power_text,"強み: 人間の兵士・野盗・黒旗団に与えるダメージ ＋6（団のほかの者も ＋3）。自分が生きているあいだ、団の日当の合計が 3割安い\n弱み: それ以外の敵に与えるダメージ 0.7倍",
+notable.ilse.power_text,"強み: 人間の兵士・野盗・黒旗団に与えるダメージ ＋6（団のほかの者も ＋3）。自分が生きているあいだ、団の日当の合計が 3割安い\n弱み: それ以外の敵に与えるダメージ 0.7倍","Strength: +6 damage to human soldiers, Bandits and the Black Banner (+3 for the rest of the Company). While she lives, the Company's total Wages are 30% cheaper\nWeakness: Damage to all other enemies ×0.7"
 notable.ilse.about,"黒い旗を、まだ手放さない。兵のまとめ方を知っている。","She still won't let go of the black banner. She knows how to keep soldiers in line."
 notable.ilse.condition,"黒旗団の襲来をクリアした記録があるとき。2枚目からあとの地図の町","When you have beaten the Black Banner calamity before. Towns from the 2nd map on"
 notable.ilse.hint,"黒い旗が折れたあと、行き場を無くした者がいる","After the black banner fell, someone was left with nowhere to go"
@@ -43,7 +43,7 @@ notable.ilse.lines.ally_fall,"名簿に線を引け。泣くのは、仕事の�
 notable.ilse.lines.fall,"黒い旗の下よりは、ましな死に場所だった","Better place to die than under the black banner."
 notable.gunhild.title,"熊殺しの","the Bearslayer"
 notable.gunhild.power,"厚い体","Thick Hide"
-notable.gunhild.power_text,"強み: 生まれつき、堅牢 3（ほかの堅牢と足し算）。最大 HP 1.5倍\n弱み: 鈍い。本人のカードのコスト ＋1（コスト 0 のカードは除く）",
+notable.gunhild.power_text,"強み: 生まれつき、堅牢 3（ほかの堅牢と足し算）。最大 HP 1.5倍\n弱み: 鈍い。本人のカードのコスト ＋1（コスト 0 のカードは除く）",Strength: Born with Sturdy 3 (stacks with other Sturdy). Max HP ×1.5\nWeakness: Slow. Her cards cost +1 (except 0-cost cards)
 notable.gunhild.about,"北の女。熊の毛皮は、買った物ではない。","A woman of the north. She didn't buy that bearskin."
 notable.gunhild.condition,"北の民が現れるようになってから。どの町でも","Once the northerners have appeared. Any town"
 notable.gunhild.hint,"北の舟が来るようになってから、見かける","Seen around since the northern boats started coming"
@@ -53,7 +53,7 @@ notable.gunhild.lines.ally_fall,"……","..."
 notable.gunhild.lines.fall,"……熊のほうが、強かった","...The bear was stronger."
 notable.wenzel.title,"帳簿係の","the Bookkeeper"
 notable.wenzel.power,"元・徴税吏","Former Tax Collector"
-notable.wenzel.power_text,"強み: 団にいるあいだ、契約金が 5割増え、町で買う物が 3割安い\n弱み: 戦えない（昇進しない）。日当が 2倍。最大 HP が少なく、さらに半分",
+notable.wenzel.power_text,"強み: 団にいるあいだ、契約金が 5割増え、町で買う物が 3割安い\n弱み: 戦えない（昇進しない）。日当が 2倍。最大 HP が少なく、さらに半分","Strength: While in the Company, Pay is +50% and goods bought in town are 30% cheaper\nWeakness: Can't fight (never promoted). Wage ×2. Low max HP, then halved"
 notable.wenzel.about,"痩せた男。帳簿と羽根ペンを、槍より大事に抱えている。","A thin man. He holds his ledger and quill dearer than his spear."
 notable.wenzel.condition,"どの町でも","Any town"
 notable.wenzel.hint,"どこの町にも、数を数えている男がいる","Every town has a man counting things"
@@ -62,7 +62,7 @@ notable.wenzel.lines.ally_fall,"……数は、合っている。合っている
 notable.wenzel.lines.fall,"帳簿の、最後の頁は……自分で、付けてくれ","The last page of the ledger... you'll have to write it yourself."
 notable.lutz.title,"取り立て屋の","the Collector"
 notable.lutz.power,"金貸しの目付け","The Lender's Watchman"
-notable.lutz.power_text,"強み: 団が赤字のあいだは、日当が要らず（金貸しが払う）、本人の攻撃のダメージ ＋4。団にいるあいだ、借りられる限度が 3倍。去らない\n弱み: 団が黒字のあいだは、日当が 3倍",
+notable.lutz.power_text,"強み: 団が赤字のあいだは、日当が要らず（金貸しが払う）、本人の攻撃のダメージ ＋4。団にいるあいだ、借りられる限度が 3倍。去らない\n弱み: 団が黒字のあいだは、日当が 3倍","Strength: While the Company is in the red, he needs no Wage (the moneylender pays) and his attack damage is +4. While in the Company, your borrowing limit is ×3. Never leaves\nWeakness: While the Company is in the black, Wage ×3"
 notable.lutz.about,"頭巾の男。短剣は、たいてい抜かずに済む。","A hooded man. His knife usually stays in its sheath."
 notable.lutz.condition,"団が赤字のときだけ","Only when the company is in the red"
 notable.lutz.hint,"帳簿の赤い団にだけ、寄ってくる","He only comes near companies with red ink in the books"
@@ -71,7 +71,7 @@ notable.lutz.lines.promote,"見張りのつもりが、すっかり団の人間�
 notable.lutz.lines.ally_fall,"……見張ってたのに、このざまだ","...I was watching, and still this."
 notable.lutz.lines.fall,"旦那には、うまく言っといてくれ。……利子は、まけないと思うが","Put in a good word with the boss. ...Don't think he'll waive the interest, though."
 notable.foundling.power,"恩義","Debt of Gratitude"
-notable.foundling.power_text,"強み: 団長の団でなら、日当が半分。昇進に要る戦功が 3少ない（1 より下にはならない）。最大 HP ＋2割\n弱み: ★1 で来る（育てないと弱い）",
+notable.foundling.power_text,"強み: 団長の団でなら、日当が半分。昇進に要る戦功が 3少ない（1 より下にはならない）。最大 HP ＋2割\n弱み: ★1 で来る（育てないと弱い）","Strength: In the Captain's own Company, Wage is halved. Needs 3 less Merit to promote (never below 1). Max HP +20%\nWeakness: Arrives at ★1 (weak unless raised)"
 notable.foundling.about,"あの日の子供。もう、誰の後ろにも隠れない。","The child from that day. Hides behind no one now."
 notable.foundling.condition,"連続イベント「拾った子供」を、「一人前になる」まで進めた記録があるとき。どの町でも","When you have taken the chain event ""The Found Child"" as far as ""Grown Up"". Any town"
 notable.foundling.hint,"昔、道ばたで子供を拾ったことがあるなら","If you once picked up a child by the roadside"
@@ -81,7 +81,7 @@ notable.foundling.lines.ally_fall,"……あの日、拾ってもらわなかっ
 notable.foundling.lines.fall,"拾ってくれて、ありがとう。それだけ、言いたかった","Thanks for picking me up. That's all I wanted to say."
 notable.ekkehard.title,"百歩の","Hundred-Pace"
 notable.ekkehard.power,"的当て","Sharpshooter"
-notable.ekkehard.power_text,"強み: 遠隔の攻撃のダメージ ＋8\n弱み: ブロックのカードを持たない（基本のカードから外す）。最大 HP 0.7倍",
+notable.ekkehard.power_text,"強み: 遠隔の攻撃のダメージ ＋8\n弱み: ブロックのカードを持たない（基本のカードから外す）。最大 HP 0.7倍",Strength: Ranged attack damage +8\nWeakness: Has no Block cards (removed from his basic cards). Max HP ×0.7
 notable.ekkehard.about,"酒場の的当てで、負けたことが無い。人を射るのは、的より簡単だと言う。","Never lost at tavern target-shooting. Says people are easier to hit than targets."
 notable.ekkehard.condition,"2枚目からの地図の町","Towns from the 2nd map on"
 notable.ekkehard.hint,"酒場の的当てに、だれも勝てない男がいる","There's a man nobody can beat at the tavern targets"
@@ -91,7 +91,7 @@ notable.ekkehard.lines.ally_fall,"……あの距離なら、止められた",".
 notable.ekkehard.lines.fall,"近すぎた。最後まで、近いのは苦手だった","Too close. Never did like it close."
 notable.margarete.title,"戦場医の","the Field Surgeon"
 notable.margarete.power,"縫い針","Needle and Thread"
-notable.margarete.power_text,"強み: 団にいるあいだ、戦闘に勝つたび、生きている全員の HP が最大 HP の 25% 戻る\n弱み: 戦えない（昇進しない）。日当は ★4 と同じ。最大 HP が少なく、さらに半分",
+notable.margarete.power_text,"強み: 団にいるあいだ、戦闘に勝つたび、生きている全員の HP が最大 HP の 25% 戻る\n弱み: 戦えない（昇進しない）。日当は ★4 と同じ。最大 HP が少なく、さらに半分","Strength: While she's in the Company, each battle won restores 25% of max HP to everyone alive\nWeakness: Can't fight (never promoted). Wage same as ★4. Low max HP, then halved"
 notable.margarete.about,"血の匂いのする所には、だいたいこの女がいる。縫い目は粗いが、よくふさがる。","Wherever there's the smell of blood, she's usually there. Rough stitches, but they hold."
 notable.margarete.condition,"どの町でも","Any town"
 notable.margarete.hint,"血の匂いのする町には、縫い針を持った女がいる","Towns that smell of blood have a woman with a needle"
@@ -101,7 +101,7 @@ notable.margarete.lines.ally_fall,"……間に合わなかった。次は、も
 notable.margarete.lines.fall,"自分の傷は、縫えないのよ","Can't stitch my own."
 notable.bruno.title,"逃げ足の","the Runner"
 notable.bruno.power,"逃げ足","Fleet of Foot"
-notable.bruno.power_text,"強み: 雇う金が安く、日当は ★1 と同じ。逃げた次の戦闘では、恥を返すため本人に筋力 5\n弱み: HP が最大 HP の 5割を切ると、その戦闘から逃げる（死なない。その戦闘の戦功は入らない。次の戦闘には戻る）",
+notable.bruno.power_text,"強み: 雇う金が安く、日当は ★1 と同じ。逃げた次の戦闘では、恥を返すため本人に筋力 5\n弱み: HP が最大 HP の 5割を切ると、その戦闘から逃げる（死なない。その戦闘の戦功は入らない。次の戦闘には戻る）","Strength: Cheap to hire; Wage same as ★1. In the battle after he runs, he gains Strength 5 to make up for the shame\nWeakness: When his HP drops below 50% of max, he flees that battle (doesn't die, gets no Merit for it, returns next battle)"
 notable.bruno.about,"三度の負け戦を、三度とも生きて帰った。理由は、聞かなくても分かる。","Lost three battles and walked home from all three. You don't need to ask how."
 notable.bruno.condition,"1枚目の地図の町","Towns on the 1st map"
 notable.bruno.hint,"負け戦の話になると、いちばん詳しい男がいる","When talk turns to lost battles, one man knows the most"
@@ -112,7 +112,7 @@ notable.bruno.lines.fall,"……逃げそびれた","...Didn't run fast enough."
 notable.bruno.lines.flee,"悪いな。今日は、ここまでだ","Sorry. That's it for me today."
 notable.joachim.title,"墓守の","the Grave Keeper"
 notable.joachim.power,"弔い","Last Rites"
-notable.joachim.power_text,"強み: 不死に与えるダメージ ＋10。仲間が死んだ戦闘では（★で増減）、そのあと本人に筋力 5（1戦に 1回）\n弱み: 不死でない敵に与えるダメージ 0.8倍",
+notable.joachim.power_text,"強み: 不死に与えるダメージ ＋10。仲間が死んだ戦闘では（★で増減）、そのあと本人に筋力 5（1戦に 1回）\n弱み: 不死でない敵に与えるダメージ 0.8倍","Strength: +10 damage to the Dead. In a battle where an ally dies (scales with ★), he gains Strength 5 afterward (once per battle)\nWeakness: Damage to enemies that aren't Dead ×0.8"
 notable.joachim.about,"村の墓を、四十年掘ってきた。このところ、掘る前から土が割れている。","Forty years digging the village graves. Lately the earth splits before he digs."
 notable.joachim.condition,"不死が現れるようになってから。どの町でも","Once the undead have appeared. Any town"
 notable.joachim.hint,"墓の土が割れる村から、墓守が出てきた","A grave keeper came out of a village where the graves are cracking"
@@ -122,7 +122,7 @@ notable.joachim.lines.ally_fall,"……ちゃんと埋めてやる。起きて�
 notable.joachim.lines.fall,"自分の穴は、だれが掘るんだろうな","Wonder who'll dig mine."
 notable.anselm.title,"双子の","the Twin"
 notable.anselm.power,"双子","Twins"
-notable.anselm.power_text,"強み: 2人で 1組（団の枠 2つ。雇うのも金も 2人いっしょ）。2人とも生きているあいだ、2人のカードはいつも【連携】がそろい、2人の攻撃のダメージ 1.2倍\n弱み: 片方が倒れると、もう片方は、その戦闘のあと団を去る",
+notable.anselm.power_text,"強み: 2人で 1組（団の枠 2つ。雇うのも金も 2人いっしょ）。2人とも生きているあいだ、2人のカードはいつも【連携】がそろい、2人の攻撃のダメージ 1.2倍\n弱み: 片方が倒れると、もう片方は、その戦闘のあと団を去る","Strength: A pair (takes 2 Company slots; hired and paid together). While both live, their cards always have [Combo] met, and both deal ×1.2 attack damage\nWeakness: If one falls, the other leaves the Company after that battle"
 notable.anselm.about,"顔も、声も、剣の癖も同じ。見分けがつくのは、母親だけだったそうだ。","Same face, same voice, same habits with the sword. Only their mother could tell them apart, they say."
 notable.anselm.condition,"どの町でも","Any town"
 notable.anselm.hint,"酒場に、同じ顔が二つ並んでいる","Two identical faces side by side in the tavern"
@@ -132,7 +132,7 @@ notable.anselm.lines.ally_fall,"……おい。起きろ。起きろって","...
 notable.anselm.lines.fall,"先に、行ってる","Going on ahead."
 notable.abel.title,"双子の","the Twin"
 notable.abel.power,"双子","Twins"
-notable.abel.power_text,"強み: 2人で 1組（アンゼルムと、いっしょに雇う）。2人とも生きているあいだ、2人のカードはいつも【連携】がそろい、2人の攻撃のダメージ 1.2倍\n弱み: 片方が倒れると、もう片方は、その戦闘のあと団を去る",
+notable.abel.power_text,"強み: 2人で 1組（アンゼルムと、いっしょに雇う）。2人とも生きているあいだ、2人のカードはいつも【連携】がそろい、2人の攻撃のダメージ 1.2倍\n弱み: 片方が倒れると、もう片方は、その戦闘のあと団を去る","Strength: A pair (hired together with Anselm). While both live, their cards always have [Combo] met, and both deal ×1.2 attack damage\nWeakness: If one falls, the other leaves the Company after that battle"
 notable.abel.about,"顔も、声も、斧の癖も同じ。見分けがつくのは、母親だけだったそうだ。","Same face, same voice, same habits with the axe. Only their mother could tell them apart, they say."
 notable.abel.condition,"アンゼルムといっしょに","Together with Anselm"
 notable.abel.hint,"酒場に、同じ顔が二つ並んでいる","Two identical faces side by side in the tavern"
@@ -142,7 +142,7 @@ notable.abel.lines.ally_fall,"……おい。起きろ。起きろって","...He
 notable.abel.lines.fall,"先に、行ってる","Going on ahead."
 notable.dorothea.title,"子守歌の","of the Lullaby"
 notable.dorothea.power,"子守歌","Lullaby"
-notable.dorothea.power_text,"強み: 戦闘の初めに、敵全員に弱体 3 と脆化 2\n弱み: 最大 HP が半分",
+notable.dorothea.power_text,"強み: 戦闘の初めに、敵全員に弱体 3 と脆化 2\n弱み: 最大 HP が半分","Strength: At the start of battle, all enemies get Weak 3 and Frail 2\nWeakness: Max HP halved"
 notable.dorothea.about,"異端の村の生き残り。ばあさんに習った歌を、意味も知らずに歌う。","A survivor of a heretic village. Sings the songs her grandmother taught her without knowing what they mean."
 notable.dorothea.condition,"異端の徒が現れるようになってから。どの町でも","Once the heretics have appeared. Any town"
 notable.dorothea.hint,"焼けた村の生き残りが、町に流れてきた","A survivor of a burned village has drifted into town"
@@ -152,7 +152,7 @@ notable.dorothea.lines.ally_fall,"……眠ったのよ。そう思うことに�
 notable.dorothea.lines.fall,"まだ、最後の節を、教わってない","I never learned the last verse."
 notable.reinhard.title,"一発屋の","One-Shot"
 notable.reinhard.power,"一発屋","One-Shot Wonder"
-notable.reinhard.power_text,"強み: 戦闘ごとに、本人の最初の攻撃のダメージが 3.5倍\n弱み: それより後の攻撃のダメージ 0.6倍",
+notable.reinhard.power_text,"強み: 戦闘ごとに、本人の最初の攻撃のダメージが 3.5倍\n弱み: それより後の攻撃のダメージ 0.6倍","Strength: Each battle, his first attack deals ×3.5 damage\nWeakness: Attacks after that deal ×0.6 damage"
 notable.reinhard.about,"最初の一本だけは、だれにも負けない。二本目からは、ふつうの射手だ。","Nobody beats his first arrow. From the second on, he's an ordinary archer."
 notable.reinhard.condition,"2枚目からの地図の町","Towns from the 2nd map on"
 notable.reinhard.hint,"一本目だけ、やたらと当たる射手がいる","There's an archer whose first arrow always lands"
@@ -162,7 +162,7 @@ notable.reinhard.lines.ally_fall,"一本目で、止めるべきだった","Shou
 notable.reinhard.lines.fall,"……二本目は、やっぱり、だめだな","...Second arrow's no good after all."
 notable.glick.title,"拾い屋の","the Scavenger"
 notable.glick.power,"拾い屋","Scavenger"
-notable.glick.power_text,"強み: 戦闘のあと、必ず、落とす物が 1つ増える（その戦闘の敵の物から）。日当は ★1 と同じ（干し肉でいい）\n弱み: 打たれ弱い。最大 HP が半分",
+notable.glick.power_text,"強み: 戦闘のあと、必ず、落とす物が 1つ増える（その戦闘の敵の物から）。日当は ★1 と同じ（干し肉でいい）\n弱み: 打たれ弱い。最大 HP が半分","Strength: After battle, always one more drop (from that battle's enemies). Wage same as ★1 (jerky will do)\nWeakness: Fragile. Max HP halved"
 notable.glick.about,"山が崩れて、群れからはぐれた小鬼。人の言葉を、半分くらい話す。","A goblin cut off from his pack when the mountain fell in. Speaks about half the human tongue."
 notable.glick.condition,"緑肌が現れるようになってから。どの町でも","Once the greenskins have appeared. Any town"
 notable.glick.hint,"酒場の裏で、小鬼が残飯をあさっている","Behind the tavern, a goblin picks through the scraps"
@@ -172,7 +172,7 @@ notable.glick.lines.ally_fall,"……あいつの靴、もらっていい？",".
 notable.glick.lines.fall,"山、帰りたかった","Mountain. Want go home."
 notable.gottfried.title,"無敗の","the Unbeaten"
 notable.gottfried.power,"無敗","Unbeaten"
-notable.gottfried.power_text,"強み: 敵が 1体だけのとき（一騎打ち・残り 1体になった戦闘）、本人の攻撃のダメージ 2倍、受けるダメージ 4割減\n弱み: 敵が 3体以上のとき、本人の攻撃のダメージ 0.7倍、受けるダメージ 1.3倍",
+notable.gottfried.power_text,"強み: 敵が 1体だけのとき（一騎打ち・残り 1体になった戦闘）、本人の攻撃のダメージ 2倍、受けるダメージ 4割減\n弱み: 敵が 3体以上のとき、本人の攻撃のダメージ 0.7倍、受けるダメージ 1.3倍","Strength: When there's only 1 enemy (a Duel, or a battle down to its last enemy), his attack damage ×2 and damage taken −40%\nWeakness: With 3 or more enemies, his attack damage ×0.7 and damage taken ×1.3"
 notable.gottfried.about,"辺境の町の闘技の輪で、二十年負けなかった男。剣は古いが、手入れだけは誰より念入りだ。","Unbeaten for twenty years in a frontier town's fighting ring. Old sword, but nobody keeps a blade better."
 notable.gottfried.condition,"一騎打ちで無敗のゴットフリートを倒した記録があるとき。どの町でも","When you have beaten Gottfried the Unbeaten in a Duel. Any town"
 notable.gottfried.hint,"闘技の輪で、二十年負けなかった男がいるらしい","They say a man went twenty years unbeaten in the fighting ring"
@@ -726,8 +726,8 @@ notable.chip_title,【専用の力】{power},"Signature Power: {power}"
 notable.quote,「{text}」,"""{text}"""
 notable.codex.shape,{job} {stars}（{path}）,"{job} {stars} ({path})"
 notable.codex.shape_no_path,{job} {stars}（道は選ばない）,"{job} {stars} (no Path)"
-notable.codex.shape_foundling,"あのとき選んだ系統の ★1",
-notable.codex.shape_act3,"（3枚目の地図では {stars}）",
+notable.codex.shape_foundling,"あのとき選んだ系統の ★1",★1 of the line chosen back then
+notable.codex.shape_act3,"（3枚目の地図では {stars}）",(on the 3rd map: {stars})
 notable.codex.no_cost,要らない,"None"
 notable.codex.condition,現れる条件: {text},"Appears: {text}"
 notable.codex.shape_line,加わるときの姿: {shape},"Joins as: {shape}"
@@ -886,451 +886,451 @@ origin.hand_picked.text,"誰を連れて行くか、自分で決めた三人。"
 origin.hand_picked.rule,"団は 3人まで。最初の 3人を、★1 から自由に選ぶ（同じ職でもよい）。素質は系統ごとに決まっている（盾 骨太・槍 頑丈・弓 目が良い・ならず者 倹約家・工兵 物覚えが良い）","Choose your first 3 freely from ★1 (repeats allowed). Traits are fixed by Line (Shield: Big-Boned, Spear: Tough, Bow: Sharp-Eyed, Rogue: Thrifty, Engineer: Quick Learner)"
 origin.hand_picked.flavor,"広場に、仕事を探す連中が並んでいた。二十人はいたと思う。\n一人ずつ、手を見た。肩を見た。目を見た。それから、三人を選んだ。\n選ばれなかった連中は、何も言わずに散っていった。選ばれた三人も、何も言わなかった。\n腕が立つかどうかは、まだ分からない。分かっているのは、俺が選んだということだけだ。\n死なせたら、選んだ俺のせいだ。生き残れば、手柄は本人たちのものだ。\n割に合わないが、言い訳はできない。","The square was lined with men looking for work. Twenty of them, I think.\nI looked at their hands, one by one. Their shoulders. Their eyes. Then I picked three.\nThe ones I passed over drifted off without a word. The three I picked didn't say anything either.\nWhether they can fight, I don't know yet. All I know is that I chose them.\nIf they die, that's on me for choosing. If they live, my eye was good.\nEither way, there's no one else to blame."
 # ---------- 追加要素 444番: 名のある者の場面（notable_scenes.gd）----------
-n444.speaker.crew,"団の者たち",
-n444.speaker.both,"二人",
-n444.talk_sep,"と",
-n444.talk_row,"{who}: 「{text}」",
-n444.talk_heading,"焚き火のそばで　{title}",
-n444.next,"次へ ▸",
-n444.close,"閉じる",
-n444.heard.heading,"聞いたかけあい（{n}／{all}）",
-n444.heard.none,"まだ、焚き火のそばのかけあいを聞いていない。",
-n444.heard.title,"◆ {title}",
-n444.story_row,"・{text}",
-n444.story_twin,"（{name}の話）",
-n444.story.done,"— 身の上話を聞き終えた",
-n444.story.promoted,"身の上話: {text}",
-n444.story.after,"{name}が、身の上話をひとつした。「{text}」",
-n444.calc.sober,"酒を断ったジークベルト",
+n444.speaker.crew,"団の者たち",The crew
+n444.speaker.both,"二人",Both
+n444.talk_sep,"と", &
+n444.talk_row,"{who}: 「{text}」","{who}: ""{text}"""
+n444.talk_heading,"焚き火のそばで　{title}",By the Campfire: {title}
+n444.next,"次へ ▸",Next ▸
+n444.close,"閉じる",Close
+n444.heard.heading,"聞いたかけあい（{n}／{all}）",Conversations Heard ({n}/{all})
+n444.heard.none,"まだ、焚き火のそばのかけあいを聞いていない。",You haven't heard any campfire conversations yet.
+n444.heard.title,"◆ {title}",◆ {title}
+n444.story_row,"・{text}",• {text}
+n444.story_twin,"（{name}の話）",({name}'s story)
+n444.story.done,"— 身の上話を聞き終えた",— Heard their whole story
+n444.story.promoted,"身の上話: {text}",Their story: {text}
+n444.story.after,"{name}が、身の上話をひとつした。「{text}」","{name} told a piece of their story. ""{text}"""
+n444.calc.sober,"酒を断ったジークベルト","Siegbert, Gone Dry"
 # 444.A かけあい（1つ目）
-n444.talk.hg1.0,"その竜は、尾だけで家三軒ぶんあってな",
-n444.talk.hg1.1,"熊は",
-n444.talk.hg1.2,"……熊？",
-n444.talk.hg1.3,"熊のほうが、話が短い",
-n444.talk.sg1.0,"闘技の輪で、一度だけあんたに挑んだ",
-n444.talk.sg1.1,"覚えている。三合もった騎士だ",
-n444.talk.sg1.2,"……覚えてたのか",
-n444.talk.sg1.3,"三合もった者は、少ない",
-n444.talk.aa1.0,"どっちが兄だ？　賭けるぞ",
-n444.talk.aa1.1,"俺だ",
-n444.talk.aa1.2,"俺だ",
-n444.talk.aa1.3,"……母さんも、迷ってた",
-n444.talk.jm1.0,"あんたの所へ行く人を、私は減らしてる",
-n444.talk.jm1.1,"知ってる。だから、あんたの縫い目は見ればわかる",
-n444.talk.jm1.2,"粗いって言いたいのね",
-n444.talk.jm1.3,"生きてる奴の縫い目だ",
-n444.talk.of1.0,"腰が高い。槍は足で突け",
-n444.talk.of1.1,"片目で、よく見えるね",
-n444.talk.of1.2,"片目のほうが、余計な物を見ん",
-n444.talk.wd1.0,"あの村の名前を、昔、名簿に書いた",
-n444.talk.wd1.1,"……そう",
-n444.talk.wd1.2,"何のための名簿か、知らずにな",
-n444.talk.wd1.3,"ばあさんは、書いた人のことは恨むなって",
-n444.talk.er1.0,"一本勝負なら、負けない",
-n444.talk.er1.1,"じゃあ二本目は",
-n444.talk.er1.2,"……二本目の話はするな",
-n444.talk.bi1.0,"お前の顔、見たことがある。川の渡しで逃げた隊だ",
-n444.talk.bi1.1,"あれは逃げたんじゃない。生き残ったんだ",
-n444.talk.bi1.2,"……あの隊で残ったのは、お前だけだった",
-n444.talk.gj1.0,"山、くずれた。土、ふるえた",
-n444.talk.gj1.1,"墓の土もだ。掘る前から割れてる",
-n444.talk.gj1.2,"……下に、なにか、いる？",
-n444.talk.gj1.3,"寝てる奴を、起こすなよ",
-n444.talk.sl1.0,"騎士さま、酒ばかりだな",
-n444.talk.sl1.1,"見張りが要るほどではない",
-n444.talk.sl1.2,"見張ってるのは、あんたじゃない。あんたの酒瓶だ",
+n444.talk.hg1.0,"その竜は、尾だけで家三軒ぶんあってな",That dragon's tail alone was as long as three houses
+n444.talk.hg1.1,"熊は",The bear was
+n444.talk.hg1.2,"……熊？",...The bear?
+n444.talk.hg1.3,"熊のほうが、話が短い",The bear makes for a shorter story
+n444.talk.sg1.0,"闘技の輪で、一度だけあんたに挑んだ","I challenged you once, in the fighting ring"
+n444.talk.sg1.1,"覚えている。三合もった騎士だ",I remember. The knight who lasted three exchanges
+n444.talk.sg1.2,"……覚えてたのか",...You remember?
+n444.talk.sg1.3,"三合もった者は、少ない",Few last three
+n444.talk.aa1.0,"どっちが兄だ？　賭けるぞ",Which one of you is older? I'm betting
+n444.talk.aa1.1,"俺だ",Me
+n444.talk.aa1.2,"俺だ",Me
+n444.talk.aa1.3,"……母さんも、迷ってた",...Mother wasn't sure either
+n444.talk.jm1.0,"あんたの所へ行く人を、私は減らしてる",I'm cutting down on the people who end up with you
+n444.talk.jm1.1,"知ってる。だから、あんたの縫い目は見ればわかる",I know. I can tell your stitches at a glance
+n444.talk.jm1.2,"粗いって言いたいのね",You mean they're rough
+n444.talk.jm1.3,"生きてる奴の縫い目だ",They're a living man's stitches
+n444.talk.of1.0,"腰が高い。槍は足で突け",Hips too high. Thrust the spear with your legs
+n444.talk.of1.1,"片目で、よく見えるね",You see a lot with one eye
+n444.talk.of1.2,"片目のほうが、余計な物を見ん",One eye wastes less time on what doesn't matter
+n444.talk.wd1.0,"あの村の名前を、昔、名簿に書いた","I wrote that village's name in a register, long ago"
+n444.talk.wd1.1,"……そう",...I see
+n444.talk.wd1.2,"何のための名簿か、知らずにな",Without knowing what the register was for
+n444.talk.wd1.3,"ばあさんは、書いた人のことは恨むなって",Grandma said not to hate the ones who wrote it down
+n444.talk.er1.0,"一本勝負なら、負けない","One shot, and I don't lose"
+n444.talk.er1.1,"じゃあ二本目は",And the second shot?
+n444.talk.er1.2,"……二本目の話はするな",...Don't talk about the second shot
+n444.talk.bi1.0,"お前の顔、見たことがある。川の渡しで逃げた隊だ",I know your face. The unit that ran at the river crossing
+n444.talk.bi1.1,"あれは逃げたんじゃない。生き残ったんだ",We didn't run. We survived
+n444.talk.bi1.2,"……あの隊で残ったのは、お前だけだった",...You were the only one of that unit left
+n444.talk.gj1.0,"山、くずれた。土、ふるえた","Mountain, crumble. Ground, shake"
+n444.talk.gj1.1,"墓の土もだ。掘る前から割れてる",Grave dirt too. It's cracked before I even dig
+n444.talk.gj1.2,"……下に、なにか、いる？","...Something, under?"
+n444.talk.gj1.3,"寝てる奴を、起こすなよ",Don't wake what's sleeping
+n444.talk.sl1.0,"騎士さま、酒ばかりだな","Sir Knight, it's nothing but drink with you"
+n444.talk.sl1.1,"見張りが要るほどではない",Not enough to need a watchman
+n444.talk.sl1.2,"見張ってるのは、あんたじゃない。あんたの酒瓶だ",I'm not watching you. I'm watching your bottle
 # 444.F.3 組ごとの 2つ目
-n444.talk.hg2.0,"竜の話、また増えたな",
-n444.talk.hg2.1,"増えたんじゃない。思い出したんだ",
-n444.talk.hg2.2,"昨日は尾が家三軒。今日は五軒だ",
-n444.talk.hg2.3,"……竜も、育つ",
-n444.talk.sg2.0,"あの三合目、なぜ下がった",
-n444.talk.sg2.1,"酒が回っていた",
-n444.talk.sg2.2,"嘘だな。あの日のお前は素面だった",
-n444.talk.sg2.3,"……怖かったんだ。悪いか",
-n444.talk.aa2.0,"兄貴、寝言で母さんを呼んでたぞ",
-n444.talk.aa2.1,"お前もだ",
-n444.talk.aa2.2,"……同じ夢か",
-n444.talk.aa2.3,"たぶんな。同じ台所の夢だ",
-n444.talk.jm2.0,"今日は、一つも掘らずに済んだ",
-n444.talk.jm2.1,"私のおかげね",
-n444.talk.jm2.2,"半分はな。残りの半分は、運だ",
-n444.talk.of2.0,"槍、少しは上手くなった？",
-n444.talk.of2.1,"少しな",
-n444.talk.of2.2,"少しだけ？",
-n444.talk.of2.3,"わしが少しと言うのは、だいぶだ",
-n444.talk.wd2.0,"その歌、知ってるの？",
-n444.talk.wd2.1,"昔、あの村で聞いた。意味は知らん",
-n444.talk.wd2.2,"私も、まだ知らない",
-n444.talk.wd2.3,"なら、二人で探せばいい",
-n444.talk.er2.0,"的当て、やるか",
-n444.talk.er2.1,"一本だけならな",
-n444.talk.er2.2,"……当てたな。真ん中に",
-n444.talk.er2.3,"二本目は、やらないぞ",
-n444.talk.bi2.0,"あんた、あの川で俺を見てたのか",
-n444.talk.bi2.1,"向こう岸からな。追えと言われた",
-n444.talk.bi2.2,"追わなかったな",
-n444.talk.bi2.3,"生き残る奴は、追うだけ無駄だ",
-n444.talk.gj2.0,"ヨアヒム、なに、うめる？",
-n444.talk.gj2.1,"今日は、何も。シャベルを磨くだけだ",
-n444.talk.gj2.2,"ぴかぴか！",
-n444.talk.gj2.3,"……使わないのが、いちばんいい",
-n444.talk.sl2.0,"今夜は、一杯だけにする",
-n444.talk.sl2.1,"ほう",
-n444.talk.sl2.2,"見張らなくていいぞ",
-n444.talk.sl2.3,"そう言った夜が、いちばん危ない",
+n444.talk.hg2.0,"竜の話、また増えたな",The dragon story's grown again
+n444.talk.hg2.1,"増えたんじゃない。思い出したんだ",It didn't grow. I remembered more
+n444.talk.hg2.2,"昨日は尾が家三軒。今日は五軒だ",Yesterday the tail was three houses. Today it's five
+n444.talk.hg2.3,"……竜も、育つ",...Dragons grow too
+n444.talk.sg2.0,"あの三合目、なぜ下がった",That third exchange. Why did you fall back?
+n444.talk.sg2.1,"酒が回っていた",I was drunk
+n444.talk.sg2.2,"嘘だな。あの日のお前は素面だった",Liar. You were sober that day
+n444.talk.sg2.3,"……怖かったんだ。悪いか",...I was scared. So what?
+n444.talk.aa2.0,"兄貴、寝言で母さんを呼んでたぞ","Brother, you called for Mother in your sleep"
+n444.talk.aa2.1,"お前もだ",So did you
+n444.talk.aa2.2,"……同じ夢か",...Same dream?
+n444.talk.aa2.3,"たぶんな。同じ台所の夢だ",Probably. A dream of the same kitchen
+n444.talk.jm2.0,"今日は、一つも掘らずに済んだ",Didn't have to dig a single one today
+n444.talk.jm2.1,"私のおかげね",Thanks to me
+n444.talk.jm2.2,"半分はな。残りの半分は、運だ",Half thanks to you. The other half was luck
+n444.talk.of2.0,"槍、少しは上手くなった？",Has my spear work gotten any better?
+n444.talk.of2.1,"少しな",A little
+n444.talk.of2.2,"少しだけ？",Only a little?
+n444.talk.of2.3,"わしが少しと言うのは、だいぶだ","When I say a little, I mean a lot"
+n444.talk.wd2.0,"その歌、知ってるの？",You know that song?
+n444.talk.wd2.1,"昔、あの村で聞いた。意味は知らん",Heard it in that village long ago. Never knew what it meant
+n444.talk.wd2.2,"私も、まだ知らない",I don't know yet either
+n444.talk.wd2.3,"なら、二人で探せばいい",Then the two of us can find out
+n444.talk.er2.0,"的当て、やるか",Target practice?
+n444.talk.er2.1,"一本だけならな",One shot only
+n444.talk.er2.2,"……当てたな。真ん中に",...You hit it. Dead center
+n444.talk.er2.3,"二本目は、やらないぞ",I'm not taking a second shot
+n444.talk.bi2.0,"あんた、あの川で俺を見てたのか",You saw me at that river?
+n444.talk.bi2.1,"向こう岸からな。追えと言われた",From the far bank. I was told to chase you
+n444.talk.bi2.2,"追わなかったな",You didn't
+n444.talk.bi2.3,"生き残る奴は、追うだけ無駄だ",No use chasing the ones who survive
+n444.talk.gj2.0,"ヨアヒム、なに、うめる？","Joachim, what, bury?"
+n444.talk.gj2.1,"今日は、何も。シャベルを磨くだけだ",Nothing today. Just polishing the shovel
+n444.talk.gj2.2,"ぴかぴか！",Shiny!
+n444.talk.gj2.3,"……使わないのが、いちばんいい",...Best if it never gets used
+n444.talk.sl2.0,"今夜は、一杯だけにする",Just one drink tonight
+n444.talk.sl2.1,"ほう",Oh?
+n444.talk.sl2.2,"見張らなくていいぞ",No need to watch me
+n444.talk.sl2.3,"そう言った夜が、いちばん危ない",The nights you say that are the most dangerous
 # 444.F.3 3人のかけあい
-n444.talk.hgg.0,"この団で、一番強いのは誰だ",
-n444.talk.hgg.1,"熊を倒した者",
-n444.talk.hgg.2,"輪で負けなかった者",
-n444.talk.hgg.3,"……竜は、数に入らないのか",
-n444.talk.aao.0,"二人とも、同じ所で腰が浮く",
-n444.talk.aao.1,"弟のせいだ",
-n444.talk.aao.2,"兄貴のせいだ",
-n444.talk.aao.3,"母親のせいだ。直すぞ、二人とも",
-n444.talk.djg.0,"土、また、ふるえた",
-n444.talk.djg.1,"墓の下からだ。前より深い",
-n444.talk.djg.2,"……ばあさんの歌に、地の底で眠るものの話があった",
-n444.talk.djg.3,"ねてる。おこす、だめ",
+n444.talk.hgg.0,"この団で、一番強いのは誰だ",Who's the strongest in this Company?
+n444.talk.hgg.1,"熊を倒した者",The one who killed a bear
+n444.talk.hgg.2,"輪で負けなかった者",The one who never lost in the ring
+n444.talk.hgg.3,"……竜は、数に入らないのか",...Dragons don't count?
+n444.talk.aao.0,"二人とも、同じ所で腰が浮く",You both lift your hips at the same spot
+n444.talk.aao.1,"弟のせいだ",My brother's fault
+n444.talk.aao.2,"兄貴のせいだ",My brother's fault
+n444.talk.aao.3,"母親のせいだ。直すぞ、二人とも",Your mother's fault. I'll fix you both
+n444.talk.djg.0,"土、また、ふるえた","Ground, shook again"
+n444.talk.djg.1,"墓の下からだ。前より深い",From under the graves. Deeper than before
+n444.talk.djg.2,"……ばあさんの歌に、地の底で眠るものの話があった",...Grandma's song had something about a thing sleeping at the bottom of the earth
+n444.talk.djg.3,"ねてる。おこす、だめ","Sleeping. Wake, no"
 # 444.F.3 一人ごと（野営）
-n444.mono.siegbert.0,"今夜の酒は、薄いな",
-n444.mono.siegbert.1,"鎧を磨くのは、騎士の名残だ",
-n444.mono.siegbert.2,"夢に城が出た。門は閉まっていた",
-n444.mono.ottmar.0,"若い連中の足音が、揃ってきた",
-n444.mono.ottmar.1,"片目で見る焚き火も、悪くない",
-n444.mono.ottmar.2,"槍の穂先が鈍った。わしもだ",
-n444.mono.heinz.0,"次の酒場では、竜を二匹にしよう",
-n444.mono.heinz.1,"羽根帽子の羽根、一本抜けたな",
-n444.mono.heinz.2,"……星が多い夜は、空が広すぎる",
-n444.mono.ilse.0,"見張りの順を決めておけ。私は最後でいい",
-n444.mono.ilse.1,"旗の無い野営は、静かでいい",
-n444.mono.ilse.2,"刃こぼれは、今夜のうちに直す",
-n444.mono.gunhild.0,"……（黙って、火に薪をくべる）",
-n444.mono.gunhild.1,"北の夜は、もっと長い",
-n444.mono.gunhild.2,"肉が焼けた。食え",
-n444.mono.wenzel.0,"今日の名前を、一つずつ書いておく",
-n444.mono.wenzel.1,"インクが減った。名前は減っていない",
-n444.mono.wenzel.2,"静かな夜は、書くことが少なくていい",
-n444.mono.lutz.0,"見張りは俺がやる。寝てろ",
-n444.mono.lutz.1,"頭巾を縫い直さないとな",
-n444.mono.lutz.2,"焚き火の向こうに、誰もいないな。よし",
-n444.mono.foundling.0,"荷車の下より、ここのほうが暖かい",
-n444.mono.foundling.1,"旗、ちゃんと畳んでおいたよ",
-n444.mono.foundling.2,"明日も、前に出る",
-n444.mono.ekkehard.0,"弦を張り替えた。明日は外さない",
-n444.mono.ekkehard.1,"月が明るいと、的がよく見える",
-n444.mono.ekkehard.2,"矢羽根を揃えておく。癖だ",
-n444.mono.margarete.0,"糸と針は、足りている。今のところは",
-n444.mono.margarete.1,"傷を見せに来ないのが、一番怖い",
-n444.mono.margarete.2,"今夜は、誰も縫わずに眠れそう",
-n444.mono.bruno.0,"逃げ道は、もう見ておいた。癖でな",
-n444.mono.bruno.1,"今日も生きてる。それで十分だ",
-n444.mono.bruno.2,"火の明かりが届かない所は、見ないようにしてる",
-n444.mono.joachim.0,"シャベルは、磨いておくに限る",
-n444.mono.joachim.1,"土の匂いが、今夜は濃い",
-n444.mono.joachim.2,"誰も埋めない夜が、続けばいい",
-n444.mono.anselm.0,"弟のいびきは、母さん譲りだ",
-n444.mono.anselm.1,"剣の手入れは、弟より丁寧だ",
-n444.mono.anselm.2,"……弟はどこだ。ああ、いたか",
-n444.mono.abel.0,"兄貴のいびきは、母さん譲りだ",
-n444.mono.abel.1,"斧の手入れは、兄貴より丁寧だ",
-n444.mono.abel.2,"……兄貴はどこだ。ああ、いたか",
-n444.mono.dorothea.0,"（小さく、歌を口ずさんでいる）",
-n444.mono.dorothea.1,"この歌の続き、どこかにあるはず",
-n444.mono.dorothea.2,"みんなが眠るまで、歌っていようか",
-n444.mono.reinhard.0,"一本目のための、一晩だ",
-n444.mono.reinhard.1,"明日の一本目を、今から考えておく",
-n444.mono.reinhard.2,"……二本目のことは、考えない",
-n444.mono.glick.0,"メシ、まだ？",
-n444.mono.glick.1,"きょう、ひろった。ひかる、いし",
-n444.mono.glick.2,"やま、しずか。いい、よる",
-n444.mono.gottfried.0,"構えを、一度だけ確かめておく",
-n444.mono.gottfried.1,"今日の相手は、良い目をしていた",
-n444.mono.gottfried.2,"眠れる時に眠るのも、腕のうちだ",
+n444.mono.siegbert.0,"今夜の酒は、薄いな",Thin drink tonight
+n444.mono.siegbert.1,"鎧を磨くのは、騎士の名残だ",Polishing armor is what's left of being a knight
+n444.mono.siegbert.2,"夢に城が出た。門は閉まっていた",Dreamed of a castle. The gate was shut
+n444.mono.ottmar.0,"若い連中の足音が、揃ってきた",The young ones are finally marching in step
+n444.mono.ottmar.1,"片目で見る焚き火も、悪くない","A campfire's not bad, even seen with one eye"
+n444.mono.ottmar.2,"槍の穂先が鈍った。わしもだ",The spearhead's gone dull. So have I
+n444.mono.heinz.0,"次の酒場では、竜を二匹にしよう","At the next tavern, make it two dragons"
+n444.mono.heinz.1,"羽根帽子の羽根、一本抜けたな",Lost a feather from the plumed hat
+n444.mono.heinz.2,"……星が多い夜は、空が広すぎる","...On nights with this many stars, the sky's too wide"
+n444.mono.ilse.0,"見張りの順を決めておけ。私は最後でいい",Set the watch order. I'll take the last
+n444.mono.ilse.1,"旗の無い野営は、静かでいい",A camp without a banner is nice and quiet
+n444.mono.ilse.2,"刃こぼれは、今夜のうちに直す",I'll fix the nicks in the blade tonight
+n444.mono.gunhild.0,"……（黙って、火に薪をくべる）",...(silently feeds wood to the fire)
+n444.mono.gunhild.1,"北の夜は、もっと長い",Nights up north are longer
+n444.mono.gunhild.2,"肉が焼けた。食え",Meat's done. Eat
+n444.mono.wenzel.0,"今日の名前を、一つずつ書いておく","Writing down today's names, one by one"
+n444.mono.wenzel.1,"インクが減った。名前は減っていない",The ink's run low. The names haven't
+n444.mono.wenzel.2,"静かな夜は、書くことが少なくていい",Quiet nights are good. Less to write
+n444.mono.lutz.0,"見張りは俺がやる。寝てろ",I'll keep watch. Sleep
+n444.mono.lutz.1,"頭巾を縫い直さないとな",Need to re-stitch my hood
+n444.mono.lutz.2,"焚き火の向こうに、誰もいないな。よし",Nobody on the other side of the fire. Good
+n444.mono.foundling.0,"荷車の下より、ここのほうが暖かい",Warmer here than under the wagon
+n444.mono.foundling.1,"旗、ちゃんと畳んでおいたよ",I folded the banner properly
+n444.mono.foundling.2,"明日も、前に出る",I'll be up front tomorrow too
+n444.mono.ekkehard.0,"弦を張り替えた。明日は外さない",Restrung the bow. I won't miss tomorrow
+n444.mono.ekkehard.1,"月が明るいと、的がよく見える",A bright moon makes the target easy to see
+n444.mono.ekkehard.2,"矢羽根を揃えておく。癖だ",Lining up the fletching. Habit
+n444.mono.margarete.0,"糸と針は、足りている。今のところは",Enough thread and needles. For now
+n444.mono.margarete.1,"傷を見せに来ないのが、一番怖い",The ones who don't come show me their wounds scare me most
+n444.mono.margarete.2,"今夜は、誰も縫わずに眠れそう",Looks like I'll sleep tonight without stitching anyone
+n444.mono.bruno.0,"逃げ道は、もう見ておいた。癖でな",Already scouted the escape route. Habit
+n444.mono.bruno.1,"今日も生きてる。それで十分だ",Alive another day. That's plenty
+n444.mono.bruno.2,"火の明かりが届かない所は、見ないようにしてる",I try not to look past where the firelight reaches
+n444.mono.joachim.0,"シャベルは、磨いておくに限る",Best to keep a shovel polished
+n444.mono.joachim.1,"土の匂いが、今夜は濃い",The smell of earth is thick tonight
+n444.mono.joachim.2,"誰も埋めない夜が、続けばいい",May the nights of burying no one go on
+n444.mono.anselm.0,"弟のいびきは、母さん譲りだ",My brother's snoring comes from Mother
+n444.mono.anselm.1,"剣の手入れは、弟より丁寧だ",I take better care of my sword than he does his axe
+n444.mono.anselm.2,"……弟はどこだ。ああ、いたか","...Where's my brother? Ah, there"
+n444.mono.abel.0,"兄貴のいびきは、母さん譲りだ",My brother's snoring comes from Mother
+n444.mono.abel.1,"斧の手入れは、兄貴より丁寧だ",I take better care of my axe than he does his sword
+n444.mono.abel.2,"……兄貴はどこだ。ああ、いたか","...Where's my brother? Ah, there"
+n444.mono.dorothea.0,"（小さく、歌を口ずさんでいる）",(softly humming a song)
+n444.mono.dorothea.1,"この歌の続き、どこかにあるはず",The rest of this song must be out there somewhere
+n444.mono.dorothea.2,"みんなが眠るまで、歌っていようか",Shall I sing until everyone's asleep?
+n444.mono.reinhard.0,"一本目のための、一晩だ","A whole night, for the first shot"
+n444.mono.reinhard.1,"明日の一本目を、今から考えておく",Already planning tomorrow's first shot
+n444.mono.reinhard.2,"……二本目のことは、考えない",...I don't think about the second
+n444.mono.glick.0,"メシ、まだ？","Food, yet?"
+n444.mono.glick.1,"きょう、ひろった。ひかる、いし","Today, found. Shiny, rock"
+n444.mono.glick.2,"やま、しずか。いい、よる","Mountain, quiet. Good, night"
+n444.mono.gottfried.0,"構えを、一度だけ確かめておく","Checking my stance, just once"
+n444.mono.gottfried.1,"今日の相手は、良い目をしていた",Today's opponent had good eyes
+n444.mono.gottfried.2,"眠れる時に眠るのも、腕のうちだ",Sleeping when you can is part of the craft
 # 444.D 決まった場面のひとこと
-n444.d.dorothea,"ねんね、ねんね……ほら、聞いてる",
-n444.d.joachim,"……また掘り直しか",
-n444.d.gunhild,"熊よりは、軽い",
-n444.d.bruno,"左の岩陰。いざとなったら、あそこだ",
-n444.d.margarete,"まだ縫える。倒れるな",
-n444.d.reinhard,"一本目だ。よく見とけ",
-n444.d.ekkehard,"百歩のうちだ",
-n444.d.ottmar,"腰を落とせ。そうだ",
-n444.d.siegbert,"……鎧の継ぎ目は、脇だ",
-n444.d.anselm,"……おい。母さんに、何て言えばいい",
-n444.d.abel,"……おい。母さんに、何て言えばいい",
-n444.d.ilse,"旗の振り方で、次の手がわかる",
-n444.d.glick,"ひろう！",
-n444.d.gottfried,"首を取るのは、最後でいい",
-n444.d.heinz,"あれくらい、竜に比べりゃ",
-n444.d.foundling,"前は、私が出る",
-n444.d.wenzel,"記しておく。今日の名前を",
-n444.d.lutz,"見張りが、甘かったな",
+n444.d.dorothea,"ねんね、ねんね……ほら、聞いてる","Hush now, hush... see, they're listening"
+n444.d.joachim,"……また掘り直しか","...Digging again, then"
+n444.d.gunhild,"熊よりは、軽い",Lighter than a bear
+n444.d.bruno,"左の岩陰。いざとなったら、あそこだ","Behind the rock on the left. That's where, if it comes to it"
+n444.d.margarete,"まだ縫える。倒れるな",I can still stitch you. Don't fall
+n444.d.reinhard,"一本目だ。よく見とけ",First shot. Watch closely
+n444.d.ekkehard,"百歩のうちだ",Within a hundred paces
+n444.d.ottmar,"腰を落とせ。そうだ",Lower your hips. That's it
+n444.d.siegbert,"……鎧の継ぎ目は、脇だ",...The gap in the armor is at the armpit
+n444.d.anselm,"……おい。母さんに、何て言えばいい",...Hey. What am I supposed to tell Mother?
+n444.d.abel,"……おい。母さんに、何て言えばいい",...Hey. What am I supposed to tell Mother?
+n444.d.ilse,"旗の振り方で、次の手がわかる",The way they wave the banner tells you their next move
+n444.d.glick,"ひろう！",Pick up!
+n444.d.gottfried,"首を取るのは、最後でいい",Taking the head can wait till last
+n444.d.heinz,"あれくらい、竜に比べりゃ","That's nothing, next to a dragon"
+n444.d.foundling,"前は、私が出る",I'll take the front
+n444.d.wenzel,"記しておく。今日の名前を",I'll write it down. Today's names
+n444.d.lutz,"見張りが、甘かったな",Sloppy watch
 # 444.F.2 いつものひとこと（始め・倒す・傷・勝ち）
-n444.say.siegbert.start.0,"酒が抜ける前に、片付ける",
-n444.say.siegbert.start.1,"騎士の礼は、もう要らんな",
-n444.say.siegbert.kill.0,"……まだ、腕は錆びていない",
-n444.say.siegbert.kill.1,"次",
-n444.say.siegbert.wound.0,"兜がへこむのは、慣れている",
-n444.say.siegbert.wound.1,"ちっ、酒がこぼれた",
-n444.say.siegbert.win.0,"一杯、やってもいいか",
-n444.say.siegbert.win.1,"主君に見せたかったな",
-n444.say.ottmar.start.0,"よく見ろ。敵は、足から崩れる",
-n444.say.ottmar.start.1,"若いの、前に出すぎるな",
-n444.say.ottmar.kill.0,"見たか。今のが手本だ",
-n444.say.ottmar.kill.1,"槍は、口ほど動かんがな",
-n444.say.ottmar.wound.0,"年寄りを、いたわれ",
-n444.say.ottmar.wound.1,"片目のほうを狙うとは、卑怯な",
-n444.say.ottmar.win.0,"今日の手ほどきは、ここまでだ",
-n444.say.ottmar.win.1,"全員、生きてるな。よし",
-n444.say.heinz.start.0,"竜に比べりゃ、そよ風だ",
-n444.say.heinz.start.1,"歌にしてやる。覚えとけ",
-n444.say.heinz.kill.0,"これで千と一匹目だ",
-n444.say.heinz.kill.1,"今のは話に入れる",
-n444.say.heinz.wound.0,"……竜の時より、痛い",
-n444.say.heinz.wound.1,"羽根帽子は無事か",
-n444.say.heinz.win.0,"次の酒場で、三倍にして話す",
-n444.say.heinz.win.1,"当然だな",
-n444.say.ilse.start.0,"隊を崩すな。声を出せ",
-n444.say.ilse.start.1,"旗を見ろ。あれが崩れたら勝ちだ",
-n444.say.ilse.kill.0,"一人",
-n444.say.ilse.kill.1,"崩れた。押せ",
-n444.say.ilse.wound.0,"この程度、黒旗の頃は毎日だ",
-n444.say.ilse.wound.1,"……下がらない",
-n444.say.ilse.win.0,"損害を数えろ",
-n444.say.ilse.win.1,"悪くない隊だ",
-n444.say.gunhild.start.0,"……",
-n444.say.gunhild.start.1,"寒くない戦いは、楽だ",
-n444.say.gunhild.kill.0,"軽い",
-n444.say.gunhild.kill.1,"次",
-n444.say.gunhild.wound.0,"熊の爪よりは、浅い",
-n444.say.gunhild.wound.1,"血は、止まる",
-n444.say.gunhild.win.0,"腹が減った",
-n444.say.gunhild.win.1,"……悪くない",
-n444.say.wenzel.start.0,"数で負けている。動きで勝て",
-n444.say.wenzel.start.1,"名前を覚えておく。全員分だ",
-n444.say.wenzel.kill.0,"……記しておく",
-n444.say.wenzel.kill.1,"一人",
-n444.say.wenzel.wound.0,"ペンを持つ手は、やめてくれ",
-n444.say.wenzel.wound.1,"痛みも、記しておく",
-n444.say.wenzel.win.0,"今日の名前は、全員書ける",
-n444.say.wenzel.win.1,"誰も、名簿から消えなかった",
-n444.say.lutz.start.0,"見張りの時間だ",
-n444.say.lutz.start.1,"抜かずに済めば、いいが",
-n444.say.lutz.kill.0,"……抜いちまった",
-n444.say.lutz.kill.1,"悪いな",
-n444.say.lutz.wound.0,"見張りが見張られてどうする",
-n444.say.lutz.wound.1,"頭巾が裂けた",
-n444.say.lutz.win.0,"今日も、死なせなかった",
-n444.say.lutz.win.1,"旦那に、いい報告ができる",
-n444.say.foundling.start.0,"団長、後ろは任せて",
-n444.say.foundling.start.1,"もう、隠れない",
-n444.say.foundling.kill.0,"やった……！",
-n444.say.foundling.kill.1,"見てた？",
-n444.say.foundling.wound.0,"平気。あの日より、ずっと平気",
-n444.say.foundling.wound.1,"……まだ立てる",
-n444.say.foundling.win.0,"荷物持ちの頃より、ずっといい",
-n444.say.foundling.win.1,"みんな、無事？",
-n444.say.ekkehard.start.0,"的が多いな",
-n444.say.ekkehard.start.1,"風は、右からだ",
-n444.say.ekkehard.kill.0,"百歩のうち",
-n444.say.ekkehard.kill.1,"的より、簡単だ",
-n444.say.ekkehard.wound.0,"弓の弦を、狙うな",
-n444.say.ekkehard.wound.1,"射手を狙うとは、わかってる奴だ",
-n444.say.ekkehard.win.0,"矢を拾っとけ",
-n444.say.ekkehard.win.1,"今日は外さなかった",
-n444.say.margarete.start.0,"縫う糸は、足りてる",
-n444.say.margarete.start.1,"傷は、全部見せなさい",
-n444.say.margarete.kill.0,"縫うより、早いわね",
-n444.say.margarete.kill.1,"……医者のすることじゃない",
-n444.say.margarete.wound.0,"医者が倒れたら、誰が縫うの",
-n444.say.margarete.wound.1,"自分の傷は、後回し",
-n444.say.margarete.win.0,"さあ、並んで。順番に縫う",
-n444.say.margarete.win.1,"今日の縫い目は、少なくて済んだ",
-n444.say.bruno.start.0,"逃げ道は、三つ見つけた",
-n444.say.bruno.start.1,"……嫌な風だ",
-n444.say.bruno.kill.0,"逃げなくて、済んだな",
-n444.say.bruno.kill.1,"おっと",
-n444.say.bruno.wound.0,"ほら見ろ、だから言ったんだ",
-n444.say.bruno.wound.1,"まだ、走れる",
-n444.say.bruno.win.0,"四度目も、生きて帰った",
-n444.say.bruno.win.1,"……今日は、逃げなかったぞ",
-n444.say.joachim.start.0,"穴を掘る数を、減らそう",
-n444.say.joachim.start.1,"死人より、うるさい連中だ",
-n444.say.joachim.kill.0,"……一つ、掘る",
-n444.say.joachim.kill.1,"土に返れ",
-n444.say.joachim.wound.0,"まだ、自分の墓には早い",
-n444.say.joachim.wound.1,"掘る側でいたいんだがな",
-n444.say.joachim.win.0,"今日は、誰も埋めずに済んだ",
-n444.say.joachim.win.1,"静かになった",
-n444.say.anselm.start.0,"弟、右を頼む",
-n444.say.anselm.start.1,"同じ癖で、二倍だ",
-n444.say.anselm.kill.0,"弟の分も、一つ",
-n444.say.anselm.kill.1,"見たか、弟",
-n444.say.anselm.wound.0,"……弟には、言うなよ",
-n444.say.anselm.wound.1,"同じ所に、傷が増えた",
-n444.say.anselm.win.0,"弟、生きてるか",
-n444.say.anselm.win.1,"母さんに、土産話ができた",
-n444.say.abel.start.0,"兄貴、左を頼む",
-n444.say.abel.start.1,"同じ癖で、二倍だ",
-n444.say.abel.kill.0,"兄貴の分も、一つ",
-n444.say.abel.kill.1,"見たか、兄貴",
-n444.say.abel.wound.0,"……兄貴には、言うなよ",
-n444.say.abel.wound.1,"同じ所に、傷が増えた",
-n444.say.abel.win.0,"兄貴、生きてるか",
-n444.say.abel.win.1,"母さんに、土産話ができた",
-n444.say.dorothea.start.0,"歌っていれば、いいのよね",
-n444.say.dorothea.start.1,"ばあさん、見てて",
-n444.say.dorothea.kill.0,"……ごめんなさい",
-n444.say.dorothea.kill.1,"歌の邪魔をしないで",
-n444.say.dorothea.wound.0,"声だけは、守る",
-n444.say.dorothea.wound.1,"まだ、歌える",
-n444.say.dorothea.win.0,"歌、届いたかな",
-n444.say.dorothea.win.1,"ばあさんの歌は、強いでしょう",
-n444.say.reinhard.start.0,"一本目は、俺がもらう",
-n444.say.reinhard.start.1,"最初が肝心だ",
-n444.say.reinhard.kill.0,"一本目で十分だったろ",
-n444.say.reinhard.kill.1,"……二本目は言うな",
-n444.say.reinhard.wound.0,"二本目の時に狙うのは、やめてくれ",
-n444.say.reinhard.wound.1,"くそ、最初で決めとけば",
-n444.say.reinhard.win.0,"一本目の手柄、忘れるなよ",
-n444.say.reinhard.win.1,"今日は、一本で済んだ",
-n444.say.glick.start.0,"メシ、あと？　たたかう、さき？",
-n444.say.glick.start.1,"ひろう、たくさん、ある！",
-n444.say.glick.kill.0,"ひろう！",
-n444.say.glick.kill.1,"グリック、つよい！",
-n444.say.glick.wound.0,"いたい、いたい",
-n444.say.glick.wound.1,"……かくれる、だめ？",
-n444.say.glick.win.0,"メシ！",
-n444.say.glick.win.1,"ぜんぶ、ひろった！",
-n444.say.gottfried.start.0,"輪の中と、同じだ",
-n444.say.gottfried.start.1,"構えを見れば、わかる",
-n444.say.gottfried.kill.0,"まだ、負け方を知らん",
-n444.say.gottfried.kill.1,"浅い",
-n444.say.gottfried.wound.0,"……久しぶりに、痛い",
-n444.say.gottfried.wound.1,"良い腕だ",
-n444.say.gottfried.win.0,"これで、何勝目だ",
-n444.say.gottfried.win.1,"勝ちは、数えないことにしている",
+n444.say.siegbert.start.0,"酒が抜ける前に、片付ける",Let's finish before the drink wears off
+n444.say.siegbert.start.1,"騎士の礼は、もう要らんな",No need for a knight's courtesies anymore
+n444.say.siegbert.kill.0,"……まだ、腕は錆びていない",...The arm's not rusted yet
+n444.say.siegbert.kill.1,"次",Next
+n444.say.siegbert.wound.0,"兜がへこむのは、慣れている",I'm used to dents in my helm
+n444.say.siegbert.wound.1,"ちっ、酒がこぼれた","Tch, spilled my drink"
+n444.say.siegbert.win.0,"一杯、やってもいいか",Mind if I have one?
+n444.say.siegbert.win.1,"主君に見せたかったな",Wish my lord could have seen that
+n444.say.ottmar.start.0,"よく見ろ。敵は、足から崩れる",Watch closely. Enemies crumble from the feet up
+n444.say.ottmar.start.1,"若いの、前に出すぎるな","Youngster, don't push too far forward"
+n444.say.ottmar.kill.0,"見たか。今のが手本だ",See that? That's how it's done
+n444.say.ottmar.kill.1,"槍は、口ほど動かんがな",Though the spear moves slower than the mouth
+n444.say.ottmar.wound.0,"年寄りを、いたわれ",Show some respect for your elders
+n444.say.ottmar.wound.1,"片目のほうを狙うとは、卑怯な",Going for the blind side. Cowards
+n444.say.ottmar.win.0,"今日の手ほどきは、ここまでだ",That's enough lessons for today
+n444.say.ottmar.win.1,"全員、生きてるな。よし",Everyone alive? Good
+n444.say.heinz.start.0,"竜に比べりゃ、そよ風だ","A breeze, next to a dragon"
+n444.say.heinz.start.1,"歌にしてやる。覚えとけ",I'll make a song of this. Remember it
+n444.say.heinz.kill.0,"これで千と一匹目だ",That's one thousand and one
+n444.say.heinz.kill.1,"今のは話に入れる",That one goes in the story
+n444.say.heinz.wound.0,"……竜の時より、痛い",...Hurts worse than the dragon
+n444.say.heinz.wound.1,"羽根帽子は無事か",Is the plumed hat all right?
+n444.say.heinz.win.0,"次の酒場で、三倍にして話す",I'll tell it three times bigger at the next tavern
+n444.say.heinz.win.1,"当然だな",Naturally
+n444.say.ilse.start.0,"隊を崩すな。声を出せ",Hold formation. Call out
+n444.say.ilse.start.1,"旗を見ろ。あれが崩れたら勝ちだ","Watch their banner. When it breaks, we've won"
+n444.say.ilse.kill.0,"一人",One
+n444.say.ilse.kill.1,"崩れた。押せ",They're breaking. Push
+n444.say.ilse.wound.0,"この程度、黒旗の頃は毎日だ",This much was every day in the Black Banner
+n444.say.ilse.wound.1,"……下がらない",...I'm not falling back
+n444.say.ilse.win.0,"損害を数えろ",Count the losses
+n444.say.ilse.win.1,"悪くない隊だ",Not a bad unit
+n444.say.gunhild.start.0,"……",...
+n444.say.gunhild.start.1,"寒くない戦いは、楽だ",A fight that isn't cold is easy
+n444.say.gunhild.kill.0,"軽い",Light
+n444.say.gunhild.kill.1,"次",Next
+n444.say.gunhild.wound.0,"熊の爪よりは、浅い",Shallower than a bear's claw
+n444.say.gunhild.wound.1,"血は、止まる",The bleeding will stop
+n444.say.gunhild.win.0,"腹が減った",Hungry
+n444.say.gunhild.win.1,"……悪くない",...Not bad
+n444.say.wenzel.start.0,"数で負けている。動きで勝て",They outnumber us. Outmaneuver them
+n444.say.wenzel.start.1,"名前を覚えておく。全員分だ",I'll remember every name. All of them
+n444.say.wenzel.kill.0,"……記しておく",...Noted
+n444.say.wenzel.kill.1,"一人",One
+n444.say.wenzel.wound.0,"ペンを持つ手は、やめてくれ","Not the hand that holds the pen, please"
+n444.say.wenzel.wound.1,"痛みも、記しておく",I'll note the pain as well
+n444.say.wenzel.win.0,"今日の名前は、全員書ける",I can write down everyone's name today
+n444.say.wenzel.win.1,"誰も、名簿から消えなかった",No one left the roster
+n444.say.lutz.start.0,"見張りの時間だ",Time for the watch
+n444.say.lutz.start.1,"抜かずに済めば、いいが",Be nice if I don't have to draw
+n444.say.lutz.kill.0,"……抜いちまった",...Had to draw after all
+n444.say.lutz.kill.1,"悪いな",Sorry
+n444.say.lutz.wound.0,"見張りが見張られてどうする",What good is a watchman who gets watched?
+n444.say.lutz.wound.1,"頭巾が裂けた",My hood's torn
+n444.say.lutz.win.0,"今日も、死なせなかった",Nobody died on my watch today
+n444.say.lutz.win.1,"旦那に、いい報告ができる",I'll have a good report for the boss
+n444.say.foundling.start.0,"団長、後ろは任せて","Captain, leave the rear to me"
+n444.say.foundling.start.1,"もう、隠れない",No more hiding
+n444.say.foundling.kill.0,"やった……！",I did it...!
+n444.say.foundling.kill.1,"見てた？",Did you see?
+n444.say.foundling.wound.0,"平気。あの日より、ずっと平気",I'm fine. Far better than that day
+n444.say.foundling.wound.1,"……まだ立てる",...I can still stand
+n444.say.foundling.win.0,"荷物持ちの頃より、ずっといい",Much better than carrying the bags
+n444.say.foundling.win.1,"みんな、無事？",Is everyone all right?
+n444.say.ekkehard.start.0,"的が多いな",Lots of targets
+n444.say.ekkehard.start.1,"風は、右からだ",Wind's from the right
+n444.say.ekkehard.kill.0,"百歩のうち",Within a hundred paces
+n444.say.ekkehard.kill.1,"的より、簡単だ",Easier than a target
+n444.say.ekkehard.wound.0,"弓の弦を、狙うな",Don't aim for the bowstring
+n444.say.ekkehard.wound.1,"射手を狙うとは、わかってる奴だ",Going for the archer. You know your business
+n444.say.ekkehard.win.0,"矢を拾っとけ",Pick up the arrows
+n444.say.ekkehard.win.1,"今日は外さなかった",Didn't miss today
+n444.say.margarete.start.0,"縫う糸は、足りてる",I've enough thread
+n444.say.margarete.start.1,"傷は、全部見せなさい",Show me every wound
+n444.say.margarete.kill.0,"縫うより、早いわね",Quicker than stitching
+n444.say.margarete.kill.1,"……医者のすることじゃない",...Not what a doctor should be doing
+n444.say.margarete.wound.0,"医者が倒れたら、誰が縫うの","If the doctor falls, who does the stitching?"
+n444.say.margarete.wound.1,"自分の傷は、後回し",My own wounds can wait
+n444.say.margarete.win.0,"さあ、並んで。順番に縫う",Line up. I'll stitch you in order
+n444.say.margarete.win.1,"今日の縫い目は、少なくて済んだ",Not many stitches needed today
+n444.say.bruno.start.0,"逃げ道は、三つ見つけた",Found three ways out
+n444.say.bruno.start.1,"……嫌な風だ",...Don't like this wind
+n444.say.bruno.kill.0,"逃げなくて、済んだな",Didn't have to run
+n444.say.bruno.kill.1,"おっと",Whoops
+n444.say.bruno.wound.0,"ほら見ろ、だから言ったんだ",See? Told you so
+n444.say.bruno.wound.1,"まだ、走れる",I can still run
+n444.say.bruno.win.0,"四度目も、生きて帰った",Came back alive a fourth time
+n444.say.bruno.win.1,"……今日は、逃げなかったぞ",...Didn't run today
+n444.say.joachim.start.0,"穴を掘る数を、減らそう",Let's dig fewer holes
+n444.say.joachim.start.1,"死人より、うるさい連中だ","Noisier than the dead, this lot"
+n444.say.joachim.kill.0,"……一つ、掘る",...One to dig
+n444.say.joachim.kill.1,"土に返れ",Back to the earth
+n444.say.joachim.wound.0,"まだ、自分の墓には早い",Too early for my own grave
+n444.say.joachim.wound.1,"掘る側でいたいんだがな",I'd rather be the one digging
+n444.say.joachim.win.0,"今日は、誰も埋めずに済んだ",No one to bury today
+n444.say.joachim.win.1,"静かになった",It's gone quiet
+n444.say.anselm.start.0,"弟、右を頼む","Brother, take the right"
+n444.say.anselm.start.1,"同じ癖で、二倍だ","Same habits, twice the trouble"
+n444.say.anselm.kill.0,"弟の分も、一つ",One for my brother too
+n444.say.anselm.kill.1,"見たか、弟","See that, brother?"
+n444.say.anselm.wound.0,"……弟には、言うなよ",...Don't tell my brother
+n444.say.anselm.wound.1,"同じ所に、傷が増えた",Another scar in the same spot
+n444.say.anselm.win.0,"弟、生きてるか","Brother, you alive?"
+n444.say.anselm.win.1,"母さんに、土産話ができた",Something to tell Mother
+n444.say.abel.start.0,"兄貴、左を頼む","Brother, take the left"
+n444.say.abel.start.1,"同じ癖で、二倍だ","Same habits, twice the trouble"
+n444.say.abel.kill.0,"兄貴の分も、一つ",One for my brother too
+n444.say.abel.kill.1,"見たか、兄貴","See that, brother?"
+n444.say.abel.wound.0,"……兄貴には、言うなよ",...Don't tell my brother
+n444.say.abel.wound.1,"同じ所に、傷が増えた",Another scar in the same spot
+n444.say.abel.win.0,"兄貴、生きてるか","Brother, you alive?"
+n444.say.abel.win.1,"母さんに、土産話ができた",Something to tell Mother
+n444.say.dorothea.start.0,"歌っていれば、いいのよね","I just have to sing, right?"
+n444.say.dorothea.start.1,"ばあさん、見てて","Grandma, watch me"
+n444.say.dorothea.kill.0,"……ごめんなさい",...I'm sorry
+n444.say.dorothea.kill.1,"歌の邪魔をしないで",Don't interrupt the song
+n444.say.dorothea.wound.0,"声だけは、守る","I'll protect my voice, at least"
+n444.say.dorothea.wound.1,"まだ、歌える",I can still sing
+n444.say.dorothea.win.0,"歌、届いたかな",Did the song reach them?
+n444.say.dorothea.win.1,"ばあさんの歌は、強いでしょう","Grandma's song is strong, isn't it?"
+n444.say.reinhard.start.0,"一本目は、俺がもらう",The first shot's mine
+n444.say.reinhard.start.1,"最初が肝心だ",The first one is what counts
+n444.say.reinhard.kill.0,"一本目で十分だったろ","The first was enough, wasn't it"
+n444.say.reinhard.kill.1,"……二本目は言うな",...Don't mention the second
+n444.say.reinhard.wound.0,"二本目の時に狙うのは、やめてくれ",Don't hit me during the second shot
+n444.say.reinhard.wound.1,"くそ、最初で決めとけば","Damn, should've ended it on the first"
+n444.say.reinhard.win.0,"一本目の手柄、忘れるなよ",Don't forget who made the first shot
+n444.say.reinhard.win.1,"今日は、一本で済んだ",Only took one today
+n444.say.glick.start.0,"メシ、あと？　たたかう、さき？","Food, after? Fight, first?"
+n444.say.glick.start.1,"ひろう、たくさん、ある！","Pick up, lots, there!"
+n444.say.glick.kill.0,"ひろう！",Pick up!
+n444.say.glick.kill.1,"グリック、つよい！","Glick, strong!"
+n444.say.glick.wound.0,"いたい、いたい","Ow, ow"
+n444.say.glick.wound.1,"……かくれる、だめ？","...Hide, no?"
+n444.say.glick.win.0,"メシ！",Food!
+n444.say.glick.win.1,"ぜんぶ、ひろった！","Picked up, all!"
+n444.say.gottfried.start.0,"輪の中と、同じだ",Same as in the ring
+n444.say.gottfried.start.1,"構えを見れば、わかる",I can tell from the stance
+n444.say.gottfried.kill.0,"まだ、負け方を知らん",I still don't know how to lose
+n444.say.gottfried.kill.1,"浅い",Shallow
+n444.say.gottfried.wound.0,"……久しぶりに、痛い",...First time it's hurt in a while
+n444.say.gottfried.wound.1,"良い腕だ",Good arm
+n444.say.gottfried.win.0,"これで、何勝目だ",What win is this now?
+n444.say.gottfried.win.1,"勝ちは、数えないことにしている",I've stopped counting wins
 # 444.E 身の上話
-n444.story.siegbert.1,"主君は、戦で死んだのではない。宴で毒を盛られた",
-n444.story.siegbert.2,"毒を盛ったのは、同じ卓の騎士だった",
-n444.story.siegbert.3,"酒をやめないのは、あの日の味を消すためだ",
-n444.story.ottmar.1,"片目は、弟子の槍で失った",
-n444.story.ottmar.2,"弟子は、そのあと一度も槍を持たなかった",
-n444.story.ottmar.3,"だから、今度は最後まで教える",
-n444.story.heinz.1,"竜を見たことは、一度だけある。遠くの空に",
-n444.story.heinz.2,"逃げた。誰よりも先に",
-n444.story.heinz.3,"だから、話の中では、何度でも戦う",
-n444.story.ilse.1,"黒旗団を抜けたのは、団長が村を焼けと言った日",
-n444.story.ilse.2,"焼かなかった兵が、三人いた",
-n444.story.ilse.3,"三人とも、今は土の下だ",
-n444.story.gunhild.1,"熊は、子供のころ、村を襲った",
-n444.story.gunhild.2,"村で戦ったのは、私だけだった",
-n444.story.gunhild.3,"毛皮は、村へは持って帰らなかった",
-n444.story.wenzel.1,"徴税吏をやめたのは、名簿を書いた村が燃えた日",
-n444.story.wenzel.2,"書いた名前を、まだ全部覚えている",
-n444.story.wenzel.3,"今は、生きている者の名前を書きたい",
-n444.story.lutz.1,"金貸しの旦那に拾われたのは、十の時",
-n444.story.lutz.2,"短剣を抜いたのは、生涯に二度だけ",
-n444.story.lutz.3,"二度とも、誰かを守るためだった",
-n444.story.foundling.1,"あの日、隠れていた荷車の下で、団の旗を見ていた",
-n444.story.foundling.2,"旗の色を、ずっと覚えていた",
-n444.story.foundling.3,"大きくなったら、あの旗の下に立つと決めていた",
-n444.story.ekkehard.1,"的当てで勝った賞品で、初めて弓を買った",
-n444.story.ekkehard.2,"人を射たのは、村を襲った野盗が初めて",
-n444.story.ekkehard.3,"的のほうが、ずっと難しかった",
-n444.story.margarete.1,"父は床屋で、母は産婆だった",
-n444.story.margarete.2,"戦場で縫った数は、もう数えていない",
-n444.story.margarete.3,"縫えなかった数は、全部覚えている",
-n444.story.bruno.1,"最初の負け戦で、隊長が「逃げろ」と言った",
-n444.story.bruno.2,"二度目も、三度目も、誰かがそう言った",
-n444.story.bruno.3,"次は、自分が言う番だと思っている",
-n444.story.joachim.1,"墓守は、父も祖父もそうだった",
-n444.story.joachim.2,"このごろ、古い墓ほど、土が割れる",
-n444.story.joachim.3,"割れ目から、歌が聞こえた気がした",
-n444.story.anselm.1,"剣を選んだのは、弟が斧を選んだから",
-n444.story.anselm.2,"弟と違う物が、一つ欲しかった",
-n444.story.anselm.3,"……結局、癖は同じだった",
-n444.story.abel.1,"斧を選んだのは、兄が剣を選んだから",
-n444.story.abel.2,"兄と違う物が、一つ欲しかった",
-n444.story.abel.3,"……結局、癖は同じだった",
-n444.story.dorothea.1,"ばあさんは、歌の意味を知っていた",
-n444.story.dorothea.2,"教える前に、連れて行かれた",
-n444.story.dorothea.3,"だから、意味は、自分で探す",
-n444.story.reinhard.1,"一本目が強いのは、二本目を考えないから",
-n444.story.reinhard.2,"昔は、二本目まで考えていた",
-n444.story.reinhard.3,"考えた日に、一番の友を外した",
-n444.story.glick.1,"群れからはぐれたのは、山が揺れた夜",
-n444.story.glick.2,"揺れの前に、山の奥で、何かが寝返りを打った",
-n444.story.glick.3,"人の言葉を覚えたのは、それを伝えたかったから",
-n444.story.gottfried.1,"闘技の輪に立ったのは、借りを返すため",
-n444.story.gottfried.2,"借りは、三年で返し終わった",
-n444.story.gottfried.3,"残りの十七年は、負け方を忘れたせいだ",
+n444.story.siegbert.1,"主君は、戦で死んだのではない。宴で毒を盛られた",My lord didn't die in battle. He was poisoned at a feast
+n444.story.siegbert.2,"毒を盛ったのは、同じ卓の騎士だった",The poisoner was a knight at the same table
+n444.story.siegbert.3,"酒をやめないのは、あの日の味を消すためだ",I keep drinking to wash away the taste of that day
+n444.story.ottmar.1,"片目は、弟子の槍で失った",I lost the eye to my own student's spear
+n444.story.ottmar.2,"弟子は、そのあと一度も槍を持たなかった",The student never held a spear again
+n444.story.ottmar.3,"だから、今度は最後まで教える","So this time, I'll teach to the end"
+n444.story.heinz.1,"竜を見たことは、一度だけある。遠くの空に",I've seen a dragon once. Far off in the sky
+n444.story.heinz.2,"逃げた。誰よりも先に",I ran. Before anyone else
+n444.story.heinz.3,"だから、話の中では、何度でも戦う","So in the stories, I fight it again and again"
+n444.story.ilse.1,"黒旗団を抜けたのは、団長が村を焼けと言った日",I left the Black Banner the day the captain ordered a village burned
+n444.story.ilse.2,"焼かなかった兵が、三人いた",Three soldiers refused to burn it
+n444.story.ilse.3,"三人とも、今は土の下だ",All three are under the earth now
+n444.story.gunhild.1,"熊は、子供のころ、村を襲った",The bear attacked my village when I was a child
+n444.story.gunhild.2,"村で戦ったのは、私だけだった",I was the only one in the village who fought
+n444.story.gunhild.3,"毛皮は、村へは持って帰らなかった",I never took the pelt back to the village
+n444.story.wenzel.1,"徴税吏をやめたのは、名簿を書いた村が燃えた日",I quit collecting taxes the day the village I'd written in the register burned
+n444.story.wenzel.2,"書いた名前を、まだ全部覚えている",I still remember every name I wrote
+n444.story.wenzel.3,"今は、生きている者の名前を書きたい",Now I want to write down the names of the living
+n444.story.lutz.1,"金貸しの旦那に拾われたのは、十の時",The moneylender took me in when I was ten
+n444.story.lutz.2,"短剣を抜いたのは、生涯に二度だけ",I've drawn my dagger only twice in my life
+n444.story.lutz.3,"二度とも、誰かを守るためだった","Both times, to protect someone"
+n444.story.foundling.1,"あの日、隠れていた荷車の下で、団の旗を見ていた","That day, from under the wagon where I hid, I watched the Company's banner"
+n444.story.foundling.2,"旗の色を、ずっと覚えていた",I never forgot its colors
+n444.story.foundling.3,"大きくなったら、あの旗の下に立つと決めていた","I decided that when I grew up, I'd stand under that banner"
+n444.story.ekkehard.1,"的当てで勝った賞品で、初めて弓を買った",Bought my first bow with the prize from a target contest
+n444.story.ekkehard.2,"人を射たのは、村を襲った野盗が初めて",The first person I ever shot was a bandit raiding my village
+n444.story.ekkehard.3,"的のほうが、ずっと難しかった",Targets were much harder
+n444.story.margarete.1,"父は床屋で、母は産婆だった","My father was a barber, my mother a midwife"
+n444.story.margarete.2,"戦場で縫った数は、もう数えていない",I've stopped counting how many I've stitched on the battlefield
+n444.story.margarete.3,"縫えなかった数は、全部覚えている",I remember every one I couldn't
+n444.story.bruno.1,"最初の負け戦で、隊長が「逃げろ」と言った","In my first lost battle, the captain said ""run"""
+n444.story.bruno.2,"二度目も、三度目も、誰かがそう言った","The second and third time, someone said it too"
+n444.story.bruno.3,"次は、自分が言う番だと思っている",I figure next time it's my turn to say it
+n444.story.joachim.1,"墓守は、父も祖父もそうだった",My father and grandfather were grave keepers too
+n444.story.joachim.2,"このごろ、古い墓ほど、土が割れる","Lately, the older the grave, the more the earth cracks"
+n444.story.joachim.3,"割れ目から、歌が聞こえた気がした",I thought I heard a song from the cracks
+n444.story.anselm.1,"剣を選んだのは、弟が斧を選んだから",I chose the sword because my brother chose the axe
+n444.story.anselm.2,"弟と違う物が、一つ欲しかった",I wanted one thing that wasn't the same as his
+n444.story.anselm.3,"……結局、癖は同じだった","...In the end, our habits were the same"
+n444.story.abel.1,"斧を選んだのは、兄が剣を選んだから",I chose the axe because my brother chose the sword
+n444.story.abel.2,"兄と違う物が、一つ欲しかった",I wanted one thing that wasn't the same as his
+n444.story.abel.3,"……結局、癖は同じだった","...In the end, our habits were the same"
+n444.story.dorothea.1,"ばあさんは、歌の意味を知っていた",Grandma knew what the song meant
+n444.story.dorothea.2,"教える前に、連れて行かれた",They took her away before she could teach me
+n444.story.dorothea.3,"だから、意味は、自分で探す",So I'll find the meaning myself
+n444.story.reinhard.1,"一本目が強いのは、二本目を考えないから",My first shot is strong because I don't think about the second
+n444.story.reinhard.2,"昔は、二本目まで考えていた",I used to think ahead to the second
+n444.story.reinhard.3,"考えた日に、一番の友を外した","The day I did, I missed my best friend"
+n444.story.glick.1,"群れからはぐれたのは、山が揺れた夜",I got separated from my pack the night the mountain shook
+n444.story.glick.2,"揺れの前に、山の奥で、何かが寝返りを打った","Before the shaking, something deep in the mountain rolled over in its sleep"
+n444.story.glick.3,"人の言葉を覚えたのは、それを伝えたかったから",I learned human words because I wanted to tell someone
+n444.story.gottfried.1,"闘技の輪に立ったのは、借りを返すため",I stepped into the fighting ring to pay off a debt
+n444.story.gottfried.2,"借りは、三年で返し終わった",The debt was paid in three years
+n444.story.gottfried.3,"残りの十七年は、負け方を忘れたせいだ",The other seventeen are because I forgot how to lose
 # 444.C 名のある敵との場面
-n444.c.ilse.0,"……副長。あんたが付いた団か",
-n444.c.ilse.1,"引きな。今日は、私の顔を立てて",
-n444.c.ilse.2,"次は、旗の下で会おう",
-n444.c.ilse.banner,"黒旗の頭目が引いた",
-n444.c.ilse.log,"{name}は、イルゼの顔を立てて引いた（勝ち。とどめは刺していない）",
-n444.c.ilse.after,"黒旗の頭目は、イルゼの顔を立てて引いた。",
-n444.c.heinz.0,"……本物だ",
-n444.c.heinz.1,"竜殺しなんだろ",
-n444.c.heinz.2,"……今日、本当になる",
-n444.c.heinz.log,"{name}が、古い竜を見上げた。",
-n444.c.heinz.result,"ハインツは、本当に竜を殺した。",
-n444.c.heinz.record,"— ほら話が、一つ本当になった",
-n444.c.gottfried.line,"あいつは、次に「{a}」、その次に「{b}」で来る",
-n444.c.gottfried.log,"{name}: 「{text}」",
+n444.c.ilse.0,"……副長。あんたが付いた団か",...Lieutenant. So this is the company you joined
+n444.c.ilse.1,"引きな。今日は、私の顔を立てて","Pull back. For my sake, today"
+n444.c.ilse.2,"次は、旗の下で会おう","Next time, we'll meet under the banner"
+n444.c.ilse.banner,"黒旗の頭目が引いた",The Black Banner Leader withdrew
+n444.c.ilse.log,"{name}は、イルゼの顔を立てて引いた（勝ち。とどめは刺していない）",{name} withdrew for Ilse's sake (a win; no finishing blow)
+n444.c.ilse.after,"黒旗の頭目は、イルゼの顔を立てて引いた。",The Black Banner Leader withdrew for Ilse's sake.
+n444.c.heinz.0,"……本物だ",...It's real
+n444.c.heinz.1,"竜殺しなんだろ","You're a dragonslayer, aren't you"
+n444.c.heinz.2,"……今日、本当になる","...Today, it comes true"
+n444.c.heinz.log,"{name}が、古い竜を見上げた。",{name} looked up at the old dragon.
+n444.c.heinz.result,"ハインツは、本当に竜を殺した。",Heinz really did kill a dragon.
+n444.c.heinz.record,"— ほら話が、一つ本当になった",— One tall tale came true
+n444.c.gottfried.line,"あいつは、次に「{a}」、その次に「{b}」で来る","Next he'll come with ""{a}"", then ""{b}"""
+n444.c.gottfried.log,"{name}: 「{text}」","{name}: ""{text}"""
 # 444.B 名のある者だけの出来事
-n444.fight.scouts,"黒旗の斥候",
-n444.fight.duel,"若い闘技者との一騎打ち",
-n444.fx.dig_advance,"遺跡「{site}」の掘りが、1層進む（断片 1つ）",
-n444.fx.dig_gift,"遺跡を掘る（団の記録）の断片を 1つ、掘らずに手に入れる",
-n444.fx.dig_fit,"名品の仕込み「{name}」を得る（掘れる遺跡が無いので）",
-n444.fx.pouch,"道具袋の品「{name}」（{grade}）を得る",
-n444.fx.sober,"{name}が、この地図のあいだ酒を断つ（攻撃 ＋{n}）",
-n444.fx.duel,"{name}が若い闘技者と一騎打ち。勝てば、戦功 ＋{m}",
-n444.fx.duel_lose,"負けても倒れない（HP が半分になる）",
-n444.fx.win_notable_merit,"勝てば、{name}に戦功 ＋{n}",
-n444.block.no_duel,"一騎打ちを受ける者がいない",
-n444.note.dig,"断片「{name}」を手に入れた（団の記録の「古い話」で読める）",
-n444.note.fit,"仕込み「{name}」を荷物に入れた",
-n444.note.pouch,"道具袋に「{name}」を入れた",
-n444.note.sober,"{name}は、酒瓶を荷物の底にしまった",
-n444.note.duel_won,"{name}が一騎打ちに勝った。戦功 ＋{m}",
-n444.note.duel_lost,"{name}は一騎打ちに負けた。倒れはしないが、HP が半分になった",
-event.nb_heinz.name,"竜を見た村",
-event.nb_heinz.text,"「竜を見た」という村に寄った。案内された洞穴にいたのは、牛ほどもある大きなトカゲだった。\n村人たちは、{a}の顔をじっと見ている。",
-event.nb_heinz.choices.0.name,"「竜だ」と言っておく",
-event.nb_heinz.choices.1.name,"「トカゲだ」と言う",
-event.nb_ilse.name,"黒旗の使い",
-event.nb_ilse.text,"黒旗団の古い仲間が、一人で野営に来た。{a}に、旗の下へ戻れと言う。\n男は、ほかの者には目もくれない。",
-event.nb_ilse.choices.0.name,"{a}に任せる",
-event.nb_ilse.choices.1.name,"一緒に追い返す",
-event.nb_siegbert.name,"軒の旗",
-event.nb_siegbert.text,"古道具屋の軒に、色の褪せた旗が下がっている。{a}が足を止めた。\n昔の主君の旗だ、と小さく言った。",
-event.nb_siegbert.choices.0.name,"旗を見に行かせる",
-event.nb_siegbert.choices.1.name,"旗の話を聞く",
-event.nb_glick.name,"はぐれた群れ",
-event.nb_glick.text,"山道で、痩せた小鬼の群れに会った。襲ってくる気配は無い。\n{a}が、群れの一匹の顔を見て、動かなくなった。昔の群れらしい。",
-event.nb_glick.choices.0.name,"食べ物を分ける",
-event.nb_glick.choices.1.name,"そっとしておく",
-event.nb_glick.said,"グリック「……げんき、なら、いい」",
-event.nb_dorothea.name,"壁の歌",
-event.nb_dorothea.text,"焼けた村の跡を通った。崩れた家の壁に、歌の文句が刻んである。\n{a}が、指でなぞりながら口ずさんだ。ばあさんの歌と、同じ節だった。",
-event.nb_dorothea.choices.0.name,"歌の続きを写す",
-event.nb_dorothea.choices.1.name,"村の墓に歌を手向ける",
-event.nb_joachim.name,"割れた墓地",
-event.nb_joachim.text,"古い墓地を通った。墓の土が、下から押し上げられたように割れている。\n{a}が、黙ってシャベルを肩から下ろした。",
-event.nb_joachim.choices.0.name,"掘ってみる",
-event.nb_joachim.choices.1.name,"埋め直す",
-event.nb_gottfried.name,"若い闘技者",
-event.nb_gottfried.text,"町はずれで、若い闘技者が{a}を呼び止めた。\n「あんたが負け知らずの男か。一度でいい、手合わせを」",
-event.nb_gottfried.choices.0.name,"受けさせる（一騎打ち）",
-event.nb_gottfried.choices.1.name,"稽古をつけさせる",
-event.nb_foundling.name,"生まれた村",
-event.nb_foundling.text,"道の先に、{a}の生まれた村があった。\n村の者たちが、立派な身なりの{a}を見て、目を丸くしている。",
-event.nb_foundling.choices.0.name,"挨拶に行かせる",
-event.nb_foundling.choices.1.name,"先を急ぐ",
-event.nb_foundling.said,"「……いいよ。今の家は、ここだから」",
-n444.fx.remove_bad_all,"団の全員の悪い素質が 1つずつ消える（あれば）",
+n444.fight.scouts,"黒旗の斥候",Black Banner Scouts
+n444.fight.duel,"若い闘技者との一騎打ち",Duel with a Young Fighter
+n444.fx.dig_advance,"遺跡「{site}」の掘りが、1層進む（断片 1つ）","Dig 1 layer deeper at the ruin ""{site}"" (1 fragment)"
+n444.fx.dig_gift,"遺跡を掘る（団の記録）の断片を 1つ、掘らずに手に入れる",Get 1 fragment from Dig the Ruins (Company Records) without digging
+n444.fx.dig_fit,"名品の仕込み「{name}」を得る（掘れる遺跡が無いので）","Get the fine fitting ""{name}"" (no ruin left to dig)"
+n444.fx.pouch,"道具袋の品「{name}」（{grade}）を得る","Get the tool pouch item ""{name}"" ({grade})"
+n444.fx.sober,"{name}が、この地図のあいだ酒を断つ（攻撃 ＋{n}）",{name} quits drinking for this map (Attack +{n})
+n444.fx.duel,"{name}が若い闘技者と一騎打ち。勝てば、戦功 ＋{m}",{name} duels a young fighter. Win: Merit +{m}
+n444.fx.duel_lose,"負けても倒れない（HP が半分になる）",Losing won't knock them out (HP halved)
+n444.fx.win_notable_merit,"勝てば、{name}に戦功 ＋{n}",Win: {name} gets Merit +{n}
+n444.block.no_duel,"一騎打ちを受ける者がいない",No one to accept the duel
+n444.note.dig,"断片「{name}」を手に入れた（団の記録の「古い話」で読める）","Got the fragment ""{name}"" (readable under ""Old Tales"" in the Company Records)"
+n444.note.fit,"仕込み「{name}」を荷物に入れた","Put the fitting ""{name}"" in the baggage"
+n444.note.pouch,"道具袋に「{name}」を入れた","Put ""{name}"" in the tool pouch"
+n444.note.sober,"{name}は、酒瓶を荷物の底にしまった",{name} packed the bottle at the bottom of the baggage
+n444.note.duel_won,"{name}が一騎打ちに勝った。戦功 ＋{m}",{name} won the duel. Merit +{m}
+n444.note.duel_lost,"{name}は一騎打ちに負けた。倒れはしないが、HP が半分になった","{name} lost the duel. Not knocked out, but HP was halved"
+event.nb_heinz.name,"竜を見た村",The Village That Saw a Dragon
+event.nb_heinz.text,"「竜を見た」という村に寄った。案内された洞穴にいたのは、牛ほどもある大きなトカゲだった。\n村人たちは、{a}の顔をじっと見ている。","We stopped at a village that claimed to have ""seen a dragon."" In the cave they led us to was a lizard as big as an ox.\nThe villagers are staring at {a}."
+event.nb_heinz.choices.0.name,"「竜だ」と言っておく","Say ""It's a dragon"""
+event.nb_heinz.choices.1.name,"「トカゲだ」と言う","Say ""It's a lizard"""
+event.nb_ilse.name,"黒旗の使い",Envoy of the Black Banner
+event.nb_ilse.text,"黒旗団の古い仲間が、一人で野営に来た。{a}に、旗の下へ戻れと言う。\n男は、ほかの者には目もくれない。",An old comrade from the Black Banner came to camp alone. He tells {a} to return to the banner.\nHe doesn't even glance at anyone else.
+event.nb_ilse.choices.0.name,"{a}に任せる",Leave it to {a}
+event.nb_ilse.choices.1.name,"一緒に追い返す",Send him off together
+event.nb_siegbert.name,"軒の旗",The Banner Under the Eaves
+event.nb_siegbert.text,"古道具屋の軒に、色の褪せた旗が下がっている。{a}が足を止めた。\n昔の主君の旗だ、と小さく言った。","A faded banner hangs under the eaves of a junk shop. {a} stopped.\n""My old lord's banner,"" he said quietly."
+event.nb_siegbert.choices.0.name,"旗を見に行かせる",Let him go see the banner
+event.nb_siegbert.choices.1.name,"旗の話を聞く",Hear about the banner
+event.nb_glick.name,"はぐれた群れ",The Lost Pack
+event.nb_glick.text,"山道で、痩せた小鬼の群れに会った。襲ってくる気配は無い。\n{a}が、群れの一匹の顔を見て、動かなくなった。昔の群れらしい。","On a mountain path, we met a pack of scrawny goblins. They show no sign of attacking.\n{a} looked at one goblin's face and froze. It seems to be their old pack."
+event.nb_glick.choices.0.name,"食べ物を分ける",Share some food
+event.nb_glick.choices.1.name,"そっとしておく",Leave them be
+event.nb_glick.said,"グリック「……げんき、なら、いい」","Glick: ""...Healthy, then, good"""
+event.nb_dorothea.name,"壁の歌",The Song on the Wall
+event.nb_dorothea.text,"焼けた村の跡を通った。崩れた家の壁に、歌の文句が刻んである。\n{a}が、指でなぞりながら口ずさんだ。ばあさんの歌と、同じ節だった。",We passed the ruins of a burned village. Lines of a song are carved into a crumbled wall.\n{a} traced them with a finger and hummed. It was the same tune as Grandma's song.
+event.nb_dorothea.choices.0.name,"歌の続きを写す",Copy down the rest of the song
+event.nb_dorothea.choices.1.name,"村の墓に歌を手向ける",Offer the song at the village graves
+event.nb_joachim.name,"割れた墓地",The Cracked Graveyard
+event.nb_joachim.text,"古い墓地を通った。墓の土が、下から押し上げられたように割れている。\n{a}が、黙ってシャベルを肩から下ろした。",We passed an old graveyard. The grave dirt is cracked as if pushed up from below.\n{a} silently lowered the shovel from his shoulder.
+event.nb_joachim.choices.0.name,"掘ってみる",Dig and see
+event.nb_joachim.choices.1.name,"埋め直す",Fill it back in
+event.nb_gottfried.name,"若い闘技者",The Young Fighter
+event.nb_gottfried.text,"町はずれで、若い闘技者が{a}を呼び止めた。\n「あんたが負け知らずの男か。一度でいい、手合わせを」","At the edge of town, a young fighter stopped {a}.\n""You're the one who's never lost? Just once, a bout with me"""
+event.nb_gottfried.choices.0.name,"受けさせる（一騎打ち）",Let him accept (Duel)
+event.nb_gottfried.choices.1.name,"稽古をつけさせる",Have him train the youth
+event.nb_foundling.name,"生まれた村",Home Village
+event.nb_foundling.text,"道の先に、{a}の生まれた村があった。\n村の者たちが、立派な身なりの{a}を見て、目を丸くしている。","Up the road was the village where {a} was born.\nThe villagers gape at {a}, now so finely dressed."
+event.nb_foundling.choices.0.name,"挨拶に行かせる",Let them go say hello
+event.nb_foundling.choices.1.name,"先を急ぐ",Press on
+event.nb_foundling.said,"「……いいよ。今の家は、ここだから」","""...It's fine. This is my home now"""
+n444.fx.remove_bad_all,"団の全員の悪い素質が 1つずつ消える（あれば）",Everyone in the Company loses 1 bad trait each (if any)

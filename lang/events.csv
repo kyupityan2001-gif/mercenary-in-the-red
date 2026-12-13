@@ -631,8 +631,8 @@ event.fx.shortcut,"抜け道 ＋1","Shortcut +1"
 event.fx.shortcut_full,"抜け道（もう {max}つ持っていて、増えない）","Shortcut (you already hold {max}, so no more)"
 event.ui.no_card_mercs,"{list}は、選べるカードが無い","{list}: no card to choose"
 event.ui.stuck_leave_note,"どれも選べないので、そのまま立ち去る","Nothing here can be chosen, so the band walks on"
-event.ui.changed_card,"{name}の「{card}」（前と後）",
-event.ui.card_before,"前",
-event.ui.card_after,"後",
-event.ui.card_none,"なし",
-event.ui.fit_added,"付いた仕込み「{name}」: {text}",
+event.ui.changed_card,"{name}の「{card}」（前と後）","{name}'s ""{card}"" (before and after)"
+event.ui.card_before,"前",Before
+event.ui.card_after,"後",After
+event.ui.card_none,"なし",None
+event.ui.fit_added,"付いた仕込み「{name}」: {text}","Fitting added ""{name}"": {text}"

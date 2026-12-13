@@ -44,12 +44,12 @@ medal.hardened.name,"百戦錬磨","Hundred Battles"
 medal.hardened.text,"難しさ 5 以上でクリア","Clear at Hardship 5 or higher"
 medal.red_forever.name,"明日も、赤字","In the Red Tomorrow Too"
 medal.red_forever.text,"難しさ 20 でクリア","Clear at Hardship 20"
-medal.frontier_crossed.name,"荒れた辺境を越えた",""
-medal.frontier_crossed.text,"難しさ 10 以上でクリア",""
-medal.war_crossed.name,"戦乱を越えた",""
-medal.war_crossed.text,"難しさ 15 以上でクリア",""
-medal.trial_crossed.name,"神々の試しを越えた",""
-medal.trial_crossed.text,"難しさ 20 でクリア",""
+medal.frontier_crossed.name,"荒れた辺境を越えた",Crossed the Wild Frontier
+medal.frontier_crossed.text,"難しさ 10 以上でクリア",Clear at Hardship 10 or higher
+medal.war_crossed.name,"戦乱を越えた",Crossed the Wars
+medal.war_crossed.text,"難しさ 15 以上でクリア",Clear at Hardship 15 or higher
+medal.trial_crossed.name,"神々の試しを越えた",Passed the Gods' Trial
+medal.trial_crossed.text,"難しさ 20 でクリア",Clear at Hardship 20
 medal.debt_victory.name,"赤字のまま凱旋","Triumph in the Red"
 medal.debt_victory.text,"所持金が赤字のままクリア","Clear while in debt"
 medal.in_the_black.name,"黒字","In the Black"
@@ -187,12 +187,12 @@ records.hidden_hints.greenskin.1.2.1,"先鋒","the Vanguard"
 records.hidden_hints.deserters.0,"「{p0}」で、「{p1}」を破る","At ""{p0}"", break ""{p1}"""
 records.hidden_hints.deserters.1.0.1,"大地の果て","the End of the Earth"
 records.hidden_hints.deserters.1.1.1,"王国軍の本陣","the Royal Army Headquarters"
-records.hidden_hints.dead_band.0,"「{p0}」の依頼をやり遂げる",
+records.hidden_hints.dead_band.0,"「{p0}」の依頼をやり遂げる","Complete the ""{p0}"" quest"
 records.hidden_hints.dead_band.1.0.1,"墓荒らし","Grave Robbing"
 records.hidden_hints.debtors.0,"「{p0}」借りたまま、「{p1}」","Still owing ""{p0}"", ""{p1}"""
 records.hidden_hints.debtors.1.0.1,"借りられるだけ","as much as you can borrow"
 records.hidden_hints.debtors.1.1.1,"災いを退ける","drive off the Calamity"
-records.hidden_hints.heretics.0,"世界の広がりが最大（4）のときに、「{p0}」を一人も手にかけずに、「{p1}」を倒す",
+records.hidden_hints.heretics.0,"世界の広がりが最大（4）のときに、「{p0}」を一人も手にかけずに、「{p1}」を倒す","With the world at its widest (4), defeat ""{p1}"" without laying a hand on a single ""{p0}"""
 records.hidden_hints.heretics.1.0.1,"異端の徒","the Heretics"
 records.hidden_hints.heretics.1.1.1,"先鋒","the Vanguard"
 records.line_lock_text,"四つの災いを退ける","Drive off the four Calamities"
@@ -624,7 +624,7 @@ records_screen.row.sep,"　","  |  "
 records_screen.row.tip,"押すと、この挑戦の最後の画面を、詳しく見られる。","Click to see this venture's final screen in detail."
 records_screen.date,"{year}年{month}月{day}日","{year}-{month}-{day}"
 records_screen.history_hint,"新しい順。行を押すと、その挑戦の最後の画面（結果・団の歩み・成績・勘定・名声と開放）が開く。","Newest first. Click a row to open that venture's final screen (Result, Journey, Stats, Books, Renown & Unlocks)."
-records_screen.history_hint.brief,新しい順。,
+records_screen.history_hint.brief,新しい順。,Newest first.
 records_screen.position,"{now} / {all}件目","{now} of {all}"
 records_screen.record_line,"{origin}・{calamity}・難しさ {level}{date}","{origin} · {calamity} · Hardship {level}{date}"
 records_screen.record_date,"・{date}に終えた"," · ended {date}"
@@ -648,33 +648,33 @@ records.unlocks.line_how,"　{mark} {line}（{how}）","  {mark} {line} ({how})"
 # 追加要素 311番: 団の歩みの「転職」
 run_end.changed,"転職","Changed"
 run_end.changed_line,"{from}から{to}へ","From {from} to {to}"
-records_screen.next_short,"次「{word}」まで {left}点",
-records_screen.tile.runs,"挑戦",
-records_screen.tile.clears,"クリア",
-records_screen.tile.best,"最高の難しさ",
-records_screen.tile.fastest,"最速のクリア",
-records_screen.tile.world,"世界の広がり",
-records_screen.tile.codex,"図鑑",
-records_screen.tile.fallen,"戦死者",
-records_screen.tile.looted,"奪った武器",
-records_screen.tile.rested,"眠らせた仲間",
-records_screen.tile.rested_tip,"眠らせた、かつての仲間の数",
-records_screen.tile.fled,"逃げきった",
-records_screen.tile.fled_tip,"逃げきった戦闘の数",
-records_screen.tile.captured,"捕らえた敵",
-records_screen.tile.relics,"名品",
-records_screen.tile.difficulty,"選べる難しさ",
-records_screen.tile.streak,"{wins} 連勝",
-records_screen.tile.level,"難しさ {level}",
-records_screen.head.calamities,"災いごとのクリア",
-records_screen.head.relics,"名品　{have} / {all}",
-records_screen.relics_how,"挑戦で最初の中ボスを倒すたびに、1つ出回るようになる",
-records_screen.head.fame_unlocks,"名声の Lv で開く物",
-records_screen.head.path_cards,"道のカード",
-records_screen.medal_tip,"勲章「{medal}」: {text}",
-records_screen.grid_head_short,"出自 × 災い　{have} / {all}",
-records_screen.grid_tip,"マスは、クリアした難しさの最高。カーソルを合わせると、最後にクリアした団の顔ぶれ。",
-records_screen.head.paths,"道",
-records_screen.renown_points,"名声 {fame} / {cap}",
-records_screen.chapter.first,"はじめの頁",
-records_screen.chapter_locked,"{chapter}　名声 {fame}",
+records_screen.next_short,"次「{word}」まで {left}点","{left} pts to ""{word}"""
+records_screen.tile.runs,"挑戦",Runs
+records_screen.tile.clears,"クリア",Clears
+records_screen.tile.best,"最高の難しさ",Best Hardship
+records_screen.tile.fastest,"最速のクリア",Fastest Clear
+records_screen.tile.world,"世界の広がり",World Size
+records_screen.tile.codex,"図鑑",Codex
+records_screen.tile.fallen,"戦死者",Fallen
+records_screen.tile.looted,"奪った武器",Weapons Looted
+records_screen.tile.rested,"眠らせた仲間",Comrades Laid to Rest
+records_screen.tile.rested_tip,"眠らせた、かつての仲間の数",Number of former comrades laid to rest
+records_screen.tile.fled,"逃げきった",Escaped
+records_screen.tile.fled_tip,"逃げきった戦闘の数",Number of battles escaped
+records_screen.tile.captured,"捕らえた敵",Enemies Captured
+records_screen.tile.relics,"名品",Renowned Items
+records_screen.tile.difficulty,"選べる難しさ",Hardships Available
+records_screen.tile.streak,"{wins} 連勝",{wins}-win streak
+records_screen.tile.level,"難しさ {level}",Hardship {level}
+records_screen.head.calamities,"災いごとのクリア",Clears by Calamity
+records_screen.head.relics,"名品　{have} / {all}",Renowned Items  {have} / {all}
+records_screen.relics_how,"挑戦で最初の中ボスを倒すたびに、1つ出回るようになる","Each time you defeat the first mid-boss in a run, 1 more comes into circulation"
+records_screen.head.fame_unlocks,"名声の Lv で開く物",Unlocked by Renown Lv
+records_screen.head.path_cards,"道のカード",Path Cards
+records_screen.medal_tip,"勲章「{medal}」: {text}","Medal ""{medal}"": {text}"
+records_screen.grid_head_short,"出自 × 災い　{have} / {all}",Origin × Calamity  {have} / {all}
+records_screen.grid_tip,"マスは、クリアした難しさの最高。カーソルを合わせると、最後にクリアした団の顔ぶれ。",Each cell shows the highest Hardship cleared. Hover to see the lineup of the last company to clear it.
+records_screen.head.paths,"道",Paths
+records_screen.renown_points,"名声 {fame} / {cap}",Renown {fame} / {cap}
+records_screen.chapter.first,"はじめの頁",The First Page
+records_screen.chapter_locked,"{chapter}　名声 {fame}",{chapter}  Renown {fame}

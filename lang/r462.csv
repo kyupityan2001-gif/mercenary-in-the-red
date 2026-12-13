@@ -1,21 +1,21 @@
 key,ja,en
 # 追加要素 462番: 技の無かった逸品 10個の技
-item.headsman_axe.skill.name,"首刎ね",
-item.kings_bow.skill.name,"王の一矢",
-item.giant_spear.skill.name,"巨人殺し",
-item.veteran_shield.skill.name,"百戦の構え",
-item.unbroken_plate.skill.name,"不壊",
-item.dragon_scale.skill.name,"竜の息",
-item.martyr_mail.skill.name,"殉ずる誓い",
-item.thief_cloak.skill.name,"消える",
-item.ar_night_wind.skill.name,"夜風",
-item.ar_old_warrior.skill.name,"古傷の意地",
-item.skill.aim_double,"今の狙いを 2倍で乗せる",
-item.skill.max_hp_percent,"その敵の最大 HP の {n}割を足す",
-item.skill.execute,"HP が {n}割以下の敵なら、そのまま倒す",
-item.skill.execute_no_boss,"HP が {n}割以下の敵なら、そのまま倒す（ボスには効かない）",
-item.skill.armor_lock,"このターン、自分の装甲は減らない",
-item.skill.fallen_block_all,"倒れた仲間 1人につき、味方全員に{n}ブロック（★で増減）",
-item.skill.next_double,"次の自分の攻撃は、ダメージ 2倍",
-item.skill.low_hp,"自分の HP が半分以下なら{statuses}、半分より上なら自分に{n}ブロック",
-battle.log.armor_lock,"{display_name}は不壊の構え（次の自分のターンまで、装甲が減らない）。",
+item.headsman_axe.skill.name,"首刎ね",Behead
+item.kings_bow.skill.name,"王の一矢",The King's Arrow
+item.giant_spear.skill.name,"巨人殺し",Giantslayer
+item.veteran_shield.skill.name,"百戦の構え",Hundred-Battle Stance
+item.unbroken_plate.skill.name,"不壊",Unbreakable
+item.dragon_scale.skill.name,"竜の息",Dragon's Breath
+item.martyr_mail.skill.name,"殉ずる誓い",Martyr's Oath
+item.thief_cloak.skill.name,"消える",Vanish
+item.ar_night_wind.skill.name,"夜風",Night Wind
+item.ar_old_warrior.skill.name,"古傷の意地",Old Scars' Pride
+item.skill.aim_double,"今の狙いを 2倍で乗せる",Add current Aim at ×2
+item.skill.max_hp_percent,"その敵の最大 HP の {n}割を足す",Add {n}0% of that enemy's max HP
+item.skill.execute,"HP が {n}割以下の敵なら、そのまま倒す","If the enemy is at {n}0% HP or less, kill it outright"
+item.skill.execute_no_boss,"HP が {n}割以下の敵なら、そのまま倒す（ボスには効かない）","If the enemy is at {n}0% HP or less, kill it outright (doesn't work on Bosses)"
+item.skill.armor_lock,"このターン、自分の装甲は減らない",Own Armor doesn't go down this turn
+item.skill.fallen_block_all,"倒れた仲間 1人につき、味方全員に{n}ブロック（★で増減）",{n} Block to all allies per fallen ally (scales with ★)
+item.skill.next_double,"次の自分の攻撃は、ダメージ 2倍",Your next attack deals ×2 damage
+item.skill.low_hp,"自分の HP が半分以下なら{statuses}、半分より上なら自分に{n}ブロック","If own HP is half or less, {statuses}; above half, {n} Block to self"
+battle.log.armor_lock,"{display_name}は不壊の構え（次の自分のターンまで、装甲が減らない）。",{display_name} takes the Unbreakable stance (Armor doesn't drop until their next turn).

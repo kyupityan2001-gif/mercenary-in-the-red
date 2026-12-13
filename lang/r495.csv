@@ -1,183 +1,183 @@
 key,ja,en
 # ---------- 追加要素 495番: 古参の炉端（hearth.gd・hearth_view.gd）----------
-r495.hearth.name,"古参の炉端",
-r495.hearth.tip,"生きて冒険を終えた傭兵が集まる。{n}人いる。",
-r495.hearth.sub,"{n}人が火を囲んでいる。",
-r495.hearth.sub_away,"{n}人が火を囲んでいる。{away}人は冒険に出ている。",
-r495.hearth.none,"まだ誰もいない。冒険を生きて終えた傭兵が、ここに集まる。",
-r495.sort.new,"新しい順",
-r495.sort.stars,"★の高い順",
-r495.sort.kills,"倒した数の順",
-r495.page,"{n}／{all}",
-r495.back,"拠点へ戻る",
-r495.card.job,"{stars} {job}",
-r495.card.path,"道: {path}",
-r495.card.runs,"生き延びた冒険",
-r495.card.run_line,"{origin}・{calamity}・{result}",
-r495.result.clear,"退けた",
-r495.result.quit,"あきらめた",
-r495.card.stats,"倒した敵 {kills}・生き延びた戦闘 {survived}",
-r495.talk,"話を聞く",
-r495.drink,"酒をおごる",
-r495.drink_again,"もう一度聞く",
-r495.duo,"{name}と話す",
-r495.same_run,"{calamity}の冒険",
-r495.unknown,"？？？",
-r495.somewhere,"名も無い野",
-r495.calamity_some,"あの災い",
-r495.band_some,"昔の団",
+r495.hearth.name,"古参の炉端",Veterans' Hearth
+r495.hearth.tip,"生きて冒険を終えた傭兵が集まる。{n}人いる。",Mercenaries who finished an adventure alive gather here. {n} are here.
+r495.hearth.sub,"{n}人が火を囲んでいる。",{n} sit around the fire.
+r495.hearth.sub_away,"{n}人が火を囲んでいる。{away}人は冒険に出ている。",{n} sit around the fire. {away} are out adventuring.
+r495.hearth.none,"まだ誰もいない。冒険を生きて終えた傭兵が、ここに集まる。",No one yet. Mercenaries who finish an adventure alive gather here.
+r495.sort.new,"新しい順",Newest
+r495.sort.stars,"★の高い順",Highest ★
+r495.sort.kills,"倒した数の順",Most kills
+r495.page,"{n}／{all}",{n}/{all}
+r495.back,"拠点へ戻る",Back to Stronghold
+r495.card.job,"{stars} {job}",{stars} {job}
+r495.card.path,"道: {path}",Path: {path}
+r495.card.runs,"生き延びた冒険",Adventures survived
+r495.card.run_line,"{origin}・{calamity}・{result}",{origin} · {calamity} · {result}
+r495.result.clear,"退けた",Repelled
+r495.result.quit,"あきらめた",Gave up
+r495.card.stats,"倒した敵 {kills}・生き延びた戦闘 {survived}",Enemies killed {kills} · Battles survived {survived}
+r495.talk,"話を聞く",Listen
+r495.drink,"酒をおごる",Buy a Drink
+r495.drink_again,"もう一度聞く",Listen Again
+r495.duo,"{name}と話す",Talk with {name}
+r495.same_run,"{calamity}の冒険",The {calamity} adventure
+r495.unknown,"？？？",???
+r495.somewhere,"名も無い野",a nameless field
+r495.calamity_some,"あの災い",that calamity
+r495.band_some,"昔の団",the old company
 # 準備の画面（炉端から連れていく）
-r495.setup.button_none,"炉端から: 連れていかない",
-r495.setup.button,"炉端から: {name}",
-r495.setup.tip,"炉端の古参を 1人連れていく。最初の町の酒場に必ず来る。",
-r495.setup.title,"炉端から連れていく",
-r495.setup.note,"選んだ古参は、最初の町の酒場に必ず来る。雇う値段と★は、昔の仲間と同じ。",
-r495.setup.none,"連れていかない",
-r495.setup.pick,"連れていく",
-r495.setup.picked,"選んでいる",
+r495.setup.button_none,"炉端から: 連れていかない",From the Hearth: none
+r495.setup.button,"炉端から: {name}",From the Hearth: {name}
+r495.setup.tip,"炉端の古参を 1人連れていく。最初の町の酒場に必ず来る。",Bring 1 veteran from the Hearth. They always come to the first town's tavern.
+r495.setup.title,"炉端から連れていく",Bring from the Hearth
+r495.setup.note,"選んだ古参は、最初の町の酒場に必ず来る。雇う値段と★は、昔の仲間と同じ。",The chosen veteran always comes to the first town's tavern. Hiring price and ★ are the same as old comrades.
+r495.setup.none,"連れていかない",Bring no one
+r495.setup.pick,"連れていく",Bring
+r495.setup.picked,"選んでいる",Chosen
 # ---------- 思い出話（{at} 土地・{who} 相手・{n} 数・{calamity} 災い）。.t_<素質> はその素質の者が先に使う ----------
-r495.mem.first_kill.0,"初めて斬ったのは、{at}の{who}だった。手の震えが、なかなか止まらなかった。",
-r495.mem.first_kill.1,"{at}で{who}を倒した。あれが俺の初めての手柄だ。",
-r495.mem.first_kill.2,"最初の一人は覚えてるもんだ。{at}の{who}さ。",
-r495.mem.first_kill.3,"{who}を倒したとき、やっと傭兵になれた気がした。{at}での話だ。",
-r495.mem.first_kill.t_drunk,"初めて{who}を倒した晩は、浴びるほど飲んだ。{at}の安酒は、ひどい味だった。",
-r495.mem.first_kill.t_coward,"{at}で{who}を倒したときは、目をつぶって突き出しただけだ。笑うなよ。",
-r495.mem.first_kill.t_showoff,"{at}の{who}？　ああ、俺が一撃で片付けた。皆が見てたぜ。",
-r495.mem.first_kill.t_squeamish,"{at}で{who}を倒したあと、草むらで吐いた。今でも夢に見る。",
-r495.mem.big_kill.0,"{at}で{who}にとどめを刺したのは、この俺だ。",
-r495.mem.big_kill.1,"{who}の首を取った日のことは忘れない。{at}だった。",
-r495.mem.big_kill.2,"{at}の{who}は手強かった。最後の一太刀は、俺のだった。",
-r495.mem.big_kill.3,"皆で{who}を追い詰めてな。とどめは俺が刺した。{at}での話だ。",
-r495.mem.big_kill.t_showoff,"{who}にとどめを刺したのは誰だと思う？　俺だよ。{at}の連中は、今でも俺の名を言うはずだ。",
-r495.mem.big_kill.t_lone,"{at}の{who}は、俺ひとりで仕留めたようなもんだ。",
-r495.mem.big_kill.t_greedy,"{who}を倒したあと、真っ先にそいつの懐を探った。{at}じゃ、いい稼ぎだった。",
-r495.mem.near_death.0,"{at}の戦いじゃ、立っているのがやっとだった。あと一太刀で終わってた。",
-r495.mem.near_death.1,"{at}で血を流しすぎてな。目の前が暗くなったが、どうにか生き延びた。",
-r495.mem.near_death.2,"死にかけたのは一度や二度じゃない。いちばん危なかったのは{at}だ。",
-r495.mem.near_death.3,"{at}の戦いのあと、膝が笑って立てなかった。よく生きてたもんだ。",
-r495.mem.near_death.t_coward,"{at}じゃ本気で逃げようと思った。足が動かなかっただけだ。",
-r495.mem.near_death.t_cornered,"{at}で追い込まれたときが、いちばん力が出た。死にかけると、体が勝手に動くんだ。",
-r495.mem.near_death.t_drunk,"{at}で死にかけた晩、酒をくれたやつがいた。あれで生き返ったんだと思ってる。",
-r495.mem.lost_mate.0,"{at}だった。{who}が倒れたのは。あいつの分まで生きると決めた。",
-r495.mem.lost_mate.1,"{who}は、{at}の戦いで死んだ。俺はそばにいたのに、何もできなかった。",
-r495.mem.lost_mate.2,"{at}の話をすると、どうしても{who}の顔が浮かぶ。いいやつだった。",
-r495.mem.lost_mate.3,"{who}が倒れたとき、俺はまだ戦っていた。{at}の土は冷たかったろうな。",
-r495.mem.lost_mate.t_squeamish,"{who}が倒れたのを見て、血の気が引いた。{at}のことは、あまり話したくない。",
-r495.mem.lost_mate.t_firebrand,"{at}で{who}がやられたとき、頭に血が上ってな。そこから先は覚えてない。",
-r495.mem.lost_mate.t_lonely,"{who}がいなくなってから、野営の夜が長くなった。{at}からずっとだ。",
-r495.mem.lost_mate.t_drunk,"{who}に一杯おごる約束をしてた。{at}で倒れちまったから、今もこうして代わりに飲んでる。",
-r495.mem.epithet.0,"「{who}」と呼ばれるようになったのは、{at}の戦いのあとだ。",
-r495.mem.epithet.1,"{at}で暴れたら、いつの間にか「{who}」なんて呼ばれてた。悪くない響きだろう。",
-r495.mem.epithet.2,"俺の二つ名か？　「{who}」だ。{at}で付いた。",
-r495.mem.epithet.t_showoff,"「{who}」。いい名だろう？　{at}で付いたんだ。自分で名乗ったんじゃないぞ。",
-r495.mem.star5.0,"団でいちばんの腕と言われるまで、長い道のりだった。{at}で、ようやくそこに届いた。",
-r495.mem.star5.1,"{at}のころには、俺に剣を教わりに来る若いのがいた。",
-r495.mem.star5.2,"若いころは、自分がここまで来るとは思わなかった。{at}あたりで、やっと一人前さ。",
-r495.mem.path.0,"俺が{who}を選んだのは、{at}でのことだ。迷いはなかった。",
-r495.mem.path.1,"{at}で、{who}で行くと決めた。間違ってなかったと思う。",
-r495.mem.path.2,"{who}を選んだわけ？　{at}で、そうしろと誰かに言われた気がしたんだ。",
-r495.mem.big_hit.0,"一撃で {n} だ。{at}でのことさ。あれより重い一撃は、まだ見たことがない。",
-r495.mem.big_hit.1,"{at}で、敵に {n} の傷を叩き込んだ。腕がしびれて、しばらく剣が握れなかった。",
-r495.mem.big_hit.2,"俺のいちばんの一撃か？　{n} だ。{at}で、敵がそのまま吹っ飛んだ。",
-r495.mem.big_hit.t_strong,"{at}で振り下ろした一撃は {n}。力だけなら、誰にも負けん。",
-r495.mem.big_hit.t_showoff,"{n}。この数を覚えておけ。{at}で俺が叩き出した一撃だ。",
-r495.mem.end_clear.0,"{calamity}を退けた日、皆で夜明けまで笑った。",
-r495.mem.end_clear.1,"最後の戦いは{at}だった。{calamity}が崩れ落ちるのを、この目で見た。",
-r495.mem.end_clear.2,"{calamity}が片付いて、ようやく剣を置けた。",
-r495.mem.end_clear.t_drunk,"{calamity}を退けた晩の酒は、生涯でいちばん旨かった。",
-r495.mem.end_quit.0,"{calamity}には届かなかった。引き返したのも、生きるための決断だ。",
-r495.mem.end_quit.1,"{at}で引き返すと決めた。悔しいが、おかげでこうして酒が飲める。",
-r495.mem.end_quit.2,"あの冒険は途中でやめた。{calamity}は今もどこかにいるんだろう。",
-r495.mem.end_quit.t_coward,"引き返そうと言い出したのは、俺だ。{calamity}の影を見ただけで、足がすくんだ。",
+r495.mem.first_kill.0,"初めて斬ったのは、{at}の{who}だった。手の震えが、なかなか止まらなかった。","The first one I cut down was {who}, at {at}. My hands wouldn't stop shaking."
+r495.mem.first_kill.1,"{at}で{who}を倒した。あれが俺の初めての手柄だ。",I took down {who} at {at}. That was my first real deed.
+r495.mem.first_kill.2,"最初の一人は覚えてるもんだ。{at}の{who}さ。","You always remember the first one. {who}, at {at}."
+r495.mem.first_kill.3,"{who}を倒したとき、やっと傭兵になれた気がした。{at}での話だ。","When I took down {who}, I finally felt like a mercenary. That was at {at}."
+r495.mem.first_kill.t_drunk,"初めて{who}を倒した晩は、浴びるほど飲んだ。{at}の安酒は、ひどい味だった。","The night I first took down {who}, I drank myself senseless. The cheap booze at {at} tasted awful."
+r495.mem.first_kill.t_coward,"{at}で{who}を倒したときは、目をつぶって突き出しただけだ。笑うなよ。","When I took down {who} at {at}, I just shut my eyes and thrust. Don't laugh."
+r495.mem.first_kill.t_showoff,"{at}の{who}？　ああ、俺が一撃で片付けた。皆が見てたぜ。","{who} at {at}? Oh, I finished that in one blow. Everyone saw it."
+r495.mem.first_kill.t_squeamish,"{at}で{who}を倒したあと、草むらで吐いた。今でも夢に見る。","After taking down {who} at {at}, I threw up in the grass. I still dream about it."
+r495.mem.big_kill.0,"{at}で{who}にとどめを刺したのは、この俺だ。",The one who finished off {who} at {at}? That was me.
+r495.mem.big_kill.1,"{who}の首を取った日のことは忘れない。{at}だった。",I'll never forget the day I took {who}'s head. It was at {at}.
+r495.mem.big_kill.2,"{at}の{who}は手強かった。最後の一太刀は、俺のだった。",{who} at {at} was tough. The last stroke was mine.
+r495.mem.big_kill.3,"皆で{who}を追い詰めてな。とどめは俺が刺した。{at}での話だ。","We all ran {who} to ground, see. I struck the final blow. That was at {at}."
+r495.mem.big_kill.t_showoff,"{who}にとどめを刺したのは誰だと思う？　俺だよ。{at}の連中は、今でも俺の名を言うはずだ。","Who do you think finished off {who}? Me. The folks at {at} still say my name, I'll bet."
+r495.mem.big_kill.t_lone,"{at}の{who}は、俺ひとりで仕留めたようなもんだ。",{who} at {at}? I as good as took it down by myself.
+r495.mem.big_kill.t_greedy,"{who}を倒したあと、真っ先にそいつの懐を探った。{at}じゃ、いい稼ぎだった。","After taking down {who}, the first thing I did was search its pockets. {at} paid well."
+r495.mem.near_death.0,"{at}の戦いじゃ、立っているのがやっとだった。あと一太刀で終わってた。","In the fight at {at}, I could barely stand. One more stroke and I'd have been done."
+r495.mem.near_death.1,"{at}で血を流しすぎてな。目の前が暗くなったが、どうにか生き延びた。","I lost too much blood at {at}. Everything went dark, but somehow I lived."
+r495.mem.near_death.2,"死にかけたのは一度や二度じゃない。いちばん危なかったのは{at}だ。",I've nearly died more than once or twice. The closest was at {at}.
+r495.mem.near_death.3,"{at}の戦いのあと、膝が笑って立てなかった。よく生きてたもんだ。","After the fight at {at}, my knees gave out and I couldn't stand. Lucky to be alive."
+r495.mem.near_death.t_coward,"{at}じゃ本気で逃げようと思った。足が動かなかっただけだ。",At {at} I really meant to run. My legs just wouldn't move.
+r495.mem.near_death.t_cornered,"{at}で追い込まれたときが、いちばん力が出た。死にかけると、体が勝手に動くんだ。","When I was cornered at {at}, that's when I was strongest. Near death, the body moves on its own."
+r495.mem.near_death.t_drunk,"{at}で死にかけた晩、酒をくれたやつがいた。あれで生き返ったんだと思ってる。","The night I nearly died at {at}, someone gave me a drink. I reckon that's what brought me back."
+r495.mem.lost_mate.0,"{at}だった。{who}が倒れたのは。あいつの分まで生きると決めた。",It was at {at}. That's where {who} fell. I decided to live for both of us.
+r495.mem.lost_mate.1,"{who}は、{at}の戦いで死んだ。俺はそばにいたのに、何もできなかった。",{who} died in the fight at {at}. I was right there and couldn't do a thing.
+r495.mem.lost_mate.2,"{at}の話をすると、どうしても{who}の顔が浮かぶ。いいやつだった。","Whenever I talk about {at}, {who}'s face comes to mind. A good sort."
+r495.mem.lost_mate.3,"{who}が倒れたとき、俺はまだ戦っていた。{at}の土は冷たかったろうな。","When {who} fell, I was still fighting. The earth at {at} must have been cold."
+r495.mem.lost_mate.t_squeamish,"{who}が倒れたのを見て、血の気が引いた。{at}のことは、あまり話したくない。","When I saw {who} fall, the blood drained from my face. I'd rather not talk about {at}."
+r495.mem.lost_mate.t_firebrand,"{at}で{who}がやられたとき、頭に血が上ってな。そこから先は覚えてない。","When {who} went down at {at}, my blood boiled. I don't remember what came after."
+r495.mem.lost_mate.t_lonely,"{who}がいなくなってから、野営の夜が長くなった。{at}からずっとだ。","Since {who} has been gone, nights at camp have gotten longer. Ever since {at}."
+r495.mem.lost_mate.t_drunk,"{who}に一杯おごる約束をしてた。{at}で倒れちまったから、今もこうして代わりに飲んでる。","I promised {who} a drink. They fell at {at}, so I'm still drinking it in their place."
+r495.mem.epithet.0,"「{who}」と呼ばれるようになったのは、{at}の戦いのあとだ。","They started calling me ""{who}"" after the fight at {at}."
+r495.mem.epithet.1,"{at}で暴れたら、いつの間にか「{who}」なんて呼ばれてた。悪くない響きだろう。","I ran wild at {at}, and before I knew it they were calling me ""{who}"". Not a bad ring, eh?"
+r495.mem.epithet.2,"俺の二つ名か？　「{who}」だ。{at}で付いた。","My epithet? ""{who}"". Got it at {at}."
+r495.mem.epithet.t_showoff,"「{who}」。いい名だろう？　{at}で付いたんだ。自分で名乗ったんじゃないぞ。","""{who}"". Good name, isn't it? Got it at {at}. Didn't give it to myself, mind you."
+r495.mem.star5.0,"団でいちばんの腕と言われるまで、長い道のりだった。{at}で、ようやくそこに届いた。",It was a long road to being called the best arm in the company. I finally got there at {at}.
+r495.mem.star5.1,"{at}のころには、俺に剣を教わりに来る若いのがいた。","By the time of {at}, young ones were coming to me to learn the sword."
+r495.mem.star5.2,"若いころは、自分がここまで来るとは思わなかった。{at}あたりで、やっと一人前さ。","When I was young, I never thought I'd come this far. Around {at}, I finally came into my own."
+r495.mem.path.0,"俺が{who}を選んだのは、{at}でのことだ。迷いはなかった。",I chose {who} at {at}. No hesitation.
+r495.mem.path.1,"{at}で、{who}で行くと決めた。間違ってなかったと思う。","At {at}, I decided to go with {who}. I think it was the right call."
+r495.mem.path.2,"{who}を選んだわけ？　{at}で、そうしろと誰かに言われた気がしたんだ。","Why I chose {who}? At {at}, it felt like someone told me to."
+r495.mem.big_hit.0,"一撃で {n} だ。{at}でのことさ。あれより重い一撃は、まだ見たことがない。",{n} in one blow. That was at {at}. I've never seen a heavier hit since.
+r495.mem.big_hit.1,"{at}で、敵に {n} の傷を叩き込んだ。腕がしびれて、しばらく剣が握れなかった。","At {at}, I drove a {n}-damage wound into an enemy. My arm went numb and I couldn't grip a sword for a while."
+r495.mem.big_hit.2,"俺のいちばんの一撃か？　{n} だ。{at}で、敵がそのまま吹っ飛んだ。","My best hit? {n}. At {at}, the enemy went flying."
+r495.mem.big_hit.t_strong,"{at}で振り下ろした一撃は {n}。力だけなら、誰にも負けん。","The blow I brought down at {at} was {n}. In raw strength, I lose to no one."
+r495.mem.big_hit.t_showoff,"{n}。この数を覚えておけ。{at}で俺が叩き出した一撃だ。",{n}. Remember that number. That's the blow I landed at {at}.
+r495.mem.end_clear.0,"{calamity}を退けた日、皆で夜明けまで笑った。","The day we repelled {calamity}, we all laughed until dawn."
+r495.mem.end_clear.1,"最後の戦いは{at}だった。{calamity}が崩れ落ちるのを、この目で見た。",The last fight was at {at}. I saw {calamity} crumble with my own eyes.
+r495.mem.end_clear.2,"{calamity}が片付いて、ようやく剣を置けた。","With {calamity} done, I could finally put down my sword."
+r495.mem.end_clear.t_drunk,"{calamity}を退けた晩の酒は、生涯でいちばん旨かった。",The drink the night we repelled {calamity} was the best of my life.
+r495.mem.end_quit.0,"{calamity}には届かなかった。引き返したのも、生きるための決断だ。","We never reached {calamity}. Turning back was a choice to live, too."
+r495.mem.end_quit.1,"{at}で引き返すと決めた。悔しいが、おかげでこうして酒が飲める。","We decided to turn back at {at}. It stings, but that's why I can drink here now."
+r495.mem.end_quit.2,"あの冒険は途中でやめた。{calamity}は今もどこかにいるんだろう。",We quit that adventure partway. {calamity} must still be out there somewhere.
+r495.mem.end_quit.t_coward,"引き返そうと言い出したのは、俺だ。{calamity}の影を見ただけで、足がすくんだ。",I'm the one who suggested turning back. Just seeing the shadow of {calamity} made my legs freeze.
 # 出来事で選んだ大きな選択（events.gd の選択肢の "memory": true）
-r495.choice.refugees.0,"逃げる村人を護衛したことがある。礼に渡されたのは、干し肉ひと切れだった。",
-r495.choice.wounded_knight.0,"道で倒れていた騎士の手当てをした。名も聞かずに別れたが、あれでよかった。",
-r495.choice.orphan_1.0,"拾った子供を連れて歩いたことがある。あの子は今ごろ、どうしてるかな。",
-r495.choice.avenge_1.0,"仇討ちを約束したことがある。傭兵の約束なんて、と笑うか？　俺は守るつもりだった。",
-r495.choice.plague.0,"疫病の村を突っ切った。口を布で覆って、息を止めて走った。",
-r495.choice.eve.0,"決戦の前の晩、皆で語り明かした。あの晩の話は、誰にも言わない約束だ。",
-r495.choice.graves.0,"先に死んだ仲間の墓に、皆で手を合わせた。俺の墓にも、いつか誰かが来てくれるかね。",
-r495.choice.cliff.0,"近道の崖を、皆で登った。下を見るなと言われて、つい見ちまった。",
-r495.choice.comrades_oath.0,"団の二人が、戦友の誓いを立てたのを見届けた。あれは本物の誓いだった。",
-r495.choice.ev_fallen_merchant.0,"雪で行き倒れた商人を、なけなしの金で助けた。損な役回りが好きなんだ、俺たちは。",
-r495.choice.ev_snow_march.0,"雪の峠を越えた。指の感覚が無くなって、もう駄目かと思った。",
+r495.choice.refugees.0,"逃げる村人を護衛したことがある。礼に渡されたのは、干し肉ひと切れだった。","I once escorted fleeing villagers. As thanks, they gave me one strip of jerky."
+r495.choice.wounded_knight.0,"道で倒れていた騎士の手当てをした。名も聞かずに別れたが、あれでよかった。","I tended to a knight collapsed on the road. We parted without even asking names, and that was fine."
+r495.choice.orphan_1.0,"拾った子供を連れて歩いたことがある。あの子は今ごろ、どうしてるかな。",I once traveled with a child we picked up. I wonder what that kid's doing now.
+r495.choice.avenge_1.0,"仇討ちを約束したことがある。傭兵の約束なんて、と笑うか？　俺は守るつもりだった。",I once promised to take revenge for someone. Laugh at a mercenary's promise? I meant to keep it.
+r495.choice.plague.0,"疫病の村を突っ切った。口を布で覆って、息を止めて走った。","We cut straight through a plague village. Cloth over our mouths, holding our breath, running."
+r495.choice.eve.0,"決戦の前の晩、皆で語り明かした。あの晩の話は、誰にも言わない約束だ。","The night before the final battle, we all talked until dawn. We promised never to tell anyone about that night."
+r495.choice.graves.0,"先に死んだ仲間の墓に、皆で手を合わせた。俺の墓にも、いつか誰かが来てくれるかね。",We all paid respects at the graves of comrades who died before us. I wonder if anyone will visit mine someday.
+r495.choice.cliff.0,"近道の崖を、皆で登った。下を見るなと言われて、つい見ちまった。","We all climbed the cliff for a shortcut. Told not to look down, I looked anyway."
+r495.choice.comrades_oath.0,"団の二人が、戦友の誓いを立てたのを見届けた。あれは本物の誓いだった。",I witnessed two of the company swear the comrades' oath. That was a real oath.
+r495.choice.ev_fallen_merchant.0,"雪で行き倒れた商人を、なけなしの金で助けた。損な役回りが好きなんだ、俺たちは。","We saved a merchant collapsed in the snow with what little money we had. We like the losing roles, us lot."
+r495.choice.ev_snow_march.0,"雪の峠を越えた。指の感覚が無くなって、もう駄目かと思った。",We crossed a snowy pass. I lost feeling in my fingers and thought I was done for.
 # 思い出の記録が無い古参（前の冒険の人）の短い話
-r495.old.run.clear,"{origin}で、{calamity}に挑んだ。俺たちは勝った。",
-r495.old.run.quit,"{origin}で、{calamity}に挑んだ。途中で引き返したが、命あっての物種だ。",
-r495.old.kills.none,"俺はあまり敵を倒さなかった。皆の後ろで踏ん張るのが仕事だった。",
-r495.old.kills.few,"倒した敵は数えるほどだ。それでも、一人一人の顔は覚えてる。",
-r495.old.kills.many,"倒した敵か？　両手の指じゃ足りないな。",
-r495.old.kills.lots,"倒した敵の数なんて、とっくに数えるのをやめた。",
-r495.old.survived.few,"戦場に出たのは数えるほどだ。それでも生きて帰った。運がよかった。",
-r495.old.survived.many,"何度も戦場に出て、そのたびに生きて帰った。それだけが自慢だ。",
-r495.old.epithet,"「{who}」。昔の仲間は、今でも俺をそう呼ぶ。",
+r495.old.run.clear,"{origin}で、{calamity}に挑んだ。俺たちは勝った。",We challenged {calamity} as {origin}. We won.
+r495.old.run.quit,"{origin}で、{calamity}に挑んだ。途中で引き返したが、命あっての物種だ。","We challenged {calamity} as {origin}. We turned back partway, but life comes first."
+r495.old.kills.none,"俺はあまり敵を倒さなかった。皆の後ろで踏ん張るのが仕事だった。",I didn't kill many enemies. My job was holding firm behind everyone.
+r495.old.kills.few,"倒した敵は数えるほどだ。それでも、一人一人の顔は覚えてる。","I can count the enemies I killed. Still, I remember every face."
+r495.old.kills.many,"倒した敵か？　両手の指じゃ足りないな。",Enemies I killed? More than I can count on both hands.
+r495.old.kills.lots,"倒した敵の数なんて、とっくに数えるのをやめた。",I stopped counting the enemies I killed long ago.
+r495.old.survived.few,"戦場に出たのは数えるほどだ。それでも生きて帰った。運がよかった。",I only went into battle a handful of times. Still came back alive. I was lucky.
+r495.old.survived.many,"何度も戦場に出て、そのたびに生きて帰った。それだけが自慢だ。",I went into battle many times and came back alive every time. That's all I have to brag about.
+r495.old.epithet,"「{who}」。昔の仲間は、今でも俺をそう呼ぶ。","""{who}"". My old comrades still call me that."
 # 酒をおごると聞ける、とっておきの話
-r495.drink.big_kill_top,"まあ聞け。{at}で{who}と向き合ったとき、仲間は皆、肩で息をしてた。誰かが終わらせなきゃならなかった。俺が前に出た。とどめを刺して振り返ったら、皆が笑ってた。あれほどいい顔の団は、ほかに知らない。",
-r495.drink.big_kill,"{who}の話をしよう。{at}で、あいつは仲間を二人も弾き飛ばした。俺は盾の陰で、じっと隙を待った。あいつが息をついた一瞬に飛び込んだ。手応えは今も、この手のひらに残ってる。",
-r495.drink.lost_mate,"酒が入ったから話すが……{who}のことだ。{at}で、あいつは俺の前に立った。倒れる前に「先に行け」と言った。俺は行かなかった。それでも、あいつは戻らなかった。こうして火を見てると、あいつがそこに座ってる気がするんだ。",
-r495.drink.near_death,"{at}の話をしよう。あのとき、俺の目にはもう空しか見えてなかった。体が冷たくなって、遠くで誰かが呼んでた。気がついたら、仲間が俺を担いで走ってた。礼を言いそびれたままだ。今夜は、その分も飲む。",
-r495.drink.big_hit,"{n}。この数は、酒の席でしか言わない。{at}で、俺の一撃が敵の鎧ごと叩き割った。皆が黙って、それから大笑いした。あんな一撃は、二度と出せないだろうな。",
-r495.drink.first_kill,"誰にも言ってないがな。{at}で{who}を倒したあと、俺は泣いた。怖かったんじゃない。もう戻れないと分かったからだ。本物の傭兵になったのは、あの日からだ。",
-r495.drink.end,"最後の夜のことを話そう。{calamity}との戦いを前に、団の皆で火を囲んだ。誰も明日の話はしなかった。昔の話ばかりして、笑って、眠った。結果？　俺がここにいるのが答えさ。",
-r495.drink.default,"長く傭兵をやってると、忘れたいことと、忘れたくないことが増える。{at}での日々は、忘れたくないほうだ。……おごってもらった分は話したぞ。",
-r495.drink.old,"いい酒だ。昔の話をしよう。{origin}にいたころ、{calamity}に挑んだ。仲間は皆、腕は悪くなかった。だが、生きて帰れたのは運だ。運のいいやつと組め。俺が覚えたいちばん大事なことだ。",
+r495.drink.big_kill_top,"まあ聞け。{at}で{who}と向き合ったとき、仲間は皆、肩で息をしてた。誰かが終わらせなきゃならなかった。俺が前に出た。とどめを刺して振り返ったら、皆が笑ってた。あれほどいい顔の団は、ほかに知らない。","Listen. When we faced {who} at {at}, everyone was gasping for breath. Someone had to end it. I stepped forward. When I landed the final blow and turned around, they were all smiling. I've never known a company with better faces than that."
+r495.drink.big_kill,"{who}の話をしよう。{at}で、あいつは仲間を二人も弾き飛ばした。俺は盾の陰で、じっと隙を待った。あいつが息をついた一瞬に飛び込んだ。手応えは今も、この手のひらに残ってる。","Let me tell you about {who}. At {at}, it sent two of us flying. I waited for an opening behind my shield. The instant it paused for breath, I leapt in. I can still feel it in the palm of this hand."
+r495.drink.lost_mate,"酒が入ったから話すが……{who}のことだ。{at}で、あいつは俺の前に立った。倒れる前に「先に行け」と言った。俺は行かなかった。それでも、あいつは戻らなかった。こうして火を見てると、あいつがそこに座ってる気がするんだ。","Since I've had a drink, I'll say it... it's about {who}. At {at}, they stood in front of me. Before falling, they said ""go on ahead."" I didn't. Even so, they didn't come back. Looking at the fire like this, I feel like they're sitting right there."
+r495.drink.near_death,"{at}の話をしよう。あのとき、俺の目にはもう空しか見えてなかった。体が冷たくなって、遠くで誰かが呼んでた。気がついたら、仲間が俺を担いで走ってた。礼を言いそびれたままだ。今夜は、その分も飲む。","Let me tell you about {at}. Back then, all I could see was sky. My body went cold, and someone was calling from far away. Next thing I knew, my comrades were carrying me and running. I never got to thank them. Tonight, I'll drink for that too."
+r495.drink.big_hit,"{n}。この数は、酒の席でしか言わない。{at}で、俺の一撃が敵の鎧ごと叩き割った。皆が黙って、それから大笑いした。あんな一撃は、二度と出せないだろうな。","{n}. I only say this number over drinks. At {at}, my blow smashed an enemy right through its armor. Everyone went silent, then roared with laughter. I'll never land a hit like that again."
+r495.drink.first_kill,"誰にも言ってないがな。{at}で{who}を倒したあと、俺は泣いた。怖かったんじゃない。もう戻れないと分かったからだ。本物の傭兵になったのは、あの日からだ。","Never told anyone this. After I took down {who} at {at}, I cried. Not from fear. Because I knew there was no going back. That's the day I became a real mercenary."
+r495.drink.end,"最後の夜のことを話そう。{calamity}との戦いを前に、団の皆で火を囲んだ。誰も明日の話はしなかった。昔の話ばかりして、笑って、眠った。結果？　俺がここにいるのが答えさ。","Let me tell you about the last night. Before the fight with {calamity}, the whole company sat around the fire. No one talked about tomorrow. Only old stories, laughing, then sleep. How did it end? Me sitting here is the answer."
+r495.drink.default,"長く傭兵をやってると、忘れたいことと、忘れたくないことが増える。{at}での日々は、忘れたくないほうだ。……おごってもらった分は話したぞ。","Be a mercenary long enough and the things you want to forget pile up, along with the things you don't. The days at {at} are the kind I don't want to forget. ...That's your drink's worth of talk."
+r495.drink.old,"いい酒だ。昔の話をしよう。{origin}にいたころ、{calamity}に挑んだ。仲間は皆、腕は悪くなかった。だが、生きて帰れたのは運だ。運のいいやつと組め。俺が覚えたいちばん大事なことだ。","Good drink. Let me tell an old story. Back with {origin}, we challenged {calamity}. Everyone had a decent arm. But coming back alive was luck. Team up with lucky folk. That's the most important thing I learned."
 # 古参どうしの掛け合い（{a}・{b} は 2人の呼び名、{mate} は同じ戦闘で倒れた仲間）
-r495.duo.mate.0,"{a}「{mate}のこと、覚えてるか」\n{b}「忘れるもんか。{at}だったな」\n{a}「あいつの分まで飲もう」\n{b}「ああ。今夜は二人分だ」",
-r495.duo.mate.1,"{b}「{at}で{mate}が倒れたとき、お前、泣いてたろ」\n{a}「泣いてない。煙が目にしみただけだ」\n{b}「今もしみてるぞ」",
-r495.duo.mate.2,"{a}「{mate}がいたら、この話をもっと面白くしたろうな」\n{b}「あいつは話を盛るのがうまかった」\n{a}「{at}の話なんか、十倍になってたぞ」",
-r495.duo.run_clear.0,"{a}「{calamity}を退けた日のこと、覚えてるか」\n{b}「お前が最後に転んだことか？」\n{a}「そこは忘れろ」",
-r495.duo.run_clear.1,"{b}「また{calamity}みたいなのが出たら、どうする」\n{a}「決まってる。もう一度行くさ」\n{b}「ああ。お前となら行ける」",
-r495.duo.run_quit.0,"{a}「あのとき引き返したのは、正しかったと思うか」\n{b}「生きてるんだから、正しかったさ」\n{a}「{calamity}の野郎は、今も笑ってるだろうな」",
-r495.duo.run_quit.1,"{b}「{calamity}には届かなかったな」\n{a}「次は届く。若いのを鍛えてやろう」\n{b}「お前が教えると、皆が酒飲みになる」",
+r495.duo.mate.0,"{a}「{mate}のこと、覚えてるか」\n{b}「忘れるもんか。{at}だったな」\n{a}「あいつの分まで飲もう」\n{b}「ああ。今夜は二人分だ」","{a}: ""Remember {mate}?""\n{b}: ""How could I forget. It was at {at}.""\n{a}: ""Let's drink for them too.""\n{b}: ""Yeah. Two rounds tonight."""
+r495.duo.mate.1,"{b}「{at}で{mate}が倒れたとき、お前、泣いてたろ」\n{a}「泣いてない。煙が目にしみただけだ」\n{b}「今もしみてるぞ」","{b}: ""When {mate} fell at {at}, you were crying, weren't you.""\n{a}: ""I wasn't. The smoke got in my eyes.""\n{b}: ""It's still getting in them."""
+r495.duo.mate.2,"{a}「{mate}がいたら、この話をもっと面白くしたろうな」\n{b}「あいつは話を盛るのがうまかった」\n{a}「{at}の話なんか、十倍になってたぞ」","{a}: ""If {mate} were here, they'd make this story better.""\n{b}: ""They were good at embellishing.""\n{a}: ""The {at} story would've been ten times bigger."""
+r495.duo.run_clear.0,"{a}「{calamity}を退けた日のこと、覚えてるか」\n{b}「お前が最後に転んだことか？」\n{a}「そこは忘れろ」","{a}: ""Remember the day we repelled {calamity}?""\n{b}: ""When you tripped at the very end?""\n{a}: ""Forget that part."""
+r495.duo.run_clear.1,"{b}「また{calamity}みたいなのが出たら、どうする」\n{a}「決まってる。もう一度行くさ」\n{b}「ああ。お前となら行ける」","{b}: ""If something like {calamity} shows up again, what'll you do?""\n{a}: ""Obviously. Go again.""\n{b}: ""Yeah. With you, I'd go."""
+r495.duo.run_quit.0,"{a}「あのとき引き返したのは、正しかったと思うか」\n{b}「生きてるんだから、正しかったさ」\n{a}「{calamity}の野郎は、今も笑ってるだろうな」","{a}: ""Think we were right to turn back back then?""\n{b}: ""We're alive, so we were right.""\n{a}: ""That bastard {calamity} is probably still laughing."""
+r495.duo.run_quit.1,"{b}「{calamity}には届かなかったな」\n{a}「次は届く。若いのを鍛えてやろう」\n{b}「お前が教えると、皆が酒飲みになる」","{b}: ""We never reached {calamity}.""\n{a}: ""Next time we will. Let's train the young ones.""\n{b}: ""If you teach them, they'll all turn into drunks."""
 # ---------- 追加要素 496番: 引退のあいさつ（farewell_view.gd・Hearth.farewell_line）----------
-r495.bye.title,"引退のあいさつ",
-r495.bye.skip,"まとめて飛ばす",
-r495.bye.went,"{n}人が古参の炉端へ向かった。",
-r495.card.farewell,"去り際の言葉",
-r495.card.farewell_line,"「{line}」",
+r495.bye.title,"引退のあいさつ",Farewell Words
+r495.bye.skip,"まとめて飛ばす",Skip All
+r495.bye.went,"{n}人が古参の炉端へ向かった。",{n} headed to the Veterans' Hearth.
+r495.card.farewell,"去り際の言葉",Parting Words
+r495.card.farewell_line,"「{line}」","""{line}"""
 # 去り際の一言（{at} 土地・{who} 相手・{n} 数・{path} 道）。いちばん大きな思い出に触れる。.t_<素質> はその素質の者が先に使う
-r495.bye.big_kill_top.0,"{at}で{who}を仕留めた。あれ以上の手柄は、もう立てられん。剣は置くよ。",
-r495.bye.big_kill_top.1,"{who}の首を取った腕だ。あとは酒の席で自慢させてもらう。",
-r495.bye.big_kill_top.2,"{who}を倒した。それで十分だ。炉端で待ってるぞ。",
-r495.bye.big_kill_top.t_showoff,"{who}を仕留めた男の顔、よく覚えておけよ。じゃあな。",
-r495.bye.big_kill_top.t_drunk,"{who}を倒した祝い酒が、まだ残ってる。先に飲んでるぞ。",
-r495.bye.near_death.0,"{at}で死にかけた身だ。もう剣は置くよ。",
-r495.bye.near_death.1,"{at}で一度は死んだようなもんだ。残りの命は、ゆっくり使う。",
-r495.bye.near_death.2,"生きて帰れたのが不思議なくらいだ。{at}のことは忘れない。",
-r495.bye.near_death.t_coward,"{at}で懲りた。二度と戦場には出ない。……たぶんな。",
-r495.bye.lost_mate.0,"{who}の分まで飲むさ。",
-r495.bye.lost_mate.1,"{who}に、終わったと伝えてくる。墓の前でな。",
-r495.bye.lost_mate.2,"{at}に{who}を置いてきた。あいつの話を、炉端でしてやるよ。",
-r495.bye.lost_mate.t_drunk,"{who}と飲むはずだった酒がある。代わりに俺が空けておく。",
-r495.bye.lost_mate.t_squeamish,"{who}の顔が、まだ目に浮かぶ。少し休ませてくれ。",
-r495.bye.big_kill.0,"{at}の{who}は俺が仕留めた。いい土産話ができた。",
-r495.bye.big_kill.1,"{who}を倒したのが、俺のいちばんの手柄だ。じゃあな。",
-r495.bye.star5.0,"ここまで腕を上げたんだ。あとは若いのに任せる。",
-r495.bye.star5.1,"団でいちばんの腕と言われた。もう十分だ。",
-r495.bye.epithet.0,"「{who}」の名は、炉端まで持っていくよ。",
-r495.bye.epithet.1,"「{who}」と呼ばれるのも悪くなかった。達者でな。",
-r495.bye.big_hit.0,"一撃で {n}。あの手応えだけは、忘れられそうにない。",
-r495.bye.big_hit.1,"{at}での一撃が、俺の生涯でいちばんだ。もう振らなくていい。",
-r495.bye.path.0,"{who}を選んで正しかった。悔いはない。",
-r495.bye.path.1,"{who}の腕は、炉端で若いのに見せてやる。",
-r495.bye.first_kill.0,"{at}で初めて{who}を倒した日から、長い旅だった。",
-r495.bye.first_kill.1,"最初の一人は{who}だった。ここで終わりにするよ。",
-r495.bye.choice.0,"あの旅で見たことは、一生忘れない。",
-r495.bye.choice.1,"いい旅だった。炉端でゆっくり話すよ。",
+r495.bye.big_kill_top.0,"{at}で{who}を仕留めた。あれ以上の手柄は、もう立てられん。剣は置くよ。",I finished off {who} at {at}. I'll never top that. I'm putting down the sword.
+r495.bye.big_kill_top.1,"{who}の首を取った腕だ。あとは酒の席で自慢させてもらう。",This arm took {who}'s head. The rest I'll spend bragging over drinks.
+r495.bye.big_kill_top.2,"{who}を倒した。それで十分だ。炉端で待ってるぞ。",I took down {who}. That's enough. I'll be waiting at the hearth.
+r495.bye.big_kill_top.t_showoff,"{who}を仕留めた男の顔、よく覚えておけよ。じゃあな。",Remember the face of the man who finished off {who}. See you.
+r495.bye.big_kill_top.t_drunk,"{who}を倒した祝い酒が、まだ残ってる。先に飲んでるぞ。",There's still celebration drink left from taking down {who}. I'll start without you.
+r495.bye.near_death.0,"{at}で死にかけた身だ。もう剣は置くよ。",I nearly died at {at}. I'm putting down the sword.
+r495.bye.near_death.1,"{at}で一度は死んだようなもんだ。残りの命は、ゆっくり使う。",I as good as died once at {at}. I'll spend the rest of my life slowly.
+r495.bye.near_death.2,"生きて帰れたのが不思議なくらいだ。{at}のことは忘れない。",It's a wonder I came back alive. I won't forget {at}.
+r495.bye.near_death.t_coward,"{at}で懲りた。二度と戦場には出ない。……たぶんな。",{at} taught me my lesson. Never going to a battlefield again. ...Probably.
+r495.bye.lost_mate.0,"{who}の分まで飲むさ。",I'll drink for {who} too.
+r495.bye.lost_mate.1,"{who}に、終わったと伝えてくる。墓の前でな。",I'll go tell {who} it's over. At their grave.
+r495.bye.lost_mate.2,"{at}に{who}を置いてきた。あいつの話を、炉端でしてやるよ。",I left {who} at {at}. I'll tell their story at the hearth.
+r495.bye.lost_mate.t_drunk,"{who}と飲むはずだった酒がある。代わりに俺が空けておく。",There's a drink I was supposed to share with {who}. I'll finish it in their place.
+r495.bye.lost_mate.t_squeamish,"{who}の顔が、まだ目に浮かぶ。少し休ませてくれ。",I can still see {who}'s face. Let me rest a while.
+r495.bye.big_kill.0,"{at}の{who}は俺が仕留めた。いい土産話ができた。",I finished off {who} at {at}. Made for a good story to take home.
+r495.bye.big_kill.1,"{who}を倒したのが、俺のいちばんの手柄だ。じゃあな。",Taking down {who} was my finest deed. See you.
+r495.bye.star5.0,"ここまで腕を上げたんだ。あとは若いのに任せる。",I've raised my arm this far. The rest I leave to the young ones.
+r495.bye.star5.1,"団でいちばんの腕と言われた。もう十分だ。",They called me the best arm in the company. That's enough.
+r495.bye.epithet.0,"「{who}」の名は、炉端まで持っていくよ。","I'll carry the name ""{who}"" to the hearth."
+r495.bye.epithet.1,"「{who}」と呼ばれるのも悪くなかった。達者でな。","Being called ""{who}"" wasn't bad. Take care."
+r495.bye.big_hit.0,"一撃で {n}。あの手応えだけは、忘れられそうにない。","{n} in one blow. That feeling, I don't think I'll ever forget."
+r495.bye.big_hit.1,"{at}での一撃が、俺の生涯でいちばんだ。もう振らなくていい。",The blow at {at} was the best of my life. I don't need to swing anymore.
+r495.bye.path.0,"{who}を選んで正しかった。悔いはない。",Choosing {who} was right. No regrets.
+r495.bye.path.1,"{who}の腕は、炉端で若いのに見せてやる。",I'll show the young ones a {who}'s skill at the hearth.
+r495.bye.first_kill.0,"{at}で初めて{who}を倒した日から、長い旅だった。",It's been a long journey since the day I first took down {who} at {at}.
+r495.bye.first_kill.1,"最初の一人は{who}だった。ここで終わりにするよ。",The first one was {who}. I'll end it here.
+r495.bye.choice.0,"あの旅で見たことは、一生忘れない。",I'll never forget what I saw on that journey.
+r495.bye.choice.1,"いい旅だった。炉端でゆっくり話すよ。",It was a good journey. I'll tell it slowly at the hearth.
 # 思い出の記録が無いとき（道と★だけ）
-r495.bye.none.path.0,"{path}で生きてきた。悪くない稼ぎだった。",
-r495.bye.none.path.1,"{path}の腕は、もう誰かに譲るよ。",
-r495.bye.none.low.0,"大した手柄は無いが、生きて帰れた。それで十分だ。",
-r495.bye.none.low.1,"世話になった。俺は火のそばで休むよ。",
-r495.bye.none.high.0,"長く剣を振ってきた。そろそろ休ませてもらう。",
-r495.bye.none.high.1,"いい団だった。また炉端で会おう。",
+r495.bye.none.path.0,"{path}で生きてきた。悪くない稼ぎだった。",I made my living as a {path}. Not bad pay.
+r495.bye.none.path.1,"{path}の腕は、もう誰かに譲るよ。",I'll pass my {path} skills on to someone.
+r495.bye.none.low.0,"大した手柄は無いが、生きて帰れた。それで十分だ。","No great deeds, but I came back alive. That's enough."
+r495.bye.none.low.1,"世話になった。俺は火のそばで休むよ。",Thanks for everything. I'll rest by the fire.
+r495.bye.none.high.0,"長く剣を振ってきた。そろそろ休ませてもらう。",I've swung a sword a long time. Time I got some rest.
+r495.bye.none.high.1,"いい団だった。また炉端で会おう。",It was a good company. See you at the hearth.
 # あきらめて終えた冒険（少し苦い）
-r495.bye.quit.plain.0,"次は誰かがやってくれるさ。",
-r495.bye.quit.plain.1,"届かなかったな。それでも、生きて帰れた。",
-r495.bye.quit.plain.2,"悔しいが、ここまでだ。酒で流すよ。",
-r495.bye.quit.plain.t_coward,"引き返してよかった。……そう思うことにする。",
-r495.bye.quit.plain.t_drunk,"負け戦の酒は苦い。それでも飲むさ。",
-r495.bye.quit.lost_mate.0,"{who}を置いて、引き返してきちまった。あいつに合わせる顔がない。",
-r495.bye.quit.lost_mate.1,"{who}の仇は、次の誰かに頼む。",
-r495.bye.quit.near_death.0,"{at}で死にかけて、それでも届かなかった。もう十分だ。",
-r495.bye.quit.near_death.1,"命は拾った。手柄は拾えなかったがな。",
+r495.bye.quit.plain.0,"次は誰かがやってくれるさ。",Someone else will do it next time.
+r495.bye.quit.plain.1,"届かなかったな。それでも、生きて帰れた。","We didn't make it. Still, we came back alive."
+r495.bye.quit.plain.2,"悔しいが、ここまでだ。酒で流すよ。","It stings, but this is as far as I go. I'll wash it down with drink."
+r495.bye.quit.plain.t_coward,"引き返してよかった。……そう思うことにする。",Good thing we turned back. ...I'll tell myself that.
+r495.bye.quit.plain.t_drunk,"負け戦の酒は苦い。それでも飲むさ。",Drink after a lost fight is bitter. I'll drink it anyway.
+r495.bye.quit.lost_mate.0,"{who}を置いて、引き返してきちまった。あいつに合わせる顔がない。",I left {who} behind and turned back. I can't face them.
+r495.bye.quit.lost_mate.1,"{who}の仇は、次の誰かに頼む。",Avenging {who} I leave to the next one.
+r495.bye.quit.near_death.0,"{at}で死にかけて、それでも届かなかった。もう十分だ。","I nearly died at {at}, and still didn't make it. That's enough."
+r495.bye.quit.near_death.1,"命は拾った。手柄は拾えなかったがな。","I kept my life. Didn't keep any glory, though."

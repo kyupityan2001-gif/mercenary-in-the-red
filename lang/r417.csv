@@ -1,73 +1,73 @@
 key,ja,en
-camp.store.smith,"鍛冶屋",
-camp.smithy_button,"鍛冶屋",
-camp.store.note.smith_short,"等級のそろった装備を 3つ選ぶ。鍛え直すときは、できる種類を選べる。",
-camp.store.note.smith,"等級のそろった装備 3つを、鍛え直すか合わせる。鍛え直すと同じ等級、合わせると 1つ上の等級になる。鍛え直しの金: 並 {r0}・良品 {r1}・上質 {r2}・名品 {r3}。",
-run.expense_kinds.smith,"鍛冶屋",
-heir.state.forged,"鍛冶屋で打ち直した",
-smithy.preview,"鍛冶屋: 使える組 {n}",
-smithy.rest_notice,"鍛冶屋が開いている（いらない装備 3つを、別の装備 1つに）",
-smithy.intro,"同じ等級のいらない装備を 3つ選ぶ。鍛え直すと選んだ種類の同じ等級、合わせると 1つ上の等級の装備が 1つできる。中身はくじ。",
-smithy.list_head,"材料にできる装備（荷物 {stash}・身に付けている {worn}）",
-smithy.none,"材料にできる装備が無い。逸品・遺物・専用の物は使えない。",
-smithy.group,"{grade}の{slot}　{n}つ",
-smithy.group_ready,"（3つそろう）",
-smithy.pick,"選ぶ",
-smithy.unpick,"外す",
-smithy.worn_by,"（{name}が装備）",
-smithy.heir_mark,"遺品",
-smithy.heir_tip,"遺品。材料にすると、遺品の名前は消える。戦死者の名簿には「鍛冶屋で打ち直した」と残る。",
-smithy.full,"材料は {n}つまで。外してから選ぶ。",
-smithy.picked_head,"選んだ材料　{n}／{need}",
-smithy.clear,"選び直す",
-smithy.slot_empty,"―",
-smithy.slot_line,"{name}（{grade}の{slot}）",
-smithy.reforge.title,"鍛え直す",
-smithy.reforge.sub,"同じ等級の、選んだ種類の装備 1つ（武器 3つなら武器、防具 3つなら防具）",
-smithy.reforge.button,"鍛え直す",
-smithy.combine.title,"合わせる",
-smithy.combine.sub,"1つ上の等級の装備 1つ（武器と防具は混ぜてよい。どちらになるかも、くじ）",
-smithy.combine.button,"合わせる",
-smithy.plan.reforge,"{grade}の{slot} 3つ → {grade}の{family}のどれか 1つ（金 {gold}）",
-smithy.plan.reforge_unchosen,"{grade}の{slot} 3つ → 選んだ種類の{grade}のどれか 1つ（金 {gold}）",
-smithy.family_button,"{family} {n}",
-smithy.family_tip,鍛え直して{grade}の{family}を作る。{family}は {n}種類。この中からくじ。,
-smithy.family.light,"軽い鎧",
-smithy.family.medium,"中の鎧",
-smithy.family.heavy,"重い鎧",
-smithy.plan.combine,"{grade} 3つ → {next}のどれか 1つ（金 {gold}）",
-smithy.breakdown.reforge,"鍛え直しの金 {gold}（{grade}）",
-smithy.breakdown.combine,"（{grade}の値段 {buy} − 材料の売値 {sell}）の {rate} → {gold}",
-smithy.breakdown.marked,"（町の値上げ・信用で {gold}）",
-smithy.master_note,"名品 3つ → 逸品は、この挑戦で 1度だけ（まだ合わせていない）。",
-smithy.master_done_note,"名品 3つ → 逸品は、この挑戦ではもう合わせた。",
-smithy.block.closed,"ここには鍛冶屋が無い。",
-smithy.block.vow,"{vow}を立てているので、鍛冶屋に払えない。",
-smithy.block.twice,"同じ物は 2度選べない。",
-smithy.block.more,"材料をあと {n}つ選ぶ。",
-smithy.block.too_many,"材料は {n}つだけ。",
-smithy.block.grades,"同じ等級の物を 3つ選ぶ。",
-smithy.block.top,"逸品・遺物は材料にできない。",
-smithy.block.mixed,"鍛え直しは武器だけか防具だけ。混ぜるなら「合わせる」。",
-smithy.block.master_done,"名品 3つ → 逸品は、この挑戦ではもう合わせた。",
-smithy.block.no_master,"まだ持っていない逸品で、団のだれかが使える物が無い。",
-smithy.block.no_pool_slot,"団のだれかが使える、ほかの{grade}の{slot}が無い。",
-smithy.block.no_pool,"団のだれかが使える{grade}の装備が無い。",
-smithy.block.gold,"金が足りない（金 {gold} が要る）。",
-smithy.block.family,"上のボタンで、できる種類を選ぶ。",
-smithy.block.no_family,"団のだれかが使える、ほかの{grade}の{family}が無い。",
-smithy.ask.title.reforge,"鍛え直す？",
-smithy.ask.title.combine,"合わせる？",
-smithy.ask.materials,"無くなる材料:",
-smithy.ask.material_line,"・{name}",
-smithy.ask.unequip,"{name}の「{item}」は外れて無くなる。",
-smithy.ask.heir,"遺品「{item}」は無くなる。",
-smithy.ask.debt,"払うと、借金になる。",
-smithy.ask.yes,"打つ",
-smithy.reveal.kind,"{grade}の{slot}　{tag}",
-smithy.reveal.who,"荷物に入った。付けられる: {names}",
-smithy.reveal.stash,"荷物に入った。",
-smithy.reveal.close,"押すと閉じる",
-smithy.reveal.clang,"カン",
-smithy.reveal.clang_last,"カーン！",
-camp.smithy_back,"野営へ戻る ▶",
+camp.store.smith,"鍛冶屋",Smithy
+camp.smithy_button,"鍛冶屋",Smithy
+camp.store.note.smith_short,"等級のそろった装備を 3つ選ぶ。鍛え直すときは、できる種類を選べる。","Choose 3 pieces of gear of the same grade. When reforging, you can choose the type."
+camp.store.note.smith,"等級のそろった装備 3つを、鍛え直すか合わせる。鍛え直すと同じ等級、合わせると 1つ上の等級になる。鍛え直しの金: 並 {r0}・良品 {r1}・上質 {r2}・名品 {r3}。",Reforge or combine 3 pieces of gear of the same grade. Reforging gives the same grade; combining gives one grade higher. Reforge cost: Common {r0} · Good {r1} · Fine {r2} · Renowned {r3}.
+run.expense_kinds.smith,"鍛冶屋",Smithy
+heir.state.forged,"鍛冶屋で打ち直した",Reforged at the smithy
+smithy.preview,"鍛冶屋: 使える組 {n}",Smithy: {n} usable sets
+smithy.rest_notice,"鍛冶屋が開いている（いらない装備 3つを、別の装備 1つに）",The smithy is open (turn 3 unwanted pieces of gear into 1 other piece)
+smithy.intro,"同じ等級のいらない装備を 3つ選ぶ。鍛え直すと選んだ種類の同じ等級、合わせると 1つ上の等級の装備が 1つできる。中身はくじ。","Choose 3 unwanted pieces of gear of the same grade. Reforge for 1 piece of the chosen type at the same grade, or combine for 1 piece one grade higher. The result is random."
+smithy.list_head,"材料にできる装備（荷物 {stash}・身に付けている {worn}）",Gear usable as material (stash {stash} · equipped {worn})
+smithy.none,"材料にできる装備が無い。逸品・遺物・専用の物は使えない。","No gear usable as material. Masterpieces, Relics and signature items can't be used."
+smithy.group,"{grade}の{slot}　{n}つ",{grade} {slot}  ×{n}
+smithy.group_ready,"（3つそろう）",(set of 3)
+smithy.pick,"選ぶ",Pick
+smithy.unpick,"外す",Remove
+smithy.worn_by,"（{name}が装備）",(equipped by {name})
+smithy.heir_mark,"遺品",Heirloom
+smithy.heir_tip,"遺品。材料にすると、遺品の名前は消える。戦死者の名簿には「鍛冶屋で打ち直した」と残る。","An heirloom. Used as material, the heirloom's name is lost. The roll of the fallen will read ""Reforged at the smithy""."
+smithy.full,"材料は {n}つまで。外してから選ぶ。",Up to {n} materials. Remove one before picking.
+smithy.picked_head,"選んだ材料　{n}／{need}",Chosen materials  {n}/{need}
+smithy.clear,"選び直す",Choose Again
+smithy.slot_empty,"―",―
+smithy.slot_line,"{name}（{grade}の{slot}）",{name} ({grade} {slot})
+smithy.reforge.title,"鍛え直す",Reforge
+smithy.reforge.sub,"同じ等級の、選んだ種類の装備 1つ（武器 3つなら武器、防具 3つなら防具）","1 piece of the chosen type at the same grade (3 weapons give a weapon, 3 armors give armor)"
+smithy.reforge.button,"鍛え直す",Reforge
+smithy.combine.title,"合わせる",Combine
+smithy.combine.sub,"1つ上の等級の装備 1つ（武器と防具は混ぜてよい。どちらになるかも、くじ）",1 piece one grade higher (weapons and armor may be mixed; which one you get is random too)
+smithy.combine.button,"合わせる",Combine
+smithy.plan.reforge,"{grade}の{slot} 3つ → {grade}の{family}のどれか 1つ（金 {gold}）",3 {grade} {slot} → 1 random {grade} {family} (gold {gold})
+smithy.plan.reforge_unchosen,"{grade}の{slot} 3つ → 選んだ種類の{grade}のどれか 1つ（金 {gold}）",3 {grade} {slot} → 1 random {grade} item of the chosen type (gold {gold})
+smithy.family_button,"{family} {n}",{family} {n}
+smithy.family_tip,鍛え直して{grade}の{family}を作る。{family}は {n}種類。この中からくじ。,Reforge into a {grade} {family}. There are {n} kinds of {family}. One is drawn at random.
+smithy.family.light,"軽い鎧",Light Armor
+smithy.family.medium,"中の鎧",Medium Armor
+smithy.family.heavy,"重い鎧",Heavy Armor
+smithy.plan.combine,"{grade} 3つ → {next}のどれか 1つ（金 {gold}）",3 {grade} → 1 random {next} (gold {gold})
+smithy.breakdown.reforge,"鍛え直しの金 {gold}（{grade}）",Reforge cost {gold} ({grade})
+smithy.breakdown.combine,"（{grade}の値段 {buy} − 材料の売値 {sell}）の {rate} → {gold}",(price of {grade} {buy} − materials' sell price {sell}) × {rate} → {gold}
+smithy.breakdown.marked,"（町の値上げ・信用で {gold}）",({gold} after town markup and credit)
+smithy.master_note,"名品 3つ → 逸品は、この挑戦で 1度だけ（まだ合わせていない）。",3 Renowned → 1 Masterpiece only once per run (not combined yet).
+smithy.master_done_note,"名品 3つ → 逸品は、この挑戦ではもう合わせた。",3 Renowned → 1 Masterpiece already combined this run.
+smithy.block.closed,"ここには鍛冶屋が無い。",There's no smithy here.
+smithy.block.vow,"{vow}を立てているので、鍛冶屋に払えない。","You've sworn {vow}, so you can't pay the smithy."
+smithy.block.twice,"同じ物は 2度選べない。",Can't pick the same thing twice.
+smithy.block.more,"材料をあと {n}つ選ぶ。",Pick {n} more materials.
+smithy.block.too_many,"材料は {n}つだけ。",Only {n} materials.
+smithy.block.grades,"同じ等級の物を 3つ選ぶ。",Pick 3 of the same grade.
+smithy.block.top,"逸品・遺物は材料にできない。",Masterpieces and Relics can't be used as material.
+smithy.block.mixed,"鍛え直しは武器だけか防具だけ。混ぜるなら「合わせる」。","Reforging is weapons only or armor only. To mix, use ""Combine""."
+smithy.block.master_done,"名品 3つ → 逸品は、この挑戦ではもう合わせた。",3 Renowned → 1 Masterpiece already combined this run.
+smithy.block.no_master,"まだ持っていない逸品で、団のだれかが使える物が無い。",No Masterpiece you don't own yet that anyone in the Company can use.
+smithy.block.no_pool_slot,"団のだれかが使える、ほかの{grade}の{slot}が無い。",No other {grade} {slot} that anyone in the Company can use.
+smithy.block.no_pool,"団のだれかが使える{grade}の装備が無い。",No {grade} gear that anyone in the Company can use.
+smithy.block.gold,"金が足りない（金 {gold} が要る）。",Not enough gold (need {gold}).
+smithy.block.family,"上のボタンで、できる種類を選ぶ。",Choose the type with the buttons above.
+smithy.block.no_family,"団のだれかが使える、ほかの{grade}の{family}が無い。",No other {grade} {family} that anyone in the Company can use.
+smithy.ask.title.reforge,"鍛え直す？",Reforge?
+smithy.ask.title.combine,"合わせる？",Combine?
+smithy.ask.materials,"無くなる材料:",Materials that will be lost:
+smithy.ask.material_line,"・{name}",• {name}
+smithy.ask.unequip,"{name}の「{item}」は外れて無くなる。","{name}'s ""{item}"" will come off and be lost."
+smithy.ask.heir,"遺品「{item}」は無くなる。","The heirloom ""{item}"" will be lost."
+smithy.ask.debt,"払うと、借金になる。",Paying puts you in debt.
+smithy.ask.yes,"打つ",Forge
+smithy.reveal.kind,"{grade}の{slot}　{tag}",{grade} {slot}  {tag}
+smithy.reveal.who,"荷物に入った。付けられる: {names}",Added to the stash. Can be equipped by: {names}
+smithy.reveal.stash,"荷物に入った。",Added to the stash.
+smithy.reveal.close,"押すと閉じる",Press to close
+smithy.reveal.clang,"カン",Clang
+smithy.reveal.clang_last,"カーン！",CLANG!
+camp.smithy_back,"野営へ戻る ▶",Back to Camp ▶

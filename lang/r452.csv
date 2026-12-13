@@ -1,32 +1,32 @@
 key,ja,en
-dead452.after,"ネクロマンサーが、倒した者を見ている。次の野営で、{n}体まで骸骨として起こせる。",
-dead452.necro_fell,"ネクロマンサーが倒れた。骸骨はみな崩れ、死者の団はここで終わる。",
-dead452.block.no_bones,"使える骸骨がいない",
-dead452.log.burst,"{card}: {name}が崩れた。",
-dead452.log.wall,"{card}: {name}が先頭へ出た（攻撃を引き受ける）。",
-dead452.rule.bone_cost,"味方の骸骨 1体を選んで崩す（屍兵でもよい）。",
-dead452.rule.bone_wall,"味方の骸骨 1体（HP のいちばん多い者）が先頭へ出て、次のターンまで敵の攻撃を引き受ける。",
-dead452.tip.bones,"骸骨\nネクロマンサーが起こした傭兵。屍兵がいれば、屍兵 1体（HP 10・★1 として数える）を崩してもよい。HP は戻らず、崩れると戻らない。使える骸骨がいなければ、このカードは使えない。",
-dead452.skeleton_rule,"骸骨: HP が戻らない・育たない（カードも強くできない）・装甲は 3分の1",
-dead452.icons.undead_tip,"ネクロマンサーや死霊術師の手で起き上がった者。日当 0。装甲（防具と生まれつき）は 3分の1。毒を受けない。HP が戻らない。育たない（戦功・昇進・カードの強化・仕込みは無し）。",
-dead452.block.fit,"骸骨のカードは強くできない",
-dead452.raise.note,"ネクロマンサーが、倒した者を起こせると言う（あと {n}体）。骸骨の★はその敵の強さ（精鋭は ＋1）。起こすと、下の HP とカードになる。",
-dead452.raise.cards,"カード: {cards}",
-dead452.raise.full,"団が満員。起こすなら、今いる骸骨 1体と入れ替える（入れ替えた骸骨は崩れる）。",
-dead452.raise.button,"起こす: {name} → 骸骨（{line} ★{tier}）",
-dead452.raise.button_swap,"入れ替えて起こす: {name} → 骸骨（{line} ★{tier}）",
-dead452.raise.pick_title,"どの骸骨と入れ替える？",
-dead452.raise.swap_one,"{name}（{line} ★{tier}、HP {hp}／{max}）を崩す",
-dead452.raise.back,"戻る",
-dead452.raise.stop,"これで終わる（残りは起こさない）",
-dead452.report.crumbled,"{old}が崩れ、{name}が骸骨として起き上がった。",
-dead452.glossary.raise.name,"死者を起こす",
-dead452.glossary.raise.text,"戦闘に勝つと、倒した人間の敵を骸骨の傭兵として起こせる。★はその敵の強さ（精鋭は ＋1、★5 まで）。1回に起こせる数はネクロマンサーの★で増える（★1〜2 は 1体・★3〜4 は 2体・★5 は 3体）。団が満員なら、今いる骸骨と入れ替える。装甲は 3分の1、日当は 0。獣・緑肌・死者・竜の手下は起こせない。HP が戻らず、育たず、カードも強くできない。",
-dead452.glossary.necro.name,"ネクロマンサー",
-dead452.glossary.necro.text,"骸骨を連れた団の頭。ふつうの傭兵と同じく戦い、昇進して育つ。骸骨を崩して大きな傷を負わせる札や、骸骨を身代わりにする札を持つ。倒れると骸骨は全員崩れ、挑戦はその場で終わる。",
-card.necro_hex.name,"呪いの言葉",
-card.necro_bone_burst.name,"骨を砕く",
-card.necro_bone_wall.name,"骨の壁",
-card.necro_whisper.name,"死の囁き",
-card.necro_bone_bolt.name,"骨の矢",
-card.necro_corpse_storm.name,"屍の嵐",
+dead452.after,"ネクロマンサーが、倒した者を見ている。次の野営で、{n}体まで骸骨として起こせる。","The Necromancer is eyeing the fallen. At the next camp, up to {n} can be raised as Skeletons."
+dead452.necro_fell,"ネクロマンサーが倒れた。骸骨はみな崩れ、死者の団はここで終わる。","The Necromancer has fallen. The Skeletons all crumble, and the Company of the Dead ends here."
+dead452.block.no_bones,"使える骸骨がいない",No usable Skeletons
+dead452.log.burst,"{card}: {name}が崩れた。",{card}: {name} crumbled.
+dead452.log.wall,"{card}: {name}が先頭へ出た（攻撃を引き受ける）。",{card}: {name} stepped to the front (drawing attacks).
+dead452.rule.bone_cost,"味方の骸骨 1体を選んで崩す（屍兵でもよい）。",Choose 1 allied Skeleton to crumble (a Corpse Soldier works too).
+dead452.rule.bone_wall,"味方の骸骨 1体（HP のいちばん多い者）が先頭へ出て、次のターンまで敵の攻撃を引き受ける。",1 allied Skeleton (the one with the most HP) steps to the front and draws enemy attacks until next turn.
+dead452.tip.bones,"骸骨\nネクロマンサーが起こした傭兵。屍兵がいれば、屍兵 1体（HP 10・★1 として数える）を崩してもよい。HP は戻らず、崩れると戻らない。使える骸骨がいなければ、このカードは使えない。","Skeleton\nA mercenary raised by the Necromancer. If there's a Corpse Soldier, you may crumble 1 of them instead (HP 10, counts as ★1). HP doesn't recover, and once crumbled they don't come back. If no Skeleton is usable, this card can't be played."
+dead452.skeleton_rule,"骸骨: HP が戻らない・育たない（カードも強くできない）・装甲は 3分の1","Skeleton: HP doesn't recover, doesn't grow (cards can't be improved), Armor is 1/3"
+dead452.icons.undead_tip,"ネクロマンサーや死霊術師の手で起き上がった者。日当 0。装甲（防具と生まれつき）は 3分の1。毒を受けない。HP が戻らない。育たない（戦功・昇進・カードの強化・仕込みは無し）。","Raised by a Necromancer or necromancer's hand. Wage 0. Armor (gear and natural) is 1/3. Immune to Poison. HP doesn't recover. Doesn't grow (no Merit, promotion, card upgrades or Fittings)."
+dead452.block.fit,"骸骨のカードは強くできない",Skeleton cards can't be improved
+dead452.raise.note,"ネクロマンサーが、倒した者を起こせると言う（あと {n}体）。骸骨の★はその敵の強さ（精鋭は ＋1）。起こすと、下の HP とカードになる。",The Necromancer says the fallen can be raised ({n} left). A Skeleton's ★ is that enemy's strength (+1 for Elites). Raising gives the HP and cards below.
+dead452.raise.cards,"カード: {cards}",Cards: {cards}
+dead452.raise.full,"団が満員。起こすなら、今いる骸骨 1体と入れ替える（入れ替えた骸骨は崩れる）。","The Company is full. To raise, swap with a current Skeleton (the swapped Skeleton crumbles)."
+dead452.raise.button,"起こす: {name} → 骸骨（{line} ★{tier}）",Raise: {name} → Skeleton ({line} ★{tier})
+dead452.raise.button_swap,"入れ替えて起こす: {name} → 骸骨（{line} ★{tier}）",Swap and raise: {name} → Skeleton ({line} ★{tier})
+dead452.raise.pick_title,"どの骸骨と入れ替える？",Swap with which Skeleton?
+dead452.raise.swap_one,"{name}（{line} ★{tier}、HP {hp}／{max}）を崩す","Crumble {name} ({line} ★{tier}, HP {hp}/{max})"
+dead452.raise.back,"戻る",Back
+dead452.raise.stop,"これで終わる（残りは起こさない）",Done (raise no more)
+dead452.report.crumbled,"{old}が崩れ、{name}が骸骨として起き上がった。","{old} crumbled, and {name} rose as a Skeleton."
+dead452.glossary.raise.name,"死者を起こす",Raise the Dead
+dead452.glossary.raise.text,"戦闘に勝つと、倒した人間の敵を骸骨の傭兵として起こせる。★はその敵の強さ（精鋭は ＋1、★5 まで）。1回に起こせる数はネクロマンサーの★で増える（★1〜2 は 1体・★3〜4 は 2体・★5 は 3体）。団が満員なら、今いる骸骨と入れ替える。装甲は 3分の1、日当は 0。獣・緑肌・死者・竜の手下は起こせない。HP が戻らず、育たず、カードも強くできない。","After winning a battle, you can raise defeated human enemies as Skeleton mercenaries. ★ is that enemy's strength (+1 for Elites, up to ★5). The number you can raise at once grows with the Necromancer's ★ (★1–2: 1, ★3–4: 2, ★5: 3). If the Company is full, swap with a current Skeleton. Armor is 1/3, Wage is 0. Beasts, greenskins, the Dead and dragon minions can't be raised. HP doesn't recover, they don't grow, and cards can't be improved."
+dead452.glossary.necro.name,"ネクロマンサー",Necromancer
+dead452.glossary.necro.text,"骸骨を連れた団の頭。ふつうの傭兵と同じく戦い、昇進して育つ。骸骨を崩して大きな傷を負わせる札や、骸骨を身代わりにする札を持つ。倒れると骸骨は全員崩れ、挑戦はその場で終わる。","Head of a company with Skeletons. Fights and promotes like an ordinary mercenary. Has cards that crumble Skeletons to deal heavy wounds, and cards that use Skeletons as decoys. If they fall, all Skeletons crumble and the run ends on the spot."
+card.necro_hex.name,"呪いの言葉",Words of Curse
+card.necro_bone_burst.name,"骨を砕く",Shatter Bones
+card.necro_bone_wall.name,"骨の壁",Bone Wall
+card.necro_whisper.name,"死の囁き",Death's Whisper
+card.necro_bone_bolt.name,"骨の矢",Bone Arrow
+card.necro_corpse_storm.name,"屍の嵐",Corpse Storm

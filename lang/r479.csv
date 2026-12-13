@@ -1,40 +1,40 @@
 key,ja,en
-egg.unit.name,"竜の卵",
-egg.unit.job,"動かない",
-egg.unit.tip,"HP が 0 になると割れる。卵狙いが 1ターンに {n} 削る。ブロックの札で守れる。",
-egg.intent.title,"卵を狙う",
-egg.intent.text,"竜の卵に {n} のダメージ（卵のブロックで受けられる）",
-egg.msg.hit,"{name}が、竜の卵に手をかけた（HP −{n}）。",
-egg.skip.hit,"卵に {n}",
-egg.panel.hp,"卵の HP: {n}／{max}（0 で割れる。温めると ＋{heal}、町と休息地で全部戻る）",
-egg.feed.stone_name,"火の石",
-egg.feed.food,"食べた量 {n}",
-egg.feed.next,"次の★まで {n}",
-egg.feed.top,"★5（いちばん上）",
-egg.feed.bar_tip,"食べた量。★が上がる区切り: {list}",
-egg.feed.slot_tip,"まだ覚えていない技（{kind}の物を初めて食べると覚える）",
-egg.feed.filter.all,"すべて {n}",
-egg.feed.filter.meat,"肉 {n}",
-egg.feed.filter.poison,"毒 {n}",
-egg.feed.filter.steel,"鋼 {n}",
-egg.feed.filter.fire,"火 {n}",
-egg.feed.empty,"食べさせられる物は、まだ無い。積み荷・獣の素材・荷物の装備を食べる。",
-egg.feed.tile_tip,"{kind}・食べた量 ＋{n}",
-egg.feed.plus,"＋{n}",
-egg.feed.gold_short,"金{gold}",
-egg.feed.new_mark,"新",
-egg.feed.pick_none,"棚の物を押すと、ここに詳しく出る。",
-egg.feed.from.cargo,"積み荷",
-egg.feed.from.goods,"品（獣の素材）",
-egg.feed.from.stash,"荷物（装備）",
-egg.feed.from.stone,"商人の店",
-egg.feed.kind_line,"{kind}・食べた量 ＋{n}",
-egg.feed.after,"食べたあと: 食べた量 {from} → {to}",
-egg.feed.after_star,"、★{tier} になる",
-egg.feed.after_form,"、★{tier} になる（{name}に）",
-egg.feed.learn,"初めての種類: 技「{card}」を覚える",
-egg.feed.sell,"売れば 金 {gold} ほど",
-egg.feed.gear_warn,"食べさせた装備は戻らない",
-egg.feed.stone_price,"金 {gold} で買って食べさせる（今の金 {have}）",
-egg.feed.button,"食べさせる",
-egg.feed.learned,"技「{card}」を覚えた！",
+egg.unit.name,"竜の卵",Dragon Egg
+egg.unit.job,"動かない",Immobile
+egg.unit.tip,"HP が 0 になると割れる。卵狙いが 1ターンに {n} 削る。ブロックの札で守れる。",Cracks at 0 HP. Egg thieves chip {n} per turn. Block cards can protect it.
+egg.intent.title,"卵を狙う",Go for the Egg
+egg.intent.text,"竜の卵に {n} のダメージ（卵のブロックで受けられる）",{n} damage to the dragon egg (the egg's Block can absorb it)
+egg.msg.hit,"{name}が、竜の卵に手をかけた（HP −{n}）。",{name} laid hands on the dragon egg (HP −{n}).
+egg.skip.hit,"卵に {n}",{n} to the egg
+egg.panel.hp,"卵の HP: {n}／{max}（0 で割れる。温めると ＋{heal}、町と休息地で全部戻る）",Egg HP: {n}/{max} (cracks at 0. Warming gives +{heal}; fully restored at towns and Rest Sites)
+egg.feed.stone_name,"火の石",Fire Stone
+egg.feed.food,"食べた量 {n}",Eaten {n}
+egg.feed.next,"次の★まで {n}",{n} to the next ★
+egg.feed.top,"★5（いちばん上）",★5 (top)
+egg.feed.bar_tip,"食べた量。★が上がる区切り: {list}",Amount eaten. ★ goes up at: {list}
+egg.feed.slot_tip,"まだ覚えていない技（{kind}の物を初めて食べると覚える）",Technique not yet learned (learned by eating {kind} for the first time)
+egg.feed.filter.all,"すべて {n}",All {n}
+egg.feed.filter.meat,"肉 {n}",Meat {n}
+egg.feed.filter.poison,"毒 {n}",Poison {n}
+egg.feed.filter.steel,"鋼 {n}",Steel {n}
+egg.feed.filter.fire,"火 {n}",Fire {n}
+egg.feed.empty,"食べさせられる物は、まだ無い。積み荷・獣の素材・荷物の装備を食べる。","Nothing to feed it yet. It eats cargo, beast materials and gear from the stash."
+egg.feed.tile_tip,"{kind}・食べた量 ＋{n}",{kind} · Eaten +{n}
+egg.feed.plus,"＋{n}",+{n}
+egg.feed.gold_short,"金{gold}",{gold}g
+egg.feed.new_mark,"新",New
+egg.feed.pick_none,"棚の物を押すと、ここに詳しく出る。",Press something on the shelf to see details here.
+egg.feed.from.cargo,"積み荷",Cargo
+egg.feed.from.goods,"品（獣の素材）",Goods (beast materials)
+egg.feed.from.stash,"荷物（装備）",Stash (gear)
+egg.feed.from.stone,"商人の店",Merchant's Shop
+egg.feed.kind_line,"{kind}・食べた量 ＋{n}",{kind} · Eaten +{n}
+egg.feed.after,"食べたあと: 食べた量 {from} → {to}",After eating: eaten {from} → {to}
+egg.feed.after_star,"、★{tier} になる",", becomes ★{tier}"
+egg.feed.after_form,"、★{tier} になる（{name}に）",", becomes ★{tier} ({name})"
+egg.feed.learn,"初めての種類: 技「{card}」を覚える","First of its kind: learns the Technique ""{card}"""
+egg.feed.sell,"売れば 金 {gold} ほど",Sells for about {gold} gold
+egg.feed.gear_warn,"食べさせた装備は戻らない",Gear fed to it doesn't come back
+egg.feed.stone_price,"金 {gold} で買って食べさせる（今の金 {have}）",Buy for {gold} gold and feed it (current gold {have})
+egg.feed.button,"食べさせる",Feed
+egg.feed.learned,"技「{card}」を覚えた！","Learned the Technique ""{card}""!"

@@ -143,10 +143,10 @@ dev.camp.van,"先鋒へ","Go to Vanguard"
 dev.camp.mid,"中ボスへ","Go to Mid Boss"
 dev.camp.final,"ラスボスへ","Go to Final Boss"
 dev.camp.true,"4枚目へ","Go to 4th Map"
-ui.options.guide_text,案内の文,
-ui.options.guide_text.always,いつも,
-ui.options.guide_text.first,初めだけ,
-ui.options.guide_text.never,出さない,
-ui.options.guide_text_tip,画面の操作の案内（押すと〜・カーソルを合わせると〜 など）。「初めだけ」は、それぞれ 3回出したあと、短い文にする。,
-ui.options.guide_text_again,案内の文をもう一度出す,
-ui.options.guide_text_again_tip,数えた回数を 0 に戻す（「初めだけ」の案内が、また 3回出る）。,
+ui.options.guide_text,案内の文,Guide Text
+ui.options.guide_text.always,いつも,Always
+ui.options.guide_text.first,初めだけ,First Times Only
+ui.options.guide_text.never,出さない,Never
+ui.options.guide_text_tip,画面の操作の案内（押すと〜・カーソルを合わせると〜 など）。「初めだけ」は、それぞれ 3回出したあと、短い文にする。,"On-screen control hints (""press to…"", ""hover to…"", etc.). ""First Times Only"" shortens each after showing it 3 times."
+ui.options.guide_text_again,案内の文をもう一度出す,Show Guide Text Again
+ui.options.guide_text_again_tip,数えた回数を 0 に戻す（「初めだけ」の案内が、また 3回出る）。,"Resets the counts to 0 (""First Times Only"" hints show 3 more times)."

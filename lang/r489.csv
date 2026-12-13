@@ -1,88 +1,88 @@
 key,ja,en
-technique.necro_cling.name,"抱きつけ",
-technique.necro_cling.summary,"骸骨を敵にしがみつかせて縛る（魂で強くなる）",
-technique.necro_cling.flavor,"骨の腕は疲れを知らない。離せと命じられるまで、決して離さない。",
-technique.necro_mad_bone.name,"狂える骨",
-technique.necro_mad_bone.summary,"骸骨 1体を暴走させ、手数を増やす（魂で強くなる）",
-technique.necro_mad_bone.flavor,"砕けるまで振るう。砕けたら、それで終わりだ。",
-technique.necro_beckon.name,"死者の招き",
-technique.necro_beckon.summary,"魂を使い、敵を骸骨の味方にする（魂で強くなる）",
-technique.necro_beckon.flavor,"死ぬのを待つ必要はない。こちらへ来い、と呼べばいい。",
-technique.necro_veil.name,"屍の帳",
-technique.necro_veil.summary,"両隣を骸骨で固めると、狙われなくなる（魂で強くなる）",
-technique.necro_veil.flavor,"骨の壁の向こうに、術者の姿は見えない。",
-technique.necro_drain.name,"命を移す",
-technique.necro_drain.summary,"敵の命を吸い取って、自分の HP を戻す（魂で強くなる）",
-technique.necro_drain.flavor,"減った分は、よそから足せばいい。",
-technique.necro_bone_storm.name,"骨の嵐",
-technique.necro_bone_storm.summary,"骸骨全員が、敵全員に切りかかる（魂で強くなる）",
-technique.necro_bone_storm.flavor,"号令一つで、骨という骨が一斉に跳ねる。",
-status.necro_cling.name,"しがみつき",
-status.necro_cling.text,"札が「締め上げる」に変わり、しがみついた敵に当たる。\n敵の番の始めに、しがみついた敵と自分にダメージ。どちらかが倒れると離れる。",
-status.necro_cling.enemy_text,"骸骨にしがみつかれ、攻撃が止まる（ボスの頭目は止まらない）。\n番の始めに、この敵と骸骨にダメージ。どちらかが倒れると離れる。",
-status.short.necro_cling,"しがみつき: 攻撃しない",
-status.necro_mad.name,"暴走",
-status.necro_mad.text,"攻撃が 1回多く当たり、当たるたびに数字ぶん HP が減る。\n戦闘のあいだ続く。HP 0 で崩れる。",
-status.short.necro_mad,"暴走: 1回多く当たる",
-r489.calc.mad,"狂える骨",
-r489.block.no_cling,"しがみついている敵がいない",
-r489.block.beckon_boss,"ボスの頭目には効かない",
-r489.block.beckon_elite,"ボスの頭目と精鋭には効かない",
-r489.pick.cling_head,"{card}: しがみつく骸骨を選ぶ",
-r489.log.mad,"{name} が暴走した（攻撃が 1回多く当たる。当たるたびに HP −{n}）",
-r489.log.bone_storm,"{card}: 骸骨たちが {n}回 切りかかった",
-r489.log.cling,"{name} が {enemy} にしがみついた",
-r489.fx.cling,"しがみつき",
-r489.log.cling_tick,"{name} が {enemy} を締め上げる（{enemy} に {n}・{name} に {m}）",
-r489.log.release,"{name} が {enemy} から離れた",
-r489.log.drain,"{name} の HP が {n} 戻った",
-r489.log.beckon,"{enemy} が骸骨になり、{name} として加わった",
-r489.log.beckon_temp,"{enemy} が骸骨になり、{name} として加わった（団が満員なので、この戦闘のあいだだけ）",
-r489.skip.beckoned,"骸骨になった",
-r489.skip.cling_died,"締め上げられて倒れた",
-r489.log.veil_block,"屍の帳: 両隣の骸骨にブロック {n}",
-r489.camp.button_tip_bone,"魂を使う（骸骨の HP を戻す・カードを強くする・★を上げる・骨の巨人を作る・大きくする）",
-r489.camp.giant_hint,"巨人を作れる",
-r489.camp.giant_hint_tip,"骨の巨人を作れる（骸骨 2体と魂で。押して「骨を縫い合わせる」）",
-card.tech_necro_cling_3.name,"抱きつけ",
-card.tech_necro_cling_3.extra,"骸骨が敵にしがみつき縛る。毎ターン敵に4、骸骨に4ダメージ。骸骨の札は締め上げるに変わる",
-card.tech_necro_cling_4.name,"抱きつけ",
-card.tech_necro_cling_4.extra,"骸骨が敵にしがみつき縛る。毎ターン敵に6、骸骨に3ダメージ。骸骨の札は締め上げるに変わる",
-card.tech_necro_cling_5.name,"抱きつけ",
-card.tech_necro_cling_5.extra,"骸骨が敵にしがみつき縛る。毎ターン敵に8、骸骨に2ダメージ。骸骨の札は締め上げるに変わる",
-card.tech_necro_mad_bone_3.name,"狂える骨",
-card.tech_necro_mad_bone_3.extra,"骸骨1体が暴走し、攻撃が1回多く当たる。当たるたびに骸骨のHP−3",
-card.tech_necro_mad_bone_4.name,"狂える骨",
-card.tech_necro_mad_bone_4.extra,"骸骨1体が暴走し、攻撃＋2、1回多く当たる。当たるたびに骸骨のHP−2",
-card.tech_necro_mad_bone_5.name,"狂える骨",
-card.tech_necro_mad_bone_5.extra,"骸骨1体が暴走し、攻撃＋3、1回多く当たる。当たるたびに骸骨のHP−1",
-card.tech_necro_beckon_3.name,"死者の招き",
-card.tech_necro_beckon_3.extra,"魂を15使う。ボスと精鋭以外の敵1体を、骸骨にして味方にする",
-card.tech_necro_beckon_4.name,"死者の招き",
-card.tech_necro_beckon_4.extra,"魂を12使う。ボスと精鋭以外の敵1体を、骸骨にして味方にする",
-card.tech_necro_beckon_5.name,"死者の招き",
-card.tech_necro_beckon_5.extra,"魂を9使う。ボス以外の敵1体を、骸骨にして味方にする",
-card.tech_necro_veil_3.name,"屍の帳",
-card.tech_necro_veil_3.extra,"両隣が骸骨なら、ネクロマンサーは狙われず、全体攻撃も当たらない",
-card.tech_necro_veil_4.name,"屍の帳",
-card.tech_necro_veil_4.extra,"両隣が骸骨なら、ネクロマンサーは狙われず、全体攻撃も当たらない。ターンの始めに、両隣の骸骨に4ブロック",
-card.tech_necro_veil_5.name,"屍の帳",
-card.tech_necro_veil_5.extra,"両隣が骸骨なら、ネクロマンサーは狙われず、全体攻撃も当たらない。ターンの始めに、両隣の骸骨に4ブロック",
-card.tech_necro_drain_3.name,"命を移す",
-card.tech_necro_drain_3.extra,"与えたぶんHPが戻る。ダメージを上げる効果は半分だけ乗る",
-card.tech_necro_drain_4.name,"命を移す",
-card.tech_necro_drain_4.extra,"与えたぶんHPが戻る。ダメージを上げる効果は半分だけ乗る",
-card.tech_necro_drain_5.name,"命を移す",
-card.tech_necro_drain_5.extra,"与えたぶんHPが戻る。ダメージを上げる効果は半分だけ乗る",
-card.tech_necro_bone_storm_3.name,"骨の嵐",
-card.tech_necro_bone_storm_3.extra,"骸骨全員が、敵全員に1回ずつ3ダメージ",
-card.tech_necro_bone_storm_4.name,"骨の嵐",
-card.tech_necro_bone_storm_4.extra,"骸骨全員が、敵全員に1回ずつ4ダメージ",
-card.tech_necro_bone_storm_5.name,"骨の嵐",
-card.tech_necro_bone_storm_5.extra,"骸骨全員が、敵全員に1回ずつ5ダメージ",
-card.tech_necro_strangle_3.name,"締め上げる",
-card.tech_necro_strangle_3.extra,"しがみついた敵に当たる",
-card.tech_necro_strangle_4.name,"締め上げる",
-card.tech_necro_strangle_4.extra,"しがみついた敵に当たる",
-card.tech_necro_strangle_5.name,"締め上げる",
-card.tech_necro_strangle_5.extra,"しがみついた敵に当たる",
+technique.necro_cling.name,"抱きつけ",Hold On
+technique.necro_cling.summary,"骸骨を敵にしがみつかせて縛る（魂で強くなる）",Make a Skeleton cling to an enemy and bind it (grows with Souls)
+technique.necro_cling.flavor,"骨の腕は疲れを知らない。離せと命じられるまで、決して離さない。",Arms of bone know no fatigue. They never let go until ordered to.
+technique.necro_mad_bone.name,"狂える骨",Mad Bones
+technique.necro_mad_bone.summary,"骸骨 1体を暴走させ、手数を増やす（魂で強くなる）",Send 1 Skeleton berserk for more hits (grows with Souls)
+technique.necro_mad_bone.flavor,"砕けるまで振るう。砕けたら、それで終わりだ。","Swing until it shatters. Once it shatters, that's that."
+technique.necro_beckon.name,"死者の招き",Beckoning of the Dead
+technique.necro_beckon.summary,"魂を使い、敵を骸骨の味方にする（魂で強くなる）",Spend Souls to turn an enemy into an allied Skeleton (grows with Souls)
+technique.necro_beckon.flavor,"死ぬのを待つ必要はない。こちらへ来い、と呼べばいい。",No need to wait for them to die. Just call them over.
+technique.necro_veil.name,"屍の帳",Veil of Corpses
+technique.necro_veil.summary,"両隣を骸骨で固めると、狙われなくなる（魂で強くなる）",Flank yourself with Skeletons and you can't be targeted (grows with Souls)
+technique.necro_veil.flavor,"骨の壁の向こうに、術者の姿は見えない。","Beyond the wall of bone, the caster can't be seen."
+technique.necro_drain.name,"命を移す",Transfer Life
+technique.necro_drain.summary,"敵の命を吸い取って、自分の HP を戻す（魂で強くなる）",Drain an enemy's life to restore your HP (grows with Souls)
+technique.necro_drain.flavor,"減った分は、よそから足せばいい。",What's lost can be topped up from elsewhere.
+technique.necro_bone_storm.name,"骨の嵐",Bone Storm
+technique.necro_bone_storm.summary,"骸骨全員が、敵全員に切りかかる（魂で強くなる）",Every Skeleton slashes at every enemy (grows with Souls)
+technique.necro_bone_storm.flavor,"号令一つで、骨という骨が一斉に跳ねる。","One command, and every bone leaps at once."
+status.necro_cling.name,"しがみつき",Clinging
+status.necro_cling.text,"札が「締め上げる」に変わり、しがみついた敵に当たる。\n敵の番の始めに、しがみついた敵と自分にダメージ。どちらかが倒れると離れる。","Its cards become ""Strangle"" and hit the enemy it clings to.\nAt the start of the enemy's turn, damages both the clung enemy and itself. Lets go when either falls."
+status.necro_cling.enemy_text,"骸骨にしがみつかれ、攻撃が止まる（ボスの頭目は止まらない）。\n番の始めに、この敵と骸骨にダメージ。どちらかが倒れると離れる。","A Skeleton is clinging to it and its attacks stop (a Boss Leader's don't).\nAt the start of its turn, damages this enemy and the Skeleton. Lets go when either falls."
+status.short.necro_cling,"しがみつき: 攻撃しない",Clinging: no attacks
+status.necro_mad.name,"暴走",Berserk
+status.necro_mad.text,"攻撃が 1回多く当たり、当たるたびに数字ぶん HP が減る。\n戦闘のあいだ続く。HP 0 で崩れる。","Attacks hit 1 extra time, and each hit costs HP equal to the number.\nLasts for the battle. Crumbles at 0 HP."
+status.short.necro_mad,"暴走: 1回多く当たる",Berserk: 1 extra hit
+r489.calc.mad,"狂える骨",Mad Bones
+r489.block.no_cling,"しがみついている敵がいない",No enemy is being clung to
+r489.block.beckon_boss,"ボスの頭目には効かない",Doesn't work on Boss Leaders
+r489.block.beckon_elite,"ボスの頭目と精鋭には効かない",Doesn't work on Boss Leaders or Elites
+r489.pick.cling_head,"{card}: しがみつく骸骨を選ぶ",{card}: choose the Skeleton to cling
+r489.log.mad,"{name} が暴走した（攻撃が 1回多く当たる。当たるたびに HP −{n}）",{name} went berserk (attacks hit 1 extra time; HP −{n} per hit)
+r489.log.bone_storm,"{card}: 骸骨たちが {n}回 切りかかった",{card}: the Skeletons slashed {n} times
+r489.log.cling,"{name} が {enemy} にしがみついた",{name} clung to {enemy}
+r489.fx.cling,"しがみつき",Clinging
+r489.log.cling_tick,"{name} が {enemy} を締め上げる（{enemy} に {n}・{name} に {m}）","{name} strangles {enemy} ({n} to {enemy}, {m} to {name})"
+r489.log.release,"{name} が {enemy} から離れた",{name} let go of {enemy}
+r489.log.drain,"{name} の HP が {n} 戻った",{name} recovered {n} HP
+r489.log.beckon,"{enemy} が骸骨になり、{name} として加わった",{enemy} became a Skeleton and joined as {name}
+r489.log.beckon_temp,"{enemy} が骸骨になり、{name} として加わった（団が満員なので、この戦闘のあいだだけ）","{enemy} became a Skeleton and joined as {name} (the Company is full, so only for this battle)"
+r489.skip.beckoned,"骸骨になった",Became a Skeleton
+r489.skip.cling_died,"締め上げられて倒れた",Strangled to death
+r489.log.veil_block,"屍の帳: 両隣の骸骨にブロック {n}",Veil of Corpses: {n} Block to the Skeletons on both sides
+r489.camp.button_tip_bone,"魂を使う（骸骨の HP を戻す・カードを強くする・★を上げる・骨の巨人を作る・大きくする）","Spend Souls (restore Skeleton HP, improve cards, raise ★, make or grow the Bone Giant)"
+r489.camp.giant_hint,"巨人を作れる",Giant available
+r489.camp.giant_hint_tip,"骨の巨人を作れる（骸骨 2体と魂で。押して「骨を縫い合わせる」）","You can make a Bone Giant (with 2 Skeletons and Souls. Press, then ""Stitch Bones"")"
+card.tech_necro_cling_3.name,"抱きつけ",Hold On
+card.tech_necro_cling_3.extra,"骸骨が敵にしがみつき縛る。毎ターン敵に4、骸骨に4ダメージ。骸骨の札は締め上げるに変わる","A Skeleton clings to an enemy and binds it. Each turn, 4 damage to the enemy and 4 to the Skeleton. The Skeleton's cards become Strangle"
+card.tech_necro_cling_4.name,"抱きつけ",Hold On
+card.tech_necro_cling_4.extra,"骸骨が敵にしがみつき縛る。毎ターン敵に6、骸骨に3ダメージ。骸骨の札は締め上げるに変わる","A Skeleton clings to an enemy and binds it. Each turn, 6 damage to the enemy and 3 to the Skeleton. The Skeleton's cards become Strangle"
+card.tech_necro_cling_5.name,"抱きつけ",Hold On
+card.tech_necro_cling_5.extra,"骸骨が敵にしがみつき縛る。毎ターン敵に8、骸骨に2ダメージ。骸骨の札は締め上げるに変わる","A Skeleton clings to an enemy and binds it. Each turn, 8 damage to the enemy and 2 to the Skeleton. The Skeleton's cards become Strangle"
+card.tech_necro_mad_bone_3.name,"狂える骨",Mad Bones
+card.tech_necro_mad_bone_3.extra,"骸骨1体が暴走し、攻撃が1回多く当たる。当たるたびに骸骨のHP−3",1 Skeleton goes berserk; attacks hit 1 extra time. Each hit: Skeleton HP −3
+card.tech_necro_mad_bone_4.name,"狂える骨",Mad Bones
+card.tech_necro_mad_bone_4.extra,"骸骨1体が暴走し、攻撃＋2、1回多く当たる。当たるたびに骸骨のHP−2","1 Skeleton goes berserk: attack +2, 1 extra hit. Each hit: Skeleton HP −2"
+card.tech_necro_mad_bone_5.name,"狂える骨",Mad Bones
+card.tech_necro_mad_bone_5.extra,"骸骨1体が暴走し、攻撃＋3、1回多く当たる。当たるたびに骸骨のHP−1","1 Skeleton goes berserk: attack +3, 1 extra hit. Each hit: Skeleton HP −1"
+card.tech_necro_beckon_3.name,"死者の招き",Beckoning of the Dead
+card.tech_necro_beckon_3.extra,"魂を15使う。ボスと精鋭以外の敵1体を、骸骨にして味方にする",Spend 15 Souls. Turn 1 enemy that isn't a Boss or Elite into an allied Skeleton
+card.tech_necro_beckon_4.name,"死者の招き",Beckoning of the Dead
+card.tech_necro_beckon_4.extra,"魂を12使う。ボスと精鋭以外の敵1体を、骸骨にして味方にする",Spend 12 Souls. Turn 1 enemy that isn't a Boss or Elite into an allied Skeleton
+card.tech_necro_beckon_5.name,"死者の招き",Beckoning of the Dead
+card.tech_necro_beckon_5.extra,"魂を9使う。ボス以外の敵1体を、骸骨にして味方にする",Spend 9 Souls. Turn 1 enemy that isn't a Boss into an allied Skeleton
+card.tech_necro_veil_3.name,"屍の帳",Veil of Corpses
+card.tech_necro_veil_3.extra,"両隣が骸骨なら、ネクロマンサーは狙われず、全体攻撃も当たらない","If both neighbors are Skeletons, the Necromancer can't be targeted and attacks on all don't hit"
+card.tech_necro_veil_4.name,"屍の帳",Veil of Corpses
+card.tech_necro_veil_4.extra,"両隣が骸骨なら、ネクロマンサーは狙われず、全体攻撃も当たらない。ターンの始めに、両隣の骸骨に4ブロック","If both neighbors are Skeletons, the Necromancer can't be targeted and attacks on all don't hit. At turn start, 4 Block to the Skeletons on both sides"
+card.tech_necro_veil_5.name,"屍の帳",Veil of Corpses
+card.tech_necro_veil_5.extra,"両隣が骸骨なら、ネクロマンサーは狙われず、全体攻撃も当たらない。ターンの始めに、両隣の骸骨に4ブロック","If both neighbors are Skeletons, the Necromancer can't be targeted and attacks on all don't hit. At turn start, 4 Block to the Skeletons on both sides"
+card.tech_necro_drain_3.name,"命を移す",Transfer Life
+card.tech_necro_drain_3.extra,"与えたぶんHPが戻る。ダメージを上げる効果は半分だけ乗る",Recover HP equal to damage dealt. Damage boosts apply at only half
+card.tech_necro_drain_4.name,"命を移す",Transfer Life
+card.tech_necro_drain_4.extra,"与えたぶんHPが戻る。ダメージを上げる効果は半分だけ乗る",Recover HP equal to damage dealt. Damage boosts apply at only half
+card.tech_necro_drain_5.name,"命を移す",Transfer Life
+card.tech_necro_drain_5.extra,"与えたぶんHPが戻る。ダメージを上げる効果は半分だけ乗る",Recover HP equal to damage dealt. Damage boosts apply at only half
+card.tech_necro_bone_storm_3.name,"骨の嵐",Bone Storm
+card.tech_necro_bone_storm_3.extra,"骸骨全員が、敵全員に1回ずつ3ダメージ",Every Skeleton deals 3 damage once to every enemy
+card.tech_necro_bone_storm_4.name,"骨の嵐",Bone Storm
+card.tech_necro_bone_storm_4.extra,"骸骨全員が、敵全員に1回ずつ4ダメージ",Every Skeleton deals 4 damage once to every enemy
+card.tech_necro_bone_storm_5.name,"骨の嵐",Bone Storm
+card.tech_necro_bone_storm_5.extra,"骸骨全員が、敵全員に1回ずつ5ダメージ",Every Skeleton deals 5 damage once to every enemy
+card.tech_necro_strangle_3.name,"締め上げる",Strangle
+card.tech_necro_strangle_3.extra,"しがみついた敵に当たる",Hits the enemy it clings to
+card.tech_necro_strangle_4.name,"締め上げる",Strangle
+card.tech_necro_strangle_4.extra,"しがみついた敵に当たる",Hits the enemy it clings to
+card.tech_necro_strangle_5.name,"締め上げる",Strangle
+card.tech_necro_strangle_5.extra,"しがみついた敵に当たる",Hits the enemy it clings to

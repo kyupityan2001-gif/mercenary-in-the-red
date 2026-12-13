@@ -1,26 +1,26 @@
 key,ja,en
-narration.true_clear_dig.0,"巣の奥に、新しい坑道。黒と金の旗の切れ端。",
-narration.true_clear_dig.1,"揺れを待って、掘りに来た者たちがいた。",
-endless.story.start,"大蛇を鎮めた団の噂は、山脈を越えた。／団は、峠の砦に雇われた。",
-endless.story.w10,"峠に、黒と金の旗。／「北に蛇を鎮めた者がいると聞いた。確かめさせてもらう」／——{who}",
-endless.story.w20,"「蛇の眠る下の鋼は、帝国のものだ」／——{who}／……お前たちが、あの地を掘ったのか。",
-endless.story.w30,"「北の者よ、名を聞こう」／——{who}",
-endless.story.w30_after,"帝国の旗は退いた。砦の前の戦いは、まだ終わらない。",
-endless.story.w50,"峠の砦に、団の旗が立ち続けた。",
-frontier.title,"辺境の地図",
-frontier.sea,"北の海",
-frontier.edge,"大地の果て",
-frontier.capital,"領主の町",
-frontier.empire,"帝国",
-frontier.unknown,"？？？",
-frontier.heading,"目指す先: {goal}",
-frontier.tip.act1,"1枚目の土地: 領主たちが、いつも争っている",
-frontier.tip.act2,"2枚目の土地: 冬が早い。古い塚が多い",
-frontier.tip.act3,"3枚目の土地: 古い国の遺跡が、雪の下に眠る",
-frontier.tip.edge,"大地の果て: 地の底に、何かが眠っていた",
-frontier.tip.pass,"峠の砦: 山脈を越える、ただ一つの道",
-frontier.tip.empire,"山脈の向こう: 千年前、北から逃れた者たちの国",
-frontier.tip.sea,"北の海: 北の民の船が来る",
-frontier.tip.fog,"まだ行ったことが無い",
-frontier.page_note,"行ったことのある所だけが、地図に描かれる。描かれた所を押すと、一言が出る。",
-records_screen.tab.frontier,"辺境の地図",
+narration.true_clear_dig.0,"巣の奥に、新しい坑道。黒と金の旗の切れ端。","Deep in the nest, a new mine shaft. Scraps of a black-and-gold banner."
+narration.true_clear_dig.1,"揺れを待って、掘りに来た者たちがいた。",There were people who had waited for the shaking to come and dig.
+endless.story.start,"大蛇を鎮めた団の噂は、山脈を越えた。／団は、峠の砦に雇われた。",The rumor of the company that calmed the great serpent crossed the mountains. / The company was hired by the fort on the pass.
+endless.story.w10,"峠に、黒と金の旗。／「北に蛇を鎮めた者がいると聞いた。確かめさせてもらう」／——{who}","A black-and-gold banner on the pass. / ""We heard there are those in the north who calmed the serpent. Allow us to see for ourselves"" / — {who}"
+endless.story.w20,"「蛇の眠る下の鋼は、帝国のものだ」／——{who}／……お前たちが、あの地を掘ったのか。","""The steel beneath where the serpent sleeps belongs to the empire"" / — {who} / ...So you're the ones who dug that land."
+endless.story.w30,"「北の者よ、名を聞こう」／——{who}","""Northerners, let us hear your name"" / — {who}"
+endless.story.w30_after,"帝国の旗は退いた。砦の前の戦いは、まだ終わらない。",The imperial banner withdrew. The battle before the fort isn't over yet.
+endless.story.w50,"峠の砦に、団の旗が立ち続けた。",The company's banner kept flying over the fort on the pass.
+frontier.title,"辺境の地図",Map of the Frontier
+frontier.sea,"北の海",The Northern Sea
+frontier.edge,"大地の果て",The End of the Earth
+frontier.capital,"領主の町",The Lord's Town
+frontier.empire,"帝国",The Empire
+frontier.unknown,"？？？",???
+frontier.heading,"目指す先: {goal}",Heading for: {goal}
+frontier.tip.act1,"1枚目の土地: 領主たちが、いつも争っている",1st land: the lords are always fighting
+frontier.tip.act2,"2枚目の土地: 冬が早い。古い塚が多い",2nd land: winter comes early. Many old barrows
+frontier.tip.act3,"3枚目の土地: 古い国の遺跡が、雪の下に眠る",3rd land: ruins of the Old Kingdom sleep beneath the snow
+frontier.tip.edge,"大地の果て: 地の底に、何かが眠っていた",The End of the Earth: something slept at the bottom of the earth
+frontier.tip.pass,"峠の砦: 山脈を越える、ただ一つの道",The Fort on the Pass: the only road across the mountains
+frontier.tip.empire,"山脈の向こう: 千年前、北から逃れた者たちの国",Beyond the mountains: the country of those who fled the north a thousand years ago
+frontier.tip.sea,"北の海: 北の民の船が来る",The Northern Sea: the Northfolk's ships come
+frontier.tip.fog,"まだ行ったことが無い",Not visited yet
+frontier.page_note,"行ったことのある所だけが、地図に描かれる。描かれた所を押すと、一言が出る。",Only places you've been are drawn on the map. Press a drawn place for a word about it.
+records_screen.tab.frontier,"辺境の地図",Map of the Frontier

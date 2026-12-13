@@ -82,7 +82,7 @@ deck.count_tip,"団の全員のカードを混ぜたものが、戦闘の山札�
 deck.back,"戻る ▶","Back ▶"
 deck.sort_label,"並べ方:","Sort:"
 deck.note,"カーソルを合わせると、大きく出る（右クリックで詳しい説明）。傭兵が倒れると、そのカードは消える。","Hover to enlarge (right-click for details). When a merc falls, their cards are gone."
-deck.note.brief,傭兵が倒れると、そのカードは消える。,
+deck.note.brief,傭兵が倒れると、そのカードは消える。,"When a mercenary falls, their cards are gone."
 deck.copies,"{count}枚","×{count}"
 deck.kind_heading,"{t}　{kind_counts}枚","{t}  {kind_counts}"
 backups.unfinished,"書きかけ","Partly written"
@@ -200,11 +200,11 @@ camp.prune.yes,"はい、外す","Yes, remove it"
 camp.cancel,"やめる","Cancel"
 camp.rest.title,"休息地","Rest Site"
 camp.rest.sub,"6つの札から {picks} つを選べる。同じ物は 2回選べない。札にカーソルを合わせると、細かい説明が出る。","Pick {picks} of the 6 tiles. No picking the same one twice. Hover a tile for details."
-camp.rest.sub.brief,6つの札から {picks} つを選べる。同じ物は 2回選べない。,
+camp.rest.sub.brief,6つの札から {picks} つを選べる。同じ物は 2回選べない。,Pick {picks} of the 6 tiles. You can't pick the same one twice.
 camp.rest.left,"あと {left} つ選べる","{left} more to pick"
 camp.rest.picked,"{picks} つ選んだ","Picked {picks}"
 camp.rest.hint,"休息地では日当を払わない。「団を見る」で、野営と同じこと（装備・並び・昇進など）ができる。選び終えたら「出発する」。","No Wages at Rest Sites. ""View Company"" does everything camp does (gear, order, promotion...). When you're done picking, ""Set Off""."
-camp.rest.hint.brief,休息地では日当を払わない。,
+camp.rest.hint.brief,休息地では日当を払わない。,No Wages are paid at Rest Sites.
 camp.rest.bones,"骨を継ぐ\n{text}","Set Bones\n{text}"
 camp.rest.bones_text,"{name}の HP を 50% 戻す","Restore 50% of {name}'s HP"
 camp.rest.view,"団を見る\n（野営の画面）","View Company\n(camp screen)"
@@ -225,9 +225,9 @@ camp.rest_pick.again,"◀ 選び直す","◀ Choose again"
 camp.rest_pick.train_note,"押すと、その傭兵を鍛える（戦功）。","Click to train that merc (Merit)."
 camp.rest_pick.prune_note,"押すと、その傭兵の持ち札が並ぶ。外すカードを選ぶ。","Click to lay out that merc's cards. Pick one to remove."
 camp.rest_pick.talk_note,"押すと、消す悪い素質か、足す良い素質を選ぶ。","Click to pick a bad Trait to drop or a good Trait to add. Wages don't change."
-camp.rest_pick.talk_note.brief,悪い素質を消すか、良い素質を足す。,
+camp.rest_pick.talk_note.brief,悪い素質を消すか、良い素質を足す。,Remove a bad trait or add a good one.
 camp.rest_pick.rest_note,"押すと、その傭兵の HP が最大の {one}% 戻る。骸骨と満タンの者は選べない。","Click to heal that merc {one}% of max HP. Skeletons and the unhurt can't be picked."
-camp.rest_pick.rest_note.brief,HP が最大の {one}% 戻る。骸骨と満タンの者は選べない。,
+camp.rest_pick.rest_note.brief,HP が最大の {one}% 戻る。骸骨と満タンの者は選べない。,Restore {one}% of max HP. Skeletons and those at full HP can't be picked.
 camp.rest_pick.rest_line,"HP ＋{gain}","HP +{gain}"
 camp.rest_hp.undead,"治らない","Won't heal"
 camp.rest_hp.full,"満タン","Full"
@@ -439,7 +439,7 @@ camp.promote.pending,"◆ まだ選んでいない: {text}","◆ Not chosen yet:
 camp.drill.tip,鍛錬\n★5 の傭兵は、戦功を使って、体・腕・鎧のどれかを伸ばせる。\n{next}。その次は戦功 {amount}（1回ごとに {step} ずつ増える）。,"Drill\nA ★5 merc can spend Merit to build up Body, Arm or Armor. No limit on how many.\n{next}. After that, Merit {amount} ({step} more each time)."
 camp.promote.capped,"この団では、ここまで","This company stops here"
 camp.promote.capped_tip,"出自「{origin}」の団は、★{tier} より上には育たない（鍛錬も無し）。","A company of the ""{origin}"" Origin can't grow past ★{tier} (no Drill either)."
-camp.promote.capped_tip_goblin,"ゴブリンは ★{tier} まで（鍛錬も無し）。オークは ★5 まで上がる。",
+camp.promote.capped_tip_goblin,"ゴブリンは ★{tier} まで（鍛錬も無し）。オークは ★5 まで上がる。",Goblins go up to ★{tier} (and no Drill). Orcs go up to ★5.
 camp.forward,"前へ ▶","Forward ▶"
 camp.dismiss,"解雇","Dismiss"
 camp.recruit.hired,"雇用済み","Hired"
@@ -588,14 +588,14 @@ camp.stat.cost,"コスト","Cost"
 camp.stat.cost_tip,"使うのにかかるエナジー。","Energy needed to play it."
 camp.path.techniques_head,"技（★3 で、このうち 3つが並び、1つ選ぶ。絵は ★5 の完成形）","Techniques (3 offered at ★3; art: ★5 Final Form)"
 camp.path.gain_at3_line,"★3 で得る　","At ★3:  "
-camp.path.cards_head,"カードの候補（開いている {count}／{all}枚。昇進のたびに、この中から 3枚が出る）",""
-camp.path.face_cards,"カードの候補",""
-camp.path.face_more,"上の職・技・特性",""
-camp.path.locked_mark,"？",""
-camp.path.locked_open_at,"★5 で開く",""
-camp.path.locked_title,"まだ開いていないカード",""
-camp.path.locked_how,"この道の傭兵を ★5 まで育てるたびに、1枚ずつ開く（あと {left}枚）",""
-camp.path.locked_raised,"今までに ★5 まで育てた数: {count}",""
+camp.path.cards_head,"カードの候補（開いている {count}／{all}枚。昇進のたびに、この中から 3枚が出る）",Card candidates ({count}/{all} unlocked. Each promotion offers 3 from these)
+camp.path.face_cards,"カードの候補",Card candidates
+camp.path.face_more,"上の職・技・特性","Higher jobs, Techniques and Perks"
+camp.path.locked_mark,"？",?
+camp.path.locked_open_at,"★5 で開く",Unlocks at ★5
+camp.path.locked_title,"まだ開いていないカード",Card not yet unlocked
+camp.path.locked_how,"この道の傭兵を ★5 まで育てるたびに、1枚ずつ開く（あと {left}枚）",Unlocks one card each time you raise a mercenary on this path to ★5 ({left} left)
+camp.path.locked_raised,"今までに ★5 まで育てた数: {count}",Raised to ★5 so far: {count}
 camp.gear_pick.title,"{name}（{job}）に持たせる{slot}","{slot} for {name} ({job})"
 camp.gear_pick.current,"今の{slot}: {text}","Current {slot}: {text}"
 camp.gear_pick.current_item,"{name}（{effects}）","{name} ({effects})"
@@ -627,10 +627,10 @@ camp.store.note.dojo,"教わる技は、どの系統の傭兵でも覚えられ�
 camp.store.note.trade_short,"産地で安く買い、高く買う町で売る（積めるのは {capacity}つ）。","Buy cheap where it's made, sell where they pay well (carry {capacity})."
 camp.store.note.trade,"交易品は、産地の町で安く買い、高く買う町で売る。ほかの品も、町ごとに少し値が違う（±{spread}%）。積めるのは {capacity}つまで。前の地図で手に入れた物は、次の地図の町ならどこで売っても 1割高い。","Buy Trade Goods cheap in the Town that makes them and sell where they pay well. Other goods vary a little by Town too (±{spread}%). Carry up to {capacity}. Goods from an earlier Map sell for 10% more in any Town on the next."
 camp.store.note.tavern_short,"雇うと、団のいちばん後ろに加わる。顔ぶれは、この町にいるあいだ変わらない。","Hired mercs join at the back of the company. The faces don't change while you're in this Town."
-camp.store.note.tavern_short.brief,顔ぶれは、この町にいるあいだ変わらない。,
+camp.store.note.tavern_short.brief,顔ぶれは、この町にいるあいだ変わらない。,The faces don't change while you're in this town.
 camp.store.note.tavern,雇うと、団のいちばん後ろに加わる。顔ぶれは、この町にいるあいだ変わらない（入れ替える物があれば、右下のボタンで）。,"Hired mercs join at the back of the company. Hover cards and marks to see them (cards enlarge). The faces don't change while you're in this Town (if you have something to swap them, use the button at the lower right)."
 camp.store.note.buy_short,"赤い値段は、買うと借金になる。セール品は 4割引。右クリックで詳しい説明。","Red prices put you in debt. Sale items are 40% off. Right-click for details."
-camp.store.note.buy_short.brief,赤い値段は、買うと借金になる。セール品は 4割引。,
+camp.store.note.buy_short.brief,赤い値段は、買うと借金になる。セール品は 4割引。,Red prices put you in debt if you buy. Sale items are 40% off.
 camp.store.note.buy,"品にカーソルを合わせると、効果が出る（右クリックで詳しく）。赤い値段は、買うと借金になる。セール品は 4割引（光る枠と「元 N」）。","Hover an item to see what it does (right-click for more). Red prices put you in debt. Sale items are 40% off (glowing frame and ""was N"")."
 camp.store.note.sell_short,"★ は高価買取（1.5倍）。野営では町の 6割。","★ = buys high (1.5×). Camp pays 60% of Town."
 camp.store.note.sell,"★ は高価買取（1.5倍）。野営でも売れるが、町の 6割の値段になる。","★ = buys high (1.5×). You can sell at camp too, but for 60% of the Town price."
@@ -645,10 +645,10 @@ camp.store.sale,"セール！ ","Sale! "
 camp.store.buy_word,"買う ","Buy "
 camp.store.was,"（元 {price}）"," (was {price})"
 camp.store.debt_mark," ※借金になる"," * puts you in debt"
-camp.store.left,"残り {left}",
-camp.store.pouch_tag,"道具袋",
-camp.trade.buy_tag,"交易品・安い",
-camp.trade.load_short,"交易品の積み荷 {used}／{capacity}",
+camp.store.left,"残り {left}",{left} left
+camp.store.pouch_tag,"道具袋",Pouch
+camp.trade.buy_tag,"交易品・安い",Trade Goods · Cheap
+camp.trade.load_short,"交易品の積み荷 {used}／{capacity}",Trade goods cargo {used}/{capacity}
 camp.store.info,"［{grade}］{name}　{text}","[{grade}] {name}  {text}"
 camp.store.col.consumable,"使い切りの品・道具袋","Consumables & Pouch"
 camp.store.consumable,"{name}　残り {left}\n{price}","{name}  {left} left\n{price}"
@@ -660,7 +660,7 @@ camp.store.junk,"がらくた「{name}」","Junk ""{name}"""
 camp.store.junk_button,"{name}\n買う {price}","{name}\nBuy {price}"
 camp.store.junk_info,"［がらくた］{name}　売れない。ほかに使い道も無い。{stir}","[Junk] {name}  Can't be sold. No other use either. {stir}"
 camp.store.bought,"買った: ","Bought: "
-camp.store.tap_again,"もう一度押すと買う。",
+camp.store.tap_again,"もう一度押すと買う。",Press again to buy.
 camp.store.bought_sep,"　","  "
 camp.heal.head,"町の医者に診せる（失った HP 1 につき 金 {unit}）","See the Town doctor (Gold {unit} per HP lost)"
 camp.heal.oath,"誓いを立てているので、治療はしない。","You've sworn an Oath, so no Treatment."
@@ -771,7 +771,7 @@ camp.fit.title_packs,"仕込みと荷","Fittings & Packs"
 camp.back,"戻る ▶","Back ▶"
 camp.fit.note_oath,"仕込まずの誓いがあるので、カードには付けない（売れる）。","You've sworn not to fit anything, so nothing goes on cards (you can still sell)."
 camp.fit.note,"荷物の仕込みを選んで、付けるカードを選ぶ。カード 1枚に 1つまで。一度仕込んだら外せない（上書きすると、前の物は失う）。傭兵が倒れるか解雇されると、仕込みも失う。","Choose a Fitting in the stash, then the card to fit it to. 1 per card. Once fitted it can't be removed (fitting over it loses the old one). If the merc falls or is dismissed, the Fitting is lost too."
-camp.fit.note.brief,カード 1枚に 1つまで。一度仕込んだら外せない（上書きすると、前の物は失う）。傭兵が倒れるか解雇されると、仕込みも失う。,
+camp.fit.note.brief,カード 1枚に 1つまで。一度仕込んだら外せない（上書きすると、前の物は失う）。傭兵が倒れるか解雇されると、仕込みも失う。,"Up to 1 per card. Once fitted, it can't be removed (overwriting loses the old one). If the mercenary falls or is dismissed, the fitting is lost too."
 camp.fit.stash_head,"荷物の仕込み・素材（{count}）　カードに仕込むか、売る","Fittings & Materials in the stash ({count})  Fit to a card, or sell"
 camp.fit.stash_none,荷物に仕込みは無い,"No Fittings in the stash (enemies drop them; Towns sell them too)"
 camp.fit.sell_grade,"{grade}をまとめて売る（{count}個）  {worth}","Sell all {grade} ({count})  {worth}"
@@ -783,10 +783,10 @@ camp.sell.goods_note,"カードには付けられない。売るだけ（町な�
 camp.sell,"売る  {price}","Sell  {price}"
 camp.sell.cargo_note,"野営で売ると {tenths}割。町の店の「売る」で売るほうが高い","Sold at camp, {tenths}0%. Selling in a Town's Shop (""Sell"") pays more"
 camp.sell.items_note,"使うと無くなる。酒場・店・修練場・雇う札で「使う」のボタンが出る","Gone once used. A ""Use"" button shows at the Tavern, Shop, Training Yard and hiring board"
-camp.sell.items_note.brief,使うと無くなる。,
+camp.sell.items_note.brief,使うと無くなる。,Gone once used.
 camp.fit.fitting,"付ける物: {name}","Fitting: {name}"
 camp.fit.pick_card_note,"付けるカードを選ぶ。カードの下に、今付いている仕込み（仕込み {slots}）。暗いカードには付けられない。","Choose the card to fit. Under each card, the Fittings it has now (Fittings {slots}). Dim cards can't take it."
-camp.fit.pick_card_note.brief,付けるカードを選ぶ（仕込み {slots}）。,
+camp.fit.pick_card_note.brief,付けるカードを選ぶ（仕込み {slots}）。,Pick the card to fit (Fitting {slots}).
 camp.fit.slots2,"N／2。2つ付けられるのは 1人につきカード 4枚まで","N/2. Only 4 cards per merc can hold 2"
 camp.fit.slots1,"N／1","N/1"
 camp.rest_pick.again_short,"選び直す","Choose again"
@@ -916,5 +916,5 @@ camp.fit_short.exhaust,"廃棄だけ","Exhaust only"
 deck.focus_mark,"（今選んでいる傭兵）","(choosing now)"
 deck.choice_tip,"今のデッキの一覧を開く（閉じると、この画面に戻る）","Open the current deck (closing it returns here)"
 camp.sell.pouch_head,"道具袋（{count}／{limit}）","Pouch ({count}/{limit})"
-camp.more_on_hover,"　…（続きはカーソルで）",
-camp.pick.final,"どれか 1つを必ず選ぶ（候補を見てからは、戻れない）。",
+camp.more_on_hover,"　…（続きはカーソルで）",  ... (hover for more)
+camp.pick.final,"どれか 1つを必ず選ぶ（候補を見てからは、戻れない）。",You must pick one (no going back once you've seen the options).

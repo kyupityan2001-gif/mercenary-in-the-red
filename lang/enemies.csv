@@ -91,20 +91,20 @@ enemy.kg_marshal.pattern.2.label,"指揮杖で指す","Point the Baton"
 enemy.kg_marshal.pattern.3.label,"総攻めを命じる","Order an All-Out Attack"
 enemy.kg_marshal.pattern.4.label,"一斉射撃を命じる","Order a Volley"
 enemy.mr_merc.name,"鏡の団の傭兵","Mirror Company Mercenary"
-enemy.sp_tail.name,"丘の尾",
+enemy.sp_tail.name,"丘の尾",Hill Tail
 enemy.sp_tail.pattern.0.label,"薙ぎ払い","Sweep"
 enemy.sp_tail.pattern.1.label,"巻き付き","Wrap Around"
-enemy.sp_heart.name,"鳴る胴",
+enemy.sp_heart.name,"鳴る胴",Thrumming Trunk
 enemy.sp_heart.pattern.0.label,"締め付け","Constrict"
 enemy.sp_heart.pattern.1.label,"とぐろを巻く","Curl Up"
 enemy.sp_heart.pattern.2.label,"鱗でこする","Scale Grind"
-enemy.sp_body.name,"槍立つ背",
-enemy.sp_body.pattern.0.label,"槍を逆立てる",
+enemy.sp_body.name,"槍立つ背",Spear-Bristled Back
+enemy.sp_body.pattern.0.label,"槍を逆立てる",Bristle Spears
 enemy.sp_body.pattern.2.label,"脱皮","Shed Skin"
-enemy.sp_neck.name,"伏せた首",
-enemy.sp_neck.pattern.0.label,"首をもたげる",
+enemy.sp_neck.name,"伏せた首",Lowered Neck
+enemy.sp_neck.pattern.0.label,"首をもたげる",Raise the Neck
 enemy.sp_neck.pattern.1.label,"締め上げ","Strangle"
-enemy.sp_head.name,"金眼の頭",
+enemy.sp_head.name,"金眼の頭",Golden-Eyed Head
 enemy.sp_head.pattern.0.label,"吸い込む","Inhale"
 enemy.sp_head.pattern.1.label,"毒の息","Poison Breath"
 enemy.sp_head.pattern.2.label,"噛みつき","Bite"
@@ -705,7 +705,7 @@ counter.text.this_turn,"このターンの敵の番で働く","Works on the enem
 counter.text.wrath_used,"このターンは、もう吐いた","Already breathed fire this turn"
 counter.text.wrath_ready,"このターンは、まだ吐いていない","Hasn't breathed fire this turn"
 trick.cap_label,"このターン あと {n}","{n} more this turn"
-trick.cap_label_short,"あと {n}",""
+trick.cap_label_short,"あと {n}",{n} left
 trick.cap_word,"耐える","Endure"
 surrender.sep.names,"・",", "
 surrender.block.captives,"捕虜は {n}人まで（{names}を連れている）","Up to {n} captive(s) (already holding {names})"
@@ -928,7 +928,7 @@ enemy.kind.common,"{kinds}が多い","Mostly {kinds}"
 enemy.kind.codex,"型: {kinds}","Type: {kinds}"
 enemy.trait.thorns,"トゲ: 戦闘のはじめからトゲ {n} を持つ","Thorns: starts each battle with Thorns {n}"
 enemy.act.gather_label,"力を溜める","Gathering Strength"
-enemy.act.watching,"様子を見ている",""
-enemy.intent.watching_text,"呼ばれて出てきたばかり。次の番は、何もしない。",""
-enemy.act.breath,"息を整えている",""
-enemy.intent.breath_text,"2ターン続けて攻撃した。この番は攻撃しない。",""
+enemy.act.watching,"様子を見ている",Sizing things up
+enemy.intent.watching_text,"呼ばれて出てきたばかり。次の番は、何もしない。",Just summoned. Does nothing on its next turn.
+enemy.act.breath,"息を整えている",Catching its breath
+enemy.intent.breath_text,"2ターン続けて攻撃した。この番は攻撃しない。",Attacked 2 turns in a row. Won't attack this turn.

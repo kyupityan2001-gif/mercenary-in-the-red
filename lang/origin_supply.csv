@@ -1,52 +1,52 @@
 key,ja,en
 # 2026-11-04（ユーザー「それぞれの出自の特性や特徴は最初に備品をもらう形で、表して」）: 出自の品（supplies.gd の ORIGIN）。文は出自の決まり（origin.*.rule）を短くした物
-supply.rarity.origin,"出自",
-supply.origin_grade,"出自の品",
-supply.origin_survivors.name,"焼け残りの名簿",
-supply.origin_survivors.text,"団は 3人まで",
-supply.origin_survivors.flavor,"村の名簿は半分燃えた。残った名前は三つ。",
-supply.origin_militia.name,"自警団の腕章",
-supply.origin_militia.text,"団の日当が半分。★4 までしか昇進しない（鍛錬も無し）。肩を並べる: 両隣に味方がいる傭兵は、敵の攻撃で受けるダメージが 1発ごとに −2（ブロック・装甲のあと）",
-supply.origin_militia.flavor,"給金は村の寄り合いで決まる。安い。",
-supply.origin_archers.name,"弓兵隊の矢羽根章",
-supply.origin_archers.text,"弓の系統を雇う金が半額。一斉射撃: 1ターンに弓の系統の傭兵のカードを 3枚使うと、敵全員に「弓の系統の傭兵の ★ の合計 ×2」のダメージ（1ターンに 1回）",
-supply.origin_archers.flavor,"この印を見せれば、射手は話を聞いてくれる。",
-supply.origin_lone_wolf.name,"狼の牙の首飾り",
-supply.origin_lone_wolf.text,"最初の傭兵は専用の装備「孤狼の剣」と「孤狼の鎧」を持つ（外せる。持てるのは彼だけ）。彼が倒れたら、ほかの傭兵が生きていても敗北",
-supply.origin_lone_wolf.flavor,"群れを離れた狼は、自分の牙だけを信じる。",
-supply.origin_thieves.name,"夜盗の袖袋",
-supply.origin_thieves.text,"手癖: 町の店で、1つの町に 1回、品を 1つただで持ち出せる。持ち出せる格は、いちばん ★ の高いならず者で決まる。2つ目も持ち出せるが、指名手配され、次の 2つの町で衛兵に襲われる",
-supply.origin_thieves.flavor,"袖の内側に、もう一つ袋が縫ってある。",
-supply.origin_miners.name,"坑夫のつるはし",
-supply.origin_miners.text,"段取り: 戦闘の始めに、いちばん ★ の高い工兵の柵が 1つ立っている（★ が高いほど丈夫）。鎧の修理代が半分",
-supply.origin_miners.flavor,"掘る前に、まず支えを立てる。坑道の教え。",
-supply.origin_hand_picked.name,"選り抜きの三枚札",
-supply.origin_hand_picked.text,"団は 3人まで。最初の 3人は、★1 から自由に選んだ。素質は系統ごとに決まっている（盾 骨太・槍 頑丈・弓 目が良い・ならず者 倹約家・工兵 物覚えが良い）",
-supply.origin_hand_picked.flavor,"選んだのは自分だ。文句は言えない。",
-supply.origin_lottery.name,"くじの竹筒",
-supply.origin_lottery.text,"最初の 3人は、開いている系統の ★1 からくじで決まった（素質もくじ）。決戦を倒して挑戦を終えると、名声 ＋20％",
-supply.origin_lottery.flavor,"当たりか外れかは、終わってみるまで分からない。",
-supply.origin_named_band.name,"古い仲間の盃",
-supply.origin_named_band.text,"出会った名のある傭兵から 3人で始めた。全員 ★1 から（専用の力とカードはそのまま）",
-supply.origin_named_band.flavor,"一から、というのは、こういうことだ。",
-supply.origin_greenskin.name,"群れの骨飾り",
-supply.origin_greenskin.text,"団は 6人まで。ゴブリンは ★4、オークは ★5 まで（鍛錬は無し）。群れ: 団の 1人につき、全員の攻撃 ＋1。日当が半分。雇えるのは緑肌だけ（名のある傭兵はグリックだけ）。町で買う物は 1.5倍",
-supply.origin_greenskin.flavor,"骨の数だけ、群れは強い。",
-supply.origin_deserters.name,"剥がした王国の徽章",
-supply.origin_deserters.text,"軍律: 並び替えのエナジーが 0。追っ手: 地図 1枚ごとに、王国軍の追っ手の戦闘が 2つ（勝つと上質以上の装備を必ず落とす）。日当が 1.5倍\n重い鎧で疲労がたまりやすい。デッキの半分以上が疲労だと疲れ切り、疲労を引くたびに先頭が HP を失う",
-supply.origin_deserters.flavor,"胸から剥がしても、縫い跡は消えない。",
-supply.origin_dead_band.name,"死霊術の頭蓋",
-supply.origin_dead_band.text,"ネクロマンサーが倒れたら、挑戦はその場で終わる。勝つと、倒した人間の敵を骸骨の傭兵として起こせる（★5 まで。起こせる数はネクロマンサーの★で 1〜3体）。骸骨は日当 0・HP が戻らない・育たない・カードを強くできない・装甲は 3分の1。生きた傭兵を雇う金は 2倍。戦闘で誰かが倒れるたびに魂が集まり、15 ごとにネクロマンサーが強くなる（魂 30・60・90 で札が ★3・★4・★5 の強さに。使うと減る）",
-supply.origin_dead_band.flavor,"目の奥の火が消えたら、皆ただの骨に戻る。",
-supply.origin_debtors.name,"借用書の束",
-supply.origin_debtors.text,"借りている額 300 から始まる。地図 1枚の終わりごとに返済（100・150・200）。払えないと取り立ての戦闘になり、勝っても、いちばん★の高い傭兵を連れて行かれる",
-supply.origin_debtors.flavor,"署名したのは、たしかに自分の字だ。",
-supply.origin_heretics.name,"子守歌の譜面",
-supply.origin_heretics.text,"団は 3人まで。子守歌: こちらのターンが終わるたびに歌が 1つたまり、3つで敵全員が次の番を眠る（1戦闘に 1回。歌い手が倒れると、たまらない）。町の品が 2つ少なく、酒場は 2人。異端の徒の戦闘は、戦わずに通してもらえる（契約金・戦功は無し）",
-supply.origin_heretics.flavor,"禁じられた節。歌い手の娘だけが、最後まで覚えている。",
-supply.origin_egg_bearers.name,"竜の卵の荷札",
-supply.origin_egg_bearers.text,"竜の卵（荷の 1枠。売れない・捨てられない）を運ぶ。地図ごとに 2〜3回、卵狙いが混ざる。卵は戦闘で団の後ろに立ち、HP 30。卵狙いは卵に毎ターン 6 ダメージ。割れると、その地図のあいだ全員の攻撃 −2。温もりがたまるとかえり、子竜が加わる（与えた物で種類が決まり、食べさせて育つ）",
-supply.origin_egg_bearers.flavor,"中身: 卵 1つ。割れ物につき、取り扱い注意。",
-supply.origin_cursed_blade.name,"呪いの剣の鞘",
-supply.origin_cursed_blade.text,"呪いの刃: 持ち主の武器の欄から外せない。持ち主が自分の攻撃でとどめを刺すたびに血がたまり、最大 HP が減る（戻らない。精鋭・ボスは血が 2倍）。血で 5段に育ち、段 5 は魔剣。持ち主が倒れたら、次の持ち主を選ぶ",
-supply.origin_cursed_blade.flavor,"鞘だけは、まだ誰のことも食っていない。",
+supply.rarity.origin,"出自",Origin
+supply.origin_grade,"出自の品",Origin Item
+supply.origin_survivors.name,"焼け残りの名簿",Half-Burned Roster
+supply.origin_survivors.text,"団は 3人まで",Company of up to 3
+supply.origin_survivors.flavor,"村の名簿は半分燃えた。残った名前は三つ。",Half the village roster burned. Three names remained.
+supply.origin_militia.name,"自警団の腕章",Militia Armband
+supply.origin_militia.text,"団の日当が半分。★4 までしか昇進しない（鍛錬も無し）。肩を並べる: 両隣に味方がいる傭兵は、敵の攻撃で受けるダメージが 1発ごとに −2（ブロック・装甲のあと）",Company Wages halved. Promotion only up to ★4 (no Drill). Shoulder to Shoulder: A mercenary with allies on both sides takes −2 damage per hit from enemy attacks (after Block and Armor)
+supply.origin_militia.flavor,"給金は村の寄り合いで決まる。安い。",Pay is set at the village meeting. It's low.
+supply.origin_archers.name,"弓兵隊の矢羽根章",Archer Company Fletching Badge
+supply.origin_archers.text,"弓の系統を雇う金が半額。一斉射撃: 1ターンに弓の系統の傭兵のカードを 3枚使うと、敵全員に「弓の系統の傭兵の ★ の合計 ×2」のダメージ（1ターンに 1回）","Hiring Bow Line mercenaries costs half. Volley: Play 3 Bow Line mercenaries' cards in one turn to deal ""total ★ of Bow Line mercenaries ×2"" damage to all enemies (once per turn)"
+supply.origin_archers.flavor,"この印を見せれば、射手は話を聞いてくれる。",Show this badge and archers will hear you out.
+supply.origin_lone_wolf.name,"狼の牙の首飾り",Wolf Fang Necklace
+supply.origin_lone_wolf.text,"最初の傭兵は専用の装備「孤狼の剣」と「孤狼の鎧」を持つ（外せる。持てるのは彼だけ）。彼が倒れたら、ほかの傭兵が生きていても敗北","The first mercenary has the signature gear ""Lone Wolf Sword"" and ""Lone Wolf Armor"" (removable; only he can hold them). If he falls, it's defeat even if other mercenaries live"
+supply.origin_lone_wolf.flavor,"群れを離れた狼は、自分の牙だけを信じる。",A wolf that leaves the pack trusts only its own fangs.
+supply.origin_thieves.name,"夜盗の袖袋",Night Thief's Sleeve Pouch
+supply.origin_thieves.text,"手癖: 町の店で、1つの町に 1回、品を 1つただで持ち出せる。持ち出せる格は、いちばん ★ の高いならず者で決まる。2つ目も持ち出せるが、指名手配され、次の 2つの町で衛兵に襲われる","Sticky Fingers: In town shops, once per town, take 1 item for free. The grade you can take depends on your highest-★ Rogue. You can take a 2nd as well, but you'll be Wanted and guards will attack you in the next 2 towns"
+supply.origin_thieves.flavor,"袖の内側に、もう一つ袋が縫ってある。",Another pouch is sewn inside the sleeve.
+supply.origin_miners.name,"坑夫のつるはし",Miner's Pickaxe
+supply.origin_miners.text,"段取り: 戦闘の始めに、いちばん ★ の高い工兵の柵が 1つ立っている（★ が高いほど丈夫）。鎧の修理代が半分","Groundwork: At the start of battle, 1 fence of your highest-★ Engineer is already standing (sturdier the higher the ★). Armor repair costs half"
+supply.origin_miners.flavor,"掘る前に、まず支えを立てる。坑道の教え。","Before you dig, put up the supports. The mine's teaching."
+supply.origin_hand_picked.name,"選り抜きの三枚札",Three Hand-Picked Cards
+supply.origin_hand_picked.text,"団は 3人まで。最初の 3人は、★1 から自由に選んだ。素質は系統ごとに決まっている（盾 骨太・槍 頑丈・弓 目が良い・ならず者 倹約家・工兵 物覚えが良い）","Company of up to 3. You chose the first 3 freely from ★1. Traits are set per Line (Shield Big-Boned, Spear Tough, Bow Keen-Eyed, Rogue Thrifty, Engineer Quick Learner)"
+supply.origin_hand_picked.flavor,"選んだのは自分だ。文句は言えない。",You chose them. No complaining.
+supply.origin_lottery.name,"くじの竹筒",Bamboo Lot Tube
+supply.origin_lottery.text,"最初の 3人は、開いている系統の ★1 からくじで決まった（素質もくじ）。決戦を倒して挑戦を終えると、名声 ＋20％",The first 3 were drawn by lot from ★1 of the unlocked Lines (traits drawn too). Defeat the final battle to end the run: Renown +20%
+supply.origin_lottery.flavor,"当たりか外れかは、終わってみるまで分からない。","Win or lose, you won't know until it's over."
+supply.origin_named_band.name,"古い仲間の盃",Old Comrades' Cup
+supply.origin_named_band.text,"出会った名のある傭兵から 3人で始めた。全員 ★1 から（専用の力とカードはそのまま）",Started with 3 named mercenaries you've met. All from ★1 (signature powers and cards intact)
+supply.origin_named_band.flavor,"一から、というのは、こういうことだ。",This is what starting from scratch means.
+supply.origin_greenskin.name,"群れの骨飾り",Pack Bone Charm
+supply.origin_greenskin.text,"団は 6人まで。ゴブリンは ★4、オークは ★5 まで（鍛錬は無し）。群れ: 団の 1人につき、全員の攻撃 ＋1。日当が半分。雇えるのは緑肌だけ（名のある傭兵はグリックだけ）。町で買う物は 1.5倍","Company of up to 6. Goblins up to ★4, Orcs up to ★5 (no Drill). Pack: +1 attack to everyone per Company member. Wages halved. Can only hire greenskins (the only named mercenary is Glick). Town purchases ×1.5"
+supply.origin_greenskin.flavor,"骨の数だけ、群れは強い。","The more bones, the stronger the pack."
+supply.origin_deserters.name,"剥がした王国の徽章",Torn-Off Royal Insignia
+supply.origin_deserters.text,"軍律: 並び替えのエナジーが 0。追っ手: 地図 1枚ごとに、王国軍の追っ手の戦闘が 2つ（勝つと上質以上の装備を必ず落とす）。日当が 1.5倍\n重い鎧で疲労がたまりやすい。デッキの半分以上が疲労だと疲れ切り、疲労を引くたびに先頭が HP を失う","Military Discipline: Reposition costs 0 Energy. Pursuers: 2 Royal Army pursuer battles per map (winning always drops Fine or better gear). Wages ×1.5\nHeavy armor builds Fatigue easily. With Fatigue making up half your deck or more you're Exhausted, and the front one loses HP every time you draw Fatigue"
+supply.origin_deserters.flavor,"胸から剥がしても、縫い跡は消えない。","Tear it off your chest, and the stitch marks still remain."
+supply.origin_dead_band.name,"死霊術の頭蓋",Necromancer's Skull
+supply.origin_dead_band.text,"ネクロマンサーが倒れたら、挑戦はその場で終わる。勝つと、倒した人間の敵を骸骨の傭兵として起こせる（★5 まで。起こせる数はネクロマンサーの★で 1〜3体）。骸骨は日当 0・HP が戻らない・育たない・カードを強くできない・装甲は 3分の1。生きた傭兵を雇う金は 2倍。戦闘で誰かが倒れるたびに魂が集まり、15 ごとにネクロマンサーが強くなる（魂 30・60・90 で札が ★3・★4・★5 の強さに。使うと減る）","If the Necromancer falls, the run ends on the spot. After a win, you can raise defeated human enemies as Skeleton mercenaries (up to ★5; 1–3 per battle depending on the Necromancer's ★). Skeletons have 0 Wage, don't recover HP, don't grow, can't have cards improved, and have 1/3 Armor. Hiring living mercenaries costs double. Each time someone falls in battle, souls gather; every 15 makes the Necromancer stronger (at 30, 60, 90 souls, cards reach ★3, ★4, ★5 strength. Spending them lowers the count)"
+supply.origin_dead_band.flavor,"目の奥の火が消えたら、皆ただの骨に戻る。","When the fire behind their eyes goes out, they're all just bones again."
+supply.origin_debtors.name,"借用書の束",Bundle of IOUs
+supply.origin_debtors.text,"借りている額 300 から始まる。地図 1枚の終わりごとに返済（100・150・200）。払えないと取り立ての戦闘になり、勝っても、いちばん★の高い傭兵を連れて行かれる","Start owing 300. Repay at the end of each map (100, 150, 200). Can't pay and it's a collection battle; even if you win, they take your highest-★ mercenary"
+supply.origin_debtors.flavor,"署名したのは、たしかに自分の字だ。",The signature is definitely in your own hand.
+supply.origin_heretics.name,"子守歌の譜面",Lullaby Score
+supply.origin_heretics.text,"団は 3人まで。子守歌: こちらのターンが終わるたびに歌が 1つたまり、3つで敵全員が次の番を眠る（1戦闘に 1回。歌い手が倒れると、たまらない）。町の品が 2つ少なく、酒場は 2人。異端の徒の戦闘は、戦わずに通してもらえる（契約金・戦功は無し）","Company of up to 3. Lullaby: Each time your turn ends, 1 song builds up; at 3, all enemies sleep through their next turn (once per battle. Doesn't build if the singer falls). Towns have 2 fewer goods, taverns have 2 people. Heretic battles let you pass without fighting (no Pay or Merit)"
+supply.origin_heretics.flavor,"禁じられた節。歌い手の娘だけが、最後まで覚えている。",A forbidden melody. Only the singer's daughter remembers it to the end.
+supply.origin_egg_bearers.name,"竜の卵の荷札",Dragon Egg Tag
+supply.origin_egg_bearers.text,"竜の卵（荷の 1枠。売れない・捨てられない）を運ぶ。地図ごとに 2〜3回、卵狙いが混ざる。卵は戦闘で団の後ろに立ち、HP 30。卵狙いは卵に毎ターン 6 ダメージ。割れると、その地図のあいだ全員の攻撃 −2。温もりがたまるとかえり、子竜が加わる（与えた物で種類が決まり、食べさせて育つ）","Carry a dragon egg (1 cargo slot; can't sell or discard). 2–3 egg thieves mix in per map. In battle, the egg stands behind the Company with 30 HP. Egg thieves deal 6 damage to it every turn. If it cracks, everyone's attack −2 for the rest of that map. Build up warmth and it hatches, and a hatchling joins (its kind depends on what you gave it; it grows by feeding)"
+supply.origin_egg_bearers.flavor,"中身: 卵 1つ。割れ物につき、取り扱い注意。","Contents: 1 egg. Fragile, handle with care."
+supply.origin_cursed_blade.name,"呪いの剣の鞘",Cursed Blade Scabbard
+supply.origin_cursed_blade.text,"呪いの刃: 持ち主の武器の欄から外せない。持ち主が自分の攻撃でとどめを刺すたびに血がたまり、最大 HP が減る（戻らない。精鋭・ボスは血が 2倍）。血で 5段に育ち、段 5 は魔剣。持ち主が倒れたら、次の持ち主を選ぶ","Cursed Edge: Can't be removed from the bearer's weapon slot. Each finishing blow the bearer lands with their own attack builds blood and lowers max HP (permanently; Elites and Bosses give double blood). Blood grows it through 5 stages; stage 5 is a demon sword. If the bearer falls, choose the next bearer"
+supply.origin_cursed_blade.flavor,"鞘だけは、まだ誰のことも食っていない。","The scabbard, at least, hasn't eaten anyone yet."

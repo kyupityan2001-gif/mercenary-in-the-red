@@ -1,156 +1,156 @@
 key,ja,en
-renown.rank.nameless.word,"無名の",
-renown.rank.rising.word,"駆け出しの",
-renown.rank.known.word,"名の知れた",
-renown.rank.famed.word,"名高い",
-renown.rank.veteran.word,"歴戦の",
-renown.rank.legend.word,"伝説の",
-renown.rank.myth.word,"神話の",
-renown.rank.gods.word,"神々の",
-renown.heading,"{word} 団の記録",
-renown.next,"次の呼び名「{word}」まで あと {left}点",
-renown.next_top,"いちばん上の呼び名",
-renown.subtitle.legend,"― 伝説の団 ―",
-renown.subtitle.myth,"― 神話の団 ―",
-renown.subtitle.gods,"― 神々の団 ―",
-renown.ladder,"{mark} 名声 {min}　{heading}　…　{adds}",
-renown.chapter.none,"はじめの形（過去の挑戦・まとめ・勲章・開放・制覇表）",
-renown.chapter.locked,"まだ開いていない頁",
-renown.chapter.journal,"挑戦ごとの日誌",
-renown.chapter.named,"名を残した傭兵",
-renown.chapter.best,"いちばんの挑戦",
-renown.chapter.song,"吟遊詩人の歌",
-renown.chapter.legend,"タイトルの副題「伝説の団」・出自「名のある者だけの団」",
-renown.chapter.myth,"神話の章",
-renown.chapter.gods,"神々の記す書",
-renown.sep,"・",
-renown.secret,"？？？",
-renown.sep_sentence,"。",
-renown.tab,"記録の書",
-renown.points,"名声 {fame}（いちばん上は {cap}）。{next}",
-renown.empty,"まだ書くことが無い。",
-renown.locked,"名声 {fame}（{heading}）で開く: {chapter}",
-renown.capped,"（上限）",
-renown.fame_line,"団の記録: {heading}。{next}",
-renown.journal.line,"{n}回目（{origin}）: {result}。{tail}{date}",
-renown.journal.date,"（{date}）",
-renown.journal.serpent,"{calamity}を退け、大蛇を鎮めた",
-renown.journal.cleared,"{calamity}を退けた",
-renown.journal.wiped,"{map}枚目の地図で倒れた",
-renown.journal.gave_up,"{map}枚目の地図であきらめた",
-renown.journal.named,"{names}の名が広まった。",
-renown.named.raised,"★5 まで育った",
-renown.named.epithet,"二つ名で呼ばれた",
-renown.named.lived,"{n}回目の挑戦を生きて終えた",
-renown.named.fell,"{n}回目の挑戦で倒れた",
-renown.named.none,"まだ、名を残した傭兵はいない。★5 まで育てるか、二つ名が付くと載る。",
-renown.named.name,"{name}　{stars}",
-renown.boss.van,"先鋒",
-renown.boss.second,"2体目の中ボス",
-renown.boss.final,"ラスボス（{calamity}）",
-renown.boss.serpent,"大蛇",
-renown.boss.none,"まだボスは倒していない",
-renown.best.member,"{name}（{job} {stars}）",
-renown.best.no_one,"生き残りはいなかった",
-renown.best.no_deck,"この挑戦のデッキは残っていない（前の版の記録）",
-renown.best.card,"{name} ×{count}",
-renown.best.deck,"{count}枚。多いのは {top}",
-renown.best.text,"{n}回目の挑戦（{origin}・{calamity}・難しさ {level}。{date}）\n団: {team}\nデッキ: {deck}\n倒したボス: {bosses}",
-renown.myth.run,"■ {n}回目（{origin}）　倒したボス: {bosses}",
-renown.song.nobody,"名も無い者",
-renown.song.unknown_calamity,"揺れる大地",
-renown.song.deed.0,"道半ばで倒れても",
-renown.song.deed.1,"先鋒を地に伏させ",
-renown.song.deed.2,"二の砦を打ち破り",
-renown.song.deed.3,"災いの首魁を討ち",
-renown.song.deed.4,"大地を巻く蛇さえ鎮め",
-renown.song.0.1,"{origin}の旗のもと、{count}人が門を出た",
-renown.song.0.2,"{calamity}の影は濃く、道は長かった",
-renown.song.0.3,"{hero}が先に立ち、{deed}",
-renown.song.0.4,"金は残らず、名だけが残った",
-renown.song.1.1,"難しさ {level} の道を、{origin}は笑って歩いた",
-renown.song.1.2,"倒れた {fallen}人の名を、焚き火はまだ覚えている",
-renown.song.1.3,"{hero}は叫び、{deed}",
-renown.song.1.4,"帳簿は赤く、歌だけが明るい",
-renown.song.2.1,"酒場の隅で、{origin}の話をしよう",
-renown.song.2.2,"{calamity}に挑んだ、物好きな者たちの話を",
-renown.song.2.3,"{hero}の剣は鈍く光り、{deed}",
-renown.song.2.4,"今日もまた、赤字のまま夜が明ける",
-renown.gods.book,"この団の名は、神々の記す書に載った。",
-renown.gods.walk,"団の歩み: 挑戦 {runs}回・クリア {clears}回・名を残した傭兵 {named}人・最初の挑戦 {date}",
-renown.gods.no_date,"（日付は残っていない）",
-renown.honor.from,"{who}より",
-renown.ceremony.close,"押すと進む",
-renown.honor.rising.who,"村の長",
-renown.honor.rising.words,"「この村の者は、あんたたちの名を覚えたよ。\nまた来てくれ。今度は、ゆっくり飲んでいけ」",
-renown.honor.known.who,"町の領主",
-renown.honor.known.words,"「町の門番が、おまえたちの旗を見ると道を空けるそうだ。\nその名に恥じぬ働きを、これからも期待する」",
-renown.honor.famed.who,"王国の騎士",
-renown.honor.famed.words,"「傭兵の名が、騎士団の酒の席で語られるのは珍しい。\n剣を交えずに済むことを、私は喜んでいる」",
-renown.honor.veteran.who,"王",
-renown.honor.veteran.words,"「余の国は、そなたらに借りがある。\n金では返せぬ借りだ。だから、名で返そう」",
-renown.honor.legend.who,"吟遊詩人の一座",
-renown.honor.legend.words,"「あんたたちの歌を、もう三つの町で歌った。\nどこでも、最後には客が立ち上がる」",
-renown.honor.myth.who,"古い国の語り部",
-renown.honor.myth.words,"「古い国の言葉で、あなたがたの名を刻みました。\n千年のあとにも、誰かがそれを読むでしょう」",
-renown.honor.gods.who,"神々（光だけの姿）",
-renown.honor.gods.words,"「……見ていた。\nその名を、われらの書に記す」",
-records.head.renown,"団の記録",
-records.renown_text,"団の記録が「{heading}」になった。表紙と「記録の書」の中身が替わる。",
-records.cause.renown,"名声が {fame} に届いた",
-origin.fame_unlock,"名声 {fame}（{heading}）で開く",
-origin.lottery.name,"くじ引きの三人",
-origin.lottery.text,"酒場で引いたくじのとおりに、3人を連れて出る。誰が来るかは、出てみるまで分からない。",
-origin.lottery.rule,"最初の 3人は、開いている系統の ★1 からくじで決まる（同じ職もある）。素質も酒場と同じくじ。引き直しはできない。決戦を倒して挑戦を終えると、その挑戦の名声 ＋20％",
-origin.lottery.flavor,"酒場の親父が、壺を振った。\n「三本引け。出た名前の奴が、あんたの団だ」\n一本目は、知らない名前だった。二本目も、三本目も。\n名前の主は、どれも酒場の隅で寝ていた。起こすと、三人とも同じことを訊いた。\n「で、金は出るのか」\n出る、と答えた。嘘ではない。いつか、出る。",
-origin.named_band.name,"名のある者だけの団",
-origin.named_band.text,"これまでに出会った、名のある傭兵から 3人を選んで出る。どの者も、もう一度 ★1 から。",
-origin.named_band.rule,"出会った名のある傭兵から 3人（倒れて休んでいる者も）。全員 ★1 から。専用の力とカードはそのまま",
-origin.named_band.flavor,"昔の話をしに行っただけだった。\n酒場で、あの頃の連中に一人ずつ会った。どいつも、腕はなまっていると言った。\n俺も同じだと言った。それなら、もう一度始めればいいと、誰かが言った。\n一から、というのは、こういうことだ。名前だけは持っている。ほかには何も持っていない。\nそれで十分だと、三人とも笑った。",
-wager.target.van,"先鋒",
-wager.target.second,"2体目の中ボス",
-wager.target.final,"ラスボス",
-wager.target.serpent,"大蛇",
-wager.target.serpent_hidden,"大地の果て",
-wager.goal.serpent_hidden,"大地の果ての先で勝つ",
-wager.goal.van,"先鋒を倒す",
-wager.goal.second,"2体目の中ボスを倒す",
-wager.goal.final,"ラスボスを倒す",
-wager.goal.serpent,"大蛇を鎮める",
-wager.part.hit,"名声の賭け（{target} {rate}）",
-wager.part.near,"名声の賭け（{target} の 1つ手前 {rate}）",
-wager.part.short,"名声の賭け（{target} に届かず {rate}）",
-wager.part.serpent_all,"名声の賭け（大蛇 {rate}。ラスボスまでの分も）",
-wager.chip,"賭け: {target} {rate}",
-wager.chip_done,"（届いた）",
-wager.detail.title,"名声の賭け",
-wager.detail.target,"目標: {goal}。届けば、今回入る名声が {rate}。",
-wager.detail.revenge,"雪辱: 前の挑戦で届かなかった目標より上に賭けたので、倍率に ＋{bonus}。",
-wager.detail.near,"届かなくても、1つ手前（{near}）まで倒していれば ×1。",
-wager.detail.short,"それより前で終わったら {rate}。",
-wager.detail.keep,"持っている名声は決して減らない。二つ名の点にも掛けない。",
-wager.detail.close,"押すと閉じる",
-setup.bet.title,"名声を賭ける",
-setup.bet.note,賭けるのは、今回の挑戦で入る名声だけ。\n届かなくても、目標の 1つ手前まで倒していれば ×1。それより前で終わったら ×0.7。,
-setup.bet.revenge,"雪辱: 前の挑戦は「{target}」に届かなかった。同じかそれより上に賭けると、倍率に ＋0.2（この挑戦だけ）。",
-setup.bet.none,"賭けない",
-setup.bet.line,"{goal} — 届けば {rate}",
-setup.bet.with_revenge,"（雪辱 ＋0.2）",
-setup.bet.about,"目標に届けば、今回入る名声が増える",
-setup.bet.button_none,"名声を賭ける（なし）",
-setup.named.title,"{n}人目を選ぶ",
-setup.named.note,"出会った名のある傭兵から 1人。★1 から始まる（専用の力とカードはそのまま）。双子は選べない",
-setup.named.down,"（倒れて休んでいる）",
-setup.named.taken,"（{n}人目に選んでいる）",
-setup.named.short,"名のある傭兵に、あと {n}人 出会うと選べる（町の酒場に、たまに現れる）",
-setup.named.need,"名のある傭兵を 3人選ぶまで出発できない",
-setup.lottery.tip,"出発を押すと、くじで 3人が決まる",
-setup.lottery.note,"出発を押すと、くじを引く（引き直しはできない）",
-lottery.flip.title,"くじ引き",
-lottery.flip.traits,"素質: {list}",
-lottery.flip.no_traits,"素質: なし",
-lottery.flip.skip,"押すと、全部めくる",
-lottery.flip.go,"押すと出発",
-lottery.sep,"・",
-narration.origins.lottery,"三人とも、くじで来た。／誰を恨めばいいのかも、くじで決めたい。",
-narration.origins.named_band,"昔の名前だけを持って、もう一度、一から。／名前は、腹の足しにならない。",
+renown.rank.nameless.word,"無名の",Nameless
+renown.rank.rising.word,"駆け出しの",Rising
+renown.rank.known.word,"名の知れた",Known
+renown.rank.famed.word,"名高い",Famed
+renown.rank.veteran.word,"歴戦の",Veteran
+renown.rank.legend.word,"伝説の",Legendary
+renown.rank.myth.word,"神話の",Mythic
+renown.rank.gods.word,"神々の",Godly
+renown.heading,"{word} 団の記録",Records of the {word} Company
+renown.next,"次の呼び名「{word}」まで あと {left}点","{left} pts to the next title ""{word}"""
+renown.next_top,"いちばん上の呼び名",The highest title
+renown.subtitle.legend,"― 伝説の団 ―",— The Legendary Company —
+renown.subtitle.myth,"― 神話の団 ―",— The Mythic Company —
+renown.subtitle.gods,"― 神々の団 ―",— The Company of the Gods —
+renown.ladder,"{mark} 名声 {min}　{heading}　…　{adds}",{mark} Renown {min}  {heading}  …  {adds}
+renown.chapter.none,"はじめの形（過去の挑戦・まとめ・勲章・開放・制覇表）","The original form (past runs, summary, medals, unlocks, conquest table)"
+renown.chapter.locked,"まだ開いていない頁",A page not yet unlocked
+renown.chapter.journal,"挑戦ごとの日誌",Journal of each run
+renown.chapter.named,"名を残した傭兵",Mercenaries who made a name
+renown.chapter.best,"いちばんの挑戦",The best run
+renown.chapter.song,"吟遊詩人の歌",The Bard's Song
+renown.chapter.legend,"タイトルの副題「伝説の団」・出自「名のある者だけの団」","Title subtitle ""The Legendary Company"" · Origin ""A Company of Named Ones Only"""
+renown.chapter.myth,"神話の章",The Mythic Chapter
+renown.chapter.gods,"神々の記す書",The Book the Gods Write
+renown.sep,"・",", "
+renown.secret,"？？？",???
+renown.sep_sentence,"。",. 
+renown.tab,"記録の書",Book of Records
+renown.points,"名声 {fame}（いちばん上は {cap}）。{next}",Renown {fame} (top: {cap}). {next}
+renown.empty,"まだ書くことが無い。",Nothing to write yet.
+renown.locked,"名声 {fame}（{heading}）で開く: {chapter}",Unlocks at Renown {fame} ({heading}): {chapter}
+renown.capped,"（上限）",(cap)
+renown.fame_line,"団の記録: {heading}。{next}",Company Records: {heading}. {next}
+renown.journal.line,"{n}回目（{origin}）: {result}。{tail}{date}",Run {n} ({origin}): {result}. {tail}{date}
+renown.journal.date,"（{date}）",({date})
+renown.journal.serpent,"{calamity}を退け、大蛇を鎮めた",Repelled {calamity} and calmed the great serpent
+renown.journal.cleared,"{calamity}を退けた",Repelled {calamity}
+renown.journal.wiped,"{map}枚目の地図で倒れた",Fell on map {map}
+renown.journal.gave_up,"{map}枚目の地図であきらめた",Gave up on map {map}
+renown.journal.named,"{names}の名が広まった。",The names of {names} spread.
+renown.named.raised,"★5 まで育った",Raised to ★5
+renown.named.epithet,"二つ名で呼ばれた",Earned an epithet
+renown.named.lived,"{n}回目の挑戦を生きて終えた",Finished run {n} alive
+renown.named.fell,"{n}回目の挑戦で倒れた",Fell in run {n}
+renown.named.none,"まだ、名を残した傭兵はいない。★5 まで育てるか、二つ名が付くと載る。",No mercenary has made a name yet. Raise one to ★5 or earn them an epithet to be listed.
+renown.named.name,"{name}　{stars}",{name}  {stars}
+renown.boss.van,"先鋒",Vanguard
+renown.boss.second,"2体目の中ボス",Second mid-boss
+renown.boss.final,"ラスボス（{calamity}）",Final boss ({calamity})
+renown.boss.serpent,"大蛇",Great Serpent
+renown.boss.none,"まだボスは倒していない",No bosses defeated yet
+renown.best.member,"{name}（{job} {stars}）",{name} ({job} {stars})
+renown.best.no_one,"生き残りはいなかった",There were no survivors
+renown.best.no_deck,"この挑戦のデッキは残っていない（前の版の記録）",This run's deck wasn't kept (a record from an older version)
+renown.best.card,"{name} ×{count}",{name} ×{count}
+renown.best.deck,"{count}枚。多いのは {top}",{count} cards. Most common: {top}
+renown.best.text,"{n}回目の挑戦（{origin}・{calamity}・難しさ {level}。{date}）\n団: {team}\nデッキ: {deck}\n倒したボス: {bosses}",Run {n} ({origin} · {calamity} · Hardship {level}. {date})\nCompany: {team}\nDeck: {deck}\nBosses defeated: {bosses}
+renown.myth.run,"■ {n}回目（{origin}）　倒したボス: {bosses}",■ Run {n} ({origin})  Bosses defeated: {bosses}
+renown.song.nobody,"名も無い者",A nameless one
+renown.song.unknown_calamity,"揺れる大地",the trembling earth
+renown.song.deed.0,"道半ばで倒れても",though fallen halfway down the road
+renown.song.deed.1,"先鋒を地に伏させ",laid the Vanguard in the dirt
+renown.song.deed.2,"二の砦を打ち破り",broke the second fortress
+renown.song.deed.3,"災いの首魁を討ち",slew the lord of the calamity
+renown.song.deed.4,"大地を巻く蛇さえ鎮め",and calmed even the serpent that coils the earth
+renown.song.0.1,"{origin}の旗のもと、{count}人が門を出た","Beneath the banner of {origin}, {count} marched out the gate"
+renown.song.0.2,"{calamity}の影は濃く、道は長かった","The shadow of {calamity} was deep, the road was long"
+renown.song.0.3,"{hero}が先に立ち、{deed}","{hero} led the way, and {deed}"
+renown.song.0.4,"金は残らず、名だけが残った","No gold was left, only the name remained"
+renown.song.1.1,"難しさ {level} の道を、{origin}は笑って歩いた","On the road of Hardship {level}, {origin} walked with a laugh"
+renown.song.1.2,"倒れた {fallen}人の名を、焚き火はまだ覚えている",The campfire still remembers the names of the {fallen} who fell
+renown.song.1.3,"{hero}は叫び、{deed}","{hero} cried out, and {deed}"
+renown.song.1.4,"帳簿は赤く、歌だけが明るい","The ledger is red, only the song is bright"
+renown.song.2.1,"酒場の隅で、{origin}の話をしよう","In the tavern corner, let's tell the tale of {origin}"
+renown.song.2.2,"{calamity}に挑んだ、物好きな者たちの話を",The tale of the oddballs who challenged {calamity}
+renown.song.2.3,"{hero}の剣は鈍く光り、{deed}","{hero}'s sword gleamed dully, and {deed}"
+renown.song.2.4,"今日もまた、赤字のまま夜が明ける","Today again, the dawn breaks still in the red"
+renown.gods.book,"この団の名は、神々の記す書に載った。",This Company's name was entered in the book the gods write.
+renown.gods.walk,"団の歩み: 挑戦 {runs}回・クリア {clears}回・名を残した傭兵 {named}人・最初の挑戦 {date}",The Company's path: {runs} runs · {clears} clears · {named} named mercenaries · first run {date}
+renown.gods.no_date,"（日付は残っていない）",(no date recorded)
+renown.honor.from,"{who}より",From {who}
+renown.ceremony.close,"押すと進む",Press to continue
+renown.honor.rising.who,"村の長",The Village Elder
+renown.honor.rising.words,"「この村の者は、あんたたちの名を覚えたよ。\nまた来てくれ。今度は、ゆっくり飲んでいけ」","""The folk of this village remember your names.\nCome again. Next time, stay and drink a while"""
+renown.honor.known.who,"町の領主",The Town Lord
+renown.honor.known.words,"「町の門番が、おまえたちの旗を見ると道を空けるそうだ。\nその名に恥じぬ働きを、これからも期待する」","""I hear the gate guards step aside when they see your banner.\nI expect work worthy of that name from here on"""
+renown.honor.famed.who,"王国の騎士",A Knight of the Kingdom
+renown.honor.famed.words,"「傭兵の名が、騎士団の酒の席で語られるのは珍しい。\n剣を交えずに済むことを、私は喜んでいる」","""It's rare for a mercenary's name to come up over the knights' drinks.\nI'm glad we needn't cross swords"""
+renown.honor.veteran.who,"王",The King
+renown.honor.veteran.words,"「余の国は、そなたらに借りがある。\n金では返せぬ借りだ。だから、名で返そう」","""Our kingdom owes you a debt.\nA debt gold cannot repay. So we repay it with a name"""
+renown.honor.legend.who,"吟遊詩人の一座",A Troupe of Bards
+renown.honor.legend.words,"「あんたたちの歌を、もう三つの町で歌った。\nどこでも、最後には客が立ち上がる」","""We've sung your song in three towns now.\nEverywhere, by the end, the crowd is on its feet"""
+renown.honor.myth.who,"古い国の語り部",A Storyteller of the Old Kingdom
+renown.honor.myth.words,"「古い国の言葉で、あなたがたの名を刻みました。\n千年のあとにも、誰かがそれを読むでしょう」","""I have carved your names in the tongue of the Old Kingdom.\nA thousand years on, someone will still read them"""
+renown.honor.gods.who,"神々（光だけの姿）",The Gods (in a form of pure light)
+renown.honor.gods.words,"「……見ていた。\nその名を、われらの書に記す」","""...We were watching.\nWe shall write that name in our book"""
+records.head.renown,"団の記録",Company Records
+records.renown_text,"団の記録が「{heading}」になった。表紙と「記録の書」の中身が替わる。","The Company Records became ""{heading}"". The cover and the contents of the ""Book of Records"" change."
+records.cause.renown,"名声が {fame} に届いた",Renown reached {fame}
+origin.fame_unlock,"名声 {fame}（{heading}）で開く",Unlocks at Renown {fame} ({heading})
+origin.lottery.name,"くじ引きの三人",Three by Lot
+origin.lottery.text,"酒場で引いたくじのとおりに、3人を連れて出る。誰が来るかは、出てみるまで分からない。","Set out with the 3 drawn by lot at the tavern. Who comes, you won't know until you set out."
+origin.lottery.rule,"最初の 3人は、開いている系統の ★1 からくじで決まる（同じ職もある）。素質も酒場と同じくじ。引き直しはできない。決戦を倒して挑戦を終えると、その挑戦の名声 ＋20％",The first 3 are drawn by lot from ★1 of the unlocked Lines (jobs may repeat). Traits are drawn as in the tavern. No redraws. Defeat the final battle to end the run: that run's Renown +20%
+origin.lottery.flavor,"酒場の親父が、壺を振った。\n「三本引け。出た名前の奴が、あんたの団だ」\n一本目は、知らない名前だった。二本目も、三本目も。\n名前の主は、どれも酒場の隅で寝ていた。起こすと、三人とも同じことを訊いた。\n「で、金は出るのか」\n出る、と答えた。嘘ではない。いつか、出る。","The tavern keeper shook the jar.\n""Draw three. Whoever's name comes up is your company.""\nThe first was a name I didn't know. So were the second and third.\nAll three were asleep in the corner of the tavern. When I woke them, all three asked the same thing.\n""So, is there pay?""\nThere is, I said. Not a lie. Someday, there will be."
+origin.named_band.name,"名のある者だけの団",A Company of Named Ones Only
+origin.named_band.text,"これまでに出会った、名のある傭兵から 3人を選んで出る。どの者も、もう一度 ★1 から。",Set out with 3 named mercenaries you've met before. Every one starts again from ★1.
+origin.named_band.rule,"出会った名のある傭兵から 3人（倒れて休んでいる者も）。全員 ★1 から。専用の力とカードはそのまま",3 from the named mercenaries you've met (including those resting after a fall). All from ★1. Signature powers and cards intact
+origin.named_band.flavor,"昔の話をしに行っただけだった。\n酒場で、あの頃の連中に一人ずつ会った。どいつも、腕はなまっていると言った。\n俺も同じだと言った。それなら、もう一度始めればいいと、誰かが言った。\n一から、というのは、こういうことだ。名前だけは持っている。ほかには何も持っていない。\nそれで十分だと、三人とも笑った。","I only went to talk about old times.\nAt the tavern, I ran into the old crew one by one. Every one said their arm had gone soft.\nI said the same of mine. Then start over, someone said.\nThis is what starting from scratch means. We have our names. Nothing else.\nThat's enough, all three laughed."
+wager.target.van,"先鋒",Vanguard
+wager.target.second,"2体目の中ボス",Second mid-boss
+wager.target.final,"ラスボス",Final boss
+wager.target.serpent,"大蛇",Great Serpent
+wager.target.serpent_hidden,"大地の果て",The End of the Earth
+wager.goal.serpent_hidden,"大地の果ての先で勝つ",Win beyond the end of the earth
+wager.goal.van,"先鋒を倒す",Defeat the Vanguard
+wager.goal.second,"2体目の中ボスを倒す",Defeat the second mid-boss
+wager.goal.final,"ラスボスを倒す",Defeat the final boss
+wager.goal.serpent,"大蛇を鎮める",Calm the Great Serpent
+wager.part.hit,"名声の賭け（{target} {rate}）",Renown wager ({target} {rate})
+wager.part.near,"名声の賭け（{target} の 1つ手前 {rate}）",Renown wager (one short of {target} {rate})
+wager.part.short,"名声の賭け（{target} に届かず {rate}）",Renown wager (fell short of {target} {rate})
+wager.part.serpent_all,"名声の賭け（大蛇 {rate}。ラスボスまでの分も）","Renown wager (Great Serpent {rate}, including up to the final boss)"
+wager.chip,"賭け: {target} {rate}",Wager: {target} {rate}
+wager.chip_done,"（届いた）",(reached)
+wager.detail.title,"名声の賭け",Renown Wager
+wager.detail.target,"目標: {goal}。届けば、今回入る名声が {rate}。",Goal: {goal}. Reach it and this run's Renown is {rate}.
+wager.detail.revenge,"雪辱: 前の挑戦で届かなかった目標より上に賭けたので、倍率に ＋{bonus}。","Revenge: you bet above the goal you fell short of last run, so +{bonus} to the multiplier."
+wager.detail.near,"届かなくても、1つ手前（{near}）まで倒していれば ×1。","Even if you fall short, ×1 if you got as far as one step before ({near})."
+wager.detail.short,"それより前で終わったら {rate}。","If it ends before that, {rate}."
+wager.detail.keep,"持っている名声は決して減らない。二つ名の点にも掛けない。",Renown you already have never goes down. It doesn't apply to epithet points either.
+wager.detail.close,"押すと閉じる",Press to close
+setup.bet.title,"名声を賭ける",Wager Renown
+setup.bet.note,賭けるのは、今回の挑戦で入る名声だけ。\n届かなくても、目標の 1つ手前まで倒していれば ×1。それより前で終わったら ×0.7。,"You only wager the Renown you earn this run.\nEven if you fall short, ×1 if you defeated up to one step before the goal. If it ends before that, ×0.7."
+setup.bet.revenge,"雪辱: 前の挑戦は「{target}」に届かなかった。同じかそれより上に賭けると、倍率に ＋0.2（この挑戦だけ）。","Revenge: last run fell short of ""{target}"". Bet on it or higher for +0.2 to the multiplier (this run only)."
+setup.bet.none,"賭けない",No wager
+setup.bet.line,"{goal} — 届けば {rate}",{goal} — {rate} if reached
+setup.bet.with_revenge,"（雪辱 ＋0.2）",(Revenge +0.2)
+setup.bet.about,"目標に届けば、今回入る名声が増える",Reach the goal and this run's Renown goes up
+setup.bet.button_none,"名声を賭ける（なし）",Wager Renown (none)
+setup.named.title,"{n}人目を選ぶ",Choose #{n}
+setup.named.note,"出会った名のある傭兵から 1人。★1 から始まる（専用の力とカードはそのまま）。双子は選べない",1 of the named mercenaries you've met. Starts from ★1 (signature powers and cards intact). Twins can't be chosen
+setup.named.down,"（倒れて休んでいる）",(resting after a fall)
+setup.named.taken,"（{n}人目に選んでいる）",(chosen as #{n})
+setup.named.short,"名のある傭兵に、あと {n}人 出会うと選べる（町の酒場に、たまに現れる）",Meet {n} more named mercenaries to choose (they sometimes turn up at town taverns)
+setup.named.need,"名のある傭兵を 3人選ぶまで出発できない",Can't set out until you choose 3 named mercenaries
+setup.lottery.tip,"出発を押すと、くじで 3人が決まる",Press Set Out and 3 will be drawn by lot
+setup.lottery.note,"出発を押すと、くじを引く（引き直しはできない）",Press Set Out to draw lots (no redraws)
+lottery.flip.title,"くじ引き",Drawing Lots
+lottery.flip.traits,"素質: {list}",Traits: {list}
+lottery.flip.no_traits,"素質: なし",Traits: none
+lottery.flip.skip,"押すと、全部めくる",Press to flip all
+lottery.flip.go,"押すと出発",Press to set out
+lottery.sep,"・",", "
+narration.origins.lottery,"三人とも、くじで来た。／誰を恨めばいいのかも、くじで決めたい。","All three came by lot. / I'd like to draw lots for who to blame, too."
+narration.origins.named_band,"昔の名前だけを持って、もう一度、一から。／名前は、腹の足しにならない。","With only our old names, once more from scratch. / A name doesn't fill the belly."

@@ -1,35 +1,35 @@
 key,ja,en
 # ---------- ボス戦の見せ場の演出（boss_fx.gd・boss_intro.gd。2026-11-03） ----------
-bossfx.rank.gate,"最後の関門",
-bossfx.title.scout,"黒旗の先触れ",
-bossfx.title.banner,"黒き旗を掲げる者",
-bossfx.title.captain,"黒旗団を率いる者",
-bossfx.title.wolf,"狼を連れて来た者",
-bossfx.title.warchief,"群れの頭の一つ",
-bossfx.title.warlord,"緑の潮の主",
-bossfx.title.bell,"墓を開ける鐘",
-bossfx.title.acolyte,"死者に説く者",
-bossfx.title.king,"眠らぬ王",
-bossfx.title.priest,"竜を拝む者",
-bossfx.title.wyvern,"竜の子",
-bossfx.title.dragon,"山だと思っていた物",
-bossfx.title.marshal,"王国軍の元帥",
-bossfx.title.mirror,"かつての団",
-bossfx.title.serpent,"地平を巻く物",
-bossfx.title.heart,"大地を巻く蛇の心臓",
-bossfx.phase.scout,"{name}が、黒い矢を番え直す",
-bossfx.phase.banner,"黒い旗が、高く振られる",
-bossfx.phase.captain,"{name}が、剣を抜いた",
-bossfx.phase.wolf,"闇の中で、目が増えた",
-bossfx.phase.warchief,"{name}が、牙をむく",
-bossfx.phase.warlord,"大地が、族長の怒りで震える",
-bossfx.phase.bell,"鐘が、狂ったように鳴りだす",
-bossfx.phase.acolyte,"{name}の印が、紫に燃える",
-bossfx.phase.king,"死者の王が、玉座から立った",
-bossfx.phase.priest,"祭司の祈りが、炎になる",
-bossfx.phase.wyvern,"飛竜が、翼を大きく広げた",
-bossfx.phase.dragon,"古い竜の目が、開いた",
-bossfx.phase.marshal,"元帥の号令が、戦場に響く",
-bossfx.phase.mirror,"鏡の向こうの顔が、本気になった",
-bossfx.finale.slain,"{name}を討ち取った",
-bossfx.finale.heart,"大地を巻く蛇、沈黙",
+bossfx.rank.gate,"最後の関門",The Final Gate
+bossfx.title.scout,"黒旗の先触れ",Herald of the Black Banner
+bossfx.title.banner,"黒き旗を掲げる者",Bearer of the Black Banner
+bossfx.title.captain,"黒旗団を率いる者",Leader of the Black Banner
+bossfx.title.wolf,"狼を連れて来た者",The One Who Brought the Wolves
+bossfx.title.warchief,"群れの頭の一つ",One of the Pack's Heads
+bossfx.title.warlord,"緑の潮の主",Lord of the Green Tide
+bossfx.title.bell,"墓を開ける鐘",The Bell That Opens Graves
+bossfx.title.acolyte,"死者に説く者",Preacher to the Dead
+bossfx.title.king,"眠らぬ王",The King Who Never Sleeps
+bossfx.title.priest,"竜を拝む者",Worshipper of Dragons
+bossfx.title.wyvern,"竜の子",Child of the Dragon
+bossfx.title.dragon,"山だと思っていた物",What We Thought Was a Mountain
+bossfx.title.marshal,"王国軍の元帥",Marshal of the Royal Army
+bossfx.title.mirror,"かつての団",The Company That Was
+bossfx.title.serpent,"地平を巻く物",That Which Coils the Horizon
+bossfx.title.heart,"大地を巻く蛇の心臓",Heart of the Coiling Serpent
+bossfx.phase.scout,"{name}が、黒い矢を番え直す",{name} nocks another black arrow
+bossfx.phase.banner,"黒い旗が、高く振られる",The black banner is raised high
+bossfx.phase.captain,"{name}が、剣を抜いた",{name} drew a sword
+bossfx.phase.wolf,"闇の中で、目が増えた",More eyes appeared in the dark
+bossfx.phase.warchief,"{name}が、牙をむく",{name} bares its fangs
+bossfx.phase.warlord,"大地が、族長の怒りで震える",The earth trembles with the warlord's rage
+bossfx.phase.bell,"鐘が、狂ったように鳴りだす",The bell begins ringing madly
+bossfx.phase.acolyte,"{name}の印が、紫に燃える",{name}'s mark burns purple
+bossfx.phase.king,"死者の王が、玉座から立った",The King of the Dead rose from the throne
+bossfx.phase.priest,"祭司の祈りが、炎になる",The priest's prayer turns to flame
+bossfx.phase.wyvern,"飛竜が、翼を大きく広げた",The wyvern spread its wings wide
+bossfx.phase.dragon,"古い竜の目が、開いた",The old dragon's eyes opened
+bossfx.phase.marshal,"元帥の号令が、戦場に響く",The Marshal's command rings across the field
+bossfx.phase.mirror,"鏡の向こうの顔が、本気になった",The face beyond the mirror got serious
+bossfx.finale.slain,"{name}を討ち取った",{name} has been slain
+bossfx.finale.heart,"大地を巻く蛇、沈黙",The Coiling Serpent falls silent

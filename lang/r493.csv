@@ -1,68 +1,68 @@
 key,ja,en
-r493.line.loot,"盗品＋{n}",
-r493.line.loot_behind,"盗品＋{n}（【背後】なら＋{b}）",
-r493.line.loot_x,"盗品＋X",
-r493.line.sly_damage,"このカードが捨てられたら、先頭の敵に{n}ダメージ",
-r493.line.sly_damage_loot,"このカードが捨てられたら、先頭の敵に{n}ダメージと盗品＋{p}",
-r493.line.sly_loot,"このカードが捨てられたら、盗品＋{p}",
-r493.line.loot_full,"この戦闘では盗品はもう溜まらない",
-r493.line.sly_ping,"カードの働きで手札を捨てるたび、先頭の敵に{n}ダメージと盗品＋{p}（盗品は1ターンに{max}回まで）",
-r493.line.sly_ping_plain,"カードの働きで手札を捨てるたび、先頭の敵に{n}ダメージ",
-r493.line.kill_loot,"味方が敵を倒すたび、盗品＋{n}",
-r493.line.bind_plus,"縛りの付いた敵への攻撃＋{n}",
-r493.cond.loot,"盗品＋{n}",
-r493.line.copy_move,"選んだ敵の次の行動を写し、写しを手札に入れる",
-r493.line.line_pick,"系統を1つ選び、その系統の札をランダムに{n}枚手札に入れる",
-r493.line.line_peek,"ランダムな系統の札を{n}枚見て、1枚を手札に入れる",
-r493.line.sleeve,"ターンの始めに、ランダムな系統の札を{n}枚手札に入れる",
-r493.line.sleeve_draw,"ターンの始めに、ランダムな系統の札を{n}枚手札に入れ、{d}枚引く",
-r493.line.mirror,"自分が写しを使うと、同じ写しが1枚手札に戻る（戻った写しは戻らない）",
-r493.line.temp,"このターンだけ使える。使わずにターンが終わると消える",
-r493.calc.max_tier,"★5の持ち主",
-r493.calc.at_max_tier,"★5なら",
-r493.log.vanish,"{card}は消えた",
-r493.log.loot,"{card}: 盗品＋{n}（{now}／{need}）",
-r493.log.loot_full,"{card}: この戦闘では、盗品はもう溜まらない",
-r493.log.gain,"{card}: {made}を手札に入れた",
-r493.copy_name,"写し: {name}",
-r493.face_tag.copy,"写し",
-r493.face_tag.loot,"盗品",
-r493.pick.line_head,"{card}: 札を盗む系統を選ぶ",
-r493.pick.card_head,"{card}: 手札に入れる1枚を選ぶ",
-r493.card.sale,"盗品をさばく",
-r493.card.sale_text,"盗品袋が満杯。次の野営で、金・薬・珍しい札から1つ選ぶ",
-r493.after.sale,"盗品袋が満杯になった。次の野営でさばく",
-r493.ui.loot,"盗品 {n}／{need}",
-r493.ui.full_battle,"（この戦闘ではもう溜まらない）",
-r493.sale.head,"盗品をさばく",
-r493.sale.gold,"金 {n}",
-r493.sale.gold_text,"盗品を売って金にする",
-r493.sale.potion,"薬: {name}",
-r493.sale.potion_full,"道具袋がいっぱい",
-r493.sale.card,"珍しい札",
-r493.sale.card_text,"3枚から1枚を盗人のデッキへ",
-r493.sale.card_head,"盗人のデッキに入れる札を選ぶ",
-r493.sale.back,"戻る",
-r493.sale.who_head,"{card}を入れるデッキを選ぶ",
-r493.sale.who,"{name} ★{tier}",
-r493.sale.got_gold,"盗品をさばいた: 金 ＋{n}",
-r493.sale.got_potion,"盗品をさばいた: {name}",
-r493.sale.got_card,"盗品をさばいた: {name}のデッキに{card}",
-card.rgt_lift_move.name,"掠め取る手",
-card.rgt_reach.name,"手を伸ばす",
-card.rgt_appraise.name,"品定め",
-card.rgtr_mirror.name,"鏡写し",
-card.tech_rg_sleeve_3.name,"仕込み袖",
-card.tech_rg_sleeve_4.name,"仕込み袖",
-card.tech_rg_sleeve_5.name,"仕込み袖",
-card.tech_rg_scavenge_3.name,"死体を漁る",
-card.tech_rg_scavenge_4.name,"死体を漁る",
-card.tech_rg_scavenge_5.name,"死体を漁る",
-technique.rg_sleeve.name,"仕込み袖",
-technique.rg_sleeve.summary,"毎ターン、ほかの系統の札を盗む",
-technique.rg_sleeve.flavor,"袖の中には、いつも誰かの手が入っている。持ち主は覚えていない。",
-technique.rg_scavenge.name,"死体を漁る",
-technique.rg_scavenge.summary,"倒して宝の手がかりを集める",
-technique.rg_scavenge.flavor,"死人は文句を言わない。地図の切れ端は、たいてい懐の奥にある。",
-glossary.stolen_card.name,"写し",
-glossary.stolen_card.text,"盗賊の道が手札に入れる、敵の行動の写しと、ほかの系統の札。このターンだけコスト0で使え、使うと廃棄になる。使わずにターンが終わると消える。",
+r493.line.loot,"盗品＋{n}",Loot +{n}
+r493.line.loot_behind,"盗品＋{n}（【背後】なら＋{b}）",Loot +{n} (+{b} from [Behind])
+r493.line.loot_x,"盗品＋X",Loot +X
+r493.line.sly_damage,"このカードが捨てられたら、先頭の敵に{n}ダメージ","When this card is discarded, {n} damage to the front enemy"
+r493.line.sly_damage_loot,"このカードが捨てられたら、先頭の敵に{n}ダメージと盗品＋{p}","When this card is discarded, {n} damage to the front enemy and Loot +{p}"
+r493.line.sly_loot,"このカードが捨てられたら、盗品＋{p}","When this card is discarded, Loot +{p}"
+r493.line.loot_full,"この戦闘では盗品はもう溜まらない",Loot can't build any more this battle
+r493.line.sly_ping,"カードの働きで手札を捨てるたび、先頭の敵に{n}ダメージと盗品＋{p}（盗品は1ターンに{max}回まで）","Each time a card effect discards from your hand, {n} damage to the front enemy and Loot +{p} (Loot up to {max} times per turn)"
+r493.line.sly_ping_plain,"カードの働きで手札を捨てるたび、先頭の敵に{n}ダメージ","Each time a card effect discards from your hand, {n} damage to the front enemy"
+r493.line.kill_loot,"味方が敵を倒すたび、盗品＋{n}","Each time an ally kills an enemy, Loot +{n}"
+r493.line.bind_plus,"縛りの付いた敵への攻撃＋{n}",Attack +{n} vs Bound enemies
+r493.cond.loot,"盗品＋{n}",Loot +{n}
+r493.line.copy_move,"選んだ敵の次の行動を写し、写しを手札に入れる",Copy the chosen enemy's next action and put the copy in your hand
+r493.line.line_pick,"系統を1つ選び、その系統の札をランダムに{n}枚手札に入れる",Choose a Line and put {n} random cards of that Line into your hand
+r493.line.line_peek,"ランダムな系統の札を{n}枚見て、1枚を手札に入れる",Look at {n} cards of random Lines and put 1 into your hand
+r493.line.sleeve,"ターンの始めに、ランダムな系統の札を{n}枚手札に入れる","At turn start, put {n} cards of random Lines into your hand"
+r493.line.sleeve_draw,"ターンの始めに、ランダムな系統の札を{n}枚手札に入れ、{d}枚引く","At turn start, put {n} cards of random Lines into your hand and draw {d}"
+r493.line.mirror,"自分が写しを使うと、同じ写しが1枚手札に戻る（戻った写しは戻らない）","When you play a copy, the same copy returns to your hand once (returned copies don't return)"
+r493.line.temp,"このターンだけ使える。使わずにターンが終わると消える",Usable only this turn. Vanishes if the turn ends unused
+r493.calc.max_tier,"★5の持ち主",Holder at ★5
+r493.calc.at_max_tier,"★5なら",At ★5
+r493.log.vanish,"{card}は消えた",{card} vanished
+r493.log.loot,"{card}: 盗品＋{n}（{now}／{need}）",{card}: Loot +{n} ({now}/{need})
+r493.log.loot_full,"{card}: この戦闘では、盗品はもう溜まらない",{card}: Loot can't build any more this battle
+r493.log.gain,"{card}: {made}を手札に入れた",{card}: put {made} into your hand
+r493.copy_name,"写し: {name}",Copy: {name}
+r493.face_tag.copy,"写し",Copy
+r493.face_tag.loot,"盗品",Loot
+r493.pick.line_head,"{card}: 札を盗む系統を選ぶ",{card}: choose the Line to steal cards from
+r493.pick.card_head,"{card}: 手札に入れる1枚を選ぶ",{card}: choose 1 to put into your hand
+r493.card.sale,"盗品をさばく",Fence the Loot
+r493.card.sale_text,"盗品袋が満杯。次の野営で、金・薬・珍しい札から1つ選ぶ","The loot bag is full. At the next camp, choose one: gold, a potion or a rare card"
+r493.after.sale,"盗品袋が満杯になった。次の野営でさばく",The loot bag is full. Fence it at the next camp
+r493.ui.loot,"盗品 {n}／{need}",Loot {n}/{need}
+r493.ui.full_battle,"（この戦闘ではもう溜まらない）",(no more this battle)
+r493.sale.head,"盗品をさばく",Fence the Loot
+r493.sale.gold,"金 {n}",Gold {n}
+r493.sale.gold_text,"盗品を売って金にする",Sell the loot for gold
+r493.sale.potion,"薬: {name}",Potion: {name}
+r493.sale.potion_full,"道具袋がいっぱい",The pouch is full
+r493.sale.card,"珍しい札",Rare Card
+r493.sale.card_text,"3枚から1枚を盗人のデッキへ",1 of 3 into a thief's deck
+r493.sale.card_head,"盗人のデッキに入れる札を選ぶ",Choose a card for the thief's deck
+r493.sale.back,"戻る",Back
+r493.sale.who_head,"{card}を入れるデッキを選ぶ",Choose the deck for {card}
+r493.sale.who,"{name} ★{tier}",{name} ★{tier}
+r493.sale.got_gold,"盗品をさばいた: 金 ＋{n}",Fenced the loot: gold +{n}
+r493.sale.got_potion,"盗品をさばいた: {name}",Fenced the loot: {name}
+r493.sale.got_card,"盗品をさばいた: {name}のデッキに{card}",Fenced the loot: {card} into {name}'s deck
+card.rgt_lift_move.name,"掠め取る手",Lifting Hand
+card.rgt_reach.name,"手を伸ばす",Reach Out
+card.rgt_appraise.name,"品定め",Appraise
+card.rgtr_mirror.name,"鏡写し",Mirror Copy
+card.tech_rg_sleeve_3.name,"仕込み袖",Loaded Sleeve
+card.tech_rg_sleeve_4.name,"仕込み袖",Loaded Sleeve
+card.tech_rg_sleeve_5.name,"仕込み袖",Loaded Sleeve
+card.tech_rg_scavenge_3.name,"死体を漁る",Loot the Bodies
+card.tech_rg_scavenge_4.name,"死体を漁る",Loot the Bodies
+card.tech_rg_scavenge_5.name,"死体を漁る",Loot the Bodies
+technique.rg_sleeve.name,"仕込み袖",Loaded Sleeve
+technique.rg_sleeve.summary,"毎ターン、ほかの系統の札を盗む",Steal another Line's cards every turn
+technique.rg_sleeve.flavor,"袖の中には、いつも誰かの手が入っている。持ち主は覚えていない。",There's always someone's hand in that sleeve. The owner doesn't remember whose.
+technique.rg_scavenge.name,"死体を漁る",Loot the Bodies
+technique.rg_scavenge.summary,"倒して宝の手がかりを集める",Kill to gather clues to treasure
+technique.rg_scavenge.flavor,"死人は文句を言わない。地図の切れ端は、たいてい懐の奥にある。",The dead don't complain. The scrap of map is usually deep in the breast pocket.
+glossary.stolen_card.name,"写し",Copy
+glossary.stolen_card.text,"盗賊の道が手札に入れる、敵の行動の写しと、ほかの系統の札。このターンだけコスト0で使え、使うと廃棄になる。使わずにターンが終わると消える。","Copies of enemy actions and other Lines' cards that the Thief's path puts into your hand. Playable at cost 0 only this turn, and Exhausted when played. They vanish if the turn ends unused."

@@ -1,99 +1,99 @@
 key,ja,en
-ui.title.base,傭兵団の拠点,
-base.title,傭兵団の拠点,
-base.band,"{word} 団　・　拠点: {stage}",
-base.to_title,タイトルへ戻る,
-base.back_to_base,拠点へ戻る,
-base.close,閉じる,
-base.to_codex,図鑑で見る,
-base.none,まだ無い,
-base.lot,空き地,
-base.lot_of,空き地（{building}）,
-base.lot_note,杭と縄で区切っただけの土地。条件を満たした挑戦が終わると、ここに建つ。,
-base.stage.0,天幕,
-base.stage.1,柵の宿営,
-base.stage.2,木の砦,
-base.stage.3,石の砦,
-base.stage.4,城,
-base.building.training,訓練場,
-base.building.treasury,宝物庫,
-base.building.hall,大広間,
-base.building.watchtower,見張り台,
-base.building.trophy,戦利品の間,
-base.building.library,書庫,
-base.building.record_tower,記録の塔,
-base.building.graveyard,墓地,
-base.building.dig,発掘場,
-base.lock.when,{how}と、建つ,
-base.lock.treasury,名声をためて備品が開くか、先鋒を倒して名品が出回ると、建つ,
-base.lock.hall,「{name}」で挑戦を 1回終え、新しい出自が開くと、建つ,
-base.lock.watchtower,難しさ 0 でクリアして、難しさ 1 が選べるようになると、建つ,
-base.lock.graveyard,団の誰かが倒れると、建つ,
-base.line.training,開いた系統 {n}／{all},
-base.line.treasury,開いた備品と名品 {n}／{all},
-base.line.hall,開いた出自 {n}／{all}・勝った出自 {won},
-base.line.watchtower,選べる難しさ {n}・勝った最高 {best},
-base.line.trophy,飾った戦利品 {n},
-base.line.library,図鑑 {p}%,
-base.line.record_tower,名声 {points}点（{word} 団）,
-base.line.graveyard,墓 {n},
-base.line.dig,掘った断片 {n}／{all}・名声の蓄え {stock},
-base.spot.shield,盾の的,
-base.spot.spear,槍の木人,
-base.spot.bow,弓の的,
-base.spot.rogue,短剣の的,
-base.spot.engineer,工兵の作業台,
-base.training.row,{spot}。職: {jobs},
-base.training.locked,{spot}は、まだ無い。{how}と立つ,
-base.treasury.supplies,備品,
-base.treasury.supplies_text,名声と勲章で開いた備品が、棚に並ぶ。,
-base.treasury.relics,名品,
-base.treasury.relics_text,先鋒を倒して出回るようになった名品。,
-base.treasury.old,遺物,
-base.treasury.old_text,崩れた跡や遺跡で見つかる、古い国の品。,
-base.watch.level,難しさ {n},
-base.watch.won,（勝った最高）,
-base.trophy.serpent,大地を巻く蛇の鱗,
-base.trophy.albrecht,鉄帳のアルブレヒトの帳面,
-base.trophy.kind.calamity,退けた災いの旗,
-base.trophy.kind.named,名のある敵から取った物,
-base.trophy.kind.big,仕留めた大物の首級,
-base.hall.unknown,？？？,
-base.hall.how,まだ旗は無い。{how},
-base.hall.record,"挑戦 {runs}回・クリア {clears}回・{best}・{van}",
-base.hall.best,勝った最高の難しさ {n},
-base.hall.van_yes,先鋒を倒した,
-base.hall.van_no,先鋒はまだ,
-base.hall.table,長机の昔の仲間（{n}人。町の酒場に現れることがある）,
-base.hall.table_empty,まだ誰も座っていない。生きて挑戦を終えた傭兵が、ここに座る。,
-base.hall.friend,{name} {stars} {job},
-base.grave.sub,"墓 {n}（倒れた者は、これまでに {all}人）",
-base.grave.more,"もっと見る（あと {left}）",
-base.grave.blade,剣に食われた者,
-base.grave.old,倒れた所の記録は無い,
-base.grave.none,まだ墓は無い。,
-base.reveal.head,拠点に、新しい物ができた,
-base.reveal.rose,拠点が「{stage}」になった,
-base.reveal.rose_sub,{before}から{stage}へ。世界が広がり、団の名も広がった。,
-base.reveal.built,{building}が建った,
-base.reveal.spot,訓練場に、{spot}が立った,
-base.reveal.shelf,宝物庫の棚が増えた,
-base.reveal.banner,大広間に、「{origin}」の旗が掛かった,
-base.reveal.gold,「{origin}」の旗に、金の縁が付いた,
-base.reveal.watch,見張り台が {n}段になった,
-base.reveal.flag,見張り台の上に、難しさ {n} の旗が立った,
-base.reveal.trophy,戦利品の間に、{name}が飾られた,
-base.reveal.library,書庫の本棚が増えた,
-base.reveal.record_tower,記録の塔が高くなった,
-base.reveal.more,ほか {n}件,
-base.reveal.hint,押すと閉じる,
-guide.help.base.0,傭兵団の拠点,
-guide.help.base.1.0,建物を押すと、中を見る。カーソルを当てると、建物の名前と 1行。,
-guide.help.base.1.1,"空き地: まだ建っていない所。押すと、何で建つかが出る。",
-guide.help.base.1.2,"書庫: 図鑑。記録の塔: 団の記録。発掘場: 遺跡を掘る。戻ると拠点へ。",
-guide.help.base.1.3,"今までに開いた物を、建物として見せる。世界が広がると、拠点も育つ。遊びの強さは変わらない。",
-guide.help.base.1.4,Esc か「タイトルへ戻る」で、タイトルへ。小窓は Esc か右クリックで閉じる。,
-base.dig.tab.dig,発掘,
+ui.title.base,傭兵団の拠点,Company Stronghold
+base.title,傭兵団の拠点,Company Stronghold
+base.band,"{word} 団　・　拠点: {stage}",{word} Company  ·  Stronghold: {stage}
+base.to_title,タイトルへ戻る,Back to Title
+base.back_to_base,拠点へ戻る,Back to Stronghold
+base.close,閉じる,Close
+base.to_codex,図鑑で見る,View in Codex
+base.none,まだ無い,None yet
+base.lot,空き地,Empty Lot
+base.lot_of,空き地（{building}）,Empty Lot ({building})
+base.lot_note,杭と縄で区切っただけの土地。条件を満たした挑戦が終わると、ここに建つ。,Land marked off with stakes and rope. Something gets built here when a run that meets the conditions ends.
+base.stage.0,天幕,Tent
+base.stage.1,柵の宿営,Palisade Camp
+base.stage.2,木の砦,Wooden Fort
+base.stage.3,石の砦,Stone Fort
+base.stage.4,城,Castle
+base.building.training,訓練場,Training Ground
+base.building.treasury,宝物庫,Treasury
+base.building.hall,大広間,Great Hall
+base.building.watchtower,見張り台,Watchtower
+base.building.trophy,戦利品の間,Trophy Room
+base.building.library,書庫,Library
+base.building.record_tower,記録の塔,Record Tower
+base.building.graveyard,墓地,Graveyard
+base.building.dig,発掘場,Dig Site
+base.lock.when,{how}と、建つ,Built when {how}
+base.lock.treasury,名声をためて備品が開くか、先鋒を倒して名品が出回ると、建つ,"Built when Renown unlocks a Supply, or when defeating a Vanguard puts Renowned items into circulation"
+base.lock.hall,「{name}」で挑戦を 1回終え、新しい出自が開くと、建つ,"Built when you finish a run with ""{name}"" and a new Origin unlocks"
+base.lock.watchtower,難しさ 0 でクリアして、難しさ 1 が選べるようになると、建つ,Built when you clear Hardship 0 and Hardship 1 becomes available
+base.lock.graveyard,団の誰かが倒れると、建つ,Built when someone in the Company falls
+base.line.training,開いた系統 {n}／{all},Lines unlocked {n}/{all}
+base.line.treasury,開いた備品と名品 {n}／{all},Supplies and Renowned items unlocked {n}/{all}
+base.line.hall,開いた出自 {n}／{all}・勝った出自 {won},Origins unlocked {n}/{all} · Origins won {won}
+base.line.watchtower,選べる難しさ {n}・勝った最高 {best},Hardships available {n} · Best win {best}
+base.line.trophy,飾った戦利品 {n},Trophies displayed {n}
+base.line.library,図鑑 {p}%,Codex {p}%
+base.line.record_tower,名声 {points}点（{word} 団）,Renown {points} pts ({word} Company)
+base.line.graveyard,墓 {n},Graves {n}
+base.line.dig,掘った断片 {n}／{all}・名声の蓄え {stock},Fragments dug {n}/{all} · Renown stock {stock}
+base.spot.shield,盾の的,Shield Target
+base.spot.spear,槍の木人,Spear Dummy
+base.spot.bow,弓の的,Archery Target
+base.spot.rogue,短剣の的,Dagger Target
+base.spot.engineer,工兵の作業台,Engineer's Workbench
+base.training.row,{spot}。職: {jobs},{spot}. Jobs: {jobs}
+base.training.locked,{spot}は、まだ無い。{how}と立つ,No {spot} yet. It goes up when {how}
+base.treasury.supplies,備品,Supplies
+base.treasury.supplies_text,名声と勲章で開いた備品が、棚に並ぶ。,Supplies unlocked with Renown and Medals line the shelves.
+base.treasury.relics,名品,Renowned Items
+base.treasury.relics_text,先鋒を倒して出回るようになった名品。,Renowned items that came into circulation after defeating a Vanguard.
+base.treasury.old,遺物,Relics
+base.treasury.old_text,崩れた跡や遺跡で見つかる、古い国の品。,"Goods of the Old Kingdom, found in collapsed sites and ruins."
+base.watch.level,難しさ {n},Hardship {n}
+base.watch.won,（勝った最高）,(best win)
+base.trophy.serpent,大地を巻く蛇の鱗,Scale of the Coiling Serpent
+base.trophy.albrecht,鉄帳のアルブレヒトの帳面,Ledger of Albrecht the Iron Book
+base.trophy.kind.calamity,退けた災いの旗,Banner of a Calamity repelled
+base.trophy.kind.named,名のある敵から取った物,Taken from a named enemy
+base.trophy.kind.big,仕留めた大物の首級,Head of a great beast
+base.hall.unknown,？？？,???
+base.hall.how,まだ旗は無い。{how},No banner yet. {how}
+base.hall.record,"挑戦 {runs}回・クリア {clears}回・{best}・{van}",Runs {runs} · Clears {clears} · {best} · {van}
+base.hall.best,勝った最高の難しさ {n},Best Hardship won {n}
+base.hall.van_yes,先鋒を倒した,Vanguard defeated
+base.hall.van_no,先鋒はまだ,Vanguard not yet defeated
+base.hall.table,長机の昔の仲間（{n}人。町の酒場に現れることがある）,Old comrades at the long table ({n}. They may turn up at town taverns)
+base.hall.table_empty,まだ誰も座っていない。生きて挑戦を終えた傭兵が、ここに座る。,No one is seated yet. Mercenaries who finish a run alive sit here.
+base.hall.friend,{name} {stars} {job},{name} {stars} {job}
+base.grave.sub,"墓 {n}（倒れた者は、これまでに {all}人）",Graves {n} ({all} fallen so far)
+base.grave.more,"もっと見る（あと {left}）",Show more ({left} left)
+base.grave.blade,剣に食われた者,Devoured by the blade
+base.grave.old,倒れた所の記録は無い,No record of where they fell
+base.grave.none,まだ墓は無い。,No graves yet.
+base.reveal.head,拠点に、新しい物ができた,Something new at the Stronghold
+base.reveal.rose,拠点が「{stage}」になった,"The Stronghold became a ""{stage}"""
+base.reveal.rose_sub,{before}から{stage}へ。世界が広がり、団の名も広がった。,"From {before} to {stage}. The world grew, and so did the Company's name."
+base.reveal.built,{building}が建った,The {building} was built
+base.reveal.spot,訓練場に、{spot}が立った,A {spot} went up at the Training Ground
+base.reveal.shelf,宝物庫の棚が増えた,The Treasury gained a shelf
+base.reveal.banner,大広間に、「{origin}」の旗が掛かった,"The banner of ""{origin}"" now hangs in the Great Hall"
+base.reveal.gold,「{origin}」の旗に、金の縁が付いた,"The banner of ""{origin}"" gained a gold border"
+base.reveal.watch,見張り台が {n}段になった,The Watchtower is now {n} levels high
+base.reveal.flag,見張り台の上に、難しさ {n} の旗が立った,A Hardship {n} flag flies atop the Watchtower
+base.reveal.trophy,戦利品の間に、{name}が飾られた,{name} is on display in the Trophy Room
+base.reveal.library,書庫の本棚が増えた,The Library gained a bookshelf
+base.reveal.record_tower,記録の塔が高くなった,The Record Tower grew taller
+base.reveal.more,ほか {n}件,{n} more
+base.reveal.hint,押すと閉じる,Press to close
+guide.help.base.0,傭兵団の拠点,Company Stronghold
+guide.help.base.1.0,建物を押すと、中を見る。カーソルを当てると、建物の名前と 1行。,Press a building to look inside. Hover for its name and a line about it.
+guide.help.base.1.1,"空き地: まだ建っていない所。押すと、何で建つかが出る。",Empty Lot: not built yet. Press to see what builds it.
+guide.help.base.1.2,"書庫: 図鑑。記録の塔: 団の記録。発掘場: 遺跡を掘る。戻ると拠点へ。",Library: the Codex. Record Tower: Company Records. Dig Site: dig the ruins. Going back returns you to the Stronghold.
+guide.help.base.1.3,"今までに開いた物を、建物として見せる。世界が広がると、拠点も育つ。遊びの強さは変わらない。",Shows what you've unlocked so far as buildings. The Stronghold grows as the world opens up. It doesn't change how strong you are.
+guide.help.base.1.4,Esc か「タイトルへ戻る」で、タイトルへ。小窓は Esc か右クリックで閉じる。,"Esc or ""Back to Title"" returns to the title. Close popups with Esc or right-click."
+base.dig.tab.dig,発掘,Dig
 base.dig.wip,"発掘場は、現在開発中のようだ","The dig site seems to be under construction"
 base.dig.wip_note,"人足たちが道具を運び込んでいる。掘り始めるのは、まだ先らしい。","Workers are hauling tools in. Digging will start some time later."
-base.dig.tab.story,古い国の物語,
+base.dig.tab.story,古い国の物語,Tales of the Old Kingdom
