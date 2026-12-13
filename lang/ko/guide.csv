@@ -1,0 +1,576 @@
+key,ko
+glossary.energy.name,에너지
+glossary.energy.text,카드를 쓰기 위한 힘. 매 턴 3으로 돌아온다(늘려 주는 것도 있다). 용병단 전체가 공유한다.
+glossary.cost.name,비용
+glossary.cost.text,카드를 쓰는 데 드는 에너지.
+glossary.reach.name,사거리
+glossary.reach.text,"공격이 상대 대열의 몇 번째까지 닿는지. 사거리 1은 선두만, 2는 2번째까지, 원거리는 누구에게나 닿는다."
+glossary.ranged.name,원거리
+glossary.ranged.text,상대 대열의 누구든 노릴 수 있다.
+glossary.all_enemies.name,전체
+glossary.all_enemies.text,적 전원에게 효과가 있다.
+glossary.front.name,선두
+glossary.front.text,대열의 맨 앞. 사거리 1의 공격은 여기에만 닿는다.
+glossary.targets_rear.name,후방 노림
+glossary.targets_rear.text,대열의 맨 뒤에 있는 용병을 노린다. 사거리나 위치에 상관없이 닿는다.
+glossary.attack_all.name,전체 공격
+glossary.attack_all.text,살아 있는 용병 전원을 공격한다. 대신 맞기로는 막을 수 없다.
+glossary.reposition.name,자리 바꾸기
+glossary.reposition.text,옆의 용병과 자리를 바꾼다. 에너지를 1 쓴다. 적은 위치를 노리므로 노려지는 용병을 바꿀 수 있다. 무뢰배가 관련될 때는 1명당 1턴에 1회 무료(몸놀림). 카드를 드래그해 다른 용병의 카드에 겹치면 그 위치로 들어간다. 에너지는 옆과 연달아 바꾼 만큼 든다.
+glossary.block.name,방어도
+glossary.block.text,공격 피해를 수치만큼 막는다. 자신의 턴이 오면 사라진다.
+glossary.armor.name,장갑
+glossary.armor.text,"방어도 다음으로 피해를 막는다. 전투 후에도 줄어든 채 다음 전투로 이어진다. 마을·휴식처는 최대치까지, 야영은 50%까지 수리할 수 있다(장갑 1당 골드 1). 적의 장갑은 전투마다 원래대로 돌아온다. 독과 관통에는 효과가 없다."
+glossary.repair.name,수리
+glossary.repair.text,"줄어든 장갑을 골드로 고친다. 장갑 1당 골드 1. 마을·휴식처는 최대치까지, 야영은 1회에 1명의 최대 장갑의 50%까지 고칠 수 있다. 용병단 칸 위의 ""전원 수리""나 용병 카드의 장갑 수치를 누른다. 옵션으로 출발할 때 자동으로 고칠 수 있다. 자동 수리는 빚을 지지 않는다."
+glossary.sturdy.name,견고
+glossary.sturdy.text,받는 공격 피해를 1타마다 수치만큼 줄인다.
+glossary.pierce.name,관통
+glossary.pierce.text,방어도와 장갑을 무시하고 HP에 들어간다.
+glossary.enemy_kind.name,적의 유형
+glossary.enemy_kind.text,적의 싸움 방식을 나타내는 표시. 적 카드의 이름 아래에 1체당 1~2개 나온다(중장·방패잡이·무리·대형·민첩·호출자·재생·가시·지휘·노래꾼의 10가지). 지도의 행선지에도 많은 유형이 표시된다.
+glossary.stacking.name,배율의 중첩
+glossary.stacking.text,○배가 겹치면 늘어나는 몫을 합산한다. 20에 2배와 1.5배라면 20 ＋ 20 ＋ 10 ＝ 50(원래 수치는 ＋N을 더한 수). 갑옷 분쇄·방패 분쇄도 늘어나는 몫에 더한다. 약화·취화 등 줄어드는 것만 마지막에 곱한다.
+glossary.armor_break.name,갑옷 분쇄
+glossary.armor_break.text,장갑에 1.5배 피해를 준다. 장갑이 막을 수 있는 양은 3분의 2가 된다.
+glossary.shield_break.name,방패 분쇄
+glossary.shield_break.text,방어도에 1.5배 피해를 준다. 방어도가 막을 수 있는 양은 3분의 2가 된다. 다 깎고 남은 몫은 평소대로 장갑과 HP로 들어간다.
+glossary.slip_through.name,통과
+glossary.slip_through.text,방어도를 무시하고 맞는다. 망령이 쓴다. 장갑은 효과가 있다.
+glossary.shred_armor.name,장갑 깎기
+glossary.shred_armor.text,맞은 용병의 장갑을 공격의 30% 정도 추가로 줄인다. 줄어든 장갑은 전투 후에도 수리할 때까지 줄어든 채다.
+glossary.single_hit.name,단발
+glossary.single_hit.text,카드 1장으로 1체에게 1회만 맞히는 공격.
+glossary.first_hit.name,첫 공격
+glossary.first_hit.text,이번 턴에 용병이 아직 공격하지 않았으면 피해가 늘어난다. 다른 용병의 공격은 세지 않는다.
+glossary.windup.name,힘 모으기
+glossary.windup.text,"적이 힘을 모아 다음 차례에 큰 행동을 펼친다. 머리 위에 ""힘 모으는 중""이라고 나온다. 이번 차례 안에 1타로 ""경직"" 수치 이상의 피해를 HP에 넣으면 무너져 멈춘다. 무엇을 펼칠지는 예고에 커서를 올리면 나온다. ""납 추""를 단 카드 등은 맞히면 반드시 경직시킨다. 내려찍기는 힘을 모으는 상대에게 강하다. 합계 피해는 세지 않는다."
+glossary.stagger.name,경직
+glossary.stagger.text,"힘을 모으는 적의 자세를 무너뜨려 모은 행동을 없앤다. 이번 차례 안에 1타로 정해진 수치 이상의 피해를 HP에 넣으면 일어난다. 무너진 적은 다음 차례를 쉰다. 수치는 최대 HP의 20~40%이며, 머리 위에 ""1타 N이면 무너짐""이라고 나온다. 납 추를 단 카드 등은 맞히면 반드시 경직시킨다. 합계 피해는 세지 않고, 맞혀도 수치는 줄지 않는다."
+glossary.scales_with_star.name,★에 따라 증감
+glossary.scales_with_star.text,"동료가 쓰러졌을 때 발동하는 것은 쓰러진 동료의 ★에 따라 크기가 바뀐다. ★1 50%·★2 75%·★3 100%(적힌 수치)·★4 150%·★5 200%(올림). 호위 의뢰인과, 해골이 된 자가 다시 쓰러졌을 때는 세지 않는다."
+glossary.acts_twice.name,2회 행동
+glossary.acts_twice.text,한 차례에 행동을 2개 연달아 한다. 예고가 2개 나온다. 힘을 모으는 차례는 1개뿐.
+glossary.veterans_grit.name,고참의 오기
+glossary.veterans_grit.text,"쓰러질 피해를 받아도 HP 1로 버틴다. ★3 이상의 용병이 1전투에 1번만. 2번째는 쓰러지며, HP 1일 때는 발동하지 않는다."
+glossary.formation.name,대열
+glossary.formation.text,"우리 턴 시작 시 살아 있는 용병이 4명 이상이면 뽑는 장수 ＋1, 5명 이상이면 추가로 에너지 ＋1. 인원이 줄면 다음 턴부터 줄어든다."
+glossary.fatigue.name,피로
+glossary.fatigue.text,"손패를 막기만 하는 카드. 뽑을 더미를 다시 섞을 때마다 1장 늘고, 전투가 끝나면 사라진다.\n덱의 절반 이상이 피로가 되면 ""녹초"": 피로를 뽑을 때마다 선두의 용병이 HP를 잃는다. 잃는 양은 다시 섞을 때마다 늘고, 막을 수 없다."
+glossary.exhaust.name,소멸
+glossary.exhaust.text,사용하면 전투가 끝날 때까지 전장에서 사라진다.
+glossary.draw.name,뽑기
+glossary.draw.text,뽑을 더미에서 카드를 손패에 더한다. 뽑을 더미가 떨어지면 버린 더미를 다시 섞는다(피로 ＋1). 손패는 10장까지.
+glossary.draw_pile.name,뽑을 더미
+glossary.draw_pile.text,앞으로 뽑을 카드. 떨어지면 버린 더미에 피로를 1장 더해서 다시 섞는다.
+glossary.leader.name,두목
+glossary.leader.text,보스전 적의 우두머리. 쓰러뜨리면 다른 적이 남아 있어도 승리.
+glossary.elite.name,정예
+glossary.elite.text,"한 단계 위의 적으로, 최대 HP가 많다. 왕관의 힘을 가진다."
+glossary.crown.name,왕관
+glossary.crown.text,정예가 가진 특별한 힘. 지도 장수만큼 붙는다. 3장째 후반부터는 일반 적도 1체만 1개를 가진다.
+glossary.silenced.name,침묵
+glossary.silenced.text,큰 적의 부위가 HP 1에서 멈춘다. 쓰러진 적과 같은 취급이 된다. 일어나지 않는다.
+glossary.merit.name,전공
+glossary.merit.text,"전투에서 살아남으면 얻는다. 쌓이면 야영에서 승진할 수 있다. 승리로 나눠 줄 수 있는 전공은 1회 야영에서 1명당 3까지. 남은 건 다른 사람에게 나누고, 그래도 남으면 다음 야영으로 넘어간다."
+glossary.promotion.name,승진
+glossary.promotion.text,"전공을 써서 용병의 단계(★)를 올린다. 카드의 수치가 늘고, 길·카드·기술·특성을 고른다. 일당도 오른다. 미뤄도 전공은 쌓인 채라 나중에 승진할 수 있다."
+glossary.drill.name,단련
+glossary.drill.text,전공을 써서 ★5 용병의 체력·솜씨·갑옷 중 하나를 늘린다. 필요한 전공은 10·12·14…로 1회마다 2씩 는다. 횟수 상한은 없다.
+glossary.path.name,길
+glossary.path.text,★2가 될 때 고르는 용병의 성장 방향. 이후의 카드·기술·특성은 모두 고른 길에서 나온다. 길을 고르면 공격 기본 카드 1장이 그 길의 기본 카드로 바뀐다.
+glossary.technique.name,기술
+glossary.technique.text,★3에서 고르는 길마다의 강한 카드. ★5에서 완성형이 된다.
+glossary.gear_technique.name,장비 기술
+glossary.gear_technique.text,명품 장비가 가진 기술. 주인의 발밑 버튼으로 1전투에 1회 사용한다. 사용하면 버튼이 흐려진다. 에너지는 쓰지 않는다.
+glossary.perk.name,특성
+glossary.perk.text,"★4와 ★5에서 고르는, 항상 효과가 있는 힘. 이 밖에 길마다 정해진 ""길의 특성""이 ★3에서 붙고 ★4·★5에서 강해진다(우클릭으로 ★별 수치)."
+glossary.trait.name,소질
+glossary.trait.text,타고난 개성. 좋은 것도 나쁜 것도 있다.
+glossary.background.name,경력
+glossary.background.text,용병이 되기 전의 일. 가져온 카드를 1장 가진다(비용 0·소멸). 사냥꾼은 짐승에게 강한 등 작은 이점을 가진 경력도 있다.
+glossary.tavern.name,주점
+glossary.tavern.text,골드를 내고 야영의 후보보다 좋은 용병을 고용할 수 있다. 마을에 있으며 항상 3명이 있다. 교체는 교체용 비품이나 일회용 물품이 있을 때만.
+glossary.veteran_for_hire.name,실력자
+glossary.veteran_for_hire.text,"주점에 있는, 층의 기준보다 한 단계 위의 용병. 좋은 소질을 2개 가진다. 고용비는 야영에서 같은 ★을 고용할 때의 가장 비싼 값(일반 후보의 1.4배). 나쁜 소질은 가지지 않는다."
+glossary.old_friend.name,옛 동료
+glossary.old_friend.text,"이전 도전을 살아서 마친 용병. 가끔 주점에 있다. 단계는 이전 그대로(지도마다 상한 있음). 좋은 소질만 가지며, 고용비는 보통의 60%."
+glossary.named_mercenary.name,이름난 용병
+glossary.named_mercenary.text,이름과 내용이 항상 같은 용병. 가끔 주점에 있다. 소질과 경력 대신 전용 힘과 카드를 가진다.
+glossary.epithet.name,별명
+glossary.epithet.text,싸움 중의 사건으로 붙는 호칭. 1명에 1개.
+glossary.wage.name,일당
+glossary.wage.text,싸우는 곳으로 향할 때마다 전원 몫을 지불하는 골드.
+glossary.gear.name,장비
+glossary.gear.text,"주인의 수치를 바꾼다. 용병 1명에게 무기와 갑옷을 1개씩 가지게 할 수 있다. 무기는 계통으로, 갑옷은 무게(경·중·중장)로 가질 수 있는 자가 정해진다. 명품의 기술은 무기와 갑옷 양쪽의 것을 쓸 수 있다. 상점에서 사거나 장비를 가진 적을 쓰러뜨려 얻는다."
+glossary.fitting.name,개조
+glossary.fitting.text,"적이 떨어뜨리는 작은 부품(소재). 카드 1장에 1개 붙이거나 판다. 강한 적일수록 좋은 등급의 것을 떨어뜨린다(★1은 보통, ★5와 정예는 상질과 명품). 마을 상점에서도 판다."
+glossary.loot.name,팔기만 하는 물건
+glossary.loot.text,"적이 떨어뜨리는, 팔기 위한 물건(모피·약탈품·부장품 등). 마을에서는 제값, 야영에서는 그 60%에 팔린다. 카드에는 붙일 수 없다."
+glossary.faction_strength.name,세력의 특기
+glossary.faction_strength.text,"세력마다 벌 수 있는 것이 다르다. 인간 병사는 장비가 잘 나온다. 산적은 쓰러뜨리면 골드를 떨어뜨리지만 계약금은 적은 편. 짐승은 소재와 팔 물건이 많다. 북방민은 약탈품 팔 물건. 녹색 피부와 이단의 무리는 소재가 많다. 언데드는 물건이 적지만 계약금이 높다. 지도의 싸우는 행선지 오른쪽 위에 표시가 나온다. 인간 이외(짐승·녹색 피부·언데드)는 ★1·★2의 HP가 10% 많지만, 이기면 수입이 좋다. 짐승은 ""해체""로 가죽과 고기 값, 모피나 소재가 1개 더. 녹색 피부는 ""토벌의 증표""로 다음 마을에서 포상금. 언데드는 ""부장품""으로 골드나 옛 장비 ""무덤의 물건""."
+glossary.victory_spoils.name,승리 시 이득
+glossary.victory_spoils.text,"인간 이외의 세력에게 이기면 자동으로 들어온다. 짐승은 ""해체"": 쓰러뜨린 1체마다 가죽과 고기 값이 들어오고, 모피나 소재가 1개 더. 녹색 피부는 ""토벌의 증표"": 1체마다 1개, 다음 마을에서 포상금. 언데드는 ""부장품"": 60%로 골드, 40%로 옛 장비 ""무덤의 물건"". 인간 세력에게는 항복이 있다. 지도의 짐승·녹색 피부 계약은 계약금 옆에 예상치(""＋N 해체"" ""＋N 토벌의 증표"")가 나온다."
+glossary.barrow_goods.name,무덤의 물건
+glossary.barrow_goods.text,언데드의 부장품과 해골·무덤의 자의 소지품에서 나오는 옛 장비. 같은 등급의 물건보다 조금 강하지만 버릇(조건이나 불리한 점)이 1개 있다. 상점·보물상자에서는 나오지 않는다.
+glossary.trade_goods.name,교역품
+glossary.trade_goods.text,"마을에서 싸게 사서 비싸게 사는 마을에서 파는 물건(소금·보리·모피·고철·술·약초·이국의 천). 마을 이름으로 싼 물건을 알 수 있다. 다른 물건도 마을마다 값이 조금 다르다(±25%). 실을 수 있는 건 6개까지(큰 짐수레로 10). 가득 찼을 때는 오래된 짐을 팔고 바꿔 실을 수 있다. 야영이면 마을의 60%, 마을이면 그 마을의 값으로 판다. 이전 지도에서 얻은 물건은 다음 지도의 마을에서는 어디서 팔든 10% 비싸다. 적도 떨어뜨린다. 산적에게서 도망치면 1개를 도둑맞는다."
+glossary.job.name,의뢰
+glossary.job.text,"마을 주점의 게시물로 받는 일(현상범·생포·호위·운반·토벌·조사·방어·용병 대여·구출·일대일 대결·더러운 일). 가질 수 있는 건 2개까지, 한 마을에서 받을 수 있는 건 1장까지. 기한은 받은 마을을 떠나서 마을에 2번 도착할 때까지. 조건을 채우면 그 자리에서 보수가 온다. 선금이 있는 의뢰(운반·호위·방어·구출)를 스스로 그만두면 ""약속을 깬 용병단""이 된다. 깰 때마다 벌이 겹친다(의뢰를 받을 수 없는 마을·마을 물가 1.5배·의뢰를 받을 수 없음·마을에 들어갈 때마다 경비병). 구출의 인질은 적 대열의 2번째에 묶여 있다. 전체 공격이나 움직이는 효과는 인질에게도 맞는다. 적을 전부 쓰러뜨리고 인질이 살아 있으면 성공. 더러운 일은 선금이 없고, 손을 댄 시점에 벌이 붙는다. 1체를 노리는 공격으로는 인질을 고를 수 없다. 실패해도 벌은 없다."
+glossary.retreat.name,도망치기
+glossary.retreat.text,적에게 1턴 동안 마음대로 맞은 뒤 전투를 빠져나간다. 패배 취급이며 계약금·전공·적의 소지품은 들어오지 않는다. 보스전과 일대일 대결에서는 도망칠 수 없다.
+glossary.surrender.name,항복
+glossary.surrender.text,인간 적(병사·산적·북방민·이단의 무리·왕국군)이 마지막 1체이고 HP 3 이하가 되면 항복한다. 몸값(다음 마을에서 골드)·벗겨 먹기(장비·골드)·고용·놓아주기(명성과 샛길 1개) 중에서 고른다. 천 감은 자루·날 죽인 검·곤봉 등은 마지막 1체를 HP 1에서 멈춘다. 항복은 지도 1장에 2회까지(마을 의뢰의 생포는 별도). 두목과 거울의 용병단은 항복하지 않는다.
+glossary.supply.name,비품
+glossary.supply.text,용병단이 가지고 있기만 해도 계속 효과가 있다. 팔 수 없다.
+glossary.consumable.name,일회용 물품
+glossary.consumable.text,"사용하면 후보를 1회 교체할 수 있는 물건(얼굴마담 사례금·행상 부절·수련 사례·모병 포고문). 마을의 주점·상점·수련장이나 야영의 고용 카드에서 ""사용"" 버튼이 나온다. 쓰면 없어진다. 몇 개든 가질 수 있다. 일부 마을 상점(재고 있음)이나 보물상자·사건·적의 짐에서 얻는다. 판매가는 구매가의 절반."
+glossary.pouch.name,도구 주머니
+glossary.pouch.text,"전투 중에 에너지 없이 쓸 수 있는 물건을 넣는 주머니. 3개까지 들어간다. 자신의 턴에 눌러서 쓴다. 전투 승리 후·보물상자·마을 상점에서 얻는다. 수치는 ★로 늘지 않으며, 다음 도전으로 이어지지 않는다."
+glossary.grade.name,등급
+glossary.grade.text,"물건의 희귀함과 강함. 보통·양품·상질·명품·일품·유물의 6가지이며, 유물이 가장 위. 이름의 색과 테두리 모양으로 알 수 있다."
+glossary.relic.name,유물
+glossary.relic.text,"등급의 최상위(빨강). 천 년 전의 물건으로, 용병단의 규칙 자체를 바꾸는 힘을 가진다. 보통의 상점·보물상자·적에게서는 나오지 않는다."
+glossary.duel.name,일대일 대결
+glossary.duel.text,아군 1명과 적 1체로 싸운다. 카드는 나간 용병의 몫뿐. 마을 의뢰의 일대일 대결은 져도 HP 1로 남는다. 사건의 일대일 대결은 지면 쓰러진다. 둘 다 도망칠 수 없다.
+glossary.debt.name,빚
+glossary.debt.text,소지금은 한도까지 마이너스가 될 수 있다. 골드가 들어오면 먼저 적자가 메워진다.
+glossary.interest.name,이자
+glossary.interest.text,적자인 채로 싸우는 곳으로 향할 때마다 적자의 15%(최저 2)가 적자에 더해진다.
+glossary.credit.name,신용
+glossary.credit.text,적자인 동안 마을의 물건·치료·고용비가 20% 비싸다.
+glossary.treatment.name,치료
+glossary.treatment.text,"마을에서 골드를 내고 HP를 최대치까지 되돌린다. 잃은 HP 1당 1장째는 골드 2, 2장째는 3, 3장째부터는 4. 야영이나 휴식처에서는 할 수 없다."
+glossary.collection.name,추심
+glossary.collection.text,적자가 한도에 닿으면 다음에 야영을 떠날 때 추심꾼이 온다.
+glossary.pay.name,계약금
+glossary.pay.text,전투에 이기면 받는 골드.
+glossary.renown.name,명성
+glossary.renown.text,도전이 끝날 때마다 들어오는 점수. Lv이 오르면 비품이나 왕관이 나돌게 된다.
+glossary.calamity.name,재앙
+glossary.calamity.text,도전마다의 적. 지도 3장의 끝에 재앙의 우두머리가 있다.
+glossary.wasting.name,잠식
+glossary.wasting.text,우리 턴이 끝날 때마다 전원이 최대 HP의 몇 %를 잃는다. 턴마다 늘어난다. 막을 수 없다.
+glossary.condition.name,조건
+glossary.condition.text,"""~이면"", ""~있으면""은 조건. 갖춰지면 강해지고, 손패에서 초록색으로 빛난다."
+glossary.moved.name,움직여짐
+glossary.moved.text,받는 공격 피해 ＋2(공격 카드 1장당 1회). 이번 턴에 우리 카드나 기술로 밀기·당기기·맞바꾸기로 위치가 바뀐 적에게 붙는다. 밀려난 적도 포함된다. 턴 종료 시 사라진다. 앞의 적이 쓰러져서 당겨진 것은 포함되지 않는다.
+glossary.staggered.name,경직됨
+glossary.staggered.text,"다음 차례를 쉰다. 공격으로 경직된 적에게 붙는다. ""경직시키기 쉬운"" 카드는 경직시킬 가능성이 높다(자세한 건 ""경직"")."
+glossary.stripped.name,갑옷 벗겨짐
+glossary.stripped.text,전투 시작 시 장갑을 가지고 있었고 지금은 장갑이 0인 적. 원래 장갑이 없는 적은 포함되지 않는다.
+glossary.no_guard.name,무방비
+glossary.no_guard.text,"방어도도 장갑도 0인 적. 방어도는 그 적의 턴에 얻는 방어, 장갑은 갑옷 등의 방어. 방어도나 장갑을 먼저 다 깎고 나서 치면 무방비가 된다. 횟수 이야기는 ""무방비 횟수"". 어느 쪽이든 1이라도 남아 있으면 무방비가 아니다."
+glossary.combo.name,연계
+glossary.combo.text,직전에 쓴 카드가 다른 용병의 카드면 갖춰진다. 턴의 첫 카드로는 갖춰지지 않는다.
+glossary.hp_half.name,HP 절반 이하
+glossary.hp_half.text,HP가 최대 HP의 절반 이하. 딱 절반도 포함된다.
+glossary.four_plus.name,4명 이상
+glossary.four_plus.text,지금 살아 있는 단원이 4명 이상(5명이든 6명이든).
+glossary.five_plus.name,5명 이상
+glossary.five_plus.text,지금 살아 있는 단원이 5명 이상(6명이든).
+glossary.behind.name,배후
+glossary.behind.text,자신의 위치(앞에서 몇 번째)가 노리는 적과 같거나 뒤면 갖춰진다. 선두의 적에게는 어디에 있든 갖춰진다. 안쪽의 적에게는 자리 바꾸기로 뒤로 움직이면 갖춰진다. 갖춰진 적에게는 무뢰배의 공격이 어디서든 닿는다. 카드를 잡으면 갖춰지는 적에게 표시가 나온다. 움직였는지는 따지지 않는다.
+glossary.fleet_of_foot.name,날랜 발
+glossary.fleet_of_foot.text,"공격 카드를 쓴 뒤 에너지 없이 바로 뒤의 아군과 자리를 바꿀 수 있다. 1턴에 1회, 발밑에 나오는 ""물러나기""를 누른다. 무뢰배 계통의 규칙. 자리 바꾸기와는 따로 세며, 무뢰배가 관련된 자리 바꾸기도 1턴에 1회 무료. 취소할 수 없다."
+glossary.works.name,설치물
+glossary.works.text,공병의 카드로 전장에 두는 것(울타리·함정·화약통). 수치는 설치한 공병의 단계로 늘어난다. 전투가 끝나면 사라진다. 단원이 아니므로 용병단의 인원·대열·일당·상한에 세지 않는다.
+glossary.fence.name,울타리
+glossary.fence.text,"선두를 노리는 공격을 선두의 용병 대신 받는다(대신 맞기보다 먼저). 우리 대열의 맨 앞에 선다. 동시에 2개까지이며, 2개째는 1개째의 더 앞. HP가 0이면 부서지고, 다 받지 못한 몫은 선두의 용병에게 들어간다. 방패 분쇄·갑옷 분쇄는 2배로 맞는다. 단 이야기는 ""울타리의 단"". 후방 노림·전체 공격·선두보다 뒤를 노리는 공격에는 효과가 없다. 방어도·장갑은 없다."
+glossary.trap.name,함정
+glossary.trap.text,"적 대열의 칸에 두며, 그 칸으로 움직여 멈춘 적에게 걸리고 사라진다. 밀림·당겨짐·좁혀짐·맞바뀜·호출되어 들어옴, 어느 것이든 걸린다. 선두의 적이 쓰러져 뒤가 당겨졌을 때도 움직인 것으로 센다. 적이 없는 빈칸에도 둘 수 있다. 1칸에 1개까지이며, 다시 두면 교체된다. 여러 칸 움직인 적은 멈춘 칸의 함정에만 걸린다. 피해는 방어도와 장갑으로 막을 수 있다."
+glossary.powder_keg.name,화약통
+glossary.powder_keg.text,"터지면 붙인 적과 양옆에 피해를 준다(방어도와 장갑에는 1.5배). 붙인 적에게 공격이나 피해가 맞거나 기폭 카드를 쓰면 터진다. 붙인 적이 무엇으로 쓰러지든 터진다. 적 1체에 1개까지, 통 1개가 터지는 건 1회까지. 자세한 건 ""화약통(자세히)"". 설치만 해서는 터지지 않는다."
+glossary.counter.name,반격
+glossary.counter.text,"공격을 받았을 때 때린 적에게 피해를 돌려준다(길의 기술 ""흘려 넘기기"" ""되받아 베기"" ""농성"" 등). 다음 적의 차례 동안이나 전투 동안 지속된다."
+glossary.finish_off.name,숨통 끊기
+glossary.finish_off.text,"HP가 정해진 비율보다 적은 적을 즉시 쓰러뜨린다(길의 기술 ""자비의 일격""). 보스 두목에게는 효과가 없고, 대신 피해가 2배가 된다."
+glossary.timed.name,시한
+glossary.timed.text,"설치하고 몇 턴 뒤에 효과가 난다. 길의 기술 ""시한의 통""은 2턴 뒤 우리 턴 시작 시 적 전원에게 피해."
+glossary.trick.name,장치
+glossary.trick.text,재앙의 보스와 4장째 관문의 두목이 가진 정해진 방어나 움직임. 카드의 표시에 커서를 올리면 내용이 나온다. 선봉·중간 보스는 결전 두목의 가벼운 판을 가진다. 중간 보스·결전 두목과 원수는 용병단의 싸움 방식에 대한 대책도 1개 가진다(저격·물량 공세·뿌리치기·역린·진형 붕괴). 중간 보스의 대책은 가벼운 판.
+glossary.endure_boss.name,버티기(보스)
+glossary.endure_boss.text,"1턴(우리 차례와 그 뒤의 적 차례)에 잃는 HP가 최대 HP의 50%까지가 된다. 넘은 몫은 사라진다. 보스전의 두목(선봉·중간 보스·결전·4장째 관문. 몸의 부위도)이 가진다. 독이나 가시도 세며, 우리 턴 시작 시 다시 센다. HP 바 위에 앞으로 얼마나 깎을 수 있는지 나온다."
+glossary.oath.name,맹세
+glossary.oath.text,도전 준비에서 자신에게 거는 제약. 끝까지 지켜 클리어하면 훈장. 1개당 명성 ＋10%.
+glossary.aid.name,도움
+glossary.aid.text,"도전 준비에서 고를 수 있는, 쉽게 해 주는 수단. 1개당 명성 −15%. 붙인 도전에서는 난이도의 다음 단계와 맹세의 훈장이 열리지 않는다."
+glossary.taught_card.name,배우는 기술
+glossary.taught_card.text,"어느 계통·어느 길의 용병이든 익힐 수 있는 카드. 마을의 수련장과 여행의 사건에서 배운다. 등급은 보통·상질·명품(명품은 ★3부터). 1명당 2장까지이며, 휴식처에서 깎으면 다시 배울 수 있다. 익힌 용병이 쓰러지면 잃는다."
+glossary.training_yard.name,수련장
+glossary.training_yard.text,"마을에 있다. 배우는 기술이 4장 놓이며, 한 마을에서 2회까지 배울 수 있다. 대가는 골드·소재 2개·짐의 장비 1개·그 용병의 전공 중 하나. 기술의 등급이 오를수록 골드와 전공이 많이 들고, 소재와 장비도 등급 높은 것이 필요하다(장비는 기술과 같은 등급). 맨 위의 ""전직""으로 ★2 이상 용병의 길을 같은 계통의 다른 길로 바꿀 수 있다(골드 90×★)."
+glossary.line_card.name,계통 공통 카드
+glossary.line_card.text,계통(방패·창·활·무뢰배 등)의 어느 길에서든 승진 카드 후보로 나오는 카드.
+glossary.swarm.name,무리
+glossary.swarm.text,용병단 1명당 전원의 공격 피해 ＋1. 녹색 피부 떠돌이의 규칙.
+glossary.lullaby.name,자장가
+glossary.lullaby.text,"노래가 3개 쌓이면 적 전원이 다음 차례를 잠든다. 노래는 우리 턴이 끝날 때마다 1개 쌓인다. 1전투에 1회뿐이며, 노래꾼 아가씨의 ""심호흡하기""로 한 번 더 부를 수 있다. 이단 생존자의 규칙. 노래꾼이 쓰러지면 쌓이지 않는다."
+glossary.pursuers.name,추격대
+glossary.pursuers.text,왕국 탈영병을 쫓는 왕국군과의 전투. 지도 1장에 2개. 이기면 상질 이상의 장비를 반드시 떨어뜨린다.
+glossary.repayment.name,상환
+glossary.repayment.text,지도가 끝날 때마다 빌린 골드를 갚는다(100·150·200). 빚투성이 용병단의 규칙. 못 갚으면 추심 전투가 된다.
+glossary.rest_site.name,휴식처
+glossary.rest_site.text,"6가지(쉬기·단련·깎기·담소·들풀과 사냥감·손질) 중 2개를 고르는 지도의 행선지. 같은 것은 2번 고를 수 없으며, 일당은 지불하지 않는다."
+glossary.set_bones.name,뼈 맞추기
+glossary.set_bones.text,해골 용병 1명의 HP를 최대 HP의 절반만큼 되돌린다. 죽은 자의 용병단이 휴식처에서 고를 수 있다(고를 수 있는 2개 중 1개).
+glossary.notes_head,— 용어 —
+glossary.note_line,{word}: {text}
+glossary.sentence_end,.
+glossary.link_detail,(우클릭으로 자세한 설명)
+glossary.link_list,(우클릭으로 용어 목록의 이 단어로)
+glossary.title,용어
+glossary.search,단어로 찾기
+glossary.close,닫기(F1)
+glossary.list_line,[color=#ffd87a]{word}[/color]　{text}
+glossary.cond_word,【{word}】
+guide.tip.play.title,카드 쓰는 법
+guide.tip.play.text,단장. **①의 카드**를 누르고 상대를 누르면 그놈에게 쓸 수 있다. 왼쪽 아래 **②의 동그란 숫자**가 이번 턴에 쓸 수 있는 몫. 카드 왼쪽 위의 숫자가 쓰는 데 드는 몫이다.
+guide.tip.intent.title,적의 예고
+guide.tip.intent.text,적 머리 위의 표시가 다음에 할 행동이다. 검이면 때리러 온다. 누구를 노리는지는 선으로 알 수 있다.
+guide.tip.end_turn.title,턴 종료
+guide.tip.end_turn.text,"할 수 있는 게 없어지면 오른쪽 아래의 ""턴 종료""다. 쓰지 않은 카드는 버리고 다시 뽑는다."
+guide.tip.block.title,방어 카드
+guide.tip.block.text,방어 카드는 동료 누구에게 써도 된다. 맞을 것 같은 놈에게 붙여 줘라. 다음 차례엔 사라진다.
+guide.tip.reach.title,사거리
+guide.tip.reach.text,검은 선두에만 닿는다. 창은 2번째까지. 활은 어디든 닿는다. 상대도 마찬가지다.
+guide.tip.swap.title,자리 바꾸기
+guide.tip.swap.text,"선두가 못 버티면 옆과 바꿔라. 사이의 ""⇄""다. 다만 한 번 몫의 수가 줄어든다."
+guide.tip.hover.title,모르는 표시
+guide.tip.hover.text,모르는 표시나 말은 커서를 올리면 설명이 나온다. **우클릭하면 더 자세히 나온다.** 뭐든 그렇다.
+guide.tip.loot_mark.title,소지품 표시
+guide.tip.loot_mark.text,표시가 붙은 놈은 물건을 갖고 있다. **마지막에 쓰러뜨린 놈의 물건은 반드시 손에 들어온다.** 원하는 물건을 가진 놈을 마지막에 남겨라.
+guide.tip.reshuffle.title,피로
+guide.tip.reshuffle.text,"더미가 떨어지면 버린 카드를 다시 섞는다. 그때마다 ""피로""가 섞인다. 쓸 수 없는 카드다. 오래 끌수록 불리해진다."
+guide.tip.fallen.title,쓰러진 동료
+guide.tip.fallen.text,……{name}은(는) 돌아오지 않는다. 그 녀석의 카드도 함께 사라진다. 이게 이 일이다.
+guide.tip.armor.title,갑옷
+guide.tip.armor.text,갑옷 입은 놈이다. 장갑 수치만큼 더 때리지 않으면 살에 닿지 않는다. 독은 장갑을 무시한다. **우리 갑옷도 싸움이 끝나도 상한 그대로다.**
+guide.tip.leader.title,우두머리를 노려라
+guide.tip.leader.text,"왕관 표시가 붙은 놈이 우두머리다. **우두머리만 쓰러뜨리면 나머지는 도망친다.** 앞에서부터 무너뜨릴지, 우두머리를 직접 노릴지는 맡기겠다."
+guide.tip.map.title,지도
+guide.tip.map.text,행선지를 골라라. 해골이 많을수록 상대는 강하고 보상도 많다. **처음엔 해골 1개짜리 소규모 전투부터 가는 게 좋다.** 익숙해지면 더 벌 수 있는 곳으로 가라. 보스 앞에는 반드시 쉴 곳이 있다.
+guide.tip.merit.title,전공
+guide.tip.merit.text,살아남은 놈에겐 전공이 붙는다. 남은 몫은 단장이 나눠 줘라. 1명에게 나눠 줄 수 있는 건 1회 야영에 3개까지다. 쌓이면 승진시킬 수 있다.
+guide.tip.promote.title,승진
+guide.tip.promote.text,{name}이(가) 승진할 수 있다. 골드는 들지 않지만 일당이 오른다. 승진할 때마다 무언가를 고르게 된다.
+guide.tip.hire.title,고용
+guide.tip.hire.text,"사람을 늘릴 수 있다. 카드가 늘고 수도 늘어난다. 다만 싸우러 나갈 때마다 전원에게 일당을 낸다. 소지금 오른쪽의 ""일당""이 그거다."
+guide.tip.loot.title,주운 물건
+guide.tip.loot.text,"주운 물건은 누군가에게 들리든가, 카드에 개조하든가, 팔든가다. 팔 거라면 마을이 더 비싸다."
+guide.tip.town.title,마을
+guide.tip.town.text,마을에 도착하면 먼저 주점에서 소문을 주워라. 그다음이 쇼핑이다. 주황색으로 빛나는 물건은 싸다. 수련장에서는 누구든 기술을 배울 수 있다.
+guide.tip.rest.title,휴식처
+guide.tip.rest.text,"쉬든가, 단련하든가, 카드를 깎든가. 담소도, 들풀 캐기도, 무기 손질도 좋다. 고를 수 있는 건 2개다. 상처를 치료하려면 여기서 쉬어라. 마을에서도 꿰매 주지만 골드가 든다."
+guide.tip.event.title,사건
+guide.tip.event.text,무엇을 고를지는 단장이 정해라. 고르기 전에 무슨 일이 일어날지는 보인다. 수지가 안 맞으면 거절하면 된다.
+guide.tip.supply.title,비품
+guide.tip.supply.text,용병단의 소지품이다. 갖고 있기만 해도 계속 효과가 있다. 누가 쓰러져도 없어지지 않는다.
+guide.tip.wipe.title,전멸
+guide.tip.wipe.text,……흔한 이야기다. 용병단은 다시 만들면 된다. 명부는 남는다. 다음엔 조금 더 멀리 갈 수 있다.
+guide.tip.borrow.title,골드가 모자랄 때
+guide.tip.borrow.text,단장. 골드가 모자라도 살 수 있다. 대금업자가 한도까지는 빌려준다. 골드 숫자가 빨개지면 빌리고 있다는 뜻이다.
+guide.tip.debt.title,빚
+guide.tip.debt.text,빌렸군. 기억해 둬라. **싸우러 나갈 때마다 이자가 붙는다. 빌리는 동안은 물건이 비싸다. 한도까지 가면 추심이 온다.** 앞으로 얼마 남았는지는 야영의 골드 옆에 나와 있다.
+guide.tip.collector.title,추심
+guide.tip.collector.text,단장. 슬슬 위험하다. 팔 수 있는 걸 팔든지 다음 싸움에서 벌든지 하지 않으면 추심이 온다.
+guide.tip.heal.title,마을의 치료
+guide.tip.heal.text,마을에선 골드로 상처를 꿰매 준다. **비싸다고.** 신입이라면 새로 고용하는 게 싼 경우도 있다.
+guide.tip.goods.title,팔기만 하는 물건
+guide.tip.goods.text,"그건 쓸 데가 없다. **팔면 골드가 된다.** 마을이면 제값, 야영에선 헐값에 넘어가지만."
+guide.tip.grit.title,고참의 오기
+guide.tip.grit.text,봤냐. 고참은 그렇게 쉽게 뻗지 않는다고. **★3부터는 1전투에 1번만 쓰러지지 않고 버틴다.**
+guide.tip.formation.title,대열
+guide.tip.formation.text,"사람이 모이면 손도 돈다. **4명 이상이면 손패가 1장, 5명 이상이면 에너지도 1개 는다.** 효과가 있는 몫은 이 작은 카드에서 빛난다."
+guide.tip.help.title,도움
+guide.tip.help.text,힘들면 도움을 빌리는 것도 방법이다. 부끄러운 게 아니다.
+guide.tip.gear_skill.title,장비 기술
+guide.tip.gear_skill.text,"{name}의 장비에는 기술이 있다. **그림 오른쪽 끝의 무기나 갑옷 표시를 누르면 1전투에 1번, 수고 없이 쓸 수 있다.** 금색 테두리면 쓸 수 있다. 양쪽에 있으면 표시도 2개다. 결정적인 순간에 써라."
+guide.tip.cond.title,조건 카드
+guide.tip.cond.text,초록색으로 빛나는 카드는 조건이 갖춰져 있다. **지금 쓰면 평소보다 잘 듣는다.** 조건은 카드의 【】 안이다.
+guide.tip.windup.title,힘 모으기와 경직
+guide.tip.windup.text,"저놈, 뭔가 모으고 있다. **큰 거 한 방을 먹이면 무너질지도 모른다.** 머리 위 숫자 이상의 한 방이다. 작은 걸 몇 방 맞혀도 무너지지 않는다. 뭐가 올지는 표시에 커서를 올려 봐라."
+guide.tip.sturdy.title,견고
+guide.tip.sturdy.text,저놈은 단단하다. **1타마다 정해진 만큼 상처가 줄어든다.** 잘게 썰기보다 무거운 일격이다. 독이라면 그대로 들어간다.
+guide.tip.poison.title,독
+guide.tip.poison.text,"독이 퍼졌군. **독은 방어도 갑옷도 무시한다.** 차례가 올 때마다 깎고, 하나씩 옅어진다."
+guide.tip.guard_break.title,방어를 깎는 공격
+guide.tip.guard_break.text,"저놈의 공격은 우리 방어를 깎는다. **방패 분쇄면 방어도가 3분의 2밖에 안 듣고, 갑옷 분쇄면 갑옷도 3분의 2밖에 안 듣는다.** 무엇을 깎는지는 예고 표시로 알 수 있다."
+guide.tip.reach_back.title,후방 공격
+guide.tip.reach_back.text,저놈은 뒤에 있는 놈까지 닿는다. **후방 노림과 전체 공격은 선두를 굳혀도 막을 수 없다.** 뒤에 있는 놈에게도 방어를 돌려라.
+guide.tip.undo_swap.title,자리 바꾸기 취소
+guide.tip.undo_swap.text,"재배치는 카드를 쓰기 전이라면 되돌릴 수 있다. **오른쪽의 ""취소""나 Ctrl＋Z다.** 쓴 수고도 돌아온다."
+guide.tip.rise.title,일어나는 적
+guide.tip.rise.text,아직이다. **저놈은 한 번만 일어난다.** 다음 차례에 절반의 몸으로 일어설 거다.
+guide.tip.elite.title,정예
+guide.tip.elite.text,"{name}은(는) 정예다. **몸이 크고, 이름 앞의 말마다 성가신 버릇을 가진다.** 표시에 커서를 올리면 어떤 버릇인지 알 수 있다."
+guide.tip.flee.title,날랜 발
+guide.tip.flee.text,{name}은(는) 발이 빠르다. **때린 뒤라면 공짜로 한 칸 뒤로 물러날 수 있다.** 물러나면 【배후】 카드가 듣는다.
+guide.tip.fence.title,울타리
+guide.tip.fence.text,"울타리를 세웠군. **선두를 노리는 공격은 먼저 울타리가 받는다.** 후방 노림과 전체 공격은 그냥 지나간다. ""조이기""를 쓰면 고른 울타리가 1단씩 단단해진다."
+guide.tip.trap_keg.title,함정과 화약통
+guide.tip.trap_keg.text,"설치했군. 함정은 칸에 둔다. **적이 그 칸으로 움직이면 물어뜯는다.** 밀고, 당기고, 쓰러뜨려서 당겨지게 해라. 화약통은 두기만 해서는 터지지 않는다. **때리면 양옆째 날아간다.**"
+guide.tip.drill.title,단련
+guide.tip.drill.text,{name}은(는) 더 오를 데가 없다. **★5는 전공으로 체력·솜씨·갑옷을 단련할 수 있다.** 단련할 때마다 필요한 전공은 늘어 간다. 어디를 늘릴지 잘 생각해라.
+guide.tip.tavern.title,주점
+guide.tip.tavern.text,주점엔 솜씨 좋은 놈이 있다. 이름난 놈이나 옛 동료가 얼굴을 비추기도 한다. **손님들의 소문도 들어 둬라. 앞으로의 단서가 된다.**
+guide.tip.rumor.title,소문 표시
+guide.tip.rumor.text,주점에서 들은 소문의 행선지다. **표시된 행선지에는 소문의 보상이 기다리고 있을 거다.** 들를지는 단장이 정해라.
+guide.tip.retreat.title,도망치기
+guide.tip.retreat.text,이길 수 없을 땐 등을 보이는 것도 일이다. **다만 그냥은 안 끝난다.** 도망치기로 하면 적에게 한 번 마음대로 맞는다.
+guide.tip.trade.title,교역
+guide.tip.trade.text,여기 {goods}은(는) 싸다. **{town}이라면 비싸게 팔린다.** 마을 이름을 보면 뭐가 싼지 안다. 실을 수 있는 건 {count}개까지다. 가득 찼을 때 새 짐을 주우면 오래된 짐을 팔고 바꿔 실으면 된다.
+guide.tip.surrender.title,항복
+guide.tip.surrender.text,죽이는 것만이 일이 아니다. **살려서 파는 것도 용병의 벌이다.**
+guide.tip.items.title,일회용 물품
+guide.tip.items.text,"그건 쓰면 없어지는 물건이다. **주점이나 상점, 수련장, 고용 카드, 승진 화면에서 ""사용"" 버튼이 나온다.** 사람이나 물건을 한 번 더 골라 볼 수 있다."
+guide.tip.daze.title,기절
+guide.tip.daze.text,"{name}이(가) 머리를 맞아 비틀거리고 있다. **이번 턴, 그놈의 카드와 장비 기술은 못 쓴다.** 자리 바꾸기와 다른 놈의 방어는 통한다. 다음 차례엔 돌아온다."
+guide.tip.boss_cap.title,버티는 보스
+guide.tip.boss_cap.text,큰 놈은 한 번에 무너지지 않는다. **몇 번이고 두들겨라.**
+guide.tip.repair.title,장갑 수리
+guide.tip.repair.text,"갑옷의 상처는 내버려 두면 다음에 영향을 준다. **마을과 휴식처라면 최대치까지, 야영에서도 절반까지는 고칠 수 있다.** 출발할 때 낼 수 있는 만큼은 알아서 고쳐 둔다."
+guide.tip.quests.title,의뢰
+guide.tip.quests.text,"주점의 게시물은 부탁이다. **망설여지면 일단 받아 둬라. 실패해도 벌은 없다.** 가질 수 있는 건 2개까지, 기한은 마을에 2번 도착할 때까지다. 다만 선금을 받은 일을 스스로 내던지면 약속을 깬 용병단이라 불린다. 더러운 일은 돈은 좋지만 뒤가 무섭다."
+guide.tip.setup_origin.title,출신
+guide.tip.setup_origin.text,"고를 수 있는 출신이 늘었군. 어떤 용병단으로 시작할지는 **왼쪽의 ""출신""에서 고를 수 있다.** 경험을 쌓으면 더 늘어난다."
+guide.tip.setup_band.title,면면과 규칙
+guide.tip.setup_band.text,가운데에 데려갈 면면과 소지금이 나온다. **출신마다 규칙도 있다.** 잘 읽어 둬라.
+guide.tip.setup_level.title,난이도
+guide.tip.setup_level.text,"오른쪽은 난이도다. **위 단계를 고를 수 있게 되었다.** 올릴수록 힘들어지지만, 이기면 또 다음 단계가 열린다."
+guide.tip.setup_help.title,도움과 맹세
+guide.tip.setup_help.text,"익숙해지면 ""도움""{oath}도 봐 둬라. **도움은 도전을 쉽게 해 주지만 받는 명성이 줄어든다.**{oath_more}"
+guide.tip.setup_go.title,출발
+guide.tip.setup_go.text,"정했으면 ""출발""이다. **누르면 당신의 용병단이 시작된다.**"
+guide.tip.grades.title,물건의 등급
+guide.tip.grades.text,"이름의 색과 테두리 모양이 물건의 등급이다. **흰색 보통에서 초록 양품, 파랑 상질, 보라 명품, 금색 일품으로 올라간다.** 위 등급일수록 버릇 있는 힘을 가진다. 그보다 더 위도 어딘가에 있는 모양이다."
+guide.tip.gear_slots.title,무기와 갑옷
+guide.tip.gear_slots.text,"들게 할 수 있는 건 1명에 **무기 1개와 갑옷 1개**다. **무기는 계통에 맞는 것만, 갑옷은 경·중·중장으로 입을 수 있는 자가 정해진다.** 이름 옆의 표를 봐라. 짐 속의 물건을 고른 뒤 칸을 눌러라. 갑옷의 손상은 벗겨서 짐에 넣어도 그대로다."
+guide.tip.relic.title,유물
+guide.tip.relic.text,그건 천 년 전의 물건이다. **유물은 용병단의 규칙 자체를 바꿔 버린다.** 무엇이 바뀌는지는 커서를 올려 잘 읽어 둬라.
+guide.tip.duel.title,일대일 대결
+guide.tip.duel.text,"일대일 대결이다. **나가는 건 {name} 1명, 카드도 그놈 몫뿐이다. 도망칠 길은 없다.** 상대의 예고를 잘 봐라."
+guide.tip.setup_hello.title,인사
+guide.tip.setup_hello.text,"처음 보는 얼굴이군. ……아아, 당신이 새 단장인가. **나는 고참. 이 용병단에 제일 오래 있었다.** 아무것도 모를 테니 한동안 내가 안내해 주지."
+guide.first_fight.border,국경의 소규모 전투
+guide.first_fight.village,마을의 경비병
+guide.first_fight.road,가도의 노상강도
+guide.speaker,고참
+guide.keys.0.0,F11 ／ Alt＋Enter
+guide.keys.0.1,창 모드와 전체 화면(테두리 없음)을 전환
+guide.keys.0.2,모든 화면에서
+guide.keys.1.1,용어 목록 열기·닫기
+guide.keys.1.2,전투·야영·마을·휴식처·지도
+guide.keys.2.1,전투 기록(이번 전투에서 일어난 일)을 연다
+guide.keys.2.2,전투
+guide.keys.3.1,카드 상세(수치 내역) 켜기·끄기
+guide.keys.3.2,전투
+guide.keys.4.0,Ctrl＋Z
+guide.keys.4.1,자리 바꾸기 취소(카드를 쓰기 전에만)
+guide.keys.4.2,전투
+guide.keys.5.0,Shift(누르고 있는 동안)
+guide.keys.5.1,커서를 올려 나온 설명이 사라지지 않고 남는다
+guide.keys.5.2,전투
+guide.keys.6.0,← ／ →
+guide.keys.6.1,탭 전환
+guide.keys.6.2,도전의 마지막 화면
+guide.keys.7.0,우클릭
+guide.keys.7.1,고른 카드나 기술을 다시 고른다(대상을 고르기 전)
+guide.keys.7.2,전투
+guide.keys.8.0,우클릭
+guide.keys.8.1,자세한 설명(카드·비품·장비·개조·적·상태 표시 등. 나오는 용어의 의미도)을 연다. 다시 우클릭하거나 Esc로 닫는다
+guide.keys.8.2,모든 화면에서
+guide.keys.9.0,클릭 ／ Enter ／ 스페이스
+guide.keys.9.1,내레이션이나 보스 등장을 넘긴다(휠로는 넘기지 않는다). 보물상자가 열리는 동작이나 전공 막대·승리 화면의 동작을 건너뛴다
+guide.keys.9.2,내레이션·보스 등장·보물상자·전투 결과
+guide.keys.10.1,지금 있는 곳에서 그 행선지까지의 경로를 빛나게 한다. 다시 우클릭·바깥 클릭·Esc로 사라진다
+guide.keys.10.2,지도(행선지 카드)
+guide.help.title.0,시작 화면
+guide.help.title.1.0,시작: 새 도전을 시작한다(출신·난이도 선택). 이어하기: 진행 중인 도전을 계속한다.
+guide.help.title.1.1,플레이 방법: 고참의 가르침을 다시 읽는다. 용병단 기록: 지금까지의 도전을 본다. 용병단 거점: 해금한 것을 건물로 본다(도감은 서고에서).
+guide.help.title.1.2,"옵션: 음량, 연출 속도, 안내 표시 여부, 조작 목록, 기록 백업."
+guide.help.setup.0,도전 준비
+guide.help.setup.1.0,왼쪽의 출신을 누르면 처음의 용병단이 바뀐다. 가운데에 면면과 소지금이 나온다. 바로 앞의 출신으로 도전을 1회 마치면 다음 출신이 열린다. 명성 비축을 지불해도 열 수 있다.
+guide.help.setup.1.1,"◀ ▶로 난이도를 바꾼다(클리어하면 다음을 고를 수 있다). ""그때까지의 규칙""으로 적용되는 규칙 목록이 열린다."
+guide.help.setup.1.2,"""도움(N)"", ""맹세(N)""를 누르면 고르는 작은 창이 열린다(맹세는 한 번 클리어하면 세울 수 있다). 설명은 커서를 올리면 나온다."
+guide.help.setup.1.3,"""출발""로 도전이 시작된다."
+guide.help.map.0,지도
+guide.help.map.1.0,"행선지를 누르면 오른쪽 칸에 고정된다. ""여기로 향한다""나 빠르게 2번 누르면 나아간다."
+guide.help.map.1.1,행선지에 커서를 올리면 오른쪽에 내용이 나온다(적의 면면은 가까이 오면 보인다).
+guide.help.map.1.2,"지도는 마우스 휠로 위아래로 넘길 수 있다. 아래가 입구, 위가 종점."
+guide.help.map.1.3,"오른쪽 칸: 야영 열기(장비·배치·승진·고용), 덱 보기, 장부 보기. 받은 마을 의뢰도 여기 나온다(그만둘 수도 있다)."
+guide.help.map.1.4,F1: 용어 목록.
+guide.help.map.1.5,행선지를 우클릭하면 지금 있는 곳에서 거기까지의 경로가 빛난다(다시 우클릭·바깥 클릭·Esc로 사라진다). 카드 위의 작은 표시를 우클릭하면 이전처럼 자세한 설명.
+guide.help.camp.0,야영·마을·휴식처
+guide.help.camp.1.0,"용병 카드(버튼이 없는 곳)를 좌클릭이나 우클릭하면 설명 칸에 수치와 카드가 나온다(""고용"" 후보도 마찬가지). 다시 누르기·다른 곳 누르기·Esc로 닫는다."
+guide.help.camp.1.1,"용병 카드의 버튼: 전공 나눠 주기, 승진, 앞으로(자리 바꾸기), 해고. 고용 후보는 ""고용""."
+guide.help.camp.1.2,"위의 버튼: 장비(1명에 무기와 갑옷 1개씩. 교체와 매각), 개조와 짐(개조를 카드에 붙인다·물건이나 짐이나 일회용 물품을 판다), 덱, 재앙 보기, 장부. 마을에서는 ""상점·주점""(도착하면 먼저 주점이 열린다. 탭으로 구매·판매·치료·수련장으로. 교역품은 ""구매"" 선반에, 짐은 ""판매""에 놓인다)."
+guide.help.camp.1.3,"휴식처: 가운데의 카드 6장(쉬기·단련·깎기·담소·들풀과 사냥감·손질) 중 2개. ""용병단 보기""로 야영 화면, ""출발한다""로 지도로."
+guide.help.camp.1.4,"장갑 수리: 용병단 칸 위의 ""전원 수리""나 용병 카드의 장갑 수치를 누른다. 마을·휴식처는 최대치까지, 야영은 1회에 1명당 50%까지(옵션으로 출발 시 자동). 짐 속의 갑옷은 마을·휴식처에서 장비 창의 ""수리""로."
+guide.help.camp.1.5,"마을 의뢰: 주점의 게시물을 받는다(가질 수 있는 건 2개, 기한은 마을에 2번 도착할 때까지). 받은 의뢰는 위 단의 아랫줄에 나오며, 거기서 그만둘 수 있다(선금이 있는 의뢰를 그만두면 벌)."
+guide.help.camp.1.6,"비품 오른쪽 열은 일회용 물품. 쓸 수 있는 곳(주점·상점·수련장·고용 카드·승진 화면)에 ""사용"" 버튼이 나온다."
+guide.help.camp.1.7,물건의 등급(이름의 색과 테두리 모양): 보통(흰색)·양품(초록)·상질(파랑)·명품(보라)·일품(금색)·유물(빨강). 오른쪽일수록 희귀하고 강하다.
+guide.help.camp.1.10,"용병 1명의 카드는 8장까지. 9장째가 들어올 때는 1장을 골라 버린다(용병 카드의 ""8／8""이 지금 장수)."
+guide.help.camp.1.8,"표시나 수치에 커서를 올리면 설명이 나온다(우클릭으로 자세한 설명). 아래의 ""지도 열기""로 행선지를 고른다."
+guide.help.camp.1.9,F1: 용어 목록.
+guide.help.battle.0,전투
+guide.help.battle.1.0,카드를 누르고 상대(적이나 아군)를 누르면 사용한다. 상대를 고르지 않는 카드는 누르기만 하면 사용한다.
+guide.help.battle.1.1,우클릭: 카드를 고르는 중이면 다시 고른다(같은 카드를 다시 눌러도 그만둘 수 있다). 그렇지 않으면 자세한 설명(용어의 의미도. 카드라면 ★별 수치 표도)이 열린다.
+guide.help.battle.1.2,"카드 왼쪽 위의 숫자가 쓰는 데 드는 에너지. 왼쪽 아래의 동그라미가 이번 턴에 남은 에너지. 그 아래의 대열 표: 4명 이상이면 손패 ＋1, 5명 이상이면 추가로 에너지 ＋1."
+guide.help.battle.1.3,"용병 사이의 ""⇄"": 옆과 바꾼다(에너지 1 사용). 카드를 쓰기 전이라면 오른쪽의 ""취소""나 Ctrl＋Z로 되돌릴 수 있다. 오른쪽 아래의 ""턴 종료""로 적의 차례가 된다."
+guide.help.battle.1.4,"오른쪽 아래의 ""도망치기"": 적에게 1턴 맞은 뒤 전투를 빠져나간다(패배 취급. 보스전과 일대일 대결에서는 나오지 않는다)."
+guide.help.battle.1.5,"용병 발밑의 무기·갑옷 표시: 장비 기술(1전투에 1번, 에너지 없음). 금색 테두리는 사용 가능, 회색과 체크 표시는 사용함. 이름과 내용은 커서나 우클릭으로."
+guide.help.battle.1.6,"머리 위에 ""힘 모으는 중""인 적: 이번 턴 안에 머리 위 숫자 이상을 1타로 HP에 넣으면 자세가 무너져 멈춘다(합계가 아니다)."
+guide.help.battle.1.7,적·표시·카드·뽑을 더미·버린 더미에 커서를 올리면 설명이나 내용이 나온다. Shift를 누르고 있는 동안 설명은 사라지지 않고 남는다.
+guide.help.battle.1.8,"위의 버튼: 덱(용병단 카드 목록), 카드 상세(Tab), 기록(L. 이번 전투에서 일어난 일)."
+guide.help.battle.1.9,F1: 용어 목록.
+guide.help.event.0,사건
+guide.help.event.1.0,선택지를 누르면 결정된다. 고르기 전에 잃는 것(빨강)과 얻는 것(초록)이 보인다.
+guide.help.event.1.1,"용병을 고르게 하는 선택지는 상대를 고른 뒤 ""결정"". ""돌아가기""로 다시 고를 수 있다."
+guide.help.event.1.2,"결과를 읽었으면 ""앞으로 나아간다""."
+guide.help.chest.0,보물상자
+guide.help.chest.1.0,상자가 열려 비품이 1개(가끔 도구 주머니 물건) 나온다. 화면을 누르면 여는 동작을 건너뛸 수 있다.
+guide.help.chest.1.1,"""앞으로 나아간다""로 지도로 돌아간다."
+guide.help.codex.0,도감
+guide.help.codex.1.0,왼쪽 목록에서 누르면 오른쪽에 그림과 내용이 나온다. 목록은 휠로 위아래로 넘길 수 있다.
+guide.help.codex.1.1,"아직 만나지 않은 것은 그림자와 ""???"". 도전 중에 만나면 실린다."
+guide.help.codex.1.2,"""가르침"" 칸에서 고참이 가르쳐 준 것을 다시 읽을 수 있다."
+guide.help.codex.1.3,"맨 위의 ""해금한 것"" 칸에서 지금까지 해금한 것을 최신순으로 볼 수 있다. 누르면 그것의 칸으로."
+guide.help.records.0,용병단 기록
+guide.help.records.1.0,위의 탭(지난 도전·요약·훈장·해금·제패표)을 눌러 전환한다.
+guide.help.records.1.1,지난 도전은 줄을 누르면 그 도전의 마지막 화면(결과·용병단의 발자취·성적·결산·명성과 해금)이 열린다.
+guide.help.records.1.2,"마지막 화면에서는 ← →로 탭을, PageUp·PageDown으로 앞뒤 도전을 전환한다. Esc나 우클릭으로 목록으로 돌아간다."
+guide.click_close,클릭하여 닫기
+guide.codex_summary,고참의 가르침({no})
+guide.codex_quote,"""{plain}"""
+guide.codex_unmet,아직 만나지 않았다. 도전 중에 그 장면을 만나면 고참이 가르쳐 준다.
+guide.list_title,플레이 방법(고참의 가르침)
+guide.list_note,"도전 중에 고참이 가르쳐 준 것이 여기에 쌓인다. 아직 만나지 않은 것은 제목만 보인다. 조작은 어느 화면에서든 오른쪽 위의 ""?""에서."
+guide.list_battle,전투
+guide.list_outside,전투 밖
+guide.close,닫기
+guide.help_button,？
+guide.help_tip,이 화면에서 할 수 있는 조작을 본다.
+guide.help_common,모든 화면에서
+guide.help_common.hover,커서·우클릭: 모르는 표시나 말은 커서를 올리면 설명이 나온다. 우클릭으로 자세한 설명(나오는 용어의 의미도)이 열린다.
+guide.help_common.window,"F11 ／ Alt＋Enter: 창 모드와 전체 화면을 전환한다. 모든 키는 옵션의 ""조작""에 있다."
+guide.help_common.options,"옵션: 위의 ""옵션""에서 설정, 용어 목록, 타이틀로 돌아가기, 도전 포기."
+guide.keys_title,조작(키 배치)
+guide.keys_mouse,"그 밖에는 마우스로: 누르기(좌클릭), 커서를 올려 설명 보기, 우클릭으로 자세한 설명 열기, 휠로 목록이나 지도 넘기기."
+guide.keys_screens,"화면별 조작은 각 화면 오른쪽 위의 ""?""에서."
+guide.right_click_hint,우클릭으로 다시 고를 수 있다
+guide.shelf.name,○○
+guide.shelf.goods,소금
+guide.shelf.town,대장장이 마을
+guide.oath_part,"와 ""맹세"""
+guide.oath_more,맹세는 스스로 거는 제약이다. 끝까지 지키면 훈장을 받고 명성도 늘어난다.
+guide.other_town,다른 마을
+guide.unmet_row,[color=#8a8f9c]{title}　(아직 만나지 않음)[/color]
+guide.help_default,조작
+guide.help_title,조작: {screen}
+glossary.hand_limit.name,손패 상한
+glossary.hand_limit.text,10장까지. 10장일 때 뽑은 카드는 버린 더미로 간다. 손패로 돌아오는 효과도 마찬가지.
+glossary.held.name,보류
+glossary.held.text,쓸 때까지 몇 턴이든 손패에 남는다. 쓰면 평소대로 버린 더미로. 손패 장수에는 센다. 손패를 버리는 효과로는 보류 카드도 버려진다. 전투가 끝나면 사라진다.
+glossary.light_fingers.name,손버릇
+glossary.light_fingers.text,"마을 상점에서 한 마을에 1회, 물건 1개를 공짜로 가지고 나올 수 있다(슬쩍하기). 밤도둑 출신의 규칙. 슬쩍할 수 있는 등급은 용병단에서 ★이 가장 높은 무뢰배로 정해진다(★1 보통·★2 양품·★3 상질·★4 명품·★5 일품까지). 같은 마을에서 2개째도 슬쩍할 수 있지만 수배된다. 무뢰배가 없으면 슬쩍할 수 없다."
+glossary.wanted.name,수배
+glossary.wanted.text,"다음에 방문하는 2개 마을에서 들어갈 때마다 마을 경비병과 싸운다. 이기면 들어갈 수 있고, 3번째 마을에서 풀린다. 같은 마을 상점에서 2개째 물건을 슬쩍하면 붙는다. 수배 중에 또 2개째를 슬쩍하면 거기서부터 다시 센다. 가격은 오르지 않는다."
+glossary.groundwork.name,사전 준비
+glossary.groundwork.text,"전투 시작 시 울타리가 1개 서 있다. HP는 용병단에서 ★이 가장 높은 공병이 ""목재 쌓기""로 두는 울타리와 같다. 갑옷 수리비가 절반. 광부 조의 규칙. 공병이 없으면 서지 않는다."
+guide.tip.fit_once.title,개조는 뗄 수 없다
+guide.tip.fit_once.text,"①의 개조는 **한 번 붙이면 뗄 수 없다.** 위에 다시 붙이면 이전 것은 사라진다. 누구의 어느 카드에 붙일지 잘 생각해라.\n그 대신 **필요 없는 건 ②의 ""판매""로 거리낌 없이 팔아 버려라.** 묵혀 둬 봐야 배도 안 부르다. 팔 거라면 마을이 더 비싸다."
+guide.help.battle.1.11,"오른쪽 열의 ""지휘"", ""기세 사기""와 에너지 동그라미의 ""비축"": 보스 전리품(장수의 지휘봉·적장의 돈주머니·비축의 모래시계)을 가지고 있을 때만 나온다. 쓰는 법은 커서로."
+glossary.cost_x.name,비용 X
+glossary.cost_x.text,"사용하면 지금의 에너지를 전부 쓴다. 쓴 양이 X이며, X가 클수록 횟수나 피해가 늘어난다. 에너지를 사거나 이월하는 것과 조합하면 강하다. 에너지 0이어도 쓸 수 있지만 거의 아무 일도 일어나지 않는다. 비용을 낮추는 것과 장수의 지휘봉은 효과가 없다."
+glossary.siege_engine.name,공성 병기
+glossary.siege_engine.text,"병기 카드 아래의 버튼으로 에너지 없이 일격을 쏜다. 공병 축성의 길 카드로 용병단 뒤에 설치한다(대형 쇠뇌·투석기·충차). 2개까지 둘 수 있으며, 3개째는 교체한다. 강함은 설치한 공병의 ★로 늘어난다. ""조이기"" 등으로 3단까지 강해지며, 단계는 전투 동안 남는다. 전투가 끝나면 사라진다. 적에게 노려지지 않으며, 단원이 아니므로 인원·대열·일당에도 세지 않는다."
+glossary.empty_engine.name,탄 소진
+glossary.empty_engine.text,"쏜 공성 병기가 재장전할 때까지 쉰다. 쏜 턴부터 세어 3번째 자신의 턴 시작 시 자동으로 재장전한다(예: 1턴째에 쏘면 4턴째에 쏠 수 있다. 3턴에 1회). ""탄 장전"", ""빠른 장전""이면 바로 쏠 수 있다. ""일제 사격""은 탄 소진이어도 쏠 수 있다."
+guide.tip.siege.title,공성 병기
+guide.tip.siege.text,②의 병기를 설치했군. **①의 표시를 누르면 에너지 없이 일격이다.** 쏘면 탄이 떨어지지만 3턴 기다리면 알아서 재장전한다. 조이기로 3단까지 키우면 몰라보게 강해진다.
+guide.tip.cost_x.title,비용 X
+guide.tip.cost_x.text,"그 카드는 비용이 ""X""다. **쓰면 지금 있는 에너지를 전부 쏟아붓는다. 쏟아부은 만큼 강해진다.** 다른 카드를 먼저 쓰고, 마지막에 남은 걸 전부 때려 넣어라."
+guide.help.battle.1.12,"아군 대열 왼쪽의 공성 병기(공병이 설치한 것): 아래 표시를 누르면 일격(에너지 없음). ★☆는 단계, ""앞으로 N턴""은 탄 소진. 비용이 ""X""인 카드는 지금의 에너지를 전부 쓰고, 쓴 양만큼 강해진다."
+glossary.shortcut.name,샛길
+glossary.shortcut.text,"다음에 나아갈 때 1칸 앞의 행선지라면 선이 없어도 나아갈 수 있다. 쓰면 1개 줄어든다. 3개까지 가질 수 있으며, 다음 지도로 이어진다. 항복한 적 놓아주기·운반과 호위 의뢰·일대일 대결 승리·사건·옛 측량도·경력 ""사냥꾼"", ""전령""으로 얻는다."
+guide.tip.shortcut.title,샛길
+guide.tip.shortcut.text,"**샛길**을 배웠군. 다음에 나아갈 때 **선으로 이어지지 않은 행선지에도 1칸 앞이라면 어디든 갈 수 있다.** 빛나는 곳이 그거다. 쓰면 1개 준다. 가질 수 있는 건 3개까지이고, 다음 지도로도 가져갈 수 있다."
+guide.tip.pouch.title,도구 주머니
+guide.tip.pouch.text,"도구 주머니에 뭔가 들어 있군. **도구 주머니의 물건은 싸움 중에 수고 없이 쓸 수 있다.** 에너지는 필요 없다. 오른쪽 위의 ""도구 주머니"" 칸을 눌러라. 상대를 고르는 건 누른 다음에 고르는 거다."
+glossary.tend.name,응급 처치
+glossary.tend.text,가장 다친 동료(자신 포함)의 HP를 회복하고 독을 절반으로 한다. 의적 두목·약초 여인·군악대 고수가 쓴다.
+glossary.purge.name,해독
+glossary.purge.text,자신의 독을 모두 없앤다. 중장보병은 독이 5 이상이 되면 쓴다. 그 차례에는 공격하지 않는다.
+glossary.spit_poison.name,독 토해내기
+glossary.spit_poison.text,"자신의 차례 시작 시 독이 6 이상이면 독을 절반으로 한다(1전투에 2회까지). 트롤이 가진다. 곰은 ""상처 핥기""로 독을 3 줄인다."
+glossary.steal.name,장물
+glossary.steal.text,"도적의 길 카드로 쌓이는, 용병단에 하나뿐인 주머니. 가득 차면 승리 후 야영에서 골드·약·희귀한 카드 중 1개를 고른다. 한 전투에서 8까지 쌓이며, 가득 차는 크기는 10·14·18·22로 늘어난다. 도적의 길 용병이 용병단에 없는 동안은 쌓이지 않는다."
+glossary.treasure_clue.name,보물의 단서
+glossary.treasure_clue.text,"다 쌓이면 전투 승리 후 비품이 1개 발견된다. 도적의 길의 ""보물찾기"", ""시체 뒤지기""로 쌓이는, 용병단에 하나뿐인 수치(한 전투에서 4까지). 발견할 때마다 다음에 필요한 수(3·4·5·7, 그 뒤 8·9·10)와 비품의 등급(보통·양품·상질·명품·일품)이 오른다."
+glossary.card_limit.name,카드 상한
+glossary.card_limit.text,용병 1명의 카드는 8장까지. 9장째가 들어올 때는 새 카드를 포함해 1장을 골라 버린다. 옛 상처·악몽 등 불리한 카드가 들어올 때는 다른 카드를 1장 반드시 버린다. 전투 중에만 손패에 들어오는 카드(【화살】·피로 등)는 세지 않는다.
+glossary.splitter.name,쪼개는 팔
+glossary.splitter.text,공격이 모두 방어도와 장갑에 1.5배 피해를 준다(【방패 분쇄】【갑옷 분쇄】와 같은 효과). 도끼의 길 용병의 타고난 능력(★2에서 도끼의 길을 골랐을 때부터). 카드의 【방패 분쇄】【갑옷 분쇄】나 숫돌·연마 가루 등과는 늘어나는 몫을 합산한다(쪼개는 팔과 【갑옷 분쇄】로 장갑에 2배). 무방비인 적에게는 아무것도 더하지 않는다.
+glossary.nimble.name,몸놀림
+glossary.nimble.text,자신이 관련된 자리 바꾸기(자신이 움직이기·옆과 바꾸기)가 1턴에 1회 무료가 된다. 무뢰배 계통 용병의 타고난 능력. 전투 중에는 길 아이콘에 커서를 올리면 이번 턴에 아직 쓸 수 있는지 나온다.
+guide.tip.ailment.title,적에게 거는 나쁜 상태
+guide.tip.ailment.text,"통하고 있군. 적에게 거는 나쁜 상태는 취약과 약화만이 아니다. **출혈은 때릴 때마다 피를 더 흘리게 하고, 이 빠짐은 적의 공격을 무디게 하고, 속박은 다음 차례의 공격을 멈춘다.** 혼절은 6 쌓이면 기절이다. 내용은 표시에 커서를 올려 확인해라."
+guide.tip.innate.title,타고난 규칙
+guide.tip.innate.text,"{name}에게는 **길이나 계통의 타고난 규칙**이 있다. 무뢰배라면 자리 바꾸기가 1턴에 1회 무료, 도끼의 길이라면 공격이 방어를 쪼갠다. **카드 아래의 길 아이콘에 커서를 올리면 나온다.** 아직 길이 없는 놈은 직업 줄이다."
+guide.tip.advance.title,앞으로·뒤로
+guide.tip.advance.text,"그 카드는 ""몇 칸 앞으로"", ""몇 칸 뒤로"" 움직인다. **적힌 수만큼 전부 움직이면 덤이 붙는다.** 선두에 가까우면 앞으로는 못 나아간다. 커서를 올리면 지금 위치에서 몇 칸 움직일 수 있고 피해가 얼마인지 나온다."
+guide.tip.dojo.title,수련장과 전직
+guide.tip.dojo.text,"수련장이다. **골드를 내면 누구든 기술을 배울 수 있다.** 맨 위의 ""전직""이라면 ★2 이상인 놈의 길을 같은 계통의 다른 길로 바꿀 수 있다. 다른 계통으로는 못 바꾸고, 골랐던 카드는 다시 골라야 한다."
+guide.tip.lasting.title,지속
+guide.tip.lasting.text,그 카드는 【지속】이다. **쓰면 전장에 남아 이 싸움 동안 계속 효과가 있다.** 주인 발밑의 이 표시가 그거다. 주인이 쓰러지면 사라져 버린다.
+guide.tip.egg_thief.title,알 도둑
+guide.tip.egg_thief.text,"저놈은 알 도둑이다. **우리를 때리진 않지만, 매 턴 알에 6을 먹인다.** 알의 HP가 0이면 깨진다. 제일 먼저 처리하든가, 알에 방어도를 쳐라."
+guide.tip.cursed_blade.title,저주받은 검
+guide.tip.cursed_blade.text,그 검은 피를 원한다. **{name}이(가) 숨통을 끊을 때마다 최대 HP를 빨아들여 자란다.** 다 빨리면 검에 먹힌다.
+guide.tip.smithy.title,대장간
+guide.tip.smithy.text,"장비가 남아도는군. **같은 등급의 장비를 3개 가져가면 대장간에서 다른 물건으로 다시 벼리거나, 한 단계 위 등급으로 합칠 수 있다.** 대장간은 마을 상점 안에 있다."
+guide.tip.boss_trick.title,두목의 장치
+guide.tip.boss_trick.text,두목은 저마다 성가신 장치를 갖고 있다. **표시에 커서를 올리면 내용을 읽을 수 있다.** 읽고 나서 어떻게 무너뜨릴지 정해라.
+guide.tip.card_cap.title,카드 상한
+guide.tip.card_cap.text,"{name}의 카드가 늘어 왔군. **1명이 가질 수 있는 카드는 {limit}장까지다.** 넘으면 1장을 골라 버리게 된다. 용병 카드의 ""몇 장／{limit}""를 봐 둬라."
+guide.tip.wager.title,명성 걸기
+guide.tip.wager.text,"""명성 걸기""에서는 이번 도전으로 들어오는 명성을 걸 수 있다. **목표에 닿으면 들어오는 명성이 늘어난다.** 닿지 못하면 들어오는 명성이 줄 수도 있다. 지금까지 모은 명성은 줄지 않는다."
+guide.tip.exhausted.title,녹초
+guide.tip.exhausted.text,"피로가 너무 쌓였다. **덱의 절반 이상이 피로면, 피로를 뽑을 때마다 선두의 놈이 HP를 잃는다.** 오래 끌지 말고 끝내라."
+guide.secret_title,???
+guide.help.battle.1.13,"오른쪽 위의 ""도구 주머니"": 전투에서 쓸 수 있는 물건(3개까지). 눌러서 쓴다(에너지 없음. 상대를 고르는 건 누른 뒤 상대를 누른다. 우클릭으로 취소)."
+guide.help.battle.1.14,"함정 카드를 고르면 둘 수 있는 적의 칸이 빛난다. 눌러서 둔다. ""조이기""는 올릴 병기나 울타리를 눌러서 고른다."
+guide.help.camp.1.11,"마을 수련장: 배우는 기술(골드·소재·장비·전공 중 하나로 지불)과 맨 위의 ""전직""(같은 계통 안에서 길을 바꾼다). 짐이 가득 차서 새 짐이 들어올 때는 오래된 짐을 팔고 바꿔 실을 수 있다."
+guide.help.map.1.6,"짐승·녹색 피부 계약은 계약금 옆에 이기면 들어올 예상치(""＋N 해체"", ""＋N 토벌의 증표"")가 나온다."
+glossary.advance_full.name,나아갈 수 있으면
+glossary.advance_full.text,"""N칸 앞으로"" 카드로 적힌 수만큼 전부 앞으로 나아갈 수 있으면 갖춰진다. 쓰기 직전의 위치로 정해진다. 나아간 칸에는 도움닫기·박차 등도 더한다. 커서를 올리면 지금 위치에서 몇 칸 나아가고 피해가 얼마인지 나온다. 선두에 가까워 도중에 멈추면 갖춰지지 않는다."
+glossary.retreat_full.name,물러날 수 있으면
+glossary.retreat_full.text,"""N칸 뒤로"" 카드로 적힌 수만큼 전부 뒤로 물러날 수 있으면 갖춰진다. 쓰기 직전의 위치로 정해진다. 커서를 올리면 지금 위치에서 몇 칸 물러날 수 있는지 나온다. 맨 뒤에 가까워 도중에 멈추면 갖춰지지 않는다."
+glossary.armor_weight.name,갑옷의 무게
+glossary.armor_weight.text,"경·중·중장의 3가지. 무거울수록 장갑이 많다. 이름 옆에 [경] [중] [중장]이라고 나온다. 방패 계통은 무엇이든, 창과 공병은 경과 중, 활과 무뢰배는 경만 입을 수 있다. 입을 수 없는 갑옷은 장비 창에서 어두워진다."
+glossary.weapon_line.name,무기의 계통
+glossary.weapon_line.text,"계통이 맞는 용병만 가질 수 있다(검·방패·도끼는 방패, 창은 창, 활은 활, 단검은 무뢰배, 망치·지팡이 등은 공병). 이름 옆에 [방패] 등의 표가 나온다. 수치는 등급으로 정해진다(보통 ＋1·상질 ＋2·명품 ＋3·일품 ＋4. 방패는 방어도). 종류마다 특기인 상황이 있어 거기서는 ＋2. [특수] 무기는 누구나 가질 수 있지만 수치는 없다."
+glossary.job_change.name,전직
+glossary.job_change.text,"★2 이상 용병의 길을 같은 계통의 다른 길로 바꾼다. 마을 수련장에서 골드 90×★(한 마을에서 정해진 인원까지). ★은 그대로. 승진으로 고른 카드·기술·특성은 빠지며, ★2부터 다시 고른다. 소질·경력·장비·배운 기술 등은 남는다. 다른 계통으로는 바꿀 수 없다."
+glossary.assassinate.name,암살
+glossary.assassinate.text,숨어 있을 때 쓰는 공격의 첫 1타가 2배가 된다(1턴에 1회까지). 단검의 길 용병의 타고난 능력(★2에서 단검의 길을 골랐을 때부터). 【배후】의 2배 등과는 늘어나는 몫을 합산한다(2배와 2배로 3배). 공격해도 은신은 풀리지 않는다.
+glossary.fence_level.name,울타리의 단
+glossary.fence_level.text,"""조이기""로 고른 울타리의 단이 오른다. 2단이면 HP 1.5배·때린 적에게 3, 3단이면 턴 시작 시 HP 4 회복·때린 적에게 6. 단은 울타리마다 3단까지. 새로 둔 울타리는 1단."
+glossary.powder_keg_more.name,화약통(자세히)
+glossary.powder_keg_more.text,"붙일 수 있는 건 앞에서 2번째까지(어느 적에게나 붙일 수 있다고 적힌 것은 어디든). 터지는 계기는 누구의 공격이든 피해든 상관없다(전체 공격·양옆 피해·병기·함정·다른 통도). 공격으로 터질 때는 그 공격의 피해가 들어간 뒤. 양옆은 공격을 시작했을 때의 배치로 정해진다. 도중에 적이 쓰러지거나 밀려도 바뀌지 않는다. 큰 통의 【갑옷 분쇄】는 장갑에 합산해 2배. 설치한 용병의 근력과 솜씨 단련이 더해진다(설치했을 때의 수치). 적 카드에 통 표시와 터졌을 때의 피해가 나온다. 쓰러진 옆에는 맞지 않으며, 그 너머의 적에게도 닿지 않는다."
+glossary.bare_hits.name,무방비 횟수
+glossary.bare_hits.text,"""무방비면 N회""의 횟수는 카드를 썼을 때(첫 1타 전)에 정해진다. 도중에 방어도나 장갑을 다 깎아도 늘지 않는다."
+glossary.deep_poison.name,줄지 않는 독
+glossary.deep_poison.text,독과 마찬가지로 걸린 자의 턴 시작 시 HP를 잃게 한다. 이번 전투 동안 수치가 줄지 않는다.
+glossary.endless.name,끝없는 연전
+glossary.endless.text,마지막 싸움 뒤에 고를 수 있는 연전. 적은 물건을 떨어뜨리지 않는다. 이길 때마다 약간의 골드가 들어온다. 5전마다의 짧은 휴식에 상인이 온다.
+glossary.smithy.name,대장간
+glossary.smithy.text,"등급이 같은 장비를 3개 골라 다시 벼리거나(같은 등급의 다른 장비 1개. 무기는 무기, 방어구는 방어구에서. 검·창·가벼운 갑옷 등 종류를 고르면 그 종류 안에서 추첨), 합친다(한 단계 위 등급의 장비 1개. 무엇이 나올지는 추첨). 만들어지는 건 지금 용병단의 누군가가 쓸 수 있는 것 중에서. 착용 중인 것도 재료로 쓸 수 있다(벗겨져 사라진다). 명품 3개 → 일품은 1회 도전에 1번만. 다시 벼리는 비용: 보통 {r0}·양품 {r1}·상질 {r2}·명품 {r3}. 합치는 비용: (만들어지는 등급의 상점 가격 − 재료 3개의 판매가)의 {percent}%({min}보다 싸게 하지 않는다). 일품·유물·전용 물건은 재료로 쓸 수 없다."
+guide.tip.fit_got.title,개조를 얻었다
+guide.tip.fit_got.text,"개조를 얻었군. 그건 **빛나는 ""개조"" 버튼에서 용병 카드에 붙여 계속 강하게 할 수 있다.** 누구의 어느 카드에 붙일지 잘 생각해라."
+guide.tag.play_hand,① 카드
+guide.tag.play_energy,② 쓸 수 있는 몫
+guide.tag.fit_row,① 개조
+guide.tag.fit_sell,② 판매
+guide.tag.siege_fire,① 쏘기
+guide.tag.siege_engine,② 병기
