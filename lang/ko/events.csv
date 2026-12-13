@@ -1,0 +1,630 @@
+key,ko
+event.collector.name,빚 독촉
+event.collector.text,"빚이 한도를 넘어 빚쟁이가 왔다.\n야영을 나서자 길 앞에 검은 긴 외투의 남자가 기다리고 있었다.\n철장부의 알브레히트. 변경의 빚을 도맡아 받아 내는, 원래는 왕국의 기사다. 뒤에 경호꾼들이 늘어서 있다.\n""빌려준 돈 이야기다. 장부에 적은 액수는 한 푼도 깎아 주지 않는다"""
+event.collector.choices.0.name,압류에 응한다
+event.collector.choices.1.name,용병을 넘긴다
+event.collector.choices.2.name,쫓아낸다
+event.loan_due.name,상환일
+event.loan_due.text,"야영을 나서자 대금업자의 졸개가 길을 막고 있었다.\n""상환일이 지났다. 낼 수 없다면 낼 수 있는 걸 받아 가겠다"""
+event.loan_due.choices.0.name,싸워서 쫓아낸다 (이겨도 ★가 가장 높은 용병을 데려간다)
+event.quest_well.name,마을의 우물
+event.quest_well.text,깊은 밤의 마을. 우물 주위에 인기척은 없다.\n품속의 작은 병은 부탁한 남자가 말한 것보다 훨씬 무겁게 느껴진다.
+event.quest_well.choices.0.name,우물에 독을 넣는다
+event.smith_master.name,전장 대장장이 우두머리
+event.smith_master.text,"이름난 대장장이 우두머리가 불탄 자리에서 화로를 피우고 있다.\n""한 명뿐이라면 다시 단련해 주지"""
+event.smith_master.choices.0.name,팔을 단련한다 (골드로)
+event.smith_master.choices.1.name,팔을 단련한다 (쇠로)
+event.smith_master.choices.2.name,갑옷을 다시 두드린다 (골드로)
+event.smith_master.choices.3.name,갑옷을 다시 두드린다 (쇠로)
+event.smith_master.choices.4.name,몸을 만든다 (골드로)
+event.smith_master.choices.5.name,몸을 만든다 (쇠로)
+event.smith_master.choices.6.name,거절한다
+event.buried_chest.name,묻힌 군자금
+event.buried_chest.text,무너진 요새 바닥 밑에 군자금이 묻혀 있었다.\n옮겨 내려면 꽤 힘이 든다.
+event.buried_chest.choices.0.name,골드를 옮겨 낸다
+event.buried_chest.choices.1.name,무구를 고른다 (1번째)
+event.buried_chest.choices.2.name,무구를 고른다 (2번째)
+event.buried_chest.choices.3.name,무구를 고른다 (3번째)
+event.buried_chest.choices.4.name,자잘한 물건을 줍는다
+event.buried_chest.choices.5.name,손대지 않고 떠난다
+event.feast.name,개선 잔치
+event.feast.text,예전에 도와준 마을이 잔치를 열어 주었다.\n먹을 것과 술과 따뜻한 잠자리가 있다.
+event.feast.choices.0.name,밤새 마신다
+event.feast.choices.1.name,술값을 낸다
+event.feast.choices.2.name,서둘러 간다
+event.armorer.name,편력하는 무구상
+event.armorer.text,"여러 나라를 도는 무구상이 짐을 풀고 있다.\n""어느 것이든 세상에 하나뿐인 물건이지. 넘길 수 있는 건 한 점뿐이지만""\n어디서 손에 넣었는지는 말하지 않는다. 손톱 사이에 무덤 흙이 끼어 있다."
+event.armorer.choices.0.name,{ware1}을(를) 산다
+event.armorer.choices.1.name,{ware2}을(를) 산다
+event.armorer.choices.2.name,{ware3}을(를) 산다
+event.armorer.choices.3.name,{ware1}와(과) 맞바꾼다
+event.armorer.choices.4.name,{ware2}와(과) 맞바꾼다
+event.armorer.choices.5.name,{ware3}와(과) 맞바꾼다
+event.armorer.choices.6.name,보기만 하고 떠난다
+event.sword_master.name,늙은 검술 스승
+event.sword_master.text,"은거한 검술 스승이 암자 앞에서 기다리고 있었다.\n""한 명에게만 한 수를 전수하마"""
+event.sword_master.choices.0.name,「{lesson1}」 (사례를 낸다)
+event.sword_master.choices.1.name,「{lesson2}」 (사례를 낸다)
+event.sword_master.choices.2.name,「{lesson3}」 (사례를 낸다)
+event.sword_master.choices.3.name,「{lesson1}」 (혹독한 수련)
+event.sword_master.choices.4.name,「{lesson2}」 (혹독한 수련)
+event.sword_master.choices.5.name,「{lesson3}」 (혹독한 수련)
+event.sword_master.choices.6.name,인사하고 떠난다
+event.duel.name,일대일 대결 신청
+event.duel.text,적측의 맹자 {foe}이(가) 일대일 대결을 신청해 왔다.\n양측 병사들이 원을 그리며 둘러싸고 있다.
+event.duel.choices.0.name,받는다
+event.duel.choices.1.name,거절한다
+event.necromancer_deal.name,사령술사의 거래
+event.necromancer_deal.text,"묘지 끝에서 검은 옷의 자가 기다리고 있었다. 사람 남자로 보이지만 사람이 아니다. 진짜 사령술사다.\n""쓰러진 동료를 돌려주지. 대신 살아 있는 자에게서 조금 받아 가겠다"""
+event.necromancer_deal.choices.0.name,거래에 응한다
+event.necromancer_deal.choices.1.name,베어 든다
+event.necromancer_deal.choices.2.name,떠난다
+event.rumor.name,다른 재앙의 소문
+event.rumor.text,"나그네가 영주의 포고와는 다른 재앙의 소문을 가져왔다.\n""{rumor}"". 그쪽을 토벌하면 영주가 준비금을 내준다고 한다."
+event.rumor.choices.0.name,소문의 땅으로 간다
+event.rumor.choices.1.name,흘려듣는다
+event.witch_potion.name,마녀의 약
+event.witch_potion.text,숲 깊은 곳 오두막에서 마녀가 솥을 휘젓고 있다.\n진짜다. 사람 여자로 보이지만 숲의 나무보다 오래되었다고 한다. 약은 들으면 사람을 바꾼다.
+event.witch_potion.choices.0.name,마시게 한다
+event.witch_potion.choices.1.name,거절한다
+event.drifters.name,떠돌이 일당
+event.drifters.text,"전쟁에서 주인을 잃은 3인조가 일자리를 찾고 있다.\n""한꺼번에라면 싸게 해 주지. 당분간은 두 배로 받겠지만"""
+event.drifters.choices.0.name,한꺼번에 맞이한다
+event.drifters.choices.1.name,{d1}만 고용한다
+event.drifters.choices.2.name,{d2}만 고용한다
+event.drifters.choices.3.name,{d3}만 고용한다
+event.drifters.choices.4.name,거절한다
+event.ambush.name,매복
+event.ambush.text,"길 양쪽 덤불에서 산적이 나타났다.\n""짐이냐, 목숨이냐. 골라라"""
+event.ambush.choices.0.name,맞서 싸운다
+event.ambush.choices.1.name,골드를 내고 지나간다
+event.ambush.choices.2.name,짐을 미끼로 빠져나간다
+event.desertion.name,탈주 상담
+event.desertion.text,"{a}이(가) 밤사이 짐을 꾸리고 있었다.\n""이제 충분하다. 빗속에서 자는 건 이번이 마지막이었으면 해. 빠지게 해 줘"""
+event.desertion.choices.0.name,골드로 붙잡는다
+event.desertion.choices.1.name,보내 준다
+event.desertion.choices.2.name,다 같이 설득한다
+event.battlefield.name,옛 전장
+event.battlefield.text,옛 전쟁의 흔적이다. 아직 쓸 만해 보이는 무구가 진흙 속에 굴러다닌다.
+event.battlefield.choices.0.name,뒤진다
+event.battlefield.choices.1.name,지나친다
+event.deserter.name,탈영병
+event.deserter.text,군대를 빠져나온 남자가 고용해 달라고 머리를 숙이고 있다.\n{recruit}(이)라고 이름을 댔다.
+event.deserter.choices.0.name,동료로 삼는다
+event.deserter.choices.1.name,넘긴다
+event.deserter.choices.2.name,쫓아낸다
+event.raise.name,임금 인상 요구
+event.raise.text,"{a}이(가) ""일한 만큼의 돈을 달라""고 했다."
+event.raise.choices.0.name,응한다
+event.raise.choices.1.name,거절한다
+event.plague.name,역병의 마을
+event.plague.text,길 앞 마을에 병이 돌고 있다. 우물물이 탁하고 쓰다고 한다.\n촌장은 약을 가져다주면 사례하겠다고 한다.
+event.plague.choices.0.name,가로질러 간다
+event.plague.choices.1.name,돌아간다
+event.apothecary.name,수상한 약사
+event.apothecary.text,"약사가 ""힘이 나는 약이다""라며 작은 병을 내밀었다.\n{a}이(가) 가만히 보고 있다."
+event.apothecary.choices.0.name,마시게 한다
+event.apothecary.choices.1.name,거절한다
+event.veteran.name,노병의 가르침
+event.veteran.text,외팔의 노병이 돈을 내면 싸우는 법을 몸에 새겨 주겠다고 한다.\n{a}에게 맞을 것 같다.
+event.veteran.choices.0.name,배운다
+event.veteran.choices.1.name,거절한다
+event.heavy_loot.name,무거운 전리품
+event.heavy_loot.text,버려진 짐수레에 값이 나갈 듯한 짐이 있다.
+event.heavy_loot.choices.0.name,나른다
+event.heavy_loot.choices.1.name,두고 간다
+event.dice.name,내기
+event.dice.text,야영지에서 다른 용병이 주사위를 굴리고 있다.\n가진 돈의 절반을 걸라고 꼬드긴다.
+event.dice.choices.0.name,건다
+event.dice.choices.1.name,거절한다
+event.wounded_knight.name,부상당한 기사
+event.wounded_knight.text,길가에 깊은 상처를 입은 기사가 쓰러져 있다.\n치료해 주면 답례로 갑옷을 넘기겠다고 한다.
+event.wounded_knight.choices.0.name,치료한다
+event.wounded_knight.choices.1.name,동료로 삼는다
+event.wounded_knight.choices.2.name,지나친다
+event.cliff.name,지름길 절벽
+event.cliff.text,절벽을 오르면 이틀 빨리 도착할 수 있다.\n바위는 젖어 있고 신발 밑창은 진작 닳았다.
+event.cliff.choices.0.name,오른다
+event.cliff.choices.1.name,가도로 간다
+event.eve.name,결전 전야
+event.eve.text,재앙의 땅은 이제 눈앞이다.\n모닥불을 둘러싸고 아무도 입을 열지 않는다. 발밑에서 이따금 땅이 울린다.
+event.eve.choices.0.name,밤새 이야기한다
+event.eve.choices.1.name,일찍 쉰다
+event.eve.choices.2.name,보초를 선다
+event.refugees.name,피난하는 마을 사람들
+event.refugees.text,재앙에 쫓긴 마을 사람들의 행렬과 마주쳤다. 짐승들까지 같은 방향으로 도망친다.\n그중에 {recruit}이(가) 있다.
+event.refugees.choices.0.name,호위한다
+event.refugees.choices.1.name,젊은이를 맞이한다
+event.refugees.choices.2.name,배웅한다
+event.camp_ruins.name,먼저 스러진 용병단의 야영 터
+event.camp_ruins.text,먼저 재앙에 도전한 용병단의 야영 터다.\n천막은 무너졌고 짐은 그대로 남아 있다. 땅이 비스듬히 갈라져 있다.
+event.camp_ruins.choices.0.name,뒤진다
+event.camp_ruins.choices.1.name,애도한다
+event.camp_ruins.choices.2.name,떠난다
+event.parcel_1.name,맡은 물건
+event.parcel_1.text,"길을 서두르는 상인이 봉인한 상자를 내밀었다.\n""다음 땅의 사람에게 건네줘. 사례는 저쪽에서 나온다"""
+event.parcel_1.choices.0.name,맡는다
+event.parcel_1.choices.0.effects.0.note,봉인한 상자를 맡았다
+event.parcel_1.choices.1.name,거절한다
+event.parcel_2.name,맡은 물건의 배달처
+event.parcel_2.text,상자를 받을 사람을 찾았다.\n상자는 아직 봉인된 그대로다.
+event.parcel_2.choices.0.name,전달한다
+event.parcel_2.choices.1.name,상자를 연다
+event.parcel_2.choices.2.name,길가에 두고 간다
+event.avenge_1.name,복수의 약속
+event.avenge_1.text,"불탄 마을에 생존자가 한 명 있었다. {recruit}.\n""산적 두목을 처치해 줘. 나도 데려가 줘"""
+event.avenge_1.choices.0.name,약속한다
+event.avenge_1.choices.0.effects.1.note,"불탄 마을의 원수, 산적 두목을 처치하겠다고 약속했다"
+event.avenge_1.choices.1.name,거절한다
+event.avenge_2.name,산적 두목
+event.avenge_2.text,마을을 불태운 산적 두목의 소굴을 알아냈다.
+event.avenge_2.choices.0.name,처치한다
+event.avenge_2.choices.1.name,놓아준다
+event.orphan_1.name,주운 아이
+event.orphan_1.text,불탄 자리에 아이가 한 명 주저앉아 있었다.\n갈 곳이 없다고 한다.
+event.orphan_1.choices.0.name,데려간다
+event.orphan_1.choices.0.effects.1.note,주운 아이가 용병단을 따라오고 있다
+event.orphan_1.choices.1.name,마을에 맡긴다
+event.orphan_2.name,주운 아이의 앞날
+event.orphan_2.text,"주운 아이는 어깨너머로 배워 무기를 휘두르게 되었다.\n""나도 용병단에 넣어 줘"""
+event.orphan_2.choices.0.name,방패를 들려 맞이한다
+event.orphan_2.choices.0.effects.1.note,주운 아이를 용병으로 맞이했다
+event.orphan_2.choices.1.name,창을 들려 맞이한다
+event.orphan_2.choices.1.effects.1.note,주운 아이를 용병으로 맞이했다
+event.orphan_2.choices.2.name,활을 들려 맞이한다
+event.orphan_2.choices.2.effects.1.note,주운 아이를 용병으로 맞이했다
+event.orphan_2.choices.3.name,일하러 보낸다
+event.orphan_3.name,어엿한 한 사람
+event.orphan_3.text,{a}은(는) 이제 누구의 뒤에도 숨지 않는다.\n용병단 모두가 어엿한 한 사람으로 인정했다.
+event.orphan_3.choices.0.name,어엿한 한 사람이 된다
+event.poach.name,빼가기
+event.poach.text,"다른 용병단 두목이 {a}을(를) 눈여겨보았다.\n""우리에게 넘겨. 돈은 낸다"""
+event.poach.choices.0.name,판다
+event.poach.choices.1.name,거절한다
+event.broken_wagon.name,부서진 짐마차
+event.broken_wagon.text,바퀴가 빠진 짐마차 옆에서 상인이 어쩔 줄 몰라 하고 있다.\n가도에 어제는 없던 금이 가 있다.
+event.broken_wagon.choices.0.name,돕는다
+event.broken_wagon.choices.1.name,짐을 빼앗는다
+event.broken_wagon.choices.2.name,지나친다
+event.old_armory.name,옛 요새의 무기고
+event.old_armory.text,버려진 요새에 자물쇠가 걸린 무기고가 남아 있다.\n안에서 무슨 소리가 나는 것 같기도 하다.
+event.old_armory.choices.0.name,문을 부순다
+event.old_armory.choices.1.name,되돌아간다
+event.arm_wrestle.name,힘겨루기
+event.arm_wrestle.text,"주점의 거한이 팔을 걷어붙이고 기다리고 있다.\n""이기면 골드 80이다"""
+event.arm_wrestle.choices.0.name,도전한다
+event.arm_wrestle.choices.1.name,구경한다
+event.confessor.name,고해를 듣는 수도사
+event.confessor.text,"떠돌이 수도사가 길가에서 고해를 듣고 있다.\n""무거운 짐을 하나 내려놓고 가시오"""
+event.confessor.choices.0.name,헌금한다
+event.confessor.choices.1.name,고행을 한다
+event.confessor.choices.2.name,떠난다
+event.fever.name,열병
+event.fever.text,{a}이(가) 고열로 쓰러졌다.
+event.fever.choices.0.name,데려간다
+event.fever.choices.1.name,약을 산다
+event.fever.choices.2.name,마을에 두고 간다
+event.tax.name,징세리
+event.tax.text,"영주의 징세리가 병사를 데리고 길을 막고 있다.\n""용병의 벌이에도 세금은 붙는다"""
+event.tax.choices.0.name,낸다
+event.tax.choices.0.effects.1.text,아무 일 없이 지나갈 수 있다
+event.tax.choices.1.name,쫓아 버린다
+event.tax.choices.2.name,뒷돈
+event.unfitter.name,솜씨 좋은 개조 장인
+event.unfitter.text,"세공 솜씨로 알려진 장인이 가게를 펼치고 있다.\n""한 번 개조한 물건이라도 나라면 뗄 수 있다"""
+event.unfitter.choices.0.name,떼어 달라고 한다
+event.unfitter.choices.1.name,떠난다
+event.feud.name,불화
+event.feud.text,{a}와(과) {b}이(가) 모닥불 곁의 잠자리를 두고 으르렁거리고 있다.
+event.feud.choices.0.name,{a}의 편을 든다
+event.feud.choices.1.name,{b}의 편을 든다
+event.feud.choices.2.name,내버려 둔다
+event.clue.name,재앙의 단서
+event.clue.text,"{calamity}에서 도망쳐 온 자를 만났다.\n""돈을 낸다면 그것의 약점을 알려 주지"""
+event.clue.choices.0.name,이야기를 산다
+event.clue.choices.1.name,흘려듣는다
+event.last_muster.name,마지막 징모
+event.last_muster.text,"재앙의 땅에서 도망쳐 온 병사가 끼워 달라고 한다. ""땅이 살아 있는 것처럼 움직여""\n{muster}. 솜씨는 있지만 버릇도 세다."
+event.last_muster.choices.0.name,맞이한다
+event.last_muster.choices.1.name,쫓아낸다
+event.graves.name,동료의 무덤
+event.graves.text,쓰러진 동료를 묻은 곳을 다시 지났다.\n쌓은 흙이 어긋나 있다. 땅이 움직인 모양이다.
+event.graves.choices.0.name,애도한다
+event.graves.choices.1.name,유품을 가지고 나온다
+event.graves.choices.2.name,말없이 지나간다
+event.late_bloomer.name,늦깎이
+event.late_bloomer.text,{a}의 움직임이 요즘 몰라보게 좋아졌다.\n본인은 인정받고 싶어 하는 눈치다.
+event.late_bloomer.choices.0.name,인정해 준다
+event.late_bloomer.choices.1.name,흘려듣는다
+event.barter.name,물물교환하는 남자
+event.barter.text,"짐을 진 남자가 용병단의 비품을 빤히 보고 있다.\n""그 「{give_supply}」, 우리 물건과 바꾸지 않겠나"""
+event.barter.choices.0.name,「{s1}」와(과) 맞바꾼다
+event.barter.choices.1.name,「{s2}」와(과) 맞바꾼다
+event.barter.choices.2.name,거절한다
+event.surplus.name,해산하는 용병단의 불하품
+event.surplus.text,"해산을 결정한 용병단이 비품을 팔려고 내놓았다.\n""짐수레가 한 대뿐이라. 팔 수 있는 건 둘 중 하나다"""
+event.surplus.choices.0.name,「{n1}」을(를) 산다
+event.surplus.choices.1.name,「{r1}」을(를) 산다
+event.surplus.choices.2.name,보기만 하고 떠난다
+event.cursed_banner.name,불길한 깃발
+event.cursed_banner.text,전멸한 용병단의 깃발과 도구가 비바람에 방치되어 있다.\n용병들은 눈을 돌리고 있다.
+event.cursed_banner.choices.0.name,가져간다
+event.cursed_banner.choices.1.name,손대지 않는다
+event.sutler.name,종군 상인의 짐
+event.sutler.text,"종군 상인이 짐수레에 비품을 싣고 있다.\n""돈은 필요 없어. 무구를 두 개 두고 가"""
+event.sutler.choices.0.name,「{n1}」와(과) 맞바꾼다
+event.sutler.choices.1.name,「{n2}」와(과) 맞바꾼다
+event.sutler.choices.2.name,거절한다
+event.gambling_den.name,도박장의 경품
+event.gambling_den.text,도박장 안쪽에 경품 「{r1}」이(가) 장식되어 있다.
+event.gambling_den.choices.0.name,골드를 건다
+event.gambling_den.choices.1.name,비품을 건다
+event.gambling_den.choices.2.name,구경한다
+event.envoy.name,영주 사자의 부탁
+event.envoy.text,"영주의 사자가 말을 몰고 다가왔다.\n""골치 아픈 놈들이 있다. 토벌하면 영주의 창고에서 「{r1}」을(를) 내주지"""
+event.envoy.choices.0.name,맡는다
+event.envoy.choices.1.name,거절한다
+event.barrow.name,무덤의 부장품
+event.barrow.text,땅이 갈라져 입을 벌린 옛 무덤 깊은 곳에 「{e1}」이(가) 안치되어 있다.\n천장의 돌이 금방이라도 떨어질 것 같다. 가지고 나오려면 무사하지는 못하다.
+event.barrow.choices.0.name,가지고 나온다
+event.barrow.choices.1.name,그대로 둔다
+event.guild_head.name,조합의 우두머리
+event.guild_head.text,"가도의 찻집에서 용병 조합의 우두머리가 기다리고 있었다. 손가락에 조합 인장 반지가 빛난다.\n""용병단을 키우고 싶다면 말을 넣어 주지. 다만 조합은 공짜로는 움직이지 않는다"""
+event.guild_head.choices.0.name,골드 {guild_fee}를 낸다
+event.guild_head.choices.1.name,{pledge1}을(를) 건넨다
+event.guild_head.choices.2.name,{pledge2}을(를) 건넨다
+event.guild_head.choices.3.name,{pledge3}을(를) 건넨다
+event.guild_head.choices.4.name,{a}을(를) 조합에 빌려준다
+event.guild_head.choices.5.name,거절한다
+event.sword_drifter.name,떠돌이 검술 사범
+event.sword_drifter.text,"가도의 네거리에서 솜씨 좋은 남자가 목검을 메고 앉아 있었다.\n""돈이냐, 실력이냐. 어느 쪽이든 두고 가면 한 수 가르쳐 줘도 좋다"""
+event.sword_drifter.choices.0.name,「{taught1}」을(를) 배운다 (사례를 낸다)
+event.sword_drifter.choices.1.name,「{taught1}」을(를) 배운다 (대련한다)
+event.sword_drifter.choices.2.name,거절한다
+event.old_archer.name,늙은 활의 명수
+event.old_archer.text,"마을 변두리 오두막에서 눈이 나빠진 사수가 제자를 찾고 있었다.\n""내 눈 대신 손을 빌려줄 자는 없나. 답례로 비장의 수를 가르쳐 주지"""
+event.old_archer.choices.0.name,활 쓰는 자가 제자로 들어간다 「{taught1}」
+event.old_archer.choices.1.name,「{taught2}」을(를) 배운다 (사례를 낸다)
+event.old_archer.choices.2.name,거절한다
+event.abbey_manual.name,수도원의 사본
+event.abbey_manual.text,"오래된 수도원에서 수도사가 전투 안내서를 베낀 책을 팔고 있었다.\n""읽을 수 있는 자가 한 명 있으면 충분할 겁니다"""
+event.abbey_manual.choices.0.name,「{taught1}」 사본을 산다
+event.abbey_manual.choices.1.name,「{taught2}」 사본을 산다
+event.abbey_manual.choices.2.name,거절한다
+event.brawl_master.name,주점 싸움의 달인
+event.brawl_master.text,"역참 주점에서 싸움에서 져 본 적 없는 남자가 씩 웃었다.\n""나를 이기면 비장의 무너뜨리는 법을 가르쳐 주지. 지면 웃으면서 돌아가라"""
+event.brawl_master.choices.0.name,1명이 싸움을 받아들인다 (「{taught1}」)
+event.brawl_master.choices.1.name,거절한다
+event.clue_serpent_text,"{calamity}에서 도망쳐 온 자를 만났다.\n""그건 쫓겨 나왔을 뿐이다. 땅 밑바닥에 더 큰 것이 있다. ……돈을 낸다면 그것의 약점은 알려 주지"""
+event.fight.ambush,매복
+event.fight.duel,일대일 대결
+event.fight.armory_guards,무기고 파수병
+event.fight.taxmen,징세리의 병사
+event.fight.envoy,영주의 부탁
+event.fight.bandit_chief,산적 두목
+event.fight.collector,철장부의 알브레히트와 경호꾼
+event.fight.lenders,대금업자의 빚 독촉
+event.word.taught,배우는 기술
+event.word.pledge_any,명품 이상의 물건
+event.word.top_merc,★가 가장 높은 용병
+event.merc_name,{name} ({job})
+event.who.all,전원
+event.who.front,선두의 {name}
+event.who.picked,고른 용병
+event.fx.chance,{n}%로 {text}
+event.fx.max_hp_percent_down,{who}의 최대 HP가 {n}% 줄어든다 (영구)
+event.fx.bad_trait,{who}에게 나쁜 소질이 1개 붙는다 (이미 2개 있으면 최대 HP −4)
+event.fx.wage_double,다음 {n}전은 일당이 2배
+event.fx.gold_down,골드 −{n}
+event.fx.lose_stash,짐 속 장비와 개조 중 {n}개를 잃는다 (명품・일품・유물 장비는 잃지 않는다)
+event.fx.hp_percent_down,{who}의 HP가 최대 HP의 {n}% 줄어든다
+event.fx.leave,{who}을(를) 잃는다 (장비는 두고 간다)
+event.fx.hp_down,{who}이(가) {n} 피해
+event.fx.max_hp_down,{who}의 최대 HP −{n}
+event.fx.wage_up,{who}의 일당 ＋{n}
+event.fx.next_statuses,다음 전투는 전원이 {status} {n}(으)로 시작한다
+event.fx.next_fatigue,다음 전투는 피로 {n}장으로 시작한다
+event.fx.give_item,{item}을(를) 내놓는다
+event.fx.give_any,장비를 1개 내놓는다
+event.fx.duel,{who}이(가) 혼자 싸운다. 지면 죽는다
+event.fx.scar,{who}의 카드에 「옛 상처」 (쓸 수 없는 카드)가 1장 영구히 더해진다
+event.fx.gold_up,골드 ＋{n}
+event.fx.hp_up,{who} HP ＋{n}
+event.fx.merit,{who}에게 전공 ＋{n}
+event.fx.item,{item}을(를) 얻는다 ({effects})
+event.fx.heal_full,{who}의 HP가 완전히 회복된다
+event.fx.duel_win_fine,이기면 상질 장비를 1개 얻는다
+event.fx.duel_win,이기면 전공을 쓰지 않고 한 단계 승진할 수 있다 (★5라면 상질 장비 1개)
+event.fx.teach_any,배우는 기술을 익힌다
+event.fx.teach,{who}이(가) 「{card}」을(를) 익힌다 (비용 {cost}: {text})
+event.fx.armor,{who}의 타고난 장갑 ＋{n} (영구)
+event.fx.fittings,개조를 얻는다: {list}
+event.fx.recruit,{name} {stars} {about}이(가) 합류한다 (일당 {wage}){hp}{room}
+event.fx.recruit_hp,　HP {hp} / {max}
+event.fx.if_room,(용병단에 빈자리가 있으면)
+event.fx.max_hp_up,{who}의 최대 HP ＋{n}
+event.fx.damage,{who}의 공격 피해 ＋{n} (영구)
+event.fx.reward_percent,이번 계약 보수 ＋{n}%
+event.fx.win_gold,다음 전투에 이기면 골드 ＋{n}
+event.fx.skip_wages_n,다음 {n}회의 일당을 내지 않는다
+event.fx.skip_wages,다음 일당을 내지 않는다
+event.fx.lose_nothing,아무것도 잃지 않는다
+event.fx.gain_nothing,아무것도 얻지 않는다
+event.fx.promote,{who}이(가) 전공을 쓰지 않고 한 단계 승진할 수 있다
+event.fx.over_cap,용병단 상한 ({n}명)을 넘는 만큼은 내보낼 자를 고른다
+event.fx.battle,전투: {foes}
+event.fx.battle_gold,이기면 골드 ＋{n}{fitting}
+event.fx.battle_fitting,", 개조 「{name}」"
+event.fx.hp_percent_up,{who}의 HP가 최대 HP의 {n}% 회복된다
+event.fx.stay,{who}은(는) 남는다
+event.fx.change_calamity,마지막 적이 「{name}」(으)로 바뀐다. 선봉・중간 보스도 그 재앙의 것이 된다
+event.fx.revive_any,쓰러진 동료 1명
+event.fx.revive,"{who}이(가) 해골이 되어 용병단에 돌아온다. 최대 HP는 70%, 일당 0. 독을 받지 않지만 치료할 수 없고 성장하지 않는다"
+event.fx.tier_gold,골드 ＋{n} (작별 선물의 답례)
+event.fx.drifter,{name} {stars} {about}이(가) 합류한다 (일당 {wage})
+event.note.max_hp_cut,{name}의 최대 HP가 4 줄었다.
+event.note.bad_trait,{name}에게 나쁜 소질 「{trait}」이(가) 붙었다{swap}.
+event.note.bad_trait_swap,(「{trait}」와(과) 바뀌었다)
+event.block.no_line,{line} 용병이 없다
+event.block.no_learner,익힐 수 있는 용병이 없다
+event.block.full,용병단 만원
+event.block.no_give,내놓을 장비가 없다
+event.block.sold,이미 없다
+event.block.no_revive,돌려놓을 동료가 없다
+event.block.empty_stash,짐이 비어 있다
+event.block.no_gold,골드가 부족하다
+event.note.nothing,아무 일도 일어나지 않았다.
+event.note.done_shopping,쇼핑을 마치고 떠났다.
+event.note.done_business,볼일을 마치고 떠났다.
+event.note.dealt,({list})
+event.note.lost_fitting,개조 「{name}」
+event.note.lost,잃었다: {list}
+event.note.lost_none,잃은 것은 없었다.
+event.note.calamity_changed,재앙은 「{name}」(으)로 바뀌었다.
+event.note.revived,{name}이(가) 해골이 되어 돌아왔다.
+event.note.left,{name}은(는) 용병단을 떠났다.
+event.note.duel,{name}이(가) 일대일 대결의 장으로 나섰다.
+event.note.gamble,{result} {text}
+event.note.won,잘 되었다.
+event.note.lost_roll,잘 되지 않았다.
+event.note.won_nothing_lost,아무것도 잃지 않았다.
+event.note.lost_nothing_gained,아무것도 얻지 못했다.
+event.chain_text,{note}. 이어지는 이야기는 {map} 지도에서 처음 밟는 사건에서 일어난다. 밟지 않고 빠져나가면 흐지부지된다
+event.seize.carried,{item} ({name})
+event.pledge.gear,{grade} 「{name}」
+event.pledge.supply,{grade} 비품 「{name}」
+event.fx.quest_well,용병단 전원의 카드에 「악몽」 (쓸 수 없는 카드)이 1장씩 영구히 더해진다
+event.fx.brawl_lose,{n}%로 {name}의 HP가 최대 HP의 {hp}% 줄어든다
+event.fx.brawl_lose_any,지면 싸운 용병의 HP가 최대 HP의 {hp}% 줄어든다
+event.fx.pledge,{item}을(를) 조합에 건넨다
+event.fx.afflict,{who}은(는) 다음 {n}전을 {status} {amount}(으)로 시작한다
+event.fx.bet_lose,{n}%로 골드 −{gold} (건 돈의 절반을 잃는다)
+event.fx.orphan,아이가 따라온다 (싸우지 않는다). 일당 합계 ＋1
+event.fx.town_markup,다음에 들어가는 마을은 물건이 {n}% 비싸고 판매가가 {n}% 싸다
+event.fx.contest_lose,{n}%로 {name}의 HP가 최대 HP의 {hp}% 줄어든다
+event.fx.contest_lose_any,지면 도전한 용병의 HP가 최대 HP의 {hp}% 줄어든다
+event.fx.gold_percent,가진 골드의 {n}%를 잃는다 (골드 −{gold})
+event.fx.lose_supply,건 비품 「{name}」을(를) 잃는다
+event.fx.give_supply,비품 「{name}」을(를) 내놓는다
+event.fx.seize_none,압류할 것이 없다
+event.fx.seize,가져가는 것: {list}
+event.fx.seize_item,{name} ({price})
+event.fx.hand_over,{name}이(가) 용병단을 떠난다 (장비는 두고 간다. 개조는 잃는다)
+event.fx.lose_items,장비를 {n}개 내놓는다{list}
+event.fx.lose_items_list,({list})
+event.fx.quest_well_gold,골드 {n} (더러운 일)
+event.fx.brawl_win,{n}%로 「{card}」을(를) 익히고 골드 ＋{gold}
+event.fx.brawl_win_any,이기면 「{card}」을(를) 익히고 골드 ＋{gold} (이길 확률은 ★가 높을수록 오른다. ★1에서 {n}%)
+event.fx.party_room,용병단 상한 ＋1 ({from}명 → {to}명)
+event.fx.consumable,일회용 물품 「{name}」 ({place}에서 사용)
+event.fx.fever,{n}전을 살아남으면 좋은 소질 「{trait}」이(가) 붙는다
+event.fx.bet_win,{n}%로 골드 ＋{gold} (건 돈의 절반이 3배로 돌아온다)
+event.fx.chain,이어지는 이야기는 {map} 지도의 첫 사건에서
+event.fx.epithet,{who}에게 별명 「{name}」이(가) 붙는다
+event.fx.merit_per_fallen,전원에게 전공 ＋{n} (쓰러진 동료 1명당 ＋1. ＋{max}까지)
+event.fx.contest_win,{n}%로 골드 ＋{gold}
+event.fx.contest_win_any,이기면 골드 ＋{gold} (이길 확률은 최대 HP가 많을수록 높다)
+event.fx.remove_bad_trait,{name}의 나쁜 소질 「{trait}」이(가) 사라진다
+event.fx.remove_bad_trait_any,고른 용병의 나쁜 소질이 1개 사라진다
+event.fx.unfit,{name}의 「{card}」에서 개조 「{fitting}」을(를) 떼어 짐으로 돌린다
+event.fx.unfit_any,고른 용병의 카드에서 개조를 1개 떼어 짐으로 돌린다
+event.fx.seize_debt,적자 {from} → {to} (한도 {limit}의 절반 이하가 될 때까지)
+event.fx.hand_over_debt,적자 −{n} ({from} → {to})
+event.fx.hand_over_any,단계 × {n}이(가) 상환에 충당된다
+event.fx.final_vulnerable,"결전의 첫 턴, 적 전원이 취약 {n}"
+event.fx.night_watch,"다음 전투의 첫 턴, 전원에게 블록 (최대 HP의 {n}%). 모으는 중인 적의 목표와 수치도 보인다"
+event.fx.give_trait,{who}에게 좋은 소질 「{trait}」이(가) 붙는다 ({text})
+event.fx.supply,비품 「{name}」 ({grade})을(를) 얻는다: {text}
+event.fx.max_hp_percent_up,{who}의 최대 HP ＋{n}% (영구)
+event.fx.collector_win,이기면 적자가 절반 ({from} → {to}). 이 지도에서는 더 이상 빚쟁이가 오지 않는다
+event.fx.no_reward,보수 골드는 없다
+event.fx.win_loot,이기면 {item}
+event.fx.win_supply,이기면 비품 「{name}」
+event.fx.win_merit,이기면 살아남은 전원에게 전공 ＋{n}
+event.block.no_pledge,건넬 수 있는 명품 이상의 물건이 없다
+event.block.party_cap,용병단 상한에 닿아 있다
+event.block.no_lend,빌려줄 수 있는 용병이 없다
+event.block.alone,용병단이 1명뿐이다
+event.block.bet_gold,골드가 20보다 적다
+event.block.no_purse,골드를 갖고 있지 않다
+event.block.seize_short,압류할 것이 부족하다
+event.block.no_hand_over,넘길 수 있는 용병이 없다
+event.block.no_supply,비품이 남아 있지 않다
+event.block.lose_items,내놓을 장비가 {n}개 없다
+event.block.no_stake,걸 수 있는 보통이나 양품 비품을 갖고 있지 않다
+event.note.pledged,{item}을(를) 조합에 건넸다.
+event.note.consumable,일회용 물품 「{name}」을(를) 받았다.
+event.note.night_watch,교대로 밤을 새웠다. 적 진영 불빛의 움직임은 전부 기억했다.
+event.note.party_room,조합의 허가증을 받았다. 용병단 상한이 {n}명이 되었다.
+event.note.bet_won,주사위 눈이 편을 들어 주었다. 골드 ＋{n}
+event.note.bet_lost,주사위는 고개를 돌렸다. 골드 −{n}
+event.note.brawl_won,{name}이(가) 이겼다! 「{card}」을(를) 익혔다. 골드 ＋{gold}
+event.note.lost_fight,{name}은(는) 졌다. HP가 최대 HP의 {n}% 줄었다.
+event.note.contest_won,{name}이(가) 이겼다! 골드 ＋{gold}
+event.note.bad_trait_gone,{name}의 나쁜 소질 「{trait}」이(가) 사라졌다.
+event.note.seized,압류당했다: {list}. 적자는 {n}이(가) 되었다.
+event.note.handed_over,{name}은(는) 대금업자 밑에서 일하게 되었다. 상환에 골드 {gold}이(가) 충당되어 적자는 {n}이(가) 되었다.
+event.note.unfit,{name}의 카드에서 개조 「{fitting}」을(를) 뗐다.
+event.ui.chose,「{name}」을(를) 골랐다.
+event.ui.to_battle,전투로
+event.ui.move_on,앞으로 나아간다
+event.ui.over_cap,용병단은 {max}명까지. 내보낼 자를 고른다 (앞으로 {n}명)
+event.ui.let_go,{name}을(를) 내보냈다.
+event.ui.pick_who,「{name}」: 누구로 할지 고른다
+event.ui.pick_fallen,돌려놓을 동료
+event.ui.pick_hp,대신 최대 HP를 내놓을 자
+event.ui.win_chance,승률 {n}%
+event.ui.merit_line,전공 {now}／{need}\n＋{gain} → {after}／{need}
+event.ui.merit_promote,전공 {now}／{need}\n＋{gain} → {after}／{need} 승진 가능
+event.ui.merit_top,전공 {now} (★ 상한)\n＋{gain}
+event.ui.merit_undead,해골은 성장하지 않는다
+event.ui.confirm,결정
+event.ui.back,돌아가기
+event.ui.gold,소지금
+event.ui.options,옵션
+event.ui.magic,✦ 진짜 마법 사용자다 ✦
+event.ui.back_to_camp,야영으로 돌아가기
+event.ui.nothing,아무 일도 일어나지 않는다
+event.ui.pick_one,(용병을 1명 고른다)
+event.ui.blocked,고를 수 없음: {why}
+event.ui.debt_warning,※ 내면 빚이 된다
+event.ui.get,받는다
+event.ui.give,내놓는다
+event.ui.card_tip,{name} ({grade})\n{text}
+event.ui.supply_tip,비품 「{name}」 ({grade})\n{text}
+event.smith_all_in.name,가진 돈으로 두드리는 대장장이
+event.smith_all_in.text,"마을 변두리 대장간에서 외눈의 대장장이가 모루를 두드리고 있었다.\n""돈으로 두드린다. 100에 못 미치면 양품, 250이면 상질, 500이면 명품이다. 500을 넘으면 가끔 대박이 나지"""
+event.smith_all_in.choices.0.name,가진 돈을 전부 건넨다 (무기)
+event.smith_all_in.choices.1.name,가진 돈을 전부 건넨다 (갑옷)
+event.smith_all_in.choices.2.name,절반만 건넨다 (무기)
+event.smith_all_in.choices.3.name,절반만 건넨다 (갑옷)
+event.smith_all_in.choices.4.name,거절한다
+event.smith_all_in.choices.5.name,값을 깎아 전부 건넨다 (무기)
+event.smith_all_in.choices.6.name,값을 깎아 전부 건넨다 (갑옷)
+event.blood_pact.name,피의 맹약
+event.blood_pact.text,"모닥불 건너편에 어느새 남자가 앉아 있었다. 손가락 끝에서 검은 피가 떨어진다.\n""피를 조금 나눠 받겠다. 대신 닿지 못한 곳에 닿게 해 주지"""
+event.blood_pact.choices.0.name,깊이 맺는다 (옛 상처 2장으로 ★ ＋1)
+event.blood_pact.choices.1.name,얕게 맺는다 (옛 상처 1장으로 전공)
+event.blood_pact.choices.2.name,거절한다
+event.night_whisper.name,밤의 속삭임
+event.night_whisper.text,"보초를 서는데 어둠 속에서 목소리가 들렸다. 물건의 이름을 하나씩 속삭인다.\n""아무거나 가져가라. 대신 오늘 밤부터 모두 잠을 설치게 된다"""
+event.night_whisper.choices.0.name,속삭임에 귀를 기울인다
+event.night_whisper.choices.1.name,속삭임에 귀를 기울인다
+event.night_whisper.choices.2.name,속삭임에 귀를 기울인다
+event.night_whisper.choices.3.name,귀를 막는다
+event.high_stakes.name,큰 도박
+event.high_stakes.text,"역참 안쪽 도박장에서 물주가 손짓했다. 탁자에는 본 적도 없는 액수가 쌓여 있다.\n""거는 건 가진 돈의 절반부터다"""
+event.high_stakes.choices.0.name,소지금의 절반을 건다
+event.high_stakes.choices.1.name,속임수를 간파하고 건다
+event.high_stakes.choices.2.name,보기만 하고 떠난다
+event.high_stakes.choices.3.name,가진 돈을 전부 건다
+event.debt_bond.name,빚 증서
+event.debt_bond.text,"가도에서 차림새 좋은 남자가 용병단을 불러 세웠다. 품에서 금화 자루와 종이를 꺼낸다.\n""300 빌려주지. 이름을 쓰는 건 거기 2명이면 된다. 갚는 건 마을에서 언제든"""
+event.debt_bond.choices.0.name,골드 300을 빌린다
+event.debt_bond.choices.1.name,거절한다
+event.old_mine.name,무너져 가는 갱도
+event.old_mine.text,산비탈에 입을 벌린 오래된 갱도가 있었다. 안쪽에 녹슬지 않은 무구가 보인다.\n천장에서 흙이 후두둑 떨어진다. 들어갈 수 있는 건 1명이 한계다.
+event.old_mine.choices.0.name,1명을 안으로 보낸다
+event.old_mine.choices.1.name,1명을 안으로 보낸다
+event.old_mine.choices.2.name,1명을 안으로 보낸다
+event.old_mine.choices.3.name,들어가지 않는다
+event.old_mine.choices.4.name,돌을 던져 확인하고 들어간다
+event.cursed_armor.name,저주받은 갑주
+event.cursed_armor.text,비바람에 노출된 사당에 훌륭한 갑옷이 한 벌 놓여 있었다. 주인은 아무도 오래 살지 못했다고 한다.\n짊어지면 묵직하다. 갑옷을 벗어도 그 무게는 어깨에 남는다.
+event.cursed_armor.choices.0.name,갑옷을 받는다 (저주를 짊어질 자를 고른다)
+event.cursed_armor.choices.1.name,사당에 돌려놓는다
+event.comrades_oath.name,전우의 맹세
+event.comrades_oath.text,"옛 전장의 비석 앞에서 2명의 용병이 걸음을 멈췄다.\n""어느 한쪽이 먼저 쓰러지면 남은 쪽이 그놈 몫까지 짊어진다. 어때"""
+event.comrades_oath.choices.0.name,2명에게 맹세시킨다
+event.comrades_oath.choices.1.name,서둘러 간다
+event.fever_draught.name,열병의 약
+event.fever_draught.text,"고갯마루 오두막의 노인이 검은 약을 내밀었다.\n""하룻밤 지옥을 본다. 하지만 그 뒤로는 어떤 독도 몸이 받아들이지 않지"""
+event.fever_draught.choices.0.name,전원이 마신다
+event.fever_draught.choices.1.name,거절한다
+event.crossroads_crone.name,갈림길의 노파
+event.crossroads_crone.text,"갈림길 한가운데에 노파가 앉아 있었다. 이쪽을 보지도 않고 말한다.\n""다음 싸움에서 벌이를 두 배로 해 줄까. 아니면 이 앞을 보여 줄까. 둘 다는 안 된다"""
+event.crossroads_crone.choices.0.name,다음 싸움의 벌이를 두 배로
+event.crossroads_crone.choices.1.name,이 앞을 보여 달라고 한다
+event.crossroads_crone.choices.2.name,거절한다
+event.crone.by,노파의 점괘
+event.feast.choices.3.name,{h}이(가) 술 겨루기에 도전한다
+event.ambush.choices.3.name,{h}이(가) 먼저 알아채고 자세를 잡고 맞서 싸운다
+event.ambush.choices.4.name,{h}이(가) 후미에서 짐을 지키며 빠져나간다
+event.ambush.choices.4.effects.0.text,짐을 잃지 않고 빠져나간다
+event.plague.choices.2.name,{h}만 마을을 지나 물건을 전달한다
+event.cliff.choices.2.name,{h}이(가) 먼저 올라가 밧줄을 친다
+event.battlefield.choices.2.name,더 뒤진다
+event.desertion.choices.3.name,다 같이 설득한다
+event.confessor.choices.3.name,{h}이(가) 기도를 대신한다
+event.apothecary.choices.2.name,{h}이(가) 섞인 것을 가려낸다
+event.heavy_loot.choices.2.name,{h}이(가) 짊어진다
+event.eve.choices.3.name,{h}이(가) 모두를 웃긴다
+event.tax.choices.3.name,{h}이(가) 관리와 이야기를 매듭짓는다
+event.graves.choices.3.name,{h}이(가) 재빨리 파낸다
+event.barrow.choices.2.name,{h}이(가) 혼자 들어간다
+event.fx.thanks_one,{name}: {why}
+event.fx.thanks,({list})
+event.fx.scar_n,{who}의 카드에 「옛 상처」 (쓸 수 없는 카드)가 {n}장 영구히 더해진다
+event.fx.forge_all,골드 −{n} (가진 돈 전부)
+event.fx.forge_half,골드 −{n} (가진 돈의 절반)
+event.fx.forge_get,{grade} {slot}을(를) 1개 만들어 받는다{more}
+event.fx.forge_master,({n}%로 {grade})
+event.fx.forge_haggle,값을 깎아 건넨 금액을 {n}(으)로 센다
+event.fx.rise,{who}이(가) 그 자리에서 ★ ＋1 (★5라면 단련 1회분의 전공)
+event.fx.nightmare_more,{name} ({trait})에게는 2장
+event.fx.wager_lose,{n}%로 골드 −{gold} (건 만큼 잃는다)
+event.fx.wager_lose_all,{n}%로 골드 −{gold} (소지금을 전부 잃는다)
+event.fx.wager_win,{n}%로 골드 ＋{gold} (건 만큼이 2배로 돌아온다)
+event.fx.bonds,{who}의 카드에 「빚 증서」 (쓸 수 없는 카드. 마을에서 골드 {n}을(를) 내면 1장 지울 수 있다)
+event.fx.mine_lose,{n}%로 {name}이(가) 돌아오지 않는다 (죽는다. 유품도 남지 않는다)
+event.fx.mine_lose_any,돌아오지 않을 수도 있다 (죽는다. ★1 70%・★2 55%・★3 40%・★4 25%・★5 10%)
+event.fx.mine_win,살아 돌아오면 {item} ({grade})을(를) 가져온다
+event.fx.mine_sure,반드시 돌아와서 {item} ({grade})을(를) 가져온다
+event.fx.burden,"{who}의 카드에 「무거운 짐」이 1장 영구히 더해진다. 쓸 수 없는 카드로, 뽑으면 그 턴의 에너지 −1"
+event.fx.burden_none,{who}은(는) 무게를 개의치 않는다 (「무거운 짐」은 들어가지 않는다)
+event.fx.oath,{a}와(과) {b}이(가) 맹세한다. 한쪽이 쓰러지면 다른 쪽이 ★ ＋1 (★5라면 힘 ＋{n} 영구)과 별명 「{epithet}」
+event.fx.oath_any,고른 2명이 맹세한다. 한쪽이 쓰러지면 다른 쪽이 ★ ＋1 (★5라면 힘 ＋{n} 영구)과 별명 「{epithet}」
+event.fx.oath_combo,2명의 카드는 언제나 【연계】가 갖춰진다
+event.fx.draught,전원의 HP가 최대 HP의 {n}% 줄어든다 (HP 1에서 멈춘다)
+event.fx.draught_spared,{name} ({trait})은(는) 줄지 않는다
+event.fx.draught_frail,{name} ({trait})은(는) {n}%
+event.fx.no_poison,이번 도전 동안 용병단 누구도 독을 받지 않는다
+event.fx.crone_harder,다음 전투의 적이 한 단계 강하다 (★ ＋1)
+event.fx.crone_double,다음 전투의 보수 (골드・전공)가 2배
+event.fx.crone_sight,"앞으로 {n}단의 행선지 내용이 보인다 (사건은 무엇이 일어나는지, 보물 상자는 내용물)"
+event.fx.dread,{name} ({trait})의 카드에 「두려움」 (쓸 수 없는 카드)이 1장 영구히 더해진다
+event.block.hidden,낼 수 없다
+event.block.no_one,고를 수 있는 용병이 없다
+event.note.forged,{item} ({grade})을(를) 만들어 받았다.
+event.note.rise,{name}은(는) 곧바로 승진할 수 있다.
+event.note.rise_drill,{name}에게 전공 ＋{n} (단련 1회분).
+event.note.nightmares,전원의 카드에 「악몽」이 더해졌다.
+event.note.bonds,{who}의 카드에 「빚 증서」가 들어갔다.
+event.note.mine_lost,{name}은(는) 돌아오지 않았다.
+event.note.mine_back,{name}이(가) 돌아왔다. {item}을(를) 안고.
+event.note.burden_none,{name}은(는) 갑옷의 무게를 웃어넘겼다.
+event.note.oath,{a}와(과) {b}은(는) 맹세를 나눴다.
+event.note.oath_kept,{name}은(는) {fallen}의 몫까지 짊어졌다.
+event.note.draught,하룻밤 앓았다. 이제 용병단은 독을 받지 않는다.
+event.note.crone_wager,"노파는 웃었다. ""다음 싸움, 실컷 벌어 보렴"""
+event.note.crone_sight,노파가 가리킨 앞쪽이 조금 보였다.
+event.ui.pick_two,「{name}」: 맹세할 2명을 고른다
+event.ui.refuser,{name} ({trait})
+event.ui.refused,{list}은(는) 고개를 저었다
+event.ui.lost_chance,돌아오지 않을 확률 {n}%
+event.path_hunter.name,길에 밝은 사냥꾼
+event.path_hunter.text,덫을 둘러보던 사냥꾼이 모닥불로 다가왔다. 이 근처 짐승길이라면 눈을 감고도 걸을 수 있다고 한다.
+event.path_hunter.choices.0.name,골드를 내고 길을 배운다
+event.path_hunter.choices.1.name,육포를 나눠 주고 길을 배운다
+event.path_hunter.choices.2.name,인사하고 헤어진다
+event.path_hunter.choices.3.name,{h}이(가) 같은 업종의 정으로 부탁한다
+event.fx.shortcut,샛길 ＋1
+event.fx.shortcut_full,샛길 (이미 {max}개를 갖고 있어 늘지 않는다)
+event.ui.no_card_mercs,{list}은(는) 고를 수 있는 카드가 없다
+event.ui.stuck_leave_note,어느 것도 고를 수 없어 그대로 떠난다
+event.ui.changed_card,{name}의 「{card}」 (전과 후)
+event.ui.card_before,전
+event.ui.card_after,후
+event.ui.card_none,없음
+event.ui.fit_added,붙은 개조 「{name}」: {text}
+event.sep.list,", "
