@@ -1,6 +1,6 @@
 key,zh
 endless.button,前往无尽连战
-endless.button_tip,以当前的团・持有牌・装备・改装・道具袋・金币，挑战只有战斗的连战。敌人不掉落物品，每次获胜得少量金币。每 5战会有商人来。持续到全灭或放弃为止。讨伐蛇的记录已经保存了。
+endless.button_tip,以当前的团・持有牌・装备・改装・道具袋・金币，挑战只有战斗的连战。敌人不掉落物品，每次获胜得少量金币。每 5战会有商人来。持续到全灭或放弃为止。讨伐蛇的记录已经保存了。难度规则不生效。
 endless.contract,无尽连战 第{n}战
 endless.title,无尽连战 第{n}战（连胜 {wins}）
 endless.camp_heading,{title}　野营
@@ -34,3 +34,4 @@ endless.record_new,无尽连战的最高连胜（难度 {level}）: {wins}
 endless.records.head,无尽连战的最高连胜
 endless.records.line,难度 {level}: 连胜 {wins}（{origin}・{date}）　{team}
 endless.records.member,{name}（{path}{stars}）
+endless.no_hardship,无尽连战中，难度规则（到难度 {level} 为止增加的规则）全部不生效。日薪不会增加，敌人的强度只由连战的进度决定。

@@ -444,8 +444,9 @@ const DIFFICULTY_RULES:= [
 
 
 
+# 果てなき連戦では、難しさの決まりはどれも効かない（敵の強さは連戦の段階だけで決まる）。
 static func rule(number: int) -> bool:
-	return difficulty >= number
+	return difficulty >= number and endless_wave <= 0
 
 
 

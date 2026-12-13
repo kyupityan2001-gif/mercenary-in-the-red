@@ -180,6 +180,9 @@ static func camp_notices() -> PackedStringArray:
 	var wave:= Run.endless_wave
 	if wave <= 0:
 		return lines
+	if wave == 1 and Run.difficulty > 0 and not told.has("no_hardship"):
+		told["no_hardship"] = true
+		lines.append(L.t("endless.no_hardship", { "level": Run.difficulty }))
 	if empire_wave(wave) and not EnemyTypes.TYPES.keys().any(func(id): return EnemyTypes.TYPES[id]["faction"] == EnemyTypes.EMPIRE and Records.knows_enemy(id)) \
 		and not told.has("empire_%d" % wave):
 		told["empire_%d" % wave] = true
@@ -353,6 +356,7 @@ static func start() -> void:
 	Run.endless_wave = 1
 	Run.endless_rest = false
 	Run.endless_told = []
+	told.erase("no_hardship")
 
 	Records.note_map_seen("pass")
 	Run.play_clock_on = true
