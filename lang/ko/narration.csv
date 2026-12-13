@@ -1,0 +1,55 @@
+key,ko
+narration.opening,"변경에서는 늘 누군가가 누군가를 죽이고 싶어 한다.／영주는 병사를 먹일 돈을 아끼고, 대신 우리를 고용한다.／싸니까. 죽어도 아무도 불평하지 않으니까.／/ 검을 들 수 있는 자를 모으고, 밥을 먹이고, 일당을 준다.／일을 따고, 살아 돌아오고, 다음 일을 찾는다.／그것이 용병단이고, 나는 그 단장이다. 장부는 대개 빨갛다."
+narration.losses,이 일을 하면 명부의 이름이 줄지 않는 달이 없다.／어제 같은 솥 밥을 먹은 녀석이 오늘은 흙 아래다. 공들여 키운 고참이라도 다르지 않다.／그래도 빈 줄에는 새 이름을 쓴다. 용병단이 이어지는 한.
+narration.losses_note,"이 게임에서는 용병이 자주 죽는다. 키운 고참도 예외는 아니다. 쓰러진 자는 돌아오지 않고, 카드도 사라진다. 실수한 게 아니다. 이 용병단의 일상이다. 새로 고용하고, 살아남은 자를 키우고, 명부를 이어 써 나가라."
+narration.origins.survivors,"예전 용병단은 강가에서 끝났다.／남은 건 세 명과 녹슨 무기, 반쯤 탄 명부뿐이다.／다시 한 번, 명부의 첫 줄부터 고쳐 쓴다."
+narration.origins.militia,마을을 지키려고 괭이를 내려놓은 녀석들이다. 검 잡는 법은 이제부터 익힌다.／수만큼은 있다. 수가 줄기 전에 몇 명은 쓸 만하게 만들고 싶다.
+narration.origins.old_pair,십 년 동안 등을 맡겨 왔다. 둘이면 웬만한 일은 해치운다.／문제는 웬만하지 않은 일 쪽이 돈이 된다는 거다.
+narration.origins.archers,다가오기 전에 끝낸다. 그게 우리 방식이다.／다가오면 어떻게 하냐고? 그건 다가온 다음에 생각한다.
+narration.origins.lone_wolf,"용병단이라 부르기엔 한 명 모자라다. 아니, 한참 모자라다.／이 녀석이 쓰러지면 거기서 끝이다. 알기 쉬워서 좋다."
+narration.origins.greenskin,무리에서 떨어졌다. 돌아갈 곳은 이제 없다.／수가 줄면 약해진다. 그러니 줄이지 않는다. 그뿐이다.
+narration.origins.deserters,왕의 깃발을 버린 날부터 추격자가 붙었다.／대열 짜는 법만은 몸이 기억하고 있다.
+narration.origins.dead_band,네크로맨서는 모닥불 너머에서 말이 없다. 쓰러질 수는 없다.／뼈 용병은 불평하지 않는다. 일당도 받지 않는다.
+narration.origins.debtors,"깃발도, 검도, 오늘 밤 밥도 전부 빌린 것이다.／갚는 날은 반드시 온다."
+narration.origins.heretics,딸의 노래는 남들 앞에서 부르게 하지 않는다.／사람 눈을 피해 뒷길로 간다.
+narration.acts.1,선봉은 처리했다. 쉬라는 말은 없었다.
+narration.acts.2,여기서부터는 제대로 된 지도가 없다. 아무도 되돌아가지 않았다.
+narration.acts.3,"네 가지 재앙은 처리했다. 그래도 발밑의 땅울림은 멈추지 않는다.／변경의 영주들이 연명으로 현상금을 걸었다.／땅 밑에 잠든 것을 토벌한 자에게 본 적도 없는 액수를 내겠다고.／자기네 병사로는 손도 못 댄다는 걸 잘 아는 모양이다.／같은 무렵, 왕의 군대가 북쪽 가도를 올라왔다. 왕의 포고에는 ""변경의 평안을 위해""라고 적혀 있다.／영주에게 공을 세우게 하기 싫은 건지, 땅 밑의 것이 탐나는 건지.／어느 쪽이든 왕은 용병에게 볼일이 없다.／우리는 땅울림이 나는 쪽으로 향했다."
+narration.next_goals.black_banner.1,쓰러뜨린 흑기단은 정찰 부대였던 모양이다. 본대는 아직 북쪽에 있다.
+narration.next_goals.black_banner.2,본대를 이끈 건 다른 누군가였다. 우두머리를 쳐라.
+narration.next_goals.green_tide.1,쓰러뜨린 무리는 선발대에 불과했다. 본대가 산을 내려온다.
+narration.next_goals.green_tide.2,본대 뒤로 더 큰 깃발이 보였다. 무리의 우두머리를 쳐라.
+narration.next_goals.dead_march.1,종소리는 멎었다. 하지만 행진은 멈추지 않는다. 대열의 앞을 쫓아라.
+narration.next_goals.dead_march.2,대열을 이끈 건 왕이 아니었다. 왕을 잠재워라.
+narration.next_goals.dragon.1,사제들은 용의 사자에 불과했다. 산 위에서 무언가가 날갯짓하고 있다.
+narration.next_goals.dragon.2,떨어진 비룡은 아직 어렸다. 정상에서 늙은 용이 기다리고 있다.
+narration.act_fallen,{name}의 잠자리가 하나 비었다. 아무도 거기에 짐을 두지 않았다.
+narration.wipes.0,명부는 세 번째 페이지에서 끝났다.／흔한 이야기다. 변경에서는 매달 어딘가에서 일어난다.
+narration.wipes.1,명부는 여기서 끝난다.／누군가 이걸 줍거든 마지막 페이지의 이름을 읽어 주길.／무덤을 팔 자도 남지 않았다.
+narration.wipes.2,명부는 여기서 끝난다.／누군가 이걸 줍거든 마지막 페이지의 이름을 읽어 주길.／무덤을 팔 자도 남지 않았다.
+narration.wipes.3,너무 깊이 쫓았다. 물러날 때를 아는 게 용병일 터였다.／그래도 재앙 하나를 처리한 건 누군가 기억해 주겠지.
+narration.wipe_debt,빚은 아무도 갚지 않았다.
+narration.wipe_last,{name}은(는) 마지막까지 서 있었다.
+narration.clears.black_banner,"검은 깃발은 진흙 속에 떨어졌다.／그 녀석들도 따지고 보면 먹고살 길이 끊긴 병사와 용병이다.／우리와의 차이는 고용주가 있었느냐, 그것뿐이었다."
+narration.clears.green_tide,녹색 피부들은 산으로 돌아갔다. 돌아갈 산이 아직 있다면 말이지만.／그 녀석들은 쳐들어온 게 아니다. 도망쳐 온 거다. 무엇에게서 도망쳤는지는 물어보지 못했다.
+narration.clears.dead_march,죽은 자들은 다시 잠들었다.／무덤 입구는 누가 연 게 아니었다. 땅이 제멋대로 갈라진 거다.／다시 메우는 데 사흘 걸렸다. 도우러 온 마을 사람은 한 명도 없었다.
+narration.clears.dragon,용은 떨어졌다. 전설은 사실이었다.／그건 화가 난 게 아니었다. 잠이 덜 깬 거였다. 무언가에 억지로 깨워진 듯한 얼굴이었다.／비늘을 한 장 얻어 왔다. 주점에서 보여 줬지만 아무도 믿지 않았다.
+narration.clear_after,발밑에서 무언가가 움직인 것 같았다. 기분 탓이라고 치기로 했다.
+narration.clear_no_loss,명부에 줄을 긋지 않아도 됐다. 이런 달은 좀처럼 없다.
+narration.clear_loss,{name}에게 보여 주고 싶었다.
+narration.four,"흑기단. 녹색 피부. 죽은 자. 용.／넷 다 처리했다. 그래도 땅은 흔들리고 있다.／/ 우물은 여전히 쓰고, 산은 계속 울리고, 짐승은 마을로 내려온다.／이제야 알았다. 어느 것도 재앙 따위가 아니었다.／땅 밑에서 무언가가 뒤척였을 뿐이다."
+narration.true_clear,"흔들림은 멎었다.／잠잠해졌다. ……잠잠해졌을 뿐이다.／우물물이 맑아지려면 아직 몇 년은 걸리겠지.／노래하던 녀석들 생각을 조금 했다. 조금만.／/ 영주들의 사자가 현상금을 세어 두고 갔다.／일당을 주고, 빚을 갚고, 죽은 자의 집에 조금 보낸다."
+narration.calmed,잠잠해졌다. ……잠잠해졌을 뿐이다.
+narration.true_mirror,옛날 녀석들은 아무 말 없이 떠났다. 돌아보지도 않았다. 그 녀석들답다.
+narration.true_count,남은 것을 센다.
+narration.true_red,……오늘도 적자다.
+narration.dirty_lines.raid,{town}의 성문을 우리는 안에서 열었다. 그 마을의 이름을 이제 아무도 입에 올리지 않는다.
+narration.dirty_lines.witness,입을 다문 남자가 하나 있었다. 다물게 한 건 우리다.
+narration.dirty_lines.well,그 마을의 우물은 아직 아무도 긷지 않는다. 꿈에 나오는 건 늘 물소리다.
+narration.dirty_lines.grave,죽은 자에게서 물건을 빌렸다. 돌려주러 갈 생각은 없다.
+narration.dirty_close,돈은 남았다. 이름은 남지 않았다.
+narration.true_black,……오늘은 흑자다. 별일도 다 있다.
+narration.that_town,그 마을
+narration.origins.thieves,큰길을 걷는 건 이번이 처음이라고 한다.／지갑은 끈을 짧게 해서 품속 깊이 넣어 둬라.
+narration.origins.miners,도구는 갖춰져 있다. 돈은 한 푼도 없다.／울타리를 세울 곳이라면 어디든 찾아내 보이겠다.
+narration.origins.hand_picked,셋 다 내가 골랐다.／그러니 누구 탓도 할 수 없다.

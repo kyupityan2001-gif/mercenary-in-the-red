@@ -3,7 +3,7 @@ origin.cursed_blade.name,저주받은 검의 주인
 origin.cursed_blade.text,녹슨 저주의 검을 주운 남자와 동료 2명. 검은 피를 빨며 자란다.
 origin.cursed_blade.flavor,전장의 진흙 속에서 그 검만이 녹슬지 않고 빛나고 있었다.\n주운 밤부터 꿈에 모르는 남자들이 나온다. 모두 이 검의 전 주인이라고 한다.\n벨 때마다 검은 무거워지고 나는 가벼워진다. 몸속 깊은 곳에서 무언가가 빠져나간다.\n놓아 버리려 했다. 버려도 아침이면 머리맡에 있다.\n동료 두 사람은 검에 대해 묻지 않는다. 묻지 않아 준다.\n검은 강해진다. 나는 약해진다. 어느 쪽이 먼저 다할지는 아직 모른다.
 origin.cursed_blade.rule,"저주의 칼날: 주인의 무기 칸에서 뺄 수 없다. 주인이 자신의 공격으로 숨통을 끊을 때마다 피가 쌓이고 주인의 최대 HP가 줄어든다(되돌아오지 않는다. 정예·보스는 피 2배). 피로 5단계까지 자라며, 5단계는 마검. 주인이 쓰러지면 다음 주인을 고른다(형태는 그 사람 계통의 무기)"
-narration.origins.cursed_blade,검을 주운 건 나다. / 그러니 검에 치르는 것도 나부터다.
+narration.origins.cursed_blade,검을 주운 건 나다.／그러니 검에 치르는 것도 나부터다.
 records.hidden_hints.cursed_blade.0,"""{p0}""을(를) 1개 짊어진 채 여행을 마친다"
 records.hidden_hints.cursed_blade.1.0.1,저주
 blade.item,저주의 칼날
@@ -61,7 +61,7 @@ origin.egg_bearers.name,용의 알을 나르는 용병단
 origin.egg_bearers.text,"용을 물리친 용병단에 맡겨진 커다란 알. 부화할 때까지 나르고, 지키고, 기른다."
 origin.egg_bearers.flavor,"용의 둥지 터에서, 그것은 재에 묻힌 채 아직 따뜻했다.\n두고 가면 누군가 깬다. 팔면 누군가 용으로 만든다. 그래서 나르기로 했다.\n짐수레의 제일 좋은 자리는 알의 것이다. 동료의 잠자리보다 좋은 자리다.\n밤이 되면 껍데기 속에서 무언가가 움직인다. 불 곁으로 옮기면 조용해진다.\n알을 노리는 자는 어디에나 있다. 용도 아직 알을 찾고 있다.\n부화하면 무엇을 먹여야 할까. 아무도 모른다."
 origin.egg_bearers.rule,"용의 알을 나른다(짐 1칸. 팔 수 없다·버릴 수 없다). 지도마다 2~3회 알 도둑이 섞인다. 알은 전투에서 용병단 뒤에 선다(HP 30). 알 도둑은 알에 매 턴 6. HP 0이면 깨지고, 그 지도 동안 전원의 공격 −2. 온기가 쌓이면 부화해 새끼 용이 합류한다. 준 물건으로 용의 종류가 정해지고, 먹여서 키운다"
-narration.origins.egg_bearers,알은 아직 따뜻하다. / 부화할 때까지 누구에게도 넘기지 않는다.
+narration.origins.egg_bearers,알은 아직 따뜻하다.／부화할 때까지 누구에게도 넘기지 않는다.
 records.hidden_hints.egg_bearers.0,"""{p0}""을(를) 물리친 용병단에 알이 맡겨진다"
 records.hidden_hints.egg_bearers.1.0.1,용
 egg.calamity_fixed,"소문은 들었지만, 알의 어미는 용이다. 갈 곳은 바뀌지 않는다."

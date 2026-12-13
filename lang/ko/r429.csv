@@ -152,5 +152,5 @@ lottery.flip.traits,소질: {list}
 lottery.flip.no_traits,소질: 없음
 lottery.flip.skip,누르면 전부 뒤집는다
 lottery.flip.go,누르면 출발
-narration.origins.lottery,셋 다 제비로 왔다. / 누굴 원망할지도 제비로 정하고 싶다.
-narration.origins.named_band,옛 이름만 가지고 다시 처음부터. / 이름은 배를 채워 주지 않는다.
+narration.origins.lottery,셋 다 제비로 왔다.／누굴 원망할지도 제비로 정하고 싶다.
+narration.origins.named_band,옛 이름만 가지고 다시 처음부터.／이름은 배를 채워 주지 않는다.

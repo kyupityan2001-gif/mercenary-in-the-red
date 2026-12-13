@@ -1,0 +1,40 @@
+key,ko
+egg.unit.name,용의 알
+egg.unit.job,움직이지 않는다
+egg.unit.tip,HP가 0이 되면 깨진다. 알 도둑이 1턴에 {n} 깎는다. 방어도 카드로 지킬 수 있다.
+egg.intent.title,알을 노린다
+egg.intent.text,용의 알에 {n} 피해(알의 방어도로 받을 수 있다)
+egg.msg.hit,{name}이(가) 용의 알에 손을 댔다(HP −{n}).
+egg.skip.hit,알에 {n}
+egg.panel.hp,"알의 HP: {n}／{max}(0이면 깨진다. 데우면 ＋{heal}, 마을과 휴식처에서 전부 회복)"
+egg.feed.stone_name,불의 돌
+egg.feed.food,먹은 양 {n}
+egg.feed.next,다음 ★까지 {n}
+egg.feed.top,★5(최고)
+egg.feed.bar_tip,먹은 양. ★가 오르는 구간: {list}
+egg.feed.slot_tip,아직 익히지 않은 기술({kind} 물건을 처음 먹으면 익힌다)
+egg.feed.filter.all,전체 {n}
+egg.feed.filter.meat,고기 {n}
+egg.feed.filter.poison,독 {n}
+egg.feed.filter.steel,강철 {n}
+egg.feed.filter.fire,불 {n}
+egg.feed.empty,먹일 수 있는 것이 아직 없다. 적재물·짐승 소재·짐의 장비를 먹는다.
+egg.feed.tile_tip,{kind}·먹은 양 ＋{n}
+egg.feed.plus,＋{n}
+egg.feed.gold_short,골드 {gold}
+egg.feed.new_mark,새
+egg.feed.pick_none,선반의 물건을 누르면 여기에 자세히 나온다.
+egg.feed.from.cargo,적재물
+egg.feed.from.goods,물건(짐승 소재)
+egg.feed.from.stash,짐(장비)
+egg.feed.from.stone,상인의 가게
+egg.feed.kind_line,{kind}·먹은 양 ＋{n}
+egg.feed.after,먹은 뒤: 먹은 양 {from} → {to}
+egg.feed.after_star,", ★{tier}이(가) 된다"
+egg.feed.after_form,", ★{tier}이(가) 된다({name}(으)로)"
+egg.feed.learn,"처음 먹는 종류: 기술 ""{card}""을(를) 익힌다"
+egg.feed.sell,팔면 골드 {gold} 정도
+egg.feed.gear_warn,먹인 장비는 돌아오지 않는다
+egg.feed.stone_price,골드 {gold}(으)로 사서 먹인다(현재 골드 {have})
+egg.feed.button,먹인다
+egg.feed.learned,"기술 ""{card}""을(를) 익혔다!"

@@ -1,0 +1,40 @@
+key,ko
+card.cond_phrase.crew,"{who}이(가) {n}명 있으면,"
+card.cond_phrase.combo_with,"직전이 {who}의 카드면,"
+card.cond_phrase.four,"용병단이 4명 이상이면,"
+card.cond_phrase.five,"용병단이 5명 이상이면,"
+camp.step_noun.path,길
+camp.step_noun.card,카드
+camp.step_noun.technique,기술
+camp.step_noun.perk,특성
+camp.tier_and, 와(과) 
+camp.fit_new_mark,　새 {n}
+camp.fit_new_tip,새로 얻은 개조가 {n}개 있다. 개조 탭을 열면 표시가 사라진다.
+camp.fit.new_row,새
+camp.pack_button,짐({counts})
+camp.pack_tip,팔기만 하는 물건 {goods}　적재물 {used}／{capacity}　소모품 {items}\n누르면 짐 탭이 열린다. 마을 가게에서 파는 쪽이 비싸다.
+camp.pack.items,소모품 {count}
+camp.pack.title,짐
+camp.pack_tab,짐({count})
+camp.pack.note,"팔기만 하는 물건·적재물·소모품. 개조는 ""개조"" 탭, 장비는 ""장비"" 화면에 있다."
+camp.pack.gear_line,짐의 장비: {count}
+camp.pack.gear_open,장비 화면으로
+camp.pack.none,(아무것도 없다)
+fit.notice.one,"개조 ""{name}""을(를) 얻었다. 야영의 개조 탭에서 달 수 있다."
+fit.notice.many,개조를 {n}개 얻었다({names}). 야영의 개조 탭에서 달 수 있다.
+codex.line_entry,{line} 계통
+codex.line_summary,{line} 계통의 공통 카드. 길은 아래의 3개.
+codex.line_paths,길: {paths}
+codex.page.jobs,직업(★3·★4·★5)
+codex.page.hardness,단단함(★5): HP {hp}·장갑 {armor}
+codex.page.path_perk,길의 특성
+codex.page.innate,타고난 규칙
+codex.page.base,기본 카드
+codex.page.cards,길의 카드(기점·결정타·연결 순)
+codex.page.techs,기술
+codex.page.secrets,비전
+codex.page.combos,조합 카드
+codex.page.perks,특성(★4·★5에서 고른다)
+codex.page.line_common,{line} 계통의 공통 카드
+codex.page.line_rares,{line} 계통의 공통 레어
+codex.tab.page,페이지

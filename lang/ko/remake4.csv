@@ -1,0 +1,66 @@
+key,ko
+remake.cond.hp_percent,적의 현재 HP의 {n}%(보스와 두목은 {boss}%)
+remake.cond.behind,【배후】 취급
+remake.cond.self_behind,다음 자신의 공격은 【배후】
+remake.cond.poison_double,그 적의 독을 2배
+remake.cond.reset_plus,"대신 손패를 전부 버리고, 버린 수＋{n}장 뽑는다"
+remake.cond.scatter,적 전원을 무작위로 1칸씩 움직인다
+remake.x.all_at,X가 {at} 이상이면 적 전원에게
+remake.line.self_behind,다음 자신의 공격은 【배후】 취급
+remake.line.poison_add_cap,독 몫은 최대 {n}
+remake.line.halve_poison,그 뒤 독은 절반이 된다
+remake.line.poison_card_cut,손패의 독을 거는 카드 1장의 비용 −{n}(이번 턴)
+remake.line.poison_triple,상대의 독을 3배로 한다(최대 ＋{n})
+remake.line.keg_poison,다음에 함정이나 화약통에 다친 적에게 독 {n} 부여(쓸 때까지 남는다)
+remake.line.always_behind,자신의 공격은 항상 【배후】 취급
+remake.line.zero_draw,자신이 비용 0 공격을 쓸 때마다 {n}장 뽑는다(1턴에 {max}회까지)
+remake.line.poison_plus,아군이 적에게 독을 걸 때마다 독 ＋{n}
+remake.line.discard_draw,카드를 버릴 때마다 {n}장 뽑는다(1턴에 {max}회까지)
+remake.line.rogue_ping,무뢰배 계통 아군이 카드를 버리거나 움직일 때마다 무작위 적에게 (무뢰배 계통 인원수×{n}) 피해(1턴에 {max}회까지)
+remake.calc.hp_percent,{card}(현재 HP의 {n}%)
+remake.log.keg_poison,독 통: {enemy}에게 독 {n}
+card.rgd_circle.name,돌아 들어가기
+card.rgd_reverse_grip.name,역수 잡기
+card.rgd_low.name,몸을 낮춰
+card.rgdc_broken_back.name,무너진 등으로
+card.rgdc_pushed_back.name,밀려난 등
+card.rgdc_shield_round.name,방패 그늘에서 돌아 들기
+card.rgdc_in_dark.name,어둠에 섞여
+card.rgdc_sword_gap.name,검극의 틈에
+card.rgdc_decoy.name,미끼와 자객
+card.rgdc_pincer.name,협공
+card.rgdc_melee.name,난전에 섞이다
+card.rgdr_blind_walk.name,사각을 걷다
+card.rgdr_blade_dance.name,칼날의 춤
+card.rgdr_blind_stab.name,사각의 일격
+card.rgv_burst.name,독의 폭발
+card.rgv_grip.name,독수의 쥐기
+card.rgv_taste.name,독 맛보기
+card.rgvc_brew.name,독 조합
+card.rgvc_blade_poison.name,칼날에 독을 바른다
+card.rgvc_lend.name,독 칼날을 빌려준다
+card.rgvc_spear.name,독 창끝을 만든다
+card.rgvc_rot_split.name,썩혀서 쪼갠다
+card.rgvc_keg.name,독 통
+card.rgvc_plague.name,역병의 용병단
+card.rgvc_rear.name,뒤에서 독을
+card.rgvr_blood.name,독의 피
+card.rgvr_snake.name,뱀의 독
+card.rgvr_swamp.name,독 늪
+card.rgt_trick.name,마술
+card.rgt_ruse.name,잔재주
+card.rgt_ruse.extra,손패에서 1장 골라 버린다
+card.rgt_sneak.name,살금살금
+card.rgtc_trip_up.name,발밑을 무너뜨린다
+card.rgtc_spear_front.name,창 앞으로 밀어낸다
+card.rgtc_make_back.name,배후를 만든다
+card.rgtc_lure_trap.name,함정으로 유인
+card.rgtc_axe_front.name,도끼 앞에 굴린다
+card.rgtc_stand_target.name,과녁을 세운다
+card.rgtc_shield_press.name,방패에 밀어붙인다
+card.rgtc_feast.name,무뢰배의 잔치
+card.rgtc_crowd.name,인파에 섞이다
+card.rgtr_sense.name,도적의 직감
+card.rgtr_sweep.name,싹쓸이
+card.rgtr_shadow_hand.name,그림자의 손
+card.cmr_rogues.name,악당의 결속

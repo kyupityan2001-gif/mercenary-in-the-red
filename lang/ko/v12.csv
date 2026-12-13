@@ -1,0 +1,47 @@
+key,ko
+remake.key.line_paths,{line}({paths})
+remake.tip.pass_to,효과를 받는 상대\n다음에 공격을 쓰는 {who} 아군.
+remake.tip.pass_missing,용병단에 {who}이(가) 없다. 쓸 수는 있지만 받을 아군이 없다
+trade.note.sell_bonus,마을에서 파는 가격 ＋{n}%(환전상의 천칭 등)
+camp.buy.party_col,용병단의 장비
+camp.buy.party_who,{name}({line})
+camp.buy.none,없음
+camp.buy.value_damage,{name} ＋{n}
+camp.buy.value_block,{name} 방어도 ＋{n}
+camp.buy.value_armor,{name} {n}
+camp.buy.short_damage,＋{n}
+camp.buy.short_block,방어도 ＋{n}
+camp.buy.short_armor,{n}
+camp.buy.compare,{name}({line}): {old} → {new}({diff})
+camp.buy.nobody,용병단에 장비할 수 있는 자가 없다
+camp.buy.best,{name} ＋{n}
+camp.buy.ask_title,누구에게 장비할까?
+camp.buy.ask_price,{name}(골드 {price}). 장비하면 이전 물건은 짐으로(그 자리에서 팔 수 있다)
+camp.buy.to_stash,짐에 넣는다
+camp.buy.cancel,그만둔다
+camp.buy.wear_on,{name}({line})에게 장비　현재: {old}({diff})
+camp.buy.wear_no,{name}: {why}
+camp.buy.locked,지금 장비를 뺄 수 없다
+camp.buy.old_title,{name}의 이전 장비
+camp.buy.old_line,{new}을(를) 장비했다. 이전 {old}은(는) 어떻게 할까?
+camp.buy.old_sell,판다(골드 {price})
+camp.buy.old_keep,짐으로
+surrender.left_here,(이 지도에서 앞으로 {n}회 항복할 수 있다. {max}회까지)
+camp.buy.party_gear,무기 {weapon}\n갑옷 {armor}
+card.lc_dash_thrust.name,달려들며 찌르기
+card.sp_tip_thrust.name,창끝으로 찌르기
+card.enf_mallet.name,망치의 일격
+card.enp_toss.name,화약 던지기
+card.tip.bare_hits_fixed,무방비 횟수\n횟수는 쓸 때(첫 1발 전)에 정해진다. 도중에 방어도나 장갑을 다 깎아도 늘지 않는다.
+crown.ally.stunning.mark,"왕관 ""머리치기"": 이 용병의 공격력이 가장 높은 카드(적힌 피해 × 횟수). 맞은 적은 기절한다(1턴에 1회)"
+enemy.act.crown_daze,머리치기의 왕관: 기절
+enemy.intent.crown_daze_text,"왕관 ""머리치기"": 이 적의 피해가 가장 큰 행동. 맞으면(방어도나 장갑으로 받아도) 다음 아군 턴에 그 용병은 자신의 카드와 장비 기술을 쓸 수 없다. 회피로 피하면 걸리지 않는다."
+ledger.depart_paid,일당 {wage}
+ledger.depart_paid_interest,일당 {wage}·이자 {interest}
+ledger.depart_over,출발하면 {gold}({paid}). 한도를 {over} 넘는다
+ledger.depart_at_limit,출발하면 {gold}({paid}). 한도에 닿는다
+ledger.depart_room,출발하면 {gold}({paid}). 빚 독촉까지 앞으로 {left}
+ledger.depart_over_short,출발 후 {gold}. 한도를 {over} 넘는다
+ledger.depart_at_limit_short,출발 후 {gold}. 한도에 닿는다
+ledger.depart_room_short,출발 후 {gold}. 빚 독촉까지 앞으로 {left}
+camp.hint.over_limit,일당을 내면 빚 한도를 {over} 넘는다. 이대로 나가면 다음 야영 후에 빚 독촉이 온다(해고해서 낼 수 있는 인원으로 해도 된다).
