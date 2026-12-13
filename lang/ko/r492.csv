@@ -1,0 +1,7 @@
+key,ko
+r492.rule.overflow,이 공격으로 쓰러뜨리면 남은 피해를 다음 적에게
+r492.line.pain_break,더한 몫이 {n} 이상이면 【방패 분쇄】
+r492.glossary.overflow.name,남은 피해
+r492.glossary.overflow.text,쓰러뜨린 적의 남은 HP를 넘은 몫. 바로 뒤의 적(없으면 앞의 적)에게 맞는다.
+r492.log.overflow,{name}의 남은 피해가 {enemy}에게 {n}
+r492.face.pass_shield,{who}의 다음 공격에 【방패 분쇄】

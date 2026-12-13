@@ -1,2 +1,23 @@
 key,ko
 camp.calamity_cut, 
+supply.row.more,＋{n}
+supply.row.more_tip,누르면 비품을 전부 볼 수 있다
+supply.row.all_title,가진 비품({n})
+supply.row.all_close,닫기
+battle.options.head,이번 전투
+map.status.gold_press,누르면 장부
+map.status.wage,일당 {n}
+map.status.party_tip,"용병단의 인원. 누르면 용병의 HP·장갑·일당, 빌릴 수 있는 골드·수리·받은 의뢰를 볼 수 있다"
+map.status.quest_tip,"받은 의뢰. 누르면 내용과 ""그만두기"""
+map.party.title,용병단의 상태({n} / {max}명)
+map.party.close,닫기
+map.button.camp,야영을 연다
+map.button.back_town,마을로 돌아간다
+map.button.back_rest,휴식처로 돌아간다
+map.button.deck,덱
+map.button.ledger,장부
+camp.calamity_short,{name} 앞으로 {left}
+camp.calamity_short_next,{name} 다음이 보스
+camp.more_actions,…
+camp.more_actions_tip,해고 등(누르면 표시된다)
+camp.merit.give_short,준다

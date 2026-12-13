@@ -1,0 +1,32 @@
+key,ko
+dead452.after,네크로맨서가 쓰러뜨린 자를 보고 있다. 다음 야영에서 {n}체까지 해골로 일으킬 수 있다.
+dead452.necro_fell,"네크로맨서가 쓰러졌다. 해골은 모두 무너지고, 죽은 자의 용병단은 여기서 끝난다."
+dead452.block.no_bones,쓸 수 있는 해골이 없다
+dead452.log.burst,{card}: {name}이(가) 무너졌다.
+dead452.log.wall,{card}: {name}이(가) 선두로 나섰다(공격을 떠맡는다).
+dead452.rule.bone_cost,아군 해골 1체를 골라 무너뜨린다(시체병이어도 된다).
+dead452.rule.bone_wall,"아군 해골 1체(HP가 가장 많은 자)가 선두로 나서, 다음 턴까지 적의 공격을 떠맡는다."
+dead452.tip.bones,"해골\n네크로맨서가 일으킨 용병. 시체병이 있으면 시체병 1체(HP 10·★1로 센다)를 무너뜨려도 된다. HP는 회복되지 않고, 무너지면 돌아오지 않는다. 쓸 수 있는 해골이 없으면 이 카드는 쓸 수 없다."
+dead452.skeleton_rule,해골: HP가 회복되지 않음·성장하지 않음(카드도 강화 불가)·장갑은 3분의 1
+dead452.icons.undead_tip,네크로맨서나 사령술사의 손으로 일어난 자. 일당 0. 장갑(방어구와 타고난 것)은 3분의 1. 독을 받지 않는다. HP가 회복되지 않는다. 성장하지 않는다(전공·승진·카드 강화·개조 없음).
+dead452.block.fit,해골의 카드는 강화할 수 없다
+dead452.raise.note,네크로맨서가 쓰러뜨린 자를 일으킬 수 있다고 한다(앞으로 {n}체). 해골의 ★는 그 적의 강함(정예는 ＋1). 일으키면 아래의 HP와 카드가 된다.
+dead452.raise.cards,카드: {cards}
+dead452.raise.full,용병단이 가득 찼다. 일으키려면 지금 있는 해골 1체와 교체한다(교체된 해골은 무너진다).
+dead452.raise.button,일으킨다: {name} → 해골({line} ★{tier})
+dead452.raise.button_swap,교체해 일으킨다: {name} → 해골({line} ★{tier})
+dead452.raise.pick_title,어느 해골과 교체할까?
+dead452.raise.swap_one,"{name}({line} ★{tier}, HP {hp}／{max})을(를) 무너뜨린다"
+dead452.raise.back,돌아가기
+dead452.raise.stop,이걸로 끝낸다(나머지는 일으키지 않는다)
+dead452.report.crumbled,"{old}이(가) 무너지고, {name}이(가) 해골로 일어났다."
+dead452.glossary.raise.name,죽은 자를 일으킨다
+dead452.glossary.raise.text,"전투에서 이기면 쓰러뜨린 인간 적을 해골 용병으로 일으킬 수 있다. ★는 그 적의 강함(정예는 ＋1, ★5까지). 1회에 일으킬 수 있는 수는 네크로맨서의 ★에 따라 늘어난다(★1~2는 1체·★3~4는 2체·★5는 3체). 용병단이 가득 찼으면 지금 있는 해골과 교체한다. 장갑은 3분의 1, 일당은 0. 짐승·녹색 피부·죽은 자·용의 수하는 일으킬 수 없다. HP가 회복되지 않고, 성장하지 않으며, 카드도 강화할 수 없다."
+dead452.glossary.necro.name,네크로맨서
+dead452.glossary.necro.text,"해골을 거느린 용병단의 우두머리. 보통 용병과 똑같이 싸우고, 승진해서 성장한다. 해골을 무너뜨려 큰 상처를 입히는 카드나, 해골을 대신 내세우는 카드를 가진다. 쓰러지면 해골은 전원 무너지고, 도전은 그 자리에서 끝난다."
+card.necro_hex.name,저주의 말
+card.necro_bone_burst.name,뼈를 부순다
+card.necro_bone_wall.name,뼈의 벽
+card.necro_whisper.name,죽음의 속삭임
+card.necro_bone_bolt.name,뼈의 화살
+card.necro_corpse_storm.name,시체의 폭풍

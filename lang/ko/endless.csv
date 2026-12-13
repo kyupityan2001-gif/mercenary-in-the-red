@@ -1,0 +1,36 @@
+key,ko
+endless.button,끝없는 연전으로
+endless.button_tip,"지금의 용병단·카드·장비·개조·도구 자루·골드 그대로 전투만의 연전에 도전한다. 적은 물건을 떨어뜨리지 않고, 이길 때마다 약간의 골드. 5전마다 상인이 온다. 전멸하거나 포기할 때까지 계속된다. 뱀을 토벌한 기록은 이미 남겨 두었다."
+endless.contract,끝없는 연전 {n}전째
+endless.title,끝없는 연전 {n}전째(연승 {wins})
+endless.camp_heading,{title}　야영
+endless.sep,·
+endless.next,다음: {names}
+endless.loop,({loop}회차. 적의 HP와 공격 ＋{percent}%)
+endless.boss_mark,(보스급)
+endless.win,승리! 연승 {wins}
+endless.rest_next,"다음 야영에서 잠깐 휴식(HP가 회복되고, 장갑을 고치고, 허리 주머니 물건이 1개. 상인이 온다)"
+endless.depart,{n}전째로
+endless.hint.rest_left,. 잠깐 휴식까지 앞으로 {left}전
+endless.hint.rest_soon,. 다음에 이기면 잠깐 휴식
+endless.info.next,다음 적
+endless.info.rest,잠깐 휴식
+endless.info.rest_text,"앞으로 {left}전. 전원의 HP가 최대의 {percent}% 회복된다. 골드가 있는 만큼 장갑을 고치고, 허리 주머니에 물건이 1개 들어온다. 상인도 온다"
+endless.info.rare,레어 카드
+endless.info.rare_text,앞으로 {left}전. 4장 중 1장을 고를 수 있다
+endless.info.loop,회차
+endless.info.loop_text,{loop}회차. 적의 최대 HP와 공격 ＋{percent}%
+endless.repair_block,연전에서는 장갑을 잠깐 휴식 때만 고칠 수 있다
+endless.rest.title,잠깐 휴식
+endless.rest.heal,전원의 HP가 최대의 {percent}% 회복되었다.
+endless.rest.repair,장갑을 고쳤다(골드 {gold}).
+endless.rest.no_repair,"고칠 장갑은 없었다(골드가 없거나, 줄지 않았다)."
+endless.rest.pouch,"허리 주머니에 ""{item}""이(가) 들어왔다."
+endless.rest.pouch_full,"허리 주머니가 가득 차서 ""{item}""은(는) 들어가지 않았다."
+endless.end_title,연승 {wins}
+endless.end_head,끝없는 연전의 {n}전째에서 쓰러졌다. 연승 {wins}.
+endless.end_best,난이도 {level}의 최고: 연승 {wins}
+endless.record_new,끝없는 연전의 최고 연승(난이도 {level}): {wins}
+endless.records.head,끝없는 연전의 최고 연승
+endless.records.line,난이도 {level}: 연승 {wins}({origin}·{date})　{team}
+endless.records.member,{name}({path}{stars})

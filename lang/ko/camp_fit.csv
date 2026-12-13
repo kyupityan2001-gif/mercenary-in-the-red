@@ -1,2 +1,8 @@
 key,ko
 camp.name_break, 
+camp.pack_button_short,짐({count})
+camp.promote.team_wage_short,용병단 일당 {team} → [color=#{color}]{after}[/color]
+camp.change.path_button2,{path}\n골드 {n}
+camp.cards_title_short,카드 {count}／{limit}장
+camp.promote.pending_short,◆ 아직 고를 것이 있다
+camp.party_title_short,{party}\n{formation}

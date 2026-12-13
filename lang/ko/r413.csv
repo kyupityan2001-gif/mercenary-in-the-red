@@ -1,0 +1,5 @@
+key,ko
+surrender.no_spare.kind_word,항복하지 않는다
+surrender.no_spare.kind,HP 1에서 멈추지 않는다: 이 적은 항복하지 않는다(두목·짐승·언데드 등)
+surrender.no_spare.map_word,항복 2회 완료
+surrender.no_spare.map,HP 1에서 멈추지 않는다: 이 지도에서는 더 이상 항복하지 않는다({max}회까지)

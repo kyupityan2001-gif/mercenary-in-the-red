@@ -1,0 +1,38 @@
+key,ko
+enemy.albrecht.name,철장부의 알브레히트
+enemy.albrecht.pattern.0.label,빚 독촉의 호령
+enemy.albrecht.pattern.1.label,연체의 벌
+enemy.albrecht.pattern.2.label,호위를 방패로
+enemy.albrecht.pattern.3.label,이자를 받는다
+albrecht.act.interest,맞을 때마다 적자 ＋{n}
+albrecht.intent.interest_text,맞을 때마다 용병단의 적자가 {n} 늘어난다(이기든 지든 남는다)
+enemy_flavor.texts.albrecht,남쪽 상인 조합에 고용되어 변경의 빚을 도맡아 받아 내는 남자. 원래는 왕국의 기사. 빚으로 몰락한 용병단을 수십 개나 무너뜨려 왔다.
+enemy_flavor.texts_2.albrecht,빚 독촉의 집념: 호위가 1명 쓰러질 때마다 힘 ＋2. HP가 절반 아래로 떨어지면 진심이 되어 공격 피해 ＋6. 호위를 먼저 쓰러뜨릴수록 본인이 강해진다.
+enemy_flavor.texts_3.albrecht,철의 장부에는 무너뜨린 용병단의 이름이 늘어서 있다. 장부에 적은 액수는 한 푼도 깎아 주지 않는다.
+albrecht.line.start,장부는 거짓말을 하지 않는다. 못 갚겠다면 몸으로 갚아라
+albrecht.line.again,또 만났군. 장부는 기억하고 있다
+albrecht.line.half,……이자가 불어날 거다
+albrecht.line.fall,장부는…… 닫히지 않는다……
+albrecht.line.spare_1,……나리의 감시역이 있었나. 이 이상은 나리의 손해다
+albrecht.line.spare_lutz,나리에게는 제대로 받았다고 해 두지
+albrecht.line.spare_2,장부는 닫히지 않는다. 다음엔 감시역이 없는 곳에서 만나자
+albrecht.log.interest,이자를 뜯겼다. 적자 ＋{n}({gold})
+albrecht.log.rage,{name}이(가) 진심이 되었다(공격 피해 ＋{n})
+albrecht.log.grudge,호위가 쓰러졌다. {name}의 힘 ＋{n}
+albrecht.log.spared,{name}은(는) 장부를 덮고 떠나갔다
+albrecht.log.again,또 왔나. {name}과(와) 호위는 전보다 만만치 않다(HP ＋{hp}%·공격 ＋{n})
+albrecht.fx.rage,빚 독촉의 진심
+albrecht.fx.interest,이자 ＋{n}
+albrecht.fx.spared,봐주고 떠났다
+albrecht.after.spared,알브레히트는 봐주고 떠났다.
+event.collector.text_again,"또 빚이 한도를 넘었다.\n야영을 나서자 길 앞에 검은 긴 외투의 남자가 기다리고 있었다.\n철장부의 알브레히트. 뒤의 호위는 전보다 수가 많다.\n""또 만났군. 빌려준 액수는 장부가 기억하고 있다."""
+event.fx.collector_strength,빚 독촉인은 만만치 않다
+met.tab,만난 자
+met.heading.foes,적으로 만난 자
+met.heading.notables,이름 있는 용병
+met.unknown,???
+met.none,아직 이름 있는 자를 만나지 않았다.
+albrecht.about,"변경의 빚을 도맡아 받아 내는, 원래는 왕국의 기사. 장부의 액수는 한 푼도 깎아 주지 않는다."
+albrecht.hint,빚이 한도에 닿으면 받으러 온다
+albrecht.met.counts,싸운 {met}회　쓰러뜨린 {beaten}회
+albrecht.met.spared,루츠의 얼굴을 봐서 한 번 봐주었다

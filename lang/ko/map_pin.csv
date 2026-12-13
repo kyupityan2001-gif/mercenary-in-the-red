@@ -1,0 +1,11 @@
+key,ko
+map_pin.pinned,◆ 고정 중
+map_view.back,돌아가기
+map_view.back_tip,지도를 닫고 원래 화면으로 돌아간다(Esc로도)
+map_view.note,"보기만 하는 지도. 목적지를 누르면 오른쪽에 자세히 나온다. 진행은 야영의 ""지도를 연다""에서."
+map_pin.pinned_tip,이 목적지를 오른쪽 칸에 고정하고 있다. 다른 목적지에 커서를 올려도 바뀌지 않는다.
+map_pin.go,여기로 향한다
+map_pin.go_shortcut,샛길로 향한다
+map_pin.close_tip,고정을 해제한다(같은 목적지를 다시 누르기·지도의 빈 곳을 누르기로도)
+map_pin.msg.look,보기만 하는 중. ×나 빈 곳을 누르면 고정을 해제한다. 여기로는 지금 갈 수 없다.
+map_pin.msg.shortcut,"샛길을 쓰면 갈 수 있다. ""샛길로 향한다""로 진행한다."

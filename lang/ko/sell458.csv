@@ -1,0 +1,19 @@
+key,ko
+sell458.col.pack,짐
+sell458.col.trade,교역품
+sell458.col.worn,용병의 장비
+sell458.sec.gear,장비({count})
+sell458.sec.fit,소재·개조({count})
+sell458.sec.goods,팔기만 하는 물건({count})
+sell458.sec.items,소모품({count})
+sell458.bulk,{grade} 전부  {worth}
+sell458.stack,{name} ×{n}
+sell458.no_cargo,적재물은 없다
+sell458.pack_none,팔 수 있는 물건은 없다
+sell458.worn_none,빼서 팔 수 있는 장비는 없다
+sell458.info.plain,판매가 {price}
+sell458.info.premium,고가 매입: 보통 판매가 {base}의 1.5배 → {price}
+sell458.info.camp,야영이라 마을의 60%: {price}(마을이면 {town})
+sell458.touch_again,한 번 더 누르면 판다
+sell458.hint.camp,"야영에서는 마을의 60%. 개조는 ""개조"" 탭에서 판다."
+sell458.hint.merchant,연전의 상인은 마을 가격으로 산다(고가 매입은 없다).

@@ -1,0 +1,11 @@
+key,ko
+run_end.tabs.5,덱과 장비
+run_end.kit.team,용병단({count}명)
+run_end.kit.deck,덱({count}장)
+run_end.kit.pouch,도구 자루({count})
+run_end.kit.supplies,비품({count})
+run_end.kit.no_team,용병단에 남은 자는 없다.
+run_end.kit.no_deck,카드는 남아 있지 않다.
+run_end.kit.fallen_mark,(쓰러졌다)
+run_end.kit.technique,기술: {name}
+run_end.kit.no_technique,기술: 없음

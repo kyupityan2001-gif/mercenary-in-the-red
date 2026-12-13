@@ -1,0 +1,15 @@
+key,ko
+merc_pick.line_only,{line} 계통
+merc_pick.line_path,{line} 계통·{path}
+merc_pick.see_cards,카드를 본다
+merc_pick.hint,오른쪽 클릭으로 카드를 그림과 함께 본다
+merc_pick.hint.brief,오른쪽 클릭: 카드 그림
+merc_pick.deck_title,카드 {count}／{limit}
+merc_pick.card,{mark}{card}({cost})
+merc_pick.signature,★
+merc_pick.count,×{n}
+merc_pick.fitted,［{list}］
+merc_pick.keystone,쓰러지면 패배가 되는 자는 내보낼 수 없다
+merc_pick.vs,상대: {foe}
+merc_pick.blade_shape,들면 → {blade}
+merc_pick.swap_out,교체하면 무너진다

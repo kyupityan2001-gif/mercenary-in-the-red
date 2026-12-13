@@ -1,0 +1,22 @@
+key,ko
+e378.hint,이 앞에: {hint}
+e378.hint.thing,물건의 기척
+e378.hint.people,사람의 기척
+e378.hint.prayer,기도의 장소
+event.ev_old_forge.choices.1.name,화로의 심지로 1장만 단련한다
+event.ev_master_camp.choices.1.name,수련을 받는다
+event.ev_lord_library.choices.2.name,사본을 베껴 쓴다
+event.ev_armor_reforge.choices.1.name,새 갑옷을 맞춘다
+event.ev_fort_forge.choices.2.name,남은 불로 개조한다
+event.ev_stone_face.choices.1.name,돌 얼굴에 묻는다
+event.shrine_smith.choices.1.name,한 자루 벼려 달라고 한다
+event.shrine_spring.choices.1.name,샘에 옛 버릇을 흘려보낸다
+event.shrine_fire.choices.1.name,이야기를 가슴에 새긴다
+r379.face_tag,지속
+r379.worked,이번 전투에서 {n}회 작동했다
+r379.total.block,방어도 합계 {n}
+r379.total.damage,피해 합계 {n}
+r379.total.strength,힘 합계 {n}
+r379.total.poison,독 합계 {n}
+r379.total.boost,강화한 수 합계 {n}
+r380.now,(현재: {c}명×{n}＝{t})

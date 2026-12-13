@@ -1,0 +1,5 @@
+key,ko
+r497.knight.hp_half,절반
+r497.knight.hp_full,전부
+r497.ledger.top_income,가장 많이 번 것: {name} {amount}
+r497.ledger.top_expense,가장 많이 쓴 것: {name} {amount}

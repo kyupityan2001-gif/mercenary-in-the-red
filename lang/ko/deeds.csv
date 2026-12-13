@@ -1,0 +1,26 @@
+key,ko
+deed.kind_names.one_blow,거물을 일격에
+deed.kind_names.big_kill,거물을 잡았다
+deed.kind_names.streak,연달아
+deed.kind_names.last_stand,홀로 서 있었다
+deed.kind_names.hairline,종이 한 장 차이
+deed.kind_names.flawless,지켜 냈다
+deed.kind_names.duel_won,일대일 대결에서 이겼다
+deed.kind_names.collector,빚 독촉을 쫓아냈다
+deed.kind_names.epithet,별명이 붙었다
+deed.kind_names.boss_kill,두목을 쓰러뜨렸다
+deed.kind_names.fallen,쓰러졌다
+deed.line.one_blow,{who}이(가) {foe}을(를) 일격에 쓰러뜨렸다
+deed.line.big_kill,{who}이(가) {foe}을(를) 잡았다
+deed.line.streak,{who}이(가) 1턴 안에 {count}체를 쓰러뜨렸다
+deed.line.last_stand,{who}이(가) 마지막 한 명으로서 이겼다
+deed.line.hairline,{who}이(가) HP {hp} 이하로 살아남아 이겼다
+deed.line.flawless,아무도 상처 입지 않고 이겼다
+deed.line.duel_won,{who}이(가) {foe}과(와)의 일대일 대결에서 이겼다
+deed.line.collector,빚 독촉인을 쫓아냈다
+deed.line.epithet,{who}(이)라고 불리게 되었다
+deed.line.boss_kill,{who}이(가) {foe}의 숨통을 끊었다
+deed.line.boss_kill.no_one,{foe}을(를) 쓰러뜨렸다
+deed.line.fallen,{who}이(가) {foe}에게 쓰러졌다
+deed.line.fallen.no_foe,{who}이(가) 쓰러졌다
+deed.line.with_place,{text}({place})

@@ -1,0 +1,34 @@
+key,ko
+bossfx.rank.gate,마지막 관문
+bossfx.title.scout,흑기의 선발대
+bossfx.title.banner,검은 깃발을 든 자
+bossfx.title.captain,흑기단을 이끄는 자
+bossfx.title.wolf,늑대를 데려온 자
+bossfx.title.warchief,무리의 우두머리 중 하나
+bossfx.title.warlord,녹색 물결의 주인
+bossfx.title.bell,무덤을 여는 종
+bossfx.title.acolyte,죽은 자에게 설교하는 자
+bossfx.title.king,잠들지 않는 왕
+bossfx.title.priest,용을 숭배하는 자
+bossfx.title.wyvern,용의 자식
+bossfx.title.dragon,산인 줄 알았던 것
+bossfx.title.marshal,왕국군의 원수
+bossfx.title.mirror,예전의 용병단
+bossfx.title.serpent,지평을 감는 것
+bossfx.title.heart,대지를 감는 뱀의 심장
+bossfx.phase.scout,{name}이(가) 검은 화살을 다시 메긴다
+bossfx.phase.banner,검은 깃발이 높이 휘날린다
+bossfx.phase.captain,{name}이(가) 검을 뽑았다
+bossfx.phase.wolf,어둠 속에서 눈이 늘어났다
+bossfx.phase.warchief,{name}이(가) 이빨을 드러낸다
+bossfx.phase.warlord,대지가 족장의 분노로 떨린다
+bossfx.phase.bell,종이 미친 듯이 울리기 시작한다
+bossfx.phase.acolyte,{name}의 인장이 보랏빛으로 타오른다
+bossfx.phase.king,죽은 자의 왕이 옥좌에서 일어섰다
+bossfx.phase.priest,사제의 기도가 불꽃이 된다
+bossfx.phase.wyvern,비룡이 날개를 크게 펼쳤다
+bossfx.phase.dragon,늙은 용의 눈이 떠졌다
+bossfx.phase.marshal,원수의 호령이 전장에 울려 퍼진다
+bossfx.phase.mirror,거울 너머의 얼굴이 진심이 되었다
+bossfx.finale.slain,{name}을(를) 쓰러뜨렸다
+bossfx.finale.heart,"대지를 감는 뱀, 침묵"

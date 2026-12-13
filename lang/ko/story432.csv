@@ -1,0 +1,26 @@
+key,ko
+narration.true_clear_dig.0,둥지 깊은 곳에 새 갱도. 검정과 금색 깃발 조각.
+narration.true_clear_dig.1,흔들림을 기다려 파러 온 자들이 있었다.
+endless.story.start,큰 뱀을 잠재운 용병단의 소문은 산맥을 넘었다.／용병단은 고개의 요새에 고용되었다.
+endless.story.w10,"고개에 검정과 금색 깃발.／""북쪽에 뱀을 잠재운 자가 있다고 들었다. 확인하게 해 주지.""／——{who}"
+endless.story.w20,"""뱀이 잠든 아래의 강철은 제국의 것이다.""／——{who}／……너희가 그 땅을 팠던 건가."
+endless.story.w30,"""북쪽의 자여, 이름을 묻겠다.""／——{who}"
+endless.story.w30_after,제국의 깃발은 물러났다. 요새 앞의 싸움은 아직 끝나지 않는다.
+endless.story.w50,고개의 요새에 용병단의 깃발이 계속 서 있었다.
+frontier.title,변경의 지도
+frontier.sea,북쪽 바다
+frontier.edge,대지의 끝
+frontier.capital,영주의 마을
+frontier.empire,제국
+frontier.unknown,???
+frontier.heading,목적지: {goal}
+frontier.tip.act1,1번째 땅: 영주들이 늘 다투고 있다
+frontier.tip.act2,2번째 땅: 겨울이 이르다. 오래된 무덤이 많다
+frontier.tip.act3,3번째 땅: 옛 나라의 유적이 눈 아래 잠들어 있다
+frontier.tip.edge,대지의 끝: 땅 밑에 무언가가 잠들어 있었다
+frontier.tip.pass,고개의 요새: 산맥을 넘는 단 하나의 길
+frontier.tip.empire,산맥 너머: 천 년 전 북쪽에서 달아난 자들의 나라
+frontier.tip.sea,북쪽 바다: 북방민의 배가 온다
+frontier.tip.fog,아직 가 본 적이 없다
+frontier.page_note,가 본 곳만 지도에 그려진다. 그려진 곳을 누르면 한마디가 나온다.
+records_screen.tab.frontier,변경의 지도

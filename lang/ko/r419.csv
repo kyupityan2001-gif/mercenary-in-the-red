@@ -1,0 +1,8 @@
+key,ko
+ui.touch.quit_title,게임 종료
+ui.touch.quit_text,게임을 종료할까?
+ui.touch.quit_yes,종료한다
+ui.touch.quit_no,계속한다
+battle.msg.drag_cancel,카드를 손패로 되돌렸다.
+battle.msg.touch_play_again,{shown_name}: 한 번 더 누르거나 위로 끌어올리면 쓴다.
+camp.fit.touch_hint,2번 빠르게 누르면 단다.

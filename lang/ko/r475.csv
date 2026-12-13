@@ -1,0 +1,11 @@
+key,ko
+r475.keystone_only,고독한 늑대만 쓸 수 있다
+r478.shards,부서진 저주의 칼날
+run.income_kinds.blade,부서진 칼날을 팔았다
+r478.fate.tip.break,좋은 점: 빨린 최대 HP가 {heal} 돌아온다(상한은 단계×5＝{top})·칼날을 팔아 골드 {gold}\n나쁜 점: 검의 힘을 잃고 보통 무기가 된다
+r478.fate.tip.seal,좋은 점: 더 이상 빨리지 않는다. 무기의 피해는 그대로\n나쁜 점: 봉인의 대가로 주인의 최대 HP −{hp}(되돌아오지 않는다). 기술과 다른 힘은 쓸 수 없다. 단계도 오르지 않는다
+r478.fate.tip.accept,좋은 점: 지금까지처럼 계속 자란다. 검이 기뻐하며 즉시 피 ＋{blood}\n나쁜 점: 지금까지처럼 계속 빨린다
+r478.fate.done.heal,{name}의 최대 HP가 {n} 돌아왔다.
+r478.fate.done.gold,부서진 칼날을 팔아 골드 {n}.
+r478.fate.done.seal_hp,봉인의 대가로 {name}의 최대 HP −{n}.
+r478.fate.done.blood,검이 기뻐했다(피 ＋{n}. 피 {blood}).

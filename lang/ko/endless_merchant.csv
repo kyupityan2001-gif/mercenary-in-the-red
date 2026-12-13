@@ -1,0 +1,6 @@
+key,ko
+endless.card.pay,연전의 벌이
+endless.card.pay_tip,이길 때마다 약간의 골드가 들어온다(현재 소지금 {gold_text}).
+endless.merchant.notice,"상인이 왔다. 야영의 ""상인""에서 마을 가게처럼 사고팔 수 있다(출발하면 떠난다)."
+endless.merchant.button,상인
+endless.merchant.head,"상인이 왔다(판매가는 마을과 같다. 출발하면 떠나고, 다음은 5전 뒤)"

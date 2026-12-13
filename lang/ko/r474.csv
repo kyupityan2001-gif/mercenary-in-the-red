@@ -1,0 +1,10 @@
+key,ko
+r474.shoulder.title,어깨를 나란히
+r474.shoulder.tip,어깨를 나란히: 양옆에 아군이 있는 동안 받는 피해 −{n}(1발마다. 방어도·장갑 이후)
+r474.volley.title,일제 사격
+r474.volley.mark,일제 사격 {now}/{need}
+r474.volley.done,일제 사격 완료
+r474.volley.tip,활 계통 카드를 1턴에 {need}장 쓰면 적 전원에게 {n} 피해(활 계통 ★ 합계 ×2). 1턴에 1회
+r474.volley.shout,일제 사격!
+r474.volley.log,일제 사격! 적 {count}체에게 {n}씩
+r474.fame.lottery_clear,제비뽑기 3인으로 끝까지 이겼다 ＋{percent}％

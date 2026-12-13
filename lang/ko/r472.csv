@@ -1,2 +1,23 @@
 key,ko
 fame_corner.sep,|
+origin.buy_or,또는 비축 {n}을(를) 지불한다
+records.cause.bought,명성 비축 {n}을(를) 지불했다
+records.cause.loosened,여는 조건을 충족했다
+setup.buy.button,비축 {n}(으)로 연다
+setup.buy.short,비축 {n}\n앞으로 {left}
+setup.buy.tip,명성 비축 {n}을(를) 지불해 연다(현재 비축 {stock}). 지불해도 명성 합계는 줄지 않는다
+setup.buy.short_tip,명성 비축 {n}(으)로 열 수 있다. 비축이 {left} 모자라다(현재 비축 {stock})
+setup.buy.title,출신을 연다
+setup.buy.confirm,"비축 {n}을(를) 지불하고 ""{name}""을(를) 열까?\n남는 비축 {left}"
+setup.buy.line_note,"""{line}"" 병종도 함께 열려 고용할 수 있게 된다."
+setup.buy.yes,지불하고 연다
+setup.buy.no,그만둔다
+fame_corner.fame,명성 {fame}({word} 용병단)
+fame_corner.stock,비축 {stock}
+fame_corner.tip.next,다음 명성 단계까지 앞으로 {left}점: {what}
+fame_corner.tip.all,명성 단계는 모두 열렸다
+fame_corner.tip.stock,비축은 유적 발굴·출신 개방에 지불한다. 지불해도 명성 합계는 줄지 않는다
+fame_corner.tip.press,"명성을 누르면 용병단의 기록, 비축을 누르면 발굴장이 열린다"
+records_screen.back_setup,◀ 준비로
+run_end.origin_visit,용병단에 새로운 자들이 찾아왔다
+run_end.origin_supply,출신의 물건: {name}
