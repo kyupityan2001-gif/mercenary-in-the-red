@@ -87,6 +87,21 @@ static func _fill(overlay: ColorRect, box: VBoxContainer, hover_sound: AudioStre
 				on_restored.call()
 			_fill(overlay, box, hover_sound, on_restored))
 		row.add_child(button)
+	# 記録の引き継ぎ（スマホのブラウザ ⇔ PC）
+	var carry:= HBoxContainer.new()
+	carry.name = "Transfer"
+	carry.alignment = BoxContainer.ALIGNMENT_CENTER
+	carry.add_theme_constant_override("separation", 16)
+	box.add_child(carry)
+	var host: Control = overlay.get_parent()
+	var export_button:= UI.make_button(L.t("transfer.export"), hover_sound)
+	export_button.name = "Export"
+	export_button.pressed.connect(func(): Transfer.open_export(host, hover_sound))
+	carry.add_child(export_button)
+	var import_button:= UI.make_button(L.t("transfer.import"), hover_sound)
+	import_button.name = "Import"
+	import_button.pressed.connect(func(): Transfer.open_import(host, hover_sound))
+	carry.add_child(import_button)
 	var foot:= HBoxContainer.new()
 	foot.alignment = BoxContainer.ALIGNMENT_CENTER
 	foot.add_theme_constant_override("separation", 16)
