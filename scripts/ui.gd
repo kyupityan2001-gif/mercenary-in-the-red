@@ -580,6 +580,9 @@ const TITLE_DEFAULT:= "shipporimincho"
 const EN_TITLE_FONT:= { "id": "cinzel", "name": "Cinzel", "author": "Natanael Gama", "file": "res://fonts/cinzel/Cinzel-wght.ttf", "weight": 700 }
 const SYMBOL_FONT:= "res://fonts/notosanssymbols2/NotoSansSymbols2-Regular.ttf"
 const SYMBOL_FONT_INFO:= { "name": "Noto Sans Symbols 2", "author": "Google" }
+# 韓国語のための字（ハングルだけを抜き出した Noto Sans KR）。本文の字にない字をこれで出す。
+const HANGUL_FONT:= "res://fonts/notosanskr/NotoSansKR-Hangul.ttf"
+const HANGUL_FONT_INFO:= { "name": "Noto Sans KR", "author": "Adobe、Google" }
 
 const TITLE_GROUP:= "title_font"
 
@@ -612,7 +615,13 @@ static func body_font() -> Font:
 
 		symbols.spacing_top = BODY_FONTS[body_choice].get("top", 0)
 		symbols.spacing_bottom = BODY_FONTS[body_choice].get("bottom", 0)
-		_font_cache[key] = _load_font(BODY_FONTS[body_choice], symbols)
+		var hangul:= FontVariation.new()
+		hangul.base_font = load(HANGUL_FONT)
+		hangul.spacing_top = symbols.spacing_top
+		hangul.spacing_bottom = symbols.spacing_bottom
+		hangul.fallbacks = [symbols]
+		_font_cache[key] = _load_font(BODY_FONTS[body_choice], hangul)
+		_match_fallback_metrics(_font_cache[key], hangul)
 		_match_fallback_metrics(_font_cache[key], symbols)
 	return _font_cache[key]
 
@@ -635,6 +644,15 @@ static func _match_fallback_metrics(main: Font, fallback: Font) -> void:
 
 
 static func title_font(id: String = "") -> Font:
+	# 題字の字はどれもハングルを持たないので、韓国語では本文の字を太くして使う。
+	if id == "" and L.lang == "ko":
+		var ko_key:= "title_ko_%s" % body_choice
+		if not _font_cache.has(ko_key):
+			var bold:= FontVariation.new()
+			bold.base_font = body_font()
+			bold.variation_embolden = 0.6
+			_font_cache[ko_key] = bold
+		return _font_cache[ko_key]
 
 	if (id == "" and L.lang == "en") or id == EN_TITLE_FONT["id"]:
 		var en_key:= "title_en_%s" % body_choice
@@ -689,7 +707,7 @@ static func font_credit() -> String:
 	for id in TITLE_FONTS:
 		titles.append(_credit_item(id, TITLE_FONTS[id]))
 	titles.append(_credit_item(EN_TITLE_FONT["id"], EN_TITLE_FONT))
-	return L.t("ui.credit.text", { "body": _credit_item("", BODY_FONTS[body_choice]), "symbols": _credit_item("", SYMBOL_FONT_INFO),
+	return L.t("ui.credit.text", { "body": _credit_item("", BODY_FONTS[body_choice]), "symbols": _credit_item("", SYMBOL_FONT_INFO) + L.t("ui.credit.sep") + _credit_item("", HANGUL_FONT_INFO),
 		"titles": L.t("ui.credit.sep").join(titles) })
 
 
@@ -940,13 +958,14 @@ static func is_flavor_line(line: String) -> bool:
 	if one.length() > 2 and one.begins_with("「") and one.ends_with("」"):
 		return true
 
-	return L.lang == "en" and one.length() > 2 and one.begins_with("\"") and one.ends_with("\"")
+	return L.spaced() and one.length() > 2 and one.begins_with("\"") and one.ends_with("\"")
 
 
 
 static func is_flavor_note(line: String) -> bool:
 	var one:= line.strip_edges()
-	return (one.begins_with("（") and one.ends_with("読める）")) or (L.lang == "en" and one.begins_with("(readable"))
+	return (one.begins_with("（") and one.ends_with("読める）")) or (L.lang == "en" and one.begins_with("(readable")) \
+		or (L.lang == "ko" and one.begins_with("(") and one.ends_with("읽을 수 있다)"))
 
 
 

@@ -160,6 +160,8 @@ static func row(chips: Array) -> HFlowContainer:
 
 const RICH_WORDS:= [["日当", "wage"], ["戦功", "merit"], ["HP", "hp"], ["休息地", "map_rest"], ["町", "map_town"]]
 
+const RICH_WORDS_KO:= [["일당", "wage"], ["전공", "merit"], ["HP", "hp"], ["휴식처", "map_rest"], ["마을", "map_town"]]
+
 const RICH_WORDS_EN:= [["Wages", "wage"], ["Wage", "wage"], ["wages", "wage"], ["wage", "wage"], ["Merit", "merit"], ["HP", "hp"], ["Rest Site", "map_rest"], ["Town", "map_town"]]
 
 static func rich(text: String, size: int = 18, only_gold: bool = false) -> String:
@@ -171,8 +173,13 @@ static func rich(text: String, size: int = 18, only_gold: bool = false) -> Strin
 
 	if L.lang == "en":
 		result = _gold_after().sub(result, "\u0001gold\u0002$1", true)
+	elif L.lang == "ko":
+		result = _gold_after_ko().sub(result, "\u0001gold\u0002$1", true)
 	if not only_gold:
-		if L.lang == "en":
+		if L.lang == "ko":
+			for entry in RICH_WORDS_KO:
+				result = result.replace(entry[0], "\u0001%s\u0002%s" % [entry[1], entry[0]])
+		elif L.lang == "en":
 			for entry in RICH_WORDS_EN:
 				result = RegEx.create_from_string("(?<![\\w\u0001\u0002])%s\\b" % entry[0]).sub(result, "\u0001%s\u0002%s" % [entry[1], entry[0]], true)
 		else:
@@ -189,7 +196,13 @@ static func rich(text: String, size: int = 18, only_gold: bool = false) -> Strin
 static var _gold_word: RegEx = null
 static var _gold_word_en: RegEx = null
 static var _gold_after_en: RegEx = null
+static var _gold_word_ko: RegEx = null
+static var _gold_after_ko_re: RegEx = null
 static func gold_word() -> RegEx:
+	if L.lang == "ko":
+		if _gold_word_ko == null:
+			_gold_word_ko = RegEx.create_from_string("골드 ?(?=[0-9＋−+\\-])")
+		return _gold_word_ko
 	if L.lang == "en":
 		if _gold_word_en == null:
 			_gold_word_en = RegEx.create_from_string("\\bGold ?(?=[0-9＋−+\\-])")
@@ -207,8 +220,16 @@ static func _gold_after() -> RegEx:
 
 
 
+static func _gold_after_ko() -> RegEx:
+	if _gold_after_ko_re == null:
+		_gold_after_ko_re = RegEx.create_from_string("([0-9]+) ?골드")
+	return _gold_after_ko_re
+
+
+
 static func has_gold(text: String) -> bool:
-	return gold_word().search(text) != null or (L.lang == "en" and _gold_after().search(text) != null)
+	return gold_word().search(text) != null or (L.lang == "en" and _gold_after().search(text) != null) \
+		or (L.lang == "ko" and _gold_after_ko().search(text) != null)
 
 
 

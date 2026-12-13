@@ -17,13 +17,13 @@ extends RefCounted
 
 static var table_dir:= "res://lang"
 
-const LANGS:= ["ja", "en"]
+const LANGS:= ["ja", "en", "ko"]
 
 const SOURCE:= "ja"
 
 
 
-const ENGLISH_ENABLED:= false
+const ENGLISH_ENABLED:= true
 
 static var english_override:= -1
 
@@ -54,6 +54,8 @@ static func t(key: String, args: Dictionary = {}) -> String:
 		return ""
 	_ensure()
 	var text:= _message(lang, key)
+	if text == "" and lang != SOURCE and lang != "en":
+		text = _message("en", key)
 	if text == "" and lang != SOURCE:
 		text = _message(SOURCE, key)
 	if text == "":
@@ -146,7 +148,15 @@ static func english_enabled() -> bool:
 
 
 static func os_lang() -> String:
-	return "ja" if OS.get_locale_language() == "ja" else "en"
+	var code:= OS.get_locale_language()
+	if code in LANGS:
+		return code
+	return "en"
+
+
+# 単語の間を空白で区切る言葉か（英語・韓国語）。日本語は空白を入れない。
+static func spaced() -> bool:
+	return lang != SOURCE
 
 
 
@@ -170,6 +180,17 @@ static func files() -> PackedStringArray:
 		if file_name.get_extension() == "csv":
 			found.append(table_dir.path_join(file_name))
 	found.sort()
+	# 訳だけの表（lang/<言葉>/*.csv。列は key と その言葉）。元の表のあとに読む。
+	var extra: PackedStringArray = []
+	for code in LANGS:
+		var folder:= table_dir.path_join(code)
+		if not DirAccess.dir_exists_absolute(folder):
+			continue
+		for file_name in DirAccess.get_files_at(folder):
+			if file_name.get_extension() == "csv":
+				extra.append(folder.path_join(file_name))
+	extra.sort()
+	found.append_array(extra)
 	return found
 
 
@@ -216,6 +237,12 @@ static func _read_table(path: String) -> void:
 		var key:= row[0].strip_edges()
 
 		if key == "" or key.begins_with("#"):
+			continue
+		# 訳だけの表は、その言葉の欄だけを埋める（元の日本語や、どの表の言葉かは変えない）。
+		if not columns.has(SOURCE):
+			for code in LANGS:
+				if columns.has(code) and columns[code] < row.size() and row[columns[code]] != "":
+					_cells[code][key] = row[columns[code]].replace("\\n", "\n")
 			continue
 		if _file_of.has(key):
 			duplicates.append("%s（%s・%s）" % [key, _file_of[key].get_file(), path.get_file()])

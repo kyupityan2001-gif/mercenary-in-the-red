@@ -465,7 +465,7 @@ static func card_terms(card: CardData, tier: int, text: String = "") -> Array:
 
 
 		var key:= term_key(word)
-		meaning = meaning.replace("\n", " " if L.lang == "en" else "")
+		meaning = meaning.replace("\n", " " if L.spaced() else "")
 		if word == "" or meaning == "" or seen.has(word) or seen.has(key) or seen.has("意味:" + meaning):
 			return
 		seen[word] = true
@@ -516,7 +516,7 @@ static func unique_terms(terms: Array, skip: Array = []) -> Array:
 		seen[term_key(String(word))] = true
 	for term in terms:
 		var key:= term_key(String(term[0]))
-		var meaning:= String(term[1]).replace("\n", " " if L.lang == "en" else "")
+		var meaning:= String(term[1]).replace("\n", " " if L.spaced() else "")
 		if key == "" or meaning == "" or seen.has(key) or seen.has("意味:" + meaning):
 			continue
 		seen[key] = true
@@ -756,7 +756,7 @@ static func _combatant_content(target: Control, info: Dictionary) -> Dictionary:
 	var status_rows: Array = []
 	for id in who.statuses:
 		if int(who.statuses[id]) != 0 and Status.INFO.has(id):
-			var full: String = Status.text_for(id, who is Enemy).replace("\n", " " if L.lang == "en" else "")
+			var full: String = Status.text_for(id, who is Enemy).replace("\n", " " if L.spaced() else "")
 			status_rows.append({ "icon": id, "name": "%s %d" % [Status.display_name(id), who.statuses[id]], "text": full,
 				"tip": "%s %d\n%s" % [Status.display_name(id), who.statuses[id], full], "color": TERM_COLOR })
 			shown_words.append(Status.display_name(id))

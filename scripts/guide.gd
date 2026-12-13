@@ -1969,7 +1969,7 @@ static func _help_row(text: String, index: int) -> PanelContainer:
 	var at:= text.find(": ")
 	var head:= ""
 	var body:= text
-	if at > 0 and at <= (32 if L.lang == "en" else 20) and not text.left(at).contains("。") and not text.left(at).contains(". "):
+	if at > 0 and at <= (32 if L.lang == "en" else 24 if L.lang == "ko" else 20) and not text.left(at).contains("。") and not text.left(at).contains(". "):
 		head = text.left(at)
 		body = text.substr(at + 2)
 	var mark:= _make_line("▸", 16, COLOR)
