@@ -1,0 +1,32 @@
+key,zh
+dead452.after,死灵法师，看着被打倒的人。在下次野营，可以唤起最多 {n}个骷髅。
+dead452.necro_fell,死灵法师倒下了。骷髅全部崩塌，死者之团到此结束。
+dead452.block.no_bones,没有可用的骷髅
+dead452.log.burst,{card}: {name}崩塌了。
+dead452.log.wall,{card}: {name}冲到了最前（承担攻击）。
+dead452.rule.bone_cost,选择我方 1个骷髅使其崩塌（尸兵也可）。
+dead452.rule.bone_wall,我方 1个骷髅（HP 最多者）冲到最前，到下回合为止承担敌人的攻击。
+dead452.tip.bones,骷髅\n死灵法师唤起的佣兵。若有尸兵，也可让 1个尸兵（HP 10・按 ★1 计算）崩塌。HP 不恢复，崩塌后不会回来。没有可用的骷髅，此卡就不能用。
+dead452.skeleton_rule,骷髅: HP 不恢复・不成长（卡牌也不能强化）・护甲为 3分之1
+dead452.icons.undead_tip,由死灵法师或死灵术士之手站起来的人。日薪 0。护甲（防具和天生的）为 3分之1。不会中毒。HP 不恢复。不成长（没有战功・晋升・卡牌强化・改装）。
+dead452.block.fit,骷髅的卡牌不能强化
+dead452.raise.note,死灵法师说，可以唤起被打倒的人（还剩 {n}个）。骷髅的★为该敌人的强度（精英 ＋1）。唤起后，会变成下方的 HP 和卡牌。
+dead452.raise.cards,卡牌: {cards}
+dead452.raise.full,团已满员。要唤起的话，需与现有的 1个骷髅交换（被替换的骷髅会崩塌）。
+dead452.raise.button,唤起: {name} → 骷髅（{line} ★{tier}）
+dead452.raise.button_swap,交换唤起: {name} → 骷髅（{line} ★{tier}）
+dead452.raise.pick_title,与哪个骷髅交换？
+dead452.raise.swap_one,让{name}（{line} ★{tier}、HP {hp}／{max}）崩塌
+dead452.raise.back,返回
+dead452.raise.stop,到此结束（剩下的不唤起）
+dead452.report.crumbled,{old}崩塌了，{name}作为骷髅站了起来。
+dead452.glossary.raise.name,唤起死者
+dead452.glossary.raise.text,赢得战斗后，可以把打倒的人类敌人唤起为骷髅佣兵。★为该敌人的强度（精英 ＋1，到 ★5）。1次可唤起的数量随死灵法师的★增加（★1〜2 为 1个・★3〜4 为 2个・★5 为 3个）。团满员时，与现有骷髅交换。护甲为 3分之1，日薪为 0。野兽・绿皮・死者・龙的手下不能唤起。HP 不恢复，不成长，卡牌也不能强化。
+dead452.glossary.necro.name,死灵法师
+dead452.glossary.necro.text,带着骷髅的团的首领。和普通佣兵一样战斗，晋升成长。持有让骷髅崩塌造成重伤的牌，以及让骷髅当替身的牌。倒下后骷髅全部崩塌，挑战当场结束。
+card.necro_hex.name,诅咒之语
+card.necro_bone_burst.name,碎骨
+card.necro_bone_wall.name,骨墙
+card.necro_whisper.name,死亡低语
+card.necro_bone_bolt.name,骨箭
+card.necro_corpse_storm.name,尸之风暴

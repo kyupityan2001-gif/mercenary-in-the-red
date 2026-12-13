@@ -1,0 +1,48 @@
+key,zh
+technique.necro_cling.name,抱住它
+technique.necro_cling.summary,让骷髅缠住敌人进行束缚（随灵魂变强）
+technique.necro_cling.flavor,骨臂不知疲倦。直到被命令放开，绝不松手。
+technique.necro_mad_bone.name,狂骨
+technique.necro_mad_bone.summary,让 1个骷髅暴走，增加攻击次数（随灵魂变强）
+technique.necro_mad_bone.flavor,挥到碎为止。碎了，就到此为止。
+technique.necro_beckon.name,死者的招引
+technique.necro_beckon.summary,使用灵魂，把敌人变成骷髅同伴（随灵魂变强）
+technique.necro_beckon.flavor,不必等它死。只要呼唤「到这边来」就行。
+technique.necro_veil.name,尸之帐
+technique.necro_veil.summary,用骷髅守住两侧，就不会被瞄准（随灵魂变强）
+technique.necro_veil.flavor,骨墙的另一边，看不见施术者的身影。
+technique.necro_drain.name,移命
+technique.necro_drain.summary,吸取敌人的生命，恢复自己的 HP（随灵魂变强）
+technique.necro_drain.flavor,少了的部分，从别处补上就行。
+technique.necro_bone_storm.name,骨之风暴
+technique.necro_bone_storm.summary,骷髅全员砍向敌人全员（随灵魂变强）
+technique.necro_bone_storm.flavor,一声号令，所有的骨头一齐跃起。
+status.necro_cling.name,缠住
+status.necro_cling.text,牌变为「勒紧」，命中被缠住的敌人。\n敌人回合开始时，对被缠住的敌人和自己造成伤害。任意一方倒下就会分开。
+status.necro_cling.enemy_text,被骷髅缠住，攻击停止（首领头目不会停止）。\n回合开始时，对此敌人和骷髅造成伤害。任意一方倒下就会分开。
+status.short.necro_cling,缠住: 不攻击
+status.necro_mad.name,暴走
+status.necro_mad.text,攻击多命中 1次，每次命中失去数值的 HP。\n战斗期间持续。HP 0 时崩塌。
+status.short.necro_mad,暴走: 多命中 1次
+r489.calc.mad,狂骨
+r489.block.no_cling,没有被缠住的敌人
+r489.block.beckon_boss,对首领头目无效
+r489.block.beckon_elite,对首领头目和精英无效
+r489.pick.cling_head,{card}: 选择去缠住的骷髅
+r489.log.mad,{name} 暴走了（攻击多命中 1次。每次命中 HP −{n}）
+r489.log.bone_storm,{card}: 骷髅们砍了 {n}次
+r489.log.cling,{name} 缠住了 {enemy}
+r489.fx.cling,缠住
+r489.log.cling_tick,{name} 勒紧 {enemy}（对{enemy} {n}・对{name} {m}）
+r489.log.release,{name} 从 {enemy} 身上分开了
+r489.log.drain,{name} 的 HP 恢复了 {n}
+r489.log.beckon,{enemy} 变成骷髅，作为 {name} 加入了
+r489.log.beckon_temp,{enemy} 变成骷髅，作为 {name} 加入了（团已满员，仅限本场战斗）
+r489.skip.beckoned,变成了骷髅
+r489.skip.cling_died,被勒倒了
+r489.log.veil_block,尸之帐: 两侧骷髅获得格挡 {n}
+r489.camp.button_tip_bone,使用灵魂（恢复骷髅 HP・强化卡牌・提升★・制作和扩大骨巨人）
+r489.camp.giant_hint,可以制作巨人
+r489.camp.giant_hint_tip,可以制作骨巨人（用 2个骷髅和灵魂。按下选择「缝合骨骼」）
+card.tech_necro_cling_3.name,抱住它
+card.tech_necro_cling_3.extra,骷髅缠住敌人进行束缚。每回合对敌人4、对骷髅4伤害。骷髅的牌变为勒紧

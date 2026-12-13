@@ -32,3 +32,42 @@ smithy.plan.reforge,{grade}的{slot} 3件 → {grade}的{family}中任意 1件�
 smithy.plan.reforge_unchosen,{grade}的{slot} 3件 → 所选种类的{grade}中任意 1件（金币 {gold}）
 smithy.family_button,{family} {n}
 smithy.family_tip,重锻制作{grade}的{family}。{family}有 {n}种。从中随机。
+smithy.family.light,轻甲
+smithy.family.medium,中甲
+smithy.family.heavy,重甲
+smithy.plan.combine,{grade} 3件 → {next}中任意 1件（金币 {gold}）
+smithy.breakdown.reforge,重锻费用 {gold}（{grade}）
+smithy.breakdown.combine,（{grade}的价格 {buy} − 材料卖价 {sell}）的 {rate} → {gold}
+smithy.breakdown.marked,（城镇涨价・信用后 {gold}）
+smithy.master_note,名品 3件 → 逸品，本次挑战仅限 1次（尚未合成）。
+smithy.master_done_note,名品 3件 → 逸品，本次挑战已经合成过了。
+smithy.block.closed,这里没有铁匠铺。
+smithy.block.vow,立了{vow}，所以不能付钱给铁匠铺。
+smithy.block.twice,同一件不能选 2次。
+smithy.block.more,还要选 {n}件材料。
+smithy.block.too_many,材料只要 {n}件。
+smithy.block.grades,选择 3件同品阶的物品。
+smithy.block.top,逸品・遗物不能作材料。
+smithy.block.mixed,重锻只能全是武器或全是防具。要混合请用「合成」。
+smithy.block.master_done,名品 3件 → 逸品，本次挑战已经合成过了。
+smithy.block.no_master,没有尚未持有、且团中有人能用的逸品。
+smithy.block.no_pool_slot,没有团中有人能用的、其他{grade}的{slot}。
+smithy.block.no_pool,没有团中有人能用的{grade}装备。
+smithy.block.gold,金币不足（需要金币 {gold}）。
+smithy.block.family,用上方按钮，选择能做的种类。
+smithy.block.no_family,没有团中有人能用的、其他{grade}的{family}。
+smithy.ask.title.reforge,重锻？
+smithy.ask.title.combine,合成？
+smithy.ask.materials,将失去的材料:
+smithy.ask.material_line,・{name}
+smithy.ask.unequip,{name}的「{item}」将被卸下并失去。
+smithy.ask.heir,遗物「{item}」将会失去。
+smithy.ask.debt,付款后，会变成欠债。
+smithy.ask.yes,打造
+smithy.reveal.kind,{grade}的{slot}　{tag}
+smithy.reveal.who,放进了行李。可装备: {names}
+smithy.reveal.stash,放进了行李。
+smithy.reveal.close,按下关闭
+smithy.reveal.clang,铛
+smithy.reveal.clang_last,铛——！
+camp.smithy_back,返回野营 ▶

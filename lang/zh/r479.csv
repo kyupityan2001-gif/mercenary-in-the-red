@@ -1,0 +1,40 @@
+key,zh
+egg.unit.name,龙蛋
+egg.unit.job,不动
+egg.unit.tip,HP 归 0 就会碎。觊觎者每回合削减 {n}。可以用格挡牌保护。
+egg.intent.title,瞄准龙蛋
+egg.intent.text,对龙蛋造成 {n} 伤害（可用龙蛋的格挡承受）
+egg.msg.hit,{name}对龙蛋下手了（HP −{n}）。
+egg.skip.hit,对蛋 {n}
+egg.panel.hp,蛋的 HP: {n}／{max}（0 时碎裂。温暖时 ＋{heal}，在城镇和休息地全部恢复）
+egg.feed.stone_name,火石
+egg.feed.food,食量 {n}
+egg.feed.next,距下一★ {n}
+egg.feed.top,★5（最高）
+egg.feed.bar_tip,食量。★提升的节点: {list}
+egg.feed.slot_tip,还没学会的技巧（首次吃{kind}的东西时学会）
+egg.feed.filter.all,全部 {n}
+egg.feed.filter.meat,肉 {n}
+egg.feed.filter.poison,毒 {n}
+egg.feed.filter.steel,钢 {n}
+egg.feed.filter.fire,火 {n}
+egg.feed.empty,还没有能喂的东西。吃货物・野兽素材・行李中的装备。
+egg.feed.tile_tip,{kind}・食量 ＋{n}
+egg.feed.plus,＋{n}
+egg.feed.gold_short,金币{gold}
+egg.feed.new_mark,新
+egg.feed.pick_none,按下架上的物品，这里会显示详情。
+egg.feed.from.cargo,货物
+egg.feed.from.goods,物品（野兽素材）
+egg.feed.from.stash,行李（装备）
+egg.feed.from.stone,商人的店
+egg.feed.kind_line,{kind}・食量 ＋{n}
+egg.feed.after,吃完后: 食量 {from} → {to}
+egg.feed.after_star,，变为 ★{tier}
+egg.feed.after_form,，变为 ★{tier}（成为{name}）
+egg.feed.learn,首次的种类: 学会技巧「{card}」
+egg.feed.sell,卖的话约金币 {gold}
+egg.feed.gear_warn,喂掉的装备不会回来
+egg.feed.stone_price,用金币 {gold} 购买喂食（当前金币 {have}）
+egg.feed.button,喂食
+egg.feed.learned,学会了技巧「{card}」！

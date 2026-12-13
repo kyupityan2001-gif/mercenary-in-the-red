@@ -1,0 +1,11 @@
+key,zh
+r475.keystone_only,只有孤狼能用
+r478.shards,碎裂的诅咒之刃
+run.income_kinds.blade,卖掉了碎刃
+r478.fate.tip.break,好: 被吸走的最大 HP 恢复 {heal}（上限为段×5＝{top}）・卖刃得金币 {gold}\n坏: 失去剑的力量，变为普通武器
+r478.fate.tip.seal,好: 不再被吸。武器伤害不变\n坏: 作为封印代价，主人最大 HP −{hp}（不恢复）。技巧和其他力量无法使用。段位也不上升
+r478.fate.tip.accept,好: 一如既往继续成长。剑很高兴，立即血 ＋{blood}\n坏: 一如既往继续被吸
+r478.fate.done.heal,{name}的最大 HP 恢复了 {n}。
+r478.fate.done.gold,卖掉碎刃，得到金币 {n}。
+r478.fate.done.seal_hp,作为封印代价，{name}的最大 HP −{n}。
+r478.fate.done.blood,剑很高兴（血 ＋{n}。血 {blood}）。

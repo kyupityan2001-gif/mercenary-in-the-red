@@ -1,0 +1,167 @@
+key,zh
+origin.cursed_blade.name,诅咒之剑的持有者
+origin.cursed_blade.text,捡到生锈诅咒之剑的男人，和同伴 2人。剑，吸血成长。
+origin.cursed_blade.flavor,在战场遗迹的泥中，只有那把剑没有生锈，闪着光。\n从捡到的那晚起，梦里就出现不认识的男人们。都说是这把剑以前的主人。\n每斩一次，剑就更重，我就更轻。从身体深处，有什么在流失。\n想过放手。扔掉了，早上也会在枕边。\n两个同伴，不问剑的事。愿意不问。\n剑会变强。我会变弱。谁先耗尽，还不知道。
+origin.cursed_blade.rule,诅咒之刃: 无法从主人的武器栏卸下。主人每次用自己的攻击给予最后一击，就会积累血，主人最大 HP 减少（不会恢复。精英・首领的血 2倍）。靠血成长 5段，第 5段为魔剑。主人倒下后，选择下一个主人（形状为其职系的武器）
+narration.origins.cursed_blade,捡到剑的，是我。／所以，向剑付出代价，也从我开始。
+records.hidden_hints.cursed_blade.0,背负 1个「{p0}」结束旅程
+records.hidden_hints.cursed_blade.1.0.1,作祟
+blade.item,诅咒之刃
+blade.stage.1,生锈的剑
+blade.stage.2,吸血之剑
+blade.stage.3,呻吟之剑
+blade.stage.4,有名之剑
+blade.stage.5,魔剑
+blade.engraved.0,渴望
+blade.engraved.1,噬二人
+blade.engraved.2,三座墓
+blade.engraved.3,噬群
+blade.name.plain,诅咒之刃（{shape}）
+blade.name.named,有名之刃「{engraved}」（{shape}）
+blade.name.demon,魔剑「{engraved}」（{shape}）
+blade.skill.2,啜血
+blade.skill.3,呻吟斩击
+blade.skill.4,名之一闪
+blade.skill.5,魔剑一闪
+blade.perk.demon,魔剑: 主人的攻击，无视一半的格挡和护甲
+blade.log.drink,诅咒之刃吸了血（{name}的最大 HP −{n}。血 {blood}）。
+blade.log.eaten,{name}，被剑吞噬了。
+blade.log.stage_up,诅咒之刃变成了「{stage}」。
+blade.fx.drink,吸了血
+blade.after.fallen,诅咒之刃的主人{name}倒下了。在下次野营，选择下一个主人。
+blade.detail.stage,第 {n}段: {stage}
+blade.detail.blood,血 {n}
+blade.detail.next,（距下一段 {n}）
+blade.detail.drain,主人每次用自己的攻击给予最后一击，血 ＋1・主人最大 HP −{n}（精英・首领的血 2倍）。被吸走的最大 HP 不会恢复
+blade.detail.sealed,已封印（不再吸血。技巧和其他力量无法使用）
+blade.detail.owner,{name}（{n}个）
+blade.detail.owners,历代主人: {list}
+blade.pick.title,诅咒之刃的下一个主人
+blade.pick.note,主人倒下了，剑还在。只能有人拿着。保持{stage}・血 {blood}，形状变为持有者职系的武器。
+blade.pick.button,由{name}（{line} ★{tier}・最大 HP {hp}）持有 → {blade}
+blade.pick.none,没有能持剑的人。有能持有的人加入时，再选择。
+blade.pick.later,稍后
+blade.fate.title,诅咒之刃怎么处理
+blade.fate.text,夜里，{name}的枕边，剑在低鸣（{stage}）。终点近了。是时候决定如何与这把剑告别了。
+blade.fate.break,毁掉（剑碎裂，部分最大 HP 和金币返还）
+blade.fate.seal,封印（不再被吸，但作为代价最大 HP 减少）
+blade.fate.accept,接受（一如既往。剑会继续成长）
+blade.fate.tip.break,剑会碎裂。主人持有同形状的普通武器。被吸走的最大 HP 不会恢复。
+blade.fate.tip.seal,剑的强度不变。不再吸血，最大 HP 也不再减少（段位也不会上升）。
+blade.fate.tip.accept,一如既往。吸血，继续成长。
+blade.fate.done.break,把剑砸在岩石上。刀刃发出悲鸣般的声音，碎了。
+blade.fate.done.seal,用布裹住剑，用锁链绑住剑鞘。剑，沉默了。
+blade.fate.done.accept,{name}重新握紧了剑。剑，满足地鸣响。
+blade.ending.break,碎剑的碎片，在旅程结束时埋进了土里。再也不会出现在任何人的梦中。
+blade.ending.seal,封印的剑，供奉在了无名的祠堂。也许有一天，又会有人捡到。
+blade.ending.accept,{name}作为{stage}之主被人传颂。剑下次会选择谁，无人知晓。
+blade.glossary.name,诅咒之刃
+blade.glossary.text,主人每次用自己的攻击给予最后一击，就会积累血，主人最大 HP 减少。靠血升段（生锈的剑 → 吸血之剑 4 → 呻吟之剑 10 → 有名之剑 18 → 魔剑 28）。精英・首领的血 2倍。主人倒下后，选择下一个主人（形状为其职系的武器）。不能卸下・不能卖。减少的最大 HP 不会恢复，耗尽就会倒下。
+origin.egg_bearers.name,运送龙蛋之团
+origin.egg_bearers.text,托付给击退龙之团的大蛋。运送、守护、养育直到孵化。
+origin.egg_bearers.flavor,在龙巢的遗迹，它埋在灰中，还是温的。\n放着不管，会被人打碎。卖掉，会被人养成龙。所以决定运送。\n货车最好的位置，属于蛋。比同伴的床铺还好的位置。\n一到夜里，壳里就有东西在动。挪到火边，就安静下来。\n觊觎蛋的人，到处都有。龙，也还在找蛋。\n孵化后，该喂什么好。谁也不知道。
+origin.egg_bearers.rule,运送龙蛋（占货物 1格。不能卖・不能丢）。每张地图会混入 2〜3次觊觎龙蛋者。龙蛋在战斗中站在团的后面（HP 30）。觊觎者每回合对蛋造成 6。HP 0 时碎裂，该地图期间全员攻击 −2。积累温暖后孵化，加入幼龙。喂的东西决定龙的种类，喂食成长
+narration.origins.egg_bearers,蛋，还是温的。／孵化之前，不交给任何人。
+records.hidden_hints.egg_bearers.0,击退「{p0}」的团，会被托付龙蛋
+records.hidden_hints.egg_bearers.1.0.1,龙
+egg.calamity_fixed,虽然听到了传闻，但蛋的父母是龙。目的地不会变。
+egg.wounded,龙蛋受伤了（{n}／{max}）。
+egg.broken,龙蛋碎了。团里的所有人，好一阵子都没说话（这张地图期间，攻击 −2）。
+egg.calc.despair,失意（蛋碎了）
+egg.msg.sneak,{name}悄悄绕到了后面。
+egg.msg.stole,{name}对蛋下手后逃走了。
+egg.skip.sneak,绕到了后面
+egg.skip.stole,弄伤蛋后逃走了
+egg.log.angry,{name}，怒不可遏（力量 ＋3）。
+egg.log.persuade,幼龙，走到了母龙面前。
+egg.msg.persuaded,母龙凝视着幼龙，展开了翅膀。然后，飞向天空离去了。
+egg.ending.persuade,{name}与母龙飞翔在同一片天空，但还是回到了团里。龙与佣兵团的故事，就这样开始了。
+egg.ending.slayer,给母龙最后一击的，是{name}。孩子超越了父母，在团的旗帜上咆哮。
+egg.leaning.fire,蛋壳，泛着红光。
+egg.leaning.poison,蛋壳上，浮现出绿色的纹路。
+egg.leaning.steel,蛋壳，像铁一样冰冷坚硬。
+egg.dragon_name.fire,炎之幼龙
+egg.dragon_name.poison,毒之幼龙
+egg.dragon_name.steel,钢之幼龙
+egg.joined,从龙蛋中孵化
+egg.kind.fire,火
+egg.kind.poison,毒
+egg.kind.steel,钢
+egg.kind.meat,肉
+egg.kind.goods,其他
+egg.button.egg,龙蛋
+egg.button.dragon,幼龙
+egg.button.tip,查看龙蛋（孵化后为幼龙）的情况。温暖・给予・喂食
+egg.panel.title,龙蛋
+egg.panel.warmth,温暖: {n}／{max}（积满后，在下次野营孵化）
+egg.panel.wounds,伤: {n}／{max}
+egg.panel.note,获胜温暖 ＋5。打倒第 2张地图的首领，即使不足也会孵化。孵化前给予的东西（火・毒货物・废铁和铠甲），会改变诞生的龙。
+egg.panel.warm,生火温暖（温暖 ＋{n}・HP ＋{heal}。每次野营 1次）
+egg.panel.stone,买火石给予（金币 {gold}・温暖 ＋{n}）
+egg.panel.give,给予: {name}（{kind}）
+egg.panel.close,关闭
+egg.dragon.title,{name}（{kind}）
+egg.dragon.stage,★{tier}・食量 {food}
+egg.dragon.next,（距下一段 {n}）
+egg.dragon.learned,吃东西学会的技巧: {list}
+egg.dragon.note,幼龙获胜 ＋1，吃东西成长（肉 2，其他 1）。每首次吃到一种（肉・毒・钢・火），技巧增加 1个。
+egg.dragon.stone,买火石喂食（金币 {gold}）
+egg.dragon.feed,喂食: {name}（{kind}）
+egg.hatch.title,蛋孵化了
+egg.hatch.text,壳碎了，{name}探出了头（{kind}之龙）。成为团的同伴（日薪 0・不晋升。吃东西成长）。
+egg.scene.title,母龙
+egg.scene.text,在山的那边，母龙在咆哮。{name}，一直凝视着那个方向。是战斗，还是让这孩子站到母龙面前。
+egg.scene.fight,战斗
+egg.scene.fight_tip,普通的最终战斗。幼龙给母龙最后一击的话，结局场景会改变。
+egg.scene.persuade,说服（幼龙站到母龙面前）
+egg.scene.persuade_tip,幼龙站到最前。把母龙的 HP 削到一半，母龙认可幼龙离去（视为获胜）。
+egg.glossary.egg.text,积累温暖后孵化（获胜・在野营温暖・火石）。打倒第 2张地图的首领必定孵化。占货物 1格。战斗中站在团的后面（HP 30）。HP 0 时碎裂，该地图期间攻击 −2。温暖时 HP ＋10，在城镇和休息地全部恢复。不会移动。不能卖・不能丢。
+egg.glossary.thief.text,绕到后面，每回合对蛋造成 6 伤害。打碎蛋就逃跑。每张地图来 2〜3次。
+egg.glossary.dragon.text,赢得战斗（＋1）或在野营喂食即可成长。3段为 ★2 → ★4 → ★5（幼龙 → 年轻龙 → 龙）。每首次吃到一种，技巧增加。第 2段学会龙之咆哮，第 3段学会自天袭击和奥义（炎 劫火・毒 腐烂吐息・钢 钢之龙鳞）。日薪 0。不晋升。\n性质（总是生效）: 炎「龙之血」战斗开始时敌人全员易伤 1／毒「毒之血」对攻击此龙的敌人施加毒 2／钢「钢之鳞」护甲 ＋6・＋10・＋15（第 1・2・3段）。
+enemy.egg_thief.name,觊觎龙蛋者
+enemy.egg_drake.name,母龙的使者
+enemy.egg_thief.pattern.0.label,绕到后面
+enemy.egg_thief.pattern.1.label,瞄准龙蛋
+enemy_flavor.texts.egg_thief,只拿着袋子，不拿武器。似乎是听说一个龙蛋，就能玩一辈子。
+enemy_flavor.texts_2.egg_thief,绕到后面，每回合对蛋造成 6 伤害。不打佣兵。先打倒，或给蛋格挡。
+enemy_flavor.texts_3.egg_thief,问抓到的一个人，是谁委托的。说是不认识的男人。据说出手特别大方。
+enemy_flavor.texts.egg_drake,有母龙的气味。为了找蛋，从天上降下来。
+enemy_flavor.texts_2.egg_drake,绕到后面，每回合对蛋造成 6 伤害。不打佣兵。先打倒，或给蛋格挡。
+enemy_flavor.texts_3.egg_drake,使者之龙，用爪子勾住蛋时，看起来有些犹豫。想带回去，也许不是为了打碎。
+card.dr_bite.name,咬
+card.dr_wing.name,翼击
+card.dr_scale.name,以鳞承受
+card.dr_fire_sweep.name,烧尽
+card.dr_poison_spread.name,撒毒
+card.dr_steel_stand.name,挡在前面
+card.dr_crush.name,咬碎
+card.dr_venom_breath.name,毒息
+card.dr_scale_guard.name,鳞之守
+card.dr_fire_breath.name,火息
+card.dr_sky_dive.name,自天袭击
+egg.job.1,幼龙
+egg.job.2,年轻龙
+egg.job.3,飞龙
+egg.promote.no,吃东西成长
+egg.promote.tip,幼龙不晋升。在野营喂食成长（上方的「幼龙」按钮）。
+egg.dragon_name.fire_2,炎之年轻龙
+egg.dragon_name.fire_3,炎之龙
+egg.dragon_name.poison_2,毒之年轻龙
+egg.dragon_name.poison_3,毒之龙
+egg.dragon_name.steel_2,钢之年轻龙
+egg.dragon_name.steel_3,钢之龙
+egg.grew,{old}，成长为了{name}。
+egg.trait.fire,性质「龙之血」: 战斗开始时，敌人全员易伤 {n}
+egg.trait.poison,性质「毒之血」: 对攻击此龙的敌人，施加毒 {poison}
+egg.trait.steel,性质「钢之鳞」: 护甲 ＋{armor}（幼龙・年轻龙・龙为 ＋6・＋10・＋15）
+egg.log.blood,{name}的龙之血，让敌人畏惧了（敌人全员易伤 {n}）。
+card.dr_roar.name,龙之咆哮
+card.dr_inferno.name,劫火
+card.dr_rot_breath.name,腐烂吐息
+card.dr_steel_scales.name,钢之龙鳞
+card.dr_bite.extra,对HP在一半以下的敌人2倍
+card.dr_scale.extra,到下个自己的回合为止，受到的攻击每一发减少3
+card.dr_poison_spread.extra,对有毒的敌人，再施加毒1
+card.dr_steel_stand.extra,到下个自己的回合为止，尖刺4
+card.dr_crush.extra,以此打倒的话，幼龙食量＋1
+card.dr_steel_scales.extra,本场战斗期间，自己护甲＋10，受到伤害−2

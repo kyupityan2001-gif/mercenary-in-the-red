@@ -1,0 +1,20 @@
+key,zh
+item.headsman_axe.skill.name,斩首
+item.kings_bow.skill.name,王之一矢
+item.giant_spear.skill.name,屠巨人
+item.veteran_shield.skill.name,百战架势
+item.unbroken_plate.skill.name,不坏
+item.dragon_scale.skill.name,龙息
+item.martyr_mail.skill.name,殉道之誓
+item.thief_cloak.skill.name,消失
+item.ar_night_wind.skill.name,夜风
+item.ar_old_warrior.skill.name,旧伤的骨气
+item.skill.aim_double,把当前的瞄准以 2倍叠加
+item.skill.max_hp_percent,加上该敌人最大 HP 的 {n}成
+item.skill.execute,若敌人 HP 在 {n}成以下，直接打倒
+item.skill.execute_no_boss,若敌人 HP 在 {n}成以下，直接打倒（对首领无效）
+item.skill.armor_lock,本回合，自己的护甲不减少
+item.skill.fallen_block_all,每有 1名倒下的同伴，我方全员获得{n}格挡（随★增减）
+item.skill.next_double,自己下次的攻击，伤害 2倍
+item.skill.low_hp,自己 HP 在一半以下则{statuses}，高于一半则自己获得{n}格挡
+battle.log.armor_lock,{display_name}摆出不坏架势（到下个自己的回合为止，护甲不减少）。

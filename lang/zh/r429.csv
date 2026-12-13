@@ -1,0 +1,156 @@
+key,zh
+renown.rank.nameless.word,无名的
+renown.rank.rising.word,初出茅庐的
+renown.rank.known.word,小有名气的
+renown.rank.famed.word,声名远扬的
+renown.rank.veteran.word,身经百战的
+renown.rank.legend.word,传说的
+renown.rank.myth.word,神话的
+renown.rank.gods.word,众神的
+renown.heading,{word}团的记录
+renown.next,距下一个称呼「{word}」还差 {left}点
+renown.next_top,最高的称呼
+renown.subtitle.legend,― 传说之团 ―
+renown.subtitle.myth,― 神话之团 ―
+renown.subtitle.gods,― 众神之团 ―
+renown.ladder,{mark} 名声 {min}　{heading}　…　{adds}
+renown.chapter.none,初始形态（过去的挑战・汇总・勋章・开放・制霸表）
+renown.chapter.locked,尚未开放的页
+renown.chapter.journal,每次挑战的日志
+renown.chapter.named,留名的佣兵
+renown.chapter.best,最佳挑战
+renown.chapter.song,吟游诗人之歌
+renown.chapter.legend,标题副标题「传说之团」・出身「只有知名者的团」
+renown.chapter.myth,神话之章
+renown.chapter.gods,众神所记之书
+renown.sep,・
+renown.secret,？？？
+renown.sep_sentence,。
+renown.tab,记录之书
+renown.points,名声 {fame}（最高 {cap}）。{next}
+renown.empty,还没有可写的。
+renown.locked,名声 {fame}（{heading}）时开放: {chapter}
+renown.capped,（上限）
+renown.fame_line,团的记录: {heading}。{next}
+renown.journal.line,第{n}次（{origin}）: {result}。{tail}{date}
+renown.journal.date,（{date}）
+renown.journal.serpent,击退{calamity}，平息了大蛇
+renown.journal.cleared,击退了{calamity}
+renown.journal.wiped,在第{map}张地图倒下
+renown.journal.gave_up,在第{map}张地图放弃
+renown.journal.named,{names}的名字传开了。
+renown.named.raised,培养到了 ★5
+renown.named.epithet,被冠以称号
+renown.named.lived,活着结束了第{n}次挑战
+renown.named.fell,在第{n}次挑战中倒下
+renown.named.none,还没有留名的佣兵。培养到 ★5，或获得称号即可登载。
+renown.named.name,{name}　{stars}
+renown.boss.van,先锋
+renown.boss.second,第 2个中首领
+renown.boss.final,最终首领（{calamity}）
+renown.boss.serpent,大蛇
+renown.boss.none,还没有打倒首领
+renown.best.member,{name}（{job} {stars}）
+renown.best.no_one,没有幸存者
+renown.best.no_deck,这次挑战的牌库没有留下（旧版本的记录）
+renown.best.card,{name} ×{count}
+renown.best.deck,{count}张。最多的是 {top}
+renown.best.text,第{n}次挑战（{origin}・{calamity}・难度 {level}。{date}）\n团: {team}\n牌库: {deck}\n打倒的首领: {bosses}
+renown.myth.run,■ 第{n}次（{origin}）　打倒的首领: {bosses}
+renown.song.nobody,无名之人
+renown.song.unknown_calamity,摇晃的大地
+renown.song.deed.0,即使倒在半途
+renown.song.deed.1,让先锋伏地
+renown.song.deed.2,攻破第二座堡垒
+renown.song.deed.3,讨伐灾厄的魁首
+renown.song.deed.4,连缠绕大地的蛇也平息了
+renown.song.0.1,在{origin}的旗下，{count}人走出城门
+renown.song.0.2,{calamity}的阴影浓重，道路漫长
+renown.song.0.3,{hero}站在前头，{deed}
+renown.song.0.4,钱没剩下，只留下了名声
+renown.song.1.1,难度 {level} 的道路，{origin}笑着走过
+renown.song.1.2,倒下的 {fallen}人的名字，篝火还记得
+renown.song.1.3,{hero}大喊，{deed}
+renown.song.1.4,账本通红，只有歌声明亮
+renown.song.2.1,在酒馆角落，讲讲{origin}的故事吧
+renown.song.2.2,挑战{calamity}的，一群好事者的故事
+renown.song.2.3,{hero}的剑泛着钝光，{deed}
+renown.song.2.4,今天，又在赤字中迎来黎明
+renown.gods.book,这个团的名字，登上了众神所记之书。
+renown.gods.walk,团的历程: 挑战 {runs}次・通关 {clears}次・留名的佣兵 {named}人・首次挑战 {date}
+renown.gods.no_date,（没有留下日期）
+renown.honor.from,来自{who}
+renown.ceremony.close,按下继续
+renown.honor.rising.who,村长
+renown.honor.rising.words,「这个村子的人，记住了你们的名字。\n再来吧。下次，慢慢喝」
+renown.honor.known.who,城镇领主
+renown.honor.known.words,「听说城镇的守门人，一看到你们的旗就让路。\n期待你们今后也做出无愧于这名字的事」
+renown.honor.famed.who,王国骑士
+renown.honor.famed.words,「佣兵的名字在骑士团的酒席上被谈论，很少见。\n能不交剑，我很高兴」
+renown.honor.veteran.who,王
+renown.honor.veteran.words,「朕的国家，欠你们一份人情。\n是金钱还不了的人情。所以，用名声来还吧」
+renown.honor.legend.who,吟游诗人剧团
+renown.honor.legend.words,「你们的歌，已经在三个城镇唱过了。\n无论在哪，最后客人都会站起来」
+renown.honor.myth.who,古国的说书人
+renown.honor.myth.words,「用古国的语言，刻下了你们的名字。\n千年之后，也会有人读到吧」
+renown.honor.gods.who,众神（只有光的身姿）
+renown.honor.gods.words,「……看着呢。\n把这名字，记入我们的书」
+records.head.renown,团的记录
+records.renown_text,团的记录变为「{heading}」。封面和「记录之书」的内容会改变。
+records.cause.renown,名声达到 {fame}
+origin.fame_unlock,名声 {fame}（{heading}）时开放
+origin.lottery.name,抽签的三人
+origin.lottery.text,按在酒馆抽的签，带 3人出发。谁会来，出发前不知道。
+origin.lottery.rule,最初的 3人，从开放职系的 ★1 中抽签决定（也可能同职业）。素质也和酒馆一样抽签。不能重抽。打倒决战结束挑战时，该挑战的名声 ＋20％
+origin.lottery.flavor,酒馆老板，摇了摇壶。\n「抽三根。抽出名字的人，就是你的团」\n第一根，是不认识的名字。第二根、第三根也是。\n名字的主人，都在酒馆角落睡着。叫醒后，三人都问了同样的话。\n「那，给钱吗」\n我回答给。不是谎话。总有一天，会给。
+origin.named_band.name,只有知名者的团
+origin.named_band.text,从至今遇到的知名佣兵中选 3人出发。所有人，都再次从 ★1 起。
+origin.named_band.rule,从遇到的知名佣兵中选 3人（倒下休养的人也可）。全员从 ★1 起。专用的力量和卡牌保持不变
+origin.named_band.flavor,本来只是去叙叙旧。\n在酒馆，一个个见了那时的家伙们。每个人都说，身手生疏了。\n我说我也一样。有人说，那就再开始一次好了。\n所谓从零开始，就是这么回事。只有名字。其他什么都没有。\n三人都笑着说，这就够了。
+wager.target.van,先锋
+wager.target.second,第 2个中首领
+wager.target.final,最终首领
+wager.target.serpent,大蛇
+wager.target.serpent_hidden,大地尽头
+wager.goal.serpent_hidden,在大地尽头的前方获胜
+wager.goal.van,打倒先锋
+wager.goal.second,打倒第 2个中首领
+wager.goal.final,打倒最终首领
+wager.goal.serpent,平息大蛇
+wager.part.hit,名声赌注（{target} {rate}）
+wager.part.near,名声赌注（{target} 的前 1个 {rate}）
+wager.part.short,名声赌注（未达到 {target} {rate}）
+wager.part.serpent_all,名声赌注（大蛇 {rate}。包括到最终首领的部分）
+wager.chip,赌注: {target} {rate}
+wager.chip_done,（已达到）
+wager.detail.title,名声赌注
+wager.detail.target,目标: {goal}。达到的话，本次获得的名声为 {rate}。
+wager.detail.revenge,雪耻: 赌在了比上次挑战未达到的目标更高的地方，倍率 ＋{bonus}。
+wager.detail.near,即使未达到，只要打倒到前 1个（{near}）就是 ×1。
+wager.detail.short,在那之前结束的话为 {rate}。
+wager.detail.keep,持有的名声绝不会减少。也不作用于称号的点数。
+wager.detail.close,按下关闭
+setup.bet.title,赌名声
+setup.bet.note,赌的只是本次挑战获得的名声。\n即使未达到，只要打倒到目标的前 1个就是 ×1。在那之前结束的话为 ×0.7。
+setup.bet.revenge,雪耻: 上次挑战未达到「{target}」。赌同等或更高的话，倍率 ＋0.2（仅限本次挑战）。
+setup.bet.none,不赌
+setup.bet.line,{goal} — 达到则 {rate}
+setup.bet.with_revenge,（雪耻 ＋0.2）
+setup.bet.about,达到目标的话，本次获得的名声增加
+setup.bet.button_none,赌名声（无）
+setup.named.title,选择第{n}人
+setup.named.note,从遇到的知名佣兵中选 1人。从 ★1 开始（专用的力量和卡牌保持不变）。不能选双子
+setup.named.down,（倒下休养中）
+setup.named.taken,（已选为第{n}人）
+setup.named.short,再遇到 {n}名知名佣兵即可选择（城镇酒馆中偶尔出现）
+setup.named.need,选满 3名知名佣兵前无法出发
+setup.lottery.tip,按下出发，抽签决定 3人
+setup.lottery.note,按下出发即抽签（不能重抽）
+lottery.flip.title,抽签
+lottery.flip.traits,素质: {list}
+lottery.flip.no_traits,素质: 无
+lottery.flip.skip,按下全部翻开
+lottery.flip.go,按下出发
+lottery.sep,・
+narration.origins.lottery,三个人，都是抽签来的。／该恨谁，也想抽签决定。
+narration.origins.named_band,只带着从前的名字，再一次，从零开始。／名字，填不饱肚子。

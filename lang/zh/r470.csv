@@ -1,0 +1,126 @@
+key,zh
+dead470.path.name,死灵术之道
+dead470.path.text,让骷髅崩塌收集灵魂，用诅咒造成重伤。
+dead470.block.souls,灵魂不足（需要 {n}）
+dead470.block.change,死灵法师无法更换死灵术之道
+dead470.block.doom_boss,对首领和精英无效（使用死者之王则有效）
+dead470.soul.line,灵魂: {n}（距下一阶段 {m}）
+dead470.soul.line_max,灵魂: {n}（已是最高阶段）
+dead470.soul.tier_row,{step}: {text}
+dead470.soul.none,无阶段（灵魂 15 为第 1阶段）
+dead470.tier.15,骷髅全员最大 HP ＋5
+dead470.tier.30,牌的强度变为 ★3。技巧变为阶段 1
+dead470.tier.45,唤起的骷髅★ ＋1（到 ★5）
+dead470.tier.60,牌的强度变为 ★4。技巧变为阶段 2
+dead470.tier.75,死灵法师最大 HP ＋10，战斗开始时骷髅全员力量 ＋3
+dead470.tier.90,牌的强度变为 ★5。技巧变为阶段 3
+dead470.tier.105,每次让骷髅崩塌，死灵法师获得格挡 8，灵魂 ＋1
+dead470.tier.120,让骷髅崩塌的牌，每回合仅 1次，可以不让骷髅崩塌而使用
+dead470.tech_now,技巧 {name}（阶段 {lv}）: {text}
+dead470.tech.necro_dark_pact.lv0,每次让骷髅崩塌抽 1张
+dead470.tech.necro_dark_pact.lv1,每次让骷髅崩塌抽 1张，灵魂 ＋1
+dead470.tech.necro_dark_pact.lv2,每次让骷髅崩塌抽 1张，灵魂 ＋1。抽到的牌本回合费用 −1
+dead470.tech.necro_dark_pact.lv3,每次让骷髅崩塌抽 2张，灵魂 ＋1。抽到的牌本回合费用 −1
+dead470.tech.necro_grudge.lv0,每次让骷髅崩塌，敌人全员易伤 1
+dead470.tech.necro_grudge.lv1,每次让骷髅崩塌，敌人全员易伤 1・虚弱 1
+dead470.tech.necro_grudge.lv2,每次让骷髅崩塌，敌人全员易伤 2・虚弱 2
+dead470.tech.necro_grudge.lv3,每次让骷髅崩塌，敌人全员易伤 2・虚弱 2・6 伤害
+dead470.tech.necro_soul_eater.lv0,每赢得一场战斗灵魂 ＋2
+dead470.tech.necro_soul_eater.lv1,每赢得一场战斗灵魂 ＋3
+dead470.tech.necro_soul_eater.lv2,每赢得一场战斗灵魂 ＋4
+dead470.tech.necro_soul_eater.lv3,每赢得一场战斗灵魂 ＋6
+dead470.fx.gain,灵魂 ＋{n}
+dead470.log.gain,灵魂 ＋{n}（{total}）
+dead470.log.up,灵魂变为 {n}。阶段提升了: {text}
+dead470.log.down,灵魂变为 {n}。阶段下降了（{text} 消失了）
+dead470.log.spend,{card}: 使用了 {n} 灵魂（剩余 {left}）
+dead470.log.free_bone,{card}: 凭灵魂 {step} 之力，未让骷髅崩塌就使用了
+dead470.log.bone_block,骷髅崩塌，{name}获得格挡 {n}
+dead470.log.pact,冥契: 抽了 {n}张
+dead470.log.grudge,死者之怨: 敌人全员易伤 {vuln}{weak}{damage}
+dead470.log.grudge_weak,・虚弱 {n}
+dead470.log.grudge_damage,・{n} 伤害
+dead470.log.shroud,{card}: 骷髅已崩塌，格挡 ＋{n}
+dead470.log.king,死者之王: 骷髅全员力量 ＋{n}。本场战斗期间，{name}的牌费用 −1
+dead470.log.deepen,加深诅咒: {name}的易伤 {vuln}・虚弱 {weak}
+dead470.log.deepen_hit,加深诅咒: 对{name}造成 {n} 贯穿伤害
+dead470.log.mark,死亡印记: 给{name}打上了印记
+dead470.log.mark_raise,有死亡印记的敌人倒下了，可唤起的骷髅 ＋{n}
+dead470.log.doom,死亡宣告: {name}倒下了
+dead470.log.gate,冥府之门: {names}站了起来
+dead470.log.gate_none,冥府之门: 没有可重新唤起的骷髅
+dead470.log.undying,不死之契: 本场战斗期间仅 1次，{name}受到致命伤害时 HP 恢复到一半
+dead470.log.undying_saved,不死之契: {name}的 HP 恢复到了 {n}
+dead470.log.eater,噬魂: 灵魂 ＋{n}
+dead470.log.end_gain,战斗结束: 灵魂 ＋{n}（{total}）
+dead470.log.bone_strength,灵魂 {step}: 骷髅全员力量 ＋{n}
+dead470.calc.king,死者之王
+dead470.glossary.soul.name,灵魂
+dead470.glossary.soul.text,战斗中每有人倒下就会增加。普通敌人和同伴为 1，精英为 3，首领为 5。挑战期间保留。每 15 死灵法师变强，灵魂 30・60・90 时牌变为 ★3・★4・★5 的强度（阶段到 120）。用牌或在野营使用会减少，强度也会下降。
+dead470.camp.button,灵魂 {n}
+dead470.camp.button_tip,使用灵魂（恢复骷髅 HP・强化卡牌・提升★）
+dead470.camp.title,使用灵魂
+dead470.camp.note,用掉的灵魂不会回来。灵魂减少，阶段也会下降。
+dead470.camp.mend,接骨（灵魂 {n}）: 骷髅全员 HP 全部恢复
+dead470.camp.infuse,注魂（灵魂 {n}）: 强化 1个骷髅的 2张卡牌
+dead470.camp.forge,锻骨（灵魂 {n}）: 1个骷髅的★ ＋1（到 ★5）。HP 也全部恢复
+dead470.camp.pick_infuse,给哪个骷髅注魂？
+dead470.camp.pick_forge,锻造哪个骷髅？
+dead470.camp.bone_row,{name}（{line} ★{tier}、HP {hp}／{max}）
+dead470.camp.back,返回
+dead470.camp.close,关闭
+dead470.camp.done_mend,接好了骨头。{n}个骷髅的 HP 恢复了。
+dead470.camp.done_infuse,给{name}注入了灵魂: {cards}
+dead470.camp.done_infuse_none,{name}没有可强化的卡牌（未使用灵魂）。
+dead470.camp.done_forge,锻造了{name}（★{tier}）。
+dead470.camp.fit_pair,{card}加{fitting}
+merc.kin.necromancer.name,死灵法师
+merc.kin.necromancer.text,脆弱: 最大 HP 7成・天生护甲 0
+technique.necro_dark_pact.name,冥契
+technique.necro_dark_pact.summary,每次让骷髅崩塌就抽牌（随灵魂变强）
+technique.necro_dark_pact.flavor,崩塌的骨头有多少，就能看到多少下一步。
+technique.necro_grudge.name,死者之怨
+technique.necro_grudge.summary,每次崩塌让敌人全员变脆弱（随灵魂变强）
+technique.necro_grudge.flavor,被砸碎的人，不恨砸碎他的人。恨活着的人。
+technique.necro_soul_eater.name,噬魂
+technique.necro_soul_eater.summary,每次获胜灵魂增加（随灵魂变强）
+technique.necro_soul_eater.flavor,战场上留下的灵魂，归捡到的人。
+card.necro_bone_bolt.extra,若敌人易伤则2倍
+card.necro_shroud.name,死者之衣
+card.necro_shroud.extra,若本回合有骷髅崩塌则＋5
+card.necro_soul_sip.name,啜魂
+card.necro_soul_sip.extra,每10灵魂＋2（灵魂不减少）
+card.necro_dead_king.name,死者之王
+card.necro_dead_king.extra,使用10灵魂。本场战斗期间，骷髅全员力量＋4，自己的牌费用−1。死亡宣告对首领和精英也有效
+card.necro_bone_spear.name,骨枪
+card.necro_bone_spear.extra,造成等于崩塌骷髅HP的伤害
+card.necro_bone_blast.name,骨爆
+card.necro_bone_blast.extra,对敌人全员造成崩塌骷髅的★×4
+card.necro_final_curse.name,致命诅咒
+card.necro_final_curse.extra,若敌人有虚弱和易伤则18
+card.necro_dead_march.name,死者行军
+card.necro_dead_march.extra,每有1个存活骷髅造成4伤害
+card.necro_deepen.name,加深诅咒
+card.necro_deepen.extra,使1个敌人的易伤和虚弱变为2倍，造成其合计的贯穿伤害
+card.necro_grave_chill.name,墓穴寒气
+card.necro_dead_shield.name,死者之盾
+card.necro_death_mark.name,死亡印记
+card.necro_death_mark.extra,打上印记。本场战斗中该敌人倒下的话，获胜后可唤起的骷髅＋1
+card.necro_soul_vessel.name,灵魂之器
+card.necro_soul_vessel.extra,灵魂＋2
+card.necro_doom.name,死亡宣告
+card.necro_doom.extra,使用5灵魂。打倒首领和精英以外的1个敌人
+card.necro_soul_storm.name,灵魂风暴
+card.necro_soul_storm.extra,使用5灵魂
+card.necro_hades_gate.name,冥府之门
+card.necro_hades_gate.extra,使用10灵魂。把本场战斗中崩塌的骷髅全员，HP全部恢复重新唤起
+card.necro_undying.name,不死之契
+card.necro_undying.extra,使用5灵魂。本场战斗仅1次，受到致命伤害时，HP恢复到最大HP的一半
+card.tech_necro_dark_pact_3.name,冥契
+card.tech_necro_dark_pact_3.extra,每次让骷髅崩塌抽1张。灵魂30・60・90时变强
+card.tech_necro_grudge_3.name,死者之怨
+card.tech_necro_grudge_3.extra,每次让骷髅崩塌，对敌人全员施加易伤1。灵魂30・60・90时变强
+card.tech_necro_soul_eater_3.name,噬魂
+card.tech_necro_soul_eater_3.extra,每赢得一场战斗灵魂＋2。灵魂30・60・90时变强
+dead470.rule.bone_cost_short,让 1个骷髅崩塌
+dead470.fx.spend,灵魂 −{n}

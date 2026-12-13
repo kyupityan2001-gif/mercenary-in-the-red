@@ -1,0 +1,8 @@
+key,zh
+ui.touch.quit_title,结束游戏
+ui.touch.quit_text,结束游戏？
+ui.touch.quit_yes,结束
+ui.touch.quit_no,继续
+battle.msg.drag_cancel,把卡牌放回了手牌。
+battle.msg.touch_play_again,{shown_name}: 再按一次，或向上拖动即可使用。
+camp.fit.touch_hint,快速按 2次即可装上。

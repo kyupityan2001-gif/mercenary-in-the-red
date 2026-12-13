@@ -1,0 +1,10 @@
+key,zh
+r474.shoulder.title,并肩
+r474.shoulder.tip,并肩: 两侧都有同伴期间，受到伤害 −{n}（每一发。在格挡・护甲之后）
+r474.volley.title,齐射
+r474.volley.mark,齐射 {now}/{need}
+r474.volley.done,齐射 已完成
+r474.volley.tip,1回合内使用 {need}张弓职系卡牌，对敌人全员造成 {n}伤害（弓职系 ★ 的合计 ×2）。1回合 1次
+r474.volley.shout,齐射！
+r474.volley.log,齐射！对 {count}个敌人各 {n}
+r474.fame.lottery_clear,以抽签的三人通关 ＋{percent}％

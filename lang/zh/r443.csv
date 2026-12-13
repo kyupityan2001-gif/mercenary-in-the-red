@@ -1,0 +1,38 @@
+key,zh
+enemy.albrecht.name,铁账的阿尔布雷希特
+enemy.albrecht.pattern.0.label,讨债的号令
+enemy.albrecht.pattern.1.label,逾期之罚
+enemy.albrecht.pattern.2.label,以保镖为盾
+enemy.albrecht.pattern.3.label,收取利息
+albrecht.act.interest,每次命中 赤字 ＋{n}
+albrecht.intent.interest_text,每次命中，团的赤字增加 {n}（无论胜负都会保留）
+enemy_flavor.texts.albrecht,受雇于南方商人公会，一手包办边境欠款催收的男人。原为王国骑士。已经搞垮了几十个因欠债而落魄的团。
+enemy_flavor.texts_2.albrecht,讨债的执念: 每倒下 1名保镖，力量 ＋2。HP 低于一半时，认真起来攻击伤害 ＋6。越先打倒保镖，本人越强。
+enemy_flavor.texts_3.albrecht,铁账本上，排列着被搞垮的团的名字。账上写的金额，一枚也不少。
+albrecht.line.start,账本不会说谎。付不起，就用身体付
+albrecht.line.again,又见面了。账本记着呢
+albrecht.line.half,……利息要涨了
+albrecht.line.fall,账本……不会合上……
+albrecht.line.spare_1,……有老爷的监视人在吗。再打下去，就是老爷的损失了
+albrecht.line.spare_lutz,跟老爷，我会说已经好好付过了
+albrecht.line.spare_2,账本不会合上。下次，在没有监视人的地方见
+albrecht.log.interest,被收了利息。赤字 ＋{n}（{gold}）
+albrecht.log.rage,{name}认真起来了（攻击伤害 ＋{n}）
+albrecht.log.grudge,保镖倒下了。{name}的力量 ＋{n}
+albrecht.log.spared,{name}合上账本，离开了
+albrecht.log.again,又来了吗。{name}和保镖，比以前更难对付（HP ＋{hp}%・攻击 ＋{n}）
+albrecht.fx.rage,讨债的认真
+albrecht.fx.interest,利息 ＋{n}
+albrecht.fx.spared,放过后离开了
+albrecht.after.spared,阿尔布雷希特放过你们离开了。
+event.collector.text_again,欠债又超过了上限。\n一出野营，路的前方，一个穿黑色长外套的男人在等着。\n铁账的阿尔布雷希特。身后的保镖，比以前更多。\n「又见面了。借出的金额，账本记着呢」
+event.fx.collector_strength,讨债人很难对付
+met.tab,遇到的人
+met.heading.foes,作为敌人遇到的人
+met.heading.notables,知名佣兵
+met.unknown,？？？
+met.none,还没有遇到知名的人。
+albrecht.about,一手包办边境欠款催收的，原王国骑士。账上的金额一枚也不少。
+albrecht.hint,欠债达到上限时，就会来讨债
+albrecht.met.counts,战斗 {met} 次　打倒 {beaten} 次
+albrecht.met.spared,看在卢茨的面子上，放过了一次

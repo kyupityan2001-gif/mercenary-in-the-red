@@ -1,0 +1,175 @@
+key,zh
+r487.path.bone.name,骨之军势
+r487.path.bone.text,强化骷髅，以数量取胜。率领强大的骷髅。
+r487.path.soul.name,噬魂之道
+r487.path.soul.text,用完即弃骷髅，获得高伤害和灵魂。召唤尸兵。
+r487.path.soul.flavor,骨头是工具。用了就会减少。减少的部分，会留下灵魂。
+r487.path.base_note,选择道路后，「{from}」变为「{card}」，「{from2}」变为「{card2}」
+job.nc_undying_lord.name,不死军主
+job.nc_undying_lord.summary,死灵术。强化骷髅，以数量取胜。率领黑骨骑士和骨巨人。身体脆弱。
+job.nc_undying_lord.flavor,此人的军队不会减少。倒下的士兵，第二天早上就回到了队列中。
+job.nc_soul_reaper.name,收魂者
+job.nc_soul_reaper.summary,死灵术。用完即弃骷髅，获得重伤和灵魂。身体脆弱。
+job.nc_soul_reaper.flavor,听到骨头崩塌的声音，会稍微笑一下。
+job.nc_soul_devourer.name,噬魂者
+job.nc_soul_devourer.summary,死灵术。用完即弃骷髅，获得重伤和灵魂。身体脆弱。
+job.nc_soul_devourer.flavor,每晚都数收集到的灵魂数量。从没数错过一次。
+merc_flavor.texts.nc_undying_lord.0,给骨兵起了名字。全都记得。
+merc_flavor.texts.nc_undying_lord.1,自己前面，总有一列骷髅。后面没有任何人。
+merc_flavor.texts.nc_undying_lord.2,说骨兵比活兵更听话。
+merc_flavor.texts.nc_soul_reaper.0,让骷髅上前，不是为了让它们保护。是为了让它们崩塌。
+merc_flavor.texts.nc_soul_reaper.1,战斗之后，手像收集什么一样动着。没有人看得见。
+merc_flavor.texts.nc_soul_reaper.2,骨头还能再捡。灵魂，归捡到的人。
+merc_flavor.texts.nc_soul_devourer.0,此人经过后的战场，异常安静。
+merc_flavor.texts.nc_soul_devourer.1,几乎不吃饭。肚子被别的东西填满了。
+merc_flavor.texts.nc_soul_devourer.2,说能听到死人的声音。最近，似乎吵得睡不着。
+perk.necro_bone_master.name,骨之主
+perk.necro_bone_master.text,骷髅全员最大 HP ＋20％。战斗开始时，骷髅全员获得格挡 6
+card.necro_bone_order.name,骨之号令
+card.necro_bone_order.extra,骷髅全员对前方敌人各造成1次5伤害
+card.necro_rebuild.name,重组骨骼
+card.necro_rebuild.extra,对骷髅使用
+card.necro_dead_line.name,死者之列
+card.necro_dead_line.extra,本场战斗期间，骷髅全员攻击＋3
+card.necro_carve.name,刻骨
+card.necro_carve.extra,1个骷髅力量＋1。本次挑战期间持续（每个最多3次）
+card.necro_knight_shield.name,黑骨大盾
+card.necro_knight_shield.extra,后方骷髅全员获得4格挡
+card.necro_knight_charge.name,亡者突击
+card.necro_knight_charge.extra,每有1个存活骷髅＋3
+card.necro_knight_guard.name,保护主人
+card.necro_knight_guard.extra,本回合，承担对死灵法师的攻击
+r487.knight.name,黑骨骑士
+r487.knight.joined,追随主人
+r487.knight.rule,黑骨骑士: ★与死灵法师相同。即使倒下，下一场战斗以 HP {hp}站起来
+r487.giant.name,骨巨人
+r487.giant.joined,缝合骷髅而成
+r487.giant.rule,骨巨人 大小 {size}/{max}: 射程 2。攻击牌对左右敌人也溅射 {splash}%{heavy}{castle}
+r487.giant.rule_heavy,。换位能量 ＋1
+r487.giant.rule_castle,。骨之城（在最前期间，后方同伴受到的伤害 −{n}）
+r487.calc.dead_line,死者之列
+r487.calc.castle,骨之城
+r487.block.no_necro,死灵法师已倒下
+r487.block.pick_bone,选择骷髅
+r487.block.carved,{name}已经刻过 {n}次了
+r487.log.lord_block,骨之主: 骷髅全员获得格挡 {n}
+r487.log.order,{card}: {n}个骷髅扑向前方敌人
+r487.log.dead_line,死者之列: 本场战斗期间，骷髅全员攻击 ＋{n}
+r487.log.carve,在{name}的骨头上刻了字（力量 ＋1。第{n}次）
+r487.log.knight_shield,{name}: 后方 {count}个骷髅获得格挡 {n}
+r487.log.knight_guard,{name}承担对死灵法师的攻击
+r487.log.splash,{name}的一击溅射: 对{names} {n}
+r487.after.knight_rise,{name}站了起来（HP {n}）
+r487.camp.stitch,缝合骨骼（灵魂 {n}）: 用 2个骷髅制作骨巨人
+r487.camp.stitch_grow,缝合骨骼（灵魂 {n}）: 让骨巨人变为大小 {size}
+r487.camp.stitch_max,骨巨人已经是大小 {max}（最大）
+r487.camp.stitch_tip,骨巨人团中只能有 1个。最大 HP 为材料骷髅的合计，射程 2，攻击溅射到左右。每次变大★ ＋1・牌 ＋1
+r487.camp.mend_giant,接巨人之骨（灵魂 {n}）: 骨巨人 HP 全部恢复
+r487.camp.done_mend_giant,{name}的 HP 全部恢复了
+r487.camp.stitch_title,缝合骨骼
+r487.camp.pick_bones,选择 {n}个作为材料的骷髅。材料会进入巨人，从团中消失
+r487.camp.next,下一步（选牌）
+r487.camp.pick_cards,从材料的牌中选择 {n}张作为巨人的牌（{done}/{n}）
+r487.camp.card_row,{card}（费用 {cost}）
+r487.camp.stitch_go,缝合（灵魂 {n}）
+r487.camp.preview,成品: 大小 {size}・★{tier}・最大 HP {hp}・溅射 {splash}成・牌 {cards}张
+r487.camp.done_stitch,骨巨人（大小 {size}・★{tier}・最大 HP {hp}）
+r487.codex.swapped,★2 选择道路后替换的牌
+r487.codex.knight,黑骨骑士的牌
+r487.codex.knight_note,选择道路后，黑骨骑士加入。盾职系的形态，★与死灵法师相同。即使倒下，下一场战斗以一半 HP 站起来。在野营的「缝合骨骼」中，也能制作骨巨人。
+r487.camp.mend_short,接骨（灵魂 {n}）
+r487.camp.mend_giant_short,接巨人之骨（灵魂 {n}）
+perk.necro_soul_reaper.name,收魂之业
+perk.necro_soul_reaper.text,每次让骷髅崩塌，自己下次攻击 ＋6（可叠加）・灵魂 ＋1（让尸兵崩塌时无灵魂）。获胜后可唤起的骷髅 ＋1。每打倒一个敌人，尸兵 ＋1
+card.necro_reap.name,收割灵魂
+card.necro_reap.extra,以此打倒的话，灵魂＋3
+card.necro_call.name,召唤尸体
+card.necro_call.extra,召出1个尸兵
+card.necro_corpse_mob.name,尸群
+card.necro_corpse_mob.extra,召出2个尸兵
+card.necro_corpse_call.name,尸之招唤
+card.necro_corpse_call.extra,召出X个尸兵
+card.necro_shave.name,削骨
+card.necro_shave.extra,把1个骷髅的HP减到1。每减少10 HP召出1个尸兵
+card.necro_corpse_gather.name,拾尸
+card.necro_corpse_gather.extra,本场战斗期间，每打倒一个敌人尸兵＋1
+card.necro_corpse_shield.name,以尸为盾
+card.necro_corpse_shield.extra,本回合，敌人的攻击由尸兵先承受
+card.necro_corpse_puppet.name,操纵尸体
+card.necro_corpse_puppet.extra,尸兵全员对前方敌人各造成1次6伤害（尸兵不减少）
+card.necro_rot_wall.name,腐肉之墙
+card.necro_rot_wall.extra,每有1个尸兵，自己获得5格挡
+card.necro_corpse_chain.name,尸之连锁
+card.necro_corpse_chain.extra,让所有尸兵崩塌，每个对敌人全员造成6伤害
+card.necro_blood_altar.name,血之祭坛
+card.necro_brand.name,活祭刻印
+card.necro_brand.extra,给1个骷髅打上印记。崩塌时，对敌人全员造成等于该骷髅最大HP的伤害
+r4875.block.no_corpse,没有尸兵
+r4875.calc.reap,收魂之业
+r4875.corpse.word,尸兵
+r4875.corpse.count,尸兵 ×{n}
+r4875.corpse.mark,尸
+r4875.corpse.head,尸兵 ×{n}（HP {hp}/{max}）
+r4875.corpse.rule,瞄准前方的攻击，尸兵比栅栏先承受。全体攻击也会命中。1个 HP 10（数量为 HP ÷10，向上取整）。战斗结束后消失。减少也不增加灵魂
+r4875.corpse.shield_note,成为盾
+r4875.corpse.shield_text,以尸为盾: 本回合，瞄准1人的攻击由尸兵先承受
+r4875.pick.head,{card}: 选择要崩塌的对象
+r4875.pick.corpse_info,1个的量（HP {hp}・★{tier}）
+r4875.pick.bone_info,HP {hp}/{max}・★{tier}
+r4875.log.corpse_burst,{card}: 1个尸兵崩塌了（剩余 {n}）。
+r4875.log.reap,收魂之业: 下次攻击 ＋{n}（合计 ＋{total}）
+r4875.log.summon,尸兵 ＋{n}（尸兵 ×{count}・HP {hp}）
+r4875.log.corpse_fell,{n}个尸兵崩塌了（剩余 {count}）
+r4875.strike.took,尸兵承受了 {n}
+r4875.fx.minus,尸兵 −{n}
+r4875.log.shave,削骨: 削去{name}的 HP {cut}，尸兵 {n}个
+r4875.log.cshield,以尸为盾: 本回合，敌人的攻击由尸兵先承受
+r4875.log.puppet,操纵尸体: {n}个尸兵对前方敌人各 {damage}
+r4875.log.rotwall,腐肉之墙: {name}获得格挡 {n}
+r4875.log.chain,尸之连锁: {n}个尸兵崩塌，对敌人全员 {damage}
+r4875.log.brand,活祭刻印: 给{name}打上印记（崩塌时，对敌人全员 {n}）
+r4875.log.brand_burst,活祭刻印: 崩塌的骷髅爆炸，对敌人全员 {n}
+r4875.log.altar,骨之祭坛开启了: 对敌人全员 {n}，灵魂 ＋{souls}
+r4875.altar.name,骨之祭坛
+r4875.altar.bones,骨 {n}/{max}
+r4875.altar.opened,已开启
+r4875.altar.rule,每当骷髅崩塌・尸兵减少 1个，积累 1块骨。骨 {need}块时开启，对敌人全员造成 {n} 伤害・灵魂 ＋{souls}（每场战斗 1次）。不会被瞄准
+r4875.corpse.count_short,×{n}
+r4875.altar.bones_short,{n}/{max}
+r4875.altar.opened_short,开
+perk.necro_bone_supply.name,骨之后勤
+perk.necro_bone_supply.text,骷髅（包括骑士・巨人）的护甲，变为 3分之2 而非 3分之1
+perk.necro_dead_command.name,死者指挥
+perk.necro_dead_command.text,骷髅（包括骑士・巨人）的卡牌攻击 ＋3
+perk.necro_bone_bond.name,骨之羁绊
+perk.necro_bone_bond.text,骷髅崩塌时，其他骷髅全员获得该骷髅最大 HP 一半的格挡
+perk.necro_undying_oath.name,不死之誓
+perk.necro_undying_oath.text,黑骨骑士以满 HP 站起来。制作・扩大骨巨人的灵魂便宜 5
+perk.necro_soul_hunger.name,灵魂饥渴
+perk.necro_soul_hunger.text,死灵法师用自己的攻击给予最后一击时，灵魂 ＋1（每回合 1次）
+perk.necro_corpse_pile.name,尸山
+perk.necro_corpse_pile.text,战斗开始时，尸兵 2个
+perk.necro_hades_toll.name,冥府的征收
+perk.necro_hades_toll.text,使用灵魂的牌，使用的灵魂少 2（对在野营使用灵魂的东西无效）
+perk.necro_offering_rush.name,献祭的亢奋
+perk.necro_offering_rush.text,每次让骷髅崩塌，死灵法师获得格挡 6。尸兵每减少 1个，格挡 3
+r4877.log.hunger,灵魂饥渴: 给予了最后一击
+r4877.log.rush,献祭的亢奋: {name}获得格挡 {n}
+r4877.log.bond,骨之羁绊: {name}崩塌，其他骷髅全员获得格挡 {n}
+card.necro_soul_torrent.name,灵魂奔流
+card.necro_soul_torrent.extra,使用5灵魂，能量＋2，抽2张（每场战斗最多1次）。灵魂30时2次，60时使用灵魂4，90时＋3
+r488.block.torrent,本场战斗已经不能再用了（最多{n}次）
+r488.log.torrent,{card}: 能量 ＋{n}，抽了2张
+r488.cant_forge,这个骷髅无法再锻造了（★5・黑骨骑士・骨巨人）
+r487.giant.job,大小 {size}
+r488.extra.shroud,若本回合有骷髅崩塌则＋{n}
+r488.extra.sip,每10灵魂＋{n}（灵魂不减少）
+r488.extra.order,骷髅全员对前方敌人各造成1次{n}伤害
+r488.extra.march,每有1个存活骷髅造成{n}伤害
+r488.extra.final,若敌人有虚弱和易伤则{n}
+r488.extra.kshield,后方骷髅全员获得{n}格挡
+r488.extra.kcharge,每有1个存活骷髅＋{n}
+r488.extra.puppet,尸兵全员对前方敌人各造成1次{n}伤害（尸兵不减少）
+r488.extra.rotwall,每有1个尸兵，自己获得{n}格挡
+r488.extra.chain,让所有尸兵崩塌，每个对敌人全员造成{n}伤害
+r488.extra.blast,对敌人全员造成崩塌骷髅的★×{n}

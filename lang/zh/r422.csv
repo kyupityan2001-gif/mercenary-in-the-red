@@ -1,0 +1,23 @@
+key,zh
+supply.row.more,＋{n}
+supply.row.more_tip,按下可查看全部备品
+supply.row.all_title,持有的备品（{n}）
+supply.row.all_close,关闭
+battle.options.head,本场战斗
+map.status.gold_press,按下查看账本
+map.status.wage,日薪 {n}
+map.status.party_tip,团的人数。按下可查看佣兵的 HP・护甲・日薪、可借金额・修理・接受的委托
+map.status.quest_tip,接受的委托。按下查看内容和「放弃」
+map.party.title,团的情况（{n} / {max}人）
+map.party.close,关闭
+map.button.camp,打开野营
+map.button.back_town,返回城镇
+map.button.back_rest,返回休息地
+map.button.deck,牌库
+map.button.ledger,账本
+camp.calamity_cut,的
+camp.calamity_short,{name} 还剩{left}
+camp.calamity_short_next,{name} 下一个是首领
+camp.more_actions,…
+camp.more_actions_tip,解雇等（按下展开）
+camp.merit.give_short,给予
