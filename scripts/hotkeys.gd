@@ -214,6 +214,8 @@ func _input(event: InputEvent) -> void:
 
 	if Settings.touch_mode() and _touch_input(event):
 		return
+	if not Settings.touch_mode() and _click_input(event):
+		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE and DetailPopup.is_open(tree):
 		DetailPopup.close(tree)
 		get_viewport().set_input_as_handled()
@@ -248,6 +250,82 @@ func _input(event: InputEvent) -> void:
 
 var _swallow_release:= false
 const DetailPopup:= preload("res://scripts/detail_popup.gd")
+
+
+
+# マウスの左クリックでも、小さいカードや備品などを拡大して見られるようにする（右クリックと同じ詳しい表示）。
+# ほかの動作とぶつからないよう、そのクリックがほかに何もしない場所（ボタンでも、クリックを受け取る
+# 部品でもない場所）のときだけ開く。人物（味方・敵）は、戦闘で狙う操作があるので左クリックでは開かない。
+var _click_tap:= {}
+
+
+func _click_input(event: InputEvent) -> bool:
+	if not (event is InputEventMouseButton) or (event as InputEventMouseButton).button_index != MOUSE_BUTTON_LEFT:
+		return false
+	var at: Vector2 = (event as InputEventMouseButton).position
+	var tree:= get_tree()
+	if not event.pressed:
+		var tap: Dictionary = _click_tap
+		_click_tap = {}
+		if _swallow_release:
+			_swallow_release = false
+			get_viewport().set_input_as_handled()
+			return true
+		if not tap.is_empty() and at.distance_to(tap["at"]) <= TOUCH_SLOP and is_instance_valid(tap["target"]):
+			_click_open.call_deferred(tap["target"])
+		return false
+	_click_tap = {}
+	if DetailPopup.is_open(tree):
+		var panel:= DetailPopup.layer_of(tree).get_node_or_null("DetailPopup/Panel") as Control
+		if panel == null or not panel.get_global_rect().has_point(at):
+			DetailPopup.close(tree)
+			_swallow_release = true
+			get_viewport().set_input_as_handled()
+			return true
+		return false
+	var top:= touch_control_at(at)
+	if top == null or not _click_is_inert(top):
+		return false
+	var target:= DetailPopup.find_target(get_viewport(), at, top)
+	if target == null or not _click_may_open(target):
+		return false
+	_click_tap = { "target": target, "at": at }
+	return false
+
+
+# クリックがその場所で何もしないか（ボタンでもなく、クリックを受け取る部品でもない）。
+func _click_is_inert(top: Control) -> bool:
+	if top is Range or top is LineEdit or top is TextEdit or top is ItemList or top is Tree or top is RichTextLabel:
+		return false
+	var node: Node = top
+	while node is Control:
+		var control:= node as Control
+		if control is BaseButton or control.has_meta("touch_own") or not control.gui_input.get_connections().is_empty():
+			return false
+		var script: Script = control.get_script()
+		if script != null and script.get_script_method_list().any(func(m): return m["name"] == "_gui_input"):
+			return false
+		if control.mouse_filter == Control.MOUSE_FILTER_STOP:
+			return true
+		node = node.get_parent()
+	return true
+
+
+func _click_may_open(target: Control) -> bool:
+	var node: Node = target
+	while node != null:
+		if node is Control and node.has_meta("detail") and (node.get_meta("detail") as Dictionary).get("kind", "") == "combatant":
+			return false
+		if node.has_method("wants_right_click") and node.wants_right_click():
+			return false
+		node = node.get_parent()
+	return not _touch_dragging()
+
+
+func _click_open(target: Control) -> void:
+	if not is_instance_valid(target) or not target.is_inside_tree() or DetailPopup.is_open(get_tree()) or _touch_dragging():
+		return
+	DetailPopup.open(target)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -452,7 +530,10 @@ func _touch_input(event: InputEvent) -> bool:
 	_touch_hold = { "button": _touch_button_of(top) if top != null else null, "at": at, "since": Time.get_ticks_msec() }
 	if top == null:
 		return false
-	var info:= _touch_info_of(top)
+	# 小さいカードのように、絵の部分がマウスを受けない作りでも見つかるよう、下の子も探す。
+	var info:= DetailPopup.find_target(get_viewport(), at, top)
+	if info == null:
+		info = _touch_info_of(top)
 	if info == null:
 		return false
 
