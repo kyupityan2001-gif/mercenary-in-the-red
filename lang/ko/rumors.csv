@@ -1,0 +1,309 @@
+key,ko
+rumor.hints.gear.0,이 앞에서 좋은 쇠를 구할 수 있는 모양이다.
+rumor.hints.gear.1,무구를 짊어진 놈이 어슬렁거린다더라.
+rumor.hints.gear.2,저 길 앞에 아직 쓸 만한 검이나 갑옷이 굴러다닌다는 얘기다.
+rumor.hints.gear.3,대장장이 손을 거친 물건이 저쪽에서 나돌고 있는 모양이야.
+rumor.hints.supply.0,묘한 도구를 주체 못 하는 녀석들이 있다는 얘기다.
+rumor.hints.supply.1,용병단에서 요긴하게 쓸 도구가 저 앞에 있다.
+rumor.hints.supply.2,짐수레째 도구를 넘기고 싶어 하는 놈이 저 근처에 있다더라.
+rumor.hints.supply.3,저 길에서 별난 짐을 봤다는 놈이 있다. 무구는 아니다. 용병단에서 쓰는 종류의 물건이다.
+rumor.hints.fitting.0,자잘한 물건을 다루는 놈이 저 길에 있다.
+rumor.hints.fitting.1,세공에 쓸 만한 걸 주울 수 있을지도 모른다.
+rumor.hints.fitting.2,칼날이나 화살촉에 개조하는 종류의 물건을 저 앞에서 구할 수 있다더라.
+rumor.hints.fitting.3,손재주 좋은 놈 얘기를 들었다. 저 길이다.
+rumor.hints.gold.0,저쪽은 돈 냄새가 난다.
+rumor.hints.gold.1,잘만 하면 주머니가 두둑해질 거다.
+rumor.hints.gold.2,돈벌이가 있다고 말하던 놈이 있었지. 저 앞이다.
+rumor.hints.gold.3,저 길을 지나간 녀석들이 묘하게 씀씀이가 좋았다.
+rumor.hints.heal.0,저 앞에 가면 한숨 돌릴 수 있다.
+rumor.hints.heal.1,맛있는 밥을 얻어먹을 수 있다고 들었다.
+rumor.hints.heal.2,지붕과 불이 있는 곳이 저 길에 있다더라.
+rumor.hints.heal.3,상처를 안고 있다면 저쪽이다. 쉴 곳이 있다.
+rumor.hints.merit.0,솜씨 좋은 노인이 저 근처에 있다더라.
+rumor.hints.merit.1,젊은 놈들을 데려가 봐라. 뭔가 배워서 돌아올 거다.
+rumor.hints.merit.2,저 앞에서 한 꺼풀 벗고 돌아온 놈을 안다.
+rumor.hints.merit.3,저 길은 병사를 키운다. 지나간 용병단이 그렇게 말했다.
+rumor.hints.recruit.0,일손이 필요하면 저 길이다.
+rumor.hints.recruit.1,갈 곳 없는 놈들이 저 앞에 모여 있다.
+rumor.hints.recruit.2,검을 들 수 있는 놈이 저 근처에서 일자리를 찾고 있다더라.
+rumor.hints.recruit.3,저 길에서 동행을 원하는 놈을 만났다고 들었다.
+rumor.hints.power.0,저 앞에 묘한 수련을 시켜 주는 놈이 있다.
+rumor.hints.power.1,몸을 새로 만들어 준다는 소문이다.
+rumor.hints.power.2,저 길에서 돌아온 놈은 어딘가 사람이 바뀌어 있었다더라. 솜씨 쪽이.
+rumor.hints.power.3,평생 가는 힘을 저 앞에서 얻을 수 있다. 공짜는 아니겠지만.
+rumor.hints.fight.0,저 길은 수상하다. 지나갈 거면 검을 뽑아 둬라.
+rumor.hints.fight.1,저 앞에서 한바탕하게 될지도 모른다.
+rumor.hints.fight.2,피 냄새 나는 얘기를 들었다. 저 길이다. 솜씨에 자신 있으면 가라.
+rumor.hints.fight.3,저쪽엔 검으로 결판을 내고 싶어 하는 놈이 있다.
+rumor.hints.trouble.0,저 길은 골칫거리 냄새가 난다.
+rumor.hints.trouble.1,저쪽은 관둬라. 좋은 얘기를 못 들었다.
+rumor.hints.trouble.2,저 앞을 지나간 용병단이 씁쓸한 얼굴로 돌아왔다.
+rumor.hints.trouble.3,저 길에서 이득 본 놈을 나는 모른다.
+rumor.hints.chain.0,당신을 찾는 놈이 저 앞에 있다더라.
+rumor.hints.chain.1,당신들에게 볼일 있는 놈이 저 길에서 기다린다고 들었다.
+rumor.hints.chain.2,전에 뭔가 약속했지. 그 뒷얘기가 저 앞에 있다.
+rumor.hints.chain.3,당신네 용병단 이름을 대며 길을 묻던 놈이 있었다. 저 앞이다.
+rumor.jackpot_prefix,"좀처럼 없는 얘기지만,"
+rumor.also,{item} 얘기도 섞여 있었지.
+rumor.kind_nouns.gear,무구
+rumor.kind_nouns.supply,도구
+rumor.kind_nouns.fitting,세공품
+rumor.kind_nouns.gold,골드
+rumor.kind_nouns.heal,밥과 잠자리
+rumor.kind_nouns.merit,수련
+rumor.kind_nouns.recruit,일손
+rumor.kind_nouns.power,묘한 수련
+rumor.kind_nouns.fight,칼부림
+rumor.kind_nouns.trouble,골칫거리
+rumor.kind_nouns.chain,약속
+rumor.side_left,왼쪽 얘기다.
+rumor.side_right,오른쪽 얘기다.
+rumor.bridges.0,"……아, 그렇지."
+rumor.bridges.1,"그보다 당신들, 앞으로 갈 거지."
+rumor.bridges.2,온 김에 하나 알려 주지.
+rumor.bridges.3,"……그래서, 여기서부터는 그냥 얘기가 아니다."
+rumor.fallback.boss.0,종점에서 기다리는 놈 얘기다. 졸개는 {count}. 전부 상대하지 마라. 우두머리만 노려라.
+rumor.fallback.boss.1,이 앞의 거물은 부하를 {count} 데리고 있다더라. 우두머리만 떨어뜨리면 나머지는 흩어진다.
+rumor.fallback.boss.2,종점의 녀석들은 우두머리를 포함해 {total}이다. 우두머리가 당하면 그 자리에서 끝이라더군.
+rumor.fallback.boss.3,거물의 목을 딴 용병단은 부하들에게 쫓기지 않았다더라. 우두머리가 쓰러지면 아무도 안 남는다.
+rumor.fallback.elite.0,"이 앞의 {faction}에 만만찮은 놈이 섞여 있다. ""{crown}""(이)라고 불린다더라."
+rumor.fallback.elite.1,"{faction} 중에 ""{crown}""(이)라고 불리는 놈이 있다. 이 앞의 길이다. 보통 놈이라고 생각하지 마라."
+rumor.fallback.elite.2,"저 앞에서 ""{crown}""(이)라는 호칭을 들었다. {faction}이다. 만날 거면 준비하고 가라."
+rumor.fallback.elite.3,"{faction}에 한 놈만 격이 다른 게 있다더라. 호칭은 ""{crown}"". 이 앞에서 길을 막고 있다."
+rumor.fallback.town.0,이 앞의 마을에선 {goods}이(가) 좋은 값에 팔린다. 갖고 있다면 거기까지 아껴 둬라.
+rumor.fallback.town.1,다음 마을의 상인이 {goods}을(를) 원한다더라. 여기서 파는 건 아깝다.
+rumor.fallback.town.2,{goods}이라면 이 앞의 마을로 가져가라. 사는 사람이 비싸게 쳐 준다.
+rumor.fallback.town.3,앞의 마을에서 {goods} 값이 오르고 있다고 행상인이 말하더라.
+rumor.fallback.armor.0,{foe}은(는) 갑옷이 두껍다. 독이라면 갑옷 위로도 듣는다.
+rumor.fallback.armor.1,이 앞의 {foe}은(는) 갑옷을 껴입고 있다. 부술 수단이나 독을 준비해 둬라.
+rumor.fallback.sturdy.0,{foe}은(는) 툭툭 쳐서는 안 듣는다. 손 수보다 무거운 한 방이다.
+rumor.fallback.sturdy.1,이 앞의 {foe}은(는) 맞을 때마다 얼마간 튕겨 낸다. 가벼운 걸 몇 번 맞혀도 안 준다.
+rumor.fallback.windup.0,{foe}이(가) 힘을 모으기 시작하면 큰 걸 한 방 넣어라. 경직되어 모은 힘이 사라진다.
+rumor.fallback.windup.1,이 앞의 {foe}은(는) 큰 기술 전에 한 호흡 쉰다. 그 사이에 무거운 걸 때려 넣어라.
+rumor.fallback.plain.0,선두에 선 놈이 먼저 맞는다. 단단한 놈을 앞에 둬라.
+rumor.fallback.plain.1,위험해진 놈은 싸움 중이라도 뒤로 물려라.
+rumor.fallback.plain.2,독은 갑옷도 방패도 그냥 지나간다. 단단한 놈엔 이거다.
+rumor.fallback.plain.3,뽑을 더미를 다 뽑으면 피로가 쌓인다. 오래 끄는 싸움은 그것만으로 손해다.
+rumor.world.life.0,올해는 보리가 무릎까지밖에 안 자랐다. 이런 해는 할아버지 대에도 없었다더라.
+rumor.world.life.1,방앗간 아들이 또 마누라한테 도망당했다. 세 번째다. 물레방아보다 입이 더 잘 돌아가니까.
+rumor.world.life.2,이번 겨울은 장작이 모자란다. 숲에 들어가면 나무꾼보다 늑대를 먼저 만난다.
+rumor.world.life.3,옆 마을에선 돼지가 하룻밤에 일곱 마리 사라졌다. 도둑인지 곰인지. 어느 쪽이든 촌장은 잠을 못 잔다더군.
+rumor.world.life.4,소금값이 또 올랐다. 절임을 먹을 때마다 손해 보는 기분이다.
+rumor.world.life.5,다리가 무너진 뒤로 강 건너 친척을 3년째 못 봤다. 죽었는지도 모르겠다.
+rumor.world.life.6,＊할아버지 말로는 옛날엔 여기서도 포도가 났다더라. 북쪽 끝에서 말이야. 허풍이지.
+rumor.world.life.7,＊눈 오는 날에 김이 오르는 땅을 본 적이 있다. 누구한테 말해도 안 믿어 준다.
+rumor.world.life.8,비가 계속되면 신발 속에서 발이 썩는다. 병사든 농부든 그건 똑같다.
+rumor.world.life.9,이 가게의 국은 어제 남은 것에 물을 탄 거다. 사흘째가 제일 맛있다.
+rumor.world.life.10,우물가에서 여자들이 같은 얘기를 세 번째 하고 있다. 얘깃거리가 없는 해는 평화롭다는 뜻이다.
+rumor.world.life.11,＊밭을 파다가 휘지 않는 쇠막대가 나왔다더라. 대장장이가 사흘을 두들겨도 흠집 하나 안 났다.
+rumor.world.lords.0,영주님이 또 성의 병사를 줄였다. 문지기 절반은 자고 있다는 얘기다.
+rumor.world.lords.1,옆 영주와는 강물 고기 몫을 두고 10년째 다투고 있다. 고기 쪽은 진작에 없어졌다.
+rumor.world.lords.2,성 위병의 창을 봤나. 창끝 절반은 나무다. 멀리서 보면 모른다더군.
+rumor.world.lords.3,＊영주님이 또 이단의 마을을 태웠다더라. 노래가 시끄럽다고.
+rumor.world.lords.4,도성의 근위병은 혼자서 병사 백 명 몫이란다. 제국에도 비슷한 게 있다더라. 둘 다 이런 데엔 안 온다.
+rumor.world.lords.5,제국에선 이런 소동은 안 일어난다더라. 사실인지는 모른다. 가 본 놈이 없으니까.
+rumor.world.lords.6,도성에서 온 중이 새 가르침을 설파하고 다닌다. 배는 안 부르는데 얘기는 길다.
+rumor.world.lords.7,"영주의 포고는 늘 ""급함""이다. 급하지 않은 포고는 본 적이 없다."
+rumor.world.lords.8,세리가 오는 날엔 마을에서 닭이 사라진다. 숨기는 것만은 다들 잘한다.
+rumor.world.lords.9,영주님의 막내아들이 전장에 나가고 싶어 한다더라. 말리는 가신이 셋이 달라붙는다고.
+rumor.world.lords.10,성벽이 작년보다 낮아진 것 같다. 누군가 돌을 조금씩 들고 가는 거다.
+rumor.world.lords.11,＊이단의 마을을 태운 해엔 꼭 땅이 흔들린다고 말하는 노인이 있다. 우연이겠지.
+rumor.world.mercs.0,북쪽 가도에서 용병단 하나가 사라졌다. 신발만 가지런히 남아 있었다더라.
+rumor.world.mercs.1,좋은 용병단은 밥 당번으로 안다. 밥이 맛없는 용병단은 석 달도 못 간다.
+rumor.world.mercs.2,용병 중에 노인이 적은 건 다들 은퇴하기 때문이다. ……라고 하기로 했다.
+rumor.world.mercs.3,용병단 깃발을 다시 꿰매는 놈을 봤다. 천보다 구멍이 더 많더라.
+rumor.world.mercs.4,신병은 첫 싸움에서 먼저 신발 끈을 다시 묶는다. 어째선지 다들 그런다.
+rumor.world.mercs.5,어느 단장이 명부를 불쏘시개로 썼다더라. 추웠다나. 다음 날 아침 용병단 절반이 안 남아 있었다.
+rumor.world.mercs.6,솜씨 좋은 활잡이는 비 오는 날엔 일을 안 한다. 시위가 늘어나니까. 솜씨 나쁜 놈은 맑은 날에도 안 한다.
+rumor.world.mercs.7,싸움 뒤에 적의 투구를 쓰고 돌아오는 놈이 있다. 대개 다음 싸움에서 아군에게 맞는다.
+rumor.world.mercs.8,선불을 받은 용병단이 아침엔 없었다. 영주는 화냈지만 쫓을 병사도 없었다더라.
+rumor.world.mercs.9,고참일수록 잠자리에 까다롭다. 땅의 단단함을 손가락으로 확인하고 나서야 짐을 내린다.
+rumor.world.mercs.10,죽은 동료의 이름을 방패 안쪽에 새기는 용병단이 있다. 무거워지기만 한다며 웃더라.
+rumor.world.lore.0,할머니 말로는 곰은 옛날에 사람이었단다. 그래서 서서 걷는다나.
+rumor.world.lore.1,밤에 휘파람을 불면 무덤에서 대답이 온다. 할머니는 그렇게 말하며 나를 재웠다.
+rumor.world.lore.2,까마귀 세 마리가 같은 가지에 앉으면 그날은 검을 뽑지 마라. 할아버지 입버릇이다.
+rumor.world.lore.3,＊오래된 핏줄의 녀석들은 나이를 안 먹는다더라. 할머니의 할머니가 본 마녀가 아직 숲에 있다.
+rumor.world.lore.4,＊이 근방의 무덤은 너무 훌륭하다. 이렇게 척박한 땅에 누가 저런 걸 세웠는지.
+rumor.world.lore.5,＊옛 나라 사람들은 뭐든 다 가졌던 모양이다. 그래도 망했다.
+rumor.world.lore.6,첫눈을 밟은 발로 문지방을 넘으면 그 겨울엔 병에 안 걸린다. 우리 마을에선 그렇게 말한다.
+rumor.world.lore.7,산 너머에 제국이 있다더라. 할아버지의 할아버지도 그렇게 듣고 자랐다. 아무도 본 적은 없다.
+rumor.world.lore.8,죽은 자의 신발은 신으면 안 된다. 같은 길을 걷게 된다니까.
+rumor.world.lore.9,늑대는 달이 아니라 배고파서 우는 거다. 사냥꾼한테 들었다. 낭만 없는 얘기지.
+rumor.world.lore.10,"＊어릴 때 무덤 옆에서 놀면 혼났다. ""아래 계신 분이 깬다""면서. 아래 계신 분이 뭔지는 아무도 모른다."
+rumor.world.lore.11,＊발굴품은 도성에 가져가는 것보다 더 먼 곳에 파는 게 돈이 된다더라. 어디냐고는 아무도 말 안 한다.
+rumor.world.lore.12,＊북쪽 무덤에서 글자가 새겨진 돌이 나왔다는 얘기다. 골동품상이 눈에 불을 켜고 찾는다더라.
+rumor.world.lore.13,＊무너진 돌무더기 안쪽에서 톱니바퀴 도는 소리를 들은 사냥꾼이 있다. 아무도 안 믿지만.
+rumor.world.lore.14,＊골동품상이란 묘한 족속이다. 있는 마을엔 있다. 없는 마을엔 몇 년을 기다려도 안 온다.
+rumor.world.lore.15,방앗간 물레방아는 3대 전부터 같은 돌을 쓴다. 닳지 않는다나. 빻는 보리 쪽이 훨씬 줄어든다.
+rumor.world.lore.16,주점 주인은 통을 세는 걸 좋아한다. 셀 때마다 하나가 모자란다.
+rumor.world.omen.0,우물 파는 사람이 말하더라. 깊이 팔수록 흙이 따뜻하단다. 기분 나쁘다.
+rumor.world.omen.1,요즘 한밤중에 선반의 접시가 운다. 쥐가 아니다. 땅 쪽이다.
+rumor.world.omen.2,우물물이 써졌다. 익숙해지면 마실 수 있다. 익숙해지고 싶진 않지만.
+rumor.world.omen.3,산이 우는 소리를 들었나. 천둥이 아니다. 더 아래쪽에서다.
+rumor.world.omen.4,소가 같은 방향을 보고 서 있다. 하루 종일이다. 뭐가 보이는 건지.
+rumor.world.omen.5,작년까지 샘이었던 곳이 말라 버렸다. 대신 밭 한가운데서 물이 솟았다.
+rumor.world.omen.6,가도에 어제는 없던 금이 가 있었다. 수레바퀴가 빠질 정도로.
+rumor.world.omen.7,개미가 집을 버리고 나무에 오르고 있다. 할아버지는 싫은 얼굴을 했다.
+rumor.world.omen.8,밤에 땅에 귀를 대고 자면 느릿한 소리가 난다고 말하는 놈이 있다. 취했던 거겠지.
+rumor.world.serpent.0,산 하나만큼의 길이가 있다고 말하는 놈이 있다. 본 놈은 대개 취해 있지만.
+rumor.world.serpent.1,땅 밑의 것 얘기를 요즘엔 애들까지 한다. 부모는 입 막느라 바쁘다.
+rumor.world.serpent.2,영주님들이 땅 밑의 것에 현상금을 걸었다더라. 그게 어디 있는지 누가 알기나 하나.
+rumor.world.serpent.3,땅울림의 근원을 보러 간다며 떠난 용병단이 있다. 봤는지는 못 들었다. 안 돌아왔으니까.
+rumor.world.serpent.4,저건 우리를 보고 있지 않다고 말한 놈이 있었다. 사람이 발밑의 개미를 안 보는 것과 같다나.
+rumor.world.serpent.5,＊땅울림이 나는 곳엔 눈이 안 쌓인다더라. 봄도 아닌데 풀이 난다.
+rumor.world.serpent.6,＊할머니 자장가에 긴 것이 나오는 소절이 있다. 무슨 뜻인지는 할머니도 모른다.
+rumor.world.serpent.7,땅 밑의 것을 쓰러뜨렸다고 떠드는 놈이 벌써 셋이다. 땅울림은 아직 안 멈췄다.
+rumor.world.serpent.8,땅 밑의 것에 검이 닿을까. 닿는다고 생각하는 놈만 가는 거겠지.
+rumor.factions.bandit.0,가도의 산적은 절반이 원래 농부다. 괭이보다 검이 가볍다는 걸 깨달아 버린 거지.
+rumor.factions.bandit.1,산적 두목은 대개 글을 읽을 줄 안다. 읽을 줄 아니까 세상이 싫어지는 거겠지.
+rumor.factions.bandit.2,노상강도를 만난 상인이 그 강도를 호위로 고용했다더라. 길을 제일 잘 아니까.
+rumor.factions.beast.0,올해는 늑대가 마을까지 내려온다. 산에 먹을 게 없는 거겠지.
+rumor.factions.beast.1,식인 곰 얘기 들었나. 덫을 셋 부수고 네 번째는 가져갔다더라.
+rumor.factions.beast.2,멧돼지한테 밭을 당했다. 병사보다 고약하다. 말이 안 통하니까.
+rumor.factions.beast.3,늪의 큰 두꺼비 주인을 봤나. 소를 통째로 삼켰다고 사냥꾼은 말한다. 사냥꾼 얘기는 대체로 두 배지만.
+rumor.factions.beast.4,설산의 하얀 큰 독수리가 산기슭까지 내려왔다더라. 칼깃은 화살깃으로 쓰면 비싸게 팔린다. 얻을 수 있다면 말이지.
+rumor.factions.greenskin.0,녹색 피부는 싸움 전에 얼굴을 칠한다. 칠하는 동안은 덤비지 않는다. 기다려 줄 의리도 없지만.
+rumor.factions.greenskin.1,＊산의 녀석들은 무언가로부터 도망쳐 온 것처럼 보인다고 척후가 말하더라. 쫓는 놈의 모습은 없었다더군.
+rumor.factions.greenskin.2,작은 도깨비는 빛나는 건 뭐든 가져간다. 우리 냄비 뚜껑도 당했다.
+rumor.factions.undead.0,＊무덤의 해골은 옛 갑옷을 입고 있다. 지금 대장장이론 그 세공을 못 친다더라.
+rumor.factions.undead.1,죽은 자는 발소리가 맞는다. 살아 있는 병사보다 예의 바르다.
+rumor.factions.undead.2,묘지기가 밤에 삽을 들고 나가지 않게 되었다. 묻어도 아침엔 비어 있단다.
+rumor.factions.undead.3,족장의 무덤엔 황금으로 장식한 유해가 잠들어 있다더라. 함께 묻힌 종자가 지금도 앞에 서 있다나.
+rumor.factions.north.0,북쪽 녀석들은 죽으면 배에 태워 흘려보낸다더라. 강이 없는 곳에서 죽으면 어떻게 하려나.
+rumor.factions.north.1,북쪽 배는 안개 낀 아침에 온다. 안개가 걷혔을 땐 이미 헛간이 타고 있다.
+rumor.factions.north.2,"북방민의 도끼는 자루에 새김눈이 있다. 쓰러뜨린 수라는데, 장작 수일지도 모른다."
+rumor.factions.cult.0,＊숲 깊은 곳의 녀석들은 밤새 노래한다. 듣고 있으면 졸리다. 묘한 얘기지.
+rumor.factions.cult.1,"＊이단의 노인에게 무엇을 모시냐고 물은 놈이 있다. ""깨우지 마라""라고만 했다더라."
+rumor.factions.cult.2,이단의 마을엔 자물쇠가 없다. 훔칠 게 없어서라고 중은 말한다. 훔칠 놈이 없어서라고 마을 사람은 말한다.
+rumor.calamities.black_banner.0,"검은 깃발 녀석들, 원래는 영주에게 고용된 병사였다더라. 밥이 안 나와서 깃발을 다시 칠했다."
+rumor.calamities.black_banner.1,흑기단의 야영은 불의 배열이 곧다. 산적이 아니다. 저건 군대다.
+rumor.calamities.black_banner.2,검은 깃발 아래선 도망친 병사의 신발을 다음 신병이 신는다더라. 발에 맞는지는 안 묻는다.
+rumor.calamities.green_tide.0,녹색 피부가 여자와 애들까지 데리고 산을 내려오고 있다. 쳐들어오는 녀석들의 짐이 아니다.
+rumor.calamities.green_tide.1,대족장은 산 쪽을 한 번도 돌아보지 않는다더라. 돌아보지 않으려 한다고 본 놈은 말한다.
+rumor.calamities.green_tide.2,녹색 피부가 지나간 뒤엔 밭에 아무것도 안 남는다. 잡초까지 먹고 간다.
+rumor.calamities.dead_march.0,죽은 자의 행렬은 가도를 벗어나지 않는다. 살아 있던 시절의 길을 기억하는 거겠지.
+rumor.calamities.dead_march.1,북쪽 묘지의 종이 아무도 안 치는데 울린다더라. 묘지기는 진작 도망쳤다.
+rumor.calamities.dead_march.2,＊일어나는 건 옛 무덤의 녀석들뿐이라더라. 할아버지 무덤은 조용한 그대로다. 고마운 건지 아닌지.
+rumor.calamities.dragon.0,용을 본 양치기가 있다. 양은 무사했다. 용은 뭔가 다른 걸 찾는 것 같았다고.
+rumor.calamities.dragon.1,산마을은 이제 텅 비었다. 용이 오기 전에 닭이 울지 않게 되었다더라.
+rumor.calamities.dragon.2,용을 섬기는 녀석들이 산에 오른다. 내려온 놈은 아직 못 봤다.
+rumor.layers.0.0,이 근방은 아직 밭이 있다. 앞으로 가면 일구는 사람이 없어진다.
+rumor.layers.0.1,가도변엔 아직 여관이 있다. 지붕 밑에서 잘 수 있는 건 지금뿐이다.
+rumor.layers.0.2,이 근방 개는 아직 사람에게 짖는다. 앞의 마을에선 개도 조용하다더라.
+rumor.layers.1.0,이 앞의 마을은 문에 못을 박아 두었다. 안에 사람이 있는지 없는지 모르겠다.
+rumor.layers.1.1,이정표가 죄다 뽑혀 있다. 누군가가 누군가를 헤매게 하고 싶은 거다.
+rumor.layers.1.2,여기서부터는 짐마차가 돌아오지 않는다. 가는 바퀴 자국밖에 안 남아 있을 거다.
+rumor.layers.2.0,이 앞은 새가 울지 않는다. 눈치챘나.
+rumor.layers.2.1,여기까지 오는 손님은 이제 돌아가는 얘기를 안 한다. 불길하니까.
+rumor.layers.2.2,이 주점도 다음 달엔 닫는다. 손님보다 통이 먼저 바닥난다.
+rumor.layers.3.0,＊무덤 벽에 긴 것을 쓰다듬는 사람 그림이 있었다더라. 강인지 뭔지 모르겠지만.
+rumor.layers.3.1,＊노래할 줄 아는 사람이 이제 거의 안 남았다고 이단의 노인이 울고 있었다. 무슨 노래인지는 안 물었다.
+rumor.layers.3.2,왕의 병사가 가도를 막고 있다. 현상금을 외지인에게 넘기기 싫은 거겠지.
+rumor.layers.3.3,＊여기 흙은 겨울에도 안 언다. 묘하게 누운 자리가 편하다.
+rumor.notables.siegbert.0,대낮부터 마시는 기사가 있다. 투구는 찌그러졌지만 손은 안 떨린다. 성 얘기를 꺼내면 입을 다문다.
+rumor.notables.ottmar.0,애꾸눈 노인이 젊은 병사를 붙잡고 설교하고 있다. 들은 놈은 어째선지 오래 산다더라.
+rumor.notables.heinz.0,용을 세 마리 죽였다고 떠벌리는 남자가 있다. 네 마리였을지도 모른다고도 하더라.
+rumor.notables.heinz.1,"용을 죽였다고 떠벌리는 남자 있잖아. 그놈, 진짜 용 앞에 내놓으면 어떻게 될까."
+rumor.notables.ilse.0,검은 깃발이 꺾인 뒤에도 그 깃발을 아직 접어서 갖고 있는 여자가 있다더라. 병사를 다루는 솜씨는 확실하다고.
+rumor.notables.gunhild.0,북쪽 배에서 내린 여자가 곰 모피를 입고 있다. 샀냐고 물은 놈은 이빨을 하나 잃었다.
+rumor.notables.wenzel.0,어느 주점에나 구석에서 수를 세는 마른 남자가 있다. 그 사람에게 장부를 보여 주면 한숨을 쉰다더라.
+rumor.notables.lutz.0,대금업자 부하 중에 두건 쓴 남자가 있다. 빚 많은 용병단 옆에 어느새 앉아 있다더라.
+rumor.notables.foundling.0,"옛날 불탄 자리에서 주워진 아이가 어엿한 용병이 되어, 자기를 주워 준 용병단을 찾고 있다더라."
+rumor.notables.ekkehard.0,주점 과녁 맞히기에서 아무도 못 이기는 남자가 있다. 내기한 놈은 대개 지갑이 가벼워져서 돌아간다더라.
+rumor.notables.margarete.0,피 냄새 나는 마을엔 바느질 바늘을 든 여자가 있다. 바늘땀은 거칠지만 잘 아문다더라.
+rumor.notables.bruno.0,진 싸움 얘기가 나오면 제일 잘 아는 남자가 있다. 세 번 다 살아서 돌아왔다더라.
+rumor.notables.joachim.0,무덤 흙이 갈라지는 마을에서 묘지기가 나왔다. 파기 전부터 갈라져 있다며 고개를 젓더라.
+rumor.notables.anselm.0,주점에 같은 얼굴이 둘 나란히 있다. 어느 쪽에 말을 걸어도 같은 대답이 돌아온다더라.
+rumor.notables.dorothea.0,불탄 마을의 생존자가 마을로 흘러들어왔다. 작은 목소리로 모르는 노래를 부르고 있다.
+rumor.notables.reinhard.0,첫 발만 유난히 잘 맞히는 사수가 있다. 두 번째 발 얘기를 하면 기분이 나빠진다더라.
+rumor.notables.glick.0,주점 뒤에서 작은 도깨비가 음식 찌꺼기를 뒤지고 있다. 쫓아내면 뭔가 주워서 도망간다더라.
+rumor.notables.gottfried.0,투기장에서 20년 동안 지지 않은 남자가 있다더라. 처음 진 상대의 이름만은 잊지 않는다고.
+rumor.deeds_now.one_blow.0,{foe}을(를) {name}이라는 놈이 한 방에 끝냈다더라. 당신네 젊은 놈인가.
+rumor.deeds_now.one_blow.1,"{name}이(가) {foe}을(를) 한칼에 쓰러뜨렸다는 얘기, 벌써 세 마을 앞까지 퍼졌다."
+rumor.deeds_now.one_blow.2,{foe}이(가) 자세 잡을 틈도 없이 쓰러졌다더군. 해낸 건 {name}이라고 들었다. 한 잔 사게 해 줘.
+rumor.deeds_now.big_kill.0,{foe}의 목을 딴 게 당신네 {name}이라고? 저걸 쓰러뜨릴 놈이 아직 있었다니.
+rumor.deeds_now.big_kill.1,{name}이(가) {foe}을(를) 처치한 얘기로 아침부터 떠들썩하다. 본인은 말없이 밥만 먹었다지만.
+rumor.deeds_now.big_kill.2,{foe}이(가) 없어져서 가도가 조용해졌다. {name}에게 고맙다고 전해 줘.
+rumor.deeds_now.streak.0,{name}이(가) 눈 깜짝할 새에 셋을 베었다는 얘기다. 본 놈이 아직도 떨고 있다.
+rumor.deeds_now.streak.1,한 호흡에 셋을 쓰러뜨린 놈이 있다더군. {name}인가. 그놈 옆에선 마시고 싶지 않네.
+rumor.deeds_now.streak.2,{name} 얘기 들었다. 다 세기도 전에 셋이 굴러다녔다면서.
+rumor.deeds_now.last_stand.0,동료가 다 당하고 {name} 혼자 서 있었다더군. 이긴 얼굴이 아니었다고 들었다.
+rumor.deeds_now.last_stand.1,마지막까지 서 있던 게 {name} 혼자였다고? 잘도 돌아왔군.
+rumor.deeds_now.last_stand.2,{name}이(가) 혼자서 싸움을 끝냈다는 얘기를 들었다. 주위엔 아무도 서 있지 않았다더군.
+rumor.deeds_now.hairline.0,"{name}은(는) 서 있는 것도 겨우였다더군. 그래도 이기다니, 모를 일이다."
+rumor.deeds_now.hairline.1,"당신네 {name}, 죽다 살아났다고? 운도 실력이지."
+rumor.deeds_now.hairline.2,{name}이(가) 피투성이로 웃고 있었다고 들었다. 웃을 수밖에 없었겠지.
+rumor.deeds_now.flawless.0,찰과상 하나 없이 이긴 용병단이 있다던데. 상대는 넷이나 됐다면서. ……당신네인가.
+rumor.deeds_now.flawless.1,"당신네 용병단, 지난 싸움에서 아무도 피를 안 흘렸다더군. 상대 쪽은 그렇지 못했겠지만."
+rumor.deeds_now.flawless.2,무사히 돌아온 용병단 얘기를 들었다. 약장수가 장사가 안 된다고 한탄하더라.
+rumor.deeds_now.duel_won.0,{name}이(가) 일대일 대결에서 {foe}을(를) 쓰러뜨렸다더군. 둘러서 보던 녀석들이 아직도 떠들고 있다.
+rumor.deeds_now.duel_won.1,일대일 대결을 받아서 이기고 돌아왔다고? {name}인가. 받는 놈도 받는 놈이다.
+rumor.deeds_now.duel_won.2,{foe}와(과)의 일대일 대결 얘기를 들었다. {name}은(는) 인사도 안 하고 검을 닦고 있었다더군.
+rumor.deeds_now.collector.0,대금업자 부하를 쫓아낸 용병단이 있다던데. 겁 없는 놈도 다 있군. ……당신인가.
+rumor.deeds_now.collector.1,추심꾼이 코를 감싸 쥐고 돌아갔다더라. 당신네겠지. 대금업자는 앙심을 품는다.
+rumor.deeds_now.collector.2,빌린 상대를 두들겨 패서 돌려보내는 용병단이 있다고 들었다. 우리 외상도 그렇게 갚을 생각은 아니겠지.
+rumor.deeds_now.epithet.0,"{name}이라는 놈 얘기, 여기까지 들린다."
+rumor.deeds_now.epithet.1,{name}인가. 호칭이 붙게 되면 한 사람 몫을 하는 거다. 일찍 죽기도 하지만.
+rumor.deeds_now.epithet.2,당신네에 {name}(이)라고 불리는 놈이 있지. 이름이 알려지면 노려진다. 신경 써 줘라.
+rumor.deeds_now.boss_kill.0,{foe}을(를) 처치한 게 당신네 용병단이라더군. 숨통을 끊은 건 {name}이라고 들었다. 영주는 고맙다고 하던가.
+rumor.deeds_now.boss_kill.1,{foe}이(가) 쓰러진 얘기는 벌써 사방에 퍼졌다. {name}의 이름도 함께.
+rumor.deeds_now.boss_kill.2,{foe}이(가) 당했다는 얘기로 떠들썩하다. 해낸 용병단은 벌써 다음 일을 나갔다더군. ……당신들인가.
+rumor.deeds_now.fallen.0,{name}은(는) 안됐군. {foe}에게 당했다면서?
+rumor.deeds_now.fallen.1,"당신네, 또 한 명 줄었다고? 이름 정도는 기억해 줘라."
+rumor.deeds_now.fallen.2,{name}의 자리가 비었다더군. 한 잔 거기 놓아 둬라.
+rumor.deeds_past.one_blow.0,옛날에 {foe}을(를) 한칼에 쪼갠 놈이 있었다. {name}이라고 했던가. 지금은 어디서 뭘 하는지.
+rumor.deeds_past.one_blow.1,{foe}을(를) 한 방에 쓰러뜨린 용병 얘기를 할아버지가 자주 했다. {name}이라는 이름이다. 허풍인 줄 알았는데.
+rumor.deeds_past.one_blow.2,일격에 {foe}을(를) 쓰러뜨린 놈이 옛날 이 근방을 지난 용병단에 있었다더라. {name}. 이름만은 남는 법이다.
+rumor.deeds_past.big_kill.0,{foe}을(를) 처치한 용병단이 전에도 있었다. 숨통을 끊은 건 {name}이라는 놈이었다더라. 그 용병단도 이젠 안 보이는군.
+rumor.deeds_past.big_kill.1,{name}이라는 이름을 들어 본 적 있나. {foe}을(를) 쓰러뜨린 용병이다. 어느 용병단이었는지는 잊었다.
+rumor.deeds_past.big_kill.2,전에 {foe}이(가) 나왔을 땐 {name}이라는 놈이 결판을 냈다. 이번엔 누가 하려나.
+rumor.deeds_past.streak.0,옛날에 한 호흡에 셋을 쓰러뜨리는 용병이 있었다. {name}이라고 했지. 수를 세는 게 따라가지 못했다더라.
+rumor.deeds_past.streak.1,{name}이라는 이름을 노인들이 가끔 꺼낸다. 셋을 한꺼번에 베었다고. 얘기는 해마다 커진다.
+rumor.deeds_past.streak.2,전에 이 근방에 있던 용병단에 {name}이라는 손 빠른 놈이 있었다. 셋이 동시에 쓰러진 것처럼 보였다더라.
+rumor.deeds_past.last_stand.0,옛날 이 근방을 지난 용병단 얘기다. {name}이라는 놈이 마지막까지 서 있었다더라.
+rumor.deeds_past.last_stand.1,혼자만 남아서 그래도 이긴 용병 얘기가 있다. {name}. 그 뒤로 어떻게 됐는지는 모른다.
+rumor.deeds_past.last_stand.2,옛날 싸움 뒤에 {name} 혼자 서 있었다는 얘기를 들었다. 이긴 싸움이었는데 아무도 축하하지 않았다더라.
+rumor.deeds_past.hairline.0,간발의 차로 살아남은 용병 얘기가 있다. {name}이라고 했지. 붕대가 몸보다 많았다더라.
+rumor.deeds_past.hairline.1,옛날에 {name}이라는 놈이 죽을 뻔한 채로 이긴 싸움을 건졌다. 운 좋은 놈은 있는 법이다.
+rumor.deeds_past.hairline.2,{name}이라는 용병은 쓰러지기 직전에도 이겼다고 노인이 말한다. 흉내는 안 내는 게 좋다.
+rumor.deeds_past.flawless.0,옛날에 아무도 상처 입지 않고 싸움을 끝낸 용병단이 있었다. 방패 늘어놓는 법이 달랐다더라.
+rumor.deeds_past.flawless.1,무사히 이긴 용병단 얘기를 할아버지한테 들었다. 어느 용병단인지는 이제 아무도 기억 못 한다.
+rumor.deeds_past.flawless.2,전에 피 한 방울 안 흘리고 이긴 녀석들이 있었다. 운이 아니다. 그런 건 실력이다.
+rumor.deeds_past.duel_won.0,옛날에 {foe}와(과) 일대일 대결을 해서 이긴 용병이 있었다. {name}. 내기한 녀석들은 크게 손해 봤다더라.
+rumor.deeds_past.duel_won.1,일대일 대결로 이름을 날린 놈 얘기라면 {name}이다. 상대는 {foe}. 지금도 술안주가 된다.
+rumor.deeds_past.duel_won.2,{name}이라는 용병이 양쪽 병사 앞에서 {foe}을(를) 쓰러뜨렸다. 그런 얘기가 이 근방엔 남아 있다.
+rumor.deeds_past.collector.0,옛날에 추심꾼을 쫓아 보낸 용병단이 있었다. 대금업자는 지금도 그 얘기를 싫어한다.
+rumor.deeds_past.collector.1,대금업자 부하를 쫓아낸 녀석들 얘기를 아나. 빚은 결국 어떻게 됐을까.
+rumor.deeds_past.collector.2,"추심을 쫓아낸 용병단이 전에 있었다. 흉내 낸 용병단도 있었지만, 그쪽은 잘 안 됐다더라."
+rumor.deeds_past.epithet.0,{name}이라는 이름을 들은 적이 있다. 옛 용병이다. 호칭만이 용병단보다 오래 살았다.
+rumor.deeds_past.epithet.1,노인이 {name} 얘기를 하고 있었다. 누가 붙인 호칭인지는 이제 모른다더라.
+rumor.deeds_past.epithet.2,옛날에 {name}(이)라고 불린 용병이 있었다. 진짜 이름 쪽은 아무도 기억 못 한다.
+rumor.deeds_past.boss_kill.0,작년에 이 근방을 지난 용병단 기억하나. {foe}을(를) 떨어뜨린 녀석들이다. {name}이라는 놈이 있었다.
+rumor.deeds_past.boss_kill.1,{foe}을(를) 처치한 용병단은 전에도 있었다. {name}이(가) 숨통을 끊었다더라. 그래도 세상은 조용해지지 않는다.
+rumor.deeds_past.boss_kill.2,{foe}을(를) 처치한 용병단은 지금까지 몇 조 있었다. 그 너머까지 간 건 손에 꼽을 정도다.
+rumor.deeds_past.fallen.0,{name}이라는 용병이 {foe}에게 당한 얘기를 들은 적이 있다. 무덤이 어딘지는 아무도 모른다.
+rumor.deeds_past.fallen.1,옛날에 이 근방에서 쓰러진 용병이 있었다. {name}이라고 했지. 용병단은 명부에 줄을 긋고 앞으로 갔다더라.
+rumor.deeds_past.fallen.2,{name}의 이름을 새긴 방패를 고물상에서 봤다. 주인의 용병단은 진작에 없다.
+rumor.past_ends.cleared.0,재앙을 물리친 용병단 얘기다.
+rumor.past_ends.cleared.1,살아서 일을 마친 용병단이 전에 있었지.
+rumor.past_ends.wiped.0,돌아오지 못한 용병단 얘기다.
+rumor.past_ends.wiped.1,강 건너에서 사라진 용병단이 있었잖나.
+rumor.past_ends.abandoned.0,도중에 일을 그만둔 용병단이 있었지.
+rumor.past_ends.abandoned.1,물러날 때를 알던 용병단 얘기다.
+rumor.group_names.life,변경의 삶
+rumor.group_names.lords,영주와 병사
+rumor.group_names.mercs,용병의 세상
+rumor.group_names.lore,전승
+rumor.group_names.faction,세력 이야기
+rumor.group_names.calamity,재앙 이야기
+rumor.group_names.layer,층의 분위기
+rumor.group_names.omen,징조
+rumor.group_names.serpent,대지를 감는 뱀
+rumor.group_names.notable,이름난 용병의 소문
+rumor.group_names.band,용병단의 소문
+rumor.group_names.serpent_unmet,땅 밑의 것
+rumor.kind_nouns.way,지름길
+rumor.hints.way.0,저 앞에 짐승 길을 잘 아는 놈이 있다더라. 지름길을 알지도 모른다.
+rumor.hints.way.1,지도에 안 나온 길이라는 게 있다. 저쪽에서 물어보면 알 수 있을지도 모른다.
+rumor.hints.way.2,저 근방을 돌아다니는 놈을 만나면 돌아가지 않아도 된다.
+rumor.hints.way.3,샛길을 아는 놈이 저 앞에서 모닥불을 피우고 있었다는 얘기다.

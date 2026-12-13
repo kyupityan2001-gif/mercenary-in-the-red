@@ -1,0 +1,301 @@
+key,ko
+event.leave,떠난다
+event.ev_battlefield_dead.name,옛 전장의 유해
+event.ev_battlefield_dead.text,작년 전투의 흔적이다. 진흙 속에 아직 아무도 가져가지 않은 물건이 가라앉아 있다.\n언덕 너머에 횃불이 하나. 순찰이 돌아오기까지 그리 오래 걸리지 않는다.
+event.ev_battlefield_dead.choices.0.name,뒤진다
+event.ev_village_priest.name,마을의 승려
+event.ev_village_priest.text,"마을 변두리의 예배소에서 마른 승려가 죽을 끓이고 있었다.\n""신의 베풂은 공짜지만, 장작과 보리는 공짜가 아니다."""
+event.ev_village_priest.choices.0.name,죽과 치료
+event.ev_village_priest.choices.1.name,기도를 부탁한다
+event.ev_old_forge.name,불이 남은 낡은 화로
+event.ev_old_forge.text,불탄 마을의 대장간에서 화로만이 아직 붉다. 주인은 이제 없다.\n불이 꺼지기 전에 누군가 지키면 칼날을 다시 벼릴 수 있다.
+event.ev_old_forge.choices.0.name,화로를 지키게 한다
+event.ev_farm_welcome.name,농가의 대접
+event.ev_farm_welcome.text,"전란을 피하지 못한 농가가 문을 열어 주었다.\n""대단한 건 없지만, 솥이랑 닭이랑 헛간의 낡은 상자 정도는 있다."""
+event.ev_farm_welcome.choices.0.name,죽을 얻어먹는다
+event.ev_farm_welcome.choices.1.name,닭을 잡는다
+event.ev_farm_welcome.choices.2.name,헛간의 낡은 상자를 연다
+event.ev_golden_idol.name,제단의 황금상
+event.ev_golden_idol.text,무너져 가는 사당 안쪽에 손바닥만 한 황금상이 앉아 있었다.\n받침대 주변의 돌만 묘하게 새것이다. 천장에서 모래가 흘러내리고 있다.
+event.ev_golden_idol.choices.0.name,집어 들고 달린다
+event.ev_golden_idol.choices.1.name,집어 들고 받아낸다
+event.ev_golden_idol.choices.2.name,집어 들고 방패로 버틴다
+event.ev_too_good.name,너무 달콤한 이야기
+event.ev_too_good.text,"차림새 좋은 남자가 길가에서 돈주머니를 흔들어 보였다.\n""아무것도 묻지 말고 받아 주기만 하면 된다. 간단한 얘기다.""\n나무 그늘에서 누군가 웃은 것 같다."
+event.ev_too_good.choices.0.name,제안에 응한다
+event.ev_mushrooms.name,버섯 군락
+event.ev_mushrooms.text,숲의 움푹한 땅에 본 적 없는 색의 버섯이 무리 지어 있다. 배는 고프다.\n덤불 속에서 무언가가 이쪽을 보고 있다. 버섯을 지키는 건 저놈들인 모양이다.
+event.ev_mushrooms.choices.0.name,먹는다
+event.ev_mushrooms.choices.1.name,지키는 짐승과 싸운다
+event.ev_volunteers.name,신병 지원
+event.ev_volunteers.text,"마을 젊은이 셋이 광장에 나란히 서서 기다리고 있었다. 괭이와 몽둥이와 근거 없는 자신감을 갖고 있다.\n""데려가 줘. 여기 있어도 겨울을 못 넘긴다."""
+event.ev_volunteers.choices.0.name,{vol1}을(를) 맞이한다
+event.ev_volunteers.choices.1.name,{vol2}을(를) 맞이한다
+event.ev_volunteers.choices.2.name,{vol3}을(를) 맞이한다
+event.ev_master_camp.name,무예가의 야영
+event.ev_master_camp.text,"숲속 빈터에서 늙은 무예가 한 명이 봉을 휘두르고 있었다.\n""보는 건 공짜다. 익히는 건 뼈가 부러진다."""
+event.ev_master_camp.choices.0.name,가르침을 청한다
+event.ev_checkpoint.name,관문
+event.ev_checkpoint.text,"길에 울타리가 걸쳐져 있다. 어느 영주의 관문인지는 파수병도 모르는 모양이다.\n""지나가고 싶으면 뭔가 두고 가라."""
+event.ev_checkpoint.choices.0.name,카드를 버리고 간다
+event.ev_checkpoint.choices.1.name,짐을 검사받는다
+event.ev_checkpoint.choices.2.name,뇌물(개조)
+event.ev_blood_changer.name,어둠의 환전상
+event.ev_blood_changer.text,"천막 안은 쇠와 밀랍 냄새가 났다. 저울 한쪽에 붉은 작은 병이 늘어서 있다.\n""골드든 물건이든 바꿔 주지. 값은 그놈의 피로 충분하다."""
+event.ev_blood_changer.choices.0.name,골드로 바꾼다
+event.ev_blood_changer.choices.1.name,물건으로 바꾼다
+event.ev_blood_changer.choices.2.name,기술로 바꾼다
+event.ev_old_beggar.name,구걸하는 노병
+event.ev_old_beggar.text,"눈이 남은 길가에서 외다리 노병이 투구를 거꾸로 내밀고 있었다.\n""옛날엔 당신들과 같은 일을 했다. 푼돈을 주면 필요 없는 걸 거둬 주지. 짐은 가벼운 게 좋다."""
+event.ev_old_beggar.choices.0.name,골드를 건넨다
+event.ev_fallen_merchant.name,쓰러진 상인
+event.ev_fallen_merchant.text,"눈길에 상인이 쓰러져 있었다. 당나귀 쪽이 아직 기운이 있다.\n""살려 주면 짐 중에서 하나 넘기지……""\n짐은 하나라고 할 것 없이 무거워 보인다."
+event.ev_fallen_merchant.choices.0.name,골드를 건네고 돕는다
+event.ev_fallen_merchant.choices.1.name,짐을 빼앗는다
+event.ev_masked_bandits.name,복면 도적
+event.ev_masked_bandits.text,"붉은 복면을 쓴 녀석들이 길을 막았다. 활은 이미 당겨져 있다.\n""절반이면 된다. 우린 욕심쟁이가 아니거든."""
+event.ev_masked_bandits.choices.0.name,절반을 낸다
+event.ev_masked_bandits.choices.1.name,싸운다
+event.ev_arena.name,투기장 연승전
+event.ev_arena.text,"겨울 마을 변두리에서 내기 시합 투기장이 손님을 모으고 있었다.\n""한 명 내보내라. 이기면 골드, 계속 이기면 물건. 져도 죽지는 않는다. 대개는."""
+event.ev_arena.choices.0.name,1전만 나간다
+event.ev_arena.choices.1.name,연승전 2전째에 도전한다
+event.ev_lord_library.name,영주의 서고
+event.ev_lord_library.text,"주인이 비운 영주의 저택에서 늙은 서기가 서고를 지키고 있었다.\n""전쟁 책이라면 팔아 줄 수도 있다. 읽을 수 있다면."""
+event.ev_lord_library.choices.0.name,필사본을 산다
+event.ev_lord_library.choices.1.name,쉬게 해 달라고 한다
+event.ev_field_artisan.name,전장의 청부 장인
+event.ev_field_artisan.text,"포장마차 안에 도구가 빽빽이 매달려 있다. 전장을 쫓아다니며 장사하는 장인이다.\n""칼날에 손 좀 보는 것만으로 죽는 순서가 바뀐다."""
+event.ev_field_artisan.choices.0.name,한꺼번에 맡긴다
+event.ev_field_artisan.choices.1.name,1장만 맡긴다
+event.ev_joust_bet.name,기사의 내기 시합
+event.ev_joust_bet.text,"영주의 기사 둘이 마상 시합 준비를 하고 있다. 울타리 밖에서는 벌써 내기가 시작됐다.\n한쪽은 갑옷이 훌륭하고, 다른 쪽은 눈빛이 고약하다."
+event.ev_joust_bet.choices.0.name,강해 보이는 기사에게 건다
+event.ev_joust_bet.choices.1.name,약해 보이는 기사에게 건다
+event.ev_training_hall.name,훈련장 대관
+event.ev_training_hall.text,"마을 훈련장이 오늘은 비어 있다. 관리인이 열쇠를 손가락으로 돌리고 있다.\n""통째로 빌려줄 수도 있다. 낼 걸 내면."""
+event.ev_training_hall.choices.0.name,전원이 쓴다
+event.ev_training_hall.choices.1.name,1명에게 집중해서 쓴다
+event.ev_armor_reforge.name,갑옷 다시 벼리기
+event.ev_armor_reforge.text,"대장장이가 흉갑을 모루에 올리고, 두드리기 전에 값을 말했다.\n""다시 벼리면 한 겨울은 더 버틴다. 전보다 두껍게."""
+event.ev_armor_reforge.choices.0.name,다시 벼려 달라고 한다
+event.ev_bandit_hoard.name,산적의 숨겨진 보물
+event.ev_bandit_hoard.text,산적의 은신처는 비어 있었다. 안쪽 동굴에 골드와 촛불이 늘어선 돌 제단이 있다.\n제단 위의 단도는 녹슬었는데도 핏빛을 띠고 있었다.
+event.ev_bandit_hoard.choices.0.name,골드를 훔친다
+event.ev_bandit_hoard.choices.1.name,의식에 끼어든다
+event.ev_old_god.name,옛 신의 사당
+event.ev_old_god.text,설원 한가운데에 얼굴이 깎인 돌상이 서 있었다. 발밑의 공물은 아직 새것이다.\n기도한 자는 강해진다고 산기슭 사람들은 말한다. 밤마다 가위눌린다고도 말한다.
+event.ev_old_god.choices.0.name,기도한다(악몽을 꾼다)
+event.ev_old_god.choices.1.name,기도한다(무언가가 깃든다)
+event.ev_curse_tattoo.name,주술사의 문신
+event.ev_curse_tattoo.text,"모피 천막에서 늙은 주술사가 뼈바늘을 불에 쬐고 있었다.\n""팔을 내밀어. 강하게 해 주지. 대신 살갗 아래에 한 마리 살게 하는 거지만."""
+event.ev_curse_tattoo.choices.0.name,팔을 내민다
+event.ev_dead_sword.name,죽은 자의 검
+event.ev_dead_sword.text,눈에 묻힌 유해의 가슴에 검 한 자루가 꽂혀 있었다. 아무도 뽑지 않은 이유는 가까이 가면 안다.\n칼날 위에서 서리가 사람 목소리처럼 울리고 있다.
+event.ev_dead_sword.choices.0.name,검을 뽑는다
+event.ev_fort_forge.name,버려진 요새의 대장간
+event.ev_fort_forge.text,버려진 요새 안쪽에 아직 쓸 수 있는 화로가 있었다. 장작도 쇠도 남아 있다.\n무거운 갑옷을 두드리려면 시간이 걸린다. 그동안 아무도 잠들 수 없다.
+event.ev_fort_forge.choices.0.name,무겁게 두드린다
+event.ev_fort_forge.choices.1.name,밤새 두드린다
+event.ev_forlorn_hope.name,결사대 모집
+event.ev_forlorn_hope.text,"모닥불 주위에 살아남은 병사들이 모여 있었다. 어느 부대도 이제 없다.\n""돈은 필요 없다. 어차피 죽을 거라면 이기는 쪽에서 죽고 싶다."""
+event.ev_forlorn_hope.choices.0.name,맞이한다(두려움이 전염된다)
+event.ev_forlorn_hope.choices.1.name,맞이한다(의심이 퍼진다)
+event.ev_snow_march.name,설중 행군
+event.ev_snow_march.text,고개 너머에 사냥꾼의 숨겨진 오두막이 있다. 좋은 물건이 남아 있다고 한다.\n눈보라는 사흘째 그치지 않는다. 모두 밧줄로 이어서 가는 수밖에 없다.
+event.ev_snow_march.choices.0.name,고개를 넘는다
+event.ev_frozen_corpse.name,얼어붙은 시체의 장비
+event.ev_frozen_corpse.text,눈 더미에서 기사의 팔이 삐져나와 있었다. 갑옷은 이름난 공방의 물건이다.\n고정쇠는 얼어붙어 있다. 벗기려면 맨손으로 하는 수밖에 없다.
+event.ev_frozen_corpse.choices.0.name,맨손으로 벗긴다(손가락이 언다)
+event.ev_frozen_corpse.choices.1.name,맨손으로 벗긴다(마음이 가라앉는다)
+event.ev_fall.name,벼랑에서 떨어진다
+event.ev_fall.text,발밑의 눈이 소리도 없이 무너졌다.\n밧줄이 팽팽해진다. 짐 몇 개는 벌써 골짜기 바닥으로 사라져 간다. 전부는 다 안을 수 없다.
+event.ev_fall.choices.0.name,놓을 것을 고른다
+event.ev_hermit_wishes.name,눈의 은자의 세 가지 소원
+event.ev_hermit_wishes.text,"동굴 입구에서 흰 수염의 은자가 그릇 세 개를 늘어놓고 기다리고 있었다.\n""싸움인가, 힘인가, 부인가. 모두 진짜다. 모두 비싸다."""
+event.ev_hermit_wishes.choices.0.name,싸움을 바란다
+event.ev_hermit_wishes.choices.1.name,힘을 바란다
+event.ev_hermit_wishes.choices.2.name,부를 바란다
+event.ev_blood_drinkers.name,피를 마시는 자들
+event.ev_blood_drinkers.text,"불빛 없는 저택 앞에 창백한 자들이 잔을 들고 늘어서 있었다.\n""동료로 받아 주지. 검을 휘두를 때마다 갈증이 가신다. 조금 마르긴 하지만."""
+event.ev_blood_drinkers.choices.0.name,잔을 받는다
+event.ev_ghost_council.name,망령의 회합
+event.ev_ghost_council.text,"안개 속 돌 고리에 옅은 사람 그림자가 앉아 있다. 옛날 이 근방에서 생을 마친 용병들이라고 한다.\n""절반을 내놔. 대신 우리의 도망치는 법을 가르쳐 주지."""
+event.ev_ghost_council.choices.0.name,절반을 내놓는다
+event.ev_stone_face.name,눈에 묻힌 돌 얼굴
+event.ev_stone_face.text,"눈에서 거대한 돌 얼굴이 솟아 있었다. 입 안쪽은 어둡고, 따뜻한 바람이 불어온다.\n저 안에서 하룻밤 잔 자는 상처가 사라지고 조금 줄어들어서 나온다고 한다."
+event.ev_stone_face.choices.0.name,입속에서 잔다
+event.ev_red_mask_tomb.name,붉은 복면의 무덤
+event.ev_red_mask_tomb.text,"돌 묘소의 관 위에 붉은 복면이 하나 놓여 있었다. 본 적 있는 색이다.\n묘지기가 말한다. ""복면 두목이 잠들어 있다. 복면을 가진 자에게는 몫을 돌려준다더군."""
+event.ev_red_mask_tomb.choices.0.name,복면을 보여 준다
+event.ev_red_mask_tomb.choices.1.name,골드를 두고 복면을 가져간다
+event.ev_idol_priest.name,상을 원하는 사제
+event.ev_idol_priest.text,"눈 덮인 예배소에서 사제가 빈 받침대 앞에 서 있었다.\n""가을 들판에서 황금상을 주운 자가 있다고 들었다. 돌려준다면 그에 걸맞은 사례를 하겠다."""
+event.ev_idol_priest.choices.0.name,상을 돌려준다(물건을 받는다)
+event.ev_idol_priest.choices.1.name,상을 돌려준다(골드를 받는다)
+event.shrine_monk.name,폐사의 승려
+event.shrine_monk.text,"지붕이 무너진 절에 노승 한 명이 살고 있었다.\n""무거운 걸 짊어지고 있군. 하나만 내려놓고 가라."""
+event.shrine_monk.choices.0.name,1개 내려놓는다
+event.shrine_smith.name,떠돌이 대장장이
+event.shrine_smith.text,"길가에 포장마차를 세우고 떠돌이 대장장이가 화로를 피우고 있었다.\n""급한 수리라면 싸게 해 주지. 어차피 내일은 다른 길이다."""
+event.shrine_smith.choices.0.name,고쳐 달라고 한다
+event.shrine_spring.name,정화의 샘
+event.shrine_spring.text,바위 사이에 겨울에도 얼지 않는 샘이 솟고 있었다.\n물에 손을 담그면 등에 들러붙은 무언가가 스르르 떨어져 나간다.
+event.shrine_spring.choices.0.name,물에 손을 담근다
+event.shrine_fire.name,모닥불 이야기
+event.shrine_fire.text,밤의 모닥불에서 나그네 노인이 옛 전쟁 이야기를 하고 있었다.\n듣고 있는 사이에 알던 기술이 조금 다른 형태로 느껴진다.
+event.shrine_fire.choices.0.name,이야기에 귀를 기울인다
+event.shrine_copyist.name,모사 화가
+event.shrine_copyist.text,"처마 밑에서 화가가 종이 두 장을 나란히 놓고 있었다. 한쪽 그림을 똑같이 베끼고 있다.\n""기술도 마찬가지야. 잘 보고 한 번 더 그리면 된다."""
+event.shrine_copyist.choices.0.name,베껴 달라고 한다
+event.shrine_charm.name,부적 주머니 노파
+event.shrine_charm.text,"문간의 노파가 작은 천 주머니를 꿰매고 있었다. 처마에는 같은 주머니가 여럿 흔들리고 있다.\n""몸에서 떼지 말고 지녀라. 여차할 때 가장 먼저 손이 간다."""
+event.shrine_charm.choices.0.name,부적을 꿰매 달라고 한다
+event.shrine_offering.name,공물의 모닥불
+event.shrine_offering.text,돌로 둘러싼 큰 모닥불이 아무도 없는 들판에서 타고 있었다.\n불에 넣은 것의 무게만큼 온기가 돌아온다. 그런 불이라고 고참이 말한다.
+event.shrine_offering.choices.0.name,불에 넣는다
+event.shrine_letter.name,전우에게 남긴 편지
+event.shrine_letter.text,갈림길의 작은 사당에 접은 편지가 끼워져 있었다. 돌이 눌러 놓여 있다.\n전에 이 길을 지나간 어느 용병단 누군가의 글씨다.
+event.shrine_letter.choices.0.name,편지를 받는다
+event.shrine_gold.name,길가의 황금 사당
+event.shrine_gold.text,길가 작은 사당의 상에 금박이 붙어 있었다.\n지나가던 사람들이 조금씩 붙이고 간 모양이다. 떼는 사람이 없는 이유는 모른다.
+event.shrine_gold.choices.0.name,기도한다
+event.shrine_gold.choices.1.name,부순다
+e313.fx.junk,"{who}의 카드에 ""{card}""({text})이(가) 계속 들어간다"
+e313.fx.junk_n,"{who}의 카드에 ""{card}""이(가) {n}장({text}) 계속 들어간다"
+e313.fx.armor_cut,{who}의 장갑이 최대치의 {n}% 줄어든다
+e313.fx.no_rest_heal,"이번 도전 동안 휴식처의 ""쉬기""로 HP가 회복되지 않는다"
+e313.fx.half_gold,가진 골드의 절반을 낸다(골드 −{gold})
+e313.fx.gold_all,가진 골드를 전부 두고 간다(골드 −{gold})
+e313.fx.blood_pay,{who}의 HP −{n}%(1회마다 ＋{step}%)
+e313.fx.blood_pay_hp,(HP −{hp})
+e313.fx.scav_risk,{n}% 확률로 순찰 산적이 돌아온다(☠2 전투. 뒤진 물건은 손에 들어온다)
+e313.fx.repair_half,골드 −{n}(수리비의 절반)
+e313.fx.arena,{who}이(가) 혼자 싸운다(져도 죽지 않는다. HP 1로 돌아온다)
+e313.fx.arena_lose,"지면 ""{card}""이(가) 카드에 들어간다"
+e313.fx.remove_hp,깎은 카드 주인의 HP −{n}%
+e313.fx.lose_card,"""{card}""을(를) 잃는다"
+e313.fx.give_fit,"짐의 개조 ""{name}""을(를) 내놓는다"
+e313.fx.letter_leave,"대신 ""{card}""을(를) 두고 간다(다음 도전의 누군가에게)"
+e313.fx.fitting_get,"개조 ""{name}""({grade})을(를) 얻는다"
+e313.fx.armor_boost,{who}의 갑옷 최대 장갑 ＋{n}%(영구)
+e313.fx.armor_full,{who}의 장갑이 최대치
+e313.fx.fit_random,용병단의 무작위 카드 {n}장에 {grade} 개조
+e313.fx.fit_card,"""{card}""에 {grade} 개조"
+e313.fx.remove,"""{card}""을(를) 깎는다"
+e313.fx.transform,"""{card}""을(를) 같은 길의 무작위 카드로 바꾼다"
+e313.fx.copy,"""{card}""을(를) 복제한다(개조는 붙지 않는다)"
+e313.fx.innate,"""{card}""을(를) 【천부】로 만든다(전투 첫 손패에 반드시 온다)"
+e313.fx.offer_junk,"""{card}""을(를) 바친다(사라질 뿐)"
+e313.fx.offer_basic,"""{card}""을(를) 바친다(전원의 HP가 최대 HP의 {basic}% 회복)"
+e313.fx.offer_path,"""{card}""을(를) 바친다(전원의 HP가 최대 HP의 {path}% 회복)"
+e313.fx.offer_rare,"""{card}""을(를) 바친다(전원의 HP가 완전 회복되고, 주인의 최대 HP ＋{max}%)"
+e313.fx.offer_any,카드를 1장 바친다(바친 카드에 따라 회복되는 HP가 다르다)
+e313.fx.learn,"{who}이(가) ""{card}""을(를) 익힌다"
+e313.fx.learn_n,"{who}이(가) ""{card}""을(를) {n}장 익힌다({text})"
+e313.fx.blood_sip,"{who}의 기본 공격 카드가 전부 ""{card}""(으)로 바뀐다({text})"
+e313.fx.good_traits,{who}에게 좋은 소질이 {n}개 붙는다(소질은 3개까지)
+e313.fx.if_room,(용병단에 빈자리가 있는 만큼만)
+e313.fx.arena_win,이기면 골드 ＋{gold}·전공 ＋{m}
+e313.fx.letter_get,"{who}이(가) 놓여 있던 ""{card}""을(를) 받는다({text})"
+e313.fx.cleanse,불리한 카드를 전부 없앤다({list}. 옛 상처는 사라지지 않는다)
+e313.note.junk,"{name}의 카드에 ""{card}""이(가) 들어갔다."
+e313.note.patrol,횃불이 다가온다. 순찰이 돌아왔다!
+e313.note.fitted,"{name}의 ""{card}""에 개조 ""{fitting}""이(가) 붙었다."
+e313.note.removed,"{name}의 ""{card}""을(를) 깎았다."
+e313.note.lost_card,"{name}의 ""{card}""은(는) 골짜기 바닥으로 사라졌다."
+e313.note.transformed,"{name}의 ""{card}""이(가) ""{new}""(으)로 바뀌었다."
+e313.note.copied,"{name}의 ""{card}""을(를) 베꼈다."
+e313.note.innate,"{name}의 ""{card}""이(가) 【천부】가 되었다."
+e313.note.offered_junk,"{name}의 ""{card}""은(는) 불 속에서 사라졌다."
+e313.note.offered_basic,"{name}의 ""{card}""을(를) 바쳤다. 전원의 HP가 조금 회복되었다."
+e313.note.offered_path,"{name}의 ""{card}""을(를) 바쳤다. 전원의 HP가 회복되었다."
+e313.note.offered_rare,"{name}의 ""{card}""을(를) 바쳤다. 전원의 상처가 아물고 {name}의 몸이 조금 커졌다."
+e313.note.learned,"{name}이(가) ""{card}""을(를) 익혔다."
+e313.note.trait,"{name}에게 좋은 소질 ""{trait}""이(가) 붙었다."
+e313.note.joined,{name}이(가) 합류했다.
+e313.note.letter,"{name}이(가) ""{card}""을(를) 받고 ""{left}""을(를) 두고 갔다."
+e313.note.cleansed,등이 가벼워졌다.
+e313.note.arena_won,{name}이(가) 이겼다! 골드 ＋{gold}·전공 ＋{m}
+e313.block.no_card,고를 수 있는 카드가 없다
+e313.block.scav_done,이제 아무것도 남아 있지 않다
+e313.block.no_fit,짐에 개조가 없다
+e313.block.no_fit_card,개조를 붙일 수 있는 카드가 없다
+e313.block.sinking,가라앉는 마음: 이번 턴은 이미 {n}장 썼다
+e313.ui.pick_card,"""{name}"": 카드를 고른다"
+e313.fight.patrol,순찰 산적
+e313.fight.beasts,버섯을 지키는 짐승
+e313.fight.masked,붉은 복면 도적
+e313.fight.arena,투기장 시합
+e313.fight.hermit,{name}와(과)의 재대결
+e313.log.hp_loss,"{name}: ""{card}""(으)로 HP −{n}"
+e313.log.frozen,"{name}: ""{card}""(으)로 약화"
+e313.log.doubt,"""{card}"": ""{thrown}""을(를) 버렸다"
+e313.log.dead_voice,"""{card}"": 아군 전원에게 약화"
+e313.log.shackle,"""{card}"": 다음 턴에 뽑는 장수 −1"
+e313.log.fleeting,"""{card}""은(는) 사라졌다(덧없음)"
+e313.log.mist,"{name}: 안개의 몸(이번 턴, 받는 HP 피해는 1타당 1까지)"
+e313.log.dagger,{name}: 피녹 단도가 날카로워졌다(＋{n})
+card.rule.innate,천부
+card.rule.fleeting,덧없음
+glossary.innate.name,천부
+glossary.innate.text,전투 첫 손패에 반드시 온다. 손패 장수에 포함해서 센다.
+glossary.fleeting.name,덧없음
+glossary.fleeting.text,턴 종료 시 손패에 남아 있으면 소멸된다.
+card.junk_frozen_fingers.name,얼어붙은 손가락
+card.junk_frozen_fingers.extra,뽑으면 주인이 약화 1을 얻는다
+card.junk_frozen_fingers.flavor,"""손끝이 아직 돌아오지 않는다. 검 자루가 남의 것 같다."""
+card.junk_curse_tattoo.name,저주의 문신
+card.junk_curse_tattoo.extra,턴 종료 시 손패에 있으면 주인의 HP −5%
+card.junk_curse_tattoo.flavor,"""밤이 되면 살갗 아래에서 무언가가 기어다닌다."""
+card.junk_dead_voice.name,죽은 자의 목소리
+card.junk_dead_voice.extra,턴 종료 시 손패에 있으면 아군 전원이 약화 1을 얻는다
+card.junk_dead_voice.flavor,"""아무에게도 안 들리는 목소리가 이놈에게만 들린다. 다들 그걸 안다."""
+card.junk_aftermath.name,후유증
+card.junk_aftermath.extra,전투 시작 시 주인의 HP −5%
+card.junk_aftermath.flavor,"""상처는 아물었다. 고통은 아물지 않았다."""
+card.junk_doubt.name,의심
+card.junk_doubt.extra,뽑으면 손패를 무작위로 1장 버린다
+card.junk_doubt.flavor,"""아군의 등을 보는 눈이 바뀌었다."""
+card.junk_shackle.name,족쇄
+card.junk_shackle.extra,쓰지 않고 턴을 마치면 다음 턴에 뽑는 장수 −1
+card.junk_shackle.flavor,"""풀면 가벼워진다. 푸는 데도 품이 든다."""
+card.junk_sinking_heart.name,가라앉는 마음
+card.junk_sinking_heart.extra,손패에 있는 동안 1턴에 쓸 수 있는 카드는 3장까지
+card.junk_sinking_heart.flavor,"""무엇을 해도 소용없게 느껴지는 아침이 있다."""
+card.junk_pain.name,고통
+card.junk_pain.extra,손패에 있는 동안 카드를 쓸 때마다 주인의 HP −2%
+card.junk_pain.flavor,"""움직일 때마다 어딘가가 삐걱거린다."""
+card.junk_parasite.name,기생
+card.junk_parasite.extra,카드에서 제거하면 주인의 최대 HP −10%
+card.junk_parasite.flavor,"""배 속에 무언가 있다. 쫓아내려면 몸째 조금 깎아 낼 수밖에 없다."""
+card.ev_blood_sip.name,피를 마시다
+card.ev_blood_sip.extra,상대 HP에 들어간 피해의 절반만큼 자신의 HP를 회복
+card.ev_blood_sip.flavor,"""갈증을 달래는 건 물이 아니었다."""
+card.ev_mist_body.name,안개의 몸
+card.ev_mist_body.extra,"이번 턴, 자신의 HP가 받는 피해는 1회당 1까지"
+card.ev_mist_body.flavor,"""칼날이 빠져나간다. 이쪽도 조금 저편으로 가 있다."""
+supply.sp_golden_idol.name,황금상
+supply.sp_golden_idol.text,전투 보수 골드가 25% 늘어난다. 탐내는 자가 있는 모양이다
+supply.sp_golden_idol.flavor,지니고 있으면 돈 쪽에서 다가오는 기분이 든다.
+supply.sp_red_mask.name,붉은 복면
+supply.sp_red_mask.text,전투 시작 시 적 전원에게 약화 1
+supply.sp_red_mask.flavor,이 색을 보면 적의 발이 굳는다. 전 주인의 평판이다.
+supply.sp_dried_mushroom.name,말린 버섯
+supply.sp_dried_mushroom.text,전투에서 이길 때마다 HP 비율이 가장 낮은 용병이 최대 HP의 5%를 회복한다
+supply.sp_dried_mushroom.flavor,맛은 최악이지만 효과가 있다.
+supply.mark.event,·사건의 물건
+item.wp_rust_dagger.name,피녹 단도
+item.wp_rust_dagger.line_text,"주인이 적의 숨통을 끊을 때마다 이 무기의 피해 ＋1(도전 동안, 상한 없음)"
+item.wp_rust_dagger.flavor,갈아도 녹은 떨어지지 않는다. 피를 마실 때마다 날카로워진다.
+e313.fx.remove_any,카드를 1장 골라 깎는다
+e313.fx.transform_any,카드를 1장 골라 같은 길의 무작위 카드로 바꾼다
+e313.fx.copy_any,카드를 1장 골라 복제한다(개조는 붙지 않는다)
+e313.fx.innate_any,카드를 1장 골라 【천부】로 만든다(전투 첫 손패에 반드시 온다)
+e313.fx.fit_card_any,고른 카드 1장에 {grade} 개조
+e313.fx.lose_card_any,떨어지는 3장 중에서 1장을 골라 잃는다
+e313.fx.letter_leave_any,대신 그 사람의 카드를 1장 두고 간다(다음 도전의 누군가에게)
+e313.fx.learn_any,{who}이(가) 제시되는 길의 카드 중 1장을 익힌다
+e313.word.chosen_card,고른 카드
+e313.fx.parasite,"""기생""을 없애면 주인의 최대 HP −{n}%"
+e313.note.scav_safe,순찰은 아직 돌아오지 않는다.

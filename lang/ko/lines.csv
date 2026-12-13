@@ -1,0 +1,374 @@
+key,ko
+mood.cheerful.name,쾌활
+mood.cheerful.tip,말 많고 잘 웃는다
+mood.quiet.name,과묵
+mood.quiet.tip,말수가 적다
+mood.cynic.name,냉소가
+mood.cynic.tip,뭐든 삐딱하게 본다
+mood.timid.name,소심
+mood.timid.tip,겁은 많지만 도망치지는 않는다
+mood.brute.name,난폭
+mood.brute.tip,싸움을 좋아한다
+mood.pious.name,독실
+mood.pious.tip,기도를 거르지 않는다
+mood.precise.name,꼼꼼
+mood.precise.tip,뭐든 세어서 기억한다
+mood.greedy_soul.name,수전노
+mood.greedy_soul.tip,돈 얘기밖에 안 한다
+mood.word_tip,"성격 ""{name}"": {tip}(강함과는 관계없음)"
+mood.suffix,({name})
+mood.camp_speaker,{name}:
+glossary.personality.name,성격
+glossary.personality.text,용병의 말투. 강함과는 관계없다.
+ui.options.battle_lines,전투 중 한마디
+ui.options.battle_lines.more,많이
+ui.options.battle_lines.normal,보통
+ui.options.battle_lines.less,적게
+ui.options.battle_lines.off,표시 안 함
+ui.options.battle_lines_tip,전투 중에 용병과 적이 짧게 말한다. 강함과는 관계없다.
+map_screen.merc_name_mood,{name}({job}·{mood})
+lines.cheerful.hired.0,"잘 부탁해, 단장! 밥은 나오지?"
+lines.cheerful.hired.1,좋은 용병단이잖아. 마음에 들어
+lines.cheerful.start.0,"자, 한몫 벌어 보자!"
+lines.cheerful.start.1,재밌어지는데!
+lines.cheerful.attack.0,옜다!
+lines.cheerful.attack.1,한 방 더!
+lines.cheerful.kill.0,하나 끝!
+lines.cheerful.kill.1,"어때, 봤냐!"
+lines.cheerful.held.0,"헤헤, 안 아프다고"
+lines.cheerful.held.1,"어이쿠, 위험해 위험해"
+lines.cheerful.guard_broken.0,아야야!
+lines.cheerful.guard_broken.1,"어이어이, 농담이지"
+lines.cheerful.broke_guard.0,구멍 났다!
+lines.cheerful.broke_guard.1,방어는 무너뜨렸어!
+lines.cheerful.half.0,슬슬 웃을 수가 없네
+lines.cheerful.half.1,아직 멀었어……!
+lines.cheerful.dying.0,하하……이거 큰일인데
+lines.cheerful.dying.1,웃을 때가 아니네
+lines.cheerful.ally_fall.0,거짓말이지……야!
+lines.cheerful.ally_fall.1,……그 녀석 몫까지 웃어 주지
+lines.cheerful.fall.0,"미안, 먼저……마시고 있을게"
+lines.cheerful.fall.1,즐거웠……어……
+lines.cheerful.win.0,"살아 있다, 우리!"
+lines.cheerful.win.1,오늘 밤은 술이다!
+lines.cheerful.promote.0,출세다! 한턱은 없어
+lines.cheerful.promote.1,나도 출세했구먼
+lines.cheerful.camp.0,불이 있는 것만으로도 고마워
+lines.cheerful.camp.1,내일도 맑았으면 좋겠다
+lines.quiet.hired.0,……알았다
+lines.quiet.hired.1,……일하겠다
+lines.quiet.start.0,……온다
+lines.quiet.start.1,……
+lines.quiet.attack.0,흡
+lines.quiet.attack.1,……
+lines.quiet.kill.0,……다음
+lines.quiet.kill.1,……하나
+lines.quiet.held.0,……가볍다
+lines.quiet.held.1,……
+lines.quiet.guard_broken.0,큭
+lines.quiet.guard_broken.1,……윽
+lines.quiet.broke_guard.0,……깨졌다
+lines.quiet.broke_guard.1,……지금이다
+lines.quiet.half.0,……아직 설 수 있다
+lines.quiet.half.1,……
+lines.quiet.dying.0,……여기까진가
+lines.quiet.dying.1,……아직이다
+lines.quiet.ally_fall.0,……
+lines.quiet.ally_fall.1,……미안하다
+lines.quiet.fall.0,……
+lines.quiet.fall.1,"……단장, 나머진"
+lines.quiet.win.0,……끝났다
+lines.quiet.win.1,……
+lines.quiet.promote.0,……그런가
+lines.quiet.promote.1,……힘쓰겠다
+lines.quiet.camp.0,……
+lines.quiet.camp.1,……비가 오겠군
+lines.cynic.hired.0,이 일당에 목숨을 팔라고. 좋은 장사군
+lines.cynic.hired.1,기대는 하지 마. 서로 말이야
+lines.cynic.start.0,"자, 오늘은 누가 죽으려나"
+lines.cynic.start.1,일할 시간이다. 기뻐서 눈물이 나네
+lines.cynic.attack.0,"옜다, 받아라"
+lines.cynic.attack.1,값은 안 받아
+lines.cynic.kill.0,"네, 수고했어"
+lines.cynic.kill.1,다음엔 좀 더 버텨 봐
+lines.cynic.held.0,그 정도냐. 실망이군
+lines.cynic.held.1,간지럽네
+lines.cynic.guard_broken.0,"……호오, 제법인데"
+lines.cynic.guard_broken.1,아픈 건 싫은데 말이야
+lines.cynic.broke_guard.0,"그 방패, 비쌌냐?"
+lines.cynic.broke_guard.1,이제 숨을 곳은 없어
+lines.cynic.half.0,꽤 멋들어진 상처군
+lines.cynic.half.1,경치가 좋아지는데
+lines.cynic.dying.0,묘비명이나 생각해 둘까
+lines.cynic.dying.1,"죽기 좋은 날, 이라고나 할까"
+lines.cynic.ally_fall.0,……그 녀석이 그래도 나았는데
+lines.cynic.ally_fall.1,웃기지도 않는 농담이군
+lines.cynic.fall.0,"역시, 수지가 안 맞았어"
+lines.cynic.fall.1,……거봐
+lines.cynic.win.0,살아남았다. 그게 유일한 장점이지
+lines.cynic.win.1,내일도 같은 짓을 하는 건가
+lines.cynic.promote.0,직함이 늘어도 배는 안 불러
+lines.cynic.promote.1,출세하면 죽을 자리도 고를 수 있나
+lines.cynic.camp.0,"단장, 우린 뭘 위해 싸우는 거지?"
+lines.cynic.camp.1,이 죽 맛에도 익숙해졌다. 슬프게도
+lines.timid.hired.0,"저, 정말 저라도 괜찮나요"
+lines.timid.hired.1,죽지 않도록 열심히 할게요
+lines.timid.start.0,"또, 또인가요……"
+lines.timid.start.1,"다리가, 떨려서……"
+lines.timid.attack.0,"야, 얍!"
+lines.timid.attack.1,"오지 마, 오지 마!"
+lines.timid.kill.0,"해, 해냈……나?"
+lines.timid.kill.1,"쓰, 쓰러뜨렸다……"
+lines.timid.held.0,"사, 살았다……"
+lines.timid.held.1,"힉……괘, 괜찮았어"
+lines.timid.guard_broken.0,"아파, 아파!"
+lines.timid.guard_broken.1,으아악!
+lines.timid.broke_guard.0,"깨, 깨졌어요!"
+lines.timid.broke_guard.1,"지금이에요, 지금!"
+lines.timid.half.0,피가……피가 나
+lines.timid.half.1,"이, 이제 집에 가고 싶어"
+lines.timid.dying.0,죽고 싶지 않아……
+lines.timid.dying.1,엄마……
+lines.timid.ally_fall.0,"그런……다음은, 나……?"
+lines.timid.ally_fall.1,"싫어, 싫어……"
+lines.timid.fall.0,역시……무서웠어……
+lines.timid.fall.1,"단장님……죄송, 해요"
+lines.timid.win.0,살아 있어……살아 있어!
+lines.timid.win.1,"끄, 끝났……나?"
+lines.timid.promote.0,"제가, 말인가요?"
+lines.timid.promote.1,"조, 조금만 더 힘내 볼게요"
+lines.timid.camp.0,밤은 싫어요. 소리가 나니까
+lines.timid.camp.1,내일도 살아 있기를
+lines.brute.hired.0,날뛸 수 있으면 어디든 좋아
+lines.brute.hired.1,"피 좀 보여 줘, 단장"
+lines.brute.start.0,박살 내 주마!
+lines.brute.start.1,기다리다 지쳤다고!
+lines.brute.attack.0,오라앗!
+lines.brute.attack.1,뒈져라!
+lines.brute.kill.0,더 덤벼!
+lines.brute.kill.1,약해 빠졌군!
+lines.brute.held.0,그게 다냐!
+lines.brute.held.1,모기가 낫겠다!
+lines.brute.guard_broken.0,이 자식……!
+lines.brute.guard_broken.1,해 줬겠다!
+lines.brute.broke_guard.0,방패째 쪼개 주마!
+lines.brute.broke_guard.1,알몸이 됐군!
+lines.brute.half.0,아프다……불타오르는군
+lines.brute.half.1,피가 끓는다
+lines.brute.dying.0,아직이다……아직 칠 수 있다!
+lines.brute.dying.1,길동무로 데려가 주마!
+lines.brute.ally_fall.0,잘도 해 줬겠다!
+lines.brute.ally_fall.1,전부 죽여 버린다!
+lines.brute.fall.0,젠장……한 방만 더……
+lines.brute.fall.1,헷……나쁘지 않아……
+lines.brute.win.0,모자라! 더 내놔!
+lines.brute.win.1,다음은 어디냐!
+lines.brute.promote.0,강해졌다! 때리게 해 줘!
+lines.brute.promote.1,"헤헤, 기분 좋은데"
+lines.brute.camp.0,심심하다. 누가 팔씨름 좀 해
+lines.brute.camp.1,술은 아직이냐
+lines.pious.hired.0,신의 인도입니다. 섬기겠습니다
+lines.pious.hired.1,기도를 거르지 않는 용병단이라면
+lines.pious.start.0,"신이시여, 저희를 지켜 주소서"
+lines.pious.start.1,죄 많은 일을 용서하소서
+lines.pious.attack.0,뜻대로!
+lines.pious.attack.1,합!
+lines.pious.kill.0,편히 잠들라
+lines.pious.kill.1,영혼에 구원이 있기를
+lines.pious.held.0,지켜지고 있습니다
+lines.pious.held.1,가호를
+lines.pious.guard_broken.0,큭……시련인가
+lines.pious.guard_broken.1,이것도 벌일까요
+lines.pious.broke_guard.0,길이 열렸다!
+lines.pious.broke_guard.1,지금입니다!
+lines.pious.half.0,아직 부르실 때가 아니다
+lines.pious.half.1,"기도가, 부족하다……"
+lines.pious.dying.0,주여……곧 곁으로
+lines.pious.dying.1,끝까지……
+lines.pious.ally_fall.0,그대의 영혼에 안식을
+lines.pious.ally_fall.1,……기도합시다
+lines.pious.fall.0,아아……빛이……
+lines.pious.fall.1,용서를……
+lines.pious.win.0,신께 감사를
+lines.pious.win.1,살아남은 데에는 의미가 있습니다
+lines.pious.promote.0,과분한 직무입니다
+lines.pious.promote.1,더욱 깊이 섬기겠습니다
+lines.pious.camp.0,죽은 자를 위해 기도해 두겠습니다
+lines.pious.camp.1,"옛 신도 새 신도, 밤은 같은 어둠입니다"
+lines.precise.hired.0,명부에 이름을 적어 두세요
+lines.precise.hired.1,일당은 매번 정확하게
+lines.precise.start.0,계획대로
+lines.precise.start.1,준비는 되어 있습니다
+lines.precise.attack.0,여기
+lines.precise.attack.1,순서대로
+lines.precise.kill.0,이걸로 하나
+lines.precise.kill.1,정리됐습니다
+lines.precise.held.0,계산대로
+lines.precise.held.1,예상 범위입니다
+lines.precise.guard_broken.0,……계산 착오다
+lines.precise.guard_broken.1,예상 밖입니다
+lines.precise.broke_guard.0,방어는 걷어 냈습니다
+lines.precise.broke_guard.1,다음은 본체입니다
+lines.precise.half.0,절반 아래로 내려갔습니다
+lines.precise.half.1,상처를 세는 건 나중에 하겠습니다
+lines.precise.dying.0,……남은 건 얼마 없다
+lines.precise.dying.1,큰일이다. 수가 안 맞는다
+lines.precise.ally_fall.0,……명부에서 지워야겠군
+lines.precise.ally_fall.1,한 명 줄었습니다
+lines.precise.fall.0,"……장부가, 안 맞는다"
+lines.precise.fall.1,명부에……줄을
+lines.precise.win.0,"오늘 몫, 종료"
+lines.precise.win.1,피해를 세겠습니다
+lines.precise.promote.0,기록해 두세요
+lines.precise.promote.1,다음 계획을 생각하겠습니다
+lines.precise.camp.0,화살 수를 다시 세었습니다
+lines.precise.camp.1,손질은 오늘 밤 안에
+lines.greedy_soul.hired.0,돈만 주면 뭐든 한다
+lines.greedy_soul.hired.1,"선금은? 없어?……뭐, 좋아"
+lines.greedy_soul.start.0,오늘 벌이는 얼마냐?
+lines.greedy_soul.start.1,빨리 끝내고 몫을 받는다
+lines.greedy_soul.attack.0,돈이 되어라!
+lines.greedy_soul.attack.1,옜다!
+lines.greedy_soul.kill.0,"이놈, 지갑은 갖고 있었나?"
+lines.greedy_soul.kill.1,한 사람 몫의 벌이다
+lines.greedy_soul.held.0,다치면 비싸게 먹히거든
+lines.greedy_soul.held.1,피하는 것도 일의 일부
+lines.greedy_soul.guard_broken.0,"젠장, 치료비가……"
+lines.greedy_soul.guard_broken.1,"비싸게 먹히겠군, 이건"
+lines.greedy_soul.broke_guard.0,"그 방패, 팔리겠는데"
+lines.greedy_soul.broke_guard.1,"좋아, 열렸다"
+lines.greedy_soul.half.0,이 이상은 할증이다
+lines.greedy_soul.half.1,일당으론 수지가 안 맞아
+lines.greedy_soul.dying.0,죽으면……돈은 어떻게 되지
+lines.greedy_soul.dying.1,아직 안 쓴 돈이 있는데……
+lines.greedy_soul.ally_fall.0,……그 녀석 몫은 어떻게 되지
+lines.greedy_soul.ally_fall.1,몫이 늘었다. ……기쁘지 않아
+lines.greedy_soul.fall.0,"내, 돈……"
+lines.greedy_soul.fall.1,"모았, 는데……"
+lines.greedy_soul.win.0,"자, 계산이다"
+lines.greedy_soul.win.1,몫을 내놔
+lines.greedy_soul.promote.0,일당도 오르는 거겠지?
+lines.greedy_soul.promote.1,출세했으면 몫도 늘려
+lines.greedy_soul.camp.0,금화를 세면 잠이 잘 와
+lines.greedy_soul.camp.1,다음 마을은 뭐가 비싸게 팔리지?
+lines.foe.human.start.0,대열을 짜라!
+lines.foe.human.start.1,용병 따위에게 뒤처지지 마라
+lines.foe.human.big.0,자세 잡아……지금이다!
+lines.foe.human.big.1,밀어붙여라!
+lines.foe.human.ally_fall.0,겁먹지 마라!
+lines.foe.human.ally_fall.1,구멍을 메워라!
+lines.foe.human.broke_guard.0,"무너졌다, 따라와!"
+lines.foe.human.broke_guard.1,방패는 깼다!
+lines.foe.human.guard_broken.0,"큭, 버텨라!"
+lines.foe.human.guard_broken.1,방패가……!
+lines.foe.human.dying.0,여기서 물러설까 보냐……!
+lines.foe.human.dying.1,지원군은 아직인가……
+lines.foe.human.fall.0,영주님……
+lines.foe.human.fall.1,"보고, 를……"
+lines.foe.human.surrender.0,"잠, 잠깐! 그만둔다, 그만둔다!"
+lines.foe.human.surrender.1,목숨만은……!
+lines.foe.human.last_one.0,혼자서라도 임무는 다한다
+lines.foe.human.last_one.1,……다들 당했나
+lines.foe.bandit.start.0,가진 거 다 놓고 가라
+lines.foe.bandit.start.1,"히히, 좋은 봉이군"
+lines.foe.bandit.big.0,죽어라!
+lines.foe.bandit.big.1,받았다!
+lines.foe.bandit.ally_fall.0,해 줬겠다!
+lines.foe.bandit.ally_fall.1,몫이 늘었군
+lines.foe.bandit.broke_guard.0,"봐라, 빈틈투성이다!"
+lines.foe.bandit.broke_guard.1,"그 방패, 내 거다"
+lines.foe.bandit.guard_broken.0,"쳇, 제법인데"
+lines.foe.bandit.guard_broken.1,"어이, 얘기가 다르잖아"
+lines.foe.bandit.dying.0,수지가 안 맞아……
+lines.foe.bandit.dying.1,도망……도망친다
+lines.foe.bandit.fall.0,제길……
+lines.foe.bandit.fall.1,"이럴, 리가……"
+lines.foe.bandit.surrender.0,"아, 알았어! 가져가!"
+lines.foe.bandit.surrender.1,"살려 줘, 뭐든 할게!"
+lines.foe.bandit.last_one.0,"어이, 두고 가지 마……"
+lines.foe.bandit.last_one.1,……혼자냐
+lines.foe.north.start.0,좋은 싸움이다!
+lines.foe.north.start.1,"바다의 신이여, 보고 있어라!"
+lines.foe.north.big.0,부서져라!
+lines.foe.north.big.1,도끼를 받아라!
+lines.foe.north.ally_fall.0,용감하게 갔군!
+lines.foe.north.ally_fall.1,연회 자리에서 보자!
+lines.foe.north.broke_guard.0,"약하군, 남쪽 놈들은!"
+lines.foe.north.broke_guard.1,방패째 가른다!
+lines.foe.north.guard_broken.0,"하하, 그래야지!"
+lines.foe.north.guard_broken.1,좋은 일격이다!
+lines.foe.north.dying.0,아직 노래할 수 있다……!
+lines.foe.north.dying.1,죽기 좋은 날이다
+lines.foe.north.fall.0,"먼저, 연회로……"
+lines.foe.north.fall.1,"좋은, 싸움이었다……"
+lines.foe.north.surrender.0,……오늘은 너희의 승리다
+lines.foe.north.surrender.1,도끼를 내린다. 죽일 거면 죽여라
+lines.foe.north.last_one.0,마지막 한 명인가. 노래가 되겠군
+lines.foe.north.last_one.1,"와라, 다 같이!"
+lines.foe.cult.start.0,잠을 방해하는 자에게 응보를
+lines.foe.cult.start.1,옛 신께서 보고 계신다
+lines.foe.cult.big.0,"노래하라, 노래하라!"
+lines.foe.cult.big.1,잠잠해져라!
+lines.foe.cult.ally_fall.0,노래는 끊이지 않는다
+lines.foe.cult.ally_fall.1,그 피도 자장가가 된다
+lines.foe.cult.broke_guard.0,방어 따위 무의미
+lines.foe.cult.broke_guard.1,드러나라
+lines.foe.cult.guard_broken.0,시련이다……
+lines.foe.cult.guard_broken.1,아직 노래는 멈추지 않는다
+lines.foe.cult.dying.0,노래를……끊지 마라……
+lines.foe.cult.dying.1,잠들라……잠들라……
+lines.foe.cult.fall.0,북쪽이……눈을 뜬다……
+lines.foe.cult.fall.1,"계속, 노래해……"
+lines.foe.cult.surrender.0,……죽여라. 노래는 멈추지 않는다
+lines.foe.cult.surrender.1,우리가 끊기면 너희도
+lines.foe.cult.last_one.0,혼자서라도 노래한다
+lines.foe.cult.last_one.1,"안 들리느냐, 땅의 울음이"
+lines.foe.kingdom.start.0,왕명이다. 물러나라
+lines.foe.kingdom.start.1,변경의 고용꾼인가
+lines.foe.kingdom.big.0,왕국의 이름으로!
+lines.foe.kingdom.big.1,쳐라!
+lines.foe.kingdom.ally_fall.0,대열을 좁혀라!
+lines.foe.kingdom.ally_fall.1,……근위대를 불러라
+lines.foe.kingdom.broke_guard.0,방어가 무너졌다. 밀어붙여라
+lines.foe.kingdom.broke_guard.1,훈련의 차이다
+lines.foe.kingdom.guard_broken.0,꽤 하는군……
+lines.foe.kingdom.guard_broken.1,"얕보지 마라, 이놈들"
+lines.foe.kingdom.dying.0,춥다……이런 땅에서……
+lines.foe.kingdom.dying.1,왕도로 돌아가고 싶었다
+lines.foe.kingdom.fall.0,폐하……
+lines.foe.kingdom.fall.1,"북쪽 따위, 오는 게 아니었……"
+lines.foe.kingdom.surrender.0,항복한다! 포로 대우를 요구한다!
+lines.foe.kingdom.surrender.1,"……왕의 병사다, 정중히 대해라"
+lines.foe.kingdom.last_one.0,혼자서라도 왕명은 다한다
+lines.foe.kingdom.last_one.1,……무엇을 위해 이런 북쪽까지
+lines.magic.witch.start,노래의 뜻도 모르고 잘도 왔구나
+lines.magic.witch.fall,……그 아이들의 노래를 끊어선 안 된다
+lines.magic.necromancer.start,일꾼이 늘어날 것 같군
+lines.magic.necromancer.fall,……나도 부려지는 쪽인가
+lines.magic.vampire.start,손님은 오랜만이군. 천 년 만인가
+lines.magic.vampire.fall,……다시 잠들기로 하지
+lines.beast.wolf.0,그르르……
+lines.beast.wolf.1,컹!
+lines.beast.wolf.2,아우우……
+lines.beast.boar.0,푸흣!
+lines.beast.boar.1,꾸이익!
+lines.beast.ox.0,음머어어!
+lines.beast.ox.1,후우……
+lines.beast.bear.0,크아앙!
+lines.beast.bear.1,크훕……
+lines.beast.bird.0,끼익!
+lines.beast.bird.1,꺄악!
+lines.beast.spider.0,끼릭끼릭……
+lines.beast.spider.1,쉬익……
+lines.beast.toad.0,개굴
+lines.beast.toad.1,구에에……
+lines.beast.cat.0,하악!
+lines.beast.cat.1,캬옹!
+lines.beast.badger.0,끽!
+lines.beast.badger.1,그르릇……
+lines.undead.0,"……딸깍, 딸깍"
+lines.undead.1,오오……
+lines.undead.2,…………
+lines.ghost.0,……돌려줘
+lines.ghost.1,……추워
+lines.ghost.2,……어디……
