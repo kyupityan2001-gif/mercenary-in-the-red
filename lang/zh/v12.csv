@@ -1,0 +1,47 @@
+key,zh
+remake.key.line_paths,{line}（{paths}）
+remake.tip.pass_to,生效对象\n下次使用攻击的{who}友方。
+remake.tip.pass_missing,团里没有{who}。可以使用，但没有接收的友方
+trade.note.sell_bonus,在城镇出售的价格 ＋{n}%（兑换商的天平等）
+camp.buy.party_col,团的装备
+camp.buy.party_who,{name}（{line}）
+camp.buy.none,无
+camp.buy.value_damage,{name} ＋{n}
+camp.buy.value_block,{name} 格挡＋{n}
+camp.buy.value_armor,{name} {n}
+camp.buy.short_damage,＋{n}
+camp.buy.short_block,格挡＋{n}
+camp.buy.short_armor,{n}
+camp.buy.compare,{name}（{line}）: {old} → {new}（{diff}）
+camp.buy.nobody,团里没有能装备的人
+camp.buy.best,{name} ＋{n}
+camp.buy.ask_title,给谁装备？
+camp.buy.ask_price,{name}（金币 {price}）。装备后，之前的放入行李（可当场出售）
+camp.buy.to_stash,放入行李
+camp.buy.cancel,取消
+camp.buy.wear_on,给{name}（{line}）装备　当前: {old}（{diff}）
+camp.buy.wear_no,{name}: {why}
+camp.buy.locked,无法卸下当前装备
+camp.buy.old_title,{name}之前的装备
+camp.buy.old_line,装备了{new}。之前的{old}，怎么处理？
+camp.buy.old_sell,出售（金币 {price}）
+camp.buy.old_keep,放入行李
+surrender.left_here,（这张地图上，还能投降 {n}次。最多 {max}次）
+camp.buy.party_gear,武器 {weapon}\n铠甲 {armor}
+card.lc_dash_thrust.name,冲刺突刺
+card.sp_tip_thrust.name,枪尖突刺
+card.enf_mallet.name,锤击
+card.enp_toss.name,投掷火药
+card.tip.bare_hits_fixed,无防护的次数\n次数在使用时（第1次命中前）决定。中途打穿格挡或护甲也不会增加。
+crown.ally.stunning.mark,冠「击头」: 这名佣兵攻击力最高的卡牌（写着的伤害 × 次数）。命中的敌人会昏迷（每回合 1次）
+enemy.act.crown_daze,击头之冠: 昏迷
+enemy.intent.crown_daze_text,冠「击头」: 这个敌人伤害最大的行动。命中时（即使被格挡或护甲挡住），在我方下回合，该佣兵不能使用自己的卡牌和装备技巧。用闪避躲开则不会附加。
+ledger.depart_paid,日薪 {wage}
+ledger.depart_paid_interest,日薪 {wage}・利息 {interest}
+ledger.depart_over,出发后为 {gold}（{paid}）。超出上限 {over}
+ledger.depart_at_limit,出发后为 {gold}（{paid}）。达到上限
+ledger.depart_room,出发后为 {gold}（{paid}）。距讨债，还差 {left}
+ledger.depart_over_short,出发后 {gold}。超出上限 {over}
+ledger.depart_at_limit_short,出发后 {gold}。达到上限
+ledger.depart_room_short,出发后 {gold}。距讨债，还差 {left}
+camp.hint.over_limit,支付日薪后会超出欠债上限 {over}。就这样出发，下次野营后讨债人会来（也可以解雇到付得起的人数）。

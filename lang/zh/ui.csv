@@ -16,9 +16,9 @@ ui.title.intro,开场叙述
 ui.title.quit,退出
 ui.title.version,版本 {version}
 ui.title.recovery_ok,知道了
-ui.credit.item,{name}（{author}）
-ui.credit.sep,、
-ui.credit.text,字体: {body}、{symbols}。均采用 SIL Open Font License 1.1\n标题字体: {titles}
+ui.credit.item,{name}({author})
+ui.credit.sep,", "
+ui.credit.text,"字体: {body}, {symbols}. 均采用 SIL Open Font License 1.1\n标题字体: {titles}"
 font.shipporimincho,Shippori Mincho
 font.zenantique,Zen Antique
 font.kaiseitokumin,Kaisei Tokumin

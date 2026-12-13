@@ -555,3 +555,159 @@ quest.cancel.done,放弃了委托「{name}」。
 quest.cancel.lend_back,{name}会在下次野营时回来。
 quest.cancel.broken,{name}（第{count}次）: {penalty}
 quest.fail.parcel,没能送达封好的货物
+quest.expired,委托「{name}」，过期了。
+quest.town_guard,城镇卫兵
+quest.scout_rumor,调查到的传闻: {text}
+quest.well_nightmare,团全员的持有牌中各加入了 1张「噩梦」。
+quest.client_name,委托人商人
+quest.fail.client_fell,委托人倒下了
+quest.fail.client_lost,没能保护好委托人
+quest.fail.no_hold,没能坚持住
+quest.fail.hostage_fell,人质倒下了
+quest.fail.no_rescue,没能救出
+quest.fail.witness_fled,让证人逃走了
+quest.barrow_prize_title,古冢深处的物品
+quest.barrow_prize,可以从古冢深处带回 1件物品（在野营中，从 3个里选）。
+quest.barrow_curse,附上了备品「{name}」（无法卸下）。整夜，有人在呼唤名字。
+quest.fail.barrow_retreat,从古冢深处折返了
+quest.fail.guards,被卫兵赶回来了
+quest.guards_barred,被卫兵赶回来了。无法进入{town}。
+quest.hunt_progress,讨伐「{name}」 {count}／{need}
+quest.fail.parcel_stolen,封好的货物被偷了
+quest.hostage_full,救出的人想加入团，但团已满，拒绝了。
+quest.hostage_joined_at,{where}（救出的人质）
+quest.hostage_joined,救出的{name}，加入了团（★1）。
+quest.raid_loot,从城镇商店抢到的（价值合计 {worth}）: {list}
+quest.sep.list,、
+quest.raid_nothing,什么都没有
+quest.fail.dest_lost,已经无法前往送达的城镇
+quest.lend.back_cancel,借出的{name}回来了（委托已放弃。没有报酬）。
+quest.lend.back,借出的{name}回来了（战功 ＋{amount}）。
+quest.lend.line,{name}（出借中，还剩 {count}战）
+quest.line.named,{kind}「{name}」
+quest.line.bounty,悬赏犯「{name}」
+quest.line.count,{count}／{need}
+quest.line.battles,还剩 {count}战
+quest.line.dest,送达地 {town}
+quest.line.stolen,货物被偷了
+quest.line.captive,带着俘虏
+quest.line.towns,还剩城镇 {count}
+quest.sep.wide,　
+quest.detail.deposit,已收到定金 {deposit}。完成后，剩下的 {rest}。
+quest.detail.reward,报酬 {reward}。
+quest.detail.penalty,惩罚: 
+quest.detail.deadline,期限: 再到达城镇 {count}次为止。
+quest.flavor,「{text}」
+quest.goal.bounty,打倒悬赏犯「{name}」
+quest.goal.capture,让通缉犯投降并抓住，在下一个城镇交出
+quest.goal.escort,在下一场战斗中，保护好委托人
+quest.goal.courier,把封好的货物，运到{town}
+quest.some_town,指定的城镇
+quest.goal.hunt,打倒 {count}个{faction}
+quest.some_faction,指定的势力
+quest.goal.scout,前往指定的事件格
+quest.goal.defend,在那场战斗中，坚持 {turns}回合
+quest.goal.lend,把团里 1人，借给领主 {battles}战
+quest.goal.rescue,让人质活着，打倒全部敌人
+quest.goal.duel,1对1获胜（5胜可得特别物品和称号）
+quest.goal.raid,袭击下一个到达的城镇，抢夺商店物品
+quest.goal.witness,打倒那场战斗的「证人」并获胜
+quest.goal.well,在指定的事件格，向井里投毒
+quest.goal.grave,战胜「古冢深处」的不死强敌
+quest.penalty.raid,那个城镇无法使用，之后 2个城镇卫兵会来袭
+quest.penalty.witness,到达城镇 2次之前，战斗中会加入追兵精英
+quest.penalty.well,全员持有牌中加入「噩梦」
+quest.penalty.grave,作祟备品「死者的低语」
+quest.rule.bounty,那场战斗的 1个敌人，会变成有名字的精英（冠「悬赏犯」）。打倒得赏金。
+quest.rule.capture,让人类通缉犯投降成为俘虏（赎金），在下一个城镇交出可得报酬。若打倒了，当场得半额。
+quest.rule.escort,下一场战斗 1次，委托人（HP {hp}。不能战斗）加入队列最后排。获胜且委托人存活即成功。
+quest.rule.courier,把封好的货物（占用 {slots}个货物格。不能卖），送到{town}。被偷的话，打倒偷的敌人就能拿回。
+quest.rule.hunt,打倒 {count}个{faction}（从接取后开始计数）。凑齐的那场战斗后，当场支付报酬。
+quest.rule.scout,前往指定的事件格，当场获得报酬和 1条传闻（事件照常发生）。
+quest.rule.defend,那场战斗变为防卫战（敌人多 1个）。坚持 {turns}回合即获胜（全部打倒也获胜）。契约金之外另有报酬。
+quest.rule.lend,把团里 1人，在接下来 {battles}战期间借给领主（不战斗・无日薪・不会死）。回来后获得报酬和战功 ＋{amount}。
+quest.rule.rescue,那场战斗敌人队列的第 2位，是被绑的人质（HP {hp}）。瞄准单体的攻击无法选中，但全体攻击和移动效果会命中。打倒全部敌人且人质存活即成功。
+quest.rule.duel,接取后立即在这个城镇 1对1。牌库只有该佣兵的卡牌。输了也不会死（以 HP 1 返回）。每胜一次对手变强，5胜可得特别物品和称号。
+quest.rule.raid,在下一个到达的城镇，与城镇卫兵战斗。获胜则抢走商店物品的一半。惩罚: 那个城镇无法使用，之后 2个城镇每次进入时卫兵都会来袭（获胜也只有战功 ＋1，价格 1.8倍）。
+quest.rule.witness,打倒那场战斗的「证人」并获胜，得金币 {reward}。惩罚: 到达后，在到达城镇 2次之前，战斗中会加入 1个追兵精英。
+quest.rule.well,在指定的事件格，向井里投毒。金币 {reward}。惩罚: 全员持有牌中加入「噩梦」（无法使用的卡牌。可在休息地「削减」移除）。
+quest.rule.grave,战胜指定的「古冢深处」（黄金尸骸与殉葬者。不死强敌），得金币 {reward}，并从 3件稀有古冢物品中选 1件。惩罚: 作祟备品「死者的低语」（战斗开始时有 1人昏迷。无法卸下）。
+quest.poster.where,{steps}格之后的{kind} {skulls}
+quest.poster.count,{count}个
+quest.poster.next_battle,下一场战斗 1次
+quest.poster.lend,1人 {battles}战
+quest.poster.next_town,下一个到达的城镇
+quest.poster.duel,{line}（连胜 {wins}／{need}）
+quest.poster.reward,报酬 金币 {gold}
+quest.poster.half_shop,商店物品的一半
+quest.poster.deposit,（定金 {gold}）
+quest.poster.line,{where}　{pay}
+quest.poster.duel_note,对手的职业，由所选佣兵的 ★ 决定。
+quest.poster.dirty,脏活（无定金）。一出手就有惩罚: {penalty}
+quest.poster.deposit_note,定金 {deposit}。主动放弃的话，{name}（第{count}次）: {penalty}
+quest.poster.deadline,期限: 离开这个城镇后，到达城镇 {count}次为止。
+quest.bullet,・
+quest.badge.ban_left,（还剩城镇 {count}）
+quest.badge.next,下次违背: 
+quest.badge.worst,没有比这更重的惩罚
+quest.badge.broken,{name}（{count}次）
+quest.badge.broken_tip,{name}（{count}次）\n当前的惩罚:\n{list}\n{next}
+quest.badge.guards,卫兵追捕: 还剩城镇 {count}
+quest.badge.guards_tip,袭击了城镇。接下来造访的 {count}个城镇，进入时卫兵会来袭（获胜也只有战功 ＋1。那个城镇价格 1.8倍）。
+quest.badge.pursuers,追兵: 还剩城镇 {count}
+quest.badge.pursuers_tip,灭口了证人。再到达城镇 {count}次之前，战斗中会加入 1个追兵精英。
+quest.badge.streak,连胜 {wins}
+quest.badge.streak_tip,一对一连胜 {wins}／{need}。{note}
+quest.badge.streak_next,下一个城镇，也必定会贴出一对一的告示。
+quest.kind.default,委托
+map.kind_texts.world_end,这张地图的终点。有什么在等着，去了才知道。
+quest.wanted.last,通缉到这个城镇为止。从下一个城镇起，不会被卫兵追捕。
+quest.badge.wanted,通缉: 还剩 {count}个城镇
+quest.badge.wanted_tip,在商店顺走了第 2件物品（手脚不干净）。接下来造访的 {count}个城镇，进入时城镇卫兵会来袭（获胜即可进入）。
+run.income_kinds.head,卖了首级
+run.income_kinds.war_chest,军资箱的内容
+run.expense_kinds.momentum,买了气势
+map_screen.at_entrance_town,在入口。这张地图从城镇开始。出了城镇道路就会分岔。
+map_screen.shortcut_count,捷径 {count}／{max}
+map_screen.shortcut_node,可用捷径前往（使用后，剩余 {left}）
+map_screen.shortcut_head,使用捷径（当前 {left}）
+map_screen.shortcut_body,用捷径前往{place}。即使没有线连着也能去。\n捷径减少 1条（{now} → {after}）。
+map_screen.shortcut_yes,用捷径前进
+map_screen.quest_lost_word,委托
+quest.no_road,委托「{name}」: 经过了目的地。无惩罚地消失了。
+quest.lost_by,走这条路，委托「{name}」会消失（经过目的地。无惩罚）
+quest.need_way,走这条路，前往委托「{name}」需要捷径（当前 {count}）
+quest.poster.where_side,{steps}格之后・{side}的{kind} {skulls}
+quest.poster.need_way,（需要捷径）
+quest.poster.need_way_note,没有用线连着。可用捷径顺路前往（当前 {count}）。
+quest.side.left,偏左
+quest.side.middle,中间
+quest.side.right,偏右
+quest.map.button,在地图上查看
+quest.map.button_short,地图
+quest.map.button_tip,在地图上查看这个委托的目的地
+quest.map.here,当前位置
+quest.map.target,目的地
+quest.map.dest,送达地
+quest.map.legend,发光的圈是目的地。明亮的线，是从当前位置出发的路。
+quest.map.no_line,没有用线连着。可用捷径顺路前往（当前 {count}）。
+quest.map.no_spot,这个委托，不指向地图上的目的地。
+quest.map.row_tip,点击在地图上查看目的地
+quest.with_shortcut,　{text}
+quest.poster.shortcut,・捷径 1
+quest.detail.shortcut,完成后，获得 1条捷径（向送达地的人问路）。
+quest.duel.shortcut,输掉的对手，告诉了我们路。{text}
+shortcut.full,捷径已经拿不下了（最多 {max}条）
+shortcut.gained,捷径 ＋1（当前 {count}）
+shortcut.from,{from}: {text}
+shortcut.from_background,{name}（{background}）
+map_screen.peek,（只是查看。点击则留在右栏）
+map_screen.master_mark,精英持有逸品「{item_name}」。打倒即可获得
+setup.pick.title,选择第{n}人
+setup.pick.note,从 ★1 的职业中选 1个。素质按职系决定（没有坏素质）
+setup.pick.line,{line}职系\n素质 {trait}
+setup.pick.choose,选择
+setup.pick.change,更换
+setup.pick.empty,第{n}人\n（未选）
+setup.pick.need,选满 3人才能出发
+setup.pick.closed,尚未开放的职系: {list}
