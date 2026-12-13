@@ -2,3 +2,155 @@ key,ko
 renown.sep,", "
 renown.sep_sentence,. 
 lottery.sep,", "
+renown.rank.nameless.word,무명의
+renown.rank.rising.word,신참
+renown.rank.known.word,이름난
+renown.rank.famed.word,명망 높은
+renown.rank.veteran.word,역전의
+renown.rank.legend.word,전설의
+renown.rank.myth.word,신화의
+renown.rank.gods.word,신들의
+renown.heading,{word} 용병단의 기록
+renown.next,"다음 칭호 ""{word}""까지 앞으로 {left}점"
+renown.next_top,가장 높은 칭호
+renown.subtitle.legend,― 전설의 용병단 ―
+renown.subtitle.myth,― 신화의 용병단 ―
+renown.subtitle.gods,― 신들의 용병단 ―
+renown.ladder,{mark} 명성 {min}　{heading}　…　{adds}
+renown.chapter.none,처음 형태(지난 도전·요약·훈장·개방·제패표)
+renown.chapter.locked,아직 열리지 않은 페이지
+renown.chapter.journal,도전마다의 일지
+renown.chapter.named,이름을 남긴 용병
+renown.chapter.best,최고의 도전
+renown.chapter.song,음유시인의 노래
+renown.chapter.legend,"타이틀 부제 ""전설의 용병단""·출신 ""이름 있는 자들만의 용병단"""
+renown.chapter.myth,신화의 장
+renown.chapter.gods,신들이 적는 책
+renown.secret,???
+renown.tab,기록의 서
+renown.points,명성 {fame}(최고는 {cap}). {next}
+renown.empty,아직 쓸 것이 없다.
+renown.locked,명성 {fame}({heading})에서 열림: {chapter}
+renown.capped,(상한)
+renown.fame_line,용병단의 기록: {heading}. {next}
+renown.journal.line,{n}회째({origin}): {result}. {tail}{date}
+renown.journal.date,({date})
+renown.journal.serpent,{calamity}을(를) 물리치고 큰 뱀을 잠재웠다
+renown.journal.cleared,{calamity}을(를) 물리쳤다
+renown.journal.wiped,{map}번째 지도에서 쓰러졌다
+renown.journal.gave_up,{map}번째 지도에서 포기했다
+renown.journal.named,{names}의 이름이 퍼졌다.
+renown.named.raised,★5까지 성장했다
+renown.named.epithet,별명으로 불렸다
+renown.named.lived,{n}회째 도전을 살아서 마쳤다
+renown.named.fell,{n}회째 도전에서 쓰러졌다
+renown.named.none,아직 이름을 남긴 용병은 없다. ★5까지 키우거나 별명이 붙으면 실린다.
+renown.named.name,{name}　{stars}
+renown.boss.van,선봉
+renown.boss.second,2번째 중간 보스
+renown.boss.final,최종 보스({calamity})
+renown.boss.serpent,큰 뱀
+renown.boss.none,아직 보스를 쓰러뜨리지 않았다
+renown.best.member,{name}({job} {stars})
+renown.best.no_one,생존자는 없었다
+renown.best.no_deck,이 도전의 덱은 남아 있지 않다(이전 버전의 기록)
+renown.best.card,{name} ×{count}
+renown.best.deck,{count}장. 많은 것은 {top}
+renown.best.text,{n}회째 도전({origin}·{calamity}·난이도 {level}. {date})\n용병단: {team}\n덱: {deck}\n쓰러뜨린 보스: {bosses}
+renown.myth.run,■ {n}회째({origin})　쓰러뜨린 보스: {bosses}
+renown.song.nobody,이름 없는 자
+renown.song.unknown_calamity,흔들리는 대지
+renown.song.deed.0,길 중간에 쓰러졌을지라도
+renown.song.deed.1,선봉을 땅에 엎드리게 하고
+renown.song.deed.2,두 번째 요새를 깨부수고
+renown.song.deed.3,재앙의 우두머리를 베고
+renown.song.deed.4,대지를 감는 뱀마저 잠재우고
+renown.song.0.1,{origin}의 깃발 아래 {count}명이 문을 나섰다
+renown.song.0.2,"{calamity}의 그림자는 짙고, 길은 멀었다"
+renown.song.0.3,"{hero}이(가) 앞장서, {deed}"
+renown.song.0.4,"돈은 남지 않고, 이름만이 남았다"
+renown.song.1.1,"난이도 {level}의 길을, {origin}은(는) 웃으며 걸었다"
+renown.song.1.2,"쓰러진 {fallen}명의 이름을, 모닥불은 아직 기억한다"
+renown.song.1.3,"{hero}은(는) 외치며, {deed}"
+renown.song.1.4,"장부는 붉고, 노래만이 밝다"
+renown.song.2.1,"주점 구석에서, {origin}의 이야기를 하자"
+renown.song.2.2,{calamity}에 도전한 별난 자들의 이야기를
+renown.song.2.3,"{hero}의 검은 둔하게 빛나고, {deed}"
+renown.song.2.4,"오늘도 또, 적자인 채 날이 밝는다"
+renown.gods.book,이 용병단의 이름은 신들이 적는 책에 실렸다.
+renown.gods.walk,용병단의 발자취: 도전 {runs}회·클리어 {clears}회·이름을 남긴 용병 {named}명·첫 도전 {date}
+renown.gods.no_date,(날짜는 남아 있지 않다)
+renown.honor.from,{who}(으)로부터
+renown.ceremony.close,누르면 진행
+renown.honor.rising.who,촌장
+renown.honor.rising.words,"""이 마을 사람들은 당신들 이름을 기억했어.\n또 와 줘. 다음엔 천천히 마시고 가."""
+renown.honor.known.who,마을의 영주
+renown.honor.known.words,"""마을 문지기가 너희 깃발을 보면 길을 비킨다더군.\n그 이름에 부끄럽지 않은 활약을 앞으로도 기대하마."""
+renown.honor.famed.who,왕국의 기사
+renown.honor.famed.words,"""용병의 이름이 기사단의 술자리에서 오르내리는 건 드문 일이다.\n검을 맞대지 않아도 되는 것을, 나는 기뻐하고 있다."""
+renown.honor.veteran.who,왕
+renown.honor.veteran.words,"""짐의 나라는 그대들에게 빚이 있다.\n돈으로는 갚을 수 없는 빚이다. 그러니 이름으로 갚겠다."""
+renown.honor.legend.who,음유시인 일행
+renown.honor.legend.words,"""당신들 노래를 벌써 세 마을에서 불렀어.\n어디서든 마지막엔 손님들이 일어선다고."""
+renown.honor.myth.who,옛 나라의 이야기꾼
+renown.honor.myth.words,"""옛 나라의 말로 당신들의 이름을 새겼습니다.\n천 년 뒤에도 누군가 그것을 읽겠지요."""
+renown.honor.gods.who,신들(빛만의 모습)
+renown.honor.gods.words,"""……보고 있었다.\n그 이름을 우리의 책에 적는다."""
+records.head.renown,용병단의 기록
+records.renown_text,"용병단의 기록이 ""{heading}""이(가) 되었다. 표지와 ""기록의 서""의 내용이 바뀐다."
+records.cause.renown,명성이 {fame}에 닿았다
+origin.fame_unlock,명성 {fame}({heading})에서 열림
+origin.lottery.name,제비뽑기 3인
+origin.lottery.text,주점에서 뽑은 제비대로 3명을 데리고 나선다. 누가 올지는 나가 보기 전엔 모른다.
+origin.lottery.rule,처음 3명은 열려 있는 계통의 ★1에서 제비로 정해진다(같은 직업도 있다). 소질도 주점과 같은 제비. 다시 뽑을 수 없다. 결전을 쓰러뜨리고 도전을 마치면 그 도전의 명성 ＋20％
+origin.lottery.flavor,"주점 주인이 항아리를 흔들었다.\n""세 개 뽑아. 나온 이름의 녀석이 당신 용병단이야.""\n첫 번째는 모르는 이름이었다. 두 번째도, 세 번째도.\n이름의 주인은 모두 주점 구석에서 자고 있었다. 깨우자 셋 다 같은 걸 물었다.\n""그래서, 돈은 나와?""\n나온다고 대답했다. 거짓말은 아니다. 언젠가는 나온다."
+origin.named_band.name,이름 있는 자들만의 용병단
+origin.named_band.text,지금까지 만난 이름 있는 용병 중에서 3명을 골라 나선다. 모두 다시 ★1부터.
+origin.named_band.rule,만난 이름 있는 용병 중 3명(쓰러져 쉬고 있는 자도). 전원 ★1부터. 전용 힘과 카드는 그대로
+origin.named_band.flavor,"옛날 얘기나 하러 갔을 뿐이었다.\n주점에서 그 시절 녀석들을 한 명씩 만났다. 다들 솜씨가 무뎌졌다고 했다.\n나도 마찬가지라고 했다. 그럼 다시 시작하면 되지, 하고 누군가 말했다.\n처음부터라는 건 이런 거다. 이름만은 갖고 있다. 그 밖엔 아무것도 없다.\n그걸로 충분하다고, 셋 다 웃었다."
+wager.target.van,선봉
+wager.target.second,2번째 중간 보스
+wager.target.final,최종 보스
+wager.target.serpent,큰 뱀
+wager.target.serpent_hidden,대지의 끝
+wager.goal.serpent_hidden,대지의 끝 너머에서 이긴다
+wager.goal.van,선봉을 쓰러뜨린다
+wager.goal.second,2번째 중간 보스를 쓰러뜨린다
+wager.goal.final,최종 보스를 쓰러뜨린다
+wager.goal.serpent,큰 뱀을 잠재운다
+wager.part.hit,명성 내기({target} {rate})
+wager.part.near,명성 내기({target}의 1단계 앞 {rate})
+wager.part.short,명성 내기({target}에 못 미침 {rate})
+wager.part.serpent_all,명성 내기(큰 뱀 {rate}. 최종 보스까지의 몫도)
+wager.chip,내기: {target} {rate}
+wager.chip_done,(달성)
+wager.detail.title,명성 내기
+wager.detail.target,목표: {goal}. 달성하면 이번에 얻는 명성이 {rate}.
+wager.detail.revenge,설욕: 지난 도전에서 닿지 못한 목표보다 위에 걸었으므로 배율 ＋{bonus}.
+wager.detail.near,닿지 못해도 1단계 앞({near})까지 쓰러뜨렸으면 ×1.
+wager.detail.short,그보다 전에 끝나면 {rate}.
+wager.detail.keep,가진 명성은 결코 줄지 않는다. 별명 점수에도 걸리지 않는다.
+wager.detail.close,누르면 닫힘
+setup.bet.title,명성을 건다
+setup.bet.note,거는 것은 이번 도전에서 얻는 명성뿐.\n닿지 못해도 목표의 1단계 앞까지 쓰러뜨렸으면 ×1. 그보다 전에 끝나면 ×0.7.
+setup.bet.revenge,"설욕: 지난 도전은 ""{target}""에 닿지 못했다. 같거나 그보다 위에 걸면 배율 ＋0.2(이번 도전만)."
+setup.bet.none,걸지 않는다
+setup.bet.line,{goal} — 달성하면 {rate}
+setup.bet.with_revenge,(설욕 ＋0.2)
+setup.bet.about,목표에 닿으면 이번에 얻는 명성이 늘어난다
+setup.bet.button_none,명성을 건다(없음)
+setup.named.title,{n}번째를 고른다
+setup.named.note,만난 이름 있는 용병 중 1명. ★1부터 시작한다(전용 힘과 카드는 그대로). 쌍둥이는 고를 수 없다
+setup.named.down,(쓰러져 쉬고 있다)
+setup.named.taken,({n}번째로 골랐다)
+setup.named.short,이름 있는 용병을 앞으로 {n}명 더 만나면 고를 수 있다(마을 주점에 가끔 나타난다)
+setup.named.need,이름 있는 용병을 3명 고를 때까지 출발할 수 없다
+setup.lottery.tip,출발을 누르면 제비로 3명이 정해진다
+setup.lottery.note,출발을 누르면 제비를 뽑는다(다시 뽑을 수 없다)
+lottery.flip.title,제비뽑기
+lottery.flip.traits,소질: {list}
+lottery.flip.no_traits,소질: 없음
+lottery.flip.skip,누르면 전부 뒤집는다
+lottery.flip.go,누르면 출발
+narration.origins.lottery,셋 다 제비로 왔다. / 누굴 원망할지도 제비로 정하고 싶다.
+narration.origins.named_band,옛 이름만 가지고 다시 처음부터. / 이름은 배를 채워 주지 않는다.
