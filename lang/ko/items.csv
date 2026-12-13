@@ -1,0 +1,738 @@
+key,ko
+item.quality.COMMON,보통
+item.quality.FINE,상질
+item.quality.RELIC,명품
+item.quality.MASTERWORK,일품
+item.slot.weapon,무기
+item.slot.armor,갑옷
+item.iron_sword.name,철검
+item.iron_shield.name,철판 방패
+item.steel_sword.name,강철 검
+item.tower_shield.name,대방패
+item.iron_spear.name,철창
+item.steel_spear.name,강철 창
+item.guard_spear.name,코등이 달린 창
+item.hunting_bow.name,사냥 활
+item.longbow.name,장궁
+item.poison_quiver.name,독화살 통
+item.hand_axe.name,손도끼
+item.double_axe.name,양날 도끼
+item.war_hammer.name,전투 망치
+item.iron_maul.name,철 대망치
+item.dagger.name,단검
+item.stiletto.name,가는 단검
+item.gate_breaker.name,성문 부수기
+item.gate_breaker.skill.name,내리치기
+item.twin_fangs.name,쌍송곳니
+item.twin_fangs.skill.name,난도질
+item.leather_armor.name,가죽 갑옷
+item.mail.name,사슬 갑옷
+item.plate.name,판금 갑옷
+item.light_mail.name,가벼운 사슬 갑옷
+item.helm_and_leather.name,철투구와 가죽 갑옷
+item.spiked_cuirass.name,가시 박힌 흉갑
+item.fur_cloak.name,모피 외투
+item.studded_leather.name,징 박은 가죽 갑옷
+item.scale_armor.name,비늘 갑옷
+item.giant_cuirass.name,거인의 흉갑
+item.giant_cuirass.skill.name,버티기
+item.unbroken_plate.name,부서지지 않는 갑주
+item.unbroken_plate.flavor,이음매가 어디에도 없다. 어떻게 입혔는지도 알 수 없다.
+item.war_axe.name,전투 도끼
+item.war_axe.skill.name,투구 쪼개기
+item.wall_shield.name,성벽 방패
+item.wall_shield.skill.name,방패벽
+item.spiked_shield.name,가시 방패
+item.spiked_shield.skill.name,가시 자세
+item.javelins.name,투창 다발
+item.javelins.skill.name,투척
+item.hook_spear.name,갈고리 창
+item.hook_spear.skill.name,끌어 넘어뜨리기
+item.war_banner.name,군기
+item.war_banner.skill.name,함성
+item.great_bow.name,강궁
+item.great_bow.skill.name,원사
+item.fire_arrows.name,불화살 통
+item.fire_arrows.skill.name,불화살
+item.poison_jar.name,독 항아리
+item.poison_jar.skill.name,독 바르기
+item.dragon_scale.name,용비늘 갑옷
+item.dragon_scale.flavor,비늘이 아니라고 대장장이는 말한다. 그럼 뭐냐고 물으면 입을 다문다.
+item.headsman_axe.name,목 사냥꾼의 큰 도끼
+item.headsman_axe.flavor,아무도 간 적이 없다. 그런데도 이 하나 빠지지 않았다.
+item.kings_bow.name,왕의 사냥 활
+item.kings_bow.flavor,어떤 나무도 아니라고 활장이는 말한다. 비에 젖어도 휨새가 틀어지지 않는다.
+item.giant_spear.name,거인 살해의 창
+item.giant_spear.flavor,천 년 동안 흙 속에 있었다. 녹 하나 슬지 않았다.
+item.thief_cloak.name,밤도둑의 외투
+item.thief_cloak.flavor,올이 보이지 않는다. 어느 베틀로 짰는지는 아무도 모른다.
+item.veteran_shield.name,백전의 대방패
+item.veteran_shield.flavor,보기의 절반 무게밖에 안 된다. 무엇으로 만들었는지는 알 수 없다.
+item.spiral_shield.name,옛 왕국의 소용돌이무늬 방패
+item.spiral_shield.flavor,겉의 소용돌이는 새긴 것이 아니다. 두드려 낸 흔적도 이음매도 없다.
+item.rustless_sword.name,옛 왕국의 녹슬지 않는 검
+item.rustless_sword.flavor,칼날에 입김을 불어도 흐려지지 않는다. 무슨 쇠인지는 대장장이도 모른다.
+item.throwing_knives.name,투척용 나이프
+item.throwing_knives.line_text,무뢰배: 도망 발로 물러날 때 선두의 적에게 3 피해
+item.throwing_knives.flavor,"칼집에 여섯 자루. 수가 안 맞게 되면, 주우러 돌아갈 틈이 있느냐의 문제다."
+item.sword_cane.name,지팡이 칼
+item.sword_cane.line_text,무뢰배: 기술 「발도술」은 【배후】라면 2배
+item.sword_cane.flavor,지팡이를 짚은 노인처럼 보인다. 그렇게 보이는 동안은 아직 안전하다.
+item.sword_cane.skill.name,발도술
+item.bloody_dagger.name,피투성이 단검
+item.bloody_dagger.line_text,무뢰배: 【배후】 공격의 피해가 추가로 50% 늘어난다
+item.bloody_dagger.drawback,주인이 받는 공격 피해가 25% 늘어난다
+item.bloody_dagger.flavor,닦고 또 닦아도 칼날 홈에 붉은 것이 남는다. 누구의 피인지는 이제 모른다.
+item.sapper_hammer.name,공병의 망치
+item.sapper_hammer.line_text,공병: 주인이 놓는 울타리의 HP가 20% 늘어난다
+item.sapper_hammer.flavor,말뚝을 박기 위한 망치. 사람 머리에도 똑같이 듣는다.
+item.siege_pick.name,공성 곡괭이
+item.siege_pick.line_text,공병: 기술로 울타리를 세운다
+item.siege_pick.flavor,성벽 돌을 하나씩 빼내기 위한 물건. 급할 때는 울타리도 된다.
+item.siege_pick.skill.name,급조 울타리
+item.iron_bear_trap.name,철제 큰 덫
+item.iron_bear_trap.line_text,공병: 주인이 설치하는 함정의 피해가 2배
+item.iron_bear_trap.drawback,주인의 최대 HP가 20% 줄어든다
+item.iron_bear_trap.flavor,곰을 잡기 위한 덫. 짊어지고 걸으면 어깨가 먼저 나간다.
+item.survey_staff.name,측량 지팡이
+item.survey_staff.line_text,공병: 주인의 함정이 발동하면 그 적에게 취약 1
+item.survey_staff.flavor,"눈금이 새겨져 있다. 어디에 함정을 두면 밟는지, 지팡이가 안다."
+item.team_sword.name,한 벌 검
+item.team_sword.flavor,같은 대장장이가 같은 날 열 자루를 벼렸다. 나란히 휘두르면 소리가 맞는다.
+item.chase_spear.name,추격 창
+item.chase_spear.flavor,무너진 대열에 한 걸음 더. 이 창은 그 한 걸음만큼 길다.
+item.banner_spear.name,깃대 창
+item.banner_spear.flavor,깃발을 떼면 그냥 긴 창. 깃발을 달면 다섯 명 몫의 창.
+item.hunter_shortbow.name,사냥꾼의 단궁
+item.hunter_shortbow.flavor,"약해진 사냥감부터 노려라, 사냥꾼은 그렇게 배운다. 사람도 같다고는 배우지 않는다."
+item.ambush_bow.name,매복 활
+item.ambush_bow.flavor,덤불 속에서 당길 수 있도록 활도 시위도 짧다. 들키면 이미 늦다.
+item.chipped_axe.name,이 빠진 도끼
+item.chipped_axe.flavor,이 빠진 날은 살에 파고든다. 주인도 어딘가 빠져 있는 편이 좋다.
+item.stone_maul.name,돌 깨는 망치
+item.stone_maul.flavor,석공의 망치. 금이 간 곳을 한 번 더 두드린다.
+item.venom_dagger.name,독날 단검
+item.venom_dagger.flavor,칼날에 홈이 파여 있다. 독이 퍼진 곳을 한 번 더 찌르기 위한 홈이다.
+item.comrade_shield.name,동료 방패
+item.comrade_shield.perk_text,블록 카드를 쓰면 양옆의 아군에게도 블록 2
+item.comrade_shield.flavor,옆 사람 어깨까지 덮는 가로로 긴 방패. 혼자 들면 그냥 무겁다.
+item.backstab_dagger.name,배후의 단검
+item.backstab_dagger.flavor,칼날이 손잡이와 반대 방향으로 달려 있다. 정면에서 찌르기에는 맞지 않는다.
+item.boar_spear.name,사냥 창
+item.boar_spear.flavor,창날 아래에 가로대가 있다. 멧돼지가 창을 타고 올라오지 못하도록.
+item.knight_awl.name,기사 잡는 송곳
+item.knight_awl.flavor,판금 이음매에 들어가는 굵기. 그 밖에는 아무 데도 못 쓴다.
+item.rope_maul.name,밧줄 달린 망치
+item.rope_maul.flavor,치켜든 적의 팔에 밧줄째 감는다. 그다음은 당기기만 하면 된다.
+item.repeater.name,연노
+item.repeater.perk_text,여러 번 맞는 공격이라면 한 방마다 +1
+item.repeater.flavor,방아쇠를 당길 때마다 다음 화살이 떨어진다. 조준은 그다음에 생각한다.
+item.first_spear.name,일번창의 창
+item.first_spear.flavor,가장 먼저 적에게 닿은 자의 이름은 남는다. 두 번째의 이름은 남지 않는다.
+item.night_sword.name,야경꾼의 검
+item.night_sword.flavor,잠든 동료를 깨우지 않도록 칼집에 천을 감아 두었다.
+item.guard_knife.name,호신도
+item.guard_knife.flavor,방패 그늘에서 짧게 찌른다. 방패가 없으면 그냥 짧은 칼이다.
+item.cursed_sword.name,저주받은 검
+item.cursed_sword.drawback,주인은 자신의 턴이 끝날 때 HP를 2 잃는다(HP 1에서 멈춘다)
+item.cursed_sword.flavor,든 사람 셋이 연달아 죽었다. 검 탓이라는 사람과 운이라는 사람이 있다.
+item.heavy_maul.name,너무 무거운 대망치
+item.heavy_maul.drawback,주인의 자리 바꾸기에 에너지가 +1 든다
+item.heavy_maul.flavor,내려치기는 쉽다. 들어 올리는 게 한바탕 일이다.
+item.berserker_axe.name,광전사의 도끼
+item.berserker_axe.drawback,주인은 블록 카드를 쓸 수 없다
+item.berserker_axe.flavor,"방패를 버린 남자의 도끼. 버린 건지, 주울 틈이 없었던 건지."
+item.cracked_blade.name,금 간 명검
+item.cracked_blade.drawback,1전투에서 3번 공격하면 그 전투 나머지 동안 추가치가 0
+item.cracked_blade.flavor,이름난 대장장이의 검. 밑동에 머리카락만 한 금이 있다.
+item.layered_plate.name,겹판금
+item.layered_plate.drawback,피로 3. 주인의 자리 바꾸기에 에너지가 +1 든다
+item.layered_plate.flavor,판금 위에 한 장 더. 벗기는 데 사람이 둘 필요하다.
+item.gaudy_armor.name,화려한 갑옷
+item.gaudy_armor.drawback,눈에 띈다: 주인은 항상 도맡기 상태(뗄 수 없다). 자신과 앞뒤 1칸으로의 공격이 향한다
+item.gaudy_armor.flavor,금테에 붉은 술. 적 궁수는 우선 이걸 노린다.
+item.vampire_blade.name,흡혈의 칼날
+item.vampire_blade.perk_text,HP에 들어간 피해의 10%만큼 자신의 HP가 회복된다
+item.vampire_blade.drawback,주인의 최대 HP −10%
+item.vampire_blade.flavor,피를 빤다고들 한다. 칼날이 검붉은 건 손질이 나빠서일 뿐이다.
+item.wrath_axe.name,분노의 큰 도끼
+item.wrath_axe.perk_text,공격을 받을 때마다 이 전투 동안 힘 +1(5까지)
+item.wrath_axe.drawback,주인이 받는 공격 피해 +15%
+item.wrath_axe.flavor,맞을수록 자루를 쥔 손에 힘이 들어간다. 맞지 않아도 되는 자는 들지 않는다.
+item.light_bow.name,가벼운 활
+item.light_bow.perk_text,【화살】 피해 +1
+item.light_bow.drawback,공격 피해 −2
+item.light_bow.flavor,아이도 당길 수 있다. 그만큼 화살도 아이 힘으로 날아간다.
+item.chain_shield.name,사슬 방패
+item.chain_shield.drawback,주인의 공격 피해 −2
+item.chain_shield.flavor,팔에 사슬로 감는다. 떨어뜨리지는 않지만 휘두를 수도 없다.
+item.long_spear.name,너무 긴 창
+item.long_spear.drawback,주인이 선두에 있으면 공격 피해가 절반
+item.long_spear.flavor,뒤에서라면 세 명 너머까지 닿는다. 앞에 나서면 창끝 안쪽으로 파고든다.
+item.borrowed_blade.name,빌린 명검
+item.borrowed_blade.drawback,전투마다 대여료 골드 5(낼 수 없으면 빚)
+item.borrowed_blade.flavor,주인 가문의 문장이 새겨져 있다. 돌려줄 날은 아직 정하지 않았다.
+item.old_banner_spear.name,옛 군기의 창
+item.old_banner_spear.perk_text,전투 시작에 전원에게 힘 1
+item.old_banner_spear.drawback,주인의 공격 피해 −3
+item.old_banner_spear.flavor,어느 나라 깃발인지는 이제 모른다. 그래도 치켜들면 모두가 허리를 편다.
+item.heavy_cloak.name,무거운 외투
+item.heavy_cloak.drawback,피로 1
+item.heavy_cloak.flavor,비를 머금으면 갑옷보다 무거워진다. 화살도 잘 머금는다.
+item.patron_armor.name,고용주의 갑옷
+item.patron_armor.perk_text,전투 시작에 자신에게 블록 6
+item.patron_armor.drawback,주인의 일당 +50%
+item.patron_armor.flavor,고용주가 입을 예정이던 갑옷. 입은 자는 고용주 같은 얼굴로 일당을 조른다.
+item.sacrifice_amulet.name,제물의 목걸이
+item.sacrifice_amulet.perk_text,동료가 쓰러질 때마다(★에 따라 증감) 이 전투 동안 전원에게 힘 3
+item.sacrifice_amulet.drawback,장갑 0. 주인의 최대 HP −15%
+item.sacrifice_amulet.flavor,쓰러진 자의 수만큼 구슬을 꿰는 끈. 끈은 아직 길다.
+item.lender_maul.name,대금업자의 망치
+item.lender_maul.perk_text,"주인이 마무리하면 골드 +8(이 전투 2번째 +12, 3번째부터 +16)"
+item.lender_maul.drawback,공격 피해 −2
+item.lender_maul.flavor,빚 받으러 갔다 오는 길에 겸사겸사 쓴다. 어느 일이든 두드리면 나온다.
+item.butcher_knife.name,도축인의 식칼
+item.butcher_knife.perk_text,주인이 짐승·용을 쓰러뜨리면 소재가 반드시 1개 떨어진다
+item.butcher_knife.drawback,공격 피해 −1
+item.butcher_knife.flavor,뼈와 살 사이를 망설임 없이 지나간다. 망설이는 건 상대가 살아 있을 때뿐.
+item.beggar_staff.name,거지의 지팡이
+item.beggar_staff.perk_text,주인의 일당이 0
+item.beggar_staff.drawback,공격 피해 −3
+item.beggar_staff.flavor,이걸 들고 있으면 아무도 돈을 조르지 않는다. 조르는 쪽으로 보이니까.
+item.drill_sword.name,교관의 목검
+item.drill_sword.perk_text,전투에서 이기면 용병단의 ★1·★2 전원에게 전공 +1
+item.drill_sword.drawback,공격 피해 −3
+item.drill_sword.flavor,신병의 등을 치기 위한 검. 적의 등도 일단은 칠 수 있다.
+item.pilgrim_staff.name,순례자의 지팡이
+item.pilgrim_staff.perk_text,전투에서 이기면 살아 있는 전원의 HP가 최대 HP의 3% 회복된다
+item.pilgrim_staff.drawback,공격 피해 −2
+item.pilgrim_staff.flavor,끝에 방울이 달려 있다. 울릴 때마다 누군가가 조금 편해진다고 순례자는 말한다.
+item.appraiser_dagger.name,감정사의 단검
+item.appraiser_dagger.perk_text,주인이 마무리한 적이 물건을 떨어뜨리면 30% 확률로 그 등급이 1단계 오른다
+item.appraiser_dagger.drawback,공격 피해 −1
+item.appraiser_dagger.flavor,칼자루 끝에 작은 확대경이 달려 있다. 칼날보다 그쪽을 더 자주 쓴다.
+item.bard_bow.name,이야기꾼의 활
+item.bard_bow.perk_text,주인이 정예를 쓰러뜨리면 명성 +3. 그 공적은 주점의 소문이 되기 쉽다
+item.bard_bow.drawback,공격 피해 −2
+item.bard_bow.flavor,쏠 때마다 시위가 노래한다. 노래 속에서는 언제나 두 배의 적을 쓰러뜨린다.
+item.gambler_dagger.name,도박꾼의 단검
+item.gambler_dagger.perk_text,"주인이 마무리하면 50%로 골드 +15, 50%로 골드 −5"
+item.gambler_dagger.drawback,공격 피해 −1
+item.gambler_dagger.flavor,자루 속에 주사위가 두 개 들어 있다. 찌를 때마다 달그락거린다.
+item.changer_scale.name,환전상의 저울
+item.changer_scale.perk_text,주인이 용병단에 있으면 마을에서 파는 값이 10% 늘어난다
+item.changer_scale.drawback,공격 피해 −2
+item.changer_scale.flavor,접시로 때리는 것보다 접시에 올리는 게 돈이 된다.
+item.recruit_drum.name,모병의 북
+item.recruit_drum.perk_text,주인이 용병단에 있으면 야영의 고용 후보가 1명 늘어난다
+item.recruit_drum.drawback,공격 피해 −3
+item.recruit_drum.flavor,두드리면 배고픈 젊은이들이 모여든다. 적은 모여들지 않는다.
+item.grave_spade.name,무덤꾼의 삽
+item.grave_spade.perk_text,"주인이 마무리한 적이 20% 확률로 골드 10을 떨어뜨린다(이 전투 2번째 15, 3번째부터 20)"
+item.grave_spade.drawback,공격 피해 −2
+item.grave_spade.flavor,묻기 전에 품을 살핀다. 무덤꾼의 오랜 규칙이다.
+item.apothecary_knife.name,약사의 작은 칼
+item.apothecary_knife.perk_text,주인이 용병단에 있으면 휴식처 「쉰다」의 회복이 10% 늘어난다
+item.apothecary_knife.drawback,공격 피해 −2
+item.apothecary_knife.flavor,약초를 써는 칼날. 사람을 썰기에는 너무 짧다.
+item.guide_staff.name,길잡이의 지팡이
+item.guide_staff.perk_text,주인이 용병단에 있으면 2칸 앞까지의 사건과 보물상자 내용이 지도에 보인다
+item.guide_staff.drawback,공격 피해 −2
+item.guide_staff.flavor,길 수만큼 눈금이 있다. 어느 길이 가까운지는 지팡이를 세워 쓰러진 쪽이다.
+item.whet_blade.name,연마사의 칼
+item.whet_blade.perk_text,주인이 용병단에 있으면 적이 물건을 떨어뜨릴 확률 +10%
+item.whet_blade.drawback,공격 피해 −2
+item.whet_blade.flavor,베는 것보다 가는 게 능숙하다. 쓰러뜨린 적의 칼붙이까지 갈고 싶어 한다.
+item.decoy_mail.name,대신 맞는 사슬 갑옷
+item.decoy_mail.flavor,고리가 튀어 나가는 소리가 신호가 된다. 동료는 그 소리에 방패를 든다.
+item.wrath_corselet.name,분노의 몸통 갑옷
+item.wrath_corselet.flavor,몸통 갑옷이 깨지면 더 지킬 것은 없다. 그다음은 때릴 뿐이다.
+item.runner_leather.name,도망 발의 가죽 갑옷
+item.runner_leather.flavor,걸쇠 하나로 벗겨진다. 벗어 던지고 도망치기 위한 갑옷이다.
+item.smoke_padding.name,연기 충전재
+item.smoke_padding.flavor,충전재는 적신 재와 유황. 찢어지면 사레가 들린다. 적도 이쪽도.
+item.patched_armor.name,기운 갑옷
+item.patched_armor.flavor,기운 곳 위에 또 기운 곳. 원래 갑옷이 어느 것이었는지는 이제 모른다.
+item.smith_apron.name,대장장이의 앞치마
+item.smith_apron.flavor,불똥에는 익숙하다. 다시 두드려 고치는 데도 익숙하다.
+item.mossy_armor.name,이끼 낀 낡은 갑옷
+item.mossy_armor.flavor,전장 터에서 주웠다. 전 주인의 몫까지 아직 싸우고 싶어 한다.
+item.vanguard_plate.name,선봉의 흉갑
+item.vanguard_plate.flavor,앞에서 보면 두껍다. 뒤에서 보면 얇은 판 한 장뿐이다.
+item.rearguard_cloak.name,후위의 외투
+item.rearguard_cloak.flavor,자락이 길어 윤곽이 흐려진다. 맨 뒤에서 흔들리고 있으면 몸이 어디 있는지 모른다.
+item.middle_lamellar.name,한가운데의 찰갑
+item.middle_lamellar.flavor,앞 사람과 뒷사람 사이에 끼어 겨우 모양이 잡히는 갑옷이다.
+item.bearer_pauldron.name,방패잡이의 어깨받이
+item.bearer_pauldron.flavor,한쪽만 몹시 두껍다. 늘 옆 사람 쪽으로 향하게 입는다.
+item.padded_jack.name,솜 누빈 동의
+item.padded_jack.flavor,칼날은 솜에 먹힌다. 화살은 그렇지 않다.
+item.great_cloak.name,커다란 외투
+item.great_cloak.flavor,펼치면 천막만 하다. 화살은 천 어딘가에 꽂혀 멈춘다.
+item.reinforced_armor.name,보강 갑옷
+item.reinforced_armor.flavor,이음매에 쇠띠를 두 겹 감았다. 부수러 온 망치가 튕겨 나간다.
+item.thick_leather.name,두꺼운 가죽 동의
+item.thick_leather.flavor,소 세 마리 몫의 가죽을 겹쳤다. 독날도 살갗까지는 닿지 않는다.
+item.iron_helm.name,철투구
+item.iron_helm.flavor,머리를 맞아도 종 안에 있는 듯한 소리가 날 뿐이다.
+item.bloody_vest.name,피투성이 동의
+item.bloody_vest.flavor,피를 머금고 굳는다. 마르면 판자 같다.
+item.matched_garb.name,한 벌 전투복
+item.matched_garb.flavor,같은 색을 넷 이상이 입으면 적이 수를 잘못 센다.
+item.combo_gauntlet.name,연계의 건틀릿
+item.combo_gauntlet.flavor,동료의 움직임에 맞춰 팔이 저절로 올라간다. 그렇게 길들여진 건틀릿이다.
+item.light_breastplate.name,가벼운 흉갑
+item.light_breastplate.flavor,몸 가볍게 자리를 바꿀 수 있도록 등판을 떼어 냈다.
+item.travel_cloak.name,여행 외투
+item.travel_cloak.perk_text,주인이 용병단에 있으면 휴식처 「쉰다」의 회복이 10% 늘어난다
+item.travel_cloak.flavor,밤에는 담요가 된다. 모닥불 옆에서 모두가 차례로 빌려 간다.
+item.old_clothes.name,헌 옷
+item.old_clothes.perk_text,주인의 일당이 25% 싸다
+item.old_clothes.flavor,이걸 입고 있으면 일당 얘기를 해도 세게 나갈 수 없다.
+item.merchant_coat.name,상인의 웃옷
+item.merchant_coat.perk_text,주인이 용병단에 있으면 마을에서 파는 값이 5% 오른다
+item.merchant_coat.flavor,만듦새가 좋다. 이걸 입고 값을 부르면 상인이 한발 물러선다.
+item.cursed_chain.name,저주의 사슬
+item.cursed_chain.drawback,주인은 자신의 턴이 끝날 때 HP를 1 잃는다(HP 1에서 멈춘다)
+item.cursed_chain.flavor,사슬이 살에 파고든다. 풀려고 하면 더 파고든다.
+item.vain_armor.name,허세의 갑주
+item.vain_armor.drawback,주인의 일당 +50%
+item.vain_armor.flavor,"닦고, 기름칠하고, 또 닦는다. 싸우는 시간보다 손질하는 시간이 더 길다."
+item.thorn_cloak.name,가시 외투
+item.thorn_cloak.drawback,장갑 8. 주인의 자리 바꾸기에 에너지가 +1 든다
+item.thorn_cloak.flavor,누가 껴안을 걱정은 없다. 동료도 껴안지 않는다.
+item.bear_cloak.name,곰가죽 외투
+item.bear_cloak.drawback,피로 1. 주인의 원거리 공격 피해 −2
+item.bear_cloak.flavor,곰은 이걸 입고 겨울을 났다. 사람이 입으면 팔이 올라가지 않는다.
+item.blunt_sword.name,날 죽인 검
+item.blunt_sword.perk_text,주인의 공격은 항복할 수 있는 마지막 1체를 HP 1에서 멈춘다
+item.blunt_sword.flavor,날을 뭉갠 연습용 검. 생포 일에는 이게 제일 잘 팔린다.
+item.cudgel.name,곤봉
+item.cudgel.perk_text,주인의 공격은 항복할 수 있는 마지막 1체를 HP 1에서 멈춘다
+item.cudgel.flavor,떡갈나무 옹이를 그대로 남긴 몽둥이. 뼈는 부러져도 목은 떨어지지 않는다.
+item.bronze_sword.name,청동검
+item.bronze_sword.drawback,장갑을 가진 적에게는 피해 추가치가 +0
+item.bronze_sword.flavor,녹청 아래에서 아직 칼날 선이 드러난다. 쇠 갑옷에는 이가 서지 않는다.
+item.grave_dagger.name,부장품 단검
+item.grave_dagger.flavor,죽은 자의 가슴에 놓여 있었다. 다친 자의 손에 잘 붙는다.
+item.rusted_axe.name,녹슨 전투 도끼
+item.rusted_axe.flavor,날의 녹이 상처를 썩힌다. 갈지 않는 편이 낫다고 무덤꾼은 말한다.
+item.bone_bow.name,뼈 활
+item.bone_bow.flavor,짐승 뼈를 아교로 이은 활. 첫 화살은 강하다. 두 번째부터는 삐걱거린다.
+item.heavy_hauberk.name,무거운 사슬 갑옷
+item.heavy_hauberk.drawback,주인의 자리 바꾸기에 에너지가 +1 든다
+item.heavy_hauberk.flavor,요즘 사슬 갑옷의 두 배 무게가 있다. 옛 전사는 어깨가 달랐다.
+item.chieftain_spear.name,족장의 창
+item.chieftain_spear.flavor,족장은 전사한 자의 수만큼 창끝에 표시를 새겼다. 표시는 자루 중간까지 이어진다.
+item.barrow_shield.name,무덤지기의 방패
+item.barrow_shield.perk_text,아군이 쓰러졌을 때(★에 따라 증감) 전원에게 블록 12(1전투에 1번)
+item.barrow_shield.flavor,무덤 입구에 세워져 있었다. 쓰러진 자 앞에 먼저 서는 방패다.
+item.death_shroud.name,수의
+item.death_shroud.perk_text,쓰러질 일격을 받아도 HP 1로 남는다(1전투에 1번)
+item.death_shroud.flavor,죽은 자에게 입히는 흰 옷. 한 번 죽은 것으로 쳐 준다고 옛 노래는 말한다.
+item.ancient_king_sword.name,고왕의 검
+item.ancient_king_sword.skill.name,선조의 이름 외치기
+item.ancient_king_sword.flavor,자루에 아홉 대 족장의 이름이 새겨져 있다. 열 번째 자리는 비워 두었다.
+item.bone_greatbow.name,뼈 대궁
+item.bone_greatbow.skill.name,죽은 자의 화살
+item.bone_greatbow.flavor,사람 뼈가 아니라고 활장이는 우긴다. 시위를 걸 때마다 무덤의 냉기가 손가락에 옮는다.
+item.golden_mask.name,황금 가면
+item.golden_mask.perk_text,주인을 때린 적에게 그때마다 약화 1
+item.golden_mask.flavor,죽은 족장의 얼굴에 박혀 있었다. 쓰면 덤벼드는 자의 팔이 둔해진다.
+item.martyr_mail.name,순사자의 사슬 갑옷
+item.martyr_mail.perk_text,아군이 쓰러질 때마다(★에 따라 증감) 그 전투 동안 장갑 +16
+item.martyr_mail.flavor,족장과 함께 묻힌 시종의 것. 한 명 쓰러질 때마다 고리가 조여든다.
+item.keep_mail.name,성지기의 사슬 갑옷
+item.keep_mail.skill.name,성벽이 된다
+item.keep_mail.flavor,성문 안쪽에서 사십 년. 한 번도 문을 뚫리지 않은 남자의 것.
+item.hunter_leather.name,사냥꾼의 가죽 갑옷
+item.hunter_leather.skill.name,몸을 숨긴다
+item.hunter_leather.flavor,덤불 색으로 물들였다. 사냥감에게도 적에게도 좀처럼 들키지 않는다.
+item.monk_robe.name,수도복
+item.monk_robe.skill.name,기도의 틈
+item.monk_robe.flavor,안감에 기도문이 수놓아져 있다. 읽을 수 있는 자는 이제 드물다.
+item.knight_plate.name,기사의 판금 갑옷
+item.knight_plate.drawback,주인의 자리 바꾸기에 에너지가 +1 든다
+item.knight_plate.skill.name,대신 나서기
+item.knight_plate.flavor,주군 앞에 서기 위한 갑옷. 무게는 맹세의 무게라고 한다.
+item.scarred_cuirass.name,상처투성이 몸통 갑옷
+item.scarred_cuirass.skill.name,필사적 발악
+item.scarred_cuirass.flavor,상처 수만큼 주인이 살아남았다. 새 상처를 꺼리지 않는다.
+item.spiked_pauldron.name,가시 달린 어깨받이
+item.spiked_pauldron.skill.name,가시 반격
+item.spiked_pauldron.flavor,어깨로 받고 어깨로 돌려준다. 때린 주먹이 훨씬 아프다.
+item.captain_cloak.name,장수의 외투
+item.captain_cloak.skill.name,호령
+item.captain_cloak.flavor,이걸 걸치면 목소리가 멀리까지 간다. 이상하게도 모두가 돌아본다.
+item.iron_gauntlet.name,철 건틀릿
+item.iron_gauntlet.skill.name,붙잡기
+item.iron_gauntlet.flavor,내리치는 칼날을 그대로 붙잡아 멈춘 자가 있다고 한다.
+item.quilted_jack.name,솜옷 동의
+item.quilted_jack.flavor,겉보기엔 천이지만 칼날이 잘 들지 않는다. 겨울엔 따뜻하다.
+item.stud_jerkin.name,징 박은 동의
+item.stud_jerkin.flavor,징 머리가 바깥을 향하고 있다. 누가 껴안을 걱정은 없다.
+item.snow_cloak.name,설국의 모피 외투
+item.snow_cloak.flavor,남쪽에서는 더워서 입고 있을 수 없다. 북쪽으로 가면 손에서 놓을 수 없게 된다.
+item.old_hauberk.name,낡은 사슬 갑옷
+item.old_hauberk.flavor,여러 사람의 손을 거쳐 왔다. 어디가 끊어져도 대장장이가 바로 이을 수 있다.
+item.leather_cap.name,가죽 투구
+item.leather_cap.flavor,철투구만큼 지켜 주지는 않는다. 그래도 한 번쯤은 머리를 구한다.
+item.scale_cuirass.name,비늘 몸통 갑옷
+item.scale_cuirass.flavor,작은 쇳조각을 물고기 비늘처럼 겹쳐 두었다. 화살이 미끄러진다.
+item.captain_cuirass.name,용병대장의 몸통 갑옷
+item.captain_cuirass.flavor,부하가 많을수록 대장은 앞에 나서지 않아도 된다. 그래도 입는다.
+item.black_leather.name,검게 물들인 가죽 갑옷
+item.black_leather.flavor,새벽 전 습격을 위해 물들였다. 낮에는 그냥 검은 갑옷.
+item.layered_tunic.name,껴입은 동의
+item.layered_tunic.flavor,한 장 찢어져도 아래에 한 장 더. 마지막 한 장은 속옷이지만.
+item.pilgrim_robe.name,순례자의 동의
+item.pilgrim_robe.flavor,성지까지 걸어서 간 자의 옷. 상처가 조금 빨리 낫는다고 한다.
+item.lone_gear.name,외로운 늑대의 갑옷
+item.lone_blade.name,외로운 늑대의 검
+item.lone_blade.flavor,무리를 떠난 뒤로 칼을 가는 건 자신뿐이 되었다.
+item.kind_name.sword,검
+item.kind_name.spear,창
+item.kind_name.bow,활
+item.kind_name.axe,도끼
+item.kind_name.mace,망치
+item.kind_name.dagger,단검
+item.kind_name.shield,방패
+item.kind_text.sword,특기: 방어 없는 적에게 +{n}
+item.kind_text.spear,특기: 【움직여진】 적에게 +{n}
+item.kind_text.bow,특기: 자신이 대열 맨 뒤라면 +{n}(첫 한 방만)
+item.kind_text.axe,특기: 장갑이나 블록이 남은 적에게 +{n}
+item.kind_text.mace,특기: 울타리·함정·화약통이 전장에 있으면 +{n}
+item.kind_text.dagger,특기: 【배후】라면 +{n}
+item.kind_text.shield,특기: 선두라면 블록 카드의 블록 +{n}
+item.once_note,(1턴에 1번)
+item.cond.combo.0,【연계】라면
+item.cond.combo.1,【연계】
+item.cond.moved.0,【움직여진】 적에게
+item.cond.moved.1,【움직여짐】
+item.cond.five.0,【5명 이상】이라면
+item.cond.five.1,【5명 이상】
+item.cond.weak.0,【약화】된 적에게
+item.cond.weak.1,【약화】
+item.cond.hidden.0,자신이 은신 중이거나 회피를 가지고 있으면
+item.cond.hidden.1,(은신이나 회피)
+item.cond.wounded.0,자신의 HP가 절반 이하라면
+item.cond.wounded.1,(HP 절반 이하)
+item.cond.flinched.0,【경직된】 적에게
+item.cond.flinched.1,【경직】
+item.cond.poison.0,【독】에 걸린 적에게
+item.cond.poison.1,【독】
+item.cond.behind.0,【배후】라면
+item.cond.behind.1,【배후】
+item.cond.beast.0,짐승 적에게
+item.cond.beast.1,(짐승)
+item.cond.armored.0,장갑을 가진 적에게
+item.cond.armored.1,(장갑을 가진 적)
+item.cond.winding.0,힘을 모으는 적에게
+item.cond.winding.1,(모으기)
+item.cond.first_turn.0,전투의 첫 턴에는
+item.cond.first_turn.1,(첫 턴)
+item.cond.full_hp.0,HP가 가득 찬 적에게
+item.cond.full_hp.1,(HP 가득 찬 적)
+item.cond.block.0,자신이 【블록】을 가지고 있으면
+item.cond.block.1,【블록】
+item.cond.fallen.0,이 전투에서 아군이 쓰러졌다면(★에 따라 증감)
+item.cond.fallen.1,(아군이 쓰러짐)
+supply.rarity.start,상질
+supply.rarity.normal,보통
+supply.rarity.rare,상질
+supply.rarity.epic,명품
+supply.rarity.boss,일품
+supply.rarity.guild,일품
+supply.rarity.old,유물
+supply.rarity.duel,일품
+supply.rarity.curse,재앙
+supply.rarity.barrow,명품
+supply.mark.start,·채비
+supply.mark.boss,·중간 보스의 전리품
+supply.mark.guild,·용병 조합
+supply.mark.old,·옛 왕국
+supply.mark.duel,·일기토
+supply.mark.barrow,·무덤의 물건
+supply.company_banner.name,단기
+supply.company_banner.text,전투 시작에 전원이 최대 HP의 10%만큼 블록을 얻는다
+supply.cauldron.name,큰 솥
+supply.cauldron.text,전투에서 이길 때마다 전원의 HP가 최대 HP의 5% 회복된다
+supply.ledger.name,장부
+supply.ledger.text,전투 보수 골드가 20% 늘어난다
+supply.medicine_chest.name,약상자
+supply.medicine_chest.text,사건·보물상자·마을 목적지에 들어갈 때마다 전원의 HP가 최대 HP의 3% 회복된다
+supply.wagon.name,짐마차
+supply.wagon.text,자리 바꾸기가 1턴에 1번 무료가 된다
+supply.big_cart.name,큰 수레
+supply.big_cart.text,교역품을 10개까지 실을 수 있다(보통은 6)
+supply.wooden_sword.name,훈련용 목검
+supply.wooden_sword.text,★1~2 용병은 살아남았을 때의 전공이 +1
+supply.grindstone.name,숫돌대
+supply.grindstone.text,"전투의 첫 턴, 전원의 공격 피해가 20% 늘어난다"
+supply.watch_horn.name,망보기 뿔피리
+supply.watch_horn.text,"전투의 첫 턴, 카드를 2장 더 뽑는다"
+supply.worn_manual.name,닳도록 읽은 병법서
+supply.worn_manual.text,뽑을 더미를 다시 섞을 때마다 1장 뽑는다(1턴에 1번)
+supply.flint.name,부싯돌
+supply.flint.text,에너지를 1 이상 남기고 턴을 끝내면 다음 턴에 1장 더 뽑는다
+supply.courier_horse.name,전령의 말
+supply.courier_horse.text,자신의 턴에 3장째 카드(누구 것이든)를 썼을 때 1장 뽑는다
+supply.watchtower.name,망루
+supply.watchtower.text,턴이 끝날 때 손패를 1장 골라 보류할 수 있다(쓸 때까지 손패에 남는다)
+supply.big_pack.name,큰 배낭
+supply.big_pack.text,매 턴 카드를 1장 더 뽑는다
+supply.drover_whip.name,독전의 채찍
+supply.drover_whip.text,매 턴 에너지 +1. 자신의 턴이 끝날 때 선두 용병이 최대 HP의 10%를 잃는다(막을 수 없다)
+supply.spare_tent.name,예비 천막
+supply.spare_tent.text,휴식처 「쉰다」의 회복이 최대 HP의 30%에서 45%가 된다
+supply.shield_rack.name,방패 걸이
+supply.shield_rack.text,방패 계통 용병은 전투 시작 시 장갑이 20% 많다
+supply.spear_rack.name,창 거치대
+supply.spear_rack.text,창 계통 용병은 공격 피해가 10% 늘어난다
+supply.quiver_bundle.name,화살통 다발
+supply.quiver_bundle.text,활 계통 용병은 전투 시작 시 조준 2를 얻는다
+supply.whetstone_box.name,숫돌 상자
+supply.whetstone_box.text,모든 용병의 전투마다 첫 공격이 갑옷 분쇄가 된다
+supply.bandage_roll.name,붕대 묶음
+supply.bandage_roll.text,HP가 절반 이하가 된 용병은 최대 HP의 10%를 회복한다(1명 1전투에 1번)
+supply.scout_dog.name,정찰견
+supply.scout_dog.text,지도의 사건 칸 중 드문 사건이 금색으로 보인다
+supply.haggle_scale.name,흥정 저울
+supply.haggle_scale.text,마을 물건이 15% 싸진다
+supply.loot_sack.name,전리품 자루
+supply.loot_sack.text,마지막에 쓰러뜨린 적 외의 적이 장비나 소재를 떨어뜨릴 확률 +15%(전투 시작과 떨어뜨린 직후의 확률에)
+supply.iron_wedge.name,쇠쐐기
+supply.iron_wedge.text,선두 용병은 날아가지 않는다
+supply.mail_scraps.name,사슬 갑옷 자투리
+supply.mail_scraps.text,장갑이 0이 된 용병은 즉시 최대 HP의 10%만큼 블록을 얻는다(1명 1전투에 1번)
+supply.gambling_tiles.name,노름패
+supply.gambling_tiles.text,확률이 붙은 선택지의 성공 확률이 10% 늘어난다
+supply.key_ring.name,열쇠 꾸러미
+supply.key_ring.text,보물상자를 열 때마다 골드 40도 받는다
+supply.maul_head.name,대망치 머리
+supply.maul_head.text,단발 공격(1번만 맞는 공격)의 피해가 20% 늘어난다
+supply.thick_cloak.name,두꺼운 외투
+supply.thick_cloak.text,선두 용병에게 견고 1(받는 공격 피해를 한 방마다 1 줄인다)
+supply.banner_pole.name,단기의 깃대
+supply.banner_pole.text,"용병단이 4명 이상이면 전투의 첫 턴, 전원이 블록 3을 얻는다"
+supply.stew_pot.name,배식용 큰 솥
+supply.stew_pot.text,용병단이 4명 이상이면 전투에서 이길 때마다 살아 있는 전원의 HP가 최대 HP의 5% 회복된다
+supply.long_tent.name,긴 천막
+supply.long_tent.text,용병단이 4명 이상이면 휴식처 「쉰다」의 회복이 최대 HP의 10% 늘어난다
+supply.master_letter.name,사범 소개장
+supply.master_letter.text,마을 수련장의 후보를 마을 하나당 1번 무료로 교체할 수 있다
+supply.capture_rope.name,포승줄
+supply.capture_rope.text,적이 항복하는 HP가 +5
+supply.capture_rope.flavor,매듭이 풀수록 조여든다. 관리가 쓰는 매듭법이다.
+supply.first_spear_flag.name,일번창의 깃발
+supply.first_spear_flag.text,"모든 용병이, 그 턴에 자신이 처음 쓰는 공격이 단발이면 피해가 30% 늘어난다"
+supply.siege_lore.name,공성의 소양
+supply.siege_lore.text,코스트 2 이상의 공격은 견고를 무시한다
+supply.layered_shield.name,겹판 방패
+supply.layered_shield.text,전원에게 견고 1(받는 공격 피해를 한 방마다 1 줄인다)
+supply.abatis.name,녹채
+supply.abatis.text,선두 용병은 전투 시작 시 가시를 얻는다(그 용병의 단계 1~5에 따라 2 / 3 / 4 / 5 / 6)
+supply.repeater_plan.name,연노 설계도
+supply.repeater_plan.text,자신의 턴마다 용병단의 첫 원거리 공격(누구 것이든)이 한 번 더 맞는다. 두 번째 피해는 절반
+supply.pike_bundle.name,장창 다발
+supply.pike_bundle.text,사거리 2 카드의 공격 피해가 20% 늘어난다
+supply.battering_ram.name,파성추
+supply.battering_ram.text,장갑이 남아 있는 적에게 주는 피해가 30% 늘어난다
+supply.shadow_cloak.name,그림자 외투
+supply.shadow_cloak.text,전투 시작 시 맨 뒤의 용병이 회피 1을 얻는다
+supply.fitting_kit.name,개조 도구 상자
+supply.fitting_kit.text,강적이 떨어뜨리는 개조가 2개가 된다
+supply.elite_necklace.name,정예 사냥 목걸이
+supply.elite_necklace.text,정예에게 주는 피해가 20% 늘어난다. 정예를 쓰러뜨리면 골드 40(1턴에 1번)
+supply.field_hospital.name,야전 병원 천막
+supply.field_hospital.text,전투에서 이길 때마다 HP 비율이 가장 낮은 용병이 최대 HP의 15%를 회복한다
+supply.drill_manual.name,교련서
+supply.drill_manual.text,승진에 필요한 전공이 모든 단계에서 1 줄어든다
+supply.veteran_oath.name,고참의 맹세
+supply.veteran_oath.text,★4 이상의 용병이 용병단에 있는 동안 전원이 얻는 블록이 10% 늘어난다
+supply.spare_horse.name,예비 말
+supply.spare_horse.text,자리 바꾸기를 한 턴에는 그 뒤 처음 쓰는 카드 1장(누구 것이든)의 코스트가 1 줄어든다
+supply.war_drum.name,군고
+supply.war_drum.text,3턴째부터 3턴마다 에너지 +1
+supply.poison_cask.name,독 통
+supply.poison_cask.text,용병단 누군가가 카드로 거는 독이 모두 +1
+supply.funeral_bell.name,조종
+supply.funeral_bell.text,동료가 쓰러지면(★에 따라 증감) 남은 전원이 그 전투 동안 힘 4를 얻는다
+supply.siege_shield.name,공성 대방패
+supply.siege_shield.text,선두 용병은 자신의 턴 시작 시 최대 HP의 10%만큼 블록을 얻는다
+supply.muster_notice.name,징모 포고문
+supply.muster_notice.text,용병 고용 비용이 20% 싸진다. 고용 후보 교체가 야영마다 1번 무료
+supply.smith_tools.name,종군 대장장이의 도구
+supply.smith_tools.text,전원의 장갑이 전투 시작 시 20% 많다
+supply.tactics_book.name,낡은 전술서
+supply.tactics_book.text,전투마다 처음 뽑을 더미를 다시 섞을 때는 피로가 늘지 않는다
+supply.duty_roster.name,당번표
+supply.duty_roster.text,용병단이 5명 이상이면 매 턴 용병단에서 처음 쓰는 카드(누구 것이든)의 코스트가 1 줄어든다
+supply.matching_cloaks.name,한 벌 외투
+supply.matching_cloaks.text,용병단이 5명 이상이면 전투 시작에 전원의 장갑 +6
+supply.guild_ledger.name,조합의 장부
+supply.guild_ledger.text,용병단이 5명 이상이면 일당이 15% 싸다
+supply.regular_token.name,단골패
+supply.regular_token.text,마을 주점의 면면을 마을 하나당 1번 무료로 교체할 수 있다
+supply.peddler_pass.name,행상인의 통행증
+supply.peddler_pass.text,마을 가게의 물건과 교역 시세를 마을 하나당 1번 무료로 교체할 수 있다(할인 상품도 다시 고른다)
+supply.iron_collar.name,쇠목걸이
+supply.iron_collar.text,포로를 2명까지 데리고 다닐 수 있다(다음 마을에서 둘 다 몸값으로 바뀐다)
+supply.iron_collar.flavor,안쪽에 전 주인의 이름이 새겨져 있다. 지우려 한 흔적도 있다.
+supply.ransom_bond.name,몸값 증서
+supply.ransom_bond.text,몸값이 1.5배
+supply.ransom_bond.flavor,관리의 도장이 셋. 도장마다 조금씩 값을 올려 두었다.
+supply.surgeon_saw.name,군의관의 톱
+supply.surgeon_saw.text,"한 도전에 1번만, 용병이 쓰러질 피해를 HP 1로 버틴다"
+supply.golden_cup.name,황금 잔
+supply.golden_cup.text,정예를 쓰러뜨린 전투에서는 살아남은 전원의 전공이 추가로 +1
+supply.golden_cup.flavor,무덤에서 나온 물건인 듯하다. 닦지 않아도 흐려지지 않는다.
+supply.scout_report.name,척후 보고서
+supply.scout_report.text,전투 시작 시 적 전원에게 취약 1
+supply.general_tent.name,장수의 천막
+supply.general_tent.text,"전투의 첫 턴, 에너지 +2"
+supply.keepsake_box.name,유품 상자
+supply.keepsake_box.text,용병이 쓰러졌을 때 그 카드에 붙어 있던 개조가 짐으로 돌아온다
+supply.unbeaten_shield.name,불패의 대방패
+supply.unbeaten_shield.text,전투마다 선두 용병이 처음 받는 공격 1번을 통째로 무효로 한다
+supply.last_stand_banner.name,사지의 군기
+supply.last_stand_banner.text,"용병단 인원이 상한보다 적을 때, 빈자리 1명당 전원의 공격 피해가 15% 늘어난다"
+supply.piercing_head.name,관통 화살촉
+supply.piercing_head.text,자신의 턴마다 용병단의 첫 공격은 1체에게만 관통이 된다(블록도 장갑도 통과)
+supply.veteran_pot.name,고참병의 솥
+supply.veteran_pot.text,단련에 필요한 전공이 매번 2 줄어든다
+supply.crown_taker.name,왕관 사냥
+supply.crown_taker.text,정예를 마무리한 용병은 최대 HP가 영구히 5% 늘어난다(1명당 5번까지)
+supply.tireless_donkey.name,지칠 줄 모르는 당나귀
+supply.tireless_donkey.text,피로를 뽑으면 버리고 1장 다시 뽑는다(1턴에 1번)
+supply.first_cut_oath.name,첫 칼의 맹세
+supply.first_cut_oath.text,자신의 턴마다 용병단이 처음 쓴 공격 카드(누구 것이든)의 피해가 1.5배. 그 턴의 2장째부터는 10% 줄어든다
+supply.iron_discipline.name,철의 규율
+supply.iron_discipline.text,전원에게 견고 2(받는 공격 피해를 한 방마다 2 줄인다)
+supply.command_drum.name,호령의 북
+supply.command_drum.text,용병단이 5명 이상이면 매 턴 용병단이 처음 쓰는 공격(누구 것이든)의 피해 +4
+supply.head_bag.name,수급 자루
+supply.head_bag.text,보스나 정예를 쓰러뜨릴 때마다 목이 1개 늘어난다. 전투 시작에 목 1개당 전원에게 블록 +2(상한 없음)
+supply.unfallen_line.name,불락의 진
+supply.unfallen_line.text,"전원, 받는 공격 피해가 한 방마다 25% 줄어든다"
+supply.standing_orders.name,상비군의 군율
+supply.standing_orders.text,전원의 장갑이 전투 시작 시 50% 많다. 자신의 턴 시작 시 장갑이 최대의 10% 회복된다
+supply.second_arrow.name,두 번째 화살
+supply.second_arrow.text,자신의 턴마다 용병단이 처음 쓴 카드(누구 것이든)가 한 번 더 발동한다. 두 번째는 피해와 블록이 절반이고 다른 효과는 같다
+supply.muster_writ.name,영주의 모병장
+supply.muster_writ.text,"용병단 상한이 1명 늘어난다(5명까지. 2번 얻을 수 있다). 얻었을 때 3명 중 1명을 무료로 고용할 수 있다(1번째 지도에서 ★2, 2번째부터 ★3). 그 야영에서는 고용 후보를 1번 무료로 교체할 수 있다"
+supply.captured_banner.name,빼앗은 군기
+supply.captured_banner.text,매 턴 에너지 +1
+supply.strategist_map.name,군사의 지도
+supply.strategist_map.text,매 턴 카드를 1장 더 뽑는다. 자리 바꾸기에 에너지가 들지 않는다
+supply.master_anvil.name,명장의 모루
+supply.master_anvil.text,카드 1장에 개조를 2개까지 붙일 수 있다(1명당 카드 4장까지). 얻었을 때 개조를 2개 받는다
+supply.master_anvil.flavor,아무리 두드려도 면이 닳지 않는다. 요즘 대장장이는 같은 것을 벼리지 못한다고 한다.
+supply.death_roll.name,죽은 자의 명부
+supply.death_roll.text,전원의 공격 피해가 20% 늘어난다. 추가로 이 도전에서 쓰러진 용병 1명당 10%(합계 50%까지)
+supply.royal_charter.name,영주의 칙허장
+supply.royal_charter.text,일당이 절반이 된다. 마을에서 사는 물건이 20% 싸진다
+supply.lord_purse.name,영주의 돈주머니
+supply.lord_purse.text,전투 보수 골드가 10% 늘어난다
+supply.muster_call.name,모병 포고
+supply.muster_call.text,용병 고용 비용이 10% 싸진다
+supply.armory_key.name,무기고 열쇠
+supply.armory_key.text,마을에서 사는 장비가 10% 싸진다
+supply.drill_whistle.name,교련 호루라기
+supply.drill_whistle.text,휴식처 「단련한다」의 전공이 +1
+supply.ration_cart.name,식량 수레
+supply.ration_cart.text,일당이 10% 싸진다
+supply.referral_letter.name,주선의 편지
+supply.referral_letter.text,고용 후보 교체가 반값이 된다
+supply.master_blade.name,명장의 한 자루
+supply.master_blade.text,마지막에 쓰러뜨린 적 외의 적이 장비나 소재를 떨어뜨릴 확률 +15%(전투 시작과 떨어뜨린 직후의 확률에)
+supply.loot_rise_line,떨어뜨릴 확률은 떨어뜨리지 않는 적이 나올 때마다 오른다(15% → 30% → 50% → 75% → 100%)
+supply.advance_note.name,가불 증서
+supply.advance_note.text,(계속 효과가 있는 힘은 없다. 그만큼 처음 받는 골드가 크다)
+supply.mender_box.name,수선 도구 상자
+supply.mender_box.text,갑옷 수리비가 20% 싸다
+supply.lord_medkit.name,영주의 약상자
+supply.lord_medkit.text,도구 주머니에 4개까지 들어간다
+supply.guild_license.name,용병 조합 허가장
+supply.guild_license.text,용병단 상한이 1명 늘어난다(5명까지)
+supply.guild_license.flavor,조합 도장이 세 개 찍혀 있다. 하나는 우두머리의 엄지 자국이다.
+supply.warm_stone.name,옛 왕국의 열석
+supply.warm_stone.text,야영에 들어갈 때마다 전원의 HP와 장갑이 가득 찬다
+supply.warm_stone.flavor,쥐면 겨울에도 따뜻하다. 어디서 온 온기인지는 아무도 모른다.
+supply.old_medicine.name,옛 왕국의 의술서
+supply.old_medicine.text,전투에서 쓰러진 용병은 전투 뒤 반드시 HP 1로 돌아온다(몇 번이든. ★는 내려가지 않는다)
+supply.old_medicine.flavor,그림의 절반은 사람 몸속이다. 어떻게 보았는지는 어디에도 적혀 있지 않다.
+supply.old_vault_key.name,옛 왕국의 금고 열쇠
+supply.old_vault_key.text,일당이 들지 않는다(전원 0. 고용 비용은 든다)
+supply.old_vault_key.flavor,어떤 자물쇠에도 맞지 않는다. 그런데 이걸 보여 주면 어느 대금업자든 잠자코 장부를 덮는다.
+supply.old_spyglass.name,옛 왕국의 망원경
+supply.old_spyglass.text,용병단 전원의 사거리가 원거리가 된다(어느 적이든 노릴 수 있다). 적의 회피와 은신을 무시한다
+supply.old_spyglass.flavor,들여다보면 산 너머 새의 눈까지 보인다. 유리에는 이음매가 어디에도 없다.
+supply.old_forge_ember.name,옛 왕국 대장간의 불씨
+supply.old_forge_ember.text,얻었을 때 용병단의 장비(착용 중인 것도 짐도)가 모두 1단계 위 등급이 된다. 앞으로 얻는 장비도 마찬가지(일품까지)
+supply.old_forge_ember.flavor,잿속에서 천 년 동안 타고 있다. 넣은 쇠는 두드리기도 전에 좋은 쇠가 된다.
+supply.old_signal_mirror.name,옛 왕국의 신호 거울
+supply.old_signal_mirror.text,"매 턴 에너지 +2, 손패 +2"
+supply.old_signal_mirror.flavor,흐린 날에도 빛을 되비춘다. 어디로 신호를 보냈는지는 이제 아무도 모른다.
+supply.old_signpost.name,옛 왕국의 이정표
+supply.old_signpost.text,"지도 목적지의 내용이 사건도 보물상자도 모두 보인다. 지도 하나에서 2번, 목적지를 원하는 종류로 바꿀 수 있다(보스와 보스 앞 휴식처는 바꿀 수 없다)"
+supply.old_signpost.flavor,읽을 수 없는 글자로 길이 새겨져 있다. 새겨진 길은 지금의 지도와 조금도 다르지 않다.
+supply.duel_cup.name,연승의 은잔
+supply.duel_cup.text,혼자서 싸우는 전투(일기토·용병단이 1명이 되었을 때)에서 그 용병의 피해와 블록이 50% 늘어난다
+supply.duel_cup.flavor,다섯 이름이 새겨져 있다. 여섯 번째를 새길 자리는 이제 없다.
+supply.dead_whisper.name,죽은 자의 속삭임
+supply.dead_whisper.text,전투 시작에 누군가 1명이 기절한다(뗄 수 없다)
+supply.dead_whisper.flavor,밤새 누군가가 이름을 부르고 있었다. 아무도 자기가 아니라고 한다.
+supply.lullaby_flute.name,옛 왕국의 자장가 피리
+supply.lullaby_flute.text,전투의 처음 2턴 동안 적 전원이 잠든다(아무것도 하지 않는다). 보스 두목도 1턴째만 잠든다
+supply.lullaby_flute.flavor,불면 모르는 가락이 나온다. 누구에게 배웠는지 손가락만이 기억하고 있다.
+supply.ancestor_flute.name,선조의 뼈피리
+supply.ancestor_flute.text,전투 시작에 전원에게 블록 4
+supply.ancestor_flute.flavor,불면 무덤 깊은 곳에서 대답하는 듯한 소리가 돌아온다. 돌아오는 건 아마 메아리다.
+supply.chieftain_horn.name,족장의 뿔잔
+supply.chieftain_horn.text,전투에서 이길 때마다 나눠 줄 전공 +1(한 번의 야영에서 1명당 3까지라는 규칙은 같다)
+supply.chieftain_horn.flavor,승전 때마다 돌려 마신 잔. 가장자리의 이 빠진 곳은 족장의 이 자국이라고 한다.
+supply.gravekeeper_keys.name,묘지기의 열쇠 꾸러미
+supply.gravekeeper_keys.text,불사의 적이 떨어뜨리는 물건(소재·장비·부장품 골드)이 2배
+supply.gravekeeper_keys.flavor,무덤 문은 이제 하나도 열리지 않는다. 열쇠 쪽이 아직 자기 문을 기억하고 있다.
+supply.martyr_tablet.name,순사의 서약판
+supply.martyr_tablet.text,용병이 쓰러지면(★에 따라 증감) 그 전투 동안 나머지 전원에게 힘 3
+supply.martyr_tablet.flavor,족장과 함께 죽겠다고 맹세한 자의 이름이 빼곡히 새겨져 있다. 지워진 이름은 하나도 없다.
+supply.lockpick_ring.name,곁쇠 꾸러미
+supply.lockpick_ring.text,무뢰배의 특성 「손버릇」(전투 시작의 장물)이 2배
+supply.lockpick_ring.flavor,어느 자물쇠에 맞는지는 해 보기 전엔 모른다. 대개 어느 하나는 맞는다.
+supply.black_cloak.name,검은 외투
+supply.black_cloak.text,무뢰배는 전투 시작 시 회피 1을 얻는다
+supply.black_cloak.flavor,밤에 입으면 그림자와 구별이 안 된다. 낮에 입으면 그냥 덥다.
+supply.poison_pot.name,독 단지
+supply.poison_pot.text,무뢰배가 카드로 거는 독이 모두 +2
+supply.poison_pot.flavor,뚜껑에 「열지 마」라고 쓰여 있다. 글을 읽을 줄 아는 자는 용병단에 드물다.
+supply.thief_code.name,도적의 규율
+supply.thief_code.text,무뢰배의 특성 「손버릇」의 장물이 3배. 전투 뒤 적이 떨어뜨리는 물건이 1개 늘어난다\n불리한 점: 얼굴이 알려져 있다. 마을 물건이 25% 비싸다
+supply.thief_code.flavor,"규율은 셋. 동료에게서 훔치지 마라, 잡히지 마라, 잡히면 동료 이름을 대지 마라."
+supply.venom_bracelet.name,독 팔찌
+supply.venom_bracelet.text,무뢰배의 공격은 맞을 때마다 상대에게 독 2(1턴에 1번)\n불리한 점: 무뢰배는 자신의 턴이 끝날 때 독 1을 받는다
+supply.venom_bracelet.flavor,안쪽에 가시가 있다. 찬 손목에서 조금씩 독이 스민다.
+supply.light_shoes.name,가벼운 신
+supply.light_shoes.text,무뢰배의 「도망 발」을 1턴에 2번 쓸 수 있다
+supply.light_shoes.flavor,밑창이 얇다. 돌을 밟으면 아프지만 발소리는 나지 않는다.
+supply.whet_pouch.name,숫돌 주머니
+supply.whet_pouch.text,"무뢰배의, 여러 번 맞는 공격의 첫 한 방 피해 +2"
+supply.whet_pouch.flavor,작은 돌이 여러 개 들어 있다. 칼날 수만큼 있다나.
+supply.spare_timber.name,예비 목재
+supply.spare_timber.text,용병단에 공병이 있으면 전투 시작 시 울타리가 하나 서 있다(HP 6)
+supply.spare_timber.flavor,짐마차 바닥에 늘 실어 둔다. 장작으로 쓰면 공병이 화낸다.
+supply.trap_parts.name,함정 부품 상자
+supply.trap_parts.text,공병의 함정 피해 +3
+supply.trap_parts.flavor,용수철과 톱니와 사슬. 조립법을 아는 자에게만 함정이 된다.
+supply.spare_powder.name,예비 화약
+supply.spare_powder.text,공병의 화약통 피해가 30% 늘어난다
+supply.spare_powder.flavor,젖지 않도록 기름종이로 세 겹 쌌다. 담배는 떨어져서 피워라.
+supply.powder_cart.name,화약 수레
+supply.powder_cart.text,용병단에 공병이 있으면 전투 시작 시 적 전원에게 화약통(10 피해)이 붙는다\n불리한 점: 화약통이 폭발할 때마다 이쪽 선두 용병도 3 피해
+supply.powder_cart.flavor,끄는 말은 늘 안절부절못한다. 말 쪽이 더 잘 안다.
+supply.castle_plans.name,성의 설계도
+supply.castle_plans.text,울타리를 동시에 3개까지 놓을 수 있다. 울타리 HP가 50% 늘어난다\n불리한 점: 울타리가 서 있는 동안 공병의 공격 피해가 30% 줄어든다
+supply.castle_plans.flavor,어느 성의 설계도인지는 적혀 있지 않다. 적으면 목이 날아간다.
+supply.rope_coil.name,밧줄 다발
+supply.rope_coil.text,공병이 울타리를 놓는 카드를 쓰면 1장 뽑는다(1턴에 1번)

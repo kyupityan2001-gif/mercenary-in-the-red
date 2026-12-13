@@ -1,0 +1,1591 @@
+key,ko
+status.vulnerable.name,취약
+status.vulnerable.text,공격으로 받는 피해가 50% 늘어난다.\n걸린 자의 턴이 끝날 때 1 줄어든다.
+status.weak.name,약화
+status.weak.text,공격으로 주는 피해가 33% 줄어든다.\n걸린 자의 턴이 끝날 때 1 줄어든다.
+status.frail.name,쇠약
+status.frail.text,카드로 얻는 블록이 50% 줄어든다.\n걸린 자의 턴이 끝날 때 1 줄어든다.
+status.poison.name,독
+status.poison.text,턴이 시작될 때 HP를 수치만큼 잃는다.\n그 뒤 1 줄어든다. 블록·장갑·견고·회피로는 줄일 수 없다.
+status.charm.name,매혹
+status.charm.text,카드 코스트가 1 늘어난다.\n턴이 끝날 때 1 줄어든다.
+status.aim.name,조준
+status.aim.text,공격 카드의 한 방마다 피해를 수치만큼 늘린다.\n턴이 끝날 때 사라진다. 1장 써도 사라지지 않는다.
+status.focus.name,필살
+status.focus.text,다음에 쓰는 공격 카드 1장의 피해를 2배로 한다.\n쓰면 사라진다.
+status.dodge.name,회피
+status.dodge.text,"받는 공격을 수치만큼의 횟수, 효과째로 무효로 한다.\n1번 막을 때마다 1 줄어든다. 내 턴이 오면 사라진다.\n적도 쓴다(뒤쪽 궁수 등)."
+status.hide.name,은신
+status.hide.text,자신을 노리는 공격을 한 칸 앞의 아군이 대신 받는다.\n내 턴이 오면 사라진다.\n전체 공격과 선두에 있을 때는 막을 수 없다. 은신한 적은 1체를 노리는 공격으로는 노릴 수 없다.
+status.strength.name,힘
+status.strength.text,공격으로 주는 피해가 수치만큼 늘어난다.\n전투 동안 지속된다.
+status.thorns.name,가시
+status.thorns.text,공격을 받을 때마다 상대에게 수치만큼의 피해를 돌려준다.\n전투 동안 지속된다.
+status.steady.name,숨 참기
+status.steady.text,"다음에 쓰는, 한 번만 맞는 공격의 피해를 1.5배로 한다.\n쓰면 사라진다."
+status.brace.name,버티기
+status.brace.text,적의 공격으로 받는 피해를 절반으로 한다.\n내 턴이 오면 사라진다.
+status.daze.name,기절
+status.daze.text,카드와 장비 기술을 이번 턴만 봉한다.\n턴이 끝날 때 사라진다. 자리 바꾸기와 다른 용병의 보호는 받을 수 있다. 직후의 적 차례에는 연달아 기절하지 않는다.
+status.daze.enemy_text,다음 차례의 행동을 멈춘다. 모아 둔 행동은 그다음 차례에 낸다. 【혼절】이 6 쌓였을 때도 기절한다.\n보스 두목에게는 듣지 않는다. 깨어난 뒤 다음에 움직일 때까지는 연달아 기절하지 않는다.
+status.bleed.name,출혈
+status.bleed.text,공격으로 HP를 잃을 때마다 한 방마다 추가로 수치만큼 HP를 잃는다.\n적 차례가 끝날 때 절반이 된다(버림).
+status.dull.name,이 빠짐
+status.dull.text,공격 피해를 한 방마다 수치만큼 줄인다.\n전투 동안 지속된다. 겹치면 늘어난다.
+status.bind.name,속박
+status.bind.text,다음 차례의 공격만 멈춘다.\n모으기·블록·그 밖의 행동은 한다. 보스 두목에게는 듣지 않는다.
+status.spring.name,용수철 반격
+status.spring.text,공격을 받을 때마다 때린 적에게 취약을 수치만큼 건다.\n내 턴이 오면 사라진다.
+status.shroud.name,매장 천
+status.shroud.text,다음에 받는 기절이나 약화를 1번만 막는다.\n막으면 사라진다. 전투 동안 지속된다. 겹쳐도 1까지.
+status.taunt.name,도맡기
+status.taunt.text,자신과 바로 앞·바로 뒤를 노린 공격과 상태 이상을 도맡는다.\n내 턴이 오면 사라진다. 그보다 먼 위치로의 공격과 전체 공격은 막을 수 없다.
+status.short.vulnerable,취약: 받는 피해 +50%
+status.short.weak,약화: 주는 피해 −33%
+status.short.frail,쇠약: 블록 −50%
+status.short.poison,독: 매 턴 HP를 잃는다
+status.short.aim,조준: 턴 중 공격에 추가
+status.short.focus,필살: 다음 공격 2배
+status.short.dodge,회피: 공격을 1번 무효
+status.short.hide,은신: 앞의 아군이 받는다
+status.short.strength,힘: 공격 피해 증가
+status.short.thorns,가시: 공격한 적에게 반격
+status.short.daze,기절: 카드를 쓸 수 없다
+status.short.bleed,출혈: HP를 잃을 때마다 +N
+status.short.dull,이 빠짐: 공격 −N
+status.short.bind,속박: 다음 차례 공격하지 않음
+status.short.spring,용수철 반격: 때린 적에게 취약
+status.short.shroud,매장 천: 기절이나 약화를 막는다
+technique.stand.name,인왕립
+technique.stand.summary,지킨다
+technique.rally.name,고무
+technique.rally.summary,아군을 강하게 한다
+technique.shield_wall.name,방패벽
+technique.shield_wall.summary,전원을 지킨다
+technique.mighty.name,혼신의 일격
+technique.mighty.summary,공격한다
+technique.flurry.name,연격
+technique.flurry.summary,몇 번이고 벤다
+technique.lion.name,사자분신
+technique.lion.summary,자신을 강하게 한다
+technique.skewer.name,꼬치 꿰기
+technique.skewer.summary,공격한다
+technique.vital.name,급소 찌르기
+technique.vital.summary,약하게 만든다
+technique.whirl.name,선회
+technique.whirl.summary,전체를 공격한다
+technique.pike_wall.name,창벽
+technique.pike_wall.summary,공격해 온 적을 되찌른다
+technique.signal.name,진군 신호
+technique.signal.summary,에너지를 늘린다
+technique.aegis.name,비호의 깃발
+technique.aegis.summary,1명이 받는 피해를 절반으로
+technique.sure_shot.name,필중의 화살
+technique.sure_shot.summary,조준을 모아 다음 공격을 빗나가지 않게
+technique.arrow_rain.name,화살비
+technique.arrow_rain.summary,적 전원에게 화살을 퍼붓는다
+technique.rapid.name,속사
+technique.rapid.summary,매 턴 【화살】을 만든다
+technique.cover_fire.name,엄호 사격
+technique.cover_fire.summary,공격하면서 지킨다
+technique.poison_rain.name,독비
+technique.poison_rain.summary,전체를 중독시킨다
+technique.shadow_bind.name,그림자 꿰매기
+technique.shadow_bind.summary,약하게 만든다
+technique.frenzy.name,광란
+technique.frenzy.summary,다칠수록 세게 벤다
+technique.take_down.name,길동무
+technique.take_down.summary,몸을 깎아 크게 벤다
+technique.blood_oath.name,피의 맹세
+technique.blood_oath.summary,몸을 깎아 강해진다
+technique.scatter.name,걷어차기
+technique.scatter.summary,선두의 적을 뒤로 날린다
+technique.first_spear.name,일번창
+technique.first_spear.summary,선두로 나가 찌른다
+technique.lure.name,꾀어내기
+technique.lure.summary,원하는 적을 선두로 끌어낸다
+technique.killing_stance.name,필살의 자세
+technique.killing_stance.summary,공격하지 않는 차례에 집중을 모은다
+technique.one_arrow.name,일시
+technique.one_arrow.summary,꿰뚫는 무거운 한 방
+technique.head_hunt.name,대장 목
+technique.head_hunt.summary,쓰러뜨리고 집중해서 뽑는다
+technique.rg_stabs.name,난도질
+technique.rg_stabs.summary,몇 번이고 찔러 출혈
+technique.rg_stabs.flavor,조준은 하지 않는다. 숫자로 맞힌다.
+technique.rg_backstab.name,등 찌르기
+technique.rg_backstab.summary,【배후】에서 꿰뚫는 2배
+technique.rg_backstab.flavor,정면으로 오는 적은 등을 보이지 않으리라 믿는다.
+technique.rg_throat.name,목줄기
+technique.rg_throat.summary,깊이 출혈시킨다
+technique.rg_throat.flavor,소리칠 수 없는 상대는 동료를 부를 수 없다.
+technique.rg_venom_blade.name,독날
+technique.rg_venom_blade.summary,찔러서 독을 넣는다
+technique.rg_venom_blade.flavor,얕은 상처면 충분하다. 깊이 찌르는 건 독의 일이다.
+technique.rg_venom_smoke.name,독연기
+technique.rg_venom_smoke.summary,적 전원을 중독시킨다
+technique.rg_venom_smoke.flavor,바람 위에 설 것. 그것이 이 기술의 전부다.
+technique.rg_corrode.name,부식
+technique.rg_corrode.summary,독을 지금 바로 듣게 한다
+technique.rg_corrode.flavor,기다릴 수 없는 날도 있다. 그런 날을 위해 독한 독을 들고 다닌다.
+technique.rg_snatch.name,슬쩍하기
+technique.rg_snatch.summary,버릴 때마다 찌르고 훔친다
+technique.rg_snatch.flavor,죽은 자의 지갑은 누구의 것도 아니다. 그러니 가장 가까운 자의 것이다.
+technique.rg_confuse.name,교란
+technique.rg_confuse.summary,선두의 적을 속박하고 숨는다
+technique.rg_confuse.flavor,"다리를 걸고, 어깨를 밀고, 이름을 잘못 부른다. 대열은 그걸로 무너진다."
+technique.rg_smoke_bomb.name,연막탄
+technique.rg_smoke_bomb.summary,아군 전원에게 회피
+technique.rg_smoke_bomb.flavor,연기가 걷혔을 때 그 자리에 없을 것. 도망치는 발도 실력이다.
+technique.en_big_fence.name,큰 울타리
+technique.en_big_fence.summary,큰 울타리와 전원에게 블록
+technique.en_big_fence.flavor,굵은 통나무를 깊이 박는다. 뽑을 자의 사정은 생각하지 않는다.
+technique.en_abatis_camp.name,녹채 진
+technique.en_abatis_camp.summary,울타리가 받은 만큼 되때린다
+technique.en_abatis_camp.flavor,뾰족하게 깎은 가지를 바깥으로 향해 엮는다. 밀려드는 자일수록 깊이 찔린다.
+technique.en_fortress.name,난공불락의 요새
+technique.en_fortress.summary,부서져도 다시 서는 울타리
+technique.en_fortress.flavor,부서지면 다시 세운다. 그걸 적이 질릴 때까지 계속한다.
+technique.en_hunting_ground.name,사냥터
+technique.en_hunting_ground.summary,함정에 걸리면 상처와 독 추가
+technique.en_hunting_ground.flavor,어디를 밟아도 뭔가가 있다. 그런 곳을 사냥터라 부른다.
+technique.en_bear_trap.name,곰덫
+technique.en_bear_trap.summary,속박하고 날을 무디게 하는 큰 함정
+technique.en_bear_trap.flavor,곰 다리를 부러뜨리는 쇠다. 사람 다리라면 말할 것도 없다.
+technique.en_cornered.name,독 안의 쥐
+technique.en_cornered.summary,함정 칸의 적과 자리를 바꾼다
+technique.en_cornered.flavor,발밑을 본 적은 앞을 보고 있지 않다.
+technique.en_demolish.name,대폭파
+technique.en_demolish.summary,1체와 양옆에 무거운 일격
+technique.en_demolish.flavor,신호는 필요 없다. 소리로 안다.
+technique.en_magazine.name,화약고
+technique.en_magazine.summary,여러 체에 화약통을 붙인다
+technique.en_magazine.flavor,용병단의 화약을 전부 적 진영에 두고 온다. 돌아가는 짐은 가볍다.
+technique.en_scorch.name,초토
+technique.en_scorch.summary,전원을 태운다. 통이 있는 적은 2배
+technique.en_scorch.flavor,뒤에는 아무것도 남지 않는다. 이쪽 앞머리도 조금 남지 않는다.
+technique.parry.name,흘려 넘기기
+technique.parry.summary,받고 되돌린다
+technique.parry.flavor,받아 내는 건 삼류. 흘리고 내친김에 되돌려 주는 게 일류다.
+technique.shield_strike.name,방패 치기
+technique.shield_strike.summary,방어로 때린다
+technique.shield_strike.flavor,방패는 지키는 물건이다. 그걸로 때리면 안 된다고 쓴 책은 없다.
+technique.take_root.name,뿌리내리기
+technique.take_root.summary,방어를 남긴다
+technique.take_root.flavor,한번 서면 그곳이 집이다. 집세는 내지 않는다.
+technique.coup_de_grace.name,가이샤쿠의 칼
+technique.coup_de_grace.summary,약해진 적을 처치한다
+technique.coup_de_grace.flavor,괴롭히지 않는 것이 최소한의 자비다. 수당은 안 나오지만.
+technique.return_cut.name,되받아 베기
+technique.return_cut.summary,베이면 되받아 벤다
+technique.return_cut.flavor,먼저 베게 해 준다. 예의의 문제다. 그리고 핑계의 문제다.
+technique.sword_dance.name,검무
+technique.sword_dance.summary,공격하면서 지킨다
+technique.sword_dance.flavor,춤을 춰 보라더라. 대금은 상대의 목숨으로 받는다.
+technique.reap.name,목 베기
+technique.reap.summary,쓰러뜨리고 이어 간다
+technique.reap.flavor,보리도 목도 베는 법은 같다. 허리를 넣어라.
+technique.war_roar.name,필사의 포효
+technique.war_roar.summary,적을 끌어들인다
+technique.war_roar.flavor,"「이쪽이다, 겁쟁이들아!」 말하고 나서 조금 후회한다."
+technique.shatter.name,박살
+technique.shatter.summary,방어를 부순다
+technique.shatter.flavor,방패도 갑옷도 도끼 앞에서는 장작과 같다.
+technique.close_in.name,간격 좁히기
+technique.close_in.summary,뒤쪽 적을 찌른다
+technique.close_in.flavor,앞의 놈은 날려 버린다. 볼일이 있는 건 뒤에서 거들먹거리는 놈이다.
+technique.butt_strike.name,창자루 치기
+technique.butt_strike.summary,자세를 무너뜨린다
+technique.butt_strike.flavor,창의 뒤쪽 끝에도 쓸모는 있다. 대개는 상대의 턱이다.
+technique.javelin.name,투창
+technique.javelin.summary,먼 적을 꿰뚫는다
+technique.javelin.flavor,던졌으면 주우러 가야 한다. 그게 가장 큰 난관이다.
+technique.command.name,한마디 호령
+technique.command.summary,아군의 카드를 가볍게 한다
+technique.command.flavor,호령은 짧을수록 좋다. 길면 말하는 사이에 죽는다.
+technique.war_cry.name,함성
+technique.war_cry.summary,"이번 턴, 전원의 공격을 올린다"
+technique.war_cry.flavor,배에서 소리를 내라. 안 나오는 놈은 배에 뭘 좀 넣고 와라.
+technique.rally_flag.name,재기의 깃발
+technique.rally_flag.summary,쓰러질 아군을 한 번만 버티게 한다
+technique.rally_flag.flavor,깃발이 서 있는 한 아직 쓰러지면 안 된다는 규칙이다.
+technique.make_way.name,길을 비켜라
+technique.make_way.summary,적의 대열을 무너뜨린다
+technique.make_way.flavor,말은 멈추지 않는다. 멈추지 않으니 길 쪽이 비킨다.
+technique.bowl_over.name,들이받기
+technique.bowl_over.summary,선두를 뒤로 날린다
+technique.bowl_over.flavor,선두의 놈이 날아간다. 그 앞에 있던 놈들은 운이 나빴다.
+technique.overrun.name,짓밟기
+technique.overrun.summary,무너진 적을 밟는다
+technique.overrun.flavor,흐트러진 대열만큼 밟기 쉬운 것은 없다.
+technique.scatter_shot.name,흩뿌려 쏘기
+technique.scatter_shot.summary,제각각 몇 번이고 쏜다
+technique.scatter_shot.flavor,조준은 하지 않는다. 안 해도 누군가에겐 맞는다.
+technique.quick_draw.name,연달아 쏘기
+technique.quick_draw.summary,【화살】을 한꺼번에 만든다
+technique.quick_draw.flavor,첫 발은 인사다. 세 번째 발에서 말이 통하기 시작한다.
+technique.pierce_arrow.name,관통 화살
+technique.pierce_arrow.summary,2체를 꿰뚫는다
+technique.pierce_arrow.flavor,한 발로 두 명. 화살값이 남아서 회계 담당이 기뻐한다.
+technique.shadow_run.name,그림자 달리기
+technique.shadow_run.summary,숨어서 크게 쏜다
+technique.shadow_run.flavor,그림자에서 그림자로. 발소리는 두고 왔다.
+technique.pin_arrow.name,꿰매어 묶기
+technique.pin_arrow.summary,적을 멈춘다
+technique.pin_arrow.flavor,다리가 꿰매진 남자는 어디로도 갈 수 없다. 불평은 할 수 있지만.
+technique.shadow_net.name,그림자 그물
+technique.shadow_net.summary,전체를 약하게 만든다
+technique.shadow_net.flavor,보이지 않는 그물일수록 얽히면 골치 아프다.
+technique.read_move.name,칼길 읽기
+technique.read_move.summary,지키면서 집중한다
+technique.read_move.flavor,크게 휘두르기 전에는 반드시 버릇이 나온다. 그걸 보는 게 일이다.
+technique.ricochet.name,도탄
+technique.ricochet.summary,꿰뚫고 뒤쪽 적에게도
+technique.ricochet.flavor,노린 건 한 명이다. 결과는 본인도 모른다.
+technique.vital_shot.name,급소 쏘기
+technique.vital_shot.summary,약해진 적에게 2배
+technique.vital_shot.flavor,약해진 사냥감부터 처치한다. 사냥의 기본이다.
+technique.rg_twin_fang.name,쌍검
+technique.rg_twin_fang.summary,공격을 2번씩으로
+technique.rg_twin_fang.flavor,손이 둘인데 단검이 하나라니 아깝다.
+technique.rg_vital_stab.name,급소 찌르기
+technique.rg_vital_stab.summary,"꿰뚫고, 출혈과 【배후】로 무겁게"
+technique.rg_vital_stab.flavor,약한 곳이 많을수록 찌를 곳도 많다.
+technique.rg_opening.name,호기를 찌르다
+technique.rg_opening.summary,물러나서 배후에서 2번 찌른다
+technique.rg_opening.flavor,큰 기술 직전에는 누구나 빈틈투성이다.
+technique.rg_venom_spread.name,독이 돈다
+technique.rg_venom_spread.summary,전원의 독을 늘린다
+technique.rg_venom_spread.flavor,독은 조금 기다리면 알아서 일한다. 기다리는 게 서툰 자에게는 맞지 않는다.
+technique.rg_venom_shift.name,독 옮기기
+technique.rg_venom_shift.summary,독을 적에게 옮긴다
+technique.rg_venom_shift.flavor,이쪽 독은 저쪽에 돌려준다. 빌린 건 돌려주는 게 도리다.
+technique.rg_deep_venom.name,맹독
+technique.rg_deep_venom.summary,사라지지 않는 독
+technique.rg_deep_venom.flavor,희석하지 말고 쓰라고 적혀 있다. 아무도 안 읽고 희석한다.
+technique.rg_pickpocket.name,소매치기
+technique.rg_pickpocket.summary,찔러서 장물을 모은다
+technique.rg_pickpocket.flavor,방패 뒤의 안심째로 받아 간다.
+technique.rg_switch.name,바꿔치기
+technique.rg_switch.summary,손패를 통째로 바꾼다
+technique.rg_switch.flavor,정신을 차려 보면 옆 놈과 자리가 바뀌어 있다. 지갑도.
+technique.rg_lift.name,빼내기
+technique.rg_lift.summary,적의 강화를 빼앗고 장물을 모은다
+technique.rg_lift.flavor,쓰러지기 전에 이미 칼은 뽑아 두었다. 더 이상 주인의 것이 아니다.
+technique.en_siege.name,농성
+technique.en_siege.summary,울타리로 되돌린다
+technique.en_siege.flavor,때리고 싶으면 때려라. 울타리는 아프지 않지만 때린 손은 아프다.
+technique.en_rampart.name,토루 쌓기
+technique.en_rampart.summary,울타리를 굳히고 방어를 공격으로
+technique.en_rampart.flavor,흙은 배신하지 않는다. 비 오는 날만 빼면.
+technique.en_stakes.name,말뚝 박기
+technique.en_stakes.summary,울타리로 선두를 지킨다
+technique.en_stakes.flavor,말뚝을 하나 박을 때마다 안심이 조금 늘어난다.
+technique.en_trap_chain.name,장치의 연쇄
+technique.en_trap_chain.summary,다음 함정이 양옆에도 걸린다
+technique.en_trap_chain.flavor,하나가 걸리면 옆도 걸린다. 덫꾼의 꿈이다.
+technique.en_lure_in.name,끌어들이기
+technique.en_lure_in.summary,가장 가까운 함정 칸으로 끌고 간다
+technique.en_lure_in.flavor,「이쪽은 안전하다」고 쓴 팻말을 세웠다. 글을 읽을 줄 아는 적은 드물다.
+technique.en_reset.name,다시 설치
+technique.en_reset.summary,발동한 함정을 다시 놓는다
+technique.en_reset.flavor,함정은 한 번으로 끝이 아니다. 고치면 또 문다.
+technique.en_time_keg.name,시한 통
+technique.en_time_keg.summary,턴마다 강해지는 통
+technique.en_time_keg.flavor,도화선 길이는 감으로 정했다. 감은 대체로 맞는다.
+technique.en_fuse.name,화승 잇기
+technique.en_fuse.summary,폭발하면 옆 통도 이어서
+technique.en_fuse.flavor,화약은 넉넉히. 너무 많아서 곤란했던 적은 아직 없다. 아직은.
+technique.en_chain_blast.name,연쇄 폭파
+technique.en_chain_blast.summary,폭발시키고 양옆에 새 통
+technique.en_chain_blast.flavor,하나 터지면 나머지는 보고만 있으면 된다. 귀는 막아라.
+path.shield.name,방패의 길
+path.shield.text,방어. 선두에서 받아 낸다.
+path.sword.name,검의 길
+path.sword.text,공격. 방패를 버리고 큰 검을 든다. 때릴 수 있는 전위.
+path.spear.name,창의 길
+path.spear.text,"적을 움직이고, 움직여진 적을 찌른다. 2번째에서 닿는다."
+path.banner.name,깃발의 길
+path.banner.text,지원. 깃발을 세워 용병단 전원을 계속 강하게 한다.
+path.bow.name,강궁의 길
+path.bow.text,수로 밀어붙인다. 【화살】 연사와 화살비로 무리와 날랜 적에게 강하다. 중장갑은 약하다.
+path.shadow.name,그림자의 길
+path.shadow.text,기교. 독과 약화로 깎는다.
+path.axe.name,도끼의 길
+path.axe.text,쪼개는 팔: 공격은 블록과 장갑에 1.5배. 다칠수록 강해지고 방어는 버린다.
+path.lance.name,기병의 길
+path.lance.text,뒤에서 대기하다가 앞으로 돌진한다. 나아간 칸 수만큼 강하게 찌른다.
+path.sniper.name,저격의 길
+path.sniper.text,"한 방에 처치한다. 집중을 모아 무거운 한 방, 【관통】, 약해진 적의 마무리."
+path.rg_dagger.name,단검의 길
+path.rg_dagger.text,암살: 숨어 있을 때의 일격은 2배. 맷집은 약하지만 회피와 은신으로 버틴다.
+path.rg_dagger.flavor,"찌르고, 물러나고, 또 찌른다. 세는 건 찌른 횟수뿐이면 된다."
+path.rg_venom.name,독수의 길
+path.rg_venom.text,독과 약화. 그림자의 길의 전위판.
+path.rg_venom.flavor,독은 칼싸움의 끝을 앞당기지 않는다. 끝난 뒤를 앞당긴다.
+path.rg_thief.name,도적의 길
+path.rg_thief.text,"남의 것을 내 것으로 한다. 적의 수를 베끼고, 다른 계통의 패를 훔치고, 장물과 보물을 모은다. 싸우는 힘은 조금 낮다."
+path.rg_thief.flavor,전장은 주인을 잃은 물건으로 넘쳐 난다. 줍는 게 빠르냐 느리냐일 뿐이다.
+path.en_fort.name,축성의 길
+path.en_fort.text,"울타리를 세워 지키고, 단계를 올려 단단하게 한다. 병기를 기술로 익힌다."
+path.en_fort.flavor,칼싸움의 승패는 칼싸움 전날 밤에 대개 정해져 있다.
+path.en_trap.name,덫꾼의 길
+path.en_trap.text,적 대열의 칸에 함정을 둔다. 밀고 당겨서 함정 칸으로 몰아넣는다.
+path.en_trap.flavor,적이 무엇을 할지는 모른다. 하지만 뭔가는 한다. 그거면 충분하다.
+path.en_powder.name,화약의 길
+path.en_powder.text,화약통을 붙이고 때려서 폭발시킨다. 단일 대상과 양옆에 무거운 일격.
+path.en_powder.flavor,화약은 귀하고 비싸고 위험하다. 그러니 쓸 때는 아끼지 않는다.
+path.step_name.path,길
+path.step_name.card,카드
+path.step_name.technique,기술
+path.step_name.perk,특성
+path.step_note.path,성장 방향을 정한다. 이후의 카드·기술·특성은 이 길에서 나온다. 다시 고를 수 없다.
+path.step_note.card,보유 패에 1장 추가된다.
+path.step_note.technique,이 용병만의 카드. 단계가 오르면 성장한다.
+path.step_note.perk,항상 효과가 있는 힘.
+card.hint.card_exhaust,소멸: 전투에서 제외
+card.hint.card_pierce,관통: 방패도 장갑도 그대로 통과
+card.hint.intent_armor_break,갑옷 분쇄: 장갑에 1.5배
+card.hint.card_ignore_block,블록을 그대로 통과한다
+card.hint.card_ranged,원거리: 어느 적이든 노릴 수 있다
+card.hint.card_reach2,사거리2: 적의 2번째까지
+card.hint.card_all,전체: 적 전원에게 효과
+card.hint.card_any,어느 적이든 고를 수 있다
+card.hint.taunt,자신과 앞뒤로의 공격을 모은다
+card.hint.cond_moved,움직여짐: 밀리거나 당겨진 적
+card.hint.cond_flinched,경직됨: 다음 차례를 쉬는 적
+card.hint.cond_stripped,갑옷 벗겨짐: 장갑이 0인 적
+card.hint.cond_no_guard,방어 없음: 블록도 장갑도 0인 적
+card.hint.cond_combo,연계: 직전이 다른 용병
+card.hint.cond_wounded,HP 절반 이하: 최대 HP의 절반 이하
+card.hint.cond_four,4명 이상: 살아 있는 단원이 4명 이상
+card.hint.cond_five,5명 이상: 살아 있는 단원이 5명 이상
+card.hint.cond_behind,배후: 자신의 위치가 노리는 적과 같거나 뒤
+card.hint.cond_fence,울타리: 이쪽 울타리가 서 있다
+card.cond_phrase.poison,독에 걸린 적이라면
+card.cond_phrase.vulnerable,취약에 걸린 적이라면
+card.cond_phrase.weak,약화에 걸린 적이라면
+card.cond_phrase.weak_vuln,약화나 취약에 걸린 적이라면
+card.cond_phrase.poison_vuln,독이나 취약에 걸린 적이라면
+card.cond_phrase.moved,【움직여진】 적이라면
+card.cond_phrase.flinched,경직된 적이라면
+card.cond_phrase.stripped,갑옷이 벗겨진 적이라면
+card.cond_phrase.winding,힘을 모으는 적이라면
+card.cond_phrase.moved_vuln,【움직여진】 적이고 취약에도 걸려 있으면
+card.cond_phrase.vuln_low,취약에 걸려 있고 HP가 30% 이하인 적이라면
+card.cond_phrase.vuln_winding,취약에 걸려 있고 힘을 모으는 적이라면
+card.cond_phrase.all_three,독·취약·약화가 모두 걸린 적이라면
+card.cond_phrase.wounded,자신의 HP가 절반 이하라면
+card.cond_phrase.block,쓰기 전부터 자신에게 블록이 있으면
+card.cond_phrase.hidden,자신이 은신 중이거나 회피를 가지고 있으면
+card.cond_phrase.second,자신이 앞에서 2번째라면
+card.cond_phrase.no_attack,손패에 공격이 없으면
+card.cond_phrase.three_users,이번 턴 다른 동료 2명이 쓴 뒤라면
+card.cond_phrase.ally_wounded,그 아군의 HP가 절반 이하라면
+card.cond_phrase.front_wounded,선두 아군의 HP가 절반 이하라면
+card.cond_phrase.ally_low,그 아군의 HP가 30% 이하라면
+card.cond_phrase.moved_flinched,【움직여진】 적이나 경직된 적이라면
+card.cond_phrase.low,HP가 30% 이하인 적이라면
+card.cond_phrase.fence,울타리가 서 있으면
+card.cond_phrase.after_attack,이번 턴 직전 카드가 공격이라면
+card.cond_phrase.first_use,이 전투에서 처음 쓰는 거라면
+card.cond_phrase.first_turn,전투의 첫 턴이라면
+card.cond_phrase.self_low,자신의 HP가 30% 이하라면
+card.cond_phrase.veteran,자신이 ★4 이상이라면
+card.cond_phrase.young,자신이 ★1·★2라면
+card.cond_phrase.no_trap,함정이 없는 적이라면
+card.cond_phrase.no_guard,방어가 없다면
+card.cond_part.moved_vuln.0,【움직여진】
+card.cond_part.moved_vuln.1,【움직여진】 적이라면
+card.cond_part.moved_vuln.2,취약
+card.cond_part.vuln_low.0,HP 30% 이하
+card.cond_part.vuln_low.1,HP가 30% 이하인 적이라면
+card.cond_part.vuln_low.2,취약
+card.cond_part.vuln_winding.0,모으는 중
+card.cond_part.vuln_winding.1,힘을 모으는 적이라면
+card.cond_part.vuln_winding.2,취약
+card.cond_part.all_three.0,독과 약화
+card.cond_part.all_three.1,독과 약화가 둘 다 걸린 적이라면
+card.cond_part.all_three.2,취약
+technique.none,(없음)
+technique.form_line,{stars} {card}(코스트 {cost}) {text}
+path.pending_one,{step}(★{tier} 몫)
+path.steps.path,길을 고른다
+path.steps.card,카드 3장 중 1장
+path.steps.technique,기술 3개 중 1개
+path.steps.perk,특성 3개 중 1개
+path.steps.perk_last,남은 특성 2개 중 1개
+path.common_every,방패·창·활 어느 계통에서도 나오는 공통 카드
+path.common_line,{line} 계통(어느 길에서도 나오는 공통 카드)
+line.shield.name,방패
+line.spear.name,창
+line.bow.name,활
+line.rogue.name,무뢰배
+line.engineer.name,공병
+card.dot,·
+lesson.block.pick,용병을 고를 것
+lesson.block.undead,해골은 익히지 못한다
+lesson.block.rare,명품은 ★{tier}부터
+lesson.block.full,이미 {n}장 익혔다
+lesson.pay_block.gold,골드가 부족하다
+lesson.pay_block.fittings,소재가 {n}개 없다
+lesson.pay_block.gear,짐에 장비가 없다
+lesson.pay_block.gear_graded,짐에 없다
+lesson.pay_block.fittings_graded,부족하다
+lesson.pay.fittings_graded,{grade} 이상의 소재 2개
+lesson.pay.gear_graded,{grade} 장비 1개
+lesson.pay_block.merit,전공이 {n} 없다
+lesson.pay.gold,골드 {n}
+lesson.pay.fittings_named,소재 2개({items})
+lesson.pay.fittings,소재 2개
+lesson.pay.gear_named,{grade} 장비 1개({item})
+lesson.pay.gear,장비 1개
+lesson.pay.merit,그 용병의 전공 {n}
+lesson.codex.summary,배우는 기술({grade})　코스트 {cost}
+lesson.codex.tab,설명
+lesson.where.dojo,마을의 수련장
+lesson.where.master,사건 「늙은 검술 스승」
+lesson.where.event,여행 중 사건
+lesson.where.rare,명품은 ★{tier} 이상의 용병만.
+lesson.where.text,배울 수 있는 곳: {places}. 어느 계통의 용병이든 익힐 수 있다(1명당 {n}장까지). {rule}
+card.cond_word.poison,독에 걸린 적
+card.cond_word.vulnerable,취약에 걸린 적
+card.cond_word.weak,약화에 걸린 적
+card.cond_word.weak_vuln,약화나 취약
+card.cond_word.poison_vuln,독이나 취약
+card.cond_word.moved,【움직여짐】
+card.cond_word.flinched,경직된 적
+card.cond_word.stripped,갑옷이 벗겨진 적
+card.cond_word.winding,힘을 모으는 적
+card.cond_word.moved_vuln,【움직여짐】이고 취약
+card.cond_word.vuln_low,취약이고 HP 30% 이하
+card.cond_word.vuln_winding,취약이고 모으는 중
+card.cond_word.all_three,독·취약·약화
+card.cond_word.combo,【연계】
+card.cond_word.wounded,자신의 HP가 절반 이하
+card.cond_word.block,자신에게 블록
+card.cond_word.hidden,은신이나 회피
+card.cond_word.second,2번째에 있다
+card.cond_word.no_attack,손패에 공격이 없다
+card.cond_word.three_users,다른 2명이 썼다
+card.cond_word.ally_wounded,아군의 HP가 절반 이하
+card.cond_word.front_wounded,선두의 HP가 절반 이하
+card.cond_word.ally_low,HP 30% 이하
+card.cond_word.four,용병단이 4명 이상
+card.cond_word.five,용병단이 5명 이상
+card.cond_word.behind,【배후】
+card.cond_word.moved_flinched,【움직여짐】이나 경직
+card.cond_word.low,HP가 30% 이하인 적
+card.cond_word.fence,울타리
+card.cond_word.after_attack,직전이 공격
+card.cond_word.first_use,이 전투에서 처음
+card.cond_word.first_turn,전투의 첫 턴
+card.cond_word.self_low,자신의 HP가 30% 이하
+card.cond_word.veteran,★4 이상
+card.cond_word.young,★1·★2
+card.cond_word.no_trap,함정이 없는 적
+card.cond_word.no_guard,방어 없음
+card.word.ranged,원거리
+card.word.reach,사거리{n}
+card.word.and,·
+card.cond.status,{status} {n}
+card.cond.pierce_plus,관통 +{n}
+card.cond.plus,+{n}
+card.cond.dmg,{n} 피해
+card.cond.dmg_short,{n}
+card.cond.dmg_each,1회 {n} 피해
+card.cond.dmg_each_short,1회 {n}
+card.cond.hits,{n}회 공격
+card.cond.block_dmg_short,블록 수치를 더한다
+card.cond.block_dmg_that,그 수치를 피해에 더한다(최대 +{n})
+card.cond.block_dmg_own,자신의 블록 수치를 더한다(최대 +{n})
+card.cond.all,적 전원에게 맞는다
+card.cond.flinch_short,경직
+card.cond.flinch,경직시킨다
+card.cond.burst,{n}번 발동시킨다
+card.cond.block_n,블록 {n}
+card.cond.block_times,블록 {times}
+card.cond.all_block_tight,아군 전원에게 블록 {n}
+card.cond.all_status,아군 전원이 {status} {n} 얻는다
+card.cond.self_status,{status} {n} 얻는다
+card.cond.draw_more,추가로 {n}장 뽑는다
+card.cond.next_cut,다음에 쓰는 카드(누구 것이든)의 코스트 −{n}
+card.cond.next_other,다음에 다른 용병이 쓰는 공격은 +{n}(쓸 때까지 남는다)
+card.cond.turn_cut,"이번 턴, 자신의 카드 코스트 −{n}"
+card.cond.arrow,{cond}이면 {effects}
+card.cond.partial_short,"{part}이면 {partial}, {rest}도 걸리면 {effects}"
+card.cond.partial,"{phrase} {partial}, 추가로 {rest}도 걸려 있으면 {effects}"
+card.cond.if_short,{word}이면
+card.cond.line,{phrase} {effects}
+card.cond.line_instead,{phrase} 대신 {effects}
+card.rule.aim_double,조준 추가치를 2배로 센다
+card.rule.leader_rear,두목이나 맨 뒤의 적이라면 {x}배
+card.rule.hunt_merit,이 공격으로 쓰러뜨리면 전공 +{n}
+card.rule.keepsake,{name}의 유품
+card.rule.lure_mark,"이번 턴, 이 적에 대한 아군의 공격 +{n}"
+card.rule.push_one,상대를 한 칸 뒤로
+card.rule.pull_one,상대를 한 칸 앞으로
+card.rule.lasting_block,이 블록은 다음 턴까지 남는다
+card.rule.flinch_easy,경직시키기 쉽다
+card.rule.neighbor,옆의 아군에게
+card.rule.share_half,자신의 블록 절반을 옆의 아군에게 건넨다
+card.rule.share_percent,자신의 블록 {n}%를 옆의 아군에게 건넨다
+card.rule.swap_block,자리를 바꾼 2명에게 블록 {n}씩
+card.rule.per_weak,약화에 걸린 적 1체당 +{n}
+card.rule.strength_times,힘을 {n}배로 센다
+card.rule.hit_moved,【움직여진】 적 전원에게
+card.rule.burst_full,걸린 독 수치만큼 상대는 즉시 HP를 잃는다
+card.rule.burst_percent,걸린 독의 {n}%만큼 상대는 즉시 HP를 잃는다
+card.rule.burst_times,독을 지금 바로 {n}번 발동시킨다
+card.rule.poison_double,상대의 독을 2배로 한다(최대 +{n})
+card.rule.poison_double_full,상대의 독을 2배로 한다
+card.rule.burst_full_all,적 전원이 걸린 독 수치만큼 즉시 HP를 잃는다
+card.rule.burst_percent_all,적 전원이 걸린 독의 {n}%만큼 즉시 HP를 잃는다
+card.rule.burst_times_all,적 전원의 독을 지금 바로 {n}번 발동시킨다
+card.rule.poison_double_all,적 전원의 독을 2배로 한다(최대 +{n})
+card.rule.poison_double_full_all,적 전원의 독을 2배로 한다
+card.tech.block_strike,자신의 블록 수치만큼 피해
+card.tech.block_strike_percent,자신의 블록 {n}%의 피해
+card.tech.armor_double,블록과 장갑에는 2배
+card.tech.execute,HP가 {n} 이하인 적이라면 그대로 쓰러뜨린다
+card.tech.finisher,HP가 절반 이하인 적에게는 피해 {x}
+card.tech.force_flinch,힘을 모으는 적이라면 경직시킨다
+card.tech.mark_moved,맞힌 적을 【움직여짐】으로 만든다
+card.tech.random_hits,한 방씩 무작위 적에게
+card.tech.per_attack,이번 턴 쓴 공격 1장당 +{n}
+card.tech.behind,바로 뒤의 적에게도 {n}%의 피해
+card.tech.ricochet,옆으로 절반씩 튄다
+card.tech.bowl,"상대를 맨 뒤로 밀고, 지나친 적에게도 {n}%의 피해"
+card.tech.pin,맞힌 적을 기절시킨다
+card.tech.kill_return,이 공격으로 쓰러뜨리면 이 카드가 손패로 돌아온다(1턴에 1번까지)
+card.tech.kill_loot,이 공격으로 쓰러뜨리면 장비를 반드시 빼앗는다
+card.tech.kill_loot_gold,장비가 없으면 골드 +{n}
+card.tech.steal_block,상대의 블록을 빼앗아 자신의 블록으로 한다
+card.tech.deep_poison,줄지 않는 독 {n} 부여
+card.tech.transfer,아군 전원의 독을 이 적에게 옮긴다
+card.tech.transfer_times,아군 전원의 독을 {x}배로 해서 이 적에게 옮긴다
+card.tech.riposte,"다음 적 차례, 받은 피해의 {n}%를 때린 적에게 돌려준다"
+card.tech.counter,공격받을 때마다 {n} 피해로 반격
+card.tech.sword_dance,"다음 자신의 턴까지, 자신이 공격할 때마다 자신에게 블록 {n}"
+card.tech.roar,"다음 적 차례, 적 전원이 자신을 노린다"
+card.tech.next_double,자신이 다음에 쓰는 공격은 피해 2배
+card.tech.twin_turn,"이번 턴, 자신의 공격은 한 방마다 절반 피해로 한 방 더"
+card.tech.allies_cut,아군 전원의 다음 카드 코스트 −{n}
+card.tech.rise_flag,"다음 적 차례, 쓰러질 아군은 HP 1로 남는다"
+card.tech.rotate,적의 대열을 한 칸 민다(선두가 맨 뒤로)
+card.tech.front_status,새로 선두가 된 적에게 {status} {n} 부여
+card.tech.throw_lock,"다음 자신의 턴, 이 용병은 공격할 수 없다"
+card.tech.fence_riposte,울타리가 받은 피해의 {n}%를 때린 적에게 돌려준다
+card.tech.stake_block,울타리가 서 있으면 턴 시작에 선두 아군에게 블록 {n}(이 전투 동안)
+card.tech.trap_chain,함정이 발동하면 옆에도 붙는다
+card.tech.lure_to_trap,상대를 가장 가까운 함정 칸으로 옮긴다
+card.tech.trap_reset,이번 턴 발동한 함정을 {n}개 다시 놓는다
+card.tech.timed_blast,2턴 뒤 적 전원에게 {n} 피해
+card.tech.fuse_boost,화약통 피해 +{n}
+card.tech.chain_blast,화약통이 폭발하면 다른 화약통도 이어서 폭발한다
+card.rule.pair_status,자리를 바꾼 적에게도 {status} {n} 부여
+card.rule.reverse,적의 대열을 거꾸로 한다
+card.rule.kill_gold,이 공격으로 쓰러뜨리면 골드 +{n}
+card.rule.stash,손패 1장을 보류한다
+card.rule.next_ranged,다음에 쓰는 원거리 공격 +{n}(쓸 때까지 남는다)
+card.rule.next_other_attack,다음에 다른 용병이 쓰는 공격은 +{n}(쓸 때까지 남는다)
+card.rule.next_other_cost,다음에 다른 용병이 쓰는 카드 코스트 −{n}(쓸 때까지 남는다)
+card.rule.next_attack_poison,다음에 아군이 쓰는 공격에 독 +{n}(쓸 때까지 남는다)
+card.rule.break_status,장갑을 0으로 만들면 {status} {n} 부여
+card.rule.kill_energy,이 공격으로 쓰러뜨리면 에너지 +{n}
+card.rule.kill_energy_draw,"이 공격으로 쓰러뜨리면 에너지 +{energy}, {n}장 뽑는다"
+card.rule.kill_draw,이 공격으로 쓰러뜨리면 {n}장 뽑는다
+card.rule.users_hits,이번 턴 카드를 쓴 용병 수만큼 맞는다(최대 {n}회)
+card.rule.five_block,용병단이 5명 이상이면 추가로 +{n}
+card.taught.push_first,먼저 상대를 한 칸 뒤로
+card.taught.shield_break,방패 분쇄(블록에 1.5배)
+card.taught.per_status,상대의 상태 이상 1종당 +{n}
+card.taught.burst_cap,상대에게 걸린 독 수치와 같은 피해(최대 {n})
+card.taught.heal_owner,자신의 HP를 {n} 회복
+card.taught.self_cleanse,자신의 약화·취약·쇠약을 {n}개 지운다
+card.taught.next_draw,"다음 턴, {n}장 더 뽑는다"
+card.taught.next_turn_block,다음 턴 시작에 블록 {n}
+card.taught.echo,다음에 쓰는 코스트 1 이하의 카드(누구 것이든)가 한 번 더 발동한다
+card.taught.grit_again,이 전투에서 자신의 고참의 오기가 한 번 더 발동한다
+card.taught.grit_block,고참의 오기가 아직 남아 있는 아군 1명당 아군 전원에게 블록 {n}(최대 {max})
+card.taught.ally_hp,고른 아군은 HP를 {n} 잃는다
+card.taught.drop_block,자신의 블록을 0으로 한다
+card.taught.add_fatigue,뽑을 더미에 피로를 {n}장 넣는다
+card.taught.no_attack,"이번 턴, 자신은 공격할 수 없다"
+card.work.fence,울타리를 놓는다(HP {n})
+card.work.fence_thorns,울타리를 때린 적에게 {n} 피해
+card.work.fence_rebuild,울타리가 부서지면 {n}번까지 다시 세운다
+card.work.fence_heal,모든 울타리의 HP +{n}
+card.work.fence_repair,울타리 하나의 HP를 가득 채운다
+card.work.fence_clear,울타리 하나를 부수고 그 남은 HP를 선두 아군의 블록으로 한다
+card.work.fence_restore,부서진 울타리를 HP 절반으로 되돌린다
+card.work.place_boost,다음에 놓는 울타리·함정·화약통의 HP나 피해 +{n}%(쓸 때까지 남는다)
+card.work.armor_all,아군 전원의 장갑 +{n}
+card.work.trap_push,한 칸 뒤로
+card.work.trap,칸에 함정을 놓는다: 걸리면 {effects}
+card.work.trap_count,칸 {n}곳에 함정을 놓는다: 걸리면 {effects}
+card.work.trap_trigger,그 적의 칸의 함정을 즉시 발동시킨다
+card.work.trapped_status,함정 칸에 있는 적에게 {status} {n} 부여
+card.work.per_trap_status,함정이 있는 적의 수만큼 적 전원에게 {status} {n} 부여
+card.work.barrel,화약통을 붙인다(폭발하면 그 적에게 {damage}·양옆에 {side} 피해)
+card.work.barrel_count,적 {n}체에 화약통을 붙인다(폭발하면 그 적에게 {damage}·양옆에 {side} 피해)
+card.work.detonate_all,화약통을 전부 즉시 폭발시킨다
+card.work.detonate,화약통을 {n}개 즉시 폭발시킨다
+card.work.blast_all,폭발한 화약통 1개당 적 전원에게 {n} 피해
+card.work.barrel_boost,화약통 1개의 피해 +{n}
+card.work.front_ally_damage,선두 아군도 {n} 피해를 받는다
+card.line.unplayable,쓸 수 없다
+card.line.damage,{n} 피해
+card.line.damage_hits,{n} 피해×{hits}회
+card.line.damage_all,적 전원에게 {n} 피해
+card.line.damage_all_hits,적 전원에게 {n} 피해×{hits}회
+card.line.damage_front,앞 {count}체에 {n} 피해
+card.line.damage_front_hits,앞 {count}체에 {n} 피해×{hits}회
+card.line.damage_behind,선두보다 뒤의 적 전원에게 {n} 피해
+card.line.damage_behind_hits,선두보다 뒤의 적 전원에게 {n} 피해×{hits}회
+card.line.ignore_block,블록 무시
+card.line.guard_proof,방어 무시
+card.line.ignore_sturdy,견고 무시
+card.line.windup,힘을 모으는 적에게는 {x}배
+card.line.fresh,이번 턴 자신이 아직 공격하지 않았다면 {x}배
+card.line.swap_ally,아군과 자리를 바꾼다
+card.line.cure,{statuses} 제거
+card.line.apply,{status} {n} 부여
+card.line.apply_all,적 전원에게 {status} {n} 부여
+card.line.apply_front,앞 {count}체에 {status} {n} 부여
+card.line.apply_behind,선두보다 뒤의 적 전원에게 {status} {n} 부여
+card.line.block,블록 {n}
+card.line.self_block,자신에게 블록
+card.line.front_block,선두 아군에게 블록
+card.line.all_block,아군 전원에게 블록
+card.line.self_block_n,자신에게 블록 {n}
+card.line.front_block_n,선두 아군에게 블록 {n}
+card.line.all_block_n,아군 전원에게 블록 {n}
+card.line.receiver_gain,고른 아군이 {status} {n} 얻는다
+card.line.energy,에너지 +{n}
+card.line.draw,{n}장 뽑는다
+card.line.self_gain,{status} {n} 얻는다
+card.line.allies_gain,아군 전원이 {status} {n} 얻는다
+card.line.all_enemy_status,적 전원에게 {status} {n} 부여
+card.line.target_rear,맨 뒤의 적에게
+card.line.any_target,어느 적이든
+card.line.strip_block,블록을 지운다
+card.line.lost_hp,자신이 잃은 HP {per}당 +{n}
+card.line.hp_cost,HP를 {n} 잃는다
+card.line.call_out,고른 적은 다음 적 차례에 자신만 노린다
+card.line.push_back,상대를 맨 뒤로
+card.line.pull_front,상대를 선두로
+card.line.self_front,자신이 선두로
+card.line.self_back,자신이 맨 뒤로
+card.line.step_either,앞이나 뒤로 한 칸 움직인다
+card.line.step_back,자신이 한 칸 뒤로
+card.line.taunt,"다음 적 차례, 앞뒤 아군으로의 공격을 대신 받는다"
+card.line.lure,노림을 자신에게 돌린다
+card.line.exhaust,소멸
+card.line.scope_all,적 전원에게
+card.line.scope_front,앞 {count}체에
+card.line.scope_behind,선두보다 뒤의 적 전원에게
+card.line.armor_break,갑옷 분쇄
+card.line.pierce,관통
+card.kw.ranged.name,원거리
+card.kw.ranged.text,어느 적이든 노릴 수 있다.
+card.kw.reach.name,사거리{n}
+card.kw.reach.text,적의 선두에서 {n}번째까지 노릴 수 있다.
+card.kw.all.name,전체
+card.kw.all.text,적 전원에게 효과가 있다.
+card.kw.front.name,앞 {n}체
+card.kw.front.text,적의 선두에서 {n}체에 효과가 있다. 대상은 고르지 않는다.
+card.kw.rear.name,뒤쪽 적에게
+card.kw.rear.text,대열 맨 뒤의 적에게 맞는다.
+card.kw.any.name,어느 적이든
+card.kw.any.text,사거리와 상관없이 고를 수 있다.
+card.kw.guard_proof.name,방어 무시
+card.kw.guard_proof.text,블록·장갑·회피·은신을 무시하고 맞는다.
+card.kw.pierce.name,관통
+card.kw.pierce.text,블록과 장갑을 그대로 통과해 HP에 들어간다. 둘 다 줄이지 않는다.
+card.kw.armor_break.name,갑옷 분쇄
+card.kw.armor_break.text,장갑에 1.5배 피해. 막을 수 있는 양이 3분의 2가 된다.
+card.kw.ignore_block.name,블록 무시
+card.kw.ignore_block.text,블록을 그대로 통과한다.
+card.kw.ignore_sturdy.name,견고 무시
+card.kw.ignore_sturdy.text,견고를 그대로 통과해 맞는다.
+card.kw.windup.name,모으기에 {x}배
+card.kw.windup.text,힘을 모으는 적에게 주는 피해가 늘어난다.
+card.kw.fresh.name,첫 공격 {x}배
+card.kw.fresh.text,자신이 이번 턴 처음 공격하는 거라면 피해가 늘어난다.
+card.kw.swap.name,아군과 자리를 바꾼다
+card.kw.swap.text,고른 아군과 위치를 바꾼다. 에너지는 들지 않는다.
+card.kw.cure.name,{statuses} 제거
+card.kw.cure.text,블록을 준 아군의 그 상태를 지운다.
+card.kw.strip.name,블록을 지운다
+card.kw.strip.text,공격 전에 상대의 블록을 지운다.
+card.kw.push.name,상대를 뒤로
+card.kw.push.text,맞은 적을 대열 맨 뒤로 옮긴다.
+card.kw.pull.name,상대를 선두로
+card.kw.pull.text,맞은 적을 대열 선두로 옮긴다.
+card.kw.self_front.mark,앞
+card.kw.self_front.name,자신이 선두로
+card.kw.self_front.text,대열 선두로 움직인다.
+card.kw.self_back.mark,뒤
+card.kw.self_back.name,자신이 뒤로
+card.kw.self_back.text,대열 맨 뒤로 움직인다.
+card.kw.call_out.name,이름 외치기
+card.kw.call_out.text,"다음 적 차례, 고른 적이 주인만 노리게 한다. 도맡기보다 우선한다."
+card.kw.step_either.mark,앞뒤
+card.kw.step_either.name,앞이나 뒤로 한 칸
+card.kw.step_either.text,옆의 아군을 골라 자리를 바꾼다. 【배후】가 갖춰진다. 고르지 않으면 뒤의 아군과 바꾼다(없으면 앞). 에너지는 들지 않는다.
+card.kw.step_back.mark,뒤1
+card.kw.step_back.name,한 칸 뒤로
+card.kw.step_back.text,한 칸 뒤의 아군과 자리를 바꾼다. 【배후】가 갖춰진다.
+card.kw.energy.name,에너지 +{n}
+card.kw.energy.text,쓴 턴의 에너지가 늘어난다.
+card.kw.hp.name,HP를 {n} 잃는다
+card.kw.hp.text,HP를 잃는다. HP 1에서 멈춘다.
+card.kw.taunt.name,앞뒤 공격을 도맡는다
+card.kw.taunt.text,자신과 바로 앞·바로 뒤를 노린 공격을 도맡는다. 내 턴이 오면 사라진다. 그보다 먼 위치로의 공격은 막을 수 없다.
+card.kw.exhaust.name,소멸
+card.kw.exhaust.text,쓰면 전투가 끝날 때까지 제외된다.
+card.who.ally,아군
+card.who.self,자신
+card.who.all,아군 전원
+card.who.wounded_allies,HP가 절반 이하인 아군
+card.who.all_enemies,적 전원
+card.tip.technique,특기\n주인만의 기술. 승진하면 강해진다.
+card.tip.nightmare,{name}\n쓸 수 없다. 밤마다 물소리가 난다.\n주인의 보유 패에 계속 남는다. 휴식처의 「깎기」로 뺄 수 있다.
+card.tip.scar,{name}\n쓸 수 없다. 혹독한 수련에서 얻은 상처.\n주인의 보유 패에 계속 남는다.
+card.tip.fatigue_card,{name}\n쓸 수 없는 카드. 뽑을 더미를 다시 섞을 때마다 1장 늘어난다. 전투가 끝나면 사라진다.\n뽑을 더미·손패·버린 더미의 절반 이상이 피로면 「녹초」: 피로를 뽑을 때마다 선두 용병이 HP를 잃는다. 다시 섞을 때마다 늘어나며 막을 수 없다.
+card.tip.draw,{n}장 뽑는다\n뽑을 더미에서 카드를 뽑는다. 손패는 10장까지. 뽑을 더미가 떨어지면 다시 섞는다(피로 +1).
+card.tip.ranged,원거리\n어느 적이든 노릴 수 있다.
+card.tip.reach,사거리{n}\n적의 선두에서 {n}번째까지 노릴 수 있다.
+card.tip.reach1,사거리1\n적의 선두만 노릴 수 있다.
+card.tip.front,앞 {n}체\n적의 선두에서 {n}체에 효과가 있다. 대상은 고르지 않는다.
+card.tip.guard_proof,방어 무시\n블록·장갑·회피·은신을 무시하고 맞는다.
+card.tip.pierce,관통\n블록과 장갑을 그대로 통과해 HP에 들어간다. 둘 다 줄이지 않는다.
+card.tip.aim_double,조준 2배 적용\n조준 추가치가 2배가 된다. 필살의 자세 뒤에 쏘면 크다.
+card.tip.leader_rear,두목·맨 뒤\n어느 적이든 노릴 수 있다. 두목이나 맨 뒤의 적이라면 피해가 {x}배.
+card.tip.hunt_merit,이걸로 쓰러뜨리면 전공\n적을 쓰러뜨리면 이겼을 때 주인의 전공 +{n}(1전투에 1번).
+card.tip.armor_break,갑옷 분쇄\n장갑에 1.5배 피해. 막을 수 있는 양이 3분의 2가 된다.
+card.tip.ignore_block,블록 무시\n블록을 그대로 통과한다. 장갑에는 막힌다.
+card.tip.shield_break,방패 분쇄\n블록에 1.5배 피해. 막을 수 있는 양이 3분의 2가 된다.
+card.tip.grit,고참의 오기
+card.tip.fatigue,피로
+card.tip.block_front,선두에게 블록\n지금 맨 앞에 있는 아군이 블록을 얻는다.
+card.tip.all,전원\n아군 전원이 얻는다.
+card.tip.block_ally,블록\n아군 1명을 골라 준다(자신이어도 된다).
+card.tip.taunt,앞뒤 공격을 도맡는다\n자신과 바로 앞·바로 뒤를 노린 공격과 상태 이상을 도맡는다. 내 턴이 오면 사라진다. 그보다 먼 위치로의 공격과 전체 공격은 막을 수 없다.
+card.tip.hp_cost,HP를 잃는다\n블록과 장갑을 통과해 HP가 줄어든다. 카드로 내는 HP는 1 아래로 내려가지 않는다. 독으로 잃는 HP로는 쓰러질 수도 있다.
+card.tip.lost_hp,잃은 HP로 강해진다\n줄어든 HP에 따라 피해가 늘어난다.
+card.tip.move_enemy,적을 움직인다\n맞은 적을 카드에 적힌 곳으로 옮긴다. 사거리로 닿는 상대가 바뀐다.
+card.tip.self_move,자신이 선두로／맨 뒤로\n대열의 선두나 맨 뒤로 움직인다. 적이 노리는 상대가 바뀐다.
+card.tip.self_step,자신이 한 칸 움직인다\n옆의 아군과 자리를 바꾼다. 적이 노리는 상대가 바뀐다. 뒤로 움직이면 안쪽 적에게도 【배후】가 갖춰진다.
+card.join,", "
+card.tip.work,설치물
+card.tip.fence,울타리
+card.tip.trap,함정
+card.tip.barrel,화약통
+card.tip.rear,뒤쪽 적\n적 대열 맨 뒤의 1체에 맞는다. 대상은 고르지 않는다.
+card.tip.any,어느 적이든\n사거리와 상관없이 고를 수 있다.
+card.tip.energy,에너지 +{n}\n이번 턴에 쓸 수 있는 에너지가 늘어난다.
+card.tip.exhaust,소멸\n쓰면 전투가 끝날 때까지 제외된다.
+card.tip.keepsake,{name}의 유품\n쓰러진 {name}에게서 유품 끈으로 물려받은 카드. 개조는 빠졌다.
+card.tip.fitting,개조 「{name}」\n{text}
+card.tip.fitting_total,개조 2개의 합계(「{first}」+「{second}」)\n{text}
+card.tip.cond,조건
+card.tip.instead,대신\n조건이 갖춰지면 조건 줄의 효과만 발동한다. 자신에게 주는 블록과 상태는 붙지 않는다.
+card.advance.name,전진
+card.aimed_shot.name,겨냥 사격
+card.armor_piercer.name,갑옷 꿰뚫는 화살
+card.ax_behead.name,목 떨구기
+card.ax_blood_spray.name,튀는 피
+card.ax_chipped.name,이 빠져도 좋다
+card.ax_guarded_swing.name,보호받으며 휘두르기
+card.ax_strip.name,갑옷 벗기기
+card.ax_to_bone.name,뼈까지
+card.axe_blow.name,도끼의 일격
+card.bg_ambush.name,기습
+card.bg_chop.name,장작 패기
+card.bg_courier.name,빠른 걸음
+card.bg_dirt.name,흙 뿌리기
+card.bg_distract.name,주의 끌기
+card.bg_fencing.name,검술의 소양
+card.bg_flee.name,꽁무니 빼기
+card.bg_halt.name,수하
+card.bg_hoe.name,괭이질
+card.bg_meal.name,배 채우기
+card.bg_net.name,투망
+card.bg_pick.name,곡괭이
+card.bg_prayer.name,기도
+card.bg_rope.name,밧줄 다루기
+card.bg_salve.name,고약
+card.bg_trap.name,덫
+card.bg_whet.name,숫돌질
+card.bg_whistle.name,휘파람
+card.blind.name,눈 찌르기
+card.blood_price.name,피의 대가
+card.blood_rush.name,혈기
+card.blood_scent.name,피 냄새
+card.bn_aid_flag.name,치료의 깃발
+card.bn_all_ready.name,"전원, 자세"
+card.bn_hold.name,사수
+card.bn_not_yet.name,"일어나, 아직이다"
+card.bn_order.name,호령일하
+card.bn_shout.name,목청 돋우기
+card.bn_wave.name,깃발 흔들기
+card.body_slam.name,몸통 박치기
+card.brace.name,자세 잡기
+card.break_guard.name,찔러 무너뜨리기
+card.bw_follow.name,추격 사격
+card.bw_head.name,머리 쏘기
+card.bw_heavy.name,무거운 화살
+card.bw_longbow.name,장궁
+card.bw_one_kill.name,일격필살
+card.bw_seam.name,갑옷의 이음매
+card.charge.name,돌격
+card.cleave.name,후려베기
+card.cm_align_points.name,창끝 맞추기
+card.cm_back_to_back.name,등을 맡기다
+card.cm_brace_up.name,버팀
+card.cm_breath.name,한숨 돌리기
+card.cm_call_out.name,말 걸기
+card.cm_close_ranks.name,대열 좁히기
+card.cm_cover_arrow.name,엄호의 화살
+card.cm_final_thrust.name,마무리 찌르기
+card.cm_finish.name,숨통 끊기
+card.cm_fletch.name,화살깃 정돈
+card.cm_from_cover.name,엄폐물에서
+card.cm_haft_guard.name,자루로 받기
+card.cm_harass.name,견제 화살
+card.cm_kick_off.name,땅 박차기
+card.cm_loose.name,쏘아붙이기
+card.cm_pin_down.name,쏘아 맞히기
+card.cm_plant_spear.name,창 세우기
+card.cm_pommel.name,칼자루 끝
+card.cm_quiver.name,화살통 뒤지기
+card.cm_roll_call.name,점호
+card.cm_shield_shade.name,방패 그늘
+card.cm_shoulder.name,어깨로 밀기
+card.cm_shoulder_line.name,어깨를 나란히
+card.cm_spear_hedge.name,창벽 짜기
+card.cm_sweep_legs.name,다리를 걸어라
+card.cm_upthrust.name,올려 찌르기
+card.cm_volley_all.name,일제 사격
+card.cm_weak_spot.name,약점 쏘기
+card.command.name,호령
+card.counter_stance.name,반격 자세
+card.crushing_blow.name,때려 부수기
+card.defensive_line.name,방어진
+card.dispatch.name,전령
+card.double_slash.name,이연참
+card.double_thrust.name,이단 찌르기
+card.drag_out.name,끌어내기
+card.en_hammer.name,망치질
+card.en_timber.name,목재 쌓기
+card.enc_clear.name,정리
+card.enc_lasso.name,올가미 밧줄
+card.enc_measure.name,측량
+card.enc_mend.name,수선
+card.enc_pick.name,곡괭이
+card.enc_rope.name,밧줄 치기
+card.enc_sandbag.name,모래주머니
+card.enc_stake.name,말뚝 박기
+card.enf_abatis.name,녹채
+card.enf_brace.name,보강
+card.enf_earthwork.name,토루
+card.enf_loophole.name,총안에서 찌르기
+card.enf_raise.name,울타리 세우기
+card.enf_rebuild.name,재건
+card.enf_shield_wall.name,방패벽
+card.enf_siege.name,농성
+card.enp_big_keg.name,큰 통
+card.enp_bomb.name,질그릇 폭탄
+card.enp_down.name,엎드려
+card.enp_fire_arrow.name,불화살로 점화
+card.enp_fuse.name,도화선
+card.enp_keg.name,화약통
+card.enp_repack.name,다시 채우기
+card.enp_smoke.name,연막
+card.ent_clapper.name,딸랑이
+card.ent_double.name,이중 함정
+card.ent_inspect.name,장치 살피기
+card.ent_jaws.name,덫 집게
+card.ent_lure.name,유인
+card.ent_needle.name,독침 함정
+card.ent_on_trap.name,함정 위에서
+card.ent_pit.name,함정 구덩이
+card.fall_back.name,물러설 때
+card.fatigue.name,피로
+card.fighting_spirit.name,기합
+card.fire_arrow.name,불화살
+card.flag_spear.name,깃발창
+card.full_draw.name,혼신의 화살
+card.gauge.name,거리 재기
+card.gauge.extra,다음에 쓰는 사거리 2 공격의 피해 +3(쓸 때까지 남는다)
+card.heavy_slash.name,강격
+card.helm_breaker.name,내리쪼개기
+card.helm_split.name,투구 쪼개기
+card.hobble_shot.name,발묶기 화살
+card.hold_breath.name,숨 멈추기
+card.hold_out.name,버텨 내기
+card.hold_out.extra,다음 자신의 턴에 에너지 +1
+card.into_shade.name,그늘로 숨기
+card.iron_wall.name,철벽
+card.lc_brute.name,힘으로 밀기
+card.lc_cut_in.name,끼어들기
+card.lc_drive.name,밀어 넣기
+card.lc_hook.name,걸어 당기기
+card.lc_through_armor.name,갑옷째 찌르기
+card.lc_trample.name,유린
+card.leg_sweep.name,다리 후리기
+card.lesson_command.name,급한 지시
+card.lesson_cry.name,함성
+card.lesson_read.name,몸 피하기
+card.lesson_reckless.name,필사
+card.lesson_stance.name,기 다스리기
+card.lesson_stand.name,불퇴전
+card.mark.name,점찍기
+card.nb_appraise.name,값매김
+card.nb_appraise.extra,고른 적을 마지막 1체로 쓰러뜨리면 떨어뜨리는 물건 +1
+card.nb_black_order.name,흑기의 호령
+card.nb_breath.name,호흡 맞추기
+card.nb_breath.extra,이번 턴 바로 전에 짝이 카드를 썼다면 2회 공격
+card.nb_challenge.name,이름 외치기
+card.nb_dragon_sword.name,용을 벤 검
+card.nb_dragon_sword.extra,용이나 두목이라면 2배
+card.nb_grapple.name,맞붙기
+card.nb_grapple.extra,힘을 모으는 적이라면 반드시 경직시킨다
+card.nb_grave.name,무덤 파기
+card.nb_grave.extra,불사이거나 쓰러진 적이 있는 적이라면 2배
+card.nb_hundred_paces.name,백보의 화살
+card.nb_hundred_paces.extra,맨 뒤의 적이라면 +8
+card.nb_low_song.name,낮은 노래
+card.nb_low_song.extra,힘을 모으는 적의 모으기를 1턴 늦춘다
+card.nb_mimic.name,어깨너머 흉내
+card.nb_mimic.extra,아군이 마지막으로 쓴 공격을 자신이 한 번 더 쓴다
+card.nb_name_arrow.name,이름 외침의 화살
+card.nb_name_arrow.extra,이 전투에서 자신의 첫 공격이라면 블록 무시
+card.nb_name_call.name,이름을 외치다
+card.nb_scavenged.name,주운 칼붙이
+card.nb_shaky_thrust.name,엉거주춤 찌르기
+card.nb_shaky_thrust.extra,자신이 선두가 아니면 +6
+card.nb_stitch.name,지혈
+card.nb_stitch.extra,고른 아군의 HP를 10 회복
+card.nb_threat.name,협박
+card.nb_watch.name,잘 봐 둬
+card.nb_watch.extra,고른 아군이 다음에 쓰는 카드 코스트 −1(쓸 때까지 남는다)
+card.nightmare.name,악몽
+card.nock.name,화살 메기기
+card.old_wound.name,옛 상처
+card.pierce.name,꿰뚫기
+card.piercing_arrow.name,관통 화살
+card.poison_arrow.name,독화살
+card.poison_bundle.name,독화살 다발
+card.poison_mist.name,독안개
+card.protect.name,수호
+card.quick_shield.name,순간 방패
+card.quick_shot.name,속사
+card.ready.name,대비
+card.reckless.name,필사
+card.rg_sidestep.name,몸 뒤집기
+card.rg_stab.name,찌르기
+card.rgc_brawl.name,싸움 기술
+card.rgc_human_shield.name,방패로 삼기
+card.rgc_no_miss.name,놓치지 않는다
+card.rgc_pebble.name,돌멩이 던지기
+card.rgc_sand.name,모래 뿌리기
+card.rgc_slip_through.name,빠져나가기
+card.rgc_sweep_feet.name,발밑 후리기
+card.rgc_watch_gap.name,빈틈 엿보기
+card.rgd_backstab_art.name,등 찌르기의 요령
+card.rgd_finishing.name,마무리의 일격
+card.rgd_from_shadow.name,그림자에서
+card.rgd_return_edge.name,되돌리는 칼날
+card.rgd_seek_vitals.name,급소 찾기
+card.rgd_thousand.name,천 번 찌르기
+card.rgd_twin_blades.name,두 자루 칼날
+card.rgd_whet.name,날 갈기
+card.rgt_blind.name,눈속임
+card.rgt_frisk.name,품 뒤지기
+card.rgt_frisk.extra,마지막 1체로 쓰러뜨리면 떨어뜨리는 물건 +1
+card.rgt_palm.name,숨겨 두기
+card.rgt_scapegoat.name,대역
+card.rgt_scram.name,튀기
+card.rgt_skim.name,슬쩍하기
+card.rgt_switch.name,바꿔치기
+card.rgt_trip.name,발 걸기
+card.rgv_antidote.name,해독의 소양
+card.rgv_boil_down.name,독 졸이기
+card.rgv_break_jar.name,독 항아리 깨기
+card.rgv_coated_blade.name,독 바른 칼날
+card.rgv_numb_needle.name,마비침
+card.rgv_rot_blade.name,썩은 칼날
+card.rgv_slowly.name,서서히
+card.rgv_vial_throw.name,독 약병 던지기
+card.ride_through.name,내달리기
+card.ride_through.extra,한 칸 앞의 아군과 자리를 바꾼다
+card.riposte.name,되받아치기
+card.riposte.extra,이 공격으로 적을 쓰러뜨리면 2장 뽑는다
+card.sd_behind.name,배후에서
+card.sd_coat.name,독 바르기
+card.sd_numbing.name,마비약
+card.sd_smoke.name,연막탄
+card.sd_spread.name,독이 돈다
+card.sd_wound_poison.name,상처에 독
+card.sh_gate.name,성문
+card.sh_lend_shield.name,방패 빌려주기
+card.sh_over_shield.name,방패 너머 일격
+card.sh_parry.name,피해 받기
+card.sh_push_back.name,밀어내기
+card.sh_reset.name,자세 고쳐 잡기
+card.shadow_blend.name,그림자에 섞이기
+card.shelter.name,감싸기
+card.shield_bash.name,방패 치기
+card.shield_block.name,방패 막기
+card.shoot.name,사격
+card.shoot_through.name,꿰뚫어 쏘기
+card.shove.name,밀쳐 내기
+card.shrewd.name,빈틈없이
+card.shrewd.extra,손패에서 1장 골라 버린다
+card.single_thrust.name,한 번 찌르기
+card.size_up.name,간파
+card.size_up.extra,"다음에 쓰는, 한 번만 맞는 공격의 피해 +4(쓸 때까지 남는다)"
+card.slash.name,참격
+card.smash.name,분쇄
+card.sn_finish.name,마무리 저격
+card.sn_judge.name,간파하기
+card.sn_mark.name,표적 지시
+card.sn_prey.name,약해진 사냥감
+card.sn_read.name,거리 읽기
+card.sn_vital.name,급소 한 점
+card.sp_chase.name,추격 찌르기
+card.sp_close_in.name,간격 좁히기
+card.sp_seam.name,이음매 찌르기
+card.sp_shake.name,뒤흔들기
+card.sp_skewer.name,꼬챙이 찌르기
+card.sp_venom_tip.name,독 창끝
+card.spacing.name,간격
+card.spear_wall.name,창의 벽
+card.spur.name,박차
+card.spur.extra,다음 자신의 턴은 에너지 −1
+card.steady_breath.name,숨 고르기
+card.strong_draw.name,강궁 당기기
+card.sw_cut_in.name,파고들기
+card.sw_flow.name,흐르는 베기
+card.sw_joint_slash.name,맞춰 베기
+card.sw_mercy.name,가이샤쿠
+card.sw_opening.name,빈틈 찌르기
+card.sw_relay.name,번갈아 들기
+card.sw_light_cut.name,경장 베기
+card.sw_armor_gap.name,갑옷 틈새
+card.sw_cut_down.name,베어 넘기기
+card.sw_rend.name,찢기
+card.sweep.name,휩쓸기
+card.take_aim.name,조준 맞추기
+card.take_cover.name,몸 낮추기
+card.tg_all_in.name,혼신
+card.tg_all_out.name,총공격
+card.tg_back_to_back.name,등을 맞대고
+card.tg_bleed.name,피를 흘리며
+card.tg_blind_powder.name,눈가림 가루
+card.tg_breather.name,한숨 돌리기
+card.tg_death_line.name,사선
+card.tg_defiance.name,배짱
+card.tg_disrupt.name,흔들어 밀기
+card.tg_elder_back.name,고참의 등
+card.tg_exploit.name,약점 파고들기
+card.tg_feint.name,견제
+card.tg_finish.name,마무리
+card.tg_first_aid.name,응급 처치
+card.tg_first_in.name,일번 돌입
+card.tg_flash.name,일섬
+card.tg_force.name,무리하게 밀기
+card.tg_hold_on.name,끈질긴 허리
+card.tg_kick_trap.name,함정으로 걷어차기
+card.tg_lean_fence.name,울타리에 기대기
+card.tg_melee.name,난전
+card.tg_nio.name,인왕의 자세
+card.tg_over_shoulder.name,어깨 너머 일격
+card.tg_prepare.name,대비하기
+card.tg_read_breath.name,호흡을 읽는다
+card.tg_rope.name,끌어당기는 밧줄
+card.tg_run_around.name,뛰어다니기
+card.tg_run_around.extra,손패를 1장 골라 버린다
+card.tg_sacrifice.name,버림돌
+card.tg_seasoned.name,연륜
+card.tg_second_cut.name,두 번째 칼
+card.tg_shield_split.name,방패 무너뜨리기
+card.tg_shield_throw.name,방패 던지기
+card.tg_shout.name,구령
+card.tg_shove.name,밀어젖히기
+card.tg_spark.name,불씨
+card.tg_spark.extra,화약통이 붙은 적이라면 즉시 폭발시킨다
+card.tg_spirit.name,기세 토하기
+card.tg_step_out.name,간격 벌리기
+card.tg_taster.name,독 시식의 소양
+card.tg_ukemi.name,낙법
+card.tg_war_cry.name,소리 맞추기
+card.tg_watch_learn.name,어깨너머 수련
+card.tg_whistle.name,호령 피리
+card.tg_youth.name,젊음
+card.thrust.name,찌르기
+card.volley.name,연사
+card.war_cry.name,포효
+card.weak_shot.name,급소 노리기
+card.wild_swing.name,크게 휘두르기
+card.wink.name,눈짓
+card.view.attack,공격
+card.view.block,블록
+card.view.block_to.self,자신에게
+card.view.block_to.ally,아군 1명
+card.view.block_to.front,선두에게
+card.view.block_to.all,전원에게
+card.view.appraise_tight,마무리로 물건 +1
+card.origin.taught,"배우는 기술({grade}). 수련장에서 배우는, 어느 용병이든 익힐 수 있는 카드"
+card.origin.event,사건 『{event}』에서 배웠다
+card.origin.wound,사건의 대가로 얻은 옛 상처
+card.origin.notable,{name}만의 카드
+card.origin.background,경력 「{name}」의 반입품
+card.origin.big,조건이 갖춰지면 아주 강하다
+card.origin.big_line,조건이 갖춰지면 아주 강하다({line} 계통 카드)
+card.origin.every_line,방패·창·활 어느 계통에서도 나오는 카드
+card.origin.line,{line} 계통 카드(어느 길에서도 나온다)
+card.heavy_load.name,무거운 짐
+card.heavy_load.extra,뽑으면 이번 턴 에너지 −1
+card.dread.name,겁먹음
+card.dread.extra,뽑으면 이번 턴 주인의 카드 코스트 +1
+card.debt_bond.name,차용 증서
+card.debt_bond.extra,마을에서 골드 200을 내면 지울 수 있다
+card.tip.burden,{name}\n쓸 수 없다. 뽑으면 그 턴의 에너지 −1.\n주인의 보유 패에 계속 남는다. 휴식처의 「깎기」로 뺄 수 있다.
+card.tip.dread,"{name}\n쓸 수 없다. 뽑으면 그 턴, 주인의 다른 카드 코스트 +1.\n주인의 보유 패에 계속 남는다. 휴식처의 「깎기」로 뺄 수 있다."
+card.tip.bond,{name}\n쓸 수 없다. 마을 「치료」 패에서 골드 {n}을(를) 내면 1장 지울 수 있다.\n휴식처의 「깎기」로도 뺄 수 있다.
+card.origin.event_cost,사건의 대가로 얻은 패
+status.hide.enemy_text,1체를 노리는 공격으로부터 몸을 숨긴다.\n자신의 차례가 오면 사라진다. 전체 공격·앞에서부터 여러 체에 맞는 공격과 「회피와 은신 무시」 공격은 막을 수 없다.
+status.provoke.name,끌어들이기
+status.provoke.text,자신과 바로 앞·바로 뒤의 적을 노리는 1체 공격을 사거리와 상관없이 끌어들인다.\n이쪽 턴이 끝날 때 사라진다. 쓰러뜨리면 즉시 사라진다. 그보다 먼 적은 평소대로 노릴 수 있다. 전체 공격·앞에서부터 여러 체에 맞는 공격은 전원에게 맞는다.
+status.provoke_all.name,전원 끌어들이기
+status.provoke_all.text,어느 적을 노리는 1체 공격이든 사거리와 상관없이 끌어들인다.\n이쪽 턴이 끝날 때 사라진다. 쓰러뜨리면 즉시 사라진다. 전체 공격·앞에서부터 여러 체에 맞는 공격은 전원에게 맞는다.
+card.breath_song.name,심호흡
+card.rule.breath_song,자장가를 다 불렀다면 한 번 더 부를 수 있다. 아직이라면 노래가 하나 쌓인다
+card.tip.breath_song,자장가\n노래가 하나 쌓인다. 3개가 쌓이면 적 전원이 다음 차례에 잠든다. 다 부른 뒤라면 0부터 다시 세어 또 부를 수 있다.
+card.flavor.breath_song,「아가씨는 눈을 감고 길게 숨을 들이쉬었다.」
+card.rule.hold_pick,손패를 {n}장까지 보류한다
+card.rule.hand_reset,손패를 모두 버리고 같은 장수를 뽑는다
+card.rule.hand_reset_fewer,손패를 모두 버리고 {n}장 적게 뽑는다
+card.rgc_reset.name,다시 하기
+card.rgc_reset.flavor,「준비가 엉망이다. 처음부터 다시다.」
+card.rgc_tuck.name,품에 숨기기
+card.rgc_tuck.flavor,「쓸모는 나중에 생각한다.」
+card.rgc_sort.name,물색
+card.rgc_sort.extra,손패에서 2장 골라 버린다
+card.rgc_sort.flavor,「좋은 것만 남기고 나머지는 버린다.」
+card.tg_fresh_start.name,재출발
+card.tg_fresh_start.flavor,"「처음부터, 까지는 아니다.」"
+card.tg_set_aside.name,챙겨 두기
+card.tg_set_aside.flavor,「이건 나중에 필요하다.」
+card.tg_fumble.name,더듬기
+card.tg_fumble.extra,손패에서 1장 골라 버린다
+card.tg_fumble.flavor,「뭔가 더 좋은 게 있을 거다.」
+card.sw_x_flurry.name,몰아치는 베기
+card.ax_x_overhead.name,상단 내리치기
+card.sp_x_storm.name,찌르기 폭풍
+card.bw_x_volley.name,연속 사격
+card.sd_x_scatter.name,닥치는 대로
+card.sh_x_guard.name,온몸의 수비
+card.bn_x_forward.name,"전군, 앞으로"
+card.lc_x_charge.name,돌격의 기세
+card.sn_x_hold.name,숨죽이기
+card.rgd_x_stab.name,난자
+card.rgv_x_venom.name,독 덧바르기
+card.rgt_x_grab.name,낚아채기
+card.enf_x_rush.name,돌관 공사
+card.ent_x_snares.name,함정 둘러치기
+card.enp_x_all.name,있는 대로 화약
+card.enf_ballista.name,대노 설치
+card.enf_catapult.name,투석기 조립
+card.enf_ram.name,충차 밀어내기
+card.enf_prepared.name,채비가 팔 할
+card.enf_reload.name,탄 장전
+card.enf_tighten.name,더 조이기
+card.enf_all_night.name,밤샘 작업
+card.enf_volley.name,일제 사격
+card.enf_quick_load.name,빠른 장전
+card.x.hits,{n} 피해를 X회
+card.x.bonus_hit,X가 {at} 이상이면 추가로 1회
+card.x.same_foe,같은 적에게
+card.x.storm,{n} 피해를 (X+1)회
+card.x.storm_second,마지막 1회는 2번째 적에게도
+card.x.scatter,무작위 적에게 {n} 피해를 (X×2)회
+card.x.random,무작위 적에게
+card.x.stab,{n} 피해를 (X×2)회
+card.x.stab_behind,【배후】라면 (X×3)회
+card.x.times_one,({n}×X) 피해를 1회
+card.x.times_all,적 전원에게 ({n}×X) 피해
+card.x.block_all,아군 전원에게 ({n}×X) 블록
+card.x.status,{status} ({n}×X) 부여
+card.x.fence,울타리를 놓는다(HP {n}×X)
+card.x.bonus_shield,X가 {at} 이상이면 【방패 분쇄】
+card.x.push,맞힌 적을 X칸 뒤로
+card.x.kill_gold,이 공격으로 쓰러뜨리면 골드 ({n}×X)
+card.x.self_hurt,자신도 X 피해
+card.x.next_all,"다음 턴, 아군 전원의 공격 +({n}×X)"
+card.x.next_self,"다음 턴, 자신의 공격 +({n}×X)"
+card.x.next_all_now,"다음 턴, 아군 전원의 공격 +{n}"
+card.x.next_self_now,"다음 턴, 자신의 공격 +{n}"
+card.x.traps,X칸에 함정을 놓는다: 걸리면 {effects}
+card.x.nothing,거의 아무 일도 일어나지 않는다
+card.x.now,지금 쓰면 X={x}: {text}
+card.view.x_hits,{n} ×X
+card.view.x_storm,{n} ×(X+1)
+card.view.x_scatter,{n} ×2X
+card.view.x_stab,{n} ×2X
+card.view.x_times,{n}×X
+card.siege.place_one,{engine} 설치
+card.siege.place,{engine}을(를) {stage}단계로 설치
+card.siege.place_raise,같은 병기가 있으면 그것을 1단계 올려 다시 장전
+card.siege.place_raise_short,같은 병기라면 1단계 올려 다시 장전
+card.siege.place_any,원하는 종류의 병기 1개를 {stage}단계로 설치
+card.siege.tighten,병기 1개를 {n}단계 강화
+card.siege.reload,탄이 떨어진 병기 1개에 탄을 장전
+card.siege.volley,병기를 모두 쏜다(탄이 떨어져도)
+card.siege.held,보류
+card.siege.held_from,★{tier} 이상이면 보류
+siege.ballista.name,대노
+siege.catapult.name,투석기
+siege.ram.name,충차
+siege.shot.one,적 1체에 {n}
+siege.shot.all,적 전원에게 {n}
+siege.shot.front,선두의 적에게 {n}
+siege.word.pierce,【관통】
+siege.word.shield,【방패 분쇄】
+siege.word.break,【갑옷 분쇄】
+siege.shot.behind,그 뒤의 적에게도 {n}
+siege.shot.daze,기절(다음 차례를 쉰다. 최종 보스에게는 듣지 않는다)
+status.rally_next.name,호령(다음)
+status.rally_next.text,"다음 자신의 턴, 공격 피해를 한 방마다 수치만큼 늘린다(명품의 기술도)."
+status.rally.name,호령(지금)
+status.rally.text,공격 피해를 한 방마다 수치만큼 늘린다(명품의 기술도). 턴이 끝날 때 사라진다.
+status.breath_next.name,숨죽이기(다음)
+status.breath_next.text,"다음 자신의 턴, 공격 피해를 한 방마다 수치만큼 늘린다(명품의 기술도)."
+status.breath.name,숨죽이기(지금)
+status.breath.text,공격 피해를 한 방마다 수치만큼 늘린다(명품의 기술도). 턴이 끝날 때 사라진다.
+card.rgv_pass_venom.name,독 건네기
+card.rgd_gouge.name,상처 후벼 파기
+card.ax_split_open.name,무너진 곳 쪼개기
+card.cond.poison_percent,상대 독의 {n}%를 더한다
+card.cond.breaks,【방패 분쇄】【갑옷 분쇄】
+card.cond_word.bow_attack,직전이 활이나 독수의 공격
+card.cond_phrase.bow_attack,직전이 활이나 독수 용병의 공격이라면
+lesson.change.block_undead,해골은 전직할 수 없다
+lesson.change.block_escort,의뢰인은 전직할 수 없다
+lesson.change.block_tier,★{tier}부터
+lesson.change.block_notable,이 자는 전직하지 않는다
+lesson.change.path_label,{path}({line})
+card.rule.poison_stays,(독은 줄지 않는다)
+card.rule.poison_add_half,상대 독의 절반을 더한다
+card.rule.poison_add_full,상대 독 수치를 더한다
+card.rule.poison_add_percent,상대 독의 {n}%를 더한다
+card.cond.poison_full,절반이 아니라 전부를 더한다
+card.rule.pass_venom,다른 용병이 다음에 쓰는 공격에 독 {n}을(를) 싣는다
+card.rule.pass_venom_bow,(활 계통이라면 독 {bow})
+card.tip.powder,화약\n블록과 장갑에 1.5배 피해를 준다. 【갑옷 분쇄】도 붙어 있으면 장갑에는 2배.
+path.innate.nimble,몸놀림: 자신이 관련된 자리 바꾸기는 1턴에 1번 에너지가 들지 않는다
+path.innate.nimble_left,(이번 턴 아직 쓸 수 있다)
+path.innate.nimble_used,(이번 턴은 썼다)
+path.innate.splitter,쪼개는 팔: 공격은 블록과 장갑에 1.5배
+card.taught.kick_to_trap,상대를 한 칸 옮긴다(함정 칸으로)
+card.taught.spark_keg,화약통이 붙은 적이라면 통 피해를 +{n} 해서 폭발시킨다
+path.innate.assassinate,"암살: 숨어 있을 때의 공격은 1턴에 1번, 첫 한 방이 2배"
+card.cond.pierce_tag,【관통】
+card.line.block_ally,고른 아군에게 블록 {n}
+card.line.block_neighbor,옆의 아군에게 블록 {n}
+card.line.neighbor_block,옆의 아군에게 블록
+card.cond.status_give,{status} {n} 부여
+card.work.barrel_same,화약통을 붙인다(폭발하면 그 적과 양옆에 {damage} 피해)
+card.work.barrel_count_same,적 {n}체에 화약통을 붙인다(폭발하면 그 적과 양옆에 {damage} 피해)
+card.cond_phrase.combo,직전이 다른 용병의 카드라면
+card.rule.poison_add_times,상대 독의 {x}배를 더한다
+card.word.half,절반
+card.word.tenths,{n}할
+pr.line.charge_dodge_short,1칸당 회피 1
+pr.line.charge_swap_short,{n}칸이면 적의 앞뒤를 거꾸로
+pr.line.turn_block_strike_short,얻은 블록의 절반을 적에게
+pr.line.charge_wide_short,"{a}칸이면 앞 2체, {b}칸이면 전원"
+remake.line.poison_add_cap_behind,독 몫은 최대 {n}(【배후】라면 {b})
+card.cond.plus_instead,+{old}가 아니라 +{n}
+remake.cond.trap_status_plus,함정의 {status} +{n}
+remake.cond.poison_all_more,적 전원에게 추가로 독 {n} 부여
+card.cond_phrase.advance_one,전진했다면
+remake.cond.deal_damage,피해를 준다
+card.tip.daze_enemy,기절\n다음 차례의 행동을 멈춘다. 모아 둔 행동은 그다음 차례에 낸다.
+card.tip.good_status,빼앗을 수 있는 좋은 상태\n힘·가시·회피·블록. 상대에게 있는 것을 이 순서로 빼앗는다.
+card.tip.reward,보수\n전투에서 이기면 받는 골드.
+card.tech_aegis_3.name,비호의 깃발
+card.tech_aegis_4.name,비호의 깃발
+card.tech_aegis_5.name,비호의 깃발
+card.tech_arrow_rain_3.name,화살비
+card.tech_arrow_rain_4.name,화살비
+card.tech_arrow_rain_5.name,화살비
+card.tech_blood_oath_3.name,피의 맹세
+card.tech_blood_oath_4.name,피의 맹세
+card.tech_blood_oath_5.name,피의 맹세
+card.tech_cover_fire_3.name,엄호 사격
+card.tech_cover_fire_4.name,엄호 사격
+card.tech_cover_fire_5.name,엄호 사격
+card.tech_en_abatis_camp_3.name,녹채 진
+card.tech_en_abatis_camp_4.name,녹채 진
+card.tech_en_abatis_camp_5.name,녹채 진
+card.tech_en_bear_trap_3.name,곰덫
+card.tech_en_bear_trap_4.name,곰덫
+card.tech_en_bear_trap_5.name,곰덫
+card.tech_en_big_fence_3.name,큰 울타리
+card.tech_en_big_fence_4.name,큰 울타리
+card.tech_en_big_fence_5.name,큰 울타리
+card.tech_en_cornered_3.name,독 안의 쥐
+card.tech_en_cornered_4.name,독 안의 쥐
+card.tech_en_cornered_5.name,독 안의 쥐
+card.tech_en_demolish_3.name,대폭파
+card.tech_en_demolish_4.name,대폭파
+card.tech_en_demolish_5.name,대폭파
+card.tech_en_fortress_3.name,난공불락의 요새
+card.tech_en_fortress_4.name,난공불락의 요새
+card.tech_en_fortress_5.name,난공불락의 요새
+card.tech_en_hunting_ground_3.name,사냥터
+card.tech_en_hunting_ground_4.name,사냥터
+card.tech_en_hunting_ground_5.name,사냥터
+card.tech_en_magazine_3.name,화약고
+card.tech_en_magazine_4.name,화약고
+card.tech_en_magazine_5.name,화약고
+card.tech_en_scorch_3.name,초토
+card.tech_en_scorch_4.name,초토
+card.tech_en_scorch_5.name,초토
+card.tech_parry_3.name,흘려 넘기기
+card.tech_parry_4.name,흘려 넘기기
+card.tech_parry_5.name,흘려 넘기기
+card.tech_shield_strike_3.name,방패 치기
+card.tech_shield_strike_4.name,방패 치기
+card.tech_shield_strike_5.name,방패 치기
+card.tech_take_root_3.name,뿌리내리기
+card.tech_take_root_4.name,뿌리내리기
+card.tech_take_root_5.name,뿌리내리기
+card.tech_coup_de_grace_3.name,가이샤쿠의 칼
+card.tech_coup_de_grace_4.name,가이샤쿠의 칼
+card.tech_coup_de_grace_5.name,가이샤쿠의 칼
+card.tech_return_cut_3.name,되받아 베기
+card.tech_return_cut_4.name,되받아 베기
+card.tech_return_cut_5.name,되받아 베기
+card.tech_sword_dance_3.name,검무
+card.tech_sword_dance_4.name,검무
+card.tech_sword_dance_5.name,검무
+card.tech_reap_3.name,목 베기
+card.tech_reap_4.name,목 베기
+card.tech_reap_5.name,목 베기
+card.tech_war_roar_3.name,필사의 포효
+card.tech_war_roar_4.name,필사의 포효
+card.tech_war_roar_5.name,필사의 포효
+card.tech_shatter_3.name,박살
+card.tech_shatter_4.name,박살
+card.tech_shatter_5.name,박살
+card.tech_close_in_3.name,간격 좁히기
+card.tech_close_in_4.name,간격 좁히기
+card.tech_close_in_5.name,간격 좁히기
+card.tech_butt_strike_3.name,창자루 치기
+card.tech_butt_strike_4.name,창자루 치기
+card.tech_butt_strike_5.name,창자루 치기
+card.tech_javelin_3.name,투창
+card.tech_javelin_4.name,투창
+card.tech_javelin_5.name,투창
+card.tech_command_3.name,한마디 호령
+card.tech_command_4.name,한마디 호령
+card.tech_command_5.name,한마디 호령
+card.tech_war_cry_3.name,함성
+card.tech_war_cry_4.name,함성
+card.tech_war_cry_5.name,함성
+card.tech_rally_flag_3.name,재기의 깃발
+card.tech_rally_flag_4.name,재기의 깃발
+card.tech_rally_flag_5.name,재기의 깃발
+card.tech_make_way_3.name,길을 비켜라
+card.tech_make_way_4.name,길을 비켜라
+card.tech_make_way_5.name,길을 비켜라
+card.tech_bowl_over_3.name,들이받기
+card.tech_bowl_over_4.name,들이받기
+card.tech_bowl_over_5.name,들이받기
+card.tech_overrun_3.name,짓밟기
+card.tech_overrun_4.name,짓밟기
+card.tech_overrun_5.name,짓밟기
+card.tech_scatter_shot_3.name,흩뿌려 쏘기
+card.tech_scatter_shot_4.name,흩뿌려 쏘기
+card.tech_scatter_shot_5.name,흩뿌려 쏘기
+card.tech_quick_draw_3.name,연달아 쏘기
+card.tech_quick_draw_4.name,연달아 쏘기
+card.tech_quick_draw_5.name,연달아 쏘기
+card.tech_pierce_arrow_3.name,관통 화살
+card.tech_pierce_arrow_4.name,관통 화살
+card.tech_pierce_arrow_5.name,관통 화살
+card.tech_shadow_run_3.name,그림자 달리기
+card.tech_shadow_run_4.name,그림자 달리기
+card.tech_shadow_run_5.name,그림자 달리기
+card.tech_pin_arrow_3.name,꿰매어 묶기
+card.tech_pin_arrow_4.name,꿰매어 묶기
+card.tech_pin_arrow_5.name,꿰매어 묶기
+card.tech_shadow_net_3.name,그림자 그물
+card.tech_shadow_net_4.name,그림자 그물
+card.tech_shadow_net_5.name,그림자 그물
+card.tech_read_move_3.name,칼길 읽기
+card.tech_read_move_4.name,칼길 읽기
+card.tech_read_move_5.name,칼길 읽기
+card.tech_ricochet_3.name,도탄
+card.tech_ricochet_4.name,도탄
+card.tech_ricochet_5.name,도탄
+card.tech_vital_shot_3.name,급소 쏘기
+card.tech_vital_shot_4.name,급소 쏘기
+card.tech_vital_shot_5.name,급소 쏘기
+card.tech_rg_twin_fang_3.name,쌍검
+card.tech_rg_twin_fang_4.name,쌍검
+card.tech_rg_twin_fang_5.name,쌍검
+card.tech_rg_vital_stab_3.name,급소 찌르기
+card.tech_rg_vital_stab_4.name,급소 찌르기
+card.tech_rg_vital_stab_5.name,급소 찌르기
+card.tech_rg_opening_3.name,호기를 찌르다
+card.tech_rg_opening_4.name,호기를 찌르다
+card.tech_rg_opening_5.name,호기를 찌르다
+card.tech_rg_venom_spread_3.name,독이 돈다
+card.tech_rg_venom_spread_4.name,독이 돈다
+card.tech_rg_venom_spread_5.name,독이 돈다
+card.tech_rg_venom_shift_3.name,독 옮기기
+card.tech_rg_venom_shift_4.name,독 옮기기
+card.tech_rg_venom_shift_5.name,독 옮기기
+card.tech_rg_deep_venom_3.name,맹독
+card.tech_rg_deep_venom_4.name,맹독
+card.tech_rg_deep_venom_5.name,맹독
+card.tech_rg_pickpocket_3.name,소매치기
+card.tech_rg_pickpocket_4.name,소매치기
+card.tech_rg_pickpocket_5.name,소매치기
+card.tech_rg_switch_3.name,바꿔치기
+card.tech_rg_switch_4.name,바꿔치기
+card.tech_rg_switch_5.name,바꿔치기
+card.tech_rg_lift_3.name,빼내기
+card.tech_rg_lift_4.name,빼내기
+card.tech_rg_lift_5.name,빼내기
+card.tech_en_siege_3.name,농성
+card.tech_en_siege_4.name,농성
+card.tech_en_siege_5.name,농성
+card.tech_en_rampart_3.name,토루 쌓기
+card.tech_en_rampart_4.name,토루 쌓기
+card.tech_en_rampart_5.name,토루 쌓기
+card.tech_en_stakes_3.name,말뚝 박기
+card.tech_en_stakes_4.name,말뚝 박기
+card.tech_en_stakes_5.name,말뚝 박기
+card.tech_en_trap_chain_3.name,장치의 연쇄
+card.tech_en_trap_chain_4.name,장치의 연쇄
+card.tech_en_trap_chain_5.name,장치의 연쇄
+card.tech_en_lure_in_3.name,끌어들이기
+card.tech_en_lure_in_4.name,끌어들이기
+card.tech_en_lure_in_5.name,끌어들이기
+card.tech_en_reset_3.name,다시 설치
+card.tech_en_reset_4.name,다시 설치
+card.tech_en_reset_5.name,다시 설치
+card.tech_en_time_keg_3.name,시한 통
+card.tech_en_time_keg_4.name,시한 통
+card.tech_en_time_keg_5.name,시한 통
+card.tech_en_fuse_3.name,화승 잇기
+card.tech_en_fuse_4.name,화승 잇기
+card.tech_en_fuse_5.name,화승 잇기
+card.tech_en_chain_blast_3.name,연쇄 폭파
+card.tech_en_chain_blast_4.name,연쇄 폭파
+card.tech_en_chain_blast_5.name,연쇄 폭파
+card.tech_first_spear_3.name,일번창
+card.tech_first_spear_4.name,일번창
+card.tech_first_spear_5.name,일번창
+card.tech_flurry_3.name,연격
+card.tech_flurry_4.name,연격
+card.tech_flurry_5.name,연격
+card.tech_frenzy_3.name,광란
+card.tech_frenzy_4.name,광란
+card.tech_frenzy_5.name,광란
+card.tech_head_hunt_3.name,대장 목
+card.tech_head_hunt_4.name,대장 목
+card.tech_head_hunt_5.name,대장 목
+card.tech_killing_stance_3.name,필살의 자세
+card.tech_killing_stance_4.name,필살의 자세
+card.tech_killing_stance_5.name,필살의 자세
+card.tech_lion_3.name,사자분신
+card.tech_lion_4.name,사자분신
+card.tech_lion_5.name,사자분신
+card.tech_lure_3.name,꾀어내기
+card.tech_lure_4.name,꾀어내기
+card.tech_lure_5.name,꾀어내기
+card.tech_mighty_3.name,혼신의 일격
+card.tech_mighty_4.name,혼신의 일격
+card.tech_mighty_5.name,혼신의 일격
+card.tech_one_arrow_3.name,일시
+card.tech_one_arrow_4.name,일시
+card.tech_one_arrow_5.name,일시
+card.tech_pike_wall_3.name,창벽
+card.tech_pike_wall_4.name,창벽
+card.tech_pike_wall_5.name,창벽
+card.tech_poison_rain_3.name,독비
+card.tech_poison_rain_4.name,독비
+card.tech_poison_rain_5.name,독비
+card.tech_rally_3.name,고무
+card.tech_rally_4.name,고무
+card.tech_rally_5.name,고무
+card.tech_rapid_3.name,속사
+card.tech_rapid_4.name,속사
+card.tech_rapid_5.name,속사
+card.tech_rg_backstab_3.name,등 찌르기
+card.tech_rg_backstab_4.name,등 찌르기
+card.tech_rg_backstab_5.name,등 찌르기
+card.tech_rg_confuse_3.name,교란
+card.tech_rg_confuse_4.name,교란
+card.tech_rg_confuse_5.name,교란
+card.tech_rg_corrode_3.name,부식
+card.tech_rg_corrode_4.name,부식
+card.tech_rg_corrode_5.name,부식
+card.tech_rg_smoke_bomb_3.name,연막탄
+card.tech_rg_smoke_bomb_4.name,연막탄
+card.tech_rg_smoke_bomb_5.name,연막탄
+card.tech_rg_snatch_3.name,슬쩍하기
+card.tech_rg_snatch_4.name,슬쩍하기
+card.tech_rg_snatch_5.name,슬쩍하기
+card.tech_rg_stabs_3.name,난도질
+card.tech_rg_stabs_4.name,난도질
+card.tech_rg_stabs_5.name,난도질
+card.tech_rg_throat_3.name,목줄기
+card.tech_rg_throat_4.name,목줄기
+card.tech_rg_throat_5.name,목줄기
+card.tech_rg_venom_blade_3.name,독날
+card.tech_rg_venom_blade_4.name,독날
+card.tech_rg_venom_blade_5.name,독날
+card.tech_rg_venom_smoke_3.name,독연기
+card.tech_rg_venom_smoke_4.name,독연기
+card.tech_rg_venom_smoke_5.name,독연기
+card.tech_scatter_3.name,걷어차기
+card.tech_scatter_4.name,걷어차기
+card.tech_scatter_5.name,걷어차기
+card.tech_shadow_bind_3.name,그림자 꿰매기
+card.tech_shadow_bind_4.name,그림자 꿰매기
+card.tech_shadow_bind_5.name,그림자 꿰매기
+card.tech_shield_wall_3.name,방패벽
+card.tech_shield_wall_4.name,방패벽
+card.tech_shield_wall_5.name,방패벽
+card.tech_signal_3.name,진군 신호
+card.tech_signal_4.name,진군 신호
+card.tech_signal_5.name,진군 신호
+card.tech_skewer_3.name,꼬치 꿰기
+card.tech_skewer_4.name,꼬치 꿰기
+card.tech_skewer_5.name,꼬치 꿰기
+card.tech_stand_3.name,인왕립
+card.tech_stand_4.name,인왕립
+card.tech_stand_5.name,인왕립
+card.tech_sure_shot_3.name,필중의 화살
+card.tech_sure_shot_4.name,필중의 화살
+card.tech_sure_shot_5.name,필중의 화살
+card.tech_take_down_3.name,길동무
+card.tech_take_down_4.name,길동무
+card.tech_take_down_5.name,길동무
+card.tech_vital_3.name,급소 찌르기
+card.tech_vital_4.name,급소 찌르기
+card.tech_vital_5.name,급소 찌르기
+card.tech_whirl_3.name,선회
+card.tech_whirl_4.name,선회
+card.tech_whirl_5.name,선회
+card.tech_rg_snatch_5.extra,마지막 1체로 쓰러뜨리면 떨어뜨리는 물건 +1

@@ -375,7 +375,7 @@ cv.more_tip,그 밖에:
 popup.drops_prefix,떨어뜨리는 물건: 
 battle.ui.duel_prefix,일기토　
 cv.soft_break, 
-battle.after.appraise_prefix,값매김
+battle.after.appraise_prefix,값매김 
 battle.formation.lost, 이(가) 사라진다
 battle.after.taken_for_debt,빚 독촉은 쫓아냈다. 하지만 {display_name}이(가) 빚 대신 끌려갔다.
 battle.after.keepsake_box,유품 상자: 개조가 돌아왔다: {fitting_name}({display_name}의 {pair})
@@ -828,3 +828,334 @@ popup.statuses,상태(수치는 남은 횟수 또는 세기)
 popup.quote_open,""""
 popup.breakdown,수치 내역(현재 전투)
 battle.sep.wide,　
+popup.terms,용어
+popup.term_row,[color=#{to_html}]{replace}[/color]　{replace3}
+popup.per_tier,★별 수치
+popup.card_only,카드만의 수치(무기·개조·힘 등은 넣지 않는다). ★를 누르면 그 ★의 카드를 보여 준다
+popup.card_only.brief,카드만의 수치(무기·개조·힘 등은 넣지 않는다)
+popup.tier_now,현재
+popup.no_tier_change,★에 따라 바뀌는 수치는 없다
+sounds.compare_title,효과음 비교 듣기
+sounds.compare_note,무기·무게·횟수를 고르고 맞은 곳 버튼을 누르면 소리가 난다. 녹음과 합성은 아래에서 바꾼다. 합성은 무기·무게·맞은 곳별로 따로 만든 소리(113번).
+sounds.weapon,무기
+sounds.weight,무게
+sounds.hits,횟수
+sounds.hits_1,1회
+sounds.hits_2,2회
+sounds.hits_3,3회
+sounds.hits_5,5회
+sounds.special,특별한 소리
+sounds.credit,"녹음 효과음: Kenney 「Impact Sounds」 「RPG Audio」(kenney.nl, CC0)"
+sounds.close,닫기
+sounds.music,곡
+sounds.music_note,누르면 재생된다. 닫으면 원래 곡으로 돌아간다.
+sounds.no_track,(없음: 대체 곡)
+log.title,전투 기록
+log.note,최신순. 줄을 누르면 수치의 변화가 열린다. 왼쪽 띠: 파랑=이쪽·빨강=적
+log.note.brief,최신순.
+log.close,닫기(L)
+log.empty,아직 아무 일도 일어나지 않았다.
+log.head_start,전투 시작
+log.head_turn,{entry}턴째·{v2}
+log.enemy_turn,적의 차례
+log.our_turn,이쪽 차례
+log.open_mark,　▸
+intro.serpent,대지를 감는 뱀
+intro.mirror,거울의 용병단
+intro.marshal,원수
+intro.old_dragon,늙은 용
+intro.line,「{line}」
+intro.skip,클릭으로 건너뛰기
+fx.block_minus,블록 -{result}
+fx.armor_minus,장갑 -{result}
+fx.blocked,막았다
+victory.gold_value,+{amount}
+victory.gold_tip,{title} 골드 +{amount}
+battle.formation_hint,"사람이 모이면 손도 돈다. 4명 이상이면 뽑는 패가 1장, 5명 이상이면 에너지도 1 늘어난다(턴 시작에 센다)."
+battle.shouts.finisher.0,지금이다
+battle.shouts.finisher.1,받았다
+battle.shouts.finisher.2,거기다
+battle.shouts.combo.0,따라와
+battle.shouts.combo.1,맞춰라
+battle.shouts.combo.2,밀어붙여
+battle.shouts.blow.0,하나
+battle.shouts.blow.1,정리됐다
+battle.shouts.blow.2,누워 있어
+battle.shouts.flinch.0,멈췄다
+battle.shouts.flinch.1,어림없다
+battle.shouts.grit.0,아직이다
+battle.shouts.grit.1,이 정도로
+battle.shouts.grit.2,……안 먹히는군
+battle.retry_text,다시 한 번
+battle.mid_note_icons.0.0,훈장
+battle.mid_note_icons.1.0,도감
+battle.mid_note_icons.2.0,메모
+battle.mid_note_icons.3.0,열병
+battle.mid_note_icons.4.0,병
+battle.mid_note_icons.5.0,불리게
+battle.mid_note_icons.6.0,별명
+battle.mid_note_icons.7.0,전공
+battle.mid_note_icons.8.0,상처
+battle.mid_note_icons.10.0,비품
+battle.mid_note_icons.11.0,들어왔다
+battle.mid_note_icons.12.0,의뢰
+battle.mid_note_icons.13.0,현상금
+battle.mid_note_icons.14.0,징조
+battle.mid_note_icons.15.0,지도
+battle.mid_note_icons.16.0,골드
+battle.rally_lines.0,깃발을 봐라! 아직 서 있다!
+battle.rally_lines.1,소리 질러! 배에서부터 질러!
+battle.rally_lines.2,붉은 깃발을 따라라!
+battle.rally_lines.3,잠자코 죽지 마라. 외쳐!
+battle.rally_lines.4,이 깃발 아래서 아무도 도망치지 마라!
+cv.grit_text,"이 전투에서 한 번만, HP가 0이 되어도 HP 1로 남는다. 쓰면 이 표시가 사라진다."
+cv.grit_at_one_text,HP가 2 이상일 때 쓰러질 피해를 받으면 HP 1로 남는다. 지금은 HP 1이라 작동하지 않는다.
+cv.armor_text_merc,"현재 장갑／최대. 블록 다음에 깎이고, 턴을 넘겨 남는다. 전투 뒤에도 줄어든 채로 다음 전투로 넘어간다(마을·휴식처·야영에서 수리)."
+sounds.weapon_names.sword,검
+sounds.weapon_names.spear,창
+sounds.weapon_names.bow,활
+sounds.weapon_names.axe,도끼
+sounds.weapon_names.mace,망치
+sounds.weapon_names.dagger,단검
+sounds.weapon_names.shield,방패
+sounds.weapon_names.claws,발톱과 송곳니
+sounds.weapon_names.bone_iron,뼈와 쇠
+sounds.weight_names.light,가벼움
+sounds.weight_names.normal,보통
+sounds.weight_names.heavy,무거움
+sounds.surface_names.block,블록
+sounds.surface_names.armor,장갑
+sounds.surface_names.flesh,HP에 들어감
+sounds.surface_names.pierce,관통
+sounds.surface_names.break,갑옷 분쇄
+sounds.surface_names.flinch,경직시켰다
+sounds.surface_names.kill,마무리
+sounds.crowd_names.together5,전체 공격(적 5체)
+sounds.crowd_names.combo4,연격 4회
+sounds.crowd_names.enemy_twice,적의 2회 행동
+intro.lines.black_banner,원래는 같은 업계다. 보수는 저쪽이 더 좋은 모양이다
+intro.lines.green_tide,쳐들어온 게 아니다. 도망쳐 온 거다. 어느 쪽이든 마찬가지지만
+intro.lines.dead_march,일어났다면 다시 재워 줄 뿐이다
+intro.lines.dragon,산이라고 생각했던 것이 숨을 쉬고 있었다
+intro.lines.kingdom,왕은 북쪽에는 가까이 가지 말라고 했다. 왕은 아무것도 모른다
+intro.lines.mirror,낯익은 얼굴뿐이다
+intro.lines.serpent,지평선 너머까지 전부 이 녀석이다
+intro.lines.bb_scout_chief,흑기의 선발대다. 본대는 더 검다
+intro.lines.bb_bannerman,저 깃발을 꺾으면 조금은 조용해진다
+intro.lines.gs_wolf_master,늑대 뒤에 더 배고픈 놈이 있다
+intro.lines.gs_warchief,무리의 우두머리 중 하나다. 아직 우두머리는 더 있다
+intro.lines.ud_bell_ringer,종이 울릴 때마다 무덤이 하나 빈다
+intro.lines.ud_acolyte,죽은 자에게 설교하는 놈은 대개 살아 있지 않다
+intro.lines.dr_priest,용을 숭배하는 놈은 용보다 말이 안 통한다
+intro.lines.dr_wyvern,새끼 용이 이 정도다. 어미 얼굴은 보고 싶지 않다
+intro.hint_text,클릭으로 진행
+log.line_icons.0.0,쓰러졌다
+log.line_icons.1.0,쓰러뜨렸다
+log.line_icons.2.0,뽑을 더미를 다시 섞었다
+log.line_icons.3.0,비품
+log.line_icons.4.0,대열
+log.line_icons.5.0,블록 +
+log.line_icons.6.0,HP +
+log.line_icons.7.0,회복
+log.line_icons.9.0,피해
+log.line_icons.10.0,장갑 −
+log.line_icons.11.0,뽑
+log.line_icons.12.0,에너지
+log.line_icons.13.0,전공
+log.line_icons.14.0,골드 +
+log.line_icons.15.0,골드 +
+battle.card.plus,+{v1}
+battle.fence.short,울타리 {v1}/{v2}
+battle.log.play,{user}『{card}』
+battle.log.play_on,{user}『{card}』 → {target}
+cv.fc.word.dies,전사
+cv.fc.word.kill,격파
+cv.fc.word.execute,처치 가능
+cv.fc.execute,마무리 독으로 바로 쓰러뜨릴 수 있다
+cv.fc.word.stagger,경직
+cv.fc.word.cap,버팀
+cv.fc.word.daze,기절
+battle.calc.dread,겁먹음
+battle.calc.this_turn,이번 턴
+battle.log.burden,{name}이(가) 「{card}」을(를) 뽑았다. 이번 턴 에너지 −1.
+battle.log.dread,"{name}이(가) 「{card}」을(를) 뽑았다. 이번 턴, {name}의 카드 코스트 +1."
+battle.msg.hand_full_discard,손패가 가득 찼다({max}장). {cards}은(는) 버린 더미로.
+battle.ui.stagger_mark,무너뜨림
+battle.msg.provoke,{display_name}은(는) 공격을 끌어들이고 있다.
+battle.msg.provoke_all,{display_name}은(는) 공격을 모두 끌어들이고 있다.
+battle.msg.target_hidden,{display_name}은(는) 숨어 있어서 노릴 수 없다.
+battle.msg.provoked_hover,공격은 {display_name2}에게 향한다(도발).
+battle.log.provoked,『{card}』은(는) {display_name}에게 끌려갔다(노린 대상은 {display_name2})
+battle.msg.breath_again,{name}이(가) 길게 숨을 들이쉬었다. 자장가를 한 번 더 부를 수 있다.
+battle.msg.breath_song,{name}이(가) 길게 숨을 들이쉬었다. 자장가 {songs}／{need}
+battle.msg.breath_none,아무 일도 일어나지 않았다.
+battle.lullaby.mark,자장가 {songs}／{need}
+battle.lullaby.done,자장가: 다 불렀다
+battle.lullaby.tip,"이쪽 턴이 끝날 때마다 노래가 하나 쌓이고, 3개가 되면 적 전원이 다음 차례에 잠든다(1전투에 1번)."
+battle.lullaby.done_tip,이 전투에서는 이미 다 불렀다. 노래하는 아가씨가 「심호흡」을 쓰면 한 번 더 부를 수 있다.
+battle.msg.already_held,「{shown_name}」은(는) 이미 보류되어 있다.
+battle.msg.held_card,「{shown_name}」을(를) 보류했다(쓸 때까지 손패에 남는다).
+battle.msg.held_more,「{shown_name}」을(를) 보류했다(앞으로 {n}장).
+battle.msg.hold_done,보류할 카드 고르기를 그만두었다.
+battle.ui.keep_tip,망루: 매 턴이 끝날 때 손패를 1장 골라 보류할 수 있다. 보류한 카드는 쓸 때까지 손패에 남는다.
+battle.ui.hold_done,여기까지(앞으로 {n})
+battle.ui.hold_done_tip,보류할 카드 고르기를 여기서 그만둔다.
+battle.groundwork.name,채비 울타리
+battle.log.groundwork,{display_name}이(가) 채비대로 미리 울타리를 세워 두었다(HP {hp}).
+battle.calc.ally_crown,왕관 「{crown}」
+battle.calc.crown_frenzy,{n}턴 분량
+battle.calc.crown_command,{name}의 지휘
+battle.log.enemy_head,적장의 수급을 보고 인간 적들이 겁을 먹었다(전원 약화 {n}).
+battle.log.crown_stun,{display_name}의 일격(왕관 「{crown}」)으로 {enemy}은(는) 기절했다(다음 차례를 쉰다).
+battle.log.crown_hold,{display_name}은(는) 왕관 「{crown}」의 힘으로 버텼다(HP 1).
+battle.msg.crown_hold,{text} {display_name}은(는) HP 1로 버텼다.
+battle.fx.crown_hold,버텼다
+battle.card.war_chest,군자금 상자가 열렸다
+battle.card.war_chest_tip,자물쇠가 걸린 군자금 상자가 5번째 승리로 열렸다. 내용물은 골드와 일품 장비.
+battle.after.war_chest,자물쇠가 걸린 군자금 상자가 열렸다: 골드 {gold}와(과) 「{item}」.
+battle.msg.pick_baton,지휘봉: 코스트 0으로 만들 패를 누른다.
+battle.msg.baton_unplayable,「{shown_name}」은(는) 쓸 수 없는 카드라서 고를 수 없다.
+battle.msg.baton_card,지휘봉: 「{shown_name}」은(는) 이번 턴만 코스트 0.
+battle.msg.purse_used,이번 턴에는 더 이상 기세를 살 수 없다.
+battle.msg.purse_short,골드가 부족하다(빌릴 수 있는 한도를 넘는다).
+battle.msg.purse_bought,골드 {price}(으)로 에너지 +1(앞으로 {left}번).
+battle.ui.baton,지휘봉: 패를 고른다
+battle.ui.baton_picking,지휘봉: 패를 누른다
+battle.ui.baton_on,지휘봉: {shown_name}
+battle.ui.baton_used,지휘봉(사용함)
+battle.ui.baton_mark,지휘봉
+battle.ui.baton_tip,"장수의 지휘봉\n매 턴 1번, 손패의 카드 1장을 그 턴에만 코스트 0으로 만들 수 있다. 누른 다음 카드를 누른다(다시 누르면 취소). 턴이 끝나면 원래 코스트로 돌아온다."
+battle.ui.purse,기세를 산다\n{price}·앞으로 {left}
+battle.ui.purse_tip,"적장의 돈주머니\n골드 {price}을(를) 내면 에너지를 1 얻는다(1턴에 {uses}번까지). 살 때마다 값이 {step} 오르고, 다음 전투에서 원래대로 돌아온다. 빌릴 수 있는 한도까지는 소지금이 부족해도 낼 수 있다."
+battle.ui.purse_gold,소지금: {gold}
+battle.ui.saved_energy,비축 {n}
+battle.ui.saved_energy_tip,비축의 모래시계: 이대로 턴을 끝내면 쓰고 남은 에너지 {n}을(를) 다음 턴으로 넘긴다({cap}까지).
+battle.ui.hurt_cut_note,비품 「{supply_name}」: 받는 공격 피해 −{percent}%(이 예상에 포함됨)
+popup.ally_crown,왕관
+battle.log.x_push,{enemy}을(를) {n}칸 밀었다
+battle.log.x_self_hurt,{display_name}도 폭풍으로 {n} 피해(HP에 {dealt})
+battle.msg.baton_x,코스트 X 패는 지휘봉으로 고를 수 없다.
+battle.log.siege_daze_proof,{enemy}에게는 기절이 듣지 않는다
+battle.log.siege_dazed,{enemy}은(는) 기절했다(다음 차례를 쉰다)
+battle.log.siege_fire,{engine}({stage}단계)이(가) 쐈다: {text}
+battle.log.siege_dodged,{enemy}은(는) {engine}의 일격을 피했다
+battle.log.siege_reloaded,{engine}에 탄을 다시 장전했다(쏠 수 있다)
+battle.log.siege_replace,{engine}을(를) 떼어 냈다(교체)
+battle.log.siege_placed,{display_name}이(가) {engine}을(를) 설치했다({stage}단계)
+battle.log.siege_loaded,{engine}에 탄을 장전했다
+battle.log.siege_tightened,{engine}을(를) 강화했다({from}단계 → {to}단계)
+battle.msg.siege_fired,{engine}이(가) 쐈다. {n}턴 뒤에 다시 장전한다.
+battle.msg.siege_empty,{engine}은(는) 탄이 떨어졌다. 앞으로 {n}턴.
+battle.msg.siege_aim,대노로 노릴 적을 고른다.
+battle.msg.siege_pick,쓸 병기의 패를 누른다.
+battle.msg.siege_pick_raise,1단계 올려서 다시 장전할 병기의 패를 누른다.
+battle.msg.siege_pick_replace,교체할 병기의 패를 누른다.
+battle.msg.tighten_pick,올릴 병기나 울타리를 누른다(우클릭으로 취소).
+battle.block.no_engine,공성 병기가 설치되어 있지 않다.
+battle.block.engine_loaded,탄이 떨어진 병기가 없다(모두 이미 쏠 수 있다).
+battle.block.engine_max,모든 병기가 이미 3단계.
+battle.ui.siege_kind_head,{card}: 설치할 병기를 고른다({stage}단계로 설치)
+battle.ui.siege_kind_name,{engine}({stage}단계)
+battle.ui.siege_kind_note,바깥을 누르면 취소(에너지는 쓰지 않는다).
+battle.siege.ready,발사 가능
+battle.siege.wait,앞으로 {n}턴
+battle.siege.head,{engine}({stage}/{max}단계)
+battle.siege.ready_line,발사 가능(아래 버튼을 누른다. 에너지는 필요 없다)
+battle.siege.ready_line.brief,발사 가능(에너지는 필요 없다)
+battle.siege.wait_line,탄이 떨어졌다. {n}턴 뒤에 자동으로 다시 장전한다(「탄 장전」「빠른 장전」이면 즉시)
+battle.siege.shot_line,일격: {text}
+battle.siege.next_line,{stage}단계라면: {text}
+battle.siege.owner_line,설치한 공병: {display_name}(★가 높을수록 일격이 강하다)
+battle.msg.rammed,{display_name}은(는) 기절해서 움직일 수 없다.
+battle.skip.rammed,기절해서 움직일 수 없다
+battle.intent.rammed,기절
+battle.intent.rammed_text,충차에 맞아 기절해서 다음 차례를 쉰다.
+battle.msg.siege_volley_aim,대노로 노릴 적을 고른다.
+battle.siege.wait_short,앞으로 {n}
+popup.held_row,보류
+popup.poison_execute_row,즉시 처치 독(남은 HP의 N% 이상)
+popup.held_yes,○
+popup.held_no,×
+battle.msg.tended,{display_name}이(가) {display_name2}을(를) 치료했다.
+battle.msg.purged,{display_name}이(가) 독을 뺐다.
+battle.msg.licked,{display_name}이(가) 상처를 핥았다.
+battle.log.tended,"{display_name}이(가) {display_name2}을(를) 치료했다(HP +{n}, 독 {before} → {after})"
+battle.log.purged,{display_name}이(가) 독을 뺐다(독 {n} → 0)
+battle.log.licked,"{display_name}이(가) 상처를 핥았다(HP +{n}, 독 {before} → {after})"
+battle.log.spat,{display_name}이(가) 독을 토해 냈다(독 {before} → {after}. 앞으로 {left}번)
+battle.fx.spat,독을 토해 냈다
+battle.fx.energy_plus,에너지 +{n}
+battle.fx.unfallen,깃발은 쓰러지지 않는다
+battle.calc.charged,앞으로 나온 턴
+battle.log.nameless_energy,{display_name}이(가) 적을 쓰러뜨렸다. 에너지 +1({item_name}. 이번 턴 {n}／{cap})
+battle.log.rushed,{display_name}이(가) 선두까지 달려 나갔다.
+battle.log.fence_mended,{display_name}이(가) 부서진 울타리를 다시 세웠다(HP {hp}).
+battle.log.flag_cleanse,{display_name}이(가) 깃발을 치켜들었다. 아군 전원의 약화와 취약이 사라졌다.
+battle.log.venom_doubled,{display_name}의 독이 퍼졌다. 적 전원의 독이 2배가 되었다.
+battle.log.unfallen,{display_name}은(는) 쓰러질 일격을 HP 1로 버텼다({item_name}).
+battle.log.viper_lock,{display_name}의 독은 더 이상 줄지 않는다({item_name}).
+battle.log.mirrored,{display_name}의 사슬 갑옷이 되비추었다: {display_name2}에게 {status} {n}.
+battle.after.master_gear,{display_name}이(가) 갖고 있던 일품 「{item_name}」을(를) 손에 넣었다.
+cv.body.hp,HP {hp}/{max_hp}
+cv.body.intent,다음 행동: {intent}
+cv.body.more,(상태는 그 표시에 커서. 전부는 우클릭)
+battle.log.pass_venom,{display_name}의 공격에 건네받은 독이 실렸다({enemy}에게 독 {n})
+battle.calc.gouge,{shown_name}(상대 독의 {n}%)
+battle.exhausted.label,녹초
+battle.exhausted.tip,녹초\n덱의 피로가 {fatigue}／{total}장({percent}% 이상).\n피로를 뽑을 때마다 선두 용병이 HP를 {n} 잃는다. 다시 섞을 때마다 {grow} 늘어난다. 블록·장갑으로 막을 수 없다.\n피로가 절반 아래로 내려가면 돌아온다.
+battle.msg.exhausted_first,녹초: 피로를 뽑으면 선두가 HP를 잃는다
+battle.log.exhausted_hurt,녹초: {name}이(가) HP를 {n} 잃었다
+cv.enemy_kinds_tip,적의 유형\n{lines}
+battle.calc.dull,이 빠짐 {n}
+battle.msg.bound,{display_name}은(는) 속박되어 공격할 수 없다.
+battle.intent.bind,속박
+battle.intent.bind_text,속박되어 다음 차례에는 공격만 멈춘다. 다른 행동은 한다.
+battle.fc.block_part,블록 −{n}
+battle.fc.armor_part,장갑 −{n}
+battle.fc.hp_part,HP −{n}
+battle.fc.hp_none,HP 0
+battle.fc.fence_part,울타리 −{n}
+battle.fc.kills,(처치 가능)
+battle.fc.dies,(쓰러진다)
+battle.fc.whom,{name}: {line}
+battle.fc.all_head,→ 전원
+battle.fc.star,★{tier}
+battle.fc.behind,【배후】
+battle.fc.skill_attack,공격 {n}
+battle.fc.skill_attack_hits,공격 {n} × {hits}회
+battle.fc.paren,({text})
+battle.fc.paren_open,(
+battle.fc.any_note,(노리는 적 위에 블록·장갑·HP에 들어가는 양이 나온다)
+battle.fc.siege_twice,"병기의 명장: 이번 턴, 한 번 더 쏜다(×2)"
+cv.fc.kill,처치 가능
+battle.msg.pick_trap_tile,함정을 둘 칸을 고른다(우클릭·Esc로 취소)
+battle.calc.kind_suffix,(특기 상황)
+battle.calc.splitter,쪼개는 팔(블록과 장갑에)
+battle.calc.splitter_note,도끼의 길: 공격은 블록과 장갑에 1.5배
+popup.path_innate,길의 타고난 특성
+battle.calc.powder,화약(블록과 장갑에)
+battle.calc.powder_note,화약: 블록과 장갑에 1.5배
+battle.log.spark_keg,{display_name}의 화약통에 불씨가 튀었다(통 +{n}).
+battle.log.halve_guard,{display_name}이(가) {enemy}의 장갑과 블록을 절반으로 만들었다.
+battle.log.siege_up_skill,{display_name}이(가) 병기를 1단계 올렸다(단계 {stage}).
+battle.log.break_draw,{display_name}의 {item_name}이(가) 장갑을 완전히 깼다. 1장 뽑는다.
+battle.log.front_knock,{display_name}의 {item_name}이(가) {enemy}을(를) 밀쳐 냈다(혼절 1).
+battle.calc.assassinate_note,숨어 있을 때의 첫 한 방(1턴에 1번)
+fx.behind,배후!
+fx.assassinate,암살!
+battle.msg.drag_swap,들어갈 자리의 용병 패 위에서 놓는다(우클릭·Esc로 취소)
+battle.ui.drag_cost,에너지 {cost}
+battle.ui.drag_cost_free,무료
+battle.ui.drag_cost_short,에너지가 부족하다({cost})
+cv.fc.moved,적에게 밀려난다
+cv.fc.word.guess,예상
+battle.fc.moved_note,적에게 위치를 옮겨질 전망(날려 보내기·돌격 등). 움직인 뒤의 공격은 옮겨진 대열로 계산한다.
+battle.fc.guess_note,제비뽑기로 대상이 정해지는 공격(흩뿌리기)을 포함. 앞에서부터 한 방씩 나눈 예상치.
+battle.msg.watching,{display_name}은(는) 상황을 살피고 있다.
+battle.skip.watching,막 나와서 상황을 살피고 있었다
+battle.msg.breath,{display_name}은(는) 숨을 고르고 있다.
+popup.merc_traits,소질
+popup.merc_perks,특성
+popup.merc_cards,카드({n}장)
+log.line_icons.16.0,공격 
+battle.fc.sep, ／ 
