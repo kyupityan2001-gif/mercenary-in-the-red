@@ -18,6 +18,9 @@ var base_db:= 0.0
 
 
 static func go(tree: SceneTree, path: String) -> void:
+	# 管理者モードでは、出来事の画面を「団長の日誌」の見た目で開く
+	if path == UI.EVENT_SCENE and Admin.on:
+		path = UI2.EVENT_SCENE
 	if not use_fade() or busy:
 		tree.change_scene_to_file(path)
 		return

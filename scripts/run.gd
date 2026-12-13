@@ -402,7 +402,7 @@ static var tally: Dictionary = {}
 static var play_seconds:= 0.0
 
 static var play_clock_on:= false
-const PLAY_SCENES:= ["res://map.tscn", "res://main.tscn", "res://camp.tscn", "res://event.tscn", "res://chest.tscn"]
+const PLAY_SCENES:= ["res://map.tscn", "res://main.tscn", "res://camp.tscn", "res://event.tscn", "res://chest.tscn", "res://event2.tscn"]
 
 
 

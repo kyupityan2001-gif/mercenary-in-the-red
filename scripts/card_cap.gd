@@ -8,7 +8,7 @@ extends RefCounted
 const Battle:= preload("res://scripts/battle.gd")
 
 
-const SCENES:= [UI.CAMP_SCENE, UI.MAP_SCENE, UI.EVENT_SCENE, UI.CHEST_SCENE]
+const SCENES:= [UI.CAMP_SCENE, UI.MAP_SCENE, UI.EVENT_SCENE, UI.CHEST_SCENE, "res://event2.tscn"]
 const LAYER_NAME:= "CardCapLayer"
 const CARD_RATIO:= 0.62
 const NEW_RATIO:= 0.8

@@ -174,3 +174,14 @@ ui2.lord.line,よく来た、傭兵。支度は机の上だ。ひとつだけ持
 ui2.lord.merc_tag,{name}（{job}）,{name} ({job})
 ui2.lord.band,団の者,A company member
 ui2.lord.spoils_line,団長、荷車にはひとつしか積めねえ。／残りは……まあ、置いてくしかねえな。,"Captain, the cart only fits one.／The rest... well, we'll have to leave it."
+ui2.journal.title,団長の日誌,Captain's Journal
+ui2.journal.day,遠征 {n}日目,Expedition day {n}
+ui2.journal.place,　・ {place}, · {place}
+ui2.journal.what,どうする,What to do
+ui2.journal.money,出入り,In / out
+ui2.journal.battle,戦闘,Fight
+ui2.journal.percent,所持金 {sign}{n}%,Purse {sign}{n}%
+ui2.journal.gold,{sign}{n} 金,{sign}{n} gold
+ui2.journal.needs_background,経歴：{name},Background: {name}
+ui2.journal.hint,書き込みを押すと赤丸が付く。もう一度押すと決まる,Tap an entry to circle it in red. Tap again to decide.
+ui2.journal.caption.tax,—— 関所の手前で、足止めを食った,— Held up before the checkpoint
