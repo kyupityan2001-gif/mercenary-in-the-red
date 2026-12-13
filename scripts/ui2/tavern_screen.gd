@@ -130,7 +130,9 @@ func _build_admin_tools(stage: Control) -> void:
 	var box:= HBoxContainer.new()
 	box.name = "AdminTools"
 	box.add_theme_constant_override("separation", 6)
-	UI2.add(stage, box, 120, 10, 0, 0)
+	var title:= stage.find_child("TavernTitle", true, false) as Label
+	var left:= 32.0 + (title.get_minimum_size().x if title != null else 80.0) + 20.0
+	UI2.add(stage, box, maxf(left, 120.0), 10, 0, 0)
 	var back:= UI2.button(L.t("ui2.tavern.title_back"), "ghost", 13)
 	back.name = "ToTitle"
 	back.custom_minimum_size = Vector2(0, 34)
