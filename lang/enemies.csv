@@ -483,7 +483,7 @@ crown.commanding.text,"仲間全員の攻撃が 2割強くなる。この敵を�
 crown.vanguard.name,"先駆けの","Spearhead"
 crown.vanguard.text,"戦闘の最初に、こちらのターンより先に 1度動く","Acts once at the start of battle, before your turn"
 crown.bounty.name,"賞金首の","Bounty"
-crown.bounty.text,"倒すと、この戦闘の報酬の金が 2倍。力は付かない","No extra power. Kill it to double this battle's coin reward"
+crown.bounty.text,"あらゆる強さが 15%増す。倒すと、この戦闘の報酬の金が 1.5倍","All its strength is 15% higher. Kill it to get ×1.5 coin reward for this battle"
 crown.thick.name,"分厚い","Thickset"
 crown.thick.text,"堅牢を得る（段階で決まる）。受ける攻撃のダメージを、1発ごとに減らす","Gains Sturdy (set by ★). Reduces damage from each attack hit"
 crown.shield_split.name,"盾割りの","Shield-Splitting"

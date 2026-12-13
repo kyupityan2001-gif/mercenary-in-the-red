@@ -932,6 +932,10 @@ func _ready() -> void:
 		if enemy.hostage:
 			continue
 
+		# 賞金首の冠: あらゆる強さ（HP・攻撃・ブロック・装甲など）が BOUNTY_POWER 倍。
+		if enemy.has_crown("bounty"):
+			enemy.apply_power(BOUNTY_POWER, BOUNTY_POWER)
+
 		var boss_enemy: bool = boss_fight and (enemy.is_leader or enemy.faction == "serpent")
 
 		if boss_enemy and enemy.mirrored:
@@ -1192,6 +1196,10 @@ func _build_audio() -> void:
 	add_child(hit_audio)
 
 
+
+# 賞金首の冠を倒したときの、この戦闘の報酬の倍率（%）と、賞金首の強さの倍率。
+const BOUNTY_REWARD_PERCENT:= 150
+const BOUNTY_POWER:= 1.15
 
 const BOSS_FALL_PITCH:= 0.75
 const BOSS_FALL_DB:= -9.0
@@ -11683,7 +11691,7 @@ func _finish_battle(won: bool) -> void:
 
 		var doubled:= false
 		if enemies.any(func(enemy): return enemy.has_crown("bounty") and enemy.is_dead() and not enemy.fled):
-			reward *= 2
+			reward = reward * BOUNTY_REWARD_PERCENT / 100
 			doubled = true
 			details.append(_skip(L.t("battle.after.bounty_double")))
 		Run.earn("contract", reward)
