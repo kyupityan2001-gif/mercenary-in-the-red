@@ -150,10 +150,11 @@ static func roll(node: Dictionary, act: int) -> Array:
 	var used_traits:= []
 	var count:= 0
 
-	# 難しさ 11: 町の酒場の候補が 1人減る（ただし 1人は残す）。
+	# 難しさで候補の数に上限がある（Run.hire_limit）。
 	var slot_count: int = Origins.stat(Run.origin, "tavern_slots", SLOTS)
-	if Run.rule(11):
-		slot_count = maxi(1, slot_count - 1)
+	var limit:= Run.hire_limit()
+	if limit > 0:
+		slot_count = mini(slot_count, limit)
 	while slots.size() < slot_count:
 		var ace:= make_ace(ace_tier(act), lines[count % lines.size()], taken, used_traits)
 		count += 1
@@ -168,6 +169,9 @@ static func roll(node: Dictionary, act: int) -> Array:
 		var friend:= MercTypes.make_old_friend(friend_entry, friend_cap(act), ace_top if ace_top > 0 else ace_tier(act))
 		slots[friend_at] = { "kind": FRIEND, "pack": SaveGame.pack_merc(friend), "key": friend_key(friend_entry),
 			"say": L.t(Notables.FRIEND_LINES.pick_random()), "gone": false }
+	# 名のある者や旧友で上限を超えたぶんは出さない（先に並んだ者を残す）。
+	if limit > 0 and slots.size() > limit:
+		slots = slots.slice(0, limit)
 	return slots
 
 

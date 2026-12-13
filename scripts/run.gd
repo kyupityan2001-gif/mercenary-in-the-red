@@ -449,6 +449,15 @@ static func rule(number: int) -> bool:
 	return difficulty >= number and endless_wave <= 0
 
 
+# 野営と町（酒場）の雇用の候補の上限。難しさ 2 で 2人、難しさ 11 で 1人。0 は上限なし。
+static func hire_limit() -> int:
+	if rule(11):
+		return 1
+	if rule(2):
+		return 2
+	return 0
+
+
 
 const MILESTONES:= { 10: "bronze", 15: "silver", 20: "gold" }
 

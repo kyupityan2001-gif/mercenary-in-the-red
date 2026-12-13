@@ -3123,13 +3123,10 @@ func shop_here() -> bool:
 	return merchant_here() or Market.merchant_open()
 
 
-# 野営の雇用の候補の数。難しさ 2 で 2人、難しさ 5 で 1人。
+# 野営の雇用の候補の数（難しさで上限がある。Run.hire_limit）。
 static func recruit_count() -> int:
-	if Run.rule(5):
-		return 1
-	if Run.rule(2):
-		return 2
-	return RECRUIT_COUNT
+	var limit:= Run.hire_limit()
+	return mini(RECRUIT_COUNT, limit) if limit > 0 else RECRUIT_COUNT
 
 
 func _roll_recruits() -> void:
