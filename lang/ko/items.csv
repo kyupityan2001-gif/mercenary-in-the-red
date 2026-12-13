@@ -736,3 +736,816 @@ supply.castle_plans.text,울타리를 동시에 3개까지 놓을 수 있다. �
 supply.castle_plans.flavor,어느 성의 설계도인지는 적혀 있지 않다. 적으면 목이 날아간다.
 supply.rope_coil.name,밧줄 다발
 supply.rope_coil.text,공병이 울타리를 놓는 카드를 쓰면 1장 뽑는다(1턴에 1번)
+supply.rope_coil.flavor,매듭 수로 길이를 안다. 공병은 세지 않고도 안다.
+fitting.grade.common,보통
+fitting.grade.GOOD,양품
+fitting.grade.fine,상질
+fitting.grade.rare,명품
+fitting.grade.master,일품
+fitting.whetstone.name,숫돌
+fitting.whetstone.text,갑옷 분쇄: 상대의 장갑에 1.5배 피해
+fitting.awl.name,갑옷 꿰뚫기
+fitting.awl.text,첫 한 방만 【관통】
+fitting.poison_vial.name,독 약병
+fitting.poison_vial.text,맞힌 적에게 독 2(1회마다)
+fitting.fang.name,짐승 송곳니
+fitting.fang.text,맞는 횟수 +1
+fitting.barbed_head.name,미늘 달린 화살촉
+fitting.barbed_head.text,맞힌 적에게 출혈 2
+fitting.hook_rope.name,갈고리 밧줄
+fitting.hook_rope.text,맞힌 적을 적 대열의 선두로 끌어낸다
+fitting.heavy_chain.name,무거운 사슬
+fitting.heavy_chain.text,맞힌 적에게 약화 1
+fitting.long_shaft.name,이음 자루
+fitting.long_shaft.text,"사거리가 1 늘어난다(1 → 2, 2 → 원거리)"
+fitting.iron_studs.name,쇠징
+fitting.iron_studs.text,쓰면 자신에게 가시 2
+fitting.thick_hide.name,두꺼운 가죽
+fitting.thick_hide.text,이 카드로 얻은 블록의 절반이 다음 턴에 남는다
+fitting.old_charm.name,낡은 부적
+fitting.old_charm.text,【천부】가 된다(전투의 첫 손패에 반드시 온다)
+fitting.banner_scrap.name,전기 조각
+fitting.banner_scrap.text,직전이 다른 용병의 카드라면 1장 뽑는다
+fitting.strong_drink.name,기운 나는 술
+fitting.strong_drink.text,쓰면 자신의 HP가 최대 HP의 5% 회복된다(올림)
+fitting.tallow_oil.name,짐승 기름
+fitting.tallow_oil.text,코스트가 1 줄어든다
+fitting.lead_weight.name,납추
+fitting.lead_weight.text,힘을 모으는 적에게 맞히면 반드시 경직시킨다
+fitting.bear_pelt.name,곰 모피
+fitting.bear_pelt.text,쓰면 전원에게 블록 3도
+fitting.eagle_feather.name,독수리 칼깃
+fitting.eagle_feather.text,"맞는 횟수 +1, 맞을 때마다 피해 +1"
+fitting.spider_silk.name,거미줄
+fitting.spider_silk.text,X +1(낸 에너지보다 1 많게 센다)
+fitting.stag_antler.name,사슴뿔
+fitting.stag_antler.text,맞힌 적을 한 칸 뒤로 민다
+fitting.orc_warpaint.name,오크의 전투 화장
+fitting.orc_warpaint.text,이 카드의 피해가 1.5배
+fitting.goblin_dart.name,고블린의 바람총
+fitting.goblin_dart.text,맞힌 적에게 독 2(1회마다)
+fitting.troll_blood.name,트롤의 피
+fitting.troll_blood.text,소멸되지 않게 된다
+fitting.bone_dust.name,뼛가루
+fitting.bone_dust.text,맞힌 적에게 쇠약 1
+fitting.barrow_silver.name,무덤의 은
+fitting.barrow_silver.text,팔 물건. 카드에는 개조할 수 없다
+fitting.strange_potion.name,수상한 약
+fitting.strange_potion.text,X +2(낸 에너지보다 2 많게 센다. 1전투에 1번만)
+fitting.horn_shard.name,뿔피리 조각
+fitting.horn_shard.text,쓰면 2장 뽑는다(1전투에 1번만)
+fitting.fire_liquor.name,화주
+fitting.fire_liquor.text,쓰면 에너지 +1. 그 카드는 소멸된다
+fitting.black_feather.name,검은 깃털
+fitting.black_feather.text,쓰면 1장 뽑는다
+fitting.lynx_whisker.name,살쾡이 수염
+fitting.lynx_whisker.text,그 턴에 처음 쓰는 카드(용병단 누구 것이든)라면 피해 1.5배
+fitting.toad_fat.name,큰두꺼비 기름
+fitting.toad_fat.text,맞힌 적의 독을 즉시 1번 발동시킨다(독 수치만큼 피해)
+fitting.trap_spring.name,함정 용수철
+fitting.trap_spring.text,【방패 분쇄】가 된다(상대의 블록에 1.5배 피해)
+fitting.cloth_grip.name,천 감은 자루
+fitting.cloth_grip.text,"이 카드의 피해는 항복할 수 있는 마지막 1체를 HP 1에서 멈춘다. 설치한 함정·화약통·울타리, 【지속】, 즉시 처치 효과도 마찬가지. 두목·짐승·불사 등에게는 듣지 않는다(지도 하나에 2번까지). 독 피해는 멈추지 않는다"
+fitting.weighted_head.name,추 달린 화살촉
+fitting.weighted_head.text,앞에서 2번째이거나 그보다 뒤의 적에게 피해 +3
+fitting.styptic_moss.name,지혈 이끼
+fitting.styptic_moss.text,쓰면 자신의 독과 약화를 지운다
+fitting.clasp.name,걸쇠
+fitting.clasp.text,이 카드는 보류(쓸 때까지 손패에 남는다)
+fitting.signal_ember.name,봉화 불씨
+fitting.signal_ember.text,쓰면 이번 턴 다음에 쓰는 카드(누구 것이든)의 코스트 −1(1턴에 1번)
+fitting.hunter_whistle.name,사냥꾼의 호루라기
+fitting.hunter_whistle.text,쓰면 자신에게 조준 3
+fitting.headhunter_cord.name,목 사냥꾼의 끈
+fitting.headhunter_cord.text,이 카드로 적을 쓰러뜨리면 2장 뽑는다(1턴에 1번)
+fitting.twin_head.name,쌍둥이 화살촉
+fitting.twin_head.text,한 방 더 맞는다(그 한 방은 절반 피해)
+fitting.keepsake_cord.name,유품 끈
+fitting.keepsake_cord.text,붙이면 이 카드의 사본(개조 없음)이 보유 패에 1장 더 들어간다. 기술 카드에는 붙일 수 없다
+fitting.burial_cloth.name,매장 천
+fitting.burial_cloth.text,쓰면 자신의 나쁜 상태를 전부 지운다
+fitting.golden_clasp.name,황금 걸쇠
+fitting.golden_clasp.text,이 카드로 적을 쓰러뜨리면 1장 뽑는다(1턴에 1번)
+fitting.ancestor_shard.name,조상의 뼛조각
+fitting.ancestor_shard.text,이 카드로 적을 쓰러뜨리면 전원에게 블록 5(1턴에 1번)
+fitting.rough_grit.name,거친 숫돌 조각
+fitting.rough_grit.text,피해 +3
+fitting.leather_patch.name,덧댄 가죽
+fitting.leather_patch.text,블록 +4
+fitting.iron_core.name,쇠심
+fitting.iron_core.text,피해 +4
+fitting.bear_fat.name,곰 기름
+fitting.bear_fat.text,이 카드의 블록이 1.5배(올림)
+fitting.master_mark.name,명장의 각인
+fitting.master_mark.text,이 카드의 피해와 블록이 2배(무기·개조의 +N을 더한 뒤에 곱한다). 이 카드는 소멸된다
+fitting.dragonbone_pin.name,용골 바늘
+fitting.dragonbone_pin.text,쓴 뒤 1번만 손패로 돌아온다(1턴에 1번)
+fitting.blood_oath.name,피의 맹약
+fitting.blood_oath.text,준 HP 피해의 절반(버림)만큼 주인의 HP가 회복된다. 이 카드는 소멸된다
+fitting.veteran_sash.name,백전의 띠
+fitting.veteran_sash.text,이 카드로 얻은 블록은 전투 동안 남는다(적의 공격으로 줄어들 뿐)
+fitting.powder_pouch.name,화약 꾸러미
+fitting.powder_pouch.text,이 카드의 공격이 적 전원에게 맞는다(피해는 절반)
+fitting.tactician_piece.name,군사의 말
+fitting.tactician_piece.text,이 카드는 2번 발동한다(2번째는 절반 세기. 1턴에 1번). 【지속】 카드는 전장에 1장 더 놓는다
+fitting.lord_seal.name,영주의 인장
+fitting.lord_seal.text,"쓰면 이번 턴, 용병단 전원의 다음 카드 1장의 코스트가 1 줄어든다(1명 1장씩. 1턴에 1번)"
+goods.wolf_fur.name,늑대 모피
+goods.wolf_fur.text,겨울 장에서 가장 먼저 팔린다. 늑대 쪽은 겨울에도 안 팔리고 남는다.
+goods.boar_tusk.name,멧돼지 엄니
+goods.boar_tusk.text,깎아서 자루 장식으로 쓴다. 멧돼지 쪽은 장식으로 끝나지 않는다.
+goods.elk_antler.name,큰뿔사슴 뿔
+goods.elk_antler.text,영주 저택 벽에 흔히 걸려 있다. 누가 잡았는지는 적혀 있지 않다.
+goods.spider_reel.name,큰거미 실타래
+goods.spider_reel.text,재단사가 탐낸다. 어디서 구해 왔는지는 묻지 않는다.
+goods.wild_dog_hide.name,들개 가죽
+goods.wild_dog_hide.text,얇고 냄새가 난다. 그래도 신발장이는 산다.
+goods.badger_fur.name,오소리 모피
+goods.badger_fur.text,솔로 만들면 오래간다. 오소리도 오래 버텼다.
+goods.boar_hide.name,멧돼지 모피
+goods.boar_hide.text,단단해서 무두질에 뼈가 부러진다. 부러지는 건 대개 무두장이의 뼈다.
+goods.white_wolf_fur.name,흰늑대 모피
+goods.white_wolf_fur.text,안개 속에서 봤을 때보다 훨씬 희다. 상인의 눈빛이 달라졌다.
+goods.old_wolf_fang.name,늙은 늑대의 송곳니
+goods.old_wolf_fang.text,손가락보다 길다. 지니고 있으면 밤길에 개가 짖지 않는다.
+goods.foreign_cloth.name,이국의 천
+goods.foreign_cloth.text,"어느 마을에서 가져온 것을, 가져왔다."
+goods.silver_armlet.name,은팔찌
+goods.silver_armlet.text,약탈품의 또 약탈품. 주인의 이름은 이제 아무도 모른다.
+goods.amber.name,호박
+goods.amber.text,안에 작은 벌레가 잠들어 있다. 벌레는 자기가 팔린다는 걸 모른다.
+goods.fishing_net.name,고기잡이 그물
+goods.fishing_net.text,"기우면 아직 쓸 수 있다. 사람을 얽는 데도, 물고기를 얽는 데도."
+goods.grave_ring.name,녹슨 부장품 반지
+goods.grave_ring.text,주인은 이제 손가락이 필요 없다. 그렇게 스스로 타이르며 판다.
+goods.old_coin.name,옛 금화
+goods.old_coin.text,지금은 없는 나라의 얼굴이 새겨져 있다. 무게만은 지금의 금화와 같다.
+goods.grave_ornament.name,옛 무덤 장식
+goods.grave_ornament.text,묘지기에게 들키기 전에 마을로 가져가라.
+goods.rusty_key.name,녹슨 열쇠
+goods.rusty_key.text,어느 문의 열쇠인지는 모른다. 모르는 편이 나을 때도 있다.
+goods.polished_stone.name,닦은 돌
+goods.polished_stone.text,고블린의 보물. 사람의 장터에서는 돌 값에 팔린다.
+goods.human_trinket.name,사람의 장신구
+goods.human_trinket.text,어느 마을 누군가의 목걸이. 주인은 아마 돌아오지 않는다.
+goods.river_stone.name,강가의 둥근 돌
+goods.river_stone.text,투석병의 탄. 잘 둥글다. 사는 사람은 대개 웃는다.
+goods.jerky.name,육포 꾸러미
+goods.jerky.text,"인부의 점심이었던 것. 팔까, 먹을까. 팔아라."
+goods.sealed_letter.name,봉랍 편지
+goods.sealed_letter.text,안은 읽을 수 없다. 봉을 뜯지 않고 가져가면 탐내는 자가 있다.
+goods.studded_collar.name,징 박힌 목걸이
+goods.studded_collar.text,개 목걸이. 징만은 좋은 것을 썼다.
+goods.stolen_gem.name,장물 보석
+goods.stolen_gem.text,의적이 가난한 자에게 나눠 주려던 것. 나눠 주기 전에 이쪽이 왔다.
+goods.silver_chalice.name,제물 은잔
+goods.silver_chalice.text,옛 신에게 바친 잔. 신은 가지러 오지 않았다.
+trade.tr_salt.name,소금
+trade.tr_salt.town,소금 우물 마을
+trade.tr_salt.text,희다. 무겁다. 어느 부엌에서나 필요하다. 그래서 어느 영주든 세금을 매긴다.
+trade.tr_wheat.name,밀
+trade.tr_wheat.town,밀이삭 마을
+trade.tr_wheat.text,자루 밑바닥에 쥐 이빨 자국. 그래도 밀은 밀이다.
+trade.tr_fur.name,모피
+trade.tr_fur.town,사냥꾼 여관
+trade.tr_fur.text,무두질은 되어 있다. 냄새는 아직 짐승 그대로다.
+trade.tr_scrap.name,고철
+trade.tr_scrap.town,대장간 마을
+trade.tr_scrap.text,"부러진 검, 구부러진 못, 누군가의 투구. 녹이면 다시 검이 된다."
+trade.tr_ale.name,술
+trade.tr_ale.town,양조장 마을
+trade.tr_ale.text,통으로 나른다. 도중에 줄어드는 건 용병이 나르기 때문이다.
+trade.tr_herb.name,약초
+trade.tr_herb.town,약초 마을
+trade.tr_herb.text,말린 잎 다발. 듣는지 안 듣는지는 달인 사람의 솜씨에 달렸다.
+trade.tr_cloth.name,이국의 천
+trade.tr_cloth.town,항구 마을
+trade.tr_cloth.text,바다 건너의 염색. 색이 이 근방 것과 다르다.
+consumable.place.tavern,마을 주점
+consumable.place.shop,마을 가게
+consumable.place.dojo,마을 수련장
+consumable.place.recruit,야영의 고용 패
+consumable.place.promote,승진 화면
+consumable.cs_patron_tip.name,유지에게 주는 촌지
+consumable.cs_patron_tip.text,마을 주점의 면면을 1번 교체한다(이름난 용병은 남는다)
+consumable.cs_patron_tip.flavor,작은 주머니에 은화 몇 닢. 주점 유지에게 쥐여 주면 안쪽 손님에게 말을 걸어 준다.
+consumable.cs_peddler_tally.name,행상의 부절
+consumable.cs_peddler_tally.text,마을 가게의 물건과 교역 시세를 1번 교체한다(할인 상품도 다시 고른다. 허가장과 잡동사니는 남는다)
+consumable.cs_peddler_tally.flavor,반으로 쪼갠 나무패. 나머지 반을 가진 상인이 창고의 짐을 꺼내 준다.
+consumable.cs_lesson_fee.name,수련 사례금
+consumable.cs_lesson_fee.text,마을 수련장의 후보를 1번 교체한다
+consumable.cs_lesson_fee.flavor,싼 돈과 말린 생선. 사범의 기분은 대개 생선 쪽으로 정해진다.
+consumable.cs_muster_bill.name,모병 포고문
+consumable.cs_muster_bill.text,고용 후보를 교체한다. 새 후보는 모두 좋은 소질을 가지고 있다
+consumable.cs_muster_bill.flavor,「솜씨에 자신 있는 자 구함」. 글을 읽을 줄 아는 자만 오니 조금 나은 자가 모인다.
+consumable.cs_tactics_note.name,병법 메모
+consumable.cs_tactics_note.text,승진할 때 기술과 카드의 선택지를 다시 고른다
+consumable.cs_tactics_note.flavor,어느 장수의 비망록. 글씨는 엉망이지만 내용은 확실하다.
+consumable.carved_stone.name,새겨진 돌
+consumable.carved_stone.text,옛 물건에 밝은 자라면 뭔가 알지도 모른다
+consumable.carved_stone.flavor,읽을 수 없는 글자가 소용돌이치듯 새겨져 있다. 손가락으로 따라가면 어째선지 조금 따뜻하다.
+provision.gold.name,영주의 돈주머니
+provision.recruit.name,모병 포고
+provision.gear.name,무기고 열쇠
+provision.training.name,교련 호루라기
+provision.rations.name,식량 수레
+provision.referral.name,주선의 편지
+provision.fine_gear.name,명장의 한 자루
+provision.advance.name,가불 증서
+provision.mender.name,수선 도구 상자
+provision.medkit.name,영주의 약상자
+relic.ancient_flavor,북쪽 옛 무덤의 상태를 보고 와 주었으면 한다. 요즘 무덤의 돌이 움직였다는 자가 있다.
+relic.stone_found,무덤의 무너진 돌 아래에 글자가 새겨진 돌이 하나 떨어져 있었다. 가지고 돌아왔다.
+relic.dealer_name,골동품을 사들이는 남자
+relic.dealer_greeting,"그 돌, 보여 줄 수 있겠나. ……호오. 판다면 좋은 값을 쳐 주지. 읽어 달라면 읽어 줘도 되고."
+relic.dealer_read,이건 이정표다. 이 앞의 무너진 터를 가리키고 있어. 천 년 전 물건이 잠들어 있을지도 모르지. 목숨은 보장 못 하지만.
+relic.dealer_sold,골동품상은 돌을 천에 싸고 말없이 돈을 셌다.
+relic.ruin_name,무너진 터
+relic.ruin_tip,천 년 전의 석조물. 안에서 톱니바퀴 소리가 난다
+relic.ruin_prize_title,무너진 터의 안쪽
+heir.state.stash,용병단의 짐에 있다
+heir.state.held,%s이(가) 가지고 있다
+heir.state.sold,팔았다
+heir.state.lost,함께 잃었다
+heir.state.gone,내놓았다
+market.kind.gear,장비
+market.kind.fitting,개조
+market.kind.supply,비품
+market.premium.weapon.name,무기
+market.premium.armor.name,갑옷
+market.premium.beast.name,짐승 소재
+market.premium.human.name,사람의 소지품
+market.premium.monster.name,괴물과 죽은 자의 소재
+market.premium.fine.name,상질보다 위의 물건
+grade.common,보통
+grade.good,양품
+grade.fine,상질
+grade.rare,명품
+grade.master,일품
+grade.relic,유물
+item.none,(없음)
+item.quoted,「{text}」
+item.short.damage,피해 +{n}
+item.short.block,블록 +{n}
+item.short.armor,장갑 {n}
+item.short.sturdy,견고 {n}
+item.short.trap,함정 피해 ×{n}
+item.describe.kind,{grade} {slot}
+item.describe.line,{kind}　{effects}
+item.fx.kind_damage,{kind}: 피해 +{n}
+item.fx.damage,피해 +{n}
+item.fx.shield_block,방패: 블록 +{n}
+item.fx.block,블록 +{n}
+item.fx.poison_on_hit,공격에 독 {n}
+item.fx.guard_on_hit,공격으로 방어 {n}
+item.fx.armor,장갑 {n}
+item.fx.sturdy,견고 {n}
+item.fx.fatigue,시작 시 피로 {n}장
+item.fx.immune,{status}에 걸리지 않는다
+item.fx.start_status,시작 시 {status} {n}
+item.fx.other_turn_status,그 뒤 2턴마다 {status} {n}
+item.fx.turn_status,턴 시작 시 {status} {n}
+item.fx.first_turn_status,첫 턴에 {status} {n}
+item.fx.lone_damage,용병단이 2명 이하면 추가로 피해 +{n}
+item.fx.kill_energy,적을 쓰러뜨리면 에너지 +{n}(1턴에 1번)
+item.fx.reach,사거리 +{n}
+item.fx.start_block_all,전투 시작에 전원에게 블록 {n}
+item.fx.pierce_all,주인의 공격은 블록·장갑·견고를 모두 통과해 HP에 들어간다
+item.fx.ignore_sturdy,견고 무시
+item.fx.keep_block,용병단 전원의 블록이 전투 동안 남는다(적의 공격으로 줄어들 뿐)
+item.fx.skill,기술 「{text}」
+item.armor.shatter_block_all,장갑이 깨지면 전원에게 블록 {n}(1전투에 1번)
+item.armor.shatter_strength,장갑이 깨지면 이 전투 동안 힘 {n}(1전투에 1번)
+item.armor.shatter_retreat,장갑이 깨지면 한 칸 뒤로 물러나고 회피 {n}(1전투에 1번)
+item.armor.shatter_weak_all,장갑이 깨지면 적 전원에게 약화 {n}(1전투에 1번)
+item.armor.turn_armor_regen,자신의 턴 시작에 장갑이 {n} 회복된다(최대까지)
+item.armor.block_card_armor,블록 카드를 쓸 때마다 장갑이 {n} 회복된다(최대까지. 1턴에 1번)
+item.armor.kill_armor,적을 쓰러뜨릴 때마다 장갑이 {n} 회복된다(최대까지. 1턴에 1번)
+item.armor.front_armor,선두에 있는 동안 장갑 +{n}과 견고 {sturdy}
+item.armor.rear_block,맨 뒤에 있는 동안 턴 시작에 자신에게 블록 {n}
+item.armor.rear_dodge,맨 뒤에 있는 동안 매 턴 회피 {n}
+item.armor.middle_block,선두도 맨 뒤도 아닌 동안 매 턴 시작에 블록 {n}
+item.armor.guard_share,옆의 아군이 공격을 받으면 그 피해의 {part}을(를) 대신 받는다
+item.armor.melee_cut,근접 공격 피해 −{part}
+item.armor.ranged_cut,원거리 공격 피해 −{part}
+item.armor.no_break,갑옷 분쇄·방패 분쇄를 받지 않는다
+item.armor.wounded_armor,HP가 절반 이하면 장갑 +{n}
+item.armor.four_block,【4명 이상】이면 전투 시작에 블록 {n}
+item.armor.combo_block,【연계】할 때마다 자신에게 블록 {n}
+item.armor.swap_block,자리를 바꿀 때마다 자신에게 블록 {n}
+item.armor.start_block,전투 시작에 자신에게 블록 {n}
+item.armor.snow_armor,3번째 지도(눈)에서는 장갑 +{n}
+item.armor.repair_half,이 갑옷의 수리비가 절반
+item.armor.daze_ward,1전투에 1번 기절을 막는다
+item.armor.ranged_flat,원거리 공격 피해 −{n}
+item.armor.four_armor,【4명 이상】이면 장갑 +{n}
+item.armor.half_armor_block,장갑이 절반 아래로 떨어지면 자신에게 블록 {n}(1전투에 1번)
+item.armor.heal_percent,주인이 HP를 회복할 때 {times}배(올림)
+item.once_word,1턴에
+item.tenths,{n}할
+item.percent,{p}%
+item.drawback,불리한 점: {text}
+item.skill.whom.front,선두의 적에게
+item.skill.whom.any,원하는 적에게
+item.skill.whom.all,적 전체에게
+item.skill.damage,{whom} {n} 피해{hits}{sturdy}
+item.skill.damage_plain,{n} 피해{hits}{sturdy}
+item.skill.hits, × {n}회
+item.skill.ignore_sturdy,(견고 무시)
+item.skill.status,{status} {n}
+item.skill.status_to,{whom} {status} {n}
+item.skill.block_self,자신에게 블록 {n}
+item.skill.block_all,아군 전원에게 블록 {n}
+item.skill.allies_status,아군 전원에게 {status} {n}
+item.skill.pull,적의 2번째를 선두로 끌어낸다
+item.skill.neighbor_status,옆의 아군에게 {status} {n}
+item.skill.cleanse_all,아군 전원의 나쁜 상태(취약·약화·쇠약·독·기절 등)를 모두 지운다
+item.skill.decoy,"다음 적 차례, 1명을 노리는 공격은 모두 자신이 받는다"
+item.skill.desperate,HP가 절반 이하면 이 전투 동안 힘 {n}(아니면 {else})
+item.skill.reflect,"이번 차례, 자신을 때린 적에게 받은 피해만큼 돌려준다"
+item.skill.draw,{n}장 뽑는다
+item.skill.flinch,원하는 적 1체를 경직시킨다(다음 차례에 아무것도 하지 않는다. 모으기도 무너진다. 두목은 힘을 모을 때만)
+item.skill.fence,울타리를 하나 세운다(HP {n})
+item.skill.line_auto,{name}: 전투 시작에 {text}(자동)
+item.skill.line,{name}: {text}
+item.skill.note_auto,기술: {name}(전투 시작에 자동)
+item.skill.note,"기술: {name}(1전투에 1번, 에너지 없음)"
+item.skill.new_note,{item}의 {note}
+item.cond_line,{cond} 추가로 +{n}
+supply.curse,재앙
+supply.party_cap,({n}명까지)
+supply.describe,{name}({grade}): {text}
+supply.writ_offer,즉시 ★{n} 1명을 무료로 고용할 수 있다(3명 중에서 고른다)
+supply.pct.tenths_half,{n}{m}%
+supply.pct.half,{m}%
+supply.now.death_roll,현재: +{part}(쓰러진 동료 {n}명){cap}
+supply.now.cap,. 상한
+supply.now.banner_full,현재: 효과 없음(용병단에 빈자리가 없다)
+supply.now.banner,현재: +{part}(빈자리 {n}명)
+supply.now.drum_idle,전투의 {a}·{b}·{c}턴째…에 발동한다
+supply.now.drum_hot,현재: {now}／{of}(이번 턴 에너지 +1)
+supply.now.drum,현재: {now}／{of}(다음은 {wait}턴 뒤. {turn}턴째)
+supply.now.horse_idle,세는 건 자신의 턴마다 쓴 카드 장수(턴 시작에 0으로 돌아간다)
+supply.now.horse_hot,현재: 이번 턴 3장째를 썼다(1장 뽑았다. 다음은 다음 턴)
+supply.now.horse,현재: 이번 턴 {now}／3장(앞으로 {left}장이면 1장 뽑는다)
+supply.now.crown_one,{name} {now}／{of}번
+supply.now.line,현재: {text}
+supply.now.crown_none,아직 아무도 늘지 않았다(1명당 {n}번까지)
+supply.badge.cap,상한
+supply.badge.plus,+{part}
+supply.badge.count,{now}／{of}
+supply.chip_title,{grade}　비품 「{name}」
+supply.row.short,(용병단이 {n}명에 못 미쳐서 지금은 효과가 없다)
+supply.row.used,(다 썼다)
+supply.row.spent,(이번 턴에는 이미 발동했다)
+fitting.odds.part,{grade} {part}
+fitting.sep.dot,·
+fitting.sep.and,·
+fitting.sep.sentence,.
+fitting.from.common,등급이 보통이라 ★1~★2 적이 떨어뜨린다
+fitting.from.good,등급이 양품이라 ★2~★3 적이 떨어뜨린다
+fitting.from.fine,등급이 상질이라 ★3 이상의 적과 정예가 떨어뜨린다
+fitting.from.rare,등급이 명품이라 ★4 이상의 적과 정예가 떨어뜨린다
+fitting.from.master,등급이 일품이라 중간 보스가 떨어뜨린다(★5 적과 정예도 아주 드물게)
+fitting.grades_tip,"이 전투의 적이 떨어뜨리는 개조의 등급. 적이 강할수록 좋은 등급을 떨어뜨린다(★1은 보통, ★5와 정예는 상질과 명품). 무엇을 얻을지는 쓰러뜨리는 방식에 달렸다."
+fitting.word,개조
+fitting.grades_head,개조:
+fitting.dropper.unarmed,{faction}(장비를 갖지 않은 자)
+fitting.dropper.rare_any,★{n} 이상의 적(어느 세력이든)
+fitting.dropper.mid,중간 보스
+fitting.describe,{name}: {text}
+fitting.block.junk,팔 물건(카드에는 개조할 수 없다)
+fitting.block.vow,무개조의 맹세
+fitting.block.unplayable,쓸 수 없는 카드에는 개조할 수 없다
+fitting.block.ranged,원거리 공격 카드에만 개조할 수 있다
+fitting.block.damage,피해가 있는 카드에만 개조할 수 있다
+fitting.block.block,블록을 주는 카드에만 개조할 수 있다
+fitting.block.target,대상을 1체 고르는 카드에만 개조할 수 있다
+fitting.block.short_reach,사거리 1이나 2인 카드에만 개조할 수 있다
+fitting.block.single,1번만 맞는 공격 카드에만 개조할 수 있다
+fitting.block.costly,코스트가 1 이상인 카드에만 개조할 수 있다
+fitting.block.technique,기술 카드에는 개조할 수 없다
+fitting.trade_goods,교역품
+fitting.drop_text.trade,교역품(「{text}」)
+fitting.drop_text.goods,팔기만 하는 물건(「{text}」)
+fitting.drop_short.trade,{name}(교역품·판매가 {price})
+fitting.drop_short.goods,{name}(팔기만 하는 물건·{grade}·판매가 {price})
+fitting.drop_short.fitting,{name}(개조·{grade}·판매가 {price})
+fitting.drop_line,떨어뜨리는 물건: {text}　마지막에 쓰러뜨리면 반드시 손에 들어온다
+fitting.label_for,개조 {names}
+fitting.total.whom.hit,맞힌 적에게
+fitting.total.whom.guard,블록을 얻은 아군에게
+fitting.total.whom.self,자신에게
+fitting.total.status,{whom} {status} +{n}
+fitting.total.draw,{n}장 뽑는다
+fitting.total.once_draw,{n}장 뽑는다(1전투에 1번)
+fitting.total.cost_cut,코스트 −{n}
+fitting.total.heal_owner,HP를 {n} 회복
+fitting.total.guard_sturdy,견고 +{n}
+fitting.total.cleanse,나쁜 상태를 {n}종류 지운다
+fitting.total.clear_fatigue,피로를 {n}장 제거한다
+fitting.total.energy_gain,에너지 +{n}
+fitting.total.combo_draw,【연계】라면 {n}장 뽑는다
+fitting.total.fatigue_block,피로가 없으면 블록 {n}
+fitting.total.heal_wounded,HP 절반 이하라면 HP를 {n} 회복
+fitting.total.far_bonus,2번째보다 뒤의 적에게 +{n}
+fitting.total.ember_cut,다음 카드 코스트 −{n}
+fitting.total.fit_kill_draw,쓰러뜨리면 {n}장 뽑는다
+fitting.total.kill_merit,쓰러뜨리면 전공 +{n}
+fitting.total.fit_gold,쓰면 골드 +{n}
+fitting.total.fit_kill_block,쓰러뜨리면 전원에게 블록 {n}
+fitting.total.fit_damage,피해 +{n}
+fitting.total.fit_block,블록 +{n}
+fitting.total.oath_percent,준 HP 피해의 {n}%를 회복
+fitting.total.tactic_skip,적의 행동을 {n}개 앞으로
+fitting.total.seal_cut,전원의 다음 카드 코스트 −{n}
+fitting.total.discard_pick,손패를 {n}장 버린다
+fitting.total.poison_burst,독을 {n}번 즉시 발동
+fitting.total.armor_break,갑옷 분쇄
+fitting.total.piercing,관통
+fitting.total.pull_one,한 칸 앞으로 당긴다
+fitting.total.push_one,한 칸 뒤로 민다
+fitting.total.ignore_sturdy,견고 무시
+fitting.total.ignore_dodge,회피 무시
+fitting.total.exhaust,소멸
+fitting.total.mark_moved,【움직여짐】으로 만든다
+fitting.total.guard_halve_poison,독을 절반으로
+fitting.total.retain,보류
+fitting.total.twin_hit,절반으로 한 번 더
+fitting.total.keepsake,유품이 된다
+fitting.total.return_once,1번만 손패로 돌아온다
+fitting.total.sash_block,블록이 사라지지 않는다
+fitting.total.target_all,전체 공격
+fitting.total.finisher,HP가 절반 이하인 적에게 ×{times}
+fitting.total.lasting,블록의 {n}%가 다음 턴에 남는다
+fitting.total.power,피해와 블록 ×{times}
+fitting.total.cure,{statuses} 제거
+fitting.total.flinch,경직시키기 쉽다
+fitting.total.reach,사거리 {reach}
+fitting.total.ranged,원거리
+fitting.chip_title,{grade}　개조 「{name}」
+fitting.chip_text,{text}\n{fit}\n판매가 {price}
+fitting.mark.attack,공격 카드에 붙일 수 있다
+fitting.mark.block,블록을 주는 카드에 붙일 수 있다
+fitting.mark.any,어느 카드에든 붙일 수 있다
+fitting.mark.ranged,원거리 공격만
+fitting.mark.short_reach,사거리 1이나 2인 카드만
+fitting.mark.single,1번만 맞는 공격(단발)만
+fitting.mark.target,대상을 1체 고르는 카드만
+fitting.mark.costly,코스트 1 이상인 카드만
+fitting.mark.junk,카드에는 개조할 수 없다(팔 물건)
+goods.chip_title,{grade}　팔기만 하는 물건 「{name}」
+goods.chip_text,"팔기만 하는 물건(마을에서 전액, 야영은 그 60%).\n마을 판매가 {price}\n「{text}」"
+trade.parcel,봉한 짐
+trade.preview.cheap,싸다: {name}(산지. 골드 {price})
+trade.preview.rate,{name} ×{rate}
+trade.preview.dear,비싸다: {names}
+trade.note.camp,야영({part})
+trade.short.wanted,비싸다 ×{rate}
+trade.short.rate,×{rate}
+trade.short.later,+{n}%
+trade.note.wanted,비싸게 사는 마을 ×{rate}
+trade.note.later,이전 지도의 물건 +{n}%
+trade.note.rate,이 마을의 시세 ×{rate}
+trade.origin.dropped,{map} 지도에서 주웠다
+trade.origin.bought,{map} 지도에서 샀다
+trade.block.none,이 마을에서는 교역품을 팔지 않는다
+trade.block.vow,청빈의 맹세(사지 않는다)
+trade.block.full,적재물이 가득 찼다({now}／{of})
+trade.block.gold,골드가 부족하다
+trade.gain.from,({from})
+trade.gain.full,"교역품: {name}{from}　적재물이 가득 찼다. 야영에서 무언가를 팔아 바꿀지, 주운 것을 팔지 고른다."
+trade.gain,교역품: {name}{from}
+trade.chip.home,교역품(팔기만 함). 산지: {town}(골드 {price})
+trade.chip.buyers,비싸게 사는 마을: {towns}
+trade.chip.title,교역품 「{name}」
+trade.codex.summary,교역품. 산지 {town}(골드 {price})
+trade.codex.plain,「{text}」\n\n산지: {town}(골드 {price}에 살 수 있다)\n비싸게 사는 마을: {buyers}(1.5~2배)\n다른 마을의 판매가: {range}(마을마다 ±{spread}%)\n떨어뜨리는 적: {droppers}\n\n실을 수 있는 건 {limit}개까지. 이전 지도에서 얻은 물건은 다음 지도의 마을에서는 어디서 팔든 10% 비싸다.
+trade.codex.none,없음
+consumable.gain,일회용 물품: {name}{from}
+consumable.preview,일회용 물품: {names}
+consumable.block.none,이 마을에서는 팔지 않는다
+consumable.block.sold_out,품절
+consumable.reroll.first_camp,첫 야영에서는 고용하지 않는다
+consumable.reroll.not_town,마을에 있지 않다
+consumable.reroll.dojo_done,이 마을에서는 더 배울 수 없다
+consumable.use_line,쓰는 곳: {place}
+consumable.chip.price,일회용 물품(쓰면 사라진다). 마을 판매가 {price}(야영은 그 60%)
+consumable.chip.stone_price,"팔 수 있다(마을 판매가 {price}, 야영은 그 60%). 개조할 수 없다"
+consumable.chip.title,{grade}　일회용 물품 「{name}」
+consumable.codex.stone_summary,쓸모를 알 수 없는 돌. 팔 수 있다
+consumable.codex.stone_plain,{text}\n판매가는 마을에서 {a}·{b}(야영은 그 60%). {flavor}
+consumable.codex.summary,일회용 물품({place}). 쓰면 사라진다　마을 가격 {price}
+consumable.codex.plain,{text}\n{use}\n\n마을 가게에서 살 수 있다(파는 마을은 지도에서 알 수 있다. 자주 보이는 곳은 {towns}). 보물상자·사건·적의 짐에서도 가끔 손에 들어온다.\n몇 개든 가질 수 있다. 판매가는 마을에서 {price}(야영은 그 60%). 다음 도전으로는 넘어가지 않는다. {flavor}
+provision.gold,골드 +{n}
+provision.traits,　{traits}
+provision.recruit,{name}({job} ★{tier}{traits})이(가) 들어온다
+provision.item,{name}({effects})을(를) 얻는다
+provision.merit,{name}({job})에게 전공 +{n}
+provision.max_hp,전원의 최대 HP +{n}
+provision.referral,첫 전투 뒤의 야영에서 고용 후보가 전원 ★2 이상이 된다
+provision.kept,계속: {text}
+provision.lose_gold,소지금이 0이 된다
+provision.advance,첫 중간 보스를 이겼을 때의 보수 골드가 없어진다
+provision.pouch,도구 주머니에 {list}
+provision.pouch_times, ×{n}
+repair.unit,장갑 1당 골드 {n}
+repair.block.vow,청빈의 맹세를 세웠기 때문에 골드를 내고 고칠 수 없다.
+repair.step,{name} 장갑 {from} → {to}(골드 {price})
+repair.tip.debt,※ 빚이 된다
+repair.tip.short,골드가 부족해서 줄어든 비율이 큰 용병부터 되는 만큼만 고친다(전부라면 골드 {n}).
+repair.tip.camp_cap,이 야영에서 고칠 수 있는 건 1명당 최대 장갑의 {n}%까지(마을·휴식처라면 가득 찰 때까지).
+repair.tip.unit,{unit}(어느 지도에서나 같다).
+repair.merc.now,현재 {now}／최대 {max}. 전투 뒤에도 줄어든 채로 다음 전투로 넘어간다.
+repair.merc.split,"갑옷 「{name}」 {gear}／{gear_max}, 타고난 것 {innate}／{innate_max}(갑옷 몫이 먼저 줄어든다)."
+repair.full,줄어들지 않았다.
+repair.merc.capped,이 야영에서는 여기까지(마을·휴식처라면 가득 채워 고칠 수 있다).
+repair.merc.press,누르면 고친다: {step}
+repair.merc.camp_cap,야영에서 고칠 수 있는 건 한 번에 최대 장갑의 {n}%까지.
+repair.merc.unit,{unit}.
+repair.stash_armor,장갑 {now}／{max}
+repair.stash_where,짐 속의 갑옷은 마을이나 휴식처에서 고칠 수 있다.
+repair.no_gold,골드가 부족하다.
+repair.site,수리: 여기서 장갑을 가득 채워 고칠 수 있다(골드 {n})
+relic.sold,{text}(골드 +{n})
+relic.read.next_map,(이 지도 앞쪽에는 보이지 않는다. 다음 지도 어딘가에 무너진 터가 있다)
+relic.read.placed,(지도 앞쪽 {n}번째 줄이 무너진 터가 되었다)
+relic.after.lost,무너진 터에서 되돌아왔다. 돌아보니 입구의 석조물이 무너져 내리고 있었다.
+relic.after.won,파수꾼은 움직이지 않게 되었다. 안쪽 석실에 천 년 전 물건이 잠들어 있었다(골드 +{n}).
+relic.after.pick,석실 안쪽에서 하나만 가지고 나올 수 있다(야영에서 {n}개 중에서 고른다).
+relic.after.gone,나온 뒤에 터는 무너졌다. 두 번 다시 들어갈 수 없다.
+heir.name,{name}의 {item}
+heir.story.used,{names}이(가) 쓰던 것이다.
+heir.story.note,{text}.
+heir.note,{name}은(는){place}{how}
+heir.note.place, {place}에서
+heir.note.killed, {killer}에게 쓰러졌다
+heir.note.fell, 쓰러졌다
+heir.note.day,. 여행을 떠난 지 {n}일째의 일이다
+heir.fallen_note,유품 「{name}」은(는) {state}
+heir.bearer,{name}은(는) {owner}의 유품({item})을 들고 끝까지 싸웠다.
+market.text.goods,팔기만 하는 물건. 「{text}」
+market.text.consumable,일회용 물품. {text}({use})
+market.preview.premium,고가 매입: {name}(판매가 1.5배)
+market.preview.sale_part,{kind} {n}
+market.preview.sale,할인 상품({part} 할인): {kinds}
+market.preview.junk,가게 구석에 잡동사니가 하나. {stir}
+grade.tile,{name}({grade})
+trade.range,{low}~{high}
+repair.unit_half,장갑 1당 골드 {n}(채비 덕에 그 절반)
+supply.generals_baton.name,장수의 지휘봉
+supply.generals_baton.text,"매 턴 1번, 손패 1장을 그 턴에만 코스트 0으로 만들 수 있다"
+supply.generals_baton.flavor,적장의 지휘봉. 휘두르면 병사는 망설임 없이 움직인다.
+supply.stolen_crown.name,빼앗은 왕관
+supply.stolen_crown.text,정예의 왕관을 하나 골라 용병단 1명에게 씌운다. 그 용병은 쓰러질 때까지 왕관의 힘을 가진다
+supply.stolen_crown.flavor,피를 닦으면 아직 빛난다.
+supply.enemy_head.name,적장의 수급
+supply.enemy_head.text,전투 시작에 인간 적 전원에게 약화 2. 마을 가게에서 골드 500에 팔 수 있다
+supply.enemy_head.flavor,"썩기 전에 팔까, 썩어도 내걸까."
+supply.locked_chest.name,자물쇠 걸린 군자금 상자
+supply.locked_chest.text,전투에서 5번 이기면 열린다. 내용물은 골드 300과 일품 장비 1개
+supply.locked_chest.flavor,이길 때마다 녹슨 걸쇠가 조금씩 느슨해진다.
+supply.war_purse.name,적장의 돈주머니
+supply.war_purse.text,"전투 중 골드로 에너지를 1 살 수 있다(1턴에 2번까지). 값은 10부터, 살 때마다 10 오른다(전투마다 10으로 돌아간다)"
+supply.war_purse.flavor,적장의 지갑은 아직 무겁다.
+supply.saving_glass.name,비축의 모래시계
+supply.saving_glass.text,쓰고 남은 에너지를 다음 턴으로 넘긴다(3까지). 넘긴 턴에는 카드를 1장 더 뽑는다
+supply.saving_glass.flavor,서두르지 마라. 모래가 다 떨어질 때까지 기다려라.
+supply.now.war_chest,현재: 이긴 전투 {now}／{of}
+supply.now.head_bag,목: {n}(전투 시작에 전원에게 블록 +{block})
+supply.badge.heads,{n}
+supply.now.crown_worn,현재: {name}이(가) 왕관 「{crown}」을(를) 쓰고 있다
+supply.now.crown_waiting,현재: 아직 아무에게도 씌우지 않았다(야영에서 고른다)
+supply.now.crown_lost,현재: 왕관은 사라졌다(쓴 용병이 더는 없다)
+supply.old_survey.name,낡은 측량도
+supply.old_survey.text,지도에 들어갈 때마다 샛길을 하나 받는다
+item.sep.dot,·
+item.skill.pierce,【관통】
+item.skill.rush_front,선두까지 달려 나가
+item.skill.rebuild_fence,부서진 울타리 하나를 HP 가득 다시 세운다(없으면 HP {n} 울타리를 하나 놓는다)
+item.skill.cleanse,아군 전원의 {statuses} 제거
+item.skill.poison_double,적 전원의 독을 2배로 한다
+item.skill.scaled,(★에 따라 늘어난다)
+item.nameless_blade.name,이름 없는 기사의 장검
+item.nameless_blade.perk_text,이 용병이 적을 쓰러뜨릴 때마다 에너지 +1(1턴에 2번까지)
+item.nameless_blade.skill.name,삼단 베기
+item.nameless_blade.flavor,칼집에 문장이 없다. 주인의 이름을 아무도 모르니 우리 것이 되었다.
+item.ambush_dagger.name,암습의 단검
+item.ambush_dagger.perk_text,이 용병의 카드는 항상 【배후】가 갖춰진다
+item.ambush_dagger.skill.name,암습
+item.ambush_dagger.flavor,칼날이 빛나지 않도록 그을음을 발라 두었다. 누구의 일에 썼는지는 묻지 않기로 했다.
+item.castle_mallet.name,성 목수의 대망치
+item.castle_mallet.perk_text,이 용병이 놓는 울타리·함정·화약통·공성 병기의 수치가 2배
+item.castle_mallet.skill.name,재건
+item.castle_mallet.flavor,성 세 채를 짓고 두 채를 부순 목수의 것이다. 둘 다 이 망치로 했다고 한다.
+item.unfallen_banner.name,쓰러지지 않는 깃발
+item.unfallen_banner.perk_text,"이 용병이 살아 있는 동안, 아군이 쓰러질 일격을 받아도 HP 1로 버틴다(1전투에 용병단 전체 1번. 자신에게도 적용)"
+item.unfallen_banner.skill.name,깃발 아래로
+item.unfallen_banner.flavor,이 깃발이 땅에 떨어진 걸 본 자는 없다. 기수는 여럿 쓰러졌지만.
+item.charge_lance.name,돌격기의 기창
+item.charge_lance.perk_text,"자리 바꾸기로 앞에 나선 턴, 이 용병의 공격 피해 2배"
+item.charge_lance.skill.name,달려 나가기
+item.charge_lance.flavor,창끝의 작은 깃발이 바람을 가르며 운다. 그 소리를 들은 적은 대개 도망칠 때를 놓친다.
+item.siege_crossbow.name,성 함락의 쇠뇌
+item.siege_crossbow.perk_text,이 용병의 공격은 모두 【갑옷 분쇄】
+item.siege_crossbow.skill.name,성문 쏘기
+item.siege_crossbow.flavor,혼자 감아올리기엔 뼈가 빠진다. 그만한 값어치는 있다.
+item.viper_fang.name,독사의 송곳니
+item.viper_fang.perk_text,이 용병이 독을 건 적은 그 전투 동안 독이 줄지 않는다
+item.viper_fang.skill.name,독 퍼뜨리기
+item.viper_fang.flavor,자루에 진짜 뱀 송곳니가 박혀 있다. 쥐는 손 쪽이 조금 떨린다.
+item.mirror_mail.name,비춤의 사슬 갑옷
+item.mirror_mail.perk_text,적에게서 상태 이상(독·약화·취약·쇠약·기절)을 받으면 같은 것을 그 적에게도 건다
+item.mirror_mail.skill.name,네 몸으로 받아라
+item.mirror_mail.flavor,윤이 나게 닦은 고리가 상대의 얼굴을 비춘다. 비친 얼굴은 대개 새파랗다.
+fitting.block.multi,2번 이상 맞는 공격(연격) 카드에만 개조할 수 있다
+fitting.block.x,코스트 X 카드에만 개조할 수 있다
+fitting.block.exhaust,소멸 카드에만 개조할 수 있다
+fitting.mark.multi,2번 이상 맞는 공격(연격)만
+fitting.mark.x,코스트 X 카드만
+fitting.mark.exhaust,소멸 카드만
+fitting.tag.attack,【공격】
+fitting.tag.block,【블록】
+fitting.tag.multi,【연격】
+fitting.tag.single,【단발】
+fitting.tag.ranged,【원거리】
+fitting.tag.x,【X】
+fitting.tag.exhaust,【소멸】
+fitting.tag.any,【아무거나】
+fitting.total.hits,맞는 횟수 +{n}
+fitting.total.x_plus,X +{n}
+fitting.total.block_all,전원에게 블록 +{n}
+fitting.total.heal_percent,HP를 최대 HP의 {n}% 회복
+fitting.total.innate,【천부】
+fitting.total.shield_break,【방패 분쇄】
+fitting.total.pull_front,선두로 끌어낸다
+fitting.total.force_flinch,힘을 모으는 적을 반드시 경직시킨다
+fitting.total.fit_twice,2번 발동(2번째는 절반)
+fitting.total.no_exhaust,소멸되지 않게 된다
+fitting.total.power_damage,피해 ×{times}
+fitting.total.power_block,블록 ×{times}
+fitting.total.first_card,턴의 첫 카드라면 ×{times}
+fitting.total.self_cure,자신의 {statuses} 제거
+fitting.total.self_cure_all,자신의 나쁜 상태를 전부 지운다
+card.rule.x_plus,X +{n}
+card.rule.fit_twice,2번 발동(2번째는 절반. 1턴에 1번까지)
+card.rule.x_plus_once,X +{n}(1전투에 1번까지)
+card.line.pierce_first,첫 한 방은 관통
+card.line.twin_half,마지막 한 방은 절반 피해
+fitting.total.pierce_first,첫 한 방은 관통
+fitting.total.twin_half,2번째 한 방은 절반 피해
+fitting.total.x_plus_once,X +{n}(1전투에 1번)
+item.weight.light,경
+item.weight.medium,중
+item.weight.heavy,중장
+item.weight.tag,［{w}］
+item.weight.only_light,가벼운 갑옷은 어느 계통이든 입을 수 있다
+item.weight.only_medium,중간 갑옷은 방패·창·공병 계통만
+item.weight.only_heavy,무거운 갑옷은 방패 계통만
+item.fx.weight,{who}
+item.loot.worn_tip,장갑을 깨지 않고 쓰러뜨리면 좋은 상태로 손에 들어온다
+item.loot.worn,장갑 {now}／{max}
+pouch.pc_bandage.name,붕대
+pouch.pc_bandage.text,아군 1명의 HP를 8 회복하고 출혈을 지운다
+pouch.pc_jerky.name,육포
+pouch.pc_jerky.text,아군 전원의 HP를 3 회복
+pouch.pc_splint.name,부목
+pouch.pc_splint.text,아군 1명에게 블록 12
+pouch.pc_knife.name,투척용 단도
+pouch.pc_knife.text,어느 적이든 1체에 10 피해
+pouch.pc_stone.name,투석
+pouch.pc_stone.text,적 1체에 6 피해와 혼절 2
+pouch.pc_sand.name,모래주머니
+pouch.pc_sand.text,적 1체에 약화 2
+pouch.pc_liquor.name,독한 술
+pouch.pc_liquor.text,"이번 턴, 아군 1명의 공격 피해 +5"
+pouch.pc_arrows.name,화살 다발
+pouch.pc_arrows.text,손패에 【화살】 3장(활 계통 아군이 있으면 4장). 주인은 활 용병이나 선두
+pouch.pc_tourniquet.name,지혈대
+pouch.pc_tourniquet.text,아군 1명의 출혈을 지우고 각오 1
+pouch.pc_poultice.name,약초 찜질
+pouch.pc_poultice.text,아군 1명의 독을 지우고 HP를 4 회복
+pouch.pc_rivets.name,징과 가죽끈
+pouch.pc_rivets.text,아군 1명의 장갑을 10 고친다(최대 장갑까지)
+pouch.pc_whet.name,연마 가루
+pouch.pc_whet.text,"이번 턴, 아군 1명의 공격이 【갑옷 분쇄】가 된다"
+pouch.pc_hook.name,갈고리 밧줄
+pouch.pc_hook.text,적 1체를 선두로 끌어낸다(【움직여짐】이 된다)
+pouch.pc_smoke.name,연기 주머니
+pouch.pc_smoke.text,아군 전원에게 회피 1
+pouch.pc_bomb.name,화약 구슬
+pouch.pc_bomb.text,"적 1체에 8 피해, 양옆에 4(화약통을 폭발시킨다)"
+pouch.pc_shield.name,일회용 방패
+pouch.pc_shield.text,"아군 1명에게 블록 6(방패 계통이면 10). 다음 적 차례, 그 아군 양옆으로의 공격을 그 아군이 도맡는다"
+pouch.pc_stakes.name,말뚝 다발
+pouch.pc_stakes.text,울타리를 놓는다(HP 10. 공병 계통 아군이 있으면 HP 14)
+pouch.pc_soot.name,그을음 가루
+pouch.pc_soot.text,아군 1명이 은신한다(무뢰배 계통이면 추가로 회피 1)
+pouch.pc_salts.name,기절약
+pouch.pc_salts.text,아군 1명의 나쁜 상태를 전부 지운다
+pouch.pc_whistle.name,신호 호루라기
+pouch.pc_whistle.text,2장 뽑는다
+pouch.pc_keg.name,작은 화약통
+pouch.pc_keg.text,어느 적이든 1체에 화약통을 붙인다(폭발하면 그 적과 양옆에 12 피해)
+pouch.pc_net.name,사슬 그물
+pouch.pc_net.text,적 1체에 속박(보스 두목에게는 듣지 않는다)
+pouch.pc_venom_jar.name,독연기 단지
+pouch.pc_venom_jar.text,적 전원에게 독 3
+pouch.pc_mead.name,검은 벌꿀술
+pouch.pc_mead.text,"에너지 +2. 다음 자신의 턴, 에너지 −1"
+pouch.pc_holy.name,성수
+pouch.pc_holy.text,아군 1명의 HP를 12 회복하고 각오 2
+pouch.pc_prayer.name,기도패
+pouch.pc_prayer.text,"이 전투에서 1번만, 쓰러질 아군을 HP 1로 버티게 한다"
+pouch.label,도구 주머니
+pouch.tip_out,도구 주머니: 전투 중에 에너지 없이 쓸 수 있는 물건(3개까지). 여기서는 쓸 수 없다. 누르거나 우클릭으로 「팔기／버리기」
+pouch.tip_battle,눌러서 쓴다(에너지 없음). 대상을 고르는 것은 누른 뒤에 고른다. 우클릭으로 취소
+pouch.empty,도구 주머니 빈칸
+pouch.chip.title,［{grade}］{name}(도구 주머니)
+pouch.chip.use,전투 중에 에너지 없이 쓸 수 있다
+pouch.chip.price,마을에서 팔면 골드 {price}
+pouch.block.full,도구 주머니가 가득 찼다(3개까지)
+pouch.full.title,도구 주머니가 가득 찼다
+pouch.full.new_head,새로 손에 넣은 물건
+pouch.full.held_head,도구 주머니({n}개까지)가 가득 찼다. 어느 것과 바꿀까?
+pouch.full.use,쓴다({who})
+pouch.full.use_none,쓴다(다친 사람이 없다)
+pouch.full.use_all,쓴다(전원)
+pouch.full.use_tip,지금 여기서 쓰고 빈 곳에 새 물건을 넣는다(HP를 회복하는 물건만). 1인용은 HP 비율이 가장 낮은 용병에게
+pouch.full.give_up,포기한다
+pouch.full.swap,버리고 바꾼다
+pouch.drop.text,{name}({text})을(를) 버릴까?
+pouch.drop.yes,버린다
+pouch.drop.no,그만둔다
+pouch.drop.sell,판다(골드 {price})
+pouch.msg.busy,카드를 고르는 도중에는 도구 주머니를 쓸 수 없다
+pouch.msg.pick_ally,{name}: 쓸 아군을 누른다(우클릭으로 취소)
+pouch.msg.pick_enemy,{name}: 쓸 적을 누른다(우클릭으로 취소)
+pouch.log.use,도구 주머니의 {name}을(를) 썼다{who}
+pouch.log.to,({name}에게)
+pouch.card.title,도구 주머니
+pouch.after.gain,도구 주머니에 {name}을(를) 넣었다
+pouch.after.full,도구 주머니가 가득 차서 {name}을(를) 두고 왔다
+pouch.chest_note,도구 주머니에 넣었다(전투 중에 에너지 없이 쓸 수 있다)
+pouch.store.row,{name}(도구 주머니)\n{price}
+pouch.store.info,{name}(도구 주머니): {text}. 전투 중에 에너지 없이 쓸 수 있다. {why}
+item.wield.tag,［{line}］
+item.wield.only,{line} 계통만 들 수 있다
+item.wield.party_none,용병단에 이 무기를 들 수 있는 사람이 없다(팔 수 있다)
+item.kind_name.special,특수
+item.fx.special,특수: 누구나 들 수 있다(수치 없음)
+item.fx.bonus_damage,추가로 피해 +{n}
+item.cracked_blade.perk_text,전투마다 첫 공격 +6
+item.chase_spear.perk_text,자신의 카드로 적을 움직이면 1장 뽑는다
+item.poison_quiver.perk_text,【화살】이 맞으면 독 1
+item.throwing_knives.perk_text,공격이 어느 적에게든 닿는다
+item.backstab_dagger.perk_text,【배후】 공격으로 1장 뽑는다
+item.knight_awl.perk_text,이 용병의 공격은 모두 【갑옷 분쇄】
+item.wp_rust_dagger.perk_text,맞힌 적에게 출혈 2
+item.calc.first_strike,(첫 공격)
+item.calc.bonus,(추가치)
+item.pole_spear.name,긴 자루 창
+item.pole_spear.flavor,자루만 길다. 창날은 작지만 대열 두 칸 뒤에서도 닿는다.
+item.bamboo_spear.name,죽창
+item.bamboo_spear.flavor,마을 대나무를 잘라 끝을 불에 구워 굳혔다. 싸지만 찔리면 아프다.
+item.hooked_pike.name,갈고리 장창
+item.hooked_pike.flavor,창날 밑동에 안쪽으로 굽은 갈고리. 걸어서 대열에서 끌어낸다.
+item.split_axe.name,장작 패는 도끼
+item.split_axe.flavor,장작을 쪼개는 쐐기 도끼. 갑옷 이음매도 나뭇결처럼 쪼개진다.
+item.split_axe.perk_text,이 무기의 공격으로 장갑을 완전히 깨면 1장 뽑는다
+item.layered_axe.name,겹날 도끼
+item.layered_axe.flavor,날을 두 장 겹쳐 벼렸다. 맞물린 날이 상대의 날을 깎는다.
+item.layered_axe.perk_text,적에게 이 빠짐을 걸 때 +1
+item.armor_splitter.name,갑옷 쪼개는 큰 도끼
+item.armor_splitter.flavor,판금을 쪼개기 위한 두껍고 무거운 반달 날. 나무를 베기엔 맞지 않는다.
+item.armor_splitter.skill.name,갑옷 쪼개기
+item.earth_splitter.name,대지 쪼개기
+item.earth_splitter.flavor,"옛 왕국 터에서 나온, 두 손으로도 들어 올리기 힘든 날. 내리치면 땅이 갈라진다."
+item.earth_splitter.skill.name,땅 가르기
+item.wood_shield.name,나무 방패
+item.wood_shield.flavor,판자를 늘어놓고 가죽으로 고정했을 뿐. 몇 번 받으면 쪼개진다.
+item.round_shield.name,원형 방패
+item.round_shield.flavor,쇠테를 두른 둥근 방패. 가벼워서 어디로든 돌릴 수 있다.
+item.boss_shield.name,돌출 방패
+item.boss_shield.flavor,가운데가 뾰족하게 튀어나와 있다. 받은 기세 그대로 상대 얼굴로 돌려준다.
+item.boss_shield.perk_text,선두에서 공격을 받으면 그 적에게 혼절 1
+item.captain_sword.name,대장의 검
+item.captain_sword.flavor,금 코등이와 붉은 술. 호령 신호로 치켜드는 검이지만 날도 확실하다.
+item.captain_sword.skill.name,네 번 베기
+item.mallet.name,나무망치
+item.mallet.flavor,말뚝을 박는 나무망치. 머리뼈도 말뚝만큼은 쪼개진다.
+item.carpenter_hammer.name,목수의 쇠망치
+item.carpenter_hammer.flavor,"못뽑이가 달린 쇠망치. 울타리를 박는 데도, 적을 치는 데도 쓴다."
+item.ram_head.name,공성추의 머리
+item.ram_head.flavor,성문을 부순 파성추의 쇠 머리만 떼어 자루를 달았다.
+item.ram_head.skill.name,공성 채비
+item.cond.own_moved.0,이번 턴 자신의 카드로 움직인 적에게
+item.cond.own_moved.1,(직접 움직였다)
+item.skill.whom.front2,적의 앞 2체에
+item.skill.bare_plus,【방어 없음】 적이라면 한 방마다 +{n}
+item.skill.break_double,블록과 장갑에 2배
+item.skill.halve_guard,적 1체의 장갑과 블록을 절반으로 만든다
+item.skill.siege_up,병기가 있으면 하나를 1단계 올린다
+item.sep.list,", "
+heir.story.then,", 그 뒤 "
+item.sep.wide,　
