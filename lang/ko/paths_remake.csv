@@ -1,0 +1,588 @@
+key,ko
+card.cond_word.weak_poison,약화와 독
+card.cond_phrase.weak_poison,약화와 독이 모두 걸린 적이면
+card.cond_word.two_poisoned,독이 걸린 적 2체
+card.cond_phrase.two_poisoned,독이 걸린 적이 2체 이상이면
+card.cond_word.foe_ailing,독이나 약화가 걸린 적
+card.cond_phrase.foe_ailing,독이나 약화가 걸린 적이 있으면
+pr.line.burst_ticks,1회마다 독이 1 줄어든다
+pr.line.next_poison_cut,다음에 쓰는 독을 거는 카드 1장의 비용 −{n} (쓸 때까지 남는다)
+pr.line.hidden_damage,자신이 숨어 있으면 추가로 ＋{n}
+pr.line.poison_execute,"그 후, 이 적의 독이 남은 HP 이상이면 그 적을 즉시 처치 (두목에게는 효과 없음)"
+pr.line.poison_execute_part,"그 후, 이 적의 독이 남은 HP의 {n}% 이상이면 그 적을 즉시 처치 (두목에게는 효과 없음)"
+pr.line.poison_execute_half,"그 후, 이 적의 독이 남은 HP의 절반 이상이면 그 적을 즉시 처치 (두목에게는 효과 없음)"
+pr.line.poison_execute_short,독≥남은 HP면 즉시 처치
+pr.line.poison_execute_part_short,독≥남은 HP의 {n}%면 즉시 처치
+pr.line.poison_execute_half_short,독≥남은 HP의 절반이면 즉시 처치
+pr.line.poison_level,적 전원의 독을 독이 가장 많은 적과 같게 한다 (1체당 최대 ＋{n})
+pr.line.poisoned_poison,독이 걸린 적 전원에게 독 {n} 부여
+pr.line.per_poisoned_draw,독이 걸린 적 1체당 1장 뽑는다 (최대 {n}장)
+pr.line.contagion,"독이 걸린 적이 쓰러질 때마다, 그 독을 다른 적 전원에게 부여"
+pr.line.contagion_half,"독이 걸린 적이 쓰러질 때마다, 그 독의 절반을 다른 적 전원에게 부여"
+pr.line.contagion_percent,"독이 걸린 적이 쓰러질 때마다, 그 독의 {n}%를 다른 적 전원에게 부여"
+pr.line.venom_cloak,"자신이 공격을 회피하거나, 숨어서 아군이 대신 받을 때마다 그 적에게 독 {n} 부여"
+pr.line.end_weak,"턴 종료 시, 독이 걸린 적 전원에게 약화 {w} 부여"
+pr.line.end_weak_poison,"턴 종료 시, 독이 걸린 적 전원에게 약화 {w}, 독 {n} 부여"
+pr.line.miasma,아군의 공격이 독이 걸린 적에게 맞을 때마다 다른 적 전원에게 독 {n} 부여 (1턴에 {max}회까지)
+pr.line.hidden_double,자신이 숨어 있는 동안 자신의 공격은 2배
+pr.word.cure_all,나쁜 상태 전부
+pr.calc.hidden,{card} (숨어 있음)
+pr.calc.while_hidden,숨어 있는 동안
+pr.log.poison_execute,{card}: {enemy}이(가) 독으로 쓰러졌다
+pr.log.contagion,{card}: {enemy}의 독이 다른 적 전원에게 퍼졌다 (독 {n})
+pr.log.venom_cloak,{card}: {enemy}에게 독 {n}
+pr.log.end_veil,{card}: 독이 걸린 적 {n}체를 약화시켰다
+card.rgv_burst_sac.name,터지는 독주머니
+card.rgv_smoke_screen.name,독 연막
+card.rgvr_venom_cloak.name,독의 옷
+card.sd_shadow_shot.name,그림자 속의 한 발
+card.sd_melt.name,어둠에 녹아들다
+card.sdr_miasma_arrow.name,독기의 화살
+card.sdr_night_hunter.name,밤의 사냥꾼
+technique.rg_venom_end.name,마무리 독
+technique.rg_venom_end.summary,독으로 숨통을 끊는다
+technique.rg_venom_end.flavor,칼은 필요 없다. 기다리면 된다. 못 기다리는 자를 위해 조금 진하게 타 두었다.
+technique.rg_miasma_jar.name,독기의 항아리
+technique.rg_miasma_jar.summary,독을 고르게 맞춘다
+technique.rg_miasma_jar.flavor,"뚜껑을 열면 다들 같은 안색이 된다. 적도, 가끔은 아군도."
+technique.rg_contagion.name,전염
+technique.rg_contagion.summary,쓰러진 적의 독이 퍼진다
+technique.rg_contagion.flavor,시체는 치우라고 하는 이유가 이것이다.
+technique.rg_venom_swamp.name,독늪
+technique.rg_venom_swamp.summary,매 턴 적 전원에게 독
+technique.rg_venom_swamp.flavor,발밑이 질척인다. 그 진창이 조금씩 물어뜯어 온다.
+technique.rg_venom_veil.name,독안개 은신
+technique.rg_venom_veil.summary,회피하며 독을 쌓는다
+technique.rg_venom_veil.flavor,안개 너머에서 기침 소리가 들린다. 이쪽은 숨을 참고 있다.
+technique.rg_scent_mask.name,냄새 지우는 향
+technique.rg_scent_mask.summary,아군 전원에게 회피
+technique.rg_scent_mask.flavor,독 냄새를 지우는 향. 독보다 비싼 게 고민이다.
+card.tech_rg_venom_end_3.name,마무리 독
+card.tech_rg_venom_end_4.name,마무리 독
+card.tech_rg_venom_end_5.name,마무리 독
+card.tech_rg_miasma_jar_3.name,독기의 항아리
+card.tech_rg_miasma_jar_4.name,독기의 항아리
+card.tech_rg_miasma_jar_5.name,독기의 항아리
+card.tech_rg_contagion_3.name,전염
+card.tech_rg_contagion_4.name,전염
+card.tech_rg_contagion_5.name,전염
+card.tech_rg_venom_swamp_3.name,독늪
+card.tech_rg_venom_swamp_4.name,독늪
+card.tech_rg_venom_swamp_5.name,독늪
+card.tech_rg_venom_veil_3.name,독안개 은신
+card.tech_rg_venom_veil_4.name,독안개 은신
+card.tech_rg_venom_veil_5.name,독안개 은신
+card.tech_rg_scent_mask_3.name,냄새 지우는 향
+card.tech_rg_scent_mask_4.name,냄새 지우는 향
+card.tech_rg_scent_mask_5.name,냄새 지우는 향
+technique.shadow_veil.name,독연기의 장막
+technique.shadow_veil.summary,독 걸린 적을 계속 약화시킨다
+technique.shadow_veil.flavor,연기 속에서 적의 손이 무뎌진다. 이쪽의 손은 연기 밖에 있다.
+technique.night_archer.name,어둠 속의 사수
+technique.night_archer.summary,약해진 독 걸린 적에게 연사
+technique.night_archer.flavor,"보이지 않는 곳에서, 몇 번이고. 상대가 다 세기 전에."
+card.tech_shadow_veil_3.name,독연기의 장막
+card.tech_shadow_veil_4.name,독연기의 장막
+card.tech_shadow_veil_5.name,독연기의 장막
+card.tech_night_archer_3.name,어둠 속의 사수
+card.tech_night_archer_4.name,어둠 속의 사수
+card.tech_night_archer_5.name,어둠 속의 사수
+status.parrying.name,흘려내기
+status.parrying.text,"다음에 받는 공격의 피해를 수치만큼 줄이고, 때린 적에게 수치만큼 피해를 돌려준다.\n1회 발동하면 사라진다. 발동하지 않아도 자신의 턴이 오면 사라진다."
+status.short.parrying,"흘려내기: 다음 공격 −N, N 반격"
+status.knock.name,혼절
+status.knock.text,6 쌓이면 적을 【기절】시키고 0으로 돌아간다. 전투 동안 지속.\n보스 두목은 기절하지 않는다. 대신 6 쌓일 때마다 최대 HP의 10% 피해를 받는다 (장갑 무시).
+status.short.knock,혼절: 6 쌓이면 기절
+status.resolve.name,각오
+status.resolve.text,나쁜 상태(독·약화·취약·취화·기절·매혹·속박·출혈·이 빠짐)를 수치만큼의 횟수 막는다.\n막을 때마다 1 줄어든다. 전투 동안 지속.
+status.short.resolve,각오: 나쁜 상태를 N회 방지
+status.berserk.name,광폭화
+status.berserk.text,공격이 늘고 나쁜 상태를 막는다.\n수치는 남은 턴 수. 그동안 방어도를 얻을 수 없다. 끝난 다음 턴에는 【기절】한다.
+status.short.berserk,"광폭화: 공격 증가, 방어 불가"
+pr.line.bare_hits,무방비면 {n}회
+pr.line.bare_damage,무방비면 ＋{n}
+pr.line.bare_damage_each,무방비면 1타마다 ＋{n}
+pr.line.bare_bleed,무방비면 출혈 ＋{n}
+pr.line.parry_strike,자신에게 흘려내기가 있으면 그 수치를 더해 2회 공격
+pr.line.parry_keep,"이번 턴, 흘려내기는 발동해도 사라지지 않는다"
+pr.line.kill_heal,이 공격으로 처치하면 자신의 HP {n} 회복
+pr.line.next_self_attack,자신이 다음에 쓰는 공격 ＋{n}
+pr.line.break_stun,상대의 방어도와 장갑을 모두 깎아내면 상대를 기절시킨다
+pr.line.berserk,"{t}턴간 자신이 광폭화 (공격 ＋{n}%, 방어도를 얻을 수 없음). 끝난 다음 턴에는 기절"
+pr.line.knock_more,사용 전부터 혼절이 걸린 적이면 추가로 혼절 {n} 부여
+pr.line.cut_in_front,선택한 아군의 앞으로 이동
+pr.line.challenge,"다음 적의 차례, 1명을 노리는 적의 공격은 모두 자신에게 온다. 그동안 자신이 받는 피해는 절반"
+pr.line.parry_keep_lasting,흘려내기는 발동해도 사라지지 않는다
+pr.line.attack_parry,아군이 공격 카드를 쓸 때마다 자신이 흘려내기 {n}을(를) 얻는다
+pr.line.hit_dull,아군의 공격이 맞은 적에게 이 빠짐 {n} 부여 (1턴에 {max}회까지)
+pr.line.proxy_vow,"옆의 아군이 공격받을 때마다, 자신에게 방어도가 있으면 대신 받는다"
+pr.line.knock_hit,아군의 공격이 혼절이 걸린 적에게 맞을 때마다 혼절 {n} 부여 (1턴에 {max}회까지)
+pr.line.turn_block_self,턴 시작 시 자신에게 방어도 {n}
+pr.line.armor_strike,자신의 장갑과 방어도의 합계와 같은 피해 (최대 {n}. 장갑과 방어도는 줄지 않는다)
+pr.line.execute_bare,무방비이고 HP가 {n} 이하인 적이면 그대로 처치
+pr.line.share_half,자신의 방어도의 절반을 선택한 아군에게 넘긴다
+pr.x.bonus_breaks,X가 {at} 이상이면 【방패 분쇄】【갑옷 분쇄】
+pr.calc.bare,{card} (무방비)
+pr.calc.while_bare,무방비인 적에게
+pr.calc.parry_strike,{card} (흘려내기)
+pr.calc.while_parry,흘려내기가 있을 때
+pr.calc.parry,흘려내기
+pr.calc.challenge,도발 (받는 피해 절반)
+pr.calc.berserk,광폭화
+pr.log.parry,{name}의 흘려내기: {enemy}에게 {n}
+pr.log.knock_boss,{enemy}은(는) 혼절이 쌓여 HP {n}을(를) 잃었다
+pr.log.knock_stun,{enemy}은(는) 혼절이 쌓여 기절했다
+pr.fx.knock_stun,기절
+pr.log.break_stun,{card}: {enemy}은(는) 방어가 깨져 기절했다
+pr.log.kill_heal,{name}의 {card}: HP ＋{n}
+pr.log.challenge,{name}이(가) 적을 도발했다
+pr.log.berserk,{name}이(가) 광폭화했다 ({t}턴)
+pr.log.berserk_end,{name}의 광폭화가 끝났다. 이번 턴은 기절
+pr.log.cut_in_front,{name}이(가) {ally}의 앞으로 끼어들었다
+card.sw_parry_stance.name,흘려내기 자세
+card.sw_read_cut.name,간파 베기
+card.sw_parry_cut.name,쳐내기
+card.swr_flowing.name,유수의 자세
+card.ax_reckless.name,사생결단의 일격
+card.ax_sweep.name,휩쓰는 도끼
+card.ax_weapon_hit.name,무기를 친다
+card.ax_bind_wounds.name,상처를 묶다
+card.axr_blade_eater.name,칼날 포식
+card.sh_shield_hit.name,방패로 친다
+card.sh_knock_down.name,때려눕히기
+card.sh_entrust.name,방어를 맡긴다
+card.sh_steady.name,진정해라
+card.shr_proxy_vow.name,대신 맞는 맹세
+card.shr_heavy_shield.name,무거운 방패
+technique.sw_mince.name,난도질
+technique.sw_mince.summary,여러 번 베어 피를 흘리게 한다
+technique.sw_mince.flavor,한칼에 끝낼 솜씨는 없다. 그러니 횟수로 끝낸다.
+technique.sw_bare_cut.name,갑옷 없는 곳을 베다
+technique.sw_bare_cut.summary,방어가 없는 적에게 여러 번
+technique.sw_bare_cut.flavor,갑옷 위를 베는 건 대장장이의 일이다. 검사는 그 아래를 벤다.
+technique.sw_dancing_blade.name,춤추는 칼날
+technique.sw_dancing_blade.summary,동료가 벨 때마다 자세를 잡는다
+technique.sw_dancing_blade.flavor,동료의 검이 울릴 때마다 이쪽의 검도 자세를 바꾼다.
+card.tech_sw_mince_3.name,난도질
+card.tech_sw_mince_4.name,난도질
+card.tech_sw_mince_5.name,난도질
+card.tech_sw_bare_cut_3.name,갑옷 없는 곳을 베다
+card.tech_sw_bare_cut_4.name,갑옷 없는 곳을 베다
+card.tech_sw_bare_cut_5.name,갑옷 없는 곳을 베다
+card.tech_sw_dancing_blade_3.name,춤추는 칼날
+card.tech_sw_dancing_blade_4.name,춤추는 칼날
+card.tech_sw_dancing_blade_5.name,춤추는 칼날
+technique.ax_skull_split.name,정수리 쪼개기
+technique.ax_skull_split.summary,방어를 깨고 기절시킨다
+technique.ax_skull_split.flavor,투구는 찌그러진다. 그 안의 것은 한동안 조용해진다.
+technique.ax_berserk.name,광폭화
+technique.ax_berserk.summary,방어를 버리고 날뛴다
+technique.ax_berserk.flavor,"아무것도 들리지 않는다. 아무 데도 아프지 않다. 내일 아침, 전부 한꺼번에 온다."
+technique.ax_whirl.name,선풍부
+technique.ax_whirl.summary,적 전원을 베고 칼날이 빠진다
+technique.ax_whirl.flavor,도는 동안은 아무도 다가오지 못한다. 멈춘 뒤에는 본인도 못 선다.
+card.tech_ax_skull_split_3.name,정수리 쪼개기
+card.tech_ax_skull_split_4.name,정수리 쪼개기
+card.tech_ax_skull_split_5.name,정수리 쪼개기
+card.tech_ax_berserk_3.name,광폭화
+card.tech_ax_berserk_4.name,광폭화
+card.tech_ax_berserk_5.name,광폭화
+card.tech_ax_whirl_3.name,선풍부
+card.tech_ax_whirl_4.name,선풍부
+card.tech_ax_whirl_5.name,선풍부
+technique.sh_unmoving.name,부동의 진
+technique.sh_unmoving.summary,매 턴 자신을 지킨다
+technique.sh_unmoving.flavor,한 발짝도 물러서지 않는다. 물러설 곳이 없는 게 아니다. 물러설 생각이 없는 것이다.
+technique.sh_iron_charge.name,쇳덩이 돌진
+technique.sh_iron_charge.summary,방어의 두께로 때린다
+technique.sh_iron_charge.flavor,"갑옷째, 방패째 부딪친다. 막으려면 성벽이 필요하다."
+technique.sh_cut_between.name,끼어들기
+technique.sh_cut_between.summary,동료 앞에 나서서 감싼다
+technique.sh_cut_between.flavor,"""물러나 있어""라고 말하기 전에 이미 앞에 있다."
+technique.sh_challenge.name,도발
+technique.sh_challenge.summary,적의 공격을 끌어당긴다
+technique.sh_challenge.flavor,싼 말일수록 잘 꽂힌다. 방패 뒤에서 말하면 더더욱.
+card.tech_sh_unmoving_3.name,부동의 진
+card.tech_sh_unmoving_4.name,부동의 진
+card.tech_sh_unmoving_5.name,부동의 진
+card.tech_sh_iron_charge_3.name,쇳덩이 돌진
+card.tech_sh_iron_charge_4.name,쇳덩이 돌진
+card.tech_sh_iron_charge_5.name,쇳덩이 돌진
+card.tech_sh_cut_between_3.name,끼어들기
+card.tech_sh_cut_between_4.name,끼어들기
+card.tech_sh_cut_between_5.name,끼어들기
+card.tech_sh_challenge_3.name,도발
+card.tech_sh_challenge_4.name,도발
+card.tech_sh_challenge_5.name,도발
+pr.x.self_status,{status}을(를) {n} 얻는다
+card.lc_hold_back.name,후열에서 대기
+card.lc_spur_on.name,박차를 가하다
+card.lc_turn_back.name,말머리를 돌리다
+card.lc_split_line.name,적진을 가르다
+card.lc_harass.name,교란 돌격
+card.lc_hit_run.name,일격 이탈
+card.lc_make_way.name,길을 비켜라
+card.lcr_first_glory.name,선봉 창의 영예
+card.lcr_maneuver.name,기병의 기동
+card.lcr_rut.name,유린의 바퀴 자국
+card.sp_hook_pull.name,갈고리 당기기
+card.sp_disorder.name,흐트러짐을 찌르다
+card.sp_long_sweep.name,장병 휩쓸기
+card.sp_thrust_away.name,밀쳐내기
+card.sp_meet_tip.name,맞이하는 창끝
+card.spr_disarray.name,흐트러진 진
+card.spr_breach.name,무너진 틈
+card.spr_forest.name,창숲의 자세
+card.bn_pole_strike.name,깃대로 친다
+card.bnr_sharp_order.name,날카로운 호령
+card.bnr_last_flag.name,마지막 깃발
+technique.lc_long_charge.name,장거리 돌격
+technique.lc_long_charge.summary,뒤에서 달려와 멀수록 강하게 찌른다
+technique.lc_long_charge.flavor,도움닫기는 길수록 좋다. 멈출 곳은 나중에 생각한다.
+technique.lc_hoof_wave.name,말발굽의 파도
+technique.lc_hoof_wave.summary,달린 만큼 앞에서부터 적을 찬다
+technique.lc_hoof_wave.flavor,"한 마리면 짐승, 열 마리면 파도. 우리에겐 한 마리뿐이지만, 마음만은 열 마리다."
+technique.lc_runup.name,도움닫기
+technique.lc_runup.summary,뒤에서 도움닫기를 쌓는다
+technique.lc_runup.flavor,뒤에서 제자리걸음하는 건 겁먹어서가 아니다. 아마도.
+technique.lc_circle.name,원 그리기
+technique.lc_circle.summary,뒤로 물러나 자세를 다잡는다
+technique.lc_circle.flavor,빙 돌아서 돌아온다. 적에게는 도망친 것처럼 보이는 모양이다.
+technique.lc_scatter.name,쫓아 흩뜨리기
+technique.lc_scatter.summary,"찔러서 밀어내고, 무너진 적일수록 강하게 찌른다"
+technique.lc_scatter.flavor,흩어진 양은 늑대의 먹이. 흩어진 병사는 우리의 먹이.
+technique.lc_hoof_strike.name,말발굽에 걸다
+technique.lc_hoof_strike.summary,많이 움직인 턴일수록 강하게 밟는다
+technique.lc_hoof_strike.flavor,말은 밟을 상대를 가리지 않는다. 기수도 별로 가리지 않는다.
+technique.sp_stir.name,진을 휘젓다
+technique.sp_stir.summary,적 2체를 맞바꾸고 찌른다
+technique.sp_stir.flavor,줄 선 적은 순서를 바꾸면 화를 낸다. 화난 적은 빈틈투성이다.
+technique.sp_hook_spear.name,갈고리창 끌어오기
+technique.sp_hook_spear.summary,안쪽의 적을 선두로 끌어낸다
+technique.sp_hook_spear.flavor,뒤에서 거들먹거리는 놈일수록 갈고리가 잘 걸린다.
+technique.sp_break_thrust.name,무너뜨리기 찌르기
+technique.sp_break_thrust.summary,움직여진 적에게 2배
+technique.sp_break_thrust.flavor,비틀거린 적의 발은 멈춘다. 멈춘 과녁은 놓치지 않는다.
+technique.sp_chain_thrust.name,연속 찌르기
+technique.sp_chain_thrust.summary,움직여진 적을 전부 찌른다
+technique.sp_chain_thrust.flavor,"한 번 찌르고, 또 한 번. 무너진 대열은 염주처럼 꿰어진다."
+technique.sp_ready_thrust.name,자세 찌르기
+technique.sp_ready_thrust.summary,지키면서 힘을 모으는 적을 찌른다
+technique.sp_ready_thrust.flavor,크게 휘두르려는 놈은 품이 텅 비어 있다.
+technique.bn_under_flag.name,군기 아래에
+technique.bn_under_flag.summary,깃발을 세워 전원의 공격을 계속 올린다
+technique.bn_under_flag.flavor,깃발 아래에서는 누구도 혼자가 아니다. 급료는 제각각이지만.
+technique.bn_rouse.name,분발하라
+technique.bn_rouse.summary,전원을 지키고 각오를 갖게 한다
+technique.bn_rouse.flavor,무서운 건 당연하다. 그러니 무서운 채로 서라.
+card.tech_lc_long_charge_3.name,장거리 돌격
+card.tech_lc_long_charge_4.name,장거리 돌격
+card.tech_lc_long_charge_5.name,장거리 돌격
+card.tech_lc_hoof_wave_3.name,말발굽의 파도
+card.tech_lc_hoof_wave_4.name,말발굽의 파도
+card.tech_lc_hoof_wave_5.name,말발굽의 파도
+card.tech_lc_runup_3.name,도움닫기
+card.tech_lc_runup_4.name,도움닫기
+card.tech_lc_runup_5.name,도움닫기
+card.tech_lc_circle_3.name,원 그리기
+card.tech_lc_circle_4.name,원 그리기
+card.tech_lc_circle_5.name,원 그리기
+card.tech_lc_scatter_3.name,쫓아 흩뜨리기
+card.tech_lc_scatter_4.name,쫓아 흩뜨리기
+card.tech_lc_scatter_5.name,쫓아 흩뜨리기
+card.tech_lc_hoof_strike_3.name,말발굽에 걸다
+card.tech_lc_hoof_strike_4.name,말발굽에 걸다
+card.tech_lc_hoof_strike_5.name,말발굽에 걸다
+card.tech_sp_stir_3.name,진을 휘젓다
+card.tech_sp_stir_4.name,진을 휘젓다
+card.tech_sp_stir_5.name,진을 휘젓다
+card.tech_sp_hook_spear_3.name,갈고리창 끌어오기
+card.tech_sp_hook_spear_4.name,갈고리창 끌어오기
+card.tech_sp_hook_spear_5.name,갈고리창 끌어오기
+card.tech_sp_break_thrust_3.name,무너뜨리기 찌르기
+card.tech_sp_break_thrust_4.name,무너뜨리기 찌르기
+card.tech_sp_break_thrust_5.name,무너뜨리기 찌르기
+card.tech_sp_chain_thrust_3.name,연속 찌르기
+card.tech_sp_chain_thrust_4.name,연속 찌르기
+card.tech_sp_chain_thrust_5.name,연속 찌르기
+card.tech_sp_ready_thrust_3.name,자세 찌르기
+card.tech_sp_ready_thrust_4.name,자세 찌르기
+card.tech_sp_ready_thrust_5.name,자세 찌르기
+card.tech_bn_under_flag_3.name,군기 아래에
+card.tech_bn_under_flag_4.name,군기 아래에
+card.tech_bn_under_flag_5.name,군기 아래에
+card.tech_bn_rouse_3.name,분발하라
+card.tech_bn_rouse_4.name,분발하라
+card.tech_bn_rouse_5.name,분발하라
+status.runup.name,도움닫기
+status.runup.text,"다음에 ""선두로 달린다""나 ""N칸 앞으로""로 나아갈 때, 나아간 칸에 수치를 더하고 사라진다.\n전투 동안 지속."
+status.short.runup,도움닫기: 다음 돌격 칸 ＋N
+pr.line.charge,자신이 선두로 달린다
+pr.line.charge_step,나아간 1칸당 ＋{n}
+pr.line.charge_with_step,자신이 선두로 달린다. 나아간 1칸당 ＋{n}
+pr.line.charge_wide,"{a}칸 이상이면 앞의 2체, {b}칸 이상이면 적 전원에게 맞는다"
+pr.line.charge_per_foe,나아간 칸 수만큼의 적에게 앞에서부터 차례로 맞는다
+pr.line.charge_swap,{n}칸 나아가면 적의 배치를 앞뒤로 뒤집는다
+pr.line.charge_dodge,나아간 {n}칸마다 회피 1을 얻는다
+pr.line.charge_return,공격 후 원래 위치로 돌아간다
+pr.line.next_charge_plus,"다음에 자신이 앞으로 움직일 때, 나아간 칸을 ＋{n}해서 센다"
+pr.line.back_steps,자신이 {n}칸 뒤로
+pr.line.pass_ally_block,자리를 바꾼 아군에게 방어도 {n}
+pr.line.moved_extra,추가로 【움직여진】 적 전원에게 {n} 피해
+pr.line.per_mover,이번 턴 위치가 움직인 아군과 적 1명당 ＋{n} (최대 ＋{max})
+pr.line.moved_vuln,거기에 취약도 걸려 있으면 추가로 ＋{n}
+pr.line.per_moved_foe,【움직여진】 적 1체당 ＋{n} (최대 ＋{max})
+pr.line.meet_tip,"다음 적의 차례, 자신이나 앞의 아군을 공격한 적에게 {n} 피해와 약화 {w}"
+pr.line.swap_pair,상대와 그 뒤의 적에게 맞히고 2체를 맞바꾼다
+pr.line.ready_target,앞에서부터 보아 처음으로 힘을 모으는 적이나 기절한 적에게 맞는다
+pr.line.front_ally_next,앞의 아군의 다음 공격 ＋{n}
+pr.line.drawn_other_cut,뽑은 카드 중 다른 용병의 카드 1장의 비용 −{n} (이번 턴)
+pr.line.allies_card_cut,아군 {n}명의 손패 카드를 1장씩 비용 −{c} (이번 턴)
+pr.line.allies_card_free,아군 {n}명의 손패 카드를 1장씩 비용 0 (이번 턴)
+pr.line.ally_halved,"다음 적의 차례, 그 아군이 받는 피해는 절반"
+pr.line.rise_block,살아남은 아군에게 방어도 {n}
+pr.line.rise_percent,(HP 1이 아니라) 최대 HP의 {p}%로 살아남고 방어도 {n}
+pr.line.low_ally_block,HP가 30% 이하인 아군에게는 추가로 방어도 {n}
+pr.line.runup,자신이 맨 뒤에 있으면 턴 시작 시 도움닫기 {n}을(를) 얻는다 (최대 {max})
+pr.line.charge_double,자신이 앞으로 움직일 때 나아간 칸을 2배로 센다
+pr.line.end_back,턴 종료 시 자신이 맨 뒤로
+pr.line.moved_plus,아군의 공격이 【움직여진】 적에게 맞을 때마다 그 공격의 피해 ＋{n}
+pr.line.pike,적이 자신이나 앞의 아군을 공격할 때마다 그 적에게 {n} 피해
+pr.line.pike_wind,적이 자신이나 앞의 아군을 공격할 때마다 그 적에게 {n} 피해 (힘을 모으고 있으면 2배)
+pr.line.moved_ping,적이 움직여질 때마다 그 적에게 {n} 피해
+pr.line.moved_percent,【움직여진】 적이 받는 피해 ＋{n}%
+pr.line.forest,아군이 공격받을 때마다 그 적에게 {n} 피해 (1턴에 {max}회까지)
+pr.line.team_attack,아군 전원의 공격 ＋{n}
+pr.line.outlive,이 용병이 쓰러져도 이 【지속】은 남는다
+pr.line.first_other,"매 턴, 이 용병이 아닌 아군이 처음 쓰는 공격은 ＋{n}"
+pr.line.half_guard,"아군의 HP가 절반 이하가 되었을 때, 그 아군에게 방어도 {n}과 각오 1 (1명당 1회까지)"
+pr.calc.charge,{card} (나아간 칸 {n})
+pr.calc.per_mover,{card} (움직인 것 {n})
+pr.calc.per_moved_foe,{card} (움직여진 적 {n})
+pr.calc.moved_vuln,{card} (움직여져 취약)
+pr.calc.while_moved_vuln,움직여진 취약 상태의 적에게
+pr.calc.while_moved,움직여진 적에게
+pr.calc.first_other,"이번 턴 첫 번째, 다른 용병의 공격"
+pr.log.charge,{name}이(가) 선두로 달렸다 ({n}칸)
+pr.log.split_line,적진이 갈라졌다 ({a}와(과) {b}이(가) 자리를 바꿨다)
+pr.log.drawn_cut,전령: {card}의 비용 −1
+pr.log.pike,{card}: {enemy}에게 {n}
+pr.log.meet_tip,{name}의 창끝이 {enemy}을(를) 맞받아쳤다 ({n})
+pr.log.half_guard,{card}: {name}을(를) 받쳐 주었다
+card.bw_draw_taut.name,힘껏 당기기
+card.bw_archer_guard.name,사수의 방어
+card.bwr_sky.name,하늘을 뒤덮는 화살
+card.bwr_thousandth.name,천 번째 화살
+card.sn_charged_shot.name,모아 쏘기
+card.rgd_take_back.name,등을 잡다
+card.rgd_wring.name,피를 짜내다
+card.rgt_scavenge.name,시체 뒤지기
+card.rgt_treasure.name,보물찾기
+technique.bw_taut.name,팽팽한 시위
+technique.bw_taut.summary,조준을 다음 턴까지 남긴다
+technique.bw_taut.flavor,당긴 채로 기다린다. 팔이 떨리기 시작할 때까지가 승부다.
+technique.rg_final_stab.name,마무리 일격
+technique.rg_final_stab.summary,약해진 적을 꿰뚫어 숨통을 끊는다. 【배후】면 추가로 2배
+technique.rg_final_stab.flavor,괴롭히는 건 취미가 아니다. 빨리 끝내고 싶을 뿐이다.
+card.tech_bw_taut_3.name,팽팽한 시위
+card.tech_bw_taut_4.name,팽팽한 시위
+card.tech_bw_taut_5.name,팽팽한 시위
+card.tech_rg_final_stab_3.name,마무리 일격
+card.tech_rg_final_stab_4.name,마무리 일격
+card.tech_rg_final_stab_5.name,마무리 일격
+status.concentration.name,집중
+status.concentration.text,다음에 쓰는 공격 카드의 첫 1타에 수치만큼 더해진다.\n사용하면 0으로 돌아간다. 전투 동안 지속.\n조준과 달리 다음 1타에만 더해진다.
+status.short.concentration,집중: 다음 공격의 1타째에 추가
+card.cond_word.half,HP가 절반 이하
+card.cond_phrase.half,HP가 절반 이하인 적이면
+card.cond_word.armored,장갑
+card.cond_phrase.armored,장갑이 남아 있으면
+card.cond_word.hit_turn,이번 턴 맞힌 적
+card.cond_phrase.hit_turn,이번 턴 아군이 맞힌 적이면
+card.cond_word.stab_low,HP가 30% 이하 (【배후】면 절반)
+card.cond_phrase.stab_low,HP가 30% 이하 (【배후】면 절반 이하)인 적이면
+pr.line.per_aim,자신의 조준 1당 추가로 ＋{n}
+pr.line.eat_arrows,"손패의 【화살】을 전부 쓰고, 1장당 1회 늘린다"
+pr.line.no_repeat,같은 적에게는 연속으로 맞지 않는다
+pr.line.sure_next,자신이 다음에 쓰는 공격은 회피되지 않는다
+pr.line.aim_keep,이번 턴의 조준은 다음 턴까지 남는다
+pr.line.battle_arrows,＋이 전투에서 쓴 【화살】 1장당 {n} (한꺼번에 1타로 맞힌다)
+pr.line.battle_arrows_now,현재: 【화살】 {a}장으로 {n}
+pr.line.focus_double,집중 추가분을 2배로 센다
+pr.line.focus_after,쏜 뒤 집중 {n}을(를) 얻는다
+pr.line.kill_focus,이 공격으로 처치하면 집중 {n}을(를) 얻는다
+pr.line.bleed_damage,출혈이 걸린 적이면 ＋{n}
+pr.line.behind_damage,【배후】면 ＋{n}
+pr.line.behind_damage_more,【배후】면 추가로 ＋{n}
+pr.line.per_bleed,상대의 출혈 1당 ＋{n} (【배후】면 ＋{b}). 출혈은 줄지 않는다
+pr.line.bleed_pierce,출혈이 걸린 적이면 【관통】
+pr.line.behind_more_hits,【배후】면 추가로 {n}회
+pr.line.behind_hit_bleed,【배후】면 맞을 때마다 출혈 ＋{n}
+pr.line.pre_back,먼저 자신이 {n}칸 뒤로 물러난다
+pr.line.return_edge,"다음 적의 차례, 자신을 공격한 적에게 {n} 피해와 출혈 {b}"
+pr.line.steal,이 전투의 보수(골드) ＋{n}%
+pr.line.steal_behind,이 전투의 보수(골드) ＋{n}% (【배후】면 ＋{b}%)
+pr.line.steal_x,이 전투의 보수(골드) ＋(X×{n})% (【배후】면 (X×{b})%)
+pr.line.steal_block_cap,상대의 방어도를 {n}까지 빼앗아 자신의 방어도로 한다
+pr.line.sly_damage,"이 카드가 버려지면 선두의 적에게 {n} 피해, 이 전투의 보수 ＋{p}%"
+pr.line.sly_steal,이 카드가 버려지면 이 전투의 보수 ＋{p}%
+pr.line.sly_block,이 카드가 버려지면 자신에게 방어도 {n}
+pr.line.clues,보물의 단서 ＋{n}
+pr.line.clues_behind,보물의 단서 ＋{n} (【배후】면 ＋{b})
+pr.line.kill_clues,이 공격으로 처치하면 보물의 단서 ＋{n}
+pr.line.clue_full,이 전투에서는 더 이상 쌓이지 않는다
+pr.line.steal_buffs,상대의 좋은 상태를 {n}개 빼앗아 자신에게 건다
+pr.line.front_bind,선두부터 {n}체에게 속박 1 부여
+pr.line.hand_swap,"손패를 전부 버리고, 버린 수＋{n}장 뽑는다"
+pr.line.arrow_plus,【화살】의 피해 ＋{n}
+pr.line.end_volley,턴 종료 시 적 전원에게 {n} 피해. 손패에 남은 【화살】 1장당 ＋{m} (그 【화살】은 사라진다)
+pr.line.idle_focus,이 용병이 공격하지 않은 턴 종료 시 집중 {n}을(를) 얻는다
+pr.line.focus_keep,집중은 공격에 쓴 뒤에도 절반 남는다
+pr.line.kill_focus_lasting,아군이 적을 처치할 때마다 집중 {n}을(를) 얻는다
+pr.line.behind_first,【배후】일 때 공격의 첫 1타 ＋{n}
+pr.line.hit_bleed,공격이 맞을 때마다 출혈 {n} 부여 (1턴에 {max}회까지)
+pr.line.sly_ping,"카드 효과로 손패를 버릴 때마다 선두의 적에게 {n} 피해, 이 전투의 보수 ＋{p}%"
+pr.line.kill_steal,아군이 적을 처치할 때마다 보수 ＋{n}%
+pr.line.draw_discard,턴 시작 시 {n}장 더 뽑고 {n}장 버린다
+pr.line.bind_plus,"속박이 걸린 적에 대한 공격 ＋{n}, 맞을 때마다 보수 ＋{p}%"
+pr.x.focus,집중을 ({n}×X) 얻는다
+pr.x.focus_now,집중을 {n} 얻는다
+pr.calc.per_aim,{card} (조준 {n})
+pr.calc.bleed,{card} (출혈)
+pr.calc.while_bleed,출혈 상태의 적에게
+pr.calc.behind,{card} (배후)
+pr.calc.per_bleed,{card} (출혈 {n})
+pr.calc.while_bind,속박 상태의 적에게
+pr.log.steal,{card}: 보수 ＋{n}% (훔친 합계 {total}%)
+pr.log.clues,{card}: 보물의 단서 ＋{n} ({now}／{need})
+pr.log.clue_full,{card}: 이 전투에서는 단서가 더 이상 쌓이지 않는다
+pr.log.eat_arrows,{card}: 손패의 【화살】 {n}장을 썼다
+pr.log.steal_buff,{name}이(가) {enemy}의 {status} {n}을(를) 빼앗았다
+pr.log.return_edge,{name}의 반격 칼날: {enemy}에게 {n}
+pr.log.idle_focus,{card}: 집중 ＋{n}
+pr.log.end_volley,{card}: 적 전원에게 {n} (남은 【화살】 {a}장)
+pr.log.sly_hit,{card}: {enemy}에게 {n}
+pr.card.steal,훔친 몫
+pr.card.steal_tip,도적의 길 카드로 보수의 {n}%를 훔쳤다 (골드 ＋{gold})
+pr.after.steal,훔친 몫 (보수의 {n}%) 골드 +{gold}
+pr.card.treasure,보물을 발견했다
+pr.card.treasure_text,단서를 따라가 {name}({grade})을(를) 발견했다
+pr.after.treasure,보물을 발견했다: {name}
+pr.ui.stolen,훔침 ＋{n}%
+pr.ui.stolen_tip,이기면 보수 골드에 {n}%가 더해진다 (1전투에 {max}%까지).
+pr.ui.clues,보물의 단서 {n}／{need}
+pr.ui.clues_tip,"도적의 길의 ""보물찾기"", ""시체 뒤지기""로 쌓인다 (1전투에 4까지). 다 쌓이면 이긴 뒤 비품이 1개 발견된다. 발견할 때마다 다음에 필요한 수와 비품의 등급이 오른다."
+run.income_kinds.steal,훔친 골드
+cv.behind,배후
+cv.behind_tip,【배후】가 갖춰진 적. 사거리에 상관없이 닿는다.
+cv.moved,움직여짐
+cv.moved_tip,이번 턴 움직인 적(밀쳐낸 적 포함). 아군의 공격 카드를 받을 때마다 ＋{n} (1장당 1회)
+card.ent_drive.name,몰아넣기
+card.enp_scatter.name,통 뿌리기
+card.cond_word.trap_turn,함정에 걸림
+card.cond_phrase.trap_turn,이번 턴 함정에 걸린 적이면
+pr.line.trap_boost_all,설치한 함정의 피해를 전부 ＋{n}
+pr.line.lure_any,상대를 가장 앞의 함정 칸으로 이동시킨다 (함정이 없으면 선두로)
+pr.line.swap_trap,선택한 적을 가장 가까운 함정 칸에 있는 적과 맞바꾼다
+pr.line.trap_chain_half,다음에 발동하는 함정은 양옆의 적에게도 절반의 위력으로 걸린다 (속박 제외)
+pr.line.trap_chain_full,다음에 발동하는 함정은 양옆의 적에게도 같은 위력으로 걸린다 (속박 제외)
+pr.line.spring_all,함정을 전부 그 칸의 적에게 발동시킨다
+pr.line.fence_up,병기나 울타리를 1단 올린다
+pr.line.fence_reflect,"다음 적의 차례, 울타리가 받은 피해의 {n}%를 때린 적에게 돌려준다"
+pr.line.fence_reflect_all,"다음 적의 차례, 울타리가 받은 피해를 때린 적에게 돌려준다"
+pr.line.turn_block_strike,원하는 적 1체에게 이번 턴 자신이 얻은 방어도의 절반만큼 피해
+pr.line.barrel_armor_break,터졌을 때 그 적에 대한 몫은 【갑옷 분쇄】
+pr.line.barrel_grow,터질 때까지 턴 시작마다 ＋{n}
+pr.line.barrel_boost_all,설치한 화약통의 피해를 전부 ＋{n}
+pr.line.ignite,화약통이 붙은 적이면 그 통의 피해를 ＋{n}하고 터뜨린다
+pr.line.barrel_random,무작위 적 {c}체에게 화약통({n})을 붙인다 (어느 적이든)
+pr.line.chain_new_kegs,"선택한 적의 화약통을 터뜨리고, 양옆의 적에게 새 화약통({n})을 붙인다"
+pr.line.side,양옆의 적에게 {n} 피해
+pr.line.side_x,양옆의 적에게도 ({n}×X) 피해
+pr.line.keg_double,화약통이 붙은 적에게는 2배
+pr.line.self_blast,자신도 {n} 피해를 받는다
+pr.line.powder_short,(방어에 1.5배)
+pr.line.ignite_short,통이면 ＋{n}하고 터진다
+pr.line.side_short,양옆에 {n}
+pr.line.self_blast_short,자신에게 {n}
+pr.line.focus_after_short,쏘고 집중 {n}
+pr.line.eat_arrows_short,손패의 【화살】 1장마다 ＋1회
+pr.line.trap_ground,함정에 걸린 적에게 추가로 {n} 피해와 독 {p}
+pr.line.trap_ground_draw,걸릴 때마다 {n}장 뽑는다 (1턴에 {max}회까지)
+pr.line.trap_neighbor,함정을 설치할 때마다 옆 칸에도 같은 함정을 설치한다
+pr.line.trap_random,함정에 걸린 적에게 나쁜 상태를 {n}개 부여 (어떤 것인지는 커서로)
+pr.line.trap_brittle,함정에 걸린 적에게 취화 {n} 부여. 그 적이 다음에 받는 공격 ＋{m}
+pr.line.tower,턴 시작 시 울타리 HP ＋{n} (울타리가 없으면 HP {m}의 울타리를 설치)
+pr.line.fort_cut,울타리가 있으면 받는 피해 −{n}
+pr.line.fast_reload,병기의 재장전이 1턴 빠르다 (2턴에 1회 쏠 수 있다)
+pr.line.end_fence_strike,턴 종료 시 모든 울타리 HP 합계의 {n}%만큼 피해를 선두의 적에게
+pr.line.turn_keg,턴 시작 시 선두의 적에게 화약통({n})을 붙인다
+pr.line.fuse_chain,화약통이 터지면 양옆 적의 화약통도 연달아 터진다
+pr.line.fuse_chain_plus,화약통이 터지면 양옆 적의 화약통도 연달아 터진다 (그 통의 피해 ＋{n})
+pr.line.keg_plus,화약통의 피해 ＋{n}
+pr.line.keg_any_range,어느 적에게나 화약통을 붙일 수 있다
+pr.line.keg_renew,화약통이 터진 적에게 새 화약통({n})을 붙인다 (1턴에 {max}회까지)
+pr.log.trap_neighbor,함정의 명인: {n}번째 칸에도 함정
+pr.log.trap_ground,{card} {n}
+pr.log.trap_net,취화 {n}·다음 공격 ＋{m}
+pr.log.trap_chain,장치의 연쇄: {enemy}에게도 ({join})
+pr.log.swap_trap,{a}와(과) {b}이(가) 자리를 바꿨다
+pr.log.fence_level,울타리가 {n}단이 되었다
+pr.log.fuse_chain,화승을 잇다: {enemy}의 통도 터진다
+pr.log.keg_renew,{card}: {enemy}에게 새 통({n})
+pr.log.tower,{card}: 울타리를 굳혔다
+pr.log.turn_keg,{card}: {enemy}에게 통({n})
+pr.log.overnight,{card}: {enemy}에게 {n}
+pr.calc.trap_net,장치의 그물
+pr.calc.keg_double,{card} (통이 붙은 적)
+pr.calc.while_keg,통이 붙은 적이면
+pr.calc.fort_cut,요새
+pr.ui.trap_tile,{n}번째
+pr.fence.level_text,{n}단: 울타리를 때린 적에게 {t}
+pr.fence.level_regen,", 턴 시작 시 HP {n} 회복"
+pr.x.self_hurt_per,자신도 ({n}×X) 피해를 받는다
+path.base_note,"길을 고르면 공격 기본 2장이 ""{card}""와(과) ""{card2}""(으)로 바뀐다"
+path.base_note_any,★2에서 길을 고르면 공격 기본 2장이 그 길의 기본 카드 2장으로 바뀐다
+path.base_note_fort,"길을 고르면 ""{from}""이(가) ""{card}""(으)로, 공격 기본 2장이 ""{card2}""와(과) ""{card3}""(으)로 바뀐다"
+pr.ui.trap_pick_tip,{n}번째 빈칸에 함정을 설치한다. 적이 움직여 와서 멈추면 걸린다.
+pr.ui.trap_pick_here,여기에 설치
+pr.line.powder,(방어도와 장갑에는 1.5배)
+pr.line.break_dull,깎은 방어도와 장갑의 합계 {n}당 이 빠짐 1 부여
+pr.line.strip_keep_half,깎은 장갑의 절반만큼 자신의 장갑이 늘어난다
+pr.line.strip_keep,깎은 장갑의 {n}%만큼 자신의 장갑이 늘어난다
+pr.log.strip_keep,{name}의 {card}: 벗겨낸 장갑으로 자신의 장갑 ＋{n} (이 전투 동안).
+pr.line.forward_steps,자신이 {n}칸 앞으로
+pr.line.forward_with_step,자신이 {steps}칸 앞으로. 나아간 1칸당 ＋{n}
+pr.log.forward,{name}이(가) {n}칸 앞으로 나섰다
+pr.ui.now_head,현재 위치라면: 
+pr.ui.now_forward,{n}칸 앞으로
+pr.ui.now_back,{n}칸 뒤로
+pr.ui.now_charge,선두로 달려 {n}칸
+pr.ui.now_full,(전부 움직일 수 있음)
+pr.ui.now_short,({n}칸에는 부족)
+pr.ui.now_damage,. {n} 피해
+card.cond_word.advance_full,나아갈 수 있으면
+card.cond_word.retreat_full,물러날 수 있으면
+card.cond_phrase.advance_full,전부 나아갈 수 있으면
+card.cond_phrase.retreat_full,전부 물러날 수 있으면
+battle.calc.advance_full,적힌 수만큼 앞으로 나아갈 수 있을 때
+battle.calc.retreat_full,적힌 수만큼 뒤로 물러날 수 있을 때
+card.lc_brace_back.name,물러나 자세 잡기
+card.lc_three_steps.name,세 걸음 돌격
+card.lc_step_thrust.name,파고들어 찌르기
+card.lc_shoot_back.name,물러나며 쏘기
+pr.line.behind_poison,【배후】면 독 ＋{n}
+pr.line.behind_cap,【배후】면 최대 {n}
+technique.rg_shadow_hide.name,그림자 은신
+technique.rg_shadow_hide.summary,회피 2를 얻어 숨고 뽑는다
+technique.rg_shadow_hide.flavor,있던 자리에는 이제 그림자만 남아 있다.
+card.tech_rg_shadow_hide_3.name,그림자 은신
+card.tech_rg_shadow_hide_4.name,그림자 은신
+card.tech_rg_shadow_hide_5.name,그림자 은신
+card.rgd_creep.name,살금살금 다가가기
+card.rgd_blend.name,어둠에 섞여들다
+card.rgd_one_stab.name,한 번 찔러 끝내기
+card.rgdr_shadow_lord.name,그림자의 주인
+pr.line.behind_times,【배후】면 {n}배 (다른 배율과 겹치면 늘어나는 몫을 합산한다)
+pr.line.kill_hide,이 공격으로 처치하면 자신이 숨는다
+pr.line.kill_hide_lasting,이 용병이 적을 처치할 때마다 숨어서 회피 {n}을(를) 얻는다
