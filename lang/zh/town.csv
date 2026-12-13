@@ -57,3 +57,501 @@ quest.flavors.scout.1,没有人回来过。至少，弄清楚发生了什么。
 quest.flavors.scout.2,看了，回来，讲出来。光这样就能赚钱。
 quest.flavors.scout.3,有条不在地图上的路。去确认一下。
 quest.flavors.defend.0,村子有栅栏。没有人手。
+quest.flavors.defend.1,撑到天亮，领主的兵就会来。在那之前拜托了。
+quest.flavors.defend.2,妇孺藏在谷仓里了。剩下的，就看你们的本事了。
+quest.flavors.defend.3,逃走很简单。但是，这里是我们的土地。
+quest.flavors.lend.0,借一个人给我。最好是身经百战的。
+quest.flavors.lend.1,想借一个身手好的，借一段时间。不会亏待他。
+quest.flavors.lend.2,想要一个能给士兵做榜样的人。工钱，我们来付。
+quest.flavors.lend.3,城的防守有漏洞。需要有人来填补。
+quest.flavors.rescue.0,女儿被拐走了。没钱付赎金。所以，付给你们。
+quest.flavors.rescue.1,把人活着带回来。只要这样就行。
+quest.flavors.rescue.2,替他解开绳子吧。他什么错都没有。
+quest.flavors.rescue.3,那伙人会拿人质当盾牌。请小心。
+quest.flavors.duel.0,对身手有自信的人，上前来。看客已经聚集了。
+quest.flavors.duel.1,一对一。无处可逃，无处可躲。
+quest.flavors.duel.2,赢了就能扬名。输了，就是笑柄。
+quest.flavors.duel.3,酒馆的赌局，已经开始了。
+quest.flavors.raid.0,那个城镇的仓库很肥。卫兵，很少。
+quest.flavors.raid.1,是谁干的，最好别知道。分成，归你们。
+quest.flavors.raid.2,有人想给城镇里那伙人一点教训。
+quest.flavors.raid.3,没让你烧。抢就行。
+quest.flavors.witness.0,有个男人看到了不该看的东西。让他闭嘴。
+quest.flavors.witness.1,要是作证，有位大人会很困扰。钱不会少。
+quest.flavors.witness.2,让他闭嘴。方法，交给你。
+quest.flavors.witness.3,别被任何人看到。……否则你们，就是下一个证人。
+quest.flavors.well.0,让那口井的水，没法喝。别问理由。
+quest.flavors.well.1,一小瓶就够了。剩下的，交给时间。
+quest.flavors.well.2,空出一个村子，就能得到土地。就是这么回事。
+quest.flavors.well.3,毒从哪来，谁也不知道。也不能让人知道。
+quest.flavors.grave.0,古冢深处，沉睡着王的宝藏。还有守卫。
+quest.flavors.grave.1,偷死者的东西。作祟，你们自己背。
+quest.flavors.grave.2,一到晚上，古冢里就传出铠甲的声音。即便如此还要去吗。
+quest.flavors.grave.3,黄金，死人用不着吧。
+map.kind_names.fight,战斗
+map.kind_names.elite,强敌
+map.kind_names.skirmish,小规模冲突
+map.kind_names.event,事件
+map.kind_names.town,城镇
+map.kind_names.rest,休息地
+map.kind_names.boss,首领
+map.kind_names.chest,宝箱
+map.kind_texts.fight,与普通敌人战斗。前往时支付日薪，胜利后获得金币和战功并进入野营。
+map.kind_texts.elite,与强敌战斗（1个敌人高 1阶段）。报酬和战功更多，必定有持有武器的敌人。
+map.kind_texts.skirmish,与较弱或数量较少的敌人战斗。报酬较少。
+map.kind_texts.event,路上会发生什么。选择交出什么换取什么，或者直接路过。
+map.kind_texts.town,在商店可以买装备・改装・备品・交易品・消耗品。卖的话，比野营价高。
+map.kind_texts.rest,可以从 6种（休息・锻炼・削减・交谈・野草与猎物・保养）中选 2种。
+map.kind_texts.boss,这张地图的终点。打倒头目即获胜。
+map.kind_texts.chest,打开可获得 1个备品（属于团的东西，一直有效）。
+map.act_names.0,第1张
+map.act_names.1,第2张
+map.act_names.2,第3张
+map.act_names.3,第4张
+map.story_lands.0,秋之原野
+map.story_lands.1,初冬的山路
+map.story_lands.2,雪之北方
+map.story_lands.3,冰封的北方尽头
+run.income_kinds.contract,契约金
+run.income_kinds.gear,卖武具的钱
+run.income_kinds.material,卖素材的钱
+run.income_kinds.goods,卖物品的钱
+run.income_kinds.plunder,敌人身上的钱
+run.income_kinds.bounty,悬赏犯的赏金
+run.income_kinds.quest,委托报酬
+run.income_kinds.deposit,委托定金
+run.income_kinds.dirty,脏活
+run.income_kinds.loot,掠夺品
+run.income_kinds.trade,卖交易品的钱
+run.income_kinds.ransom,赎金
+run.income_kinds.trophy,讨伐奖金
+run.income_kinds.grave,陪葬品
+run.income_kinds.butcher,解体费
+run.income_kinds.gear_lender,放贷人之锤
+run.income_kinds.gear_gamble,赌徒的短剑
+run.income_kinds.gear_spade,掘墓人之锹
+run.income_kinds.event,事件
+run.income_kinds.chest,宝箱和备品
+run.income_kinds.other,其他
+run.expense_kinds.wage,日薪
+run.expense_kinds.hire,雇用
+run.expense_kinds.shop,购物
+run.expense_kinds.heal,治疗
+run.expense_kinds.repair,修理
+run.expense_kinds.dojo,修炼场
+run.expense_kinds.trade,交易品进货
+run.expense_kinds.interest,利息
+run.expense_kinds.loan,还款
+run.expense_kinds.event,事件
+run.expense_kinds.gear_rent,借来名剑的租金
+run.expense_kinds.gear_gamble,赌徒的短剑
+run.expense_kinds.other,其他
+run.difficulty_rules.0,标准
+run.difficulty_rules.1,日薪增加 15%。敌人的 HP・攻击・护甲・格挡增加 10%
+run.difficulty_rules.2,敌人的 HP 增加 5%
+run.difficulty_rules.3,雇用费和城镇的治疗费增加 25%
+run.difficulty_rules.4,精英的冠多 1个
+run.difficulty_rules.5,敌人的攻击增加 5%。首领的手下，也会成为带 1个冠的精英
+run.difficulty_rules.6,休息地「休息」的回复减半
+run.difficulty_rules.7,战斗开始时，牌库加入 1张疲劳
+run.difficulty_rules.8,首领头目的 HP 多 25%，HP 低于一半时会发怒（攻击 ＋20%）
+run.difficulty_rules.9,最初持有金币为 0
+run.difficulty_rules.10,荒芜边境: 敌人的 HP 再增加 10%，攻击再增加 5%（合计 HP ＋25%・攻击 ＋20%）。所有地图的先锋和中首领，都带 1个冠
+run.difficulty_rules.11,野营的雇用候选为 2人
+run.difficulty_rules.12,危险度 2 的战斗中，大约每 5次也会出现 1次精英（第1张地图的第 4层之前没有）
+run.difficulty_rules.13,日薪再增加 10%（合计 ＋25%）。欠债上限为 4分之3
+run.difficulty_rules.14,敌人不容易掉落物品（掉落率的起始值降低 1成5）
+run.difficulty_rules.15,战乱: 危险度 2〜3 的战斗中，敌人多出 1个（第1张地图的第 4层之前没有）
+map_screen.early_grace,前期宽限: 不会出现精英・增加的敌人
+run.difficulty_rules.16,危险度 3 的战斗中，出现 2个精英
+run.difficulty_rules.17,城镇的物品贵 10%
+run.difficulty_rules.18,休息地可选的项目少 1个（「休息」以外的 1个，随机不出现）
+run.difficulty_rules.19,战斗开始时的疲劳为 2张
+run.difficulty_rules.20,众神的试炼: 敌人的 HP 再增加 10%，攻击再增加 10%（合计 HP ＋35%・攻击 ＋30%）。首领 HP 多 10%，决战的头目带 1个冠
+run.difficulty_milestone,从这里开始，明显变难
+run.party_grows,（之后可以增加）
+tavern.kind_names.ace,好手
+tavern.ace_tip,好手: 比在野营雇用更可靠的身手（好素质 2个，没有坏素质）。价格为在野营雇用同 ★ 时的最高价
+tavern.kind_names.friend,旧日同伴
+tavern.kind_names.notable,有名的佣兵
+rest.names.rest,休息
+rest.names.train,锻炼
+rest.names.prune,削减
+rest.names.talk,交谈
+rest.names.forage,野草与猎物
+rest.names.mend,保养
+rest.names.bones,接骨
+rest.talk_lines.0,在篝火前，和{name}聊到很晚。
+rest.talk_lines.1,{name}讲了故乡的事。是团里谁都不知道的事。
+rest.talk_lines.2,和{name}分了酒。话不多，但已足够。
+rest.talk_lines.3,{name}讲了以前打仗的事。稍微夹杂了一点炫耀。
+rest.talk_lines.4,听了{name}旧伤的故事。虽然当笑话讲，眼睛却没在笑。
+rest.talk_lines.5,和{name}只聊了明天的天气。这样就好。
+rest.talk_lines.6,{name}说，已经想不起父母的脸了。我也，差不多。
+rest.talk_lines.7,问{name}为什么当佣兵。回答变了三次。
+rest.talk_lines.8,{name}一边往篝火里添小枝，一边轻轻唱了几句故乡的歌。
+rest.talk_lines.9,和{name}默默较劲谁先睡着。没分出胜负。
+rest.talk_lines.10,在旁边看着{name}保养武器。从手法，能看出为人。
+rest.talk_lines.11,{name}一个个说出以前同伴的名字。说到最后一个名字，声音停住了。
+rest.talk_lines.12,问{name}来这个团好不好。回答是「还不知道」。
+rest.talk_lines.13,和{name}数星星。中途，两人都数错了还装没事。
+rest.talk_lines.14,{name}讲了总有一天想去的城镇。据说是能看见海的城镇。
+map_screen.message_start,点击目的地，会停留在右栏。按「前往这里」（或快速点击 2次）前进。右键显示路线。
+run.party_size,团 {size} / {max}
+run.wage.merc_line,{name}（{job} {stars}）　{wage}{note}
+run.wage.skeleton,（骷髅不收）
+run.wage.lender_pays,（赤字期间，由放贷人支付）
+run.wage.subtotal,小计　{total}
+run.wage.difficulty,难度规则（日薪增加 {percent}%）　＋{amount}
+run.wage.drifters,流浪者一伙（还剩 {left}战，日薪 2倍）　＋{amount}
+run.wage.supply_cut,备品「{supply}」（便宜 {percent}%）　−{amount}
+run.wage.origin_cut,出身「{origin}」（便宜 {percent}%）　−{amount}
+run.wage.other_cut,{source}（便宜 {percent}%）　−{amount}
+run.wage.notable_cut,{holder}（便宜 {percent}%）　−{amount}
+run.wage.found_child,捡来的孩子　＋1
+run.wage.total,合计　{total}
+run.wage.free_next,（下次前往战斗时，不用支付）
+run.wage.supply_source,备品「{name}」
+run.wage.aid_source,援助「{name}」
+run.loan.repaid,还款日。还了金币 {due}（借款额 {loan}）。
+run.loan.unpaid,还款日。付不起金币 {due}。下次离开野营时，讨债人会来。
+tavern.preview_notable,酒馆里，好像有名人
+tavern.block.hired,已雇用
+tavern.block.full,团已满员
+tavern.block.need_two,团需要 2人的空位
+tavern.block.vow_recruits,新兵之誓
+tavern.block.no_gold,金币不足
+options.fame.part,{name} ＋{points}
+options.fame.total,名声 ＋{total}（{parts}）
+options.sep.list,、
+options.fame.no_progress,没有前进
+options.fame.unlocked,名声提升了 → 开始流通: {what}
+options.fame.level_next,名声 Lv.{level}。距下一次开放，还差 {left}点（{next}）
+options.fame.level_all,名声 Lv.{level}。名声能开放的东西，已全部开放
+options.given_up.head,出发第 {day}天，前进到了{land}。
+options.given_up.goals,下一个目标\n・
+options.given_up.goal_sep,\n・
+options.given_up.title,放弃了挑战
+ledger.purse,持有金币 {gold}
+ledger.can_use,最多可用 {amount}
+ledger.limit_plain,最多可借到 −{limit}
+ledger.room,还可用 {room}
+ledger.no_more_credit,已经借不到了
+ledger.interest,利息 ＋{amount}
+ledger.no_collector_here,讨债人不会在这张地图上来
+ledger.collector_coming,离开野营后，讨债人会来
+ledger.credit_left,再 {amount} 讨债人就会来
+ledger.debt_help,欠债（赤字）\n上限为 {limit}（前往下一张地图会扩大）。有收入时，先填补赤字。\n・利息: 每次以赤字状态前往战斗，增加赤字的 {percent}%（最低 {minimum}）。\n・信用: 赤字期间，城镇物品・雇用费贵 {credit}%。\n・讨债: 赤字达到上限后，下次离开野营时，讨债人会来。
+ledger.no_debt_oath,无法借债（誓约）
+ledger.no_debt,无法借债
+ledger.limit,最多可借到 金币 −{limit}
+ledger.sep.wide,　
+ledger.income,收入
+ledger.expenses,支出
+ledger.parts,（{list}）
+ledger.sep.list,、
+ledger.net_line,净额 {sign}{amount}　{word}
+ledger.plus,＋
+ledger.in_black,黑字
+ledger.in_red,赤字
+ledger.trade_line,交易利润 {sign}{amount}（卖出 {sold} − 进货 {bought}）
+ledger.title_last,这一层的收支
+ledger.title,账本
+ledger.page_last,{act}的地图
+ledger.page_now,当前层（{act}的地图）
+ledger.page_run,整个挑战
+ledger.purse_line,持有金币 {gold}{debt}
+ledger.purse_debt,　　{lines}
+ledger.purse_word,持有金币
+ledger.close,关闭
+ledger.none_yet,　还没有
+ledger.net_big,净额　{sign}{amount}
+ledger.net_word,净额
+ledger.trade_big,交易利润　{sign}{amount}
+rest.line.rest,全员回复 {percent}%／1人回复 {one}%
+rest.line.train,1人战功 ＋{amount}
+rest.line.prune,移除 1人持有牌中的 1张
+rest.line.talk,消除 1人的坏素质
+rest.line.forage,2个药草或毛皮
+rest.line.mend,把 1件普通或良品装备变为上等
+rest.line.bones,1个骷髅回复 50% HP
+rest.detail.rest,全员休息: 全员回复最大 HP 的 {percent}%。\n精心照料 1人: 选中的 1人回复最大 HP 的 {one}%。\n都占选择的 1个名额。骷髅不会治愈。不休之誓下不能选。
+rest.detail.train,给 1名佣兵战功 {amount}（★5 则用于锻炼 {amount5}）。{bonus}\n骷髅不会成长。
+rest.detail.train_bonus,　备品 ＋{amount}。
+rest.detail.prune,从 1名佣兵的持有牌中，移除 1张卡牌。永远不会回来。\n技巧卡牌不能移除。持有牌不能少于 {min}张。装着的改装也会失去。
+rest.detail.talk,与 1名佣兵交谈。若有坏素质，选中的 1个会消失。\n没有坏素质的话，加 1个好素质（从 {offers} 个候选中。好素质每人最多 {max} 个）。\n有名的佣兵没有素质，不能交谈。
+rest.detail.forage,获得交易品「药草」或「毛皮」，合计 {count} 个（每个靠运气决定）。\n货物满了的话，选择要卖的东西。清贫之誓下也能选。
+rest.detail.mend,把 1件普通或良品装备，换成同种类的上等装备（从 {offers} 个候选中）。穿戴的和行李中的都能选。\n遗物不能选。
+rest.detail.bones,仅限死者之团。让 HP 减少最多的 1名骷髅佣兵，回复最大 HP 的 50%。
+rest.block.done,已
+rest.block.picked,已经选了 {picks} 个
+rest.block.hidden,这个休息地没有（难度 18）
+rest.block.no_rest,不休之誓
+rest.block.no_hurt,没有 HP 减少的人
+rest.block.undead,骷髅不会治愈
+rest.block.full,HP 已满
+rest.block.no_train,没有可锻炼的人
+rest.block.no_prune,没有可削减的人
+rest.block.no_talk,没有可交谈的人
+rest.block.no_mend,没有可保养的普通或良品装备
+rest.block.no_bones,没有可接骨的骷髅
+rest.block.few_cards,持有牌只有 {count}张
+rest.block.no_removable,没有可移除的卡牌
+rest.block.skeleton,骷髅不会成长
+rest.block.notable,有名的佣兵没有素质
+rest.block.max_good,已有 {max} 个好素质
+rest.block.no_trait,没有可添加的素质
+rest.talk.bad_gone,坏素质「{name}」消失了。
+rest.talk.good_added,获得了好素质「{name}」。
+rest.forage.source,休息地的野草与猎物
+rest.kind.armor,铠甲
+rest.kind.weapon,武器
+rest.mend.heirloom,遗物不保养
+rest.mend.signature,专用装备
+rest.mend.common_good,仅限普通或良品装备
+rest.mend.no_fine,没有同种类的上等品
+setup.back,◀ 返回标题
+setup.title,挑战准备
+setup.origin_head,出身（团的起始方式）
+setup.difficulty_head,难度阶段（通关后可选下一个）
+setup.possible,本次可能出现的灾厄: {list}\n{world}
+setup.sep.list,、
+setup.depart,出发
+setup.fame_note,本次挑战的名声 {sign}{amount}%{aid}
+setup.plus,＋
+setup.with_aid,（有援助）
+setup.vows_word,誓约
+setup.vows_about,誓约: 给自己加的限制。每个名声 ＋{percent}%。坚守到底通关可获得勋章。
+setup.helps_word,援助
+setup.helps_about,援助: 让自己轻松些。每个名声 −{percent}%。加上后，难度的下一阶段和誓约的勋章不会开放。
+setup.popup_button,{word}（{count}）
+setup.bullet,・
+setup.chosen,已选的{word}:\n{list}
+setup.press_to_pick,{about}\n点击打开选择窗口。
+setup.unknown,？？？
+setup.hidden_origin,隐藏出身\n{text}
+setup.hidden_origin_name,？？？（隐藏出身）
+setup.unlock_condition,开放条件: {text}
+setup.rule,规则: {rule}
+setup.trial_mark,（试用中）
+setup.trial_line,试用中: 平衡还在调整中。欢迎反馈。
+setup.origin_tip,{name}\n{text}\n\n特别规则: {rule}
+setup.none,无
+setup.start_gold,最初持有金币
+setup.party_cap,团的人数上限
+setup.party_grows,之后可以增加。
+setup.difficulty,难度 {level}
+setup.standard,标准。
+setup.added_rule,＋ {rule}
+setup.added_rule_tip,难度 {level} 增加的规则:\n{rule}
+setup.earlier_rules,之前的规则（{count}个）
+setup.next_level,通关难度 {level} 后，可以选择 {next}。
+setup.close,关闭 ▶
+setup.vows_title,誓约（给自己加的限制）
+setup.vows_popup_note,每个名声 ＋{percent}%。坚守到底通关可获得勋章。
+setup.helps_title,援助（让自己轻松些）
+setup.helps_popup_note,每个名声 −{percent}%。加上后，难度的下一阶段不会开放，也不会获得誓约的勋章。
+setup.fame_line,本次挑战的名声 {sign}{amount}%（誓约 {vows}・援助 {helps}）
+setup.rules_title,难度 {level} 的规则
+setup.rules_this,这一阶段增加的规则:
+setup.rules_line,　{level}: {rule}
+setup.rules_before,之前增加的规则（全部生效）:
+map.signpost_name,古国的路标
+map.pursuer_contract,王国的追兵
+map.place.entrance,{act}的入口
+map.place.end,{act}的终点
+map.place.row,{act} {row}／{rows}
+map.story.boss,与{boss}之战
+map.story.boss_named,与{kind}{name}之战
+map.story.where,{land}，出发第 {day}天
+map.describe.ruin,{name}（{skulls}）
+map.describe.barrow,古冢深处（{skulls}）
+map.describe.revenant,　有见过的面孔
+map.describe.fight,{kind}（{faction} {skulls}）{mark}
+tally.time.hours,{hours}小时 {minutes}分
+tally.time.minutes,{minutes}分
+tally.time.under_minute,不到1分钟
+tally.avg_turns,　获胜的战斗，平均 {turns} 回合
+tally.row.fights,战斗次数
+tally.row.fights_value,{count}次{turns}
+tally.row.longest,最长的战斗
+tally.row.longest_value,{turns} 回合（{foe}）
+tally.row.kills,打倒的敌人
+tally.row.kills_value,{count}个{parts}
+tally.parts,（{list}）
+tally.sep.list,、
+tally.row.elites,打倒的精英
+tally.row.elites_value,{count}个
+tally.row.mercs,佣兵
+tally.row.mercs_value,雇用 {hired}人　倒下 {fallen}人　离开 {left}人
+tally.row.gained,获得的东西
+tally.row.gained_value,敌人装备 {gear}　素材 {materials}　备品 {supplies}
+tally.row.sold,卖出所得
+tally.row.best_sale,（卖得最贵的: {name} {gold}）
+tally.row.visits,走过的目的地
+tally.row.debt,赤字时的战斗
+tally.row.debt_value,{count}次　支付的利息 {interest}
+tally.word.no_dead,名册上，一道线都没有。这种事，不会有第二次了吧
+tally.word.no_town,一次都没进过城镇。准确地说，是没空进
+tally.word.many_dead,名册上划的线，有{count}道。划掉的，比添上的还多
+tally.word.dealer,要是没有{name}，早就完了。本人好像不这么觉得
+tally.word.killer,打倒的敌人一半，是{name}的功劳。其他人的工作，是数数
+tally.word.blow,{name}的一击，{amount}。看到那一下，对面的队列，退了半步
+tally.word.taker,{name}的工作，是挨打。真亏他站得住
+tally.word.card,{name}用了「{card}」{count}次。问他没别的本事了吗，他说这就够了
+tally.word.longest,最长的战斗，{turns} 回合。结束时，谁都没说话
+tally.word.debt,以赤字状态战斗的日子，有{count}天。放贷人比我们自己，更热心地祈祷我们平安
+tally.word.sold,卖掉捡来的东西，金币 {gold}。比起挥剑，搬货更赚钱
+tally.word.fights,战斗了{count}次。数一数，比想象的少。感觉更漫长
+tally.blow,{who}，{card}对{foe} {amount}
+tally.blow_card,用「{card}」，
+tally.quote,「{word}」
+tally.merc_line,{label}: {name}　{value}{unit}
+tally.biggest_blow,最大一击: {text}
+tally.card_line,{label}: {owner}的「{card}」　{value}{unit}
+tally.unit.uses,次
+tally.unit.damage,伤害
+map_screen.msg.selected,把{kind}留在了右栏。按「前往这里」，或再快速点击一次，就会前往那里。
+map_screen.msg.cannot_go,不能前往那里。只能前往线连着的地方。
+map_screen.route.none,从现在的位置，无法到达那里。
+map_screen.route.none_way,（用捷径也到不了）
+map_screen.route.shown,到{kind}的路线（发光的线）。右键・点击外部・Esc 消除。
+map_screen.route.shown_touch,到{kind}的路线（发光的线）。点击右栏的「×」消除。
+map_screen.route.way,没有用线连着。用 1条捷径前往虚线的另一端，就能到{kind}（捷径 剩余 {count}）。
+map_screen.msg.short_wages,日薪差金币 {amount}（即使借到欠债上限）。请在野营选择要放走的佣兵。
+map_screen.msg.nothing,什么都没发生。
+map_screen.msg.heretics_pass,异端信徒默默让开了道路。也有人对歌女垂下了目光。
+map_screen.node.deadly,非常危险: 敌人的攻击和 HP，比平常的战斗强。
+map_screen.node.faction,{faction}　{trait}
+map_screen.node.trade,交易品: {goods}
+map_screen.node.unseen,敌人的阵容，到跟前才能看到。
+map_screen.node.pay_wages,前往时支付日薪。胜利后进入野营。
+map_screen.node.event,路上，会发生什么。
+map_screen.node.mark,{title}: 「{text}」
+map_screen.node.town,在商店买卖（比野营卖得贵）。
+map_screen.node.old_item,好像摆着 1件没见过的古老物品。
+map_screen.node.chest_seen,打开可获得 1个备品。{by}: 内容是「{supply}」。
+map_screen.node.chest,打开可获得 1个备品。会出什么，打开前不知道。
+map_screen.node.rest,从 6种中选 2种（同一种只能 1次）。
+map_screen.node.rest_rest,・休息: 全员 HP 回复 {percent}%
+map_screen.node.rest_train,・锻炼: 1人战功 ＋{amount}
+map_screen.node.rest_prune,・削减: 移除 1张卡牌
+map_screen.node.rest_talk,・交谈: 消除坏素质（没有则加好素质）
+map_screen.node.rest_forage,・野草与猎物: 2个药草或毛皮
+map_screen.node.rest_mend,・保养: 把 1件普通・良品装备变为上等
+map_screen.to_title,◀ 返回标题
+map_screen.options,选项
+map_screen.heading,地图　{place}　　终点: {boss}
+map_screen.heading_true,地图　{place}　　目标: {name}
+map_screen.dev_jump,开发者用: 随意跳转
+map_screen.legend,地图标记（悬停显示名称）:
+map_screen.back_town,返回城镇
+map_screen.back_rest,返回休息地
+map_screen.open_camp,打开野营（装备・队列・晋升・雇用）
+map_screen.deck,查看牌库
+map_screen.ledger,查看账本
+map_screen.msg.tip,把光标移到目的地上，右侧会显示内容。地图可以上下滚动，看到更远处。
+map_screen.purse,持有金币
+map_screen.minus_wages,−　日薪
+map_screen.wages_next,下次战斗支付的日薪
+map_screen.wages_tip,前往战斗类（战斗・强敌・小规模冲突・首领）时支付。\n\n{lines}
+map_screen.eq_short,＝　不足
+map_screen.eq_left,＝　剩余
+map_screen.cant_pay,付不起日薪。请在野营选择要放走的佣兵。
+map_screen.after_pay,前往战斗后，支付日薪，金币变为 {gold}{debt}。
+map_screen.in_debt,（欠债）
+map_screen.party_size,团的人数和上限
+map_screen.paren_open,（
+map_screen.paren_close,）
+map_screen.repair,修理 金币 {amount}
+map_screen.repair_tip,把全员护甲补满的金额（城镇・休息地可补满，野营每次最多 50%）。\n{unit}（第{act}张地图）。
+map_screen.cancel,取消
+map_screen.promise,◆ 约定: 
+map_screen.promise_tip,约定: 
+map_screen.period,。
+map_screen.formation_tip,队列: 回合开始时存活的佣兵在 4人以上则手牌 ＋1，5人以上再加能量 ＋1。
+map_screen.merc_name,{name}（{job}）
+map_screen.armor,护甲
+map_screen.armor_tip,当前 {now}／最大 {max}。战斗后也保持减少的状态。
+map_screen.wage,日薪
+map_screen.wage_tip,每次前往战斗时支付。
+map_screen.barrow,古冢深处
+map_screen.wide_space,　
+map_screen.faction_trait,势力的特长
+map_screen.trade_part,\n交易品: 
+map_screen.win_part,\n胜利后 
+map_screen.bounty,悬赏犯「{name}」
+map_screen.bounty_tip,打倒后赏金 {reward}（另计于契约金）
+map_screen.bounty_node,悬赏犯「{name}」（赏金 {reward}）\n\n{tip}
+map_screen.guards_node,卫兵在等着（进入前，与城镇卫兵战斗）\n\n{tip}
+map_screen.rumor_mark,{title}\n「{text}」
+map_screen.rumor_node,{title}: 「{text}」\n\n{tip}
+map_screen.reshape,用路标改变这个目的地（剩余 {left}次）
+map_screen.reshape_tip,古国的路标: 把这个目的地，改为喜欢的种类。内容重新生成（每张地图最多 {count}次。首领和首领前的休息地不能改）。
+map_screen.reshape_head,改为哪个目的地？（剩余 {left}次）
+map_screen.msg.reshaped,描摹路标上的字后，目的地变成了{kind}。
+map_screen.lineup,阵容
+map_screen.lineup_unseen,阵容到跟前才能看到
+map_screen.faction_line,{faction}　{trait}{trade}
+map_screen.loot_start,该势力敌人掉落物品率的起始值: {rate}%（每出现不掉落的敌人就上升）
+map_screen.win_prefix,胜利后　
+map_screen.pursuer,王国的追兵。胜利后，必定掉落上等以上的装备。
+map_screen.bounty_word,悬赏犯
+map_screen.guards_waiting,卫兵在等着（进入前，与城镇卫兵战斗。约 ☠3）
+map_screen.town_barred,已经无法进入这个城镇
+map_screen.surrender,投降
+map_screen.pass,请对方让路（不战斗通过。没有契约金・战功）
+map_screen.wage_line,前往需日薪 {wages}　胜利后野营
+map_screen.wage_line_tip,前往战斗时，支付团的日薪。胜利后进入野营。
+map_screen.more,▼ 还有更多（滚轮翻动）
+map_screen.here,\n★ 当前位置
+map_screen.here_short,\n★ 当前位置
+map_screen.at_entrance,在入口。第一格，可以从任意目的地中选。
+map_screen.mirror,镜之团: {heading}
+map_screen.cancel_quest,放弃委托
+map_screen.keep_quest,不放弃
+map_screen.drop_quest,放弃
+quest.hunt_name,讨伐{faction}
+quest.block.no_deals,不能委托这个团（{name}）
+quest.block.no_deals_broken,不能委托这个团（违背了口头约定）
+quest.block.no_poster,没有告示
+quest.block.taken,已接取
+quest.block.vow_poverty,清贫之誓（不做脏活）
+quest.block.dueled,在这个城镇已经战斗过了
+quest.block.no_fighter,没有能战斗的佣兵
+quest.block.town_limit,在这个城镇已无法再接（每个城镇最多 {count}张）
+quest.block.hold_limit,最多持有 {count}个
+quest.block.unreachable,已经无法前往那里
+quest.block.has_job,已经有其他委托了
+quest.block.cargo,需要 {count}个货物空位
+quest.block.dest_unreachable,已经无法前往送达地
+quest.block.too_few,团会少于 2人
+quest.block.cant_lend,那个佣兵不能出借
+quest.witness_name,证人{name}
+quest.barrow,古冢深处
+quest.duel.swordmaster,剑豪
+quest.duel.line_soldier,{line}之兵
+quest.duel.called,『{epithet}』{name}
+quest.duel.foe_line,第{round}人　{name}　{job}
+quest.duel.contract,一对一
+quest.duel.lost,{name}在一对一中落败（以 HP 1 返回）。连胜归 0。
+quest.duel.won,赢得了一对一（连胜 {wins}／{need}）。赏金 金币 {prize}，{name}战功 ＋1。
+quest.duel.prize_title,连胜的奖励
+quest.duel.epithet,{plain}开始被称为{called}。
+quest.duel.five,连胜了5人。名声 ＋{fame}。可从 3个奖励中选 1个（在城镇）。
+quest.duel.gottfried,戈特弗里德「{line}」
+quest.duel.next,下一个城镇，也会贴出一对一的告示。
+quest.done,完成了委托「{name}」。
+quest.done_rest,完成了委托「{name}」。领主的使者，送来了剩下的金币 {pay}。
+quest.done_pay,完成了委托「{name}」。领主的使者，送来了约定的金币 {pay}。
+quest.failed,委托「{name}」，失败了（{why}）。
+quest.cancel.ask,放弃委托「{name}」。
+quest.cancel.deposit,有定金的委托。收到的定金不用退还，但会成为{name}（第{count}次）。
+quest.cancel.step,这是第 {count}次: {penalty}
+quest.cancel.lend,借出的{name}，会在下次野营时回来。没有报酬。
+quest.cancel.started,已经出手了，惩罚不会消失。
+quest.cancel.no_deposit,没有定金的委托，什么都不会发生。
+quest.cancel.done,放弃了委托「{name}」。
+quest.cancel.lend_back,{name}会在下次野营时回来。
+quest.cancel.broken,{name}（第{count}次）: {penalty}
+quest.fail.parcel,没能送达封好的货物
