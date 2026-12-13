@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/sw_relay.png-70ff8d3d1029ddb433767b7cbf7b5de8
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

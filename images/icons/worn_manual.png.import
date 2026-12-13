@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/worn_manual.png-05b37f3110e56b2079aa06dfb764e
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

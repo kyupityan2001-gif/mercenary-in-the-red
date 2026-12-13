@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/old_forge_ember.png-8da6605c6a135b1941f7034dd
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

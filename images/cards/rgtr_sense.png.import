@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/rgtr_sense.png-5fd8cd2c539a23da8bc29c0ddbe2c7
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

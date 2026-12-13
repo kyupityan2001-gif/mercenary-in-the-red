@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/raider.png-389b5bde84fa72a5f4a17c6f1bc86570.c
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/avenge_1.png-92c281d9a9f65c336e3436c28b5be8d3
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
