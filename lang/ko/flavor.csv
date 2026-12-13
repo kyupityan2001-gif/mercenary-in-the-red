@@ -1,0 +1,584 @@
+key,ko
+merc_flavor.texts.peasant.0,괭이를 내려놓고 방패를 떠맡은 농부. 방패 드는 법은 밭 울타리를 받치는 것과 별 차이 없다.
+merc_flavor.texts.peasant.1,첫 전투에서 절반은 꽁무니를 뺀다. 남은 절반은 의외로 끈질기다. 흙을 상대해 온 허리다.
+merc_flavor.texts.peasant.2,전쟁이 끝나면 밭으로 돌아간다고 누구나 말한다. 돌아간 놈을 나는 아직 한 명도 모른다.
+merc_flavor.texts.shieldbearer.0,선두에 서는 게 일. 얻어맞는 것도 일의 일부다.
+merc_flavor.texts.shieldbearer.1,방패 가장자리의 흠집을 세면 몇 번 살아남았는지 알 수 있다. 새 방패를 싫어하는 놈이 많다.
+merc_flavor.texts.shieldbearer.2,"방패 안쪽에 아내의 이름을 새긴 자가 있었다. 방패가 깨진 날, 그놈은 이름만 가지고 돌아왔다."
+merc_flavor.texts.footman.0,일당으로 고용된 전문가. 대열을 흐트러뜨리지 않는 데에는 누구보다 성실하다.
+merc_flavor.texts.footman.1,호령이 없어도 옆 사람과 발을 맞춘다. 몸이 기억하고 있다.
+merc_flavor.texts.footman.2,보병은 걸어온 길을 세고 있다. 변경의 옛길은 모두 같은 쪽으로 굽어 있다고 했다.
+merc_flavor.texts.man_at_arms.0,"쇠를 입은 벽. 벗는 데 한 시진, 입는 데 또 한 시진."
+merc_flavor.texts.man_at_arms.1,여름 행군에서 쓰러지는 건 대개 중장비를 한 자다. 물을 넉넉히 들려 보내라.
+merc_flavor.texts.man_at_arms.2,부모에게 물려받은 갑옷이라고 한다. 이음매의 세공은 어느 대장장이도 흉내 내지 못한다.
+merc_flavor.texts.knight.0,가문의 이름과 검과 고집을 짊어진 남자. 용병으로 떨어져도 이름을 대는 것만은 그만두지 않는다.
+merc_flavor.texts.knight.1,기사의 검은 지키기 위해 휘두른다고 본인은 말한다. 지키는 게 용병단인지 가문의 이름인지는 묻지 않기로 한다.
+merc_flavor.texts.knight.2,북쪽 요새의 문장을 보면 말없이 가슴에 손을 얹는다. 무슨 문장인지는 가르쳐 주지 않는다.
+merc_flavor.texts.swordsman.0,방패를 버리고 검 한 자루에 건 자.
+merc_flavor.texts.swordsman.1,검사는 벤 수보다 베지 않고 끝낸 수를 자랑한다. 묘한 족속이다.
+merc_flavor.texts.swordsman.2,검의 스승은 옛 나라의 검술을 전하고 있었다고 한다. 형의 마지막은 허공을 베고 끝난다.
+merc_flavor.texts.greatswordsman.0,사람 키만 한 검을 메고 있다. 휘두르면 주위가 조금 물러난다.
+merc_flavor.texts.greatswordsman.1,무거운 일격 뒤에는 빈틈이 생긴다. 그 빈틈을 누가 메우느냐로 용병단의 실력을 알 수 있다.
+merc_flavor.texts.greatswordsman.2,양손검은 원래 성 문지기의 무기였다고 한다. 문이 없는 변경에서는 주체하기 힘들다.
+merc_flavor.texts.sword_master.0,검만으로 이름을 떨친 자. 용병단에 한 명 있으면 젊은 놈들의 눈빛이 달라진다.
+merc_flavor.texts.sword_master.1,검호는 수련에서 결코 진심을 내지 않는다. 진심을 본 자는 대개 살아 있지 않기 때문이다.
+merc_flavor.texts.sword_master.2,"어디서 검을 배웠냐고 물으면, 산 위의 아무도 없는 요새라고 했다. 누구에게 배웠는지는 말하지 않았다."
+merc_flavor.texts.axeman.0,장작 패던 솜씨를 전장에 가져온 자.
+merc_flavor.texts.axeman.1,"상처를 입을수록 도끼를 더 무겁게 휘두르게 된다. 말려야 할지 고민되지만, 말리면 기분이 나빠진다."
+merc_flavor.texts.axeman.2,도끼병은 고향의 숲을 누구보다 잘 안다. 그 숲도 해마다 안쪽 나무가 말라 간다고 한다.
+merc_flavor.texts.war_axeman.0,칼날 양쪽으로 쪼갠다. 갑옷 입은 상대를 좋아한다.
+merc_flavor.texts.war_axeman.1,"전투 후, 이 빠진 날을 밤새 고친다. 다 고칠 때까지 누구와도 말을 섞지 않는다."
+merc_flavor.texts.war_axeman.2,전투도끼 자루에 새김눈이 늘어서 있다. 세어 보니 용병단의 나이보다 많았다.
+merc_flavor.texts.berserker.0,피를 보면 눈빛이 바뀐다. 아군의 피라도 말이다.
+merc_flavor.texts.berserker.1,광전사 옆에 신입을 세우지 마라. 휘말린다.
+merc_flavor.texts.berserker.2,북방민의 곰가죽 전사와 같은 눈을 하고 있다. 태생은 남쪽이라지만.
+merc_flavor.texts.watchman.0,마을 야경꾼에서 흘러들어온 자. 창 다루는 것보다 졸음 다루는 게 능숙하다.
+merc_flavor.texts.watchman.1,보초를 세우면 누구보다 먼저 인기척을 알아챈다. 전투보다 야영에서 믿음직하다.
+merc_flavor.texts.watchman.2,야경꾼은 마을의 옛 성벽 중 한 모퉁이만은 피해서 돈다. 옛날 거기서 노래를 들었기 때문이라고 한다.
+merc_flavor.texts.militia.0,마을에서 창을 갖춘 오합지졸. 갖춰진 건 창뿐이다.
+merc_flavor.texts.militia.1,민병은 대열을 짜면 강하다. 흩어지면 그냥 마을 사람으로 돌아간다.
+merc_flavor.texts.militia.2,이단 사냥에 동원된 적이 있다고 한다. 몇 명을 잡았는지는 말하지 않는다. 그들이 무엇을 노래했는지는 기억하고 있다.
+merc_flavor.texts.spearman.0,두 번째 줄에서 찌른다. 선두의 어깨 너머로 창끝만 나온다.
+merc_flavor.texts.spearman.1,선두가 쓰러지면 창병이 앞으로 나서게 된다. 그 얼굴은 언제 봐도 거북해 보인다.
+merc_flavor.texts.spearman.2,옛 가도의 돌길은 창병의 발뒤꿈치에 맞는다고 한다. 천 년 전의 병사도 같은 보폭이었나 보다.
+merc_flavor.texts.halberdier.0,도끼와 창과 갈고리를 하나로 만든 욕심 많은 무기.
+merc_flavor.texts.halberdier.1,갈고리로 끌어 넘기고 도끼로 쪼갠다. 배울 게 많은 만큼 쓸 줄 아는 놈은 적다.
+merc_flavor.texts.halberdier.2,도끼창의 갈고리를 가는 소리가 야영에서 제일 시끄럽다. 본인은 자장가 대신이라고 한다.
+merc_flavor.texts.guard.0,주인을 지키는 방패가 되도록 길러진 자. 지금의 주인은 용병단이다.
+merc_flavor.texts.guard.1,근위병은 자기 목숨을 셈에 넣지 않는다. 그러니 이쪽이 세어 둔다.
+merc_flavor.texts.guard.2,왕도의 근위대에 있었다는 자가 있었다. 왕에게서 분부를 하나 받은 채로 왕도를 나왔다고 한다.
+merc_flavor.texts.flag_bearer.0,깃발을 들어 용병단의 위치를 알리는 자. 깃발이 서 있는 동안은 아무도 헤매지 않는다.
+merc_flavor.texts.flag_bearer.1,기수는 표적이 된다. 그걸 알고도 깃발을 든다.
+merc_flavor.texts.flag_bearer.2,깃발의 천은 몇 번이고 기워져 있다. 기운 자국의 수만큼 기수가 바뀌었다.
+merc_flavor.texts.standard_bearer.0,군기를 흔들어 대열을 움직인다. 목소리보다 깃발이 더 멀리 닿는다.
+merc_flavor.texts.standard_bearer.1,군기를 흔드는 법에는 정해진 형이 있다. 형을 모르는 신입은 깃발을 봐도 움직이지 못한다.
+merc_flavor.texts.standard_bearer.2,군기 깃대 끝에 오래된 쇠붙이가 달려 있다. 주운 물건이라고 한다. 녹이 슬지 않는다.
+merc_flavor.texts.banner_lord.0,용병단의 깃발 아래 모두를 묶는 자.
+merc_flavor.texts.banner_lord.1,기수장이 쓰러지면 용병단은 한순간 멈춘다. 그 한순간이 가장 위험하다.
+merc_flavor.texts.banner_lord.2,기수장은 용병단이 끝나면 깃발을 어디에 묻을지 정해 두었다고 한다. 장소는 가르쳐 주지 않는다.
+merc_flavor.texts.light_lancer.0,"몸놀림이 가벼운 창잡이. 밀고, 당기고, 자신도 움직인다."
+merc_flavor.texts.light_lancer.1,경창병은 적의 배치를 무너뜨리는 게 일이다. 무너진 적을 누가 처리할지까지 생각하고 움직인다.
+merc_flavor.texts.light_lancer.2,말을 타던 시절의 버릇으로 무릎으로 땅을 차듯 달린다. 말은 어느 전투에서 잃었다고 한다.
+merc_flavor.texts.charger.0,앞으로 나가 적을 밀어붙인다. 멈출 줄을 모른다.
+merc_flavor.texts.charger.1,돌격병 뒤에는 반드시 누군가를 붙여라. 돌아올 길을 만들 자가 필요하다.
+merc_flavor.texts.charger.2,무너진 산길을 달려 내려간 적이 있다고 한다. 땅이 흔들려서 멈추지 못했을 뿐이라며 웃었다.
+merc_flavor.texts.lance_knight.0,기창의 명수. 적 대열에 구멍을 내고 끌어낸다.
+merc_flavor.texts.lance_knight.1,창기사의 창은 너무 길어서 천막에 들어가지 않는다. 밤에는 밖에서 창과 함께 잔다.
+merc_flavor.texts.lance_knight.2,창기사의 가문은 제국에서 건너왔다고 한다. 제국 기사 이야기를 하면 말없이 창을 닦기 시작한다.
+merc_flavor.texts.hunter.0,사슴을 쏘던 자. 사냥감이 사람으로 바뀌었을 뿐이라고 한다.
+merc_flavor.texts.hunter.1,사냥꾼은 바람을 읽는다. 바람이 바뀌면 말없이 화살을 다시 메긴다.
+merc_flavor.texts.hunter.2,사냥꾼은 짐승이 사라진 산을 하나 알고 있다. 산이 울린 다음 날 아침부터 새도 울지 않게 되었다고 한다.
+merc_flavor.texts.ranger.0,숲의 사수. 보이지 않는 곳에서 쏘는 게 특기다.
+merc_flavor.texts.ranger.1,엽병은 화살에 독을 바를 때 절대 맨손으로 만지지 않는다. 만진 놈을 본 적이 있기 때문이다.
+merc_flavor.texts.ranger.2,"숲속의 이끼 낀 돌을 움직이지 마라, 하고 엽병은 말한다. 이유는 모른다. 예전부터 그랬다고."
+merc_flavor.texts.archer.0,줄지어 쏘는 전문가. 수가 모이면 하늘이 어두워진다.
+merc_flavor.texts.archer.1,궁병의 손가락에는 시위 자국이 남아 있다. 자국의 깊이로 실력을 알 수 있다.
+merc_flavor.texts.archer.2,옛 무덤에서 나온 화살촉을 부적으로 지닌 궁병이 있었다. 녹슬지 않았다. 쓸 생각은 없다고 한다.
+merc_flavor.texts.crossbowman.0,감아올려 쏜다. 무겁지만 싸구려 방패라면 뚫는다.
+merc_flavor.texts.crossbowman.1,감아올리는 동안은 무방비다. 쇠뇌병 앞에는 누군가를 세워라.
+merc_flavor.texts.crossbowman.2,감아올리지 않고 여러 발 쏠 수 있는 쇠뇌가 제국에는 있다고 한다. 쇠뇌병은 그걸 보기 전엔 죽을 수 없다고 한다.
+merc_flavor.texts.marksman.0,백 보 앞의 동전을 꿰뚫는다고 한다.
+merc_flavor.texts.marksman.1,명사수는 빗나갔을 때의 이야기를 하지 않는다. 빗맞힌 상대가 살아 있지 않기 때문이다.
+merc_flavor.texts.marksman.2,명사수의 활은 집안에 전해지는 물건이다. 무슨 나무인지 모른다. 겨울에도 쥐면 따뜻하다.
+merc_flavor.texts.scout.0,앞을 보고 돌아오는 자. 돌아오지 않은 척후 이야기는 아무도 하지 않는다.
+merc_flavor.texts.scout.1,척후는 지도를 그리지 않는다. 전부 머릿속에 들어 있다.
+merc_flavor.texts.scout.2,척후는 땅의 갈라진 틈에서 김이 오르는 것을 보았다고 한다. 한겨울에 말이다.
+merc_flavor.texts.poisoner.0,화살에 독을 바르는 자. 비겁하다는 말을 들어도 본인은 신경 쓰지 않는다.
+merc_flavor.texts.poisoner.1,독화살꾼의 짐에는 손대지 마라. 내용물을 아는 건 본인뿐이다.
+merc_flavor.texts.poisoner.2,독 만드는 법은 약초 여인에게 배웠다고 한다. 독과 약은 같은 바구니에서 나온다는 말을 들었다고.
+merc_flavor.texts.shadow_archer.0,그늘에서 쏘고 그늘로 돌아간다. 있었다는 것조차 들키지 않는다.
+merc_flavor.texts.shadow_archer.1,그림자 사수는 용병단 안에서도 어디 있는지 모른다. 밥때만 어느새 와 있다.
+merc_flavor.texts.shadow_archer.2,밤의 숲에서 멀리 불빛 없는 탑을 보았다고 했다. 입구는 없었다고 한다.
+merc_flavor.texts.lookout.0,높은 곳에서 적의 움직임을 보는 자.
+merc_flavor.texts.lookout.1,망꾼은 자세를 잡고 쏘기까지가 길다. 기다리는 게 일이다.
+merc_flavor.texts.lookout.2,망꾼은 산줄기의 모양이 어릴 적과 다르다고 한다. 산이 움직인 건지 자기 눈이 변한 건지는 모르겠다고.
+merc_flavor.texts.sniper.0,자세를 잡고 한 발에 끝낸다. 두 번째 발은 필요 없다.
+merc_flavor.texts.sniper.1,저격병이 숨을 멈추면 주위도 조용해진다. 누가 정한 것도 아니다.
+merc_flavor.texts.sniper.2,저격병의 조준 눈금은 옛 나라의 자로 새겼다고 한다. 지금의 자보다 촘촘하다.
+merc_flavor.texts.magic_archer.0,빗나가지 않는 화살을 쏜다고 소문난 자. 마법이 아니라고 본인은 말한다.
+merc_flavor.texts.magic_archer.1,마탄의 사수는 화살을 한 대씩 이름을 부르고 나서 쏜다. 누구의 이름인지는 모른다.
+merc_flavor.texts.magic_archer.2,숲의 마녀를 만난 적이 있다고 한다. 무슨 이야기를 했는지는 결코 말하지 않는다.
+merc_flavor.texts.rg_vagrant.0,돌아갈 집이 없는 자. 용병단이 처음 가진 지붕이다.
+merc_flavor.texts.rg_vagrant.1,떠돌이는 밥을 빨리 먹는다. 빼앗기기 전에 먹는 버릇이 안 빠진다.
+merc_flavor.texts.rg_vagrant.2,불탄 마을 출신이라고 한다. 누가 태웠는지는 기억하지 못한다. 기억하고 싶지 않은 것이리라.
+merc_flavor.texts.rg_rogue.0,싸움질로 먹고살아 온 자. 깨끗한 싸움법은 모른다.
+merc_flavor.texts.rg_rogue.1,무뢰배는 때린 뒤 바로 물러난다. 앞에 남는 건 바보나 하는 짓이라고 한다.
+merc_flavor.texts.rg_rogue.2,옛 동료들은 대개 산적이 되었다. 이놈은 어째서인지 용병을 골랐다. 이유를 물으면 밥이 나와서라고 한다.
+merc_flavor.texts.rg_knifer.0,짧은 칼날로 몇 번이고 찌른다.
+merc_flavor.texts.rg_knifer.1,"단도잡이는 칼을 두 자루 갖고 있다. 한 자루는 싸움용, 한 자루는 자기용이라고 한다."
+merc_flavor.texts.rg_knifer.2,단도 자루에 소용돌이 무늬가 새겨져 있다. 주운 칼이라고 한다.
+merc_flavor.texts.rg_assassin.0,배후에서 확실히 숨통을 끊는다.
+merc_flavor.texts.rg_assassin.1,자객은 동료의 등에도 신경을 쓴다. 등의 위험을 누구보다 잘 알기 때문이다.
+merc_flavor.texts.rg_assassin.2,어느 영주에게 고용되어 이단의 마을에 간 적이 있다. 일은 하지 않았다고만 말했다.
+merc_flavor.texts.rg_headhunter.0,노린 목은 놓치지 않는다.
+merc_flavor.texts.rg_headhunter.1,목사냥꾼은 쓰러뜨린 상대의 이름을 야영에서 하나씩 읊는다. 숫자 세기 노래처럼.
+merc_flavor.texts.rg_headhunter.2,목을 벤 상대 중에 천 년 전의 갑옷을 입은 자가 있었다고 한다. 목은 곧 부서져 재가 되었다고 한다.
+merc_flavor.texts.rg_venom_mixer.0,독을 다루는 무뢰배.
+merc_flavor.texts.rg_venom_mixer.1,독쟁이는 밥 당번을 하고 싶어 한다. 아무도 맡기지 않는다.
+merc_flavor.texts.rg_venom_mixer.2,할머니에게서 독과 함께 노래도 배웠다고 한다. 노래 쪽은 뜻을 모르겠다고.
+merc_flavor.texts.rg_venom_hand.0,칼날에도 손에도 독이 배어 있다.
+merc_flavor.texts.rg_venom_hand.1,독수와 악수하는 자는 없다. 본인도 그걸로 됐다고 생각한다.
+merc_flavor.texts.rg_venom_hand.2,자기 독이 듣지 않는 몸이 되었다. 대신 겨울에도 손만 따뜻하다고 한다.
+merc_flavor.texts.rg_venom_master.0,독을 극한까지 익힌 자. 약도 만들 수 있지만 만들지 않는다.
+merc_flavor.texts.rg_venom_master.1,독사(毒師)는 독을 한 방울씩 잰다. 양을 틀리는 건 초보나 하는 짓이라고 한다.
+merc_flavor.texts.rg_venom_master.2,숲의 마녀에게 제자로 들어갈 뻔한 적이 있다고 한다. 거절당한 이유는 사람이었기 때문이라고.
+merc_flavor.texts.rg_pickpocket.0,남의 품을 스르륵 뒤지는 자.
+merc_flavor.texts.rg_pickpocket.1,소매치기는 적의 품도 아군의 품도 같은 손놀림으로 뒤진다. 버릇이라며 미안해하지도 않는다.
+merc_flavor.texts.rg_pickpocket.2,훔친 지갑 속에 옛 나라의 동전이 들어 있었던 적이 있다. 지금 가게에서는 쓸 수 없었다.
+merc_flavor.texts.rg_burglar.0,자물쇠도 벽도 상관없는 자.
+merc_flavor.texts.rg_burglar.1,전투 후 가장 먼저 적의 짐을 뒤진다. 속도만큼은 용병단에서 제일이다.
+merc_flavor.texts.rg_burglar.2,영주의 창고에 들어간 적이 있다고 한다. 가장 안쪽의 상자만은 열지 않고 돌아왔다고.
+merc_flavor.texts.rg_master_thief.0,이름난 도둑. 이름이 알려진 시점에서 도둑으로서는 어떤가 싶다.
+merc_flavor.texts.rg_master_thief.1,대도둑은 훔치기 전에 반드시 도망칠 길을 세 개 만든다. 전투에서도 마찬가지다.
+merc_flavor.texts.rg_master_thief.2,제국의 보물고에 들어간 적이 있다고 한다. 보물보다 오래된 문서가 더 많았다고.
+merc_flavor.texts.en_laborer.0,짐을 나르고 말뚝을 박는 자.
+merc_flavor.texts.en_laborer.1,인부는 불평하지 않는다. 불평해도 짐이 가벼워지지 않는다는 걸 알고 있다.
+merc_flavor.texts.en_laborer.2,옛 가도의 돌을 나른 적이 있다. 하나 들어 올리는 데 넷이 달라붙었다고 한다.
+merc_flavor.texts.en_sapper.0,전장에 울타리나 함정을 만드는 자.
+merc_flavor.texts.en_sapper.1,공병은 야영지에 도착하면 먼저 주변을 걷는다. 어디에 무엇을 둘지 이미 정해 두었다.
+merc_flavor.texts.en_sapper.2,옛 성벽의 돌 쌓는 법은 흉내 낼 수 없다고 한다. 이음매에 종이 한 장도 들어가지 않는다.
+merc_flavor.texts.en_stake.0,말뚝을 박고 울타리를 세운다.
+merc_flavor.texts.en_stake.1,말뚝꾼의 울타리는 곧다. 곧은 울타리일수록 잘 무너지지 않는다.
+merc_flavor.texts.en_stake.2,말뚝이 잘 안 들어가는 곳이 있다고 한다. 땅 밑에 무언가 큰 것이 있는 것 같다고.
+merc_flavor.texts.en_builder.0,진지를 쌓는 역할.
+merc_flavor.texts.en_builder.1,축성꾼은 도면을 그리지 않는다. 땅에 막대기로 그리고 발로 지운다.
+merc_flavor.texts.en_builder.2,어느 성의 옛 도면을 본 적이 있다고 한다. 지하의 방이 북쪽을 향해 끝없이 이어져 있었다고.
+merc_flavor.texts.en_castellan.0,성을 쌓고 성을 함락시키는 자.
+merc_flavor.texts.en_castellan.1,성 공략꾼은 어떤 성이든 약점을 세 개 댈 수 있다. 용병단의 야영지에서도 세 개를 댄다.
+merc_flavor.texts.en_castellan.2,천 년 동안 깨지지 않은 성벽이 무너지는 걸 딱 한 번 보았다고 한다. 무너뜨린 건 사람이 아니라 땅의 흔들림이었다고.
+merc_flavor.texts.en_trapper.0,짐승을 잡듯 사람을 잡는 함정을 놓는다.
+merc_flavor.texts.en_trapper.1,덫꾼 뒤를 걷지 마라. 덫꾼 앞도 걷지 마라.
+merc_flavor.texts.en_trapper.2,숲에서 아무것도 걸리지 않은 낡은 덫을 발견한 적이 있다. 천 년 전의 물건이었다고 한다. 아직 작동했다.
+merc_flavor.texts.en_rigger.0,몇 겹으로 함정을 치는 자.
+merc_flavor.texts.en_rigger.1,장치꾼은 함정이 걸렸을 때만 웃는다.
+merc_flavor.texts.en_rigger.2,장치꾼의 함정에는 기계 장치가 쓰였다. 옛 나라의 장치를 절반만 흉내 냈다고 한다.
+merc_flavor.texts.en_huntmaster.0,사냥터를 만들고 사냥감을 기다리는 자.
+merc_flavor.texts.en_huntmaster.1,사냥터의 주인은 기다리는 게 괴롭지 않다. 못 기다리는 놈은 함정에 맞지 않는다.
+merc_flavor.texts.en_huntmaster.2,엄청나게 큰 짐승용 덫을 만들게 된 적이 있다고 한다. 무엇을 잡기 위한 덫인지는 주문한 자도 몰랐다.
+merc_flavor.texts.en_powder_carrier.0,화약통을 나르는 자. 신중한 자만 오래 산다.
+merc_flavor.texts.en_powder_carrier.1,화약꾼은 모닥불에 가까이 가지 않는다. 용병단에서 제일 추운 처지다.
+merc_flavor.texts.en_powder_carrier.2,화약은 제국에서 흘러들어온다. 제국에서도 아직 귀한 물건이라고 한다.
+merc_flavor.texts.en_blaster.0,통을 터뜨려 적의 대열을 무너뜨리는 자.
+merc_flavor.texts.en_blaster.1,폭파병은 대개 눈썹이 없다.
+merc_flavor.texts.en_blaster.2,터진 뒤의 땅이 가끔 따뜻한 채로 남는다고 한다. 화약 탓이 아닌 따뜻함이다.
+merc_flavor.texts.en_powder_master.0,화약을 조합하는 자.
+merc_flavor.texts.en_powder_master.1,화약사는 비 오는 날 기분이 나쁘다.
+merc_flavor.texts.en_powder_master.2,옛 나라의 기록에 화약보다 강한 불을 만드는 법이 적혀 있었다고 한다. 재료를 지금은 구할 수 없다고.
+enemy_flavor.texts.conscript,명부에 이름이 적힌 날 창을 받았다. 수만 많다. 수만.
+enemy_flavor.texts.slinger,강가의 돌을 주머니에 채워 왔다. 탄값은 들지 않는다. 맞으면 그럭저럭 아프다.
+enemy_flavor.texts.porter,싸울 생각은 없다. 짐을 내려 동료 앞에 쌓을 뿐이다. 그게 제일 성가실 때도 있다.
+enemy_flavor.texts.messenger,달리는 게 일이다. 달리게 두면 병사가 더 온다.
+enemy_flavor.texts.squire,기사의 갑옷을 닦으며 산다. 주인이 곁에 있으면 갑자기 가슴을 편다.
+enemy_flavor.texts.mounted_scout,말 위에서 가장 무른 곳을 찾아온다. 쫓아가도 이미 없다.
+enemy_flavor.texts.field_captain,뒤에서 고함치는 게 일이다. 고함을 들은 병사는 어째서인지 강해진다.
+enemy_flavor.texts.rival_captain,동업자다. 같은 값으로 같은 일을 두고 다퉈 왔다. 오늘은 저쪽 고용주가 돈을 더 잘 쳐 줬다.
+enemy_flavor.texts.bandit_lookout,나무 위에서 호루라기를 물고 기다린다. 불기 전에 입을 막아라.
+enemy_flavor.texts.lackey,두목 뒤에서 모래를 쥐고 있다. 배짱은 없지만 손은 빠르다.
+enemy_flavor.texts.dog_handler,개가 주인보다 영리한 얼굴을 하고 있다.
+enemy_flavor.texts.trapper,길 여기저기에 무언가를 놓고 다닌다. 밟고 나서야 안다.
+enemy_flavor.texts.poison_blade,칼날에 무언가를 발랐다. 스친 상처가 밤이 되면 부어오른다.
+enemy_flavor.texts.machete,덤불을 치는 낫칼로 사람도 친다. 치켜들면 물러나라.
+enemy_flavor.texts.bouncer,주점 경비 출신. 동료 앞에 서서 얻어맞는 게 일이다. 급료만큼은 얻어맞는다.
+enemy_flavor.texts.noble_bandit,부자에게서 빼앗아 가난한 자에게 나눠 준다는 소문이다. 우리는 부자가 아니지만 빼앗긴다.
+enemy_flavor.texts.wild_dog,떼 지어 짖고 문다. 한 마리면 그냥 개다.
+enemy_flavor.texts.raven,전투 뒤에 오는 새가 전투 전부터 와 있다. 불길하다.
+enemy_flavor.texts.badger,"작고, 단단하고, 끈질기다. 가벼운 칼날은 털가죽에서 멈춘다."
+enemy_flavor.texts.lynx,첫 칼은 좀처럼 맞지 않는다. 두 번째 칼에야 겨우 털이 날린다.
+enemy_flavor.texts.giant_toad,미끈거리는 등에 독땀을 흘린다. 맨손으로 치는 놈은 없다. 있었다면 이제 없다.
+enemy_flavor.texts.sow,새끼를 데린 어미는 곰보다 무섭다. 멧돼지도 마찬가지다.
+enemy_flavor.texts.white_wolf,안개와 함께 와서 안개와 함께 사라진다. 보였을 땐 이미 무리 한가운데다.
+enemy_flavor.texts.old_wolf,송곳니 하나가 손가락보다 길다. 울음소리가 들리면 수를 세는 건 그만둬라.
+enemy_flavor.texts.young_rower,첫 뱃길에 첫 약탈이다. 쓰러지면 연상 놈들의 눈빛이 바뀐다.
+enemy_flavor.texts.net_thrower,고기 잡는 그물로 사람을 잡는다. 얽히면 팔이 올라가지 않는다.
+enemy_flavor.texts.goblin_firestarter,횃불을 휘두르며 끽끽 웃고 있다. 타기만 하면 뭐든 좋은 모양이다.
+enemy_flavor.texts.young_orc,아직 엄니가 다 나지 않았다. 때릴수록 눈이 풀려 간다.
+enemy_flavor.texts.grave_dog,묘지기의 개였던 것. 뼈가 되어서도 아직 무덤을 지키고 있다.
+enemy_flavor.texts.hanged_ghost,가도의 나무에 매달린 남자. 목의 밧줄이 아직 삐걱거린다.
+enemy_flavor.texts.singer_girl,옛 신에게 바치는 자장가를 부른다. 듣고 있으면 상처가 아문다. 저쪽의 상처지만.
+enemy_flavor.texts.offering_bearer,공물을 안고 제단으로 나른다. 나르기 전에 쓰러지면 동료들이 미쳐 날뛴다.
+enemy_flavor.texts.peasant,괭이를 창으로 바꿔 든 것뿐인 농부. 영주에게 끌려 나왔다. 죽으면 밭 한 뙈기가 빈다.
+enemy_flavor.texts.watchman,"야경의 창과 졸린 눈. 급료는 싸고, 도망치는 발만은 급료 이상이다."
+enemy_flavor.texts.hunter,사슴을 쏘던 솜씨로 사람을 쏜다. 사냥감이 바뀌었을 뿐이라고 본인은 말한다. 밤엔 잘 잔다고 한다.
+enemy_flavor.texts.shieldbearer,"방패 뒤에서 나오지 않는다. 겁쟁이라고도 할 수 있지만, 오래 사는 건 이런 놈이다."
+enemy_flavor.texts.militia,"마을에서 창을 갖춘 오합지졸. 훈련은 한 달에 한 번, 그 뒤의 술은 매일 밤."
+enemy_flavor.texts.ranger,숲을 속속들이 아는 사수. 화살이 스치기만 해도 어째서인지 팔에 힘이 빠진다.
+enemy_flavor.texts.footman,"일당으로 고용된 전문가. 우리와 같은 생업이고, 다른 건 급료가 밀리지 않는다는 것뿐이다."
+enemy_flavor.texts.spearman,앞사람 어깨 너머로 창끝만 내민다. 받아치려 해도 손이 닿지 않는다.
+enemy_flavor.texts.archer,잘 노려서 갑옷의 이음매를 찾아온다. 한 대 맞으면 다음 한 대가 깊다.
+enemy_flavor.texts.man_at_arms,쇠를 입은 벽. 진흙길에서는 발이 느리다. 그래도 따라잡히면 벗겨 내는 데 해가 저문다.
+enemy_flavor.texts.halberdier,도끼와 창과 갈고리를 하나로 만든 욕심 많은 무기. 갈고리에 끌려 넘어지면 다음엔 도끼가 온다.
+enemy_flavor.texts.crossbowman,감아올리는 동안은 세워 둔 방패 뒤. 다 감은 한 발은 싸구려 방패라면 뚫고 들어온다.
+enemy_flavor.texts.knight,"말 한 마리, 갑옷 한 벌, 종자 셋. 이 남자 하나에 우리 용병단의 1년 치가 걸려 있다."
+enemy_flavor.texts.guard,영주 곁을 떠나지 않는 정병. 목소리 하나에 주위 병사들의 등이 펴진다. 밥은 영주와 같은 솥에서 먹는다고 한다.
+enemy_flavor.texts.marksman,백 보 앞의 동전을 꿰뚫는다고 한다. 우리 머리는 동전보다 꽤 크다.
+enemy_flavor.texts.plate_knight,머리부터 발끝까지 쇠. 여름엔 안에서 삶아지고 겨울엔 언다. 그래도 벗지 않으니 쓰러뜨리기까지가 길다.
+enemy_flavor.texts.army_smith,싸우지 않는다. 하지만 이놈을 살려 두면 갑옷이 좀처럼 줄지 않는다.
+enemy_flavor.texts.siege_bowman,성벽에 겨누는 쇠뇌를 사람에게 겨누고 있다. 다 감아올리기 전에 누가 가서 입을 막아라.
+enemy_flavor.texts.thug,술이 떨어지면 가도에 나온다. 솜씨보다 수를 믿는다.
+enemy_flavor.texts.thief,칼싸움할 생각은 처음부터 없다. 지갑을 끊고 셋을 세기도 전에 사라진다.
+enemy_flavor.texts.brigand,가도에 통나무를 쓰러뜨려 놓고 지나가는 자를 기다린다. 순순히 서지 않는 손님에게는 모래와 낫칼이 나온다.
+enemy_flavor.texts.poacher,영주의 사슴을 쏘면 교수형. 그렇다면 사람을 쏴도 마찬가지라고 각오하고 있다.
+enemy_flavor.texts.bandit_chief,"자기는 앞에 나서지 않는다. 고함치고, 밥 순서를 정하고, 그걸로 부하들이 움직인다."
+enemy_flavor.texts.debt_collector,장부와 경비를 데리고 다닌다. 빌린 기억이 없어도 장부에는 적혀 있다.
+enemy_flavor.texts.deserter,진 싸움에서 갑옷째 도망쳐 왔다. 돌아갈 곳이 없으니 솜씨만은 녹슬지 않았다.
+enemy_flavor.texts.robber_knight,영지를 잃고 가문의 이름만 남았다. 진흙투성이 외투 안쪽에 아직 문장을 꿰매 두었다.
+enemy_flavor.texts.raider,겨울을 날 보리가 없어 바다를 건너온다. 때리면서 능숙하게 지갑도 뒤진다.
+enemy_flavor.texts.shield_warrior,둥근 방패를 옆 사람과 겹쳐 벽을 만든다. 한 장씩은 얇지만 늘어서면 성가시다.
+enemy_flavor.texts.axe_thrower,투척 도끼는 갑옷 위로도 뼈에 울린다. 찌그러진 갑옷은 벗는 데도 일손이 든다.
+enemy_flavor.texts.bearskin,곰을 맨손으로 죽였다고 본인은 말한다. 털가죽은 확실히 진짜다.
+enemy_flavor.texts.skald,아군을 칭송하는 노래와 이쪽을 깎아내리는 노래를 갖고 있다. 둘 다 화가 날 만큼 잘 듣는다.
+enemy_flavor.texts.horn_blower,자기는 별로 싸우지 않는다. 하지만 저 뿔피리가 다 울리면 북쪽 놈들의 눈빛이 바뀐다.
+enemy_flavor.texts.huscarl,수령에게 목숨을 맡긴 전사. 도끼로 갑옷을 쪼개고 방패로 옆을 감싼다. 비싼 밥을 먹인 보람이 있다.
+enemy_flavor.texts.jarl,배의 이물에 늘 서 있는 남자. 이놈이 소리치면 북쪽 놈들은 두 배로 일한다.
+enemy_flavor.texts.zealot,밤새 같은 노래를 부르고 있다. 자장가와 닮았다고 한다.
+enemy_flavor.texts.flagellant,자기 등을 채찍질하며 피를 볼수록 흥분한다. 우리가 때려도 역시 흥분한다.
+enemy_flavor.texts.herb_woman,약도 독도 같은 바구니에서 나온다. 할머니에게 배운 노래를 손주에게 가르친다. 뜻은 할머니도 몰랐다.
+enemy_flavor.texts.altar_guard,공물을 구덩이 아래로 내린다. 무엇이 받고 있는지는 아무도 본 적이 없다.
+enemy_flavor.texts.witch,사람 여자로 보인다. 숲의 나무가 어린 나무였을 때부터 저기 있었다고 한다. 무엇을 끓이고 있는지는 모르는 편이 밥이 맛있다.
+enemy_flavor.texts.high_priest,"깨우지 마라, 라고만 한다. 무엇을, 이라고는 말하지 않는다. 이놈이 쓰러지면 나머지가 필사적으로 덤빈다."
+enemy_flavor.texts.wolf,굶주린 무리. 수가 많을 땐 기세등등하다가 마지막 한 마리가 되면 꼬리를 만다.
+enemy_flavor.texts.boar,"요즘 유난히 마을로 내려온다. 밭을 망치고, 덤으로 사람도 대열 뒤까지 들이받아 날린다."
+enemy_flavor.texts.great_eagle,"양을 채어 가는 크기. 앞의 방패엔 관심이 없고, 뒤의 무른 놈을 골라 움켜쥔다."
+enemy_flavor.texts.giant_spider,"소만 한 거미. 거미줄에 감기면 검을 휘두를 수 없고, 독이 퍼지길 기다릴 뿐이다."
+enemy_flavor.texts.dire_wolf,무리를 이끄는 우두머리. 울음 한 번에 늑대들이 다른 생물이 된다. 먼저 우두머리를 쳐라.
+enemy_flavor.texts.bison,가죽이 두꺼워 작은 상처는 신경도 쓰지 않는다. 뿔에 걸린 자는 대열 뒤까지 날아간다.
+enemy_flavor.texts.great_stag,산이 울리기 시작한 뒤로 마을에 내려온다. 발굽으로 땅을 긁으면 달려 나가기 전에 막아라.
+enemy_flavor.texts.resin_boar,송진과 진흙이 털에 굳어 갑옷이 된 늙은 멧돼지. 화살은 박히지 않는다. 독이라면 갑옷을 통과한다.
+enemy_flavor.texts.bear,깊은 산의 굴에서 쫓겨나 날이 서 있다. 얕은 상처는 화나게 할 뿐이다.
+enemy_flavor.texts.man_eater,사람 맛을 알았다. 용병은 갑옷만큼 껍질 벗기기 힘든 밥으로 보이는 모양이다.
+enemy_flavor.texts.goblin,산의 동굴이 무너진 뒤로 마을 음식 찌꺼기를 뒤지러 온다. 칼날엔 뭔가 더러운 게 발려 있다.
+enemy_flavor.texts.goblin_archer,정면으로 맞서 쏠 생각은 없다. 그늘에서 맨 뒤의 자에게 더러운 화살을 날린다.
+enemy_flavor.texts.orc,주먹다짐을 인사로 여긴다. 오래 끌수록 기분이 좋아지고 팔도 굵어진다.
+enemy_flavor.texts.scrap_orc,주운 냄비나 편자를 몸에 박아 두었다. 떼어 내면 화낸다. 떼어 내지 않아도 때려 온다.
+enemy_flavor.texts.maul_orc,치켜들고 내려치기까지가 길다. 그동안 때리지 못하면 갑옷째 납작해진다.
+enemy_flavor.texts.orc_crusher,갑옷 입은 상대를 보면 즐거워한다. 쪼개는 걸 좋아하는 것이다. 알맹이째.
+enemy_flavor.texts.troll,산의 녀석들은 무언가를 알고 있다. 알면서 잠자코 내려왔다. 얕은 상처는 보는 사이에 아문다.
+enemy_flavor.texts.rotting_corpse,요즘 묘지의 흙이 자주 갈라진다. 한 번 쓰러뜨려도 다시 일어난다.
+enemy_flavor.texts.skeleton,"급료도 밥도 필요 없는 병사. 고용주에겐 꿈같고, 우리에겐 악몽이다."
+enemy_flavor.texts.skeleton_archer,너무 말라서 과녁으로는 작다. 저쪽의 화살은 이쪽 살에 사정없이 박힌다.
+enemy_flavor.texts.necromancer,사람의 술법이 아니다. 저건 타고난 것이다. 자기는 때리지 않고 죽은 자를 부린다.
+enemy_flavor.texts.wraith,방패를 들어도 빠져나온다. 통하는 건 몸에 껴입은 쇠뿐이다.
+enemy_flavor.texts.wailing_woman,누구를 애도하는지는 모른다. 저 울음소리를 듣고 있으면 검을 쥔 손이 무거워진다.
+enemy_flavor.texts.rusted_armor,안에는 이제 아무도 없다. 갑옷만 걷고 있다. 껍데기를 깨면 그걸로 끝이다.
+enemy_flavor.texts.bone_heap,누구의 것인지 모를 뼈들이 모여 서 있다. 가벼운 칼날은 틈새를 빠져나갈 뿐이다.
+enemy_flavor.texts.barrow_warrior,땅이 갈라져 무덤이 입을 벌렸다. 부장품을 안은 채 나온다. 한 번으로는 죽지 않는다.
+enemy_flavor.texts.barrow_lord,"천 년 전의 갑옷을 입고 있다. 그 시절에도 무언가가 있었던 모양이다. 가신들을 깨우고, 죽을 때까지 저주를 남긴다."
+enemy_flavor.texts.vampire,옛 나라의 마지막 왕과 술을 마신 적이 있다고 한다. 거짓말이라고 웃은 놈은 이제 없다. 눈을 마주치지 마라.
+enemy_flavor.texts.bb_scout,본대 앞을 달리며 약한 곳을 찾는다. 앞 열엔 눈길도 주지 않고 뒤의 자를 노린다.
+enemy_flavor.texts.bb_scout_chief,누가 맨 뒤에서 떨고 있는지 멀리서 꿰뚫어 본다. 그리고 거기로 쏜다.
+enemy_flavor.texts.bb_soldier,밭이 말라 괭이를 버린 남자들. 검은 깃발 아래라면 적어도 밥은 나온다.
+enemy_flavor.texts.bb_crossbow,흑기단으로 흘러들어온 전직 쇠뇌병. 주인이 바뀌어도 감아올려 쏘는 순서는 변하지 않는다.
+enemy_flavor.texts.bb_veteran,전장을 열 군데는 건너온 고참. 살아남은 건 운이 아니라 솜씨 덕이다.
+enemy_flavor.texts.bb_bannerman,검은 깃발을 한 번도 땅에 대 본 적이 없다. 저 깃발이 서 있는 한 병사는 물러서지 않는다.
+enemy_flavor.texts.bb_captain,먹고살 길 막힌 자들을 모아 빼앗는 쪽으로 돌린 남자. 원래는 동업자다. 급료는 저쪽이 더 좋다고 한다.
+enemy_flavor.texts.gs_forest_wolf,"녹색 피부가 먹이로 길들인 늑대. 한 마리면 개지만, 모이면 송곳니가 깊어진다."
+enemy_flavor.texts.gs_wolf_master,"자기는 약하고, 그걸 잘 안다. 휘파람 한 번에 대신할 늑대가 덤불에서 나온다."
+enemy_flavor.texts.gs_wolf_rider,"늑대 등에 매달린 작은 도깨비. 빠른 데다, 어느 쪽에 물려도 상처가 곪는다."
+enemy_flavor.texts.gs_berserker,전투 전에 무언가를 씹어 눈이 풀려 있다. 내버려 두면 제멋대로 흥분해 손쓸 수 없게 된다.
+enemy_flavor.texts.gs_shaman,뼈를 울리고 독초를 끓인다. 술법이 아니라 그냥 약과 선동이다. 효과는 같지만.
+enemy_flavor.texts.gs_warchief,무리에서 가장 많이 맞고 가장 많이 받아친 놈. 앞길을 여는 게 이놈의 역할이다.
+enemy_flavor.texts.gs_warlord,무너진 산에서 무리를 통째로 데리고 내려왔다. 쳐들어온 생각은 없다. 도망치고 있는 것이다.
+enemy_flavor.texts.ud_dug_corpse,무덤 흙이 아직 축축하다. 묻은 가족은 장례비를 두 번 치르게 된다.
+enemy_flavor.texts.ud_bell_ringer,장례의 종을 거꾸로 쓴다. 울릴 때마다 쓰러뜨렸던 시체가 일어난다. 먼저 종을 멈춰라.
+enemy_flavor.texts.ud_corpse,"어느 전투에서 죽은 병사. 갑옷은 벗겨지고 이름은 잊혀졌는데, 아직 걷게 되어 있다."
+enemy_flavor.texts.ud_archer,눈알이 없는데도 잘 맞힌다. 사수에게 필요한 건 눈이 아닌 모양이다.
+enemy_flavor.texts.ud_headless,머리는 진작 누군가의 공훈이 되었다. 몸 쪽은 아직 그걸 되찾으러 온다.
+enemy_flavor.texts.ud_acolyte,제자라 불리지만 배워서 익히는 힘이 아니다. 사람을 닮은 다른 무언가다. 시체를 일으키기 전에 입을 막고 싶다.
+enemy_flavor.texts.ud_king,"옛 무덤 바닥에서 잠들어 있던 왕. 왜 깨어났는지는 모르지만, 가신을 깨우는 버릇은 빠지지 않았다."
+enemy_flavor.texts.dr_cultist,용에게 먹히면 구원받는다고 믿는다. 그 전에 우리를 제물로 삼을 생각이다.
+enemy_flavor.texts.dr_priest,술법은 못 쓴다. 쓸 수 있는 건 입뿐이다. 그 입 하나로 신도들이 기꺼이 죽으러 온다.
+enemy_flavor.texts.dr_wyvern,어리다고 해도 소를 움켜쥐고 난다. 하늘에서 오는 것에 창의 대열은 쓸모가 없다.
+enemy_flavor.texts.dr_head,잠을 방해받아 기분이 나쁘다. 크게 숨을 들이쉬면 내뱉기 전에 때려서 막아라.
+enemy_flavor.texts.dr_body,비늘은 성벽보다 두껍다. 잘게 베어 봐야 칼날만 닳는다. 무거운 한 방을 같은 곳에.
+enemy_flavor.texts.dr_tail,머리에서 멀다고 방심한 자를 뒤에서 후려친다. 맞은 팔은 한동안 올라가지 않는다.
+enemy_flavor.texts.kg_footman,똑같은 대방패와 갑옷. 옆 병사까지 감쌀 여유가 있다. 신발 밑창까지 아직 닳지 않았다.
+enemy_flavor.texts.kg_pikeman,너무 긴 창. 선두를 찌른 창끝이 그대로 두 번째까지 닿는다. 대열을 좁힐수록 잘 꽂힌다.
+enemy_flavor.texts.kg_crossbow,길을 막는 울타리 너머에서 천천히 감아올리고 있다. 쏘게 두기 전에 누군가를 보내라.
+enemy_flavor.texts.kg_knight,왕 곁에 서기 위한 갑옷. 찔러도 소리만 난다. 도성의 근위병은 혼자서 병사 백 명 몫이라는 말은 허풍이 아니었다.
+enemy_flavor.texts.kg_drummer,북을 칠 뿐인 꼬마. 하지만 저 박자가 이어지는 한 병사들의 한 걸음 한 걸음이 무거워진다.
+enemy_flavor.texts.kg_bannerman,왕의 문장 깃발을 들고 있다. 저게 서 있는 동안은 병사들이 길을 비키지 않는다.
+enemy_flavor.texts.kg_marshal,뒤의 천막에서 움직이지 않는다. 손가락질만으로 병사들이 한 번 더 일한다. 현상금을 독차지하려는 속셈의 주인이다.
+enemy_flavor.texts.sp_tail,언덕인 줄 알았던 것이 움직였다. 이게 뱀 꼬리 끝이라면 머리는 옆 영지까지 닿아 있다.
+enemy_flavor.texts.sp_heart,가장 굵은 몸통. 비늘 아래에서 무언가가 북처럼 울리고 있다. 뱀은 베어도 조용해질 뿐 죽지 않는다.
+enemy_flavor.texts.sp_body,등에 부러진 창이 숲처럼 꽂혀 있다. 먼저 도전한 자들의 것이다. 함부로 베어 들면 이쪽에 꽂힌다.
+enemy_flavor.texts.sp_neck,땅에 엎드린 목. 이것이 들릴 때마다 변경의 땅이 흔들렸던 것이다. 잠재우면 머리는 일어나지 않는다.
+enemy_flavor.texts.sp_core,뱀의 심장. 배 속에서 집채만 한 크기로 고동치고 있다. 따뜻하다. 묘하게 마음이 놓이는 따뜻함이다.
+enemy_flavor.texts.sp_head,땅에 엎드린 머리만으로 요새만 하다. 금빛 눈이 반쯤 떠 있다. 목이 부풀면 독 숨을 뱉기 전에 쳐라.
+enemy_flavor.texts.quest_hostage,"묶인 채 적의 대열에 세워져 있다. 재갈 너머로 뭔가 말하고 있다. 아마 ""빨리""일 것이다."
+enemy_flavor.texts.quest_pursuer,누군가에게 고용되어 뒤를 밟아 온다. 얼굴을 본 자는 대개 다음 날 아침을 보지 못한다.
+enemy_flavor.texts.duel_gottfried,변경 마을의 투기장에서 20년 동안 지지 않은 남자. 검은 낡았지만 손질만은 누구보다 꼼꼼하다.
+enemy_flavor.texts.duel_roderich,전투에서 한쪽 팔을 잃은 뒤 투기장에 서게 되었다. 한 팔로 이기는 쪽이 돈이 되는 모양이다.
+enemy_flavor.texts.bw_golden_corpse,황금으로 장식된 족장의 유해. 왕관도 팔찌도 살이 떨어진 뒤에 다시 조여 두었다.
+enemy_flavor.texts.bw_martyr,족장과 함께 묻힌 종자. 죽어서도 주인 앞에 서는 것만은 잊지 않았다.
+enemy_flavor.texts.ru_gatekeeper,돌과 쇠로 만든 커다란 인형. 안에서 톱니바퀴가 돌고 있다. 누가 태엽을 감았는지는 모른다.
+enemy_flavor.texts.ru_stone_sentry,"깎아 만든 돌 병사. 칼날은 통하지 않지만, 무거운 일격이라면 깨진다."
+enemy_flavor.texts.ru_gear_ballista,벽에 설치된 쇠뇌. 천 년 동안 같은 각도로 입구를 겨누고 있다.
+enemy_flavor.texts.old_raven,무리의 까마귀보다 한 뼘 크다. 깃털에 흰 것이 섞여 있다. 전장을 여러 번 본 눈이다.
+enemy_flavor.texts.young_bear,막 어미 곁을 떠난 곰. 아직 힘 조절을 모른다. 모르는 만큼 일격이 무겁다.
+enemy_flavor.texts.toad_lord,늪 바닥에 몇 년이고 가라앉아 있던 큰 두꺼비. 뱉는 침이 안개처럼 퍼진다.
+enemy_flavor.texts.lynx_leader,살쾡이 무리를 이끄는 늙은 수컷. 정면으로는 오지 않는다. 알아챘을 땐 뒤에 있다.
+enemy_flavor.texts.snow_eagle,설산 꼭대기에서 내려오는 하얀 큰 독수리. 날갯짓 소리가 나지 않는다. 그림자만 먼저 떨어진다.
+enemy_flavor.texts_2.peasant,창 잡는 자세를 보면 신입인지 아닌지 안다. 창끝이 떨리는 동안은 방패를 한 번 두드리면 대열이 무너진다. 무너진 농부는 쫓지 않는다. 어차피 밭으로 돌아갈 뿐이다.
+enemy_flavor.texts_2.watchman,야경꾼은 동트기 전에 가장 약해진다. 졸음과 추위로 창이 아래를 향한다. 우리가 치는 건 늘 그 시각이다.
+enemy_flavor.texts_2.hunter,짐승을 쏘던 버릇으로 움직이는 것부터 노린다. 배치를 바꾸자마자 화살이 그쪽으로 날아간다. 일부러 한 명을 움직여 화살을 낭비시키기도 한다.
+enemy_flavor.texts_2.shieldbearer,"방패 뒤에서 나오지 않지만, 방패째 밀리는 데는 약하다. 다리를 걸든지 옆으로 돌면 그걸로 끝난다. 우리 신입에게도 같은 말을 매일 밤 한다."
+enemy_flavor.texts_2.militia,오합지졸은 우두머리를 치면 흩어진다. 가장 목소리 큰 놈부터 입을 막아라. 나머지는 대개 가족 얼굴을 떠올린다.
+enemy_flavor.texts_2.ranger,숲속에서는 우리가 보이지 않는 곳에서 쏜다. 트인 곳으로 끌어내면 그냥 활잡이다. 독 다루는 법은 약초 여인에게 배웠다고 들었다.
+enemy_flavor.texts_2.footman,전문가는 무너져도 대열을 다시 짠다. 한 번에 밀어붙이지 못하면 두 번째엔 저쪽도 배워 있다. 그러니 첫 번째에 전부를 낸다.
+enemy_flavor.texts_2.spearman,창의 대열은 선두를 쓰러뜨려도 곧 다음 창끝이 나온다. 뒤에서 무너뜨려라. 두 번째 줄을 찌를 수 있는 창이나 멀리서 쏠 수 있는 활을 한 명은 데려가라.
+enemy_flavor.texts_2.archer,"갑옷 이음매를 노리는 만큼 무거운 자일수록 혼쭐이 난다. 방패잡이 뒤에 숨어 있어도 모아 쏜 한 발은 닿는다. 먼저 쓰러뜨리거나, 앞에 다른 과녁을 내세워라."
+enemy_flavor.texts_2.man_at_arms,쇠를 입은 만큼 발이 느리다. 주먹다짐에 어울리지 말고 먼저 갑옷을 벗겨라. 벗겨 내면 알맹이는 그냥 땀 흘리는 남자다.
+enemy_flavor.texts_2.halberdier,"갈고리로 끌어 넘기러 오니 선두를 굳혀도 의미가 적다. 끌려가기 전에 물리거나, 끌려가도 넘어지지 않는 자를 앞에 두어라."
+enemy_flavor.texts_2.crossbowman,감아올리는 동안은 아무것도 못 한다. 그 한 호흡에 누군가를 달려가게 해라. 늦으면 맞을 자를 골라 둬라.
+enemy_flavor.texts_2.knight,"기사의 약점은 말도 갑옷도 아니다. 명예다. 이름을 대고 나서 오니, 그동안 창 세 자루를 옆으로 돌려 둘 수 있다. 비겁하다는 소리를 들었지만, 이런 이야기는 살아남은 쪽이 더 오래 한다."
+enemy_flavor.texts_2.guard,근위병은 주인을 지키기 위해서라면 자기 목숨을 셈에 넣지 않는다. 그래서 성가시다. 주인을 먼저 쓰러뜨리면 갑자기 발이 멈추기도 한다.
+enemy_flavor.texts_2.marksman,숨어 있어도 백 보 앞에서 찾아낸다. 맡을 자를 한 명 정하고 나머지는 계속 움직여라. 멈춘 자부터 맞는다.
+enemy_flavor.texts_2.plate_knight,판금은 베어도 미끄러진다. 두드려 찌그러뜨리고 이음매를 쪼개라. 망치나 도끼를 든 자가 한 명만 있어도 이 상대는 절반 시간이면 끝난다.
+enemy_flavor.texts_2.army_smith,"대장장이를 마지막까지 남기면 쓰러뜨린 갑옷이 다시 일어선다. 싸우지 않는 자부터 쓰러뜨리는 건 꺼림칙하지만, 꺼리는 사이에 용병단이 줄어든다."
+enemy_flavor.texts_2.siege_bowman,감아올리는 데 한 수가 통째로 든다. 그 한 수 안에 쓰러뜨리지 못하면 맞을 자에게 방패를 모아라. 공성 쇠뇌 한 발은 신입이라면 두 명 몫이다.
+enemy_flavor.texts_2.thug,수를 믿는 놈들은 절반이 쓰러지면 꽁무니를 뺀다. 빨리 수를 줄여라. 도망친 놈과는 다음 가도에서 또 만난다.
+enemy_flavor.texts_2.thief,"지갑을 끊기면 쫓지 마라. 쫓으면 대열이 무너진다. 지갑은 돌아오지 않지만, 대열이 무너져 동료가 돌아오지 않는 것보다는 낫다."
+enemy_flavor.texts_2.brigand,통나무로 길을 막는 건 우리 발을 멈추기 위해서다. 멈춘 곳에 모래를 던져 온다. 눈을 지켜라. 눈만 뜨고 있으면 낫칼은 보인다.
+enemy_flavor.texts_2.poacher,"덫의 명인이다. 들어서기 전에 발밑을 살피라고 하고 싶지만, 전투 중에 그럴 틈은 없다. 결국 먼저 쏴서 쓰러뜨리는 게 제일 빠르다."
+enemy_flavor.texts_2.bandit_chief,두목이 뒤에서 고함치는 동안은 부하들이 잘 움직인다. 부하를 몇 명 쓰러뜨려도 두목이 멀쩡하면 마찬가지다. 멀리서 입을 막아라.
+enemy_flavor.texts_2.debt_collector,경비가 앞에 서고 본인은 뒤에서 장부를 펼치고 있다. 경비를 쓰러뜨려도 장부를 덮을 때까지는 끝나지 않는다. 먼저 장부를 든 손을 노려라.
+enemy_flavor.texts_2.deserter,진 싸움에서 살아남은 자는 물러날 때를 안다. 밀리면 물러나고 틈을 봐서 돌아온다. 몰아붙일 때는 물러날 곳을 막고 나서 해라.
+enemy_flavor.texts_2.robber_knight,"솜씨는 진짜 기사다. 다만 종자도 말도 없다. 혼자 싸우는 버릇이 들어 있어서, 주위를 먼저 쓰러뜨리면 갑자기 초조해하는 게 보인다."
+enemy_flavor.texts_2.raider,지갑을 뒤지느라 손 하나가 막혀 있다. 주먹다짐이 길어질수록 손이 지갑으로 간다. 빨리 끝내라.
+enemy_flavor.texts_2.shield_warrior,둥근 방패의 벽은 끝에서부터 무너뜨린다. 가운데를 때려도 옆이 감싼다. 끝의 한 명을 끌어내면 벽은 둘로 갈라진다.
+enemy_flavor.texts_2.axe_thrower,투척 도끼는 던져 버리면 빈손이다. 다음 도끼를 줍기 전에 다가가라. 멀리 있는 동안은 방패를 겹쳐 막아라.
+enemy_flavor.texts_2.bearskin,고통을 느끼지 않는 것처럼 보인다. 실제로 느끼지 않는 것이리라. 얕은 상처를 쌓기보다 무거운 한 방으로 멈춰라.
+enemy_flavor.texts_2.skald,음유시인이 노래하기 시작하면 바로 입을 막아라. 노래가 한 소절 나아갈 때마다 북쪽 놈들의 도끼가 무거워진다. 우리 험담 노래는 흘려들어라.
+enemy_flavor.texts_2.horn_blower,뿔피리를 다 불 때까지 조금 틈이 있다. 그 틈에 쓰러뜨려라. 다 울려 버리면 다음 수에는 모두의 도끼가 온다.
+enemy_flavor.texts_2.huscarl,"친위병은 수령 곁을 떠나지 않는다. 수령을 노리면 반드시 사이에 끼어든다. 먼저 친위병을 떼어 내거나, 수령을 멀리서 쏴라."
+enemy_flavor.texts_2.jarl,수령의 목소리는 전장 어디에 있어도 닿는다. 이놈이 쓰러지면 북쪽 놈들은 배로 도망친다. 배까지 쫓을 의리는 없다.
+enemy_flavor.texts_2.zealot,노래하는 동안은 고통을 잊고 있다. 노래가 끊기면 갑자기 약해진다. 노래하는 자를 먼저 쓰러뜨리면 다른 광신도까지 손이 무뎌진다.
+enemy_flavor.texts_2.flagellant,"스스로 상처를 내며 흥분하니, 오래 끌수록 손쓸 수 없게 된다. 독을 천천히 퍼뜨리기보다 빨리 쓰러뜨려라."
+enemy_flavor.texts_2.herb_woman,약도 독도 같은 바구니에서 나오니 다음에 뭐가 올지 읽을 수 없다. 바구니를 든 손을 먼저 멈춰라.
+enemy_flavor.texts_2.altar_guard,파수꾼은 공물 구덩이를 지키기 위해서만 싸운다. 구덩이에서 떼어 놓으면 갑자기 망설임이 생긴다.
+enemy_flavor.texts_2.witch,마녀가 끓이는 것을 전투 중에 뒤집어쓰지 마라. 뒤집어쓴 자는 다음 날까지 손발이 말을 듣지 않는다.
+enemy_flavor.texts_2.high_priest,사제가 쓰러지면 남은 신도들은 필사적으로 덤빈다. 사제는 마지막에 쓰러뜨리라는 자도 있다. 우리는 먼저 쓰러뜨리고 필사적인 공격을 받아낸다. 어느 쪽이 이득인지는 아직 모르겠다.
+enemy_flavor.texts_2.wolf,"늑대는 약해진 자부터 노린다. 상처 깊은 자를 앞에 내세우지 마라. 마지막 한 마리는 도망치니, 쫓지 말고 보내 줘라."
+enemy_flavor.texts_2.boar,돌진은 곧게만 온다. 맞을 자를 정하고 뒤의 자를 옆으로 비켜라. 튕겨 날아간 자가 대열 뒤에서 눈을 돌리고 있는 동안이 위험하다.
+enemy_flavor.texts_2.great_eagle,큰 독수리는 뒤의 무른 자를 움켜쥐러 온다. 궁병을 뒤에 둘 거라면 뒤에도 방어를 돌려 둬라.
+enemy_flavor.texts_2.giant_spider,거미줄에 감긴 자는 한동안 쓸모가 없다. 감긴 자를 감싸면서 독이 퍼지기 전에 끝내라.
+enemy_flavor.texts_2.dire_wolf,우두머리를 쓰러뜨리면 무리는 그냥 늑대로 돌아간다. 다른 늑대를 상대하는 사이에 울음이 한 번 더 온다. 순서를 틀리지 마라.
+enemy_flavor.texts_2.bison,가죽이 두꺼워 작은 상처를 쌓아 봐야 소용없다. 무거운 한 방을 맞혀라. 뿔에 걸리면 대열 뒤까지 날아가니 궁병을 앞에 두지 마라.
+enemy_flavor.texts_2.great_stag,발굽으로 땅을 긁으면 다음엔 달려온다. 그 전에 한 방 넣으면 발이 멈춘다. 못 멈추면 맞을 자에게 방패를 모아라.
+enemy_flavor.texts_2.resin_boar,송진 갑옷에는 화살도 칼날도 박히지 않는다. 독을 써라. 아니면 갑옷을 부순 뒤 때려라. 둘 다 없다면 다른 길로 가라.
+enemy_flavor.texts_2.bear,얕은 상처는 화나게 할 뿐이다. 화난 곰은 다음 일격이 무겁다. 독으로 약하게 하거나 무거운 일격으로 멈춰라.
+enemy_flavor.texts_2.man_eater,이 곰이 있는 산에는 나그네가 끊겼다. 마지막으로 지나간 행상인의 수레가 아직 길가에 남아 있다. 짐은 손도 안 댄 채였다.
+enemy_flavor.texts_2.goblin,한 마리씩은 약하지만 칼날의 오물이 성가시다. 스친 상처라도 나중에 곪는다. 수가 많을 땐 한꺼번에 휩쓸어라.
+enemy_flavor.texts_2.goblin_archer,맨 뒤를 노려 온다. 뒤의 자에게 방어를 돌리거나 그늘에서 끌어내라. 정면에 나오면 약하다.
+enemy_flavor.texts_2.orc,주먹다짐이 길어질수록 강해진다. 우리 손이 멈췄을 때가 가장 위험하다. 수를 갖춰 짧게 끝내라.
+enemy_flavor.texts_2.scrap_orc,"박아 넣은 쇠붙이가 갑옷이 되어 있다. 벗겨 내고 때려라. 벗기면 화내지만, 화내도 강해지지는 않는다."
+enemy_flavor.texts_2.maul_orc,치켜들고 있는 동안 무거운 한 방을 맞혀라. 경직되면 큰 망치는 허공을 가른다. 늦으면 맞을 자를 정하고 방패를 모아라.
+enemy_flavor.texts_2.orc_crusher,갑옷이 두꺼운 자일수록 노려진다. 중장비를 한 자를 계속 앞에 세워 두지 마라.
+enemy_flavor.texts_2.troll,"얕은 상처는 보는 사이에 아문다. 무거운 한 방을 이어서, 아물기 전에 쓰러뜨려라."
+enemy_flavor.texts_2.rotting_corpse,한 번 쓰러뜨려도 일어난다. 일어나기 전까지 다른 적을 정리해 두는 것도 방법이다.
+enemy_flavor.texts_2.skeleton,피로도 고통도 없으니 우리가 먼저 숨이 찬다. 오래 끌지 마라.
+enemy_flavor.texts_2.skeleton_archer,과녁이 작아 화살이 잘 맞지 않는다. 다가가서 쳐라. 멀리 있는 동안은 방패 뒤에서 나오지 마라.
+enemy_flavor.texts_2.necromancer,사령술사를 남기면 쓰러뜨린 시체가 다시 선다. 시체의 대열을 상대하지 말고 술사를 먼저 쏴라.
+enemy_flavor.texts_2.wraith,방패도 방어도도 빠져나온다. 지키려면 갑옷 입은 자를 앞에. 때릴 땐 사양할 필요 없다. 저쪽도 사양하지 않는다.
+enemy_flavor.texts_2.wailing_woman,울음소리를 듣다 보면 우리 손이 무뎌진다. 빨리 입을 막아라. 귀를 막아도 어째서인지 들린다.
+enemy_flavor.texts_2.rusted_armor,알맹이가 없으니 껍데기를 깨면 끝난다. 갑옷을 부수는 무기를 든 자를 앞에 내세워라.
+enemy_flavor.texts_2.bone_heap,가벼운 칼날은 뼈 틈새를 빠져나갈 뿐이다. 무거운 한 방으로 무너뜨려라.
+enemy_flavor.texts_2.barrow_warrior,한 번으로는 죽지 않는다. 두 번째를 대비해 무거운 일격을 남겨 둬라.
+enemy_flavor.texts_2.barrow_lord,"가신을 깨우고, 죽을 때에도 저주를 남긴다. 숨통을 끊기 전에 방어를 굳혀 둬라."
+enemy_flavor.texts_2.vampire,우리에게 들어온 피해만큼 상처가 아문다. 얕은 공격을 쌓아도 따라잡지 못한다. 눈을 마주치지 마라. 매혹되면 카드가 무거워진다.
+enemy_flavor.texts_2.bb_scout,"척후는 뒤를 노리니 뒤의 자를 굳혀 둬라. 본대가 오기 전에 쓰러뜨리면, 흑기단은 약점을 모른 채 쳐들어온다."
+enemy_flavor.texts_2.bb_scout_chief,랄프는 떨고 있는 자를 꿰뚫어 본다. 신입을 뒤에 숨겨도 찾아내 쏜다. 신입에게 떨지 말라고는 하지 않는다. 방패를 들려 준다.
+enemy_flavor.texts_2.bb_soldier,흑기단 병사는 배를 곯고 있다. 긴 싸움에는 맞지 않는다. 처음의 기세를 버티면 손이 무뎌진다.
+enemy_flavor.texts_2.bb_crossbow,원래 영주의 쇠뇌병이라 솜씨는 확실하다. 감아올리는 동안은 아무것도 못 한다. 그 한 수에 누군가를 달려가게 해라.
+enemy_flavor.texts_2.bb_veteran,고참은 우리 수를 읽어 온다. 같은 수를 두 번 연속 쓰지 마라. 신입을 상대하는 기분으로 덤비면 우리 고참이 쓰러진다.
+enemy_flavor.texts_2.bb_bannerman,볼프의 깃발이 서 있는 한 병사는 물러서지 않는다. 깃발을 쓰러뜨리면 흑기단은 반으로 갈라진다. 먼저 노려라.
+enemy_flavor.texts_2.bb_captain,게르하르트는 우리와 같은 방식으로 싸운다. 그래서 우리 약점도 안다. 배치를 읽히기 전에 무너뜨려라.
+enemy_flavor.texts_2.gs_forest_wolf,모이면 송곳니가 깊어지니 수를 줄이는 게 먼저다. 늑대 조련사가 근처에 있다면 그쪽을 먼저.
+enemy_flavor.texts_2.gs_wolf_master,스나그를 쓰러뜨리지 않는 한 늑대는 덤불에서 계속 나온다. 늑대를 상대하는 동안은 끝나지 않는다. 멀리서 쏴라.
+enemy_flavor.texts_2.gs_wolf_rider,"빠르니 먼저 움직인다. 늑대와 작은 도깨비, 어느 쪽에 물려도 상처가 곪는다. 오래 끌면 우리 손이 무뎌진다."
+enemy_flavor.texts_2.gs_berserker,제멋대로 흥분해 가니 내버려 둘수록 위험하다. 흥분하기 전에 무거운 한 방으로 멈추거나 빨리 쓰러뜨려라.
+enemy_flavor.texts_2.gs_shaman,주술사의 선동과 약으로 주위가 강해진다. 먼저 입을 막으면 무리의 기세는 절반이 된다.
+enemy_flavor.texts_2.gs_warchief,그룸은 맞을수록 받아친다. 얕은 상처로 화나게 하기보다 무거운 일격을 쌓아라. 앞길을 여는 역할이라 선두에서 물러나지 않는다.
+enemy_flavor.texts_2.gs_warlord,무리를 이끌고 있지만 쳐들어온 생각은 없다. 그래서 물러날 줄도 모른다. 우리가 무너지든지 저쪽이 쓰러지든지다.
+enemy_flavor.texts_2.ud_dug_corpse,막 파헤쳐져서 아직 움직임이 둔하다. 종지기가 울리기 전에 한꺼번에 쓰러뜨려라.
+enemy_flavor.texts_2.ud_bell_ringer,종이 울릴 때마다 쓰러뜨린 시체가 일어난다. 무엇보다 먼저 종을 멈춰라.
+enemy_flavor.texts_2.ud_corpse,이름도 잊힌 병사는 두려움도 고통도 없다. 수로 밀어붙이니 전체에 통하는 공격을 갖춰라.
+enemy_flavor.texts_2.ud_archer,눈이 없는데도 맞힌다. 멀리 있는 동안 누군가를 다가가게 해라.
+enemy_flavor.texts_2.ud_headless,"목을 벤 자를 노린다고들 한다. 사실인지는 모르지만, 공을 세운 자일수록 이놈에게 쫓기는 기분이 든다."
+enemy_flavor.texts_2.ud_acolyte,모르그는 시체를 일으킨다. 일으키기 전에 입을 막고 싶다. 죽은 자의 왕보다 먼저 쓰러뜨려야 할지 늘 고민된다.
+enemy_flavor.texts_2.ud_king,"가신을 깨우는 버릇이 빠지지 않았다. 가신을 상대하는 동안 왕은 쉰다. 왕을 먼저 쓰러뜨릴지, 가신을 한 번에 쓸어낼지 정하고 덤벼라."
+enemy_flavor.texts_2.dr_cultist,용에게 먹히고 싶어 하니 죽음을 두려워하지 않는다. 수로 오니 한꺼번에 쓸어내라.
+enemy_flavor.texts_2.dr_priest,제사장의 입을 막으면 신도들은 망설인다. 술법은 못 쓰니 다가가면 그냥 늙은이다.
+enemy_flavor.texts_2.dr_wyvern,하늘에서 오니 창의 대열은 쓸모가 없다. 활로 떨어뜨려라. 떨어진 비룡은 그냥 큰 도마뱀이다.
+enemy_flavor.texts_2.dr_head,크게 숨을 들이쉬면 내뱉기 전에 때려서 막아라. 못 막으면 전원이 받아내게 된다.
+enemy_flavor.texts_2.dr_body,비늘이 두꺼워 잘게 베어 봐야 칼날만 닳는다. 무거운 한 방을 같은 곳에.
+enemy_flavor.texts_2.dr_tail,머리에서 멀다고 방심한 자를 뒤에서 후려친다. 맞은 팔은 올라가지 않는다. 꼬리 앞에는 갑옷 두꺼운 자를 둬라.
+enemy_flavor.texts_2.kg_footman,옆까지 감싸니 한 명씩 무너뜨리기 어렵다. 전체에 통하는 공격이나 감싸는 손이 닿지 않는 뒤를 노려라.
+enemy_flavor.texts_2.kg_pikeman,창끝이 두 번째 사람까지 닿는다. 앞의 두 명에게 방어를 돌려 둬라.
+enemy_flavor.texts_2.kg_crossbow,울타리 너머에서 감아올리고 있으니 다가가는 데 한 수가 든다. 쏘게 두기 전에 누군가를 보내라. 늦으면 맞을 자를 정해라.
+enemy_flavor.texts_2.kg_knight,"보통 공격으로는 갑옷에 흠집도 나지 않는다. 갑옷을 부수든 꿰뚫든, 둘 중 하나를 가진 자가 없다면 싸우지 마라. 있더라도 싸우지 않고 끝날 수 있다면 그게 좋다."
+enemy_flavor.texts_2.kg_drummer,북 박자가 이어지는 한 병사가 강해진다. 꼬마를 노리는 건 꺼림칙하다. 꺼리는 사이에 우리가 줄어든다.
+enemy_flavor.texts_2.kg_bannerman,왕의 깃발이 서 있는 동안 병사는 길을 비키지 않는다. 깃발을 쓰러뜨리거나 기수를 뒤에서 쏴라.
+enemy_flavor.texts_2.kg_marshal,원수가 손가락질하면 병사가 한 번 더 일한다. 앞의 병사를 아무리 쓰러뜨려도 손가락이 움직이는 한 마찬가지다. 멀리서 손가락을 잠재워라.
+enemy_flavor.texts_2.sp_tail,베어도 죽지 않는다. 조용해질 뿐이다. 잠재웠으면 다음으로 가라.
+enemy_flavor.texts_2.sp_heart,비늘 아래에서 울리는 소리에 맞춰 우리 손이 무거워지는 느낌이 든다. 기분 탓이라 믿고 싶다. 북소리가 멎을 때까지 계속 때려라.
+enemy_flavor.texts_2.sp_body,꽂힌 창의 숲은 앞서 온 용병단의 묘비다. 베고 또 베어도 아직 도중이다. 가까운 곳부터 베어라.
+enemy_flavor.texts_2.sp_neck,목이 들릴 때마다 땅이 흔들린다. 엎드려 있는 동안 잠재우면 머리는 들리지 않는다.
+enemy_flavor.texts_2.sp_head,목이 부풀면 독 숨을 뱉기 전에 쳐라. 금빛 눈이 이쪽을 보지도 않는 게 오히려 화가 난다.
+enemy_flavor.texts_2.sp_core,배 속에서는 멀고 가까움이 없다. 누구의 칼날이든 닿는다. 꾸물거리면 녹아 버린다. 밖에서 오는 옛 동료를 믿고 기다려라.
+enemy_flavor.texts_2.quest_hostage,인질은 적 뒤가 아니라 적 사이에 세워진다. 휩쓸면 말려든다. 한 명씩 노려서 쓰러뜨려라.
+enemy_flavor.texts_2.quest_pursuer,늘 대열 뒤를 노려 온다. 뒤에 약한 자를 두지 마라. 마을을 두 개 넘으면 포기하고 돌아간다.
+enemy_flavor.texts_2.duel_gottfried,자세를 다잡은 뒤의 일격이 무겁다. 크게 깎으면 바로 되받아친다. 깎으려면 조금씩이다.
+enemy_flavor.texts_2.duel_roderich,"외팔이지만 방어는 단단하다. 자세를 잡은 뒤의 찌르기는 사생결단이라, 그것만은 다 피할 수 없다."
+enemy_flavor.texts_2.bw_golden_corpse,종자들에게 방어를 나눠 준다. 종자를 먼저 무너뜨려도 황금 유해가 남아 있는 한 무덤은 잠잠해지지 않는다.
+enemy_flavor.texts_2.bw_martyr,한 번 쓰러뜨려도 주인을 위해 딱 한 번 더 일어난다. 일어났을 때의 몸은 절반도 남아 있지 않다.
+enemy_flavor.texts_2.ru_gatekeeper,톱니바퀴가 으르렁대기 시작하면 다음엔 전원을 휩쓴다. 으르렁대는 동안 세게 치면 멈춘다.
+enemy_flavor.texts_2.ru_stone_sentry,자잘한 상처는 돌이 흘려 낸다. 한 방에 크게 치는 편이 낫다.
+enemy_flavor.texts_2.ru_gear_ballista,고정식이라 움직일 수 없다. 뒤에 있는 자일수록 잘 노려진다.
+enemy_flavor.texts_2.old_raven,내버려 두면 동료 까마귀를 부른다. 부르기 전에 멀리 닿는 공격으로 떨어뜨려라.
+enemy_flavor.texts_2.young_bear,무거운 일격 뒤에는 방어가 허술하다. 얕은 상처를 내도 다 큰 곰만큼 화내지는 않는다.
+enemy_flavor.texts_2.toad_lord,독침은 전원에게 튄다. 오래 끌수록 독이 쌓인다. 독을 털어 낼 수단을 갖춰 둬라.
+enemy_flavor.texts_2.lynx_leader,첫 칼은 피한다. 회피를 무시하는 것이나 타수가 많은 공격으로 무너뜨려라.
+enemy_flavor.texts_2.snow_eagle,뒤의 자를 두 번 움켜쥔다. 뒤에 선 자에게도 방어를 돌려라. 하늘에 있는 동안은 멀리서만 닿는다.
+enemy_flavor.texts_3.peasant,"늙은 농부는 겨울이 해마다 길어진다고 한다. 할아버지의 할아버지 시절엔 이 근방에서도 보리를 두 번 거뒀다고. 아무도 믿지 않지만, 옛 밭이랑의 흔적은 확실히 산 위까지 이어져 있다."
+enemy_flavor.texts_3.watchman,마을 야경꾼은 정해진 길만 돈다. 옛 성벽 안쪽의 한 모퉁이만은 피해서 지나간다. 옛날 거기서 누군가 노래하는 걸 들었기 때문이라고 한다.
+enemy_flavor.texts_3.hunter,"요즘 산짐승이 마을로 내려온다고 사냥꾼들이 투덜댄다. 산이 우는 밤이 있고, 그다음 날 아침엔 짐승 발자국이 모두 같은 쪽을 향해 있다고 한다."
+enemy_flavor.texts_3.shieldbearer,방패 앞면에 집안마다 표식을 그리는 관습이 있다. 옛 전장에서 파낸 방패에는 어느 집안 것도 아닌 소용돌이 표식이 그려져 있었다고 한다.
+enemy_flavor.texts_3.militia,"마을 민병은 이단 사냥에도 동원된다. 몇 명을 잡았는지는 자랑하지만, 그들이 뭘 하던 자들이었냐고 물으면 입이 무거워진다. 노래했을 뿐이라고 말한 놈도 있었다."
+enemy_flavor.texts_3.ranger,엽병들 사이엔 숲속의 돌을 움직이지 말라는 전승이 있다. 이끼 아래에 글자 같은 새김이 있는 돌이다. 움직이면 그 겨울엔 사냥감이 잡히지 않는다고 한다.
+enemy_flavor.texts_3.footman,보병 고참은 제국 병사와 맞붙은 적이 있다고 한다. 저쪽 병사는 우리 기사보다 강한 기사가 이끌고 있었다고. 어디까지 사실인지는 술의 양에 달렸다.
+enemy_flavor.texts_3.spearman,영주의 창병은 옛 가도를 지키게 되어 있다. 누가 깔았는지 모르는 돌길이다. 천 년을 써도 깨지지 않으니 새로 길을 까는 사람이 없다.
+enemy_flavor.texts_3.archer,궁병들 사이에 옛 화살촉 이야기가 있다. 옛 무덤에서 나오는 화살촉은 녹슬지 않고 지금의 쇠보다 단단하다. 한 발로 갑옷 두 벌을 뚫었다고 들었다. 아무도 만드는 법을 모른다.
+enemy_flavor.texts_3.man_at_arms,중장보병의 갑옷은 부모에게서 자식으로 물려진다. 가장 오래된 한 벌은 이음매 세공을 지금의 대장장이가 흉내 낼 수 없다고 한다. 그 집안에서는 갑옷을 벗기 전에 짧은 노래를 하나 부르는 관습이 있다.
+enemy_flavor.texts_3.halberdier,도끼창의 갈고리는 원래 성벽을 오르는 자를 끌어내리기 위한 것이었다. 이 근방의 옛 성에는 벽 안쪽에까지 갈고리 자국이 있다. 안에서 나오는 무언가를 끌어당겨 되돌린 것처럼.
+enemy_flavor.texts_3.crossbowman,쇠뇌는 제국에서 건너온 물건이라고 한다. 제국의 쇠뇌는 감아올리지 않고 여러 발 쏠 수 있다고 들었다. 그런 게 있다면 용병 일은 끝이다.
+enemy_flavor.texts_3.knight,"북쪽의 옛 요새에 어느 집안 것도 아닌 문장이 새겨져 있다고 한다. 기사들은 그걸 보면 말없이 화제를 돌린다. 우리 젊은 놈이 물었더니, 모르는 게 낫다는 말만 들었다."
+enemy_flavor.texts_3.guard,왕도의 근위병은 이곳 근위병과는 딴판이라고 한다. 혼자서 병사 백 명을 상대하는 기사가 왕 곁에 여럿 있다. 변경의 영주들이 왕에게 거역하지 않는 건 그 때문이다.
+enemy_flavor.texts_3.marksman,명사수의 집에는 대대로 내려온 활이 걸려 있다. 가장 오래된 활은 무슨 나무인지 아무도 모른다. 시위를 걸면 겨울에도 손끝이 따뜻해진다고 한다.
+enemy_flavor.texts_3.plate_knight,판금을 두드릴 수 있는 대장장이는 변경에 셋뿐이다. 셋 모두 옛 나라 터에서 나온 쇳조각을 본보기로 삼는다고 한다. 본보기 쪽이 솜씨가 더 좋다고.
+enemy_flavor.texts_3.army_smith,종군 대장장이는 불탄 자리에서 옛 쇠붙이를 주워 녹인다. 가끔 녹지 않는 것이 섞여 있다. 두드려도 휘지 않고 불에 넣어도 붉어지지 않는다. 대장장이는 그걸 말없이 자루에 넣는다.
+enemy_flavor.texts_3.siege_bowman,"공성 쇠뇌는 성벽을 부수기 위한 물건이다. 하지만 이 근방의 옛 성벽은 공성 쇠뇌로도 깨지지 않는다. 누가 쌓았는지, 돌과 돌 사이에 종이 한 장도 들어가지 않는다."
+enemy_flavor.texts_3.thug,건달 대부분은 영주에게 밭을 빼앗긴 농부다. 밭은 이단의 마을이었다는 이유로 빼앗겼다. 이단이 무엇을 섬겼는지는 빼앗은 영주도 모른다.
+enemy_flavor.texts_3.thief,"도둑들 사이에 옛 나라의 보물 지도가 돌고 있다. 모두 가짜지만, 그려진 길만은 어느 지도나 같은 곳을 향한다. 북쪽, 가장 추운 곳이다."
+enemy_flavor.texts_3.brigand,산적이 쓰는 옛 은신처는 산 중턱의 동굴에 있다. 안은 묘하게 따뜻해서 겨울에도 얼지 않는다고 한다. 예전엔 더 따뜻했다고 늙은 산적은 말한다.
+enemy_flavor.texts_3.poacher,밀렵꾼은 영주의 숲 깊은 곳에 있는 돌 고리에는 다가가지 않는다. 고리 안에서는 짐승이 잠든 채 깨어나지 않는다고 한다. 재우고 있는 건지 잠들어 있는 건지는 모른다.
+enemy_flavor.texts_3.bandit_chief,노상강도 두목 대부분은 원래 병사다. 진 싸움 이야기를 시키면 꼭 같은 대목에서 이야기가 멈춘다. 땅이 흔들려서 양쪽 진영이 다 무너졌다고.
+enemy_flavor.texts_3.debt_collector,장부에는 옛 글자로 쓰인 쪽이 섞여 있다. 천 년 전의 빚이 적혀 있다는 소문이다. 누구에게 갚으면 되는지는 장부에도 적혀 있지 않다.
+enemy_flavor.texts_3.deserter,탈영병 대부분은 이단 사냥 부대에서 도망쳐 왔다. 사냥한 마을에서 무엇을 보았는지는 말하지 않는다. 다만 밤이 되면 아무도 모를 노래를 흥얼거린다.
+enemy_flavor.texts_3.robber_knight,도적 기사의 가문을 거슬러 올라가면 대개 오래된 집안에 닿는다. 옛 나라가 무너진 뒤 그 터를 처음 다스린 집안들이다. 가문의 이름과 함께 열어서는 안 되는 상자를 하나 물려받았다고 한다.
+enemy_flavor.texts_3.raider,북방민의 말로는 바다 건너 나라도 해마다 겨울이 길어지고 있다고 한다. 보리가 안 나서 바다를 건넌다. 오는 이유는 이쪽 농부가 산을 내려오는 이유와 같다.
+enemy_flavor.texts_3.shield_warrior,"둥근 방패 한가운데의 쇠 장식은 북쪽에선 액막이라고 한다. 그려진 건 제 꼬리를 무는 짐승이다. 무슨 짐승이냐고 물으면 북쪽 놈들은 모른다, 예전부터 그랬다고 한다."
+enemy_flavor.texts_3.axe_thrower,북쪽 도끼의 날에는 가는 홈이 파여 있다. 홈의 무늬는 집안마다 다른 노래의 가락이라고 한다. 도끼를 던질 때 그 가락을 흥얼거린다. 맞으면 가락이 끝난다.
+enemy_flavor.texts_3.bearskin,"곰가죽 전사들은 곰을 흉내 내는 거라고 한다. 곰은 겨울 동안 잠들었다가 봄에 깨어난다. 무엇을 흉내 내냐고 물으니, 잠드는 것은 언젠가 깨어난다고만 대답했다."
+enemy_flavor.texts_3.skald,"음유시인의 옛 노래 중에 바다 건너가 아니라 이쪽 땅을 노래한 것이 있다. 옛날 이 땅엔 겨울 없는 나라가 있었고, 왕들은 밤마다 같은 노래를 불렀다고. 북쪽 놈들도 뜻은 모른다."
+enemy_flavor.texts_3.horn_blower,뿔피리는 큰 짐승의 뿔로 만든다. 북쪽 해안엔 어느 짐승 것인지 모를 집채만 한 뼈가 밀려오기도 한다고 한다. 그 뼈로 만든 뿔피리는 불면 땅이 운다.
+enemy_flavor.texts_3.huscarl,친위병은 수령이 죽으면 자기도 죽을 때까지 싸운다. 북쪽에선 그게 명예다. 우리 용병에게 같은 걸 바라 봐도 아무도 안 듣는다. 들어 줘도 곤란하다.
+enemy_flavor.texts_3.jarl,수령은 바다 건너 왕에게 따뜻한 땅을 빼앗아 오라는 말을 듣고 왔다고 한다. 와 보니 여기도 추웠다. 수령은 말이 다르다며 화를 냈다고 한다.
+enemy_flavor.texts_3.zealot,"광신도의 노래를 받아 적은 수도사가 있다. 말이 오래되어 절반도 읽지 못했다. 읽은 절반은 잠들어라, 잠들어라, 아직 이르다, 의 반복이었다고 한다."
+enemy_flavor.texts_3.flagellant,고행자는 자기 고통을 누군가에게 바치는 거라고 한다. 바쳐진 고통으로 무언가가 조용해진다고. 무엇이냐고 물어도 대답하지 않는다.
+enemy_flavor.texts_3.herb_woman,약초 여인의 노래는 어느 소절에서 반드시 목소리를 낮춘다. 거기서 목청을 높이면 땅이 흔들리기 때문이라고 할머니는 손주에게 가르친다고 한다. 손주는 웃는다. 할머니는 웃지 않는다.
+enemy_flavor.texts_3.altar_guard,"공물 구덩이는 모두 깊다. 돌을 떨어뜨려도 소리가 돌아오지 않는다. 구덩이 가장자리는 겨울에도 서리가 내리지 않고, 손을 대면 은은하게 따뜻하다고 한다."
+enemy_flavor.texts_3.witch,숲의 마녀는 영주들이 이단을 사냥하기 시작한 뒤로 기분이 나쁘다고 한다. 사람들의 다툼엔 신경 쓰지 않을 자가 무엇을 걱정하는 걸까. 물으러 간 자는 돌아오지 않았다.
+enemy_flavor.texts_3.high_priest,"사제들은 천 년 동안 같은 절차를 지켜 왔다. 절차의 의미는 진작 잊혔다. 그래도 지켜 온 건, 그만두었을 때 무슨 일이 일어나는지만은 전해졌기 때문이다."
+enemy_flavor.texts_3.wolf,늑대 무리가 겨울도 아닌데 마을 근처에서 운다. 사냥꾼은 산속이 우는 밤엔 늑대도 잠들지 못한다고 한다.
+enemy_flavor.texts_3.boar,멧돼지가 파헤친 흙에서 옛 기와가 나오기도 한다. 굽는 법이 지금과 달라서 두드리면 종 같은 소리가 난다.
+enemy_flavor.texts_3.great_eagle,큰 독수리의 둥지는 옛 탑 위에 있다. 누가 지었는지 모르는 창문 없는 탑이다. 안에 들어간 자는 없다. 입구도 없기 때문이다.
+enemy_flavor.texts_3.giant_spider,큰 거미는 땅의 갈라진 틈에서 나왔다고 한다. 틈은 최근 몇 년 사이에 늘었다. 안은 따뜻해서 거미는 거기서 겨울을 났던 모양이다.
+enemy_flavor.texts_3.dire_wolf,큰 늑대를 잡으면 털 밑에서 오래된 상처가 발견되는 일이 많다. 늑대끼리의 상처가 아니다. 무언가 큰 것에게 산에서 쫓겨난 것이다.
+enemy_flavor.texts_3.bison,들소 무리는 해마다 같은 길을 건넌다. 그 길 밑에는 옛 돌길이 묻혀 있다. 들소 쪽이 사람보다 길을 기억하고 있다.
+enemy_flavor.texts_3.great_stag,큰뿔사슴이 뿔이 빠지는 계절을 틀리게 되었다고 사냥꾼은 말한다. 봄과 겨울의 경계를 짐승도 모르게 된 것이다.
+enemy_flavor.texts_3.resin_boar,송진 늙은 멧돼지는 따뜻한 진흙에 몸 담그기를 좋아한다. 변경에 겨울에도 얼지 않는 진흙늪이 몇 군데 있다. 거기 몸을 담근 멧돼지는 백 년을 산다고 한다.
+enemy_flavor.texts_3.bear,곰이 겨울잠 굴에서 쫓겨나고 있다. 굴 바닥이 흔들려서 잠들어 있을 수 없게 되었다고 한다.
+enemy_flavor.texts_3.man_eater,식인 곰이 나오는 건 꼭 옛 무덤이 있는 산이다. 무덤이 열린 뒤로 나오게 되었다고 마을 사람들은 말한다. 곰이 무엇을 파고 있었는지는 아무도 확인하러 가지 않는다.
+enemy_flavor.texts_3.goblin,고블린이 살던 동굴은 산속의 묘하게 따뜻한 곳에 있었다. 동굴이 무너진 건 산이 몸을 뒤척였기 때문이라고 고블린 스스로 말했다고 한다. 어떻게 물어봤는지는 모른다.
+enemy_flavor.texts_3.goblin_archer,고블린의 화살통에 옛 뼈 패가 들어 있을 때가 있다. 부적인 모양이다. 읽을 줄 아는 자에게 보여 주니 옛 나라의 숫자 세기 노래라고 했다.
+enemy_flavor.texts_3.orc,오크는 산 위에서 살던 시절 이야기를 한다. 옛날의 산은 겨울에도 풀이 났다고 한다. 오크의 옛날이 얼마나 옛날인지는 모른다.
+enemy_flavor.texts_3.scrap_orc,고철 오크의 몸에 가끔 낯선 쇠붙이가 박혀 있다. 녹슬지 않고 이음매도 보이지 않는다. 본인은 산에서 주웠다고만 한다.
+enemy_flavor.texts_3.maul_orc,큰 망치 오크는 산의 바위를 깨서 길을 내는 역할을 했다고 한다. 깬 바위 속에서 가끔 따뜻한 돌이 나왔다. 지니고 있으면 겨울밤에도 잘 수 있었다고 한다.
+enemy_flavor.texts_3.orc_crusher,분쇄자의 큰 망치 머리는 옛 기둥의 파편이라고 한다. 무슨 기둥인지는 모르지만 오크가 두드려도 깨지지 않는다.
+enemy_flavor.texts_3.troll,트롤은 산속에서 오래 잠들어 있었다고 한다. 트롤이 내려온 해에는 꼭 땅이 흔들린다. 무슨 일이 일어나기 전에 도망쳐 온 거라고 산사람들은 말한다.
+enemy_flavor.texts_3.rotting_corpse,묘지의 흙이 갈라지는 건 아래에서 밀어 올리기 때문이라고 묘지기는 말한다. 죽은 자가 스스로 나오는 게 아니다. 땅 밑에서 무언가가 움직이고 있는 거라고.
+enemy_flavor.texts_3.skeleton,해골병의 검은 대개 오래되었다. 너무 오래되어 지금의 대장장이는 어느 나라 것인지 모른다. 코등이의 무늬는 소용돌이치는 무언가의 형상이다.
+enemy_flavor.texts_3.skeleton_archer,해골 궁병은 살아 있던 시절의 버릇을 기억하고 있다. 화살을 메기기 전에 북쪽을 향해 고개를 숙인다. 북쪽에 무엇이 있었는지는 뼈에게 물어도 대답하지 않는다.
+enemy_flavor.texts_3.necromancer,사령술사는 사람보다 오래 산다. 옛 나라가 무너진 밤을 기억하는 자도 있다고 한다. 그 이야기를 물으면 술사들은 웃는다. 무너진 게 아니라 떨어진 거라고.
+enemy_flavor.texts_3.wraith,망령은 옛 전장을 돌아다닌다. 어느 전장인지 조사한 자가 있다. 모두 지금의 영주들이 이단을 사냥한 장소였다.
+enemy_flavor.texts_3.wailing_woman,통곡하는 여인은 자장가를 부를 때가 있다. 노래 도중에 꼭 울음을 터뜨린다. 끝까지 부르지 못한 자의 노래인지도 모른다.
+enemy_flavor.texts_3.rusted_armor,녹슨 갑주의 가슴에는 어느 집안 것도 아닌 문장이 남아 있다. 북쪽 요새에 새겨진 문장과 같다고 말하는 자도 있다.
+enemy_flavor.texts_3.bone_heap,"뼈무덤 파수꾼이 지키는 무덤에는 사람 뼈 외에 큰 비늘이 한 장 묻혀 있었다고 한다. 방패만 한 크기에, 두드리면 종소리가 났다고."
+enemy_flavor.texts_3.barrow_warrior,무덤 전사의 부장품에는 지금은 만들 수 없는 물건이 섞여 있다. 주인은 그걸 지닌 채 잠들기를 택했다. 깨어난 건 본인의 바람이 아니었으리라.
+enemy_flavor.texts_3.barrow_lord,"무덤 주인의 묘비에는 자기 이름보다 먼저 무언가에 대한 사죄가 새겨져 있다. 읽을 수 있는 자는 없다. 사죄의 말인 걸 아는 건, 같은 모양의 글자가 어느 무덤에나 있기 때문이다."
+enemy_flavor.texts_3.vampire,흡혈귀는 사람이 마법을 쓰지 못하는 걸 딱하게 여긴다고 한다. 옛 나라 사람들도 쓰지 못했다고. 그래도 마법보다 큰 것을 만들었다고.
+enemy_flavor.texts_3.bb_scout,"흑기단의 척후는 변경의 지도를 갖고 있다. 옛길과 새 길이 모두 그려져 있다. 옛길 쪽이 곧고, 어디에도 무너진 곳이 없다."
+enemy_flavor.texts_3.bb_scout_chief,랄프는 원래 영주의 사냥꾼이었다. 영주의 숲에서 이단의 마을을 찾아낸 것도 랄프라고 한다. 그 뒤로 마을의 노래가 귀에서 떠나지 않는다고.
+enemy_flavor.texts_3.bb_soldier,흑기단 병사의 마을에선 몇 년째 보리가 여물지 않는다. 흙이 식어서 뿌리가 내리지 않는 것이다. 마을 노인은 흙 밑이 식었다고 말한다고 한다.
+enemy_flavor.texts_3.bb_crossbow,흑기단으로 흘러든 쇠뇌병 대부분은 이단 사냥 부대에 있었다. 사냥하는 쪽에서 사냥당하는 쪽으로. 어느 쪽에 있어도 배는 고프다.
+enemy_flavor.texts_3.bb_veteran,흑기단의 고참은 제국의 전쟁에도 나갔다고 한다. 제국의 기사는 혼자서 언덕 하나를 무너뜨렸다고. 고참은 그걸 보고 용병이 되었다며 웃는다. 이길 수 없는 상대 밑에서는 일하지 않는 게 상책이라고.
+enemy_flavor.texts_3.bb_bannerman,볼프의 검은 깃발은 원래 하얬다고 한다. 이단의 마을을 태운 밤의 그을음으로 검어졌다. 볼프는 그 뒤로 깃발을 빨지 않았다.
+enemy_flavor.texts_3.bb_captain,게르하르트는 영주들이 이단을 사냥하기 시작한 해에 영주의 병사를 그만두었다. 이유는 말하지 않는다. 다만 사냥 뒤로 땅이 흔들리는 밤이 늘었다고 딱 한 번 흘렸다고 한다.
+enemy_flavor.texts_3.gs_forest_wolf,숲늑대는 녹색 피부에게 길들여지기 전엔 산 위의 숲에 있었다. 그 숲은 땅이 갈라져 절반이 골짜기로 가라앉았다고 한다.
+enemy_flavor.texts_3.gs_wolf_master,스나그는 늑대의 말을 안다고 한다. 늑대들은 산 밑바닥이 시끄러워 잠을 못 잔다고 말하고 있다고.
+enemy_flavor.texts_3.gs_wolf_rider,늑대 기수는 무너진 산에서 가장 먼저 도망친 녀석들이다. 늑대의 코가 땅이 갈라지기 전에 그걸 맡았다고 한다.
+enemy_flavor.texts_3.gs_berserker,광전사가 씹는 풀은 옛 유적 주변에서만 자란다. 그 풀은 겨울에도 시들지 않는다고 한다.
+enemy_flavor.texts_3.gs_shaman,주술사는 뼈를 울려 땅의 기분을 살핀다. 요즘은 아무리 울려도 땅이 대답하지 않는다고 한다. 뭔가 다른 일로 바쁜 모양이다.
+enemy_flavor.texts_3.gs_warchief,"그룸은 무리에서 가장 먼저 산을 내려왔다. 뒤를 돌아보지 않은 건, 돌아보면 산이 무너지는 게 보였기 때문이라고 한다."
+enemy_flavor.texts_3.gs_warlord,대족장은 산속의 더 깊은 곳에서 왔다고 한다. 거기는 예부터 땅 밑이 따뜻해서 녹색 피부는 겨울을 모르고 살았다. 그 따뜻함이 어느 해부터 빠져나갔다.
+enemy_flavor.texts_3.ud_dug_corpse,파헤쳐진 시체 중엔 이단으로 심판받은 자가 많다고 묘지기는 말한다. 심판받은 자들은 죽기 전에 아직 이르다고 말을 남겼다고 한다.
+enemy_flavor.texts_3.ud_bell_ringer,종지기의 종은 옛 절에서 도둑맞은 물건이다. 원래는 새벽에 울려 무언가에게 아침을 알리는 종이었다고 한다. 거꾸로 울리면 깨워선 안 될 것까지 깨어난다.
+enemy_flavor.texts_3.ud_corpse,시체병의 갑옷엔 지금 영주들의 문장이 남아 있는 것도 있다. 이단 사냥 부대에 있던 병사다. 사냥한 자도 사냥당한 자도 같은 대열에서 걷고 있다.
+enemy_flavor.texts_3.ud_archer,"해골 사수는 쏘기 전에 하늘을 올려다본다. 살아 있던 시절, 별을 읽고 쏘는 사수가 있었다고 한다. 지금 하늘엔 그 시절과 다른 별이 떠 있는 모양이다."
+enemy_flavor.texts_3.ud_headless,목 없는 기사의 갑옷은 옛 나라 기사의 것이다. 옛 나라에도 무시무시한 기사가 있었던 모양이다. 그 기사들로도 나라가 떨어지는 건 막지 못했다.
+enemy_flavor.texts_3.ud_acolyte,모르그는 죽은 자의 왕을 섬긴 지 천 년이 된다고 한다. 왕이 잠든 동안에도 무덤 입구에서 기다렸다. 왕을 깨운 건 모르그가 아니라고 모르그 자신이 말한다.
+enemy_flavor.texts_3.ud_king,죽은 자의 왕은 깨어났을 때 맨 먼저 북쪽을 보았다고 한다. 그리고 아직 이르다고 말했다. 그러고 나서 가신들을 깨우기 시작했다.
+enemy_flavor.texts_3.dr_cultist,용의 신도는 옛 신 대신 용을 섬기게 된 자들이다. 옛 신은 잠만 자고 아무것도 하지 않는다고. 용은 적어도 깨어 있다.
+enemy_flavor.texts_3.dr_priest,용의 제사장은 용이 깨어난 게 자기들의 기도 덕분이라고 한다. 용 쪽은 그렇게 생각하지 않을 것이다. 용도 땅의 흔들림에 깨어난 것이다.
+enemy_flavor.texts_3.dr_wyvern,어린 비룡은 늙은 용이 깨어나는 데 맞춰 산의 둥지에서 나왔다. 둥지의 알은 몇백 년 동안 부화하지 않았다고 한다. 갑자기 따뜻해졌다고 알을 본 자는 말했다.
+enemy_flavor.texts_3.dr_head,늙은 용은 옛 나라가 번성하던 시절부터 살아 있다고 한다. 용은 그 나라 사람들을 싫어했다. 자기보다 큰 것을 만들려 했기 때문이다.
+enemy_flavor.texts_3.dr_body,용 몸통의 비늘 아래에 오래된 흉터가 있다. 검의 상처가 아니다. 무언가 훨씬 큰 것에게 감겼던 자국 같았다.
+enemy_flavor.texts_3.dr_tail,용의 꼬리는 잠든 동안에도 움직이고 있었다고 한다. 산마을은 꼬리가 움직일 때마다 흔들렸다. 흔들림이 용 탓만은 아니라는 걸 안 건 용이 깨어난 뒤였다.
+enemy_flavor.texts_3.kg_footman,왕국의 보병은 변경에 오는 게 처음이라고 한다. 도성에선 변경은 춥기만 한 시골이라고 들었다. 와 보니 춥기만 한 게 아니란 걸 알았다고 한다.
+enemy_flavor.texts_3.kg_pikeman,장창병은 변경의 영주들을 감시하러 왔다고 한다. 왕은 영주들이 멋대로 무언가를 사냥하고 있다고 듣고 화가 난 모양이다. 무엇을 사냥했는지는 왕도 모를 거라고 병사들은 말한다.
+enemy_flavor.texts_3.kg_crossbow,왕국의 쇠뇌병은 화살에 왕의 인장을 새겨 넣는다. 누구의 화살에 죽었는지 나중에 세기 위해서다. 변경에선 셀 사람이 없어 인장만 들판에 남는다.
+enemy_flavor.texts_3.kg_knight,근위 기사는 왕에게서 분부를 하나 받았다고 한다. 변경의 북쪽에는 다가가지 말라는 분부다. 왜인지는 왕도 모른다. 왕의 아버지도 몰랐다.
+enemy_flavor.texts_3.kg_drummer,고수 꼬마는 도성의 고아라고 한다. 북 치는 법은 옛 군대의 박자다. 천 년 전의 군대도 같은 박자로 걸었던 모양이다.
+enemy_flavor.texts_3.kg_bannerman,왕의 문장은 원래 옛 나라의 문장을 베낀 것이라는 소문이 있다. 왕가는 그걸 인정하지 않는다. 문장 한가운데의 고리가 무엇을 나타내는지도 말하지 않는다.
+enemy_flavor.texts_3.kg_marshal,원수는 변경의 북쪽에 왕이 모르는 무언가가 있다고 생각한다. 그걸 손에 넣으면 제국에도 이길 수 있다고. 손에 넣을 수 있는 것인지는 생각하지 않는 모양이다.
+enemy_flavor.texts_3.sp_tail,꼬리 끝의 비늘에 옛 글자가 새겨져 있었다. 새긴 자가 있었던 것이다. 뱀이 아직 사람 손이 닿는 크기였던 시절에.
+enemy_flavor.texts_3.sp_heart,가장 굵은 몸통의 비늘엔 이끼가 끼고 나무가 뿌리를 내리고 있었다. 그 위에 옛날엔 밭이 있었는지도 모른다. 누군가 여기서 살았다.
+enemy_flavor.texts_3.sp_body,등의 비늘에 옛 돌계단의 흔적이 있었다. 올라간 끝에 무엇이 있었는지는 이제 모른다. 돌계단은 등이 뒤척였을 때 절반이 골짜기로 떨어져 있었다.
+enemy_flavor.texts_3.sp_neck,목 비늘의 이음매에서 따뜻한 숨이 새어 나오고 있었다. 북쪽의 얼어붙은 땅 한가운데에서 여기만 눈이 녹아 있었다.
+enemy_flavor.texts_3.sp_head,엎드린 머리 앞에 옛 제단이 늘어서 있었다. 공물 그릇은 모두 비어 있었다. 마지막으로 바친 게 누구인지는 그릇에 적혀 있지 않다.
+enemy_flavor.texts_3.sp_core,심장의 맥박에 맞춰 어디선가 노래가 들리는 것 같았다. 이단의 무리가 부르던 그 노래다. 뱀은 그걸 들으며 잠들어 있었던 걸까.
+enemy_flavor.texts_3.quest_hostage,"구해 준 상인은 고맙다며 떠났다. 세 마을 앞에서 같은 상인이 또 묶여 있었다는 소문을 들었다. 어지간히 운이 없는 건지, 무언가를 나르고 있는 건지."
+enemy_flavor.texts_3.quest_pursuer,자객의 품에 고용주의 이름은 없었다. 선금 영수증만 들어 있었다. 액수는 우리가 받은 돈보다 많았다.
+enemy_flavor.texts_3.duel_gottfried,투기장의 흙은 20년 치 밟혀 단단해져 있었다. 고트프리트는 패배한 상대의 이름을 전부 기억한다고 한다. 기억하지 못하는 건 자기가 이긴 횟수뿐이다.
+enemy_flavor.texts_3.duel_roderich,로데리히는 고트프리트에게 딱 한 번 진 적이 있다. 팔을 잃은 건 그다음 전투였다고 한다.
+enemy_flavor.texts_3.bw_golden_corpse,유해의 입에 금화가 한 닢 물려 있었다. 뱃삯으로 쓰려던 것이리라. 건너지 못한 모양이다.
+enemy_flavor.texts_3.bw_martyr,종자의 뼈는 모두 주인의 유해 쪽을 향해 쓰러져 있었다. 끝까지 등을 보이지 않았다.
+enemy_flavor.texts_3.ru_gatekeeper,부서진 문지기의 가슴 안쪽에서 작은 톱니바퀴가 아직 돌고 있었다. 멈추는 법은 아무도 몰랐다.
+enemy_flavor.texts_3.ru_stone_sentry,파수병의 발바닥에 글자가 새겨져 있었다. 읽을 수 있는 자는 없다. 소용돌이치는 듯한 글자였다.
+enemy_flavor.texts_3.ru_gear_ballista,쇠뇌의 화살은 쇠도 나무도 아니었다. 주워 온 자의 말로는 가볍고 차가웠다고 한다.
+enemy_flavor.texts_3.old_raven,"늙은 큰까마귀의 둥지엔 빛나는 것들만 모여 있었다. 반지, 단추, 부러진 박차. 주인은 모두 전장에서 쓰러진 자들이었다."
+enemy_flavor.texts_3.young_bear,어린 곰이 마을로 내려오는 건 산속에 큰 곰이 있기 때문이다. 쫓겨난 어린 놈이 배를 곯고 있다.
+enemy_flavor.texts_3.toad_lord,마을의 노인은 저 늪의 주인을 어릴 적부터 알았다고 한다. 그때부터 이미 주인이었다고.
+enemy_flavor.texts_3.lynx_leader,무리 우두머리의 얼굴 상처는 사람 칼날의 자국이었다. 한 번 사람에게 졌다. 그래서 사람의 등을 노린다.
+enemy_flavor.texts_3.snow_eagle,설산의 큰 독수리가 산기슭까지 내려오는 해엔 겨울이 길다. 산 위에서 무언가가 사냥감을 두고 다투고 있다고 한다.
+enemy_flavor.crowns.armored,전장에서 주워 모은 쇠를 남김없이 껴입고 있다.
+enemy_flavor.crowns.giant,보통의 두 배는 된다. 밀어도 당겨도 꿈쩍하지 않는다.
+enemy_flavor.crowns.tenacious,벤 줄 알았던 상처가 다시 보면 벌써 말라 있다.
+enemy_flavor.crowns.wary,공격하기 전에 먼저 몸을 굳힌다. 오래 살아온 부류다.
+enemy_flavor.crowns.nimble,맞혔다 싶은 첫 칼이 꼭 허공을 가른다.
+enemy_flavor.crowns.unyielding,죽었어야 할 일격을 받고도 아직 서 있다.
+enemy_flavor.crowns.frenzied,오래 끌수록 눈이 풀려 간다. 빨리 끝내라.
+enemy_flavor.crowns.venomous,칼날에 무언가를 발랐다. 스친 상처라도 뒤끝이 남는다.
+enemy_flavor.crowns.thorny,갑옷 전체에 못을 박아 두었다. 때린 쪽이 피를 흘린다.
+enemy_flavor.crowns.sundering,갑옷의 이음매와 고정쇠만 골라 내리친다.
+enemy_flavor.crowns.cunning,앞의 방패엔 신경 쓰지 않는다. 뒤의 약한 자부터 처리한다.
+enemy_flavor.crowns.sweeping,무기가 길고 휘두름이 크다. 둘을 한꺼번에 휩쓴다.
+enemy_flavor.crowns.flurry,한 방은 가볍지만 손이 멈추지 않는다. 횟수로 깎아 온다.
+enemy_flavor.crowns.commanding,이놈이 고함치면 주위의 움직임이 바뀐다. 먼저 입을 막아라.
+enemy_flavor.crowns.vanguard,이름도 신호도 기다리지 않는다. 알아챘을 땐 이미 맞고 있다.
+enemy_flavor.crowns.bounty,목에 돈이 걸려 있다. 강하지는 않다. 다만 비싸다.
+enemy_flavor.crowns.thick,가죽이든 살이든 아무튼 두껍다. 가벼운 칼날은 통하지 않는다.
+enemy_flavor.crowns.shield_split,들고 있는 방패 한가운데를 곧장 꿰뚫어 온다. 방패는 몇 장이 있어도 모자란다.
+enemy_flavor.crowns.stunning,투구 위로 머리를 노려 내리친다. 죽지는 않는다. 다만 한동안 자기 이름도 떠올리지 못한다.
+enemy_flavor.mirror_text,예전의 당신의 용병단. 같은 사냥감을 쫓아 먼저 와 있었다. 솜씨는 잘 알고 있다.
