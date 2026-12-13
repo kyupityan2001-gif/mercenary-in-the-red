@@ -355,6 +355,7 @@ func _build_ui() -> void:
 		title_gap.add_theme_constant_override("shadow_outline_size", 6)
 	menu.add_child(title_gap)
 	var gap:= Control.new()
+	gap.name = "MenuGap"
 	gap.custom_minimum_size.y = 10
 	menu.add_child(gap)
 	start_button = _make_menu_button(L.t("ui.title.start"), _on_start_pressed)
@@ -376,8 +377,6 @@ func _build_ui() -> void:
 
 	var records_button:= _make_menu_button(Renown.heading(), _on_records_pressed)
 	records_button.name = "RecordsButton"
-	records_button.clip_text = true
-	records_button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	menu_grid.add_child(records_button)
 
 	var codex_button:= _make_menu_button(L.t("ui.title.base"), _on_base_pressed)
@@ -409,13 +408,45 @@ func _build_ui() -> void:
 	fame_corner.offset_top = 14
 	add_child(fame_corner)
 
+	_keep_menu_above_credit.call_deferred(row, menu_grid, credit, title_label)
 	_build_options()
+
+
+# フォントの表記が長い言語では、表記がボタンに重ならないようメニュー全体を上へずらす
+func _keep_menu_above_credit(row: Control, menu_grid: Control, credit: Control, title_label: Control) -> void:
+	for i in 2:
+		await get_tree().process_frame
+	if not is_instance_valid(row) or not is_instance_valid(credit):
+		return
+	var overlap:= menu_grid.get_global_rect().end.y + 6.0 - credit.get_global_rect().position.y
+	if overlap <= 0.0:
+		return
+	# まず題字とボタンの間の空きを詰める（空の副題の行と、すき間）
+	var menu:= menu_grid.get_parent() as VBoxContainer
+	var title_gap:= menu.get_node_or_null("TitleGap") as Label
+	var gap:= menu.get_node_or_null("MenuGap") as Control
+	var saved:= 0.0
+	if gap != null and overlap > 0.0:
+		saved += gap.size.y + menu.get_theme_constant("separation")
+		gap.visible = false
+	if title_gap != null and title_gap.text.strip_edges() == "" and overlap - saved > 0.0:
+		saved += title_gap.size.y + menu.get_theme_constant("separation")
+		title_gap.visible = false
+	# 縮めた分の半分だけ下端が上がる（真ん中寄せのため）
+	overlap -= saved / 2.0
+	# 残りは全体を上げる。ただし題字が右上の名声の表示に届かない範囲で
+	if is_instance_valid(fame_corner):
+		overlap = minf(overlap, title_label.get_global_rect().position.y + saved / 2.0 - fame_corner.get_global_rect().end.y - 4.0)
+	if overlap > 0.0:
+		row.offset_bottom -= overlap * 2.0
 
 
 func _make_menu_button(text: String, on_pressed: Callable) -> Button:
 	var button:= UI.make_button(text, hover_sound)
 	button.custom_minimum_size = MENU_BUTTON_SIZE
 	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	# 長い言葉（英語など）でもボタンの幅からはみ出さないよう、文字を小さくするか2行にする
+	UI.fit_button(button, 20, 18, true)
 	button.pressed.connect(on_pressed)
 	return button
 

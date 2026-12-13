@@ -7,7 +7,7 @@ renown.rank.veteran.word,"歴戦の",Veteran
 renown.rank.legend.word,"伝説の",Legendary
 renown.rank.myth.word,"神話の",Mythic
 renown.rank.gods.word,"神々の",Godly
-renown.heading,"{word} 団の記録",Records of the {word} Company
+renown.heading,"{word} 団の記録",{word} Company Records
 renown.next,"次の呼び名「{word}」まで あと {left}点","{left} pts to the next title ""{word}"""
 renown.next_top,"いちばん上の呼び名",The highest title
 renown.subtitle.legend,"― 伝説の団 ―",— The Legendary Company —

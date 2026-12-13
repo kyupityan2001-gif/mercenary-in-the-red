@@ -773,7 +773,17 @@ static func font_credit() -> String:
 	for id in TITLE_FONTS:
 		titles.append(_credit_item(id, TITLE_FONTS[id]))
 	titles.append(_credit_item(EN_TITLE_FONT["id"], EN_TITLE_FONT))
-	return L.t("ui.credit.text", { "body": _credit_item("", BODY_FONTS[body_choice]), "symbols": _credit_item("", SYMBOL_FONT_INFO) + L.t("ui.credit.sep") + _credit_item("", HANGUL_FONT_INFO) + L.t("ui.credit.sep") + _credit_item("", HAN_SC_FONT_INFO),
+	# 作者が同じ字はまとめて「Noto Sans JP、Noto Sans KR、Noto Sans SC（Adobe、Google）」のように短く書く
+	var body: Dictionary = BODY_FONTS[body_choice]
+	var same: PackedStringArray = [body["name"]]
+	for info in [HANGUL_FONT_INFO, HAN_SC_FONT_INFO]:
+		if info["author"] == body["author"]:
+			same.append(info["name"])
+	var symbols:= _credit_item("", SYMBOL_FONT_INFO)
+	for info in [HANGUL_FONT_INFO, HAN_SC_FONT_INFO]:
+		if info["author"] != body["author"]:
+			symbols += L.t("ui.credit.sep") + _credit_item("", info)
+	return L.t("ui.credit.text", { "body": _credit_item("", { "name": L.t("ui.credit.sep").join(same), "author": body["author"] }), "symbols": symbols,
 		"titles": L.t("ui.credit.sep").join(titles) })
 
 
