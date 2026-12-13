@@ -26,11 +26,16 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 	Battle.new_run(String(team_view["origin"]), int(team_view["difficulty"]))
 	var mult:= int(BetData.cfg("hp_multiplier", 3))
 	var party: Array[Merc] = []
-	for member in team_view.get("members", []):
-		var merc:= BetData.merc_of(member)
+	var members: Array = team_view.get("members", [])
+	for i in members.size():
+		var merc:= BetData.merc_of(members[i])
 		merc.bonus_max_hp += merc.max_hp * (mult - 1)
 		merc.max_hp = merc.type_max_hp() + merc.bonus_max_hp
-		merc.hp = merc.max_hp
+		# 減った HP と装甲は前の試合から持ち越す（状態は、作り直した傭兵なので毎試合消えている）
+		var now:= BetData.member_state(i, merc.max_hp, merc.max_armor())
+		merc.hp = int(now["hp"])
+		merc.set_lost(merc.max_armor() - int(now["armor"]))
+		merc.armor = int(now["armor"])
 		party.append(merc)
 	Battle.party = party
 	Tally.enroll(party, true)
@@ -76,6 +81,11 @@ static func stage_text(info: Dictionary) -> String:
 # 戦闘が終わったとき（battle.gd の _finish_battle から呼ぶ）
 static func finish(battle: Node, won: bool, info: Dictionary) -> void:
 	wake_guard = {}
+	var states: Array = []
+	for merc in battle.start_order:
+		states.append({ "hp": 0 if merc.is_dead() else maxi(merc.hp, 0), "armor": clampi(merc.armor, 0, merc.max_armor()),
+			"max_hp": merc.max_hp, "max_armor": merc.max_armor() })
+	BetData.store_party(states)
 	after_fight(won, int(info.get("pay", 0)))
 	SaveGame.erase()
 	BattleSeed.clear()
@@ -92,8 +102,12 @@ static func finish(battle: Node, won: bool, info: Dictionary) -> void:
 # 結果を記録して、受付嬢の台詞を用意する
 static func after_fight(won: bool, pay: int) -> void:
 	BetData.note_result(won, pay)
+	# 勝っても負けても、試合のあとは HP と装甲を少し回復する
+	BetData.recover_between()
 	var left:= int(BetData.cfg("loss_cap", 3)) - BetData.losses()
 	BetData.last_line = L.t("ui2.bet.line_won", { "pay": pay }) if won else L.t("ui2.bet.line_lost", { "n": maxi(left, 0) })
+	if BetData.run().has("bonus"):
+		BetData.last_line += "\n" + L.t("ui2.bet.line_bonus", { "gold": BetData.run()["bonus"] })
 
 
 # ---------------------------------------------------------------- 起き上がり耐性

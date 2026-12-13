@@ -139,6 +139,7 @@ func _member_rows(face: Panel, team_view: Dictionary, top: float, hp_bar: bool, 
 	var members: Array = team_view.get("members", [])
 	var row_h:= 52.0 if members.size() <= 5 else maxf(40.0, 280.0 / members.size())
 	var mult:= int(BetData.cfg("hp_multiplier", 3))
+	var recovered:= BetData.take_recovered() if hp_bar else 0
 	for i in members.size():
 		var member: Dictionary = members[i]
 		var merc:= BetData.merc_of(member)
@@ -159,15 +160,37 @@ func _member_rows(face: Panel, team_view: Dictionary, top: float, hp_bar: bool, 
 			UI2.add(row, mark, 218, -6, 50, 20)
 			UI2.add(mark, UI2.label(L.t("ui2.bet.target"), 12, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER), 0, 0, 50, 20)
 		if hp_bar:
-			var max_hp:= merc.max_hp * mult
-			var hp:= max_hp
-			var bar:= UI2.panel(Color("#1a1210"), Color(UI2.GOLD, 0.3), 1, 2)
-			UI2.add(row, bar, size + 12, 28, 160, 9)
-			var fill:= UI2.panel(Color("#c8463a"), Color.TRANSPARENT, 0, 2)
-			UI2.add(bar, fill, 0, 0, 160.0 * hp / maxf(max_hp, 1), 9)
-			UI2.add(row, UI2.label("%d/%d" % [hp, max_hp], 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT), 200, 22, 72, 18)
+			# 持ち越した今の HP と装甲（HP の最大は HP 倍率をかけたあと）
+			var now:= BetData.member_state(i, merc.max_hp * mult, merc.max_armor())
+			_meter(row, size + 12, 26, 112, 8, int(now["hp"]), int(now["max_hp"]), Color("#c8463a"))
+			UI2.add(row, UI2.label("%d/%d" % [now["hp"], now["max_hp"]], 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT), 196, 20, 76, 16)
+			if int(now["max_armor"]) > 0:
+				_meter(row, size + 12, 37, 112, 5, int(now["armor"]), int(now["max_armor"]), Color("#6a8ab0"))
+				UI2.add(row, UI2.label(L.t("ui2.bet.armor_n", { "a": now["armor"], "max": now["max_armor"] }), 11, Color("#9ab4d0"), HORIZONTAL_ALIGNMENT_RIGHT), 176, 33, 96, 14)
+			if recovered > 0:
+				_flash_recovered(row, size + 12, 20, recovered)
 		y += row_h
 	return y
+
+
+func _meter(parent: Node, x: float, y: float, w: float, h: float, value: int, top: int, color: Color) -> void:
+	var bar:= UI2.panel(Color("#1a1210"), Color(UI2.GOLD, 0.3), 1, 2)
+	UI2.add(parent, bar, x, y, w, h)
+	UI2.add(bar, UI2.panel(color, Color.TRANSPARENT, 0, 2), 0, 0, w * clampf(float(value) / maxf(top, 1), 0.0, 1.0), h)
+
+
+# 試合のあとに回復した分を「＋25%」として一瞬見せる
+func _flash_recovered(parent: Node, x: float, y: float, percent: int) -> void:
+	var note:= UI2.label(L.t("ui2.bet.recovered", { "n": percent }), 14, Color("#8ee07a"), HORIZONTAL_ALIGNMENT_LEFT, true)
+	note.name = "Recovered"
+	note.add_theme_constant_override("outline_size", 4)
+	note.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	note.z_index = 5
+	UI2.add(parent, note, x + 30, y, 80, 18)
+	var fade:= note.create_tween()
+	fade.tween_interval(1.4)
+	fade.tween_property(note, "modulate:a", 0.0, 0.6)
+	fade.tween_callback(note.queue_free)
 
 
 func _relic_name(id: String) -> String:
@@ -226,7 +249,7 @@ func _build_party() -> void:
 			team_at = mini(team_at + 3, maxi(team_list.size() - 3, 0))
 			show_page("party"))
 		UI2.add(board, right, 848, 190, 48, 80)
-	_receptionist_and_line(said if said != "" else L.t("ui2.bet.line_party", { "fee": BetData.cfg("entry_fee", 150) }))
+	_receptionist_and_line(said if said != "" else L.t("ui2.bet.line_party", { "fee": BetData.cfg("entry_fee", 100) }))
 	_party_band()
 	_party_column()
 	_admin_strip([[L.t("ui2.admin.make_team"), func():
@@ -304,7 +327,7 @@ func _banner(board: Panel, team_view: Dictionary, x: float, y: float) -> void:
 
 func _party_band() -> void:
 	var band:= _bottom_band()
-	var fee:= int(BetData.cfg("entry_fee", 150))
+	var fee:= int(BetData.cfg("entry_fee", 100))
 	var cols:= [[L.t("ui2.bet.fee"), L.t("ui2.bet.gold_n", { "n": fee })], [L.t("ui2.origin.gold"), L.t("ui2.bet.gold_n", { "n": BetData.wallet() })],
 		[L.t("ui2.bet.my_best"), L.t("ui2.bet.gold_n", { "n": int(BetData.data.get("best", 0)) })]]
 	for i in cols.size():
@@ -362,7 +385,7 @@ func _party_column() -> void:
 
 
 func _enter_button(parent: Node, team_view: Dictionary, x: float, y: float, w: float, h: float) -> Button:
-	var enter:= UI2.button(L.t("ui2.bet.enter", { "fee": BetData.cfg("entry_fee", 150) }), "red", 19)
+	var enter:= UI2.button(L.t("ui2.bet.enter", { "fee": BetData.cfg("entry_fee", 100) }), "red", 19)
 	enter.name = "EnterButton"
 	var block:= BetData.can_enter(team_view)
 	enter.disabled = block != ""
@@ -1086,3 +1109,17 @@ func admin_start() -> void:
 	var start:= find_child("StartFight", true, false) as Button
 	if start != null:
 		start.pressed.emit()
+
+
+# 管理者用（確かめ用）：団の HP を半分・装甲を 0 にし、最後の1人を倒れたことにする
+func admin_hurt() -> void:
+	var team_view:= BetData.team(String(BetData.run().get("team", "")))
+	var mult:= int(BetData.cfg("hp_multiplier", 3))
+	var states: Array = []
+	var members: Array = team_view.get("members", [])
+	for i in members.size():
+		var merc:= BetData.merc_of(members[i])
+		var max_hp:= merc.max_hp * mult
+		states.append({ "hp": 0 if i == members.size() - 1 else max_hp / 2, "armor": 0, "max_hp": max_hp, "max_armor": merc.max_armor() })
+	BetData.store_party(states)
+	show_page(page)

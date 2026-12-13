@@ -1,6 +1,6 @@
 class_name Admin
 extends RefCounted
-# 管理者モード（試作の画面を試すためのモード）。状態はこのクラスの1か所（Admin.on）で持つ。
+# 管理者モード（試作の画面を試すためのモード。開発者モードと同じ）。状態はこのクラスの1か所（Admin.on）で持つ。
 # キー入力（test1115）は、オートロード AdminInput（admin_input.gd）が受けてここを切り替える。
 # - タイトル画面で半角の「test1115」を続けて打つか、タイトル右下の版の表示を 1秒以内の間隔で 5回押すと切り替わる。
 # - 切り替えは保存しない。ブラウザを更新する（起動し直す）と通常モードに戻る。
@@ -81,11 +81,28 @@ static func toggle() -> void:
 	set_on(not on)
 
 
+# 管理者モードと開発者モードは同じもの（T1.6 から）。片方を切り替えると、もう片方も切り替わる。
+# 開発者モードの「すべて開放」は管理者用の団の記録だけにかかり、通常の記録には触らない。
+static var syncing:= false
+
+
 static func set_on(value: bool) -> void:
 	if value == on:
 		return
+	syncing = true
+	if not value:
+		_dev(false)
 	on = value
 	_use_paths(ADMIN_PATHS if on else NORMAL_PATHS)
+	if value:
+		_dev(true)
+	syncing = false
+
+
+static func _dev(value: bool) -> void:
+	Dev.unlock_tester()
+	if Settings.dev_mode != value:
+		Dev.set_mode(value)
 
 
 static func _use_paths(paths: Dictionary) -> void:

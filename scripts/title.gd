@@ -741,9 +741,8 @@ func _on_version_input(event: InputEvent, label: Label) -> void:
 		return
 	label.accept_event()
 	# 1秒以内の間隔で 5回押すと、管理者モードが切り替わる（Admin が画面を作り直す）。
-	# 開発者モードは、そのあとオプションから選べる（?debug / --debug でも選べる）。
-	if Admin.tap_version(get_tree()):
-		Dev.unlock_tester()
+	# 管理者モードは開発者モードと同じ（Admin.set_on が開発者モードも切り替える）。
+	Admin.tap_version(get_tree())
 
 
 func _flash_dev_note(text: String) -> void:
@@ -781,9 +780,15 @@ func _ask_dev_on(done: Callable, cancelled: Callable) -> void:
 	ask.popup_centered()
 
 
+# 開発者モード（＝管理者モード）を切り替えたら、タイトル画面を作り直して見た目を合わせる
+func _rebuild_for_admin() -> void:
+	get_tree().change_scene_to_file.call_deferred(UI.TITLE_SCENE)
+
+
 func _on_dev_toggled(pressed: bool, check: CheckButton) -> void:
 	if not pressed:
 		Dev.set_mode(false)
+		_rebuild_for_admin()
 		return
 	var ask:= ConfirmationDialog.new()
 	ask.name = "DevConfirm"
@@ -793,6 +798,7 @@ func _on_dev_toggled(pressed: bool, check: CheckButton) -> void:
 	ask.cancel_button_text = L.t("dev.confirm_cancel")
 	ask.confirmed.connect(func():
 		Dev.set_mode(true)
+		_rebuild_for_admin()
 		ask.queue_free())
 	ask.canceled.connect(func():
 		check.set_pressed_no_signal(false)

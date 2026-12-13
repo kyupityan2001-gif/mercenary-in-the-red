@@ -236,7 +236,7 @@ static func can_enter(team_view: Dictionary) -> String:
 		return "none"
 	if team_view.get("entered", false) and cfg("one_entry_per_team", true):
 		return "used"
-	if wallet() < int(cfg("entry_fee", 150)):
+	if wallet() < int(cfg("entry_fee", 100)):
 		return "gold"
 	return ""
 
@@ -245,7 +245,7 @@ static func can_enter(team_view: Dictionary) -> String:
 static func enter(team_view: Dictionary, relics: Array) -> bool:
 	if can_enter(team_view) != "":
 		return false
-	data["wallet"] = wallet() - int(cfg("entry_fee", 150))
+	data["wallet"] = wallet() - int(cfg("entry_fee", 100))
 	var prof:= profile()
 	data["teams"][team_view["id"]] = { "entered": true, "name": team_view["name"], "owner": prof["owner"], "hitokoto": prof["hitokoto"],
 		"emblem": prof["emblem"], "result": {} }
@@ -268,6 +268,10 @@ static func finished() -> bool:
 
 
 # 次の相手の候補（仮の相手から3つ）。節目の試合では「ふつう」より弱い相手を出さない。
+# 張り紙の配当は、この試合に勝ったときの額（payout）。
+const WEAKER:= ["weak", "slightly_weak"]
+
+
 static func opponents() -> Array:
 	var all: Array = mock().get("opponents", [])
 	var next_fight: int = run().get("results", []).size() + 1
@@ -275,16 +279,69 @@ static func opponents() -> Array:
 	var shown: Array = []
 	for one in all:
 		var opp: Dictionary = (one as Dictionary).duplicate(true)
-		if milestone and opp.get("strength", "") == "weak":
+		if milestone and String(opp.get("strength", "")) in WEAKER:
 			opp["strength"] = "even"
-		opp["pay"] = payout(String(opp.get("strength", "even")))
+		opp["pay"] = payout(String(opp.get("strength", "even")), wins() + 1)
 		shown.append(opp)
 	return shown
 
 
-static func payout(strength: String) -> int:
-	var even:= int(cfg("pay_even", 50))
-	return int(round(even * float(cfg("payout_ratio." + strength, 1.0))))
+# n勝目に勝ったときの配当 ＝（base ＋ step×n）× 相手の強さの倍率。round_to 金単位で丸める。
+static func payout(strength: String, win_number: int) -> int:
+	var base:= float(cfg("payout.base", 30))
+	var step:= float(cfg("payout.step", 10))
+	var mult:= float(cfg("payout.strength_mult." + strength, 1.0))
+	var unit:= maxi(int(cfg("payout.round_to", 5)), 1)
+	var raw:= (base + step * win_number) * mult
+	return int(roundf(raw / unit)) * unit
+
+
+# ---------------------------------------------------------------- 試合と試合のあいだ（HP・装甲の持ち越し）
+
+# 傭兵 i の今の HP と装甲（まだ戦っていなければ満タン）。max_hp は HP 倍率をかけたあとの値。
+static func member_state(i: int, max_hp: int, max_armor: int) -> Dictionary:
+	var saved: Dictionary = run().get("hp", {}).get(i, {})
+	var hp:= max_hp
+	var armor:= max_armor
+	if not saved.is_empty():
+		if cfg("between_matches.carry_hp", true):
+			hp = clampi(int(saved.get("hp", max_hp)), 0, max_hp)
+		if cfg("between_matches.carry_armor", true):
+			armor = clampi(int(saved.get("armor", max_armor)), 0, max_armor)
+	return { "hp": hp, "armor": armor, "max_hp": max_hp, "max_armor": max_armor }
+
+
+# 試合が終わったときの顔ぶれの HP と装甲を残す（list の順は団の顔ぶれの順）
+static func store_party(list: Array) -> void:
+	var saved:= {}
+	for i in list.size():
+		saved[i] = list[i]
+	run()["hp"] = saved
+	save()
+
+
+# 1試合ごと（勝っても負けても）に、HP と装甲を最大値の recover_percent_of_max ％ずつ回復する。最大値は超えない。
+static func recover_between() -> void:
+	var state:= run()
+	var saved: Dictionary = state.get("hp", {})
+	var percent:= int(cfg("between_matches.recover_percent_of_max", 25))
+	for i in saved:
+		var one: Dictionary = saved[i]
+		var max_hp:= int(one.get("max_hp", 0))
+		var max_armor:= int(one.get("max_armor", 0))
+		var hp:= int(one.get("hp", max_hp))
+		if hp > 0 or cfg("between_matches.fallen_merc_returns", true):
+			one["hp"] = mini(hp + ceili(max_hp * percent / 100.0), max_hp)
+		one["armor"] = mini(int(one.get("armor", max_armor)) + ceili(max_armor * percent / 100.0), max_armor)
+	state["recovered"] = percent
+	save()
+
+
+# 「＋25%」を一度だけ見せるための印を取る
+static func take_recovered() -> int:
+	var percent:= int(run().get("recovered", 0))
+	run().erase("recovered")
+	return percent
 
 
 # ごほうびの候補（3つ）。3・6・9勝目は中強化か変化、ほかの勝ちは小強化か変化。
@@ -310,7 +367,13 @@ static func boon_medium_now() -> bool:
 static func note_result(won: bool, pay: int) -> void:
 	var state:= run()
 	state["results"].append(won)
+	state.erase("bonus")
 	if won:
+		# 12勝したら、別に twelve_win_bonus 金
+		if wins() >= int(cfg("win_cap", 12)):
+			var bonus:= int(cfg("payout.twelve_win_bonus", 200))
+			state["bonus"] = bonus
+			pay += bonus
 		state["earned"] = int(state.get("earned", 0)) + pay
 		data["wallet"] = wallet() + pay
 	state["phase"] = "done" if finished() else ("boon" if won else "opponent")
@@ -345,7 +408,6 @@ static func arena_stage(wins_now: int) -> Dictionary:
 	return stages[stages.size() - 1]
 
 
-# 自分の団の今のHP（賭け試合のあいだ持ち越す）。無ければ満タン×倍率
 static func ranking(week: String) -> Array:
 	var rows: Array = mock().get("ranking", []).duplicate(true)
 	if week == "last_week":

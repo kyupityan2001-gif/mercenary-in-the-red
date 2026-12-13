@@ -151,3 +151,10 @@ ui2.bet.boon_none,（まだ無い）,(none yet)
 ui2.bet.left_n,あと {n}つ,{n} left
 ui2.bet.wake_guard,起き上がり,Recovering
 ui2.bet.wake_guard_tip,朦朧が解けたばかり。次の自分の番が終わるまで、朦朧にならない（賭け試合だけ）。,"Just recovered from daze. Can't be dazed again until the end of its next turn (prize fights only)."
+ui2.bet.slightly_weak,すこしよわい,Slightly weak
+ui2.bet.slightly_strong,すこしつよい,Slightly strong
+ui2.bet.word_slightly_weak,やや分がいい,slightly in your favor
+ui2.bet.word_slightly_strong,やや分が悪い,slightly against you
+ui2.bet.line_bonus,12勝おめでとう！ 別に {gold}金 をどうぞ。,"Twelve wins, congratulations! Here is an extra {gold} gold."
+ui2.bet.armor_n,装甲 {a}/{max},Armor {a}/{max}
+ui2.bet.recovered,＋{n}%,+{n}%

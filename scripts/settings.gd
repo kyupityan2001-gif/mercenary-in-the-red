@@ -141,7 +141,8 @@ static func load_and_apply() -> void:
 		if int(file.get_value("audio", "sfx_version", 1)) < SFX_VERSION:
 			sfx_recorded = false
 		language = str(file.get_value("display", "language", language))
-		dev_mode = bool(file.get_value("dev", "mode", dev_mode))
+		# 開発者モードは管理者モードと同じで、起動し直すと通常に戻る（T1.6 から。保存した値は読まない）
+		dev_mode = false
 		force_touch = bool(file.get_value("dev", "force_touch", force_touch))
 	if not language in L.LANGS:
 		language = L.os_lang()
@@ -260,8 +261,6 @@ static func save() -> void:
 	file.set_value("audio", "sfx_recorded", sfx_recorded)
 	file.set_value("audio", "sfx_version", SFX_VERSION)
 
-	if dev_mode:
-		file.set_value("dev", "mode", true)
 	if force_touch:
 		file.set_value("dev", "force_touch", true)
 	file.save(path)

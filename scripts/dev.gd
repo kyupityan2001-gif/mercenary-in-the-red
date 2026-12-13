@@ -53,6 +53,10 @@ static func active() -> bool:
 static func set_mode(on: bool) -> void:
 	if not available():
 		return
+	# 開発者モードは管理者モードと同じ。管理者モードの側から切り替える（セーブの置き場所も変わる）
+	if Admin.on != on and not Admin.syncing:
+		Admin.set_on(on)
+		return
 	Settings.dev_mode = on
 	Settings.save()
 	if on:

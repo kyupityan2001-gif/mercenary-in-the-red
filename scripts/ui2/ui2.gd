@@ -24,7 +24,7 @@ const RED:= Color("#a8322a")
 const RED_LIGHT:= Color("#c8463a")
 const PARCHMENT:= Color("#efe3c8")
 const PARCHMENT_DARK:= Color("#d8c8a4")
-const STRENGTH_COLORS:= { "weak": Color("#3a6aa8"), "even": Color("#b8902a"), "strong": Color("#b83a2e") }
+const STRENGTH_COLORS:= { "weak": Color("#3a6aa8"), "slightly_weak": Color("#3a8a8a"), "even": Color("#b8902a"), "slightly_strong": Color("#c0642a"), "strong": Color("#b83a2e") }
 const BOON_COLORS:= { "small": Color("#4a7a9a"), "medium": Color("#3a7a4a"), "change": Color("#6a4a9a") }
 
 
