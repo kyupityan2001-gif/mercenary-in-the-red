@@ -1,0 +1,830 @@
+key,ko
+battle.joined_start,처음부터
+battle.calc.fitting,개조
+battle.calc.front_sturdy,{item_name}(선두){gear_stat}
+battle.block.dazed,{display_name}은(는) 기절해 있다. 이번 턴에는 카드를 쓸 수 없다(자리 바꾸기는 가능).
+battle.block.hide_front,선두에 있을 때는 은신할 수 없다(앞에 아군이 없다).
+battle.block.no_attack_yet,아직 다른 아군이 공격 카드를 쓰지 않았다.
+battle.block.breather,"이번 턴, {display_name}은(는) 공격 카드를 쓸 수 없다(한숨 돌렸다)."
+battle.block.no_block_cards,{display_name}은(는) 블록 카드를 쓸 수 없다({item_name}의 불리한 점).
+battle.fx.nullified,무효
+battle.fx.dodge,회피
+battle.strike.daze_recent,"{display_name}은(는) 기절에서 막 깨어나서, 연달아 기절하지 않는다"
+battle.strike.daze_immune,{display_name}은(는) 기절하지 않는다
+battle.strike.daze_shroud,{display_name}의 매장 천이 기절을 막았다
+battle.fx.dazed,기절
+battle.msg.dazed,{display_name}이(가) 기절했다(다음 턴에 카드를 쓸 수 없다).
+battle.msg.no_energy,에너지가 부족하다.
+battle.fx.block_plus,블록 +{n}
+battle.msg.swapped,{display_name}와(과) {display_name2}의 자리가 바뀌었다.
+battle.msg.swap_undone,자리 바꾸기를 취소했다.
+battle.msg.click_card,카드를 눌러서 쓴다.
+battle.msg.duel_start,일기토. {display_name}이(가) 혼자 싸운다. 결판이 날 때까지 도망칠 수 없다.
+battle.fx.duel,일기토
+battle.msg.revenant,낯익은 얼굴이 있다. {display_name}(예전의 {revenant}).
+battle.fx.mirror,거울의 용병단
+battle.msg.first_move,{display_name}이(가) 먼저 움직였다.
+battle.msg.lullaby_sleep,자장가 피리 소리에 적이 잠에 빠진다.
+battle.formation.broken,대열이 무너졌다({formation_text}).
+battle.formation.now,대열 {formation_count}명: {formation_text}.
+battle.msg.poisoned,{join}은(는) 독 피해를 입었다.
+battle.fx.your_turn,내 턴
+battle.log.reshuffle,뽑을 더미를 다시 섞었다({reshuffles}번째. 피로가 늘어난다)
+battle.msg.discarded,{shown_name}을(를) 버렸다.
+battle.msg.pick_keep,턴이 끝날 때 보류할 카드를 고른다(손패를 누른다).
+battle.formation.hand,손패 +{bonus}
+battle.formation.energy,에너지 +{bonus}
+battle.formation.none,이득 없음
+battle.formation.need_hand,대열: {v1}명 더 있으면 손패 +1
+battle.formation.line_next,대열 {count}명: {formation_text}({v3}명 더 있으면 에너지 +1)
+battle.formation.line,대열 {count}명: {formation_text}
+battle.formation.hand_word,손패
+battle.formation.energy_word,에너지
+battle.formation.change,{pair} +{absi}
+battle.msg.keep_card,「{shown_name}」을(를) 턴이 끝날 때 보류한다.
+battle.msg.flee_back,{display_name}은(는) 몸을 돌려 물러났다(도망 발).
+battle.log.flee_back,{display_name}은(는) 도망 발로 한 칸 뒤로 물러났다.
+battle.log.flee_knife,{display_name}은(는) 물러나면서 {display_name2}에게 나이프를 던졌다({thrown} 피해).
+battle.log.spare_timber,{display_name}이(가) 예비 목재로 울타리를 세워 두었다(HP {timber}).
+battle.log.keg_ready,적의 발밑에 화약통이 굴러다닌다({keg} 피해).
+battle.log.fence_up,{display_name}이(가) 울타리를 세웠다(HP {hp}).
+battle.strike.fence_took,울타리가 {took}을(를) 받았다
+battle.fx.fence_minus,울타리 −{took}
+battle.log.fence_rebuilt,울타리가 무너질 뻔했지만 다시 세웠다(HP {fence}. {fence2}번 남음).
+battle.log.fence_broke,울타리가 부서졌다.
+battle.trap.damage,{_work_hit} 피해
+battle.trap.vulnerable,취약 {trap}
+battle.trap.staggered,경직
+battle.fx.staggered,경직
+battle.trap.pushed,한 칸 뒤로
+battle.log.trap_sprung,{display_name}의 함정 「{trap}」이(가) 발동했다({join}).
+battle.fx.blew,폭발!
+battle.log.keg_blew,{display_name}의 화약통이 폭발했다({join}).
+battle.log.fire_spread,불이 옮겨붙었다({display_name} {burned}).
+battle.msg.keep_cancel,보류를 취소했다.
+battle.msg.unplayable,{shown_name}은(는) 쓸 수 없다.
+battle.word.ally,아군
+battle.word.enemy,적
+battle.msg.pick_target,대상 {who}을(를) 클릭(우클릭으로 취소)
+battle.msg.discard_first,먼저 버릴 카드를 고른다.
+battle.msg.pick_neighbor,옆의 아군을 고른다.
+battle.msg.out_of_reach,그 적에게는 닿지 않는다.
+battle.log.bone_shard,{display_name}의 『{shown_name}』(으)로 쓰러뜨렸다. 조상의 뼛조각: 전원에게 블록 {fit_kill_block}
+battle.note.kill_gold,{drawn_note}골드 +{kill_gold}({display_name}의 품에서).
+battle.log.dragonbone_pin,용골 바늘: 『{shown_name}』이(가) 손패로 돌아왔다
+battle.log.golden_clasp,황금 걸쇠: 골드 +{fit_gold}
+battle.log.challenge,{display_name}이(가) 이름을 외쳤다. {display_name2}은(는) 다음 차례에 {display_name3}만 노린다
+battle.note.drew,{v1}장 뽑았다({join}).
+battle.note.hand_full,손패가 가득 차서 뽑지 못했다.
+battle.msg.played,{display_name}이(가) {shown_name}을(를) 썼다. {drawn_note}{v4}{v5}
+battle.msg.pick_discard,버릴 카드를 1장 고른다(손패를 누른다).
+battle.msg.pick_stash,보류할 카드를 고른다(손패를 누른다).
+battle.msg.mimic_miss,{text}　흉내 낸 공격은 닿지 않았다.
+battle.log.watch_learn,{display_name}은(는) 어깨너머 수련으로 『{shown_name}』을(를) 한 번 더 썼다
+battle.calc.supply,비품 「{supply_name}」
+battle.ui.end_turn_ask,"아직 움직일 수 있다(에너지 {energy}, 쓸 수 있는 카드 {playable}장).\n턴을 끝낼까?"
+battle.ui.dont_ask,다음부터 확인하지 않음(옵션에서 되돌릴 수 있다)
+battle.ui.no_back,"아니, 돌아간다"
+battle.ui.yes_end,"응, 끝낸다"
+battle.ui.retreat_ask,도망친다. 적에게 1턴 동안 마음대로 맞는다.
+battle.ui.retreat_sub,쳐 둔 블록과 상태는 남는다. 한 명이라도 살아남으면 도망에 성공한다.\n계약금·전공·적의 소지품은 없다.{v1}
+battle.ui.retreat_bandits,\n도적에게 적재물을 하나 도둑맞는다.
+battle.ui.cancel,취소
+battle.ui.yes_retreat,"응, 도망친다"
+battle.msg.retreating,도망친다. 적의 1턴을 등으로 받는다.
+battle.log.escaped,도망쳤다.
+battle.log.surrendered,{display_name}이(가) 항복했다(HP {hp}).
+battle.msg.drops_weapon,{display_name}이(가) 무기를 버렸다.
+battle.fx.surrendered,{display_name}이(가) 항복했다
+battle.fx.surrender,항복
+battle.surrender.chip,항복
+battle.surrender.sub,HP {hp}/{max_hp}. 무기를 버리고 무릎을 꿇었다. 어떻게 할까?
+battle.surrender.foot,자세한 내용은 커서를 올리면 나온다. 무엇을 골라도 전투는 승리로 끝난다.
+battle.surrender.map,지도 보기
+battle.surrender.map_tip,지도 보기(보기만. 닫으면 이 화면으로 돌아온다)
+battle.surrender.pick,이걸로 한다
+battle.log.surrender_joined,{display_name}이(가) {job_name} ★{tier}(으)로 용병단에 들어왔다(HP {hp}/{max_hp}. 소질: {names}).
+battle.surrender.not_captive,포로로 삼지 않았다
+battle.fx.enemy_turn,적의 턴
+battle.msg.lullaby_full,자장가가 가득 찼다. 적이 잠에 빠진다.
+battle.log.lullaby,자장가 {songs}/{LULLABY_SONGS}
+battle.msg.digest,소화: 전원이 HP를 {n} 잃었다(막을 수 없다).
+battle.skip.staggered,경직되어 움직일 수 없다
+battle.log.strike_note,({join})
+battle.log.second,(두 번째)
+battle.msg.held_out,버텨 냈다. 적이 물러간다.
+battle.msg.enemy_poisoned,{display_name}은(는) 독 피해를 입었다.
+battle.skip.poison_died,독으로 쓰러졌다
+battle.skip.poison_hurt,독 피해를 입었다
+battle.msg.asleep,{display_name}은(는) 잠들어 있다.
+battle.skip.asleep,잠들어 있어 움직일 수 없다
+battle.msg.staggered,{display_name}은(는) 경직되어 움직일 수 없다.
+battle.msg.trapped,{display_name}이(가) 함정에 걸렸다.
+battle.skip.trap_died,함정에 걸려 쓰러졌다
+battle.skip.trap_staggered,함정으로 경직되어 움직일 수 없다
+battle.msg.skip_note,{display_name}은(는) {enemy_skip_notes}.
+battle.msg.winding,{display_name}은(는) 힘을 모으고 있다({v2}).
+battle.word.windup,모으기
+battle.msg.fled,{display_name}은(는) 도망쳤다.
+battle.skip.fled,도망쳤다
+battle.msg.mended_armor,{display_name}이(가) {display_name2}의 장갑을 고쳤다.
+battle.msg.bracing,{display_name}은(는) 자세를 잡고 있다.
+battle.msg.dodged,{display_name}은(는) 회피했다.
+battle.msg.fence_caught,{display_name}의 공격! 울타리가 막아 냈다.
+battle.msg.gold_stolen,골드 {taken}을(를) 도둑맞았다.
+battle.msg.cargo_stolen,적재물 {good_name}을(를) 도둑맞았다.
+battle.msg.hits,{display_name}의 공격! {display_name2}에게 {dealt} 피해.
+battle.msg.knocked_back,{display_name}은(는) 날아갔다.
+battle.strike.wave_cut,{item_name}(으)로 전체 공격을 {_tenths} 줄였다
+battle.msg.wave,{display_name}의 전체 공격!
+battle.msg.guarding,{display_name}은(는) 몸을 지키고 있다.
+battle.msg.guard_all,{display_name}은(는) 동료 전원을 지키고 있다.
+battle.msg.took_status,{display_name}은(는) {display_name2}을(를) 받았다.
+battle.msg.all_took_status,전원이 {display_name}을(를) 받았다.
+battle.msg.gained_status,{display_name}은(는) {display_name2}을(를) 얻었다.
+battle.msg.gave_status,{display_name}은(는) 동료 전원에게 {display_name2}을(를) 주었다.
+battle.msg.healed_ally,{display_name}이(가) {display_name2}을(를) 치료했다.
+battle.msg.fatigue_forced,피로를 떠넘겨 받았다.
+battle.msg.guard_neighbors,{display_name}은(는) 옆 동료와 수비를 굳혔다.
+battle.msg.shed_skin,{display_name}이(가) 탈피했다. 뱀의 장갑이 돌아왔다.
+battle.msg.raised,{display_name}이(가) {display_name2}을(를) 일으켜 세웠다.
+battle.msg.called_new,{display_name}이(가) 새로운 {display_name2}을(를) 불렀다.
+battle.msg.called,{display_name}이(가) {join}을(를) 불렀다.
+battle.msg.ordered,{display_name}이(가) {display_name2}에게 명령했다.
+battle.msg.rose,{display_name}이(가) 일어났다.
+battle.calc.perk,특성
+battle.calc.perk_named,{v1} 「{join}」
+battle.calc.path_perk,길의 특성
+battle.calc.trait,소질 「{join}」
+battle.calc.gear,장비 「{item_name}」
+battle.calc.gear_plain,장비
+battle.calc.drawback,(불리한 점)
+battle.calc.cracked,균열이 벌어졌다(이 전투에서 {gear_stat}번 공격했다)
+battle.calc.vs_armored,(장갑이 있는 적)
+battle.calc.old_soft,장갑이 있는 적에게는 +0(낡고 무르다)
+battle.calc.lone_suffix,(용병단이 2명 이하)
+battle.calc.lone,용병단이 2명 이하일 때
+battle.calc.single_only,단발 공격만
+battle.calc.single_suffix,(단발 공격)
+battle.calc.rear_suffix,(뒤쪽 적에게)
+battle.calc.behind_second,두 번째보다 뒤의 상대에게
+battle.calc.from_rear_suffix,(맨 뒤에서)
+battle.calc.self_rear,자신이 대열 맨 뒤에 있을 때
+battle.calc.vs_block_suffix,(블록이 있는 적에게)
+battle.calc.vs_block,블록이 있는 상대에게
+battle.calc.from_second_suffix,(두 번째 타격부터)
+battle.calc.from_second,여러 번 공격의 두 번째 타격부터
+battle.calc.base,기본
+battle.calc.strength,힘 {get_status}
+battle.calc.strength_times,{shown_name}(힘을 {strength_times}배)
+battle.calc.gauge,거리를 잰다
+battle.calc.reach2_attack,사거리 2 공격
+battle.calc.size_up,간파
+battle.calc.single_attack,단발 공격
+battle.calc.fletch,화살깃 정돈
+battle.calc.ranged_attack,원거리 공격
+battle.calc.joint_slash,맞춰 베기
+battle.calc.other_merc_attack,다른 용병의 공격
+battle.calc.lured,꾀어낸 적
+battle.calc.trained_arm,단련한 팔(사건)
+battle.calc.kin_orc,오크
+battle.watch.name,경계 대비
+battle.watch.tip,"이번 턴만, 전원이 최대 HP의 {n}%만큼 블록을 가지고 시작한다. 힘을 모은 적이 내지를 공격의 수치와 대상도 머리 위에 보인다. 결전 전날 밤 보초를 선 덕분이다."
+battle.calc.cost2,코스트 2 이상의 카드
+battle.calc.first_turn,전투의 첫 턴
+battle.calc.vs_vulnerable,취약한 적에게
+battle.calc.aim,조준 {get_status}
+battle.calc.aim_double,{shown_name}: 조준 2배
+battle.calc.condition,조건
+battle.calc.block_part,(블록 몫)
+battle.calc.cap,상한 {cap}
+battle.calc.status_kinds,{shown_name}(상태 이상 {sorts}종)
+battle.calc.self_half,자신의 HP가 절반 이하
+battle.calc.self_hurt,자신의 HP가 가득 차 있지 않음
+battle.calc.moved_turn,이번 턴에 위치를 바꿨다
+battle.calc.vs_moved,【움직여진】 또는 【경직된】 적에게
+battle.calc.moved_hit,【움직여진】 적에게
+battle.calc.first_hit_only,카드 1장당 1번
+battle.calc.multi_first,여러 번 맞는 공격의 첫 타격
+battle.calc.vs_full,HP가 가득 찬 적에게
+battle.calc.background,경력 「{background_name}」
+battle.calc.signature,전용 능력 「{t}」
+battle.calc.vs_rearmost,맨 뒤의 적에게
+battle.calc.vs_behind_front,앞에서 두 번째보다 뒤의 적에게
+battle.calc.not_front,자신이 선두가 아니면
+battle.calc.vs_half,HP가 절반 이하인 적에게
+battle.calc.swarm,무리
+battle.calc.per_member,용병단 인원수만큼
+battle.calc.five_first_attack,"용병단이 5명 이상이고, 이번 턴의 첫 공격"
+battle.calc.while_front,선두에 있는 동안
+battle.calc.vs_leader_rear,두목이나 맨 뒤의 적에게
+battle.calc.all_attack,전체 공격
+battle.calc.death_roll,+{percent_words}·쓰러진 동료 {fallen_total}명{v3}
+battle.calc.capped,·상한
+battle.calc.reach2_card,사거리 2 카드
+battle.calc.vs_armor_left,장갑이 남아 있는 적에게
+battle.calc.vs_elite,정예에게
+battle.calc.empty_slots,빈자리 {empty_slots}명
+battle.calc.under_cap,용병단 인원이 상한보다 적을 때
+battle.calc.solo,혼자서 싸울 때
+battle.calc.unbeaten,무패({display_name})
+battle.calc.one_enemy,적이 1체뿐일 때
+battle.calc.first_single,이번 턴의 첫 공격이 단발이면
+battle.calc.first_attack_card,이번 턴의 첫 공격 카드
+battle.calc.second_on,2장째부터
+battle.calc.vs_windup,힘을 모으는 상대에게
+battle.calc.partial,일부 조건
+battle.calc.vs_dragon,상대가 용이면
+battle.calc.fresh,"이번 턴, 이 용병이 아직 공격하지 않았으면"
+battle.calc.hold_breath,숨을 멈춘다
+battle.calc.first_attack_battle,이 전투의 첫 공격
+battle.calc.from_2nd,두 번째 타격부터
+battle.calc.vs_risen,쓰러진 적이 있는 적에게
+battle.calc.behind,【배후】
+battle.calc.supply_drawback,비품 「{supply_name}」(불리한 점)
+battle.calc.while_fenced,울타리가 서 있는 동안
+battle.calc.killing_stance,필살의 자세
+battle.calc.times_gain,× {factor}(+{gain})
+battle.calc.weak,약화
+battle.calc.target_vulnerable,상대의 취약
+battle.calc.target_sturdy,상대의 견고 {hard}
+battle.calc.sturdy_ignored,「견고 무시」 공격에는 효과 없음
+battle.calc.trick,장치 「{trick_name}」
+battle.calc.first_card,이번 턴의 첫 카드라면
+battle.calc.last_energy,쓰면 에너지가 딱 0이 된다면
+battle.calc.self_full,자신의 HP가 가득 참
+battle.calc.combo_prev,직전 카드가 다른 용병의 것이라면
+battle.calc.alone,옆에 살아 있는 아군이 없을 때
+battle.calc.late_turn,{LATE_TURN}턴째부터
+battle.word.guard_self,몸을 지킨다
+battle.strike.no_break,{display_name}은(는) {item_name} 덕분에 분쇄를 받지 않는다
+battle.strike.cut,{item_name}(으)로 {v2} 공격을 {_tenths} 줄였다
+battle.word.ranged,원거리
+battle.word.melee,근접
+battle.strike.guard_share,{display_name}이(가) {item_name}(으)로 {passed}을(를) 대신 받았다
+battle.fx.instead,대신 {passed}
+battle.strike.shield_break,방패 분쇄
+battle.strike.block_double,블록에 1.5배로 맞았다
+battle.strike.armor_break,갑옷 분쇄
+battle.strike.armor_double,장갑에 1.5배로 맞았다
+battle.strike.slip,빠져나감
+battle.strike.slipped,블록을 빠져나갔다
+battle.strike.fence_double_short,울타리에 2배
+battle.strike.fence_double,울타리에 2배로 맞았다
+battle.strike.armor_minus,장갑 −{cut}
+battle.strike.shred,{display_name}의 장갑을 {cut} 깎았다
+battle.log.dodged,{display_name}은(는) {display_name2}의 공격을 피했다(회피 −1)
+battle.fx.dodge_ignored,회피 무시
+battle.log.dodge_ignored,{display_name}의 『{shown_name}』은(는) {display_name3}의 회피를 무시했다
+battle.log.thorn_return,{display_name}의 가시 반격: {display_name2}에게 {back}을(를) 돌려주었다.
+battle.calc.not_at_front,선두에 있지 않은 동안
+battle.calc.at_rear,맨 뒤에 있는 동안
+battle.calc.neighbor,옆의 {display_name}
+battle.calc.vs_front,적의 선두에게
+battle.calc.vs_poisoned,독에 걸린 적에게
+battle.calc.own_first,이번 턴 자신의 첫 1장이라면
+battle.calc.after_swap,자리 바꾸기를 한 턴의 다음 1장
+battle.calc.five_first_card,"용병단이 5명 이상이고, 이번 턴의 첫 1장"
+battle.calc.watch_this,잘 봐 둬
+battle.calc.next_card,다음에 쓰는 카드 1장
+battle.calc.on_my_order,호령 일하
+battle.calc.other_next,다른 용병이 다음에 쓰는 카드
+battle.calc.first_fence,이번 턴의 첫 울타리
+battle.calc.read_breath,호흡을 읽는다
+battle.calc.fitting_named,개조 「{fitting_name}」
+battle.calc.next_card_turn,이번 턴에 다음으로 쓰는 카드 1장
+battle.calc.devil_may_care,배짱
+battle.calc.own_cards_turn,이번 턴 자신의 카드
+battle.calc.first_heavy,이번 턴의 첫 코스트 2 이상 공격
+battle.calc.charm,매혹
+battle.calc.five_up,{shown_name}【5명 이상】
+battle.calc.per_weak,{shown_name}(【약화】 적 {weak_count}체)
+battle.calc.block_suffix,(블록)
+battle.calc.at_front_suffix,(선두에서)
+battle.calc.self_front,자신이 선두에 있을 때
+battle.calc.tier4,★4 이상의 용병이 용병단에 있는 동안
+battle.calc.cond_named,{shown_name}({cond_word})
+battle.calc.frail,쇠약
+battle.fx.poison,독 {poison}
+battle.msg.silenced,{text} {display_name}은(는) 침묵했다.
+battle.log.silenced,{display_name}은(는) 침묵했다(HP 1에서 멈춘다. 더는 움직이지 않는다)
+battle.msg.enraged,{text} {display_name}이(가) 분노했다(공격 +{ENRAGE_PERCENT}%).
+battle.log.enraged,{display_name}이(가) 분노했다(HP가 절반 아래로 떨어졌다. 이 전투 동안 공격 +{ENRAGE_PERCENT}%)
+battle.fx.enraged,분노했다!
+battle.log.grit_at_one,{display_name}은(는) HP 1이었다. 고참의 오기는 발동하지 않는다
+battle.msg.grit,{text} {display_name}은(는) 고참의 오기로 버텼다.
+battle.log.grit,{display_name}은(는) 고참의 오기로 버텼다(HP 1. 이 전투에서는 더 쓸 수 없다)
+battle.msg.saw,{text} {display_name}은(는) 군의관의 톱으로 목숨을 건졌다.
+battle.fx.saw,군의관의 톱
+battle.msg.hostage_fell,{text} 인질이 쓰러졌다.
+battle.log.hostage_fell,인질이 쓰러졌다(구출 실패)
+battle.fx.omen,징조
+battle.msg.rested,{revenant}은(는) 편히 잠들었다.
+battle.msg.rested_more,{text} {revenant}은(는) 편히 잠들었다.
+battle.msg.gold_back,{text} 도둑맞은 골드 {stolen}을(를) 되찾았다.
+battle.msg.cargo_back,{text} 도둑맞은 적재물을 되찾았다.
+battle.msg.client_fell,{text} 의뢰인이 쓰러졌다.
+battle.log.client_fell,의뢰인이 쓰러졌다(호위 실패)
+battle.fx.merc_fell,{display_name}이(가) 쓰러졌다
+battle.log.fall_strength,{_fallen_label}이(가) 쓰러졌다. 전원에게 힘 {bell}({join}).
+battle.log.fall_trait,{_fallen_label}이(가) 쓰러졌다. {display_name}에게 {display_name3} {amount}({trait_name}).
+battle.msg.oath_broken,{text} 맹세가 깨졌다({vow_name}).
+battle.fx.oath_broken,맹세가 깨졌다
+battle.msg.fell,{text} {join}이(가) 쓰러졌다.
+battle.trick.times_left,{trick_count}번 남음
+battle.trick.first_turns,처음 {SCALES_LIGHT_TURNS}턴
+battle.trick.until_head_tail,머리나 꼬리를 쓰러뜨릴 때까지
+battle.trick.hide_off,가죽이 벗겨졌다
+battle.trick.hide_off_log,{display_name}의 두꺼운 가죽이 벗겨졌다(장치 「두꺼운 가죽」. 이제부터는 피해가 평소대로 들어간다)
+battle.trick.rose,일어났다
+battle.trick.rose_log,{display_name}은(는) 부하가 남아 있어서 다시 일어났다(장치 「불사」. HP {hp})
+battle.trick.banner,깃발 아래
+battle.trick.banner_log,{display_name}의 HP는 {trick_keeper_name}이(가) 살아 있어서 {hp_floor}에서 멈췄다(장치 「깃발 아래」)
+battle.trick.banner_fell,깃발이 쓰러졌다
+battle.trick.banner_fell_log,{trick_keeper_name}이(가) 쓰러졌다. {display_name}의 HP는 평소대로 줄어든다(장치 「깃발 아래」가 사라졌다)
+battle.trick.drums_stopped,북소리가 멎었다
+battle.trick.drums_stopped_log,{trick_keeper_name}이(가) 쓰러졌다. {display_name}은(는) 더 이상 병사를 부르지 않는다(장치 「군악」이 사라졌다)
+battle.trick.scales_off,비늘이 벗겨졌다
+battle.trick.scales_off_log,{display_name}의 비늘이 벗겨졌다(장치 「비늘」. 이제부터는 피해가 평소대로 들어간다)
+battle.trick.scales_off_turns,{display_name}의 비늘이 벗겨졌다(장치 「비늘」. 처음 {SCALES_LIGHT_TURNS}턴이 지났다)
+battle.trick.called,병사를 불렀다
+battle.trick.called_log,{display_name}은(는) 군악에 맞춰 {display_name2}을(를) 불렀다(장치 「군악」)
+battle.trick.copied,흉내 냈다
+battle.trick.copied_log,{display_name}은(는) 이쪽의 『{shown_name}』을(를) 흉내 낸다(장치 「비춤」)
+battle.msg.trick_notice,{text} {text2}.
+battle.log.mourning,{_fallen_label}이(가) 쓰러졌다. {display_name}에게 힘 {grief}(애도).
+battle.msg.fled_battle,{text} {display_name}은(는) 전투에서 도망쳤다.
+battle.log.fled_battle,{display_name}은(는) 전투에서 도망쳤다(다음 전투에는 돌아온다)
+battle.msg.proven,{text} {called}은(는) 정말로 용을 죽였다. 이제 허풍쟁이가 아니다(★5가 되었다).
+battle.log.proven,{called}은(는) 용의 숨통을 끊고 진짜가 되었다(★5까지 승진. 최대 HP의 불리함이 사라졌다)
+battle.fx.proven,용 사냥꾼은 진짜가 되었다
+battle.after.fever_hp,{display_name}은(는) 열병을 이겨 냈다. 최대 HP +{FEVER_HP}.
+battle.after.fever_trait,{display_name}은(는) 열병을 이겨 냈다. 소질 「{trait_name}」이(가) 붙었다.
+battle.msg.old_comrades,깃발 아래에 낯익은 얼굴들이 늘어서 있다. 「……예전 동료다」
+battle.fx.old_comrades,예전 동료다
+battle.after.pursuer_gear,추격자의 장비: {item_name}
+battle.after.necromancer,사령술사가 쓰러뜨린 자들을 보고 있다. 다음 야영에서 1체를 해골로 일으킬 수 있다.
+battle.sep.comma,", "
+battle.sep.dot,", "
+battle.loot.skill_prefix,기술: 
+battle.omen_prefix,징조: 
+battle.after.fallen_prefix,전사: 
+battle.detail.unplayable,쓸 수 없음: 
+battle.intent.first_prefix,1회째: 
+cv.more_tip,그 밖에: 
+popup.drops_prefix,떨어뜨리는 물건: 
+battle.ui.duel_prefix,일기토　
+cv.soft_break, 
+battle.after.appraise_prefix,값매김
+battle.formation.lost, 이(가) 사라진다
+battle.after.taken_for_debt,빚 독촉은 쫓아냈다. 하지만 {display_name}이(가) 빚 대신 끌려갔다.
+battle.after.keepsake_box,유품 상자: 개조가 돌아왔다: {fitting_name}({display_name}의 {pair})
+battle.after.fitting_lost,잃은 개조: {fitting_name}({display_name}의 {pair})
+battle.log.supply_worked,비품 「{supply_name}」이(가) 효과를 냈다
+battle.change.block,블록
+battle.change.armor,장갑
+battle.change.plus,+
+battle.change.gone,{display_name}이(가) 사라졌다
+battle.change.silenced,침묵했다
+battle.change.fell,쓰러졌다
+battle.sep.slash,　／
+battle.log.and_more,{lines}　외 {v2}
+battle.log.arrow,{text}　→　{summary}
+battle.belly.fade,어둡다. 따뜻하다. ……움직이고 있다.
+battle.fx.swallowed,삼켜졌다
+battle.belly.swallowed,침묵하던 몸이 일제히 꿈틀거렸다. 땅이 갈라지고 진짜 머리가 나타나 용병단을 삼켰다. 지금까지 싸우던 것은 똬리의 한 바퀴에 지나지 않았다.
+battle.belly.mirror_voice,\n밖에서 {String}의 목소리가 들린다. 「사냥감은 양보 못 해. 하지만 뱃속에서 죽어 버리면 잠자리가 뒤숭숭하겠지」
+battle.belly.someone,누군가
+battle.belly.tip,"뱀의 뱃속\n사거리 구분이 없다(어떤 카드든 심장에 닿는다).\n소화: 내 턴이 끝날 때마다 살아 있는 전원이 HP를 잃는다(1턴째 {start}, 이후 1턴마다 +{step}). 블록·장갑·견고·회피로 막을 수 없다."
+battle.belly.old_comrade,예전 동료
+battle.msg.assist_block,{helper}의 가세: 전원에게 블록 {guard}.
+battle.msg.assist_hit,{helper}의 가세: 심장에 {dealt} 피해{v3}. {v4}
+battle.msg.assist_vuln,", 취약 1"
+battle.msg.heart_staggered,심장이 움찔했다.
+battle.fx.assist,{helper}의 가세
+battle.after.grave_mercy,묘지기의 자비: {display_name}이(가) 숨을 되찾았다(HP 1).
+battle.after.fallen,전사: {join}
+battle.after.new_notes,도감 메모가 늘었다: {join}
+battle.result.duel_lost,{v1}은(는) 일기토에서 졌다…
+battle.ui.to_town,마을로
+battle.ui.to_camp,야영으로
+battle.after.recovered_one,회수: {item_name}
+battle.result.escaped,도망쳤다
+battle.after.left_field,전장을 떠났다. 계약금도 전공도 적의 소지품도 없다.
+battle.after.bandits_stole,도망치는 등 뒤로 도적의 손이 뻗었다. 적재물 {good_name}을(를) 도둑맞았다.
+battle.after.gear_lost,잃은 장비: {item_name}({display_name}와(과) 함께)
+battle.after.heirloom,{name_of}(유품)
+battle.after.recovered,회수: {join}
+battle.result.keystone_fell,{display_name}이(가) 쓰러졌다…
+battle.result.wiped,전멸…
+battle.result.ended_at,"{story_land}에서 용병단은 무너졌다(여행 {story_day}일째, {battle_number}번째 전투)."
+battle.after.unpaid,빚은 아무도 갚지 않았다(적자 {debt}).
+battle.after.head_cord,목 사냥꾼의 끈: {display_name} 전공 +{kill_merit}(『{shown_name}』(으)로 쓰러뜨렸다)
+battle.after.hunt_merit,{shown_name}: {display_name} 전공 +{hunt_merit}(적을 쓰러뜨렸다)
+battle.after.epithet,{plain_name}은(는) {called}(이)라고 불리게 되었다
+battle.after.bounty_double,현상범을 잡았다. 보수가 1.5배.
+battle.card.pay_double,계약금(1.5배)
+battle.card.pay,계약금
+battle.card.pay_tip,계약금 골드 +{reward}{v2}\n소지금 {gold_text}
+battle.card.pay_double_note,(현상범의 왕관으로 1.5배)
+battle.card.bounty,현상금
+battle.card.job_reward,의뢰 보수
+battle.card.collector,빚 독촉을 쫓아냈다
+battle.card.debt_halved,적자가 절반으로
+battle.after.collector,알브레히트를 쫓아냈다. 적자가 절반이 되었다(−{v1} → {gold_text}). 이 지도에서는 더 이상 독촉이 오지 않는다.
+battle.after.stitched,{holder_name}이(가) 상처를 꿰맸다(전원의 HP가 최대 HP의 {stitched}% 회복됐다).
+battle.card.sticky,손버릇
+battle.after.sticky,손버릇: 골드 +{sticky}({join})
+battle.card.duel_prize,일기토 상금
+battle.card.duel_reward,일기토 포상
+battle.card.can_promote,{display_name}이(가) 승진할 수 있다
+battle.after.duel_promote,{display_name}이(가) 일기토에서 이겼다. 야영에서 전공을 쓰지 않고 승진할 수 있다.
+battle.after.duel_item,{display_name}이(가) 일기토에서 이겼다. 포상: {item_name}
+battle.after.pay,계약금 골드 +{reward}　　소지금 {gold_text}
+battle.after.merit,살아남은 용병은 전공 +1. 야영에서 나눠 줄 수 있는 전공 {free_merit}
+battle.after.from_last,마지막에 쓰러뜨린 {display_name}에게서
+battle.after.from,{display_name}에게서
+battle.after.spoil_line,{v1}: {name}({grade_name}. {from_text})
+battle.after.final_spoils,마무리 전리품
+battle.after.spoils,전리품
+battle.after.final_item,마무리 물품
+battle.after.loot,팔기만 하는 물건
+battle.after.final_material,마무리 소재
+battle.after.material,소재
+battle.after.keyring,묘지기의 열쇠 꾸러미: {name}({display_name}에게서 하나 더)
+battle.after.enemy_pack,적의 짐에서
+battle.card.enemy_gold,적이 갖고 있던 골드
+battle.after.enemy_gold,적이 갖고 있던 골드 +{plunder}
+battle.after.appraise_item,값매김 전리품: {item_name}({display_name}이(가) 하나 더 갖고 있었다)
+battle.after.had_spare,{display_name}이(가) 하나 더 갖고 있었다
+battle.after.appraise_material,값매김 소재: {drop_name}({display_name}이(가) 하나 더 갖고 있었다)
+battle.after.code_line,{code_name}: {name}({display_name}에게서)
+battle.after.picked_line,{finder}이(가) 주웠다: {name}({display_name}에게서)
+battle.after.picked,{finder}이(가) 주웠다: {gain_drop}
+battle.card.leader_supply,두목 진영의 비품
+battle.card.pick_of_three,야영에서 3개 중 1개
+battle.after.leader_supply,두목의 진영에서 비품을 하나 가져갈 수 있다(야영에서 3개 중에서 고른다).
+battle.after.final_battle_spoils,결전의 전리품: {gear}·{fitting}(짐에 넣었다).
+battle.after.map_open,{act_name}의 지도가 열렸다.
+battle.after.got_fitting,개조를 손에 넣었다: {fitting_name}({fitting_text})
+battle.after.toolbox,개조 도구 상자: {fitting_name}을(를) 하나 더 손에 넣었다.
+battle.after.got_supply,비품을 손에 넣었다: {supply_name}({t})
+battle.after.spoils_item,전리품: {item_name}
+battle.result.repelled,{calamity_name}을(를) 물리쳤다!
+battle.result.debt_cleared,\n빚을 다 갚았다. 오늘은…… 적자가 아니다.
+battle.result.debt_cleared_red,\n빚은 다 갚았다. 그래도 소지금 {gold_text}. 오늘도 적자.
+battle.result.purse_red,\n소지금 {gold_text}. 오늘도 적자.
+battle.result.serpent,대지를 감는 뱀을 쓰러뜨렸다!
+battle.result.victory,승리!
+battle.after.already_recorded,{calamity_name}을(를) 물리친 일은 이미 용병단의 기록에 남아 있다.
+battle.ui.end_here,여기서 끝낸다({RETRY_TEXT})
+battle.after.boss_known,{boss_name}의 정체를 알았다. 다음부터는 영주의 포고에서 모습과 움직임이 보인다.
+battle.result.goals_head,다음 목표\n·
+battle.result.goals_sep,\n·
+battle.after.run_books,도전 전체의 수지
+battle.loot.gear,장비
+battle.loot.skill,기술: {skill_name}
+battle.loot.fitting,개조
+battle.loot.supply,비품
+battle.loot.loot,팔기만 하는 물건
+battle.loot.consumable,일회용 물품
+battle.loot.trade,교역품
+battle.loot.title,{title}({grade_name})
+battle.card.ransom,몸값 포로
+battle.card.stripped,알몸 털기
+battle.card.new_friend,새 동료
+battle.card.let_go,놓아주었다
+battle.card.ransom_text,다음 마을에서 몸값
+battle.card.strip_text,소지품 전부
+battle.card.let_go_text,명성 +2·소문
+battle.card.omens,징조 {omens}／{NEED}
+battle.card.stirring,무언가가 꿈틀거린다
+battle.log.result_head,전투 결과
+battle.note_paren,(
+battle.note_bullet,·
+battle.card.merit,나눠 줄 전공
+battle.card.merit_tip,야영에서 나눠 줄 수 있는 전공 {entry}\n살아남은 용병은 각각 전공 +1.
+battle.card.plus_zero,+0
+battle.result.more_in_log,\n(나머지 {v1}줄은 「전투 기록」에)
+battle.merit.fell,전사
+battle.merit.word,전공
+battle.merit.tip,살아남은 전투마다 +1. 필요한 수만큼 모이면 승진할 수 있다(★5는 단련).
+battle.merit.can_promote,▲ 승진 가능
+battle.merit.can_drill,단련 가능
+battle.memorial.slain,{v1}을(를) 쓰러뜨렸다.
+battle.memorial.enemy,적
+battle.memorial.survivors,살아남은 용병
+battle.memorial.survivor,{called}({job_name} {repeat})　살아남은 전투 {battles_survived}
+battle.memorial.supplies,비품: {join}
+battle.memorial.fallen,전사자
+battle.memorial.no_fallen,전사자는 없다
+battle.memorial.fallen_one,{entry}({entry2} {repeat})　살아남은 전투 {entry4}　{entry5}번째 전투에서 전사
+battle.true.still,뱀은 더 이상 움직이지 않는다. 변경의 흔들림이 멎었다.
+battle.true.mirror_killer,심장에 마지막 일격을 꽂은 것은 {core_killer_name}(거울의 용병단).
+battle.true.killer,심장에 마지막 일격을 꽂은 것은 {called}.
+battle.true.four_over,{calamity_names}. 네 가지 재앙은 이것으로 정말 끝났다.
+battle.true.fought_with,함께 싸운 자: {join}
+battle.true.mirror_line,거울의 용병단: {heading}. {v2}
+battle.true.made_way,길을 비키게 했다
+battle.true.never_met,얼굴을 마주치지 않았다
+battle.true.ledger_head,—— 오늘의 셈 ——
+battle.true.left,남은 돈 {v1}{absi}　　{v3}
+battle.true.red,오늘도 적자.
+battle.true.even,오늘은 본전.
+battle.true.black,오늘은 웬일로 흑자.
+battle.true.time,걸린 시간　{time_text}
+battle.true.run_books,이번 도전의 장부: 수입 {totals} − 지출 {totals2} = {v3}{absi}{v5}
+battle.true.moneylender,　　대금업자에게 진 빚 {debt}
+battle.ui.to_title,타이틀로
+battle.ui.options,옵션
+battle.ui.stage,{place_text}　{v2}번째 전투
+battle.ui.stage_plain,{v1}번째 전투
+battle.ui.hardship, 난이도 {difficulty}
+battle.ui.detail_tip,카드 상세\n켜져 있는 동안 손패의 카드에 커서를 올리면 수치의 내역이 나온다. Tab 키로도 바꿀 수 있다.
+battle.ui.log,기록
+battle.ui.log_tip,이 전투에서 일어난 일을 최신순으로 본다(L 키).
+battle.ui.defend_tip,방어(마을 의뢰): 정해진 턴 동안 적의 차례를 버티면 승리. 적을 전부 쓰러뜨려도 승리.
+battle.ui.draw_pile,뽑을 더미
+battle.ui.draw_pile_tip,앞으로 뽑을 카드. 다 떨어지면 버린 더미에 피로를 1장 더해 다시 섞는다.
+battle.ui.draw_pile_note,앞으로 뽑을 카드. 다 떨어지면 버린 더미에 피로를 1장 더해 다시 섞는다.
+battle.ui.end_turn,턴 종료
+battle.ui.undo_swap,⇄ 자리 바꾸기\n취소
+battle.ui.undo_swap_tip,자리 바꾸기 취소(Ctrl+Z)\n대열과 쓴 에너지가 돌아온다.\n카드나 장비의 기술을 쓰면 그 전의 자리 바꾸기는 취소할 수 없다.
+battle.ui.retreat,도망친다
+battle.ui.retreat_tip,도망친다\n적에게 1턴 동안 마음대로 맞은 뒤 도망친다(쳐 둔 블록과 상태는 남는다).\n한 명이라도 살아남으면 도망에 성공한다. 패배 취급: 계약금·전공·적의 소지품은 없다.
+battle.ui.discard,버린 더미
+battle.ui.discard_tip,쓴 카드와 턴이 끝날 때 버린 손패.
+battle.ui.discard_note,쓴 카드와 턴이 끝날 때 버린 손패.
+battle.ui.pursue,더 깊이 나아간다(4번째 지도로)
+battle.ui.battle_log,전투 기록
+battle.ui.flavor_quotes,""""""
+battle.dev.variant,편성 {v1} / {size}
+battle.dev.prev,◀ 이전 전투
+battle.dev.next,다음 전투 ▶
+battle.ui.energy_tip,에너지\n카드와 자리 바꾸기에 쓴다. 내 턴마다 돌아온다.
+battle.ui.energy,에너지
+battle.formation.title,대열
+battle.formation.hand_plus,손패 +1
+battle.formation.energy_plus,에너지 +1
+battle.formation.at_least,{line}명 이상
+battle.formation.title_count,대열 {count}명
+battle.formation.count_short,{count}명
+battle.ui.close,닫기
+battle.ui.deck_title,덱({_deck_size}장)
+battle.ui.deck_merc,{full_name}　HP {hp} / {max_hp}
+battle.ui.pile_head,{title}　{size}장
+battle.ui.pile_empty,지금은 한 장도 없다.
+battle.msg.dazed_block,기절해 있어서 쓸 수 없다.
+battle.ui.kept_mark,보류
+battle.ui.swap_rogue_free,{name}: 무뢰배의 이번 턴 무료 자리 바꾸기를 쓴다
+battle.ui.swap_tip,자리 바꾸기(에너지 {cost})\n이웃한 두 용병의 위치를 맞바꾼다. 용병 패를 드래그해서 다른 용병 패 위에 놓아도 바꿀 수 있다.
+battle.ui.detail_button,카드 상세: {v1}
+battle.ui.on,켬
+battle.ui.off,끔
+battle.detail.met,충족
+battle.detail.not_met,미충족
+battle.detail.part_met,{cond_word} {cond_part}만 충족
+battle.detail.sentence_end,.
+battle.detail.damage,피해
+battle.detail.block,블록
+battle.detail.cost,코스트
+battle.detail.note,({step})
+battle.detail.hits, × {part}회
+battle.detail.total,{titles}의 합계
+battle.detail.target_block,{display_name}의 블록
+battle.detail.target_armor,{display_name}의 장갑
+battle.detail.to_hp,HP에 들어감
+battle.detail.kill,(격파)
+battle.fence.thorns,가시{fence}
+battle.fence.rebuild,재{fence}
+battle.fence.sturdy,견{fence}
+battle.fence.head,울타리({fence}·{display_name})　HP {fence3} / {fence4}
+battle.fence.front,선두를 노리는 공격을 대신 받는다.
+battle.fence.behind,앞의 울타리가 부서지면 이 울타리가 받는다.
+battle.fence.thorns_text,가시 울타리: 때린 적에게 {fence} 피해
+battle.fence.rebuild_text,"부서져도 앞으로 {fence}번, HP 절반으로 다시 세운다"
+battle.fence.sturdy_text,견고 {fence}(한 방마다 받는 피해 −{fence2})
+battle.intent.rise,일어난다
+battle.intent.flee,도망친다
+battle.intent.staggered,경직됨
+battle.intent.fence,울타리
+battle.intent.next,다음: {join}
+battle.intent.first,1회째
+battle.intent.second,2회째: {join}
+battle.intent.rise_text,다음 차례에 최대 HP의 절반으로 일어난다.
+battle.intent.staggered_text,다음 차례를 쉰다. 그 뒤에는 행동 순서의 처음으로 돌아간다.
+battle.intent.bound,속박됨
+battle.intent.sleep,잠든다
+battle.intent.sleep_text,자장가로 잠들어 다음 차례를 쉰다.
+battle.block.thrown,"이번 턴, {display_name}은(는) 공격 카드를 쓸 수 없다(창을 던졌다)."
+battle.calc.command_tech,기술 「한마디 호령」
+battle.calc.per_attack,{shown_name}(쓴 공격 {n}장)
+battle.calc.shadow_run,그림자 달리기
+battle.calc.next_attack,다음 공격
+battle.calc.boss_finish,보스 두목(마무리 대신)
+battle.log.steal_block,{display_name}이(가) {enemy}의 블록 {n}을(를) 빼앗았다
+battle.log.execute,{display_name}이(가) {enemy}에게 마무리 일격을 가했다
+battle.fx.execute,마무리
+battle.log.lift_gear,{display_name}이(가) {enemy}의 장비를 빼냈다(이기면 손에 들어온다)
+battle.log.roar,"{display_name}이(가) 포효했다. 다음 차례, 적은 전원 {display_name}을(를) 노린다"
+battle.log.rise_flag,"{display_name}이(가) 재기의 깃발을 세웠다(이 전투에서 한 번, 쓰러질 아군을 HP 1로 남긴다)"
+battle.msg.rise_flag,{text} {display_name}은(는) 재기의 깃발 아래서 버텼다.
+battle.log.rise_flag_saved,{display_name}은(는) 재기의 깃발 아래서 버텼다(HP 1)
+battle.log.poison_shift,{display_name}이(가) 아군의 독을 {enemy}에게 옮겼다(독 +{n})
+battle.log.timed_keg,{display_name}이(가) 시한 통을 놓았다(2턴 뒤 적 전원에게 {n})
+battle.log.timed_blew,{name}이(가) 폭발했다({join})
+battle.log.reap_back,『{shown_name}』이(가) 손패로 돌아왔다
+battle.log.traps_reset,{display_name}이(가) 함정을 {n}개 다시 설치했다
+battle.log.riposte,{display_name}의 반격: {enemy}에게 {n}
+battle.log.trap_chain,함정이 이어져 {display_name}에게도 같은 함정이 붙었다
+battle.log.chain_blast,폭발이 옮겨붙어 {display_name}의 통도 폭발한다
+battle.msg.pinned,{display_name}은(는) 기절해서 움직일 수 없다.
+battle.skip.pinned,기절해서 움직일 수 없다
+battle.intent.pinned,기절
+battle.intent.pinned_text,기절해서 다음 차례를 쉰다. 모아 둔 행동은 그다음 차례에 낸다.
+battle.intent.winding,모으는 중
+battle.intent.watch_aim,모으기→ {name}
+battle.intent.stagger_at,한 방 {n}(으)로 무너진다
+battle.intent.quoted,「{action_label}」
+battle.intent.big_blow,큰 일격
+battle.intent.windup_then,모은 뒤 다음 차례에 {name_text}을(를) 내지른다({join}{aim})
+battle.intent.windup_now,모으는 차례에: {join}
+battle.intent.windup_stagger,이 차례 안에 한 방으로 {n} 이상을 주면 자세가 무너져 멈춘다. 모은 행동이 사라지고 다음 차례를 쉰다. 작은 공격을 아무리 맞혀도 무너지지 않는다
+battle.intent.windup_hint,(내지 않는다)
+battle.ui.defend_left,방어: 앞으로 {defend_left}턴 버틴다
+battle.ui.defend_last,방어: 이번 턴을 버티면 승리
+battle.ui.company_deck,용병단 덱 {_deck_size}
+battle.belly.label,뱀의 뱃속　　소화: 이번 턴이 끝날 때 전원이 HP를 {n} 잃는다(막을 수 없다)
+battle.ui.draw_tip,뽑을 더미\n앞으로 뽑을 카드. 다 떨어지면 버린 더미에 피로를 1장 더해 다시 섞는다.{v1}
+battle.ui.draw_low,\n남은 장수가 적다. 뽑으면 다시 섞게 된다(피로 +1).
+battle.ui.keep,보류: {shown_name}
+battle.ui.keep_picking,보류할 패를 고른다…
+battle.ui.keep_pick,보류할 패를 고른다
+battle.fallen_label,{display_name}(★{tier})
+battle.calc.multi_suffix,(여러 번 맞는 공격)
+battle.calc.multi_each,여러 번 맞는 공격의 한 방마다
+battle.fx.cracked,균열이 벌어졌다
+battle.log.cracked,{display_name}의 {item_name}에 균열이 벌어졌다(이 전투 동안 추가치 0).
+battle.log.rent,{item_name}의 대여료 골드 {paid}.
+battle.fx.gold_plus,골드 +{n}
+battle.log.gold_gear,{item_name}(으)로 골드 +{gain}.
+battle.log.gamble_win,{item_name}의 도박: 당첨. 골드 +{odds}.
+battle.fx.gold_minus,골드 −{lost}
+battle.log.gamble_loss,{item_name}의 도박: 꽝. 골드 −{lost}.
+battle.log.purse_dug,{item_name}: {display_name}의 품에서 골드 +{dug}.
+battle.fx.renown_plus,명성 +{int}
+battle.log.legend_kill,{display_name}이(가) {display_name2}을(를) 쓰러뜨렸다. 이야깃거리가 된다(명성 +{int}).
+battle.fx.armor_plus,장갑 +{n}
+battle.log.fall_armor,{_fallen_label}이(가) 쓰러졌다. {display_name}의 장갑 +{plate}({item_name}).
+battle.fx.strength_all,힘 +{gain}(전원)
+battle.log.fall_strength_gear,{_fallen_label}이(가) 쓰러졌다. 전원에게 힘 {gain}({display_name}·{item_name}).
+battle.after.teacher,{item_name}: ★1·★2인 {size}명에게 전공 +{gear_stat}
+battle.after.pilgrim,{item_name}: 전원의 HP가 회복됐다(합계 {healed})
+battle.after.cleaver,도축인의 식칼: {fitting_name}({display_name}에게서)
+battle.after.eye,안목: {name} → {name2}
+battle.shatter.block,전원에게 블록 {int}
+battle.fx.strength_plus,힘 +{int}
+battle.shatter.strength,힘 {int}
+battle.shatter.retreat,한 칸 뒤로 물러나고 회피 {int}
+battle.shatter.weak,적 전원에게 약화 {int}
+battle.log.shattered,{display_name}의 {item_name}이(가) 깨졌다: {said}.
+battle.msg.shattered,{text} {display_name}의 {item_name}이(가) 깨졌다({said}).
+battle.msg.pick_enemy,대상 적을 클릭(우클릭으로 취소)
+battle.log.grab_fail,{display_name}은(는) {display_name2}을(를) 붙잡으려 했지만 뿌리쳐졌다(두목은 힘을 모을 때만 경직된다).
+battle.log.grab,{display_name}이(가) {display_name2}을(를) 붙잡았다. {display_name3}은(는) 경직됐다(다음 차례를 쉰다).
+battle.msg.used,{display_name}이(가) {t}을(를) 썼다.
+battle.word.technique,기술
+battle.detail.sum,{part}: {join} = {part3}
+battle.log.raised_item,{display_name}이(가) {item_name}을(를) 치켜들었다. {skill_text}
+battle.msg.skill_named,{display_name}의 {t}.
+battle.log.prayer,{display_name}의 기도로 전원의 나쁜 상태가 사라졌다.
+battle.log.stand_in,"{display_name}이(가) 대신 나섰다(다음 적 차례, 한 명을 노리는 공격은 모두 {display_name2}에게)."
+battle.log.desperate,{display_name}의 필사적 발악: 힘 {gain}.
+battle.log.thorn_stance,"{display_name}이(가) 가시 반격 자세를 취했다(이번 차례, 때린 적에게 받은 피해를 돌려준다)."
+battle.log.half_armor,{display_name}의 장갑이 절반 아래로 떨어졌다. 블록 {amount}({item_name}).
+battle.log.spared,{display_name}의 {v2}은(는) {display_name3}을(를) HP 1에서 멈췄다({source})
+battle.word.card_quoted,『{shown_name}』
+battle.word.attack,공격
+battle.fx.spared,HP 1에서 멈췄다
+battle.log.barrow_shield,{_fallen_label}이(가) 쓰러졌다. {display_name}이(가) 방패를 세웠다. 전원에게 블록 {guard}({item_name}).
+battle.log.last_stand,{display_name}은(는) {item_name}에 보호받았다(HP 1. 이 전투에서는 더 보호받지 못한다)
+battle.msg.burial_garb,{text} {display_name}은(는) 수의가 지켜 주었다.
+battle.fx.burial_garb,수의가 지켜 주었다
+battle.log.snipe,{display_name}은(는) {display_name2}에게 조준을 맞췄다(장치 「저격」)
+battle.trick.broke_line,진형을 무너뜨렸다
+battle.trick.broke_line_log,{display_name}은(는) 이쪽 진형을 무너뜨렸다. 전원의 블록과 장갑이 벗겨졌다(장치 「진형 붕괴」. 합계 {stripped})
+battle.log.shook_nothing,{display_name}은(는) 몸을 털어 냈다(장치 「털어 내기」. 지울 것이 없었다)
+battle.trick.shook,털어 냈다
+battle.trick.shook_log,{display_name}은(는) {join}을(를) 털어 냈다(장치 「털어 내기」)
+battle.trick.riposte,되받아 베기
+battle.trick.riposte_log,{display_name}의 되받아 베기(공격 {amount})
+battle.trick.raw_nerve,역린
+battle.trick.raw_nerve_log,{display_name}의 역린. 화염 숨결(전체 공격 {amount})
+battle.trick.endured,견뎌 냈다
+battle.trick.endured_log,{display_name}은(는) 견뎌 냈다(1턴에 최대 HP의 {CAP_PERCENT}%({cap_of})까지)
+battle.trick.refill,보충
+battle.trick.refill_log,{display_name}의 목소리에 {display_name2}이(가) 가세했다(장치 「수로 밀어붙이기」)
+battle.log.golden_mask,{display_name}은(는) 황금 가면에 압도당했다(약화 {int})
+battle.log.keepsake,{display_name}의 유품 『{card_name}』을(를) {display_name3}이(가) 물려받았다.
+battle.after.keepsake,유품 『{card_name}』을(를) {display_name}이(가) 물려받았다
+battle.word.witness,증인
+battle.word.guard_captain,{prefix} 경비대장
+battle.msg.assassin,추격자인 자객이 배후에서 가세했다.
+battle.log.whisper_shroud,죽은 자의 속삭임: {display_name}은(는) 매장 천에 싸여 잠들었다(기절하지 않는다)
+battle.log.whisper_dazed,죽은 자의 속삭임: {display_name}이(가) 기절했다(밤새 누군가가 이름을 부르고 있었다)
+battle.msg.whisper,{display_name}은(는) 밤새도록 속삭임을 들었다(기절).
+battle.fx.whisper,속삭임
+battle.after.medicine,{supply_name}: {join}이(가) 숨을 되찾았다(HP 1).
+battle.log.lord_seal,"영주의 인장: 이번 턴, 전원의 다음 카드 1장의 코스트 −{seal_cut}"
+battle.log.strategist,군사의 말: {display_name}의 다음 행동이 「{before}」에서 「{join}」(으)로 바뀌었다
+battle.log.blood_pact,피의 맹약: {display_name}의 HP +{healed}
+cv.front,선두
+cv.front_tip,대열의 선두. 사거리 1 공격은 상대의 선두에만 닿는다.
+cv.block,블록
+cv.block_tip,공격 피해를 수치만큼 막는다. 내 턴이 오면 사라진다.
+cv.armor,장갑
+cv.armor_tip_enemy,"블록 다음에 깎인다. 턴을 넘겨 남고, 전투마다 원래대로 돌아온다."
+cv.leader,두목
+cv.leader_tip,쓰러뜨리면 승리. 다른 적은 도망친다.
+cv.weapon_text,{grade_name}\n{item_name}({slot_name})\n{join}\n마지막에 쓰러뜨리면 반드시 빼앗을 수 있다.
+cv.weapon_brief,소지품: {item_name}({grade_name})\n마지막에 쓰러뜨리면 반드시 빼앗을 수 있다
+cv.loot_rate,다음에 쓰러뜨린 적이 물건을 떨어뜨릴 확률: {rate}%(마지막 1체는 반드시 떨어뜨린다)
+cv.keystone_tip,이 용병이 쓰러지면 패배
+cv.keystone,쓰러지면 패배
+cv.enemy_flavor,"{display_name}{v2}\n""{text}"""
+cv.no_guard_tip,방어 없음(블록도 장갑도 0)
+cv.grit,고참의 오기
+cv.flee_button,↩ 물러난다
+cv.flee_tip,도망 발(1턴에 1번)\n무료로 한 칸 뒤의 아군과 자리를 바꾼다. 취소할 수 없다.
+cv.grit_tip,고참의 오기\n{grit_text}
+cv.sturdy,견고 {sturdy}
+cv.sturdy_tip,받는 공격 피해를 한 방마다 {sturdy} 줄인다. {sturdy_text}
+cv.trap,함정
+cv.keg,화약통
+cv.silenced,침묵
+cv.skill_tip,{skill_text}({item_name})\n장비의 기술: 1전투에 1번. 에너지는 쓰지 않는다.
+cv.skill_used,{skill_name}(사용함)
+cv.skill_detail,"장비 「{item_name}」의 기술. 1전투에 1번, 에너지는 쓰지 않는다."
+cv.skill_used_note,이 전투에서는 이미 썼다.
+cv.fc.hp_taken,HP에 받는 피해
+cv.fc.hp_dealt,HP에 들어가는 피해
+cv.fc.block,블록으로 막는 양
+cv.fc.armor,장갑으로 막는 양
+cv.fc.fence,울타리가 받아 내는 양
+cv.fc.spare,항복할 수 있는 마지막 1체를 HP 1에서 멈춘다
+cv.fc.daze,다음 턴에 기절한다
+cv.fc.hp_left,남는 HP
+cv.surrender,항복
+cv.trap_damage,{trap} 피해
+cv.trap_vulnerable,취약 {trap}
+cv.trap_stagger,경직시킨다(그 행동은 일어나지 않는다)
+cv.trap_push,한 칸 뒤로 옮긴다
+cv.trap_text,함정 「{trap}」({display_name})\n이 적이 서 있는 칸의 함정. 적이 움직여 이 칸에 들어오면(밀려남·끌려옴·당겨짐·자리 바뀜) 걸린다: {join}. 걸리면 사라진다.
+cv.keg_text,"화약통 「{keg}」({display_name})\n폭발하면 이 적에게 {keg3}, 양옆에 {keg4} 피해(블록과 장갑에 1.5배).\n이 적에게 누군가의 공격이나 피해가 닿거나, 기폭하는 카드를 쓰면 폭발한다.\n양옆은 공격을 시작할 때의 대열로 정해진다. 이 적이 무엇으로 쓰러지든 폭발한다. 쓰러진 옆에는 맞지 않는다."
+cv.keg_sides,양옆: {names}
+cv.keg_sides_none,양옆: 없음
+cv.bonus_strength,힘 +{n}
+cv.bonus_strength_minus,힘 −{n}
+cv.keg_side_at,{name}(앞에서 {n}번째)
+cv.bonus_arm,팔 +{n}%
+cv.bonus_line,설치한 자의 힘: {join}(설치했을 때의 수치)
+cv.more,+{size}
+popup.close_hint,우클릭·Esc로도 닫힌다
+popup.to_glossary,용어 목록으로
+popup.close,닫기
+popup.cost,코스트 {v1}
+popup.kind.attack,공격 카드
+popup.kind.defense,방어 카드
+popup.kind.effect,그 밖의 카드
+popup.kind.useless,쓸 수 없는 카드
+popup.owner_tier,★{tier}의 주인
+popup.technique,기술
+popup.sub_sep,　·
+popup.technique_note,수치는 해당 ★의 것.
+popup.damage,피해
+popup.block,블록
+popup.block_self,자신에게 블록
+popup.block_front,선두에게 블록
+popup.block_all,전원에게 블록
+popup.cost_word,코스트
+popup.hits, × {parts}회
+popup.hp,HP {hp}／{max_hp}
+popup.armor,장갑 {armor}
+popup.block_n,블록 {block}
+popup.leader,두목
+popup.elite,정예
+popup.next_action,다음 행동
+popup.reach1,사거리1
+popup.actions,행동({reach_name}. 위에서부터 순서대로 반복)
+popup.crown,왕관 「{crown_name}」
+popup.crowns,왕관(정예의 힘)
+popup.traits,성질
+popup.carrying,소지품(마지막에 쓰러뜨리면 반드시 빼앗을 수 있다)
+popup.drops,떨어뜨리는 물건
+popup.flavor,"""{text}"""
+popup.gear,장비
+popup.kin,종족
+popup.statuses,상태(수치는 남은 횟수 또는 세기)
+popup.quote_open,""""
+popup.breakdown,수치 내역(현재 전투)
+battle.sep.wide,　

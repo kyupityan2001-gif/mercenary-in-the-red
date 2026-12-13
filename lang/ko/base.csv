@@ -1,0 +1,99 @@
+key,ko
+ui.title.base,용병단 거점
+base.title,용병단 거점
+base.band,{word} 용병단　·　거점: {stage}
+base.to_title,타이틀로 돌아가기
+base.back_to_base,거점으로 돌아가기
+base.close,닫기
+base.to_codex,도감에서 보기
+base.none,아직 없다
+base.lot,빈터
+base.lot_of,빈터({building})
+base.lot_note,말뚝과 밧줄로 구획만 해 둔 땅. 조건을 채운 도전이 끝나면 여기에 세워진다.
+base.stage.0,천막
+base.stage.1,울타리 진영
+base.stage.2,나무 요새
+base.stage.3,돌 요새
+base.stage.4,성
+base.building.training,훈련장
+base.building.treasury,보물고
+base.building.hall,대광간
+base.building.watchtower,망루
+base.building.trophy,전리품실
+base.building.library,서고
+base.building.record_tower,기록의 탑
+base.building.graveyard,묘지
+base.building.dig,발굴장
+base.lock.when,{how} 세워진다
+base.lock.treasury,"명성을 모아 비품이 열리거나, 선봉을 쓰러뜨려 명품이 나돌면 세워진다"
+base.lock.hall,「{name}」(으)로 도전을 한 번 마치고 새 출신이 열리면 세워진다
+base.lock.watchtower,난이도 0을 클리어해 난이도 1을 고를 수 있게 되면 세워진다
+base.lock.graveyard,용병단의 누군가가 쓰러지면 세워진다
+base.line.training,열린 계통 {n}/{all}
+base.line.treasury,열린 비품과 명품 {n}/{all}
+base.line.hall,열린 출신 {n}/{all}·승리한 출신 {won}
+base.line.watchtower,고를 수 있는 난이도 {n}·승리 최고 {best}
+base.line.trophy,장식한 전리품 {n}
+base.line.library,도감 {p}%
+base.line.record_tower,명성 {points}점({word} 용병단)
+base.line.graveyard,무덤 {n}
+base.line.dig,파낸 단편 {n}/{all}·명성 비축 {stock}
+base.spot.shield,방패 과녁
+base.spot.spear,창 허수아비
+base.spot.bow,활 과녁
+base.spot.rogue,단검 과녁
+base.spot.engineer,공병 작업대
+base.training.row,{spot}. 직업: {jobs}
+base.training.locked,{spot}은(는) 아직 없다. {how} 세워진다
+base.treasury.supplies,비품
+base.treasury.supplies_text,명성과 훈장으로 연 비품이 선반에 늘어서 있다.
+base.treasury.relics,명품
+base.treasury.relics_text,선봉을 쓰러뜨려 나돌게 된 명품.
+base.treasury.old,유물
+base.treasury.old_text,무너진 터나 유적에서 발견되는 옛 왕국의 물건.
+base.watch.level,난이도 {n}
+base.watch.won,(승리 최고)
+base.trophy.serpent,대지를 감는 뱀의 비늘
+base.trophy.albrecht,철장부 알브레히트의 장부
+base.trophy.kind.calamity,물리친 재앙의 깃발
+base.trophy.kind.named,이름난 적에게서 얻은 물건
+base.trophy.kind.big,잡은 대물의 머리
+base.hall.unknown,???
+base.hall.how,아직 깃발이 없다. {how}
+base.hall.record,도전 {runs}회·클리어 {clears}회·{best}·{van}
+base.hall.best,승리한 최고 난이도 {n}
+base.hall.van_yes,선봉을 쓰러뜨렸다
+base.hall.van_no,선봉은 아직
+base.hall.table,긴 탁자의 옛 동료({n}명. 마을 주점에 나타날 때가 있다)
+base.hall.table_empty,아직 아무도 앉아 있지 않다. 살아서 도전을 마친 용병이 여기 앉는다.
+base.hall.friend,{name} {stars} {job}
+base.grave.sub,무덤 {n}(지금까지 쓰러진 자 {all}명)
+base.grave.more,더 보기(남은 {left})
+base.grave.blade,검에 먹힌 자
+base.grave.old,쓰러진 곳의 기록이 없다
+base.grave.none,아직 무덤이 없다.
+base.reveal.head,거점에 새로운 것이 생겼다
+base.reveal.rose,거점이 「{stage}」(이)가 되었다
+base.reveal.rose_sub,"{before}에서 {stage}(으)로. 세계가 넓어지고, 용병단의 이름도 퍼졌다."
+base.reveal.built,{building}이(가) 세워졌다
+base.reveal.spot,훈련장에 {spot}이(가) 생겼다
+base.reveal.shelf,보물고의 선반이 늘었다
+base.reveal.banner,대광간에 「{origin}」의 깃발이 걸렸다
+base.reveal.gold,「{origin}」의 깃발에 금테가 둘렸다
+base.reveal.watch,망루가 {n}단이 되었다
+base.reveal.flag,망루 위에 난이도 {n}의 깃발이 섰다
+base.reveal.trophy,전리품실에 {name}이(가) 장식되었다
+base.reveal.library,서고의 책장이 늘었다
+base.reveal.record_tower,기록의 탑이 높아졌다
+base.reveal.more,그 밖에 {n}건
+base.reveal.hint,누르면 닫힘
+guide.help.base.0,용병단 거점
+guide.help.base.1.0,건물을 누르면 안을 본다. 커서를 올리면 건물 이름과 한 줄 설명.
+guide.help.base.1.1,빈터: 아직 세워지지 않은 곳. 누르면 무엇으로 세워지는지 나온다.
+guide.help.base.1.2,서고: 도감. 기록의 탑: 용병단 기록. 발굴장: 유적 발굴. 돌아가면 거점으로.
+guide.help.base.1.3,지금까지 연 것을 건물로 보여 준다. 세계가 넓어지면 거점도 자란다. 게임의 강함은 바뀌지 않는다.
+guide.help.base.1.4,Esc나 「타이틀로 돌아가기」로 타이틀로. 작은 창은 Esc나 우클릭으로 닫는다.
+base.dig.tab.dig,발굴
+base.dig.wip,발굴장은 지금 개발 중인 것 같다
+base.dig.wip_note,인부들이 도구를 들여오고 있다. 파기 시작하는 건 아직 먼 일인 듯하다.
+base.dig.tab.story,옛 왕국 이야기

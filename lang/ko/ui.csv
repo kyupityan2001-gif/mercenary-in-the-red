@@ -1,2 +1,144 @@
 key,ko
 game.title,"용병단, 오늘도 적자"
+ui.lang.ja,日本語
+ui.lang.en,English
+ui.lang.ko,한국어
+ui.title.start,시작
+ui.title.start_confirm,진행 중인 도전은 사라진다. 한 번 더 누르면 시작한다
+ui.title.continue,이어하기
+ui.title.how_to_play,플레이 방법
+ui.title.records,용병단 기록
+ui.title.codex,유닛 도감
+ui.title.codex_new,새로운 것 {n}
+ui.title.options,옵션
+ui.title.intro,시작의 이야기
+ui.title.quit,종료
+ui.title.version,버전 {version}
+ui.title.recovery_ok,알겠다
+ui.credit.item,{name}({author})
+ui.credit.sep,", "
+ui.credit.text,"폰트: {body}, {symbols}. 모두 SIL Open Font License 1.1\n제목 글꼴: {titles}"
+font.shipporimincho,Shippori Mincho
+font.zenantique,Zen Antique
+font.kaiseitokumin,Kaisei Tokumin
+font.cinzel,Cinzel
+ui.options.title,옵션
+ui.options.tab_basic,기본
+ui.options.tab_detail,상세
+ui.options.language,언어 / Language
+ui.options.language_tip,화면의 언어를 바꾼다. 아직 번역되지 않은 곳은 다른 언어로 나온다.
+ui.options.language_later,이 화면은 다음 화면부터 바뀐다.
+ui.options.master_volume,전체 음량
+ui.options.sfx_volume,효과음 음량
+ui.options.music_volume,음악 음량
+ui.options.sfx_source,공격 효과음
+ui.options.sfx_recorded,녹음
+ui.options.sfx_synth,합성
+ui.options.sfx_source_tip,"녹음: 무료 녹음 소재(Kenney, CC0). 합성: 예전부터 쓰던, 만든 소리."
+ui.options.sound_bench,들어 비교하기
+ui.options.sound_bench_tip,무기·무게·횟수·맞은 곳마다 공격 소리를 울려 비교해 듣는다.
+ui.options.window_size,창 크기
+ui.options.window_fit,화면에 맞추기
+ui.options.fullscreen,전체 화면
+ui.options.fullscreen_long,전체 화면(테두리 없음. F11로도 전환)
+ui.options.fast,연출을 빠르게
+ui.options.very_fast,연출을 아주 빠르게
+ui.options.mute_unfocused,창이 뒤에 있을 때 소리 끄기
+ui.options.shake,화면 흔들림
+ui.options.card_fx,카드 연출
+ui.options.background_motion,배경 움직임(눈이나 재가 내린다)
+ui.options.card_detail,카드 상세
+ui.options.card_terms,카드에 용어 설명 쓰기
+ui.options.confirm_end_turn,턴 종료 전에 확인
+ui.options.skip_narration,이야기 표시 안 함
+ui.options.skip_merc_lines,용병 대사 표시 안 함
+ui.options.shouts,기합 소리 표시
+ui.options.boss_intro,보스 등장을 매번 보기
+ui.options.auto_repair,출발할 때 자동으로 장갑 수리
+ui.options.title_font,제목 글꼴
+ui.options.title_font_tip,타이틀 화면·제목·마지막 화면의 제목을 {font}(으)로 쓴다.
+ui.options.show_guide,안내 표시
+ui.options.show_guide_tip,처음 만난 것을 용병단의 고참이 그 자리에서 짧게 알려 준다.
+ui.options.reset_guide,처음부터 다시 표시
+ui.options.reset_guide_tip,한 번 나온 안내를 다시 처음 만났을 때 표시한다.
+ui.options.reset_guide_done,다시 표시하도록 했다
+ui.options.keys,조작(키 배정 목록)
+ui.options.glossary,용어 목록(F1)
+ui.options.codex,도감(열린 것 목록)
+ui.options.dev_unlock,개발자용: 모든 잠금 해제
+ui.options.dev_unlocked,모든 잠금을 해제했다
+ui.options.give_up_note,"포기하면 이 도전은 끝난다. 거기까지 진행한 만큼의 명성은 들어오고, 용병단 기록에 남는다. 이어서 플레이할 수 없다."
+ui.options.give_up,도전 포기
+ui.options.give_up_confirm,정말 포기할까? 한 번 더 누르면 도전이 끝난다
+ui.options.to_title,타이틀로 돌아가기(나중에 이어하기 가능)
+ui.options.to_title_tip,지금의 도전은 진행 중인 채로 남는다. 타이틀의 「이어하기」로 계속할 수 있다(전투와 사건은 그 시작부터).
+ui.options.open_button,옵션
+ui.options.open_button_tip,설정·용어 목록·도감·타이틀로 돌아가기·도전 포기
+ui.options.more,화면과 소리 설정(자세히)
+ui.options.backups,기록 사본
+ui.options.erase,기록을 모두 지우기
+ui.options.erase_confirm1,정말 지울까? 한 번 더 누르면 다음으로 넘어간다
+ui.options.erase_confirm2,훈장·도감·명성·지난 도전이 모두 사라진다. 한 번 더 누르면 지운다
+ui.options.erased,기록을 지웠다(지우기 전의 사본을 하나 남겼다)
+ui.options.close,닫기
+ui.options.tip_mode,설명 표시 방식
+ui.options.tip_mode.wait,잠깐 기다렸다 표시
+ui.options.tip_mode.now,바로 표시
+ui.options.tip_mode.right,우클릭했을 때만
+ui.options.tip_mode_tip,커서를 올렸을 때 설명을 표시하는 방식. 「잠깐 기다렸다 표시」는 커서를 잠시 멈추면 나온다. 「우클릭했을 때만」은 우클릭의 자세한 설명만.
+cap.title,카드는 한 명당 {limit}장까지
+cap.left,(앞으로 {n}번 더)
+cap.note,{called}의 카드가 {count}장이 되었다. 1장을 골라 버린다. 버린 카드는 돌아오지 않는다.
+cap.note_bad,{card}은(는) 불리한 카드라서 버릴 수 없다. 다른 카드를 반드시 1장 버린다.
+cap.note_technique,{card}은(는) 기술 카드라서 버릴 수 없다. 다른 카드를 반드시 1장 버린다.
+cap.new_head,새로 들어온 카드
+cap.held_head,보유 카드
+cap.drop_new,넣지 않음(버린다)
+cap.drop,버리기
+cap.cannot,버릴 수 없음
+cap.cannot_bad_tip,불리한 카드는 휴식처의 「깎기」 등으로 뺀다. 여기서는 버릴 수 없다.
+cap.cannot_tech_tip,기술 카드는 버릴 수 없다.
+cap.fitting_tip,붙어 있는 개조({fitting})도 잃는다.
+cap.foot,보유 카드를 줄이려면 휴식처의 「깎기」. 전투 중에만 손패에 들어오는 카드(【화살】·피로 등)는 세지 않는다.
+cap.merc_line,카드 {count}/{limit}
+cap.drop_one,1장 버리기
+cap.drop_one_tip,같은 카드를 {count}장 가지고 있다. 버리는 것은 1장뿐.
+dev.option,개발자 모드
+dev.option_tip,테스트용. 전공이 줄지 않음·모두 열림·야영과 전투에 「개발」 버튼. 플레이한 도전은 기록에 남지 않는다.
+dev.confirm,개발자 모드를 켤까?\n\n켜져 있는 동안 플레이한 도전은 용병단 기록·해금·훈장·최고 연승에 남지 않는다.\n(전공이 줄지 않음·모두 연 것으로 취급·야영과 전투에 「개발」 버튼)
+dev.confirm_ok,켜기
+dev.confirm_cancel,취소
+dev.mark,개발자 모드(기록에 남지 않음)
+dev.fold,개발 ▾
+dev.fold_tip,개발자 모드 버튼
+dev.picker.filter,이름이나 id로 거르기
+dev.picker.hint,누를 때마다 하나 추가(바깥을 누르면 닫힘)
+dev.picker.added,추가했다: {name}
+dev.battle.win,적을 모두 쓰러뜨린다(승리)
+dev.battle.hit_one,적 1체에 {n} 피해(선택)
+dev.battle.hit_all,적 전원에게 {n} 피해
+dev.battle.block_all,아군 전원에게 블록 {n}
+dev.battle.energy,에너지 채우기
+dev.battle.draw1,카드 1장 뽑기
+dev.battle.draw5,카드 5장 뽑기
+dev.battle.heal,아군 HP 완전 회복
+dev.battle.card,카드를 손패에 추가
+dev.camp.gold,골드 +1000
+dev.camp.card,카드 가르치기(선두 용병)
+dev.camp.card_for,카드 가르치기: {name}
+dev.camp.card_short,카드
+dev.camp.gear,장비를 짐에 추가
+dev.camp.supply,비품 추가
+dev.camp.event,이벤트를 차례로 보기
+dev.camp.calamity,재앙 바꾸기
+dev.camp.van,선봉으로
+dev.camp.mid,중간 보스로
+dev.camp.final,최종 보스로
+dev.camp.true,4번째 지도로
+ui.options.guide_text,안내 문구
+ui.options.guide_text.always,항상
+ui.options.guide_text.first,처음만
+ui.options.guide_text.never,표시 안 함
+ui.options.guide_text_tip,화면 조작 안내(누르면 ~·커서를 올리면 ~ 등). 「처음만」은 각각 3번 표시한 뒤 짧은 문구로 바꾼다.
+ui.options.guide_text_again,안내 문구 다시 표시
+ui.options.guide_text_again_tip,센 횟수를 0으로 되돌린다(「처음만」 안내가 다시 3번 나온다).

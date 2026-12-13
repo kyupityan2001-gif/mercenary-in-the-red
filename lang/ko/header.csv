@@ -1,0 +1,28 @@
+key,ko
+header.kind.map,지도
+header.kind.camp,야영
+header.kind.town,마을
+header.kind.rest,휴식처
+header.kind.event,사건
+header.kind.shop,마을 상점
+header.place,{kind}　{place}
+header.hardship,　난이도 {level}
+header.gold_press,누르면 장부(골드 출납)
+header.wage,일당 {n}
+header.hp_title,용병단 HP
+header.hp_tip,용병단 전원의 HP 합계(절반 아래인 자가 있으면 빨강). 누르면 용병단 상태
+header.quest_title,받은 의뢰
+header.quests,의뢰 {n}
+header.quest_tip,받은 의뢰 {n}개. 누르면 용병단 상태(의뢰 줄을 누르면 지도에서 목적지)
+header.deck,덱
+header.deck_tip,용병단의 덱 목록(보기만). 어느 화면에서든 열 수 있다
+header.party_deck_tip,누르면 이 용병의 카드를 본다
+header.party,용병단 {n}/{max}
+header.party_tip,용병단 상태: 용병 목록(★·HP·장갑·일당)·빌릴 수 있는 골드·수리·받은 의뢰(보기만)
+header.party_here_tip,이 화면에서 용병단을 보고 있다
+header.map,지도
+header.map_tip,지도 보기(보기만. 목적지는 지도 화면에서 고른다)
+header.map_here_tip,지금 지도 화면
+header.map_none_tip,끝없는 연전에는 지도가 없다
+header.map_peek.title,지도(보기만)　{place}
+header.map_peek.note,금색 고리가 지금 있는 곳. 목적지는 지도 화면에서 고른다(야영의 「지도 열기」).
