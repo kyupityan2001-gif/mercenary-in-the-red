@@ -1,0 +1,172 @@
+key,ko
+r495.hearth.name,고참의 화롯가
+r495.hearth.tip,살아서 모험을 마친 용병이 모인다. {n}명 있다.
+r495.hearth.sub,{n}명이 불을 둘러싸고 있다.
+r495.hearth.sub_away,{n}명이 불을 둘러싸고 있다. {away}명은 모험을 떠나 있다.
+r495.hearth.none,아직 아무도 없다. 모험을 살아서 마친 용병이 여기에 모인다.
+r495.sort.new,최신순
+r495.sort.stars,★ 높은 순
+r495.sort.kills,처치 수 순
+r495.page,{n}／{all}
+r495.back,거점으로 돌아간다
+r495.card.job,{stars} {job}
+r495.card.path,길: {path}
+r495.card.runs,살아남은 모험
+r495.card.run_line,{origin}·{calamity}·{result}
+r495.result.clear,물리쳤다
+r495.result.quit,포기했다
+r495.card.stats,쓰러뜨린 적 {kills}·살아남은 전투 {survived}
+r495.talk,이야기를 듣는다
+r495.drink,술을 산다
+r495.drink_again,한 번 더 듣는다
+r495.duo,{name}와(과) 이야기한다
+r495.same_run,{calamity}의 모험
+r495.unknown,???
+r495.somewhere,이름 없는 들판
+r495.calamity_some,그 재앙
+r495.band_some,옛 용병단
+r495.setup.button_none,화롯가에서: 데려가지 않는다
+r495.setup.button,화롯가에서: {name}
+r495.setup.tip,화롯가의 고참을 1명 데려간다. 첫 마을의 주점에 반드시 온다.
+r495.setup.title,화롯가에서 데려간다
+r495.setup.note,고른 고참은 첫 마을의 주점에 반드시 온다. 고용비와 ★은 옛 동료와 같다.
+r495.setup.none,데려가지 않는다
+r495.setup.pick,데려간다
+r495.setup.picked,선택 중
+r495.mem.first_kill.0,처음 벤 건 {at}의 {who}였다. 손 떨림이 좀처럼 멈추지 않았다.
+r495.mem.first_kill.1,{at}에서 {who}을(를) 쓰러뜨렸다. 그게 내 첫 공이다.
+r495.mem.first_kill.2,첫 번째는 기억나는 법이지. {at}의 {who}다.
+r495.mem.first_kill.3,{who}을(를) 쓰러뜨렸을 때 겨우 용병이 된 기분이 들었다. {at}에서의 얘기다.
+r495.mem.first_kill.t_drunk,처음 {who}을(를) 쓰러뜨린 밤엔 퍼마셨다. {at}의 싸구려 술은 끔찍한 맛이었다.
+r495.mem.first_kill.t_coward,{at}에서 {who}을(를) 쓰러뜨렸을 땐 눈 감고 찔렀을 뿐이다. 웃지 마라.
+r495.mem.first_kill.t_showoff,"{at}의 {who}? 아아, 내가 일격에 끝냈지. 다들 보고 있었다고."
+r495.mem.first_kill.t_squeamish,{at}에서 {who}을(를) 쓰러뜨린 뒤 풀숲에서 토했다. 지금도 꿈에 나온다.
+r495.mem.big_kill.0,{at}에서 {who}의 숨통을 끊은 건 바로 나다.
+r495.mem.big_kill.1,{who}의 목을 딴 날은 잊지 않는다. {at}이었지.
+r495.mem.big_kill.2,{at}의 {who}은(는) 만만치 않았다. 마지막 한칼은 내 것이었다.
+r495.mem.big_kill.3,다 같이 {who}을(를) 몰아붙였지. 숨통은 내가 끊었다. {at}에서의 얘기다.
+r495.mem.big_kill.t_showoff,{who}의 숨통을 끊은 게 누군지 알아? 나야. {at}의 녀석들은 지금도 내 이름을 말할걸.
+r495.mem.big_kill.t_lone,{at}의 {who}은(는) 나 혼자 처치한 거나 다름없다.
+r495.mem.big_kill.t_greedy,{who}을(를) 쓰러뜨린 뒤 제일 먼저 그놈 품을 뒤졌다. {at}에선 좋은 벌이였다.
+r495.mem.near_death.0,{at}의 싸움에선 서 있는 게 고작이었다. 한칼만 더 맞았으면 끝이었다.
+r495.mem.near_death.1,{at}에서 피를 너무 흘려서 말이야. 눈앞이 캄캄해졌지만 어떻게든 살아남았다.
+r495.mem.near_death.2,죽을 뻔한 건 한두 번이 아니다. 제일 위험했던 건 {at}이다.
+r495.mem.near_death.3,{at}의 싸움 뒤에 무릎이 후들거려서 못 섰다. 잘도 살아 있었지.
+r495.mem.near_death.t_coward,{at}에선 진심으로 도망치려 했다. 다리가 안 움직였을 뿐이다.
+r495.mem.near_death.t_cornered,{at}에서 몰렸을 때가 가장 힘이 났다. 죽을 뻔하면 몸이 멋대로 움직이거든.
+r495.mem.near_death.t_drunk,"{at}에서 죽을 뻔한 밤, 술을 준 녀석이 있었다. 그걸로 살아났다고 생각한다."
+r495.mem.lost_mate.0,{at}이었다. {who}이(가) 쓰러진 건. 그 녀석 몫까지 살기로 했다.
+r495.mem.lost_mate.1,{who}은(는) {at}의 싸움에서 죽었다. 나는 곁에 있었는데 아무것도 못 했다.
+r495.mem.lost_mate.2,{at} 얘기를 하면 아무래도 {who}의 얼굴이 떠오른다. 좋은 녀석이었다.
+r495.mem.lost_mate.3,{who}이(가) 쓰러졌을 때 나는 아직 싸우고 있었다. {at}의 흙은 차가웠겠지.
+r495.mem.lost_mate.t_squeamish,{who}이(가) 쓰러지는 걸 보고 핏기가 가셨다. {at} 얘기는 별로 하고 싶지 않다.
+r495.mem.lost_mate.t_firebrand,{at}에서 {who}이(가) 당했을 때 머리에 피가 올라서 말이야. 그 뒤로는 기억이 없다.
+r495.mem.lost_mate.t_lonely,{who}이(가) 없어진 뒤로 야영의 밤이 길어졌다. {at}부터 쭉이다.
+r495.mem.lost_mate.t_drunk,"{who}에게 한 잔 사기로 약속했었다. {at}에서 쓰러져 버렸으니, 지금도 이렇게 대신 마신다."
+r495.mem.epithet.0,"""{who}""(이)라고 불리게 된 건 {at}의 싸움 뒤다."
+r495.mem.epithet.1,"{at}에서 날뛰었더니 어느새 ""{who}""(이)라고 불리고 있었다. 나쁘지 않은 울림이지."
+r495.mem.epithet.2,"내 별명? ""{who}""다. {at}에서 붙었다."
+r495.mem.epithet.t_showoff,"""{who}"". 좋은 이름이지? {at}에서 붙은 거다. 내가 지어 부른 게 아니라고."
+r495.mem.star5.0,용병단에서 제일가는 솜씨라는 말을 들을 때까지 먼 길이었다. {at}에서 겨우 거기 닿았다.
+r495.mem.star5.1,{at} 무렵엔 나한테 검을 배우러 오는 젊은 놈들이 있었다.
+r495.mem.star5.2,젊을 땐 내가 여기까지 올 줄은 몰랐다. {at}쯤에서 겨우 한 사람 몫을 했지.
+r495.mem.path.0,내가 {who}을(를) 고른 건 {at}에서였다. 망설임은 없었다.
+r495.mem.path.1,{at}에서 {who}(으)로 가기로 정했다. 틀리지 않았다고 생각한다.
+r495.mem.path.2,{who}을(를) 고른 이유? {at}에서 누군가 그러라고 한 것 같았거든.
+r495.mem.big_hit.0,일격에 {n}이다. {at}에서의 일이지. 그보다 무거운 일격은 아직 못 봤다.
+r495.mem.big_hit.1,{at}에서 적에게 {n}의 상처를 때려 넣었다. 팔이 저려서 한동안 검을 못 쥐었다.
+r495.mem.big_hit.2,내 최고의 일격? {n}이다. {at}에서 적이 그대로 날아갔다.
+r495.mem.big_hit.t_strong,{at}에서 내리친 일격은 {n}. 힘만큼은 누구에게도 안 진다.
+r495.mem.big_hit.t_showoff,{n}. 이 숫자를 기억해 둬. {at}에서 내가 때려 낸 일격이다.
+r495.mem.end_clear.0,"{calamity}을(를) 물리친 날, 다 같이 새벽까지 웃었다."
+r495.mem.end_clear.1,마지막 싸움은 {at}이었다. {calamity}이(가) 무너져 내리는 걸 이 눈으로 봤다.
+r495.mem.end_clear.2,{calamity}이(가) 정리되고 나서야 겨우 검을 내려놓을 수 있었다.
+r495.mem.end_clear.t_drunk,{calamity}을(를) 물리친 밤의 술은 평생 가장 맛있었다.
+r495.mem.end_quit.0,{calamity}에게는 닿지 못했다. 돌아선 것도 살기 위한 결단이다.
+r495.mem.end_quit.1,{at}에서 돌아서기로 했다. 분하지만 덕분에 이렇게 술을 마실 수 있다.
+r495.mem.end_quit.2,그 모험은 도중에 그만뒀다. {calamity}은(는) 지금도 어딘가에 있겠지.
+r495.mem.end_quit.t_coward,돌아가자고 말을 꺼낸 건 나다. {calamity}의 그림자만 봐도 다리가 굳었다.
+r495.choice.refugees.0,도망치는 마을 사람을 호위한 적이 있다. 답례로 받은 건 육포 한 조각이었다.
+r495.choice.wounded_knight.0,"길에 쓰러진 기사를 치료해 줬다. 이름도 묻지 않고 헤어졌지만, 그걸로 됐다."
+r495.choice.orphan_1.0,주운 아이를 데리고 다닌 적이 있다. 그 아이는 지금쯤 어떻게 지낼까.
+r495.choice.avenge_1.0,복수를 약속한 적이 있다. 용병의 약속 따위라고 웃을 테냐? 나는 지킬 생각이었다.
+r495.choice.plague.0,역병 마을을 가로질렀다. 입을 천으로 가리고 숨을 참고 달렸다.
+r495.choice.eve.0,"결전 전날 밤, 다 같이 밤새 이야기했다. 그 밤 얘기는 아무에게도 안 하기로 약속했다."
+r495.choice.graves.0,먼저 죽은 동료의 무덤에 다 같이 손을 모았다. 내 무덤에도 언젠가 누군가 와 줄까.
+r495.choice.cliff.0,지름길의 절벽을 다 같이 올랐다. 아래를 보지 말라는 말을 듣고 그만 봐 버렸다.
+r495.choice.comrades_oath.0,용병단의 두 사람이 전우의 맹세를 세우는 걸 지켜봤다. 그건 진짜 맹세였다.
+r495.choice.ev_fallen_merchant.0,"눈 속에 쓰러진 상인을 얼마 없는 돈으로 도왔다. 손해 보는 역할을 좋아하거든, 우리는."
+r495.choice.ev_snow_march.0,눈 덮인 고개를 넘었다. 손가락 감각이 없어져서 이제 끝인 줄 알았다.
+r495.old.run.clear,{origin}(으)로 {calamity}에 도전했다. 우리는 이겼다.
+r495.old.run.quit,"{origin}(으)로 {calamity}에 도전했다. 도중에 돌아섰지만, 목숨이 있어야 뭐든 하지."
+r495.old.kills.none,나는 적을 별로 쓰러뜨리지 않았다. 모두의 뒤에서 버티는 게 일이었다.
+r495.old.kills.few,쓰러뜨린 적은 손에 꼽을 정도다. 그래도 한 명 한 명의 얼굴은 기억한다.
+r495.old.kills.many,쓰러뜨린 적? 열 손가락으로는 모자라지.
+r495.old.kills.lots,"쓰러뜨린 적의 수 따위, 진작에 세는 걸 그만뒀다."
+r495.old.survived.few,전장에 나간 건 손에 꼽을 정도다. 그래도 살아서 돌아왔다. 운이 좋았다.
+r495.old.survived.many,몇 번이고 전장에 나가 그때마다 살아서 돌아왔다. 그것만이 자랑이다.
+r495.old.epithet,"""{who}"". 옛 동료들은 지금도 나를 그렇게 부른다."
+r495.drink.big_kill_top,"자, 들어 봐. {at}에서 {who}와(과) 마주했을 때 동료들은 다 어깨로 숨을 쉬고 있었다. 누군가는 끝내야 했다. 내가 나섰다. 숨통을 끊고 돌아보니 다들 웃고 있었다. 그렇게 좋은 얼굴의 용병단은 달리 모른다."
+r495.drink.big_kill,{who} 얘기를 하지. {at}에서 그놈은 동료를 둘이나 튕겨 냈다. 나는 방패 뒤에서 가만히 틈을 기다렸다. 그놈이 숨을 고른 한순간에 뛰어들었다. 그 손맛은 지금도 이 손바닥에 남아 있다.
+r495.drink.lost_mate,"술이 들어갔으니 말하지만……{who} 얘기다. {at}에서 그 녀석은 내 앞에 섰다. 쓰러지기 전에 ""먼저 가""라고 했다. 나는 가지 않았다. 그래도 그 녀석은 돌아오지 않았다. 이렇게 불을 보고 있으면 그 녀석이 거기 앉아 있는 것 같다."
+r495.drink.near_death,{at} 얘기를 하지. 그때 내 눈엔 이미 하늘밖에 안 보였다. 몸이 차가워지고 멀리서 누가 부르고 있었다. 정신을 차려 보니 동료가 나를 짊어지고 달리고 있었다. 고맙다는 말을 못 한 채다. 오늘 밤은 그만큼 마신다.
+r495.drink.big_hit,{n}. 이 숫자는 술자리에서만 말한다. {at}에서 내 일격이 적의 갑옷째 박살 냈다. 다들 말이 없다가 그다음에 크게 웃었다. 그런 일격은 두 번 다시 못 내겠지.
+r495.drink.first_kill,아무에게도 말 안 했지만. {at}에서 {who}을(를) 쓰러뜨린 뒤 나는 울었다. 무서워서가 아니다. 이제 돌아갈 수 없다는 걸 알았기 때문이다. 진짜 용병이 된 건 그날부터다.
+r495.drink.end,"마지막 밤 얘기를 하지. {calamity}와(과)의 싸움을 앞두고 용병단 모두가 불을 둘러쌌다. 아무도 내일 얘기는 하지 않았다. 옛날 얘기만 하고, 웃고, 잤다. 결과? 내가 여기 있는 게 답이지."
+r495.drink.default,용병을 오래 하다 보면 잊고 싶은 것과 잊고 싶지 않은 것이 늘어난다. {at}에서의 날들은 잊고 싶지 않은 쪽이다. ……얻어먹은 만큼은 얘기했다.
+r495.drink.old,좋은 술이다. 옛날 얘기를 하지. {origin}에 있던 시절 {calamity}에 도전했다. 동료들은 다 솜씨가 나쁘지 않았다. 하지만 살아 돌아온 건 운이다. 운 좋은 놈과 짝을 지어라. 내가 배운 가장 중요한 거다.
+r495.duo.mate.0,"{a} ""{mate} 기억나?""\n{b} ""잊을 리가. {at}이었지.""\n{a} ""그 녀석 몫까지 마시자.""\n{b} ""그래. 오늘 밤은 두 사람 몫이다."""
+r495.duo.mate.1,"{b} ""{at}에서 {mate}이(가) 쓰러졌을 때 너 울었지.""\n{a} ""안 울었어. 연기가 눈에 들어갔을 뿐이야.""\n{b} ""지금도 들어가 있는데."""
+r495.duo.mate.2,"{a} ""{mate}이(가) 있었으면 이 얘기를 더 재밌게 했을 텐데.""\n{b} ""그 녀석은 얘기 부풀리는 데 선수였지.""\n{a} ""{at} 얘기 같은 건 열 배가 됐을걸."""
+r495.duo.run_clear.0,"{a} ""{calamity}을(를) 물리친 날 기억나?""\n{b} ""네가 마지막에 넘어진 거?""\n{a} ""그건 잊어."""
+r495.duo.run_clear.1,"{b} ""또 {calamity} 같은 게 나타나면 어쩔래.""\n{a} ""뻔하지. 한 번 더 가는 거다.""\n{b} ""그래. 너라면 갈 수 있다."""
+r495.duo.run_quit.0,"{a} ""그때 돌아선 게 옳았다고 생각해?""\n{b} ""살아 있으니 옳았던 거지.""\n{a} ""{calamity} 놈은 지금도 웃고 있겠군."""
+r495.duo.run_quit.1,"{b} ""{calamity}에게는 닿지 못했지.""\n{a} ""다음엔 닿는다. 젊은 놈들을 단련시켜 주자.""\n{b} ""네가 가르치면 다들 술꾼이 돼."""
+r495.bye.title,은퇴 인사
+r495.bye.skip,한꺼번에 건너뛰기
+r495.bye.went,{n}명이 고참의 화롯가로 향했다.
+r495.card.farewell,떠나며 남긴 말
+r495.card.farewell_line,"""{line}"""
+r495.bye.big_kill_top.0,{at}에서 {who}을(를) 처치했다. 그 이상의 공은 이제 못 세운다. 검은 내려놓겠다.
+r495.bye.big_kill_top.1,{who}의 목을 딴 솜씨다. 나머진 술자리에서 자랑하게 해 줘.
+r495.bye.big_kill_top.2,{who}을(를) 쓰러뜨렸다. 그걸로 충분하다. 화롯가에서 기다리마.
+r495.bye.big_kill_top.t_showoff,"{who}을(를) 처치한 남자의 얼굴, 잘 기억해 둬라. 그럼 간다."
+r495.bye.big_kill_top.t_drunk,{who}을(를) 쓰러뜨린 축하주가 아직 남았다. 먼저 마시고 있으마.
+r495.bye.near_death.0,{at}에서 죽을 뻔한 몸이다. 이제 검은 내려놓겠다.
+r495.bye.near_death.1,{at}에서 한 번 죽은 거나 마찬가지다. 남은 목숨은 천천히 쓰겠다.
+r495.bye.near_death.2,살아 돌아온 게 신기할 정도다. {at}의 일은 잊지 않는다.
+r495.bye.near_death.t_coward,{at}에서 질렸다. 두 번 다시 전장엔 안 나간다. ……아마도.
+r495.bye.lost_mate.0,{who}의 몫까지 마시지.
+r495.bye.lost_mate.1,{who}에게 끝났다고 전하고 오겠다. 무덤 앞에서.
+r495.bye.lost_mate.2,{at}에 {who}을(를) 두고 왔다. 그 녀석 얘기를 화롯가에서 해 주지.
+r495.bye.lost_mate.t_drunk,{who}와(과) 마시기로 했던 술이 있다. 대신 내가 비워 두겠다.
+r495.bye.lost_mate.t_squeamish,{who}의 얼굴이 아직 눈에 선하다. 좀 쉬게 해 줘.
+r495.bye.big_kill.0,{at}의 {who}은(는) 내가 처치했다. 좋은 이야깃거리가 생겼다.
+r495.bye.big_kill.1,{who}을(를) 쓰러뜨린 게 내 최고의 공이다. 그럼 간다.
+r495.bye.star5.0,여기까지 솜씨를 올렸다. 나머진 젊은 놈들에게 맡긴다.
+r495.bye.star5.1,용병단에서 제일가는 솜씨라는 말을 들었다. 이제 충분하다.
+r495.bye.epithet.0,"""{who}""(이)라는 이름은 화롯가까지 가져가겠다."
+r495.bye.epithet.1,"""{who}""(이)라고 불리는 것도 나쁘지 않았다. 잘 지내라."
+r495.bye.big_hit.0,일격에 {n}. 그 손맛만은 잊을 수 없을 것 같다.
+r495.bye.big_hit.1,{at}에서의 일격이 내 평생 최고다. 이제 안 휘둘러도 된다.
+r495.bye.path.0,{who}을(를) 고른 게 옳았다. 후회는 없다.
+r495.bye.path.1,{who}의 솜씨는 화롯가에서 젊은 놈들에게 보여 주겠다.
+r495.bye.first_kill.0,{at}에서 처음 {who}을(를) 쓰러뜨린 날부터 긴 여행이었다.
+r495.bye.first_kill.1,첫 번째는 {who}이었다. 여기서 끝내겠다.
+r495.bye.choice.0,그 여행에서 본 것은 평생 잊지 않는다.
+r495.bye.choice.1,좋은 여행이었다. 화롯가에서 천천히 얘기하지.
+r495.bye.none.path.0,{path}(으)로 살아왔다. 나쁘지 않은 벌이였다.
+r495.bye.none.path.1,{path}의 솜씨는 이제 누군가에게 넘기겠다.
+r495.bye.none.low.0,대단한 공은 없지만 살아 돌아왔다. 그걸로 충분하다.
+r495.bye.none.low.1,신세 졌다. 나는 불 곁에서 쉬겠다.
+r495.bye.none.high.0,오래 검을 휘둘러 왔다. 슬슬 쉬겠다.
+r495.bye.none.high.1,좋은 용병단이었다. 화롯가에서 또 보자.
+r495.bye.quit.plain.0,다음엔 누군가 해 주겠지.
+r495.bye.quit.plain.1,닿지 못했군. 그래도 살아 돌아왔다.
+r495.bye.quit.plain.2,분하지만 여기까지다. 술로 씻어 내지.
+r495.bye.quit.plain.t_coward,돌아서길 잘했다. ……그렇게 생각하기로 한다.
+r495.bye.quit.plain.t_drunk,진 싸움의 술은 쓰다. 그래도 마신다.
+r495.bye.quit.lost_mate.0,{who}을(를) 두고 돌아와 버렸다. 그 녀석 볼 낯이 없다.
+r495.bye.quit.lost_mate.1,{who}의 복수는 다음 누군가에게 부탁한다.
+r495.bye.quit.near_death.0,{at}에서 죽을 뻔하고도 닿지 못했다. 이제 충분하다.
+r495.bye.quit.near_death.1,목숨은 건졌다. 공은 못 건졌지만.

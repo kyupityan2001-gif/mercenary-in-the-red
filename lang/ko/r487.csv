@@ -1,0 +1,175 @@
+key,ko
+r487.path.bone.name,뼈의 군세
+r487.path.bone.text,해골을 강하게 하고 수로 밀어붙인다. 강한 해골을 거느린다.
+r487.path.soul.name,영혼 포식의 길
+r487.path.soul.text,해골을 소모품으로 써서 큰 피해와 영혼을 얻는다. 시체병을 부른다.
+r487.path.soul.flavor,뼈는 도구다. 쓰면 준다. 준 만큼 영혼이 남는다.
+r487.path.base_note,"길을 고르면 ""{from}""이(가) ""{card}""(으)로, ""{from2}""이(가) ""{card2}""(으)로 바뀐다"
+job.nc_undying_lord.name,불사의 군주
+job.nc_undying_lord.summary,사령술. 해골을 강하게 하고 수로 밀어붙인다. 흑골 기사와 뼈 거인을 거느린다. 몸은 약하다.
+job.nc_undying_lord.flavor,이 자의 군대는 줄지 않는다. 쓰러진 병사는 다음 날 아침이면 대열에 돌아와 있다.
+job.nc_soul_reaper.name,영혼 수확자
+job.nc_soul_reaper.summary,사령술. 해골을 소모품으로 써서 큰 상처와 영혼을 얻는다. 몸은 약하다.
+job.nc_soul_reaper.flavor,무너지는 뼈 소리를 들으면 살짝 웃는다.
+job.nc_soul_devourer.name,영혼 포식자
+job.nc_soul_devourer.summary,사령술. 해골을 소모품으로 써서 큰 상처와 영혼을 얻는다. 몸은 약하다.
+job.nc_soul_devourer.flavor,모은 영혼의 수를 매일 밤 센다. 한 번도 틀린 적이 없다.
+merc_flavor.texts.nc_undying_lord.0,뼈 병사에게 이름을 붙여 두었다. 전부 기억하고 있다.
+merc_flavor.texts.nc_undying_lord.1,자기 앞에는 늘 해골의 대열이 있다. 뒤에는 아무도 없다.
+merc_flavor.texts.nc_undying_lord.2,살아 있는 병사보다 뼈 병사가 말을 더 잘 듣는다고 한다.
+merc_flavor.texts.nc_soul_reaper.0,해골을 앞에 내세우는 건 지키게 하려는 게 아니다. 무너뜨리기 위해서다.
+merc_flavor.texts.nc_soul_reaper.1,"전투 후, 무언가를 모으듯 손을 움직인다. 보이는 사람은 없다."
+merc_flavor.texts.nc_soul_reaper.2,뼈는 또 주울 수 있다. 영혼은 주운 자의 것이다.
+merc_flavor.texts.nc_soul_devourer.0,이 자가 지나간 뒤의 전장은 묘하게 조용하다.
+merc_flavor.texts.nc_soul_devourer.1,식사는 거의 하지 않는다. 배는 다른 것으로 차 있다.
+merc_flavor.texts.nc_soul_devourer.2,죽은 자의 목소리를 듣는다고 한다. 요즘은 시끄러워서 잠을 못 잔다나.
+perk.necro_bone_master.name,뼈의 주인
+perk.necro_bone_master.text,해골 전원의 최대 HP ＋20%. 전투 시작 시 해골 전원에게 방어도 6
+card.necro_bone_order.name,뼈의 호령
+card.necro_bone_order.extra,해골 전원이 앞의 적에게 1회씩 5 피해
+card.necro_rebuild.name,뼈를 다시 맞추다
+card.necro_rebuild.extra,해골에게 쓴다
+card.necro_dead_line.name,죽은 자의 대열
+card.necro_dead_line.extra,이번 전투 동안 해골 전원의 공격 ＋3
+card.necro_carve.name,뼈에 새기다
+card.necro_carve.extra,해골 1체의 근력 ＋1. 이번 도전 동안 지속(1체에 3회까지)
+card.necro_knight_shield.name,흑골의 대방패
+card.necro_knight_shield.extra,뒤의 해골 전원에게 방어도 4
+card.necro_knight_charge.name,망자의 돌격
+card.necro_knight_charge.extra,살아 있는 해골 1체당 ＋3
+card.necro_knight_guard.name,주인을 지켜라
+card.necro_knight_guard.extra,"이번 턴, 네크로맨서에 대한 공격을 대신 맞는다"
+r487.knight.name,흑골 기사
+r487.knight.joined,주인을 따라
+r487.knight.rule,흑골 기사: ★은 네크로맨서와 같다. 쓰러져도 다음 전투에서 HP {hp}로 일어난다
+r487.giant.name,뼈 거인
+r487.giant.joined,해골을 꿰매 붙여
+r487.giant.rule,뼈 거인 크기 {size}/{max}: 사거리 2. 공격 카드는 좌우의 적에게도 {splash}% 튄다{heavy}{castle}
+r487.giant.rule_heavy,. 자리 바꾸기 에너지 ＋1
+r487.giant.rule_castle,. 뼈의 성(선두에 있는 동안 뒤의 아군이 받는 피해 −{n})
+r487.calc.dead_line,죽은 자의 대열
+r487.calc.castle,뼈의 성
+r487.block.no_necro,네크로맨서가 쓰러져 있다
+r487.block.pick_bone,해골을 고른다
+r487.block.carved,{name}에게는 이미 {n}회 새겼다
+r487.log.lord_block,뼈의 주인: 해골 전원에게 방어도 {n}
+r487.log.order,{card}: 해골 {n}체가 앞의 적에게 덤벼든다
+r487.log.dead_line,죽은 자의 대열: 이번 전투 동안 해골 전원의 공격 ＋{n}
+r487.log.carve,{name}의 뼈에 새겼다(근력 ＋1. {n}회째)
+r487.log.knight_shield,{name}: 뒤의 해골 {count}체에게 방어도 {n}
+r487.log.knight_guard,{name}이(가) 네크로맨서에 대한 공격을 대신 맞는다
+r487.log.splash,{name}의 일격이 튄다: {names}에게 {n}
+r487.after.knight_rise,{name}이(가) 일어났다(HP {n})
+r487.camp.stitch,뼈를 꿰매 붙인다(영혼 {n}): 해골 2체로 뼈 거인을 만든다
+r487.camp.stitch_grow,뼈를 꿰매 붙인다(영혼 {n}): 뼈 거인을 크기 {size}(으)로
+r487.camp.stitch_max,뼈 거인은 이미 크기 {max}(최대)
+r487.camp.stitch_tip,"뼈 거인은 용병단에 1체뿐. 최대 HP는 재료 해골의 합계, 사거리 2, 공격이 좌우로 튄다. 커질 때마다 ★ ＋1·카드 ＋1"
+r487.camp.mend_giant,거인의 뼈를 잇는다(영혼 {n}): 뼈 거인의 HP를 전부 회복
+r487.camp.done_mend_giant,{name}의 HP를 전부 회복했다
+r487.camp.stitch_title,뼈를 꿰매 붙인다
+r487.camp.pick_bones,재료로 쓸 해골을 {n}체 고른다. 재료는 거인에 들어가 용병단에서 사라진다
+r487.camp.next,다음(카드 선택)
+r487.camp.pick_cards,거인의 카드를 재료의 카드에서 {n}장 고른다({done}/{n})
+r487.camp.card_row,{card}(비용 {cost})
+r487.camp.stitch_go,꿰매 붙인다(영혼 {n})
+r487.camp.preview,완성: 크기 {size}·★{tier}·최대 HP {hp}·튐 {splash}할·카드 {cards}장
+r487.camp.done_stitch,뼈 거인(크기 {size}·★{tier}·최대 HP {hp})
+r487.codex.swapped,★2에서 길을 고르면 바뀌는 카드
+r487.codex.knight,흑골 기사의 카드
+r487.codex.knight_note,"길을 고르면 흑골 기사가 합류한다. 방패 계통의 형태이며, ★은 네크로맨서와 같다. 쓰러져도 다음 전투에서 HP 절반으로 일어난다. 야영의 ""뼈를 꿰매 붙인다""로 뼈 거인도 만들 수 있다."
+r487.camp.mend_short,뼈를 잇는다(영혼 {n})
+r487.camp.mend_giant_short,거인의 뼈를 잇는다(영혼 {n})
+perk.necro_soul_reaper.name,영혼 수확의 업
+perk.necro_soul_reaper.text,해골을 무너뜨릴 때마다 자신의 다음 공격 ＋6(중첩 가능)·영혼 ＋1(시체병을 무너뜨렸을 때는 영혼 없음). 승리 후 일으킬 수 있는 해골 ＋1. 적을 쓰러뜨릴 때마다 시체병 ＋1
+card.necro_reap.name,영혼을 거두다
+card.necro_reap.extra,이것으로 쓰러뜨리면 영혼 ＋3
+card.necro_call.name,시체를 부르다
+card.necro_call.extra,시체병을 1체 낸다
+card.necro_corpse_mob.name,시체 무리
+card.necro_corpse_mob.extra,시체병을 2체 낸다
+card.necro_corpse_call.name,시체의 초대
+card.necro_corpse_call.extra,시체병을 X체 낸다
+card.necro_shave.name,뼈를 깎다
+card.necro_shave.extra,해골 1체의 HP를 1까지 줄인다. 줄어든 HP 10당 시체병을 1체 낸다
+card.necro_corpse_gather.name,시체 줍기
+card.necro_corpse_gather.extra,이번 전투 동안 적을 쓰러뜨릴 때마다 시체병 ＋1
+card.necro_corpse_shield.name,시체를 방패로
+card.necro_corpse_shield.extra,"이번 턴, 적의 공격을 시체병이 먼저 받는다"
+card.necro_corpse_puppet.name,시체를 조종하다
+card.necro_corpse_puppet.extra,시체병 전원이 앞의 적에게 1회씩 6 피해(시체병은 줄지 않는다)
+card.necro_rot_wall.name,썩은 살의 벽
+card.necro_rot_wall.extra,시체병 1체당 자신에게 방어도 5
+card.necro_corpse_chain.name,시체의 연쇄
+card.necro_corpse_chain.extra,"시체병을 전부 무너뜨리고, 1체당 적 전원에게 6 피해"
+card.necro_blood_altar.name,피의 제단
+card.necro_brand.name,제물의 낙인
+card.necro_brand.extra,해골 1체에 표시를 단다. 무너지면 적 전원에게 그 해골의 최대 HP만큼 피해
+r4875.block.no_corpse,시체병이 없다
+r4875.calc.reap,영혼 수확의 업
+r4875.corpse.word,시체병
+r4875.corpse.count,시체병 ×{n}
+r4875.corpse.mark,시체
+r4875.corpse.head,시체병 ×{n}(HP {hp}/{max})
+r4875.corpse.rule,"앞을 노리는 공격은 울타리보다 먼저 시체병이 받는다. 전체 공격도 맞는다. 1체 HP 10(수는 HP ÷10, 올림). 전투가 끝나면 사라진다. 줄어도 영혼은 늘지 않는다"
+r4875.corpse.shield_note,방패가 된다
+r4875.corpse.shield_text,"시체를 방패로: 이번 턴, 1명을 노리는 공격은 시체병이 먼저 받는다"
+r4875.pick.head,{card}: 무너뜨릴 대상을 고른다
+r4875.pick.corpse_info,1체분(HP {hp}·★{tier})
+r4875.pick.bone_info,HP {hp}/{max}·★{tier}
+r4875.log.corpse_burst,{card}: 시체병이 1체 무너졌다(남은 수 {n}).
+r4875.log.reap,영혼 수확의 업: 다음 공격 ＋{n}(합계 ＋{total})
+r4875.log.summon,시체병 ＋{n}(시체병 ×{count}·HP {hp})
+r4875.log.corpse_fell,시체병이 {n}체 무너졌다(남은 수 {count})
+r4875.strike.took,시체병이 {n}을(를) 받았다
+r4875.fx.minus,시체병 −{n}
+r4875.log.shave,뼈를 깎다: {name}의 HP를 {cut} 깎고 시체병 {n}체
+r4875.log.cshield,"시체를 방패로: 이번 턴, 적의 공격은 시체병이 먼저 받는다"
+r4875.log.puppet,시체를 조종하다: 시체병 {n}체가 앞의 적에게 {damage}씩
+r4875.log.rotwall,썩은 살의 벽: {name}에게 방어도 {n}
+r4875.log.chain,시체의 연쇄: 시체병 {n}체가 무너지고 적 전원에게 {damage}
+r4875.log.brand,제물의 낙인: {name}에게 표시(무너지면 적 전원에게 {n})
+r4875.log.brand_burst,제물의 낙인: 무너진 해골이 터져 적 전원에게 {n}
+r4875.log.altar,"뼈의 제단이 열렸다: 적 전원에게 {n}, 영혼 ＋{souls}"
+r4875.altar.name,뼈의 제단
+r4875.altar.bones,뼈 {n}/{max}
+r4875.altar.opened,열림
+r4875.altar.rule,"해골이 무너질 때마다·시체병이 1체 줄 때마다 뼈가 1개 쌓인다. 뼈 {need}개로 열리며, 적 전원에게 {n} 피해·영혼 ＋{souls}(전투당 1회). 노려지지 않는다"
+r4875.corpse.count_short,×{n}
+r4875.altar.bones_short,{n}/{max}
+r4875.altar.opened_short,열림
+perk.necro_bone_supply.name,뼈의 병참
+perk.necro_bone_supply.text,해골(기사·거인 포함)의 장갑이 3분의 1이 아니라 3분의 2가 된다
+perk.necro_dead_command.name,죽은 자의 지휘
+perk.necro_dead_command.text,해골(기사·거인 포함)의 카드 공격 ＋3
+perk.necro_bone_bond.name,뼈의 유대
+perk.necro_bone_bond.text,해골이 무너지면 다른 해골 전원에게 그 해골의 최대 HP 절반만큼 방어도
+perk.necro_undying_oath.name,불사의 맹세
+perk.necro_undying_oath.text,흑골 기사는 HP 전부로 일어난다. 뼈 거인을 만들거나 키우는 영혼이 5 싸다
+perk.necro_soul_hunger.name,영혼의 굶주림
+perk.necro_soul_hunger.text,네크로맨서가 자신의 공격으로 숨통을 끊으면 영혼 ＋1(1턴에 1회)
+perk.necro_corpse_pile.name,시체의 산
+perk.necro_corpse_pile.text,전투 시작 시 시체병 2체
+perk.necro_hades_toll.name,명부의 징수
+perk.necro_hades_toll.text,영혼을 쓰는 카드는 쓰는 영혼이 2 적다(야영에서 영혼을 쓰는 것에는 효과 없음)
+perk.necro_offering_rush.name,제물의 고양
+perk.necro_offering_rush.text,해골을 무너뜨릴 때마다 네크로맨서에게 방어도 6. 시체병이 1체 줄 때마다 방어도 3
+r4877.log.hunger,영혼의 굶주림: 숨통을 끊었다
+r4877.log.rush,제물의 고양: {name}에게 방어도 {n}
+r4877.log.bond,뼈의 유대: {name}이(가) 무너져 다른 해골 전원에게 방어도 {n}
+card.necro_soul_torrent.name,영혼의 분류
+card.necro_soul_torrent.extra,"영혼을 5 쓰고 에너지 ＋2, 2장 뽑는다(1전투에 1회까지). 영혼 30이면 2회, 60이면 쓰는 영혼 4, 90이면 ＋3"
+r488.block.torrent,이번 전투에서는 더 쓸 수 없다({n}회까지)
+r488.log.torrent,"{card}: 에너지 ＋{n}, 2장 뽑았다"
+r488.cant_forge,이 해골은 더 이상 단련할 수 없다(★5·흑골 기사·뼈 거인)
+r487.giant.job,크기 {size}
+r488.extra.shroud,이번 턴에 해골이 무너졌으면 ＋{n}
+r488.extra.sip,영혼 10당 ＋{n}(영혼은 줄지 않는다)
+r488.extra.order,해골 전원이 앞의 적에게 1회씩 {n} 피해
+r488.extra.march,살아 있는 해골 1체당 {n} 피해
+r488.extra.final,약화와 취약이 걸린 적이면 {n}
+r488.extra.kshield,뒤의 해골 전원에게 방어도 {n}
+r488.extra.kcharge,살아 있는 해골 1체당 ＋{n}
+r488.extra.puppet,시체병 전원이 앞의 적에게 1회씩 {n} 피해(시체병은 줄지 않는다)
+r488.extra.rotwall,시체병 1체당 자신에게 방어도 {n}
+r488.extra.chain,"시체병을 전부 무너뜨리고, 1체당 적 전원에게 {n} 피해"
+r488.extra.blast,무너뜨린 해골의 ★×{n}을(를) 적 전원에게
