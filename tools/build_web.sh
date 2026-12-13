@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# ブラウザ版を書き出して zip にする。
+#   tools/build_web.sh [版の名前（例: T1.3）]
+# 1) 韓国語・中国語の追加の塊を作る（lang_ko.pck・lang_zh.pck と、その印 lang_packs.cfg）
+# 2) 本体を書き出す（追加の塊に入れた物は、本体から外す）
+# 3) zip にまとめる
+set -euo pipefail
+cd "$(dirname "$0")/.."
+VERSION="${1:-T1.3}"
+OUT=build/web
+mkdir -p "$OUT"
+FILTER='exclude_filter="tools/*, lang/ko/*, lang/zh/*, fonts/notosanskr/*, fonts/notosanssc/*"'
+if ! grep -qF "$FILTER" export_presets.cfg; then
+	sed -i "0,/^exclude_filter=.*/s##${FILTER//\//\\/}#" export_presets.cfg
+fi
+godot --headless --path . --import >/dev/null 2>&1 || true
+godot --headless --path . -s tools/build_lang_packs.gd -- "$OUT"
+godot --headless --path . --export-release "Web" "$OUT/index.html"
+rm -f "build/mercenary-web-$VERSION.zip"
+(cd "$OUT" && zip -q -9 "../mercenary-web-$VERSION.zip" index.html index.js index.wasm index.pck index.png \
+	index.icon.png index.apple-touch-icon.png index.audio.worklet.js index.audio.position.worklet.js lang_ko.pck lang_zh.pck)
+ls -la "$OUT"/index.pck "$OUT"/lang_*.pck "build/mercenary-web-$VERSION.zip"

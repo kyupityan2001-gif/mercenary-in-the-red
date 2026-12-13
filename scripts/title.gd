@@ -56,6 +56,10 @@ func _ready() -> void:
 	if not settings_loaded:
 		Settings.load_and_apply()
 		settings_loaded = true
+	# 選んである言葉の字と文章がまだ無ければ（ブラウザ版の韓国語・中国語）、先に読み込む。
+	if not LangPack.try_local(L.lang):
+		_boot_lang_pack()
+		return
 	hover_sound = UI.make_hover_sound()
 	add_child(hover_sound)
 	_build_ui()
@@ -666,8 +670,24 @@ static func title_lines() -> PackedStringArray:
 
 
 
+func _boot_lang_pack() -> void:
+	var code:= L.lang
+	var cover:= LangPack.make_cover(self, "Loading...")
+	var ok: bool = not LangPack.failed.has(code) and await LangPack.ensure(code, self)
+	if not is_inside_tree():
+		return
+	cover.queue_free()
+	if not ok:
+		# 読み込めなかったら英語で始める（選んだ言葉は覚えたまま。次の起動でまた試す）。
+		L.set_lang("en", get_tree())
+		Settings.language = code
+	get_tree().reload_current_scene()
+
+
 func _on_language_picked(code: String) -> void:
 	if code == L.lang:
+		return
+	if not await LangPack.ensure_with_cover(code, self):
 		return
 	L.set_lang(code, get_tree())
 	Settings.save()

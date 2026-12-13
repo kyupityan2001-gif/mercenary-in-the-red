@@ -521,6 +521,8 @@ static func _switch_language(overlay: Control, host: Control, code: String, on_c
 	if code == L.lang:
 		return
 	var tree:= host.get_tree()
+	if not await LangPack.ensure_with_cover(code, host):
+		return
 	L.set_lang(code, tree)
 	Settings.save()
 	var script_path: String = String(host.get_script().resource_path) if host.get_script() != null else ""

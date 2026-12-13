@@ -104,6 +104,8 @@ cap.merc_line,카드 {count}/{limit}
 cap.drop_one,1장 버리기
 cap.drop_one_tip,같은 카드를 {count}장 가지고 있다. 버리는 것은 1장뿐.
 dev.option,디버그 모드
+lang.loading,"언어 데이터를 불러오는 중……"
+lang.load_failed,"언어 데이터를 불러오지 못했다 (연결을 확인하고 다시 시도)"
 dev.option_tip,테스트용. 전공이 줄지 않음·모두 열림·야영과 전투에 「개발」 버튼. 플레이한 도전은 기록에 남지 않는다.
 dev.confirm,디버그 모드를 켤까?\n\n켜져 있는 동안 플레이한 도전은 용병단 기록·해금·훈장·최고 연승에 남지 않는다.\n(전공이 줄지 않음·모두 연 것으로 취급·야영과 전투에 「개발」 버튼)
 dev.confirm_ok,켜기

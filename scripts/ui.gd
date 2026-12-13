@@ -586,6 +586,41 @@ const HANGUL_FONT_INFO:= { "name": "Noto Sans KR", "author": "Adobe、Google" }
 # 中国語（簡体字）のための字（よく使う字だけを抜き出した Noto Sans SC）。中国語ではこれを本文の字の先頭にする。
 const HAN_SC_FONT:= "res://fonts/notosanssc/NotoSansSC-Subset.ttf"
 const HAN_SC_FONT_INFO:= { "name": "Noto Sans SC", "author": "Adobe、Google" }
+# ブラウザ版では韓国語・中国語の字を後から読み込む（LangPack）。それまでは言葉の名前の字だけを持つ小さな字を使う。
+const HANGUL_NAMES_FONT:= "res://fonts/langnames/NotoSansKR-Names.ttf"
+const HAN_SC_NAMES_FONT:= "res://fonts/langnames/NotoSansSC-Names.ttf"
+
+
+static func _hangul_file() -> Font:
+	return load(HANGUL_FONT) if ResourceLoader.exists(HANGUL_FONT) else load(HANGUL_NAMES_FONT)
+
+
+static func _han_sc_file() -> Font:
+	return load(HAN_SC_FONT) if ResourceLoader.exists(HAN_SC_FONT) else load(HAN_SC_NAMES_FONT)
+
+
+# 韓国語・中国語の字を読み込んだあとに呼ぶ。作ってある字の後ろ盾を、本物の字に差し替える。
+static func lang_fonts_loaded() -> void:
+	var key:= "body_" + body_choice
+	if not _font_cache.has(key):
+		return
+	var main: FontVariation = _font_cache[key]
+	var second: FontVariation = _font_cache[key + "_second"]
+	var hangul: FontVariation = _font_cache[key + "_hangul"]
+	# 差し替える前の字は捨てずに持っておく（描きかけの文字がまだ指していることがある）。
+	for font in [main.base_font, second.base_font, hangul.base_font]:
+		if font != null and not _retired_fonts.has(font):
+			_retired_fonts.append(font)
+	hangul.base_font = _hangul_file()
+	var body_file: Font = load(BODY_FONTS[body_choice]["file"])
+	main.base_font = _han_sc_file() if L.lang == "zh" else body_file
+	second.base_font = body_file if L.lang == "zh" else _han_sc_file()
+	# 字の高さ合わせは、差し替えが落ち着いた次の場面で行う。
+	_match_fallback_metrics.call_deferred(main, second)
+	_match_fallback_metrics.call_deferred(main, hangul)
+
+
+static var _retired_fonts: Array = []
 
 const TITLE_GROUP:= "title_font"
 
@@ -619,18 +654,19 @@ static func body_font() -> Font:
 		symbols.spacing_top = BODY_FONTS[body_choice].get("top", 0)
 		symbols.spacing_bottom = BODY_FONTS[body_choice].get("bottom", 0)
 		var hangul:= FontVariation.new()
-		hangul.base_font = load(HANGUL_FONT)
+		hangul.base_font = _hangul_file()
 		hangul.spacing_top = symbols.spacing_top
 		hangul.spacing_bottom = symbols.spacing_bottom
 		hangul.fallbacks = [symbols]
 		var han:= FontVariation.new()
-		han.base_font = load(HAN_SC_FONT)
+		han.base_font = _han_sc_file()
 		han.variation_opentype = { TextServerManager.get_primary_interface().name_to_tag("wght"): BODY_FONTS[body_choice]["weight"] }
 		han.spacing_top = symbols.spacing_top
 		han.spacing_bottom = symbols.spacing_bottom
 		han.fallbacks = [hangul]
 		_font_cache[key] = _load_font(BODY_FONTS[body_choice], han)
 		_font_cache[key + "_second"] = han
+		_font_cache[key + "_hangul"] = hangul
 		_match_fallback_metrics(_font_cache[key], han)
 		_match_fallback_metrics(_font_cache[key], hangul)
 		_match_fallback_metrics(_font_cache[key], symbols)
@@ -647,7 +683,7 @@ static func apply_lang_font() -> void:
 	var main: FontVariation = _font_cache[key]
 	var second: FontVariation = _font_cache[key + "_second"]
 	var body_file: Font = load(BODY_FONTS[body_choice]["file"])
-	var sc_file: Font = load(HAN_SC_FONT)
+	var sc_file: Font = _han_sc_file()
 	var want_main: Font = sc_file if L.lang == "zh" else body_file
 	if main.base_font == want_main:
 		return
