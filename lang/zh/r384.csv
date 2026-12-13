@@ -1,0 +1,40 @@
+key,zh
+card.cond_phrase.crew,若有 {n}名{who}，
+card.cond_phrase.combo_with,若前一张是{who}的卡牌，
+card.cond_phrase.four,若团有 4人以上，
+card.cond_phrase.five,若团有 5人以上，
+camp.step_noun.path,道路
+camp.step_noun.card,卡牌
+camp.step_noun.technique,技巧
+camp.step_noun.perk,特性
+camp.tier_and, 和 
+camp.fit_new_mark,　新 {n}
+camp.fit_new_tip,有 {n}个新获得的改装。打开改装页签，标记就会消失。
+camp.fit.new_row,新
+camp.pack_button,行李（{counts}）
+camp.pack_tip,只能卖的物品 {goods}　货物 {used}／{capacity}　消耗品 {items}\n按下打开行李页签。在城镇店里卖更贵。
+camp.pack.items,消耗品 {count}
+camp.pack.title,行李
+camp.pack_tab,行李（{count}）
+camp.pack.note,只能卖的物品・货物・消耗品。改装在「改装」页签，装备在「装备」画面。
+camp.pack.gear_line,行李中的装备: {count}
+camp.pack.gear_open,前往装备画面
+camp.pack.none,（什么都没有）
+fit.notice.one,获得了改装「{name}」。可从野营的改装页签装上。
+fit.notice.many,获得了 {n}个改装（{names}）。可从野营的改装页签装上。
+codex.line_entry,{line}职系
+codex.line_summary,{line}职系的通用卡牌。道路，是下面的 3条。
+codex.line_paths,道路: {paths}
+codex.page.jobs,职业（★3・★4・★5）
+codex.page.hardness,硬度（★5）: HP {hp}・护甲 {armor}
+codex.page.path_perk,道路特性
+codex.page.innate,天生的规则
+codex.page.base,基本卡牌
+codex.page.cards,道路卡牌（按起点・决胜・衔接的顺序）
+codex.page.techs,技巧
+codex.page.secrets,秘传
+codex.page.combos,搭配的卡牌
+codex.page.perks,特性（★4・★5 时选择）
+codex.page.line_common,{line}职系的通用卡牌
+codex.page.line_rares,{line}职系的通用稀有
+codex.tab.page,页面

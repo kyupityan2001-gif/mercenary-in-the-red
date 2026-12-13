@@ -1,0 +1,150 @@
+key,zh
+mf.label,持有逸品
+mf.tip,逸品「{item}」: 第{turn}回合使用『{tech}』。\n{tech}: {text}\nHP 1.3倍・冠 ＋1。打倒必定获得。
+mf.tip_plain,持有逸品「{item}」（HP 1.3倍・冠 ＋1）。打倒必定获得。
+mf.banner,逸品『{item}』── {tech}
+mf.popup_title,逸品
+mf.popup_line,逸品: {item}／技巧: {tech}（第{turn}回合）
+mf.popup_plain,逸品: {item}（技巧从第 2张地图起）
+mf.popup_used,（已经用过）
+mf.msg.repair,{display_name}的护甲，恢复原状了。
+mf.msg.smash,{display_name}，把栅栏全部砸毁了。
+mf.msg.cleanse,在{display_name}的旗下，同伴的虚弱和易伤消失了。
+mf.msg.heal,在{display_name}身边，同伴恢复了 {n} HP。
+mf.msg.poison,{display_name}，让毒遍布了全体佣兵。
+mf.msg.reflect,{display_name}，架起了漩涡之守。
+mf.log.rushed,{display_name}，冲向了最前。
+mf.log.reflect,{display_name}的漩涡之守，对{merc}返还了 {n}。
+mf.unbroken_plate.name,不坏
+mf.unbroken_plate.text,把自己的护甲恢复到初始数值／到下个自己的回合为止，受到伤害减半
+mf.dragon_scale.name,龙鳞
+mf.dragon_scale.text,自己获得 {block}格挡・尖刺 3
+mf.headsman_axe.name,斩首
+mf.headsman_axe.text,对 1人造成 {damage}伤害（若佣兵 HP 在一半以下则 2倍）
+mf.kings_bow.name,王之狩猎
+mf.kings_bow.text,对最后排的佣兵造成 {damage}伤害×2次
+mf.giant_spear.name,屠巨人
+mf.giant_spear.text,对前 2人造成 {damage}伤害（无视坚固）
+mf.thief_cloak.name,融入黑暗
+mf.thief_cloak.text,获得闪避 2
+mf.veteran_shield.name,百战架势
+mf.veteran_shield.text,敌方全员获得 {allies_block}格挡
+mf.nameless_blade.name,三段斩
+mf.nameless_blade.text,对 1人造成 {damage}伤害×3次
+mf.ambush_dagger.name,暗袭
+mf.ambush_dagger.text,对 1人造成 {damage}伤害（贯穿: 穿过格挡和护甲）
+mf.castle_mallet.name,砸毁
+mf.castle_mallet.text,毁掉所有栅栏（没有栅栏则对最前造成 {damage}伤害）
+mf.unfallen_banner.name,聚于旗下
+mf.unfallen_banner.text,消除敌方全员的虚弱・易伤，力量 2
+mf.charge_lance.name,冲锋
+mf.charge_lance.text,冲到最前，对最前的佣兵造成 {damage}伤害
+mf.siege_crossbow.name,射城门
+mf.siege_crossbow.text,对 1人造成 {damage}伤害（贯穿: 穿过格挡和护甲）
+mf.viper_fang.name,催毒
+mf.viper_fang.text,佣兵全员毒 {poison_spread}（已中毒的佣兵，毒变为 2倍）
+mf.mirror_mail.name,由你承受
+mf.mirror_mail.text,自己获得 {block}格挡／下个我方回合，瞄准两侧的单体攻击也由此敌人承受
+mf.spiral_shield.name,漩涡之守
+mf.spiral_shield.text,自己获得 {block}格挡／到下个自己的回合为止，返还受到近战攻击的一半
+mf.rustless_sword.name,不锈之刃
+mf.rustless_sword.text,对 1人造成 {damage}伤害×2次（无视格挡）
+mf.martyr_mail.name,殉死之誓
+mf.martyr_mail.text,敌方全员恢复 {heal_all} HP
+mf.earth_splitter.name,地裂
+mf.earth_splitter.text,对前 2人造成 {damage}伤害（碎甲）
+mf.ram_head.name,破城
+mf.ram_head.text,对最前造成 {damage}伤害（若有栅栏，对栅栏 2倍）
+mf.wp_moon_bow.name,月影三矢
+mf.wp_moon_bow.text,对 1人造成 {damage}伤害×3次
+mf.wp_night_shriek.name,割喉
+mf.wp_night_shriek.text,对 1人造成 {damage}伤害・流血 4
+mf.wp_master_square.name,一夜城
+mf.wp_master_square.text,自己获得 {block}格挡
+mf.ar_night_wind.name,夜风
+mf.ar_night_wind.text,获得闪避 2
+mf.ar_old_warrior.name,老兵的骨气
+mf.ar_old_warrior.text,到下个自己的回合为止，受到伤害减半・力量 2
+status.brace.enemy_text,受到攻击的伤害减半。\n轮到自己回合时消失。
+status.bleed.ally_text,每次因敌人攻击失去 HP，再失去数值的 HP（每一发）。\n施加后的下一回合起，我方回合开始时减半（向下取整）。
+item.wield.anyone,谁都能持有
+item.wield.anyone_tag,谁都可
+item.skill.fences,立起 {count}个栅栏（HP {n}）
+item.cond.charged.0,通过换位向前的回合
+item.cond.charged.1,（向前了）
+item.cond.rearmost.0,对最后排的敌人
+item.cond.rearmost.1,（最后排）
+battle.log.hidden_bind,{display_name}用{item_name}，束缚了{enemy}。
+battle.log.night_hide,{display_name}用{item_name}消失在黑暗中（隐藏）。
+battle.log.old_warrior,{display_name}的{item_name}: 本回合，受到伤害减半。
+battle.fx.old_warrior,骨气
+item.wp_village_bow.name,村里的弓
+item.wp_village_bow.flavor,是节日打靶用的弓。上战场，这把弓也是第一次。
+item.wp_rusty_knife.name,生锈的小刀
+item.wp_rusty_knife.flavor,磨一磨就能切。大概，从没磨过。
+item.wp_wolf_spear.name,狼牙枪
+item.wp_wolf_spear.perk_text,对命中的敌人施加流血 1
+item.wp_wolf_spear.flavor,据说枪尖的倒钩，是仿照狼牙做的。拔出来的时候更痛。
+item.wp_rider_spear.name,骑兵短枪
+item.wp_rider_spear.flavor,马上挥舞的短枪。没有马，踏步上前也是一样的。
+item.wp_hunter_bow.name,猎人的弓
+item.wp_hunter_bow.flavor,在猎物察觉之前射出。对手是人，做法也不变。
+item.wp_small_crossbow.name,小弩
+item.wp_small_crossbow.perk_text,每场战斗，第一次攻击 ＋3
+item.wp_small_crossbow.flavor,装填很慢。所以，第一箭事先装好。
+item.wp_skinning_knife.name,剥皮短刀
+item.wp_skinning_knife.perk_text,打倒敌人时，金币 ＋3
+item.wp_skinning_knife.flavor,从打倒的对手身上，迅速剥下能用的东西。这也是工作的一部分。
+item.wp_venom_needle.name,涂毒的针
+item.wp_venom_needle.flavor,细得被刺了也察觉不到。察觉的时候，毒已经蔓延了。
+item.wp_far_bow.name,远射之弓
+item.wp_far_bow.flavor,为瞄准队列最深处而做的弓。前面的人，交给别人。
+item.wp_black_quiver.name,黑羽箭筒
+item.wp_black_quiver.flavor,黑羽的箭，先解决虚弱的猎物。是有这种规矩的家族之物。
+item.wp_seam_knife.name,缝影短刀
+item.wp_seam_knife.perk_text,隐藏时的攻击，对命中的敌人施加束缚 1
+item.wp_seam_knife.flavor,刺在影子上，对方就动不了。很多人这么相信。
+item.wp_twin_knives.name,一对小刀
+item.wp_twin_knives.flavor,左右重量略有不同。只有主人才知道的差别。
+item.wp_flint_hammer.name,燧石槌
+item.wp_flint_hammer.perk_text,此佣兵设置的火药桶爆炸伤害 ＋3
+item.wp_flint_hammer.flavor,头上嵌着燧石。一挥就有火花，一敲就起火。
+item.wp_trapper_hatchet.name,陷阱师的柴刀
+item.wp_trapper_hatchet.perk_text,此佣兵设下的陷阱伤害 ＋3
+item.wp_trapper_hatchet.flavor,削木桩，切弹簧。做陷阱，有这一把就够了。
+item.wp_builder_mallet.name,营造之槌
+item.wp_builder_mallet.perk_text,此佣兵放置的栅栏 HP ＋5
+item.wp_builder_mallet.flavor,打桩靠的不是力气是角度。这把槌，记得角度。
+item.wp_moon_bow.name,月弓
+item.wp_moon_bow.perk_text,隐藏期间，【箭】的伤害 ＋2
+item.wp_moon_bow.skill.name,月影三矢
+item.wp_moon_bow.flavor,只在没有月亮的夜里上弦。上弦的夜晚，谁也没有回来。
+item.wp_night_shriek.name,夜啼短剑
+item.wp_night_shriek.perk_text,用【背后】打倒敌人时，隐藏 1
+item.wp_night_shriek.skill.name,割喉
+item.wp_night_shriek.flavor,拔出时，会微微作响。听到的人，大多不会听到第二次。
+item.wp_master_square.name,名匠的曲尺
+item.wp_master_square.perk_text,此佣兵放置的栅栏・陷阱・火药桶数量 ＋30%
+item.wp_master_square.skill.name,一夜城
+item.wp_master_square.flavor,古国木匠用过的尺子。据说靠这个刻度，一夜就建起了堡垒。
+item.ar_padded_coat.name,纳缝胴衣
+item.ar_padded_coat.flavor,把好几层布缝在一起。挡不住刀刃，但能挡住势头。
+item.ar_rusty_mail.name,生锈的锁子甲
+item.ar_rusty_mail.flavor,有几个环，已经锈住了。即便如此，总比没有重。
+item.ar_rivet_plate.name,铆钉胸甲
+item.ar_rivet_plate.perk_text,格挡卡的格挡 ＋1
+item.ar_rivet_plate.flavor,用铆钉固定板子的胸甲。举起盾，肩和胸就合为一体。
+item.ar_soldier_plate.name,士兵板甲
+item.ar_soldier_plate.perk_text,每场战斗，第一次受到攻击的伤害 −3
+item.ar_soldier_plate.flavor,国家配给士兵的铠甲。只有第一击，一定能挡住。第二击就不知道了。
+item.ar_tarred_mail.name,涂油锁子甲
+item.ar_tarred_mail.flavor,每一个环都涂了油。被打也会滑开，不会碎。
+item.ar_castellan_plate.name,城代的甲胄
+item.ar_castellan_plate.skill.name,守城架势
+item.ar_castellan_plate.flavor,受托守城的男人的甲胄。城陷落的那天，这个男人也站着。
+item.ar_night_wind.name,夜风斗篷
+item.ar_night_wind.perk_text,隐藏期间，受到伤害减半
+item.ar_night_wind.flavor,穿上后，轮廓融入夜色。只留下风声。
+item.ar_old_warrior.name,老兵的胴丸
+item.ar_old_warrior.perk_text,HP 低于一半的回合，受到伤害减半（每场战斗 1次）
+item.ar_old_warrior.flavor,伤痕累累的胴丸。有多少伤痕，主人就活着回来了多少次。

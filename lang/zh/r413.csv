@@ -1,0 +1,5 @@
+key,zh
+surrender.no_spare.kind_word,不投降
+surrender.no_spare.kind,不在 HP 1 停下: 此敌人不投降（头目・野兽・不死者等）
+surrender.no_spare.map_word,已投降2次
+surrender.no_spare.map,不在 HP 1 停下: 这张地图里，不会再投降了（最多{max}次）

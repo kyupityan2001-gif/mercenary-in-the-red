@@ -1,0 +1,34 @@
+key,zh
+camp.store.smith,铁匠铺
+camp.smithy_button,铁匠铺
+camp.store.note.smith_short,选择 3件同品阶的装备。重锻时，可以选择能做的种类。
+camp.store.note.smith,把 3件同品阶的装备，重锻或合成。重锻得到同品阶，合成得到高 1级品阶。重锻费用: 普通 {r0}・良品 {r1}・上等 {r2}・名品 {r3}。
+run.expense_kinds.smith,铁匠铺
+heir.state.forged,在铁匠铺重新打造了
+smithy.preview,铁匠铺: 可用组 {n}
+smithy.rest_notice,铁匠铺开着（把 3件不要的装备，换成另 1件装备）
+smithy.intro,选择 3件同品阶的不要装备。重锻得到所选种类的同品阶，合成得到高 1级品阶的装备 1件。内容随机。
+smithy.list_head,可作材料的装备（行李 {stash}・穿戴中 {worn}）
+smithy.none,没有可作材料的装备。逸品・遗物・专用之物不能用。
+smithy.group,{grade}的{slot}　{n}件
+smithy.group_ready,（凑齐 3件）
+smithy.pick,选择
+smithy.unpick,取消
+smithy.worn_by,（{name}装备中）
+smithy.heir_mark,遗物
+smithy.heir_tip,遗物。作为材料后，遗物的名字会消失。战死者名册上会留下「在铁匠铺重新打造了」。
+smithy.full,材料最多 {n}件。取消后再选。
+smithy.picked_head,已选材料　{n}／{need}
+smithy.clear,重新选择
+smithy.slot_empty,―
+smithy.slot_line,{name}（{grade}的{slot}）
+smithy.reforge.title,重锻
+smithy.reforge.sub,同品阶、所选种类的装备 1件（武器 3件则为武器，防具 3件则为防具）
+smithy.reforge.button,重锻
+smithy.combine.title,合成
+smithy.combine.sub,高 1级品阶的装备 1件（武器和防具可以混合。会变成哪个，也随机）
+smithy.combine.button,合成
+smithy.plan.reforge,{grade}的{slot} 3件 → {grade}的{family}中任意 1件（金币 {gold}）
+smithy.plan.reforge_unchosen,{grade}的{slot} 3件 → 所选种类的{grade}中任意 1件（金币 {gold}）
+smithy.family_button,{family} {n}
+smithy.family_tip,重锻制作{grade}的{family}。{family}有 {n}种。从中随机。

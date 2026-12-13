@@ -1,0 +1,11 @@
+key,zh
+run_end.tabs.5,牌库与装备
+run_end.kit.team,团（{count}人）
+run_end.kit.deck,牌库（{count}张）
+run_end.kit.pouch,道具袋（{count}）
+run_end.kit.supplies,备品（{count}）
+run_end.kit.no_team,团中没有留下的人。
+run_end.kit.no_deck,没有留下卡牌。
+run_end.kit.fallen_mark,（倒下）
+run_end.kit.technique,技巧: {name}
+run_end.kit.no_technique,技巧: 无

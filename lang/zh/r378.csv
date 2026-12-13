@@ -1,0 +1,22 @@
+key,zh
+e378.hint,前方: {hint}
+e378.hint.thing,物品的气息
+e378.hint.people,人的气息
+e378.hint.prayer,祈祷之地
+event.ev_old_forge.choices.1.name,用炉心只锻造 1张
+event.ev_master_camp.choices.1.name,请求指导
+event.ev_lord_library.choices.2.name,抄写抄本
+event.ev_armor_reforge.choices.1.name,定制新铠甲
+event.ev_fort_forge.choices.2.name,用余火改装
+event.ev_stone_face.choices.1.name,询问石脸
+event.shrine_smith.choices.1.name,请他打一把
+event.shrine_spring.choices.1.name,在泉水中冲走旧习惯
+event.shrine_fire.choices.1.name,把故事铭记在心
+r379.face_tag,持续
+r379.worked,本场战斗生效了 {n}次
+r379.total.block,格挡 合计 {n}
+r379.total.damage,伤害 合计 {n}
+r379.total.strength,力量 合计 {n}
+r379.total.poison,毒 合计 {n}
+r379.total.boost,强化数 合计 {n}
+r380.now,（当前: {c}人×{n}＝{t}）
