@@ -531,3 +531,46 @@ guide.tip.smithy.title,铁匠铺
 guide.tip.smithy.text,装备多余了啊。**带上 3件同品阶的装备，就能在铁匠铺重打成别的东西，或者合成高 1级的品阶。** 铁匠铺在城镇的商店里。
 guide.tip.boss_trick.title,头目的机关
 guide.tip.boss_trick.text,头目各有各的麻烦机关。**把光标移到标记上，就能读到内容。** 读完了，再决定怎么瓦解它。
+guide.tip.card_cap.title,牌的上限
+guide.tip.card_cap.text,{name}的牌变多了啊。**每人最多能持有 {limit}张牌。** 超过的话，就要选 1张丢掉。留意佣兵牌上的「几张／{limit}」。
+guide.tip.wager.title,押上名声
+guide.tip.wager.text,在「押上名声」中，可以押上本次挑战获得的名声。**达到目标，获得的名声就会增加。** 达不到的话，获得的名声也可能减少。之前积攒的名声不会减少。
+guide.tip.exhausted.title,精疲力竭
+guide.tip.exhausted.text,疲劳积得太多了。**牌组一半以上是疲劳的话，每抽到一张疲劳，最前的家伙就会失去 HP。** 别拖，尽快解决。
+guide.secret_title,？？？
+guide.help.battle.1.13,右上角的「道具袋」: 战斗中可用的物品（最多 3个）。按下使用（不需能量。需选对象的，按下后再按对象。右键点击取消）。
+guide.help.battle.1.14,选择陷阱卡后，可放置的敌人格子会发光。按下放置。「加固」要按下想强化的兵器或栅栏来选择。
+guide.help.camp.1.11,城镇修炼场: 传授技巧（用金币・素材・装备・战功中的一种支付），以及最上方的「转职」（在同一职系中更换道路）。货物已满又有新货时，可以卖掉旧货换装。
+guide.help.map.1.6,野兽・绿皮的契约，在契约金旁会显示获胜后的预估收获（「＋N 解体」「＋N 讨伐凭证」）。
+glossary.advance_full.name,若能前进
+glossary.advance_full.text,用「向前N格」的卡牌，若能按写的格数全部向前就满足。由使用前一刻的位置决定。前进的格数也会加上助跑・马刺等。把光标移上去，会显示在当前位置能前进几格、造成多少伤害。靠近最前、中途停下的话，不满足。
+glossary.retreat_full.name,若能后退
+glossary.retreat_full.text,用「向后N格」的卡牌，若能按写的格数全部向后退就满足。由使用前一刻的位置决定。把光标移上去，会显示在当前位置能后退几格。靠近最后排、中途停下的话，不满足。
+glossary.armor_weight.name,铠甲重量
+glossary.armor_weight.text,轻・中・重 3种。越重护甲越多。名字旁显示［轻］［中］［重］。盾职系哪种都能穿，枪和工兵能穿轻和中，弓和无赖只能穿轻。穿不了的铠甲，在装备小窗中会变暗。
+glossary.weapon_line.name,武器职系
+glossary.weapon_line.text,只有职系相符的佣兵才能持有（剑・盾・斧为盾，枪为枪，弓为弓，短剑为无赖，锤・杖等为工兵）。名字旁显示［盾］等标签。数值由品阶决定（普通 ＋1・上等 ＋2・名品 ＋3・逸品 ＋4。盾为格挡）。每种都有擅长的场面，在那里 ＋2。［特殊］的武器谁都能持有，但没有数值。
+glossary.job_change.name,转职
+glossary.job_change.text,把 ★2 以上佣兵的道路，换成同一职系的另一条道路。在城镇的修炼场，金币 90×★（每个城镇有人数限制）。★ 保持不变。晋升时选择的卡牌・技巧・特性会被移除，从 ★2 重新选择。素质・经历・装备・传授技巧等保留。不能换成别的职系。
+glossary.assassinate.name,暗杀
+glossary.assassinate.text,隐藏时使用的攻击，第一发 2倍（每回合最多 1次）。短剑之道佣兵的天生能力（从 ★2 选择短剑之道时起）。与【背后】的 2倍等，增加的部分相加（2倍和 2倍为 3倍）。攻击后隐藏不会解除。
+glossary.fence_level.name,栅栏层
+glossary.fence_level.text,用「加固」提升选中栅栏的层。第 2层 HP 1.5倍・对攻击者造成 3，第 3层回合开始时恢复 HP 4・对攻击者造成 6。每个栅栏最多 3层。新放置的栅栏为第 1层。
+glossary.powder_keg_more.name,火药桶（详细）
+glossary.powder_keg_more.text,只能附着到从前数第 2位为止（写着可附着到任何敌人的，哪里都行）。引爆的契机，谁的攻击或伤害都行（全体攻击・对两侧的伤害・兵器・陷阱・其他桶也算）。因攻击爆炸时，在该攻击的伤害打入后爆炸。两侧由开始攻击时的排列决定。中途敌人倒下或被推开也不变。大桶的【碎甲】与护甲相加为 2倍。会加上放置佣兵的力量和臂力锻炼（按放置时的数值）。敌人牌上会显示桶的标记和爆炸时的伤害。不会打到倒下的邻位，也不会波及更远的敌人。
+glossary.bare_hits.name,无防护次数
+glossary.bare_hits.text,「若无防护则 N次」的次数，在使用卡牌时（第一发之前）决定。即使中途削尽格挡或护甲也不会增加。
+glossary.deep_poison.name,不减之毒
+glossary.deep_poison.text,与毒一样，在中毒者的回合开始时使其失去 HP。在本场战斗期间，数值不会减少。
+glossary.endless.name,无尽连战
+glossary.endless.text,最后一战之后可选的连战。敌人不掉落物品。每赢一次获得少量金币。每 5战的小憩时会有商人来。
+glossary.smithy.name,铁匠铺
+glossary.smithy.text,选择 3件同等级的装备，重新锻造（同等级的另一件装备。武器出武器，防具出防具。选择剑・枪・轻甲等种类的话，从该种类中抽选），或者合成（高 1个等级的装备 1件。会出什么，靠抽选）。产出的物品，从当前团中有人能用的东西中选。身上装备的也可以作为材料（会被卸下失去）。名品 3件 → 逸品，每次挑战仅 1次。重新锻造的费用: 普通 {r0}・良品 {r1}・上等 {r2}・名品 {r3}。合成的费用: （产出等级的商店价格 − 3件材料的卖价）的 {percent}%（不低于 {min}）。逸品・遗物・专属物品不能作为材料。
+guide.tip.fit_got.title,得到了改装
+guide.tip.fit_got.text,得到改装了啊。那东西**可以从发光的「改装」按钮，装到佣兵的牌上，永久变强。** 装到谁的哪张牌上，好好想想。
+guide.tag.play_hand,① 牌
+guide.tag.play_energy,② 可用量
+guide.tag.fit_row,① 改装
+guide.tag.fit_sell,② 出售
+guide.tag.siege_fire,① 射击
+guide.tag.siege_engine,② 兵器

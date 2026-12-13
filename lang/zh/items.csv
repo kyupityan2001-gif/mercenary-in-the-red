@@ -1,0 +1,1008 @@
+key,zh
+item.quality.COMMON,普通
+item.quality.FINE,上等
+item.quality.RELIC,名品
+item.quality.MASTERWORK,逸品
+item.slot.weapon,武器
+item.slot.armor,铠甲
+item.iron_sword.name,铁剑
+item.iron_shield.name,包铁盾
+item.steel_sword.name,钢剑
+item.tower_shield.name,大盾
+item.iron_spear.name,铁枪
+item.steel_spear.name,钢枪
+item.guard_spear.name,带护手的枪
+item.hunting_bow.name,狩猎弓
+item.longbow.name,长弓
+item.poison_quiver.name,毒箭筒
+item.hand_axe.name,手斧
+item.double_axe.name,双刃斧
+item.war_hammer.name,战锤
+item.iron_maul.name,铁大锤
+item.dagger.name,短剑
+item.stiletto.name,细身短剑
+item.gate_breaker.name,破城门
+item.gate_breaker.skill.name,下劈
+item.twin_fangs.name,双牙
+item.twin_fangs.skill.name,乱刺
+item.leather_armor.name,皮甲
+item.mail.name,锁子甲
+item.plate.name,板甲
+item.light_mail.name,轻锁子甲
+item.helm_and_leather.name,铁盔与皮甲
+item.spiked_cuirass.name,带刺胸甲
+item.fur_cloak.name,毛皮外套
+item.studded_leather.name,镶钉皮甲
+item.scale_armor.name,鳞甲
+item.giant_cuirass.name,巨人胸甲
+item.giant_cuirass.skill.name,坚守
+item.unbroken_plate.name,不坏甲胄
+item.unbroken_plate.flavor,哪里都没有接缝。是怎么穿上去的，也不知道。
+item.war_axe.name,战斧
+item.war_axe.skill.name,劈盔
+item.wall_shield.name,城墙之盾
+item.wall_shield.skill.name,盾墙
+item.spiked_shield.name,荆棘之盾
+item.spiked_shield.skill.name,荆棘架势
+item.javelins.name,一捆投枪
+item.javelins.skill.name,投掷
+item.hook_spear.name,钩枪
+item.hook_spear.skill.name,拉倒
+item.war_banner.name,军旗
+item.war_banner.skill.name,呐喊
+item.great_bow.name,强弓
+item.great_bow.skill.name,远射
+item.fire_arrows.name,火箭筒
+item.fire_arrows.skill.name,火箭
+item.poison_jar.name,毒壶
+item.poison_jar.skill.name,涂毒
+item.dragon_scale.name,龙鳞胴甲
+item.dragon_scale.flavor,铁匠说，那不是鳞片。问那是什么，他就沉默了。
+item.headsman_axe.name,斩首大斧
+item.headsman_axe.flavor,谁也没磨过。即便如此，连一处卷刃都没有。
+item.kings_bow.name,王之猎弓
+item.kings_bow.flavor,弓匠说，这不是任何一种木头。淋了雨，弧度也不会走样。
+item.giant_spear.name,屠巨人之枪
+item.giant_spear.flavor,在土里埋了千年。连一点锈都没有。
+item.thief_cloak.name,夜盗外套
+item.thief_cloak.flavor,看不见织纹。是哪里的织机织的，谁也不知道。
+item.veteran_shield.name,百战大盾
+item.veteran_shield.flavor,只有看上去一半的重量。是用什么做的，不知道。
+item.spiral_shield.name,古国漩纹之盾
+item.spiral_shield.flavor,表面的漩涡不是雕出来的。没有锤打的痕迹，也没有接缝。
+item.rustless_sword.name,古国不锈之剑
+item.rustless_sword.flavor,对着刀刃呵气，也不会起雾。是什么铁，连铁匠也不知道。
+item.throwing_knives.name,飞刀
+item.throwing_knives.line_text,无赖的: 用脚底抹油后退时，对最前的敌人造成 3 伤害
+item.throwing_knives.flavor,鞘里六把。数目对不上时，就看有没有工夫回去捡了。
+item.sword_cane.name,藏剑杖
+item.sword_cane.line_text,无赖的: 技巧「拔刀斩」【背后】时 2倍
+item.sword_cane.flavor,看上去像个拄杖的老人。看起来像的时候，还算安全。
+item.sword_cane.skill.name,拔刀斩
+item.bloody_dagger.name,血染短剑
+item.bloody_dagger.line_text,无赖的: 【背后】攻击的伤害，再增加 5成
+item.bloody_dagger.drawback,主人受到的攻击伤害增加 25%
+item.bloody_dagger.flavor,擦了又擦，刃槽里还是留着红色。是谁的血，已经不知道了。
+item.sapper_hammer.name,工兵锤
+item.sapper_hammer.line_text,工兵的: 主人放置的栅栏 HP 增加 2成
+item.sapper_hammer.flavor,用来打桩的锤子。对人的脑袋也同样有效。
+item.siege_pick.name,攻城鹤嘴锄
+item.siege_pick.line_text,工兵的: 用技巧立起栅栏
+item.siege_pick.flavor,用来把城墙的石头一块块撬下来的东西。急的时候，也能当栅栏。
+item.siege_pick.skill.name,急就栅栏
+item.iron_bear_trap.name,铁制大陷阱
+item.iron_bear_trap.line_text,工兵的: 主人设置的陷阱伤害 2倍
+item.iron_bear_trap.drawback,主人的最大 HP 减少 2成
+item.iron_bear_trap.flavor,用来捕熊的陷阱。扛着走的话，肩膀先受不了。
+item.survey_staff.name,测量杖
+item.survey_staff.line_text,工兵的: 主人的陷阱触发时，对该敌人施加易伤 1
+item.survey_staff.flavor,刻着刻度。把陷阱放在哪里会被踩到，杖知道。
+item.team_sword.name,成套之剑
+item.team_sword.flavor,同一个铁匠，在同一天打了十把。排在一起挥，声音整齐划一。
+item.chase_spear.name,追击之枪
+item.chase_spear.flavor,对崩溃的队列，再进一步。这杆枪，正好长出那一步。
+item.banner_spear.name,旗杆枪
+item.banner_spear.flavor,摘掉旗，只是一杆长枪。挂上旗，就是五个人的枪。
+item.hunter_shortbow.name,猎人短弓
+item.hunter_shortbow.flavor,猎人被教导要先瞄虚弱的猎物。人也一样，这倒没人教。
+item.ambush_bow.name,伏击弓
+item.ambush_bow.flavor,为了能在草丛里拉开，弓和弦都很短。被发现的话，已经晚了。
+item.chipped_axe.name,卷刃之斧
+item.chipped_axe.flavor,缺口的刃会咬进肉里。主人也是哪里有缺口的好。
+item.stone_maul.name,碎石锤
+item.stone_maul.flavor,石匠的锤子。在有裂缝的地方，再敲一下。
+item.venom_dagger.name,毒刃短剑
+item.venom_dagger.flavor,刃上刻着槽。是为了在毒蔓延的地方再刺一下的槽。
+item.comrade_shield.name,同伴之盾
+item.comrade_shield.perk_text,使用格挡卡时，两侧的同伴也获得格挡 2
+item.comrade_shield.flavor,连旁边人的肩膀都能盖住的横长盾牌。一个人拿着，只是沉。
+item.backstab_dagger.name,背刺短剑
+item.backstab_dagger.flavor,刀刃朝着与刀柄相反的方向。不适合从正面刺。
+item.boar_spear.name,猎猪枪
+item.boar_spear.flavor,枪头下有横木。是为了不让野猪顺着枪爬上来。
+item.knight_awl.name,杀骑士之锥
+item.knight_awl.flavor,粗细正好能插进板甲的接缝。除此之外，什么用都没有。
+item.rope_maul.name,带绳之锤
+item.rope_maul.flavor,连绳带锤缠到抡起手臂的敌人身上。剩下只要拉就行。
+item.repeater.name,连弩
+item.repeater.perk_text,多段攻击的话，每一发 ＋1
+item.repeater.flavor,每扣一次扳机，下一支箭就落下来。瞄准，之后再说。
+item.first_spear.name,头功之枪
+item.first_spear.flavor,最先够到敌人的人，名字会留下。第二个的名字，不会留下。
+item.night_sword.name,守夜之剑
+item.night_sword.flavor,为了不吵醒睡着的同伴，鞘上缠着布。
+item.guard_knife.name,护身刀
+item.guard_knife.flavor,从盾后短促地刺出。没有盾的话，只是一把短刀。
+item.cursed_sword.name,被诅咒的剑
+item.cursed_sword.drawback,主人在自己回合结束时失去 2 HP（停在 HP 1）
+item.cursed_sword.flavor,连续三个持有者都死了。有人说是剑的缘故，有人说是运气。
+item.heavy_maul.name,过重的大锤
+item.heavy_maul.drawback,主人换位需多花 ＋1 能量
+item.heavy_maul.flavor,砸下去很简单。举起来，可是件苦差。
+item.berserker_axe.name,狂战士之斧
+item.berserker_axe.drawback,主人无法使用格挡卡
+item.berserker_axe.flavor,扔掉盾的男人的斧头。是扔了，还是没空去捡。
+item.cracked_blade.name,裂开的名剑
+item.cracked_blade.drawback,每场战斗攻击 3次后，该战斗剩余时间加成为 0
+item.cracked_blade.flavor,名匠的剑。根部有一道头发丝般的裂痕。
+item.layered_plate.name,叠层板甲
+item.layered_plate.drawback,疲劳 3。主人换位需多花 ＋1 能量
+item.layered_plate.flavor,板甲上面，再加一层。要脱下来，需要两个人帮忙。
+item.gaudy_armor.name,花哨的铠甲
+item.gaudy_armor.drawback,显眼: 主人总是承担（无法取消）。对自己和前后 1格的攻击会转向自己
+item.gaudy_armor.flavor,金色镶边，红色流苏。敌人的弓兵会先瞄准这个。
+item.vampire_blade.name,吸血之刃
+item.vampire_blade.perk_text,按打到 HP 伤害的 1成恢复自身 HP
+item.vampire_blade.drawback,主人的最大 HP −10%
+item.vampire_blade.flavor,据说会吸血。刀刃红黑，只是保养不好而已。
+item.wrath_axe.name,怒之大斧
+item.wrath_axe.perk_text,每次受到攻击，本场战斗期间力量 ＋1（最多 5）
+item.wrath_axe.drawback,主人受到的攻击伤害 ＋15%
+item.wrath_axe.flavor,越挨打，握柄的手越有劲。不挨打的人，不会拿它。
+item.light_bow.name,轻弓
+item.light_bow.perk_text,【箭】的伤害 ＋1
+item.light_bow.drawback,攻击伤害 −2
+item.light_bow.flavor,小孩子都能拉开。相应地，箭也以小孩的力气飞出去。
+item.chain_shield.name,锁链盾
+item.chain_shield.drawback,主人的攻击伤害 −2
+item.chain_shield.flavor,用锁链缠在手臂上。掉不了，但也挥不动。
+item.long_spear.name,过长的枪
+item.long_spear.drawback,主人在最前时，攻击伤害减半
+item.long_spear.flavor,从后面的话，能隔着三个人够到。到了前面，就会被人钻进枪尖内侧。
+item.borrowed_blade.name,借来的名剑
+item.borrowed_blade.drawback,每场战斗，租金 金币 5（付不起就欠债）
+item.borrowed_blade.flavor,刻着主人的家纹。归还的日子，还没决定。
+item.old_banner_spear.name,旧军旗之枪
+item.old_banner_spear.perk_text,战斗开始时，全员力量 1
+item.old_banner_spear.drawback,主人的攻击伤害 −3
+item.old_banner_spear.flavor,是哪国的旗，已经不知道了。即便如此，一举起来大家都挺直了腰。
+item.heavy_cloak.name,沉重的外套
+item.heavy_cloak.drawback,疲劳 1
+item.heavy_cloak.flavor,吸了雨水，比铠甲还重。箭也很能吸。
+item.patron_armor.name,雇主的铠甲
+item.patron_armor.perk_text,战斗开始时，自身获得格挡 6
+item.patron_armor.drawback,主人的日薪 ＋50%
+item.patron_armor.flavor,本该由雇主穿的铠甲。穿上的人，会摆出雇主的架子讨要日薪。
+item.sacrifice_amulet.name,祭品项链
+item.sacrifice_amulet.perk_text,每有同伴倒下（随★增减），本场战斗期间全员力量 3
+item.sacrifice_amulet.drawback,护甲 0。主人的最大 HP −15%
+item.sacrifice_amulet.flavor,倒下几个人，就穿几颗珠子的绳子。绳子，还很长。
+item.lender_maul.name,放贷人之锤
+item.lender_maul.perk_text,主人给出最后一击时，金币 ＋8（本场战斗第 2人 ＋12，第 3人起 ＋16）
+item.lender_maul.drawback,攻击伤害 −2
+item.lender_maul.flavor,催债回来的路上，顺便用用。两份活，敲一敲就有。
+item.butcher_knife.name,屠夫菜刀
+item.butcher_knife.perk_text,主人打倒野兽・龙时，必定掉落 1个素材
+item.butcher_knife.drawback,攻击伤害 −1
+item.butcher_knife.flavor,毫不犹豫地穿过骨与肉之间。犹豫，只在对方还活着的时候。
+item.beggar_staff.name,乞丐杖
+item.beggar_staff.perk_text,主人的日薪为 0
+item.beggar_staff.drawback,攻击伤害 −3
+item.beggar_staff.flavor,拿着这个，谁也不会来讨钱。会被当成讨钱的一方。
+item.drill_sword.name,教官的木剑
+item.drill_sword.perk_text,赢得战斗时，团中 ★1・★2 全员战功 ＋1
+item.drill_sword.drawback,攻击伤害 −3
+item.drill_sword.flavor,用来敲新兵后背的剑。敌人的后背，姑且也能敲。
+item.pilgrim_staff.name,巡礼杖
+item.pilgrim_staff.perk_text,赢得战斗时，所有存活者恢复最大 HP 的 3%
+item.pilgrim_staff.drawback,攻击伤害 −2
+item.pilgrim_staff.flavor,顶端挂着铃铛。巡礼者说，每响一次，就有人轻松一些。
+item.appraiser_dagger.name,鉴定师短剑
+item.appraiser_dagger.perk_text,主人给出最后一击的敌人掉落物品时，30% 几率品阶提升 1级
+item.appraiser_dagger.drawback,攻击伤害 −1
+item.appraiser_dagger.flavor,柄头装着一个小放大镜。比起刀刃，那个用得更多。
+item.bard_bow.name,说书人之弓
+item.bard_bow.perk_text,主人打倒精英时，名声 ＋3。那份功劳容易成为酒馆的传闻
+item.bard_bow.drawback,攻击伤害 −2
+item.bard_bow.flavor,每射一次，弓弦就会歌唱。在歌里，总是打倒了双倍的敌人。
+item.gambler_dagger.name,赌徒短剑
+item.gambler_dagger.perk_text,主人给出最后一击时，50% 金币 ＋15，50% 金币 −5
+item.gambler_dagger.drawback,攻击伤害 −1
+item.gambler_dagger.flavor,刀柄里装着两颗骰子。每刺一下，就咔啦咔啦地响。
+item.changer_scale.name,兑换商的天平
+item.changer_scale.perk_text,主人在团中时，在城镇出售的价格增加 1成
+item.changer_scale.drawback,攻击伤害 −2
+item.changer_scale.flavor,比起用秤盘打人，放在秤盘上更值钱。
+item.recruit_drum.name,募兵鼓
+item.recruit_drum.perk_text,主人在团中时，野营的雇用候选增加 1人
+item.recruit_drum.drawback,攻击伤害 −3
+item.recruit_drum.flavor,一敲，饿着肚子的年轻人就凑过来。敌人不会凑过来。
+item.grave_spade.name,掘墓铲
+item.grave_spade.perk_text,主人给出最后一击的敌人，20% 几率掉落金币 10（本场战斗第 2次 15，第 3次起 20）
+item.grave_spade.drawback,攻击伤害 −2
+item.grave_spade.flavor,埋之前，先搜一搜怀里。是掘墓人自古以来的规矩。
+item.apothecary_knife.name,药师小刀
+item.apothecary_knife.perk_text,主人在团中时，休息地「休息」的恢复量增加 10%
+item.apothecary_knife.drawback,攻击伤害 −2
+item.apothecary_knife.flavor,用来切草药的刀刃。用来切人，太短了。
+item.guide_staff.name,向导杖
+item.guide_staff.perk_text,主人在团中时，在地图上可以看到前方 2格以内的事件和宝箱内容
+item.guide_staff.drawback,攻击伤害 −2
+item.guide_staff.flavor,有多少条路，就有多少道刻痕。哪条路近，就看杖立起来倒向哪边。
+item.whet_blade.name,磨刀匠之刀
+item.whet_blade.perk_text,主人在团中时，敌人掉落物品的几率 ＋10%
+item.whet_blade.drawback,攻击伤害 −2
+item.whet_blade.flavor,比起砍，更擅长磨。连打倒的敌人的刀都想磨。
+item.decoy_mail.name,替身锁子甲
+item.decoy_mail.flavor,环扣迸飞的声音就是信号。同伴听到那个声音就举起盾。
+item.wrath_corselet.name,怒之胴丸
+item.wrath_corselet.flavor,胴丸裂了，就再没有可守的东西了。剩下只有打。
+item.runner_leather.name,逃命皮甲
+item.runner_leather.flavor,一个扣件就能解开。是为了脱掉逃跑的铠甲。
+item.smoke_padding.name,烟雾填充物
+item.smoke_padding.flavor,填充物是打湿的灰和硫磺。一裂开就呛人。敌人也好，我们也好。
+item.patched_armor.name,补丁铠甲
+item.patched_armor.flavor,补丁上还有补丁。原本的铠甲是哪件，已经不知道了。
+item.smith_apron.name,铁匠围裙
+item.smith_apron.flavor,习惯了火星。重新敲打，也习惯了。
+item.mossy_armor.name,长苔的旧甲
+item.mossy_armor.flavor,在战场遗址捡的。连前任主人的那份，都还想再战。
+item.vanguard_plate.name,先阵胸甲
+item.vanguard_plate.flavor,从前面看很厚。从后面看，只有一块薄板。
+item.rearguard_cloak.name,后卫外套
+item.rearguard_cloak.flavor,下摆很长，轮廓模糊。在最后排摇晃时，看不出身体在哪里。
+item.middle_lamellar.name,中间的札甲
+item.middle_lamellar.flavor,被前后的人夹着，才总算成形的铠甲。
+item.bearer_pauldron.name,持盾者的肩甲
+item.bearer_pauldron.flavor,只有一边厚得出奇。总是朝着旁边的人穿。
+item.padded_jack.name,填充胴衣
+item.padded_jack.flavor,刀刃会被棉花吸住。箭可不行。
+item.great_cloak.name,大外套
+item.great_cloak.flavor,摊开有帐篷那么大。箭会扎在布的某处停下。
+item.reinforced_armor.name,加固铠甲
+item.reinforced_armor.flavor,接缝处缠了两圈铁带。来砸的锤子会被弹回去。
+item.thick_leather.name,厚皮胴衣
+item.thick_leather.flavor,叠了三头牛的皮。毒刃也到不了皮肤。
+item.iron_helm.name,铁盔
+item.iron_helm.flavor,脑袋被打，也只会发出像在钟里一样的声音。
+item.bloody_vest.name,血染胴衣
+item.bloody_vest.flavor,吸了血就会变硬。干了，就像木板一样。
+item.matched_garb.name,成套战衣
+item.matched_garb.flavor,四人以上穿同样的颜色，敌人就会数错。
+item.combo_gauntlet.name,连携护手
+item.combo_gauntlet.flavor,配合同伴的动作，手臂会自己抬起来。是被这样调教过的护手。
+item.light_breastplate.name,轻胸甲
+item.light_breastplate.flavor,为了能轻快地换位，卸掉了背板。
+item.travel_cloak.name,旅行外套
+item.travel_cloak.perk_text,主人在团中时，休息地「休息」的恢复量增加 10%
+item.travel_cloak.flavor,夜里当毯子用。在篝火旁，大家轮流借用。
+item.old_clothes.name,旧衣服
+item.old_clothes.perk_text,主人的日薪便宜 25%
+item.old_clothes.flavor,穿着这个，谈日薪的时候，也硬气不起来。
+item.merchant_coat.name,商人外衣
+item.merchant_coat.perk_text,主人在团中时，在城镇出售的价格上涨 5%
+item.merchant_coat.flavor,做工精良。穿着它报价，商人会退一步。
+item.cursed_chain.name,诅咒锁链
+item.cursed_chain.drawback,主人在自己回合结束时失去 1 HP（停在 HP 1）
+item.cursed_chain.flavor,锁链勒进皮肤。想解开，就勒得更深。
+item.vain_armor.name,虚荣甲胄
+item.vain_armor.drawback,主人的日薪 ＋50%
+item.vain_armor.flavor,擦亮，上油，再擦亮。比起战斗，保养的时间更长。
+item.thorn_cloak.name,荆棘外套
+item.thorn_cloak.drawback,护甲 8。主人换位需多花 ＋1 能量
+item.thorn_cloak.flavor,不用担心被人抱住。同伴也不会来抱。
+item.bear_cloak.name,熊皮外套
+item.bear_cloak.drawback,疲劳 1。主人的远程攻击伤害 −2
+item.bear_cloak.flavor,熊穿着它过了冬。人穿上，手臂就抬不起来。
+item.blunt_sword.name,未开刃的剑
+item.blunt_sword.perk_text,主人的攻击会让可投降的最后 1个停在 HP 1
+item.blunt_sword.flavor,磨平了刃的练习用剑。活捉的活儿，这个最好卖。
+item.cudgel.name,棍棒
+item.cudgel.perk_text,主人的攻击会让可投降的最后 1个停在 HP 1
+item.cudgel.flavor,保留着橡木疙瘩的棍子。骨头会断，脑袋不会掉。
+item.bronze_sword.name,青铜剑
+item.bronze_sword.drawback,对有护甲的敌人，伤害加成为 ＋0
+item.bronze_sword.flavor,铜绿下面，还能看出刀刃的线条。对铁甲，毫无办法。
+item.grave_dagger.name,陪葬短剑
+item.grave_dagger.flavor,原本放在死者的胸口。和负伤者的手很合。
+item.rusted_axe.name,生锈战斧
+item.rusted_axe.flavor,刃上的锈会让伤口腐烂。掘墓人说，最好别磨。
+item.bone_bow.name,骨弓
+item.bone_bow.flavor,用胶把兽骨接起来的弓。第一箭很强。从第二箭起，就嘎吱作响。
+item.heavy_hauberk.name,沉重锁子甲
+item.heavy_hauberk.drawback,主人换位需多花 ＋1 能量
+item.heavy_hauberk.flavor,有现在锁子甲两倍的分量。从前的战士，肩膀不一样。
+item.chieftain_spear.name,族长之枪
+item.chieftain_spear.flavor,族长每有一人战死，就在枪尖刻一个记号。记号一直延续到枪杆中段。
+item.barrow_shield.name,守冢之盾
+item.barrow_shield.perk_text,同伴倒下时（随★增减），全员格挡 12（每场战斗 1次）
+item.barrow_shield.flavor,原本靠在古冢入口。是先站到倒下之人面前的盾。
+item.death_shroud.name,寿衣
+item.death_shroud.perk_text,受到致命一击，也以 HP 1 撑住（每场战斗 1次）
+item.death_shroud.flavor,给死者穿的白衣。古老的歌谣说，能让你被当作死过一次。
+item.ancient_king_sword.name,古王之剑
+item.ancient_king_sword.skill.name,报上先祖之名
+item.ancient_king_sword.flavor,柄上刻着九代族长的名字。第十代的位置，空着。
+item.bone_greatbow.name,骨制大弓
+item.bone_greatbow.skill.name,死者之箭
+item.bone_greatbow.flavor,弓匠坚称这不是人骨。每上一次弦，古冢的寒气就渗到手指上。
+item.golden_mask.name,黄金面具
+item.golden_mask.perk_text,每有敌人打主人，就施加虚弱 1
+item.golden_mask.flavor,原本钉在死去族长的脸上。戴上它，打过来的人手臂就会变迟钝。
+item.martyr_mail.name,殉死者锁子甲
+item.martyr_mail.perk_text,每有同伴倒下（随★增减），本场战斗期间护甲 ＋16
+item.martyr_mail.flavor,和族长一起下葬的随从的东西。每倒下一个人，环扣就收紧一些。
+item.keep_mail.name,守城人锁子甲
+item.keep_mail.skill.name,化为城墙
+item.keep_mail.flavor,在城门内侧，四十年。一次也没让人突破城门的男人的东西。
+item.hunter_leather.name,猎人皮甲
+item.hunter_leather.skill.name,潜身
+item.hunter_leather.flavor,染成了灌木的颜色。猎物也好，敌人也好，基本发现不了。
+item.monk_robe.name,修道胴衣
+item.monk_robe.skill.name,祈祷之间
+item.monk_robe.flavor,内衬里缝着祈祷文。能读懂的人，已经不多了。
+item.knight_plate.name,骑士板甲
+item.knight_plate.drawback,主人换位需多花 ＋1 能量
+item.knight_plate.skill.name,替身
+item.knight_plate.flavor,为站在主君面前而打造的铠甲。据说那份重量，就是誓言的重量。
+item.scarred_cuirass.name,伤痕累累的胴甲
+item.scarred_cuirass.skill.name,拼死
+item.scarred_cuirass.flavor,有多少伤痕，主人就活下来多少次。不嫌弃新的伤痕。
+item.spiked_pauldron.name,带刺肩甲
+item.spiked_pauldron.skill.name,荆棘反击
+item.spiked_pauldron.flavor,用肩膀接，用肩膀还。打过来的拳头反倒疼得多。
+item.captain_cloak.name,将领外套
+item.captain_cloak.skill.name,号令
+item.captain_cloak.flavor,披上它，声音能传得很远。不可思议地，大家都会回头。
+item.iron_gauntlet.name,铁护手
+item.iron_gauntlet.skill.name,抓取
+item.iron_gauntlet.flavor,据说有人直接抓住劈下来的刀刃，把它止住了。
+item.quilted_jack.name,棉袄胴衣
+item.quilted_jack.flavor,看着是布，但刀刃很难穿透。冬天很暖和。
+item.stud_jerkin.name,镶钉胴衣
+item.stud_jerkin.flavor,钉头朝外。不用担心被人抱住。
+item.snow_cloak.name,雪国毛皮外套
+item.snow_cloak.flavor,在南方热得穿不住。去了北方，就离不开了。
+item.old_hauberk.name,旧锁子甲
+item.old_hauberk.flavor,经过了好多人的手。哪里断了，铁匠都能马上接好。
+item.leather_cap.name,皮盔
+item.leather_cap.flavor,不像铁盔那样能护住。即便如此，也能救一次脑袋。
+item.scale_cuirass.name,鳞胴甲
+item.scale_cuirass.flavor,小铁片像鱼鳞一样叠着。箭会滑开。
+item.captain_cuirass.name,佣兵队长胴甲
+item.captain_cuirass.flavor,部下越多，队长越不必上前。即便如此还是穿着。
+item.black_leather.name,黑染皮甲
+item.black_leather.flavor,为黎明前的突袭染的。白天，只是件黑色铠甲。
+item.layered_tunic.name,层叠胴衣
+item.layered_tunic.flavor,破了一层，下面还有一层。最后一层，是内衣就是了。
+item.pilgrim_robe.name,巡礼胴衣
+item.pilgrim_robe.flavor,走完全程到达圣地之人的衣服。据说伤口好得快一点。
+item.lone_gear.name,孤狼铠甲
+item.lone_blade.name,孤狼之剑
+item.lone_blade.flavor,离开狼群之后，磨剑的只剩自己了。
+item.kind_name.sword,剑
+item.kind_name.spear,枪
+item.kind_name.bow,弓
+item.kind_name.axe,斧
+item.kind_name.mace,锤
+item.kind_name.dagger,短剑
+item.kind_name.shield,盾
+item.kind_text.sword,擅长: 对无防护的敌人 ＋{n}
+item.kind_text.spear,擅长: 对【被移动】的敌人 ＋{n}
+item.kind_text.bow,擅长: 自己在队列最后排时 ＋{n}（仅第一发）
+item.kind_text.axe,擅长: 对剩有护甲或格挡的敌人 ＋{n}
+item.kind_text.mace,擅长: 场上有栅栏・陷阱・火药桶时 ＋{n}
+item.kind_text.dagger,擅长: 【背后】时 ＋{n}
+item.kind_text.shield,擅长: 在最前时，格挡卡的格挡 ＋{n}
+item.once_note,（每回合 1次）
+item.cond.combo.0,若【连携】
+item.cond.combo.1,【连携】
+item.cond.moved.0,对【被移动】的敌人
+item.cond.moved.1,【被移动】
+item.cond.five.0,若【5人以上】
+item.cond.five.1,【5人以上】
+item.cond.weak.0,对【虚弱】的敌人
+item.cond.weak.1,【虚弱】
+item.cond.hidden.0,若自己处于隐藏，或拥有闪避
+item.cond.hidden.1,（隐藏或闪避）
+item.cond.wounded.0,若自己的 HP 在一半以下
+item.cond.wounded.1,（HP半数以下）
+item.cond.flinched.0,对【已畏缩】的敌人
+item.cond.flinched.1,【已畏缩】
+item.cond.poison.0,对【毒】的敌人
+item.cond.poison.1,【毒】
+item.cond.behind.0,若【背后】
+item.cond.behind.1,【背后】
+item.cond.beast.0,对野兽敌人
+item.cond.beast.1,（野兽）
+item.cond.armored.0,对有护甲的敌人
+item.cond.armored.1,（有护甲的敌人）
+item.cond.winding.0,对蓄力中的敌人
+item.cond.winding.1,（蓄力）
+item.cond.first_turn.0,战斗的第一回合
+item.cond.first_turn.1,（第一回合）
+item.cond.full_hp.0,对 HP 全满的敌人
+item.cond.full_hp.1,（HP 全满的敌人）
+item.cond.block.0,若自己拥有【格挡】
+item.cond.block.1,【格挡】
+item.cond.fallen.0,若本场战斗中有同伴倒下（随★增减）
+item.cond.fallen.1,（有同伴倒下）
+supply.rarity.start,上等
+supply.rarity.normal,普通
+supply.rarity.rare,上等
+supply.rarity.epic,名品
+supply.rarity.boss,逸品
+supply.rarity.guild,逸品
+supply.rarity.old,遗物
+supply.rarity.duel,逸品
+supply.rarity.curse,作祟
+supply.rarity.barrow,名品
+supply.mark.start,・准备
+supply.mark.boss,・中首领的战利品
+supply.mark.guild,・佣兵行会
+supply.mark.old,・古国
+supply.mark.duel,・单挑
+supply.mark.barrow,・古冢之物
+supply.company_banner.name,团旗
+supply.company_banner.text,战斗开始时，全员获得最大 HP 1成的格挡
+supply.cauldron.name,大锅
+supply.cauldron.text,每次赢得战斗，全员恢复最大 HP 的 5%
+supply.ledger.name,账簿
+supply.ledger.text,战斗报酬的金币增加 2成
+supply.medicine_chest.name,药箱
+supply.medicine_chest.text,每次进入事件・宝箱・城镇去处，全员恢复最大 HP 的 3%
+supply.wagon.name,马车
+supply.wagon.text,换位每回合 1次免费
+supply.big_cart.name,大货车
+supply.big_cart.text,交易品最多可装 10个（平时为 6）
+supply.wooden_sword.name,训练用木剑
+supply.wooden_sword.text,★1〜2 的佣兵，幸存时获得的战功 ＋1
+supply.grindstone.name,磨刀台
+supply.grindstone.text,战斗的第一回合，全员攻击伤害增加 2成
+supply.watch_horn.name,哨兵号角
+supply.watch_horn.text,战斗的第一回合，多抽 2张卡牌
+supply.worn_manual.name,翻旧的兵书
+supply.worn_manual.text,每次重洗牌库，抽 1张（每回合 1次）
+supply.flint.name,燧石
+supply.flint.text,剩余 1 以上能量结束回合时，下回合多抽 1张
+supply.courier_horse.name,传令马
+supply.courier_horse.text,在自己的回合使用第 3张卡牌（谁的都行）时，抽 1张
+supply.watchtower.name,瞭望台
+supply.watchtower.text,回合结束时，可选 1张手牌设为保留（使用前一直留在手牌中）
+supply.big_pack.name,大背囊
+supply.big_pack.text,每回合多抽 1张卡牌
+supply.drover_whip.name,督战之鞭
+supply.drover_whip.text,每回合能量 ＋1。自己回合结束时，最前的佣兵失去最大 HP 的 10%（无法防御）
+supply.spare_tent.name,备用帐篷
+supply.spare_tent.text,休息地「休息」的恢复量，从最大 HP 的 30% 变为 45%
+supply.shield_rack.name,盾架
+supply.shield_rack.text,盾职系的佣兵，战斗开始时的护甲多 2成
+supply.spear_rack.name,枪架
+supply.spear_rack.text,枪职系的佣兵，攻击伤害增加 1成
+supply.quiver_bundle.name,一捆箭筒
+supply.quiver_bundle.text,弓职系的佣兵，在战斗开始时获得瞄准 2
+supply.whetstone_box.name,磨刀石箱
+supply.whetstone_box.text,所有佣兵每场战斗的第一次攻击变为碎甲
+supply.bandage_roll.name,一捆绷带
+supply.bandage_roll.text,HP 降到一半以下的佣兵，恢复最大 HP 的 1成（每人每场战斗 1次）
+supply.scout_dog.name,侦察犬
+supply.scout_dog.text,地图的事件格中，罕见的事件以金色显示
+supply.haggle_scale.name,砍价秤
+supply.haggle_scale.text,城镇的商品便宜 1成5
+supply.loot_sack.name,战利品袋
+supply.loot_sack.text,最后打倒的敌人以外的敌人，掉落装备或素材的几率 ＋15%（战斗开始时，以及刚掉落后的几率）
+supply.iron_wedge.name,铁楔
+supply.iron_wedge.text,最前的佣兵不会被击飞
+supply.mail_scraps.name,锁子甲碎片
+supply.mail_scraps.text,护甲变为 0 的佣兵，立即获得最大 HP 1成的格挡（每人每场战斗 1次）
+supply.gambling_tiles.name,赌牌
+supply.gambling_tiles.text,带几率选项的成功几率增加 10%
+supply.key_ring.name,钥匙串
+supply.key_ring.text,每次打开宝箱，还能获得金币 40
+supply.maul_head.name,大锤头
+supply.maul_head.text,单发攻击（只命中 1次的攻击）伤害增加 2成
+supply.thick_cloak.name,厚外套
+supply.thick_cloak.text,最前的佣兵获得坚固 1（受到的攻击伤害每一击减少 1）
+supply.banner_pole.name,团旗杆
+supply.banner_pole.text,团有 4人以上时，战斗的第一回合，全员获得格挡 3
+supply.stew_pot.name,施粥大锅
+supply.stew_pot.text,团有 4人以上时，每次赢得战斗，所有存活者恢复最大 HP 的 5%
+supply.long_tent.name,长帐篷
+supply.long_tent.text,团有 4人以上时，休息地「休息」的恢复量增加最大 HP 的 10%
+supply.master_letter.name,给师范的介绍信
+supply.master_letter.text,城镇修炼场的候选，每个城镇可免费更换 1次
+supply.capture_rope.name,捕绳
+supply.capture_rope.text,敌人投降的 HP ＋5
+supply.capture_rope.flavor,越解越紧的结。是官差用的打法。
+supply.first_spear_flag.name,头功之旗
+supply.first_spear_flag.text,任何佣兵本回合自己使用的第一次攻击若为单发，伤害增加 3成
+supply.siege_lore.name,攻城心得
+supply.siege_lore.text,费用 2 以上的攻击无视坚固
+supply.layered_shield.name,叠板盾
+supply.layered_shield.text,全员获得坚固 1（受到的攻击伤害每一击减少 1）
+supply.abatis.name,鹿砦
+supply.abatis.text,最前的佣兵在战斗开始时获得尖刺（按该佣兵的阶级 1〜5 为 2 / 3 / 4 / 5 / 6）
+supply.repeater_plan.name,连弩图纸
+supply.repeater_plan.text,每个自己的回合，团中第一次远程攻击（谁的都行）再命中 1次。第 2次伤害减半
+supply.pike_bundle.name,一捆长枪
+supply.pike_bundle.text,射程 2 卡牌的攻击伤害增加 2成
+supply.battering_ram.name,攻城槌
+supply.battering_ram.text,对剩有护甲的敌人造成的伤害增加 3成
+supply.shadow_cloak.name,暗影外套
+supply.shadow_cloak.text,战斗开始时，最后排的佣兵获得闪避 1
+supply.fitting_kit.name,改装工具箱
+supply.fitting_kit.text,强敌掉落的改装变为 2个
+supply.elite_necklace.name,猎精英项链
+supply.elite_necklace.text,对精英造成的伤害增加 2成。打倒精英时，金币 40（每回合 1次）
+supply.field_hospital.name,野战医院帐篷
+supply.field_hospital.text,每次赢得战斗，HP 比例最低的佣兵恢复最大 HP 的 1成5
+supply.drill_manual.name,教练书
+supply.drill_manual.text,晋升所需的战功，每个阶级都少 1
+supply.veteran_oath.name,老兵之誓
+supply.veteran_oath.text,团中有 ★4 以上佣兵期间，全员获得的格挡增加 1成
+supply.spare_horse.name,备用马
+supply.spare_horse.text,进行换位的回合，之后第一张使用的卡牌（谁的都行）费用减少 1
+supply.war_drum.name,军鼓
+supply.war_drum.text,从第 3回合起每 3回合，能量 ＋1
+supply.poison_cask.name,毒桶
+supply.poison_cask.text,团中任何人用卡牌施加的毒全部 ＋1
+supply.funeral_bell.name,丧钟
+supply.funeral_bell.text,同伴倒下时（随★增减），其余全员在本场战斗期间获得力量 4
+supply.siege_shield.name,攻城大盾
+supply.siege_shield.text,最前的佣兵在自己回合开始时，获得最大 HP 1成的格挡
+supply.muster_notice.name,征募告示
+supply.muster_notice.text,雇用佣兵的费用便宜 2成。每次野营可免费更换 1次雇用候选
+supply.smith_tools.name,随军铁匠工具
+supply.smith_tools.text,全员的护甲在战斗开始时多 2成
+supply.tactics_book.name,陈旧的战术书
+supply.tactics_book.text,每场战斗第一次重洗牌库时，疲劳不增加
+supply.duty_roster.name,值班表
+supply.duty_roster.text,团有 5人以上时，每回合团中第一张使用的卡牌（谁的都行）费用减少 1
+supply.matching_cloaks.name,成套外套
+supply.matching_cloaks.text,团有 5人以上时，战斗开始时全员护甲 ＋6
+supply.guild_ledger.name,行会账本
+supply.guild_ledger.text,团有 5人以上时，日薪便宜 15%
+supply.regular_token.name,常客牌
+supply.regular_token.text,城镇酒馆的人选，每个城镇可免费更换 1次
+supply.peddler_pass.name,行商许可证
+supply.peddler_pass.text,城镇商店的商品和交易行情，每个城镇可免费更换 1次（特价品也重新选）
+supply.iron_collar.name,铁项圈
+supply.iron_collar.text,最多可带 2名俘虏（在下一个城镇，2人都换成赎金）
+supply.iron_collar.flavor,内侧刻着前任主人的名字。也有想要抹掉的痕迹。
+supply.ransom_bond.name,赎金字据
+supply.ransom_bond.text,赎金 1.5倍
+supply.ransom_bond.flavor,盖着三个官印。每个印，都把价钱往上抬了一点。
+supply.surgeon_saw.name,军医之锯
+supply.surgeon_saw.text,每次挑战仅 1次，佣兵受到本该倒下的伤害时，以 HP 1 撑住
+supply.golden_cup.name,黄金杯
+supply.golden_cup.text,打倒精英的战斗中，幸存全员的战功再 ＋1
+supply.golden_cup.flavor,似乎是从古冢里出来的。不擦也不会暗淡。
+supply.scout_report.name,斥候报告书
+supply.scout_report.text,战斗开始时，敌人全员易伤 1
+supply.general_tent.name,将领帐篷
+supply.general_tent.text,战斗的第一回合，能量 ＋2
+supply.keepsake_box.name,遗物箱
+supply.keepsake_box.text,佣兵倒下时，其卡牌上的改装回到行李中
+supply.unbeaten_shield.name,不败大盾
+supply.unbeaten_shield.text,每场战斗，最前的佣兵受到的第一次攻击完全无效
+supply.last_stand_banner.name,死地军旗
+supply.last_stand_banner.text,团人数少于上限时，每空缺 1人，全员攻击伤害增加 1成5
+supply.piercing_head.name,贯穿箭头
+supply.piercing_head.text,每个自己的回合，团中第一次攻击只对 1个敌人变为贯穿（穿过格挡和护甲）
+supply.veteran_pot.name,老兵之锅
+supply.veteran_pot.text,锻炼所需的战功每次减少 2
+supply.crown_taker.name,夺冠者
+supply.crown_taker.text,给精英最后一击的佣兵，最大 HP 永久增加 5%（每人最多 5次）
+supply.tireless_donkey.name,不知疲倦的驴
+supply.tireless_donkey.text,抽到疲劳时，丢弃并重抽 1张（每回合 1次）
+supply.first_cut_oath.name,首刀之誓
+supply.first_cut_oath.text,每个自己的回合，团中第一张使用的攻击卡（谁的都行）伤害 1.5倍。该回合从第 2张起减少 1成
+supply.iron_discipline.name,铁之纪律
+supply.iron_discipline.text,全员获得坚固 2（受到的攻击伤害每一击减少 2）
+supply.command_drum.name,号令之鼓
+supply.command_drum.text,团有 5人以上时，每回合团中第一次使用的攻击（谁的都行）伤害 ＋4
+supply.head_bag.name,首级袋
+supply.head_bag.text,每打倒首领或精英，首级增加 1个。战斗开始时，每个首级全员格挡 ＋2（无上限）
+supply.unfallen_line.name,不落之阵
+supply.unfallen_line.text,全员受到的攻击伤害每一击减少 25%
+supply.standing_orders.name,常备军军律
+supply.standing_orders.text,全员的护甲在战斗开始时多 5成。自己回合开始时，恢复最大值 1成的护甲
+supply.second_arrow.name,第二支箭
+supply.second_arrow.text,每个自己的回合，团中第一张使用的卡牌（谁的都行）再生效 1次。第 2次伤害和格挡减半，其他效果相同
+supply.muster_writ.name,领主的募兵状
+supply.muster_writ.text,团上限增加 1人（最多 5人。可获得 2次）。获得时，可从 3人中免费雇用 1人（第 1张地图为 ★2，第 2张起为 ★3）。在该野营中，可免费更换 1次雇用候选
+supply.captured_banner.name,夺来的军旗
+supply.captured_banner.text,每回合能量 ＋1
+supply.strategist_map.name,军师的地图
+supply.strategist_map.text,每回合多抽 1张卡牌。换位不消耗能量
+supply.master_anvil.name,名匠铁砧
+supply.master_anvil.text,每张卡牌最多可装 2个改装（每人最多 4张卡牌）。获得时，得到 2个改装
+supply.master_anvil.flavor,怎么敲，砧面都不会磨损。据说如今的铁匠，打不出同样的东西。
+supply.death_roll.name,死者名册
+supply.death_roll.text,全员攻击伤害增加 2成。此外，本次挑战中每倒下 1名佣兵再加 1成（合计最多 5成）
+supply.royal_charter.name,领主的特许状
+supply.royal_charter.text,日薪减半。在城镇购买的东西便宜 2成
+supply.lord_purse.name,领主的钱袋
+supply.lord_purse.text,战斗报酬的金币增加 1成
+supply.muster_call.name,募兵告示
+supply.muster_call.text,雇用佣兵的费用便宜 1成
+supply.armory_key.name,武器库钥匙
+supply.armory_key.text,在城镇购买的装备便宜 1成
+supply.drill_whistle.name,教练哨
+supply.drill_whistle.text,休息地「锻炼」的战功 ＋1
+supply.ration_cart.name,粮食货车
+supply.ration_cart.text,日薪便宜 1成
+supply.referral_letter.name,说情信
+supply.referral_letter.text,更换雇用候选的费用减半
+supply.master_blade.name,名匠的一把刀
+supply.master_blade.text,最后打倒的敌人以外的敌人，掉落装备或素材的几率 ＋15%（战斗开始时，以及刚掉落后的几率）
+supply.loot_rise_line,掉落几率在每出现一个不掉落的敌人时上升（15% → 30% → 50% → 75% → 100%）
+supply.advance_note.name,预支字据
+supply.advance_note.text,（没有持续生效的能力。相应地，初始金币更多）
+supply.mender_box.name,修缮工具箱
+supply.mender_box.text,铠甲修理费便宜 2成
+supply.lord_medkit.name,领主的药箱
+supply.lord_medkit.text,道具袋最多可装 4个
+supply.guild_license.name,佣兵行会许可状
+supply.guild_license.text,团上限增加 1人（最多 5人）
+supply.guild_license.flavor,盖着三个行会印章。其中一个，是会长的拇指印。
+supply.warm_stone.name,古国热石
+supply.warm_stone.text,每次进入野营，全员的 HP 和护甲回满
+supply.warm_stone.flavor,握在手里，冬天也是温的。这份温暖从何而来，谁也不知道。
+supply.old_medicine.name,古国医书
+supply.old_medicine.text,在战斗中倒下的佣兵，战斗后必定以 HP 1 回来（无论多少次。★ 不下降）
+supply.old_medicine.flavor,一半的图画，是人的身体内部。是怎么看到的，哪里都没写。
+supply.old_vault_key.name,古国金库钥匙
+supply.old_vault_key.text,不需日薪（全员 0。雇用费照付）
+supply.old_vault_key.flavor,哪把锁都配不上。可是一亮出它，哪个放贷人都会默默合上账本。
+supply.old_spyglass.name,古国望远镜
+supply.old_spyglass.text,团中全员射程变为远程（可瞄准任何敌人）。无视敌人的闪避和隐藏
+supply.old_spyglass.flavor,一看，连山那边鸟的眼睛都看得见。玻璃上哪里都没有接缝。
+supply.old_forge_ember.name,古国锻火火种
+supply.old_forge_ember.text,获得时，团的装备（身上的和行李里的）全部提升 1级品阶。今后获得的装备也一样（最高到逸品）
+supply.old_forge_ember.flavor,在灰烬中燃烧了千年。投进去的铁，打之前就成了好铁。
+supply.old_signal_mirror.name,古国信号镜
+supply.old_signal_mirror.text,每回合能量 ＋2，手牌 ＋2
+supply.old_signal_mirror.flavor,阴天也能反光。是向哪里发信号的，已经没人知道了。
+supply.old_signpost.name,古国路标
+supply.old_signpost.text,地图去处的内容，事件和宝箱全部可见。每张地图可 2次把去处改为任意种类（首领和首领前的休息地不可更改）
+supply.old_signpost.flavor,用读不懂的字刻着路。刻着的路，和如今的地图分毫不差。
+supply.duel_cup.name,连胜银杯
+supply.duel_cup.text,只有 1人战斗时（单挑・团只剩 1人时），该佣兵的伤害和格挡增加 5成
+supply.duel_cup.flavor,刻着五个名字。刻第六个的地方，已经没有了。
+supply.dead_whisper.name,死者低语
+supply.dead_whisper.text,战斗开始时，某 1人昏迷（无法移除）
+supply.dead_whisper.flavor,整夜都有人在叫名字。谁都说不是自己。
+supply.lullaby_flute.name,古国摇篮曲之笛
+supply.lullaby_flute.text,战斗的最初 2回合，敌人全员睡着（什么都不做）。首领头目也仅在第 1回合睡着
+supply.lullaby_flute.flavor,一吹，就出现没听过的曲调。是跟谁学的，只有手指记得。
+supply.ancestor_flute.name,先祖骨笛
+supply.ancestor_flute.text,战斗开始时，全员格挡 4
+supply.ancestor_flute.flavor,一吹，古冢深处就传来像在回应的声音。传回来的，大概是回声。
+supply.chieftain_horn.name,族长角杯
+supply.chieftain_horn.text,每次赢得战斗，可分配的战功 ＋1（每次野营每人最多 3 的规则不变）
+supply.chieftain_horn.flavor,每次打胜仗都轮流喝的杯子。杯沿的缺口，据说是族长的牙印。
+supply.gravekeeper_keys.name,守墓人钥匙串
+supply.gravekeeper_keys.text,不死者敌人掉落的东西（素材・装备・陪葬品的金币）2倍
+supply.gravekeeper_keys.flavor,古冢的门，一扇也打不开了。钥匙倒还记得自己的门。
+supply.martyr_tablet.name,殉死誓约板
+supply.martyr_tablet.text,佣兵倒下时（随★增减），本场战斗期间，其他全员力量 3
+supply.martyr_tablet.flavor,密密麻麻地刻着发誓与族长同死之人的名字。被抹去的名字，一个也没有。
+supply.lockpick_ring.name,一串万能钥匙
+supply.lockpick_ring.text,无赖的特性「手痒」（战斗开始时的赃物）2倍
+supply.lockpick_ring.flavor,配哪把锁，不试不知道。大多时候，总有一把能配上。
+supply.black_cloak.name,黑外套
+supply.black_cloak.text,无赖在战斗开始时获得闪避 1
+supply.black_cloak.flavor,夜里穿上，和影子分不清。白天穿，只是热。
+supply.poison_pot.name,毒壶
+supply.poison_pot.text,无赖用卡牌施加的毒全部 ＋2
+supply.poison_pot.flavor,盖子上写着「勿开」。团里识字的人不多。
+supply.thief_code.name,盗贼的规矩
+supply.thief_code.text,无赖的特性「手痒」的赃物 3倍。战斗后，敌人掉落的东西多 1个\n不利之处: 脸被认出来了。城镇的商品贵 25%
+supply.thief_code.flavor,规矩有三条。不偷同伴，不被抓，被抓了不说同伴的名字。
+supply.venom_bracelet.name,毒手镯
+supply.venom_bracelet.text,无赖的攻击每次命中，给对方毒 2（每回合 1次）\n不利之处: 无赖在自己回合结束时受到毒 1
+supply.venom_bracelet.flavor,内侧有刺。从戴着的手腕，一点点渗入毒。
+supply.light_shoes.name,轻鞋
+supply.light_shoes.text,无赖的「脚底抹油」每回合可用 2次
+supply.light_shoes.flavor,鞋底很薄。踩到石头很疼，但没有脚步声。
+supply.whet_pouch.name,磨石袋
+supply.whet_pouch.text,无赖的多段攻击第 1发伤害 ＋2
+supply.whet_pouch.flavor,装着好几块小石头。似乎有多少刀刃，就有多少块。
+supply.spare_timber.name,备用木材
+supply.spare_timber.text,团中有工兵时，战斗开始时立着 1个栅栏（HP 6）
+supply.spare_timber.flavor,总是装在马车底部。当柴烧的话，工兵会发火。
+supply.trap_parts.name,陷阱零件箱
+supply.trap_parts.text,工兵的陷阱伤害 ＋3
+supply.trap_parts.flavor,弹簧、齿和锁链。只有懂得组装的人，才能做成陷阱。
+supply.spare_powder.name,备用火药
+supply.spare_powder.text,工兵的火药桶伤害增加 3成
+supply.spare_powder.flavor,为了防潮，用油纸包了三层。抽烟离远点。
+supply.powder_cart.name,火药货车
+supply.powder_cart.text,团中有工兵时，战斗开始时，敌人全员附着火药桶（10 伤害）\n不利之处: 每次火药桶爆炸，我方最前的佣兵也受到 3 伤害
+supply.powder_cart.flavor,拉车的马总是不安。马更清楚。
+supply.castle_plans.name,城堡图纸
+supply.castle_plans.text,栅栏最多可同时放 3个。栅栏 HP 增加 5成\n不利之处: 栅栏立着期间，工兵的攻击伤害减少 3成
+supply.castle_plans.flavor,没写是哪座城的图纸。写了，脑袋就要搬家。
+supply.rope_coil.name,一卷绳子
+supply.rope_coil.text,工兵使用放置栅栏的卡牌时，抽 1张（每回合 1次）
+supply.rope_coil.flavor,按绳结的数量就知道长度。工兵不用数也知道。
+fitting.grade.common,普通
+fitting.grade.GOOD,良品
+fitting.grade.fine,上等
+fitting.grade.rare,名品
+fitting.grade.master,逸品
+fitting.whetstone.name,磨刀石
+fitting.whetstone.text,碎甲: 对对方护甲 1.5倍伤害
+fitting.awl.name,穿甲锥
+fitting.awl.text,仅第一发【贯穿】
+fitting.poison_vial.name,毒小瓶
+fitting.poison_vial.text,对命中的敌人施加毒 2（每次）
+fitting.fang.name,兽牙
+fitting.fang.text,命中次数 ＋1
+fitting.barbed_head.name,倒钩箭头
+fitting.barbed_head.text,对命中的敌人施加流血 2
+fitting.hook_rope.name,钩绳
+fitting.hook_rope.text,把命中的敌人拉到敌人队列最前
+fitting.heavy_chain.name,沉重锁链
+fitting.heavy_chain.text,对命中的敌人施加虚弱 1
+fitting.long_shaft.name,接柄
+fitting.long_shaft.text,射程延长 1（1 → 2、2 → 远程）
+fitting.iron_studs.name,铁钉
+fitting.iron_studs.text,使用时，自己获得尖刺 2
+fitting.thick_hide.name,厚皮
+fitting.thick_hide.text,这张卡获得的格挡，一半留到下回合
+fitting.old_charm.name,古护符
+fitting.old_charm.text,变为【天赋】（必定出现在战斗的初始手牌中）
+fitting.banner_scrap.name,战旗碎片
+fitting.banner_scrap.text,若前一张是其他佣兵的卡牌，抽 1张
+fitting.strong_drink.name,提神酒
+fitting.strong_drink.text,使用时，自身恢复最大 HP 的 5%（向上取整）
+fitting.tallow_oil.name,兽脂油
+fitting.tallow_oil.text,费用减少 1
+fitting.lead_weight.name,铅坠
+fitting.lead_weight.text,命中蓄力中的敌人时，必定使其畏缩
+fitting.bear_pelt.name,熊皮
+fitting.bear_pelt.text,使用时，全员还获得格挡 3
+fitting.eagle_feather.name,鹰的飞羽
+fitting.eagle_feather.text,命中次数 ＋1，每次命中伤害 ＋1
+fitting.spider_silk.name,蛛丝
+fitting.spider_silk.text,X ＋1（比支付的能量多算 1）
+fitting.stag_antler.name,鹿角
+fitting.stag_antler.text,把命中的敌人往后推 1格
+fitting.orc_warpaint.name,兽人战纹
+fitting.orc_warpaint.text,这张卡的伤害 1.5倍
+fitting.goblin_dart.name,哥布林吹箭
+fitting.goblin_dart.text,对命中的敌人施加毒 2（每次）
+fitting.troll_blood.name,巨魔之血
+fitting.troll_blood.text,不再被废弃
+fitting.bone_dust.name,骨粉
+fitting.bone_dust.text,对命中的敌人施加脆化 1
+fitting.barrow_silver.name,古冢之银
+fitting.barrow_silver.text,卖品。不能改装到卡牌上
+fitting.strange_potion.name,可疑的药
+fitting.strange_potion.text,X ＋2（比支付的能量多算 2。每场战斗仅 1次）
+fitting.horn_shard.name,号角碎片
+fitting.horn_shard.text,使用时，抽 2张（每场战斗仅 1次）
+fitting.fire_liquor.name,烈酒
+fitting.fire_liquor.text,使用时，能量 ＋1。这张卡会被废弃
+fitting.black_feather.name,黑羽毛
+fitting.black_feather.text,使用时，抽 1张
+fitting.lynx_whisker.name,山猫胡须
+fitting.lynx_whisker.text,若为本回合第一张使用的卡牌（团中谁的都行），伤害 1.5倍
+fitting.toad_fat.name,大蟾蜍脂
+fitting.toad_fat.text,让命中敌人的毒立即生效 1次（造成毒数值的伤害）
+fitting.trap_spring.name,陷阱弹簧
+fitting.trap_spring.text,变为【碎盾】（对对方格挡 1.5倍伤害）
+fitting.cloth_grip.name,缠布柄
+fitting.cloth_grip.text,这张卡的伤害会让可投降的最后 1个停在 HP 1。放置的陷阱・火药桶・栅栏、【持续】、立即打倒的效果也一样。对头目・野兽・不死者等无效（每张地图最多 2次）。不阻止毒的伤害
+fitting.weighted_head.name,配重箭头
+fitting.weighted_head.text,对从前数第 2位或更靠后的敌人，伤害 ＋3
+fitting.styptic_moss.name,止血苔
+fitting.styptic_moss.text,使用时，消除自身的毒和虚弱
+fitting.clasp.name,扣件
+fitting.clasp.text,这张卡为保留（使用前一直留在手牌中）
+fitting.signal_ember.name,狼烟余烬
+fitting.signal_ember.text,使用时，本回合下一张使用的卡牌（谁的都行）费用 −1（每回合 1次）
+fitting.hunter_whistle.name,猎人哨子
+fitting.hunter_whistle.text,使用时，自己获得瞄准 3
+fitting.headhunter_cord.name,猎头绳
+fitting.headhunter_cord.text,用这张卡打倒敌人时，抽 2张（每回合 1次）
+fitting.twin_head.name,双子箭头
+fitting.twin_head.text,再命中1发（那1发伤害减半）
+fitting.keepsake_cord.name,遗物绳
+fitting.keepsake_cord.text,装上后，持有牌中再加入 1张这张卡的副本（无改装）。不能装到技巧卡上
+fitting.burial_cloth.name,裹尸布
+fitting.burial_cloth.text,使用时，消除自身全部负面状态
+fitting.golden_clasp.name,黄金扣件
+fitting.golden_clasp.text,用这张卡打倒敌人时，抽 1张（每回合 1次）
+fitting.ancestor_shard.name,祖灵骨片
+fitting.ancestor_shard.text,用这张卡打倒敌人时，全员格挡 5（每回合 1次）
+fitting.rough_grit.name,粗砺石碎片
+fitting.rough_grit.text,伤害 ＋3
+fitting.leather_patch.name,垫皮
+fitting.leather_patch.text,格挡 ＋4
+fitting.iron_core.name,铁芯
+fitting.iron_core.text,伤害 ＋4
+fitting.bear_fat.name,熊脂
+fitting.bear_fat.text,这张卡的格挡 1.5倍（向上取整）
+fitting.master_mark.name,名匠刻印
+fitting.master_mark.text,这张卡的伤害和格挡 2倍（在加上武器・改装的 ＋N 之后再乘）。这张卡会被废弃
+fitting.dragonbone_pin.name,龙骨针
+fitting.dragonbone_pin.text,使用后，回到手牌 1次（每回合 1次）
+fitting.blood_oath.name,血之契
+fitting.blood_oath.text,按造成 HP 伤害的一半（向下取整），恢复主人的 HP。这张卡会被废弃
+fitting.veteran_sash.name,百战腰带
+fitting.veteran_sash.text,这张卡获得的格挡，在战斗期间保留（只会因敌人的攻击减少）
+fitting.powder_pouch.name,火药包
+fitting.powder_pouch.text,这张卡的攻击命中敌人全员（伤害减半）
+fitting.tactician_piece.name,军师的棋子
+fitting.tactician_piece.text,这张卡生效 2次（第 2次强度减半。每回合 1次）。【持续】的卡牌，在场上再放 1张
+fitting.lord_seal.name,领主印玺
+fitting.lord_seal.text,使用时，本回合团中全员的下一张卡费用减少 1（每人各 1张。每回合 1次）
+goods.wolf_fur.name,狼皮
+goods.wolf_fur.text,在冬季集市上，最先卖掉。狼那边，冬天也卖不掉。
+goods.boar_tusk.name,野猪獠牙
+goods.boar_tusk.text,削一削，做成刀柄的装饰。野猪那边，可不止是装饰。
+goods.elk_antler.name,大角鹿的角
+goods.elk_antler.text,常挂在领主宅邸的墙上。是谁猎的，没写。
+goods.spider_reel.name,大蜘蛛丝卷
+goods.spider_reel.text,裁缝想要。从哪里弄来的，不会被问。
+goods.wild_dog_hide.name,野狗皮
+goods.wild_dog_hide.text,又薄又臭。即便如此，鞋匠也会买。
+goods.badger_fur.name,獾皮
+goods.badger_fur.text,做成刷子，很耐用。獾也很耐打。
+goods.boar_hide.name,野猪皮
+goods.boar_hide.text,很硬，鞣起来费劲。费的大多是鞣皮匠的劲。
+goods.white_wolf_fur.name,白狼皮
+goods.white_wolf_fur.text,比在雾中看到时白得多。商人的眼神变了。
+goods.old_wolf_fang.name,老狼牙
+goods.old_wolf_fang.text,比手指还长。带着它，走夜路时狗不会叫。
+goods.foreign_cloth.name,异国布匹
+goods.foreign_cloth.text,从某个村子带来的东西，又被我们带来了。
+goods.silver_armlet.name,银臂环
+goods.silver_armlet.text,掠夺品中的掠夺品。主人的名字，已经没人知道了。
+goods.amber.name,琥珀
+goods.amber.text,里面睡着一只小虫。虫子不知道自己要被卖掉。
+goods.fishing_net.name,渔网
+goods.fishing_net.text,补一补，还能用。缠人也好，缠鱼也好。
+goods.grave_ring.name,生锈的陪葬戒指
+goods.grave_ring.text,主人已经不需要手指了。这样说服自己，卖掉。
+goods.old_coin.name,古金币
+goods.old_coin.text,刻着如今已不存在的国家的面孔。只有重量，和现在的金币一样。
+goods.grave_ornament.name,古墓的饰品
+goods.grave_ornament.text,在被守墓人发现之前，带到城镇去。
+goods.rusty_key.name,生锈的钥匙
+goods.rusty_key.text,不知道是哪扇门的钥匙。有时候，不知道更好。
+goods.polished_stone.name,磨过的石头
+goods.polished_stone.text,哥布林的宝物。在人类的集市，按石头的价钱卖。
+goods.human_trinket.name,人类的饰物
+goods.human_trinket.text,某个村子里某人的项链。主人大概回不来了。
+goods.river_stone.name,河滩圆石
+goods.river_stone.text,投石兵的弹丸。很圆。买家大多会笑。
+goods.jerky.name,一包肉干
+goods.jerky.text,本是脚夫的午饭。卖还是吃。卖吧。
+goods.sealed_letter.name,封蜡的信
+goods.sealed_letter.text,里面看不到。不拆封带过去，会有人想要。
+goods.studded_collar.name,镶钉项圈
+goods.studded_collar.text,狗的项圈。只有钉子用的是好东西。
+goods.stolen_gem.name,赃物宝石
+goods.stolen_gem.text,义贼本该分给穷人的东西。在分之前，我们来了。
+goods.silver_chalice.name,供奉的银杯
+goods.silver_chalice.text,献给古神的杯子。神没来取。
+trade.tr_salt.name,盐
+trade.tr_salt.town,盐井镇
+trade.tr_salt.text,白的。重的。哪家的厨房都需要。所以，哪个领主都要征税。
+trade.tr_wheat.name,麦
+trade.tr_wheat.town,麦穗村
+trade.tr_wheat.text,袋底有老鼠的牙印。即便如此，麦子还是麦子。
+trade.tr_fur.name,毛皮
+trade.tr_fur.town,猎人驿站
+trade.tr_fur.text,鞣过了。气味，还是野兽的味道。
+trade.tr_scrap.name,废铁
+trade.tr_scrap.town,锻冶镇
+trade.tr_scrap.text,折断的剑、弯曲的钉子、某人的头盔。熔了，又能变成剑。
+trade.tr_ale.name,酒
+trade.tr_ale.town,酒窖镇
+trade.tr_ale.text,用酒桶运。途中会少，是因为佣兵在运。
+trade.tr_herb.name,草药
+trade.tr_herb.town,草药乡
+trade.tr_herb.text,晒干的叶子束。有没有效，看煎药人的本事。
+trade.tr_cloth.name,异国布匹
+trade.tr_cloth.town,港口镇
+trade.tr_cloth.text,海那边的染色。颜色和这一带的不同。
+consumable.place.tavern,城镇酒馆
+consumable.place.shop,城镇商店
+consumable.place.dojo,城镇修炼场
+consumable.place.recruit,野营的雇用牌
+consumable.place.promote,晋升画面
+consumable.cs_patron_tip.name,给地头蛇的打点
+consumable.cs_patron_tip.text,更换 1次城镇酒馆的人选（知名佣兵保留）
+consumable.cs_patron_tip.flavor,小袋里装着几枚银币。塞给酒馆的地头蛇，他就会去招呼里面的客人。
+consumable.cs_peddler_tally.name,行商的符契
+consumable.cs_peddler_tally.text,更换 1次城镇商店的商品和交易行情（特价品也重新选。许可状和破烂保留）
+consumable.cs_peddler_tally.flavor,劈成两半的木牌。持有另一半的商人，会拿出仓库的货。
+consumable.cs_lesson_fee.name,练习的谢礼
+consumable.cs_lesson_fee.text,更换 1次城镇修炼场的候选
+consumable.cs_lesson_fee.flavor,包好的钱，和晒干的鱼。师范的心情，大多由鱼决定。
+consumable.cs_muster_bill.name,募兵告示
+consumable.cs_muster_bill.text,更换雇用候选。新的候选都带有良好素质
+consumable.cs_muster_bill.flavor,「招有本事者」。只有识字的人会来，所以聚来的人稍好一些。
+consumable.cs_tactics_note.name,兵法笔记
+consumable.cs_tactics_note.text,晋升时，重新选择技巧或卡牌的排列
+consumable.cs_tactics_note.flavor,某位将领的备忘录。字很潦草，但内容可靠。
+consumable.carved_stone.name,刻字的石头
+consumable.carved_stone.text,熟悉古物的人，或许能看出些什么
+consumable.carved_stone.flavor,读不懂的字，像漩涡一样刻着。用手指描摹，不知为何有些温暖。
+provision.gold.name,领主的钱袋
+provision.recruit.name,募兵告示
+provision.gear.name,武器库钥匙
+provision.training.name,教练哨
+provision.rations.name,粮食货车
+provision.referral.name,说情信
+provision.fine_gear.name,名匠的一把刀
+provision.advance.name,预支字据
+provision.mender.name,修缮工具箱
+provision.medkit.name,领主的药箱
+relic.ancient_flavor,希望你去看看北方古冢的情况。最近有人说，古冢的石头动了。
+relic.stone_found,古冢崩落的石头下，掉着 1块刻字的石头。带回来了。
+relic.dealer_name,收购古物的男人
+relic.dealer_greeting,那块石头，能给我看看吗。……哦。要卖的话，给你个好价钱。想让我读，也可以读给你听。
+relic.dealer_read,这是路标。指向前方崩塌的遗迹。也许沉睡着千年前的东西。不过性命可没保证。
+relic.dealer_sold,古董商把石头包进布里，默默地数着钱。
+relic.ruin_name,崩塌的遗迹
+relic.ruin_tip,千年前的石砌建筑。里面传出齿轮的声音
+relic.ruin_prize_title,崩塌遗迹的深处
+heir.state.stash,在团的行李中
+heir.state.held,%s持有
+heir.state.sold,已卖出
+heir.state.lost,一起失去了
+heir.state.gone,已放弃
+market.kind.gear,装备
+market.kind.fitting,改装
+market.kind.supply,备品
+market.premium.weapon.name,武器
+market.premium.armor.name,铠甲
+market.premium.beast.name,野兽素材
+market.premium.human.name,人类的持有物
+market.premium.monster.name,怪物与死者的素材
+market.premium.fine.name,上等以上的物品
+grade.common,普通
+grade.good,良品
+grade.fine,上等
+grade.rare,名品
+grade.master,逸品
+grade.relic,遗物
+item.none,（无）
+item.sep.list,、
+item.sep.wide,　
+item.quoted,「{text}」
+item.short.damage,伤害 ＋{n}
+item.short.block,格挡 ＋{n}
+item.short.armor,护甲 {n}
+item.short.sturdy,坚固 {n}
+item.short.trap,陷阱伤害 ×{n}
+item.describe.kind,{grade}的{slot}
+item.describe.line,{kind}　{effects}
+item.fx.kind_damage,{kind}: 伤害＋{n}
+item.fx.damage,伤害＋{n}
+item.fx.shield_block,盾: 格挡＋{n}
+item.fx.block,格挡＋{n}
+item.fx.poison_on_hit,攻击附带毒{n}
+item.fx.guard_on_hit,攻击时防护{n}
+item.fx.armor,护甲{n}
+item.fx.sturdy,坚固{n}
+item.fx.fatigue,开始时疲劳{n}张
+item.fx.immune,不会{status}
+item.fx.start_status,开始时{status}{n}
+item.fx.other_turn_status,之后每 2回合{status}{n}

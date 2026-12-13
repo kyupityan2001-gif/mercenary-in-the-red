@@ -1,0 +1,28 @@
+key,zh
+header.kind.map,地图
+header.kind.camp,野营
+header.kind.town,城镇
+header.kind.rest,休息地
+header.kind.event,事件
+header.kind.shop,城镇商店
+header.place,{kind}　{place}
+header.hardship,　难度 {level}
+header.gold_press,按下查看账簿（金币收支）
+header.wage,日薪 {n}
+header.hp_title,团的 HP
+header.hp_tip,团中全员 HP 的合计（有人低于一半时显示红色）。按下查看团的状况
+header.quest_title,接下的委托
+header.quests,委托 {n}
+header.quest_tip,接下的委托 {n}个。按下查看团的状况（按委托的行会在地图上显示去处）
+header.deck,牌组
+header.deck_tip,团的牌组一览（仅查看）。任何画面都能打开
+header.party_deck_tip,按下查看此佣兵的卡牌
+header.party,团 {n}/{max}
+header.party_tip,团的状况: 佣兵一览（★・HP・护甲・日薪）・可借的钱・修理・接下的委托（仅查看）
+header.party_here_tip,正在此画面查看团
+header.map,地图
+header.map_tip,查看地图（仅查看。去处在地图画面中选择）
+header.map_here_tip,当前是地图画面
+header.map_none_tip,无尽连战没有地图
+header.map_peek.title,地图（仅查看）　{place}
+header.map_peek.note,金色圆环是当前位置。去处在地图画面中选择（野营的「打开地图」）。
