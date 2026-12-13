@@ -1,0 +1,1161 @@
+key,zh
+battle.joined_start,从一开始
+battle.calc.fitting,改装
+battle.calc.front_sturdy,{item_name}（最前）{gear_stat}
+battle.sep.comma,、
+battle.block.dazed,{display_name}正在昏迷。本回合无法使用卡牌（可以调整站位）。
+battle.block.hide_front,在最前时无法躲藏（前面没有队友）。
+battle.block.no_attack_yet,其他队友还没有使用攻击卡。
+battle.block.breather,本回合{display_name}无法使用攻击卡（喘了口气）。
+battle.block.no_block_cards,{display_name}无法使用格挡卡（{item_name}的缺点）。
+battle.fx.nullified,无效
+battle.fx.dodge,闪避
+battle.strike.daze_recent,{display_name}刚从昏迷中醒来，不会连续昏迷
+battle.strike.daze_immune,{display_name}不受昏迷
+battle.strike.daze_shroud,{display_name}的裹尸布挡住了昏迷
+battle.fx.dazed,昏迷
+battle.msg.dazed,{display_name}昏迷了（下回合无法使用卡牌）。
+battle.msg.no_energy,能量不足。
+battle.fx.block_plus,格挡 +{n}
+battle.msg.swapped,{display_name}和{display_name2}交换了位置。
+battle.msg.swap_undone,取消了调整站位。
+battle.msg.click_card,点击卡牌使用。
+battle.msg.duel_start,单挑。{display_name}独自作战。分出胜负前无法逃跑。
+battle.fx.duel,单挑
+battle.msg.revenant,有张熟悉的面孔。{display_name}（曾经的{revenant}）。
+battle.fx.mirror,镜之团
+battle.msg.first_move,{display_name}抢先行动了。
+battle.msg.lullaby_sleep,随着摇篮曲的笛声，敌人陷入了沉睡。
+battle.formation.broken,队列崩溃了（{formation_text}）。
+battle.formation.now,队列 {formation_count}人: {formation_text}。
+battle.msg.poisoned,{join}受到了中毒伤害。
+battle.fx.your_turn,我方回合
+battle.log.reshuffle,重新洗混了牌库（第{reshuffles}次。疲劳增加）
+battle.msg.discarded,丢弃了{shown_name}。
+battle.msg.pick_keep,选择在回合结束时保留的卡牌（点击手牌）。
+battle.formation.hand,手牌 ＋{bonus}
+battle.formation.energy,能量 ＋{bonus}
+battle.sep.dot,・
+battle.formation.none,无加成
+battle.formation.need_hand,队列: 再有 {v1}人则手牌 ＋1
+battle.formation.line_next,队列 {count}人: {formation_text}（再有 {v3}人则能量 ＋1）
+battle.formation.line,队列 {count}人: {formation_text}
+battle.formation.hand_word,手牌
+battle.formation.energy_word,能量
+battle.formation.change,{pair} ＋{absi}
+battle.formation.lost, 消失
+battle.msg.keep_card,在回合结束时保留「{shown_name}」。
+battle.msg.flee_back,{display_name}转身退下了（脚底抹油）。
+battle.log.flee_back,{display_name}靠脚底抹油后退了 1格。
+battle.log.flee_knife,{display_name}一边后退一边向{display_name2}投出了小刀（{thrown} 伤害）。
+battle.log.spare_timber,{display_name}用备用木材预先立好了栅栏（HP {timber}）。
+battle.log.keg_ready,敌人脚边滚着火药桶（{keg} 伤害）。
+battle.log.fence_up,{display_name}立起了栅栏（HP {hp}）。
+battle.strike.fence_took,栅栏承受了 {took}
+battle.fx.fence_minus,栅栏 −{took}
+battle.log.fence_rebuilt,栅栏快坏了，但重新立好了（HP {fence}。还剩 {fence2}次）。
+battle.log.fence_broke,栅栏坏了。
+battle.trap.damage,{_work_hit} 伤害
+battle.trap.vulnerable,易伤 {trap}
+battle.trap.staggered,畏缩了
+battle.fx.staggered,畏缩
+battle.trap.pushed,后退 1格
+battle.log.trap_sprung,{display_name}的陷阱「{trap}」发动了（{join}）。
+battle.fx.blew,炸了！
+battle.log.keg_blew,{display_name}的火药桶炸了（{join}）。
+battle.log.fire_spread,火势蔓延了（{display_name} {burned}）。
+battle.msg.keep_cancel,取消了保留。
+battle.msg.unplayable,{shown_name}无法使用。
+battle.word.ally,队友
+battle.word.enemy,敌人
+battle.msg.pick_target,点击目标{who}（右键取消）
+battle.msg.discard_first,先选择要丢弃的卡牌。
+battle.msg.pick_neighbor,选择相邻的队友。
+battle.msg.out_of_reach,够不到那个敌人。
+battle.log.bone_shard,用{display_name}的『{shown_name}』击倒了敌人。祖灵骨片: 全员获得格挡 {fit_kill_block}
+battle.note.kill_gold,{drawn_note}金币 +{kill_gold}（来自{display_name}的怀里）。
+battle.log.dragonbone_pin,龙骨针: 『{shown_name}』回到了手牌
+battle.log.golden_clasp,黄金扣环: 金币 ＋{fit_gold}
+battle.log.challenge,{display_name}报上了名号。{display_name2}下一轮只会瞄准{display_name3}
+battle.note.drew,抽了 {v1}张（{join}）。
+battle.note.hand_full,手牌已满，无法抽牌。
+battle.sep.wide,　
+battle.msg.played,{display_name}使用了{shown_name}。{drawn_note}{v4}{v5}
+battle.msg.pick_discard,选择 1张要丢弃的卡牌（点击手牌）。
+battle.msg.pick_stash,选择要保留的卡牌（点击手牌）。
+battle.msg.mimic_miss,{text}　模仿的攻击没能命中。
+battle.log.watch_learn,{display_name}靠观摩学习又使用了 1次『{shown_name}』
+battle.calc.supply,备品「{supply_name}」
+battle.ui.end_turn_ask,还能行动（能量 {energy}、可用卡牌 {playable}张）。\n要结束回合吗？
+battle.ui.dont_ask,下次不再确认（可在选项中恢复）
+battle.ui.no_back,不，返回
+battle.ui.yes_end,是，结束
+battle.ui.retreat_ask,撤退。敌人可以随意攻击 1回合。
+battle.ui.retreat_sub,已有的格挡和状态会保留。只要有 1人活下来就能逃脱。\n没有契约金、战功和敌人的携带品。{v1}
+battle.ui.retreat_bandits,\n会被野盗偷走 1件货物。
+battle.ui.cancel,取消
+battle.ui.yes_retreat,是，撤退
+battle.msg.retreating,撤退。用后背承受敌人的 1回合。
+battle.log.escaped,成功逃脱了。
+battle.log.surrendered,{display_name}投降了（HP {hp}）。
+battle.msg.drops_weapon,{display_name}扔下了武器。
+battle.fx.surrendered,{display_name}投降了
+battle.fx.surrender,投降
+battle.surrender.chip,投降
+battle.surrender.sub,HP {hp}／{max_hp}。扔下武器，跪倒在地。怎么办？
+battle.surrender.foot,详细内容在光标悬停时显示。无论选哪个，战斗都以胜利结束。
+battle.surrender.map,查看地图
+battle.surrender.map_tip,查看地图（仅查看。关闭后回到此画面）
+battle.surrender.pick,就这个
+battle.log.surrender_joined,{display_name}以{job_name} ★{tier} 的身份加入了佣兵团（HP {hp}／{max_hp}。素质: {names}）。
+battle.surrender.not_captive,没有收为俘虏
+battle.fx.enemy_turn,敌方回合
+battle.msg.lullaby_full,摇篮曲已满。敌人陷入了沉睡。
+battle.log.lullaby,摇篮曲 {songs}／{LULLABY_SONGS}
+battle.msg.digest,消化: 全员失去 {n} HP（无法防御）。
+battle.skip.staggered,畏缩中，无法行动
+battle.log.strike_note,（{join}）
+battle.log.second,（第2个）
+battle.msg.held_out,坚持住了。敌人退去了。
+battle.msg.enemy_poisoned,{display_name}受到了中毒伤害。
+battle.skip.poison_died,因中毒倒下
+battle.skip.poison_hurt,受到了中毒伤害
+battle.msg.asleep,{display_name}在睡觉。
+battle.skip.asleep,睡着了，无法行动
+battle.msg.staggered,{display_name}畏缩中，无法行动。
+battle.msg.trapped,{display_name}中了陷阱。
+battle.skip.trap_died,中了陷阱倒下
+battle.skip.trap_staggered,因陷阱畏缩，无法行动
+battle.msg.skip_note,{display_name}{enemy_skip_notes}。
+battle.msg.winding,{display_name}正在蓄力（{v2}）。
+battle.word.windup,蓄力
+battle.msg.fled,{display_name}逃走了。
+battle.skip.fled,逃走了
+battle.msg.mended_armor,{display_name}修好了{display_name2}的护甲。
+battle.msg.bracing,{display_name}摆好了架势。
+battle.msg.dodged,{display_name}闪避了。
+battle.msg.fence_caught,{display_name}的攻击！栅栏挡住了。
+battle.msg.gold_stolen,被偷走了金币 {taken}。
+battle.msg.cargo_stolen,被偷走了货物{good_name}。
+battle.msg.hits,{display_name}的攻击！对{display_name2}造成 {dealt} 伤害。
+battle.msg.knocked_back,{display_name}被击飞了。
+battle.strike.wave_cut,用{item_name}将全体攻击减少了 {_tenths}
+battle.msg.wave,{display_name}的全体攻击！
+battle.msg.guarding,{display_name}正在防护自身。
+battle.msg.guard_all,{display_name}正在保护全体同伴。
+battle.msg.took_status,{display_name}受到了{display_name2}。
+battle.msg.all_took_status,全员受到了{display_name}。
+battle.msg.gained_status,{display_name}获得了{display_name2}。
+battle.msg.gave_status,{display_name}给予全体同伴{display_name2}。
+battle.msg.healed_ally,{display_name}治疗了{display_name2}。
+battle.msg.fatigue_forced,被塞了疲劳。
+battle.msg.guard_neighbors,{display_name}和相邻的同伴巩固了防守。
+battle.msg.shed_skin,{display_name}蜕皮了。蛇的护甲恢复了。
+battle.msg.raised,{display_name}让{display_name2}站了起来。
+battle.msg.called_new,{display_name}召来了新的{display_name2}。
+battle.msg.called,{display_name}召来了{join}。
+battle.msg.ordered,{display_name}向{display_name2}下了命令。
+battle.msg.rose,{display_name}站起来了。
+battle.calc.perk,特性
+battle.calc.perk_named,{v1}「{join}」
+battle.calc.path_perk,道路特性
+battle.calc.trait,素质「{join}」
+battle.calc.gear,装备「{item_name}」
+battle.calc.gear_plain,装备
+battle.calc.drawback,（缺点）
+battle.calc.cracked,裂缝张开了（本场战斗攻击了 {gear_stat}次）
+battle.calc.vs_armored,（对有护甲的敌人）
+battle.calc.old_soft,对有护甲的敌人 ＋0（又旧又软）
+battle.calc.lone_suffix,（团员 2人以下）
+battle.calc.lone,团员 2人以下时
+battle.calc.single_only,仅限单段攻击
+battle.calc.single_suffix,（单段攻击）
+battle.calc.rear_suffix,（对后方敌人）
+battle.calc.behind_second,对第 2位之后的对手
+battle.calc.from_rear_suffix,（从最后排）
+battle.calc.self_rear,自己位于队列最后时
+battle.calc.vs_block_suffix,（对有格挡的敌人）
+battle.calc.vs_block,对有格挡的对手
+battle.calc.from_second_suffix,（从第 2段起）
+battle.calc.from_second,多段攻击从第 2段起
+battle.calc.base,基础
+battle.calc.strength,力量 {get_status}
+battle.calc.strength_times,{shown_name}（力量 {strength_times}倍）
+battle.calc.gauge,测量间距
+battle.calc.reach2_attack,射程 2 的攻击
+battle.calc.size_up,看准
+battle.calc.single_attack,单段攻击
+battle.calc.fletch,整理箭羽
+battle.calc.ranged_attack,远程攻击
+battle.calc.joint_slash,联手斩
+battle.calc.other_merc_attack,其他佣兵的攻击
+battle.calc.lured,引出的敌人
+battle.calc.trained_arm,锻炼过的手臂（事件）
+battle.calc.kin_orc,兽人
+battle.watch.name,守夜的准备
+battle.watch.tip,仅本回合，全员以最大 HP {n}% 的格挡开始。蓄力中的敌人将放出的攻击数字和目标也显示在头上。多亏决战前夜站了岗。
+battle.calc.cost2,费用 2 以上的卡牌
+battle.calc.first_turn,战斗的第一回合
+battle.calc.vs_vulnerable,对易伤的敌人
+battle.calc.aim,瞄准 {get_status}
+battle.calc.aim_double,{shown_name}: 瞄准 2倍
+battle.calc.condition,条件
+battle.calc.block_part,（格挡部分）
+battle.calc.cap,上限 {cap}
+battle.calc.status_kinds,{shown_name}（异常状态 {sorts}种）
+battle.calc.self_half,自身 HP 在一半以下
+battle.calc.self_hurt,自身 HP 未满
+battle.calc.moved_turn,本回合改变了位置
+battle.calc.vs_moved,对【被移动】或【畏缩】的敌人
+battle.calc.moved_hit,对【被移动】的敌人
+battle.calc.first_hit_only,每张卡 1次
+battle.calc.multi_first,多段攻击的第 1段
+battle.calc.vs_full,对 HP 全满的敌人
+battle.calc.background,经历「{background_name}」
+battle.calc.signature,专属之力「{t}」
+battle.calc.vs_rearmost,对最后排的敌人
+battle.calc.vs_behind_front,对从前数第 2位之后的敌人
+battle.calc.not_front,若自己不在最前
+battle.calc.vs_half,对 HP 在一半以下的敌人
+battle.calc.swarm,成群
+battle.calc.per_member,按团员人数
+battle.calc.five_first_attack,团员 5人以上时，本回合的第一次攻击
+battle.calc.while_front,位于最前期间
+battle.calc.vs_leader_rear,对头目或最后排的敌人
+battle.calc.all_attack,全体攻击
+battle.calc.death_roll,＋{percent_words}・倒下的同伴 {fallen_total}人{v3}
+battle.calc.capped,・上限
+battle.calc.reach2_card,射程 2 的卡牌
+battle.calc.vs_armor_left,对护甲尚存的敌人
+battle.calc.vs_elite,对精英
+battle.calc.empty_slots,空位 {empty_slots}人
+battle.calc.under_cap,团员人数少于上限时
+battle.calc.solo,单独作战时
+battle.calc.unbeaten,无败（{display_name}）
+battle.calc.one_enemy,敌人只有 1个时
+battle.calc.first_single,若本回合第一次攻击是单段
+battle.calc.first_attack_card,本回合第一张攻击卡
+battle.calc.second_on,第 2张以后
+battle.calc.vs_windup,对蓄力中的对手
+battle.calc.partial,部分条件
+battle.calc.vs_dragon,若对手是龙
+battle.calc.fresh,若本回合此佣兵尚未攻击
+battle.calc.hold_breath,屏住呼吸
+battle.calc.first_attack_battle,本场战斗的第一次攻击
+battle.calc.from_2nd,从第 2段起
+battle.calc.vs_risen,对曾经倒下过的敌人
+battle.calc.behind,【背后】
+battle.calc.supply_drawback,备品「{supply_name}」（缺点）
+battle.calc.while_fenced,栅栏立着期间
+battle.calc.killing_stance,必杀架势
+battle.calc.times_gain,× {factor}（＋{gain}）
+battle.calc.weak,虚弱
+battle.calc.target_vulnerable,对手的易伤
+battle.calc.target_sturdy,对手的坚固 {hard}
+battle.calc.sturdy_ignored,对「无视坚固」的攻击无效
+battle.calc.trick,机关「{trick_name}」
+battle.calc.first_card,若是本回合第一张卡
+battle.calc.last_energy,若使用后能量正好变为 0
+battle.calc.self_full,自身 HP 全满
+battle.calc.combo_prev,若上一张卡属于其他佣兵
+battle.calc.alone,相邻没有活着的队友时
+battle.calc.late_turn,从第 {LATE_TURN}回合起
+battle.word.guard_self,防护自身
+battle.strike.no_break,{display_name}凭{item_name}不受破甲
+battle.strike.cut,用{item_name}将{v2}攻击减少了 {_tenths}
+battle.word.ranged,远程
+battle.word.melee,近战
+battle.strike.guard_share,{display_name}用{item_name}代为承受了 {passed}
+battle.fx.instead,代为承受 {passed}
+battle.strike.shield_break,碎盾
+battle.strike.block_double,对格挡造成 1.5倍
+battle.strike.armor_break,碎甲
+battle.strike.armor_double,对护甲造成 1.5倍
+battle.strike.slip,穿透
+battle.strike.slipped,穿透了格挡
+battle.strike.fence_double_short,对栅栏 2倍
+battle.strike.fence_double,对栅栏造成 2倍
+battle.strike.armor_minus,护甲 −{cut}
+battle.strike.shred,削去了{display_name}的护甲 {cut}
+battle.log.dodged,{display_name}躲开了{display_name2}的攻击（闪避 −1）
+battle.fx.dodge_ignored,无视闪避
+battle.log.dodge_ignored,{display_name}的『{shown_name}』无视了{display_name3}的闪避
+battle.log.thorn_return,{display_name}的荆棘反击: 向{display_name2}返还了 {back}。
+battle.calc.not_at_front,不在最前期间
+battle.calc.at_rear,位于最后排期间
+battle.calc.neighbor,相邻的{display_name}
+battle.calc.vs_front,对敌方最前
+battle.calc.vs_poisoned,对中毒的敌人
+battle.calc.own_first,若是本回合自己的第一张
+battle.calc.after_swap,调整站位那回合的下一张
+battle.calc.five_first_card,团员 5人以上时，本回合的第一张
+battle.calc.watch_this,看好了
+battle.calc.next_card,下一张使用的卡牌
+battle.calc.on_my_order,一声令下
+battle.calc.other_next,其他佣兵下一张使用的卡牌
+battle.calc.first_fence,本回合的第一道栅栏
+battle.calc.read_breath,读取呼吸
+battle.calc.fitting_named,改装「{fitting_name}」
+battle.calc.next_card_turn,本回合下一张使用的卡牌
+battle.calc.devil_may_care,豁出去
+battle.calc.own_cards_turn,本回合自己的卡牌
+battle.calc.first_heavy,本回合第一次费用 2 以上的攻击
+battle.calc.charm,魅惑
+battle.calc.five_up,{shown_name}【5人以上】
+battle.calc.per_weak,{shown_name}（【虚弱】的敌人 {weak_count}个）
+battle.calc.block_suffix,（格挡）
+battle.calc.at_front_suffix,（在最前）
+battle.calc.self_front,自己位于最前时
+battle.calc.tier4,团中有 ★4 以上佣兵期间
+battle.calc.cond_named,{shown_name}（{cond_word}）
+battle.calc.frail,脆化
+battle.fx.poison,毒 {poison}
+battle.msg.silenced,{text} {display_name}沉默了。
+battle.log.silenced,{display_name}沉默了（停在 HP 1。不再行动）
+battle.msg.enraged,{text} {display_name}发怒了（攻击 ＋{ENRAGE_PERCENT}%）。
+battle.log.enraged,{display_name}发怒了（HP 低于一半。本场战斗中攻击 ＋{ENRAGE_PERCENT}%）
+battle.fx.enraged,发怒了！
+battle.log.grit_at_one,{display_name}原本就是 HP 1。老兵的骨气不起作用
+battle.msg.grit,{text} {display_name}凭老兵的骨气撑住了。
+battle.log.grit,{display_name}凭老兵的骨气撑住了（HP 1。本场战斗不能再用）
+battle.msg.saw,{text} {display_name}靠军医的锯子捡回一命。
+battle.fx.saw,军医的锯子
+battle.msg.hostage_fell,{text} 人质倒下了。
+battle.log.hostage_fell,人质倒下了（营救失败）
+battle.fx.omen,征兆
+battle.msg.rested,{revenant}安息了。
+battle.msg.rested_more,{text} {revenant}安息了。
+battle.msg.gold_back,{text} 夺回了被偷的金币 {stolen}。
+battle.msg.cargo_back,{text} 夺回了被偷的货物。
+battle.msg.client_fell,{text} 委托人倒下了。
+battle.log.client_fell,委托人倒下了（护卫失败）
+battle.fx.merc_fell,{display_name}倒下了
+battle.log.fall_strength,{_fallen_label}倒下了。全员获得力量 {bell}（{join}）。
+battle.log.fall_trait,{_fallen_label}倒下了。{display_name}获得{display_name3} {amount}（{trait_name}）。
+battle.msg.oath_broken,{text} 誓言破灭了（{vow_name}）。
+battle.fx.oath_broken,誓言破灭了
+battle.msg.fell,{text} {join}倒下了。
+battle.trick.times_left,还剩 {trick_count}次
+battle.trick.first_turns,最初 {SCALES_LIGHT_TURNS}回合
+battle.trick.until_head_tail,直到击倒头或尾
+battle.trick.hide_off,皮被剥掉了
+battle.trick.hide_off_log,{display_name}的厚皮被剥掉了（机关「厚皮」。此后伤害正常生效）
+battle.trick.rose,站起来了
+battle.trick.rose_log,{display_name}因手下尚存而站了起来（机关「不死」。HP {hp}）
+battle.trick.banner,旗帜之下
+battle.trick.banner_log,{display_name}的 HP 因{trick_keeper_name}还活着而停在 {hp_floor}（机关「旗帜之下」）
+battle.trick.banner_fell,旗帜倒下了
+battle.trick.banner_fell_log,{trick_keeper_name}倒下了。{display_name}的 HP 会正常减少（机关「旗帜之下」消失）
+battle.trick.drums_stopped,鼓声停了
+battle.trick.drums_stopped_log,{trick_keeper_name}倒下了。{display_name}不再召唤士兵（机关「军乐」消失）
+battle.trick.scales_off,鳞片剥落了
+battle.trick.scales_off_log,{display_name}的鳞片剥落了（机关「鳞片」。此后伤害正常生效）
+battle.trick.scales_off_turns,{display_name}的鳞片剥落了（机关「鳞片」。最初 {SCALES_LIGHT_TURNS}回合已过）
+battle.trick.called,召来了士兵
+battle.trick.called_log,{display_name}伴着军乐召来了{display_name2}（机关「军乐」）
+battle.trick.copied,模仿了
+battle.trick.copied_log,{display_name}模仿了我方的『{shown_name}』（机关「映身」）
+battle.msg.trick_notice,{text} {text2}。
+battle.log.mourning,{_fallen_label}倒下了。{display_name}获得力量 {grief}（吊唁）。
+battle.msg.fled_battle,{text} {display_name}逃离了战斗。
+battle.log.fled_battle,{display_name}逃离了战斗（下场战斗会回来）
+battle.msg.proven,{text} {called}真的屠了龙。不再是吹牛大王了（升为 ★5）。
+battle.log.proven,{called}给了龙最后一击，成了真货（晋升至 ★5。最大 HP 的缺点消失）
+battle.fx.proven,屠龙者成了真货
+battle.after.fever_hp,{display_name}熬过了热病。最大 HP ＋{FEVER_HP}。
+battle.after.fever_trait,{display_name}熬过了热病。获得素质「{trait_name}」。
+battle.msg.old_comrades,旗帜之下，排着熟悉的面孔。「……是以前的伙伴」
+battle.fx.old_comrades,是以前的伙伴
+battle.after.pursuer_gear,追兵的装备: {item_name}
+battle.after.necromancer,死灵术师正看着被击倒的人。下次野营时，可以将 1个唤起为骷髅。
+battle.after.taken_for_debt,赶走了讨债的。但{display_name}被当作欠债的抵押带走了。
+battle.after.keepsake_box,遗物箱: 改装回来了: {fitting_name}（{display_name}的{pair}）
+battle.after.fitting_lost,失去的改装: {fitting_name}（{display_name}的{pair}）
+battle.log.supply_worked,备品「{supply_name}」发挥了作用
+battle.change.block,格挡
+battle.change.armor,护甲
+battle.change.plus,＋
+battle.change.gone,{display_name}消失了
+battle.change.silenced,沉默了
+battle.change.fell,倒下了
+battle.sep.slash,　／　
+battle.log.and_more,{lines}　其他 {v2}
+battle.log.arrow,{text}　→　{summary}
+battle.belly.fade,好暗。好温暖。……在动。
+battle.fx.swallowed,被吞下了
+battle.belly.swallowed,沉默的身躯一齐翻涌起来。大地裂开，真正的头颅出现，吞下了整个佣兵团。至今交战的，不过是盘绕的一圈而已。
+battle.belly.mirror_voice,\n外面传来{String}的声音。「猎物不让给你们。不过要是你们死在肚子里，我也睡不安稳」
+battle.belly.someone,某人
+battle.belly.tip,蛇腹之中\n没有射程之分（任何卡牌都能触及心脏）。\n消化: 每当我方回合结束，所有活着的人都会失去 HP（第 1回合 {start}，之后每回合 ＋{step}）。无法用格挡、护甲、坚固、闪避防御。
+battle.belly.old_comrade,以前的伙伴
+battle.msg.assist_block,{helper}助阵: 全员获得格挡 {guard}。
+battle.msg.assist_hit,{helper}助阵: 对心脏造成 {dealt} 伤害{v3}。{v4}
+battle.msg.assist_vuln,、易伤 1
+battle.msg.heart_staggered,心脏畏缩了。
+battle.fx.assist,{helper}助阵
+battle.after.grave_mercy,守墓人的慈悲: {display_name}恢复了呼吸（HP 1）。
+battle.after.fallen,战死: {join}
+battle.after.new_notes,图鉴笔记增加了: {join}
+battle.result.duel_lost,{v1}在单挑中败北了…
+battle.ui.to_town,前往城镇
+battle.ui.to_camp,前往野营
+battle.after.recovered_one,回收: {item_name}
+battle.result.escaped,成功逃脱
+battle.after.left_field,离开了战场。没有契约金，没有战功，也没有敌人的携带品。
+battle.after.bandits_stole,野盗的手伸向逃跑的背影。货物{good_name}被偷了。
+battle.after.gear_lost,失去的装备: {item_name}（与{display_name}一起）
+battle.after.heirloom,{name_of}（遗物）
+battle.after.recovered,回收: {join}
+battle.result.keystone_fell,{display_name}倒下了…
+battle.result.wiped,全灭…
+battle.result.ended_at,佣兵团覆灭于{story_land}（踏上旅途第 {story_day}天，第 {battle_number}战）。
+battle.after.unpaid,欠下的债，没有人还（赤字 {debt}）。
+battle.after.head_cord,猎首之绳: {display_name} 战功 ＋{kill_merit}（用『{shown_name}』击倒）
+battle.after.hunt_merit,{shown_name}: {display_name} 战功 ＋{hunt_merit}（击倒了敌人）
+battle.after.epithet,{plain_name}开始被称为{called}
+battle.after.bounty_double,讨伐了悬赏目标。报酬 1.5倍。
+battle.card.pay_double,契约金（1.5倍）
+battle.card.pay,契约金
+battle.card.pay_tip,契约金 金币 ＋{reward}{v2}\n持有金币 {gold_text}
+battle.card.pay_double_note,（凭悬赏之冠 1.5倍）
+battle.card.bounty,悬赏金
+battle.card.job_reward,委托报酬
+battle.card.collector,赶走了讨债的
+battle.card.debt_halved,赤字减半
+battle.after.collector,赶走了阿尔布雷希特。赤字减半了（−{v1} → {gold_text}）。这张地图上不会再有人来讨债。
+battle.after.stitched,{holder_name}缝好了伤口（全员恢复最大 HP 的 {stitched}%）。
+battle.card.sticky,顺手牵羊
+battle.after.sticky,顺手牵羊: 金币 +{sticky}（{join}）
+battle.card.duel_prize,单挑赏金
+battle.card.duel_reward,单挑奖赏
+battle.card.can_promote,{display_name}可以晋升
+battle.after.duel_promote,{display_name}赢得了单挑。在野营时可以不花战功晋升。
+battle.after.duel_item,{display_name}赢得了单挑。奖赏: {item_name}
+battle.after.pay,契约金 金币 +{reward}　　持有金币 {gold_text}
+battle.after.merit,活下来的佣兵战功 +1。野营时可分配的战功 {free_merit}
+battle.after.from_last,来自最后击倒的{display_name}
+battle.after.from,来自{display_name}
+battle.after.spoil_line,{v1}: {name}（{grade_name}。{from_text}）
+battle.after.final_spoils,最后一击的战利品
+battle.after.spoils,战利品
+battle.after.final_item,最后一击的物品
+battle.after.loot,只能卖的物品
+battle.after.final_material,最后一击的素材
+battle.after.material,素材
+battle.after.keyring,守墓人的钥匙串: {name}（从{display_name}身上，再拿 1个）
+battle.after.enemy_pack,来自敌人的行囊
+battle.card.enemy_gold,敌人携带的金币
+battle.after.enemy_gold,敌人携带的金币 金币 +{plunder}
+battle.after.appraise_item,估价的战利品: {item_name}（{display_name}还多带了 1个）
+battle.after.appraise_prefix,估价的
+battle.after.had_spare,{display_name}还多带了 1个
+battle.after.appraise_material,估价的素材: {drop_name}（{display_name}还多带了 1个）
+battle.after.code_line,{code_name}: {name}（来自{display_name}）
+battle.after.picked_line,{finder}捡到了: {name}（来自{display_name}）
+battle.after.picked,{finder}捡到了: {gain_drop}
+battle.card.leader_supply,头目营地的备品
+battle.card.pick_of_three,野营时 3选 1
+battle.after.leader_supply,可以从头目营地带回 1件备品（野营时 3选 1）。
+battle.after.final_battle_spoils,决战的战利品: {gear}・{fitting}（已放入行李）。
+battle.after.map_open,{act_name}的地图展开了。
+battle.after.got_fitting,获得了改装: {fitting_name}（{fitting_text}）
+battle.after.toolbox,改装工具箱: 又获得了 1个{fitting_name}。
+battle.after.got_supply,获得了备品: {supply_name}（{t}）
+battle.after.spoils_item,战利品: {item_name}
+battle.result.repelled,击退了{calamity_name}！
+battle.result.debt_cleared,\n债务还清了。今天……不是赤字。
+battle.result.debt_cleared_red,\n债务还清了。即便如此，持有金币 {gold_text}。今天也是赤字。
+battle.result.purse_red,\n持有金币 {gold_text}。今天也是赤字。
+battle.result.serpent,讨伐了缠绕大地之蛇！
+battle.result.victory,胜利！
+battle.after.already_recorded,击退{calamity_name}一事，已经记入团的记录。
+battle.ui.end_here,在此结束（{RETRY_TEXT}）
+battle.after.boss_known,{boss_name}的真面目弄清了。下次起，可以通过领主的告示看到其样子和行动。
+battle.result.goals_head,下一个目标\n・
+battle.result.goals_sep,\n・
+battle.after.run_books,整场挑战的收支
+battle.loot.gear,装备
+battle.loot.skill,技巧: {skill_name}
+battle.loot.fitting,改装
+battle.loot.supply,备品
+battle.loot.loot,只能卖的物品
+battle.loot.consumable,消耗品
+battle.loot.trade,交易品
+battle.loot.title,{title}（{grade_name}）
+battle.loot.skill_prefix,技巧: 
+battle.card.ransom,赎金俘虏
+battle.card.stripped,扒光
+battle.card.new_friend,新伙伴
+battle.card.let_go,放过了
+battle.card.ransom_text,在下一个城镇换赎金
+battle.card.strip_text,拿走全部携带品
+battle.card.let_go_text,名声 ＋2・传闻
+battle.omen_prefix,征兆: 
+battle.card.omens,征兆 {omens}／{NEED}
+battle.card.stirring,有什么东西在蠢动
+battle.after.fallen_prefix,战死: 
+battle.log.result_head,战斗结果
+battle.note_paren,（
+battle.note_bullet,・
+battle.card.merit,可分配战功
+battle.card.merit_tip,野营时可分配的战功 {entry}\n活下来的佣兵各获得战功 ＋1。
+battle.card.plus_zero,＋0
+battle.result.more_in_log,\n（其他 {v1}行见「战斗记录」）
+battle.merit.fell,战死
+battle.merit.word,战功
+battle.merit.tip,每活过一场战斗 ＋1。攒到所需数量即可晋升（★5 为锻炼）。
+battle.merit.can_promote,▲ 可晋升
+battle.merit.can_drill,可锻炼
+battle.memorial.slain,讨伐了{v1}。
+battle.memorial.enemy,敌人
+battle.memorial.survivors,幸存的佣兵
+battle.memorial.survivor,{called}（{job_name} {repeat}）　存活的战斗 {battles_survived}
+battle.memorial.supplies,备品: {join}
+battle.memorial.fallen,战死者
+battle.memorial.no_fallen,没有战死者
+battle.memorial.fallen_one,{entry}（{entry2} {repeat}）　存活的战斗 {entry4}　于第 {entry5}战战死
+battle.true.still,蛇不再动了。边境的震动停止了。
+battle.true.mirror_killer,给心脏最后一击的，是{core_killer_name}（镜之团）。
+battle.true.killer,给心脏最后一击的，是{called}。
+battle.true.four_over,{calamity_names}。四大灾厄，这下真的结束了。
+battle.true.fought_with,并肩作战者: {join}
+battle.true.mirror_line,镜之团: {heading}。{v2}
+battle.true.made_way,让他们让开了路
+battle.true.never_met,没有碰面
+battle.true.ledger_head,—— 今日账目 ——
+battle.true.left,剩余 {v1}{absi}　　{v3}
+battle.true.red,今天也是赤字。
+battle.true.even,今天，收支持平。
+battle.true.black,今天，难得是盈余。
+battle.true.time,花费时间　{time_text}
+battle.true.run_books,本次挑战的账簿: 收入 {totals} − 支出 {totals2} ＝ {v3}{absi}{v5}
+battle.true.moneylender,　　欠放贷人的债 {debt}
+battle.ui.to_title,返回标题
+battle.ui.options,选项
+battle.ui.stage,{place_text}　第 {v2}战
+battle.ui.stage_plain,第 {v1}战
+battle.ui.duel_prefix,单挑　
+battle.ui.hardship, 难{difficulty}
+battle.ui.detail_tip,卡牌详情\n开启期间，光标悬停在手牌上会显示数字明细。也可用 Tab 键切换。
+battle.ui.log,记录
+battle.ui.log_tip,按从新到旧查看本场战斗发生的事（L 键）。
+battle.ui.defend_tip,防卫（城镇委托）: 撑过规定回合数的敌方行动即获胜。击倒全部敌人也算获胜。
+battle.ui.draw_pile,牌库
+battle.ui.draw_pile_tip,接下来要抽的卡牌。抽完后，往弃牌堆加 1张疲劳再重新洗混。
+battle.ui.draw_pile_note,接下来要抽的卡牌。抽完后，往弃牌堆加 1张疲劳再重新洗混。
+battle.ui.end_turn,结束回合
+battle.ui.undo_swap,⇄ 取消\n调整站位
+battle.ui.undo_swap_tip,取消调整站位（Ctrl＋Z）\n站位和使用的能量会恢复。\n使用卡牌或装备的技巧后，之前的调整无法取消。
+battle.ui.retreat,撤退
+battle.ui.retreat_tip,撤退\n任由敌人攻击 1回合后逃走（已有的格挡和状态保留）。\n只要有 1人活下来就能逃脱。视为失败: 没有契约金、战功和敌人的携带品。
+battle.ui.discard,弃牌堆
+battle.ui.discard_tip,使用过的卡牌，以及回合结束时丢弃的手牌。
+battle.ui.discard_note,使用过的卡牌，以及回合结束时丢弃的手牌。
+battle.ui.pursue,继续深入（前往第 4张地图）
+battle.ui.battle_log,战斗记录
+battle.ui.flavor_quotes,「」
+battle.dev.variant,编组 {v1} / {size}
+battle.dev.prev,◀ 上一场战斗
+battle.dev.next,下一场战斗 ▶
+battle.ui.energy_tip,能量\n用于卡牌和调整站位。每个我方回合恢复。
+battle.ui.energy,能量
+battle.formation.title,队列
+battle.formation.hand_plus,手牌 +1
+battle.formation.energy_plus,能量 +1
+battle.formation.at_least,{line}人以上
+battle.formation.title_count,队列 {count}人
+battle.formation.count_short,{count}人
+battle.ui.close,关闭
+battle.ui.deck_title,牌组（{_deck_size} 张）
+battle.ui.deck_merc,{full_name}　HP {hp} / {max_hp}
+battle.ui.pile_head,{title}　{size}张
+battle.ui.pile_empty,现在 1张也没有。
+battle.msg.dazed_block,昏迷中，无法使用。
+battle.ui.kept_mark,保留
+battle.ui.swap_rogue_free,{name}: 使用无赖本回合的免费调整站位
+battle.ui.swap_tip,调整站位（能量 {cost}）\n交换相邻两名佣兵的位置。也可以拖动佣兵牌，放到另一名佣兵牌上来调整。
+battle.ui.detail_button,卡牌详情: {v1}
+battle.ui.on,开
+battle.ui.off,关
+battle.detail.met,已满足
+battle.detail.not_met,未满足
+battle.detail.part_met,{cond_word} 仅满足{cond_part}
+battle.detail.unplayable,无法使用: 
+battle.detail.sentence_end,。
+battle.detail.damage,伤害
+battle.detail.block,格挡
+battle.detail.cost,费用
+battle.detail.note,（{step}）
+battle.detail.hits, × {part}次
+battle.detail.total,{titles}合计
+battle.detail.target_block,{display_name}的格挡
+battle.detail.target_armor,{display_name}的护甲
+battle.detail.to_hp,打到 HP
+battle.detail.kill,（击破）
+battle.fence.thorns,棘{fence}
+battle.fence.rebuild,再{fence}
+battle.fence.sturdy,坚{fence}
+battle.fence.head,栅栏（{fence}・{display_name}）　HP {fence3} / {fence4}
+battle.fence.front,代为承受瞄准最前的攻击。
+battle.fence.behind,前面的栅栏坏了，就由这道栅栏承受。
+battle.fence.thorns_text,鹿砦: 对攻击的敌人造成 {fence} 伤害
+battle.fence.rebuild_text,即使坏了，还能以一半 HP 重立 {fence}次
+battle.fence.sturdy_text,坚固 {fence}（每一击受到的伤害 −{fence2}）
+battle.intent.rise,站起来
+battle.intent.flee,逃跑
+battle.intent.staggered,畏缩中
+battle.intent.fence,栅栏
+battle.intent.next,下次: {join}
+battle.intent.first_prefix,第1次: 
+battle.intent.first,第1次
+battle.intent.second,第2次: {join}
+battle.intent.rise_text,下一轮以最大 HP 的一半站起来。
+battle.intent.staggered_text,休息下一轮。之后回到行动顺序的开头。
+battle.intent.bound,被绑住了
+battle.intent.sleep,睡觉
+battle.intent.sleep_text,因摇篮曲入睡，休息下一轮。
+battle.block.thrown,本回合{display_name}无法使用攻击卡（投出了长枪）。
+battle.calc.command_tech,技巧「一锤定音」
+battle.calc.per_attack,{shown_name}（使用的攻击 {n}张）
+battle.calc.shadow_run,影走
+battle.calc.next_attack,下一次攻击
+battle.calc.boss_finish,首领头目（代替处决）
+battle.log.steal_block,{display_name}夺取了{enemy}的格挡 {n}
+battle.log.execute,{display_name}处决了{enemy}
+battle.fx.execute,处决
+battle.log.lift_gear,{display_name}偷走了{enemy}的装备（胜利即可获得）
+battle.log.roar,{display_name}咆哮了。下一轮，敌人全员瞄准{display_name}
+battle.log.rise_flag,{display_name}立起了再起之旗（本场战斗 1次，让倒下的队友以 HP 1 留下）
+battle.msg.rise_flag,{text} {display_name}在再起之旗下撑住了。
+battle.log.rise_flag_saved,{display_name}在再起之旗下撑住了（HP 1）
+battle.log.poison_shift,{display_name}把队友的毒转移给了{enemy}（毒 +{n}）
+battle.log.timed_keg,{display_name}放置了定时桶（2回合后，对敌人全员造成 {n}）
+battle.log.timed_blew,{name}炸了（{join}）
+battle.log.reap_back,『{shown_name}』回到了手牌
+battle.log.traps_reset,{display_name}重新设置了 {n}个陷阱
+battle.log.riposte,{display_name}的反击: 对{enemy}造成 {n}
+battle.log.trap_chain,陷阱连锁，{display_name}身上也挂上了同样的陷阱
+battle.log.chain_blast,爆炸蔓延，{display_name}的桶也炸了
+battle.msg.pinned,{display_name}昏迷中，无法行动。
+battle.skip.pinned,昏迷，无法行动
+battle.intent.pinned,昏迷
+battle.intent.pinned_text,昏迷，休息下一轮。蓄力的行动在再下一轮放出。
+battle.intent.winding,蓄力中
+battle.intent.watch_aim,蓄力→ {name}
+battle.intent.stagger_at,一击 {n} 即崩溃
+battle.intent.quoted,「{action_label}」
+battle.intent.big_blow,大一击
+battle.intent.windup_then,蓄力后，下一轮放出{name_text}（{join}{aim}）
+battle.intent.windup_now,蓄力回合: {join}
+battle.intent.windup_stagger,在这一轮内，一击造成 {n} 以上伤害，就会使其失去平衡而停下。蓄力的行动消失，休息下一轮。再多的小攻击也不会使其崩溃
+battle.intent.windup_hint,（不放出）
+battle.ui.defend_left,防卫: 还要撑 {defend_left}回合
+battle.ui.defend_last,防卫: 撑过这回合即获胜
+battle.ui.company_deck,团的牌组 {_deck_size}
+battle.belly.label,蛇腹之中　　消化: 本回合结束时，全员失去 {n} HP（无法防御）
+battle.ui.draw_tip,牌库\n接下来要抽的卡牌。抽完后，往弃牌堆加 1张疲劳再重新洗混。{v1}
+battle.ui.draw_low,\n剩余不多。再抽就会重新洗混（疲劳 ＋1）。
+battle.ui.keep,保留: {shown_name}
+battle.ui.keep_picking,选择要保留的牌…
+battle.ui.keep_pick,选择要保留的牌
+battle.fallen_label,{display_name}（★{tier}）
+battle.calc.multi_suffix,（多段攻击）
+battle.calc.multi_each,多段攻击的每一段
+battle.fx.cracked,裂缝张开了
+battle.log.cracked,{display_name}的{item_name}裂开了缝（本场战斗中加成为 0）。
+battle.log.rent,{item_name}的租金 金币 {paid}。
+battle.fx.gold_plus,金币 +{n}
+battle.log.gold_gear,靠{item_name}，金币 +{gain}。
+battle.log.gamble_win,{item_name}的赌博: 中了。金币 +{odds}。
+battle.fx.gold_minus,金币 −{lost}
+battle.log.gamble_loss,{item_name}的赌博: 没中。金币 −{lost}。
+battle.log.purse_dug,{item_name}: 从{display_name}怀里，金币 +{dug}。
+battle.fx.renown_plus,名声 +{int}
+battle.log.legend_kill,{display_name}击倒了{display_name2}。成了传颂的话题（名声 +{int}）。
+battle.fx.armor_plus,护甲 +{n}
+battle.log.fall_armor,{_fallen_label}倒下了。{display_name}的护甲 ＋{plate}（{item_name}）。
+battle.fx.strength_all,力量 +{gain}（全员）
+battle.log.fall_strength_gear,{_fallen_label}倒下了。全员获得力量 {gain}（{display_name}・{item_name}）。
+battle.after.teacher,{item_name}: ★1・★2 的 {size}人战功 +{gear_stat}
+battle.after.pilgrim,{item_name}: 全员 HP 恢复了（共 {healed}）
+battle.after.cleaver,屠夫的菜刀: {fitting_name}（来自{display_name}）
+battle.after.eye,鉴定眼光: {name} → {name2}
+battle.shatter.block,全员获得格挡 {int}
+battle.fx.strength_plus,力量 +{int}
+battle.shatter.strength,力量 {int}
+battle.shatter.retreat,后退 1格，闪避 {int}
+battle.shatter.weak,敌人全员虚弱 {int}
+battle.log.shattered,{display_name}的{item_name}碎了: {said}。
+battle.msg.shattered,{text} {display_name}的{item_name}碎了（{said}）。
+battle.msg.pick_enemy,点击目标敌人（右键取消）
+battle.log.grab_fail,{display_name}差点抓住{display_name2}，但被甩开了（头目只在蓄力时畏缩）。
+battle.log.grab,{display_name}抓住了{display_name2}。{display_name3}畏缩了（休息下一轮）。
+battle.msg.used,{display_name}使用了{t}。
+battle.word.technique,技巧
+battle.detail.sum,{part}: {join} ＝ {part3}
+battle.log.raised_item,{display_name}高举{item_name}。{skill_text}
+battle.msg.skill_named,{display_name}的{t}。
+battle.log.prayer,{display_name}的祈祷消除了全员的不良状态。
+battle.log.stand_in,{display_name}挺身当替身（下一轮敌人的单体攻击全部转向{display_name2}）。
+battle.log.desperate,{display_name}的拼死一搏: 力量 {gain}。
+battle.log.thorn_stance,{display_name}摆出了荆棘反击的架势（这一轮，向攻击的敌人返还受到的伤害）。
+battle.log.half_armor,{display_name}的护甲低于一半。格挡 {amount}（{item_name}）。
+battle.log.spared,{display_name}的{v2}让{display_name3}停在了 HP 1（{source}）
+battle.word.card_quoted,『{shown_name}』
+battle.word.attack,攻击
+battle.fx.spared,停在 HP 1
+battle.log.barrow_shield,{_fallen_label}倒下了。{display_name}立起了盾牌。全员获得格挡 {guard}（{item_name}）。
+battle.log.last_stand,{display_name}受到了{item_name}的保护（HP 1。本场战斗不会再受保护）
+battle.msg.burial_garb,{text} {display_name}被寿衣保护了。
+battle.fx.burial_garb,寿衣保护了
+battle.log.snipe,{display_name}瞄准了{display_name2}（机关「狙击」）
+battle.trick.broke_line,打乱了阵形
+battle.trick.broke_line_log,{display_name}打乱了我方阵形。全员的格挡和护甲被剥除（机关「破阵」。合计 {stripped}）
+battle.log.shook_nothing,{display_name}甩了甩身子（机关「甩开」。没有可消除的东西）
+battle.trick.shook,甩开了
+battle.trick.shook_log,{display_name}甩开了{join}（机关「甩开」）
+battle.trick.riposte,回斩
+battle.trick.riposte_log,{display_name}的回斩（攻击 {amount}）
+battle.trick.raw_nerve,逆鳞
+battle.trick.raw_nerve_log,{display_name}的逆鳞。火焰吐息（全体攻击 {amount}）
+battle.trick.endured,扛住了
+battle.trick.endured_log,{display_name}扛住了（每回合最多承受最大 HP 的 {CAP_PERCENT}%（{cap_of}））
+battle.trick.refill,补充
+battle.trick.refill_log,随着{display_name}的喊声，{display_name2}加入了（机关「人海战术」）
+battle.log.golden_mask,{display_name}被黄金面具震慑了（虚弱 {int}）
+battle.log.keepsake,{display_name}的遗物『{card_name}』由{display_name3}继承了。
+battle.after.keepsake,遗物『{card_name}』由{display_name}继承了
+battle.word.witness,证人
+battle.word.guard_captain,{prefix} 卫兵队长
+battle.msg.assassin,追兵的刺客从背后加入了。
+battle.log.whisper_shroud,死者的低语: {display_name}裹着裹尸布睡着了（不会昏迷）
+battle.log.whisper_dazed,死者的低语: {display_name}昏迷了（整夜都有人在呼唤名字）
+battle.msg.whisper,{display_name}整晚都听着低语（昏迷）。
+battle.fx.whisper,低语
+battle.after.medicine,{supply_name}: {join}恢复了呼吸（HP 1）。
+battle.log.lord_seal,领主的印玺: 本回合，全员下一张卡牌费用 −{seal_cut}
+battle.log.strategist,军师的棋子: {display_name}的下一个行动从「{before}」变为「{join}」
+battle.log.blood_pact,血之契约: {display_name}的 HP ＋{healed}
+cv.front,最前
+cv.front_tip,队列最前。射程 1 的攻击只能打到对方的最前。
+cv.block,格挡
+cv.block_tip,按数值抵挡攻击伤害。自己的回合到来时消失。
+cv.armor,护甲
+cv.armor_tip_enemy,在格挡之后被削减。跨回合保留，每场战斗恢复原状。
+cv.leader,头目
+cv.leader_tip,击倒即获胜。其他敌人会逃走。
+cv.weapon_text,{grade_name}\n{item_name}（{slot_name}）\n{join}\n最后击倒时必定夺得。
+cv.weapon_brief,携带品: {item_name}（{grade_name}）\n最后击倒时必定夺得
+cv.loot_rate,下一个被击倒的敌人掉落物品的几率: {rate}%（最后 1个必定掉落）
+cv.soft_break,的
+cv.keystone_tip,此佣兵倒下即败北
+cv.keystone,倒下即败北
+cv.enemy_flavor,{display_name}{v2}\n「{text}」
+cv.no_guard_tip,无防备（格挡和护甲都是 0）
+cv.grit,老兵的骨气
+cv.flee_button,↩ 后退
+cv.flee_tip,脚底抹油（每回合 1次）\n免费与后方 1位的队友交换位置。无法取消。
+cv.grit_tip,老兵的骨气\n{grit_text}
+cv.sturdy,坚固 {sturdy}
+cv.sturdy_tip,受到的攻击伤害每一击减少 {sturdy}。{sturdy_text}
+cv.trap,陷阱
+cv.keg,火药桶
+cv.silenced,沉默
+cv.skill_tip,{skill_text}（{item_name}）\n装备技巧: 每场战斗 1次。不消耗能量。
+cv.skill_used,{skill_name}（已使用）
+cv.skill_detail,装备「{item_name}」的技巧。每场战斗 1次，不消耗能量。
+cv.skill_used_note,本场战斗已经使用过了。
+cv.fc.hp_taken,HP 受到的伤害
+cv.fc.hp_dealt,打到 HP 的伤害
+cv.fc.block,格挡抵挡的量
+cv.fc.armor,护甲抵挡的量
+cv.fc.fence,栅栏承受的量
+cv.fc.spare,让可投降的最后 1个停在 HP 1
+cv.fc.daze,下回合昏迷
+cv.fc.hp_left,剩余 HP
+cv.surrender,投降
+cv.trap_damage,{trap} 伤害
+cv.trap_vulnerable,易伤 {trap}
+cv.trap_stagger,使其畏缩（该行动不会发生）
+cv.trap_push,向后移动 1格
+cv.trap_text,陷阱「{trap}」（{display_name}）\n此敌人所在格子的陷阱。敌人移动进入此格（被推、被拉、补位、换位）时触发: {join}。触发后消失。
+cv.keg_text,火药桶「{keg}」（{display_name}）\n爆炸时对此敌人造成 {keg3}，对两侧造成 {keg4} 伤害（对格挡和护甲 1.5倍）。\n此敌人受到任何攻击或伤害，或使用引爆卡牌时爆炸。\n两侧以攻击开始时的站位决定。此敌人无论因何倒下都会爆炸。不会波及已倒下的邻位。
+cv.keg_sides,两侧: {names}
+cv.keg_sides_none,两侧: 无
+cv.bonus_strength,力量 ＋{n}
+cv.bonus_strength_minus,力量 −{n}
+cv.keg_side_at,{name}（从前数第 {n}位）
+cv.bonus_arm,手臂 ＋{n}%
+cv.bonus_line,放置者的力量: {join}（放置时的数值）
+cv.more,＋{size}
+cv.more_tip,其他: 
+popup.close_hint,右键・Esc 也可关闭
+popup.to_glossary,前往术语一览
+popup.close,关闭
+popup.cost,费用 {v1}
+popup.kind.attack,攻击卡
+popup.kind.defense,防守卡
+popup.kind.effect,其他卡
+popup.kind.useless,无法使用的卡
+popup.owner_tier,★{tier} 的持有者
+popup.technique,技巧
+popup.sub_sep,　・　
+popup.technique_note,数字为该 ★ 的数值。
+popup.damage,伤害
+popup.block,格挡
+popup.block_self,自身格挡
+popup.block_front,最前格挡
+popup.block_all,全员格挡
+popup.cost_word,费用
+popup.hits, × {parts}次
+popup.hp,HP {hp}／{max_hp}
+popup.armor,护甲 {armor}
+popup.block_n,格挡 {block}
+popup.leader,头目
+popup.elite,精英
+popup.next_action,下个行动
+popup.reach1,射程1
+popup.actions,行动（{reach_name}。从上往下依次重复）
+popup.crown,冠「{crown_name}」
+popup.crowns,冠（精英之力）
+popup.traits,性质
+popup.carrying,携带品（最后击倒时必定夺得）
+popup.drops,掉落物
+popup.drops_prefix,掉落物: 
+popup.flavor,「{text}」
+popup.gear,装备
+popup.kin,种族
+popup.statuses,状态（数字为剩余或强度）
+popup.quote_open,「
+popup.breakdown,数字明细（当前战斗）
+popup.terms,术语
+popup.term_row,[color=#{to_html}]{replace}[/color]　{replace3}
+popup.per_tier,各★的数值
+popup.card_only,仅卡牌本身的数值（不含武器、改装、力量等）。点击★显示该★的卡牌
+popup.card_only.brief,仅卡牌本身的数值（不含武器、改装、力量等）
+popup.tier_now,当前
+popup.no_tier_change,没有随 ★ 变化的数值
+sounds.compare_title,音效试听对比
+sounds.compare_note,选择武器、重量、次数，按下命中部位的按钮即可发声。录音与合成在下方切换。合成是按武器、重量、命中部位分别制作的声音（113号）。
+sounds.weapon,武器
+sounds.weight,重量
+sounds.hits,次数
+sounds.hits_1,1次
+sounds.hits_2,2次
+sounds.hits_3,3次
+sounds.hits_5,5次
+sounds.special,特殊声音
+sounds.credit,录音音效: Kenney「Impact Sounds」「RPG Audio」（kenney.nl、CC0）
+sounds.close,关闭
+sounds.music,曲目
+sounds.music_note,点击播放。关闭后恢复原来的曲子。
+sounds.no_track,（无: 替代曲目）
+log.title,战斗记录
+log.note,从新到旧。点击一行可展开数值变化。左侧色带: 蓝＝我方・红＝敌人
+log.note.brief,从新到旧。
+log.close,关闭（L）
+log.empty,还什么都没发生。
+log.head_start,战斗开始
+log.head_turn,第 {entry}回合・{v2}
+log.enemy_turn,敌方行动
+log.our_turn,我方行动
+log.open_mark,　▸
+intro.serpent,缠绕大地之蛇
+intro.mirror,镜之团
+intro.marshal,元帅
+intro.old_dragon,古龙
+intro.line,「{line}」
+intro.skip,点击跳过
+fx.block_minus,格挡 -{result}
+fx.armor_minus,护甲 -{result}
+fx.blocked,挡住了
+victory.gold_value,＋{amount}
+victory.gold_tip,{title} 金币 ＋{amount}
+battle.formation_hint,人手齐了，手也转得开。4人以上多抽 1张牌，5人以上能量也多 1点（在回合开始时计算）。
+battle.shouts.finisher.0,就是现在
+battle.shouts.finisher.1,拿下了
+battle.shouts.finisher.2,就是那里
+battle.shouts.combo.0,跟上
+battle.shouts.combo.1,配合我
+battle.shouts.combo.2,压上去
+battle.shouts.blow.0,一个
+battle.shouts.blow.1,解决了
+battle.shouts.blow.2,躺着吧
+battle.shouts.flinch.0,停住了
+battle.shouts.flinch.1,休想
+battle.shouts.grit.0,还没完
+battle.shouts.grit.1,就这点程度
+battle.shouts.grit.2,……不痛不痒
+battle.retry_text,再来一次
+battle.mid_note_icons.0.0,勋章
+battle.mid_note_icons.1.0,图鉴
+battle.mid_note_icons.2.0,笔记
+battle.mid_note_icons.3.0,热病
+battle.mid_note_icons.4.0,病
+battle.mid_note_icons.5.0,被称为
+battle.mid_note_icons.6.0,绰号
+battle.mid_note_icons.7.0,战功
+battle.mid_note_icons.8.0,伤
+battle.mid_note_icons.10.0,备品
+battle.mid_note_icons.11.0,加入了
+battle.mid_note_icons.12.0,委托
+battle.mid_note_icons.13.0,赏金
+battle.mid_note_icons.14.0,征兆
+battle.mid_note_icons.15.0,地图
+battle.mid_note_icons.16.0,金币
+battle.rally_lines.0,看那面旗！它还立着！
+battle.rally_lines.1,喊出来！用丹田喊！
+battle.rally_lines.2,跟上红旗！
+battle.rally_lines.3,别一声不吭地死。喊啊！
+battle.rally_lines.4,在这面旗下，谁也不许逃！
+cv.grit_text,本场战斗仅 1次，即使 HP 变为 0 也会以 HP 1 留下。使用后此标记消失。
+cv.grit_at_one_text,HP 在 2 以上时受到致命伤害，会以 HP 1 留下。现在 HP 为 1，不起作用。
+cv.armor_text_merc,当前护甲／最大。在格挡之后被削减，跨回合保留。战斗后也保持减少的状态带到下一场战斗（在城镇、休息地、野营修理）。
+sounds.weapon_names.sword,剑
+sounds.weapon_names.spear,枪
+sounds.weapon_names.bow,弓
+sounds.weapon_names.axe,斧
+sounds.weapon_names.mace,锤
+sounds.weapon_names.dagger,短剑
+sounds.weapon_names.shield,盾
+sounds.weapon_names.claws,爪与牙
+sounds.weapon_names.bone_iron,骨与铁
+sounds.weight_names.light,轻
+sounds.weight_names.normal,普通
+sounds.weight_names.heavy,重
+sounds.surface_names.block,格挡
+sounds.surface_names.armor,护甲
+sounds.surface_names.flesh,打到 HP
+sounds.surface_names.pierce,贯穿
+sounds.surface_names.break,碎甲
+sounds.surface_names.flinch,使其畏缩
+sounds.surface_names.kill,最后一击
+sounds.crowd_names.together5,全体攻击（敌人 5个）
+sounds.crowd_names.combo4,连击 4次
+sounds.crowd_names.enemy_twice,敌人行动 2次
+intro.lines.black_banner,原本是同行。听说那边给的钱更多
+intro.lines.green_tide,不是打过来的，是逃过来的。哪一种都一样就是了
+intro.lines.dead_march,既然醒了，那就再让它们睡一次
+intro.lines.dragon,本以为是座山的东西，在呼吸
+intro.lines.kingdom,国王说过别靠近北方。国王什么都不懂
+intro.lines.mirror,全是眼熟的面孔
+intro.lines.serpent,直到地平线尽头，全是这家伙
+intro.lines.bb_scout_chief,黑旗的先遣。主力更黑
+intro.lines.bb_bannerman,折断那面旗，就能清静点
+intro.lines.gs_wolf_master,狼的后面，还有更饿的家伙
+intro.lines.gs_warchief,兽群的头领之一。头还多着呢
+intro.lines.ud_bell_ringer,钟每响一次，就空出一座坟
+intro.lines.ud_acolyte,向死者传教的家伙，大多不是活人
+intro.lines.dr_priest,拜龙的家伙，比龙还讲不通道理
+intro.lines.dr_wyvern,幼龙就这样了。真不想见它爹妈
+intro.hint_text,点击继续
+log.line_icons.0.0,倒下了
+log.line_icons.1.0,击倒了
+log.line_icons.2.0,重新洗混了牌库
+log.line_icons.3.0,备品
+log.line_icons.4.0,队列
+log.line_icons.5.0,格挡 ＋
+log.line_icons.6.0,HP ＋
+log.line_icons.7.0,恢复
+log.line_icons.9.0,伤害
+log.line_icons.10.0,护甲 −
+log.line_icons.11.0,抽
+log.line_icons.12.0,能量
+log.line_icons.13.0,战功
+log.line_icons.14.0,金币 +
+log.line_icons.15.0,金币 ＋
+log.line_icons.16.0,攻击 
+battle.card.plus,＋{v1}
+battle.fence.short,栅栏 {v1}/{v2}
+battle.log.play,{user}『{card}』
+battle.log.play_on,{user}『{card}』 → {target}
+cv.fc.word.dies,战死
+cv.fc.word.kill,击破
+cv.fc.word.execute,可击倒
+cv.fc.word.stagger,畏缩
+cv.fc.word.cap,扛住
+cv.fc.word.daze,昏迷
+battle.calc.dread,畏惧
+battle.calc.this_turn,本回合
+battle.log.burden,{name}抽到了「{card}」。本回合能量 −1。
+battle.log.dread,{name}抽到了「{card}」。本回合{name}的卡牌费用 ＋1。
+battle.msg.hand_full_discard,手牌已满（{max}张）。{cards}进入弃牌堆。
+battle.ui.stagger_mark,击溃
+battle.msg.provoke,{display_name}正在吸引攻击。
+battle.msg.provoke_all,{display_name}正在吸引全部攻击。
+battle.msg.target_hidden,{display_name}躲起来了，无法瞄准。
+battle.msg.provoked_hover,攻击会转向{display_name2}（吸引）。
+battle.log.provoked,『{card}』被{display_name}吸引了（原目标为{display_name2}）
+battle.msg.breath_again,{name}深深吸了一口气。可以再唱一次摇篮曲。
+battle.msg.breath_song,{name}深深吸了一口气。摇篮曲 {songs}／{need}
+battle.msg.breath_none,什么也没发生。
+battle.lullaby.mark,摇篮曲 {songs}／{need}
+battle.lullaby.done,摇篮曲: 已唱完
+battle.lullaby.tip,每当我方回合结束积累 1首歌，积满 3首时敌人全员在下一轮入睡（每场战斗 1次）。
+battle.lullaby.done_tip,本场战斗已经唱完了。歌姬使用「深呼吸」就能再唱一次。
+battle.msg.already_held,「{shown_name}」已经被保留了。
+battle.msg.held_card,保留了「{shown_name}」（使用前一直留在手牌）。
+battle.msg.held_more,保留了「{shown_name}」（还可 {n}张）。
+battle.msg.hold_done,不再选择要保留的卡牌。
+battle.ui.keep_tip,瞭望台: 每回合结束时，可以选 1张手牌保留。保留的卡牌在使用前一直留在手牌。
+battle.ui.hold_done,到此为止（还剩 {n}）
+battle.ui.hold_done_tip,在此停止选择要保留的卡牌。
+battle.groundwork.name,预先布置的栅栏
+battle.log.groundwork,{display_name}按计划预先立好了栅栏（HP {hp}）。
+battle.calc.ally_crown,冠「{crown}」
+battle.calc.crown_frenzy,{n}回合份
+battle.calc.crown_command,{name}的指挥
+battle.log.enemy_head,看到敌将的首级，人类敌人胆怯了（全员 虚弱 {n}）。
+battle.log.crown_stun,{display_name}的一击（冠「{crown}」）使{enemy}昏迷了（休息下一轮）。
+battle.log.crown_hold,{display_name}凭冠「{crown}」之力撑住了（HP 1）。
+battle.msg.crown_hold,{text} {display_name}以 HP 1 撑住了。
+battle.fx.crown_hold,撑住了
+battle.card.war_chest,军资箱打开了
+battle.card.war_chest_tip,上了锁的军资箱，在第 5次胜利时打开了。里面是金币和逸品装备。
+battle.after.war_chest,上了锁的军资箱打开了: 金币 {gold} 和「{item}」。
+battle.msg.pick_baton,指挥: 点击要变为费用 0 的牌。
+battle.msg.baton_unplayable,「{shown_name}」是无法使用的卡牌，不能选。
+battle.msg.baton_card,指挥: 「{shown_name}」仅本回合费用 0。
+battle.msg.purse_used,本回合已经不能再买气势了。
+battle.msg.purse_short,金币不足（超过可借额度）。
+battle.msg.purse_bought,花金币 {price} 换能量 ＋1（还剩 {left}次）。
+battle.ui.baton,指挥: 选择牌
+battle.ui.baton_picking,指挥: 点击牌
+battle.ui.baton_on,指挥: {shown_name}
+battle.ui.baton_used,指挥（已使用）
+battle.ui.baton_mark,指挥
+battle.ui.baton_tip,将领的指挥\n每回合 1次，可以让 1张手牌仅在本回合费用变为 0。先点此处，再点卡牌（再点一次取消）。回合结束时恢复原费用。
+battle.ui.purse,购买气势\n{price}・还剩 {left}
+battle.ui.purse_tip,敌将的钱袋\n支付金币 {price}，获得 1点能量（每回合最多 {uses}次）。每买一次价格上涨 {step}，下场战斗恢复原价。在可借额度以内，持有金币不足也能支付。
+battle.ui.purse_gold,持有金币: {gold}
+battle.ui.saved_energy,储蓄 {n}
+battle.ui.saved_energy_tip,储蓄沙漏: 就这样结束回合，剩余的能量 {n} 会带到下回合（最多 {cap}）。
+battle.ui.hurt_cut_note,备品「{supply_name}」: 受到的攻击伤害 −{percent}%（已计入此预估）
+popup.ally_crown,冠
+battle.log.x_push,将{enemy}推开了{n}格
+battle.log.x_self_hurt,{display_name}也被爆风波及{n}伤害（HP受到{dealt}）
+battle.msg.baton_x,费用X的牌无法用指挥选择。
+battle.log.siege_daze_proof,{enemy}不受昏迷影响
+battle.log.siege_dazed,{enemy}昏迷了（休息下一轮）
+battle.log.siege_fire,{engine}（第{stage}级）发射了: {text}
+battle.log.siege_dodged,{enemy}躲开了{engine}的一击
+battle.log.siege_reloaded,{engine}重新装填了（可以发射）
+battle.log.siege_replace,拆下了{engine}（更换）
+battle.log.siege_placed,{display_name}架设了{engine}（第{stage}级）
+battle.log.siege_loaded,给{engine}装填了弹药
+battle.log.siege_tightened,强化了{engine}（第{from}级 → 第{to}级）
+battle.msg.siege_fired,{engine}发射了。{n}回合后重新装填。
+battle.msg.siege_empty,{engine}没有弹药了。还需{n}回合。
+battle.msg.siege_aim,选择用大弩瞄准的敌人。
+battle.msg.siege_pick,点击要使用的兵器牌。
+battle.msg.siege_pick_raise,点击要升 1级并重新装填的兵器牌。
+battle.msg.siege_pick_replace,点击要更换的兵器牌。
+battle.msg.tighten_pick,点击要升级的兵器或栅栏（右键取消）。
+battle.block.no_engine,没有架设攻城兵器。
+battle.block.engine_loaded,没有缺弹的兵器（都已经可以发射）。
+battle.block.engine_max,所有兵器都已是第3级。
+battle.ui.siege_kind_head,{card}: 选择要架设的兵器（以第{stage}级架设）
+battle.ui.siege_kind_name,{engine}（第{stage}级）
+battle.ui.siege_kind_note,点击外部取消（不消耗能量）。
+battle.siege.ready,可发射
+battle.siege.wait,还需{n}回合
+battle.siege.head,{engine}（第{stage}/{max}级）
+battle.siege.ready_line,可发射（按下方按钮。不需要能量）
+battle.siege.ready_line.brief,可发射（不需要能量）
+battle.siege.wait_line,缺弹。{n}回合后自动重新装填（用「装填」「快速装填」可立即装填）
+battle.siege.shot_line,一击: {text}
+battle.siege.next_line,若为第{stage}级: {text}
+battle.siege.owner_line,架设的工兵: {display_name}（★越高，一击越强）
+battle.msg.rammed,{display_name}昏迷中，无法行动。
+battle.skip.rammed,昏迷，无法行动
+battle.intent.rammed,昏迷
+battle.intent.rammed_text,被冲车撞得昏迷，休息下一轮。
+battle.msg.siege_volley_aim,选择用大弩瞄准的敌人。
+battle.siege.wait_short,还需{n}
+popup.held_row,保留
+popup.poison_execute_row,即杀之毒（剩余HP的N%以上）
+popup.held_yes,○
+popup.held_no,×
+battle.msg.tended,{display_name}为{display_name2}包扎了伤口。
+battle.msg.purged,{display_name}排出了毒。
+battle.msg.licked,{display_name}舔了舔伤口。
+battle.log.tended,{display_name}为{display_name2}包扎了伤口（HP ＋{n}，毒 {before} → {after}）
+battle.log.purged,{display_name}排出了毒（毒 {n} → 0）
+battle.log.licked,{display_name}舔了舔伤口（HP ＋{n}，毒 {before} → {after}）
+battle.log.spat,{display_name}吐出了毒（毒 {before} → {after}。还剩 {left}次）
+battle.fx.spat,吐出了毒
+battle.fx.energy_plus,能量 +{n}
+battle.fx.unfallen,旗帜不倒
+battle.calc.charged,向前冲的回合
+battle.log.nameless_energy,{display_name}击倒了敌人。能量 ＋1（{item_name}。本回合 {n}／{cap}）
+battle.log.rushed,{display_name}冲到了最前。
+battle.log.fence_mended,{display_name}重新立起了坏掉的栅栏（HP {hp}）。
+battle.log.flag_cleanse,{display_name}举起了旗帜。我方全员的虚弱和易伤消失了。
+battle.log.venom_doubled,{display_name}的毒蔓延开了。敌人全员的毒变为 2倍。
+battle.log.unfallen,{display_name}以 HP 1 扛住了致命一击（{item_name}）。
+battle.log.viper_lock,{display_name}的毒不会再减少（{item_name}）。
+battle.log.mirrored,{display_name}的锁子甲映射回去: 对{display_name2}施加{status} {n}。
+cv.fc.execute,用处决之毒，可立即击倒
+battle.after.master_gear,获得了{display_name}持有的逸品「{item_name}」。
+cv.body.hp,HP {hp}/{max_hp}
+cv.body.intent,下个行动: {intent}
+cv.body.more,（状态请将光标移到其标记上。全部请右键）
+battle.log.pass_venom,{display_name}的攻击带上了传来的毒（对{enemy}施加毒{n}）
+battle.calc.gouge,{shown_name}（对手毒的{n}%）
+battle.exhausted.label,精疲力竭
+battle.exhausted.tip,精疲力竭\n牌组中的疲劳为 {fatigue}／{total}张（{percent}% 以上）。\n每抽到一张疲劳，最前的佣兵失去 {n} HP。每次重新洗混增加 {grow}。无法用格挡、护甲防御。\n疲劳低于一半时恢复。
+battle.msg.exhausted_first,精疲力竭: 抽到疲劳时最前者失去 HP
+battle.log.exhausted_hurt,精疲力竭: {name} 失去了 {n} HP
+cv.enemy_kinds_tip,敌人类型\n{lines}
+battle.calc.dull,卷刃 {n}
+battle.msg.bound,{display_name}被绑住了，无法攻击。
+battle.intent.bind,束缚
+battle.intent.bind_text,被绑住，下一轮只停止攻击。其他行动照常。
+battle.fc.block_part,格挡 −{n}
+battle.fc.armor_part,护甲 −{n}
+battle.fc.hp_part,HP −{n}
+battle.fc.hp_none,HP 0
+battle.fc.fence_part,栅栏 −{n}
+battle.fc.sep, ／ 
+battle.fc.kills,（可击倒）
+battle.fc.dies,（会倒下）
+battle.fc.whom,{name}: {line}
+battle.fc.all_head,→ 全员
+battle.fc.star,★{tier}
+battle.fc.behind,【背后】
+battle.fc.skill_attack,攻击 {n}
+battle.fc.skill_attack_hits,攻击 {n} × {hits}次
+battle.fc.paren,（{text}）
+battle.fc.paren_open,（
+battle.fc.any_note,（瞄准的敌人上方会显示进入格挡、护甲、HP 的量）
+battle.fc.siege_twice,兵器名匠: 本回合再发射 1次（×2）
+cv.fc.kill,可击倒
+battle.msg.pick_trap_tile,选择放置陷阱的格子（右键・Esc 取消）
+battle.calc.kind_suffix,（擅长的场面）
+battle.calc.splitter,劈裂之臂（对格挡和护甲）
+battle.calc.splitter_note,斧之道: 攻击对格挡和护甲 1.5倍
+popup.path_innate,道路天赋
+battle.calc.powder,火药（对格挡和护甲）
+battle.calc.powder_note,火药: 对格挡和护甲 1.5倍
+battle.log.spark_keg,火星溅到了{display_name}的火药桶上（桶 ＋{n}）。
+battle.log.halve_guard,{display_name}将{enemy}的护甲和格挡减半了。
+battle.log.siege_up_skill,{display_name}将兵器升了 1级（等级 {stage}）。
+battle.log.break_draw,{display_name}的{item_name}彻底打碎了护甲。抽 1张。
+battle.log.front_knock,{display_name}的{item_name}将{enemy}顶了回去（昏倒 1）。
+battle.calc.assassinate_note,躲藏时的第一击（每回合 1次）
+fx.behind,背后！
+fx.assassinate,暗杀！
+battle.msg.drag_swap,在要进入位置的佣兵牌上松开（右键・Esc 取消）
+battle.ui.drag_cost,能量 {cost}
+battle.ui.drag_cost_free,免费
+battle.ui.drag_cost_short,能量不足（{cost}）
+cv.fc.moved,被敌人移动
+cv.fc.word.guess,估计
+battle.fc.moved_note,预计会被敌人移动位置（击飞、突击等）。移动后的攻击按移动后的站位计算。
+battle.fc.guess_note,包含随机决定目标的攻击（散射）。按从前往后每人一击分配的估计。
+battle.msg.watching,{display_name}正在观望。
+battle.skip.watching,刚出现，正在观望
+battle.msg.breath,{display_name}正在调整呼吸。
+popup.merc_traits,素质
+popup.merc_perks,特性
+popup.merc_cards,卡牌（{n}张）

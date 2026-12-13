@@ -1,0 +1,99 @@
+key,zh
+ui.title.base,佣兵团据点
+base.title,佣兵团据点
+base.band,{word} 团　・　据点: {stage}
+base.to_title,返回标题
+base.back_to_base,返回据点
+base.close,关闭
+base.to_codex,在图鉴中查看
+base.none,还没有
+base.lot,空地
+base.lot_of,空地（{building}）
+base.lot_note,只用木桩和绳子圈出来的土地。完成满足条件的挑战后，会在这里建起来。
+base.stage.0,帐篷
+base.stage.1,栅栏营地
+base.stage.2,木堡
+base.stage.3,石堡
+base.stage.4,城堡
+base.building.training,训练场
+base.building.treasury,宝库
+base.building.hall,大厅
+base.building.watchtower,瞭望台
+base.building.trophy,战利品室
+base.building.library,书库
+base.building.record_tower,记录之塔
+base.building.graveyard,墓地
+base.building.dig,发掘场
+base.lock.when,{how}后建成
+base.lock.treasury,积累名声解锁备品，或击败先锋让名品流通后建成
+base.lock.hall,以「{name}」完成 1次挑战并解锁新出身后建成
+base.lock.watchtower,以难度 0 通关、可以选择难度 1 后建成
+base.lock.graveyard,团里有人倒下后建成
+base.line.training,已解锁职系 {n}／{all}
+base.line.treasury,已解锁备品与名品 {n}／{all}
+base.line.hall,已解锁出身 {n}／{all}・获胜出身 {won}
+base.line.watchtower,可选难度 {n}・获胜最高 {best}
+base.line.trophy,陈列的战利品 {n}
+base.line.library,图鉴 {p}%
+base.line.record_tower,名声 {points}点（{word} 团）
+base.line.graveyard,墓 {n}
+base.line.dig,挖到的残片 {n}／{all}・名声储备 {stock}
+base.spot.shield,盾靶
+base.spot.spear,枪术木人
+base.spot.bow,弓靶
+base.spot.rogue,短剑靶
+base.spot.engineer,工兵工作台
+base.training.row,{spot}。职业: {jobs}
+base.training.locked,还没有{spot}。{how}后立起
+base.treasury.supplies,备品
+base.treasury.supplies_text,用名声和勋章解锁的备品，摆在架子上。
+base.treasury.relics,名品
+base.treasury.relics_text,击败先锋后开始流通的名品。
+base.treasury.old,遗物
+base.treasury.old_text,在崩塌的废墟或遗迹中找到的古国物品。
+base.watch.level,难度 {n}
+base.watch.won,（获胜最高）
+base.trophy.serpent,缠绕大地之蛇的鳞片
+base.trophy.albrecht,铁账阿尔布雷希特的账本
+base.trophy.kind.calamity,击退的灾厄之旗
+base.trophy.kind.named,从有名敌人身上取得之物
+base.trophy.kind.big,猎杀的大物首级
+base.hall.unknown,？？？
+base.hall.how,还没有旗帜。{how}
+base.hall.record,挑战 {runs}次・通关 {clears}次・{best}・{van}
+base.hall.best,获胜最高难度 {n}
+base.hall.van_yes,已击败先锋
+base.hall.van_no,尚未击败先锋
+base.hall.table,长桌旁的昔日伙伴（{n}人。有时会出现在城镇酒馆）
+base.hall.table_empty,还没有人坐下。活着完成挑战的佣兵会坐在这里。
+base.hall.friend,{name} {stars} {job}
+base.grave.sub,墓 {n}（至今倒下者共 {all}人）
+base.grave.more,查看更多（还有 {left}）
+base.grave.blade,被剑吞噬者
+base.grave.old,没有倒下之处的记录
+base.grave.none,还没有墓。
+base.reveal.head,据点有了新东西
+base.reveal.rose,据点变成了「{stage}」
+base.reveal.rose_sub,从{before}到{stage}。世界变大了，团的名号也传开了。
+base.reveal.built,{building}建成了
+base.reveal.spot,训练场立起了{spot}
+base.reveal.shelf,宝库的架子增加了
+base.reveal.banner,大厅挂上了「{origin}」的旗帜
+base.reveal.gold,「{origin}」的旗帜镶上了金边
+base.reveal.watch,瞭望台升到了 {n}层
+base.reveal.flag,瞭望台上立起了难度 {n} 的旗帜
+base.reveal.trophy,战利品室陈列了{name}
+base.reveal.library,书库的书架增加了
+base.reveal.record_tower,记录之塔变高了
+base.reveal.more,其他 {n}件
+base.reveal.hint,点击关闭
+guide.help.base.0,佣兵团据点
+guide.help.base.1.0,点击建筑查看内部。光标悬停会显示建筑名称和 1行说明。
+guide.help.base.1.1,空地: 尚未建造的地方。点击会显示建造条件。
+guide.help.base.1.2,书库: 图鉴。记录之塔: 团的记录。发掘场: 挖掘遗迹。返回后回到据点。
+guide.help.base.1.3,把至今解锁的东西以建筑的形式展示。世界变大，据点也会成长。不影响游戏强度。
+guide.help.base.1.4,按 Esc 或「返回标题」回到标题。小窗口用 Esc 或右键关闭。
+base.dig.tab.dig,发掘
+base.dig.wip,发掘场似乎正在开发中
+base.dig.wip_note,苦力们正在搬运工具。开始挖掘似乎还要等一阵子。
+base.dig.tab.story,古国的故事

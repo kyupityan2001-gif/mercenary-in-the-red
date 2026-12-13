@@ -1,0 +1,415 @@
+key,zh
+music.track_names.title,标题
+music.track_names.camp,野营（秋）
+music.track_names.battle,战斗（普通）
+music.track_names.boss,首领（普通）
+music.track_names.clear,通关
+music.track_names.map_1,地图 第1张（秋）
+music.track_names.map_2,地图 第2张（初冬）
+music.track_names.map_3,地图 第3张（雪）
+music.track_names.camp_2,野营（初冬）
+music.track_names.camp_3,野营（雪）
+music.track_names.town,城镇
+music.track_names.rest,休息地
+music.track_names.event,事件
+music.track_names.event_rare,罕见事件
+music.track_names.battle_human,战斗: 人类士兵
+music.track_names.battle_bandit,战斗: 野盗
+music.track_names.battle_beast,战斗: 野兽
+music.track_names.battle_north,战斗: 北方之民
+music.track_names.battle_greenskin,战斗: 绿皮
+music.track_names.battle_undead,战斗: 不死者
+music.track_names.battle_cult,战斗: 异端之徒
+music.track_names.boss_black_banner,首领: 黑旗团
+music.track_names.boss_black_banner_final,决战: 黑旗团
+music.track_names.boss_green_tide,首领: 绿皮大迁徙
+music.track_names.boss_green_tide_final,决战: 绿皮大迁徙
+music.track_names.boss_dead_march,首领: 亡者行军
+music.track_names.boss_dead_march_final,决战: 亡者行军
+music.track_names.boss_dragon,首领: 龙之觉醒
+music.track_names.boss_dragon_final,决战: 龙之觉醒
+music.track_names.true_kingdom,第4张: 王国军
+music.track_names.true_mirror,第4张: 镜之团
+music.track_names.true_serpent,第4张: 蛇
+music.track_names.true_belly,第4张: 蛇腹之中
+music.track_names.defeat,全灭
+deck.sorts.owner,按佣兵
+deck.sorts.damage,攻击力从高到低
+deck.sorts.block,格挡从高到低
+deck.sorts.cost,费用从低到高
+deck.sorts.kind,按种类
+deck.kind_names.attack,攻击
+deck.kind_names.defense,防御
+deck.kind_names.effect,其他
+deck.kind_names.useless,无法使用
+merc.drills.body.name,体
+merc.drills.body.text,最大 HP ＋10%（当前 HP 也增加相应的量）
+merc.drills.arm.name,臂
+merc.drills.arm.text,卡牌攻击伤害 ＋10%
+merc.drills.armor.name,甲
+merc.drills.armor.text,天生护甲 ＋10%（至少 ＋3）
+merc.drill_count,{name} ×{count}
+merc.drill_sep,、
+merc.drill_next,第 {nth}次锻炼（战功 {amount}）
+merc.fall_mark,随★增减
+merc.fall_table,随倒下同伴的 ★ 增减: ★1 50%・★2 75%・★3 100%（标注的数值）・★4 150%・★5 200%
+rumors.kind.gear,装备
+rumors.kind.supply,备品
+rumors.kind.fitting,改装
+rumors.kind.gold,金币
+rumors.kind.heal,恢复
+rumors.kind.merit,战功・晋升
+rumors.kind.recruit,伙伴
+rumors.kind.power,永久之力
+rumors.kind.fight,会发生战斗
+rumors.kind.trouble,麻烦事
+rumors.kind.chain,约定的后续
+deck.kind_count,{t} {counts}张
+deck.kind_sep,　
+deck.kind_cards,{t}卡牌
+deck.fitted,改装
+deck.fitted_count,改装 {fitted}张
+deck.fitted_tip,带有改装的卡牌张数。一览中卡牌左下角会显示改装的图案。
+deck.title,团的牌组
+deck.count_title,卡牌张数
+deck.total,{total}张
+deck.count_tip,团中全员的卡牌混在一起，就是战斗的牌库。
+deck.back,返回 ▶
+deck.sort_label,排列方式:
+deck.note,光标悬停会放大显示（右键查看详细说明）。佣兵倒下后，其卡牌会消失。
+deck.note.brief,佣兵倒下后，其卡牌会消失。
+deck.copies,{count}张
+deck.kind_heading,{t}　{kind_counts}张
+backups.unfinished,未写完
+backups.saves_ago,{number}次之前的保存
+backups.title,记录备份
+backups.about,团的记录（勋章・图鉴・名声・解锁・过去的挑战）每次保存时会保留前一份内容。每次挑战结束时，也会做一份带日期的备份。\n当前记录: 勋章 {size}、名声 {fame}、挑战 {runs}次
+backups.none,还没有备份。
+backups.entry,{label}　　勋章 {medals}　名声 {fame}　挑战 {runs}次
+backups.confirm,真的要恢复吗？再按一次恢复
+backups.restore,恢复到此备份
+backups.open_folder,打开记录所在的文件夹
+backups.close,关闭
+narration.click,点击继续
+icons.background_head,经历: 
+icons.undead,骷髅
+icons.undead_tip,被死灵术师之手带回来的人。日薪 0，不受毒害。无法治疗，不会成长（没有战功和晋升）。
+icons.drill_title,锻炼（{name}）
+icons.drill_tip,{about}\n选择的锻炼: {chosen}
+icons.strip_good,（良好素质）
+icons.strip_bad,（不良素质）
+icons.strip_path,【道路特性】
+icons.gear_name,{item_name}（{grade_name}）
+icons.sep,、
+icons.drill_effect,{name}＝{about}
+icons.drill_effect_sep,／
+icons.front,最前
+icons.leader,头目
+icons.armor,护甲
+icons.magic,魔法使用者
+icons.leader_tag,【头目】
+icons.elite_line,【精英】高一级的敌人，最大 HP 更多。拥有冠之力。
+icons.crown_line,冠「{crown_name}」: {describe}
+icons.crowned_line,【带冠】不是精英，但拥有 1顶冠。
+icons.foe_line,{leader}{name} {stars}　HP {hp}{armor}　{reach}
+icons.foe_armor,　护甲 {armor}
+icons.reach1,射程1
+icons.magic_line,✦ 魔法使用者
+icons.carries,持有{item_name}（{effects}）。最后击倒时必定夺得。
+icons.flavor,「{text}」
+icons.win_leader,击倒头目即获胜。获胜即通关。
+icons.win_leader_short,击倒头目即获胜
+icons.win_leader_tip,即使还有其他敌人，击倒头目的时刻即获胜。
+icons.pay,契约金
+icons.pay_extra.butcher,（＋{gold} 解体）
+icons.pay_extra.trophy,（＋{gold} 讨伐凭证）
+icons.pay_extra_tip.butcher,预计解体所得: 金币 ＋{gold}。每击倒 1只野兽，获胜时当场入账。数量由 ★ 决定，精英 2倍。被召唤来的野兽不计。
+icons.pay_extra_tip.trophy,预计讨伐凭证: 金币 ＋{gold}。每个绿皮 1个凭证。在下一个城镇领取。数量由 ★ 决定，精英 2倍。
+icons.pay_tip,获胜可得的金币。加上卖掉敌人掉落的装备和素材的钱，用来维持佣兵团。
+icons.merit,可分配战功
+icons.merit_tip,获胜后，可在野营时分配给任意佣兵。
+icons.win_item,获胜可得{item_name}（{effects}）
+icons.fitting_name,改装「{fitting_name}」
+icons.win_fitting,获胜可得 改装「{fitting_name}」（{fitting_text}）
+icons.win_prefix,获胜可得 
+icons.revenant,有张熟悉的面孔: {name}的遗骸（曾经的{job} {stars}）。代替第 {nth}个敌人出现。
+icons.revenant_title,以前的伙伴
+icons.revenant_short,以前的伙伴: {name}的遗骸
+rumors.foe_faction,敌人
+rumors.rich_world,[color=#{color}]「{world}[/color]
+rumors.rich_hint,[color=#{color}]　{bridge}[b][color=#{hint_color}]{hint}[/color][/b]{close}[/color]
+rumors.quote_close,」
+rumors.signpost_title,古国的路标
+rumors.tavern_title,在酒馆听到的传闻
+rumors.reward_word,回报
+rumors.rumor_word,传闻
+rumors.quoted,「{text}」
+rumors.unheard,……（还没听过的话，{count}）
+rumors.codex_summary,在城镇酒馆听到的世界的故事　　听过的话 {count}{total}
+ui.parts_join,{first}　{second}
+ui.brief.terms_head,— 术语
+ui.brief.right_click_head,（右键
+ui.brief.sentence_end,。
+camp.credit_note.base_narrow,\n（原价 {base}）
+camp.credit_note.base,（原价 {base}。没有信用 ＋{extra}）
+camp.credit_note.debt,\n※ 会变成借款
+camp.credit_tip,赤字期间没有信用，所以贵 {percent}%（原价 {base} → {price}）。
+camp.report.rest,休息了。全员 HP 恢复了 {percent}%。
+camp.report.rest_one,细心照料了{name}。HP 恢复了 {gain}。
+camp.rest_choice.title,休息: 选哪个？
+camp.rest_choice.note,无论选哪个，都算休息地的 1次选择。
+camp.rest_choice.all,让全员休息
+camp.rest_choice.all_text,全员 HP 恢复最大值的 {percent}%
+camp.rest_choice.one,细心照料 1人
+camp.rest_choice.one_text,选中的 1人 HP 恢复最大值的 {one}%
+camp.rest_choice.none,没有可照料的人（骷髅和满血者无法选择）
+camp.report.bones,接好了{name}的骨头。HP 恢复了。
+camp.raise.title,唤起死者
+camp.raise.note,死灵术师说，可以唤起 1个被击倒的人。骷髅日薪 0・无法治疗・不会成长。
+camp.raise.full,\n团已满员，无法唤起。
+camp.raise.button,唤起: {name} → 骷髅佣兵（{line} ★{tier}）
+camp.raise.skip,不唤起
+camp.writ.title,领主的募兵令: 免费雇用 1人
+camp.writ.note,不需要雇用费（需要日薪）。
+camp.writ.full,\n团已满员，无法雇用。
+camp.writ.hire,雇用（免费）
+camp.writ.skip,不雇用
+camp.writ.joined,{where}（领主的募兵令）
+camp.report.writ,{name}凭募兵令加入了佣兵团。
+camp.raise.joined,唤起了死者（{name}）
+camp.report.raised,{name}作为骷髅佣兵站了起来。
+camp.report.trained,锻炼了{name}。战功 ＋{gained}。
+camp.report.pruned,从{name}的持有牌中移除了「{card}」。
+camp.prune.title,削减: 从{name}（{job}）的持有牌中移除 1张
+camp.prune.note,移除的卡牌永远不会回来。技巧卡无法移除。持有牌不能少于 {min}张。\n持有牌 {count}张 → {after}张　团的牌组 {deck}张 → {deck_after}张
+camp.prune.remove,移除
+camp.prune.one_of,（×{count} 中的 1张）
+camp.prune.cannot,无法移除
+camp.prune.too_few,持有牌只有 {count}张。
+camp.prune.technique,技巧卡无法移除。
+camp.prune.confirm_card,移除的卡牌: {card}
+camp.prune.gone,移除的卡牌不会回来。
+camp.prune.fitting_lost,附带的改装「{fitting}」也会失去。
+camp.prune.confirm,要移除{name}的「{card}」吗？
+camp.prune.yes,是，移除
+camp.cancel,取消
+camp.rest.title,休息地
+camp.rest.sub,可以从 6张牌中选 {picks} 个。同样的不能选 2次。光标悬停在牌上会显示详细说明。
+camp.rest.sub.brief,可以从 6张牌中选 {picks} 个。同样的不能选 2次。
+camp.rest.left,还可选 {left} 个
+camp.rest.picked,已选 {picks} 个
+camp.rest.hint,在休息地不付日薪。用「查看佣兵团」可以做和野营相同的事（装备・站位・晋升等）。选完后「出发」。
+camp.rest.hint.brief,在休息地不付日薪。
+camp.rest.bones,接骨\n{text}
+camp.rest.bones_text,恢复{name} 50% 的 HP
+camp.rest.view,查看佣兵团\n（野营画面）
+camp.rest.depart,出发\n打开地图
+camp.rest.tile_blocked,\n\n无法选择: {why}
+camp.rest.press,点击选择
+camp.rest.done,已选
+camp.rest.leave_ask,要离开休息地吗？
+camp.rest.leave_left,还可选 {left} 个。
+camp.rest.leave_ok,不选也可以出发。
+camp.rest.leave_yes,出发
+camp.report.forage,采了野菜，追了猎物。
+camp.report.sep,　
+camp.report.mended,团里的人熬夜打磨。{who}{item}变成了{new_item}。
+camp.report.mended_who,{name}的 
+camp.report.mended_stash,行李中的 
+camp.rest_pick.again,◀ 重新选择
+camp.rest_pick.train_note,点击锻炼该佣兵（战功）。
+camp.rest_pick.prune_note,点击显示该佣兵的持有牌。选择要移除的卡牌。
+camp.rest_pick.talk_note,点击选择要消除的不良素质或要添加的良好素质。
+camp.rest_pick.talk_note.brief,消除不良素质，或添加良好素质。
+camp.rest_pick.rest_note,点击后该佣兵的 HP 恢复最大值的 {one}%。骷髅和满血者无法选择。
+camp.rest_pick.rest_note.brief,HP 恢复最大值的 {one}%。骷髅和满血者无法选择。
+camp.rest_pick.rest_line,HP ＋{gain}
+camp.rest_hp.undead,无法治疗
+camp.rest_hp.full,满血
+camp.rest_hp.gain,＋{gain}
+camp.rest_pick.title,{kind}: 选择佣兵
+camp.rest_pick.train_line,战功 {amount}→{after}／{needed}
+camp.rest_pick.train_drill,战功 ＋{gain}（用于锻炼）
+camp.rest_pick.cards,持有牌 {count}张
+camp.rest_pick.bad,不良素质 {count} 个
+camp.rest_pick.add_good,添加良好素质（{count}／{max}）
+camp.talk.title,谈心: {name}
+camp.talk.drop,消除 1个不良素质。选择要消除哪个。
+camp.talk.add,没有不良素质，所以添加 1个良好素质（良好素质每人最多 {max} 个）。
+camp.talk.now,当前素质:
+camp.talk.now_none,当前素质: 无
+camp.talk.option,{action}「{trait}」
+camp.talk.add_word,添加
+camp.talk.drop_word,消除
+camp.mend.title,保养: {item}（{who}）
+camp.mend.stash,行李
+camp.mend.note,变成同类（{kind}）的上等装备。选择要哪一个。{v2}
+camp.mend.worn,穿戴着直接替换。
+camp.mend.pick_title,保养: 选择装备
+camp.mend.pick_note,将 1件普通或良品装备换成同类的上等装备（遗物・上等以上的无法选择）。
+camp.mend.none,没有装备。
+camp.mend.tile_line,{who}・{kind}
+camp.mend.owner,持有者: {name}
+camp.mend.in_stash,在行李中
+camp.rest_merc.tip,{called}　{job} ★{tier}（{line}职系）\n{text}
+camp.hp,HP {hp}／{max_hp}
+camp.dismiss.fit_warning,解雇{name}会失去改装（{list}）。如果仍要解雇，请再按一次。
+camp.sep,、
+camp.fitted_pair,{card}的{fitting}
+camp.hire.cant_pay,雇了这个佣兵，就付不起日薪了！
+camp.hire.cost_line,雇用{name}（{job} {stars}）的费用: {cost}
+camp.hire.after_line,雇用后的持有金币: {gold}　　下次支付的日薪: {due}　→　即使借到借款上限（{limit}），还差 {short}
+camp.hire.no_wages,付不起日薪就无法前往战斗。在付得起之前，必须放走某人。
+camp.hire.sure,仍然要雇用吗？
+camp.hire.yes,是，雇用
+camp.dismiss.line,将{name}（{job} {stars}）移出佣兵团。解雇后无法恢复。
+camp.dismiss.gear_back,穿戴的装备会回到行李。日薪减少 {wages}。
+camp.dismiss.fits_lost,卡牌上的改装会失去（{list}）。
+camp.dismiss.formation,解雇后: {loss}（队列）。
+camp.dismiss.sure,真的要解雇吗？
+camp.dismiss.ask,要解雇{name}吗？
+camp.dismiss.yes,是，解雇
+camp.ransom_word,赎金
+camp.trophy_word,赏金
+camp.ransom.both,赎金与赏金
+camp.ransom.trophy,讨伐赏金
+camp.ransom.ransom,赎金
+camp.ransom.take,领取
+camp.cargo.full,货物已满（{used}／{capacity}）
+camp.cargo.found,捡到的「{good}」（{origin}）怎么处理？{more}
+camp.cargo.waiting,\n还有 {count} 个在等。
+camp.cargo.swap_head,卖掉某件货物，换上这个:
+camp.cargo.dump,丢弃{good}（{act}）
+camp.cargo.drop_found,丢弃捡到的东西
+camp.cargo.sell,卖掉{good}（{act}）　＋{gold}
+camp.cargo.sell_found,卖掉捡到的东西　＋{gold}
+camp.consumable.use,使用{item}（还剩 {count}）
+camp.consumable.tip,消耗品「{item}」（使用后消失）\n{text}{why}
+camp.consumable.blocked,\n无法使用: 
+camp.free_swap.button,用{supply}更换（还剩 {left}次）
+camp.free_swap.used,{supply}: 在本城镇已使用
+camp.free_swap.tip,备品「{supply}」\n{text}{why}
+camp.swapped.tavern,酒馆的人员换了一批。
+camp.swapped.shop,店里的商品换了一批。
+camp.swapped.dojo,修炼场的候选换了一批。
+camp.leftover.carry,剩余的战功 {amount} 留到下次。
+camp.leftover.split_rest,剩余的战功 {amount} 分给可以分配的人（多出的 {rest} 留到下次）。
+camp.leftover.split,剩余的战功 {amount} 分给可以分配的人。
+camp.merit_warn.title,尚未分配的战功
+camp.merit_warn.text,还有 {amount} 战功没有分配。就这样前进的话，会自动分给可以分配的人（余数留到下次）。
+camp.merit_warn.back,返回分配
+camp.merit_warn.go,就这样前进
+camp.to_title,◀ 返回标题
+camp.options,选项
+camp.heading,{kind}　{place}
+camp.head.town,城镇
+camp.head.rest,休息地
+camp.head.camp,野营
+camp.heading_hardship,　难 {level}
+camp.merchant,商店・酒馆
+camp.deck,牌组
+camp.deck_tip,按佣兵排列查看团中全员的卡牌。
+camp.calamity_tip,查看灾厄\n领主的告示，以及先锋・中首领・决战的阵容。
+camp.ledger,账簿
+camp.ledger_tip,按种类查看金币的收支（当前层与整场挑战）。\n{limit}。
+camp.ledger_gold_word,金币 
+camp.purse,持有金币
+camp.purse_note,用于雇用、购物、日薪。
+camp.chain_head,◆ 约定: 
+camp.tab.party,佣兵团
+camp.tab.recruit,雇用
+camp.wage_total,日薪合计
+camp.wage_total_tip,每次前往战斗时，支付全员的份。
+camp.recruit.compare_head,当前的佣兵团（用于对比。战功・晋升・解雇请在「佣兵团」标签页）
+camp.recruit.head,雇用候选（雇用后加入团的最后排）
+camp.more_mark,▼ 还有后续（用滚轮翻动）
+camp.recruit.after_first,第一场战斗之后
+camp.recruit.none,无候选
+camp.recruit.full,候选 {count}・满员
+camp.recruit.can,候选 {count}・可雇用
+camp.recruit.poor,候选 {count}・金币不足
+camp.tab.recruit_note,雇用（{note}）
+camp.tab.recruit_tip,查看雇用候选。雇用后加入团的最后排。
+camp.wage.minus,−　日薪
+camp.wage.next,下次支付的日薪
+camp.wage.next_tip,前往需要战斗的地方（战斗・强敌・小冲突・首领）时支付。\n\n{lines}
+camp.wage.equals_short,＝　不足
+camp.wage.equals_left,＝　剩余
+camp.wage.short_suffix, 不足
+camp.wage.short_arrow,→ 不足 {n}
+camp.gear_tip,更换装备。出售行李中的装备（野营时为城镇价格的 6成）。
+camp.party_title,{party}　左为后，右为最前\n{formation}
+camp.wage_total_full_tip,日薪合计\n每次前往战斗时，支付全员的份。\n\n{lines}
+camp.recruit.later,第一场战斗之后才能雇用。
+camp.recruit.reroll,更换候选  {cost}
+camp.recruit.free,免费
+camp.recruit.reroll_tip,每按一次就更贵（＋{step}）。下次野营时恢复。
+camp.hint.sep,　
+camp.hint.no_wages,日薪还差金币 {short}（即使借到借款上限 {limit}）。在解雇到付得起的人数之前，无法出发。
+camp.hint.pay_repair,下次前往战斗时，支付日薪 金币 {due} 和修理费 金币 {repair}（剩余 金币 {left}{debt}）。
+camp.hint.in_debt,。借款
+camp.hint.pay,下次前往战斗时，支付日薪 金币 {due}（剩余 金币 {left}{debt}）。
+camp.hint.skip_wages,下次的日薪不用付。
+camp.hint.first_free,第一场战斗不需要日薪。
+camp.hint.town,正在城镇。可以在商店购买。出售的话，城镇的价格更高（高价收购: {premium}）。　
+camp.hint.rest,正在休息地。可以从右下的「休息地的牌」中再选 {left} 个。　
+camp.hint.rest_done,正在休息地（已选 {picks} 个）。　
+camp.hint.camp_tail,　恢复 HP 请到休息地。购物请到城镇。
+camp.hint.promote_warn,{names}可以晋升（金色的「晋升」按钮。晋升后日薪上涨）。如果不晋升就打开地图，请再按一次。
+camp.hint.promote,{names}可以晋升。
+camp.hint.hire_warn,雇用{name}的话，下次前往战斗时日薪会差金币 {short}（在付得起之前必须解雇某人）。如果仍要雇用，请再按一次。
+camp.rest_board_button,休息地的牌\n{text}
+camp.open_map,打开地图\n{text}
+camp.open_map.town,离开城镇，选择目的地
+camp.open_map.rest,离开休息地，选择目的地
+camp.open_map.camp,选择目的地
+camp.contract.head,{name}　{skulls}
+camp.contract.reward,报酬 金币 {reward}　可分配战功 {amount}
+camp.contract.weapon,{weapon}（{effects}）
+camp.contract.weapon_note,最后击倒持有者时必定夺得。
+camp.contract.revenant,有张熟悉的面孔: {name}的遗骸（曾经的{job} {stars}）。代替第 {nth}个敌人出现。击倒后即可安息。
+camp.contract.elite,精英: {name}（{crowns}）
+camp.contract.crown_sep,。
+camp.contract.crowned,带冠: {name}（{crowns}）
+camp.contract.foes_head,敌人（上为最前）
+camp.contract.foe_unknown,・{mark}{name}
+camp.contract.indent,　{text}
+camp.contract.foe,・{mark}{name} {stars}　HP {hp}{armor}　{reach}
+camp.contract.magic,　✦ 魔法使用者
+camp.contract.indent_mark,　
+camp.calamity.end,终点
+camp.close,关闭
+camp.next,下一个
+camp.calamity.win_leader,击倒头目即获胜。
+camp.calamity.win_clear,获胜即通关。
+camp.calamity.loot,获胜可得: {item}
+camp.calamity.hover_hint,光标悬停在敌人上会显示行动。
+camp.calamity.edict,领主的告示
+camp.calamity.this,本次挑战的灾厄
+camp.calamity.spoils,中首领的战利品
+camp.calamity.final_spoils,决战的战利品
+camp.provisions.title,领主的补给
+camp.provisions.boss_prompt,从讨伐的头目营地中带回一样。
+camp.provisions.prompt,作为补给，给予以下其中一样。
+camp.provisions.drop_name,{name}（{grade}）
+camp.provisions.writ_line,团的人数上限增加 1人（最多 5人）。
+camp.boss_next,下一个是{boss}
+camp.boss_left,距离{boss}还有 {left}格
+camp.fit_button,改装（{count}）
+camp.fit_button_tip,把改装（敌人掉落的素材）装到卡牌上・出售。
+camp.fit_pack_button,改装与行李（{counts}）
+camp.fit_pack_tip,改装 {fittings}　只能卖的物品 {goods}　货物 {used}／{capacity}\n有可以卖的东西。点击可在改装小窗口出售（在城镇的话，商店的「出售」标签价格更高）。
+camp.trade_tab,交易
+camp.trade_tab_cargo,交易　货 {used}／{capacity}
+camp.pack.goods,物品 {count}
+camp.pack.cargo,货 {count}
+camp.pack.sep,・
+camp.keystone_tag,【头】
+camp.stat.sturdy,坚固 {hard}
+camp.stat.sturdy_tip,受到的攻击伤害每一击减少 {hard}。防具与备品的坚固相加叠加。
+camp.stat.wage,日薪
+camp.stat.wage_tip,每次前往战斗时支付。阶级提升后增加。
+camp.stat.cards,持有牌
+camp.stat.card_count,{count}／{limit}
+camp.stat.cards_tip,放入团牌组的卡牌张数。每人最多 {limit}张。超出时丢弃 1张。内容显示在右栏。
+camp.technique_line,技巧 {card}
