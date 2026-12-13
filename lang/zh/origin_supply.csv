@@ -1,0 +1,46 @@
+key,zh
+supply.rarity.origin,出身
+supply.origin_grade,出身之物
+supply.origin_survivors.name,烧剩的名册
+supply.origin_survivors.text,团最多 3人
+supply.origin_survivors.flavor,村里的名册烧掉了一半。剩下的名字有三个。
+supply.origin_militia.name,自卫团臂章
+supply.origin_militia.text,团的日薪减半。最多只能晋升到 ★4（也没有锻炼）。并肩: 两侧都有同伴的佣兵，受到敌人攻击的伤害每一发 −2（在格挡・护甲之后）
+supply.origin_militia.flavor,薪水由村里的集会决定。很便宜。
+supply.origin_archers.name,弓兵队的箭羽章
+supply.origin_archers.text,雇用弓职系的费用减半。齐射: 1回合内使用 3张弓职系佣兵的卡牌，对敌人全员造成「弓职系佣兵 ★ 的合计 ×2」的伤害（1回合 1次）
+supply.origin_archers.flavor,亮出这个徽记，射手就会听你说话。
+supply.origin_lone_wolf.name,狼牙项链
+supply.origin_lone_wolf.text,最初的佣兵持有专用装备「孤狼之剑」和「孤狼之铠」（可卸下。只有他能持有）。他倒下的话，即使其他佣兵还活着也失败
+supply.origin_lone_wolf.flavor,离群的狼，只相信自己的牙。
+supply.origin_thieves.name,夜盗的袖袋
+supply.origin_thieves.text,手癖: 在城镇的店里，每个城镇 1次，可以免费带走 1件商品。可带走的品阶，由 ★ 最高的无赖决定。第 2件也能带走，但会被通缉，在接下来的 2个城镇遭卫兵袭击
+supply.origin_thieves.flavor,袖子内侧，还缝着一个袋子。
+supply.origin_miners.name,矿工的鹤嘴锄
+supply.origin_miners.text,布置: 战斗开始时，★ 最高的工兵的栅栏已立好 1个（★ 越高越坚固）。铠甲修理费减半
+supply.origin_miners.flavor,挖之前，先立支撑。坑道的教诲。
+supply.origin_hand_picked.name,精选的三张牌
+supply.origin_hand_picked.text,团最多 3人。最初的 3人，从 ★1 中自由选择。素质按职系固定（盾 骨架粗壮・枪 结实・弓 眼神好・无赖 节俭・工兵 记性好）
+supply.origin_hand_picked.flavor,是自己选的。没法抱怨。
+supply.origin_lottery.name,抽签竹筒
+supply.origin_lottery.text,最初的 3人，从开放职系的 ★1 中抽签决定（素质也抽签）。打倒决战结束挑战时，名声 ＋20％
+supply.origin_lottery.flavor,中签还是落空，不到最后不知道。
+supply.origin_named_band.name,老伙伴的酒杯
+supply.origin_named_band.text,从遇到的知名佣兵中选 3人开始。全员从 ★1 起（专用的力量和卡牌保持不变）
+supply.origin_named_band.flavor,所谓从零开始，就是这么回事。
+supply.origin_greenskin.name,兽群的骨饰
+supply.origin_greenskin.text,团最多 6人。哥布林到 ★4，兽人到 ★5（没有锻炼）。兽群: 团中每有 1人，全员攻击 ＋1。日薪减半。只能雇用绿皮（知名佣兵只有格里克）。在城镇购买的东西 1.5倍
+supply.origin_greenskin.flavor,骨头有多少，兽群就有多强。
+supply.origin_deserters.name,撕下的王国徽章
+supply.origin_deserters.text,军纪: 换位的能量为 0。追兵: 每张地图，有 2场王国军追兵的战斗（获胜必定掉落上等以上的装备）。日薪 1.5倍\n重甲容易积累疲劳。牌库一半以上是疲劳时会精疲力竭，每抽到疲劳，最前者失去 HP
+supply.origin_deserters.flavor,即使从胸前撕下，缝线的痕迹也不会消失。
+supply.origin_dead_band.name,死灵术的头骨
+supply.origin_dead_band.text,死灵法师倒下的话，挑战当场结束。获胜后，可以把打倒的人类敌人唤起为骷髅佣兵（到 ★5。可唤起的数量随死灵法师的★为 1〜3个）。骷髅日薪 0・HP 不恢复・不成长・卡牌不能强化・护甲为 3分之1。雇用活着的佣兵费用 2倍。战斗中每有人倒下就会聚集灵魂，每 15 死灵法师就变强（灵魂 30・60・90 时牌变为 ★3・★4・★5 的强度。使用会减少）
+supply.origin_dead_band.flavor,眼底的火一熄灭，大家都会变回普通的骨头。
+supply.origin_debtors.name,一捆借据
+supply.origin_debtors.text,从欠款 300 开始。每张地图结束时还款（100・150・200）。还不上就会发生讨债的战斗，即使获胜，★最高的佣兵也会被带走
+supply.origin_debtors.flavor,签名的，确实是自己的字。
+supply.origin_heretics.name,摇篮曲的乐谱
+supply.origin_heretics.text,团最多 3人。摇篮曲: 每当我方回合结束积累 1首歌，积累 3首时敌人全员在下一轮沉睡（每场战斗 1次。歌手倒下的话，就不会积累）。城镇商品少 2件，酒馆 2人。异端信徒的战斗，可以不战而通过（没有契约金・战功）
+supply.origin_heretics.flavor,被禁止的曲调。只有歌手女儿，记到了最后。
+supply.origin_egg_bearers.name,龙蛋的货签

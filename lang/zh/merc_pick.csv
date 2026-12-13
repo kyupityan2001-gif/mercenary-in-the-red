@@ -1,0 +1,15 @@
+key,zh
+merc_pick.line_only,{line}职系
+merc_pick.line_path,{line}职系・{path}
+merc_pick.see_cards,查看卡牌
+merc_pick.hint,右键点击，带图查看持有牌
+merc_pick.hint.brief,右键点击: 持有牌的图
+merc_pick.deck_title,持有牌 {count}／{limit}
+merc_pick.card,{mark}{card}（{cost}）
+merc_pick.signature,★
+merc_pick.count,×{n}
+merc_pick.fitted,［{list}］
+merc_pick.keystone,倒下就会失败的人，不能放手
+merc_pick.vs,对手: {foe}
+merc_pick.blade_shape,持有后 → {blade}
+merc_pick.swap_out,替换的话会崩溃

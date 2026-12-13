@@ -1006,3 +1006,546 @@ item.fx.fatigue,开始时疲劳{n}张
 item.fx.immune,不会{status}
 item.fx.start_status,开始时{status}{n}
 item.fx.other_turn_status,之后每 2回合{status}{n}
+item.fx.turn_status,回合开始时{status}{n}
+item.fx.first_turn_status,第一回合{status}{n}
+item.fx.lone_damage,团在 2人以下时，伤害再 ＋{n}
+item.fx.kill_energy,打倒敌人时能量＋{n}（每回合1次）
+item.fx.reach,射程＋{n}
+item.fx.start_block_all,战斗开始时，全员格挡{n}
+item.fx.pierce_all,主人的攻击全部穿过格挡・护甲・坚固，直接打到 HP
+item.fx.ignore_sturdy,无视坚固
+item.fx.keep_block,团中全员的格挡在战斗期间保留（只会因敌人的攻击减少）
+item.fx.skill,技巧「{text}」
+item.armor.shatter_block_all,护甲破碎时，全员格挡 {n}（每场战斗 1次）
+item.armor.shatter_strength,护甲破碎时，本场战斗期间力量 {n}（每场战斗 1次）
+item.armor.shatter_retreat,护甲破碎时，后退 1格，闪避 {n}（每场战斗 1次）
+item.armor.shatter_weak_all,护甲破碎时，敌人全员虚弱 {n}（每场战斗 1次）
+item.armor.turn_armor_regen,自己回合开始时，护甲恢复 {n}（至上限）
+item.armor.block_card_armor,每次使用格挡卡，护甲恢复 {n}（至上限。每回合 1次）
+item.armor.kill_armor,每打倒一个敌人，护甲恢复 {n}（至上限。每回合 1次）
+item.armor.front_armor,在最前期间，护甲 ＋{n}，坚固 {sturdy}
+item.armor.rear_block,在最后排期间，回合开始时自身获得 {n}格挡
+item.armor.rear_dodge,在最后排期间，每回合闪避 {n}
+item.armor.middle_block,既不在最前也不在最后排期间，每回合开始时格挡 {n}
+item.armor.guard_share,相邻同伴受到攻击时，代为承受该伤害的 {part}
+item.armor.melee_cut,近战攻击伤害 −{part}
+item.armor.ranged_cut,远程攻击伤害 −{part}
+item.armor.no_break,不受碎甲・碎盾影响
+item.armor.wounded_armor,HP 在一半以下时，护甲 ＋{n}
+item.armor.four_block,若【4人以上】，战斗开始时格挡 {n}
+item.armor.combo_block,每次【连携】，自身格挡 {n}
+item.armor.swap_block,每次换位，自身格挡 {n}
+item.armor.start_block,战斗开始时，自身格挡 {n}
+item.armor.snow_armor,在第 3张地图（雪）中，护甲 ＋{n}
+item.armor.repair_half,这件铠甲的修理费减半
+item.armor.daze_ward,每场战斗 1次，防止昏迷
+item.armor.ranged_flat,远程攻击伤害 −{n}
+item.armor.four_armor,若【4人以上】，护甲 ＋{n}
+item.armor.half_armor_block,护甲低于一半时，自身格挡 {n}（每场战斗 1次）
+item.armor.heal_percent,主人恢复 HP 时，{times}倍（向上取整）
+item.once_word,每回合
+item.tenths,{n}成
+item.percent,{p}%
+item.drawback,不利之处: {text}
+item.skill.whom.front,对最前的敌人
+item.skill.whom.any,对任意敌人
+item.skill.whom.all,对敌人全体
+item.skill.damage,{whom}{n}伤害{hits}{sturdy}
+item.skill.damage_plain,{n}伤害{hits}{sturdy}
+item.skill.hits, × {n}次
+item.skill.ignore_sturdy,（无视坚固）
+item.skill.status,{status}{n}
+item.skill.status_to,{whom}{status}{n}
+item.skill.block_self,自身{n}格挡
+item.skill.block_all,我方全员{n}格挡
+item.skill.allies_status,我方全员{status}{n}
+item.skill.pull,把第2位敌人拖到最前
+item.skill.neighbor_status,相邻同伴{status}{n}
+item.skill.cleanse_all,消除我方全员的全部负面状态（易伤・虚弱・脆化・毒・昏迷等）
+item.skill.decoy,下次敌人的回合，瞄准1人的攻击全部由自己承受
+item.skill.desperate,HP 在一半以下时，本场战斗期间力量 {n}（否则为 {else}）
+item.skill.reflect,这一轮，对打自己的敌人返还与受到伤害相同的量
+item.skill.draw,抽{n}张
+item.skill.flinch,使任意 1个敌人畏缩（下一轮什么都不做。蓄力也会崩溃。头目仅在蓄力时）
+item.skill.fence,立起 1个栅栏（HP {n}）
+item.skill.line_auto,{name}: 战斗开始时，{text}（自动）
+item.skill.line,{name}: {text}
+item.skill.note_auto,技巧: {name}（战斗开始时自动）
+item.skill.note,技巧: {name}（每场战斗 1次，不需能量）
+item.skill.new_note,{item}的{note}
+item.cond_line,{cond}，再 ＋{n}
+supply.curse,作祟
+supply.party_cap,（最多 {n}人）
+supply.describe,{name}（{grade}）: {text}
+supply.writ_offer,立即可免费雇用 1名 ★{n}（从 3人中选）
+supply.pct.tenths_half,{n}成{m}
+supply.pct.half,{m}%
+supply.now.death_roll,当前: ＋{part}（倒下的同伴 {n}人）{cap}
+supply.now.cap,。已达上限
+supply.now.banner_full,当前: 未生效（团中没有空位）
+supply.now.banner,当前: ＋{part}（空位 {n}人）
+supply.now.drum_idle,在战斗的第 {a}・{b}・{c}回合…生效
+supply.now.drum_hot,当前: {now}／{of}（本回合能量 ＋1）
+supply.now.drum,当前: {now}／{of}（下次在 {wait}回合后。第 {turn}回合）
+supply.now.horse_idle,计数的是每个自己回合使用的卡牌张数（回合开始时归 0）
+supply.now.horse_hot,当前: 本回合已使用第 3张（抽了 1张。下次在下回合）
+supply.now.horse,当前: 本回合 {now}／3张（再用 {left}张抽 1张）
+supply.now.crown_one,{name} {now}／{of}次
+supply.now.line,当前: {text}
+supply.now.crown_none,还没有人增加（每人最多 {n}次）
+supply.badge.cap,上限
+supply.badge.plus,＋{part}
+supply.badge.count,{now}／{of}
+supply.chip_title,{grade}　备品「{name}」
+supply.row.short,（团未达到 {n}人，目前未生效）
+supply.row.used,（已用完）
+supply.row.spent,（本回合已经生效过了）
+fitting.odds.part,{grade} {part}
+fitting.sep.dot,・
+fitting.sep.and,和
+fitting.sep.sentence,。
+fitting.from.common,品阶为普通，由 ★1〜★2 的敌人掉落
+fitting.from.good,品阶为良品，由 ★2〜★3 的敌人掉落
+fitting.from.fine,品阶为上等，由 ★3 以上的敌人和精英掉落
+fitting.from.rare,品阶为名品，由 ★4 以上的敌人和精英掉落
+fitting.from.master,品阶为逸品，由中首领掉落（★5 的敌人和精英也极少掉落）
+fitting.grades_tip,本场战斗敌人掉落的改装品阶。敌人越强掉落的品阶越好（★1 为普通，★5 和精英为上等和名品）。能得到哪个，取决于打倒的方式。
+fitting.word,改装
+fitting.grades_head,改装:
+fitting.dropper.unarmed,{faction}（不持装备者）
+fitting.dropper.rare_any,★{n} 以上的敌人（任何势力）
+fitting.dropper.mid,中首领
+fitting.describe,{name}: {text}
+fitting.block.junk,卖品（不能改装到卡牌上）
+fitting.block.vow,不改装之誓
+fitting.block.unplayable,无法改装到不能使用的卡牌上
+fitting.block.ranged,只能改装到远程攻击卡上
+fitting.block.damage,只能改装到有伤害的卡牌上
+fitting.block.block,只能改装到给予格挡的卡牌上
+fitting.block.target,只能改装到选择 1个对象的卡牌上
+fitting.block.short_reach,只能改装到射程 1 或 2 的卡牌上
+fitting.block.single,只能改装到只命中 1次的攻击卡上
+fitting.block.costly,只能改装到费用 1 以上的卡牌上
+fitting.block.technique,无法改装到技巧卡上
+fitting.trade_goods,交易品
+fitting.drop_text.trade,交易品（「{text}」）
+fitting.drop_text.goods,只能卖的物品（「{text}」）
+fitting.drop_short.trade,{name}（交易品・卖价 {price}）
+fitting.drop_short.goods,{name}（只能卖的物品・{grade}・卖价 {price}）
+fitting.drop_short.fitting,{name}（改装・{grade}・卖价 {price}）
+fitting.drop_line,掉落物: {text}　最后打倒必定获得
+fitting.label_for,改装{names}
+fitting.total.whom.hit,对命中的敌人
+fitting.total.whom.guard,对获得格挡的同伴
+fitting.total.whom.self,对自己
+fitting.total.status,{whom}{status} ＋{n}
+fitting.total.draw,抽{n}张
+fitting.total.once_draw,抽{n}张（每场战斗 1次）
+fitting.total.cost_cut,费用 −{n}
+fitting.total.heal_owner,恢复 {n} HP
+fitting.total.guard_sturdy,坚固 ＋{n}
+fitting.total.cleanse,消除 {n}种负面状态
+fitting.total.clear_fatigue,移除 {n}张疲劳
+fitting.total.energy_gain,能量 ＋{n}
+fitting.total.combo_draw,若【连携】抽 {n}张
+fitting.total.fatigue_block,若无疲劳则格挡 {n}
+fitting.total.heal_wounded,HP半数以下时恢复 {n} HP
+fitting.total.far_bonus,对第2位之后的敌人 ＋{n}
+fitting.total.ember_cut,下一张卡费用 −{n}
+fitting.total.fit_kill_draw,打倒时抽 {n}张
+fitting.total.kill_merit,打倒时战功 ＋{n}
+fitting.total.fit_gold,使用时金币 ＋{n}
+fitting.total.fit_kill_block,打倒时全员格挡 {n}
+fitting.total.fit_damage,伤害 ＋{n}
+fitting.total.fit_block,格挡 ＋{n}
+fitting.total.oath_percent,恢复造成 HP 伤害的 {n}%
+fitting.total.tactic_skip,敌人的行动推后 {n} 个
+fitting.total.seal_cut,全员下一张卡费用 −{n}
+fitting.total.discard_pick,丢弃 {n}张手牌
+fitting.total.poison_burst,让毒立即生效 {n}次
+fitting.total.armor_break,碎甲
+fitting.total.piercing,贯穿
+fitting.total.pull_one,向前拉 1格
+fitting.total.push_one,向后推 1格
+fitting.total.ignore_sturdy,无视坚固
+fitting.total.ignore_dodge,无视闪避
+fitting.total.exhaust,废弃
+fitting.total.mark_moved,变为【被移动】
+fitting.total.guard_halve_poison,毒减半
+fitting.total.retain,保留
+fitting.total.twin_hit,以一半再打 1次
+fitting.total.keepsake,成为遗物
+fitting.total.return_once,回到手牌 1次
+fitting.total.sash_block,格挡不消失
+fitting.total.target_all,全体攻击
+fitting.total.finisher,对 HP 在一半以下的敌人 ×{times}
+fitting.total.lasting,格挡的 {n}% 留到下回合
+fitting.total.power,伤害和格挡 ×{times}
+fitting.total.cure,消除{statuses}
+fitting.total.flinch,易使畏缩
+fitting.total.reach,射程 {reach}
+fitting.total.ranged,远程
+fitting.chip_title,{grade}　改装「{name}」
+fitting.chip_text,{text}\n{fit}\n卖价 {price}
+fitting.mark.attack,可装到攻击卡上
+fitting.mark.block,可装到给予格挡的卡牌上
+fitting.mark.any,可装到任何卡牌上
+fitting.mark.ranged,仅限远程攻击
+fitting.mark.short_reach,仅限射程 1 或 2 的卡牌
+fitting.mark.single,仅限只命中 1次的攻击（单发）
+fitting.mark.target,仅限选择 1个对象的卡牌
+fitting.mark.costly,仅限费用 1 以上的卡牌
+fitting.mark.junk,不能改装到卡牌上（卖品）
+goods.chip_title,{grade}　只能卖的物品「{name}」
+goods.chip_text,只能卖的物品（城镇全价，野营为 6成）。\n城镇卖价 {price}\n「{text}」
+trade.parcel,封好的货物
+trade.preview.cheap,便宜: {name}（产地。金币 {price}）
+trade.preview.rate,{name} ×{rate}
+trade.preview.dear,贵: {names}
+trade.note.camp,野营（{part}）
+trade.short.wanted,高价 ×{rate}
+trade.short.rate,×{rate}
+trade.short.later,＋{n}%
+trade.note.wanted,高价收购的城镇 ×{rate}
+trade.note.later,前一张地图的物品 ＋{n}%
+trade.note.rate,本城镇行情 ×{rate}
+trade.origin.dropped,在{map}地图上捡到
+trade.origin.bought,在{map}地图上买的
+trade.block.none,这个城镇不卖交易品
+trade.block.vow,清贫之誓（不买）
+trade.block.full,货物已满（{now}／{of}）
+trade.block.gold,金币不足
+trade.gain.from,（{from}）
+trade.gain.full,交易品: {name}{from}　货物已满。在野营选择卖掉哪个换上，或者卖掉捡到的东西。
+trade.gain,交易品: {name}{from}
+trade.chip.home,交易品（只能卖）。产地: {town}（金币 {price}）
+trade.chip.buyers,高价收购的城镇: {towns}
+trade.chip.title,交易品「{name}」
+trade.codex.summary,交易品。产地 {town}（金币 {price}）
+trade.codex.plain,「{text}」\n\n产地: {town}（可用金币 {price} 购买）\n高价收购的城镇: {buyers}（1.5〜2倍）\n其他城镇的卖价: {range}（每个城镇 ±{spread}%）\n掉落的敌人: {droppers}\n\n最多装 {limit} 个。在前一张地图得到的物品，在下一张地图的城镇，无论在哪卖都贵 1成。
+trade.codex.none,无
+consumable.gain,消耗品: {name}{from}
+consumable.preview,消耗品: {names}
+consumable.block.none,这个城镇没有卖
+consumable.block.sold_out,售罄
+consumable.reroll.first_camp,第一次野营不雇用
+consumable.reroll.not_town,不在城镇
+consumable.reroll.dojo_done,在这个城镇已经不能再学了
+consumable.use_line,使用场合: {place}
+consumable.chip.price,消耗品（用后消失）。城镇卖价 {price}（野营为 6成）
+consumable.chip.stone_price,可以卖（城镇卖价 {price}，野营为 6成）。不能改装
+consumable.chip.title,{grade}　消耗品「{name}」
+consumable.codex.stone_summary,不知道用途的石头。可以卖
+consumable.codex.stone_plain,{text}\n卖价在城镇为 {a}・{b}（野营为 6成）。{flavor}
+consumable.codex.summary,消耗品（{place}）。用后消失　城镇价格 {price}
+consumable.codex.plain,{text}\n{use}\n\n可在城镇商店购买（哪个城镇有卖看地图就知道。常见于{towns}）。宝箱・事件・敌人的货物中偶尔也能得到。\n数量不限。卖价在城镇为 {price}（野营为 6成）。不带到下次挑战。{flavor}
+provision.gold,金币 ＋{n}
+provision.traits,　{traits}
+provision.recruit,{name}（{job} ★{tier}{traits}）加入
+provision.item,获得{name}（{effects}）
+provision.merit,{name}（{job}）战功 ＋{n}
+provision.max_hp,全员最大 HP ＋{n}
+provision.referral,第一场战斗后的野营，雇用候选全员为 ★2 以上
+provision.kept,永久: {text}
+provision.lose_gold,持有金币变为 0
+provision.advance,赢得第一个中首领时的报酬金币没有了
+provision.pouch,道具袋中 {list}
+provision.pouch_times, ×{n}
+repair.unit,每 1 护甲 金币 {n}
+repair.block.vow,立了清贫之誓，所以不能花钱修理。
+repair.step,{name} 护甲 {from} → {to}（金币 {price}）
+repair.tip.debt,※ 会变成欠债
+repair.tip.short,金币不足，从减少比例大的佣兵开始，修够钱的部分（全部的话金币 {n}）。
+repair.tip.camp_cap,在这次野营中，每人最多可修到最大护甲的 {n}%（城镇・休息地可修到满）。
+repair.tip.unit,{unit}（所有地图都一样）。
+repair.merc.now,当前 {now}／最大 {max}。战斗后也保持减少的状态带到下场战斗。
+repair.merc.split,铠甲「{name}」{gear}／{gear_max}，天生 {innate}／{innate_max}（铠甲部分先减少）。
+repair.full,没有减少。
+repair.merc.capped,这次野营只能修到这里（城镇・休息地可修到满）。
+repair.merc.press,按下修理: {step}
+repair.merc.camp_cap,在野营每次最多可修到最大护甲的 {n}%。
+repair.merc.unit,{unit}。
+repair.stash_armor,护甲 {now}／{max}
+repair.stash_where,行李中的铠甲，可在城镇或休息地修理。
+repair.no_gold,金币不足。
+repair.site,修理: 在这里可把护甲修到满（金币 {n}）
+relic.sold,{text}（金币 ＋{n}）
+relic.read.next_map,（这张地图的前方找不到。下一张地图的某处，有崩塌的遗迹）
+relic.read.placed,（地图前方第 {n}段变成了崩塌的遗迹）
+relic.after.lost,从崩塌的遗迹折返了。回头一看，入口的石砌已经塌了。
+relic.after.won,看守不动了。深处的石室里，沉睡着千年前的东西（金币 ＋{n}）。
+relic.after.pick,从石室深处，只能带出 1件（在野营中，从 {n}件里选）。
+relic.after.gone,出来之后，遗迹塌了。再也进不去了。
+heir.name,{name}的{item}
+heir.story.used,{names}用过。
+heir.story.then,，之后
+heir.story.note,{text}。
+heir.note,{name}{place}{how}
+heir.note.place,在{place}
+heir.note.killed,，被{killer}打倒
+heir.note.fell,，倒下了
+heir.note.day,。那是踏上旅途第 {n}天的事
+heir.fallen_note,遗物「{name}」{state}
+heir.bearer,{name}带着{owner}的遗物（{item}）战斗到了最后。
+market.text.goods,只能卖的物品。「{text}」
+market.text.consumable,消耗品。{text}（{use}）
+market.preview.premium,高价收购: {name}（卖价 1.5倍）
+market.preview.sale_part,{kind} {n}
+market.preview.sale,特价品（{part}折扣）: {kinds}
+market.preview.junk,店的角落里，有 1件破烂。{stir}
+grade.tile,{name}（{grade}）
+trade.range,{low}〜{high}
+repair.unit_half,每 1 护甲 金币 {n}（准备工作使其减半）
+supply.generals_baton.name,将领的调度
+supply.generals_baton.text,每回合 1次，可让 1张手牌仅在该回合费用变为 0
+supply.generals_baton.flavor,敌将的指挥棒。一挥，士兵就毫不犹豫地行动。
+supply.stolen_crown.name,夺来的冠
+supply.stolen_crown.text,选择 1个精英的冠，戴到团中 1人头上。该佣兵在倒下之前拥有冠的力量
+supply.stolen_crown.flavor,擦掉血，还会发光。
+supply.enemy_head.name,敌将的首级
+supply.enemy_head.text,战斗开始时，人类敌人全员虚弱 2。可在城镇商店以金币 500 卖出
+supply.enemy_head.flavor,趁烂之前卖掉，还是烂了也要高举。
+supply.locked_chest.name,上锁的军资箱
+supply.locked_chest.text,赢得 5场战斗后打开。内有金币 300 和逸品装备 1件
+supply.locked_chest.flavor,每赢一次，生锈的扣件就松一点。
+supply.war_purse.name,敌将的钱袋
+supply.war_purse.text,战斗中可用金币购买 1 能量（每回合最多 2次）。价格从 10 起，每买一次涨 10（每场战斗重置为 10）
+supply.war_purse.flavor,敌将的钱包，还很沉。
+supply.saving_glass.name,积蓄沙漏
+supply.saving_glass.text,把剩余的能量带到下回合（最多 3）。带过去的回合，多抽 1张卡牌
+supply.saving_glass.flavor,别急。等沙子落完。
+supply.now.war_chest,当前: 已赢战斗 {now}／{of}
+supply.now.head_bag,首级: {n}（战斗开始时，全员格挡 ＋{block}）
+supply.badge.heads,{n}
+supply.now.crown_worn,当前: {name}戴着冠「{crown}」
+supply.now.crown_waiting,当前: 还没给任何人戴上（在野营中选择）
+supply.now.crown_lost,当前: 冠已失去（戴冠的佣兵已经不在了）
+supply.old_survey.name,旧测量图
+supply.old_survey.text,每次进入地图，获得 1条捷径
+item.sep.dot,・
+item.skill.pierce,【贯穿】
+item.skill.rush_front,冲到最前
+item.skill.rebuild_fence,以满 HP 重建 1个损坏的栅栏（没有的话放置 1个 HP {n} 的栅栏）
+item.skill.cleanse,消除我方全员的{statuses}
+item.skill.poison_double,敌人全员的毒变为 2倍
+item.skill.scaled,（随★增长）
+item.nameless_blade.name,无名骑士的长剑
+item.nameless_blade.perk_text,此佣兵每打倒一个敌人，能量 ＋1（每回合最多 2次）
+item.nameless_blade.skill.name,三段斩
+item.nameless_blade.flavor,剑鞘上没有纹章。谁都不知道主人的名字，所以成了我们的东西。
+item.ambush_dagger.name,暗袭短剑
+item.ambush_dagger.perk_text,此佣兵的卡牌总能满足【背后】
+item.ambush_dagger.skill.name,暗袭
+item.ambush_dagger.flavor,为了不让刀刃反光，涂着煤灰。用在谁的活儿上，决定不问了。
+item.castle_mallet.name,城堡木匠的大锤
+item.castle_mallet.perk_text,此佣兵放置的栅栏・陷阱・火药桶・攻城兵器的数值 2倍
+item.castle_mallet.skill.name,重建
+item.castle_mallet.flavor,建了三座城、拆了两座的木匠的东西。据说两件事都是用这把锤做的。
+item.unfallen_banner.name,不落之旗
+item.unfallen_banner.perk_text,此佣兵存活期间，同伴受到致命一击时以 HP 1 撑住（每场战斗全团 1次。对自己也有效）
+item.unfallen_banner.skill.name,聚于旗下
+item.unfallen_banner.flavor,没有人见过这面旗落地。虽然旗手倒下了好几个。
+item.charge_lance.name,突击旗骑枪
+item.charge_lance.perk_text,通过换位向前的回合，此佣兵的攻击伤害 2倍
+item.charge_lance.skill.name,冲锋
+item.charge_lance.flavor,枪尖的小旗破风作响。听到那声音的敌人，大多来不及逃。
+item.siege_crossbow.name,破城弩
+item.siege_crossbow.perk_text,此佣兵的攻击全部为【碎甲】
+item.siege_crossbow.skill.name,射城门
+item.siege_crossbow.flavor,一个人绞弦很费劲。不过值得。
+item.viper_fang.name,毒蛇之牙
+item.viper_fang.perk_text,被此佣兵施毒的敌人，在本场战斗期间毒不会减少
+item.viper_fang.skill.name,催毒
+item.viper_fang.flavor,柄上嵌着真正的蛇牙。握着的手倒有点发抖。
+item.mirror_mail.name,映身锁子甲
+item.mirror_mail.perk_text,从敌人那里受到异常状态（毒・虚弱・易伤・脆化・昏迷）时，也对该敌人施加同样的状态
+item.mirror_mail.skill.name,由你承受
+item.mirror_mail.flavor,擦亮的环扣映出对方的脸。映出的脸，大多是铁青的。
+fitting.block.multi,只能改装到命中 2次以上的攻击（连击）卡上
+fitting.block.x,只能改装到费用 X 的卡牌上
+fitting.block.exhaust,只能改装到废弃卡上
+fitting.mark.multi,仅限命中 2次以上的攻击（连击）
+fitting.mark.x,仅限费用 X 的卡牌
+fitting.mark.exhaust,仅限废弃卡
+fitting.tag.attack,【攻击】
+fitting.tag.block,【格挡】
+fitting.tag.multi,【连击】
+fitting.tag.single,【单发】
+fitting.tag.ranged,【远程】
+fitting.tag.x,【X】
+fitting.tag.exhaust,【废弃】
+fitting.tag.any,【任意】
+fitting.total.hits,命中次数 ＋{n}
+fitting.total.x_plus,X ＋{n}
+fitting.total.block_all,全员格挡 ＋{n}
+fitting.total.heal_percent,恢复最大 HP 的 {n}%
+fitting.total.innate,【天赋】
+fitting.total.shield_break,【碎盾】
+fitting.total.pull_front,拉到最前
+fitting.total.force_flinch,必定使蓄力中的敌人畏缩
+fitting.total.fit_twice,生效 2次（第 2次减半）
+fitting.total.no_exhaust,不再被废弃
+fitting.total.power_damage,伤害 ×{times}
+fitting.total.power_block,格挡 ×{times}
+fitting.total.first_card,若为回合第一张卡 ×{times}
+fitting.total.self_cure,消除自身的{statuses}
+fitting.total.self_cure_all,消除自身全部负面状态
+card.rule.x_plus,X ＋{n}
+card.rule.fit_twice,生效 2次（第 2次减半。每回合最多1次）
+card.rule.x_plus_once,X ＋{n}（每场战斗最多1次）
+card.line.pierce_first,第一发贯穿
+card.line.twin_half,最后一发伤害减半
+fitting.total.pierce_first,第一发贯穿
+fitting.total.twin_half,第 2发伤害减半
+fitting.total.x_plus_once,X ＋{n}（每场战斗 1次）
+item.weight.light,轻
+item.weight.medium,中
+item.weight.heavy,重
+item.weight.tag,［{w}］
+item.weight.only_light,轻甲任何职系都能穿
+item.weight.only_medium,中甲仅限盾・枪・工兵职系
+item.weight.only_heavy,重甲仅限盾职系
+item.fx.weight,{who}
+item.loot.worn_tip,不打碎护甲就打倒，可得到状态良好的装备
+item.loot.worn,护甲 {now}／{max}
+pouch.pc_bandage.name,绷带
+pouch.pc_bandage.text,恢复 1名同伴 8 HP，并消除流血
+pouch.pc_jerky.name,肉干
+pouch.pc_jerky.text,恢复我方全员 3 HP
+pouch.pc_splint.name,夹板
+pouch.pc_splint.text,给 1名同伴 12格挡
+pouch.pc_knife.name,飞刀
+pouch.pc_knife.text,对任意 1个敌人造成 10伤害
+pouch.pc_stone.name,投石
+pouch.pc_stone.text,对 1个敌人造成 6伤害和昏倒 2
+pouch.pc_sand.name,沙袋
+pouch.pc_sand.text,对 1个敌人施加虚弱 2
+pouch.pc_liquor.name,烈酒
+pouch.pc_liquor.text,本回合，1名同伴的攻击伤害 ＋5
+pouch.pc_arrows.name,一束箭
+pouch.pc_arrows.text,手牌中加入 3张【箭】（有弓职系同伴时为 4张）。主人为弓佣兵或最前者
+pouch.pc_tourniquet.name,止血带
+pouch.pc_tourniquet.text,消除 1名同伴的流血，斗志 1
+pouch.pc_poultice.name,草药膏
+pouch.pc_poultice.text,消除 1名同伴的毒，恢复 4 HP
+pouch.pc_rivets.name,铆钉与皮绳
+pouch.pc_rivets.text,修复 1名同伴 10 护甲（至最大护甲）
+pouch.pc_whet.name,磨粉
+pouch.pc_whet.text,本回合，1名同伴的攻击变为【碎甲】
+pouch.pc_hook.name,带钩绳索
+pouch.pc_hook.text,把 1个敌人拉到最前（变为【被移动】）
+pouch.pc_smoke.name,烟雾袋
+pouch.pc_smoke.text,我方全员闪避 1
+pouch.pc_bomb.name,火药弹
+pouch.pc_bomb.text,对 1个敌人造成 8伤害，两侧 4（引爆火药桶）
+pouch.pc_shield.name,弃盾
+pouch.pc_shield.text,给 1名同伴 6格挡（盾职系为 10）。下次敌人的回合，对该同伴两侧的攻击由该同伴承担
+pouch.pc_stakes.name,一捆木桩
+pouch.pc_stakes.text,放置栅栏（HP 10。有工兵职系同伴时 HP 14）
+pouch.pc_soot.name,煤粉
+pouch.pc_soot.text,1名同伴隐藏（无赖职系的话，再加闪避 1）
+pouch.pc_salts.name,提神药
+pouch.pc_salts.text,消除 1名同伴的全部负面状态
+pouch.pc_whistle.name,信号哨
+pouch.pc_whistle.text,抽 2张
+pouch.pc_keg.name,小火药桶
+pouch.pc_keg.text,给任意 1个敌人附着火药桶（爆炸时对该敌人和两侧造成 12伤害）
+pouch.pc_net.name,铁链网
+pouch.pc_net.text,对 1个敌人施加束缚（对首领头目无效）
+pouch.pc_venom_jar.name,毒烟壶
+pouch.pc_venom_jar.text,敌人全员毒 3
+pouch.pc_mead.name,黑蜂蜜酒
+pouch.pc_mead.text,能量 ＋2。下个自己的回合，能量 −1
+pouch.pc_holy.name,圣水
+pouch.pc_holy.text,恢复 1名同伴 12 HP，斗志 2
+pouch.pc_prayer.name,祈祷符
+pouch.pc_prayer.text,本场战斗仅 1次，让倒下的同伴以 HP 1 撑住
+pouch.label,道具袋
+pouch.tip_out,道具袋: 战斗中不需能量即可使用的物品（最多 3个）。这里无法使用。按下或右键点击可「出售／丢弃」
+pouch.tip_battle,按下使用（不需能量）。需选对象的，按下后再选。右键点击取消
+pouch.empty,道具袋空位
+pouch.chip.title,［{grade}］{name}（道具袋）
+pouch.chip.use,在战斗中，不需能量即可使用
+pouch.chip.price,在城镇出售得金币 {price}
+pouch.block.full,道具袋已满（最多 3个）
+pouch.full.title,道具袋已满
+pouch.full.new_head,新获得的物品
+pouch.full.held_head,道具袋（最多 {n}个）已满。和哪个替换？
+pouch.full.use,使用（{who}）
+pouch.full.use_none,使用（没有受伤的人）
+pouch.full.use_all,使用（全员）
+pouch.full.use_tip,现在在这里使用，把新物品放进空出的位置（仅限恢复 HP 的物品）。单人用的给 HP 比例最低的佣兵
+pouch.full.give_up,放弃
+pouch.full.swap,丢弃并替换
+pouch.drop.text,丢弃{name}（{text}）？
+pouch.drop.yes,丢弃
+pouch.drop.no,取消
+pouch.drop.sell,出售（金币 {price}）
+pouch.msg.busy,选牌途中无法使用道具袋
+pouch.msg.pick_ally,{name}: 按下使用的同伴（右键点击取消）
+pouch.msg.pick_enemy,{name}: 按下使用的敌人（右键点击取消）
+pouch.log.use,使用了道具袋中的 {name}{who}
+pouch.log.to,（对{name}）
+pouch.card.title,道具袋
+pouch.after.gain,把 {name} 放进了道具袋
+pouch.after.full,道具袋已满，把 {name} 留下了
+pouch.chest_note,放进了道具袋（在战斗中，不需能量即可使用）
+pouch.store.row,{name}（道具袋）\n{price}
+pouch.store.info,{name}（道具袋）: {text}。在战斗中，不需能量即可使用。{why}
+item.wield.tag,［{line}］
+item.wield.only,只有{line}职系才能持有
+item.wield.party_none,团中没有能持有此武器的人（可以出售）
+item.kind_name.special,特殊
+item.fx.special,特殊: 谁都能持有（无数值）
+item.fx.bonus_damage,伤害再 ＋{n}
+item.cracked_blade.perk_text,每场战斗，第一次攻击 ＋6
+item.chase_spear.perk_text,用自己的卡牌移动敌人时，抽 1张
+item.poison_quiver.perk_text,【箭】命中时毒 1
+item.throwing_knives.perk_text,攻击能打到任何敌人
+item.backstab_dagger.perk_text,用【背后】攻击时，抽 1张
+item.knight_awl.perk_text,此佣兵的攻击全部为【碎甲】
+item.wp_rust_dagger.perk_text,对命中的敌人施加流血 2
+item.calc.first_strike,（第一次攻击）
+item.calc.bonus,（加成）
+item.pole_spear.name,长柄枪
+item.pole_spear.flavor,只有枪柄很长。枪尖虽小，从队列后两位也能够到。
+item.bamboo_spear.name,竹枪
+item.bamboo_spear.flavor,砍下村里的竹子，烧硬了尖端。便宜，但刺中了也很疼。
+item.hooked_pike.name,带钩长枪
+item.hooked_pike.flavor,枪尖根部有朝内弯的钩子。钩住，从队列里拖出来。
+item.split_axe.name,劈柴斧
+item.split_axe.flavor,劈柴用的楔形斧。铠甲的接缝，也像木纹一样能劈开。
+item.split_axe.perk_text,用此武器的攻击劈尽护甲时，抽 1张
+item.layered_axe.name,叠刃斧
+item.layered_axe.flavor,把两片刃叠在一起锻造。咬合的刃会削磨对方的刃。
+item.layered_axe.perk_text,给敌人施加卷刃时，＋1
+item.armor_splitter.name,劈甲大斧
+item.armor_splitter.flavor,用来劈开板甲的厚重半月形刃。不适合砍树。
+item.armor_splitter.skill.name,劈甲
+item.earth_splitter.name,裂地
+item.earth_splitter.flavor,古国遗迹出土的、双手都几乎举不起来的刃。一劈下去，地面就裂开。
+item.earth_splitter.skill.name,地裂
+item.wood_shield.name,木盾
+item.wood_shield.flavor,只是把木板排起来用皮固定。挡几下就会裂。
+item.round_shield.name,圆盾
+item.round_shield.flavor,装着铁边的圆盾。很轻，朝哪里都行。
+item.boss_shield.name,凸盾
+item.boss_shield.flavor,正中间尖尖地突出。借着挡下的势头，直接还到对方脸上。
+item.boss_shield.perk_text,在最前受到攻击时，对该敌人施加昏倒 1
+item.captain_sword.name,队长之剑
+item.captain_sword.flavor,金色护手和红色流苏。是举起来发号令的剑，但锋利度也可靠。
+item.captain_sword.skill.name,四连斩
+item.mallet.name,木槌
+item.mallet.flavor,打桩用的木槌。头骨也能像木桩一样被敲裂。
+item.carpenter_hammer.name,木匠的铁锤
+item.carpenter_hammer.flavor,带拔钉器的铁锤。钉栅栏用它，打敌人也用它。
+item.ram_head.name,攻城槌头
+item.ram_head.flavor,把攻破城门的攻城槌的铁头卸下来，装上了柄。
+item.ram_head.skill.name,攻城准备
+item.cond.own_moved.0,对本回合被自己卡牌移动的敌人
+item.cond.own_moved.1,（自己移动的）
+item.skill.whom.front2,对前方 2个敌人
+item.skill.bare_plus,对【无防护】的敌人每一发 ＋{n}
+item.skill.break_double,对格挡和护甲 2倍
+item.skill.halve_guard,使 1个敌人的护甲和格挡减半
+item.skill.siege_up,有兵器的话，提升其中 1个 1层

@@ -1,0 +1,11 @@
+key,zh
+map_pin.pinned,◆ 已钉住
+map_view.back,返回
+map_view.back_tip,关闭地图，回到原来的画面（也可按 Esc）
+map_view.note,只供查看的地图。按下目的地，右边会显示详情。前进请从野营的「打开地图」进行。
+map_pin.pinned_tip,这个目的地已钉在右栏。光标移到其他目的地也不会变。
+map_pin.go,前往这里
+map_pin.go_shortcut,走捷径前往
+map_pin.close_tip,取消钉住（再按一次同一目的地・按地图空白处 也可）
+map_pin.msg.look,只是查看。按×或空白处取消钉住。现在无法前往这里。
+map_pin.msg.shortcut,用捷径就能去。按「走捷径前往」前进。

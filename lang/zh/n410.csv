@@ -1,0 +1,68 @@
+key,zh
+card.nb_trail.name,兽道
+card.nb_secret_keg.name,珍藏的桶
+card.nb_last_stab.name,余韵一刺
+card.nb_pilfer.name,顺手牵羊
+notable.elsa.title,猎头领
+notable.elsa.power,山之法则
+notable.elsa.power_text,优点: 战斗开始时，在最前敌人的格子和其后的格子，放置捕兽夹（触发时 10伤害・束缚 1）。本人陷阱伤害 ＋6\n缺点: 讨厌人。最大 HP 0.6倍。不持有攻击卡（去掉基本卡中的攻击）
+notable.elsa.about,熊和狼，都不知道这个女人的陷阱在哪。知道的时候，已经晚了。
+notable.elsa.condition,任何城镇
+notable.elsa.hint,据说有个带着陷阱气味的女人
+notable.elsa.lines.hire,走路看着脚下。我的陷阱，不分敌我
+notable.elsa.lines.promote,比起山里的野兽，人更容易上钩呢
+notable.elsa.lines.ally_fall,……所以，我讨厌成群结队
+notable.elsa.lines.fall,这次，是我上钩了吗
+notable.klaus.title,独耳的
+notable.klaus.power,火药狂
+notable.klaus.power_text,优点: 本人附着的火药桶爆炸伤害 1.6倍。战斗开始时，手牌中加入 1张「火药桶」（仅限该战斗・费用 0・废弃）\n缺点: 每次本人附着的桶爆炸，本人也受到 4伤害（可用格挡防御）
+notable.klaus.about,左耳，年轻时留给了桶。右耳，也差不多快不行了。
+notable.klaus.condition,第 2张地图起的城镇
+notable.klaus.hint,酒馆后面，时不时有东西爆炸
+notable.klaus.lines.hire,什么？听不见。……雇我？好，热闹地干吧
+notable.klaus.lines.promote,给我更大的桶
+notable.klaus.lines.ally_fall,……抱歉。太近了吗
+notable.klaus.lines.fall,最后一个桶……是我自己，附上了啊
+notable.nina.title,无影的
+notable.nina.power,无影
+notable.nina.power_text,优点: 战斗开始时，获得隐藏 2。从【背后】造成的伤害 1.7倍\n缺点: 非【背后】攻击伤害 0.5倍。未隐藏时受到的伤害 1.5倍
+notable.nina.about,听过名字的人很多。见过脸还活着的人很少。
+notable.nina.condition,第 2张地图起的城镇
+notable.nina.hint,据说有个没人见过脸的女人
+notable.nina.lines.hire,钱先付。脸，最好别看
+notable.nina.lines.promote,影子，又浓了一点
+notable.nina.lines.ally_fall,站在前面，就会这样
+notable.nina.lines.fall,……脸，被看到了
+notable.benno.title,七指的
+notable.benno.power,偷窃癖
+notable.benno.power_text,优点: 在团期间，赢得战斗后，除契约金外另带回契约金的 20%。每次进入城镇，免费从店里带回 1件商品（最便宜的）\n缺点: 手脚不干净。每次进入城镇，团的金币消失 1成
+notable.benno.about,少一根手指，是因为以前失手了。即便如此，手比谁都快。
+notable.benno.condition,任何城镇
+notable.benno.hint,据说有个让钱包变轻的酒馆
+notable.benno.lines.hire,肯雇我吗。那，这个还给你
+notable.benno.lines.promote,手指不够，也能往上爬嘛
+notable.benno.lines.ally_fall,他的钱包……不，没什么
+notable.benno.lines.fall,最后，被偷走了啊
+n410.twin_leave.anselm,一个人，连一个人的份都算不上。……再见
+n410.twin_leave.abel,没有他的团，我待不下去
+n410.after.twin_left,{name}失去了搭档，离开了团
+n410.calc.first_turns,最初 {n}回合
+n410.calc.not_zero_cost,费用 0 的卡牌除外
+n410.calc.vs_dragon_leader,若为龙或头目
+n410.calc.vs_risen_undead,若为不死者，或曾倒下过的敌人
+n410.calc.party_faction,{name}势力的敌人
+n410.calc.in_debt,团处于赤字期间
+n410.calc.proven,已成真货
+n410.calc.unproven,成为真货之前
+n410.calc.off_faction,非人类・盗贼・黑旗的敌人
+n410.calc.not_undead,非不死者的敌人
+n410.calc.both_twins,两人都活着期间
+n410.calc.crowd,敌人 3个以上
+n410.calc.not_behind,非【背后】的攻击
+n410.log.start_traps,{name}事先设下了 {n}个捕兽夹
+n410.log.keg_self,{name}也被爆炸的桶伤了 {n}
+n410.card.lifted,本诺的手癖
+n410.after.lifted,{name}不知从哪带回了 {gold}（契约金的 {percent}%）
+n410.benno.heading,本诺的手癖
+n410.benno.town_loss,进入城镇后，团的金币少了 {gold}（{name}的手癖）
+n410.benno.town_take,{name}从店里带回了「{item}」（免费）
