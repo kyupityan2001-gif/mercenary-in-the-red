@@ -1461,7 +1461,7 @@ func _refresh_cards() -> void:
 
 
 
-const CARD_LIMIT:= 8
+const CARD_LIMIT:= 9
 
 var cap_pending: Array = []
 

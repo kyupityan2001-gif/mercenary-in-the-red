@@ -2419,6 +2419,8 @@ func mend_gear(entry: Dictionary, new_id: String) -> void:
 	_mark_rest(RestSite.MEND)
 	var who: Merc = entry.get("merc")
 	Run.report = L.t("camp.report.mended", { "who": L.t("camp.report.mended_who", { "name": MercTypes.shown_name(who.display_name) }) if who != null else L.t("camp.report.mended_stash"), "item": Equipment.item_name(old_id), "new_item": Equipment.item_name(new_id) })
+	if who != null and not who.can_wear(new_id):
+		Run.report += L.t("camp.report.mended_unequipped", { "name": MercTypes.shown_name(who.display_name), "why": Equipment.wear_block_text(new_id) })
 	rest_note = Run.report
 	Sfx.play("equip")
 	close_rest_pick(false)
@@ -8180,6 +8182,8 @@ func fit(merc: Merc, card_path: String, index: int, overwrite: int = -1) -> bool
 
 	if merc.undead or Fittings.blocked_reason(id, load(card_path) as CardData, fittings_on(merc, card_path)) != "":
 		return false
+	if Fittings.merc_blocked_reason(id, merc) != "":
+		return false
 
 	if overwrite == 1 and merc.second_fitting_on(card_path) != "":
 		merc.fittings[Fittings.key_of(card_path) + Merc.SECOND_FITTING] = id
@@ -11672,6 +11676,8 @@ func _fill_fitted_list() -> void:
 func _make_fit_card(merc: Merc, card_path: String, chosen: String) -> Control:
 	var base:= load(card_path) as CardData
 	var reason:= L.t("dead452.block.fit") if merc.undead else Fittings.blocked_reason(chosen, base, fittings_on(merc, card_path))
+	if reason == "":
+		reason = Fittings.merc_blocked_reason(chosen, merc)
 	var now: CardData = merc.card_data(card_path)
 	var shown_damage:= merc.card_damage(now) + merc.weapon_stat("damage") + merc.bonus_damage if now.damage > 0 else -1
 	var shown_block:= func(value: int) -> int: return now.scaled(value, merc.card_tier()) + merc.weapon_stat("block")

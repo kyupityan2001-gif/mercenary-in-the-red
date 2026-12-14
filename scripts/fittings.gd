@@ -681,7 +681,21 @@ static func tag(id: String) -> String:
 
 static func after_fit(merc: Merc, card_path: String, id: String) -> void:
 	if id == "keepsake_cord" and merc != null and merc.cards.has(card_path):
-		merc.cards[card_path] = int(merc.cards[card_path]) + 1
+		# 写しは「覚えたカード」として残す。持ち札を作り直したとき（出来事でカードを覚えたときなど）に消えないように
+		var card_id:= card_path.get_file().get_basename()
+		if Paths.card_path(card_id) == card_path:
+			merc.learned.append(card_id)
+			merc.refresh_cards()
+		else:
+			merc.cards[card_path] = int(merc.cards[card_path]) + 1
+
+
+# 傭兵によって付けられないとき、その理由（付けられるなら ""）。
+# 形見の紐は持ち札を1枚増やすので、持ち札が上限のときは付けられない。
+static func merc_blocked_reason(id: String, merc: Merc) -> String:
+	if id == "keepsake_cord" and merc != null and merc.card_count() >= Merc.CARD_LIMIT:
+		return L.t("fitting.block.deck_full", { "limit": Merc.CARD_LIMIT })
+	return ""
 
 
 
@@ -836,8 +850,9 @@ static func applied(card: CardData, id: String) -> CardData:
 		"orc_warpaint":
 			copy.power_damage = 150
 		"goblin_dart":
-			copy.hit_statuses["poison"] = copy.hit_statuses.get("poison", 0) + 2
-			_flat(copy, "hit_statuses:poison", 2)
+			# 並の吹き矢は毒 1。良品の「毒の小瓶」（毒 2）と差をつける
+			copy.hit_statuses["poison"] = copy.hit_statuses.get("poison", 0) + 1
+			_flat(copy, "hit_statuses:poison", 1)
 
 
 		"troll_blood":

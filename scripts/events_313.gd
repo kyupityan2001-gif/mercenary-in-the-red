@@ -320,11 +320,11 @@ static func card_block(choice: Dictionary, context: Dictionary) -> String:
 
 
 
-static func random_fitting(grade: String, card: CardData) -> String:
+static func random_fitting(grade: String, card: CardData, merc: Merc = null) -> String:
 	if card == null:
 		return ""
 	var pool: Array = Fittings.FITTINGS.keys().filter(func(id): return Fittings.grade_of(id) == grade and Fittings.circulates(id) \
-		and not Fittings.is_junk(id) and Fittings.blocked_reason(id, card) == "")
+		and not Fittings.is_junk(id) and Fittings.blocked_reason(id, card) == "" and Fittings.merc_blocked_reason(id, merc) == "")
 	return pool.pick_random() if not pool.is_empty() else ""
 
 
@@ -918,7 +918,7 @@ static func apply(effect: Dictionary, context: Dictionary, notes: PackedStringAr
 				var merc: Merc = slot[0]
 				if merc.fitting_on(slot[1]) != "":
 					continue
-				var fit:= random_fitting(effect["grade"], merc.card_data(slot[1]))
+				var fit:= random_fitting(effect["grade"], merc.card_data(slot[1]), merc)
 				if fit == "":
 					continue
 				fit_onto(merc, slot[1], fit)
@@ -927,7 +927,7 @@ static func apply(effect: Dictionary, context: Dictionary, notes: PackedStringAr
 		"fit_card":
 			var entry = context.get("card")
 			if entry != null and entry.has("path"):
-				var fit:= random_fitting(effect["grade"], entry["merc"].card_data(entry["path"]))
+				var fit:= random_fitting(effect["grade"], entry["merc"].card_data(entry["path"]), entry["merc"])
 				if fit != "":
 					fit_onto(entry["merc"], entry["path"], fit)
 					notes.append(L.t("e313.note.fitted", { "name": MercTypes.shown_name(entry["merc"].display_name), "card": entry_name(entry), "fitting": Fittings.fitting_name(fit) }))

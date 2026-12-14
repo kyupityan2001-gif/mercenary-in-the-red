@@ -5038,6 +5038,12 @@ func _path_tech_hits(card: CardData, user: Merc, target: Enemy, reach: int, resu
 			force_pierce = turn_pierce
 			hit_sound = _extra_hit(card, user, scatter_last, reach, 1.0, results, hit_sound)
 			force_pierce = false
+			# 散らし射ちのような「当たるたびに敵を選び直す」攻撃も、当てた敵に1回ごとの状態（毒の小瓶など）を付ける
+			if not card.hit_statuses.is_empty() and scatter_last != null and not scatter_last.is_dead():
+				for id in card.hit_statuses:
+					scatter_last.add_status(id, card.st("hit_statuses", id, user.card_tier()) + (_poison_bonus(user) if id == "poison" else 0))
+				if _view_of(scatter_last) not in debuffed:
+					debuffed.append(_view_of(scatter_last))
 			if turn_pierce:
 				pierce_used = true
 				_flash_supply("turn_first_pierce")

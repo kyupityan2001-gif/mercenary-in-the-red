@@ -353,8 +353,13 @@ static func mend(entry: Dictionary, new_id: String, node: Dictionary = {}) -> bo
 		if merc not in Battle.party or merc.slot_item(slot) != id or mend_item_block(id, Heirlooms.of_merc(merc, slot) >= 0, merc.gear_locked(slot)) != "":
 			return false
 
-		merc.equip(new_id)
 		merc.set_heir(slot, -1)
+		if merc.can_wear(new_id):
+			merc.equip(new_id)
+		else:
+			# 打ち直して重さ（武器なら種類）が変わり、この傭兵には装備できなくなったら、外して荷物に入れる
+			merc.unequip(slot)
+			Repair.stash_put(new_id)
 	else:
 		var index: int = entry.get("index", -1)
 		if index < 0 or index >= Run.stash.size() or Run.stash[index] != id or mend_item_block(id, Heirlooms.stash_index(index) >= 0) != "":

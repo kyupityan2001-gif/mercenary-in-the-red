@@ -149,7 +149,12 @@ static func forge_all() -> int:
 			var up:= Equipment.forged(id)
 			if up == "":
 				continue
-			merc.equip(up, merc.armor_wear if slot == Equipment.ARMOR else 0)
+			if merc.can_wear(up):
+				merc.equip(up, merc.armor_wear if slot == Equipment.ARMOR else 0)
+			else:
+				# 上の等級になって、この傭兵には装備できなくなったら、外して荷物に入れる
+				merc.unequip(slot)
+				Repair.stash_put(up)
 			Records.note_relic(up)
 			Run.forged.append(up)
 			count += 1
