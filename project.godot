@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="傭兵団、本日も赤字"
-config/version="T1.8"
+config/version="T1.5"
 run/main_scene="res://title.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Godot/app_userdata/Card Battle"

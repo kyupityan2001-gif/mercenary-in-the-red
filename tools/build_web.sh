@@ -6,7 +6,7 @@
 # 3) zip にまとめる
 set -euo pipefail
 cd "$(dirname "$0")/.."
-VERSION="${1:-T1.8}"
+VERSION="${1:-T1.5}"
 OUT=build/web
 mkdir -p "$OUT"
 # 書き出し設定は git に入れていないので、無ければ控えから作る
