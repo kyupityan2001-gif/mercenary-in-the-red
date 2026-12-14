@@ -1790,7 +1790,12 @@ func _merc_pick_row() -> HFlowContainer:
 	row.alignment = FlowContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("h_separation", 8)
 	row.add_theme_constant_override("v_separation", 8)
+	# Room for 3 cards a line, so 5-6 mercs take 2 lines and fit on screen.
+	row.custom_minimum_size.x = MERC_PICK_COLUMNS * (MercPick.WIDTH + 8) - 8
 	return row
+
+
+const MERC_PICK_COLUMNS:= 3
 
 
 func _merc_pick_sound(button: Button) -> void:
