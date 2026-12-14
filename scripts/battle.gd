@@ -15883,7 +15883,15 @@ func _merc_top_reserve() -> int:
 
 
 func _swap_lift() -> float:
-	return SWAP_HIT.y / 2.0 - SWAP_BELOW
+	return SWAP_HIT.y / 2.0 - SWAP_BELOW + _stacked_bar_lift()
+
+
+# 賭け試合・友人戦は HP が名前より上にあるので、入れ替えのボタンも HP の高さまで上げる
+func _stacked_bar_lift() -> float:
+	if not contract.has("bet2") or compact:
+		return 0.0
+	var bars: int = CombatantView.ARMOR_BAR_HEIGHT.x + CombatantView.ROW_GAP + CombatantView.HP_BAR_HEIGHT.x
+	return float(CombatantView.INFO_HEIGHT - bars - CombatantView.ROW_GAP)
 
 
 
@@ -15906,6 +15914,7 @@ func _make_combatant_view(who: Combatant, show_intent: bool) -> CombatantView:
 	view.field_height = field_height_px
 	view.merc_reserve = merc_reserve_px
 	view.link_gap = view_gap
+	view.stacked = contract.has("bet2")
 	view.setup(who, show_intent, compact)
 
 	view.tooltip_requested.connect(_show_tooltip.bind(true))

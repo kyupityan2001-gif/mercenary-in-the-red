@@ -207,6 +207,9 @@ var mark_chips: Array = []
 var flee_button: Button
 
 var cell_width:= 0
+# 賭け試合・友人戦の並び：絵のすぐ下にHP、その下に状態（バフ・デバフ）、名前は一番下
+var stacked:= false
+var status_rows_max:= 2
 
 var link_gap:= 0
 
@@ -838,9 +841,49 @@ func setup(p_combatant: Combatant, show_intent: bool, p_compact: bool = false) -
 		flee_button.visible = false
 		body.add_child(flee_button)
 
+	if stacked and not compact:
+		_stack_rows(info)
 	_update_frame()
 
 
+# 賭け試合・友人戦：絵とHPのあいだの隙間をなくす。
+# 並び：絵 → 装甲・HP → 状態（バフ・デバフ・ブロック）→ 名前 → 職
+# 状態は絵の足もとに重ねず、HPのすぐ下の1段に出す
+func _stack_rows(info: VBoxContainer) -> void:
+	var name_row: Control = info.get_node_or_null("NameRow")
+	var marks_row: Control = info.get_node_or_null("MarksZone")
+	var armor_row: Control = info.get_node_or_null("ArmorRow")
+	var hp_row: Control = info.get_node_or_null("HpRow")
+	if name_row == null or marks_row == null or hp_row == null:
+		return
+	var one_row: int = _font(30, 26)
+	var status_height: int = one_row
+	var has_marks:= mark_chips.any(func(mark): return is_instance_valid(mark))
+	if not has_marks:
+		status_height = int(marks_row.custom_minimum_size.y)
+		marks_row.custom_minimum_size.y = 0
+		marks_row.visible = false
+	elif combatant is Enemy and name_row.custom_minimum_size.y - one_row >= _font(26, 22):
+		name_row.custom_minimum_size.y -= one_row
+	else:
+		status_height = mini(one_row, int(marks_row.custom_minimum_size.y) / 2)
+		marks_row.custom_minimum_size.y -= status_height
+	if status_zone != null and is_instance_valid(status_zone):
+		art_zone.remove_child(status_zone)
+		status_zone.alignment = BoxContainer.ALIGNMENT_BEGIN
+		status_zone.z_index = 0
+		var status_fixed:= _fixed_row("StatusRow", status_height, status_zone)
+		status_fixed.clip_contents = false
+		status_zone = null
+		status_room = 0.0
+		info.add_child(status_fixed)
+		var at:= 0
+		if armor_row != null:
+			info.move_child(armor_row, at)
+			at += 1
+		info.move_child(hp_row, at)
+		info.move_child(status_fixed, at + 1)
+	status_rows_max = maxi(1, floori((status_height + 3) / 27.0))
 
 
 
@@ -946,7 +989,7 @@ func _cap_status_rows() -> void:
 		if used > 0.0 and used + gap + w > room:
 			rows += 1
 
-			if rows > STATUS_MAX_ROWS:
+			if rows > mini(STATUS_MAX_ROWS, status_rows_max):
 				keep = i
 				break
 			used = 0.0
@@ -2154,7 +2197,8 @@ func _fill_intent(parts: Array) -> void:
 	if shown == "" and not words.is_empty():
 		shown = words[0]
 	intent_label.text = shown
-	intent_label.visible = shown != ""
+	# 賭け試合・友人戦は、札の名札（①〇〇）が同じことを出すので、この行は出さない
+	intent_label.visible = shown != "" and not stacked
 	var tip_lines: PackedStringArray = words.duplicate()
 	tip_lines.append_array(word_tips)
 	intent_label.tooltip_text = "\n".join(tip_lines) if tip_lines.size() > 1 or (not tip_lines.is_empty() and tip_lines[0] != shown) else ""
