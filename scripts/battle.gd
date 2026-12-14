@@ -754,6 +754,9 @@ func _ready() -> void:
 		party = Origins.make_party(Run.origin)
 	mercs = party.duplicate()
 	start_order = party.duplicate()
+	for merc in party:
+		merc.barrel = {}
+		merc.traps = []
 
 	if Run.contract.get("duel", false) and encounter.is_empty() and not party.is_empty():
 		mercs = [party[clampi(Run.duelist, 0, party.size() - 1)]]
@@ -2318,6 +2321,14 @@ func _sync_party() -> void:
 		if merc not in kept and not merc.escort and not merc.history.get("beckon_temp", false) and not merc.history.get("necro_temp", false):
 			kept.append(merc)
 	party = kept
+	# 相手の団（ゴースト）の罠：並びが変わった傭兵の罠が弾ける
+	if ghost_deck != null and not ghost_trap_watching:
+		ghost_trap_watching = true
+		_ghost_trap_watch()
+		ghost_trap_watching = false
+
+
+var ghost_trap_watching:= false
 
 
 
@@ -2508,7 +2519,7 @@ func _ghost_deal() -> void:
 			enemy.turn_index = 0
 		for play in ghost_deck.plan:
 			var card: CardData = play["card"].data
-			plays.append({ "enemy": play["card"].foe, "card": card.resource_path, "label": card.shown_name(), "slot": int(play["slot"]) })
+			plays.append({ "enemy": play["card"].foe, "card": card.resource_path if card.resource_path != "" else card.source_path, "label": card.shown_name(), "slot": int(play["slot"]) })
 		_refresh_ui()
 		ghost_cards.deal(plays, ghost_deck)
 		return
@@ -3271,6 +3282,18 @@ func _ghost_card_aim(enemy: Enemy, action: Dictionary, target: Combatant) -> Dic
 		# 素肌（ブロックも装甲もない相手）に＋、突撃で動いた1歩ごとに＋（自分の団と同じ数字）
 		if card.bare_damage > 0 and target != null and target.block <= 0 and target.armor <= 0:
 			aimed["damage"] = int(aimed["damage"]) + shadow.card_value(card, card.bare_damage)
+		if card.powder:
+			aimed["ghost_powder"] = true
+		if card.keg_double and target is Merc and not target.barrel.is_empty():
+			ghost_factor *= 2.0
+		var buff:= _ghost_turn_buff(enemy)
+		if int(buff["damage"]) > 0:
+			aimed["damage"] = int(aimed["damage"]) + int(buff["damage"])
+		if not buff["statuses"].is_empty():
+			var with_buff: Dictionary = aimed.get("player_statuses", {})
+			for id in buff["statuses"]:
+				with_buff[id] = int(with_buff.get(id, 0)) + int(buff["statuses"][id])
+			aimed["player_statuses"] = with_buff
 		var lasting_plus:= _ghost_lasting_damage_peek(card)
 		if lasting_plus > 0:
 			aimed["damage"] = int(aimed["damage"]) + lasting_plus
@@ -3281,7 +3304,7 @@ func _ghost_card_aim(enemy: Enemy, action: Dictionary, target: Combatant) -> Dic
 		if met and card.cond_hits > 0:
 			aimed["hits"] = card.cond_hits
 		if met and card.cond_percent > 0:
-			ghost_factor = card.cond_percent / 100.0
+			ghost_factor *= card.cond_percent / 100.0
 		if card.piercing or (met and card.cond_pierce):
 			aimed["ghost_pierce"] = true
 	if met and not card.cond_statuses.is_empty():
@@ -3290,9 +3313,21 @@ func _ghost_card_aim(enemy: Enemy, action: Dictionary, target: Combatant) -> Dic
 			if Status.INFO.has(id):
 				given[id] = int(given.get(id, 0)) + maxi(card.st("cond_statuses", id, shadow.card_tier()), 1)
 		aimed["player_statuses"] = given
+	# 毒の上乗せ（傭兵の毒の技能）と、背後からの毒（自分の団と同じ）
+	var poisons: Dictionary = aimed.get("player_statuses", {})
+	if poisons.has("poison"):
+		poisons["poison"] = int(poisons["poison"]) + shadow.perk_stat("poison_bonus") + (card.behind_poison if card.behind_poison > 0 and ghost_behind(enemy, target) else 0)
+		aimed["player_statuses"] = poisons
 	if met:
 		aimed["ghost_met"] = true
 	return aimed
+
+
+# ゴーストが狙う傭兵の背後を取っているか（自分の団の behind_on と同じ：列の位置が相手と同じか後ろ）
+func ghost_behind(enemy: Enemy, target: Combatant) -> bool:
+	var at:= _ghost_living().find(enemy)
+	var foe_at:= _living_mercs().find(target) if target is Merc else -1
+	return at >= 0 and foe_at >= 0 and at >= foe_at
 
 
 # ゴーストの札が届く自分の傭兵（自分の団と同じ：届く数＝前から何人目まで。どこでも狙える札は全員。
@@ -3387,6 +3422,17 @@ func _ghost_after(enemy: Enemy, action: Dictionary) -> void:
 	var card:= load(path) as CardData
 	var target:= ghost_last_target
 	_ghost_lasting_after(enemy, card)
+	# 横への火薬（投げ火薬・焙烙玉）：狙った傭兵のとなりにも当たる
+	if card.side_damage > 0 and target != null:
+		var shadow:= _ghost_shadow(enemy)
+		var side_amount: int = shadow.card_value(card, card.side_damage) if shadow != null else card.side_damage
+		var powder_side: float = POWDER_TIMES if card.powder else 1.0
+		for near in _ghost_keg_sides(target):
+			if not near.is_dead():
+				_attack(enemy, near, side_amount, 99, false, null, powder_side, powder_side)
+	_ghost_works(enemy, card, target if target != null and not target.is_dead() else null, int(action.get("ghost_x", -1)))
+	_ghost_blast_pending()
+	_ghost_clean_dead()
 	if card.taunt:
 		ghost_taunter = enemy
 		if enemy.get_status("taunt") <= 0:
@@ -3416,6 +3462,420 @@ func _ghost_after(enemy: Enemy, action: Dictionary) -> void:
 				break
 		if enemy not in ghost_self_moved:
 			ghost_self_moved.append(enemy)
+
+
+# ── ゴーストの火薬樽・罠・柵（自分の団の仕組みと同じ数字を、向きを逆にして）──
+# 樽・罠は自分の傭兵の足もとに置かれ（merc.barrel / merc.traps）、柵は相手の団の前に立つ（ghost_fences）
+var ghost_fences: Array = []
+var ghost_pending_blasts: Array = []
+# 罠が置かれた時点の、自分の傭兵の並び（並びが変わった傭兵の罠が弾ける）
+var ghost_trap_pos:= {}
+# この番に掛かった鬨の声（ゴーストの攻撃に足す）
+var ghost_turn_buffs: Array = []
+var ghost_fence_label: Label
+
+
+# 自分の団の _work_number と同じ（札の数字 × ★、仕事の上乗せ、2回働く装備、筋力・鍛錬）
+func _ghost_work(enemy: Enemy, card: CardData, base: int) -> int:
+	var shadow:= _ghost_shadow(enemy)
+	if base <= 0 or shadow == null:
+		return 0
+	var n: int = maxi(roundi(shadow.card_value(card, base) * (100 + shadow.gear_stat("work_percent")) / 100.0), 1) * (2 if shadow.gear_stat("work_double") > 0 else 1)
+	return n
+
+
+func _ghost_work_bonus(enemy: Enemy) -> Array:
+	var shadow:= _ghost_shadow(enemy)
+	return [enemy.get_status("strength"), Merc.DRILL_PERCENT * shadow.drills.count("arm") if shadow != null else 0]
+
+
+# 樽を置く（自分の団の _set_barrel と同じ数字）
+func _ghost_set_keg(merc: Merc, enemy: Enemy, card: CardData) -> void:
+	var shadow:= _ghost_shadow(enemy)
+	if merc == null or merc.is_dead() or shadow == null:
+		return
+	var packing: int = 100 + shadow.perk_stat("barrel_percent")
+	var damage: int = roundi((_ghost_work(enemy, card, card.barrel_damage) + shadow.perk_stat("barrel_damage") + shadow.gear_stat("barrel_plus")) * packing / 100.0)
+	var side: int = roundi(_ghost_work(enemy, card, card.barrel_side) * packing / 100.0) if card.barrel_side > 0 else damage / 2
+	if shadow.perk_stat("barrel_full_side") > 0:
+		side = damage
+	var bonus:= _ghost_work_bonus(enemy)
+	_ghost_put_keg(merc, enemy, work_boosted(damage, bonus), work_boosted(side, bonus), card)
+	if card.barrel_armor_break:
+		merc.barrel["armor_mult"] = EnemyTypes.ARMOR_BREAK_MULTIPLIER
+
+
+func _ghost_put_keg(merc: Merc, enemy: Enemy, damage: int, side: int, card: CardData) -> void:
+	merc.barrel = { "damage": damage, "side": side, "owner": enemy, "card": card, "name": card.shown_name() }
+	_log(L.t("ui2.ghost.keg_set", { "name": enemy.display_name, "target": MercTypes.shown_name(merc.display_name), "n": damage }))
+	_play_sound("fx_keg")
+
+
+func _ghost_keg_sides(merc: Merc) -> Array:
+	var living:= _living_mercs()
+	var at:= living.find(merc)
+	var out: Array = []
+	for step in [-1, 1]:
+		if at >= 0 and at + step >= 0 and at + step < living.size():
+			out.append(living[at + step])
+	return out
+
+
+# 樽が弾ける：その傭兵に本体の数字、となりに横の数字（火薬なので、ブロック・装甲は 1.5倍 削る。自分の団と同じ）
+func _ghost_blast(merc: Merc) -> void:
+	var keg: Dictionary = merc.barrel
+	if keg.is_empty():
+		return
+	merc.barrel = {}
+	var victims: Array = []
+	if not merc.is_dead():
+		victims.append([merc, int(keg["damage"]), POWDER_TIMES + maxf(float(keg.get("armor_mult", 1.0)) - 1.0, 0.0)])
+	for near in _ghost_keg_sides(merc):
+		victims.append([near, int(keg["side"]), POWDER_TIMES])
+	var parts: PackedStringArray = []
+	for victim in victims:
+		var who: Merc = victim[0]
+		var dealt:= who.take_damage(int(victim[1]), false, -1, float(victim[2]), POWDER_TIMES)
+		parts.append("%s %d" % [MercTypes.shown_name(who.display_name), dealt])
+		if Effects.enabled and fx != null and merc_views.has(who):
+			fx.float_text(merc_views[who].body.get_global_rect().get_center() - Vector2(0, 20), str(dealt), Effects.FIRE_COLOR, 26)
+	_play_sound("fx_blast")
+	if Effects.enabled and fx != null and merc_views.has(merc):
+		fx.float_text(merc_views[merc].body.get_global_rect().get_center() - Vector2(0, 60), L.t("battle.fx.blew"), Effects.FIRE_COLOR, 30)
+		fx.shake(6.0)
+	_log(L.t("ui2.ghost.keg_blew", { "target": MercTypes.shown_name(merc.display_name), "join": L.t("battle.sep.comma").join(parts) }))
+
+
+func _ghost_blast_pending() -> void:
+	var waiting:= ghost_pending_blasts.duplicate()
+	ghost_pending_blasts.clear()
+	for merc in waiting:
+		_ghost_blast(merc)
+
+
+# 樽を○個弾けさせる（導火線など）。preferred を先に
+func _ghost_detonate(count: int, preferred: Merc = null) -> int:
+	var kegs: Array = _living_mercs().filter(func(one): return not one.barrel.is_empty())
+	if preferred != null and preferred in kegs:
+		kegs.erase(preferred)
+		kegs.push_front(preferred)
+	var done:= 0
+	for merc in kegs:
+		if done >= count:
+			break
+		_ghost_blast(merc)
+		done += 1
+	return done
+
+
+# 罠を置く（自分の団の _set_trap_tile と同じ数字）。罠は傭兵の足もとに付き、その傭兵の並びが変わると弾ける
+func _ghost_set_trap(merc: Merc, enemy: Enemy, card: CardData) -> void:
+	var shadow:= _ghost_shadow(enemy)
+	if merc == null or merc.is_dead() or shadow == null:
+		return
+	var damage: int = _ghost_work(enemy, card, card.trap_damage) + (shadow.perk_stat("trap_damage") + Notables.stat(shadow, "trap_damage") + shadow.gear_stat("trap_plus") if card.trap_damage > 0 else 0)
+	damage *= maxi(shadow.gear_stat("trap_times"), 1)
+	damage = work_boosted(damage, _ghost_work_bonus(enemy))
+	var trap:= { "damage": damage, "statuses": {}, "flinch": card.trap_flinch, "push": card.trap_push, "owner": enemy, "card": card, "name": card.shown_name(),
+		"vulnerable": shadow.perk_stat("trap_vulnerable") + shadow.gear_stat("trap_vulnerable") }
+	for id in card.trap_statuses:
+		trap["statuses"][id] = maxi(card.st("trap_statuses", id, shadow.card_tier()), 1)
+	while merc.traps.size() >= maxi(TRAP_LIMIT, shadow.perk_stat("trap_limit")):
+		merc.traps.pop_front()
+	merc.traps.append(trap)
+	_ghost_trap_note()
+	_log(L.t("ui2.ghost.trap_set", { "name": enemy.display_name, "target": MercTypes.shown_name(merc.display_name), "trap": card.shown_name() }))
+	_play_sound("fx_trap")
+
+
+func _ghost_trap_note() -> void:
+	var living:= _living_mercs()
+	for i in living.size():
+		ghost_trap_pos[living[i]] = i
+
+
+# 並びが変わった傭兵の罠を弾けさせる（自分の団の _trap_watch と同じ：罠のある者が動いたら）
+func _ghost_trap_watch() -> void:
+	if ghost_deck == null:
+		return
+	for loop in 8:
+		var living:= _living_mercs()
+		var caught: Merc = null
+		for i in living.size():
+			var merc: Merc = living[i]
+			if ghost_trap_pos.has(merc) and int(ghost_trap_pos[merc]) == i:
+				continue
+			ghost_trap_pos[merc] = i
+			if not merc.traps.is_empty():
+				caught = merc
+				break
+		if caught == null:
+			return
+		_ghost_spring(caught)
+
+
+# 罠が弾ける（自分の団の _spring_traps と同じ中身：ダメージ・状態異常・弱体・朦朧・押し戻し）
+func _ghost_spring(merc: Merc) -> void:
+	if merc.traps.is_empty() or merc.is_dead():
+		return
+	var sprung: Array = merc.traps.duplicate()
+	merc.traps.clear()
+	_play_sound("fx_trap_snap")
+	for trap in sprung:
+		var notes: PackedStringArray = []
+		if int(trap["damage"]) > 0 and not merc.is_dead():
+			var dealt:= merc.take_damage(int(trap["damage"]))
+			notes.append(L.t("battle.trap.damage", { "_work_hit": dealt }))
+			if Effects.enabled and fx != null and merc_views.has(merc):
+				fx.float_text(merc_views[merc].body.get_global_rect().get_center() - Vector2(0, 20), str(dealt), WORK_HIT_COLOR, 26)
+		for id in trap["statuses"]:
+			if not merc.is_dead():
+				merc.add_status(id, int(trap["statuses"][id]))
+				notes.append("%s %d" % [Status.display_name(id), int(trap["statuses"][id])])
+		if int(trap.get("vulnerable", 0)) > 0 and not merc.is_dead():
+			merc.add_status("vulnerable", int(trap["vulnerable"]))
+			notes.append(L.t("battle.trap.vulnerable", { "trap": trap["vulnerable"] }))
+		if trap.get("flinch", false) and not merc.is_dead():
+			var dazed:= _daze(merc)
+			if dazed != "":
+				notes.append(L.t("battle.trap.staggered"))
+		if trap.get("push", false) and not merc.is_dead():
+			var living:= _living_mercs()
+			var at:= living.find(merc)
+			if at >= 0 and at + 1 < living.size():
+				_swap_two(merc, living[at + 1])
+				_sync_party()
+				notes.append(L.t("battle.trap.pushed"))
+		_log(L.t("battle.log.trap_sprung", { "display_name": MercTypes.shown_name(merc.display_name), "trap": trap["name"], "join": L.t("battle.sep.comma").join(notes) }))
+	if merc not in ghost_moved:
+		ghost_moved.append(merc)
+	_ghost_trap_note()
+
+
+# 柵を立てる（自分の団の _place_fence と同じ数字）。相手の団の先頭の前に立ち、自分の団の単体攻撃を先に受ける
+func _ghost_place_fence(enemy: Enemy, card: CardData, hp_base:= -1) -> void:
+	var shadow:= _ghost_shadow(enemy)
+	if shadow == null:
+		return
+	var hp: int
+	if hp_base >= 0:
+		hp = hp_base
+	else:
+		hp = roundi(_ghost_work(enemy, card, card.fence_hp) * (100 + shadow.perk_stat("fence_hp_percent") + shadow.gear_stat("fence_hp_percent")) / 100.0)
+		hp = work_boosted(hp, _ghost_work_bonus(enemy), false) + shadow.gear_stat("fence_plus")
+	var fence:= { "hp": hp, "max_hp": hp, "thorns": _ghost_work(enemy, card, card.fence_thorns), "sturdy": shadow.perk_stat("fence_sturdy"), "owner": enemy, "card": card, "name": card.shown_name() }
+	if ghost_fences.size() >= FENCE_LIMIT:
+		var worst: Dictionary = ghost_fences[0]
+		for one in ghost_fences:
+			if one["hp"] < worst["hp"]:
+				worst = one
+		ghost_fences.erase(worst)
+	ghost_fences.push_front(fence)
+	_play_sound("fx_fence")
+	_log(L.t("ui2.ghost.fence_up", { "name": enemy.display_name, "n": hp }))
+	_ghost_fence_show()
+
+
+# 自分の団の単体攻撃が、相手の団の先頭に向いたか（柵が先に受ける）
+func _ghost_fence_covers(attacker: Combatant, target: Combatant) -> bool:
+	if ghost_fences.is_empty() or not (attacker is Merc) or not _ghost_foe(target) or not target.outer_layers.is_empty():
+		return false
+	var living:= _ghost_living()
+	return not living.is_empty() and living[0] == target and not ghost_fence_skip
+
+
+# 範囲攻撃・後ろを狙う攻撃は柵を越える（自分の団の柵と同じ）
+var ghost_fence_skip:= false
+
+
+# 柵が受けた後：壊れた柵を除き、近くで打った者に逆茂木のとげ
+func _ghost_fence_settle(attacker: Combatant, reach: int) -> void:
+	for fence in ghost_fences.duplicate():
+		if not fence.get("hit", false):
+			continue
+		fence.erase("hit")
+		if int(fence["thorns"]) > 0 and attacker != null and not attacker.is_dead() and Reach.is_melee(reach):
+			var stung:= attacker.take_damage(int(fence["thorns"]))
+			_log(L.t("ui2.ghost.fence_thorns", { "target": MercTypes.shown_name(attacker.display_name), "n": stung }))
+		if int(fence["hp"]) <= 0:
+			ghost_fences.erase(fence)
+			_log(L.t("ui2.ghost.fence_down"))
+	_ghost_fence_show()
+
+
+# 相手の団の柵の数字を、先頭の敵の前に出す
+func _ghost_fence_show() -> void:
+	if ghost_fences.is_empty():
+		if ghost_fence_label != null and is_instance_valid(ghost_fence_label):
+			ghost_fence_label.queue_free()
+		ghost_fence_label = null
+		return
+	var living:= _ghost_living()
+	if living.is_empty():
+		return
+	var view:= _view_of(living[0])
+	if view == null:
+		return
+	if ghost_fence_label == null or not is_instance_valid(ghost_fence_label) or ghost_fence_label.get_parent() != view:
+		if ghost_fence_label != null and is_instance_valid(ghost_fence_label):
+			ghost_fence_label.queue_free()
+		ghost_fence_label = Label.new()
+		ghost_fence_label.name = "GhostFence"
+		ghost_fence_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ghost_fence_label.add_theme_font_size_override("font_size", 18)
+		ghost_fence_label.add_theme_color_override("font_color", FENCE_COLOR.lightened(0.3))
+		ghost_fence_label.add_theme_color_override("font_outline_color", Color.BLACK)
+		ghost_fence_label.add_theme_constant_override("outline_size", 5)
+		ghost_fence_label.position = Vector2(-6, 8)
+		view.add_child(ghost_fence_label)
+	var parts: PackedStringArray = []
+	for fence in ghost_fences:
+		parts.append("%d/%d" % [int(fence["hp"]), int(fence["max_hp"])])
+	ghost_fence_label.text = L.t("ui2.ghost.fence_tag", { "list": " ".join(parts) })
+
+
+# ③ 札が働いた後：樽・罠・柵・矢・鬨の声（自分の団の _use_works などと同じ効果を、向きを逆にして）
+func _ghost_works(enemy: Enemy, card: CardData, target: Merc, x: int) -> void:
+	var shadow:= _ghost_shadow(enemy)
+	if shadow == null:
+		return
+	# 柵
+	if card.fence_hp > 0:
+		_ghost_place_fence(enemy, card)
+	if card.fence_heal > 0:
+		var add:= _ghost_work(enemy, card, card.fence_heal)
+		for fence in ghost_fences:
+			fence["max_hp"] = int(fence["max_hp"]) + add
+			fence["hp"] = int(fence["hp"]) + add
+		_ghost_fence_show()
+	# 罠
+	if card.places_trap():
+		var spots: Array = []
+		if card.trap_count == 0 and target != null:
+			spots = [target]
+		else:
+			var free: Array = _living_mercs().filter(func(one): return one.traps.is_empty())
+			var taken: Array = _living_mercs().filter(func(one): return not one.traps.is_empty())
+			spots = (free + taken).slice(0, maxi(card.trap_count if card.x_kind != "traps" else x, 1))
+		for merc in spots:
+			_ghost_set_trap(merc, enemy, card)
+	if (card.lure_to_trap or card.lure_any) and not _living_mercs().is_empty():
+		# 誘い込み：罠のある傭兵（なければ狙った傭兵）を1つ前へ動かす。動いたら罠が弾ける
+		var lured: Merc = null
+		for merc in _living_mercs():
+			if not merc.traps.is_empty() and _living_mercs().find(merc) > 0:
+				lured = merc
+				break
+		if lured == null and card.lure_any and target != null and _living_mercs().find(target) > 0:
+			lured = target
+		if lured != null:
+			var living:= _living_mercs()
+			_swap_two(lured, living[living.find(lured) - 1])
+			_sync_party()
+	if card.spring_all:
+		for merc in _living_mercs():
+			_ghost_spring(merc)
+	if card.trap_trigger and target != null:
+		_ghost_spring(target)
+	# 樽
+	if card.barrel_damage > 0:
+		var keg_spots: Array = []
+		if card.barrel_count == 0 and target != null:
+			keg_spots = [target]
+		else:
+			var line:= _living_mercs().slice(0, maxi(card.reach, KEG_REACH))
+			var free: Array = line.filter(func(one): return one.barrel.is_empty())
+			var taken: Array = line.filter(func(one): return not one.barrel.is_empty())
+			keg_spots = (free + taken).slice(0, maxi(card.barrel_count, 1))
+		for merc in keg_spots:
+			_ghost_set_keg(merc, enemy, card)
+	if card.barrel_random > 0:
+		var n:= _ghost_work(enemy, card, card.barrel_random_damage)
+		var free: Array = _living_mercs().filter(func(one): return one.barrel.is_empty())
+		var taken: Array = _living_mercs().filter(func(one): return not one.barrel.is_empty())
+		BattleSeed.shuffle(free)
+		BattleSeed.shuffle(taken)
+		for merc in (free + taken).slice(0, card.barrel_random):
+			_ghost_put_keg(merc, enemy, n, n, card)
+	if card.barrel_boost_all > 0:
+		var boost:= _ghost_work(enemy, card, card.barrel_boost_all)
+		for merc in _living_mercs():
+			if not merc.barrel.is_empty():
+				merc.barrel["damage"] = int(merc.barrel["damage"]) + boost
+				merc.barrel["side"] = int(merc.barrel["side"]) + boost
+	if card.ignite_boost > 0 and target != null and not target.barrel.is_empty():
+		var hot:= _ghost_work(enemy, card, card.ignite_boost)
+		target.barrel["damage"] = int(target.barrel["damage"]) + hot
+		target.barrel["side"] = int(target.barrel["side"]) + hot
+		if target not in ghost_pending_blasts:
+			ghost_pending_blasts.append(target)
+	if card.chain_new_kegs > 0 and target != null and not target.barrel.is_empty():
+		var sides:= _ghost_keg_sides(target)
+		_ghost_blast(target)
+		for near in sides:
+			if not near.is_dead() and near.barrel.is_empty():
+				_ghost_put_keg(near, enemy, card.chain_new_kegs, card.chain_new_kegs, card)
+	if card.detonate > 0:
+		var blown:= _ghost_detonate(card.detonate, target)
+		if card.blast_all > 0 and blown > 0:
+			for merc in _living_mercs():
+				merc.take_damage(shadow.card_value(card, card.blast_all) * blown, false, -1, POWDER_TIMES, POWDER_TIMES)
+	if card.x_self_hurt and x > 0 and shadow.perk_stat("fire_safe") <= 0:
+		enemy.take_damage(x * maxi(card.x_self_hurt_per, 1))
+	_ghost_blast_pending()
+	# 矢（次の番の手札に入る）
+	if card.make_arrows > 0 and ghost_deck != null:
+		ghost_deck.queue_arrows(enemy, card.make_arrows, card.arrow_statuses)
+	# 鬨の声（この番の、ほかのゴーストの攻撃に＋）
+	if card.turn_buff_damage > 0 or not card.turn_buff_statuses.is_empty():
+		var bonus: int = card.cond_turn_buff_damage if ghost_cond_met(card, enemy) and card.cond_turn_buff_damage > 0 else card.turn_buff_damage
+		ghost_turn_buffs.append({ "from": enemy, "with": card.turn_buff_with, "damage": shadow.card_value(card, bonus) if bonus > 0 else 0, "statuses": card.turn_buff_statuses })
+
+
+# 鬨の声が、このゴーストの攻撃に掛かる分
+func _ghost_turn_buff(enemy: Enemy) -> Dictionary:
+	var shadow:= _ghost_shadow(enemy)
+	var out:= { "damage": 0, "statuses": {} }
+	for entry in ghost_turn_buffs:
+		if Array(entry["with"]).is_empty() or (shadow != null and Remake.is_any(shadow, entry["with"])):
+			out["damage"] = int(out["damage"]) + int(entry["damage"])
+			for id in entry["statuses"]:
+				out["statuses"][id] = int(out["statuses"].get(id, 0)) + int(entry["statuses"][id])
+	return out
+
+
+# 倒れた傭兵の足もとの樽・罠は消す（絵も消す）
+func _ghost_clean_dead() -> void:
+	for merc in mercs:
+		if merc.is_dead() and (not merc.barrel.is_empty() or not merc.traps.is_empty()):
+			merc.barrel = {}
+			merc.traps = []
+			if merc_views.has(merc) and merc_views[merc].has_method("_refresh_foot_marks"):
+				merc_views[merc]._refresh_foot_marks()
+
+
+# ゴーストの各自の番の始まり：火薬の備え（自分の団の先頭に樽）・物見やぐら（柵）
+func _ghost_works_turn_start(enemy: Enemy) -> void:
+	for entry in _ghost_lasting_with("lasting_tower"):
+		if entry["owner"] != enemy:
+			continue
+		var card: CardData = entry["card"]
+		if ghost_fences.is_empty():
+			_ghost_place_fence(entry["owner"], card, _ghost_value(entry, card.lasting_tower_fence))
+		else:
+			var add:= _ghost_value(entry, card.lasting_tower)
+			for fence in ghost_fences:
+				fence["hp"] = int(fence["hp"]) + add
+				fence["max_hp"] = maxi(int(fence["max_hp"]), int(fence["hp"]))
+			_ghost_fence_show()
+	var front:= _living_mercs()
+	for entry in _ghost_lasting_with("lasting_turn_keg"):
+		if entry["owner"] != enemy:
+			continue
+		if front.is_empty() or not front[0].barrel.is_empty():
+			break
+		var n:= _ghost_value(entry, entry["card"].lasting_turn_keg)
+		_ghost_put_keg(front[0], entry["owner"], n, n, entry["card"])
 
 
 # ③ ゴーストの札が働いた後：次の札の条件（続けて使う・攻撃の後・初めて使う）のために覚える
@@ -3449,6 +3909,7 @@ func _ghost_turn_reset() -> void:
 	ghost_drum_used = 0
 	ghost_miasma_used = 0
 	ghost_sky_used = 0
+	ghost_turn_buffs = []
 
 
 # 毎ターンのエネルギーの基本（自分の団と同じ値）
@@ -6994,6 +7455,7 @@ func end_turn() -> void:
 	if ghost_deck != null:
 		ghost_deck.end_turn()
 		_ghost_lasting_phase_end()
+		_ghost_clean_dead()
 		_ghost_turn_reset()
 		if ghost_cards != null:
 			ghost_cards.end_turn(ghost_deck)
@@ -7146,6 +7608,7 @@ func _enemy_turn(enemy: Enemy, again: bool = false) -> void:
 		var go_on: bool = await _enemy_turn_start(enemy)
 		if _ghost_foe(enemy) and not enemy.is_dead():
 			_ghost_lasting_turn_start(enemy)
+			_ghost_works_turn_start(enemy)
 		if not go_on:
 			return
 
@@ -9705,9 +10168,10 @@ func _enemy_strike(enemy: Enemy, target: Combatant, action: Dictionary, single: 
 	share_guardian = _guardian_of(target, _living_mercs()) if target is Merc and target.outer_layers.is_empty() else null
 
 	_master_strike_on(action, target)
+	var powder: float = POWDER_TIMES if action.get("ghost_powder", false) else 1.0
 	var dealt:= _attack(enemy, target, _master_base(action, target, int(action["damage"])), enemy.reach, phase, null,
-		EnemyTypes.ARMOR_BREAK_MULTIPLIER if action.get("armor_break", false) and not unbroken else 1.0,
-		EnemyTypes.BREAK_MULTIPLIER if action.get("shield_break", false) and not unbroken else 1.0)
+		(EnemyTypes.ARMOR_BREAK_MULTIPLIER if action.get("armor_break", false) and not unbroken else 1.0) * powder,
+		(EnemyTypes.BREAK_MULTIPLIER if action.get("shield_break", false) and not unbroken else 1.0) * powder)
 	_master_strike_off(target)
 	var guardian:= share_guardian
 	var passed:= shared_out
@@ -9804,6 +10268,11 @@ func _attack(attacker: Combatant, target: Combatant, base: int, reach: int, igno
 	if attacker is Merc and _ghost_foe(target) and not ghost_lastings.is_empty():
 		_ghost_pike(attacker, target)
 
+	# 相手の団の柵：自分の団の単体攻撃が相手の先頭に向いたら、柵が先に受ける（範囲攻撃は越える）
+	var ghost_fenced: bool = _ghost_fence_covers(attacker, target) and not (card != null and card.target_all)
+	if ghost_fenced:
+		target.outer_layers = ghost_fences
+
 	if force_pierce or (card != null and card.piercing):
 		last_pierced = true
 
@@ -9823,6 +10292,12 @@ func _attack(attacker: Combatant, target: Combatant, base: int, reach: int, igno
 		_shoulder_on(attacker, target)
 		dealt = target.take_damage(hit_amount, ignore_block, usable_block, break_times(attacker, armor_multiplier, card), break_times(attacker, block_multiplier, card))
 		_shoulder_off(target)
+	if ghost_fenced:
+		target.outer_layers = []
+		_ghost_fence_settle(attacker, reach)
+	# ゴーストの攻撃が、樽を置かれた傭兵に当たったら弾ける（自分の団と同じ）
+	if _ghost_foe(attacker) and target is Merc and not target.barrel.is_empty() and target not in ghost_pending_blasts:
+		ghost_pending_blasts.append(target)
 
 
 	if ((attacker is Merc and target is Enemy) or (attacker is Enemy and target is Merc)) and dealt > 0 and not target.is_dead() and target.get_status("bleed") > 0:

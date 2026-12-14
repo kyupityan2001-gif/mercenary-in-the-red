@@ -39,6 +39,10 @@ var weights:= WEIGHTS.duplicate()
 var shadows:= {}
 # 場に出ている続く効果の札
 var lasting_pile: Array = []
+# 次の番の手札に入る矢: [{ "owner": 敵, "statuses": {} }]
+var next_arrows: Array = []
+const ARROW_CARD:= "res://cards/rm_arrow.tres"
+const MAX_HAND:= 9
 
 
 # members: 鏡の団の並び（"deck" に札のパスの並び）。enemies: 戦場の敵（同じ順）
@@ -65,6 +69,25 @@ static func make(host: Node, members: Array, enemies: Array) -> GhostDeck:
 	return deck
 
 
+# 矢を作る（次の番の手札に入る）
+func queue_arrows(owner: Object, count: int, statuses: Dictionary) -> void:
+	for i in count:
+		next_arrows.append({ "owner": owner, "statuses": statuses })
+
+
+func _arrow_data(statuses: Dictionary) -> CardData:
+	var base:= load(ARROW_CARD) as CardData
+	if statuses.is_empty():
+		return base
+	var data:= base.duplicate() as CardData
+	data.source_path = ARROW_CARD
+	var more:= data.enemy_statuses.duplicate()
+	for id in statuses:
+		more[id] = int(more.get(id, 0)) + int(statuses[id])
+	data.enemy_statuses = more
+	return data
+
+
 func owner_of(instance: CardInstance) -> Object:
 	return instance.foe
 
@@ -85,6 +108,19 @@ func begin_turn(foes: Array) -> void:
 	var wanted: int = battle.base_hand_size() + next_extra_draw
 	battle.ghost_draw(piles, wanted)
 	drawn_log.append(piles.hand.size() - before)
+	# 矢（前の番に作った矢・速射の続く効果）を手札に足す。手札が一杯なら捨て札へ（自分の団と同じ）
+	for entry in battle.ghost_lasting_live():
+		if entry["card"].lasting_turn_arrows > 0:
+			queue_arrows(entry["owner"], entry["card"].lasting_turn_arrows, {})
+	for entry in next_arrows:
+		if entry["owner"] != null and not entry["owner"].is_dead():
+			var arrow:= CardInstance.new(_arrow_data(entry["statuses"]))
+			arrow.foe = entry["owner"]
+			if piles.hand.size() >= MAX_HAND:
+				piles.discard_pile.append(arrow)
+			else:
+				piles.hand.append(arrow)
+	next_arrows = []
 	wanted_log.append(wanted)
 	piles.energy = battle.base_energy() + next_bonus_energy
 	next_extra_draw = 0
@@ -92,8 +128,18 @@ func begin_turn(foes: Array) -> void:
 	_choose(foes)
 	# 使う札のエネルギーは、①で決めた時点で使ったことにする
 	planned_energy = piles.energy
+	var cut:= 0
+	var cut_owner: Object = null
 	for play in plan:
-		piles.energy -= _cost(play["card"].data, piles.energy)
+		var cost:= _cost(play["card"].data, piles.energy)
+		if cut > 0 and owner_of(play["card"]) != cut_owner and cost > 0 and not play["card"].data.cost_x:
+			cost -= mini(cut, cost)
+			cut = 0
+		piles.energy -= cost
+		if play["card"].data.next_other_cost_cut > 0:
+			cut = play["card"].data.next_other_cost_cut
+			cut_owner = owner_of(play["card"])
+	piles.energy = maxi(piles.energy, 0)
 
 
 func _usable(instance: CardInstance) -> bool:
@@ -124,7 +170,8 @@ func _choose(foes: Array) -> void:
 		values[i] = _value(hand[i], foes)
 	var results: Array = []
 	# X の札は1組に1枚まで。並びの最後に使い、残ったエネルギーが X になる（点数は組が決まってから数える）
-	var frontier: Array = [{ "picked": [], "left": piles.energy, "score": 0.0, "next": 0, "x": -1 }]
+	# 「次にほかの者が使う札が安くなる」札（号令一下）は、組の中のほかの者の札を1枚安くする（並びの先頭に使う）
+	var frontier: Array = [{ "picked": [], "left": piles.energy, "score": 0.0, "next": 0, "x": -1, "cut": 0, "cut_owner": null, "cut_done": false }]
 	var tried:= 0
 	while not frontier.is_empty():
 		var grown: Array = []
@@ -138,15 +185,37 @@ func _choose(foes: Array) -> void:
 						continue
 					var with_x: Array = state["picked"].duplicate()
 					with_x.append(index)
-					grown.append({ "picked": with_x, "left": int(state["left"]), "score": float(state["score"]), "next": k + 1, "x": index })
+					grown.append({ "picked": with_x, "left": int(state["left"]), "score": float(state["score"]), "next": k + 1, "x": index,
+						"cut": state["cut"], "cut_owner": state["cut_owner"], "cut_done": state["cut_done"] })
 					tried += 1
 					continue
 				var cost:= _cost(card, int(state["left"]))
+				var owner:= owner_of(hand[index])
+				var cut: int = int(state["cut"])
+				var cut_owner: Object = state["cut_owner"]
+				var cut_done: bool = state["cut_done"]
+				# 先に選んだ号令一下で、この札が安くなる
+				if cut > 0 and not cut_done and cut_owner != owner and cost > 0:
+					cost -= mini(cut, cost)
+					cut_done = true
 				if cost > int(state["left"]) or (card.cost < 0 and int(state["left"]) <= 0):
 					continue
+				var refund:= 0
+				if card.next_other_cost_cut > 0 and cut == 0:
+					cut = card.next_other_cost_cut
+					cut_owner = owner
+					# 先に選んだ札（ほかの者の、一番高い札）が安くなる
+					var dearest:= 0
+					for i in state["picked"]:
+						if owner_of(hand[i]) != owner and not hand[i].data.cost_x:
+							dearest = maxi(dearest, hand[i].data.cost)
+					if dearest > 0:
+						refund = mini(cut, dearest)
+						cut_done = true
 				var picked: Array = state["picked"].duplicate()
 				picked.append(index)
-				grown.append({ "picked": picked, "left": int(state["left"]) - cost, "score": float(state["score"]) + float(values[index]), "next": k + 1, "x": state["x"] })
+				grown.append({ "picked": picked, "left": int(state["left"]) - cost + refund, "score": float(state["score"]) + float(values[index]), "next": k + 1, "x": state["x"],
+					"cut": cut, "cut_owner": cut_owner, "cut_done": cut_done })
 				tried += 1
 		if tried > SEARCH_LIMIT and grown.size() > BEAM:
 			grown.sort_custom(func(a, b): return a["score"] > b["score"])
@@ -178,6 +247,8 @@ func _choose(foes: Array) -> void:
 func _order_rank(card: CardData) -> int:
 	if card.cost_x:
 		return 9
+	if card.next_other_cost_cut > 0:
+		return -1
 	if card.damage <= 0 and (not card.allies_statuses.is_empty() or not card.self_statuses.is_empty()) and card.block + card.block_self + card.block_all + card.block_front == 0:
 		return 0
 	if card.damage <= 0 and (not card.enemy_statuses.is_empty() or not card.all_enemy_statuses.is_empty()):
@@ -216,6 +287,23 @@ func _value(instance: CardInstance, foes: Array, x:= -1) -> float:
 		lasting_score += (card.lasting_turn_block_self + card.lasting_turn_block_all * _living_owners()) * float(weights["block"]) * 2.0
 		lasting_score += (card.lasting_team_attack + card.lasting_drum) * 3.0 * float(weights["damage"])
 		score += lasting_score * (0.2 if already else 1.0)
+	# 樽・罠・柵・矢（置く物）：だいたいの見込み
+	var shadow: Merc = shadows.get(owner)
+	if shadow != null:
+		var kegs:= maxi(card.barrel_count, 1) if card.barrel_damage > 0 else card.barrel_random
+		score += (shadow.card_value(card, card.barrel_damage) + shadow.card_value(card, card.barrel_random_damage)) * kegs * 0.8 * float(weights["damage"])
+		if card.places_trap():
+			score += (shadow.card_value(card, card.trap_damage) * 0.6 + card.trap_statuses.size() * 2.0) * maxi(card.trap_count, 1) * float(weights["damage"])
+		score += mini(shadow.card_value(card, card.fence_hp), 6 * targets) * float(weights["block"])
+		score += shadow.card_value(card, card.fence_heal) * 0.5 * float(weights["block"])
+		score += card.make_arrows * 2.0 * float(weights["damage"])
+		if card.detonate > 0:
+			var lit:= 0
+			for foe in foes:
+				if not foe.barrel.is_empty():
+					lit += int(foe.barrel["damage"])
+			score += lit * float(weights["damage"]) - (4.0 if lit == 0 else 0.0)
+		score += (card.turn_buff_damage * 2.0) * float(weights["damage"])
 	var weakest:= 99999
 	for foe in foes:
 		weakest = mini(weakest, int(foe.hp) + int(foe.block))
@@ -271,14 +359,14 @@ func actions_for(enemy: Object) -> Array:
 # 自分の団が使うときと同じ計算（battle.gd の ghost_damage・ghost_block）で出す
 func card_action(enemy: Object, card: CardData, x:= -1) -> Dictionary:
 	var shadow: Merc = shadows.get(enemy)
-	var path:= card.resource_path
+	var path:= card.resource_path if card.resource_path != "" else card.source_path
 	# X の札は、X を決めた札の写しにしてから数字を出す（自分の団と同じ _x_card）
 	if card.cost_x and x >= 0 and shadow != null and battle != null:
 		card = battle._x_card(card, shadow, x)
 	var action:= Mirror.action_from(card, int(enemy.tier))
 	action["card"] = path
-	# 続く効果の札は、場に出すだけ（鏡の団の「数字のない札は守り」に置き換えない）
-	if card.lasting and card.damage <= 0 and card.block + card.block_self + card.block_all + card.block_front == 0 \
+	# 数字のない札（続く効果・樽・罠・柵・矢など）は、その効果だけ働く（鏡の団の「数字のない札は守り」に置き換えない）
+	if card.damage <= 0 and card.block + card.block_self + card.block_all + card.block_front == 0 \
 			and not action.has("player_statuses") and not action.has("self_statuses") and not action.has("allies_statuses") and not action.has("all_statuses"):
 		return { "label": card.shown_name(), "card": path, "ghost_prep": true }
 	if card.cost_x == false and x >= 0:

@@ -1,6 +1,10 @@
 class_name Merc
 extends Combatant
 
+# 賭け試合・友人戦で、相手の団（ゴースト）に置かれた火薬樽と罠（足もとの絵にも出る）。戦闘の始めに空にする
+var barrel: Dictionary = {}
+var traps: Array = []
+
 
 
 

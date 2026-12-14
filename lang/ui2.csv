@@ -248,4 +248,11 @@ ui2.ghost.lasting_on,"{name}の続く効果：{card}",{name}'s lasting effect: {
 ui2.ghost.lasting_hit,"{card}：全員に {n}",{card}: {n} to everyone
 ui2.ghost.pike,"{card}：{target}に {n} 打ち返した",{card}: struck back at {target} for {n}
 ui2.ghost.admin_lasting,"続く効果: {list}",Lasting: {list}
+ui2.ghost.keg_set,"{name}が{target}の足もとに火薬樽（{n}）",{name} plants a powder keg ({n}) at {target}'s feet
+ui2.ghost.keg_blew,"{target}の足もとの樽が弾けた：{join}",The keg at {target}'s feet blew: {join}
+ui2.ghost.trap_set,"{name}が{target}の足もとに{trap}を仕掛けた（動くと弾ける）",{name} set {trap} at {target}'s feet (springs when moved)
+ui2.ghost.fence_up,"{name}が柵を立てた（{n}）",{name} raised a fence ({n})
+ui2.ghost.fence_thorns,"柵のとげ：{target}に {n}",Fence spikes: {n} to {target}
+ui2.ghost.fence_down,"相手の柵が壊れた",An enemy fence broke
+ui2.ghost.fence_tag,"柵 {list}",Fence {list}
 ui2.ghost.exhausted_first,"相手の団が疲れ切った",The opposing company is exhausted
