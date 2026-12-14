@@ -57,6 +57,7 @@ static func _fill(overlay: ColorRect, box: VBoxContainer, hover_sound: AudioStre
 		box.remove_child(child)
 		child.queue_free()
 	box.add_child(UI.make_label(L.t("backups.title"), 28))
+	_add_transfer_box(overlay, box, hover_sound)
 	var note:= UI.make_label(L.t("backups.about", { "size": Records.data.get("medals", []).size(), "fame": Records.fame(), "runs": int(Records.data.get("runs", 0)) }), 14)
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -87,25 +88,14 @@ static func _fill(overlay: ColorRect, box: VBoxContainer, hover_sound: AudioStre
 				on_restored.call()
 			_fill(overlay, box, hover_sound, on_restored))
 		row.add_child(button)
-	# 記録の引き継ぎ（スマホのブラウザ ⇔ PC）
-	var carry:= HBoxContainer.new()
-	carry.name = "Transfer"
-	carry.alignment = BoxContainer.ALIGNMENT_CENTER
-	carry.add_theme_constant_override("separation", 16)
-	box.add_child(carry)
-	var host: Control = overlay.get_parent()
-	var export_button:= UI.make_button(L.t("transfer.export"), hover_sound)
-	export_button.name = "Export"
-	export_button.pressed.connect(func(): Transfer.open_export(host, hover_sound))
-	carry.add_child(export_button)
-	var import_button:= UI.make_button(L.t("transfer.import"), hover_sound)
-	import_button.name = "Import"
-	import_button.pressed.connect(func(): Transfer.open_import(host, hover_sound))
-	carry.add_child(import_button)
 	var foot:= HBoxContainer.new()
 	foot.alignment = BoxContainer.ALIGNMENT_CENTER
 	foot.add_theme_constant_override("separation", 16)
 	box.add_child(foot)
+	var export_button:= UI.make_button(L.t("transfer.export_file"), hover_sound)
+	export_button.name = "Export"
+	export_button.pressed.connect(func(): Transfer.open_export(overlay.get_parent(), hover_sound))
+	foot.add_child(export_button)
 	var folder:= UI.make_button(L.t("backups.open_folder"), hover_sound)
 	folder.pressed.connect(func(): OS.shell_open(ProjectSettings.globalize_path(Records.path.get_base_dir())))
 	foot.add_child(folder)
@@ -113,3 +103,48 @@ static func _fill(overlay: ColorRect, box: VBoxContainer, hover_sound: AudioStre
 	close.custom_minimum_size.x = 160
 	close.pressed.connect(overlay.queue_free)
 	foot.add_child(close)
+
+
+
+# 引き継ぎコード（ブラウザの外に残す控え）。ブラウザの記録が丸ごと消えると、この画面の控えも一緒に消えるので、目立つ位置に置く。
+static func _add_transfer_box(overlay: ColorRect, box: VBoxContainer, hover_sound: AudioStreamPlayer) -> void:
+	var panel:= PanelContainer.new()
+	panel.name = "Transfer"
+	var style:= StyleBoxFlat.new()
+	style.bg_color = Color(0.26, 0.2, 0.1)
+	style.border_color = Color(1.0, 0.8, 0.4)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(8)
+	style.set_content_margin_all(12)
+	panel.add_theme_stylebox_override("panel", style)
+	box.add_child(panel)
+	var inner:= VBoxContainer.new()
+	inner.add_theme_constant_override("separation", 8)
+	panel.add_child(inner)
+	var note:= UI.make_label(L.t("transfer.box_note"), 15)
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	inner.add_child(note)
+	var row:= HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 16)
+	inner.add_child(row)
+	var status:= UI.make_label("", 16)
+	status.name = "Status"
+	status.add_theme_color_override("font_color", Color(0.55, 0.9, 0.55))
+	status.hide()
+	var copy:= UI.make_button(L.t("transfer.copy_code"), hover_sound)
+	copy.name = "CopyCode"
+	copy.add_theme_color_override("font_color", Color(1.0, 0.88, 0.5))
+	copy.pressed.connect(func():
+		# ブラウザ版のクリップボードは、押した瞬間の処理の中でしか書けないので、ここで直接コピーする
+		var n:= StorageCheck.copy_code()
+		status.text = L.t("storage.copied_code", { "n": Transfer._comma(n) })
+		status.show())
+	row.add_child(copy)
+	var paste:= UI.make_button(L.t("transfer.paste_restore"), hover_sound)
+	paste.name = "PasteRestore"
+	paste.add_theme_color_override("font_color", Color(1.0, 0.88, 0.5))
+	paste.pressed.connect(func(): Transfer.open_import(overlay.get_parent(), hover_sound))
+	row.add_child(paste)
+	inner.add_child(status)

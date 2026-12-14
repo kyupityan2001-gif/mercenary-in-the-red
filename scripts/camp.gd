@@ -392,6 +392,8 @@ func _ready() -> void:
 			_camp_talks.call_deferred(talks)
 		else:
 			_camp_mutter.call_deferred()
+	# 記録が残らない開き方なら、引き継ぎコードをコピーする案内（1遠征に1回まで）
+	StorageCheck.at_camp.call_deferred(self)
 
 
 

@@ -81,6 +81,9 @@ func _ready() -> void:
 		Settings.intro_seen = true
 		Settings.save()
 		Narration.show(self, Narration.opening())
+	# スマホで記録が消える問題への対策（ブラウザ版だけ）: 注意の帯と、遠征の終わりの案内
+	StorageCheck.banner(self)
+	StorageCheck.at_title(self)
 
 
 

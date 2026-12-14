@@ -75,6 +75,8 @@ static func give_up() -> PackedStringArray:
 		notices = Records.finish_run(summary)
 	SaveGame.erase()
 	Records.keep_backup()
+	# 遠征をあきらめたときも、タイトル画面に戻ったら引き継ぎコードの案内を出す
+	StorageCheck.nudge_pending = true
 	given_up_goals = Records.next_goals(summary)
 	return notices
 

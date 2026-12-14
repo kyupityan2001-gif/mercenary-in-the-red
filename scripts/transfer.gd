@@ -165,6 +165,15 @@ static func _comma(n: int) -> String:
 	return ("-" if n < 0 else "") + text + out
 
 
+# 今の記録が、取り込む記録より進んでいるか（名声か遠征回数が多い）
+static func ahead(now, incoming) -> bool:
+	if not now is Dictionary:
+		return false
+	if not incoming is Dictionary:
+		return true
+	return int(now.get("fame", 0)) > int(incoming.get("fame", 0)) or int(now.get("runs", 0)) > int(incoming.get("runs", 0))
+
+
 static func current_summary() -> String:
 	return summary(Vault.read(Records.path), Vault.read(SaveGame.path))
 
@@ -346,10 +355,7 @@ static func open_export(host: Control, hover_sound: AudioStreamPlayer) -> ColorR
 	box.add_child(UI.make_label(L.t("transfer.export.title"), 28))
 	box.add_child(_note(L.t("transfer.export.about")))
 	box.add_child(_note(current_summary(), 16, Color(1, 1, 1)))
-	var edit:= _code_box(false)
-	edit.text = code
-	box.add_child(edit)
-	box.add_child(_note(L.t("transfer.export.length", { "n": _comma(code.length()) }), 14))
+	box.add_child(_note(L.t("transfer.export.length", { "n": _comma(code.length()) }), 16))
 	var status:= _note("", 16, OK_COLOR)
 	status.name = "Status"
 	box.add_child(status)
@@ -358,8 +364,9 @@ static func open_export(host: Control, hover_sound: AudioStreamPlayer) -> ColorR
 	copy.name = "Copy"
 	copy.pressed.connect(func():
 		copy_text(code)
-		edit.select_all()
-		status.text = L.t("transfer.copied"))
+		Settings.transfer_copied_runs = int(Records.data.get("runs", 0))
+		Settings.save()
+		status.text = L.t("storage.copied_code", { "n": _comma(code.length()) }))
 	row.add_child(copy)
 	var save:= UI.make_button(L.t("transfer.save_file"), hover_sound)
 	save.name = "SaveFile"
@@ -442,6 +449,10 @@ static func open_import(host: Control, hover_sound: AudioStreamPlayer) -> ColorR
 		compare.show()
 		message.add_theme_color_override("font_color", SUB_COLOR)
 		message.text = L.t("transfer.import.replace_note")
+		# 今の記録のほうが進んでいたら（名声や遠征回数が多ければ）、その旨を警告する
+		if ahead(Vault.read(Records.path), payload.get("records")):
+			message.add_theme_color_override("font_color", WARN_COLOR)
+			message.text = L.t("transfer.import.current_ahead") + "\n" + L.t("transfer.import.replace_note")
 		replace.disabled = false
 	edit.text_changed.connect(read_code)
 	paste.pressed.connect(func():

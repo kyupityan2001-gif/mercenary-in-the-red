@@ -12417,6 +12417,8 @@ func _finish_battle(won: bool) -> void:
 		details.append_array(Ledger.lines("run", L.t("battle.after.run_books")))
 		result_label.add_theme_font_size_override("font_size", UI.fs(44))
 		_fill_journey()
+		# スマホのブラウザでは、引き継ぎコードをコピーしておく案内を出す
+		StorageCheck.after_run.call_deferred(self)
 
 	Run.reward_percent = 0
 	Run.win_gold = 0

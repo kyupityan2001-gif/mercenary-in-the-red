@@ -103,6 +103,8 @@ func _ready() -> void:
 	_refresh()
 
 	show_new_origins()
+	# 記録が残らない開き方なら、遠征に出る直前に一度だけ注意の帯を出す
+	StorageCheck.banner_before_departure(self)
 
 
 
