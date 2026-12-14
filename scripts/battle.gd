@@ -15937,6 +15937,8 @@ func _make_combatant_view(who: Combatant, show_intent: bool) -> CombatantView:
 	if who is Enemy:
 		view.mouse_entered.connect(_set_hovered_enemy.bind(who, true))
 		view.mouse_exited.connect(_set_hovered_enemy.bind(who, false))
+	if view.stacked:
+		_queue_stack_align()
 	return view
 
 
@@ -30305,3 +30307,30 @@ func _drag_hint() -> void:
 	await get_tree().create_timer(1.2).timeout
 	if is_instance_valid(message_label):
 		message_label.text = L.t("ui2.drag.hint")
+
+
+
+# ---------------------------------------------------------------- 賭け試合・友人戦：全員の名前の高さをそろえる
+# 絵の上の空きは人ごとに違うので、いちばん小さい空きに全員を合わせる。
+# 相手は、予告の数字の下に札の名札（GhostCards）を置く場所を空け、名札が名前に重ならないようにする。
+var _stack_align_queued:= false
+
+
+func _queue_stack_align() -> void:
+	if _stack_align_queued:
+		return
+	_stack_align_queued = true
+	_align_stack.call_deferred()
+
+
+func _align_stack() -> void:
+	_stack_align_queued = false
+	var views: Array = find_children("*", "CombatantView", true, false).filter(func(v): return v.stacked and v.stack_info != null)
+	if views.is_empty():
+		return
+	var spare: float = views.map(func(v): return v.stack_spare).min()
+	var room: float = CombatantView.STACK_TAG_ROOM
+	var shrink: float = maxf(spare, room)
+	var grow: int = clampi(int(spare - room), 0, CombatantView.STACK_BAR_GROW_MAX)
+	for view in views:
+		view.apply_stack(shrink, grow, room if view.intent_box != null else 0.0)

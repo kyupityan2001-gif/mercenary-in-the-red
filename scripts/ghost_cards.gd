@@ -224,7 +224,14 @@ func deal(plays: Array, deck: GhostDeck = null) -> void:
 		var tag:= _make_tag(play, i + 1)
 		add_child(tag)
 		var stacked: Array = tags.get(play["enemy"], [])
-		var spot:= _tag_spot(play["enemy"], tag) + Vector2(0, stacked.reduce(func(total, one): return total + one.size.y + 2.0, 0.0))
+		var spot:= _tag_spot(play["enemy"], tag)
+		if _name_line(play["enemy"]) != null:
+			# 見本の並び：名札は名前のすぐ上に、下から積む。前の名札は1段ずつ上へ（①が上、②が下の順のまま）
+			for old in stacked:
+				if is_instance_valid(old):
+					create_tween().tween_property(old, "position:y", old.position.y - tag.size.y - 2.0, _time(TAG_TIME) * 0.5)
+		else:
+			spot += Vector2(0, stacked.reduce(func(total, one): return total + one.size.y + 2.0, 0.0))
 		tag.position = spot
 		tag.modulate.a = 0.0
 		var tween:= create_tween().set_parallel()
@@ -317,6 +324,12 @@ func _tag_spot(enemy: Object, tag: Control) -> Vector2:
 	var enemy_view: Control = battle._view_of(enemy) if battle.has_method("_view_of") else null
 	if enemy_view == null:
 		return Vector2(600, 90)
+	var name_line:= _name_line(enemy)
+	if name_line != null:
+		var name_rect:= name_line.get_global_rect()
+		var spot:= Vector2(name_rect.get_center().x - tag.size.x / 2.0, name_rect.position.y - tag.size.y - 2.0)
+		spot.x = clampf(spot.x, 4.0, get_viewport_rect().size.x - tag.size.x - 4.0)
+		return spot - get_global_rect().position
 	var anchor: Control = enemy_view.intent_box if enemy_view.intent_box != null and enemy_view.intent_box.visible else enemy_view.body
 	var rect:= anchor.get_global_rect()
 	# 狙う相手の名前（→〇〇）の行があれば、その下まで下げる
@@ -329,6 +342,14 @@ func _tag_spot(enemy: Object, tag: Control) -> Vector2:
 	at.x = clampf(at.x, 4.0, view.x - tag.size.x - 4.0)
 	at.y = maxf(at.y, 72.0)
 	return at - get_global_rect().position
+
+
+# 見本の並び（賭け試合・友人戦）の名前の段。あれば名札はその上に置く
+func _name_line(enemy: Object) -> Control:
+	var enemy_view: Control = battle._view_of(enemy) if battle.has_method("_view_of") else null
+	if enemy_view == null or not ("stacked" in enemy_view) or not enemy_view.stacked:
+		return null
+	return enemy_view.find_child("StackName", true, false) as Control
 
 
 # 予告が消えた（怯み・倒れたなど）札は、名札に線を引いて暗くする

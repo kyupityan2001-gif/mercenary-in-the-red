@@ -877,6 +877,9 @@ var stack_hp_h: int = STACK_HP_H
 const STACK_ARMOR_MAX:= 28
 const STACK_HP_MAX:= 34
 const ART_TOP_PAD:= 0.08
+# 相手の予告の札の名札 2枚ぶん（名札の高さ 約24 ＋ すき間）
+const STACK_TAG_ROOM:= 52.0
+const STACK_BAR_GROW_MAX:= (STACK_ARMOR_MAX - STACK_ARMOR_H) + (STACK_HP_MAX - STACK_HP_H)
 
 
 static func stacked_info_height() -> int:
@@ -1044,35 +1047,83 @@ func _stack_name_line() -> HBoxContainer:
 # 絵が横幅で頭打ちになると、絵の上に空きができる。その空きを詰める：
 #   一部はバー（装甲・HP）を太くするのに使い、残りは列のいちばん上へ回す（予告・名前が絵のすぐ上に来る）
 func _close_art_gap(info: VBoxContainer, column: Control) -> void:
-	if body.texture == null or body.custom_minimum_size.y <= 0.0:
+	stack_info = info
+	stack_art0 = art_zone.custom_minimum_size.y
+	stack_info0 = info_zone.custom_minimum_size.y
+	var intent_zone: Control = column.get_node_or_null("IntentZone")
+	stack_intent0 = intent_zone.custom_minimum_size.y if intent_zone != null else 0.0
+	stack_body0 = body.custom_minimum_size
+	stack_spare = 0.0
+	if body.texture != null and body.custom_minimum_size.y > 0.0:
+		# 絵ごとの透明な上側は違う（槍の穂先など）。名前の高さをそろえるため、決まった割合を使う
+		var top_pad: float = ART_TOP_PAD * body.custom_minimum_size.y
+		stack_spare = maxf(floorf(art_zone.custom_minimum_size.y - body.custom_minimum_size.y + top_pad - 8.0), 0.0)
+	# 空きは列の上へ（名前・予告は絵のすぐ上）
+	if column is VBoxContainer:
+		(column as VBoxContainer).alignment = BoxContainer.ALIGNMENT_END
+	apply_stack(stack_spare, 0)
+
+
+# 並びの全員で同じ数を使う（名前の高さをそろえるため）。battle が全員の stack_spare の最小から決める
+#   shrink: 絵の段を縮める量　bar_grow: バーを太くする量（装甲と HP に分ける）　tag_room: 相手の予告の札の名札を置く場所
+var stack_info: VBoxContainer
+var stack_art0:= 0.0
+var stack_info0:= 0.0
+var stack_intent0:= 0.0
+var stack_body0:= Vector2.ZERO
+var stack_spare:= 0.0
+
+
+func apply_stack(shrink: float, bar_grow: int, tag_room: float = 0.0) -> void:
+	if stack_info == null or not is_instance_valid(stack_info):
 		return
-	# 絵ごとの透明な上側は違う（槍の穂先など）。名前の高さをそろえるため、決まった割合を使う
-	var top_pad: float = ART_TOP_PAD * body.custom_minimum_size.y
-	var spare: float = art_zone.custom_minimum_size.y - body.custom_minimum_size.y + top_pad - 8.0
-	if spare < 4.0:
-		return
-	spare = floorf(spare)
-	art_zone.custom_minimum_size.y -= spare
-	# バーを太く（数字も大きく）
-	var grow: int = mini(int(spare), (STACK_ARMOR_MAX - STACK_ARMOR_H) + (STACK_HP_MAX - STACK_HP_H))
-	var armor_add: int = mini(grow / 2, STACK_ARMOR_MAX - STACK_ARMOR_H)
-	var hp_add: int = mini(grow - armor_add, STACK_HP_MAX - STACK_HP_H)
+	art_zone.custom_minimum_size.y = stack_art0 - shrink
+	# 絵の段が絵より小さくなるときは、絵も縮める
+	if body.texture != null and stack_body0.y > 0.0 and not _is_serpent() and not _is_dragon_part():
+		var room: float = (art_zone.custom_minimum_size.y - 2.0 + 8.0) / (1.0 - ART_TOP_PAD)
+		var by: float = minf(1.0, room / stack_body0.y)
+		body.custom_minimum_size = stack_body0 * maxf(by, 0.5)
+		body.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE)
+		body.grow_horizontal = Control.GROW_DIRECTION_BOTH
+		body.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	var armor_add: int = mini(bar_grow / 2, STACK_ARMOR_MAX - STACK_ARMOR_H)
+	var hp_add: int = mini(bar_grow - armor_add, STACK_HP_MAX - STACK_HP_H)
 	stack_armor_h = STACK_ARMOR_H + armor_add
 	stack_hp_h = STACK_HP_H + hp_add
-	info_zone.custom_minimum_size.y += armor_add + hp_add
-	var armor_row: Control = info.get_node_or_null("ArmorRow")
-	var hp_row: Control = info.get_node_or_null("HpRow")
+	info_zone.custom_minimum_size.y = stack_info0 + armor_add + hp_add
+	var armor_row: Control = stack_info.get_node_or_null("ArmorRow")
+	var hp_row: Control = stack_info.get_node_or_null("HpRow")
 	if armor_row != null:
 		armor_row.custom_minimum_size.y = stack_armor_h
 		armor_bar.custom_minimum_size.y = stack_armor_h
 	if hp_row != null:
 		hp_row.custom_minimum_size.y = stack_hp_h
 		hp_bar.custom_minimum_size.y = stack_hp_h
-	armor_label.add_theme_font_size_override("font_size", 16 + armor_add / 2)
-	hp_label.add_theme_font_size_override("font_size", 18 + hp_add / 2)
-	# 残りの空きは列の上へ
-	if column is VBoxContainer:
-		(column as VBoxContainer).alignment = BoxContainer.ALIGNMENT_END
+	armor_label.set_meta("base_size", 16 + armor_add / 2)
+	hp_label.set_meta("base_size", 18 + hp_add / 2)
+	_fit_bar_label(armor_label)
+	_fit_bar_label(hp_label)
+	if block_tag != null and is_instance_valid(block_tag):
+		block_tag.offset_bottom = stack_armor_h
+	if block_veil != null and is_instance_valid(block_veil):
+		block_veil.offset_bottom = stack_armor_h
+		block_veil.queue_redraw()
+	var intent_zone: Control = art_zone.get_parent().get_node_or_null("IntentZone")
+	if intent_zone != null:
+		intent_zone.custom_minimum_size.y = stack_intent0 + tag_room
+
+
+# バーの数字：バーの幅に収まるよう字を小さくする
+func _fit_bar_label(label: Label) -> void:
+	if label == null or not label.has_meta("base_size"):
+		return
+	var size: int = int(label.get_meta("base_size"))
+	var bar:= label.get_parent() as Control
+	var room: float = (bar.custom_minimum_size.x if bar != null else 100.0) - 6.0
+	var font:= label.get_theme_font("font")
+	while font != null and size > 10 and font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > room:
+		size -= 1
+	label.add_theme_font_size_override("font_size", size)
 
 
 func _grow_art(target_height: float) -> void:
@@ -1660,6 +1711,8 @@ func refresh(intent: Array, p_targetable: bool, is_front: bool) -> void:
 
 	hp_bar.value = combatant.hp
 	hp_label.text = _bar_text(hp_label, combatant.hp, combatant.max_hp, _bar_width()) if side_bars else ("%d / %d" if my_width() >= 100 else "%d/%d") % [combatant.hp, combatant.max_hp]
+	if stacked:
+		_fit_bar_label(hp_label)
 	if cap_label != null:
 		cap_label.text = BossTricks.cap_label(maxi(combatant.turn_cap, 0))
 
@@ -1691,6 +1744,8 @@ func refresh(intent: Array, p_targetable: bool, is_front: bool) -> void:
 	armor_bar.max_value = maxi(armor_top_seen, 1)
 	armor_bar.value = combatant.armor
 	armor_label.text = _bar_text(armor_label, combatant.armor, armor_top_seen, WIDE_ARMOR_BAR_WIDTH) if side_bars else ("%d / %d" if my_width() >= 100 else "%d/%d") % [combatant.armor, armor_top_seen]
+	if stacked:
+		_fit_bar_label(armor_label)
 	if leader_tag != null:
 		leader_tag.visible = not dead
 	if weapon_tag != null:
