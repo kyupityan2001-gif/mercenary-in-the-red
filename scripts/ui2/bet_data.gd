@@ -208,25 +208,25 @@ static func merc_of(member: Dictionary) -> Merc:
 
 
 # 管理者用：試し用の団を作る（遠征の記録がまだ無いときのため）
+# 手で写した団（SampleTeams：おねがいドラゴン・チームゴスヴィン・狂戦士タカヤ）を、押すたびにこの順で1つずつ自分の団にする
 static func make_test_team() -> void:
 	ensure()
-	var origins: Array = Admin.json(ORIGIN_SCREEN_PATH).get("origins", [])
-	var pick: Dictionary = origins[int(data.get("made", 0)) % origins.size()] if not origins.is_empty() else {}
-	var survivors: Array = []
-	var taken: Array = []
-	for member in pick.get("members", [{ "portrait": "peasant" }]):
-		var type_id:= _type_of_portrait(String(member.get("portrait", "peasant")))
-		var merc:= MercTypes.make_recruit(taken, clampi(int(member.get("tier", 1)) + 1, 1, 5))
-		if MercTypes.TYPES.has(type_id):
-			merc = Merc.new(type_id, merc.display_name)
-		taken.append(merc.display_name)
-		survivors.append({ "name": merc.called(), "type_id": merc.type_id, "tier": merc.tier, "pack": SaveGame.pack_merc(merc) })
+	var samples: Array = SampleTeams.list()
+	var made_count:= int(data.get("made", 0))
+	var sample: Dictionary = samples[made_count % samples.size()]
 	var made: Dictionary = data.get("made_teams", {})
-	var id:= "m%d" % int(data.get("made", 0))
-	made[id] = { "origin": pick.get("origin", "survivors"), "difficulty": 3 + int(data.get("made", 0)) % 6, "survivors": survivors,
-		"supplies": Supplies.OLD_RELICS.slice(0, 4), "gold": 300, "fallen": [], "ended": Records.today(), "squares": 40 + randi() % 120, "cleared": true }
+	var id:= "m%d" % made_count
+	var supplies: Array = sample.get("relics", []).duplicate()
+	made[id] = { "origin": sample.get("origin", "survivors"), "difficulty": int(sample.get("difficulty", 0)), "survivors": sample.get("members", []).duplicate(true),
+		"supplies": supplies, "gold": 300, "fallen": [], "ended": Records.today(), "squares": 40 + randi() % 120, "cleared": true, "sample": sample.get("id", "") }
 	data["made_teams"] = made
-	data["made"] = int(data.get("made", 0)) + 1
+	# 団の名前・団長名・ひとことも、写した団のものにする
+	var state: Dictionary = data["teams"].get(id, {})
+	state["name"] = sample.get("name", "")
+	state["owner"] = sample.get("owner", "")
+	state["hitokoto"] = sample.get("hitokoto", "")
+	data["teams"][id] = state
+	data["made"] = made_count + 1
 	save()
 
 

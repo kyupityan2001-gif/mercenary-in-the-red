@@ -4,10 +4,71 @@ extends RefCounted
 # テスターの遠征の終わりの画面から写した団。画面に見えなかった札は、その職・道の札で埋めてある。
 
 const CURSED_BLADE_ID:= "sample_cursed_blade"
+const GOSWIN_ID:= "sample_goswin"
+const TAKAYA_ID:= "sample_takaya"
 
 
+# 手で写した団（テスターの遠征の終わりの画面から）。友人戦の見本の相手で、
+# 管理者の「試し用の団を作る」でも、この順に自分の団として作られる。
 static func list() -> Array:
-	return [cursed_blade()]
+	return [cursed_blade(), goswin(), takaya()]
+
+
+# 生き残り・黒旗団の襲来・難しさ0（剣豪・重装歩兵・戦斧兵・軍旗兵・影の射手）
+static func goswin() -> Dictionary:
+	var mercs: Array = []
+	mercs.append(_merc_auto("sword_master", "ゴスヴィン", "head_taker", "", "sw_bare_cut", "war_axe", "reinforced_armor", 8))
+	mercs.append(_merc_auto("man_at_arms", "ラドルフ", "penniless", "", "sh_unmoving", "headsman_axe", "smith_apron", 7))
+	mercs.append(_merc_auto("war_axeman", "ダーフィト", "old_hand", "", "frenzy", "whet_blade", "smoke_padding", 8))
+	mercs.append(_merc_auto("standard_bearer", "キリアン", "unscathed", "", "bn_under_flag", "first_spear", "smoke_padding", 7))
+	mercs.append(_merc_auto("shadow_archer", "オットー", "rearguard", "", "shadow_veil", "poison_quiver", "monk_robe", 8))
+	return _team(GOSWIN_ID, "goswin", "survivors", 0, mercs)
+
+
+# 自警団・緑肌の大移動・難しさ1（重装歩兵・戦斧兵タカヤ・軍旗兵・毒矢使い・狙撃兵）
+static func takaya() -> Dictionary:
+	var mercs: Array = []
+	mercs.append(_merc_auto("man_at_arms", "ゲオルク", "iron_wall", "", "stand", "headsman_axe", "ar_castellan_plate", 9))
+	mercs.append(_merc_auto("war_axeman", "タカヤ", "", "takaya", "frenzy", "nameless_blade", "iron_gauntlet", 8))
+	mercs.append(_merc_auto("standard_bearer", "キリアン", "unscathed", "", "bn_under_flag", "wp_wolf_spear", "iron_gauntlet", 9))
+	mercs.append(_merc_auto("poisoner", "オットー", "rearguard", "", "shadow_veil", "poison_quiver", "hunter_leather", 8))
+	mercs.append(_merc_auto("sniper", "イーヴォ", "unscathed", "", "ricochet", "great_bow", "monk_robe", 8))
+	return _team(TAKAYA_ID, "takaya", "militia", 1, mercs)
+
+
+static func _team(id: String, key: String, origin: String, difficulty: int, mercs: Array) -> Dictionary:
+	var members: Array = []
+	for merc in mercs:
+		members.append({ "name": merc.called(), "type_id": merc.type_id, "tier": merc.tier, "pack": SaveGame.pack_merc(merc) })
+	return {
+		"id": id, "name": L.t("ui2.friend.sample.%s" % key), "origin": origin, "difficulty": difficulty,
+		"members": members, "relics": BetData.pick_relics(id, []),
+		"owner": L.t("ui2.friend.sample.%s_owner" % key), "hitokoto": L.t("ui2.friend.sample.%s_hitokoto" % key), "emblem": 0, "stats": {}, "game": "",
+	}
+
+
+# 札は画面では読めないので、その職の道の札（決まった順）を★に見合う数だけ持たせる。効果も道の効果から★に見合う数。
+static func _merc_auto(type_id: String, name: String, epithet: String, notable: String, technique: String, weapon: String, armor: String, deck_size: int = 0) -> Merc:
+	var path:= Paths.path_of_job(type_id)
+	var merc:= Merc.new(type_id, name)
+	var picked: Array = []
+	var perks: Array = []
+	if path != "":
+		var offer: Array = Paths.ordered_cards(path)
+		picked = offer.slice(0, mini(Paths.cards_due(merc.tier), offer.size()))
+		var perk_offer: Array = Paths.info(path).get("perks", [])
+		perks = perk_offer.slice(0, mini(Paths.perks_due(merc.tier), perk_offer.size()))
+	var merc_made:= _merc(type_id, name, epithet, notable, path, technique, weapon, armor, picked, perks)
+	# 画面の札の枚数に合わせる（足りなければ道の札を続きから足す）
+	if path != "":
+		var offer: Array = Paths.ordered_cards(path)
+		var next:= picked.size()
+		while merc_made.card_count() < deck_size and next < offer.size():
+			merc_made.learned.append(String(offer[next]))
+			merc_made.refresh_cards()
+			next += 1
+		merc_made.hp = merc_made.max_hp
+	return merc_made
 
 
 # 呪いの剣の担い手・緑肌の大移動・難しさ0 の団（旗頭3人・城取り・炎の竜）
