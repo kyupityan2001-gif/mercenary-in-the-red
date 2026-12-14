@@ -915,6 +915,39 @@ func _float_block() -> void:
 	block_tag.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	block_tag.grow_horizontal = Control.GROW_DIRECTION_END if combatant is Merc else Control.GROW_DIRECTION_BEGIN
 	block_tag.offset_bottom = 6
+	_make_block_veil()
+
+
+# ブロックがあるあいだ、装甲・HPのバーに青みがかった盾（透けた青い膜と縁）をかぶせる
+const VEIL_FILL:= Color(0.35, 0.62, 1.0, 0.30)
+const VEIL_EDGE:= Color(0.5, 0.78, 1.0, 0.95)
+var block_veil: Control
+
+
+func _make_block_veil() -> void:
+	var height: int = _font(ARMOR_BAR_HEIGHT.x, ARMOR_BAR_HEIGHT.y) + ROW_GAP + _font(HP_BAR_HEIGHT.x, HP_BAR_HEIGHT.y)
+	var width: int = _bar_width() + 8
+	block_veil = Control.new()
+	block_veil.name = "BlockVeil"
+	block_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	block_veil.z_index = 1
+	info_zone.add_child(block_veil)
+	block_veil.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	block_veil.offset_left = -width / 2.0
+	block_veil.offset_right = width / 2.0
+	block_veil.offset_top = 0
+	block_veil.offset_bottom = height + 1
+	block_veil.draw.connect(func():
+		var rect:= Rect2(Vector2(1, 1), block_veil.size - Vector2(2, 2))
+		var fill:= StyleBoxFlat.new()
+		fill.bg_color = VEIL_FILL
+		fill.border_color = VEIL_EDGE
+		fill.set_border_width_all(2)
+		fill.set_corner_radius_all(7)
+		fill.draw(block_veil.get_canvas_item(), rect)
+		# 上の縁に光の筋（盾のつや）
+		block_veil.draw_line(rect.position + Vector2(8, 4), Vector2(rect.end.x - 8, rect.position.y + 4), Color(1, 1, 1, 0.35), 2.0))
+	block_veil.visible = false
 
 
 
@@ -1416,6 +1449,8 @@ func refresh(intent: Array, p_targetable: bool, is_front: bool) -> void:
 			grit_tag.get_child(0).tooltip_text = L.t("cv.grit_tip", { "grit_text": grit_text })
 		grit_tag.set_meta("detail", { "kind": "info", "title": L.t("cv.grit"), "text": grit_text, "icon": "grit" })
 	block_tag.visible = combatant.block > 0 and not dead
+	if block_veil != null:
+		block_veil.visible = block_tag.visible
 	Icons.set_number(block_tag.get_child(0), str(combatant.block))
 
 	var merc_top: int = maxi((combatant as Merc).max_armor(), (combatant as Merc).battle_armor_top) if combatant is Merc else 0
