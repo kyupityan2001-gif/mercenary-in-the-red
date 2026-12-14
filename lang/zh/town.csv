@@ -314,7 +314,7 @@ rest.mend.no_fine,没有同种类的上等品
 setup.back,◀ 返回标题
 setup.title,挑战准备
 setup.origin_head,出身（团的起始方式）
-setup.difficulty_head,难度阶段（通关后可选下一个）
+setup.difficulty_head,难度阶段（1以下一开始就能选，通关后可选下一个）
 setup.possible,本次可能出现的灾厄: {list}\n{world}
 setup.sep.list,、
 setup.depart,出发
@@ -342,6 +342,8 @@ setup.start_gold,最初持有金币
 setup.party_cap,团的人数上限
 setup.party_grows,之后可以增加。
 setup.difficulty,难度 {level}
+setup.audience.0,适合初次接触此类游戏的玩家。
+setup.audience.1,适合玩过此类游戏的玩家。
 setup.standard,标准。
 setup.added_rule,＋ {rule}
 setup.added_rule_tip,难度 {level} 增加的规则:\n{rule}

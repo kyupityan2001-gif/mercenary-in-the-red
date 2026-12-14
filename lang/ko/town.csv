@@ -311,7 +311,7 @@ rest.mend.no_fine,같은 종류의 상질이 없다
 setup.back,◀ 타이틀로
 setup.title,도전 준비
 setup.origin_head,출신 (용병단의 시작)
-setup.difficulty_head,난이도 단계 (클리어하면 다음을 고를 수 있다)
+setup.difficulty_head,난이도 단계 (1까지는 처음부터 고를 수 있다. 클리어하면 다음을 고를 수 있다)
 setup.possible,이번에 있을 수 있는 재앙: {list}\n{world}
 setup.depart,출발
 setup.fame_note,이번 도전의 명성 {sign}{amount}%{aid}
@@ -338,6 +338,8 @@ setup.start_gold,처음 소지금
 setup.party_cap,용병단 인원 상한
 setup.party_grows,나중에 늘릴 수 있다.
 setup.difficulty,난이도 {level}
+setup.audience.0,이런 게임이 처음인 분께.
+setup.audience.1,이런 게임에 익숙한 분께.
 setup.standard,표준.
 setup.added_rule,＋ {rule}
 setup.added_rule_tip,난이도 {level}에서 추가되는 규칙:\n{rule}

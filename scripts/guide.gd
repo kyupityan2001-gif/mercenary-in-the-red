@@ -1549,7 +1549,7 @@ static func watch_setup(setup) -> void:
 	else:
 		if Origins.ORIGINS.keys().filter(func(one): return Origins.is_unlocked(one)).size() >= 2:
 			ids += ["setup_origin", "setup_band"]
-		if Records.unlocked_difficulty() >= 1:
+		if Records.selectable_difficulty() >= 1:
 			ids.append("setup_level")
 		if Wager.shown() and setup.get("bet_button") != null:
 			ids.append("wager")

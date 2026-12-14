@@ -86,7 +86,7 @@ func _ready() -> void:
 	origin = Records.data.get("last_origin", Origins.DEFAULT)
 	if not Origins.ORIGINS.has(origin) or not Origins.is_unlocked(origin):
 		origin = Origins.DEFAULT
-	difficulty = clampi(Records.data.get("last_difficulty", 0), 0, Records.unlocked_difficulty())
+	difficulty = clampi(Records.data.get("last_difficulty", 0), 0, Records.selectable_difficulty())
 
 	var last_picks: Array = Records.data.get("last_picks", [])
 	for i in mini(last_picks.size(), picks.size()):
@@ -175,7 +175,7 @@ func select_origin(id: String) -> void:
 
 
 func change_difficulty(step: int) -> void:
-	difficulty = clampi(difficulty + step, 0, Records.unlocked_difficulty())
+	difficulty = clampi(difficulty + step, 0, Records.selectable_difficulty())
 	_refresh()
 
 
@@ -1134,14 +1134,17 @@ func _refresh_icons() -> void:
 	difficulty_label.text = L.t("setup.difficulty", { "level": difficulty })
 	_refresh_milestone()
 	lower_button.disabled = difficulty <= 0
-	raise_button.disabled = difficulty >= Records.unlocked_difficulty()
+	raise_button.disabled = difficulty >= Records.selectable_difficulty()
 
 	difficulty_detail.text = L.t("setup.standard") if difficulty == 0 else L.t("setup.added_rule", { "rule": L.t(Run.DIFFICULTY_RULES[difficulty]) })
 	difficulty_detail.tooltip_text = "" if difficulty == 0 else L.t("setup.added_rule_tip", { "level": difficulty, "rule": L.t(Run.DIFFICULTY_RULES[difficulty]) })
 	rules_button.text = L.t("setup.earlier_rules", { "count": maxi(difficulty - 1, 0) })
 	rules_button.disabled = difficulty <= 1
-	difficulty_next.text = L.t("setup.next_level", { "level": Records.unlocked_difficulty(), "next": Records.unlocked_difficulty() + 1 }) \
-		if Records.unlocked_difficulty() < Records.MAX_DIFFICULTY else ""
+	difficulty_next.text = L.t("setup.next_level", { "level": Records.selectable_difficulty(), "next": Records.selectable_difficulty() + 1 }) \
+		if Records.selectable_difficulty() < Records.MAX_DIFFICULTY else ""
+	# 0 と 1 は、だれ向けかを添える（0 は初めての人、1 は経験者）
+	if difficulty <= Records.FREE_DIFFICULTY:
+		difficulty_next.text = L.t("setup.audience.%d" % difficulty) + ("\n" + difficulty_next.text if difficulty_next.text != "" else "")
 
 
 

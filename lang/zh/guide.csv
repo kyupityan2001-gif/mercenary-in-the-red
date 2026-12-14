@@ -336,7 +336,7 @@ guide.tip.setup_origin.text,可选的出身增加了啊。用什么样的团开�
 guide.tip.setup_band.title,阵容与规则
 guide.tip.setup_band.text,中间会显示带去的阵容和持有金币。**每个出身都有规则。** 好好读一读。
 guide.tip.setup_level.title,难度
-guide.tip.setup_level.text,右边是难度。**可以选上一阶了。** 越往上越难对付，但赢了，又会开启下一阶。
+guide.tip.setup_level.text,右边是难度。**0适合初次接触此类游戏的玩家，1适合有经验的玩家。** 越往上越难对付，但赢了，又会开启下一阶。
 guide.tip.setup_help.title,援助与誓约
 guide.tip.setup_help.text,习惯了的话，也看看「援助」{oath}。**援助会让挑战变轻松，但获得的名声会减少。**{oath_more}
 guide.tip.setup_go.title,出发

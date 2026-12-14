@@ -442,10 +442,12 @@ func _draw_tiles(tiles: Array) -> void:
 func _refresh_level() -> void:
 	level_label.text = str(difficulty)
 	lower_button.disabled = difficulty <= 0
-	raise_button.disabled = difficulty >= Records.unlocked_difficulty()
+	raise_button.disabled = difficulty >= Records.selectable_difficulty()
 	var milestone: bool = Run.is_milestone(difficulty)
 	level_label.add_theme_color_override("font_color", Run.MILESTONE_COLORS[Run.MILESTONES[difficulty]].lightened(0.15) if milestone else UI2.GOLD_TEXT)
 	level_label.tooltip_text = L.t("setup.standard") if difficulty == 0 else L.t("setup.added_rule_tip", { "level": difficulty, "rule": L.t(Run.DIFFICULTY_RULES[difficulty]) })
+	if difficulty <= Records.FREE_DIFFICULTY:
+		level_label.tooltip_text = L.t("setup.audience.%d" % difficulty) + "\n" + level_label.tooltip_text
 
 
 # ---------------------------------------------------------------- そのほかの設定
@@ -461,8 +463,8 @@ func open_other() -> void:
 		var rules:= _make_popup_button("RulesButton", open_rules)
 		rules.text = L.t("setup.earlier_rules", { "count": maxi(difficulty - 1, 0) })
 		box.add_child(rules)
-	if Records.unlocked_difficulty() < Records.MAX_DIFFICULTY:
-		var next_line:= UI.make_label(L.t("setup.next_level", { "level": Records.unlocked_difficulty(), "next": Records.unlocked_difficulty() + 1 }), 14)
+	if Records.selectable_difficulty() < Records.MAX_DIFFICULTY:
+		var next_line:= UI.make_label(L.t("setup.next_level", { "level": Records.selectable_difficulty(), "next": Records.selectable_difficulty() + 1 }), 14)
 		next_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		next_line.add_theme_color_override("font_color", SUB_COLOR)
 		box.add_child(next_line)

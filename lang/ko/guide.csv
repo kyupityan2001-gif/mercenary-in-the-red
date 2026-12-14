@@ -336,7 +336,7 @@ guide.tip.setup_origin.text,"고를 수 있는 출신이 늘었군. 어떤 용�
 guide.tip.setup_band.title,면면과 규칙
 guide.tip.setup_band.text,가운데에 데려갈 면면과 소지금이 나온다. **출신마다 규칙도 있다.** 잘 읽어 둬라.
 guide.tip.setup_level.title,난이도
-guide.tip.setup_level.text,"오른쪽은 난이도다. **위 단계를 고를 수 있게 되었다.** 올릴수록 힘들어지지만, 이기면 또 다음 단계가 열린다."
+guide.tip.setup_level.text,"오른쪽은 난이도다. **0은 이런 게임이 처음인 분, 1은 익숙한 분께.** 올릴수록 힘들어지지만, 이기면 또 다음 단계가 열린다."
 guide.tip.setup_help.title,도움과 맹세
 guide.tip.setup_help.text,"익숙해지면 ""도움""{oath}도 봐 둬라. **도움은 도전을 쉽게 해 주지만 받는 명성이 줄어든다.**{oath_more}"
 guide.tip.setup_go.title,출발

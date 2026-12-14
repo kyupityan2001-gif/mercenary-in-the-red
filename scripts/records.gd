@@ -1422,8 +1422,12 @@ static func finish_run(summary: Dictionary) -> PackedStringArray:
 		var difficulty: int = summary["difficulty"]
 		data["best_difficulty"] = maxi(data["best_difficulty"], difficulty)
 
+		var opened:= false
 		if difficulty + 1 > data["unlocked_difficulty"] and difficulty < MAX_DIFFICULTY and summary.get("helps", []).is_empty():
 			data["unlocked_difficulty"] = difficulty + 1
+			opened = true
+		# 最初から選べる段（FREE_DIFFICULTY）までは、開いた知らせを出さない（もう選べるため）
+		if opened and difficulty + 1 > FREE_DIFFICULTY:
 			notices.append(L.t("records.head.difficulty", { "level": (difficulty + 1) }))
 			reveal("difficulty", str(difficulty + 1), L.t("records.difficulty_name", { "level": (difficulty + 1) }), L.t(Run.DIFFICULTY_RULES[mini(difficulty + 1, Run.DIFFICULTY_RULES.size() - 1)]),
 				L.t("records.head.difficulty", { "level": (difficulty + 1) }), L.t("records.cause.cleared_at", { "level": difficulty }))
@@ -1899,6 +1903,15 @@ static func unlocked_difficulty() -> int:
 	return data["unlocked_difficulty"]
 
 
+# 最初から選べる難しさ（0 はこの手のゲームが初めての人、1 は経験者向け）
+const FREE_DIFFICULTY:= 1
+
+
+# 出発の画面で選べるいちばん上の難しさ（クリアで開いた段か、最初から選べる段の高いほう）
+static func selectable_difficulty() -> int:
+	return maxi(unlocked_difficulty(), FREE_DIFFICULTY)
+
+
 
 static func unlock_everything() -> void:
 	_ensure_loaded()
@@ -2355,8 +2368,8 @@ static func next_goals(summary: Dictionary) -> PackedStringArray:
 
 	if data["world"] < WORLD_STEPS.size() - 1:
 		goals.append(L.t("records.goal.world", { "count": (WORLD_STEPS.size() - 1 - data["world"]) }))
-	elif data["unlocked_difficulty"] < MAX_DIFFICULTY:
-		goals.append(L.t("records.goal.difficulty", { "level": data["unlocked_difficulty"], "next": data["unlocked_difficulty"] + 1 }))
+	elif selectable_difficulty() < MAX_DIFFICULTY:
+		goals.append(L.t("records.goal.difficulty", { "level": selectable_difficulty(), "next": selectable_difficulty() + 1 }))
 
 	var open_now:= open_calamities()
 	for calamity in open_now:

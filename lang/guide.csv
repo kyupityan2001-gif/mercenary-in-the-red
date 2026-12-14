@@ -338,7 +338,7 @@ guide.tip.setup_origin.text,"選べる出自が増えたな。どんな団で始
 guide.tip.setup_band.title,"顔ぶれと決まり","Lineup and Rules"
 guide.tip.setup_band.text,"真ん中に、連れていく顔ぶれと持ち金が出る。**出自ごとに決まりもある。** よく読んでおけ。","In the middle, you see who's coming along and the gold you start with. **Each Origin has its own rules too.** Read them."
 guide.tip.setup_level.title,"難しさ","Hardship"
-guide.tip.setup_level.text,"右は難しさだ。**上の段が選べるようになった。** 上げるほど手ごわくなるが、勝てば、また次の段が開く。","On the right is Hardship. **First time, 0 is fine.** Win, and you can pick the next step."
+guide.tip.setup_level.text,"右は難しさだ。**0 はこの手のゲームが初めての人向け、1 は経験者向け。** 上げるほど手ごわくなるが、勝てば、また次の段が開く。","On the right is Hardship. **0 is for newcomers to this kind of game, 1 for experienced players.** Win, and you can pick the next step."
 guide.tip.setup_help.title,"助けと誓い","Aid and Oaths"
 guide.tip.setup_help.text,"慣れてきたら、「助け」{oath}も見てみろ。**助けは挑戦を楽にするが、もらえる名声が減る。**{oath_more}","""Aid""{oath} can wait till you've got the hang of it. Don't worry about them now."
 guide.tip.setup_go.title,"出発","Set Out"
