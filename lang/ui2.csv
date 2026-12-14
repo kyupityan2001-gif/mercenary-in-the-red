@@ -225,3 +225,9 @@ ui2.friend.again,同じ相手ともう一度,Fight them again
 ui2.friend.error.not_code,友人戦のコードではありません。,That isn't a friend match code.
 ui2.friend.error.broken,コードが壊れているか、書き換えられています。,The code is broken or has been altered.
 ui2.friend.error.newer,新しい版で作られたコードです。ゲームを最新にしてから読み込んでください。,This code was made in a newer version. Update the game first.
+ui2.ghost.deck,山札,Deck
+ui2.ghost.discard,捨て札,Discard
+ui2.ghost.speed,相手の札の演出（賭け試合・友人戦）,Opponent card animation (prize/friend matches)
+ui2.ghost.speed.0,ふつう,Normal
+ui2.ghost.speed.1,速い,Fast
+ui2.ghost.speed.2,とても速い,Very fast

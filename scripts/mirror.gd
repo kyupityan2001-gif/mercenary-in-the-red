@@ -140,7 +140,7 @@ static func _block_of(card: CardData, tier: int) -> int:
 
 
 static func action_from(card: CardData, tier: int) -> Dictionary:
-	var action:= { "label": card.shown_name() }
+	var action:= { "label": card.shown_name(), "card": card.resource_path }
 	if card.damage > 0:
 		var amount: int = card.scaled(card.damage, tier)
 		if card.target_all:

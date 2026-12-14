@@ -74,6 +74,8 @@ static var skip_merc_lines:= false
 static var shouts:= true
 
 static var battle_lines:= 1
+# 賭け試合・友人戦で、相手の札の演出の速さ（0 ふつう・1 速い・2 とても速い）
+static var ghost_speed:= 0
 
 static var tip_mode:= 0
 
@@ -131,6 +133,7 @@ static func load_and_apply() -> void:
 		skip_merc_lines = file.get_value("play", "skip_merc_lines", skip_merc_lines)
 		shouts = file.get_value("play", "shouts", shouts)
 		battle_lines = clampi(int(file.get_value("play", "battle_lines", battle_lines)), 0, 3)
+		ghost_speed = clampi(int(file.get_value("play", "ghost_speed", ghost_speed)), 0, 2)
 		tip_mode = clampi(int(file.get_value("display", "tip_mode", tip_mode)), 0, 2)
 		boss_intro_always = bool(file.get_value("play", "boss_intro_always", boss_intro_always))
 		auto_repair = bool(file.get_value("play", "auto_repair", auto_repair))
@@ -252,6 +255,7 @@ static func save() -> void:
 	file.set_value("play", "skip_merc_lines", skip_merc_lines)
 	file.set_value("play", "shouts", shouts)
 	file.set_value("play", "battle_lines", battle_lines)
+	file.set_value("play", "ghost_speed", ghost_speed)
 	file.set_value("display", "tip_mode", tip_mode)
 	file.set_value("play", "boss_intro_always", boss_intro_always)
 	file.set_value("play", "auto_repair", auto_repair)

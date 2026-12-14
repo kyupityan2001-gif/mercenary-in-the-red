@@ -328,6 +328,8 @@ var belly_pending:= false
 var belly_turn:= 0
 
 var enemy_phase:= false
+# 賭け試合・友人戦で、相手が札を引いて使う仕草を出す層
+var ghost_cards: GhostCards = null
 
 var assist_index:= 0
 var assist_names: PackedStringArray = []
@@ -1148,6 +1150,9 @@ func wants_right_click() -> bool:
 
 
 func _input(event: InputEvent) -> void:
+	# ③ のあいだに画面を押したら、相手の札の演出を早送りする
+	if ghost_cards != null and enemy_phase and event is InputEventMouseButton and event.pressed:
+		ghost_cards.hurry()
 
 	# 記録した手を打ち直しているあいだは、手を受け付けない。
 	if replaying:
@@ -2479,6 +2484,21 @@ func _start_battle() -> void:
 	_start_player_turn()
 
 
+# ① 相手が札を引き、この番に使う札を名札にする（予告の順）
+func _ghost_deal() -> void:
+	if ghost_cards == null or battle_over:
+		return
+	var plays: Array = []
+	for enemy in enemies:
+		if enemy.is_dead() or enemy.flinched or enemy.hostage:
+			continue
+		var action: Dictionary = enemy.current_action()
+		if action.is_empty():
+			continue
+		plays.append({ "enemy": enemy, "card": String(action.get("card", "")), "label": EnemyTypes.action_label(action) if action.has("label") else enemy.display_name })
+	ghost_cards.deal(plays)
+
+
 func _start_player_turn() -> void:
 	# 賭け試合・友人戦：決めたターン数までに決着しなければ、挑んだ側（自分）の負け
 	if contract.has("bet2") and not battle_over and turn_number >= BetFight.turn_limit():
@@ -2487,6 +2507,8 @@ func _start_player_turn() -> void:
 		return
 	keg_line_mark()
 	turn_number += 1
+	if ghost_cards != null:
+		_ghost_deal.call_deferred()
 
 	_breath_ready()
 
@@ -6377,7 +6399,11 @@ func end_turn() -> void:
 			var enemy_before:= _snap()
 			var enemy_did: String = L.t("battle.skip.staggered") if enemy.flinched else L.t("battle.sep.comma").join(EnemyTypes.describe_action(_action_of(enemy)))
 			strike_log = []
+			if ghost_cards != null and act_round == 0 and not enemy.flinched:
+				await ghost_cards.reveal(enemy)
 			await _enemy_turn(enemy, act_round == 1)
+			if ghost_cards != null:
+				ghost_cards.discard(enemy)
 			enemy.mimic_action = {}
 
 			if enemy.trick == "music" and not battle_over and act_round == 0:
@@ -13334,6 +13360,7 @@ func _build_ui() -> void:
 	add_child(UI.make_background(scenery_id()))
 	if contract.has("bet2"):
 		BetFight.dress_battle(self, get_child(get_child_count() - 1), contract["bet2"])
+		ghost_cards = GhostCards.make(self)
 
 	var margin:= MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -16121,6 +16148,8 @@ func _shown_action(enemy: Enemy, target: Combatant) -> Dictionary:
 
 
 func _refresh_ui() -> void:
+	if ghost_cards != null:
+		ghost_cards.sync()
 
 	_hide_tooltip(true)
 

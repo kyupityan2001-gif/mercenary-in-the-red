@@ -289,6 +289,21 @@ static func open(host: Control, hover_sound: AudioStreamPlayer, on_close: Callab
 	var chatter_row:= _make_row(detail, L.t("ui.options.battle_lines"))
 	chatter_row.add_child(make_chatter_pick())
 
+	# 相手の札の演出の速さ（賭け試合・友人戦。管理者モードだけ）
+	if Admin.on:
+		var ghost_row:= _make_row(detail, L.t("ui2.ghost.speed"))
+		var ghost_pick:= OptionButton.new()
+		ghost_pick.name = "GhostSpeed"
+		for index in 3:
+			ghost_pick.add_item(L.t("ui2.ghost.speed.%d" % index), index)
+		ghost_pick.select(clampi(Settings.ghost_speed, 0, 2))
+		ghost_pick.add_theme_font_size_override("font_size", UI.fs(16))
+		ghost_pick.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		ghost_pick.item_selected.connect(func(index: int):
+			Settings.ghost_speed = index
+			Settings.save())
+		ghost_row.add_child(ghost_pick)
+
 	var tip_row:= _make_row(detail, L.t("ui.options.tip_mode"))
 	tip_row.add_child(make_tip_pick())
 
