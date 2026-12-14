@@ -255,4 +255,5 @@ ui2.ghost.fence_up,"{name}が柵を立てた（{n}）",{name} raised a fence ({n
 ui2.ghost.fence_thorns,"柵のとげ：{target}に {n}",Fence spikes: {n} to {target}
 ui2.ghost.fence_down,"相手の柵が壊れた",An enemy fence broke
 ui2.ghost.fence_tag,"柵 {list}",Fence {list}
+ui2.ghost.rise,"{name}が再起の旗で立ち上がった",{name} rose again under the rallying banner
 ui2.ghost.exhausted_first,"相手の団が疲れ切った",The opposing company is exhausted
