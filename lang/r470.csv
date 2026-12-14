@@ -9,14 +9,14 @@ dead470.soul.line_max,"魂: {n}（段階はいちばん上）",Souls: {n} (top t
 dead470.soul.tier_row,"{step}: {text}",{step}: {text}
 dead470.soul.none,"段階なし（魂 15 で 1段目）",No tier (tier 1 at 15 Souls)
 dead470.tier.15,"骸骨全員の最大 HP ＋5",All Skeletons' max HP +5
-dead470.tier.30,"札の強さが ★3 になる。技が段階 1 になる",Card strength becomes ★3. Technique becomes tier 1
+dead470.tier.30,"札の強さが ★3 になる。必殺技が段階 1 になる",Card strength becomes ★3. Technique becomes tier 1
 dead470.tier.45,"起こす骸骨の★ ＋1（★5 まで）",★ of raised Skeletons +1 (up to ★5)
-dead470.tier.60,"札の強さが ★4 になる。技が段階 2 になる",Card strength becomes ★4. Technique becomes tier 2
+dead470.tier.60,"札の強さが ★4 になる。必殺技が段階 2 になる",Card strength becomes ★4. Technique becomes tier 2
 dead470.tier.75,"ネクロマンサーの最大 HP ＋10、戦闘の始めに骸骨全員の筋力 ＋3",Necromancer's max HP +10; all Skeletons get Strength +3 at the start of battle
-dead470.tier.90,"札の強さが ★5 になる。技が段階 3 になる",Card strength becomes ★5. Technique becomes tier 3
+dead470.tier.90,"札の強さが ★5 になる。必殺技が段階 3 になる",Card strength becomes ★5. Technique becomes tier 3
 dead470.tier.105,"骸骨を崩すたびに、ネクロマンサーにブロック 8、魂 ＋1","Each time a Skeleton crumbles, the Necromancer gets 8 Block and Souls +1"
 dead470.tier.120,"骸骨を崩す札を、1ターンに 1回だけ、骸骨を崩さずに使える","Once per turn, a card that crumbles a Skeleton can be played without crumbling one"
-dead470.tech_now,"技 {name}（段階 {lv}）: {text}",Technique {name} (tier {lv}): {text}
+dead470.tech_now,"必殺技 {name}（段階 {lv}）: {text}",Technique {name} (tier {lv}): {text}
 dead470.tech.necro_dark_pact.lv0,"骸骨を崩すたびに 1枚引く",Draw 1 each time a Skeleton crumbles
 dead470.tech.necro_dark_pact.lv1,"骸骨を崩すたびに 1枚引き、魂 ＋1",Draw 1 and Souls +1 each time a Skeleton crumbles
 dead470.tech.necro_dark_pact.lv2,"骸骨を崩すたびに 1枚引き、魂 ＋1。引いた札はこのターン、コスト −1",Draw 1 and Souls +1 each time a Skeleton crumbles. Drawn cards cost −1 this turn

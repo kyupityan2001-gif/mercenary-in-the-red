@@ -192,6 +192,8 @@ static func mirror_members(team_view: Dictionary) -> Array:
 		var one:= Mirror.member_from(member, true)
 		var merc:= BetData.merc_of(member)
 		one["max_hp"] = maxi(merc.max_hp, 1)
+		# 装甲も、自分の団と同じ数え方（生まれつき＋鎧など）
+		one["armor"] = merc.max_armor()
 		# 本当の山札（相手は、ここから手札を引いて使う）
 		var deck: Array = []
 		for card_path in merc.cards:

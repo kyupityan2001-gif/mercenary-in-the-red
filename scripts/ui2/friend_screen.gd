@@ -283,7 +283,7 @@ func _build_foe() -> void:
 	var see:= _button(L.t("ui2.friend.see_mine"), func(): _open_sheet(_mine()))
 	see.name = "SeeMine"
 	UI2.add(stage, see, 810, 620, 446, 46)
-	UI2.add(stage, _note(L.t("ui2.friend.rules", { "n": int(BetData.cfg("hp_multiplier", 3)), "turns": BetFight.turn_limit() }), 12, SUB, 446), 810, 672, 446, 40)
+	UI2.add(stage, _note(L.t("ui2.friend.rules", { "n": BetFight.hp_mult(), "a": BetFight.armor_mult(), "turns": BetFight.turn_limit() }), 12, SUB, 446), 810, 672, 446, 40)
 
 
 func _mercs_of(team_view: Dictionary) -> Array:

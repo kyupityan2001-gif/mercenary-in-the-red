@@ -2,7 +2,7 @@ class_name BetFight
 extends RefCounted
 # 賭け試合の1戦を、今の戦闘画面で戦う（管理者モードだけの試作）。
 # - 出した団の傭兵（遠征の記録から作り直したもの）で、仮の相手の団（bet_mock.json の顔ぶれ）と戦う。
-# - HP は両方とも ui_config.json の bet.hp_multiplier 倍。
+# - HP は両方とも ui_config.json の bet.hp_multiplier 倍、装甲は bet.armor_multiplier 倍。
 # - 戦闘の印は Run.contract["bet2"]。戦闘が終わると、結果を記録して賭け試合の画面へ戻る。
 # - 起き上がり耐性（気絶が解けた傭兵は、次の自分の番が終わるまで気絶しない）は、この戦闘の中だけで有効。
 
@@ -20,13 +20,12 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 		return false
 	var foes:= FriendData.mirror_members(theirs)
 	Battle.new_run(String(team_view["origin"]), int(team_view["difficulty"]))
-	var mult:= int(BetData.cfg("hp_multiplier", 3))
+	var mult:= hp_mult()
 	var party: Array[Merc] = []
 	var members: Array = team_view.get("members", [])
 	for i in members.size():
 		var merc:= BetData.merc_of(members[i])
-		merc.bonus_max_hp += merc.max_hp * (mult - 1)
-		merc.max_hp = merc.type_max_hp() + merc.bonus_max_hp
+		boost(merc)
 		# 減った HP と装甲は前の試合から持ち越す（状態は、作り直した傭兵なので毎試合消えている）
 		var now:= BetData.member_state(i, merc.max_hp, merc.max_armor())
 		merc.hp = int(now["hp"])
@@ -41,7 +40,7 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 		encounter.append(Mirror.TYPE_ID)
 	Run.contract = { "name": L.t("ui2.bet.title"), "faction": EnemyTypes.TYPES[Mirror.TYPE_ID].get("faction", ""), "encounter": encounter,
 		"skulls": Contracts.NORMAL, "reward": 0, "merit": 0, "weapons": {}, "drops": {}, "mirror": foes,
-		"bet2": { "pay": int(opp.get("pay", 0)), "hp_mult": mult, "wins": BetData.wins(), "fight": BetData.run().get("results", []).size() + 1,
+		"bet2": { "pay": int(opp.get("pay", 0)), "hp_mult": mult, "armor_mult": armor_mult(), "wins": BetData.wins(), "fight": BetData.run().get("results", []).size() + 1,
 			"team": String(opp.get("team", "")), "mock_id": String(theirs["id"]) } }
 	Run.camp_state = {}
 	Run.place = "battle"
@@ -58,12 +57,11 @@ static func start_friend(mine: Dictionary, theirs: Dictionary, tree: SceneTree) 
 	if mine.get("members", []).is_empty() or foes.is_empty():
 		return false
 	Battle.new_run(String(mine.get("origin", "survivors")), int(mine.get("difficulty", 0)))
-	var mult:= int(BetData.cfg("hp_multiplier", 3))
+	var mult:= hp_mult()
 	var party: Array[Merc] = []
 	for member in mine.get("members", []):
 		var merc:= BetData.merc_of(member)
-		merc.bonus_max_hp += merc.max_hp * (mult - 1)
-		merc.max_hp = merc.type_max_hp() + merc.bonus_max_hp
+		boost(merc)
 		merc.hp = merc.max_hp
 		merc.set_lost(0)
 		merc.armor = merc.max_armor()
@@ -80,11 +78,26 @@ static func start_friend(mine: Dictionary, theirs: Dictionary, tree: SceneTree) 
 	FriendData.save()
 	Run.contract = { "name": L.t("ui2.friend.title"), "faction": EnemyTypes.TYPES[Mirror.TYPE_ID].get("faction", ""), "encounter": encounter,
 		"skulls": Contracts.NORMAL, "reward": 0, "merit": 0, "weapons": {}, "drops": {}, "mirror": foes,
-		"bet2": { "pay": 0, "hp_mult": mult, "wins": 0, "fight": 1, "team": String(theirs.get("name", "")), "friend": true } }
+		"bet2": { "pay": 0, "hp_mult": mult, "armor_mult": armor_mult(), "wins": 0, "fight": 1, "team": String(theirs.get("name", "")), "friend": true } }
 	Run.camp_state = {}
 	Run.place = "battle"
 	SceneSwap.go(tree, UI.BATTLE_SCENE)
 	return true
+
+
+static func hp_mult() -> int:
+	return maxi(int(BetData.cfg("hp_multiplier", 2)), 1)
+
+
+static func armor_mult() -> int:
+	return maxi(int(BetData.cfg("armor_multiplier", 2)), 1)
+
+
+# 試合のための傭兵の強さ：最大 HP と装甲を倍にする（両方の団で同じ）
+static func boost(merc: Merc) -> void:
+	merc.bonus_max_hp += merc.max_hp * (hp_mult() - 1)
+	merc.max_hp = merc.type_max_hp() + merc.bonus_max_hp
+	merc.bonus_armor += merc.max_armor() * (armor_mult() - 1)
 
 
 static func turn_limit() -> int:
@@ -92,11 +105,21 @@ static func turn_limit() -> int:
 
 
 # 敵（相手の団）の HP を倍にし、団の名前を付ける
-static func setup_foes(enemies: Array, info: Dictionary) -> void:
+# members: 相手が団の写しのときの顔ぶれ（FriendData.mirror_members）。そのときは、遠征の敵の強さの補正を使わず、
+# 自分の団と同じく「傭兵の最大 HP・装甲 × 倍率」にする
+static func setup_foes(enemies: Array, info: Dictionary, members: Array = []) -> void:
 	var mult:= int(info.get("hp_mult", 1))
-	for enemy in enemies:
-		enemy.max_hp *= mult
+	var armor_times:= int(info.get("armor_mult", 1))
+	for i in enemies.size():
+		var enemy = enemies[i]
+		if i < members.size():
+			enemy.max_hp = int(members[i].get("max_hp", enemy.max_hp)) * mult
+			enemy.armor = int(members[i].get("armor", enemy.armor)) * armor_times
+		else:
+			enemy.max_hp *= mult
+			enemy.armor *= armor_times
 		enemy.hp = enemy.max_hp
+		enemy.base_armor = enemy.armor
 		enemy.no_surrender = true
 
 

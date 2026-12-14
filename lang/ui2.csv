@@ -187,7 +187,7 @@ ui2.journal.hint,書き込みを押すと赤丸が付く。もう一度押すと
 ui2.journal.caption.tax,—— 関所の手前で、足止めを食った,— Held up before the checkpoint
 ui2.tavern.friend,友人戦,Friend matches
 ui2.tavern.locked,それは酒場が Lv{lv} になってから。もう少し店を直してからね。,That opens once the tavern reaches Lv{lv}. Fix the place up a little more first.
-ui2.bet.sheet_note,試合では HP が {n}倍になる。カードに触れると大きく出る。,HP is multiplied by {n} in matches. Touch a card to see it large.
+ui2.bet.sheet_note,試合では HP が {n}倍、装甲が {a}倍になる。カードに触れると大きく出る。,"In matches HP is ×{n} and armor ×{a}. Touch a card to see it large."
 ui2.bet.turn_limit,{n}ターンで決着がつかなかった。挑んだ側の負け。,No result after {n} turns. The challenger loses.
 ui2.friend.title,友人戦,Friend match
 ui2.friend.stage,友人戦　{team}と,Friend match vs {team}
@@ -215,7 +215,7 @@ ui2.friend.foe_head,{owner}の団「{name}」,{owner}'s company “{name}”
 ui2.friend.replaced,この写しは古い版で作られたため、一部のカードが置き換わっています。,"This copy was made in an older version, so some cards have been replaced."
 ui2.friend.pick_mine,戦わせる自分の団,Your company for this match
 ui2.friend.fight,この団で戦う,Fight with this company
-ui2.friend.rules,決まりは賭け試合と同じ（HP {n}倍、道具袋なし、{turns}ターンで決着しなければ挑んだ側の負け）。,"Same rules as prize fights (HP ×{n}, no pouch, challenger loses if undecided after {turns} turns)."
+ui2.friend.rules,決まりは賭け試合と同じ（HP {n}倍・装甲 {a}倍、道具袋なし、{turns}ターンで決着しなければ挑んだ側の負け）。,"Same rules as prize fights (HP ×{n}, armor ×{a}, no pouch, challenger loses if undecided after {turns} turns)."
 ui2.friend.close_hint,（どこかを押すと閉じる）,(tap anywhere to close)
 ui2.friend.line_won,友人の団に勝った！,You beat your friend's company!
 ui2.friend.line_lost,友人の団に負けた……,You lost to your friend's company...

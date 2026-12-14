@@ -947,6 +947,9 @@ func _ready() -> void:
 
 		if enemy.hostage:
 			continue
+		# 賭け試合・友人戦の相手の団（団の写し）は、遠征の敵の強さの補正を受けない（自分の団と同じ数え方。BetFight.setup_foes）
+		if contract.has("bet2") and enemy.mirrored:
+			continue
 
 		# 賞金首の冠: あらゆる強さ（HP・攻撃・ブロック・装甲など）が BOUNTY_POWER 倍。
 		if enemy.has_crown("bounty"):
@@ -17860,7 +17863,7 @@ func _setup_quest_enemies() -> void:
 	if contract.has("town_duel") and not enemies.is_empty():
 		Quests.setup_duel_foe(enemies[0], contract["town_duel"])
 	if contract.has("bet2"):
-		BetFight.setup_foes(enemies, contract["bet2"])
+		BetFight.setup_foes(enemies, contract["bet2"], contract.get("mirror", []))
 
 	_setup_relic_fights()
 	if Quests.pursuer_joins(contract) and _living_enemies().size() < SUMMON_LIMIT and not enemies.is_empty():

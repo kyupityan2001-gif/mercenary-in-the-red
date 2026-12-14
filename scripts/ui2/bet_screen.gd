@@ -138,7 +138,7 @@ func _member_rows(face: Panel, team_view: Dictionary, top: float, hp_bar: bool, 
 	var y:= top
 	var members: Array = team_view.get("members", [])
 	var row_h:= 52.0 if members.size() <= 5 else maxf(40.0, 280.0 / members.size())
-	var mult:= int(BetData.cfg("hp_multiplier", 3))
+	var mult:= BetFight.hp_mult()
 	var recovered:= BetData.take_recovered() if hp_bar else 0
 	for i in members.size():
 		var member: Dictionary = members[i]
@@ -523,7 +523,7 @@ func open_detail(team_view: Dictionary) -> void:
 	sheet.name = "TeamSheet"
 	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(sheet)
-	UI2.add(win, UI2.label(L.t("ui2.bet.sheet_note", { "n": int(BetData.cfg("hp_multiplier", 3)) }), 13, UI2.CREAM_DIM), 24, 636, 800, 22)
+	UI2.add(win, UI2.label(L.t("ui2.bet.sheet_note", { "n": BetFight.hp_mult(), "a": BetFight.armor_mult() }), 13, UI2.CREAM_DIM), 24, 636, 800, 22)
 	if team_view.has("id") and BetData.team(team_view["id"]).size() > 0:
 		_enter_button(win, team_view, 916, 626, 316, 52)
 
@@ -540,8 +540,8 @@ func _detail_row(merc: Merc, popup: Panel, popup_label: Label) -> Control:
 	UI2.add(who, UI2.portrait(UI2.merc_portrait_key(merc), 54), 0, 6, 54, 54)
 	UI2.add(who, UI2.label(MercTypes.shown_name(merc.display_name), 17, UI2.CREAM), 62, 0, 110, 24)
 	UI2.add(who, UI2.label("%s　%s" % [merc.job_name, _stars(merc.tier)], 13, UI2.CREAM_DIM), 62, 24, 120, 20)
-	var mult:= int(BetData.cfg("hp_multiplier", 3))
-	UI2.add(who, UI2.label(L.t("ui2.bet.hp_armor", { "hp": merc.max_hp * mult, "armor": merc.max_armor() }), 12, UI2.CREAM_DIM), 62, 44, 120, 20)
+	var mult:= BetFight.hp_mult()
+	UI2.add(who, UI2.label(L.t("ui2.bet.hp_armor", { "hp": merc.max_hp * mult, "armor": merc.max_armor() * BetFight.armor_mult() }), 12, UI2.CREAM_DIM), 62, 44, 120, 20)
 	var cards:= HFlowContainer.new()
 	cards.add_theme_constant_override("h_separation", 6)
 	cards.add_theme_constant_override("v_separation", 6)
@@ -1084,12 +1084,12 @@ func admin_start() -> void:
 # 管理者用（確かめ用）：団の HP を半分・装甲を 0 にし、最後の1人を倒れたことにする
 func admin_hurt() -> void:
 	var team_view:= BetData.team(String(BetData.run().get("team", "")))
-	var mult:= int(BetData.cfg("hp_multiplier", 3))
+	var mult:= BetFight.hp_mult()
 	var states: Array = []
 	var members: Array = team_view.get("members", [])
 	for i in members.size():
 		var merc:= BetData.merc_of(members[i])
 		var max_hp:= merc.max_hp * mult
-		states.append({ "hp": 0 if i == members.size() - 1 else max_hp / 2, "armor": 0, "max_hp": max_hp, "max_armor": merc.max_armor() })
+		states.append({ "hp": 0 if i == members.size() - 1 else max_hp / 2, "armor": 0, "max_hp": max_hp, "max_armor": merc.max_armor() * BetFight.armor_mult() })
 	BetData.store_party(states)
 	show_page(page)
