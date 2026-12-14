@@ -872,6 +872,13 @@ const STACK_RIM:= Color(0.98, 0.95, 0.88)
 const STACK_STAR:= Color(0.93, 0.66, 0.12)
 
 
+var stack_armor_h: int = STACK_ARMOR_H
+var stack_hp_h: int = STACK_HP_H
+const STACK_ARMOR_MAX:= 28
+const STACK_HP_MAX:= 34
+const ART_TOP_PAD:= 0.08
+
+
 static func stacked_info_height() -> int:
 	return STACK_ARMOR_H + ROW_GAP + STACK_HP_H + ROW_GAP + STACK_STATUS_H
 
@@ -938,6 +945,7 @@ func _stack_rows(info: VBoxContainer) -> void:
 	column.move_child(name_line, art_zone.get_index())
 	art_zone.custom_minimum_size.y += freed - STACK_NAME_H - ROW_GAP
 	_grow_art(art_zone.custom_minimum_size.y - 2.0)
+	_close_art_gap(info, column)
 	_add_shadow()
 	if intent_box != null:
 		# 予告の数字は上に寄せ、その下に札の名札が入るようにする
@@ -1033,6 +1041,40 @@ func _stack_name_line() -> HBoxContainer:
 	return line
 
 
+# 絵が横幅で頭打ちになると、絵の上に空きができる。その空きを詰める：
+#   一部はバー（装甲・HP）を太くするのに使い、残りは列のいちばん上へ回す（予告・名前が絵のすぐ上に来る）
+func _close_art_gap(info: VBoxContainer, column: Control) -> void:
+	if body.texture == null or body.custom_minimum_size.y <= 0.0:
+		return
+	# 絵ごとの透明な上側は違う（槍の穂先など）。名前の高さをそろえるため、決まった割合を使う
+	var top_pad: float = ART_TOP_PAD * body.custom_minimum_size.y
+	var spare: float = art_zone.custom_minimum_size.y - body.custom_minimum_size.y + top_pad - 8.0
+	if spare < 4.0:
+		return
+	spare = floorf(spare)
+	art_zone.custom_minimum_size.y -= spare
+	# バーを太く（数字も大きく）
+	var grow: int = mini(int(spare), (STACK_ARMOR_MAX - STACK_ARMOR_H) + (STACK_HP_MAX - STACK_HP_H))
+	var armor_add: int = mini(grow / 2, STACK_ARMOR_MAX - STACK_ARMOR_H)
+	var hp_add: int = mini(grow - armor_add, STACK_HP_MAX - STACK_HP_H)
+	stack_armor_h = STACK_ARMOR_H + armor_add
+	stack_hp_h = STACK_HP_H + hp_add
+	info_zone.custom_minimum_size.y += armor_add + hp_add
+	var armor_row: Control = info.get_node_or_null("ArmorRow")
+	var hp_row: Control = info.get_node_or_null("HpRow")
+	if armor_row != null:
+		armor_row.custom_minimum_size.y = stack_armor_h
+		armor_bar.custom_minimum_size.y = stack_armor_h
+	if hp_row != null:
+		hp_row.custom_minimum_size.y = stack_hp_h
+		hp_bar.custom_minimum_size.y = stack_hp_h
+	armor_label.add_theme_font_size_override("font_size", 16 + armor_add / 2)
+	hp_label.add_theme_font_size_override("font_size", 18 + hp_add / 2)
+	# 残りの空きは列の上へ
+	if column is VBoxContainer:
+		(column as VBoxContainer).alignment = BoxContainer.ALIGNMENT_END
+
+
 func _grow_art(target_height: float) -> void:
 	if _is_serpent() or _is_dragon_part() or body.custom_minimum_size.y <= 0.0:
 		return
@@ -1101,7 +1143,7 @@ func _float_block() -> void:
 	block_tag.offset_left = -stacked_bar_width() / 2.0 - 12.0
 	block_tag.offset_right = block_tag.offset_left
 	block_tag.offset_top = 0
-	block_tag.offset_bottom = STACK_ARMOR_H
+	block_tag.offset_bottom = stack_armor_h
 	block_tag.grow_horizontal = Control.GROW_DIRECTION_END
 	_make_block_veil()
 
@@ -1113,7 +1155,7 @@ var block_veil: Control
 
 
 func _make_block_veil() -> void:
-	var height: int = STACK_ARMOR_H
+	var height: int = stack_armor_h
 	var width: int = stacked_bar_width() + 2
 	block_veil = Control.new()
 	block_veil.name = "BlockVeil"
