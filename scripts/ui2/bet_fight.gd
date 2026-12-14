@@ -52,6 +52,46 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 	return true
 
 
+# 友人戦：友人の団（団の写しコードから読んだもの）と戦う。相手は鏡の団（札から行動を作った敵）として出す（仮。
+# 札を自分と同じ計算で使うゴーストは、まだ作っていない）。HP は両方とも満タンから。金も名声も動かない。
+static func start_friend(mine: Dictionary, theirs: Dictionary, tree: SceneTree) -> bool:
+	var foes:= FriendData.mirror_members(theirs)
+	if mine.get("members", []).is_empty() or foes.is_empty():
+		return false
+	Battle.new_run(String(mine.get("origin", "survivors")), int(mine.get("difficulty", 0)))
+	var mult:= int(BetData.cfg("hp_multiplier", 3))
+	var party: Array[Merc] = []
+	for member in mine.get("members", []):
+		var merc:= BetData.merc_of(member)
+		merc.bonus_max_hp += merc.max_hp * (mult - 1)
+		merc.max_hp = merc.type_max_hp() + merc.bonus_max_hp
+		merc.hp = merc.max_hp
+		merc.set_lost(0)
+		merc.armor = merc.max_armor()
+		party.append(merc)
+	Battle.party = party
+	Tally.enroll(party, true)
+	wake_guard = {}
+	var encounter:= []
+	for one in foes:
+		encounter.append(Mirror.TYPE_ID)
+	FriendData.foe = theirs
+	FriendData.ensure()
+	FriendData.data["mine"] = mine
+	FriendData.save()
+	Run.contract = { "name": L.t("ui2.friend.title"), "faction": EnemyTypes.TYPES[Mirror.TYPE_ID].get("faction", ""), "encounter": encounter,
+		"skulls": Contracts.NORMAL, "reward": 0, "merit": 0, "weapons": {}, "drops": {}, "mirror": foes,
+		"bet2": { "pay": 0, "hp_mult": mult, "wins": 0, "fight": 1, "team": String(theirs.get("name", "")), "friend": true } }
+	Run.camp_state = {}
+	Run.place = "battle"
+	SceneSwap.go(tree, UI.BATTLE_SCENE)
+	return true
+
+
+static func turn_limit() -> int:
+	return int(BetData.cfg("turn_limit", 30))
+
+
 # 敵（相手の団）の HP を倍にし、団の名前を付ける
 static func setup_foes(enemies: Array, info: Dictionary) -> void:
 	var mult:= int(info.get("hp_mult", 1))
@@ -72,6 +112,8 @@ static func dress_battle(battle: Control, background: Control, info: Dictionary)
 
 # 戦闘画面の左上の見出し：「酒場の賭け試合　N戦目　○○×」
 static func stage_text(info: Dictionary) -> String:
+	if info.get("friend", false):
+		return L.t("ui2.friend.stage", { "team": info.get("team", "") })
 	var marks:= ""
 	for result in BetData.run().get("results", []):
 		marks += "○" if result else "×"
@@ -85,8 +127,17 @@ static func finish(battle: Node, won: bool, info: Dictionary) -> void:
 	for merc in battle.start_order:
 		states.append({ "hp": 0 if merc.is_dead() else maxi(merc.hp, 0), "armor": clampi(merc.armor, 0, merc.max_armor()),
 			"max_hp": merc.max_hp, "max_armor": merc.max_armor() })
-	BetData.store_party(states)
-	after_fight(won, int(info.get("pay", 0)))
+	if info.get("friend", false):
+		var their_hp: Array = []
+		for enemy in battle.enemies:
+			their_hp.append(0 if enemy.is_dead() else maxi(enemy.hp, 0))
+		var my_hp: Array = states.map(func(one): return int(one["hp"]))
+		FriendData.ensure()
+		FriendData.note_fight(FriendData.data.get("mine", {}), FriendData.foe, won, int(battle.turn_number), my_hp, their_hp)
+		BetData.last_line = L.t("ui2.friend.line_won" if won else "ui2.friend.line_lost")
+	else:
+		BetData.store_party(states)
+		after_fight(won, int(info.get("pay", 0)), bool(battle.escaped))
 	SaveGame.erase()
 	BattleSeed.clear()
 	var note:= UI2.label(BetData.last_line, 28, UI2.GOLD_TEXT if won else UI2.CREAM, HORIZONTAL_ALIGNMENT_CENTER, true)
@@ -96,14 +147,14 @@ static func finish(battle: Node, won: bool, info: Dictionary) -> void:
 	battle.add_child(note)
 	UI2.place(note, 0, 300, 1280, 80)
 	await battle.get_tree().create_timer(1.6).timeout
-	SceneSwap.go(battle.get_tree(), UI2.BET_SCENE)
+	SceneSwap.go(battle.get_tree(), UI2.FRIEND_SCENE if info.get("friend", false) else UI2.BET_SCENE)
 
 
 # 結果を記録して、受付嬢の台詞を用意する
-static func after_fight(won: bool, pay: int) -> void:
+static func after_fight(won: bool, pay: int, forfeit: bool = false) -> void:
 	BetData.note_result(won, pay)
-	# 勝っても負けても、試合のあとは HP と装甲を少し回復する
-	BetData.recover_between()
+	# 勝ち：20%、負け：全回復、降参：回復なし（bet.heal_on_*）。降参は負けとして数える
+	BetData.recover_between("win" if won else ("forfeit" if forfeit else "loss"))
 	var left:= int(BetData.cfg("loss_cap", 3)) - BetData.losses()
 	BetData.last_line = L.t("ui2.bet.line_won", { "pay": pay }) if won else L.t("ui2.bet.line_lost", { "n": maxi(left, 0) })
 	if BetData.run().has("bonus"):

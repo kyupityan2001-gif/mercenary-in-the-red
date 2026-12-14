@@ -12,3 +12,4 @@ run_end.kit.no_deck,카드는 남아 있지 않다.
 run_end.kit.fallen_mark,(쓰러졌다)
 run_end.kit.technique,기술: {name}
 run_end.kit.no_technique,기술: 없음
+run_end.kit.relics,유물({count})

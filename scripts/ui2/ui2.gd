@@ -5,6 +5,7 @@ extends RefCounted
 
 const TAVERN_SCENE:= "res://tavern2.tscn"
 const BET_SCENE:= "res://bet2.tscn"
+const FRIEND_SCENE:= "res://friend2.tscn"
 const ORIGIN_SCENE:= "res://origin2.tscn"
 const EVENT_SCENE:= "res://event2.tscn"
 const ART:= "res://images/ui2/"

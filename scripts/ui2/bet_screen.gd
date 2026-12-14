@@ -497,65 +497,35 @@ func _style_edit(edit: LineEdit) -> void:
 # ================================================================ 3. 団の詳細
 
 func open_detail(team_view: Dictionary) -> void:
-	var win:= _open_overlay(40, 20, 1200, 680, L.t("ui2.bet.team_detail"))
-	UI2.add(win, UI2.label(team_view.get("name", ""), 30, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT, true), 30, 46, 300, 44)
+	var win:= _open_overlay(16, 12, 1248, 696, L.t("ui2.bet.team_detail"))
+	UI2.add(win, UI2.label(team_view.get("name", ""), 30, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT, true), 24, 44, 300, 44)
 	var result: Dictionary = team_view.get("result", {})
 	var result_text:= L.t("ui2.bet.detail_result_none") if result.is_empty() and not team_view.get("entered", false) else (L.t("ui2.bet.used") if result.is_empty() else L.t("ui2.bet.result_line", { "w": result["w"], "l": result["l"], "gold": result["gold"] }))
-	var sub:= "%s　｜　%s　｜　%s" % [L.t("ui2.bet.origin_of", { "name": Origins.origin_name(team_view.get("origin", "survivors")) }), L.t("ui2.bet.finished_at", { "n": team_view.get("difficulty", 0) }), result_text]
-	UI2.add(win, UI2.label(sub, 14, UI2.CREAM_DIM), 200, 54, 880, 30)
+	var stats: Dictionary = team_view.get("stats", {})
+	var date: Dictionary = stats.get("date", {})
+	var parts:= [result_text, "%s %s" % [L.t("ui2.bet.stat_kills"), stats.get("kills", 0)], "%s %s" % [L.t("ui2.bet.stat_gold"), L.t("ui2.bet.gold_n", { "n": stats.get("gold", 0) })],
+		"%s %s" % [L.t("ui2.bet.stat_fallen"), L.t("ui2.bet.people", { "n": stats.get("fallen", 0) })]]
+	if not date.is_empty():
+		parts.append(L.t("ui2.bet.date", { "m": date.get("month", "-"), "d": date.get("day", "-") }))
+	var owner:= String(team_view.get("owner", ""))
+	if owner != "":
+		parts.push_front(L.t("ui2.friend.owner_line", { "owner": owner, "hitokoto": team_view.get("hitokoto", "") }))
+	UI2.add(win, UI2.label("　｜　".join(parts), 14, UI2.CREAM_DIM), 230, 54, 1000, 30)
+	# 団の中身は「デッキと装備」と同じ形（1人1行で、装備と札が見える）
+	var mercs: Array = []
+	for member in team_view.get("members", []):
+		mercs.append(BetData.merc_of(member))
 	var scroll:= ScrollContainer.new()
 	scroll.name = "MemberScroll"
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	UI2.add(win, scroll, 24, 96, 820, 500)
-	var list:= VBoxContainer.new()
-	list.add_theme_constant_override("separation", 6)
-	list.custom_minimum_size.x = 806
-	scroll.add_child(list)
-	var popup_label:= UI2.wrap_label("", 14, UI2.CREAM, 360)
-	var popup:= UI2.panel(Color(UI2.DARK, 0.97), UI2.GOLD, 2, 4)
-	popup.visible = false
-	for member in team_view.get("members", []):
-		list.add_child(_detail_row(BetData.merc_of(member), popup, popup_label))
-	UI2.add(win, UI2.label(L.t("ui2.bet.fitting_note"), 13, UI2.CREAM_DIM), 30, 604, 800, 22)
-	# 右：持っていた遺物と、遠征の記録
-	var side:= UI2.panel(Color(1, 0.9, 0.7, 0.05), Color(UI2.GOLD, 0.3), 1, 4)
-	UI2.add(win, side, 860, 96, 316, 420)
-	UI2.add(side, UI2.label(L.t("ui2.bet.relics_had"), 16, UI2.GOLD_TEXT), 12, 8, 290, 24)
-	var y:= 40.0
-	var relics: Array = team_view.get("relics", [])
-	if relics.is_empty():
-		UI2.add(side, UI2.label(L.t("ui2.bet.no_relics"), 13, UI2.CREAM_DIM), 14, y, 280, 22)
-		y += 30
-	for id in relics.slice(0, 3):
-		var row:= UI2.panel(Color(1, 0.9, 0.7, 0.06), Color(UI2.GOLD, 0.35), 1, 4)
-		UI2.add(side, row, 10, y, 296, 64)
-		_relic_dot(row, id, 10, 18, 13)
-		UI2.add(row, UI2.label(_relic_name(id), 15, UI2.CREAM), 46, 6, 240, 22)
-		var text:= UI2.label(Relics.text_of(id), 12, UI2.CREAM_DIM)
-		text.clip_text = true
-		UI2.add(row, text, 46, 32, 240, 22)
-		y += 72
-	y = maxf(y, 270.0)
-	UI2.add(side, UI2.label(L.t("ui2.bet.exp_record"), 16, UI2.GOLD_TEXT), 12, y - 22, 290, 24)
-	var stats: Dictionary = team_view.get("stats", {})
-	var date: Dictionary = stats.get("date", {})
-	var stat_rows:= [[L.t("ui2.bet.stat_kills"), str(stats.get("kills", 0))], [L.t("ui2.bet.stat_gold"), L.t("ui2.bet.gold_n", { "n": stats.get("gold", 0) })],
-		[L.t("ui2.bet.stat_fallen"), L.t("ui2.bet.people", { "n": stats.get("fallen", 0) })],
-		[L.t("ui2.bet.stat_date"), L.t("ui2.bet.date", { "m": date.get("month", "-"), "d": date.get("day", "-") }) if not date.is_empty() else "-"]]
-	for i in stat_rows.size():
-		UI2.add(side, UI2.label(stat_rows[i][0], 13, UI2.CREAM_DIM), 14, y + 6 + i * 24, 160, 22)
-		UI2.add(side, UI2.label(stat_rows[i][1], 13, UI2.CREAM, HORIZONTAL_ALIGNMENT_RIGHT), 150, y + 6 + i * 24, 150, 22)
+	UI2.add(win, scroll, 12, 92, 1224, 528)
+	var sheet:= RunEnd.team_sheet(mercs, team_view.get("relics", []).slice(0, 3), String(team_view.get("origin", "survivors")), int(team_view.get("difficulty", 0)), self, UI2.GOLD_TEXT)
+	sheet.name = "TeamSheet"
+	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(sheet)
+	UI2.add(win, UI2.label(L.t("ui2.bet.sheet_note", { "n": int(BetData.cfg("hp_multiplier", 3)) }), 13, UI2.CREAM_DIM), 24, 636, 800, 22)
 	if team_view.has("id") and BetData.team(team_view["id"]).size() > 0:
-		_enter_button(win, team_view, 860, 536, 316, 52)
-		var note:= UI2.label(L.t("ui2.bet.detail") .trim_suffix(" ▶"), 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER)
-		note.text = "出場済みの団も、この画面で中身は見られる" if L.lang == "ja" else ""
-		UI2.add(win, note, 860, 596, 316, 20)
-	win.add_child(popup)
-	UI2.add(popup, popup_label, 12, 10, 360, 60)
-	popup.gui_input.connect(func(event):
-		if event is InputEventMouseButton and event.pressed:
-			popup.visible = false)
-	popup.mouse_filter = Control.MOUSE_FILTER_STOP
+		_enter_button(win, team_view, 916, 626, 316, 52)
 
 
 func _detail_row(merc: Merc, popup: Panel, popup_label: Label) -> Control:

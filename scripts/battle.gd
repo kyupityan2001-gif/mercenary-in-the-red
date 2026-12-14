@@ -2425,7 +2425,7 @@ func _start_battle() -> void:
 			if Effects.enabled:
 				fx.banner(enemy.display_name, Enemy.REVENANT_TINT, 34, 0.3, 1.4)
 
-	if contract.has("mirror"):
+	if contract.has("mirror") and not contract.get("bet2", {}).get("friend", false):
 		message_label.text = Mirror.short_heading()
 		if Effects.enabled:
 			fx.banner(L.t("battle.fx.mirror"), Color(0.75, 0.8, 0.95), 34, 0.3, 1.4)
@@ -2480,6 +2480,11 @@ func _start_battle() -> void:
 
 
 func _start_player_turn() -> void:
+	# 賭け試合・友人戦：決めたターン数までに決着しなければ、挑んだ側（自分）の負け
+	if contract.has("bet2") and not battle_over and turn_number >= BetFight.turn_limit():
+		_log(L.t("ui2.bet.turn_limit", { "n": BetFight.turn_limit() }), "", true)
+		_finish_battle(false)
+		return
 	keg_line_mark()
 	turn_number += 1
 
@@ -5973,6 +5978,10 @@ func close_retreat_confirm() -> void:
 
 func retreat() -> void:
 	if not can_retreat():
+		return
+	if contract.has("bet2"):
+		# 賭け試合の降参：その場で負けにする（回復なし）
+		_escape()
 		return
 	fleeing = true
 	_log(L.t("battle.msg.retreating"), "", true)

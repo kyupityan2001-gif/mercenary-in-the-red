@@ -290,7 +290,7 @@ static func opponents() -> Array:
 static func payout(strength: String, win_number: int) -> int:
 	var base:= float(cfg("payout.base", 30))
 	var step:= float(cfg("payout.step", 10))
-	var mult:= float(cfg("payout.strength_mult." + strength, 1.0))
+	var mult:= float(cfg("multipliers." + strength, cfg("payout.strength_mult." + strength, 1.0)))
 	var unit:= maxi(int(cfg("payout.round_to", 5)), 1)
 	var raw:= (base + step * win_number) * mult
 	return int(roundf(raw / unit)) * unit
@@ -320,20 +320,21 @@ static func store_party(list: Array) -> void:
 	save()
 
 
-# 1試合ごと（勝っても負けても）に、HP と装甲を最大値の recover_percent_of_max ％ずつ回復する。最大値は超えない。
-static func recover_between() -> void:
+# 試合のあとの回復。result は "win"・"loss"・"forfeit"。
+# 回復の割合は bet.heal_on_win / heal_on_loss / heal_on_forfeit（最大値に対する割合）。最大値は超えない。
+static func recover_between(result: String = "win") -> void:
 	var state:= run()
 	var saved: Dictionary = state.get("hp", {})
-	var percent:= int(cfg("between_matches.recover_percent_of_max", 25))
+	var share:= float(cfg("heal_on_" + result, 0.0))
 	for i in saved:
 		var one: Dictionary = saved[i]
 		var max_hp:= int(one.get("max_hp", 0))
 		var max_armor:= int(one.get("max_armor", 0))
 		var hp:= int(one.get("hp", max_hp))
-		if hp > 0 or cfg("between_matches.fallen_merc_returns", true):
-			one["hp"] = mini(hp + ceili(max_hp * percent / 100.0), max_hp)
-		one["armor"] = mini(int(one.get("armor", max_armor)) + ceili(max_armor * percent / 100.0), max_armor)
-	state["recovered"] = percent
+		if share > 0.0 and (hp > 0 or cfg("between_matches.fallen_merc_returns", true)):
+			one["hp"] = mini(hp + ceili(max_hp * share), max_hp)
+		one["armor"] = mini(int(one.get("armor", max_armor)) + ceili(max_armor * share), max_armor)
+	state["recovered"] = roundi(share * 100.0)
 	save()
 
 

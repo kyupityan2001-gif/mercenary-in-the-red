@@ -56,6 +56,22 @@
     "win_cap": 12,
     "loss_cap": 3,
     "hp_multiplier": 3,
+    "heal_on_win": 0.2,
+    "heal_on_loss": 1.0,
+    "heal_on_forfeit": 0.0,
+    "_heal_note": "試合のあとの回復（最大値に対する割合）。勝ち 0.20、負け 1.0（全回復）、降参 0.0。状態異常はいつも全部消える。倒れた傭兵も勝ちの回復で戻る（仮）",
+    "multipliers": {
+      "weak": 0.6,
+      "slightly_weak": 0.8,
+      "even": 1.0,
+      "slightly_strong": 1.25,
+      "strong": 1.5
+    },
+    "_multipliers_note": "相手の強さごとの配当の倍率。0.5 / 1.0 / 1.8 に変えるかもしれない",
+    "turn_limit": 30,
+    "_turn_limit_note": "このターン数の終わりまでに決着しなければ、挑んだ側の負け（賭け試合・友人戦）",
+    "open_at_tavern_lv": 2,
+    "_open_note": "賭け試合と友人戦は、酒場がこの段階から開く",
     "boon_medium_at_wins": [
       3,
       6,

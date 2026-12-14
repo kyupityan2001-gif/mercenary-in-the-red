@@ -35,13 +35,18 @@ func _watch(center: CenterContainer) -> void:
 	center.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	center.grow_vertical = Control.GROW_DIRECTION_BOTH
 	center.resized.connect(_queue.bind(center))
-	center.child_entered_tree.connect(func(child: Node) -> void:
-		if child is Control:
-			(child as Control).minimum_size_changed.connect(_queue.bind(center)))
+	center.child_entered_tree.connect(_follow.bind(center))
 	for child in center.get_children():
-		if child is Control:
-			(child as Control).minimum_size_changed.connect(_queue.bind(center))
+		_follow(child, center)
 	_queue(center)
+
+
+func _follow(child: Node, center: CenterContainer) -> void:
+	if not child is Control:
+		return
+	var call:= _queue.bind(center)
+	if not (child as Control).minimum_size_changed.is_connected(call):
+		(child as Control).minimum_size_changed.connect(call)
 
 
 func _is_popup(center: CenterContainer) -> bool:

@@ -185,3 +185,43 @@ ui2.journal.gold,{sign}{n} 金,{sign}{n} gold
 ui2.journal.needs_background,経歴：{name},Background: {name}
 ui2.journal.hint,書き込みを押すと赤丸が付く。もう一度押すと決まる,Tap an entry to circle it in red. Tap again to decide.
 ui2.journal.caption.tax,—— 関所の手前で、足止めを食った,— Held up before the checkpoint
+ui2.tavern.friend,友人戦,Friend matches
+ui2.tavern.locked,それは酒場が Lv{lv} になってから。もう少し店を直してからね。,That opens once the tavern reaches Lv{lv}. Fix the place up a little more first.
+ui2.bet.sheet_note,試合では HP が {n}倍になる。カードに触れると大きく出る。,HP is multiplied by {n} in matches. Touch a card to see it large.
+ui2.bet.turn_limit,{n}ターンで決着がつかなかった。挑んだ側の負け。,No result after {n} turns. The challenger loses.
+ui2.friend.title,友人戦,Friend match
+ui2.friend.stage,友人戦　{team}と,Friend match vs {team}
+ui2.friend.owner_line,団長 {owner}「{hitokoto}」,Captain {owner}: "{hitokoto}"
+ui2.friend.to_tavern,◀ 酒場へ,◀ Tavern
+ui2.friend.to_home,◀ 友人戦のはじめへ,◀ Friend match menu
+ui2.friend.give_head,自分の団の写しを渡す,Give a copy of your company
+ui2.friend.give_about,団を選んで「写しをコピー」を押すと、団の写しコードが出る。友人に送ると、友人がその団と戦える。,"Pick a company and press Copy to get its company code. Send it to a friend, and they can fight it."
+ui2.friend.copy_team,この団の写しをコピー,Copy this company's code
+ui2.friend.see_mine,この団の中身を見る,See this company
+ui2.friend.fight_head,友人の団と戦う,Fight a friend's company
+ui2.friend.fight_about,友人からもらった団の写しコードを貼ると、相手の団の中身を見てから戦える。同じ相手と何度でも戦える。金も名声も出ない。,"Paste a company code from a friend to see their company, then fight it. You can fight the same one as often as you like. No gold or renown."
+ui2.friend.paste_team,団の写しを貼る,Paste a company code
+ui2.friend.paste_result,結果コードを貼る,Paste a result code
+ui2.friend.records_head,団長ごとの戦績,Record by captain
+ui2.friend.results_head,受け取った結果,Results received
+ui2.friend.no_records,まだ戦っていない。,No matches yet.
+ui2.friend.no_results,まだ受け取っていない。,None yet.
+ui2.friend.no_teams,出せる団が無い。遠征を最後まで生き残った団が出せる。,No company to send. Companies that survived an expedition can be used.
+ui2.friend.team_row,{name}　{origin}・難しさ{level}・{count}人,{name}   {origin} / Hardship {level} / {count}
+ui2.friend.copied,写しをコピーした（{n}文字）。友人に送ってね。,Copied ({n} characters). Send it to your friend.
+ui2.friend.record,{owner}の団に {w}勝{l}敗,{w}W {l}L against {owner}
+ui2.friend.result_line,{a}（{a_owner}）{a_mark} － {b_mark} {b}（{b_owner}）　{turns}ターン　残りHP {a_hp}／{b_hp},{a} ({a_owner}) {a_mark} - {b_mark} {b} ({b_owner})   {turns} turns   HP left {a_hp}/{b_hp}
+ui2.friend.foe_head,{owner}の団「{name}」,{owner}'s company “{name}”
+ui2.friend.replaced,この写しは古い版で作られたため、一部のカードが置き換わっています。,"This copy was made in an older version, so some cards have been replaced."
+ui2.friend.pick_mine,戦わせる自分の団,Your company for this match
+ui2.friend.fight,この団で戦う,Fight with this company
+ui2.friend.rules,決まりは賭け試合と同じ（HP {n}倍、道具袋なし、{turns}ターンで決着しなければ挑んだ側の負け）。,"Same rules as prize fights (HP ×{n}, no pouch, challenger loses if undecided after {turns} turns)."
+ui2.friend.close_hint,（どこかを押すと閉じる）,(tap anywhere to close)
+ui2.friend.line_won,友人の団に勝った！,You beat your friend's company!
+ui2.friend.line_lost,友人の団に負けた……,You lost to your friend's company...
+ui2.friend.result_about,結果コードを友人に送ると、友人の「受け取った結果」に並ぶ。,Send the result code to your friend and it shows in their results.
+ui2.friend.copy_result,結果コードをコピー,Copy the result code
+ui2.friend.again,同じ相手ともう一度,Fight them again
+ui2.friend.error.not_code,友人戦のコードではありません。,That isn't a friend match code.
+ui2.friend.error.broken,コードが壊れているか、書き換えられています。,The code is broken or has been altered.
+ui2.friend.error.newer,新しい版で作られたコードです。ゲームを最新にしてから読み込んでください。,This code was made in a newer version. Update the game first.

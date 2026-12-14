@@ -12,3 +12,4 @@ run_end.kit.no_deck,カードは残っていない。,No cards remain.
 run_end.kit.fallen_mark,（倒れた）,(fallen)
 run_end.kit.technique,技: {name},Technique: {name}
 run_end.kit.no_technique,技: なし,Technique: none
+run_end.kit.relics,遺物（{count}）,Relics ({count})

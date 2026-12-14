@@ -1661,6 +1661,18 @@ static func _make_kit(view: Dictionary, screen: Control, accent: Color) -> Contr
 				flow.add_child(shown)
 		rows.add_child(flow)
 
+	# 賭け試合・友人戦の団の中身：道具袋と備品の代わりに、持っていく遺物を並べる
+	if kit.has("relics"):
+		var relic_row:= HFlowContainer.new()
+		relic_row.name = "KitRelics"
+		relic_row.add_theme_constant_override("h_separation", 6)
+		relic_row.add_theme_constant_override("v_separation", 4)
+		box.add_child(relic_row)
+		var relics: Array = Array(kit["relics"])
+		relic_row.add_child(_kit_small_head(L.t("run_end.kit.relics", { "count": relics.size() })))
+		for id in relics:
+			relic_row.add_child(_kit_relic(String(id)))
+		return panel
 	var pouch: Array = Array(kit.get("pouch", [])).filter(func(id): return Pouch.ITEMS.has(String(id)))
 	var supplies: Array = Array(kit.get("supplies", [])).filter(func(id): return Supplies.SUPPLIES.has(String(id)))
 	var goods:= HFlowContainer.new()
@@ -1680,6 +1692,39 @@ static func _make_kit(view: Dictionary, screen: Control, accent: Color) -> Contr
 		goods.add_child(Icons.chip(id, L.t("supply.chip_title", { "grade": Supplies.grade_label(id), "name": Supplies.supply_name(id) }), Supplies.text_with_flavor(id), KIT_CHIP,
 			Supplies.RARITY_SHAPES[Supplies.CURSE] if Supplies.is_curse(id) else Grades.SHAPES[Grades.of_supply(id)], Supplies.grade_color(id)))
 	return panel
+
+
+# 団の中身を「デッキと装備」と同じ形（1人1行）で出す。賭け試合・友人戦の団の詳細で、自分の団にも相手の団にも使う。
+# relics を渡すと、いちばん下に道具袋・備品の代わりに遺物を並べる。
+static func team_sheet(mercs: Array, relics: Array, origin: String, difficulty: int, screen: Control, accent: Color = GOLD_COLOR) -> Control:
+	var kit:= capture_kit(mercs)
+	kit["relics"] = relics.duplicate()
+	kit["origin"] = origin
+	kit["difficulty"] = difficulty
+	kit.erase("pouch")
+	kit.erase("supplies")
+	var sheet:= _make_kit({ "kit": kit }, screen, accent)
+	# 外側でスクロールさせるので、行の中のスクロールは止めて、全員の行の高さをそのまま持たせる
+	var rows:= sheet.find_child("KitRows", true, false)
+	if rows != null and rows.get_parent() is ScrollContainer:
+		(rows.get_parent() as ScrollContainer).vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	return sheet
+
+
+static func _kit_relic(id: String) -> Control:
+	var row:= HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+	if Equipment.ITEMS.has(id):
+		row.add_child(Grades.item_chip(id, KIT_CHIP))
+	elif Supplies.SUPPLIES.has(id):
+		row.add_child(Icons.chip(id, Supplies.relic_name(id), Relics.text_of(id), KIT_CHIP, Grades.SHAPES[Grades.of_supply(id)], Supplies.grade_color(id)))
+	var name_label:= UI.make_label(Supplies.relic_name(id), 13)
+	name_label.add_theme_color_override("font_color", SUB_COLOR)
+	name_label.tooltip_text = Relics.text_of(id)
+	name_label.mouse_filter = Control.MOUSE_FILTER_PASS
+	name_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(name_label)
+	return row
 
 
 # この札はこの兵のものか（新しい記録は番号で、古い記録は名前で見分ける）
