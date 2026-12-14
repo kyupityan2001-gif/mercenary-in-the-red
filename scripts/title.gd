@@ -97,6 +97,11 @@ func open_backups() -> Control:
 
 
 
+func open_transfer() -> Control:
+	return Transfer.open_hub(self, hover_sound)
+
+
+
 func show_recovery_note() -> Control:
 	var notes: PackedStringArray = []
 	for note in [Records.recovery_note, SaveGame.recovery_note]:
@@ -396,6 +401,11 @@ func _build_ui() -> void:
 		codex_button.add_child(new_mark)
 	menu_grid.add_child(_make_menu_button(L.t("ui.title.options"), _on_options_pressed))
 	menu_grid.add_child(_make_menu_button(L.t("ui.title.intro"), _on_intro_pressed))
+
+	# データ移行（引き継ぎコードのコピー・貼り付け、ファイル）
+	var transfer_button:= _make_menu_button(L.t("ui.title.transfer"), open_transfer)
+	transfer_button.name = "TransferButton"
+	menu_grid.add_child(transfer_button)
 
 	if not OS.has_feature("web"):
 		menu_grid.add_child(_make_menu_button(L.t("ui.title.quit"), get_tree().quit))

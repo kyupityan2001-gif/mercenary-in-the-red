@@ -13,6 +13,7 @@ ui.title.codex_new,새로운 것 {n}
 ui.title.options,옵션
 ui.title.intro,시작의 이야기
 ui.title.quit,종료
+ui.title.transfer,데이터 이전
 ui.title.version,버전 {version}
 ui.title.recovery_ok,알겠다
 ui.credit.item,{name}({author})

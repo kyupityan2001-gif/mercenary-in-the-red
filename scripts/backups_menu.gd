@@ -139,12 +139,12 @@ static func _add_transfer_box(overlay: ColorRect, box: VBoxContainer, hover_soun
 	copy.pressed.connect(func():
 		# ブラウザ版のクリップボードは、押した瞬間の処理の中でしか書けないので、ここで直接コピーする
 		var n:= StorageCheck.copy_code()
-		status.text = L.t("storage.copied_code", { "n": Transfer._comma(n) })
+		status.text = L.t("storage.copied_code", { "n": Transfer._comma(n) }) if n > 0 else L.t("transfer.web.copy_manual")
 		status.show())
 	row.add_child(copy)
 	var paste:= UI.make_button(L.t("transfer.paste_restore"), hover_sound)
 	paste.name = "PasteRestore"
 	paste.add_theme_color_override("font_color", Color(1.0, 0.88, 0.5))
-	paste.pressed.connect(func(): Transfer.open_import(overlay.get_parent(), hover_sound))
+	paste.pressed.connect(func(): Transfer.paste_and_import(overlay.get_parent(), hover_sound))
 	row.add_child(paste)
 	inner.add_child(status)

@@ -16,6 +16,7 @@ ui.title.codex_new,新增 {n}
 ui.title.options,选项
 ui.title.intro,开场叙述
 ui.title.quit,退出
+ui.title.transfer,数据迁移
 ui.title.version,版本 {version}
 ui.title.recovery_ok,知道了
 ui.credit.item,{name}({author})

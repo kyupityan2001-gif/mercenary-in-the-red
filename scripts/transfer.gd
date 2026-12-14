@@ -210,25 +210,151 @@ static func apply(payload: Dictionary) -> void:
 
 # ---------------------------------------------------------------- クリップボードとファイル
 
-static func copy_text(text: String) -> void:
+# ブラウザ版のコピーと貼り付けは、HTML の側で行う。
+# itch.io の埋め込みページ（iframe）では、Godot のクリップボードと navigator.clipboard が許されないことが多い。
+# - コピー: 隠した textarea を選んで document.execCommand('copy')（iframe でも、押した直後なら効く）。navigator.clipboard も試す。
+#   それでもだめなら、コードを選んだ状態の HTML の欄を出して、長押しでコピーしてもらう。
+# - 貼り付け: まず navigator.clipboard.readText() を試す。だめなら HTML の欄を出す（スマホの長押しの「貼り付け」が効く）。
+#   引き継ぎコードが貼られた時点で、すぐ読み込む（「読む」ボタンを押さなくてよい）。
+const JS_HELPER:= """
+(function() {
+	if (window.mitrReady) { return; }
+	window.mitrReady = true;
+	function canvasFocus() { var c = document.querySelector('canvas'); if (c) { c.focus(); } }
+	function overlay() {
+		var wrap = document.createElement('div');
+		wrap.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483647;background:rgba(0,0,0,0.85);display:flex;align-items:flex-start;justify-content:center;padding-top:4vh;';
+		var box = document.createElement('div');
+		box.style.cssText = 'background:#292b36;color:#fff;border:2px solid #ffcc66;border-radius:10px;padding:16px;width:min(92vw,720px);font-family:sans-serif;box-sizing:border-box;';
+		wrap.appendChild(box);
+		return [wrap, box];
+	}
+	function text(el, t, size, color) {
+		var p = document.createElement('div');
+		p.textContent = t;
+		p.style.cssText = 'font-size:' + size + 'px;line-height:1.5;margin:0 0 10px 0;color:' + color + ';';
+		el.appendChild(p);
+		return p;
+	}
+	function button(el, t, onClick) {
+		var b = document.createElement('button');
+		b.textContent = t;
+		b.style.cssText = 'font-size:18px;padding:12px 22px;margin:6px;border-radius:8px;border:1px solid #ffcc66;background:#1d1e26;color:#ffe08a;';
+		b.addEventListener('click', onClick);
+		el.appendChild(b);
+		return b;
+	}
+	window.mitrCopy = function(code) {
+		var ok = false;
+		try {
+			var ta = document.createElement('textarea');
+			ta.value = code;
+			ta.setAttribute('readonly', '');
+			ta.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px;';
+			document.body.appendChild(ta);
+			ta.focus();
+			ta.select();
+			ta.setSelectionRange(0, code.length);
+			ok = document.execCommand('copy');
+			document.body.removeChild(ta);
+		} catch (e) { ok = false; }
+		try {
+			if (navigator.clipboard && navigator.clipboard.writeText) {
+				navigator.clipboard.writeText(code).then(function() {}, function() {});
+			}
+		} catch (e) {}
+		canvasFocus();
+		return ok;
+	};
+	// コピーできなかったとき: コードを選んだ状態で見せる
+	window.mitrShowCode = function(code, title, hint, copyLabel, closeLabel, copiedLabel) {
+		var parts = overlay(); var wrap = parts[0]; var box = parts[1];
+		text(box, title, 22, '#ffffff');
+		text(box, hint, 16, '#c0c8e0');
+		var ta = document.createElement('textarea');
+		ta.value = code;
+		ta.setAttribute('readonly', '');
+		ta.style.cssText = 'width:100%;height:30vh;font-size:16px;box-sizing:border-box;';
+		box.appendChild(ta);
+		var row = document.createElement('div'); row.style.cssText = 'text-align:center;margin-top:8px;';
+		box.appendChild(row);
+		var note = text(box, '', 16, '#8ce68c');
+		button(row, copyLabel, function() {
+			ta.focus(); ta.select(); ta.setSelectionRange(0, code.length);
+			var ok = false;
+			try { ok = document.execCommand('copy'); } catch (e) {}
+			note.textContent = ok ? copiedLabel : '';
+		});
+		button(row, closeLabel, function() { document.body.removeChild(wrap); canvasFocus(); });
+		document.body.appendChild(wrap);
+		ta.focus(); ta.select(); ta.setSelectionRange(0, code.length);
+	};
+	window.mitrPaste = function(cb, title, hint, placeholder, okLabel, cancelLabel) {
+		var done = false;
+		var parts = overlay(); var wrap = parts[0]; var box = parts[1];
+		function finish(t) {
+			if (done) { return; }
+			done = true;
+			if (wrap.parentNode) { wrap.parentNode.removeChild(wrap); }
+			canvasFocus();
+			cb(t);
+		}
+		function looksLikeCode(t) { return t && /MITR[0-9]/.test(t) && t.replace(/\\s/g, '').length > 40; }
+		text(box, title, 22, '#ffffff');
+		text(box, hint, 16, '#c0c8e0');
+		var ta = document.createElement('textarea');
+		ta.placeholder = placeholder;
+		ta.style.cssText = 'width:100%;height:24vh;font-size:16px;box-sizing:border-box;';
+		ta.addEventListener('input', function() { if (looksLikeCode(ta.value)) { finish(ta.value); } });
+		ta.addEventListener('paste', function() { setTimeout(function() { if (looksLikeCode(ta.value)) { finish(ta.value); } }, 0); });
+		box.appendChild(ta);
+		var row = document.createElement('div'); row.style.cssText = 'text-align:center;margin-top:8px;';
+		box.appendChild(row);
+		button(row, okLabel, function() { finish(ta.value); });
+		button(row, cancelLabel, function() { finish(''); });
+		document.body.appendChild(wrap);
+		try {
+			if (navigator.clipboard && navigator.clipboard.readText) {
+				navigator.clipboard.readText().then(function(t) { if (looksLikeCode(t)) { finish(t); } }, function() {});
+			}
+		} catch (e) {}
+		ta.focus();
+	};
+})();
+"""
+
+
+static func _js_window():
+	if not OS.has_feature("web"):
+		return null
+	JavaScriptBridge.eval(JS_HELPER, true)
+	return JavaScriptBridge.get_interface("window")
+
+
+# クリップボードに入れる（ボタンを押した処理の中から直接呼ぶこと）。入れられたら true。
+# ブラウザ版で入れられなかったときは、コードを選んだ状態の欄を出す（長押しでコピーしてもらう）。
+static func copy_text(text: String) -> bool:
 	DisplayServer.clipboard_set(text)
-	if OS.has_feature("web"):
-		# ブラウザによっては Godot の書き込みが効かないので、こちらでも書く
-		var window = JavaScriptBridge.get_interface("window")
-		if window != null and window.navigator != null and window.navigator.clipboard != null:
-			window.navigator.clipboard.writeText(text)
+	var window = _js_window()
+	if window == null:
+		return true
+	var ok = window.mitrCopy(text)
+	if ok == true:
+		return true
+	window.mitrShowCode(text, L.t("transfer.web.show_title"), L.t("transfer.web.show_hint"), L.t("transfer.copy"), L.t("backups.close"), L.t("transfer.copied_short"))
+	return false
 
 
+# クリップボードの文字を受け取る。ブラウザ版で読めなければ、貼り付け用の欄を出す（貼った時点で受け取る）。
 static func paste_text(on_text: Callable) -> void:
-	if OS.has_feature("web"):
-		var window = JavaScriptBridge.get_interface("window")
-		if window != null and window.navigator != null and window.navigator.clipboard != null:
-			var callback:= JavaScriptBridge.create_callback(func(args: Array):
-				on_text.call(String(args[0]) if not args.is_empty() else ""))
-			_js_callbacks.append(callback)
-			window.navigator.clipboard.readText().then(callback)
-			return
-	on_text.call(DisplayServer.clipboard_get())
+	var window = _js_window()
+	if window == null:
+		on_text.call(DisplayServer.clipboard_get())
+		return
+	var callback:= JavaScriptBridge.create_callback(func(args: Array):
+		on_text.call(String(args[0]) if not args.is_empty() and args[0] != null else ""))
+	_js_callbacks.append(callback)
+	window.mitrPaste(callback, L.t("transfer.web.paste_title"), L.t("transfer.web.paste_hint"), L.t("transfer.import.placeholder"), L.t("transfer.web.read"), L.t("transfer.cancel"))
 
 
 static func save_file(host: Node, text: String, on_done: Callable) -> void:
@@ -363,10 +489,10 @@ static func open_export(host: Control, hover_sound: AudioStreamPlayer) -> ColorR
 	var copy:= UI.make_button(L.t("transfer.copy"), hover_sound)
 	copy.name = "Copy"
 	copy.pressed.connect(func():
-		copy_text(code)
+		var ok:= copy_text(code)
 		Settings.transfer_copied_runs = int(Records.data.get("runs", 0))
 		Settings.save()
-		status.text = L.t("storage.copied_code", { "n": _comma(code.length()) }))
+		status.text = L.t("storage.copied_code", { "n": _comma(code.length()) }) if ok else L.t("transfer.web.copy_manual"))
 	row.add_child(copy)
 	var save:= UI.make_button(L.t("transfer.save_file"), hover_sound)
 	save.name = "SaveFile"
@@ -381,16 +507,14 @@ static func open_export(host: Control, hover_sound: AudioStreamPlayer) -> ColorR
 	return overlay
 
 
-# 「記録を取り込む」
-static func open_import(host: Control, hover_sound: AudioStreamPlayer) -> ColorRect:
+# 「記録を取り込む」。貼る欄は出さない（スマホでは長いコードを貼りにくいため）。
+# 「貼り付ける」でクリップボードから読む。pasted を渡すと、その文字をすぐ読む。
+static func open_import(host: Control, hover_sound: AudioStreamPlayer, pasted: String = "") -> ColorRect:
 	var box:= _overlay(host, "TransferImport")
 	var overlay: ColorRect = box.get_parent().get_parent().get_parent()
 	var state:= { "payload": {}, "armed": false }
 	box.add_child(UI.make_label(L.t("transfer.import.title"), 28))
 	box.add_child(_note(L.t("transfer.import.about")))
-	var edit:= _code_box(true)
-	edit.placeholder_text = L.t("transfer.import.placeholder")
-	box.add_child(edit)
 	var top_row:= _row(box)
 	var paste:= UI.make_button(L.t("transfer.paste"), hover_sound)
 	paste.name = "Paste"
@@ -399,7 +523,7 @@ static func open_import(host: Control, hover_sound: AudioStreamPlayer) -> ColorR
 	pick.name = "PickFile"
 	top_row.add_child(pick)
 
-	var message:= _note("", 16, WARN_COLOR)
+	var message:= _note(L.t("transfer.import.press_paste"), 16, SUB_COLOR)
 	message.name = "Message"
 	box.add_child(message)
 	var compare:= HBoxContainer.new()
@@ -423,17 +547,20 @@ static func open_import(host: Control, hover_sound: AudioStreamPlayer) -> ColorR
 	cancel.pressed.connect(overlay.queue_free)
 	row.add_child(cancel)
 
-	var read_code:= func():
+	var read_code:= func(text: String):
+		if not is_instance_valid(overlay):
+			return
 		state["armed"] = false
 		state["payload"] = {}
 		replace.text = L.t("transfer.replace")
 		replace.remove_theme_color_override("font_color")
 		replace.disabled = true
 		compare.hide()
-		message.text = ""
-		if edit.text.strip_edges().is_empty():
+		message.add_theme_color_override("font_color", SUB_COLOR)
+		message.text = L.t("transfer.import.press_paste")
+		if text.strip_edges().is_empty():
 			return
-		var result:= decode(edit.text)
+		var result:= decode(text)
 		if not result["ok"]:
 			message.add_theme_color_override("font_color", WARN_COLOR)
 			message.text = result["error"]
@@ -447,24 +574,14 @@ static func open_import(host: Control, hover_sound: AudioStreamPlayer) -> ColorR
 		current.add_child(_note(L.t("transfer.import.current"), 16, Color(1, 0.85, 0.4)))
 		current.add_child(_note(current_summary(), 16, Color(1, 1, 1)))
 		compare.show()
-		message.add_theme_color_override("font_color", SUB_COLOR)
 		message.text = L.t("transfer.import.replace_note")
 		# 今の記録のほうが進んでいたら（名声や遠征回数が多ければ）、その旨を警告する
 		if ahead(Vault.read(Records.path), payload.get("records")):
 			message.add_theme_color_override("font_color", WARN_COLOR)
 			message.text = L.t("transfer.import.current_ahead") + "\n" + L.t("transfer.import.replace_note")
 		replace.disabled = false
-	edit.text_changed.connect(read_code)
-	paste.pressed.connect(func():
-		paste_text(func(text: String):
-			if is_instance_valid(edit):
-				edit.text = text
-				read_code.call()))
-	pick.pressed.connect(func():
-		open_file(host, func(text: String):
-			if is_instance_valid(edit):
-				edit.text = text
-				read_code.call()))
+	paste.pressed.connect(func(): paste_text(read_code))
+	pick.pressed.connect(func(): open_file(host, read_code))
 	replace.pressed.connect(func():
 		if (state["payload"] as Dictionary).is_empty():
 			return
@@ -478,4 +595,61 @@ static func open_import(host: Control, hover_sound: AudioStreamPlayer) -> ColorR
 		var tree:= host.get_tree()
 		overlay.queue_free()
 		SceneSwap.go(tree, UI.TITLE_SCENE))
+	if pasted != "":
+		read_code.call(pasted)
+	return overlay
+
+
+# 「貼り付けて戻す」: クリップボードから読んで、確かめる画面を出す
+static func paste_and_import(host: Control, hover_sound: AudioStreamPlayer) -> void:
+	paste_text(func(text: String):
+		if is_instance_valid(host) and text.strip_edges() != "":
+			open_import(host, hover_sound, text))
+
+
+# タイトル画面の「データ移行」
+static func open_hub(host: Control, hover_sound: AudioStreamPlayer) -> ColorRect:
+	var box:= _overlay(host, "TransferHub")
+	var overlay: ColorRect = box.get_parent().get_parent().get_parent()
+	box.add_child(UI.make_label(L.t("transfer.hub.title"), 28))
+	box.add_child(_note(L.t("transfer.hub.about")))
+	box.add_child(_note(current_summary(), 16, Color(1, 1, 1)))
+	var status:= _note("", 16, OK_COLOR)
+	status.name = "Status"
+	var row:= _row(box)
+	var copy:= UI.make_button(L.t("transfer.copy_code"), hover_sound)
+	copy.name = "CopyCode"
+	copy.add_theme_color_override("font_color", Color(1.0, 0.88, 0.5))
+	copy.pressed.connect(func():
+		# ブラウザ版のクリップボードは、押した瞬間の処理の中でしか書けないので、ここで直接コピーする
+		var code:= make_code()
+		var ok:= copy_text(code)
+		Settings.transfer_copied_runs = int(Records.data.get("runs", 0))
+		Settings.save()
+		status.text = L.t("storage.copied_code", { "n": _comma(code.length()) }) if ok else L.t("transfer.web.copy_manual"))
+	row.add_child(copy)
+	var paste:= UI.make_button(L.t("transfer.paste_restore"), hover_sound)
+	paste.name = "PasteRestore"
+	paste.add_theme_color_override("font_color", Color(1.0, 0.88, 0.5))
+	paste.pressed.connect(func(): paste_and_import(host, hover_sound))
+	row.add_child(paste)
+	box.add_child(status)
+	var file_row:= _row(box)
+	var save:= UI.make_button(L.t("transfer.save_file"), hover_sound)
+	save.name = "SaveFile"
+	save.pressed.connect(func():
+		save_file(host, make_code(), func(ok: bool):
+			if is_instance_valid(status):
+				status.text = L.t("transfer.saved") if ok else L.t("transfer.save_failed")))
+	file_row.add_child(save)
+	var pick:= UI.make_button(L.t("transfer.pick_file"), hover_sound)
+	pick.name = "PickFile"
+	pick.pressed.connect(func():
+		open_file(host, func(text: String):
+			if is_instance_valid(host) and text.strip_edges() != "":
+				open_import(host, hover_sound, text)))
+	file_row.add_child(pick)
+	var close:= UI.make_button(L.t("backups.close"), hover_sound)
+	close.pressed.connect(overlay.queue_free)
+	file_row.add_child(close)
 	return overlay

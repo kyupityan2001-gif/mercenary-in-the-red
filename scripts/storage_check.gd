@@ -111,9 +111,8 @@ static func banner(host: Control) -> CanvasLayer:
 	copy.name = "CopyUrl"
 	copy.pressed.connect(func():
 		# ブラウザ版のクリップボードは、押した瞬間の処理の中でしか書けない
-		DisplayServer.clipboard_set(PAGE_URL)
-		Transfer.copy_text(PAGE_URL)
-		copy.text = L.t("storage.copied_url"))
+		if Transfer.copy_text(PAGE_URL):
+			copy.text = L.t("storage.copied_url"))
 	row.add_child(copy)
 	var close:= _button("✕", null)
 	close.name = "Close"
@@ -214,7 +213,7 @@ static func nudge(host: Node) -> CanvasLayer:
 	later.name = "Later"
 	copy.pressed.connect(func():
 		var n:= copy_code()
-		status.text = L.t("storage.copied_code", { "n": Transfer._comma(n) })
+		status.text = L.t("storage.copied_code", { "n": Transfer._comma(n) }) if n > 0 else L.t("transfer.web.copy_manual")
 		status.show()
 		later.text = L.t("backups.close"))
 	later.pressed.connect(layer.queue_free)
@@ -223,14 +222,14 @@ static func nudge(host: Node) -> CanvasLayer:
 	return layer
 
 
-# 引き継ぎコードを作ってクリップボードに入れる（ボタンを押した処理の中から直接呼ぶこと）。文字数を返す。
+# 引き継ぎコードを作ってクリップボードに入れる（ボタンを押した処理の中から直接呼ぶこと）。
+# 文字数を返す。入れられなかったら -1（そのときはコードを選んだ欄が出る）。
 static func copy_code() -> int:
 	var code:= Transfer.make_code()
-	DisplayServer.clipboard_set(code)
-	Transfer.copy_text(code)
+	var ok:= Transfer.copy_text(code)
 	Settings.transfer_copied_runs = int(Records.data.get("runs", 0))
 	Settings.save()
-	return code.length()
+	return code.length() if ok else -1
 
 
 static func _button(text: String, _hover = null) -> Button:

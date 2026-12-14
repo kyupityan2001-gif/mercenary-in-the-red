@@ -19,6 +19,7 @@ ui.title.codex_new,新しい {n},{n} new
 ui.title.options,オプション,Options
 ui.title.intro,はじまりの語り,The Beginning
 ui.title.quit,終了,Quit
+ui.title.transfer,データ移行,Transfer Data
 ui.title.version,バージョン {version},Version {version}
 ui.title.recovery_ok,分かった,Got it
 # フォントのクレジット（タイトルの左下。UI.font_credit）
