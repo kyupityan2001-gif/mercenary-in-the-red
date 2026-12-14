@@ -1634,7 +1634,7 @@ static func _make_kit(view: Dictionary, screen: Control, accent: Color) -> Contr
 	rows.add_theme_constant_override("separation", KIT_ROW_GAP)
 	box.add_child(_scroll(rows))
 	# 人数が少ないほど札を大きく見せる（6人でも縦に収まる大きさまで）
-	var ratio:= clampf((KIT_ROWS_HEIGHT / maxf(team.size(), 1.0) - KIT_ROW_GAP) / CardView.SIZE.y, KIT_CARD_MIN, KIT_CARD_MAX)
+	var ratio:= clampf((float(kit.get("rows_height", KIT_ROWS_HEIGHT)) / maxf(team.size(), 1.0) - KIT_ROW_GAP) / CardView.SIZE.y, float(kit.get("card_min", KIT_CARD_MIN)), KIT_CARD_MAX)
 	var used:= {}
 	for one in team:
 		var mine: Array = []
@@ -1696,8 +1696,10 @@ static func _make_kit(view: Dictionary, screen: Control, accent: Color) -> Contr
 
 # 団の中身を「デッキと装備」と同じ形（1人1行）で出す。賭け試合・友人戦の団の詳細で、自分の団にも相手の団にも使う。
 # relics を渡すと、いちばん下に道具袋・備品の代わりに遺物を並べる。
-static func team_sheet(mercs: Array, relics: Array, origin: String, difficulty: int, screen: Control, accent: Color = GOLD_COLOR) -> Control:
+static func team_sheet(mercs: Array, relics: Array, origin: String, difficulty: int, screen: Control, accent: Color = GOLD_COLOR, rows_height: float = KIT_ROWS_HEIGHT) -> Control:
 	var kit:= capture_kit(mercs)
+	kit["rows_height"] = rows_height
+	kit["card_min"] = minf(KIT_CARD_MIN, (rows_height / 6.0 - KIT_ROW_GAP) / CardView.SIZE.y)
 	kit["relics"] = relics.duplicate()
 	kit["origin"] = origin
 	kit["difficulty"] = difficulty
@@ -1717,10 +1719,10 @@ static func _kit_relic(id: String) -> Control:
 	if Equipment.ITEMS.has(id):
 		row.add_child(Grades.item_chip(id, KIT_CHIP))
 	elif Supplies.SUPPLIES.has(id):
-		row.add_child(Icons.chip(id, Supplies.relic_name(id), Relics.text_of(id), KIT_CHIP, Grades.SHAPES[Grades.of_supply(id)], Supplies.grade_color(id)))
+		row.add_child(Icons.chip(id, Supplies.relic_name(id), Supplies.text_with_flavor(id), KIT_CHIP, Grades.SHAPES[Grades.of_supply(id)], Supplies.grade_color(id)))
 	var name_label:= UI.make_label(Supplies.relic_name(id), 13)
 	name_label.add_theme_color_override("font_color", SUB_COLOR)
-	name_label.tooltip_text = Relics.text_of(id)
+	name_label.tooltip_text = Supplies.text_with_flavor(id) if Supplies.SUPPLIES.has(id) else Equipment.describe_with_flavor(id)
 	name_label.mouse_filter = Control.MOUSE_FILTER_PASS
 	name_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(name_label)

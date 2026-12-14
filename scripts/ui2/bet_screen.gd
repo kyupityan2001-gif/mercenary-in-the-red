@@ -663,7 +663,7 @@ func _mock_team(row: Array) -> Dictionary:
 		var merc:= Merc.new(type_id if MercTypes.TYPES.has(type_id) else "peasant", "")
 		members.append({ "name": merc.called(), "type_id": merc.type_id, "pack": SaveGame.pack_merc(merc) })
 	var wl:= String(row[4]).split("-")
-	return { "name": row[1], "origin": row[3], "difficulty": 10, "members": members, "relics": Supplies.OLD_RELICS.slice(0, 3),
+	return { "name": row[1], "origin": row[3], "difficulty": 10, "members": members, "relics": BetData.pick_relics(String(row[1]), []),
 		"entered": true, "result": { "w": int(wl[0]), "l": int(wl[1]) if wl.size() > 1 else 0, "gold": int(row[5]) },
 		"stats": { "kills": 0, "gold": 0, "fallen": 0, "date": {} } }
 

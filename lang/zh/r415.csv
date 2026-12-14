@@ -12,4 +12,4 @@ run_end.kit.no_deck,没有留下卡牌。
 run_end.kit.fallen_mark,（倒下）
 run_end.kit.technique,技巧: {name}
 run_end.kit.no_technique,技巧: 无
-run_end.kit.relics,遗物（{count}）
+run_end.kit.relics,补给·遗物（{count}）

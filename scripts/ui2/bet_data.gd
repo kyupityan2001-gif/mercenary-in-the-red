@@ -148,12 +148,34 @@ static func _team_view(id: String, summary: Dictionary, index: int) -> Dictionar
 	var date: Dictionary = summary.get("date", summary.get("ended", {}))
 	return {
 		"id": id, "name": name, "origin": String(summary.get("origin", "survivors")), "difficulty": int(summary.get("difficulty", 0)),
-		"members": summary.get("survivors", []), "relics": relics, "cleared": summary.get("cleared", false),
+		"members": summary.get("survivors", []), "relics": relics, "supplies": summary.get("supplies", []).duplicate(), "cleared": summary.get("cleared", false),
 		"stats": { "kills": _kills(summary), "gold": int(summary.get("gold", 0)), "fallen": summary.get("fallen", []).size(), "date": date },
 		"entered": state.get("entered", false), "result": state.get("result", {}),
 		"owner": state.get("owner", ""), "hitokoto": state.get("hitokoto", ""), "emblem": int(state.get("emblem", -1)),
 		"order": index,
 	}
+
+
+# 相手の団が持ってくる備品・遺物を、適当に3つ選ぶ（同じ団ならいつも同じ3つ）。
+# 団の持っていた備品（呪いは除く）と遺物から選び、足りなければ備品全体から足す。
+static func pick_relics(key: String, own: Array, count: int = 3) -> Array:
+	var pool: Array = []
+	for id in own:
+		var text:= String(id)
+		if (Supplies.SUPPLIES.has(text) and not Supplies.is_curse(text)) or Equipment.ITEMS.has(text):
+			if text not in pool:
+				pool.append(text)
+	var rng:= RandomNumberGenerator.new()
+	rng.seed = hash(key)
+	var picked: Array = []
+	while picked.size() < count and not pool.is_empty():
+		picked.append(pool.pop_at(rng.randi_range(0, pool.size() - 1)))
+	if picked.size() < count:
+		var rest: Array = Supplies.SUPPLIES.keys().filter(func(id): return not Supplies.is_curse(String(id)) and String(id) not in picked)
+		rest.sort()
+		while picked.size() < count and not rest.is_empty():
+			picked.append(rest.pop_at(rng.randi_range(0, rest.size() - 1)))
+	return picked
 
 
 static func _kills(summary: Dictionary) -> int:

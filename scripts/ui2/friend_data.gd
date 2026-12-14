@@ -129,7 +129,7 @@ static func team_code(team_view: Dictionary, relics: Array) -> String:
 		"team": {
 			"name": String(team_view.get("name", "")), "origin": String(team_view.get("origin", "survivors")), "difficulty": int(team_view.get("difficulty", 0)),
 			"owner": String(prof.get("owner", "")), "hitokoto": String(prof.get("hitokoto", "")), "emblem": int(prof.get("emblem", 0)),
-			"members": members, "relics": relics.slice(0, int(BetData.cfg("relic_max", 3))),
+			"members": members, "relics": BetData.pick_relics(String(team_view.get("id", team_view.get("name", ""))), Array(team_view.get("relics", [])) + Array(team_view.get("supplies", [])), int(BetData.cfg("relic_max", 3))),
 		},
 	}
 	return _pack(TEAM_HEAD, payload)

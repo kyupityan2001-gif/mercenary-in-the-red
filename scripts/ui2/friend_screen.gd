@@ -260,7 +260,7 @@ func _build_foe() -> void:
 	scroll.name = "FoeScroll"
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	UI2.add(stage, scroll, 20, 78, SHEET_SIZE.x, SHEET_SIZE.y)
-	var sheet:= RunEnd.team_sheet(_mercs_of(foe), foe.get("relics", []), String(foe.get("origin", "survivors")), int(foe.get("difficulty", 0)), self, WARN)
+	var sheet:= RunEnd.team_sheet(_mercs_of(foe), foe.get("relics", []), String(foe.get("origin", "survivors")), int(foe.get("difficulty", 0)), self, WARN, 320.0)
 	sheet.name = "FoeSheet"
 	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(sheet)
