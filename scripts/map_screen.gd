@@ -463,6 +463,9 @@ func _build_ui() -> void:
 		top.add_child(wager_chip)
 
 
+	# 開発者メニュー（管理者モードのときだけ。スマホでも出す）
+	if Dev.active():
+		top.add_child(DevMenu.make_button(self))
 	if Dev.available() and not Settings.touch_mode():
 		var free_box:= CheckBox.new()
 		free_box.text = L.t("map_screen.dev_jump")

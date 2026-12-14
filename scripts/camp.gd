@@ -5012,6 +5012,7 @@ func _calamity_countdown() -> String:
 
 func _make_dev_fold() -> Button:
 	var entries:= [
+		[L.t("devmenu.title"), func(): DevMenu.open(self)],
 		[L.t("dev.camp.gold"), _dev_add_gold],
 		[L.t("dev.camp.card"), _dev_pick_card],
 		[L.t("dev.camp.gear"), _dev_pick_gear],

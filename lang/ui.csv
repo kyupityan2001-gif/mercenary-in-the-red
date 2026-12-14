@@ -183,3 +183,89 @@ ui.options.guide_text.never,出さない,Never
 ui.options.guide_text_tip,画面の操作の案内（押すと〜・カーソルを合わせると〜 など）。「初めだけ」は、それぞれ 3回出したあと、短い文にする。,"On-screen control hints (""press to…"", ""hover to…"", etc.). ""First Times Only"" shortens each after showing it 3 times."
 ui.options.guide_text_again,案内の文をもう一度出す,Show Guide Text Again
 ui.options.guide_text_again_tip,数えた回数を 0 に戻す（「初めだけ」の案内が、また 3回出る）。,"Resets the counts to 0 (""First Times Only"" hints show 3 more times)."
+devmenu.open,開発,Dev
+devmenu.title,開発者メニュー（管理者モード）,Developer Menu (Admin Mode)
+devmenu.close,閉じる,Close
+devmenu.tab.events,出来事,Events
+devmenu.tab.mercs,傭兵,Mercs
+devmenu.tab.run,遠征,Run
+devmenu.tab.screens,画面,Screens
+devmenu.tab.check,点検,Checks
+devmenu.need_run,遠征の途中（野営か地図）で開くと使えます。,Available during a run (from camp or the map).
+devmenu.events.about,出来事を選んで起こします。ふだん（下見）は結果を今の遠征に反映しますが、記録・セーブには残さず、戦いも起きません（終わると野営に戻る）。「本番として」を入れると、地図で着いたときと同じ（記録・途中セーブあり、戦いのある出来事は戦闘へ）。,"Pick an event to start it. By default (preview) it applies the result to the current run but records and saves nothing, and skips battles (you return to camp). With As Real on, it works like reaching it on the map (recorded, saved, and battle events lead to a fight)."
+devmenu.events.search,絞る,Filter
+devmenu.events.all,全部,All
+devmenu.events.layer,層{n},Layer {n}
+devmenu.events.no_layer,層なし,No layer
+devmenu.events.chain,続きもの {chain} の{step}つ目,"Chain {chain}, step {step}"
+devmenu.events.once,1回きり,Once only
+devmenu.events.seen,この遠征で出会った,Seen this run
+devmenu.events.real,本番として,As Real
+devmenu.events.met,条件○,Condition met
+devmenu.events.unmet,条件✕,Condition not met
+devmenu.events.fire,起こす,Start
+devmenu.events.fire_anyway,条件外で起こす,Start anyway
+devmenu.events.unmet_warn,「{name}」は今の団では条件を満たしていません。作れずに止まることがあります。もう一度押すと起こします。,{name} does not meet its condition with this company and may fail to build. Press again to start it anyway.
+devmenu.events.failed,「{name}」を作れませんでした。,Could not build {name}.
+devmenu.events.none,当てはまる出来事はありません。,No matching events.
+devmenu.mercs.about,いじった結果は今の遠征にだけ効きます（管理者モードのセーブ）。,Changes only affect the current run (admin-mode save).
+devmenu.mercs.line,{name}　{tier}　体力 {hp}/{max}　戦功 {merit}　札 {cards}/{limit}　傷 {wounds},{name}  {tier}  HP {hp}/{max}  Merit {merit}  Cards {cards}/{limit}  Wounds {wounds}
+devmenu.mercs.heal,全快,Full heal
+devmenu.mercs.hp1,体力1,HP 1
+devmenu.mercs.merit,戦功+{n},Merit +{n}
+devmenu.mercs.promote,昇格の権利+1,+1 free promotion
+devmenu.mercs.card,札を足す,Add card
+devmenu.mercs.fill,札を{n}枚まで埋める,Fill to {n} cards
+devmenu.mercs.cure,傷・悪夢・病を消す,Clear wounds etc.
+devmenu.mercs.healed,{name}を全快にした。,{name} fully healed.
+devmenu.mercs.set_hp1,{name}の体力を1にした。,{name} set to 1 HP.
+devmenu.mercs.merit_done,{name}の戦功: {n},{name} Merit: {n}
+devmenu.mercs.promote_done,{name}は昇格できる（野営で）。,{name} can be promoted (at camp).
+devmenu.mercs.card_done,{name}の札: {n}枚,{name} cards: {n}
+devmenu.mercs.fill_done,{name}に{added}枚足した（{n}枚）。,Added {added} cards to {name} ({n}).
+devmenu.mercs.cured,{name}の傷・悪夢・病を消した。,"Cleared {name}'s wounds, nightmares and afflictions."
+devmenu.run.state,金 {gold}　章 {act}　段 {stage}　場所 {place}　災厄 {calamity},Gold {gold}  Act {act}  Stage {stage}  Place {place}  Calamity {calamity}
+devmenu.run.items,持ち物,Items
+devmenu.run.gold,金+{n},Gold +{n}
+devmenu.run.gold0,金を0に,Gold to 0
+devmenu.run.gold_done,金: {n},Gold: {n}
+devmenu.run.fitting,部品を足す,Add fitting
+devmenu.run.jump,飛ぶ（野営から）,Jump (from camp)
+devmenu.run.map,地図,Map
+devmenu.run.map_free_on,地図のどこへでも行ける。,You can go anywhere on the map.
+devmenu.run.map_free_off,地図の自由移動を切った。,Free map movement off.
+devmenu.run.save_head,セーブ,Save
+devmenu.run.save_now,今すぐ途中セーブ,Save now
+devmenu.run.saved,途中セーブを書いた（{phase}）。,Saved ({phase}).
+devmenu.screens.camp,野営から開ける画面,Screens from camp
+devmenu.screens.provisions,領主の支度,Lord's provisions
+devmenu.screens.spoils,戦利品の天幕,Spoils tent
+devmenu.screens.no_spoils,戦利品を作れませんでした。,Could not roll spoils.
+devmenu.screens.camp_note,開くたびに中身を引き直します（今の支度・戦利品は上書き）。,Rerolls the offers each time (overwrites current offers).
+devmenu.screens.title,タイトルから開ける画面（試作）,Screens from the title (prototype)
+devmenu.screens.tavern,酒場,Tavern
+devmenu.screens.bet,賭け試合,Bet fights
+devmenu.screens.origin,出自,Origins
+devmenu.screens.where,野営かタイトルで開くと使えます。,Available from camp or the title screen.
+devmenu.check.about,不具合を探すための点検です。押すと結果が下に出ます。,Checks for finding bugs. Results appear below.
+devmenu.check.transfer,引き継ぎコードの往復,Transfer round trip
+devmenu.check.lang,訳の抜け,Missing text
+devmenu.check.cards,全カード,All cards
+devmenu.check.events,全出来事の文,All event text
+devmenu.check.save,途中セーブ,Save file
+devmenu.check.result,結果,Result
+devmenu.check.transfer_ok,引き継ぎコード: 作って読み戻すと、記録が同じに戻った。,Transfer code: round trip restores the same records.
+devmenu.check.transfer_ng,引き継ぎコード: 読み戻しに失敗した。,Transfer code: round trip failed.
+devmenu.check.transfer_len,コードの長さ: {n}文字,Code length: {n} characters
+devmenu.check.transfer_same,記録: 同じ,Records: identical
+devmenu.check.transfer_diff,記録: 違う,Records: different
+devmenu.check.lang_ok,この起動のあいだ、訳の抜けは見つかっていない。,No missing text found so far this session.
+devmenu.check.lang_ng,訳の抜け: {n}件（画面に出たのに訳が無かった名前）,Missing text: {n} (shown but untranslated)
+devmenu.check.cards_result,全カード {n}枚のうち、問題 {bad}件,"{n} cards checked, {bad} problems"
+devmenu.check.events_result,全出来事 {n}件の文のうち、訳の抜け {bad}件,"{n} events checked, {bad} missing texts"
+devmenu.check.save_path,置き場所: {path},Path: {path}
+devmenu.check.save_size,大きさ: {n}バイト,Size: {n} bytes
+devmenu.check.save_admin,管理者モードのセーブ（通常のセーブとは別）,Admin-mode save (separate from the normal save)
+devmenu.check.save_normal,通常のセーブ,Normal save
+devmenu.check.save_ok,途中セーブがある。,A run save exists.
+devmenu.check.save_none,途中セーブは無い。,No run save.

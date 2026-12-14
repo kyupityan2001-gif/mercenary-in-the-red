@@ -333,6 +333,15 @@ func _build_ui() -> void:
 	version_label.mouse_filter = Control.MOUSE_FILTER_STOP
 	version_label.gui_input.connect(_on_version_input.bind(version_label))
 	add_child(version_label)
+	# 開発者メニュー（管理者モードのときだけ）。版の表示の上に置く
+	if Dev.active():
+		var dev_button:= DevMenu.make_button(self)
+		dev_button.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+		dev_button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		dev_button.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		dev_button.offset_right = -12
+		dev_button.offset_bottom = -36
+		add_child(dev_button)
 
 
 	var statue:= Renown.make_statue() if Renown.reached("gods") else null
