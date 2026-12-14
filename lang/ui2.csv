@@ -243,4 +243,5 @@ ui2.ghost.admin_discard,"捨て札: {list}",Discard: {list}
 ui2.ghost.idle,"様子を見る",Watching
 ui2.ghost.admin_draw,"山札（順不同）: {list}",Deck (unordered): {list}
 ui2.ghost.reshuffle,"相手の団が山札を混ぜ直した（{reshuffles}回目・疲労が1枚増える）",The opposing company reshuffled its deck (#{reshuffles}; +1 Fatigue)
+ui2.ghost.block_strike,"{name}の盾当て：{target}に {n}",{name} shield-bashes {target} for {n}
 ui2.ghost.exhausted_first,"相手の団が疲れ切った",The opposing company is exhausted

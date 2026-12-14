@@ -3113,9 +3113,9 @@ func ghost_cond_met(card: CardData, enemy: Enemy, target: Combatant = null, rece
 		"any_moved":
 			return ghost_moved.any(func(one): return not one.is_dead())
 		"advance_full":
-			return at >= maxi(card.forward_steps, 1)
+			return ghost_room_met == 1 if ghost_room_met >= 0 else at >= maxi(card.forward_steps, 1)
 		"retreat_full":
-			return at >= 0 and living.size() - 1 - at >= maxi(card.back_steps, 1)
+			return ghost_room_met == 1 if ghost_room_met >= 0 else at >= 0 and living.size() - 1 - at >= maxi(card.back_steps, 1)
 		"lasting_n":
 			return ghost_lasting_count(enemy) >= maxi(card.cond_count, 1)
 		"three_users":
@@ -3147,6 +3147,11 @@ func _ghost_card_aim(enemy: Enemy, action: Dictionary, target: Combatant) -> Dic
 	var aimed:= action.duplicate(true)
 	var met:= ghost_cond_met(card, enemy, target)
 	if aimed.has("damage"):
+		# 素肌（ブロックも装甲もない相手）に＋、突撃で動いた1歩ごとに＋（自分の団と同じ数字）
+		if card.bare_damage > 0 and target != null and target.block <= 0 and target.armor <= 0:
+			aimed["damage"] = int(aimed["damage"]) + shadow.card_value(card, card.bare_damage)
+		if card.charge_step_damage > 0 and ghost_steps > 0:
+			aimed["damage"] = int(aimed["damage"]) + shadow.card_value(card, card.charge_step_damage) * ghost_steps
 		if met and card.cond_damage > 0:
 			aimed["damage"] = int(aimed["damage"]) + shadow.card_value(card, card.cond_damage)
 		if met and card.cond_hits > 0:
@@ -3200,6 +3205,94 @@ func _ghost_pick(enemy: Enemy, action: Dictionary, card: CardData) -> Merc:
 	return best
 
 
+# ゴーストの挑発（自分の団の挑発と同じ：挑発した者のとなりを狙う攻撃は、挑発した者に向く）。挑発した者の次の番まで
+var ghost_taunter: Enemy = null
+# ゴーストが突撃・前進で動いた歩数（突撃の札の「1歩ごとに＋」に使う）と、動く前に「前に出る余地」があったか
+var ghost_steps:= 0
+var ghost_room_met:= -1
+# ゴーストの札が最後に狙った自分の傭兵（盾当て・押し出しなど、札が働いた後の効果に使う）
+var ghost_last_target: Merc = null
+
+
+# 挑発しているゴーストがいれば、そのとなりの敵は狙えない（自分の団の札の狙える相手から外す）
+func _ghost_taunt_filter(pool: Array[Enemy]) -> Array[Enemy]:
+	if ghost_taunter == null or ghost_taunter.is_dead() or ghost_taunter not in pool:
+		return pool
+	var living:= _living_enemies()
+	var at:= living.find(ghost_taunter)
+	var out: Array[Enemy] = []
+	for enemy in pool:
+		if enemy == ghost_taunter or absi(living.find(enemy) - at) > 1:
+			out.append(enemy)
+	return out
+
+
+# ③ ゴーストの札が働く前：突撃・前進・割って入る（自分の団と同じく、動いてから攻撃する）
+func _ghost_move_before(enemy: Enemy, card: CardData) -> void:
+	ghost_steps = 0
+	ghost_room_met = -1
+	var living:= _ghost_living()
+	var at:= living.find(enemy)
+	if at < 0:
+		return
+	if card.forward_steps > 0:
+		ghost_room_met = 1 if at >= card.forward_steps else 0
+		var moves:= mini(card.forward_steps, at)
+		for i in moves:
+			if not _swap_enemy_forward(enemy):
+				break
+			ghost_steps += 1
+	elif card.charge:
+		ghost_steps = at
+		if at > 0:
+			_move_enemy(enemy, true, false)
+	elif card.cut_in_front and at > 0:
+		_swap_enemy_forward(enemy)
+		ghost_steps = 1
+	if card.back_steps > 0:
+		ghost_room_met = 1 if living.size() - 1 - at >= card.back_steps else 0
+	if ghost_steps > 0 and enemy not in ghost_self_moved:
+		ghost_self_moved.append(enemy)
+
+
+# ③ ゴーストの札が働いた後：挑発・盾当て・押し出し・引き寄せ・後退（自分の団と同じ効果を、向きを逆にして）
+func _ghost_after(enemy: Enemy, action: Dictionary) -> void:
+	var path: String = action.get("card", "")
+	if path == "" or not ResourceLoader.exists(path) or enemy.is_dead():
+		return
+	var card:= load(path) as CardData
+	var target:= ghost_last_target
+	if card.taunt:
+		ghost_taunter = enemy
+		if enemy.get_status("taunt") <= 0:
+			enemy.add_status("taunt", 1)
+	if card.block_strike > 0 and target != null and not target.is_dead() and enemy.block > 0:
+		var bash: int = enemy.block * card.block_strike / 100
+		var dealt:= _attack(enemy, target, bash, enemy.reach)
+		_pain_to_strength(target, dealt)
+		_log(L.t("ui2.ghost.block_strike", { "name": enemy.display_name, "target": MercTypes.shown_name(target.display_name), "n": dealt }))
+	if target != null and not target.is_dead():
+		var living:= _living_mercs()
+		var at:= living.find(target)
+		var other: Merc = null
+		if card.push_one and at >= 0 and at + 1 < living.size():
+			other = living[at + 1]
+		elif card.pull_one and at > 0:
+			other = living[at - 1]
+		if other != null:
+			_swap_two(target, other)
+			_sync_party()
+			for one in [target, other]:
+				if one not in ghost_moved:
+					ghost_moved.append(one)
+	if card.back_steps > 0:
+		for i in card.back_steps:
+			if not _swap_enemy_back(enemy):
+				break
+		if enemy not in ghost_self_moved:
+			ghost_self_moved.append(enemy)
+
+
 # ③ ゴーストの札が働いた後：次の札の条件（続けて使う・攻撃の後・初めて使う）のために覚える
 func _ghost_card_done(enemy: Enemy, action: Dictionary) -> void:
 	var path: String = action.get("card", "")
@@ -3223,6 +3316,9 @@ func _ghost_turn_reset() -> void:
 	ghost_last_attack = false
 	ghost_users_turn = []
 	ghost_factor = 1.0
+	ghost_steps = 0
+	ghost_room_met = -1
+	ghost_last_target = null
 
 
 # 毎ターンのエネルギーの基本（自分の団と同じ値）
@@ -6734,11 +6830,16 @@ func end_turn() -> void:
 			var enemy_did: String = L.t("battle.skip.staggered") if enemy.flinched else L.t("battle.sep.comma").join(EnemyTypes.describe_action(_action_of(enemy)))
 			strike_log = []
 			var acting_action:= _action_of(enemy)
+			if act_round == 0 and ghost_taunter == enemy:
+				ghost_taunter = null
+				enemy.statuses.erase("taunt")
 			if ghost_cards != null and (act_round == 0 or ghost_deck != null) and not enemy.flinched:
 				await ghost_cards.reveal(enemy)
 			await _enemy_turn(enemy, act_round >= 1)
 			if ghost_deck != null and not enemy.flinched:
 				ghost_deck.played(acting_action)
+				if not battle_over:
+					_ghost_after(enemy, acting_action)
 				_ghost_card_done(enemy, acting_action)
 			if ghost_cards != null:
 				ghost_cards.discard(enemy)
@@ -6945,8 +7046,11 @@ func _enemy_turn(enemy: Enemy, again: bool = false) -> void:
 
 	# 相手の団（ゴースト）の札：狙う相手が決まったので、札の条件を確かめる（自分の団と同じ条件）
 	ghost_factor = 1.0
+	ghost_last_target = null
 	if _ghost_foe(enemy) and ghost_deck != null and action.has("card"):
 		var ghost_card:= load(String(action["card"])) as CardData
+		if ghost_card != null:
+			_ghost_move_before(enemy, ghost_card)
 		if ghost_card != null and action.has("damage") and not action.get("target_back", false) and target != null \
 				and enemy.called_by == null and enemy.lured_by == null and decoy == null:
 			var picked:= _ghost_pick(enemy, action, ghost_card)
@@ -6955,6 +7059,7 @@ func _enemy_turn(enemy: Enemy, again: bool = false) -> void:
 				enemy.target_position = living_now.find(picked)
 				target = _enemy_target(enemy)
 		action = _ghost_card_aim(enemy, action, target)
+		ghost_last_target = target as Merc
 
 	var fenced:= _fence_takes(enemy)
 
@@ -9581,7 +9686,7 @@ func _attack(attacker: Combatant, target: Combatant, base: int, reach: int, igno
 	if ((attacker is Merc and target is Enemy) or (attacker is Enemy and target is Merc)) and dealt > 0 and not target.is_dead() and target.get_status("bleed") > 0:
 		var bled: int = target.lose_hp(target.get_status("bleed"))
 		dealt += bled
-		if bled > 0 and Effects.enabled and fx != null and (enemies.has(target) or merc_views.has(target)):
+		if bled > 0 and Effects.enabled and fx != null and ((target is Enemy and enemies.has(target)) or merc_views.has(target)):
 			fx.float_text(_view_of(target).body.get_global_rect().get_center() + Vector2(30, -10), "+%d" % bled, Status.INFO["bleed"]["color"].lightened(0.3), 20)
 	target.hold_one = false
 	if target.held_one:
@@ -17764,7 +17869,7 @@ var barrow_used: Array = []
 func _spare_notice(attacker: Combatant, target: Combatant, card: CardData) -> void:
 	var source:= Surrender.spare_source(attacker, card)
 	_log(L.t("battle.log.spared", { "display_name": MercTypes.shown_name(attacker.display_name), "v2": L.t("battle.word.card_quoted", { "shown_name": card.shown_name() }) if card != null else L.t("battle.word.attack"), "display_name3": target.display_name, "source": source }))
-	if Effects.enabled and fx != null and enemies.has(target):
+	if Effects.enabled and fx != null and target is Enemy and enemies.has(target):
 		fx.float_text(_view_of(target).body.get_global_rect().get_center() - Vector2(40, 125), L.t("battle.fx.spared"), Surrender.COLOR, 22)
 
 
@@ -20126,6 +20231,10 @@ func behind_on(merc: Combatant, target: Combatant) -> bool:
 
 
 func _card_pool(card: CardData, user: Merc, reach: int = -1) -> Array[Enemy]:
+	return _ghost_taunt_filter(_card_pool_raw(card, user, reach))
+
+
+func _card_pool_raw(card: CardData, user: Merc, reach: int = -1) -> Array[Enemy]:
 
 	if card.copy_move:
 		var copyable: Array[Enemy] = []

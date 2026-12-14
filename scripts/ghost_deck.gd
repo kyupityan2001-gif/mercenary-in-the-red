@@ -103,8 +103,9 @@ func _usable(instance: CardInstance) -> bool:
 	return true
 
 
+# X の札は、残りのエネルギーを全部使う（自分の団と同じ）
 func _cost(card: CardData, left: int) -> int:
-	return left if card.cost < 0 else card.cost
+	return left if card.cost < 0 or card.cost_x else card.cost
 
 
 # 手札から、エネルギーの範囲で使える札の組を全部試し、点の一番高い組を選ぶ
@@ -120,7 +121,8 @@ func _choose(foes: Array) -> void:
 	for i in usable:
 		values[i] = _value(hand[i], foes)
 	var results: Array = []
-	var frontier: Array = [{ "picked": [], "left": piles.energy, "score": 0.0, "next": 0 }]
+	# X の札は1組に1枚まで。並びの最後に使い、残ったエネルギーが X になる（点数は組が決まってから数える）
+	var frontier: Array = [{ "picked": [], "left": piles.energy, "score": 0.0, "next": 0, "x": -1 }]
 	var tried:= 0
 	while not frontier.is_empty():
 		var grown: Array = []
@@ -129,17 +131,29 @@ func _choose(foes: Array) -> void:
 			for k in range(int(state["next"]), usable.size()):
 				var index: int = usable[k]
 				var card: CardData = hand[index].data
+				if card.cost_x:
+					if int(state["x"]) >= 0:
+						continue
+					var with_x: Array = state["picked"].duplicate()
+					with_x.append(index)
+					grown.append({ "picked": with_x, "left": int(state["left"]), "score": float(state["score"]), "next": k + 1, "x": index })
+					tried += 1
+					continue
 				var cost:= _cost(card, int(state["left"]))
 				if cost > int(state["left"]) or (card.cost < 0 and int(state["left"]) <= 0):
 					continue
 				var picked: Array = state["picked"].duplicate()
 				picked.append(index)
-				grown.append({ "picked": picked, "left": int(state["left"]) - cost, "score": float(state["score"]) + float(values[index]), "next": k + 1 })
+				grown.append({ "picked": picked, "left": int(state["left"]) - cost, "score": float(state["score"]) + float(values[index]), "next": k + 1, "x": state["x"] })
 				tried += 1
 		if tried > SEARCH_LIMIT and grown.size() > BEAM:
 			grown.sort_custom(func(a, b): return a["score"] > b["score"])
 			grown = grown.slice(0, BEAM)
 		frontier = grown
+	for state in results:
+		if int(state["x"]) >= 0:
+			var left:= int(state["left"])
+			state["score"] = float(state["score"]) + (_value(hand[int(state["x"])], foes, left) if left > 0 else -1000.0)
 	results.sort_custom(func(a, b): return a["score"] > b["score"] if a["score"] != b["score"] else a["picked"].size() < b["picked"].size())
 	for state in results.slice(0, 3):
 		top.append({ "names": state["picked"].map(func(i): return hand[i].data.shown_name()), "score": snappedf(float(state["score"]), 0.1) })
@@ -150,12 +164,18 @@ func _choose(foes: Array) -> void:
 		var ra:= _order_rank(hand[a].data)
 		var rb:= _order_rank(hand[b].data)
 		return ra < rb if ra != rb else a < b)
+	var x_left:= int(results[0]["left"])
 	for index in chosen:
-		plan.append({ "slot": index, "card": hand[index] })
+		var entry:= { "slot": index, "card": hand[index] }
+		if hand[index].data.cost_x:
+			entry["x"] = x_left
+		plan.append(entry)
 
 
 # 働く順番：強化 → 弱らせる → 攻撃 → 守り（強化の後の攻撃は、強化が入った数字になる）
 func _order_rank(card: CardData) -> int:
+	if card.cost_x:
+		return 9
 	if card.damage <= 0 and (not card.allies_statuses.is_empty() or not card.self_statuses.is_empty()) and card.block + card.block_self + card.block_all + card.block_front == 0:
 		return 0
 	if card.damage <= 0 and (not card.enemy_statuses.is_empty() or not card.all_enemy_statuses.is_empty()):
@@ -166,12 +186,12 @@ func _order_rank(card: CardData) -> int:
 
 
 # 札1枚の点数（今の盤面で、だいたいどれだけ得か）
-func _value(instance: CardInstance, foes: Array) -> float:
+func _value(instance: CardInstance, foes: Array, x:= -1) -> float:
 	var card:= instance.data
 	var owner:= owner_of(instance)
 	if card.hp_cost > 0 and owner.hp - card.hp_cost < owner.max_hp * float(weights["self_hp_floor"]):
 		return -1000.0
-	var action:= card_action(owner, card)
+	var action:= card_action(owner, card, x)
 	# 条件つきの札は、条件が満たせる相手がいれば、その分も数える（一番よくなる相手で見る）
 	if card.cond != "" and action.has("damage") and battle.has_method("_ghost_card_aim"):
 		var best:= action
@@ -228,7 +248,7 @@ func actions_for(enemy: Object) -> Array:
 		if owner_of(instance) != enemy:
 			continue
 		var card:= instance.data
-		var action:= card_action(enemy, card)
+		var action:= card_action(enemy, card, int(play.get("x", -1)))
 		# 札を引く・エネルギーを増やすだけの札は、守りに置き換えず「次の番の支度」として働く
 		if card.damage <= 0 and card.block + card.block_self + card.block_all + card.block_front == 0 and (card.draw + card.once_draw + card.energy_gain + card.next_energy) > 0 \
 				and not action.has("player_statuses") and not action.has("self_statuses") and not action.has("allies_statuses") and not action.has("all_statuses"):
@@ -240,9 +260,16 @@ func actions_for(enemy: Object) -> Array:
 
 # 札1枚が働くときの中身。狙い・状態異常の形は札から作り、ダメージとブロックの数字は、
 # 自分の団が使うときと同じ計算（battle.gd の ghost_damage・ghost_block）で出す
-func card_action(enemy: Object, card: CardData) -> Dictionary:
-	var action:= Mirror.action_from(card, int(enemy.tier))
+func card_action(enemy: Object, card: CardData, x:= -1) -> Dictionary:
 	var shadow: Merc = shadows.get(enemy)
+	var path:= card.resource_path
+	# X の札は、X を決めた札の写しにしてから数字を出す（自分の団と同じ _x_card）
+	if card.cost_x and x >= 0 and shadow != null and battle != null:
+		card = battle._x_card(card, shadow, x)
+	var action:= Mirror.action_from(card, int(enemy.tier))
+	action["card"] = path
+	if card.cost_x == false and x >= 0:
+		action["ghost_x"] = x
 	if shadow == null or battle == null:
 		return action
 	var amount: int = battle.ghost_damage(enemy, shadow, card)
