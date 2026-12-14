@@ -661,7 +661,12 @@ static func open_import(host: Control, hover_sound: AudioStreamPlayer, pasted: S
 			message.add_theme_color_override("font_color", WARN_COLOR)
 			message.text = L.t("transfer.import.current_ahead") + "\n" + L.t("transfer.import.replace_note")
 		replace.disabled = false
-	paste.pressed.connect(func(): paste_text(read_code))
+	paste.pressed.connect(func():
+		# ブラウザ版では HTML の貼り付け欄が上に出る。出たかどうか分かるよう、ここにも書いておく
+		if OS.has_feature("web"):
+			message.add_theme_color_override("font_color", SUB_COLOR)
+			message.text = L.t("transfer.web.box_opened")
+		paste_text(read_code))
 	pick.pressed.connect(func(): open_file(host, read_code))
 	replace.pressed.connect(func():
 		if (state["payload"] as Dictionary).is_empty():

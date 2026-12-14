@@ -971,6 +971,7 @@ transfer.web.show_hint,"自動でコピーできませんでした。「もう�
 transfer.web.paste_title,"引き継ぎコードを貼り付ける","Paste the transfer code"
 transfer.web.paste_hint,"下の白い欄を長押しして「貼り付け」を選んでください。貼るとすぐに読み込みます。貼れないときは「別の入力欄で貼る」を押してください。","Long-press the white box below and choose Paste. It is read as soon as you paste. If that fails, press Use another box."
 transfer.web.read,"読み込む","Read"
+transfer.web.box_opened,"画面の上に白い貼り付け欄を出しました。欄が見えないときは、ページを開き直すか、「ファイルを選ぶ」を使ってください。","A white paste box was opened at the top of the screen. If you can't see it, reload the page or use Pick File."
 transfer.web.copied_auto,"コピーしました（{n}文字）。貼れないときは「もう一度コピー」を押すか、「共有する」でLINEやメモに送ってください。","Copied ({n} characters). If pasting fails, press Copy again, or use Share to send it to a chat or notes app."
 transfer.web.copy_again,"もう一度コピー","Copy again"
 transfer.web.share,"共有する","Share"

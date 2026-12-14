@@ -826,7 +826,16 @@ static func version_short() -> String:
 
 
 static func version_title() -> String:
-	return L.t("ui.title.version", { "version": version_name() })
+	return L.t("ui.title.version", { "version": version_name() }) + build_stamp()
+
+
+# 書き出した日時（tools/build_web.sh が build_stamp.txt に書く）。どの書き出しが動いているか確かめるため
+static func build_stamp() -> String:
+	var file:= FileAccess.open("res://build_stamp.txt", FileAccess.READ)
+	if file == null:
+		return ""
+	var stamp:= file.get_as_text().strip_edges()
+	return "（%s）" % stamp if stamp != "" else ""
 
 
 

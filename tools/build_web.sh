@@ -15,6 +15,8 @@ FILTER='exclude_filter="tools/*, lang/ko/*, lang/zh/*, fonts/notosanskr/*, fonts
 if ! grep -qF "$FILTER" export_presets.cfg; then
 	sed -i "0,/^exclude_filter=.*/s##${FILTER//\//\\/}#" export_presets.cfg
 fi
+# 書き出した日時を、タイトル画面の版の横に出す（日本時間）
+TZ=Asia/Tokyo date +%m%d-%H%M > build_stamp.txt
 godot --headless --path . --import >/dev/null 2>&1 || true
 godot --headless --path . -s tools/build_lang_packs.gd -- "$OUT"
 godot --headless --path . --export-release "Web" "$OUT/index.html"
