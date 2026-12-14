@@ -1205,7 +1205,116 @@ func _make_tag(background: Color, font_color: Color) -> Label:
 
 
 
+# 火薬樽と罠を、足もとに小さな絵で出す（体の前側の端。暗い楕円の台に、樽は橙・罠は青の縁）。
+# 今ある状態のチップはそのまま残す（説明はチップのほうで出す）。
+const FOOT_KEG:= Color("#ff8a3a")
+const FOOT_TRAP:= Color("#6fc0ff")
+const FOOT_BASE:= Vector2(64, 20)
+var foot_marks: HBoxContainer
+
+
+func _refresh_foot_marks() -> void:
+	var kegs: Array = []
+	var traps: Array = []
+	if "barrel" in combatant and combatant.barrel is Dictionary and not (combatant.barrel as Dictionary).is_empty() and not combatant.is_dead():
+		kegs.append(combatant.barrel)
+	if "traps" in combatant and combatant.traps is Array and not combatant.is_dead():
+		traps = combatant.traps
+	if kegs.is_empty() and traps.is_empty():
+		if foot_marks != null and is_instance_valid(foot_marks):
+			foot_marks.queue_free()
+		foot_marks = null
+		return
+	if foot_marks == null or not is_instance_valid(foot_marks):
+		foot_marks = HBoxContainer.new()
+		foot_marks.name = "FootMarks"
+		foot_marks.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		foot_marks.add_theme_constant_override("separation", 2)
+		art_zone.add_child(foot_marks)
+	for child in foot_marks.get_children():
+		child.queue_free()
+	var icon_size:= clampf((body.custom_minimum_size.y if body != null else 200.0) / 4.0, 32.0, 44.0)
+	# 樽が左、罠が右
+	for keg in kegs:
+		foot_marks.add_child(_foot_mark("work_barrel", FOOT_KEG, Color(0.75, 0.15, 0.1), keg_number_text(keg), icon_size, true))
+	for trap in traps:
+		foot_marks.add_child(_foot_mark("work_trap", FOOT_TRAP, Color(0.15, 0.35, 0.65), str(trap["damage"]) if int(trap["damage"]) > 0 else "", icon_size, false))
+	foot_marks.set_meta("height", icon_size + 8.0)
+	_place_foot_marks()
+	if not status_box.resized.is_connected(_place_foot_marks):
+		status_box.resized.connect(_place_foot_marks)
+		art_zone.resized.connect(_place_foot_marks)
+
+
+func _place_foot_marks() -> void:
+	if foot_marks == null or not is_instance_valid(foot_marks):
+		return
+	var width:= foot_marks.get_combined_minimum_size().x
+	var height:= float(foot_marks.get_meta("height", 40.0))
+	# 状態のチップの段（足もとの帯）があれば、その上に置いて重ならないようにする
+	var lift:= 0.0
+	if status_zone != null and is_instance_valid(status_zone) and status_zone.get_parent() == art_zone and status_box != null:
+		if status_box.get_children().any(func(child): return child is Control and (child as Control).visible):
+			lift = status_box.size.y + 4.0
+	# 前側の端：傭兵（右を向く）は右下、敵（左を向く）は左下
+	var x:= art_zone.size.x - width if combatant is Merc else 0.0
+	foot_marks.position = Vector2(x, art_zone.size.y - height - lift)
+	foot_marks.size = Vector2(width, height)
+
+
+func _foot_mark(icon_id: String, rim: Color, badge: Color, number: String, icon_size: float, fuse: bool) -> Control:
+	var scale_by:= icon_size / 44.0
+	var base_size:= FOOT_BASE * scale_by
+	var mark:= Control.new()
+	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mark.custom_minimum_size = Vector2(base_size.x + (22.0 * scale_by if number != "" else 0.0), icon_size + 8.0)
+	var icon:= TextureRect.new()
+	icon.texture = Icons.texture(icon_id)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.size = Vector2(icon_size, icon_size)
+	icon.position = Vector2((base_size.x - icon_size) / 2.0, 0)
+	mark.draw.connect(func():
+		# 暗い楕円の台と、種類の色の縁
+		var center:= Vector2(base_size.x / 2.0, icon_size + 8.0 - base_size.y / 2.0)
+		var points:= PackedVector2Array()
+		for i in 25:
+			var a:= TAU * i / 24.0
+			points.append(center + Vector2(cos(a) * base_size.x / 2.0, sin(a) * base_size.y / 2.0))
+		mark.draw_colored_polygon(points, Color(0, 0, 0, 0.45))
+		mark.draw_polyline(points, rim, 2.0, true))
+	mark.add_child(icon)
+	if fuse:
+		# 導火線の先の火
+		var spark:= Control.new()
+		spark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		spark.position = icon.position + Vector2(icon_size * 0.78, icon_size * 0.02)
+		spark.draw.connect(func():
+			spark.draw_circle(Vector2.ZERO, 4.0 * scale_by + 1.0, Color(1.0, 0.85, 0.2))
+			spark.draw_circle(Vector2.ZERO, 2.0 * scale_by + 0.5, Color(1.0, 1.0, 0.85)))
+		mark.add_child(spark)
+	if number != "":
+		var tag:= Label.new()
+		tag.text = number
+		tag.add_theme_font_size_override("font_size", _font(15, 13))
+		tag.add_theme_color_override("font_color", Color.WHITE)
+		var style:= StyleBoxFlat.new()
+		style.bg_color = badge
+		style.border_color = Color(1, 1, 1, 0.85)
+		style.set_border_width_all(1)
+		style.set_corner_radius_all(4)
+		style.content_margin_left = 3
+		style.content_margin_right = 3
+		tag.add_theme_stylebox_override("normal", style)
+		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tag.position = Vector2(icon.position.x + icon_size * 0.8, icon_size * 0.45)
+		mark.add_child(tag)
+	return mark
+
+
 func refresh(intent: Array, p_targetable: bool, is_front: bool) -> void:
+	_refresh_foot_marks.call_deferred()
 	if job_row_ref != null and is_instance_valid(job_row_ref):
 		_squeeze_job_line(job_row_ref)
 	var dead:= combatant.is_dead()
