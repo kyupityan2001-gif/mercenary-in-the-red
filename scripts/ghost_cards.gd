@@ -96,6 +96,26 @@ func _make_piles() -> void:
 			_show_hand())
 
 
+# 道具袋の枠（賭け試合・友人戦では使わない）に、山札・捨て札・手札を横に並べる
+func dock_later(frame_of: Callable) -> void:
+	for i in 3:
+		await get_tree().process_frame
+	var frame: Control = frame_of.call()
+	if frame == null or not is_instance_valid(frame) or not frame.is_visible_in_tree():
+		return
+	var rect:= frame.get_global_rect()
+	rect.position -= get_global_rect().position
+	var step:= 76.0
+	var left:= rect.position.x + (rect.size.x - (step * 2.0 + SMALL.x + 30.0)) / 2.0
+	var top:= rect.position.y + maxf(1.0, (rect.size.y - SMALL.y - 14.0) / 2.0)
+	deck_pile.position = Vector2(left, top)
+	discard_pile.position = Vector2(left + step, top)
+	hand_pile.position = Vector2(left + step * 2.0, top)
+	for card in held:
+		if is_instance_valid(card):
+			card.position = hand_pile.position + Vector2(held.find(card) * 5.0, 0)
+
+
 func _caption(text: String) -> Label:
 	var label:= Label.new()
 	label.text = text

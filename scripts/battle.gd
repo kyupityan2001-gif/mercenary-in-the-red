@@ -14810,6 +14810,7 @@ func _build_ui() -> void:
 	if contract.has("bet2"):
 		BetFight.dress_battle(self, get_child(get_child_count() - 1), contract["bet2"])
 		ghost_cards = GhostCards.make(self)
+		ghost_cards.dock_later(func(): return pouch_column)
 
 	var margin:= MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -25828,6 +25829,13 @@ func _make_pouch_column() -> PanelContainer:
 		button.mouse_exited.connect(_hide_tooltip)
 		line.add_child(button)
 		pouch_buttons.append(button)
+	# 賭け試合・友人戦は道具袋を使わない。枠だけ残して、相手の山札・捨て札・手札をそこに置く（ghost_cards.gd）
+	if contract.has("bet2"):
+		line.modulate.a = 0.0
+		title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		for button in pouch_buttons:
+			button.disabled = true
+			button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return pouch_column
 
 

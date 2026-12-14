@@ -436,7 +436,10 @@ func setup(p_combatant: Combatant, show_intent: bool, p_compact: bool = false) -
 
 		art_zone.add_child(leader_tag)
 
-	if combatant is Enemy and combatant.weapon != "":
+	# 賭け試合・友人戦は落とし物が無いので、落とし物の印は出さない
+	if stacked:
+		pass
+	elif combatant is Enemy and combatant.weapon != "":
 
 		weapon_tag = Grades.item_chip(combatant.weapon, _font(26, 20))
 		weapon_tag.tooltip_text = ""
@@ -884,6 +887,34 @@ func _stack_rows(info: VBoxContainer) -> void:
 		info.move_child(hp_row, at)
 		info.move_child(status_fixed, at + 1)
 	status_rows_max = maxi(1, floori((status_height + 3) / 27.0))
+	_float_block()
+
+
+# ブロックは状態の段に入れず、装甲・HPのバーのすぐ上に、地の無い青い文字で出す
+const FLOAT_BLOCK_COLOR:= Color(0.32, 0.62, 1.0)
+const FLOAT_BLOCK_EDGE:= Color(0.03, 0.08, 0.22)
+
+
+func _float_block() -> void:
+	if block_tag == null:
+		return
+	if block_tag.get_parent() != null:
+		block_tag.get_parent().remove_child(block_tag)
+	block_tag.name = "FloatBlock"
+	block_tag.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	var row: HBoxContainer = block_tag.get_child(0)
+	var number: Label = row.get_child(1)
+	number.add_theme_font_size_override("font_size", UI.fs(_font(22, 18)))
+	number.add_theme_color_override("font_color", FLOAT_BLOCK_COLOR)
+	number.add_theme_color_override("font_outline_color", FLOAT_BLOCK_EDGE)
+	number.add_theme_constant_override("outline_size", 6)
+	block_tag.z_index = 3
+	art_zone.add_child(block_tag)
+	# 傭兵は左下、敵は右下（足もとの樽・罠の印は前側の下にあるので、その反対）
+	block_tag.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT if combatant is Merc else Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE)
+	block_tag.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	block_tag.grow_horizontal = Control.GROW_DIRECTION_END if combatant is Merc else Control.GROW_DIRECTION_BEGIN
+	block_tag.offset_bottom = 6
 
 
 
