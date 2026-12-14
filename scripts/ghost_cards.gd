@@ -471,6 +471,8 @@ func _show_hand() -> void:
 		for i in deck_ref.top.size():
 			var one: Dictionary = deck_ref.top[i]
 			lines.append("%d. %s　%s" % [i + 1, "＋".join(PackedStringArray(one["names"])) if not one["names"].is_empty() else L.t("ui2.ghost.idle"), str(one["score"])])
+		if not deck_ref.lasting_pile.is_empty():
+			lines.append(L.t("ui2.ghost.admin_lasting", { "list": "、".join(PackedStringArray(deck_ref.pile_names(deck_ref.lasting_pile))) }))
 		lines.append(L.t("ui2.ghost.admin_discard", { "list": "、".join(PackedStringArray(deck_ref.pile_names(deck_ref.piles.discard_pile))) }))
 		var draw_names: Array = deck_ref.pile_names(deck_ref.piles.draw_pile)
 		draw_names.sort()

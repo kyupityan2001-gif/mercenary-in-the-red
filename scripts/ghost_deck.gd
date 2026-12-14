@@ -37,6 +37,8 @@ var wanted_log: Array = []
 var weights:= WEIGHTS.duplicate()
 # 敵 → その傭兵そのもの（札の数字を、自分の団と同じ計算で出すために使う。戦場には出ない）
 var shadows:= {}
+# 場に出ている続く効果の札
+var lasting_pile: Array = []
 
 
 # members: 鏡の団の並び（"deck" に札のパスの並び）。enemies: 戦場の敵（同じ順）
@@ -207,6 +209,13 @@ func _value(instance: CardInstance, foes: Array, x:= -1) -> float:
 		action = best
 	var score:= 0.0
 	var targets:= maxi(foes.size(), 1)
+	# 続く効果の札：場に残る間ずっと効くので、先の番の分も見込む（同じ札がもう場にあれば低く）
+	if card.lasting:
+		var already:= lasting_pile.any(func(one): return one.data.card_name == card.card_name)
+		var lasting_score:= 4.0 * float(weights["buff"])
+		lasting_score += (card.lasting_turn_block_self + card.lasting_turn_block_all * _living_owners()) * float(weights["block"]) * 2.0
+		lasting_score += (card.lasting_team_attack + card.lasting_drum) * 3.0 * float(weights["damage"])
+		score += lasting_score * (0.2 if already else 1.0)
 	var weakest:= 99999
 	for foe in foes:
 		weakest = mini(weakest, int(foe.hp) + int(foe.block))
@@ -268,6 +277,10 @@ func card_action(enemy: Object, card: CardData, x:= -1) -> Dictionary:
 		card = battle._x_card(card, shadow, x)
 	var action:= Mirror.action_from(card, int(enemy.tier))
 	action["card"] = path
+	# 続く効果の札は、場に出すだけ（鏡の団の「数字のない札は守り」に置き換えない）
+	if card.lasting and card.damage <= 0 and card.block + card.block_self + card.block_all + card.block_front == 0 \
+			and not action.has("player_statuses") and not action.has("self_statuses") and not action.has("allies_statuses") and not action.has("all_statuses"):
+		return { "label": card.shown_name(), "card": path, "ghost_prep": true }
 	if card.cost_x == false and x >= 0:
 		action["ghost_x"] = x
 	if shadow == null or battle == null:
@@ -308,6 +321,11 @@ func played(action: Dictionary) -> void:
 	next_extra_draw += card.draw + card.once_draw
 	next_bonus_energy += card.energy_gain + card.next_energy
 	piles.hand.erase(instance)
+	# 続く効果の札は、場に残って働き続ける（自分の団と同じ。捨て札には行かない）
+	if card.lasting and battle != null and instance.foe != null and not instance.foe.is_dead():
+		lasting_pile.append(instance)
+		battle.ghost_lasting_add(instance.foe, card)
+		return
 	if card.exhaust:
 		piles.exhaust_pile.append(instance)
 	else:

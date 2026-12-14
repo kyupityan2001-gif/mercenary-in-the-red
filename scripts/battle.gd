@@ -3129,9 +3129,130 @@ func ghost_cond_met(card: CardData, enemy: Enemy, target: Combatant = null, rece
 var ghost_users_turn: Array = []
 
 
-# ゴーストの続く効果の数（lasting_n 用）。続く効果は、まだ働かせていない
-func ghost_lasting_count(_enemy: Object) -> int:
-	return 0
+# ゴーストの続く効果の札（自分の団の lasting_cards と同じ形: { "owner": 敵, "card": CardData }）
+var ghost_lastings: Array = []
+# この番に、ゴーストの陣太鼓・瘴気・空を覆うが働いた回数（自分の団と同じ上限）
+var ghost_drum_used:= 0
+var ghost_miasma_used:= 0
+var ghost_sky_used:= 0
+# 札が働く前の、自分の傭兵の毒（「毒が増えたら弱体」用）
+var ghost_poison_before:= {}
+
+
+func ghost_lasting_live() -> Array:
+	return ghost_lastings.filter(func(entry): return entry["owner"] != null and not entry["owner"].is_dead())
+
+
+func _ghost_lasting_with(field: String) -> Array:
+	return ghost_lasting_live().filter(func(entry): return entry["card"].get(field))
+
+
+# ゴーストの続く効果の数（lasting_n 用）
+func ghost_lasting_count(_enemy: Object = null) -> int:
+	return ghost_lasting_live().size()
+
+
+func _ghost_value(entry: Dictionary, amount: int) -> int:
+	var shadow:= _ghost_shadow(entry["owner"])
+	return shadow.card_value(entry["card"], amount) if shadow != null else amount
+
+
+# 続く効果の札を場に出す（③ で札が働いたとき）
+func ghost_lasting_add(enemy: Enemy, card: CardData) -> void:
+	if enemy == null or card == null:
+		return
+	ghost_lastings.append({ "owner": enemy, "card": card })
+	_log(L.t("ui2.ghost.lasting_on", { "name": enemy.display_name, "card": card.shown_name() }))
+
+
+# ゴーストの各自の番の始まり（ブロックが消えた直後）：毎ターンの守り
+func _ghost_lasting_turn_start(enemy: Enemy) -> void:
+	for entry in _ghost_lasting_with("lasting_turn_block_self"):
+		if entry["owner"] == enemy:
+			enemy.block += entry["card"].lasting_turn_block_self
+	for entry in _ghost_lasting_with("lasting_turn_block_all"):
+		enemy.block += _block_amount(entry["owner"], _ghost_value(entry, entry["card"].lasting_turn_block_all), entry["card"])
+
+
+# ゴーストの攻撃の札に足す分（軍旗の下に・陣太鼓）。数えるだけ（陣太鼓の回数は、札が働いた後に数える）
+func _ghost_lasting_damage_peek(card: CardData) -> int:
+	if card.damage <= 0:
+		return 0
+	var amount:= 0
+	for entry in _ghost_lasting_with("lasting_team_attack"):
+		amount += entry["card"].lasting_team_attack
+	if ghost_drum_used < CardData.REMAKE_DRUM_MAX:
+		for entry in _ghost_lasting_with("lasting_drum"):
+			amount += entry["card"].lasting_drum
+	return amount
+
+
+# ゴーストの攻撃が当たった後：瘴気（毒のある傭兵に当てたら、ほかの傭兵にも毒）
+func _ghost_lasting_on_hit(target: Combatant) -> void:
+	if target == null or target.is_dead() or target.get_status("poison") <= 0:
+		return
+	for entry in _ghost_lasting_with("lasting_miasma"):
+		if ghost_miasma_used >= CardData.PATH_MIASMA_MAX:
+			break
+		ghost_miasma_used += 1
+		var amount: int = entry["card"].status_amount("enemy_statuses", "poison", entry["card"].lasting_miasma, entry["owner"].tier)
+		for other in _living_mercs():
+			if other != target:
+				other.add_status("poison", amount)
+
+
+# ゴーストの札が働いた後：舞う刃（攻撃したら受け流し）・蝕む影（毒が増えたら弱体）・空を覆う（弓の攻撃で全員に）
+func _ghost_lasting_after(enemy: Enemy, card: CardData) -> void:
+	if card.damage > 0 or card.block_strike > 0:
+		for entry in _ghost_lasting_with("lasting_attack_parry"):
+			entry["owner"].add_status("parrying", entry["card"].lasting_attack_parry)
+	var weak:= 0
+	for entry in _ghost_lasting_with("lasting_poison_weak"):
+		weak += entry["card"].lasting_poison_weak
+	if weak > 0:
+		for merc in _living_mercs():
+			if merc.get_status("poison") > int(ghost_poison_before.get(merc, 0)):
+				merc.add_status("weak", weak)
+	var shadow:= _ghost_shadow(enemy)
+	if card.damage > 0 and shadow != null and Remake.is_of(shadow, "弓"):
+		for entry in _ghost_lasting_with("lasting_bow_ping"):
+			if ghost_sky_used >= CardData.REMAKE_SKY_MAX or battle_over:
+				break
+			var amount: int = Remake.count_in(_ghost_crew(), ["弓"]) * CardData.crew_per(entry["card"].lasting_bow_ping, int(entry["owner"].tier))
+			if amount <= 0:
+				continue
+			ghost_sky_used += 1
+			for merc in _living_mercs():
+				merc.take_damage(amount)
+			_log(L.t("ui2.ghost.lasting_hit", { "card": entry["card"].shown_name(), "n": amount }))
+
+
+# ゴーストの番の終わり：毒煙の帳（毒のある傭兵に弱体・毒）
+func _ghost_lasting_phase_end() -> void:
+	for entry in ghost_lasting_live():
+		var card: CardData = entry["card"]
+		if card.lasting_end_weak_poisoned <= 0 and card.lasting_end_poison_poisoned <= 0:
+			continue
+		for merc in _living_mercs():
+			if merc.get_status("poison") <= 0:
+				continue
+			if card.lasting_end_weak_poisoned > 0:
+				merc.add_status("weak", card.lasting_end_weak_poisoned)
+			if card.lasting_end_poison_poisoned > 0:
+				merc.add_status("poison", card.lasting_end_poison_poisoned)
+
+
+# 自分の団の攻撃がゴーストに当たったとき：槍衾（持ち主と同じか前の者を打った傭兵に、打ち返す）
+func _ghost_pike(attacker: Merc, target: Enemy) -> void:
+	var living:= _ghost_living()
+	var at:= living.find(target)
+	for entry in _ghost_lasting_with("lasting_pike"):
+		var owner_at:= living.find(entry["owner"])
+		if attacker.is_dead() or at < 0 or owner_at < 0 or at > owner_at:
+			continue
+		var amount: int = entry["card"].lasting_pike * (2 if entry["card"].lasting_pike_wind_double and target.winding() else 1)
+		var back: int = attacker.take_damage(amount)
+		_log(L.t("ui2.ghost.pike", { "card": entry["card"].shown_name(), "target": MercTypes.shown_name(attacker.display_name), "n": back }))
 
 
 # ③ ゴーストの札が働く直前：狙う相手が決まったので、札の条件を確かめて、数字・回数・状態異常を足す
@@ -3150,6 +3271,9 @@ func _ghost_card_aim(enemy: Enemy, action: Dictionary, target: Combatant) -> Dic
 		# 素肌（ブロックも装甲もない相手）に＋、突撃で動いた1歩ごとに＋（自分の団と同じ数字）
 		if card.bare_damage > 0 and target != null and target.block <= 0 and target.armor <= 0:
 			aimed["damage"] = int(aimed["damage"]) + shadow.card_value(card, card.bare_damage)
+		var lasting_plus:= _ghost_lasting_damage_peek(card)
+		if lasting_plus > 0:
+			aimed["damage"] = int(aimed["damage"]) + lasting_plus
 		if card.charge_step_damage > 0 and ghost_steps > 0:
 			aimed["damage"] = int(aimed["damage"]) + shadow.card_value(card, card.charge_step_damage) * ghost_steps
 		if met and card.cond_damage > 0:
@@ -3262,6 +3386,7 @@ func _ghost_after(enemy: Enemy, action: Dictionary) -> void:
 		return
 	var card:= load(path) as CardData
 	var target:= ghost_last_target
+	_ghost_lasting_after(enemy, card)
 	if card.taunt:
 		ghost_taunter = enemy
 		if enemy.get_status("taunt") <= 0:
@@ -3303,6 +3428,8 @@ func _ghost_card_done(enemy: Enemy, action: Dictionary) -> void:
 	ghost_last_attack = card.damage > 0
 	if card.card_name not in ghost_used_names:
 		ghost_used_names.append(card.card_name)
+	if card.damage > 0 and not _ghost_lasting_with("lasting_drum").is_empty():
+		ghost_drum_used += 1
 	if enemy not in ghost_users_turn:
 		ghost_users_turn.append(enemy)
 
@@ -3319,6 +3446,9 @@ func _ghost_turn_reset() -> void:
 	ghost_steps = 0
 	ghost_room_met = -1
 	ghost_last_target = null
+	ghost_drum_used = 0
+	ghost_miasma_used = 0
+	ghost_sky_used = 0
 
 
 # 毎ターンのエネルギーの基本（自分の団と同じ値）
@@ -6863,6 +6993,7 @@ func end_turn() -> void:
 
 	if ghost_deck != null:
 		ghost_deck.end_turn()
+		_ghost_lasting_phase_end()
 		_ghost_turn_reset()
 		if ghost_cards != null:
 			ghost_cards.end_turn(ghost_deck)
@@ -7013,6 +7144,8 @@ func _enemy_turn(enemy: Enemy, again: bool = false) -> void:
 	Combatant.status_source = enemy.type_id
 	if not again:
 		var go_on: bool = await _enemy_turn_start(enemy)
+		if _ghost_foe(enemy) and not enemy.is_dead():
+			_ghost_lasting_turn_start(enemy)
 		if not go_on:
 			return
 
@@ -7047,6 +7180,10 @@ func _enemy_turn(enemy: Enemy, again: bool = false) -> void:
 	# 相手の団（ゴースト）の札：狙う相手が決まったので、札の条件を確かめる（自分の団と同じ条件）
 	ghost_factor = 1.0
 	ghost_last_target = null
+	if _ghost_foe(enemy):
+		ghost_poison_before = {}
+		for merc in _living_mercs():
+			ghost_poison_before[merc] = merc.get_status("poison")
 	if _ghost_foe(enemy) and ghost_deck != null and action.has("card"):
 		var ghost_card:= load(String(action["card"])) as CardData
 		if ghost_card != null:
@@ -7138,8 +7275,10 @@ func _enemy_turn(enemy: Enemy, again: bool = false) -> void:
 			dealt = _enemy_strike(enemy, target, action, true)
 			force_pierce = false
 			target.outer_layers = []
-			if _ghost_foe(enemy) and target not in ghost_hit_turn:
-				ghost_hit_turn.append(target)
+			if _ghost_foe(enemy):
+				if target not in ghost_hit_turn:
+					ghost_hit_turn.append(target)
+				_ghost_lasting_on_hit(target)
 
 			var fence_stopped: bool = at_fence and dealt == 0 and target.last_blocked + target.last_absorbed == 0
 			if at_fence:
@@ -9661,6 +9800,9 @@ func _attack(attacker: Combatant, target: Combatant, base: int, reach: int, igno
 		_log(L.t("battle.log.dodge_ignored", { "display_name": MercTypes.shown_name(attacker.display_name), "shown_name": card.shown_name(), "display_name3": MercTypes.shown_name(target.display_name) }))
 
 	target.hold_one = Surrender.spares(attacker, card, target, _living_enemies())
+
+	if attacker is Merc and _ghost_foe(target) and not ghost_lastings.is_empty():
+		_ghost_pike(attacker, target)
 
 	if force_pierce or (card != null and card.piercing):
 		last_pierced = true
