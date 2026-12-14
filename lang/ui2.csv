@@ -75,7 +75,7 @@ ui2.bet.boon_change,変化,Change
 ui2.bet.boon_only_this,この賭け試合のあいだだけ,Only during this prize fight
 ui2.bet.target,対象,Target
 ui2.bet.choose,これにする,Take this
-ui2.bet.stun_guard,起き上がり：次の自分の番が終わるまで、気絶しない,Back on their feet: cannot be stunned until the end of their next turn
+ui2.bet.stun_guard,起き上がり：次の自分のターンが終わるまで、気絶しない,Back on their feet: cannot be stunned until the end of their next turn
 ui2.admin.banner,管理者モード（試作）,Admin mode (prototype)
 ui2.admin.short,［管理者］,[Admin]
 ui2.admin.tools,管理者用,Admin tools
@@ -150,7 +150,7 @@ ui2.bet.default_hitokoto,よろしく。,Nice to meet you.
 ui2.bet.boon_none,（まだ無い）,(none yet)
 ui2.bet.left_n,あと {n}つ,{n} left
 ui2.bet.wake_guard,起き上がり,Recovering
-ui2.bet.wake_guard_tip,朦朧が解けたばかり。次の自分の番が終わるまで、朦朧にならない（賭け試合だけ）。,"Just recovered from daze. Can't be dazed again until the end of its next turn (prize fights only)."
+ui2.bet.wake_guard_tip,朦朧が解けたばかり。次の自分のターンが終わるまで、朦朧にならない（賭け試合だけ）。,"Just recovered from daze. Can't be dazed again until the end of its next turn (prize fights only)."
 ui2.bet.slightly_weak,すこしよわい,Slightly weak
 ui2.bet.slightly_strong,すこしつよい,Slightly strong
 ui2.bet.word_slightly_weak,やや分がいい,slightly in your favor

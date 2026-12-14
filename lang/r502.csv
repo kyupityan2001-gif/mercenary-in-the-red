@@ -51,7 +51,7 @@ status.r502_parry.text,次に受ける攻撃を、まるごと受け流す。受
 status.r502_thunder.name,雷返しの構え,Thunder Return Stance
 status.r502_thunder.text,受ける攻撃を、すべて受け流してためる。数字はためたダメージ。次の自分のターンの始めに、敵全員へ落とす。,Parries and stores all attacks taken. The number is stored damage. Unleashed on all enemies at the start of your next turn.
 status.r502_tired.name,語り疲れ,Talked Out
-status.r502_tired.text,自分のカードを使えない。狙われはする。戦闘のあいだ続く。,Can't play own cards. Can still be targeted. Lasts for the battle.
+status.r502_tired.text,自分のカードを使えない。戦闘のあいだ続く。,Can't play own cards. Can still be targeted. Lasts for the battle.
 status.r502_listen.name,聞き入り,Spellbound
 status.r502_listen.text,話に聞き入って、番に何もしない。数字は残りの番の数。,Absorbed in the story; does nothing on its turn. The number is turns remaining.
 r502.block.game,{name}のザ・ゲームの最中,{name} is playing The Game

@@ -19,7 +19,7 @@ mf.msg.reflect,"{display_name}は、渦の守りで構えた。",{display_name} 
 mf.log.rushed,"{display_name}が、先頭へ駆け出した。",{display_name} dashed to the front.
 mf.log.reflect,"{display_name}の渦の守りで、{merc}に {n} 返った。",{display_name}'s Spiral Guard returned {n} to {merc}.
 mf.unbroken_plate.name,"不壊",Unbreakable
-mf.unbroken_plate.text,"自分の装甲を最初の数まで戻す／次の自分の番まで、受けるダメージ半分",Restore own Armor to its starting amount / Halve damage taken until its next turn
+mf.unbroken_plate.text,"自分の装甲を最初の数まで戻す／次の自分のターンまで、受けるダメージ半分",Restore own Armor to its starting amount / Halve damage taken until its next turn
 mf.dragon_scale.name,"竜の鱗",Dragon Scale
 mf.dragon_scale.text,"自分に {block}ブロック・トゲ 3",{block} Block and Thorns 3 to self
 mf.headsman_axe.name,"首狩り",Headhunt
@@ -49,7 +49,7 @@ mf.viper_fang.text,"傭兵全員に毒 {poison_spread}（もう毒がある傭�
 mf.mirror_mail.name,"我が身に受けよ",Take It Upon Me
 mf.mirror_mail.text,"自分に {block}ブロック／次のこちらのターン、両隣を狙う 1体狙いの攻撃も、この敵が受ける","{block} Block to self / On your next turn, single-target attacks aimed at its neighbors also hit this enemy"
 mf.spiral_shield.name,"渦の守り",Spiral Guard
-mf.spiral_shield.text,"自分に {block}ブロック／次の自分の番まで、受けた近接の攻撃の半分を返す","{block} Block to self / Until its next turn, returns half of melee attack damage taken"
+mf.spiral_shield.text,"自分に {block}ブロック／次の自分のターンまで、受けた近接の攻撃の半分を返す","{block} Block to self / Until its next turn, returns half of melee attack damage taken"
 mf.rustless_sword.name,"錆びぬ刃",Rustless Edge
 mf.rustless_sword.text,"1人に {damage}ダメージ×2回（ブロックを無視）",{damage} damage ×2 to 1 (ignores Block)
 mf.martyr_mail.name,"殉死の誓い",Martyr's Oath
@@ -67,8 +67,8 @@ mf.wp_master_square.text,"自分に {block}ブロック",{block} Block to self
 mf.ar_night_wind.name,"夜風",Night Wind
 mf.ar_night_wind.text,"回避を 2得る",Gain Dodge 2
 mf.ar_old_warrior.name,"古強者の意地",Old Warrior's Pride
-mf.ar_old_warrior.text,"次の自分の番まで、受けるダメージ半分・筋力 2","Until its next turn, halve damage taken, and Strength 2"
-status.brace.enemy_text,"受ける攻撃のダメージが半分になる。\n自分の番が来ると消える。",Attack damage taken is halved.\nGone when its own turn comes.
+mf.ar_old_warrior.text,"次の自分のターンまで、受けるダメージ半分・筋力 2","Until its next turn, halve damage taken, and Strength 2"
+status.brace.enemy_text,"受ける攻撃のダメージが半分になる。\n自分のターンが来ると消える。",Attack damage taken is halved.\nGone when its own turn comes.
 status.bleed.ally_text,"敵の攻撃で HP を失うたびに、さらに数字ぶん HP を失う（1発ごと）。\n付いた次のターンから、こちらのターンの始めに半分になる（切り捨て）。","Each time an enemy attack makes them lose HP, they lose that many more HP (per hit).\nFrom the turn after it's applied, halves at the start of your turn (rounded down)."
 # 追加要素 418番: 装備の数をそろえる
 item.wield.anyone,"だれでも持てる",Anyone can hold
