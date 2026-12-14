@@ -4,12 +4,20 @@ extends RefCounted
 # - 移すもの: 団の記録（records.dat）、途中の遠征（savegame.dat と、戦闘の途中ならその乱数と手の記録）、
 #   管理者モードなら賭け試合の記録（admin_bet.dat）。設定（settings.cfg）は移さない。
 # - 管理者モードのときは、管理者モード用のファイルを読み書きする（パスは Admin が切り替えている）。
-# - コードの形: 「MITR1:」（管理者モードは「MITR1A:」）＋ 圧縮して Base64 にした中身 ＋「.」＋ CRC32（16進8桁）。
-#   書き換えを防ぐ暗号化はしない（1人で遊ぶ部分なので）。
+# - コードの形（T1.5 から形式2）: 「MITR2:」（管理者モードは「MITR2A:」）＋ Base64（IV 16バイト ＋ 暗号文）＋「.」＋ 署名（16進32桁）。
+#   中身は圧縮してから AES-256-CBC で暗号にし、頭から暗号文までに HMAC-SHA256 の署名を付ける。
+#   コードを書き換えると署名が合わなくなり、取り込めない（数値をいじったコードは通らない）。
+#   ただし鍵はゲームの中にあるので、ゲームを分解して鍵を取り出す人までは止められない（サーバーが無いため）。
+# - 形式1（MITR1、CRC32 だけで誰でも作り直せた）は取り込まない。
 # - 取り込む前に、今の記録を「記録の控え」に1つ残す。取り込んだらタイトル画面から読み込み直す。
 
 const MARK:= "MITR"
-const FORMAT:= 1
+const FORMAT:= 2
+# 鍵の元（そのまま文字で置かないよう、2つの列の排他的論理和で持つ）
+const _K1:= [15, 41, 65, 181, 156, 166, 162, 116, 158, 185, 235, 147, 132, 238, 128, 11, 83, 92, 69, 12, 58, 47, 224, 90, 144, 234, 117, 76, 18, 195, 237, 202]
+const _K2:= [143, 122, 228, 196, 253, 37, 28, 10, 235, 210, 239, 125, 134, 93, 191, 236, 211, 15, 25, 225, 182, 82, 28, 179, 208, 1, 182, 56, 201, 69, 240, 107]
+const IV_SIZE:= 16
+const SIGN_SIZE:= 16
 const ADMIN_TAG:= "A"
 const FILE_NAME:= "mercenary_records.txt"
 const MAX_SIZE:= 64 * 1024 * 1024
@@ -17,7 +25,6 @@ const SUB_COLOR:= Color(0.75, 0.8, 0.9)
 const WARN_COLOR:= Color(1.0, 0.5, 0.45)
 const OK_COLOR:= Color(0.55, 0.9, 0.55)
 
-static var _crc_table: PackedInt64Array = []
 # ブラウザの JavaScript から呼び返してもらうための関数（消えないように持っておく）
 static var _js_callbacks: Array = []
 
@@ -59,8 +66,62 @@ static func encode(payload: Dictionary) -> String:
 	var raw:= var_to_bytes(payload)
 	var packed:= raw.compress(FileAccess.COMPRESSION_DEFLATE)
 	var head:= "%s%d%s:" % [MARK, FORMAT, ADMIN_TAG if payload.get("admin", false) else ""]
-	var body:= head + Marshalls.raw_to_base64(packed)
-	return "%s.%08x" % [body, crc32(body.to_ascii_buffer())]
+	var iv:= Crypto.new().generate_random_bytes(IV_SIZE)
+	var sealed:= iv + _cipher(packed, iv, true)
+	var body:= head + Marshalls.raw_to_base64(sealed)
+	return "%s.%s" % [body, _sign(body)]
+
+
+# 鍵（暗号用と署名用を、元の鍵から別々に作る）
+static func _key(purpose: String) -> PackedByteArray:
+	var base:= PackedByteArray()
+	for i in _K1.size():
+		base.append(int(_K1[i]) ^ int(_K2[i]))
+	var ctx:= HashingContext.new()
+	ctx.start(HashingContext.HASH_SHA256)
+	ctx.update(base)
+	ctx.update(purpose.to_utf8_buffer())
+	return ctx.finish()
+
+
+static func _sign(body: String) -> String:
+	var digest:= Crypto.new().hmac_digest(HashingContext.HASH_SHA256, _key("sign"), body.to_utf8_buffer())
+	return digest.slice(0, SIGN_SIZE).hex_encode()
+
+
+# AES-256-CBC（PKCS#7 で詰め物をする）。戻せなかったら空を返す。
+static func _cipher(data: PackedByteArray, iv: PackedByteArray, forward: bool) -> PackedByteArray:
+	var input:= data
+	if forward:
+		var pad:= 16 - input.size() % 16
+		for i in pad:
+			input.append(pad)
+	elif input.is_empty() or input.size() % 16 != 0:
+		return PackedByteArray()
+	var aes:= AESContext.new()
+	if aes.start(AESContext.MODE_CBC_ENCRYPT if forward else AESContext.MODE_CBC_DECRYPT, _key("seal"), iv) != OK:
+		return PackedByteArray()
+	var out:= aes.update(input)
+	aes.finish()
+	if forward:
+		return out
+	var pad_size:= int(out[out.size() - 1]) if not out.is_empty() else 0
+	if pad_size < 1 or pad_size > 16 or pad_size > out.size():
+		return PackedByteArray()
+	for i in pad_size:
+		if int(out[out.size() - 1 - i]) != pad_size:
+			return PackedByteArray()
+	return out.slice(0, out.size() - pad_size)
+
+
+# 定数時間で比べる（署名の比べ方から当て推量されないように）
+static func _same(a: String, b: String) -> bool:
+	if a.length() != b.length():
+		return false
+	var diff:= 0
+	for i in a.length():
+		diff |= a.unicode_at(i) ^ b.unicode_at(i)
+	return diff == 0
 
 
 # 読めたら { "ok": true, "payload": {...} }、読めなければ { "ok": false, "error": 文 }。
@@ -82,15 +143,20 @@ static func decode(text: String) -> Dictionary:
 	var number:= head.trim_suffix(ADMIN_TAG)
 	if not number.is_valid_int():
 		return _fail("transfer.error.broken")
-	var body:= code.substr(0, dot)
-	var check:= code.substr(dot + 1).to_lower()
-	if check.length() != 8 or not check.is_valid_hex_number() or check != "%08x" % crc32(body.to_ascii_buffer()):
-		return _fail("transfer.error.broken")
 	if int(number) > FORMAT:
 		return _fail("transfer.error.newer")
+	if int(number) < FORMAT:
+		return _fail("transfer.error.old_format")
+	var body:= code.substr(0, dot)
+	var check:= code.substr(dot + 1).to_lower()
+	if check.length() != SIGN_SIZE * 2 or not _same(check, _sign(body)):
+		return _fail("transfer.error.tampered")
 	if admin_code and not Admin.on:
 		return _fail("transfer.error.admin")
-	var packed:= Marshalls.base64_to_raw(code.substr(colon + 1, dot - colon - 1))
+	var sealed:= Marshalls.base64_to_raw(code.substr(colon + 1, dot - colon - 1))
+	if sealed.size() <= IV_SIZE:
+		return _fail("transfer.error.broken")
+	var packed:= _cipher(sealed.slice(IV_SIZE), sealed.slice(0, IV_SIZE), false)
 	if packed.is_empty():
 		return _fail("transfer.error.broken")
 	var raw:= packed.decompress_dynamic(MAX_SIZE, FileAccess.COMPRESSION_DEFLATE)
@@ -121,20 +187,6 @@ static func _upgrade(payload: Dictionary) -> Dictionary:
 
 static func _fail(key: String) -> Dictionary:
 	return { "ok": false, "error": L.t(key) }
-
-
-static func crc32(bytes: PackedByteArray) -> int:
-	if _crc_table.is_empty():
-		_crc_table.resize(256)
-		for n in 256:
-			var c:= n
-			for k in 8:
-				c = (0xEDB88320 ^ (c >> 1)) if (c & 1) else (c >> 1)
-			_crc_table[n] = c
-	var crc:= 0xFFFFFFFF
-	for b in bytes:
-		crc = _crc_table[(crc ^ b) & 0xFF] ^ (crc >> 8)
-	return crc ^ 0xFFFFFFFF
 
 
 # ---------------------------------------------------------------- 要約と取り込み
