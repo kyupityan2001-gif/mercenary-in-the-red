@@ -130,7 +130,7 @@ static func setup_foes(enemies: Array, info: Dictionary, members: Array = []) ->
 # 戦闘画面の背景を試合場にする（見出しは stage_text）
 static func dress_battle(battle: Control, background: Control, info: Dictionary) -> void:
 	var stage_info:= BetData.arena_stage(int(info.get("wins", 0)))
-	var art:= UI2.picture(UI2.ART + "arena/%s.png" % stage_info.get("bg", "arena_stage1"), TextureRect.STRETCH_KEEP_ASPECT_COVERED)
+	var art:= UI2.picture(UI2.ART + "arena/%s_fight.png" % stage_info.get("bg", "arena_stage1"), TextureRect.STRETCH_KEEP_ASPECT_COVERED)
 	art.name = "ArenaBackdrop"
 	background.add_child(art)
 	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

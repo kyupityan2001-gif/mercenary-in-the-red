@@ -849,50 +849,168 @@ func setup(p_combatant: Combatant, show_intent: bool, p_compact: bool = false) -
 	_update_frame()
 
 
-# 賭け試合・友人戦：絵とHPのあいだの隙間をなくす。
-# 並び：絵 → 装甲・HP → 状態（バフ・デバフ・ブロック）→ 名前 → 職
-# 状態は絵の足もとに重ねず、HPのすぐ下の1段に出す
+# 賭け試合・友人戦の並び（見本の画面に合わせた）：
+#   予告 → 名前★ → 絵（大きく、足もとに影）→ 装甲のバー → HPのバー → 状態（バフ・デバフ）1段
+# 職・印の段は出さない。バーは今の数だけ。ブロックは装甲のバーの左端に青い札、バーの縁が青くなる
+const STACK_NAME_H:= 22
+const STACK_ARMOR_H:= 16
+const STACK_HP_H:= 20
+const STACK_STATUS_H:= 28
+const STACK_BAR_W:= 112
+const STACK_INK:= Color(0.16, 0.11, 0.08)
+const STACK_RIM:= Color(0.98, 0.95, 0.88)
+const STACK_STAR:= Color(0.93, 0.66, 0.12)
+
+
+static func stacked_info_height() -> int:
+	return STACK_ARMOR_H + ROW_GAP + STACK_HP_H + ROW_GAP + STACK_STATUS_H
+
+
+func stacked_bar_width() -> int:
+	return mini(STACK_BAR_W, my_width() - 16)
+
+
 func _stack_rows(info: VBoxContainer) -> void:
-	var name_row: Control = info.get_node_or_null("NameRow")
-	var marks_row: Control = info.get_node_or_null("MarksZone")
 	var armor_row: Control = info.get_node_or_null("ArmorRow")
 	var hp_row: Control = info.get_node_or_null("HpRow")
-	if name_row == null or marks_row == null or hp_row == null:
+	if hp_row == null or armor_row == null:
 		return
-	var one_row: int = _font(30, 26)
-	var status_height: int = one_row
-	var has_marks:= mark_chips.any(func(mark): return is_instance_valid(mark))
-	if not has_marks:
-		status_height = int(marks_row.custom_minimum_size.y)
-		marks_row.custom_minimum_size.y = 0
-		marks_row.visible = false
-	elif combatant is Enemy and name_row.custom_minimum_size.y - one_row >= _font(26, 22):
-		name_row.custom_minimum_size.y -= one_row
-	else:
-		status_height = mini(one_row, int(marks_row.custom_minimum_size.y) / 2)
-		marks_row.custom_minimum_size.y -= status_height
+	for row_name in ["NameRow", "JobRow", "MarksZone"]:
+		var row: Control = info.get_node_or_null(row_name)
+		if row != null:
+			row.visible = false
+			row.custom_minimum_size.y = 0
+	# バー：細く、角を丸く、縁どり
+	var bar_width:= stacked_bar_width()
+	armor_row.custom_minimum_size.y = STACK_ARMOR_H
+	hp_row.custom_minimum_size.y = STACK_HP_H
+	armor_bar.custom_minimum_size = Vector2(bar_width, STACK_ARMOR_H)
+	hp_bar.custom_minimum_size = Vector2(bar_width, STACK_HP_H)
+	_round_bar(armor_bar, Color(0.62, 0.64, 0.68), Color(0.2, 0.2, 0.24))
+	_round_bar(hp_bar, Color(0.8, 0.22, 0.2), Color(0.4, 0.08, 0.07))
+	for label in [hp_label, armor_label]:
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.add_theme_font_size_override("font_size", UI.fs(13 if label == hp_label else 11))
+		label.add_theme_color_override("font_color", Color.WHITE)
+		label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+		label.add_theme_constant_override("outline_size", 3)
+	# 状態は HP のすぐ下に1段
 	if status_zone != null and is_instance_valid(status_zone):
 		art_zone.remove_child(status_zone)
 		status_zone.alignment = BoxContainer.ALIGNMENT_BEGIN
 		status_zone.z_index = 0
-		var status_fixed:= _fixed_row("StatusRow", status_height, status_zone)
+		var status_fixed:= _fixed_row("StatusRow", STACK_STATUS_H, status_zone)
 		status_fixed.clip_contents = false
 		status_zone = null
 		status_room = 0.0
 		info.add_child(status_fixed)
-		var at:= 0
-		if armor_row != null:
-			info.move_child(armor_row, at)
-			at += 1
-		info.move_child(hp_row, at)
-		info.move_child(status_fixed, at + 1)
-	status_rows_max = maxi(1, floori((status_height + 3) / 27.0))
+		info.move_child(armor_row, 0)
+		info.move_child(hp_row, 1)
+		info.move_child(status_fixed, 2)
+	status_rows_max = 1
+	# 下の段が小さくなったぶん、名前の段を絵の上に足し、残りを絵に回す
+	var freed: int = int(info_zone.custom_minimum_size.y) - stacked_info_height()
+	info_zone.custom_minimum_size.y = stacked_info_height()
+	info_zone.clip_contents = false
+	var column: Control = art_zone.get_parent()
+	var name_line:= _fixed_row("StackName", STACK_NAME_H, _stack_name_line())
+	name_line.clip_contents = false
+	column.add_child(name_line)
+	column.move_child(name_line, art_zone.get_index())
+	art_zone.custom_minimum_size.y += freed - STACK_NAME_H - ROW_GAP
+	_grow_art(art_zone.custom_minimum_size.y - 2.0)
+	_add_shadow()
+	if intent_box != null:
+		# 予告の数字は上に寄せ、その下に札の名札が入るようにする
+		(intent_box.get_parent() as VBoxContainer).alignment = BoxContainer.ALIGNMENT_BEGIN
 	_float_block()
 
 
-# ブロックは状態の段に入れず、装甲・HPのバーのすぐ上に、地の無い青い文字で出す
-const FLOAT_BLOCK_COLOR:= Color(0.32, 0.62, 1.0)
-const FLOAT_BLOCK_EDGE:= Color(0.03, 0.08, 0.22)
+func _round_bar(bar: ProgressBar, fill_color: Color, rim: Color) -> void:
+	var fill:= StyleBoxFlat.new()
+	fill.bg_color = fill_color
+	fill.set_corner_radius_all(5)
+	bar.add_theme_stylebox_override("fill", fill)
+	var back:= StyleBoxFlat.new()
+	back.bg_color = Color(0.12, 0.1, 0.1, 0.85)
+	back.border_color = rim
+	back.set_border_width_all(2)
+	back.set_corner_radius_all(6)
+	bar.add_theme_stylebox_override("background", back)
+
+
+func _stack_name_line() -> HBoxContainer:
+	var line:= HBoxContainer.new()
+	line.alignment = BoxContainer.ALIGNMENT_CENTER
+	line.add_theme_constant_override("separation", 2)
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var shown:= MercTypes.shown_name(combatant.display_name) if combatant is Merc else combatant.display_name
+	var name_label:= UI.make_label(shown, 14)
+	name_label.name = "StackNameLabel"
+	name_label.add_theme_color_override("font_color", STACK_INK)
+	name_label.add_theme_color_override("font_outline_color", STACK_RIM)
+	name_label.add_theme_constant_override("outline_size", 5)
+	name_label.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	# 長い名前は字を小さくして収める（★の分をあける）
+	var room:= float(my_width() - 34)
+	var font:= UI.body_font()
+	var size:= 14
+	while font != null and size > 10 and font.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, UI.fs(size)).x > room:
+		size -= 1
+	name_label.add_theme_font_size_override("font_size", UI.fs(size))
+	line.add_child(name_label)
+	var tier: int = int(combatant.tier) if "tier" in combatant else 0
+	if tier > 0:
+		var star:= UI.make_label("★", 13)
+		star.add_theme_color_override("font_color", STACK_STAR)
+		star.add_theme_color_override("font_outline_color", STACK_RIM)
+		star.add_theme_constant_override("outline_size", 4)
+		line.add_child(star)
+		var count:= UI.make_label(str(tier), 12)
+		count.add_theme_color_override("font_color", STACK_INK)
+		count.add_theme_color_override("font_outline_color", STACK_RIM)
+		count.add_theme_constant_override("outline_size", 4)
+		line.add_child(count)
+	return line
+
+
+func _grow_art(target_height: float) -> void:
+	if _is_serpent() or _is_dragon_part() or body.custom_minimum_size.y <= 0.0:
+		return
+	var by: float = target_height / body.custom_minimum_size.y
+	var width_cap: float = float(my_width() - 12) / ART_CORE
+	if body.custom_minimum_size.x * by > width_cap:
+		by = width_cap / body.custom_minimum_size.x
+	body.custom_minimum_size *= maxf(by, 0.5)
+	body.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE)
+	body.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	body.grow_vertical = Control.GROW_DIRECTION_BEGIN
+
+
+# 足もとの影
+func _add_shadow() -> void:
+	var shadow:= Control.new()
+	shadow.name = "FootShadow"
+	shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	art_zone.add_child(shadow)
+	art_zone.move_child(shadow, 0)
+	var width: float = minf(body.custom_minimum_size.x * ART_CORE * 1.1, my_width() - 8.0)
+	shadow.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	shadow.offset_left = -width / 2.0
+	shadow.offset_right = width / 2.0
+	shadow.offset_top = -12
+	shadow.offset_bottom = 2
+	shadow.draw.connect(func():
+		var c:= shadow.size / 2.0
+		var points:= PackedVector2Array()
+		for i in 32:
+			var t:= TAU * i / 32.0
+			points.append(c + Vector2(cos(t) * shadow.size.x / 2.0, sin(t) * shadow.size.y / 2.0))
+		shadow.draw_colored_polygon(points, Color(0, 0, 0, 0.18)))
+
+
+# ブロック：装甲のバーの左端に青い札（地は青、数字は白）
+const BLOCK_BADGE:= Color(0.2, 0.45, 0.85)
 
 
 func _float_block() -> void:
@@ -901,33 +1019,43 @@ func _float_block() -> void:
 	if block_tag.get_parent() != null:
 		block_tag.get_parent().remove_child(block_tag)
 	block_tag.name = "FloatBlock"
-	block_tag.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	var badge:= StyleBoxFlat.new()
+	badge.bg_color = BLOCK_BADGE
+	badge.border_color = Color(0.85, 0.92, 1.0)
+	badge.set_border_width_all(1)
+	badge.set_corner_radius_all(4)
+	badge.content_margin_left = 4
+	badge.content_margin_right = 4
+	badge.content_margin_top = 0
+	badge.content_margin_bottom = 0
+	block_tag.add_theme_stylebox_override("panel", badge)
 	var row: HBoxContainer = block_tag.get_child(0)
+	(row.get_child(0) as Control).visible = false
 	var number: Label = row.get_child(1)
-	number.add_theme_font_size_override("font_size", UI.fs(_font(22, 18)))
-	number.add_theme_color_override("font_color", FLOAT_BLOCK_COLOR)
-	number.add_theme_color_override("font_outline_color", FLOAT_BLOCK_EDGE)
-	number.add_theme_constant_override("outline_size", 6)
+	number.add_theme_font_size_override("font_size", UI.fs(13))
+	number.add_theme_color_override("font_color", Color.WHITE)
+	number.add_theme_color_override("font_outline_color", Color(0.05, 0.1, 0.25))
+	number.add_theme_constant_override("outline_size", 3)
 	block_tag.z_index = 3
-	art_zone.add_child(block_tag)
-	# 傭兵は左下、敵は右下（足もとの樽・罠の印は前側の下にあるので、その反対）
-	block_tag.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT if combatant is Merc else Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE)
-	block_tag.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	block_tag.grow_horizontal = Control.GROW_DIRECTION_END if combatant is Merc else Control.GROW_DIRECTION_BEGIN
-	block_tag.offset_bottom = 6
+	info_zone.add_child(block_tag)
+	block_tag.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	block_tag.offset_left = -stacked_bar_width() / 2.0 - 12.0
+	block_tag.offset_right = block_tag.offset_left
+	block_tag.offset_top = 0
+	block_tag.offset_bottom = STACK_ARMOR_H
+	block_tag.grow_horizontal = Control.GROW_DIRECTION_END
 	_make_block_veil()
 
 
-# ブロックがあるあいだ、装甲のバーに青みがかった盾（透けた青い膜と縁）をかぶせる
-const VEIL_FILL:= Color(0.35, 0.62, 1.0, 0.30)
-const VEIL_EDGE:= Color(0.5, 0.78, 1.0, 0.95)
+# ブロックがあるあいだ、装甲のバーの縁を青く光らせる（青みがかった盾）
+const VEIL_FILL:= Color(0.35, 0.62, 1.0, 0.16)
+const VEIL_EDGE:= Color(0.38, 0.7, 1.0, 1.0)
 var block_veil: Control
 
 
 func _make_block_veil() -> void:
-	# 装甲のバーにだけかぶせる
-	var height: int = _font(ARMOR_BAR_HEIGHT.x, ARMOR_BAR_HEIGHT.y)
-	var width: int = _bar_width() + 8
+	var height: int = STACK_ARMOR_H
+	var width: int = stacked_bar_width() + 2
 	block_veil = Control.new()
 	block_veil.name = "BlockVeil"
 	block_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -939,15 +1067,12 @@ func _make_block_veil() -> void:
 	block_veil.offset_top = 0
 	block_veil.offset_bottom = height
 	block_veil.draw.connect(func():
-		var rect:= Rect2(Vector2(1, 1), block_veil.size - Vector2(2, 2))
 		var fill:= StyleBoxFlat.new()
 		fill.bg_color = VEIL_FILL
 		fill.border_color = VEIL_EDGE
 		fill.set_border_width_all(2)
-		fill.set_corner_radius_all(7)
-		fill.draw(block_veil.get_canvas_item(), rect)
-		# 上の縁に光の筋（盾のつや）
-		block_veil.draw_line(rect.position + Vector2(8, 4), Vector2(rect.end.x - 8, rect.position.y + 4), Color(1, 1, 1, 0.35), 2.0))
+		fill.set_corner_radius_all(6)
+		fill.draw(block_veil.get_canvas_item(), Rect2(Vector2.ZERO, block_veil.size)))
 	block_veil.visible = false
 
 
@@ -1431,7 +1556,7 @@ func refresh(intent: Array, p_targetable: bool, is_front: bool) -> void:
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if targetable else Control.CURSOR_ARROW
 
 	hp_bar.value = combatant.hp
-	hp_label.text = _bar_text(hp_label, combatant.hp, combatant.max_hp, _bar_width()) if side_bars else ("%d / %d" if my_width() >= 100 else "%d/%d") % [combatant.hp, combatant.max_hp]
+	hp_label.text = str(combatant.hp) if stacked else _bar_text(hp_label, combatant.hp, combatant.max_hp, _bar_width()) if side_bars else ("%d / %d" if my_width() >= 100 else "%d/%d") % [combatant.hp, combatant.max_hp]
 	if cap_label != null:
 		cap_label.text = BossTricks.cap_label(maxi(combatant.turn_cap, 0))
 
@@ -1462,7 +1587,7 @@ func refresh(intent: Array, p_targetable: bool, is_front: bool) -> void:
 	armor_bar.visible = armor_top_seen > 0 and not dead
 	armor_bar.max_value = maxi(armor_top_seen, 1)
 	armor_bar.value = combatant.armor
-	armor_label.text = _bar_text(armor_label, combatant.armor, armor_top_seen, WIDE_ARMOR_BAR_WIDTH) if side_bars else ("%d / %d" if my_width() >= 100 else "%d/%d") % [combatant.armor, armor_top_seen]
+	armor_label.text = str(combatant.armor) if stacked else _bar_text(armor_label, combatant.armor, armor_top_seen, WIDE_ARMOR_BAR_WIDTH) if side_bars else ("%d / %d" if my_width() >= 100 else "%d/%d") % [combatant.armor, armor_top_seen]
 	if leader_tag != null:
 		leader_tag.visible = not dead
 	if weapon_tag != null:
@@ -1751,7 +1876,17 @@ func set_forecast(text: String, harmless: bool = false) -> void:
 
 	if text.ends_with(GRIT_WORD):
 		style.bg_color = FORECAST_GRIT_COLOR
+	if stacked:
+		# 賭け試合・友人戦：地を出さず、色のついた文字だけ（受けるダメージは赤）
+		var ink: Color = Color(0.78, 0.1, 0.08)
+		if harmless:
+			ink = Color(0.3, 0.36, 0.48)
+		if text.ends_with(GRIT_WORD):
+			ink = Color(0.72, 0.5, 0.05)
+		forecast_tag.set_meta("stack_ink", ink)
+		style.bg_color = Color(0, 0, 0, 0)
 	if text == forecast_text:
+		_ink_forecast()
 		return
 	forecast_text = text
 
@@ -1856,7 +1991,26 @@ func set_forecast(text: String, harmless: bool = false) -> void:
 				if row.get_child(i).has_meta("guard_part"):
 					last_guard = i
 			row.move_child(hp_part, maxi(last_guard, 0) if last_guard > hp_part.get_index() else hp_part.get_index())
+	_ink_forecast()
 	_fit_forecast.call_deferred()
+
+
+func _ink_forecast() -> void:
+	if not stacked or not forecast_tag.has_meta("stack_ink"):
+		return
+	var ink: Color = forecast_tag.get_meta("stack_ink")
+	var todo: Array = [forecast_tag.get_child(0)]
+	while not todo.is_empty():
+		var node: Node = todo.pop_back()
+		for child in node.get_children():
+			if child is Label:
+				child.add_theme_color_override("font_color", ink)
+				child.add_theme_color_override("font_outline_color", STACK_RIM)
+				child.add_theme_constant_override("outline_size", 5)
+			elif child is Container:
+				todo.append(child)
+			elif child is Control:
+				(child as Control).modulate = ink.lightened(0.15)
 
 
 

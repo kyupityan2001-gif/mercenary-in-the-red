@@ -15891,8 +15891,8 @@ func _swap_lift() -> float:
 func _stacked_bar_lift() -> float:
 	if not contract.has("bet2") or compact:
 		return 0.0
-	var bars: int = CombatantView.ARMOR_BAR_HEIGHT.x + CombatantView.ROW_GAP + CombatantView.HP_BAR_HEIGHT.x
-	return float(CombatantView.INFO_HEIGHT - bars - CombatantView.ROW_GAP)
+	# 足もと（装甲のバーのすぐ上）の、傭兵と傭兵のあいだ
+	return float(CombatantView.stacked_info_height() + 16)
 
 
 

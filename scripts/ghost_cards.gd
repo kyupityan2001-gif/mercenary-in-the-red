@@ -60,7 +60,47 @@ static func make(host: Node) -> GhostCards:
 	host.add_child(layer)
 	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer._make_piles()
+	layer._make_divider()
 	return layer
+
+
+# 自分の団と相手の団のあいだの点線（毎フレーム、両端の傭兵・敵の位置に合わせる）
+var divider: Control
+var divider_x:= -1.0
+
+
+func _make_divider() -> void:
+	divider = Control.new()
+	divider.name = "TeamDivider"
+	divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	divider.z_index = -39
+	add_child(divider)
+	divider.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	divider.draw.connect(func():
+		if divider_x < 0.0:
+			return
+		var y:= 80.0
+		var bottom:= get_viewport_rect().size.y * 0.655
+		while y < bottom:
+			divider.draw_line(Vector2(divider_x, y), Vector2(divider_x, minf(y + 8.0, bottom)), Color(0.98, 0.95, 0.88, 0.75), 2.0)
+			y += 14.0)
+
+
+func _process(_delta: float) -> void:
+	if divider == null or battle == null:
+		return
+	var right:= -1.0
+	var left:= 99999.0
+	for view in battle.merc_views.values():
+		if is_instance_valid(view) and view.is_visible_in_tree():
+			right = maxf(right, view.get_global_rect().end.x)
+	for view in battle.enemy_views:
+		if is_instance_valid(view) and view.is_visible_in_tree():
+			left = minf(left, view.get_global_rect().position.x)
+	var x:= (right + left) / 2.0 - get_global_rect().position.x if right > 0.0 and left < 99999.0 else -1.0
+	if absf(x - divider_x) > 0.5:
+		divider_x = x
+		divider.queue_redraw()
 
 
 func _make_piles() -> void:
@@ -216,13 +256,12 @@ func _make_tag(play: Dictionary, order: int) -> PanelContainer:
 	tag.name = "GhostTag%d" % order
 	tag.mouse_filter = Control.MOUSE_FILTER_STOP
 	var style:= StyleBoxFlat.new()
-	style.bg_color = TAG_BG
-	style.border_color = Color(0.25, 0.18, 0.12)
-	style.set_border_width_all(1)
-	style.border_width_left = 6
-	style.set_corner_radius_all(3)
+	# 白い丸札に、札の種類の色の縁（攻撃は赤、守りは青、樽は橙、ほかは緑）
+	style.bg_color = Color(0.99, 0.98, 0.95)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(12)
 	style.content_margin_left = 9
-	style.content_margin_right = 6
+	style.content_margin_right = 9
 	style.content_margin_top = 1
 	style.content_margin_bottom = 1
 	var card:= _card_of(play)
