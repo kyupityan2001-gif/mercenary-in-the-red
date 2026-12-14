@@ -777,7 +777,7 @@ func _record_band() -> void:
 			lives.draw_colored_polygon(pts, Color("#d8463a") if i < left else Color("#4a3a30")))
 
 
-# 右の列（自分の団）。遺物と、この試合で得た強化を出す。
+# 右の列（自分の団）。備品と、この試合で得た強化を出す。
 func _own_column(title: String, highlight: Array) -> Panel:
 	var face:= _right_column(title)
 	var team_view:= _current_team()

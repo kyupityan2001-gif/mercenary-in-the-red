@@ -115,6 +115,10 @@ static func setup_foes(enemies: Array, info: Dictionary, members: Array = []) ->
 		if i < members.size():
 			enemy.max_hp = int(members[i].get("max_hp", enemy.max_hp)) * mult
 			enemy.armor = int(members[i].get("armor", enemy.armor)) * armor_times
+			# 武器も傭兵と同じもの（武器のダメージ・種類の上乗せは、自分の団と同じ計算で入る）
+			var weapon:= String(members[i].get("pack", {}).get("weapon", ""))
+			if weapon != "" and Equipment.ITEMS.has(weapon):
+				enemy.weapon = weapon
 		else:
 			enemy.max_hp *= mult
 			enemy.armor *= armor_times

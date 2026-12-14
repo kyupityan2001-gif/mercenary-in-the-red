@@ -35,6 +35,8 @@ var turns:= 0
 var drawn_log: Array = []
 var wanted_log: Array = []
 var weights:= WEIGHTS.duplicate()
+# 敵 → その傭兵そのもの（札の数字を、自分の団と同じ計算で出すために使う。戦場には出ない）
+var shadows:= {}
 
 
 # members: 鏡の団の並び（"deck" に札のパスの並び）。enemies: 戦場の敵（同じ順）
@@ -48,6 +50,10 @@ static func make(host: Node, members: Array, enemies: Array) -> GhostDeck:
 				deck.weights[key] = float(custom[key])
 	for i in mini(members.size(), enemies.size()):
 		deck.owners.append(enemies[i])
+		var pack: Variant = members[i].get("pack", {})
+		var shadow: Merc = SaveGame.unpack_merc(pack.duplicate(true)) if pack is Dictionary and not pack.is_empty() else null
+		if shadow != null:
+			deck.shadows[enemies[i]] = shadow
 		for card_path in members[i].get("deck", []):
 			if ResourceLoader.exists(String(card_path)):
 				var instance:= CardInstance.new(load(String(card_path)) as CardData)
@@ -165,7 +171,7 @@ func _value(instance: CardInstance, foes: Array) -> float:
 	var owner:= owner_of(instance)
 	if card.hp_cost > 0 and owner.hp - card.hp_cost < owner.max_hp * float(weights["self_hp_floor"]):
 		return -1000.0
-	var action:= Mirror.action_from(card, int(owner.tier))
+	var action:= card_action(owner, card)
 	var score:= 0.0
 	var targets:= maxi(foes.size(), 1)
 	var weakest:= 99999
@@ -209,7 +215,7 @@ func actions_for(enemy: Object) -> Array:
 		if owner_of(instance) != enemy:
 			continue
 		var card:= instance.data
-		var action:= Mirror.action_from(card, int(enemy.tier))
+		var action:= card_action(enemy, card)
 		# 札を引く・エネルギーを増やすだけの札は、守りに置き換えず「次の番の支度」として働く
 		if card.damage <= 0 and card.block + card.block_self + card.block_all + card.block_front == 0 and (card.draw + card.once_draw + card.energy_gain + card.next_energy) > 0 \
 				and not action.has("player_statuses") and not action.has("self_statuses") and not action.has("allies_statuses") and not action.has("all_statuses"):
@@ -217,6 +223,24 @@ func actions_for(enemy: Object) -> Array:
 		action["ghost_slot"] = int(play["slot"])
 		list.append(action)
 	return list
+
+
+# 札1枚が働くときの中身。狙い・状態異常の形は札から作り、ダメージとブロックの数字は、
+# 自分の団が使うときと同じ計算（battle.gd の ghost_damage・ghost_block）で出す
+func card_action(enemy: Object, card: CardData) -> Dictionary:
+	var action:= Mirror.action_from(card, int(enemy.tier))
+	var shadow: Merc = shadows.get(enemy)
+	if shadow == null or battle == null:
+		return action
+	var amount: int = battle.ghost_damage(enemy, shadow, card)
+	if action.has("damage"):
+		action["damage"] = amount
+	elif action.has("damage_all"):
+		action["damage_all"] = amount * maxi(card.hits, 1)
+	for key in ["block", "allies_block"]:
+		if action.has(key):
+			action[key] = battle.ghost_block(enemy, shadow, card, key == "allies_block")
+	return action
 
 
 # この番に使う札が、すべて手札の中にあるか（確かめ用）

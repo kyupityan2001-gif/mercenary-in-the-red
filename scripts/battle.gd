@@ -2950,6 +2950,27 @@ func ghost_draw(piles: CardPiles, count: int) -> void:
 	_draw_cards_inner(count, piles)
 
 
+# 賭け試合・友人戦の相手の団（団の写し）の傭兵か
+func _ghost_foe(who: Object) -> bool:
+	return who is Enemy and who.mirrored and contract.has("bet2")
+
+
+# 相手の団（ゴースト）の札のダメージ。自分の団が使うときと同じ計算（★・鍛錬・HP の減り具合などで変わる札の元の数字）。
+# 武器・筋力などの上乗せは、当たるとき（_attack_damage）に、自分の団と同じく足される
+func ghost_damage(enemy: Enemy, shadow: Merc, card: CardData) -> int:
+	if card.damage <= 0:
+		return 0
+	shadow.max_hp = enemy.max_hp
+	shadow.hp = enemy.hp
+	return maxi(_card_base_damage(card, shadow), 0)
+
+
+# 相手の団（ゴースト）の札のブロック。自分の団と同じ計算（札の数字 × ★、武器・効果の上乗せ）
+func ghost_block(enemy: Enemy, shadow: Merc, card: CardData, all: bool) -> int:
+	var base: int = card.block_all if all else maxi(maxi(card.block, card.block_self), card.block_front)
+	return _block_amount(enemy, shadow.card_value(card, base), card)
+
+
 # 毎ターンのエネルギーの基本（自分の団と同じ値）
 func base_energy() -> int:
 	return MAX_ENERGY
@@ -7707,7 +7728,8 @@ func _attack_damage(attacker: Combatant, target: Combatant, base: int, vulnerabl
 		amount += _plus(steps, L.t("battle.calc.supply", { "supply_name": Supplies.supply_name(Supplies.holder("five_first_attack_damage")) }), Supplies.stat("five_first_attack_damage"),
 			attack_cards_this_turn == 0 and _living_mercs().size() >= 5, L.t("battle.calc.five_first_attack"), Supplies.holder("five_first_attack_damage"))
 
-	if attacker is Enemy:
+	# 難しさによる敵の攻撃の上乗せは、相手の団（団の写し）には付けない（自分の団と同じ計算にする）
+	if attacker is Enemy and not _ghost_foe(attacker):
 		amount *= Run.enemy_attack_percent() / 100.0
 		if attacker.enraged:
 			amount *= 1.0 + Run.ENRAGE_PERCENT / 100.0

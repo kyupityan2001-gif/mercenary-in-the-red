@@ -135,16 +135,11 @@ static func team_id(summary: Dictionary) -> String:
 static func _team_view(id: String, summary: Dictionary, index: int) -> Dictionary:
 	var state: Dictionary = data["teams"].get(id, {})
 	var name: String = state.get("name", TEAM_NAMES[absi(hash(id)) % TEAM_NAMES.size()])
+	# 試合に持っていけるのは備品だけ（遺物は強すぎるので持っていけない）。"relics" という名前のまま、中身は備品
 	var relics: Array = []
-	for id_relic in summary.get("supplies", []):
-		if id_relic in Supplies.OLD_RELICS and id_relic not in relics:
-			relics.append(id_relic)
-	for one in summary.get("survivors", []):
-		var pack: Dictionary = one.get("pack", {})
-		for key in ["weapon", "armor_item"]:
-			var gear_id:= String(pack.get(key, ""))
-			if gear_id in Supplies.OLD_RELICS and gear_id not in relics:
-				relics.append(gear_id)
+	for id_supply in summary.get("supplies", []):
+		if is_match_supply(String(id_supply)) and id_supply not in relics:
+			relics.append(id_supply)
 	var date: Dictionary = summary.get("date", summary.get("ended", {}))
 	return {
 		"id": id, "name": name, "origin": String(summary.get("origin", "survivors")), "difficulty": int(summary.get("difficulty", 0)),
@@ -156,22 +151,29 @@ static func _team_view(id: String, summary: Dictionary, index: int) -> Dictionar
 	}
 
 
-# 相手の団が持ってくる備品・遺物を、適当に3つ選ぶ（同じ団ならいつも同じ3つ）。
-# 団の持っていた備品（呪いは除く）と遺物から選び、足りなければ備品全体から足す。
+# 試合に持っていける備品か（呪い・遺物・出自だけの品・催しの品は持っていけない）
+static func is_match_supply(id: String) -> bool:
+	if not Supplies.SUPPLIES.has(id) or Supplies.is_curse(id) or id in Supplies.OLD_RELICS:
+		return false
+	# ふつうの備品（店・宝箱・ボスの品）だけ。遺物（old）・塚・決闘・催し・出自・組合の品は持っていけない
+	return String(Supplies.SUPPLIES[id].get("rarity", "")) in [Supplies.START, Supplies.NORMAL, Supplies.RARE, Supplies.EPIC, Supplies.BOSS]
+
+
+# 相手の団が持ってくる備品を、適当に3つ選ぶ（同じ団ならいつも同じ3つ）。
+# 団の持っていた備品から選び、足りなければ備品全体から足す。遺物は選ばない。
 static func pick_relics(key: String, own: Array, count: int = 3) -> Array:
 	var pool: Array = []
 	for id in own:
 		var text:= String(id)
-		if (Supplies.SUPPLIES.has(text) and not Supplies.is_curse(text)) or Equipment.ITEMS.has(text):
-			if text not in pool:
-				pool.append(text)
+		if is_match_supply(text) and text not in pool:
+			pool.append(text)
 	var rng:= RandomNumberGenerator.new()
 	rng.seed = hash(key)
 	var picked: Array = []
 	while picked.size() < count and not pool.is_empty():
 		picked.append(pool.pop_at(rng.randi_range(0, pool.size() - 1)))
 	if picked.size() < count:
-		var rest: Array = Supplies.SUPPLIES.keys().filter(func(id): return not Supplies.is_curse(String(id)) and not String(id).begins_with("origin_") and String(id) not in picked)
+		var rest: Array = Supplies.SUPPLIES.keys().filter(func(id): return is_match_supply(String(id)) and String(id) not in picked)
 		rest.sort()
 		while picked.size() < count and not rest.is_empty():
 			picked.append(rest.pop_at(rng.randi_range(0, rest.size() - 1)))

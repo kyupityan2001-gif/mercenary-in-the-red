@@ -2,7 +2,7 @@ class_name MockTeams
 extends RefCounted
 # 仮の対戦相手（指示文 5-4。サーバーができるまで）。data/ui2/mock_teams/team_*.json を読み、団の写しと同じ形の団にする。
 # - 札は id で書いてある。今の版で id が変わった札は置き換え、replaced に残す（報告用）
-# - 遺物（3つ）・★4／★5で選んだ効果・仕込みは空なので、団の系統に合うものを入れる
+# - 遺物（3つ）の欄は備品として扱う（遺物は強すぎるので持たせない）。★4／★5で選んだ効果・仕込みは空なので、団の系統に合うものを入れる
 # - 装備のない団（自動で作った団）には、★に見合う装備を入れる（団の名前を種にした乱数なので、いつも同じ）
 # - 傭兵の札は、JSON の札の並びとまったく同じになるよう、覚えた札（learned）と抜いた札（pruned）で合わせる
 
@@ -12,7 +12,7 @@ const STRENGTH:= { "よわい": "weak", "ふつう": "even", "すこしつよい
 const LINE_RELICS:= {
 	"盾": ["shield_rack", "layered_shield", "unbeaten_shield", "iron_discipline"],
 	"槍": ["spear_rack", "pike_bundle", "war_drum", "first_spear_flag"],
-	"弓": ["quiver_bundle", "piercing_head", "second_arrow", "old_spyglass"],
+	"弓": ["quiver_bundle", "piercing_head", "second_arrow"],
 	"工兵": ["spare_timber", "spare_powder", "trap_parts", "powder_cart", "abatis"],
 	"ならず者": ["poison_pot", "lockpick_ring", "black_cloak", "venom_bracelet"],
 	"斧": ["whetstone_box", "maul_head", "veteran_oath"],
@@ -154,7 +154,7 @@ static func _relics(id: String, lines: Array, rng: RandomNumberGenerator) -> Arr
 	var pool: Array = []
 	for line in lines:
 		for relic in LINE_RELICS.get(line, []):
-			if Supplies.SUPPLIES.has(relic) and not Supplies.is_curse(relic) and relic not in pool:
+			if BetData.is_match_supply(relic) and relic not in pool:
 				pool.append(relic)
 	# 系統の候補から3つ（団の名前を種にした乱数）。足りなければ備品全体から
 	var picked: Array = []

@@ -155,7 +155,7 @@ static func read_team(text: String) -> Dictionary:
 		if _cards_changed(member["pack"]):
 			replaced = true
 		members.append(member)
-	var relics: Array = Array(team.get("relics", [])).filter(func(id): return Supplies.SUPPLIES.has(String(id)) or Equipment.ITEMS.has(String(id)))
+	var relics: Array = Array(team.get("relics", [])).filter(func(id): return BetData.is_match_supply(String(id)))
 	var view:= {
 		"id": "f" + _check(text).substr(0, 8), "name": clean(String(team.get("name", "")), 16), "origin": String(team.get("origin", "survivors")),
 		"difficulty": int(team.get("difficulty", 0)), "members": members, "relics": relics.slice(0, 3),
@@ -200,6 +200,8 @@ static func mirror_members(team_view: Dictionary) -> Array:
 			for n in int(merc.cards[card_path]):
 				deck.append(String(card_path))
 		one["deck"] = deck
+		# 札の数字を自分の団と同じ計算で出すための、傭兵そのもの
+		one["pack"] = SaveGame.pack_merc(merc)
 		list.append(one)
 	return list
 

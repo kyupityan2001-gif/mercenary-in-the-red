@@ -28,8 +28,8 @@ ui2.bet.picked_team,選んだ団,Chosen company
 ui2.bet.used,出場済み,Already entered
 ui2.bet.not_yet,まだ出ていない,Not entered yet
 ui2.bet.detail,詳しく見る ▶,Details ▶
-ui2.bet.relics_head,◆ 持っていく遺物（{n} / {max}）,◆ Relics to bring ({n} / {max})
-ui2.bet.relics_note,選んだ遺物は 12戦のあいだ変えられない,Chosen relics are fixed for all 12 fights
+ui2.bet.relics_head,◆ 持っていく備品（{n} / {max}）,◆ Supplies to bring ({n} / {max})
+ui2.bet.relics_note,選んだ備品は 12戦のあいだ変えられない（遺物は持っていけない）,Chosen supplies are fixed for all 12 fights (relics can't be brought)
 ui2.bet.enter,この団で参加（{fee}金）,Enter this company ({fee} gold)
 ui2.bet.fee,参加料,Entry fee
 ui2.bet.my_best,自分の最高,Your best
@@ -48,7 +48,7 @@ ui2.bet.mask_note,ふさわしくない言葉は、自動で伏せ字になる,U
 ui2.bet.cancel,やめる,Cancel
 ui2.bet.save,保存する,Save
 ui2.bet.team_detail,団の詳細,Company details
-ui2.bet.relics_had,◆ 持っていた遺物,◆ Relics carried
+ui2.bet.relics_had,◆ 持っていた備品,◆ Supplies carried
 ui2.bet.exp_record,◆ 遠征の記録,◆ Expedition record
 ui2.bet.fitting_note,金の縁のカードには仕込みが付いている（押すと仕込みの中身が出る）,Gold-edged cards have fittings (tap to see them)
 ui2.bet.rank_head,賭け試合ランキング,Prize fight ranking
@@ -56,7 +56,7 @@ ui2.bet.this_week,今週,This week
 ui2.bet.last_week,先週,Last week
 ui2.bet.rank_note,1回の挑戦で稼いだ額の、いちばん良い記録で並ぶ。毎日 24時に更新,Ranked by the best earnings in a single challenge. Updated daily at 24:00
 ui2.bet.rank_cols,順位|団の名前　／　団長|出自|勝敗|稼ぎ,Rank|Company / Captain|Origin|Record|Earnings
-ui2.bet.rank_click,行を押すと、その団の詳細（顔ぶれ・カード・仕込み・遺物）が見られる,"Tap a row to see that company (roster, cards, fittings, relics)"
+ui2.bet.rank_click,行を押すと、その団の詳細（顔ぶれ・カード・仕込み・備品）が見られる,"Tap a row to see that company (roster, cards, fittings, supplies)"
 ui2.bet.prep,控え室,Waiting room
 ui2.bet.pick_opp,次の相手を選べ,Choose your next opponent
 ui2.bet.owner,団長：{name},Captain: {name}
@@ -112,7 +112,7 @@ ui2.bet.wins_losses,{w}勝{l}敗,{w}-{l}
 ui2.bet.count_chars,{n} / {max}文字,{n} / {max} chars
 ui2.bet.examples_list,負けたら一杯おごる。|初めての賭け試合です。|盾は飾りじゃない。,Loser buys the next round.|My first prize fight.|Shields are not for show.
 ui2.bet.my_team,自分の団,Your company
-ui2.bet.relics,◆ 遺物,◆ Relics
+ui2.bet.relics,◆ 備品,◆ Supplies
 ui2.bet.boons_got,◆ この試合で得た強化,◆ Boosts gained here
 ui2.bet.nth,{n}戦目,Fight {n}
 ui2.bet.rank_mark,★ {text},★ {text}
@@ -124,7 +124,7 @@ ui2.bet.date,{m}月{d}日,{m}/{d}
 ui2.bet.people,{n}人,{n}
 ui2.bet.hp_armor,HP {hp}・装甲 {armor},HP {hp}・Armor {armor}
 ui2.bet.you,あなた,you
-ui2.bet.no_relics,遺物を持っていない,No relics
+ui2.bet.no_relics,備品を持っていない,No supplies
 ui2.bet.short_gold,所持金が足りない,Not enough gold
 ui2.bet.line_opp,帳簿をめくって…「{team}」なら{word}。配当は {pay}金 ね。,"Checking the ledger... against ""{team}"" it is {word}. The payout is {pay} gold."
 ui2.bet.word_weak,分がいい,in your favor
