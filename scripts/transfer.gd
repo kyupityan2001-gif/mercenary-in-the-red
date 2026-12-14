@@ -285,13 +285,32 @@ const JS_HELPER:= """
 			try { ok = document.execCommand('copy'); } catch (e) {}
 			note.textContent = ok ? copiedLabel : '';
 		});
-		button(row, closeLabel, function() { document.body.removeChild(wrap); canvasFocus(); });
-		document.body.appendChild(wrap);
+		button(row, closeLabel, function() { if (wrap.parentNode) { wrap.parentNode.removeChild(wrap); } canvasFocus(); });
+		shield(wrap);
+		root().appendChild(wrap);
 		ta.focus(); ta.select(); ta.setSelectionRange(0, code.length);
 	};
-	window.mitrPaste = function(cb, title, hint, placeholder, okLabel, cancelLabel) {
+	// 全画面のときは、全画面の要素の中に出さないと見えない（canvas が全画面なら、全画面をやめる）
+	function root() {
+		var fs = document.fullscreenElement || document.webkitFullscreenElement;
+		if (fs && fs.tagName === 'CANVAS') {
+			try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {}
+			return document.body;
+		}
+		return fs || document.body;
+	}
+	// ゲームの側にタッチやキーが届かないようにする
+	function shield(el) {
+		['touchstart', 'touchend', 'touchmove', 'mousedown', 'mouseup', 'pointerdown', 'pointerup', 'keydown', 'keyup', 'wheel'].forEach(function(n) {
+			el.addEventListener(n, function(e) { e.stopPropagation(); }, false);
+		});
+	}
+	window.mitrPaste = function(cb, title, hint, placeholder, okLabel, cancelLabel, pasteLabel, promptLabel, promptText) {
 		var done = false;
 		var parts = overlay(); var wrap = parts[0]; var box = parts[1];
+		wrap.style.paddingTop = '8px';
+		wrap.style.overflowY = 'auto';
+		shield(wrap);
 		function finish(t) {
 			if (done) { return; }
 			done = true;
@@ -300,25 +319,60 @@ const JS_HELPER:= """
 			cb(t);
 		}
 		function looksLikeCode(t) { return t && /MITR[0-9]/.test(t) && t.replace(/\\s/g, '').length > 40; }
-		text(box, title, 22, '#ffffff');
-		text(box, hint, 16, '#c0c8e0');
+		function check() { if (looksLikeCode(ta.value)) { finish(ta.value); } }
+		text(box, title, 20, '#ffffff');
+		text(box, hint, 15, '#c0c8e0');
 		var ta = document.createElement('textarea');
 		ta.placeholder = placeholder;
-		ta.style.cssText = 'width:100%;height:24vh;font-size:16px;box-sizing:border-box;';
-		ta.addEventListener('input', function() { if (looksLikeCode(ta.value)) { finish(ta.value); } });
-		ta.addEventListener('paste', function() { setTimeout(function() { if (looksLikeCode(ta.value)) { finish(ta.value); } }, 0); });
+		ta.setAttribute('autocomplete', 'off');
+		ta.setAttribute('autocorrect', 'off');
+		ta.setAttribute('autocapitalize', 'off');
+		ta.setAttribute('spellcheck', 'false');
+		ta.style.cssText = 'width:100%;height:22vh;min-height:70px;font-size:16px;box-sizing:border-box;background:#fff;color:#000;-webkit-user-select:text;user-select:text;';
+		ta.addEventListener('input', check);
+		ta.addEventListener('change', check);
+		ta.addEventListener('keyup', check);
+		ta.addEventListener('paste', function(e) {
+			var t = '';
+			try { t = (e.clipboardData || window.clipboardData).getData('text'); } catch (err) {}
+			if (looksLikeCode(t)) { e.preventDefault(); finish(t); return; }
+			setTimeout(check, 0);
+			setTimeout(check, 300);
+		});
 		box.appendChild(ta);
-		var row = document.createElement('div'); row.style.cssText = 'text-align:center;margin-top:8px;';
+		var row = document.createElement('div'); row.style.cssText = 'text-align:center;margin-top:6px;';
 		box.appendChild(row);
+		var note = text(box, '', 15, '#ff9a8a');
+		// HTML のボタンを押したときなら、クリップボードを読ませてくれるブラウザがある
+		button(row, pasteLabel, function() {
+			try {
+				if (navigator.clipboard && navigator.clipboard.readText) {
+					navigator.clipboard.readText().then(function(t) {
+						if (looksLikeCode(t)) { finish(t); } else { ta.value = t || ''; ta.focus(); }
+					}, function() { ta.focus(); note.textContent = hint; });
+					return;
+				}
+			} catch (e) {}
+			ta.focus();
+			note.textContent = hint;
+		});
+		// ブラウザの入力窓（いちばん確実に長押しで貼れる）
+		button(row, promptLabel, function() {
+			var t = null;
+			try { t = window.prompt(promptText, ''); } catch (e) { t = null; }
+			if (t) { finish(t); }
+		});
 		button(row, okLabel, function() { finish(ta.value); });
 		button(row, cancelLabel, function() { finish(''); });
-		document.body.appendChild(wrap);
+		root().appendChild(wrap);
 		try {
 			if (navigator.clipboard && navigator.clipboard.readText) {
 				navigator.clipboard.readText().then(function(t) { if (looksLikeCode(t)) { finish(t); } }, function() {});
 			}
 		} catch (e) {}
+		// Godot が後から canvas に戻さないよう、少し遅らせても欄を選ぶ
 		ta.focus();
+		setTimeout(function() { if (!done) { ta.focus(); } }, 200);
 	};
 })();
 """
@@ -354,7 +408,7 @@ static func paste_text(on_text: Callable) -> void:
 	var callback:= JavaScriptBridge.create_callback(func(args: Array):
 		on_text.call(String(args[0]) if not args.is_empty() and args[0] != null else ""))
 	_js_callbacks.append(callback)
-	window.mitrPaste(callback, L.t("transfer.web.paste_title"), L.t("transfer.web.paste_hint"), L.t("transfer.import.placeholder"), L.t("transfer.web.read"), L.t("transfer.cancel"))
+	window.mitrPaste(callback, L.t("transfer.web.paste_title"), L.t("transfer.web.paste_hint"), L.t("transfer.import.placeholder"), L.t("transfer.web.read"), L.t("transfer.cancel"), L.t("transfer.web.paste_btn"), L.t("transfer.web.prompt_btn"), L.t("transfer.web.prompt_text"))
 
 
 static func save_file(host: Node, text: String, on_done: Callable) -> void:
