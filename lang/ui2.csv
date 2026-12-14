@@ -231,3 +231,7 @@ ui2.ghost.speed,相手の札の演出（賭け試合・友人戦）,Opponent car
 ui2.ghost.speed.0,ふつう,Normal
 ui2.ghost.speed.1,速い,Fast
 ui2.ghost.speed.2,とても速い,Very fast
+ui2.friend.sample.fight,"見本の相手と戦う：{name}",Fight a sample company: {name}
+ui2.friend.sample.cursed_blade,"呪いの剣の団",Company of the Cursed Blade
+ui2.friend.sample.owner,"見本",Sample
+ui2.friend.sample.hitokoto,"渇きは、まだ癒えない",The thirst is not yet quenched

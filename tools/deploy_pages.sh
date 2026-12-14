@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 書き出したブラウザ版（build/web）を、GitHub Pages 用の gh-pages ブランチに置く。
-#   tools/build_web.sh T1.5 && tools/deploy_pages.sh
+#   tools/build_web.sh B1.6 && tools/deploy_pages.sh
 # gh-pages は毎回1つのコミットだけにして置き換える（リポジトリが大きくならないように）。
 set -euo pipefail
 cd "$(dirname "$0")/.."

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Windows 版（exe 1つ）を書き出して zip にする。
-#   tools/build_windows.sh [版の名前（例: T1.5）]
+#   tools/build_windows.sh [版の名前（例: B1.6）]
 # 韓国語・中国語も本体に入れる（PC 版は追加の塊を使わない）。
 # 書き出しのテンプレート（windows_release_x86_64.exe）が ~/.local/share/godot/export_templates/<版>/ に要る。
 set -euo pipefail
 cd "$(dirname "$0")/.."
-VERSION="${1:-T1.5}"
+VERSION="${1:-B1.6}"
 OUT=build/windows
 mkdir -p "$OUT"
 [ -f export_presets.cfg ] || cp tools/export_presets.web.cfg export_presets.cfg

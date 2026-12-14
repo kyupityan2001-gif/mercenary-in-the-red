@@ -132,6 +132,14 @@ func _build_home() -> void:
 	var paste:= _button(L.t("ui2.friend.paste_team"), _paste_team, "red")
 	paste.name = "PasteTeam"
 	right.add_child(paste)
+	for sample in SampleTeams.list():
+		var try:= _button(L.t("ui2.friend.sample.fight", { "name": sample.get("name", "") }), func():
+			FriendData.foe = SampleTeams.list().filter(func(one): return one["id"] == sample["id"])[0]
+			replaced = false
+			Sfx.play("open")
+			show_page("foe"))
+		try.name = "Sample_" + String(sample["id"])
+		right.add_child(try)
 	message = _note("", 15, SUB)
 	message.name = "Message"
 	right.add_child(message)
