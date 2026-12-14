@@ -172,6 +172,19 @@ func _value(instance: CardInstance, foes: Array) -> float:
 	if card.hp_cost > 0 and owner.hp - card.hp_cost < owner.max_hp * float(weights["self_hp_floor"]):
 		return -1000.0
 	var action:= card_action(owner, card)
+	# 条件つきの札は、条件が満たせる相手がいれば、その分も数える（一番よくなる相手で見る）
+	if card.cond != "" and action.has("damage") and battle.has_method("_ghost_card_aim"):
+		var best:= action
+		var best_hit:= float(int(action["damage"]) * int(action.get("hits", 1)))
+		for foe in battle.ghost_pool(owner, card):
+			var aimed: Dictionary = battle._ghost_card_aim(owner, action, foe)
+			var hit: float = int(aimed["damage"]) * int(aimed.get("hits", 1)) * float(battle.ghost_factor)
+			if hit > best_hit:
+				best_hit = hit
+				best = aimed
+				best["damage"] = int(round(hit / maxi(int(aimed.get("hits", 1)), 1)))
+		battle.ghost_factor = 1.0
+		action = best
 	var score:= 0.0
 	var targets:= maxi(foes.size(), 1)
 	var weakest:= 99999
@@ -233,6 +246,13 @@ func card_action(enemy: Object, card: CardData) -> Dictionary:
 	if shadow == null or battle == null:
 		return action
 	var amount: int = battle.ghost_damage(enemy, shadow, card)
+	# 貫く札はブロックも装甲も無視（自分の団と同じ）、ブロック無視の札はブロックだけ無視
+	if action.has("shield_break") and (card.piercing or card.ignore_block) and not card.shield_break:
+		action.erase("shield_break")
+	if card.ignore_block and not card.piercing:
+		action["phase"] = true
+	if card.piercing:
+		action["ghost_pierce"] = true
 	if action.has("damage"):
 		action["damage"] = amount
 	elif action.has("damage_all"):

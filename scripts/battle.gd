@@ -2968,7 +2968,261 @@ func ghost_damage(enemy: Enemy, shadow: Merc, card: CardData) -> int:
 # 相手の団（ゴースト）の札のブロック。自分の団と同じ計算（札の数字 × ★、武器・効果の上乗せ）
 func ghost_block(enemy: Enemy, shadow: Merc, card: CardData, all: bool) -> int:
 	var base: int = card.block_all if all else maxi(maxi(card.block, card.block_self), card.block_front)
-	return _block_amount(enemy, shadow.card_value(card, base), card)
+	var amount: int = shadow.card_value(card, base)
+	# 条件つきの守り（「仲間がHP3割以下なら＋14」など）。狙う相手のいらない条件だけ、ここで確かめる
+	if card.cond != "" and card.cond not in CardData.TARGET_CONDS and card.cond != "behind" and ghost_cond_met(card, enemy):
+		if card.cond_block > 0:
+			amount += shadow.card_value(card, card.cond_block)
+		if card.cond_block_self > 0 and not all:
+			amount += shadow.card_value(card, card.cond_block_self)
+		if card.cond_block_all > 0 and all:
+			amount += shadow.card_value(card, card.cond_block_all)
+		if card.cond_block_percent > 0:
+			amount = int(amount * card.cond_block_percent / 100.0)
+	return _block_amount(enemy, amount, card)
+
+
+# ── 相手の団（ゴースト）の札の条件（自分の団の _cond_met と同じ条件を、向きを逆にして判定する）──
+# この番、ゴーストの攻撃が当たった自分の傭兵 / ゴーストに動かされた自分の傭兵 / ゴーストの中で動いた者
+var ghost_hit_turn: Array = []
+var ghost_moved: Array = []
+var ghost_self_moved: Array = []
+# 直前にゴーストの札を使った者・その札が攻撃だったか・この戦闘で使った札の名前
+var ghost_prev_user: Object = null
+var ghost_last_attack:= false
+var ghost_used_names: Array = []
+# ゴーストの札の「条件で○%」の倍率（当たるときに _attack_damage で掛ける）
+var ghost_factor:= 1.0
+
+
+func _ghost_living() -> Array:
+	return _living_enemies().filter(func(one): return one.mirrored)
+
+
+func _ghost_shadow(enemy: Object) -> Merc:
+	return ghost_deck.shadows.get(enemy) if ghost_deck != null else null
+
+
+func _ghost_crew() -> Array:
+	var list: Array = []
+	for one in _ghost_living():
+		var shadow:= _ghost_shadow(one)
+		if shadow != null:
+			list.append(shadow)
+	return list
+
+
+# ゴーストの札の条件が満たされているか。target: 狙う自分の傭兵、receiver: 守りを受けるゴーストの仲間
+func ghost_cond_met(card: CardData, enemy: Enemy, target: Combatant = null, receiver: Combatant = null) -> bool:
+	if card == null or card.cond == "" or enemy == null:
+		return false
+	var living:= _ghost_living()
+	var at:= living.find(enemy)
+	if card.cond_or_moved and target != null and target in ghost_moved:
+		return true
+	# 自分の団の「背後」と同じ：使う者の列の位置が、狙う相手の位置より後ろ（同じも含む）
+	var foe_at:= _living_mercs().find(target) if target is Merc else -1
+	var behind: bool = at >= 0 and foe_at >= 0 and at >= foe_at
+	if card.cond == "behind" and target is Merc:
+		return behind
+	if card.cond in CardData.TARGET_CONDS:
+		if target == null:
+			return false
+		var vulnerable: bool = target.get_status("vulnerable") > 0
+		var low: bool = target.hp * 10 <= target.max_hp * 3
+		var moved: bool = target in ghost_moved
+		var flinched: bool = "flinched" in target and target.flinched
+		match card.cond:
+			"poison": return target.get_status("poison") > 0
+			"vulnerable": return vulnerable
+			"weak": return target.get_status("weak") > 0
+			"weak_vuln": return vulnerable or target.get_status("weak") > 0
+			"poison_vuln": return vulnerable or target.get_status("poison") > 0
+			"moved": return moved
+			"flinched": return flinched
+			"stripped": return target is Merc and target.max_armor() > 0 and target.armor <= 0
+			"moved_vuln": return moved and vulnerable
+			"vuln_low": return vulnerable and low
+			"all_three": return vulnerable and target.get_status("poison") > 0 and target.get_status("weak") > 0
+			"moved_flinched": return moved or flinched
+			"low": return low
+			"no_trap": return true
+			"no_guard": return target.block <= 0 and target.armor <= 0
+			"either_moved": return moved or enemy in ghost_self_moved
+			"weak_poison": return target.get_status("weak") > 0 and target.get_status("poison") > 0
+			"half": return target.hp * 2 <= target.max_hp
+			"hit_turn": return target in ghost_hit_turn
+			"stab_low": return low or (target.hp * 2 <= target.max_hp and behind)
+			"armored": return target.armor > 0
+		return false
+	if card.cond in CardData.RECEIVER_CONDS:
+		var pool: Array = [receiver] if receiver != null else living
+		return pool.any(func(one): return is_wounded(one) if card.cond == "ally_wounded" else one.hp * 10 <= one.max_hp * 3)
+	match card.cond:
+		"combo":
+			return ghost_prev_user != null and ghost_prev_user != enemy
+		"wounded":
+			return is_wounded(enemy)
+		"block":
+			return enemy.block > 0
+		"hidden":
+			return enemy.get_status("hide") > 0 or enemy.get_status("dodge") > 0
+		"second":
+			return at == 1
+		"four":
+			return living.size() >= 4
+		"five":
+			return living.size() >= 5
+		"behind":
+			return at > 0
+		"fence":
+			return false
+		"after_attack":
+			return ghost_last_attack
+		"first_use":
+			return card.card_name not in ghost_used_names
+		"first_turn":
+			return turn_number <= 1
+		"self_low":
+			return enemy.hp * 10 <= enemy.max_hp * 3
+		"veteran":
+			return enemy.tier >= 4
+		"young":
+			return enemy.tier <= 2
+		"combo_with":
+			var previous_shadow:= _ghost_shadow(ghost_prev_user)
+			return ghost_prev_user != null and ghost_prev_user != enemy and previous_shadow != null and Remake.is_any(previous_shadow, card.cond_with)
+		"crew":
+			return Remake.count_in(_ghost_crew(), card.cond_with) >= maxi(card.cond_count, 1)
+		"crew_all":
+			return Array(card.cond_with).all(func(key): return Remake.count_in(_ghost_crew(), [key]) >= maxi(card.cond_count, 1))
+		"front_with":
+			if card.cond_min_pos > 0 and at < card.cond_min_pos:
+				return false
+			return not living.is_empty() and _ghost_shadow(living[0]) != null and Remake.is_any(_ghost_shadow(living[0]), card.cond_with)
+		"self_moved":
+			return enemy in ghost_self_moved
+		"self_front":
+			return at == 0
+		"self_rear":
+			return at >= 0 and at == living.size() - 1
+		"two_poisoned":
+			return _living_mercs().filter(func(one): return one.get_status("poison") > 0).size() >= 2
+		"foe_ailing":
+			return _living_mercs().any(func(one): return one.get_status("poison") > 0 or one.get_status("weak") > 0)
+		"any_moved":
+			return ghost_moved.any(func(one): return not one.is_dead())
+		"advance_full":
+			return at >= maxi(card.forward_steps, 1)
+		"retreat_full":
+			return at >= 0 and living.size() - 1 - at >= maxi(card.back_steps, 1)
+		"lasting_n":
+			return ghost_lasting_count(enemy) >= maxi(card.cond_count, 1)
+		"three_users":
+			var users: Array = ghost_users_turn.duplicate()
+			if enemy not in users:
+				users.append(enemy)
+			return users.size() >= 3
+	return false
+
+# この番に札を使ったゴースト（three_users 用）
+var ghost_users_turn: Array = []
+
+
+# ゴーストの続く効果の数（lasting_n 用）。続く効果は、まだ働かせていない
+func ghost_lasting_count(_enemy: Object) -> int:
+	return 0
+
+
+# ③ ゴーストの札が働く直前：狙う相手が決まったので、札の条件を確かめて、数字・回数・状態異常を足す
+func _ghost_card_aim(enemy: Enemy, action: Dictionary, target: Combatant) -> Dictionary:
+	ghost_factor = 1.0
+	var path: String = action.get("card", "")
+	if path == "" or not ResourceLoader.exists(path):
+		return action
+	var card:= load(path) as CardData
+	var shadow:= _ghost_shadow(enemy)
+	if card == null or shadow == null:
+		return action
+	var aimed:= action.duplicate(true)
+	var met:= ghost_cond_met(card, enemy, target)
+	if aimed.has("damage"):
+		if met and card.cond_damage > 0:
+			aimed["damage"] = int(aimed["damage"]) + shadow.card_value(card, card.cond_damage)
+		if met and card.cond_hits > 0:
+			aimed["hits"] = card.cond_hits
+		if met and card.cond_percent > 0:
+			ghost_factor = card.cond_percent / 100.0
+		if card.piercing or (met and card.cond_pierce):
+			aimed["ghost_pierce"] = true
+	if met and not card.cond_statuses.is_empty():
+		var given: Dictionary = aimed.get("player_statuses", {})
+		for id in card.cond_statuses:
+			if Status.INFO.has(id):
+				given[id] = int(given.get(id, 0)) + maxi(card.st("cond_statuses", id, shadow.card_tier()), 1)
+		aimed["player_statuses"] = given
+	if met:
+		aimed["ghost_met"] = true
+	return aimed
+
+
+# ゴーストの札が届く自分の傭兵（自分の団と同じ：届く数＝前から何人目まで。どこでも狙える札は全員。
+# 「背後」の札は、背後を取れる相手も狙える）
+func ghost_pool(enemy: Enemy, card: CardData) -> Array:
+	var living:= _living_mercs()
+	var shadow:= _ghost_shadow(enemy)
+	if card.any_target or (shadow != null and card.damage > 0 and shadow.weapon_stat("any_reach") > 0):
+		return living
+	var reach: int = _card_reach(card, shadow) if shadow != null else card.reach
+	var pool: Array = living.slice(0, maxi(reach, 1))
+	if card.cond == "behind":
+		for merc in living:
+			if merc not in pool and ghost_cond_met(card, enemy, merc):
+				pool.append(merc)
+	return pool
+
+
+# ③ ゴーストが単体攻撃の札で狙う相手を選ぶ（届く相手の中で、一番よく効く相手。倒せる相手を優先）
+func _ghost_pick(enemy: Enemy, action: Dictionary, card: CardData) -> Merc:
+	var best: Merc = null
+	var best_score:= -1.0
+	for merc in ghost_pool(enemy, card):
+		var aimed:= _ghost_card_aim(enemy, action, merc)
+		var hit: float = _attack_damage(enemy, merc, int(aimed.get("damage", 0))) * float(aimed.get("hits", 1))
+		var through: float = hit if aimed.get("ghost_pierce", false) else maxf(hit - merc.block - merc.armor, 0.0)
+		var score: float = through + hit * 0.1 + aimed.get("player_statuses", {}).size() * 2.0
+		if through >= merc.hp:
+			score += 1000.0
+		if score > best_score:
+			best_score = score
+			best = merc
+	ghost_factor = 1.0
+	return best
+
+
+# ③ ゴーストの札が働いた後：次の札の条件（続けて使う・攻撃の後・初めて使う）のために覚える
+func _ghost_card_done(enemy: Enemy, action: Dictionary) -> void:
+	var path: String = action.get("card", "")
+	if path == "" or not ResourceLoader.exists(path):
+		return
+	var card:= load(path) as CardData
+	ghost_prev_user = enemy
+	ghost_last_attack = card.damage > 0
+	if card.card_name not in ghost_used_names:
+		ghost_used_names.append(card.card_name)
+	if enemy not in ghost_users_turn:
+		ghost_users_turn.append(enemy)
+
+
+# ゴーストの番の始まり・終わりに、この番だけの記録を消す
+func _ghost_turn_reset() -> void:
+	ghost_hit_turn = []
+	ghost_moved = []
+	ghost_self_moved = []
+	ghost_prev_user = null
+	ghost_last_attack = false
+	ghost_users_turn = []
+	ghost_factor = 1.0
 
 
 # 毎ターンのエネルギーの基本（自分の団と同じ値）
@@ -6485,6 +6739,7 @@ func end_turn() -> void:
 			await _enemy_turn(enemy, act_round >= 1)
 			if ghost_deck != null and not enemy.flinched:
 				ghost_deck.played(acting_action)
+				_ghost_card_done(enemy, acting_action)
 			if ghost_cards != null:
 				ghost_cards.discard(enemy)
 			enemy.mimic_action = {}
@@ -6507,6 +6762,7 @@ func end_turn() -> void:
 
 	if ghost_deck != null:
 		ghost_deck.end_turn()
+		_ghost_turn_reset()
 		if ghost_cards != null:
 			ghost_cards.end_turn(ghost_deck)
 
@@ -6687,6 +6943,19 @@ func _enemy_turn(enemy: Enemy, again: bool = false) -> void:
 
 	_path_cloak_cover(enemy, action, target)
 
+	# 相手の団（ゴースト）の札：狙う相手が決まったので、札の条件を確かめる（自分の団と同じ条件）
+	ghost_factor = 1.0
+	if _ghost_foe(enemy) and ghost_deck != null and action.has("card"):
+		var ghost_card:= load(String(action["card"])) as CardData
+		if ghost_card != null and action.has("damage") and not action.get("target_back", false) and target != null \
+				and enemy.called_by == null and enemy.lured_by == null and decoy == null:
+			var picked:= _ghost_pick(enemy, action, ghost_card)
+			var living_now:= _living_mercs()
+			if picked != null and picked in living_now:
+				enemy.target_position = living_now.find(picked)
+				target = _enemy_target(enemy)
+		action = _ghost_card_aim(enemy, action, target)
+
 	var fenced:= _fence_takes(enemy)
 
 	var fence_front:= fenced and _fence_front(enemy)
@@ -6760,8 +7029,12 @@ func _enemy_turn(enemy: Enemy, again: bool = false) -> void:
 
 			if at_fence:
 				target.outer_layers = guard_layers
+			force_pierce = action.get("ghost_pierce", false)
 			dealt = _enemy_strike(enemy, target, action, true)
+			force_pierce = false
 			target.outer_layers = []
+			if _ghost_foe(enemy) and target not in ghost_hit_turn:
+				ghost_hit_turn.append(target)
 
 			var fence_stopped: bool = at_fence and dealt == 0 and target.last_blocked + target.last_absorbed == 0
 			if at_fence:
@@ -6822,6 +7095,8 @@ func _enemy_turn(enemy: Enemy, again: bool = false) -> void:
 
 		var wedged: bool = (Supplies.stat("front_no_knockback") > 0 and _living_mercs().find(target) == 0) or (target is Merc and target.crown == "giant")
 		if action.get("knockback", false) and not negated and not wedged and not target.is_dead() and _move_merc(target, false):
+			if _ghost_foe(enemy) and target not in ghost_moved:
+				ghost_moved.append(target)
 			messages.append(L.t("battle.msg.knocked_back", { "display_name": MercTypes.shown_name(target.display_name) }))
 
 		if action.get("daze", false) and not negated and not target.is_dead():
@@ -7876,6 +8151,9 @@ func _attack_damage(attacker: Combatant, target: Combatant, base: int, vulnerabl
 		mul_factors.append(_path_times_343(attacker, target, card, steps))
 
 		mul_factors.append(damage_factor)
+
+	if ghost_factor != 1.0 and _ghost_foe(attacker):
+		mul_factors.append(_times(steps, L.t("battle.calc.condition"), ghost_factor, true))
 
 	if card != null and attacker.get_status("focus") > 0:
 		mul_factors.append(_times(steps, L.t("battle.calc.killing_stance"), 2.0, true, "", "focus"))
