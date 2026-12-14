@@ -235,3 +235,12 @@ ui2.friend.sample.fight,"見本の相手と戦う：{name}",Fight a sample compa
 ui2.friend.sample.cursed_blade,"呪いの剣の団",Company of the Cursed Blade
 ui2.friend.sample.owner,"見本",Sample
 ui2.friend.sample.hitokoto,"渇きは、まだ癒えない",The thirst is not yet quenched
+ui2.ghost.hand,"手札",Hand
+ui2.ghost.hand_hidden,"相手の手札は {n} 枚（中身は見えない）","The opponent holds {n} cards (hidden)"
+ui2.ghost.admin_head,"【管理者】相手の{turn}ターン目：{drawn}枚引いた（基本{base}枚）\nエネルギー {energy}　山札 {deck}　捨て札 {discard}　廃棄 {exhaust}\n混ぜ直し {reshuffles} 回　疲労 {fatigue} 枚\n手札（▶ はこの番に使う札）","[Admin] Opponent turn {turn}: drew {drawn} (base {base})\nEnergy {energy}  Deck {deck}  Discard {discard}  Exhausted {exhaust}\nReshuffles {reshuffles}  Fatigue {fatigue}\nHand (▶ = played this turn)"
+ui2.ghost.admin_top,"AIが試した並び（上位3つと点数）",AI's top 3 plays and scores
+ui2.ghost.admin_discard,"捨て札: {list}",Discard: {list}
+ui2.ghost.idle,"様子を見る",Watching
+ui2.ghost.admin_draw,"山札（順不同）: {list}",Deck (unordered): {list}
+ui2.ghost.reshuffle,"相手の団が山札を混ぜ直した（{reshuffles}回目・疲労が1枚増える）",The opposing company reshuffled its deck (#{reshuffles}; +1 Fatigue)
+ui2.ghost.exhausted_first,"相手の団が疲れ切った",The opposing company is exhausted

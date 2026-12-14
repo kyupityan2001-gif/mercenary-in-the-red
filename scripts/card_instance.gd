@@ -6,6 +6,8 @@ extends RefCounted
 var data: CardData
 
 var owner: Merc
+# 相手の団（ゴースト）の札のとき、その札を使う敵
+var foe: Object = null
 
 var held:= false
 

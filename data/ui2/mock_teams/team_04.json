@@ -1,0 +1,172 @@
+{
+ "team_name": "猟師の寄り合い",
+ "owner": "（運営の仮の相手）",
+ "line": "鹿より的が大きい",
+ "origin": "archers",
+ "difficulty": 0,
+ "cleared": null,
+ "source": "自動で作った仮の団（装備なし）",
+ "strength": "よわい",
+ "members": [
+  {
+   "name": "オットー",
+   "epithet": "",
+   "job": "archer",
+   "job_name": "弓兵",
+   "path": "bow",
+   "tier": 3,
+   "technique": "rapid",
+   "technique_name": "速射",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "take_cover",
+     "name": "身を伏せる"
+    },
+    {
+     "id": "nock",
+     "name": "矢をつがえる"
+    },
+    {
+     "id": "bw_draw_taut",
+     "name": "引き絞る"
+    },
+    {
+     "id": "tech_rapid_3",
+     "name": "速射"
+    },
+    {
+     "id": "volley",
+     "name": "連射"
+    },
+    {
+     "id": "bw_follow",
+     "name": "追い撃ち"
+    }
+   ]
+  },
+  {
+   "name": "エミル",
+   "epithet": "",
+   "job": "archer",
+   "job_name": "弓兵",
+   "path": "bow",
+   "tier": 3,
+   "technique": "arrow_rain",
+   "technique_name": "矢の雨",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "take_cover",
+     "name": "身を伏せる"
+    },
+    {
+     "id": "nock",
+     "name": "矢をつがえる"
+    },
+    {
+     "id": "bw_draw_taut",
+     "name": "引き絞る"
+    },
+    {
+     "id": "tech_arrow_rain_3",
+     "name": "矢の雨"
+    },
+    {
+     "id": "bw_rain",
+     "name": "降り注ぐ矢"
+    },
+    {
+     "id": "nock",
+     "name": "矢をつがえる"
+    }
+   ]
+  },
+  {
+   "name": "カール",
+   "epithet": "",
+   "job": "lookout",
+   "job_name": "物見",
+   "path": "sniper",
+   "tier": 3,
+   "technique": "one_arrow",
+   "technique_name": "一矢",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "take_cover",
+     "name": "身を伏せる"
+    },
+    {
+     "id": "mark",
+     "name": "目を付ける"
+    },
+    {
+     "id": "strong_draw",
+     "name": "強弓引き"
+    },
+    {
+     "id": "tech_one_arrow_3",
+     "name": "一矢"
+    },
+    {
+     "id": "sn_see_vital",
+     "name": "急所を見抜く"
+    },
+    {
+     "id": "steady_breath",
+     "name": "息を整える"
+    }
+   ]
+  },
+  {
+   "name": "トビアス",
+   "epithet": "",
+   "job": "footman",
+   "job_name": "歩兵",
+   "path": "shield",
+   "tier": 3,
+   "technique": "stand",
+   "technique_name": "仁王立ち",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "shield_block",
+     "name": "盾受け"
+    },
+    {
+     "id": "sh_shield_hit",
+     "name": "盾で打つ"
+    },
+    {
+     "id": "ready",
+     "name": "備え"
+    },
+    {
+     "id": "tech_stand_3",
+     "name": "仁王立ち"
+    },
+    {
+     "id": "iron_wall",
+     "name": "鉄壁"
+    },
+    {
+     "id": "sh_steady",
+     "name": "落ち着け"
+    }
+   ]
+  }
+ ],
+ "code_version": 1,
+ "game_version": "T1.4",
+ "relics": [],
+ "deck_size": 24
+}

@@ -1,0 +1,188 @@
+{
+ "team_name": "罠師の森",
+ "owner": "（運営の仮の相手）",
+ "line": "足もとに気をつけな",
+ "origin": "survivors",
+ "difficulty": 5,
+ "cleared": null,
+ "source": "自動で作った仮の団（装備なし）",
+ "strength": "ふつう",
+ "members": [
+  {
+   "name": "ウド",
+   "epithet": "",
+   "job": "en_rigger",
+   "job_name": "仕掛け人",
+   "path": "en_trap",
+   "tier": 4,
+   "technique": "en_bear_trap",
+   "technique_name": "虎挟み",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "en_timber",
+     "name": "材木を積む"
+    },
+    {
+     "id": "ent_jaws",
+     "name": "とらばさみ"
+    },
+    {
+     "id": "ent_drive",
+     "name": "追い込む"
+    },
+    {
+     "id": "tech_en_bear_trap_4",
+     "name": "虎挟み"
+    },
+    {
+     "id": "ent_pit",
+     "name": "落とし穴"
+    },
+    {
+     "id": "ent_lure",
+     "name": "誘い込み"
+    },
+    {
+     "id": "ent_snap_all",
+     "name": "一斉に弾く"
+    }
+   ]
+  },
+  {
+   "name": "ベンヤミン",
+   "epithet": "",
+   "job": "en_rigger",
+   "job_name": "仕掛け人",
+   "path": "en_trap",
+   "tier": 4,
+   "technique": "en_lure_in",
+   "technique_name": "引きずり込み",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "en_timber",
+     "name": "材木を積む"
+    },
+    {
+     "id": "ent_jaws",
+     "name": "とらばさみ"
+    },
+    {
+     "id": "ent_drive",
+     "name": "追い込む"
+    },
+    {
+     "id": "tech_en_lure_in_4",
+     "name": "引きずり込み"
+    },
+    {
+     "id": "ent_drive",
+     "name": "追い込む"
+    },
+    {
+     "id": "ent_needle",
+     "name": "毒針の罠"
+    },
+    {
+     "id": "ent_on_trap",
+     "name": "罠の上で"
+    }
+   ]
+  },
+  {
+   "name": "クララ",
+   "epithet": "",
+   "job": "crossbowman",
+   "job_name": "弩兵",
+   "path": "bow",
+   "tier": 4,
+   "technique": "arrow_rain",
+   "technique_name": "矢の雨",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "take_cover",
+     "name": "身を伏せる"
+    },
+    {
+     "id": "nock",
+     "name": "矢をつがえる"
+    },
+    {
+     "id": "bw_draw_taut",
+     "name": "引き絞る"
+    },
+    {
+     "id": "tech_arrow_rain_4",
+     "name": "矢の雨"
+    },
+    {
+     "id": "bw_rain",
+     "name": "降り注ぐ矢"
+    },
+    {
+     "id": "bw_follow",
+     "name": "追い撃ち"
+    },
+    {
+     "id": "volley",
+     "name": "連射"
+    }
+   ]
+  },
+  {
+   "name": "ロルフ",
+   "epithet": "",
+   "job": "man_at_arms",
+   "job_name": "重装歩兵",
+   "path": "shield",
+   "tier": 4,
+   "technique": "stand",
+   "technique_name": "仁王立ち",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "shield_block",
+     "name": "盾受け"
+    },
+    {
+     "id": "sh_shield_hit",
+     "name": "盾で打つ"
+    },
+    {
+     "id": "ready",
+     "name": "備え"
+    },
+    {
+     "id": "tech_stand_4",
+     "name": "仁王立ち"
+    },
+    {
+     "id": "iron_wall",
+     "name": "鉄壁"
+    },
+    {
+     "id": "sh_gate",
+     "name": "城門"
+    },
+    {
+     "id": "sh_steady",
+     "name": "落ち着け"
+    }
+   ]
+  }
+ ],
+ "code_version": 1,
+ "game_version": "T1.4",
+ "relics": [],
+ "deck_size": 28
+}

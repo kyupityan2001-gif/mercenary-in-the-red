@@ -1,0 +1,247 @@
+{
+ "team_name": "エクリプスキャノン",
+ "owner": "狭く浅いはやさん",
+ "line": "全てを破壊する",
+ "origin": "miners",
+ "difficulty": 0,
+ "cleared": "大地を巻く蛇を討った（黒旗団の襲来）",
+ "source": "スクショから。顔ぶれ・★・技・装備は確か。カードは読めなかったので推定",
+ "strength": "つよい",
+ "members": [
+  {
+   "name": "キリアン",
+   "epithet": "無傷の",
+   "job": "knight",
+   "job_name": "騎士",
+   "path": "shield",
+   "tier": 5,
+   "technique": "sh_cut_between",
+   "technique_name": "割って入る",
+   "weapon": "nameless_blade",
+   "armor": "ar_castellan_plate",
+   "perks": [],
+   "cards": [
+    {
+     "id": "shield_block",
+     "name": "盾受け"
+    },
+    {
+     "id": "sh_shield_hit",
+     "name": "盾で打つ"
+    },
+    {
+     "id": "ready",
+     "name": "備え"
+    },
+    {
+     "id": "tech_sh_cut_between_5",
+     "name": "割って入る"
+    },
+    {
+     "id": "sh_x_guard",
+     "name": "総身の守り"
+    },
+    {
+     "id": "iron_wall",
+     "name": "鉄壁"
+    },
+    {
+     "id": "sh_lend_shield",
+     "name": "盾を貸す"
+    },
+    {
+     "id": "sh_gate",
+     "name": "城門"
+    }
+   ]
+  },
+  {
+   "name": "ラスロ",
+   "epithet": "一番槍の",
+   "job": "en_powder_master",
+   "job_name": "火薬師",
+   "path": "en_powder",
+   "tier": 5,
+   "technique": "en_scorch",
+   "technique_name": "焦土",
+   "weapon": null,
+   "armor": "helm_and_leather",
+   "perks": [],
+   "cards": [
+    {
+     "id": "en_timber",
+     "name": "材木を積む"
+    },
+    {
+     "id": "enp_keg",
+     "name": "火薬樽"
+    },
+    {
+     "id": "enp_toss",
+     "name": "投げ火薬"
+    },
+    {
+     "id": "tech_en_scorch_5",
+     "name": "焦土"
+    },
+    {
+     "id": "enp_big_keg",
+     "name": "大樽"
+    },
+    {
+     "id": "enp_fuse",
+     "name": "導火線"
+    },
+    {
+     "id": "enp_repack",
+     "name": "詰め直し"
+    }
+   ]
+  },
+  {
+   "name": "ベルント",
+   "epithet": "大将首の",
+   "job": "en_powder_master",
+   "job_name": "火薬師",
+   "path": "en_powder",
+   "tier": 5,
+   "technique": "en_magazine",
+   "technique_name": "火薬庫",
+   "weapon": "guide_staff",
+   "armor": "keep_mail",
+   "perks": [],
+   "cards": [
+    {
+     "id": "en_timber",
+     "name": "材木を積む"
+    },
+    {
+     "id": "enp_keg",
+     "name": "火薬樽"
+    },
+    {
+     "id": "enp_toss",
+     "name": "投げ火薬"
+    },
+    {
+     "id": "tech_en_magazine_5",
+     "name": "火薬庫"
+    },
+    {
+     "id": "enp_chain",
+     "name": "連鎖爆発"
+    },
+    {
+     "id": "enp_scatter",
+     "name": "樽をばらまく"
+    },
+    {
+     "id": "enp_ready",
+     "name": "火薬の備え"
+    },
+    {
+     "id": "enp_fire_arrow",
+     "name": "火矢で点火"
+    }
+   ]
+  },
+  {
+   "name": "フェリクス",
+   "epithet": "古強者の",
+   "job": "en_powder_master",
+   "job_name": "火薬師",
+   "path": "en_powder",
+   "tier": 5,
+   "technique": "en_chain_blast",
+   "technique_name": "連鎖爆破",
+   "weapon": null,
+   "armor": "layered_tunic",
+   "perks": [],
+   "cards": [
+    {
+     "id": "en_timber",
+     "name": "材木を積む"
+    },
+    {
+     "id": "enp_keg",
+     "name": "火薬樽"
+    },
+    {
+     "id": "enp_toss",
+     "name": "投げ火薬"
+    },
+    {
+     "id": "tech_en_chain_blast_5",
+     "name": "連鎖爆破"
+    },
+    {
+     "id": "enp_big_keg",
+     "name": "大樽"
+    },
+    {
+     "id": "enp_fuse",
+     "name": "導火線"
+    },
+    {
+     "id": "enp_bomb",
+     "name": "焙烙玉"
+    },
+    {
+     "id": "enp_x_all",
+     "name": "ありったけの火薬"
+    }
+   ]
+  },
+  {
+   "name": "レムベルト",
+   "epithet": "早業の",
+   "job": "en_powder_master",
+   "job_name": "火薬師",
+   "path": "en_powder",
+   "tier": 5,
+   "technique": "en_magazine",
+   "technique_name": "火薬庫",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "en_timber",
+     "name": "材木を積む"
+    },
+    {
+     "id": "enp_keg",
+     "name": "火薬樽"
+    },
+    {
+     "id": "enp_toss",
+     "name": "投げ火薬"
+    },
+    {
+     "id": "tech_en_magazine_5",
+     "name": "火薬庫"
+    },
+    {
+     "id": "enp_repack",
+     "name": "詰め直し"
+    },
+    {
+     "id": "enp_scatter",
+     "name": "樽をばらまく"
+    },
+    {
+     "id": "enp_bomb",
+     "name": "焙烙玉"
+    },
+    {
+     "id": "enp_fuse",
+     "name": "導火線"
+    }
+   ]
+  }
+ ],
+ "code_version": 1,
+ "game_version": "T1.4",
+ "relics": [],
+ "deck_size": 39
+}

@@ -1,0 +1,227 @@
+{
+ "team_name": "赤い覆面",
+ "owner": "（運営の仮の相手）",
+ "line": "いただくものはいただく",
+ "origin": "thieves",
+ "difficulty": 5,
+ "cleared": null,
+ "source": "自動で作った仮の団（装備なし）",
+ "strength": "ふつう",
+ "members": [
+  {
+   "name": "ディルク",
+   "epithet": "",
+   "job": "rg_assassin",
+   "job_name": "刺客",
+   "path": "rg_dagger",
+   "tier": 4,
+   "technique": "rg_backstab",
+   "technique_name": "背刺し",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "rg_sidestep",
+     "name": "身をひるがえす"
+    },
+    {
+     "id": "rgd_seek_vitals",
+     "name": "急所を探る"
+    },
+    {
+     "id": "rgd_creep",
+     "name": "忍び寄る"
+    },
+    {
+     "id": "tech_rg_backstab_4",
+     "name": "背刺し"
+    },
+    {
+     "id": "rgd_take_back",
+     "name": "背中を取る"
+    },
+    {
+     "id": "rgd_twin_blades",
+     "name": "二枚刃"
+    },
+    {
+     "id": "rgd_low",
+     "name": "身を低く"
+    }
+   ]
+  },
+  {
+   "name": "ノラ",
+   "epithet": "",
+   "job": "rg_burglar",
+   "job_name": "盗賊",
+   "path": "rg_thief",
+   "tier": 4,
+   "technique": "rg_snatch",
+   "technique_name": "掠め取り",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "rg_sidestep",
+     "name": "身をひるがえす"
+    },
+    {
+     "id": "rgt_skim",
+     "name": "かすめ取る"
+    },
+    {
+     "id": "rgt_frisk",
+     "name": "懐を探る"
+    },
+    {
+     "id": "tech_rg_snatch_4",
+     "name": "掠め取り"
+    },
+    {
+     "id": "rgt_trick",
+     "name": "手品"
+    },
+    {
+     "id": "rgt_x_grab",
+     "name": "掻っ攫う"
+    },
+    {
+     "id": "rgt_ruse",
+     "name": "小細工"
+    }
+   ]
+  },
+  {
+   "name": "ザシャ",
+   "epithet": "",
+   "job": "rg_venom_hand",
+   "job_name": "毒手",
+   "path": "rg_venom",
+   "tier": 4,
+   "technique": "rg_corrode",
+   "technique_name": "腐蝕",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "rg_sidestep",
+     "name": "身をひるがえす"
+    },
+    {
+     "id": "rgv_coated_blade",
+     "name": "毒を塗った刃"
+    },
+    {
+     "id": "rgv_vial_throw",
+     "name": "毒の小瓶を投げる"
+    },
+    {
+     "id": "tech_rg_corrode_4",
+     "name": "腐蝕"
+    },
+    {
+     "id": "rgv_slowly",
+     "name": "じわじわ"
+    },
+    {
+     "id": "rgv_grip",
+     "name": "毒手の握り"
+    },
+    {
+     "id": "rgv_numb_needle",
+     "name": "しびれ針"
+    }
+   ]
+  },
+  {
+   "name": "マルテ",
+   "epithet": "",
+   "job": "man_at_arms",
+   "job_name": "重装歩兵",
+   "path": "shield",
+   "tier": 4,
+   "technique": "sh_cut_between",
+   "technique_name": "割って入る",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "shield_block",
+     "name": "盾受け"
+    },
+    {
+     "id": "sh_shield_hit",
+     "name": "盾で打つ"
+    },
+    {
+     "id": "ready",
+     "name": "備え"
+    },
+    {
+     "id": "tech_sh_cut_between_4",
+     "name": "割って入る"
+    },
+    {
+     "id": "iron_wall",
+     "name": "鉄壁"
+    },
+    {
+     "id": "sh_lend_shield",
+     "name": "盾を貸す"
+    },
+    {
+     "id": "sh_entrust",
+     "name": "守りを託す"
+    }
+   ]
+  },
+  {
+   "name": "イルゼ",
+   "epithet": "",
+   "job": "archer",
+   "job_name": "弓兵",
+   "path": "bow",
+   "tier": 3,
+   "technique": "quick_draw",
+   "technique_name": "矢継ぎ早",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "take_cover",
+     "name": "身を伏せる"
+    },
+    {
+     "id": "nock",
+     "name": "矢をつがえる"
+    },
+    {
+     "id": "bw_draw_taut",
+     "name": "引き絞る"
+    },
+    {
+     "id": "tech_quick_draw_3",
+     "name": "矢継ぎ早"
+    },
+    {
+     "id": "quick_shot",
+     "name": "早撃ち"
+    },
+    {
+     "id": "bw_archer_guard",
+     "name": "射手の守り"
+    }
+   ]
+  }
+ ],
+ "code_version": 1,
+ "game_version": "T1.4",
+ "relics": [],
+ "deck_size": 34
+}

@@ -128,7 +128,10 @@ static func team_code(team_view: Dictionary, relics: Array) -> String:
 		"v": CODE_VERSION, "game": Transfer.game_version(),
 		"team": {
 			"name": String(team_view.get("name", "")), "origin": String(team_view.get("origin", "survivors")), "difficulty": int(team_view.get("difficulty", 0)),
-			"owner": String(prof.get("owner", "")), "hitokoto": String(prof.get("hitokoto", "")), "emblem": int(prof.get("emblem", 0)),
+			# 仮の対戦相手（MockTeams）は、その団の団長名とひとことのまま
+			"owner": String(team_view.get("owner", "")) if team_view.get("mock", false) else String(prof.get("owner", "")),
+			"hitokoto": String(team_view.get("hitokoto", "")) if team_view.get("mock", false) else String(prof.get("hitokoto", "")),
+			"emblem": int(prof.get("emblem", 0)),
 			"members": members, "relics": BetData.pick_relics(String(team_view.get("id", team_view.get("name", ""))), Array(team_view.get("relics", [])) + Array(team_view.get("supplies", [])), int(BetData.cfg("relic_max", 3))),
 		},
 	}
@@ -186,9 +189,15 @@ static func _cards_changed(pack: Dictionary) -> bool:
 static func mirror_members(team_view: Dictionary) -> Array:
 	var list: Array = []
 	for member in team_view.get("members", []).slice(0, Mirror.MAX_MEMBERS):
-		var one:= Mirror.member_from(member)
+		var one:= Mirror.member_from(member, true)
 		var merc:= BetData.merc_of(member)
 		one["max_hp"] = maxi(merc.max_hp, 1)
+		# 本当の山札（相手は、ここから手札を引いて使う）
+		var deck: Array = []
+		for card_path in merc.cards:
+			for n in int(merc.cards[card_path]):
+				deck.append(String(card_path))
+		one["deck"] = deck
 		list.append(one)
 	return list
 

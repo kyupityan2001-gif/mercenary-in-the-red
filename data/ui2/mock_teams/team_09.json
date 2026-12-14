@@ -1,0 +1,247 @@
+{
+ "team_name": "斧と血",
+ "owner": "（運営の仮の相手）",
+ "line": "血が騒ぐ",
+ "origin": "deserters",
+ "difficulty": 15,
+ "cleared": null,
+ "source": "自動で作った仮の団（装備なし）",
+ "strength": "つよい",
+ "members": [
+  {
+   "name": "ブルーノ",
+   "epithet": "",
+   "job": "berserker",
+   "job_name": "狂戦士",
+   "path": "axe",
+   "tier": 5,
+   "technique": "ax_berserk",
+   "technique_name": "狂化",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "shield_block",
+     "name": "盾受け"
+    },
+    {
+     "id": "ax_strip",
+     "name": "鎧剥ぎ"
+    },
+    {
+     "id": "ax_weapon_hit",
+     "name": "武器を叩く"
+    },
+    {
+     "id": "tech_ax_berserk_5",
+     "name": "狂化"
+    },
+    {
+     "id": "ax_reckless",
+     "name": "捨て身の一撃"
+    },
+    {
+     "id": "crushing_blow",
+     "name": "叩き潰し"
+    },
+    {
+     "id": "ax_behead",
+     "name": "首落とし"
+    },
+    {
+     "id": "ax_bind_wounds",
+     "name": "傷を縛る"
+    }
+   ]
+  },
+  {
+   "name": "ラインハルト",
+   "epithet": "",
+   "job": "berserker",
+   "job_name": "狂戦士",
+   "path": "axe",
+   "tier": 5,
+   "technique": "ax_whirl",
+   "technique_name": "旋風斧",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "shield_block",
+     "name": "盾受け"
+    },
+    {
+     "id": "ax_strip",
+     "name": "鎧剥ぎ"
+    },
+    {
+     "id": "ax_weapon_hit",
+     "name": "武器を叩く"
+    },
+    {
+     "id": "tech_ax_whirl_5",
+     "name": "旋風斧"
+    },
+    {
+     "id": "ax_sweep",
+     "name": "薙ぎ払う斧"
+    },
+    {
+     "id": "smash",
+     "name": "粉砕"
+    },
+    {
+     "id": "war_cry",
+     "name": "雄叫び"
+    },
+    {
+     "id": "ax_strip",
+     "name": "鎧剥ぎ"
+    }
+   ]
+  },
+  {
+   "name": "ユリアン",
+   "epithet": "",
+   "job": "sword_master",
+   "job_name": "剣豪",
+   "path": "sword",
+   "tier": 5,
+   "technique": "sw_dancing_blade",
+   "technique_name": "舞う刃",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "shield_block",
+     "name": "盾受け"
+    },
+    {
+     "id": "sw_rend",
+     "name": "裂く"
+    },
+    {
+     "id": "sw_parry_cut",
+     "name": "切り払い"
+    },
+    {
+     "id": "tech_sw_dancing_blade_5",
+     "name": "舞う刃"
+    },
+    {
+     "id": "double_slash",
+     "name": "二連斬り"
+    },
+    {
+     "id": "sw_x_flurry",
+     "name": "斬り立てる"
+    },
+    {
+     "id": "riposte",
+     "name": "返す刀"
+    },
+    {
+     "id": "sw_cut_down",
+     "name": "斬り伏せる"
+    }
+   ]
+  },
+  {
+   "name": "フランツ",
+   "epithet": "",
+   "job": "standard_bearer",
+   "job_name": "軍旗兵",
+   "path": "banner",
+   "tier": 4,
+   "technique": "war_cry",
+   "technique_name": "鬨を上げる",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "brace",
+     "name": "身構え"
+    },
+    {
+     "id": "command",
+     "name": "号令"
+    },
+    {
+     "id": "bn_shout",
+     "name": "声を張る"
+    },
+    {
+     "id": "tech_war_cry_4",
+     "name": "鬨を上げる"
+    },
+    {
+     "id": "bn_all_out",
+     "name": "総掛かりの声"
+    },
+    {
+     "id": "command",
+     "name": "号令"
+    },
+    {
+     "id": "bn_shout",
+     "name": "声を張る"
+    }
+   ]
+  },
+  {
+   "name": "エーリヒ",
+   "epithet": "",
+   "job": "knight",
+   "job_name": "騎士",
+   "path": "shield",
+   "tier": 5,
+   "technique": "shield_strike",
+   "technique_name": "盾当て",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "shield_block",
+     "name": "盾受け"
+    },
+    {
+     "id": "sh_shield_hit",
+     "name": "盾で打つ"
+    },
+    {
+     "id": "ready",
+     "name": "備え"
+    },
+    {
+     "id": "tech_shield_strike_5",
+     "name": "盾当て"
+    },
+    {
+     "id": "iron_wall",
+     "name": "鉄壁"
+    },
+    {
+     "id": "sh_x_guard",
+     "name": "総身の守り"
+    },
+    {
+     "id": "sh_over_shield",
+     "name": "盾越しの一撃"
+    },
+    {
+     "id": "sh_entrust",
+     "name": "守りを託す"
+    }
+   ]
+  }
+ ],
+ "code_version": 1,
+ "game_version": "T1.4",
+ "relics": [],
+ "deck_size": 39
+}

@@ -6,9 +6,9 @@ extends Control
 #   ③ 予告が働く：名札が表向きの札に戻って大きくなり、使う傭兵が少し前に踏み出す。働いたら札は捨て札へ飛ぶ
 # 札が名札に変わり、名札が札に戻る動きで、「手札のこの札が、この予告になった」を文字なしで見せる。
 #
-# 今の相手は、札から行動を作った仮のゴースト（Mirror）で、本当の山札・手札はまだ持っていない。
-# そのため、引くのは「この番に使う札」の枚数だけ（使わない札を見せると、無い手札をあるように見せてしまう）。
-# 本当の手札を持つゴーストができたら、deal に手札を渡せば、使わない札は裏向きのまま扇に残る。
+# 相手が団の写し（友人戦など）のときは、本当の山札・手札（GhostDeck）を持つ。手札は5枚引き、使わない札は裏向きのまま
+# 右の「相手の手札」に置く（管理者モードでは、押すと中身と、AIが試した並びの上位3つが見られる）。
+# 賭け試合の仮の相手（遠征の敵の型）は手札を持たないので、使う札の枚数だけ引く。
 #
 # 時間（秒）は演出の速さの設定（Settings.ghost_speed）と、③のあいだに画面を押したときの早送りで縮む。
 
@@ -34,8 +34,13 @@ var deck_pile: Control
 var discard_pile: Control
 var discard_count:= 0
 var hurried:= false
-# 敵 → 名札
+# 敵 → 名札の並び（予告の順）
 var tags:= {}
+var hand_pile: Control
+var held: Array = []
+var deck_ref: GhostDeck = null
+# ③ で表向きになっている札（敵 → 札）
+var shown_now:= {}
 
 
 static func speed() -> float:
@@ -76,6 +81,19 @@ func _make_piles() -> void:
 	discard_label.name = "DiscardLabel"
 	discard_label.position = Vector2(-12, SMALL.y)
 	discard_pile.add_child(discard_label)
+	hand_pile = Control.new()
+	hand_pile.name = "GhostHand"
+	hand_pile.size = Vector2(SMALL.x + 30, SMALL.y + 18)
+	hand_pile.position = Vector2(view.x - SMALL.x - 34, 290)
+	hand_pile.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(hand_pile)
+	var hand_label:= _caption(L.t("ui2.ghost.hand"))
+	hand_label.name = "HandLabel"
+	hand_label.position = Vector2(0, SMALL.y * 0.7 + 2)
+	hand_pile.add_child(hand_label)
+	hand_pile.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed:
+			_show_hand())
 
 
 func _caption(text: String) -> Label:
@@ -108,15 +126,19 @@ func _back_card(card_size: Vector2) -> Control:
 # ------------------------------------------------------------ ① 札を引いて、使う札を名札にする
 
 # plays: [{ "enemy": Enemy, "card": 札のパス（無ければ ""）, "label": 名前 }, ...]（予告の順）
-func deal(plays: Array) -> void:
+func deal(plays: Array, deck: GhostDeck = null) -> void:
 	hurried = false
+	deck_ref = deck
 	_clear_tags()
-	if plays.is_empty():
+	var count:= plays.size()
+	if deck != null:
+		count = deck.piles.hand.size()
+		_update_counts()
+	if count == 0:
 		return
 	var view:= get_viewport_rect().size
 	var fan_center:= Vector2(view.x * 0.62, 205)
 	var fan: Array = []
-	var count:= plays.size()
 	# 山札から1枚ずつ、裏向きの扇へ
 	for i in count:
 		var card:= _back_card(SMALL)
@@ -132,12 +154,16 @@ func deal(plays: Array) -> void:
 		await get_tree().create_timer(_time(DRAW_TIME)).timeout
 	await get_tree().create_timer(_time(DRAW_TIME) * 2.0).timeout
 	# 使う札が抜け出して頭上へ飛び、小さくなって名札になる
-	for i in count:
+	var used_slots: Array = []
+	for i in plays.size():
 		var play: Dictionary = plays[i]
-		var card: Control = fan[i]
+		var slot: int = int(play.get("slot", i))
+		used_slots.append(slot)
+		var card: Control = fan[clampi(slot, 0, fan.size() - 1)]
 		var tag:= _make_tag(play, i + 1)
 		add_child(tag)
-		var spot:= _tag_spot(play["enemy"], tag)
+		var stacked: Array = tags.get(play["enemy"], [])
+		var spot:= _tag_spot(play["enemy"], tag) + Vector2(0, stacked.reduce(func(total, one): return total + one.size.y + 2.0, 0.0))
 		tag.position = spot
 		tag.modulate.a = 0.0
 		var tween:= create_tween().set_parallel()
@@ -148,7 +174,20 @@ func deal(plays: Array) -> void:
 		card.queue_free()
 		var show:= create_tween()
 		show.tween_property(tag, "modulate:a", 1.0, _time(TAG_TIME) * 0.4)
-		tags[play["enemy"]] = tag
+		stacked.append(tag)
+		tags[play["enemy"]] = stacked
+	# 使わない札は、裏向きのまま「相手の手札」へ
+	for i in fan.size():
+		if i in used_slots:
+			continue
+		var card: Control = fan[i]
+		held.append(card)
+		var goal:= hand_pile.position + Vector2((held.size() - 1) * 5.0, 0)
+		var tween:= create_tween().set_parallel()
+		tween.tween_property(card, "position", goal, _time(TAG_TIME)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+		tween.tween_property(card, "rotation", 0.0, _time(TAG_TIME))
+		tween.tween_property(card, "scale", Vector2(0.7, 0.7), _time(TAG_TIME))
+	_update_counts()
 	sync()
 
 
@@ -234,11 +273,14 @@ func _tag_spot(enemy: Object, tag: Control) -> Vector2:
 # 予告が消えた（怯み・倒れたなど）札は、名札に線を引いて暗くする
 func sync() -> void:
 	for enemy in tags.keys():
-		var tag: Control = tags[enemy]
-		if not is_instance_valid(tag):
-			tags.erase(enemy)
-			continue
 		var gone: bool = enemy.is_dead() or enemy.flinched or ("asleep" in enemy and enemy.asleep)
+		for tag in tags[enemy]:
+			_strike(tag, gone)
+
+
+func _strike(tag: Control, gone: bool) -> void:
+		if not is_instance_valid(tag) or not tag.has_meta("text"):
+			return
 		var label: Label = tag.get_meta("text")
 		if gone and not tag.has_meta("struck"):
 			tag.set_meta("struck", true)
@@ -252,9 +294,10 @@ func sync() -> void:
 
 
 func _clear_tags() -> void:
-	for tag in tags.values():
-		if is_instance_valid(tag):
-			tag.queue_free()
+	for list in tags.values():
+		for tag in list:
+			if is_instance_valid(tag):
+				tag.queue_free()
 	tags = {}
 
 
@@ -262,10 +305,12 @@ func _clear_tags() -> void:
 
 # 名札が表向きの札に戻って大きくなり、使う傭兵が少し前に踏み出す
 func reveal(enemy: Object) -> void:
-	if not tags.has(enemy) or not is_instance_valid(tags[enemy]):
+	var list: Array = tags.get(enemy, [])
+	if list.is_empty():
 		return
-	var tag: Control = tags[enemy]
-	tags.erase(enemy)
+	var tag: Control = list.pop_front()
+	if not is_instance_valid(tag):
+		return
 	if tag.has_meta("struck"):
 		tag.queue_free()
 		return
@@ -284,15 +329,15 @@ func reveal(enemy: Object) -> void:
 	_step_forward(enemy)
 	await get_tree().create_timer(_time(SHOW_TIME)).timeout
 	shown.set_meta("done", true)
-	tags[enemy] = shown
+	shown_now[enemy] = shown
 
 
 # 働いたあと：札は捨て札へ飛ぶ
 func discard(enemy: Object) -> void:
-	if not tags.has(enemy) or not is_instance_valid(tags[enemy]):
+	if not shown_now.has(enemy) or not is_instance_valid(shown_now[enemy]):
 		return
-	var shown: Control = tags[enemy]
-	tags.erase(enemy)
+	var shown: Control = shown_now[enemy]
+	shown_now.erase(enemy)
 	if not shown.has_meta("done"):
 		shown.queue_free()
 		return
@@ -302,10 +347,7 @@ func discard(enemy: Object) -> void:
 	fly.chain().tween_callback(func():
 		shown.queue_free()
 		discard_count += 1
-		discard_pile.modulate.a = 1.0
-		var label: Label = discard_pile.get_node_or_null("DiscardLabel")
-		if label != null:
-			label.text = "%s %d" % [L.t("ui2.ghost.discard"), discard_count])
+		_update_counts())
 
 
 func _face_card(play: Dictionary, tier: int) -> Control:
@@ -373,3 +415,86 @@ func hurry() -> void:
 
 func phase_over() -> void:
 	hurried = false
+
+
+# ③ の終わり：使わなかった手札も捨て札へ
+func end_turn(deck: GhostDeck = null) -> void:
+	_clear_tags()
+	for card in held:
+		if not is_instance_valid(card):
+			continue
+		var fly:= create_tween().set_parallel()
+		fly.tween_property(card, "position", discard_pile.position, _time(DRAW_TIME) * 3.0)
+		fly.tween_property(card, "scale", Vector2.ONE, _time(DRAW_TIME) * 3.0)
+		fly.chain().tween_callback(card.queue_free)
+	held = []
+	if deck != null:
+		deck_ref = deck
+	_update_counts()
+
+
+# 山札・捨て札・手札の枚数
+func _update_counts() -> void:
+	if deck_ref != null:
+		discard_count = deck_ref.piles.discard_pile.size()
+	var deck_label: Label = deck_pile.get_child(0) if deck_pile.get_child_count() > 0 else null
+	if deck_label != null and deck_ref != null:
+		deck_label.text = "%s %d" % [L.t("ui2.ghost.deck"), deck_ref.piles.draw_pile.size()]
+	discard_pile.modulate.a = 1.0 if discard_count > 0 else 0.55
+	var label: Label = discard_pile.get_node_or_null("DiscardLabel")
+	if label != null:
+		label.text = "%s %d" % [L.t("ui2.ghost.discard"), discard_count]
+	var hand_label: Label = hand_pile.get_node_or_null("HandLabel") if hand_pile != null else null
+	if hand_label != null:
+		hand_label.text = "%s %d" % [L.t("ui2.ghost.hand"), held.size()]
+	if hand_pile != null:
+		hand_pile.visible = deck_ref != null
+
+
+# 相手の手札を押したとき。ふつうは枚数だけ。管理者モードでは、手札・山札・捨て札の中身と、AIが試した並びの上位3つ
+func _show_hand() -> void:
+	var old:= get_node_or_null("GhostHandList")
+	if old != null:
+		old.queue_free()
+		return
+	if deck_ref == null:
+		return
+	var lines: PackedStringArray = []
+	if not Admin.on:
+		lines.append(L.t("ui2.ghost.hand_hidden", { "n": held.size() }))
+	else:
+		lines.append(L.t("ui2.ghost.admin_head", { "energy": deck_ref.planned_energy, "deck": deck_ref.piles.draw_pile.size(), "discard": deck_ref.piles.discard_pile.size(), "exhaust": deck_ref.piles.exhaust_pile.size(), "reshuffles": deck_ref.piles.reshuffles, "fatigue": deck_ref.fatigue_count(),
+			"turn": deck_ref.turns, "drawn": deck_ref.drawn_log.back() if not deck_ref.drawn_log.is_empty() else 0, "base": battle.base_hand_size() if battle.has_method("base_hand_size") else 5 }))
+		for line in deck_ref.hand_lines():
+			lines.append("%s %s（%s）" % ["▶" if line["used"] else "・", line["name"], line["owner"]])
+		lines.append(L.t("ui2.ghost.admin_top"))
+		for i in deck_ref.top.size():
+			var one: Dictionary = deck_ref.top[i]
+			lines.append("%d. %s　%s" % [i + 1, "＋".join(PackedStringArray(one["names"])) if not one["names"].is_empty() else L.t("ui2.ghost.idle"), str(one["score"])])
+		lines.append(L.t("ui2.ghost.admin_discard", { "list": "、".join(PackedStringArray(deck_ref.pile_names(deck_ref.piles.discard_pile))) }))
+		var draw_names: Array = deck_ref.pile_names(deck_ref.piles.draw_pile)
+		draw_names.sort()
+		lines.append(L.t("ui2.ghost.admin_draw", { "list": "、".join(PackedStringArray(draw_names)) }))
+	var panel:= PanelContainer.new()
+	panel.name = "GhostHandList"
+	var style:= StyleBoxFlat.new()
+	style.bg_color = Color(0.1, 0.08, 0.12, 0.95)
+	style.border_color = BACK_RIM
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(6)
+	style.set_content_margin_all(10)
+	panel.add_theme_stylebox_override("panel", style)
+	var label:= Label.new()
+	label.text = "\n".join(lines)
+	label.add_theme_font_size_override("font_size", 14)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.custom_minimum_size.x = 380
+	panel.add_child(label)
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	panel.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed:
+			panel.queue_free())
+	add_child(panel)
+	panel.size = panel.get_combined_minimum_size()
+	var view:= get_viewport_rect().size
+	panel.position = Vector2(view.x - panel.size.x - 60, 150)

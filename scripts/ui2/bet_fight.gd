@@ -14,15 +14,11 @@ static var wake_guard:= {}
 
 static func start(opp: Dictionary, tree: SceneTree) -> bool:
 	var team_view:= BetData.team(String(BetData.run().get("team", "")))
-	if team_view.is_empty() or opp.get("members", []).is_empty():
+	# 相手は、仮の対戦相手の団（山札・手札を持つゴースト）。前の「遠征の敵の型」の相手は使わない
+	var theirs:= MockTeams.find(String(opp.get("mock_id", "")))
+	if team_view.is_empty() or theirs.is_empty():
 		return false
-	var types: Array = []
-	for one in opp.get("members", []):
-		var type_id:= String(one)
-		if EnemyTypes.TYPES.has(type_id):
-			types.append(type_id)
-	if types.is_empty():
-		return false
+	var foes:= FriendData.mirror_members(theirs)
 	Battle.new_run(String(team_view["origin"]), int(team_view["difficulty"]))
 	var mult:= int(BetData.cfg("hp_multiplier", 3))
 	var party: Array[Merc] = []
@@ -40,10 +36,13 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 	Battle.party = party
 	Tally.enroll(party, true)
 	wake_guard = {}
-	Run.contract = { "name": L.t("ui2.bet.title"), "faction": EnemyTypes.TYPES[types[0]].get("faction", ""), "encounter": types,
-		"skulls": Contracts.NORMAL, "reward": 0, "merit": 0, "weapons": {}, "drops": {},
+	var encounter:= []
+	for one in foes:
+		encounter.append(Mirror.TYPE_ID)
+	Run.contract = { "name": L.t("ui2.bet.title"), "faction": EnemyTypes.TYPES[Mirror.TYPE_ID].get("faction", ""), "encounter": encounter,
+		"skulls": Contracts.NORMAL, "reward": 0, "merit": 0, "weapons": {}, "drops": {}, "mirror": foes,
 		"bet2": { "pay": int(opp.get("pay", 0)), "hp_mult": mult, "wins": BetData.wins(), "fight": BetData.run().get("results", []).size() + 1,
-			"team": String(opp.get("team", "")) } }
+			"team": String(opp.get("team", "")), "mock_id": String(theirs["id"]) } }
 	Run.camp_state = {}
 	Run.place = "battle"
 	BetData.run()["phase"] = "arena"
@@ -52,8 +51,8 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 	return true
 
 
-# 友人戦：友人の団（団の写しコードから読んだもの）と戦う。相手は鏡の団（札から行動を作った敵）として出す（仮。
-# 札を自分と同じ計算で使うゴーストは、まだ作っていない）。HP は両方とも満タンから。金も名声も動かない。
+# 友人戦：友人の団（団の写しコードから読んだもの）と戦う。相手は山札・手札を持つゴースト（GhostDeck）。
+# HP は両方とも満タンから。金も名声も動かない。
 static func start_friend(mine: Dictionary, theirs: Dictionary, tree: SceneTree) -> bool:
 	var foes:= FriendData.mirror_members(theirs)
 	if mine.get("members", []).is_empty() or foes.is_empty():

@@ -171,7 +171,7 @@ static func pick_relics(key: String, own: Array, count: int = 3) -> Array:
 	while picked.size() < count and not pool.is_empty():
 		picked.append(pool.pop_at(rng.randi_range(0, pool.size() - 1)))
 	if picked.size() < count:
-		var rest: Array = Supplies.SUPPLIES.keys().filter(func(id): return not Supplies.is_curse(String(id)) and String(id) not in picked)
+		var rest: Array = Supplies.SUPPLIES.keys().filter(func(id): return not Supplies.is_curse(String(id)) and not String(id).begins_with("origin_") and String(id) not in picked)
 		rest.sort()
 		while picked.size() < count and not rest.is_empty():
 			picked.append(rest.pop_at(rng.randi_range(0, rest.size() - 1)))
@@ -295,7 +295,7 @@ const WEAKER:= ["weak", "slightly_weak"]
 
 
 static func opponents() -> Array:
-	var all: Array = mock().get("opponents", [])
+	var all: Array = mock_offers()
 	var next_fight: int = run().get("results", []).size() + 1
 	var milestone: bool = next_fight in cfg("milestone_only_even_or_stronger", [])
 	var shown: Array = []
@@ -306,6 +306,26 @@ static func opponents() -> Array:
 		opp["pay"] = payout(String(opp.get("strength", "even")), wins() + 1)
 		shown.append(opp)
 	return shown
+
+
+# 三択の相手：仮の対戦相手（MockTeams、指示文 5-4）から、弱め・五分・強めを1つずつ。勝ち数と試合の数を種にする。
+# 数が足りないうちは、同じ団が何度出てもよい。王者の盾は三択には出さない（ランキング1位の仮想の相手）。
+static func mock_offers() -> Array:
+	var teams: Array = MockTeams.all().filter(func(view): return not view.get("champion", false))
+	if teams.is_empty():
+		return mock().get("opponents", [])
+	var rng:= RandomNumberGenerator.new()
+	rng.seed = hash([wins(), run().get("results", []).size(), String(run().get("team", ""))])
+	var groups:= [["weak", "slightly_weak"], ["even"], ["slightly_strong", "strong"]]
+	var offers: Array = []
+	for group in groups:
+		var pool: Array = teams.filter(func(view): return String(view["strength"]) in group)
+		if pool.is_empty():
+			pool = teams
+		var view: Dictionary = pool[rng.randi_range(0, pool.size() - 1)]
+		offers.append({ "team": view["name"], "owner": view["owner"], "hitokoto": view["hitokoto"], "strength": view["strength"],
+			"difficulty": view["difficulty"], "members": view["members"].map(func(m): return String(m["type_id"])), "mock_id": view["id"] })
+	return offers
 
 
 # n勝目に勝ったときの配当 ＝（base ＋ step×n）× 相手の強さの倍率。round_to 金単位で丸める。

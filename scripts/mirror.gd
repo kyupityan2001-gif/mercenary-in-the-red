@@ -71,7 +71,8 @@ static func from_summary(summary: Dictionary, index: int = 0) -> Dictionary:
 
 
 
-static func member_from(entry: Dictionary) -> Dictionary:
+# ghost: 相手が山札・手札を持つゴースト（賭け試合・友人戦）のとき。前の「傭兵ごとに毎ターン1つ行動」の並び（pattern_for）は作らない
+static func member_from(entry: Dictionary, ghost: bool = false) -> Dictionary:
 	var merc:= _restore(entry)
 	var line: String = merc.line()
 	var born_armor: int = int(MercTypes.TYPES[merc.type_id].get("armor", 0)) + merc.bonus_armor
@@ -84,7 +85,7 @@ static func member_from(entry: Dictionary) -> Dictionary:
 		"image": Notables.image_path(merc.notable, MercTypes.image_path(merc.type_id, merc.look)),
 		"max_hp": maxi(merc.max_hp * HP_PERCENT / 100, 1), "armor": born_armor,
 		"reach": Enemy.REVENANT_REACH.get(line, 1),
-		"pattern": pattern_for(merc), "gear": gear,
+		"pattern": [{ "label": "ui2.ghost.idle", "ghost_idle": true }] if ghost else pattern_for(merc), "gear": gear,
 		"path": Paths.path_name(merc.path) if merc.path != "" else "", "technique": Techniques.technique_name(merc.technique) if merc.technique != "" else "",
 	}
 
@@ -108,7 +109,12 @@ static func _restore(entry: Dictionary) -> Merc:
 
 
 
+# 前の「傭兵ごとに毎ターン1つ行動」の並びを作った回数（賭け試合・友人戦で 0 のままか確かめる）
+static var old_ai_calls:= 0
+
+
 static func pattern_for(merc: Merc) -> Array:
+	old_ai_calls += 1
 	var attacks:= []
 	var guards:= []
 	for path in merc.cards:
@@ -175,7 +181,7 @@ static func action_from(card: CardData, tier: int) -> Dictionary:
 				action[statuses[field]] = {}
 			action[statuses[field]][id] = maxi(card.st(field, id, tier), 1)
 
-	if action.size() == 1:
+	if action.size() <= 2:
 		action["block"] = 3 + tier * 2
 	return action
 

@@ -1,0 +1,180 @@
+class_name MockTeams
+extends RefCounted
+# 仮の対戦相手（指示文 5-4。サーバーができるまで）。data/ui2/mock_teams/team_*.json を読み、団の写しと同じ形の団にする。
+# - 札は id で書いてある。今の版で id が変わった札は置き換え、replaced に残す（報告用）
+# - 遺物（3つ）・★4／★5で選んだ効果・仕込みは空なので、団の系統に合うものを入れる
+# - 装備のない団（自動で作った団）には、★に見合う装備を入れる（団の名前を種にした乱数なので、いつも同じ）
+# - 傭兵の札は、JSON の札の並びとまったく同じになるよう、覚えた札（learned）と抜いた札（pruned）で合わせる
+
+const DIR:= "res://data/ui2/mock_teams/"
+const STRENGTH:= { "よわい": "weak", "ふつう": "even", "すこしつよい": "slightly_strong", "つよい": "strong", "とてもつよい": "strong" }
+# 系統ごとに持たせる遺物（備品）の候補
+const LINE_RELICS:= {
+	"盾": ["shield_rack", "layered_shield", "unbeaten_shield", "iron_discipline"],
+	"槍": ["spear_rack", "pike_bundle", "war_drum", "first_spear_flag"],
+	"弓": ["quiver_bundle", "piercing_head", "second_arrow", "old_spyglass"],
+	"工兵": ["spare_timber", "spare_powder", "trap_parts", "powder_cart", "abatis"],
+	"ならず者": ["poison_pot", "lockpick_ring", "black_cloak", "venom_bracelet"],
+	"斧": ["whetstone_box", "maul_head", "veteran_oath"],
+	"剣": ["whetstone_box", "master_blade", "drill_manual"],
+}
+
+static var _cache: Array = []
+static var replaced: Array = []
+
+
+static func all() -> Array:
+	if _cache.is_empty():
+		replaced = []
+		var files: Array = Array(DirAccess.get_files_at(DIR)).filter(func(file): return String(file).ends_with(".json") or String(file).ends_with(".json.remap"))
+		files = files.map(func(file): return String(file).trim_suffix(".remap"))
+		files.sort()
+		for file in files:
+			var view:= _load(DIR + String(file))
+			if not view.is_empty():
+				_cache.append(view)
+	return _cache
+
+
+static func find(id: String) -> Dictionary:
+	for view in all():
+		if String(view["id"]) == id:
+			return view
+	return {}
+
+
+# 王者の盾（ランキング1位の仮想の相手）
+static func champion() -> Dictionary:
+	for view in all():
+		if view.get("champion", false):
+			return view
+	return {}
+
+
+static func _load(path: String) -> Dictionary:
+	var text:= FileAccess.get_file_as_string(path)
+	var raw: Variant = JSON.parse_string(text)
+	if not raw is Dictionary:
+		push_error("仮の対戦相手を読めない: " + path)
+		return {}
+	var id:= "m" + path.get_file().get_basename().trim_prefix("team_")
+	var rng:= RandomNumberGenerator.new()
+	rng.seed = hash(id)
+	var members: Array = []
+	var lines: Array = []
+	for one in raw.get("members", []):
+		var merc:= _merc(one, rng, String(raw.get("team_name", "")))
+		if merc == null:
+			continue
+		lines.append(merc.line())
+		members.append({ "name": merc.called(), "type_id": merc.type_id, "tier": merc.tier, "pack": SaveGame.pack_merc(merc) })
+	var strength_text:= String(raw.get("strength", "ふつう"))
+	var strength:= "even"
+	for key in STRENGTH:
+		if strength_text.begins_with(key):
+			strength = STRENGTH[key]
+	var origin:= String(raw.get("origin", "")) if raw.get("origin") != null else ""
+	if not Origins.ORIGINS.has(origin):
+		origin = "survivors"
+	return {
+		"id": id, "name": String(raw.get("team_name", id)), "owner": String(raw.get("owner", "")), "hitokoto": String(raw.get("line", "")),
+		"origin": origin, "difficulty": int(raw.get("difficulty", 0)) if raw.get("difficulty") != null else 0,
+		"strength": strength, "champion": strength_text.contains("とてもつよい"),
+		"members": members, "relics": _relics(id, lines, rng), "emblem": 0, "stats": {}, "game": String(raw.get("game_version", "")),
+		"mock": true,
+	}
+
+
+static func _merc(one: Dictionary, rng: RandomNumberGenerator, team: String) -> Merc:
+	var type_id:= String(one.get("job", ""))
+	if not MercTypes.TYPES.has(type_id):
+		replaced.append("%s: 職 %s が無い" % [team, type_id])
+		return null
+	var merc:= Merc.new(type_id, String(one.get("name", "")))
+	var epithet_text:= String(one.get("epithet", ""))
+	if epithet_text != "":
+		for epithet_id in Epithets.EPITHETS:
+			if Epithets.epithet_name(epithet_id) == epithet_text:
+				merc.epithet = epithet_id
+				break
+	var path_id:= String(one.get("path", ""))
+	if path_id != "" and Paths.PATHS.has(path_id):
+		merc.path = path_id
+	var technique:= String(one.get("technique", ""))
+	if technique != "" and Techniques.TECHNIQUES.has(technique):
+		merc.technique = technique
+	elif technique != "":
+		replaced.append("%s: 技 %s が無い" % [team, technique])
+	# ★4・★5で選んだ効果（空なら、道の効果から★に見合う数）
+	var perks: Array = one.get("perks", [])
+	if perks.is_empty() and merc.path != "":
+		var offer: Array = Paths.info(merc.path).get("perks", [])
+		perks = offer.slice(0, mini(Paths.perks_due(merc.tier), offer.size()))
+	merc.perks = perks.duplicate()
+	# 装備（無ければ★に見合うもの）
+	var weapon:= String(one.get("weapon", "")) if one.get("weapon") != null else ""
+	var armor:= String(one.get("armor", "")) if one.get("armor") != null else ""
+	var auto_gear:= weapon == "" and armor == ""
+	if auto_gear:
+		seed(rng.randi())
+		weapon = Equipment.roll_weapon(merc.line(), merc.tier)
+		armor = Equipment.roll_slot(Equipment.ARMOR, merc.tier)
+	for gear_id in [weapon, armor]:
+		if gear_id != "" and Equipment.ITEMS.has(gear_id):
+			merc.equip(gear_id)
+		elif gear_id != "":
+			replaced.append("%s: 装備 %s が無い" % [team, gear_id])
+	merc.refresh_cards()
+	# 札を JSON の並びに合わせる
+	var want: Array = []
+	for card in one.get("cards", []):
+		var card_id:= String(card.get("id", ""))
+		var now_id:= Remake.current_id(card_id)
+		if now_id != card_id:
+			replaced.append("%s: 札 %s（%s）→ %s" % [team, card_id, card.get("name", ""), now_id])
+		if not ResourceLoader.exists(Paths.card_path(now_id)):
+			replaced.append("%s: 札 %s（%s）が無いので外した" % [team, card_id, card.get("name", "")])
+			continue
+		want.append(Paths.card_path(now_id))
+	var have: Dictionary = merc.cards.duplicate()
+	for card_path in want:
+		if int(have.get(card_path, 0)) > 0:
+			have[card_path] -= 1
+		else:
+			merc.learned.append(String(card_path).get_file().get_basename())
+	for card_path in have:
+		for n in int(have[card_path]):
+			merc.pruned.append(card_path)
+	merc.refresh_cards()
+	merc.hp = merc.max_hp
+	return merc
+
+
+static func _relics(id: String, lines: Array, rng: RandomNumberGenerator) -> Array:
+	var pool: Array = []
+	for line in lines:
+		for relic in LINE_RELICS.get(line, []):
+			if Supplies.SUPPLIES.has(relic) and not Supplies.is_curse(relic) and relic not in pool:
+				pool.append(relic)
+	# 系統の候補から3つ（団の名前を種にした乱数）。足りなければ備品全体から
+	var picked: Array = []
+	while picked.size() < 3 and not pool.is_empty():
+		picked.append(pool.pop_at(rng.randi_range(0, pool.size() - 1)))
+	if picked.size() < 3:
+		for one in BetData.pick_relics(id, []):
+			if picked.size() < 3 and one not in picked:
+				picked.append(one)
+	return picked
+
+
+# この団の札の並び（確かめ用）：傭兵ごとの札のパス
+static func deck_of(view: Dictionary) -> Array:
+	var list: Array = []
+	for member in view.get("members", []):
+		var merc:= BetData.merc_of(member)
+		var cards: Array = []
+		for card_path in merc.cards:
+			for n in int(merc.cards[card_path]):
+				cards.append(card_path)
+		list.append(cards)
+	return list

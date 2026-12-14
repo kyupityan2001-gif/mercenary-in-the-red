@@ -330,6 +330,8 @@ var belly_turn:= 0
 var enemy_phase:= false
 # 賭け試合・友人戦で、相手が札を引いて使う仕草を出す層
 var ghost_cards: GhostCards = null
+# 相手の団の山札・手札（友人戦など、相手が団の写しのとき）
+var ghost_deck: GhostDeck = null
 
 var assist_index:= 0
 var assist_names: PackedStringArray = []
@@ -2430,7 +2432,7 @@ func _start_battle() -> void:
 			if Effects.enabled:
 				fx.banner(enemy.display_name, Enemy.REVENANT_TINT, 34, 0.3, 1.4)
 
-	if contract.has("mirror") and not contract.get("bet2", {}).get("friend", false):
+	if contract.has("mirror") and not contract.has("bet2"):
 		message_label.text = Mirror.short_heading()
 		if Effects.enabled:
 			fx.banner(L.t("battle.fx.mirror"), Color(0.75, 0.8, 0.95), 34, 0.3, 1.4)
@@ -2489,6 +2491,24 @@ func _ghost_deal() -> void:
 	if ghost_cards == null or battle_over:
 		return
 	var plays: Array = []
+	if ghost_deck == null and contract.has("mirror") and contract.has("bet2"):
+		var members: Array = contract["mirror"]
+		ghost_deck = GhostDeck.make(self, members, enemies.slice(0, members.size()))
+	if ghost_deck != null:
+		# 本当の手札から、この番に使う札を決める
+		ghost_deck.begin_turn(_living_mercs())
+		for enemy in ghost_deck.owners:
+			if enemy.is_dead():
+				continue
+			var acts:= ghost_deck.actions_for(enemy)
+			enemy.pattern = acts if not acts.is_empty() else [{ "label": L.t("ui2.ghost.idle"), "ghost_idle": true }]
+			enemy.turn_index = 0
+		for play in ghost_deck.plan:
+			var card: CardData = play["card"].data
+			plays.append({ "enemy": play["card"].foe, "card": card.resource_path, "label": card.shown_name(), "slot": int(play["slot"]) })
+		_refresh_ui()
+		ghost_cards.deal(plays, ghost_deck)
+		return
 	for enemy in enemies:
 		if enemy.is_dead() or enemy.flinched or enemy.hostage:
 			continue
@@ -2808,33 +2828,37 @@ func is_fatigue(instance: CardInstance) -> bool:
 
 
 
-func fatigue_share(extra: CardInstance = null) -> Vector2i:
-	var all: Array = hand + draw_pile + discard_pile
+# side: 札の置き場の持ち主。自分の団は self（この戦闘）、相手の団は CardPiles。引く・混ぜ直す・疲労は、どちらも同じ処理を使う
+func fatigue_share(extra: CardInstance = null, side: Object = self) -> Vector2i:
+	var all: Array = side.hand + side.draw_pile + side.discard_pile
 	if extra != null:
 		all.append(extra)
 	return Vector2i(all.filter(func(instance): return is_fatigue(instance)).size(), all.size())
 
 
 
-func is_exhausted(extra: CardInstance = null) -> bool:
-	var share:= fatigue_share(extra)
+func is_exhausted(extra: CardInstance = null, side: Object = self) -> bool:
+	var share:= fatigue_share(extra, side)
 	return share.y > 0 and share.x * 100 >= share.y * EXHAUST_PERCENT
 
 
 
-func exhaust_amount() -> int:
-	return EXHAUST_BASE + maxi(reshuffles - maxi(exhaust_start, 0), 0) * EXHAUST_GROW
+func exhaust_amount(side: Object = self) -> int:
+	return EXHAUST_BASE + maxi(side.reshuffles - maxi(side.exhaust_start, 0), 0) * EXHAUST_GROW
 
 
 
-func _on_fatigue_drawn(drawn: CardInstance) -> void:
-	if not is_fatigue(drawn) or not is_exhausted():
+func _on_fatigue_drawn(drawn: CardInstance, side: Object = self) -> void:
+	if not is_fatigue(drawn) or not is_exhausted(null, side):
 		return
-	if exhaust_start < 0:
-		exhaust_start = reshuffles
-		message_label.text = L.t("battle.msg.exhausted_first")
-		_log(message_label.text, "", true)
-	exhaust_pending += exhaust_amount()
+	if side.exhaust_start < 0:
+		side.exhaust_start = side.reshuffles
+		if side == self:
+			message_label.text = L.t("battle.msg.exhausted_first")
+			_log(message_label.text, "", true)
+		else:
+			_log(L.t("ui2.ghost.exhausted_first"), "", true)
+	side.exhaust_pending += exhaust_amount(side)
 
 
 
@@ -2859,38 +2883,48 @@ var last_burned: Array[String] = []
 var hand_full_depth:= 0
 
 
-func _draw_cards_inner(count: int) -> void:
+func _draw_cards_inner(count: int, side: Object = self) -> void:
 	var after_shuffle:= 0
+	var mine: bool = side == self
 	for i in count:
-		if draw_pile.is_empty():
-			if discard_pile.is_empty():
+		if side.draw_pile.is_empty():
+			if side.discard_pile.is_empty():
 				return
 
 
-			draw_pile = discard_pile
-			discard_pile = []
-			reshuffles += 1
-			_log(L.t("battle.log.reshuffle", { "reshuffles": reshuffles }))
+			side.draw_pile = side.discard_pile
+			side.discard_pile = [] as Array[CardInstance]
+			side.reshuffles += 1
+			if mine:
+				_log(L.t("battle.log.reshuffle", { "reshuffles": reshuffles }))
+			else:
+				_log(L.t("ui2.ghost.reshuffle", { "reshuffles": side.reshuffles }))
 
 
-			if Supplies.stat("shuffle_draw") > 0 and _once_supply("shuffle_draw"):
+			if mine and Supplies.stat("shuffle_draw") > 0 and _once_supply("shuffle_draw"):
 				after_shuffle += Supplies.stat("shuffle_draw")
 				_flash_supply("shuffle_draw")
 
-			if reshuffles == 1 and Supplies.stat("first_shuffle_free") > 0:
+			if mine and reshuffles == 1 and Supplies.stat("first_shuffle_free") > 0:
 				_flash_supply("first_shuffle_free")
-			elif reshuffles % maxi(Origins.stat(Run.origin, "fatigue_every", 1), 1) == 0:
-				draw_pile.append(CardInstance.new(load(FATIGUE_CARD) as CardData))
-			BattleSeed.shuffle(draw_pile)
-		var drawn: CardInstance = draw_pile.pop_back()
+			elif not mine or reshuffles % maxi(Origins.stat(Run.origin, "fatigue_every", 1), 1) == 0:
+				side.draw_pile.append(CardInstance.new(load(FATIGUE_CARD) as CardData))
+			BattleSeed.shuffle(side.draw_pile)
+		var drawn: CardInstance = side.draw_pile.pop_back()
 
 
 		var was_fatigue:= is_fatigue(drawn)
-		if hand.size() >= MAX_HAND:
-			discard_pile.append(drawn)
-			last_burned.append(drawn.data.shown_name())
+		if side.hand.size() >= MAX_HAND:
+			side.discard_pile.append(drawn)
+			if mine:
+				last_burned.append(drawn.data.shown_name())
 			if was_fatigue:
-				_on_fatigue_drawn(drawn)
+				_on_fatigue_drawn(drawn, side)
+			continue
+		if not mine:
+			side.hand.append(drawn)
+			if was_fatigue:
+				_on_fatigue_drawn(drawn, side)
 			continue
 
 		if drawn.data.unplayable and not drawn.data.scar and not donkey_used and Supplies.stat("redraw_fatigue") > 0:
@@ -2906,6 +2940,21 @@ func _draw_cards_inner(count: int) -> void:
 			_on_fatigue_drawn(drawn)
 	if after_shuffle > 0:
 		_draw_cards_inner(after_shuffle)
+
+
+# 相手の団（ゴースト）が札を引く。引く・混ぜ直す・疲労は、自分の団と同じ処理
+func ghost_draw(piles: CardPiles, count: int) -> void:
+	_draw_cards_inner(count, piles)
+
+
+# 毎ターンのエネルギーの基本（自分の団と同じ値）
+func base_energy() -> int:
+	return MAX_ENERGY
+
+
+# 毎ターンの手札の枚数の基本（自分の団と同じ値）
+func base_hand_size() -> int:
+	return HAND_SIZE
 
 
 
@@ -6390,8 +6439,15 @@ func end_turn() -> void:
 			continue
 
 		var act_rounds:= 2 if _acts_twice(enemy) else 1
+		# 相手が団の写しなら、この番に決めた札の数だけ動く
+		if ghost_deck != null and enemy in ghost_deck.owners:
+			act_rounds = maxi(enemy.pattern.size(), 1)
+		elif contract.has("bet2"):
+			# 賭け試合・友人戦で、山札を持たない敵が動いた（前の「1人1つの行動」のAI。起きてはいけない）
+			Mirror.old_ai_calls += 1
+			push_error("賭け試合で、山札を持たない敵が動いた: " + enemy.display_name)
 		for act_round in act_rounds:
-			if act_round == 1:
+			if act_round >= 1:
 				if enemy.is_dead() or enemy.flinched or battle_over:
 					break
 
@@ -6399,9 +6455,12 @@ func end_turn() -> void:
 			var enemy_before:= _snap()
 			var enemy_did: String = L.t("battle.skip.staggered") if enemy.flinched else L.t("battle.sep.comma").join(EnemyTypes.describe_action(_action_of(enemy)))
 			strike_log = []
-			if ghost_cards != null and act_round == 0 and not enemy.flinched:
+			var acting_action:= _action_of(enemy)
+			if ghost_cards != null and (act_round == 0 or ghost_deck != null) and not enemy.flinched:
 				await ghost_cards.reveal(enemy)
-			await _enemy_turn(enemy, act_round == 1)
+			await _enemy_turn(enemy, act_round >= 1)
+			if ghost_deck != null and not enemy.flinched:
+				ghost_deck.played(acting_action)
 			if ghost_cards != null:
 				ghost_cards.discard(enemy)
 			enemy.mimic_action = {}
@@ -6414,13 +6473,18 @@ func end_turn() -> void:
 				enemy_skip_notes.erase(enemy)
 
 			var strike_text:= "" if strike_log.is_empty() else L.t("battle.log.strike_note", { "join": L.t("battle.sep.comma").join(strike_log) })
-			_log_changes("%s: %s%s%s" % [enemy.display_name, L.t("battle.log.second") if act_round == 1 else "", enemy_did, strike_text], enemy_before)
+			_log_changes("%s: %s%s%s" % [enemy.display_name, L.t("battle.log.second") if act_round >= 1 else "", enemy_did, strike_text], enemy_before)
 			_resolve_deaths()
 			_refresh_ui()
 			if battle_over:
 				return
 			await _pause(enemies.size() >= QUICK_TURN_ENEMIES)
 
+
+	if ghost_deck != null:
+		ghost_deck.end_turn()
+		if ghost_cards != null:
+			ghost_cards.end_turn(ghost_deck)
 
 	_horde_refill()
 

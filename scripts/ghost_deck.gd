@@ -1,0 +1,268 @@
+class_name GhostDeck
+extends RefCounted
+# 相手の団（ゴースト）の山札・手札・エネルギー（賭け試合・友人戦）。指示文の段階1。
+#   ① 自分の番の前に、相手は山札から手札（5枚）を引き、エネルギーを3にして、使う札と順番を決める
+#      使う札のエネルギーは、決めた時点で使ったことにする
+#   ② 自分の番：決めた札が予告として見える
+#   ③ 相手の番：決めた札が順番どおりに働き、捨て札へ（【消える】札は廃棄へ）。使わなかった手札は ③ の終わりに捨て札へ
+# 団の全員の札を1つの山札にして、戦闘の種付きの乱数（BattleSeed）で混ぜる。
+# 引く・混ぜ直す・疲労・エネルギーの基本は、自分の団と同じ処理（battle.gd の ghost_draw → _draw_cards_inner）を使う。
+#
+# 札が働くときの中身は、今は札から作った行動（Mirror.action_from）。自分の団とまったく同じ計算で使う仕組み（3-1）は、まだ。
+
+# 試す並びの数の上限（超えたら、点の高い途中経過だけ残して先を試す）
+const SEARCH_LIMIT:= 2000
+const BEAM:= 64
+
+# 点数の重み（設定データ bet.ghost_ai で上書きできる）
+const WEIGHTS:= {
+	"damage": 1.0, "kill": 12.0, "block": 0.7, "status": 2.0, "buff": 2.5,
+	"draw": 3.0, "energy": 4.0, "self_hp_floor": 0.3,
+}
+
+var battle: Node
+var piles:= CardPiles.new()
+var owners: Array = []
+# この番に使う札（予告の順）: [{ "card": CardInstance, "slot": 手札の何枚目 }]
+var plan: Array = []
+# AIが試した並びの上位3つ（管理者モード用）
+var top: Array = []
+var planned_energy:= 0
+var next_bonus_energy:= 0
+var next_extra_draw:= 0
+var turns:= 0
+# 毎ターン引いた枚数と、引くはずだった枚数（基本5枚＋前の番の「札を引く」札の分）。確かめ用
+var drawn_log: Array = []
+var wanted_log: Array = []
+var weights:= WEIGHTS.duplicate()
+
+
+# members: 鏡の団の並び（"deck" に札のパスの並び）。enemies: 戦場の敵（同じ順）
+static func make(host: Node, members: Array, enemies: Array) -> GhostDeck:
+	var deck:= GhostDeck.new()
+	deck.battle = host
+	var custom: Variant = BetData.cfg("ghost_ai", {})
+	if custom is Dictionary:
+		for key in custom:
+			if deck.weights.has(key):
+				deck.weights[key] = float(custom[key])
+	for i in mini(members.size(), enemies.size()):
+		deck.owners.append(enemies[i])
+		for card_path in members[i].get("deck", []):
+			if ResourceLoader.exists(String(card_path)):
+				var instance:= CardInstance.new(load(String(card_path)) as CardData)
+				instance.foe = enemies[i]
+				deck.piles.draw_pile.append(instance)
+	BattleSeed.shuffle(deck.piles.draw_pile)
+	return deck
+
+
+func owner_of(instance: CardInstance) -> Object:
+	return instance.foe
+
+
+func _alive(owner: Object) -> bool:
+	return owner != null and not owner.is_dead()
+
+
+# ① 手札を引いて、使う札と順番を決める。foes: 自分の団（狙われる側）の生きている傭兵
+func begin_turn(foes: Array) -> void:
+	turns += 1
+	# 倒れた傭兵の札は、使う者がいないので山から抜く（疲労は残す）
+	for list in [piles.draw_pile, piles.discard_pile]:
+		for instance in list.duplicate():
+			if instance.foe != null and not _alive(instance.foe):
+				list.erase(instance)
+	var before:= piles.hand.size()
+	var wanted: int = battle.base_hand_size() + next_extra_draw
+	battle.ghost_draw(piles, wanted)
+	drawn_log.append(piles.hand.size() - before)
+	wanted_log.append(wanted)
+	piles.energy = battle.base_energy() + next_bonus_energy
+	next_extra_draw = 0
+	next_bonus_energy = 0
+	_choose(foes)
+	# 使う札のエネルギーは、①で決めた時点で使ったことにする
+	planned_energy = piles.energy
+	for play in plan:
+		piles.energy -= _cost(play["card"].data, piles.energy)
+
+
+func _usable(instance: CardInstance) -> bool:
+	var owner:= owner_of(instance)
+	if instance.data == null or instance.data.unplayable or not _alive(owner):
+		return false
+	if owner.flinched or ("hostage" in owner and owner.hostage) or ("asleep" in owner and owner.asleep):
+		return false
+	return true
+
+
+func _cost(card: CardData, left: int) -> int:
+	return left if card.cost < 0 else card.cost
+
+
+# 手札から、エネルギーの範囲で使える札の組を全部試し、点の一番高い組を選ぶ
+func _choose(foes: Array) -> void:
+	plan = []
+	top = []
+	var hand:= piles.hand
+	var usable: Array = []
+	for i in hand.size():
+		if _usable(hand[i]):
+			usable.append(i)
+	var values:= {}
+	for i in usable:
+		values[i] = _value(hand[i], foes)
+	var results: Array = []
+	var frontier: Array = [{ "picked": [], "left": piles.energy, "score": 0.0, "next": 0 }]
+	var tried:= 0
+	while not frontier.is_empty():
+		var grown: Array = []
+		for state in frontier:
+			results.append(state)
+			for k in range(int(state["next"]), usable.size()):
+				var index: int = usable[k]
+				var card: CardData = hand[index].data
+				var cost:= _cost(card, int(state["left"]))
+				if cost > int(state["left"]) or (card.cost < 0 and int(state["left"]) <= 0):
+					continue
+				var picked: Array = state["picked"].duplicate()
+				picked.append(index)
+				grown.append({ "picked": picked, "left": int(state["left"]) - cost, "score": float(state["score"]) + float(values[index]), "next": k + 1 })
+				tried += 1
+		if tried > SEARCH_LIMIT and grown.size() > BEAM:
+			grown.sort_custom(func(a, b): return a["score"] > b["score"])
+			grown = grown.slice(0, BEAM)
+		frontier = grown
+	results.sort_custom(func(a, b): return a["score"] > b["score"] if a["score"] != b["score"] else a["picked"].size() < b["picked"].size())
+	for state in results.slice(0, 3):
+		top.append({ "names": state["picked"].map(func(i): return hand[i].data.shown_name()), "score": snappedf(float(state["score"]), 0.1) })
+	if results.is_empty() or float(results[0]["score"]) <= 0.0:
+		return
+	var chosen: Array = results[0]["picked"].duplicate()
+	chosen.sort_custom(func(a, b):
+		var ra:= _order_rank(hand[a].data)
+		var rb:= _order_rank(hand[b].data)
+		return ra < rb if ra != rb else a < b)
+	for index in chosen:
+		plan.append({ "slot": index, "card": hand[index] })
+
+
+# 働く順番：強化 → 弱らせる → 攻撃 → 守り（強化の後の攻撃は、強化が入った数字になる）
+func _order_rank(card: CardData) -> int:
+	if card.damage <= 0 and (not card.allies_statuses.is_empty() or not card.self_statuses.is_empty()) and card.block + card.block_self + card.block_all + card.block_front == 0:
+		return 0
+	if card.damage <= 0 and (not card.enemy_statuses.is_empty() or not card.all_enemy_statuses.is_empty()):
+		return 1
+	if card.damage > 0:
+		return 2
+	return 3
+
+
+# 札1枚の点数（今の盤面で、だいたいどれだけ得か）
+func _value(instance: CardInstance, foes: Array) -> float:
+	var card:= instance.data
+	var owner:= owner_of(instance)
+	if card.hp_cost > 0 and owner.hp - card.hp_cost < owner.max_hp * float(weights["self_hp_floor"]):
+		return -1000.0
+	var action:= Mirror.action_from(card, int(owner.tier))
+	var score:= 0.0
+	var targets:= maxi(foes.size(), 1)
+	var weakest:= 99999
+	for foe in foes:
+		weakest = mini(weakest, int(foe.hp) + int(foe.block))
+	if action.has("damage"):
+		var hit: int = int(action["damage"]) * int(action.get("hits", 1))
+		score += hit * float(weights["damage"])
+		if hit >= weakest:
+			score += float(weights["kill"])
+	if action.has("damage_all"):
+		score += int(action["damage_all"]) * targets * float(weights["damage"])
+	# 守りは、次に受けそうなダメージまでを数える（相手の傭兵1人あたり 6 と見込む）
+	var incoming:= 6 * targets
+	if action.has("block"):
+		score += mini(int(action["block"]), incoming) * float(weights["block"])
+	if action.has("allies_block"):
+		score += mini(int(action["allies_block"]) * _living_owners(), incoming) * float(weights["block"])
+	for id in action.get("player_statuses", {}):
+		score += int(action["player_statuses"][id]) * float(weights["status"])
+	for id in action.get("all_statuses", {}):
+		score += int(action["all_statuses"][id]) * targets * float(weights["status"])
+	for key in ["self_statuses", "allies_statuses"]:
+		for id in action.get(key, {}):
+			score += int(action[key][id]) * float(weights["buff"]) * (_living_owners() if key == "allies_statuses" else 1)
+	# 札を引く・エネルギーを増やす札は、次の番に増える分を前払いで見込む
+	score += (card.draw + card.once_draw) * float(weights["draw"])
+	score += (card.energy_gain + card.next_energy) * float(weights["energy"])
+	return score
+
+
+func _living_owners() -> int:
+	return owners.filter(func(owner): return _alive(owner)).size()
+
+
+# その敵がこの番に使う行動の並び（予告の順）
+func actions_for(enemy: Object) -> Array:
+	var list: Array = []
+	for play in plan:
+		var instance: CardInstance = play["card"]
+		if owner_of(instance) != enemy:
+			continue
+		var card:= instance.data
+		var action:= Mirror.action_from(card, int(enemy.tier))
+		# 札を引く・エネルギーを増やすだけの札は、守りに置き換えず「次の番の支度」として働く
+		if card.damage <= 0 and card.block + card.block_self + card.block_all + card.block_front == 0 and (card.draw + card.once_draw + card.energy_gain + card.next_energy) > 0 \
+				and not action.has("player_statuses") and not action.has("self_statuses") and not action.has("allies_statuses") and not action.has("all_statuses"):
+			action = { "label": card.shown_name(), "card": card.resource_path, "ghost_prep": true }
+		action["ghost_slot"] = int(play["slot"])
+		list.append(action)
+	return list
+
+
+# この番に使う札が、すべて手札の中にあるか（確かめ用）
+func plan_in_hand() -> bool:
+	return plan.all(func(play): return piles.hand.has(play["card"]))
+
+
+# ③ 札が働いたとき：使った札は捨て札へ（【消える】札は廃棄へ）。引く札・エネルギーの札は、次の番に効く
+func played(action: Dictionary) -> void:
+	var slot:= int(action.get("ghost_slot", -1))
+	var instance: CardInstance = null
+	for play in plan:
+		if int(play["slot"]) == slot:
+			instance = play["card"]
+	if instance == null or not piles.hand.has(instance):
+		return
+	var card:= instance.data
+	next_extra_draw += card.draw + card.once_draw
+	next_bonus_energy += card.energy_gain + card.next_energy
+	piles.hand.erase(instance)
+	if card.exhaust:
+		piles.exhaust_pile.append(instance)
+	else:
+		piles.discard_pile.append(instance)
+
+
+# ③ の終わり：使わなかった手札（予告が消えた札も）を捨て札へ
+func end_turn() -> void:
+	for instance in piles.hand:
+		piles.discard_pile.append(instance)
+	piles.hand.clear()
+	plan = []
+
+
+func hand_lines() -> Array:
+	var lines: Array = []
+	for instance in piles.hand:
+		var used:= plan.any(func(play): return play["card"] == instance)
+		var owner:= owner_of(instance)
+		lines.append({ "name": instance.data.shown_name(), "owner": String(owner.display_name) if owner != null else "", "used": used })
+	return lines
+
+
+func pile_names(list: Array) -> Array:
+	return list.map(func(instance): return instance.data.shown_name())
+
+
+func fatigue_count() -> int:
+	return battle.fatigue_share(null, piles).x
