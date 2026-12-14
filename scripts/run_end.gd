@@ -299,7 +299,14 @@ static func record_kind(summary: Dictionary) -> String:
 
 static func view_of_record(summary: Dictionary) -> Dictionary:
 	if summary.get("end_view") is Dictionary and int(summary["end_view"].get("version", 0)) >= 1:
-		return summary["end_view"]
+		var kept: Dictionary = summary["end_view"]
+		# 出自と難しさを持っていない古い記録は、挑戦のまとめから補う
+		if kept.get("kit") is Dictionary and not kept["kit"].has("origin") and summary.has("origin"):
+			kept = kept.duplicate()
+			kept["kit"] = kept["kit"].duplicate()
+			kept["kit"]["origin"] = String(summary.get("origin", ""))
+			kept["kit"]["difficulty"] = int(summary.get("difficulty", 0))
+		return kept
 	var kind:= record_kind(summary)
 	var title:= L.t("battle.result.wiped")
 	match kind:
@@ -1581,7 +1588,7 @@ static func capture_kit(mercs: Array) -> Dictionary:
 				entry["hit"] = merc.card_damage(card) + merc.weapon_stat("damage") + merc.bonus_damage if card.damage > 0 else -1
 				entry["crown"] = merc.crown_card(card)
 				deck.append(entry)
-	return { "team": team, "deck": deck, "pouch": Run.pouch.duplicate(), "supplies": Run.supplies.duplicate() }
+	return { "team": team, "deck": deck, "pouch": Run.pouch.duplicate(), "supplies": Run.supplies.duplicate(), "origin": Run.origin, "difficulty": Run.difficulty }
 
 
 
@@ -1616,7 +1623,11 @@ static func _make_kit(view: Dictionary, screen: Control, accent: Color) -> Contr
 	var box:= VBoxContainer.new()
 	box.add_theme_constant_override("separation", 4)
 	panel.add_child(box)
-	box.add_child(_heading(L.t("run_end.kit.both", { "team": team.size(), "cards": total }), accent))
+	var heading:= L.t("run_end.kit.both", { "team": team.size(), "cards": total })
+	# 横に出自と難しさを添える
+	if kit.has("origin"):
+		heading += L.t("run_end.kit.setup", { "origin": Origins.origin_name(String(kit["origin"]), String(kit["origin"])), "level": int(kit.get("difficulty", 0)) })
+	box.add_child(_heading(heading, accent))
 
 	var rows:= VBoxContainer.new()
 	rows.name = "KitRows"
