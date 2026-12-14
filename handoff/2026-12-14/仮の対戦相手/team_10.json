@@ -1,0 +1,251 @@
+{
+ "team_name": "王者の盾",
+ "owner": "（運営の仮の相手）",
+ "line": "王座は渡さない",
+ "origin": "named_band",
+ "difficulty": 20,
+ "cleared": null,
+ "source": "自動で作った仮の団（装備なし）",
+ "strength": "とてもつよい（ランキング1位の仮想の相手）",
+ "members": [
+  {
+   "name": "マクシミリアン",
+   "epithet": "不敗の",
+   "job": "knight",
+   "job_name": "騎士",
+   "path": "shield",
+   "tier": 5,
+   "technique": "sh_unmoving",
+   "technique_name": "不動の陣",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "shield_block",
+     "name": "盾受け"
+    },
+    {
+     "id": "sh_shield_hit",
+     "name": "盾で打つ"
+    },
+    {
+     "id": "ready",
+     "name": "備え"
+    },
+    {
+     "id": "tech_sh_unmoving_5",
+     "name": "不動の陣"
+    },
+    {
+     "id": "sh_x_guard",
+     "name": "総身の守り"
+    },
+    {
+     "id": "iron_wall",
+     "name": "鉄壁"
+    },
+    {
+     "id": "sh_gate",
+     "name": "城門"
+    },
+    {
+     "id": "sh_entrust",
+     "name": "守りを託す"
+    }
+   ]
+  },
+  {
+   "name": "レオポルト",
+   "epithet": "剣聖",
+   "job": "sword_master",
+   "job_name": "剣豪",
+   "path": "sword",
+   "tier": 5,
+   "technique": "sw_dancing_blade",
+   "technique_name": "舞う刃",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "shield_block",
+     "name": "盾受け"
+    },
+    {
+     "id": "sw_rend",
+     "name": "裂く"
+    },
+    {
+     "id": "sw_parry_cut",
+     "name": "切り払い"
+    },
+    {
+     "id": "tech_sw_dancing_blade_5",
+     "name": "舞う刃"
+    },
+    {
+     "id": "double_slash",
+     "name": "二連斬り"
+    },
+    {
+     "id": "sw_x_flurry",
+     "name": "斬り立てる"
+    },
+    {
+     "id": "riposte",
+     "name": "返す刀"
+    },
+    {
+     "id": "sw_read_cut",
+     "name": "見切り斬り"
+    }
+   ]
+  },
+  {
+   "name": "アーデルハイト",
+   "epithet": "鷹の目の",
+   "job": "magic_archer",
+   "job_name": "魔弾の射手",
+   "path": "sniper",
+   "tier": 5,
+   "technique": "vital_shot",
+   "technique_name": "急所射ち",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "take_cover",
+     "name": "身を伏せる"
+    },
+    {
+     "id": "mark",
+     "name": "目を付ける"
+    },
+    {
+     "id": "strong_draw",
+     "name": "強弓引き"
+    },
+    {
+     "id": "tech_vital_shot_5",
+     "name": "急所射ち"
+    },
+    {
+     "id": "sn_charged_shot",
+     "name": "溜めの一射"
+    },
+    {
+     "id": "bw_head",
+     "name": "頭を射る"
+    },
+    {
+     "id": "sn_finish",
+     "name": "止めの狙撃"
+    },
+    {
+     "id": "sn_see_vital",
+     "name": "急所を見抜く"
+    }
+   ]
+  },
+  {
+   "name": "ゴットフリート",
+   "epithet": "火の",
+   "job": "en_powder_master",
+   "job_name": "火薬師",
+   "path": "en_powder",
+   "tier": 5,
+   "technique": "en_chain_blast",
+   "technique_name": "連鎖爆破",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "en_timber",
+     "name": "材木を積む"
+    },
+    {
+     "id": "enp_keg",
+     "name": "火薬樽"
+    },
+    {
+     "id": "enp_toss",
+     "name": "投げ火薬"
+    },
+    {
+     "id": "tech_en_chain_blast_5",
+     "name": "連鎖爆破"
+    },
+    {
+     "id": "enp_big_keg",
+     "name": "大樽"
+    },
+    {
+     "id": "enp_chain",
+     "name": "連鎖爆発"
+    },
+    {
+     "id": "enp_fuse",
+     "name": "導火線"
+    },
+    {
+     "id": "enp_ready",
+     "name": "火薬の備え"
+    }
+   ]
+  },
+  {
+   "name": "ルートヴィヒ",
+   "epithet": "旗の",
+   "job": "banner_lord",
+   "job_name": "旗頭",
+   "path": "banner",
+   "tier": 5,
+   "technique": "rally_flag",
+   "technique_name": "再起の旗",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "brace",
+     "name": "身構え"
+    },
+    {
+     "id": "command",
+     "name": "号令"
+    },
+    {
+     "id": "bn_shout",
+     "name": "声を張る"
+    },
+    {
+     "id": "tech_rally_flag_5",
+     "name": "再起の旗"
+    },
+    {
+     "id": "bn_raise_flag",
+     "name": "旗を立てる"
+    },
+    {
+     "id": "bn_drum",
+     "name": "陣太鼓"
+    },
+    {
+     "id": "command",
+     "name": "号令"
+    },
+    {
+     "id": "bn_x_forward",
+     "name": "全軍、前へ"
+    }
+   ]
+  }
+ ],
+ "code_version": 1,
+ "game_version": "T1.4",
+ "relics": [],
+ "deck_size": 40
+}

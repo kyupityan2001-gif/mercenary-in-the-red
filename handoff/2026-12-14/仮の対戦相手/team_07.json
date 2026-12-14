@@ -1,0 +1,243 @@
+{
+ "team_name": "旗の下の槍衆",
+ "owner": "（運営の仮の相手）",
+ "line": "旗が立つ限り退かぬ",
+ "origin": "militia",
+ "difficulty": 10,
+ "cleared": null,
+ "source": "自動で作った仮の団（装備なし）",
+ "strength": "すこしつよい",
+ "members": [
+  {
+   "name": "アウグスト",
+   "epithet": "",
+   "job": "banner_lord",
+   "job_name": "旗頭",
+   "path": "banner",
+   "tier": 5,
+   "technique": "rally_flag",
+   "technique_name": "再起の旗",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "brace",
+     "name": "身構え"
+    },
+    {
+     "id": "command",
+     "name": "号令"
+    },
+    {
+     "id": "bn_shout",
+     "name": "声を張る"
+    },
+    {
+     "id": "tech_rally_flag_5",
+     "name": "再起の旗"
+    },
+    {
+     "id": "bn_raise_flag",
+     "name": "旗を立てる"
+    },
+    {
+     "id": "command",
+     "name": "号令"
+    },
+    {
+     "id": "bn_drum",
+     "name": "陣太鼓"
+    },
+    {
+     "id": "bn_hold",
+     "name": "死守"
+    }
+   ]
+  },
+  {
+   "name": "ハインツ",
+   "epithet": "",
+   "job": "guard",
+   "job_name": "近衛兵",
+   "path": "spear",
+   "tier": 5,
+   "technique": "pike_wall",
+   "technique_name": "槍衾",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "brace",
+     "name": "身構え"
+    },
+    {
+     "id": "leg_sweep",
+     "name": "足払い"
+    },
+    {
+     "id": "sp_tip_thrust",
+     "name": "穂先で突く"
+    },
+    {
+     "id": "tech_pike_wall_5",
+     "name": "槍衾"
+    },
+    {
+     "id": "break_guard",
+     "name": "突き崩し"
+    },
+    {
+     "id": "sp_skewer",
+     "name": "串の一突き"
+    },
+    {
+     "id": "sp_long_sweep",
+     "name": "長柄薙ぎ"
+    },
+    {
+     "id": "sp_meet_tip",
+     "name": "迎えの穂先"
+    }
+   ]
+  },
+  {
+   "name": "コンラート",
+   "epithet": "",
+   "job": "charger",
+   "job_name": "突撃兵",
+   "path": "lance",
+   "tier": 4,
+   "technique": "lc_long_charge",
+   "technique_name": "長駆突撃",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "brace",
+     "name": "身構え"
+    },
+    {
+     "id": "lc_turn_back",
+     "name": "馬首を返す"
+    },
+    {
+     "id": "lc_dash_thrust",
+     "name": "駆け寄り突き"
+    },
+    {
+     "id": "tech_lc_long_charge_4",
+     "name": "長駆突撃"
+    },
+    {
+     "id": "lc_trample",
+     "name": "蹂躙"
+    },
+    {
+     "id": "lc_three_steps",
+     "name": "三歩の突撃"
+    },
+    {
+     "id": "lc_hit_run",
+     "name": "一撃離脱"
+    }
+   ]
+  },
+  {
+   "name": "ディートリヒ",
+   "epithet": "",
+   "job": "knight",
+   "job_name": "騎士",
+   "path": "shield",
+   "tier": 5,
+   "technique": "sh_unmoving",
+   "technique_name": "不動の陣",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "shield_block",
+     "name": "盾受け"
+    },
+    {
+     "id": "sh_shield_hit",
+     "name": "盾で打つ"
+    },
+    {
+     "id": "ready",
+     "name": "備え"
+    },
+    {
+     "id": "tech_sh_unmoving_5",
+     "name": "不動の陣"
+    },
+    {
+     "id": "iron_wall",
+     "name": "鉄壁"
+    },
+    {
+     "id": "sh_x_guard",
+     "name": "総身の守り"
+    },
+    {
+     "id": "sh_gate",
+     "name": "城門"
+    },
+    {
+     "id": "sh_entrust",
+     "name": "守りを託す"
+    }
+   ]
+  },
+  {
+   "name": "ヨハン",
+   "epithet": "",
+   "job": "halberdier",
+   "job_name": "斧槍兵",
+   "path": "spear",
+   "tier": 4,
+   "technique": "sp_chain_thrust",
+   "technique_name": "連ね突き",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "brace",
+     "name": "身構え"
+    },
+    {
+     "id": "leg_sweep",
+     "name": "足払い"
+    },
+    {
+     "id": "sp_tip_thrust",
+     "name": "穂先で突く"
+    },
+    {
+     "id": "tech_sp_chain_thrust_4",
+     "name": "連ね突き"
+    },
+    {
+     "id": "sp_seam",
+     "name": "継ぎ目突き"
+    },
+    {
+     "id": "sp_chase",
+     "name": "追い突き"
+    },
+    {
+     "id": "sp_hook_pull",
+     "name": "鉤引き"
+    }
+   ]
+  }
+ ],
+ "code_version": 1,
+ "game_version": "T1.4",
+ "relics": [],
+ "deck_size": 38
+}

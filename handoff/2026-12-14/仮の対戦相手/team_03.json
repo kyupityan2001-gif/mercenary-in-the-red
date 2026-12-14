@@ -1,0 +1,211 @@
+{
+ "team_name": "鍬と盾の村衆",
+ "owner": "（運営の仮の相手）",
+ "line": "畑はまだ半分残ってる",
+ "origin": "militia",
+ "difficulty": 0,
+ "cleared": null,
+ "source": "自動で作った仮の団（装備なし）",
+ "strength": "よわい",
+ "members": [
+  {
+   "name": "ハンス",
+   "epithet": "",
+   "job": "footman",
+   "job_name": "歩兵",
+   "path": "shield",
+   "tier": 3,
+   "technique": "stand",
+   "technique_name": "仁王立ち",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "shield_block",
+     "name": "盾受け"
+    },
+    {
+     "id": "sh_shield_hit",
+     "name": "盾で打つ"
+    },
+    {
+     "id": "ready",
+     "name": "備え"
+    },
+    {
+     "id": "tech_stand_3",
+     "name": "仁王立ち"
+    },
+    {
+     "id": "iron_wall",
+     "name": "鉄壁"
+    },
+    {
+     "id": "sh_steady",
+     "name": "落ち着け"
+    }
+   ]
+  },
+  {
+   "name": "ゲオルク",
+   "epithet": "",
+   "job": "footman",
+   "job_name": "歩兵",
+   "path": "shield",
+   "tier": 3,
+   "technique": "shield_strike",
+   "technique_name": "盾当て",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "shield_block",
+     "name": "盾受け"
+    },
+    {
+     "id": "sh_shield_hit",
+     "name": "盾で打つ"
+    },
+    {
+     "id": "ready",
+     "name": "備え"
+    },
+    {
+     "id": "tech_shield_strike_3",
+     "name": "盾当て"
+    },
+    {
+     "id": "sh_knock_down",
+     "name": "打ち倒す"
+    },
+    {
+     "id": "sh_lend_shield",
+     "name": "盾を貸す"
+    }
+   ]
+  },
+  {
+   "name": "ペーター",
+   "epithet": "",
+   "job": "spearman",
+   "job_name": "槍兵",
+   "path": "spear",
+   "tier": 3,
+   "technique": "pike_wall",
+   "technique_name": "槍衾",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "brace",
+     "name": "身構え"
+    },
+    {
+     "id": "leg_sweep",
+     "name": "足払い"
+    },
+    {
+     "id": "sp_tip_thrust",
+     "name": "穂先で突く"
+    },
+    {
+     "id": "tech_pike_wall_3",
+     "name": "槍衾"
+    },
+    {
+     "id": "break_guard",
+     "name": "突き崩し"
+    },
+    {
+     "id": "sp_thrust_away",
+     "name": "突き放す"
+    }
+   ]
+  },
+  {
+   "name": "ヤーコプ",
+   "epithet": "",
+   "job": "spearman",
+   "job_name": "槍兵",
+   "path": "spear",
+   "tier": 3,
+   "technique": "sp_stir",
+   "technique_name": "陣を掻き回す",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "brace",
+     "name": "身構え"
+    },
+    {
+     "id": "leg_sweep",
+     "name": "足払い"
+    },
+    {
+     "id": "sp_tip_thrust",
+     "name": "穂先で突く"
+    },
+    {
+     "id": "tech_sp_stir_3",
+     "name": "陣を掻き回す"
+    },
+    {
+     "id": "sp_hook_pull",
+     "name": "鉤引き"
+    },
+    {
+     "id": "sp_chase",
+     "name": "追い突き"
+    }
+   ]
+  },
+  {
+   "name": "ルーカス",
+   "epithet": "",
+   "job": "archer",
+   "job_name": "弓兵",
+   "path": "bow",
+   "tier": 3,
+   "technique": "quick_draw",
+   "technique_name": "矢継ぎ早",
+   "weapon": null,
+   "armor": null,
+   "perks": [],
+   "cards": [
+    {
+     "id": "take_cover",
+     "name": "身を伏せる"
+    },
+    {
+     "id": "nock",
+     "name": "矢をつがえる"
+    },
+    {
+     "id": "bw_draw_taut",
+     "name": "引き絞る"
+    },
+    {
+     "id": "tech_quick_draw_3",
+     "name": "矢継ぎ早"
+    },
+    {
+     "id": "quick_shot",
+     "name": "早撃ち"
+    },
+    {
+     "id": "bw_archer_guard",
+     "name": "射手の守り"
+    }
+   ]
+  }
+ ],
+ "code_version": 1,
+ "game_version": "T1.4",
+ "relics": [],
+ "deck_size": 30
+}

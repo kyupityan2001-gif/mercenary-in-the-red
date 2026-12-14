@@ -1,0 +1,2192 @@
+[
+ {
+  "team_name": "エクリプスキャノン",
+  "owner": "狭く浅いはやさん",
+  "line": "全てを破壊する",
+  "origin": "miners",
+  "difficulty": 0,
+  "cleared": "大地を巻く蛇を討った（黒旗団の襲来）",
+  "source": "スクショから。顔ぶれ・★・技・装備は確か。カードは読めなかったので推定",
+  "strength": "つよい",
+  "members": [
+   {
+    "name": "キリアン",
+    "epithet": "無傷の",
+    "job": "knight",
+    "job_name": "騎士",
+    "path": "shield",
+    "tier": 5,
+    "technique": "sh_cut_between",
+    "technique_name": "割って入る",
+    "weapon": "nameless_blade",
+    "armor": "ar_castellan_plate",
+    "perks": [],
+    "cards": [
+     {
+      "id": "shield_block",
+      "name": "盾受け"
+     },
+     {
+      "id": "sh_shield_hit",
+      "name": "盾で打つ"
+     },
+     {
+      "id": "ready",
+      "name": "備え"
+     },
+     {
+      "id": "tech_sh_cut_between_5",
+      "name": "割って入る"
+     },
+     {
+      "id": "sh_x_guard",
+      "name": "総身の守り"
+     },
+     {
+      "id": "iron_wall",
+      "name": "鉄壁"
+     },
+     {
+      "id": "sh_lend_shield",
+      "name": "盾を貸す"
+     },
+     {
+      "id": "sh_gate",
+      "name": "城門"
+     }
+    ]
+   },
+   {
+    "name": "ラスロ",
+    "epithet": "一番槍の",
+    "job": "en_powder_master",
+    "job_name": "火薬師",
+    "path": "en_powder",
+    "tier": 5,
+    "technique": "en_scorch",
+    "technique_name": "焦土",
+    "weapon": null,
+    "armor": "helm_and_leather",
+    "perks": [],
+    "cards": [
+     {
+      "id": "en_timber",
+      "name": "材木を積む"
+     },
+     {
+      "id": "enp_keg",
+      "name": "火薬樽"
+     },
+     {
+      "id": "enp_toss",
+      "name": "投げ火薬"
+     },
+     {
+      "id": "tech_en_scorch_5",
+      "name": "焦土"
+     },
+     {
+      "id": "enp_big_keg",
+      "name": "大樽"
+     },
+     {
+      "id": "enp_fuse",
+      "name": "導火線"
+     },
+     {
+      "id": "enp_repack",
+      "name": "詰め直し"
+     }
+    ]
+   },
+   {
+    "name": "ベルント",
+    "epithet": "大将首の",
+    "job": "en_powder_master",
+    "job_name": "火薬師",
+    "path": "en_powder",
+    "tier": 5,
+    "technique": "en_magazine",
+    "technique_name": "火薬庫",
+    "weapon": "guide_staff",
+    "armor": "keep_mail",
+    "perks": [],
+    "cards": [
+     {
+      "id": "en_timber",
+      "name": "材木を積む"
+     },
+     {
+      "id": "enp_keg",
+      "name": "火薬樽"
+     },
+     {
+      "id": "enp_toss",
+      "name": "投げ火薬"
+     },
+     {
+      "id": "tech_en_magazine_5",
+      "name": "火薬庫"
+     },
+     {
+      "id": "enp_chain",
+      "name": "連鎖爆発"
+     },
+     {
+      "id": "enp_scatter",
+      "name": "樽をばらまく"
+     },
+     {
+      "id": "enp_ready",
+      "name": "火薬の備え"
+     },
+     {
+      "id": "enp_fire_arrow",
+      "name": "火矢で点火"
+     }
+    ]
+   },
+   {
+    "name": "フェリクス",
+    "epithet": "古強者の",
+    "job": "en_powder_master",
+    "job_name": "火薬師",
+    "path": "en_powder",
+    "tier": 5,
+    "technique": "en_chain_blast",
+    "technique_name": "連鎖爆破",
+    "weapon": null,
+    "armor": "layered_tunic",
+    "perks": [],
+    "cards": [
+     {
+      "id": "en_timber",
+      "name": "材木を積む"
+     },
+     {
+      "id": "enp_keg",
+      "name": "火薬樽"
+     },
+     {
+      "id": "enp_toss",
+      "name": "投げ火薬"
+     },
+     {
+      "id": "tech_en_chain_blast_5",
+      "name": "連鎖爆破"
+     },
+     {
+      "id": "enp_big_keg",
+      "name": "大樽"
+     },
+     {
+      "id": "enp_fuse",
+      "name": "導火線"
+     },
+     {
+      "id": "enp_bomb",
+      "name": "焙烙玉"
+     },
+     {
+      "id": "enp_x_all",
+      "name": "ありったけの火薬"
+     }
+    ]
+   },
+   {
+    "name": "レムベルト",
+    "epithet": "早業の",
+    "job": "en_powder_master",
+    "job_name": "火薬師",
+    "path": "en_powder",
+    "tier": 5,
+    "technique": "en_magazine",
+    "technique_name": "火薬庫",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "en_timber",
+      "name": "材木を積む"
+     },
+     {
+      "id": "enp_keg",
+      "name": "火薬樽"
+     },
+     {
+      "id": "enp_toss",
+      "name": "投げ火薬"
+     },
+     {
+      "id": "tech_en_magazine_5",
+      "name": "火薬庫"
+     },
+     {
+      "id": "enp_repack",
+      "name": "詰め直し"
+     },
+     {
+      "id": "enp_scatter",
+      "name": "樽をばらまく"
+     },
+     {
+      "id": "enp_bomb",
+      "name": "焙烙玉"
+     },
+     {
+      "id": "enp_fuse",
+      "name": "導火線"
+     }
+    ]
+   }
+  ],
+  "code_version": 1,
+  "game_version": "T1.4",
+  "relics": [],
+  "deck_size": 39
+ },
+ {
+  "team_name": "ヴェノム団",
+  "owner": "（あなた）",
+  "line": "じっくりじわじわ",
+  "origin": null,
+  "difficulty": null,
+  "cleared": "死者の行進を退けた",
+  "source": "スクショから。ヴォルフの3枚とフィリップの2枚だけ、隠れていて読めなかったので推定",
+  "strength": "つよい",
+  "members": [
+   {
+    "name": "ヴォルフ",
+    "epithet": "無傷の",
+    "job": "knight",
+    "job_name": "騎士",
+    "path": "shield",
+    "tier": 5,
+    "technique": "shield_strike",
+    "technique_name": "盾当て",
+    "weapon": "split_axe",
+    "armor": "knight_plate",
+    "perks": [],
+    "cards": [
+     {
+      "id": "shield_block",
+      "name": "盾受け"
+     },
+     {
+      "id": "sh_shield_hit",
+      "name": "盾で打つ"
+     },
+     {
+      "id": "ready",
+      "name": "備え"
+     },
+     {
+      "id": "tech_shield_strike_5",
+      "name": "盾当て"
+     },
+     {
+      "id": "sh_x_guard",
+      "name": "総身の守り"
+     },
+     {
+      "id": "iron_wall",
+      "name": "鉄壁"
+     },
+     {
+      "id": "sh_lend_shield",
+      "name": "盾を貸す"
+     },
+     {
+      "id": "sh_entrust",
+      "name": "守りを託す"
+     }
+    ]
+   },
+   {
+    "name": "フィリップ",
+    "epithet": "",
+    "job": "knight",
+    "job_name": "騎士",
+    "path": "shield",
+    "tier": 5,
+    "technique": "sh_unmoving",
+    "technique_name": "不動の陣",
+    "weapon": "war_axe",
+    "armor": "ar_old_warrior",
+    "perks": [],
+    "cards": [
+     {
+      "id": "shield_block",
+      "name": "盾受け"
+     },
+     {
+      "id": "sh_shield_hit",
+      "name": "盾で打つ"
+     },
+     {
+      "id": "ready",
+      "name": "備え"
+     },
+     {
+      "id": "tech_sh_unmoving_5",
+      "name": "不動の陣"
+     },
+     {
+      "id": "sh_x_guard",
+      "name": "総身の守り"
+     },
+     {
+      "id": "bg_meal",
+      "name": "腹ごしらえ"
+     },
+     {
+      "id": "iron_wall",
+      "name": "鉄壁"
+     },
+     {
+      "id": "sh_gate",
+      "name": "城門"
+     }
+    ]
+   },
+   {
+    "name": "ヴィンフリート",
+    "epithet": "古強者の",
+    "job": "shadow_archer",
+    "job_name": "影の射手",
+    "path": "shadow",
+    "tier": 5,
+    "technique": "pin_arrow",
+    "technique_name": "縫い止め",
+    "weapon": "wp_black_quiver",
+    "armor": "captain_cloak",
+    "perks": [],
+    "cards": [
+     {
+      "id": "take_cover",
+      "name": "身を伏せる"
+     },
+     {
+      "id": "poison_bundle",
+      "name": "毒矢の束"
+     },
+     {
+      "id": "blind",
+      "name": "目潰し"
+     },
+     {
+      "id": "tech_pin_arrow_5",
+      "name": "縫い止め"
+     },
+     {
+      "id": "sdc_share",
+      "name": "毒の回し合い"
+     },
+     {
+      "id": "sdr_eclipse",
+      "name": "蝕む影"
+     },
+     {
+      "id": "sdc_shield_shade",
+      "name": "守りの陰で練る"
+     },
+     {
+      "id": "sdr_miasma_arrow",
+      "name": "瘴気の矢"
+     }
+    ]
+   },
+   {
+    "name": "モーリッツ",
+    "epithet": "",
+    "job": "shadow_archer",
+    "job_name": "影の射手",
+    "path": "shadow",
+    "tier": 5,
+    "technique": "shadow_veil",
+    "technique_name": "毒煙の帳",
+    "weapon": "light_bow",
+    "armor": "thick_leather",
+    "perks": [],
+    "cards": [
+     {
+      "id": "take_cover",
+      "name": "身を伏せる"
+     },
+     {
+      "id": "poison_bundle",
+      "name": "毒矢の束"
+     },
+     {
+      "id": "blind",
+      "name": "目潰し"
+     },
+     {
+      "id": "tech_shadow_veil_5",
+      "name": "毒煙の帳"
+     },
+     {
+      "id": "sdc_shield_shade",
+      "name": "守りの陰で練る"
+     },
+     {
+      "id": "sdc_share",
+      "name": "毒の回し合い"
+     },
+     {
+      "id": "sdc_arrows",
+      "name": "毒矢を配る"
+     },
+     {
+      "id": "bg_trap",
+      "name": "罠"
+     }
+    ]
+   },
+   {
+    "name": "アルミン",
+    "epithet": "殿の",
+    "job": "poisoner",
+    "job_name": "毒矢使い",
+    "path": "shadow",
+    "tier": 4,
+    "technique": "night_archer",
+    "technique_name": "闇夜の射手",
+    "weapon": "poison_quiver",
+    "armor": "fur_cloak",
+    "perks": [],
+    "cards": [
+     {
+      "id": "take_cover",
+      "name": "身を伏せる"
+     },
+     {
+      "id": "poison_bundle",
+      "name": "毒矢の束"
+     },
+     {
+      "id": "blind",
+      "name": "目潰し"
+     },
+     {
+      "id": "tech_night_archer_4",
+      "name": "闇夜の射手"
+     },
+     {
+      "id": "sdc_arrows",
+      "name": "毒矢を配る"
+     },
+     {
+      "id": "cmr_sky",
+      "name": "空を覆う"
+     },
+     {
+      "id": "bg_trap",
+      "name": "罠"
+     }
+    ]
+   }
+  ],
+  "code_version": 1,
+  "game_version": "T1.4",
+  "relics": [],
+  "deck_size": 39
+ },
+ {
+  "team_name": "鍬と盾の村衆",
+  "owner": "（運営の仮の相手）",
+  "line": "畑はまだ半分残ってる",
+  "origin": "militia",
+  "difficulty": 0,
+  "cleared": null,
+  "source": "自動で作った仮の団（装備なし）",
+  "strength": "よわい",
+  "members": [
+   {
+    "name": "ハンス",
+    "epithet": "",
+    "job": "footman",
+    "job_name": "歩兵",
+    "path": "shield",
+    "tier": 3,
+    "technique": "stand",
+    "technique_name": "仁王立ち",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "shield_block",
+      "name": "盾受け"
+     },
+     {
+      "id": "sh_shield_hit",
+      "name": "盾で打つ"
+     },
+     {
+      "id": "ready",
+      "name": "備え"
+     },
+     {
+      "id": "tech_stand_3",
+      "name": "仁王立ち"
+     },
+     {
+      "id": "iron_wall",
+      "name": "鉄壁"
+     },
+     {
+      "id": "sh_steady",
+      "name": "落ち着け"
+     }
+    ]
+   },
+   {
+    "name": "ゲオルク",
+    "epithet": "",
+    "job": "footman",
+    "job_name": "歩兵",
+    "path": "shield",
+    "tier": 3,
+    "technique": "shield_strike",
+    "technique_name": "盾当て",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "shield_block",
+      "name": "盾受け"
+     },
+     {
+      "id": "sh_shield_hit",
+      "name": "盾で打つ"
+     },
+     {
+      "id": "ready",
+      "name": "備え"
+     },
+     {
+      "id": "tech_shield_strike_3",
+      "name": "盾当て"
+     },
+     {
+      "id": "sh_knock_down",
+      "name": "打ち倒す"
+     },
+     {
+      "id": "sh_lend_shield",
+      "name": "盾を貸す"
+     }
+    ]
+   },
+   {
+    "name": "ペーター",
+    "epithet": "",
+    "job": "spearman",
+    "job_name": "槍兵",
+    "path": "spear",
+    "tier": 3,
+    "technique": "pike_wall",
+    "technique_name": "槍衾",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "brace",
+      "name": "身構え"
+     },
+     {
+      "id": "leg_sweep",
+      "name": "足払い"
+     },
+     {
+      "id": "sp_tip_thrust",
+      "name": "穂先で突く"
+     },
+     {
+      "id": "tech_pike_wall_3",
+      "name": "槍衾"
+     },
+     {
+      "id": "break_guard",
+      "name": "突き崩し"
+     },
+     {
+      "id": "sp_thrust_away",
+      "name": "突き放す"
+     }
+    ]
+   },
+   {
+    "name": "ヤーコプ",
+    "epithet": "",
+    "job": "spearman",
+    "job_name": "槍兵",
+    "path": "spear",
+    "tier": 3,
+    "technique": "sp_stir",
+    "technique_name": "陣を掻き回す",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "brace",
+      "name": "身構え"
+     },
+     {
+      "id": "leg_sweep",
+      "name": "足払い"
+     },
+     {
+      "id": "sp_tip_thrust",
+      "name": "穂先で突く"
+     },
+     {
+      "id": "tech_sp_stir_3",
+      "name": "陣を掻き回す"
+     },
+     {
+      "id": "sp_hook_pull",
+      "name": "鉤引き"
+     },
+     {
+      "id": "sp_chase",
+      "name": "追い突き"
+     }
+    ]
+   },
+   {
+    "name": "ルーカス",
+    "epithet": "",
+    "job": "archer",
+    "job_name": "弓兵",
+    "path": "bow",
+    "tier": 3,
+    "technique": "quick_draw",
+    "technique_name": "矢継ぎ早",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "take_cover",
+      "name": "身を伏せる"
+     },
+     {
+      "id": "nock",
+      "name": "矢をつがえる"
+     },
+     {
+      "id": "bw_draw_taut",
+      "name": "引き絞る"
+     },
+     {
+      "id": "tech_quick_draw_3",
+      "name": "矢継ぎ早"
+     },
+     {
+      "id": "quick_shot",
+      "name": "早撃ち"
+     },
+     {
+      "id": "bw_archer_guard",
+      "name": "射手の守り"
+     }
+    ]
+   }
+  ],
+  "code_version": 1,
+  "game_version": "T1.4",
+  "relics": [],
+  "deck_size": 30
+ },
+ {
+  "team_name": "猟師の寄り合い",
+  "owner": "（運営の仮の相手）",
+  "line": "鹿より的が大きい",
+  "origin": "archers",
+  "difficulty": 0,
+  "cleared": null,
+  "source": "自動で作った仮の団（装備なし）",
+  "strength": "よわい",
+  "members": [
+   {
+    "name": "オットー",
+    "epithet": "",
+    "job": "archer",
+    "job_name": "弓兵",
+    "path": "bow",
+    "tier": 3,
+    "technique": "rapid",
+    "technique_name": "速射",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "take_cover",
+      "name": "身を伏せる"
+     },
+     {
+      "id": "nock",
+      "name": "矢をつがえる"
+     },
+     {
+      "id": "bw_draw_taut",
+      "name": "引き絞る"
+     },
+     {
+      "id": "tech_rapid_3",
+      "name": "速射"
+     },
+     {
+      "id": "volley",
+      "name": "連射"
+     },
+     {
+      "id": "bw_follow",
+      "name": "追い撃ち"
+     }
+    ]
+   },
+   {
+    "name": "エミル",
+    "epithet": "",
+    "job": "archer",
+    "job_name": "弓兵",
+    "path": "bow",
+    "tier": 3,
+    "technique": "arrow_rain",
+    "technique_name": "矢の雨",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "take_cover",
+      "name": "身を伏せる"
+     },
+     {
+      "id": "nock",
+      "name": "矢をつがえる"
+     },
+     {
+      "id": "bw_draw_taut",
+      "name": "引き絞る"
+     },
+     {
+      "id": "tech_arrow_rain_3",
+      "name": "矢の雨"
+     },
+     {
+      "id": "bw_rain",
+      "name": "降り注ぐ矢"
+     },
+     {
+      "id": "nock",
+      "name": "矢をつがえる"
+     }
+    ]
+   },
+   {
+    "name": "カール",
+    "epithet": "",
+    "job": "lookout",
+    "job_name": "物見",
+    "path": "sniper",
+    "tier": 3,
+    "technique": "one_arrow",
+    "technique_name": "一矢",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "take_cover",
+      "name": "身を伏せる"
+     },
+     {
+      "id": "mark",
+      "name": "目を付ける"
+     },
+     {
+      "id": "strong_draw",
+      "name": "強弓引き"
+     },
+     {
+      "id": "tech_one_arrow_3",
+      "name": "一矢"
+     },
+     {
+      "id": "sn_see_vital",
+      "name": "急所を見抜く"
+     },
+     {
+      "id": "steady_breath",
+      "name": "息を整える"
+     }
+    ]
+   },
+   {
+    "name": "トビアス",
+    "epithet": "",
+    "job": "footman",
+    "job_name": "歩兵",
+    "path": "shield",
+    "tier": 3,
+    "technique": "stand",
+    "technique_name": "仁王立ち",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "shield_block",
+      "name": "盾受け"
+     },
+     {
+      "id": "sh_shield_hit",
+      "name": "盾で打つ"
+     },
+     {
+      "id": "ready",
+      "name": "備え"
+     },
+     {
+      "id": "tech_stand_3",
+      "name": "仁王立ち"
+     },
+     {
+      "id": "iron_wall",
+      "name": "鉄壁"
+     },
+     {
+      "id": "sh_steady",
+      "name": "落ち着け"
+     }
+    ]
+   }
+  ],
+  "code_version": 1,
+  "game_version": "T1.4",
+  "relics": [],
+  "deck_size": 24
+ },
+ {
+  "team_name": "赤い覆面",
+  "owner": "（運営の仮の相手）",
+  "line": "いただくものはいただく",
+  "origin": "thieves",
+  "difficulty": 5,
+  "cleared": null,
+  "source": "自動で作った仮の団（装備なし）",
+  "strength": "ふつう",
+  "members": [
+   {
+    "name": "ディルク",
+    "epithet": "",
+    "job": "rg_assassin",
+    "job_name": "刺客",
+    "path": "rg_dagger",
+    "tier": 4,
+    "technique": "rg_backstab",
+    "technique_name": "背刺し",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "rg_sidestep",
+      "name": "身をひるがえす"
+     },
+     {
+      "id": "rgd_seek_vitals",
+      "name": "急所を探る"
+     },
+     {
+      "id": "rgd_creep",
+      "name": "忍び寄る"
+     },
+     {
+      "id": "tech_rg_backstab_4",
+      "name": "背刺し"
+     },
+     {
+      "id": "rgd_take_back",
+      "name": "背中を取る"
+     },
+     {
+      "id": "rgd_twin_blades",
+      "name": "二枚刃"
+     },
+     {
+      "id": "rgd_low",
+      "name": "身を低く"
+     }
+    ]
+   },
+   {
+    "name": "ノラ",
+    "epithet": "",
+    "job": "rg_burglar",
+    "job_name": "盗賊",
+    "path": "rg_thief",
+    "tier": 4,
+    "technique": "rg_snatch",
+    "technique_name": "掠め取り",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "rg_sidestep",
+      "name": "身をひるがえす"
+     },
+     {
+      "id": "rgt_skim",
+      "name": "かすめ取る"
+     },
+     {
+      "id": "rgt_frisk",
+      "name": "懐を探る"
+     },
+     {
+      "id": "tech_rg_snatch_4",
+      "name": "掠め取り"
+     },
+     {
+      "id": "rgt_trick",
+      "name": "手品"
+     },
+     {
+      "id": "rgt_x_grab",
+      "name": "掻っ攫う"
+     },
+     {
+      "id": "rgt_ruse",
+      "name": "小細工"
+     }
+    ]
+   },
+   {
+    "name": "ザシャ",
+    "epithet": "",
+    "job": "rg_venom_hand",
+    "job_name": "毒手",
+    "path": "rg_venom",
+    "tier": 4,
+    "technique": "rg_corrode",
+    "technique_name": "腐蝕",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "rg_sidestep",
+      "name": "身をひるがえす"
+     },
+     {
+      "id": "rgv_coated_blade",
+      "name": "毒を塗った刃"
+     },
+     {
+      "id": "rgv_vial_throw",
+      "name": "毒の小瓶を投げる"
+     },
+     {
+      "id": "tech_rg_corrode_4",
+      "name": "腐蝕"
+     },
+     {
+      "id": "rgv_slowly",
+      "name": "じわじわ"
+     },
+     {
+      "id": "rgv_grip",
+      "name": "毒手の握り"
+     },
+     {
+      "id": "rgv_numb_needle",
+      "name": "しびれ針"
+     }
+    ]
+   },
+   {
+    "name": "マルテ",
+    "epithet": "",
+    "job": "man_at_arms",
+    "job_name": "重装歩兵",
+    "path": "shield",
+    "tier": 4,
+    "technique": "sh_cut_between",
+    "technique_name": "割って入る",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "shield_block",
+      "name": "盾受け"
+     },
+     {
+      "id": "sh_shield_hit",
+      "name": "盾で打つ"
+     },
+     {
+      "id": "ready",
+      "name": "備え"
+     },
+     {
+      "id": "tech_sh_cut_between_4",
+      "name": "割って入る"
+     },
+     {
+      "id": "iron_wall",
+      "name": "鉄壁"
+     },
+     {
+      "id": "sh_lend_shield",
+      "name": "盾を貸す"
+     },
+     {
+      "id": "sh_entrust",
+      "name": "守りを託す"
+     }
+    ]
+   },
+   {
+    "name": "イルゼ",
+    "epithet": "",
+    "job": "archer",
+    "job_name": "弓兵",
+    "path": "bow",
+    "tier": 3,
+    "technique": "quick_draw",
+    "technique_name": "矢継ぎ早",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "take_cover",
+      "name": "身を伏せる"
+     },
+     {
+      "id": "nock",
+      "name": "矢をつがえる"
+     },
+     {
+      "id": "bw_draw_taut",
+      "name": "引き絞る"
+     },
+     {
+      "id": "tech_quick_draw_3",
+      "name": "矢継ぎ早"
+     },
+     {
+      "id": "quick_shot",
+      "name": "早撃ち"
+     },
+     {
+      "id": "bw_archer_guard",
+      "name": "射手の守り"
+     }
+    ]
+   }
+  ],
+  "code_version": 1,
+  "game_version": "T1.4",
+  "relics": [],
+  "deck_size": 34
+ },
+ {
+  "team_name": "罠師の森",
+  "owner": "（運営の仮の相手）",
+  "line": "足もとに気をつけな",
+  "origin": "survivors",
+  "difficulty": 5,
+  "cleared": null,
+  "source": "自動で作った仮の団（装備なし）",
+  "strength": "ふつう",
+  "members": [
+   {
+    "name": "ウド",
+    "epithet": "",
+    "job": "en_rigger",
+    "job_name": "仕掛け人",
+    "path": "en_trap",
+    "tier": 4,
+    "technique": "en_bear_trap",
+    "technique_name": "虎挟み",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "en_timber",
+      "name": "材木を積む"
+     },
+     {
+      "id": "ent_jaws",
+      "name": "とらばさみ"
+     },
+     {
+      "id": "ent_drive",
+      "name": "追い込む"
+     },
+     {
+      "id": "tech_en_bear_trap_4",
+      "name": "虎挟み"
+     },
+     {
+      "id": "ent_pit",
+      "name": "落とし穴"
+     },
+     {
+      "id": "ent_lure",
+      "name": "誘い込み"
+     },
+     {
+      "id": "ent_snap_all",
+      "name": "一斉に弾く"
+     }
+    ]
+   },
+   {
+    "name": "ベンヤミン",
+    "epithet": "",
+    "job": "en_rigger",
+    "job_name": "仕掛け人",
+    "path": "en_trap",
+    "tier": 4,
+    "technique": "en_lure_in",
+    "technique_name": "引きずり込み",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "en_timber",
+      "name": "材木を積む"
+     },
+     {
+      "id": "ent_jaws",
+      "name": "とらばさみ"
+     },
+     {
+      "id": "ent_drive",
+      "name": "追い込む"
+     },
+     {
+      "id": "tech_en_lure_in_4",
+      "name": "引きずり込み"
+     },
+     {
+      "id": "ent_drive",
+      "name": "追い込む"
+     },
+     {
+      "id": "ent_needle",
+      "name": "毒針の罠"
+     },
+     {
+      "id": "ent_on_trap",
+      "name": "罠の上で"
+     }
+    ]
+   },
+   {
+    "name": "クララ",
+    "epithet": "",
+    "job": "crossbowman",
+    "job_name": "弩兵",
+    "path": "bow",
+    "tier": 4,
+    "technique": "arrow_rain",
+    "technique_name": "矢の雨",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "take_cover",
+      "name": "身を伏せる"
+     },
+     {
+      "id": "nock",
+      "name": "矢をつがえる"
+     },
+     {
+      "id": "bw_draw_taut",
+      "name": "引き絞る"
+     },
+     {
+      "id": "tech_arrow_rain_4",
+      "name": "矢の雨"
+     },
+     {
+      "id": "bw_rain",
+      "name": "降り注ぐ矢"
+     },
+     {
+      "id": "bw_follow",
+      "name": "追い撃ち"
+     },
+     {
+      "id": "volley",
+      "name": "連射"
+     }
+    ]
+   },
+   {
+    "name": "ロルフ",
+    "epithet": "",
+    "job": "man_at_arms",
+    "job_name": "重装歩兵",
+    "path": "shield",
+    "tier": 4,
+    "technique": "stand",
+    "technique_name": "仁王立ち",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "shield_block",
+      "name": "盾受け"
+     },
+     {
+      "id": "sh_shield_hit",
+      "name": "盾で打つ"
+     },
+     {
+      "id": "ready",
+      "name": "備え"
+     },
+     {
+      "id": "tech_stand_4",
+      "name": "仁王立ち"
+     },
+     {
+      "id": "iron_wall",
+      "name": "鉄壁"
+     },
+     {
+      "id": "sh_gate",
+      "name": "城門"
+     },
+     {
+      "id": "sh_steady",
+      "name": "落ち着け"
+     }
+    ]
+   }
+  ],
+  "code_version": 1,
+  "game_version": "T1.4",
+  "relics": [],
+  "deck_size": 28
+ },
+ {
+  "team_name": "旗の下の槍衆",
+  "owner": "（運営の仮の相手）",
+  "line": "旗が立つ限り退かぬ",
+  "origin": "militia",
+  "difficulty": 10,
+  "cleared": null,
+  "source": "自動で作った仮の団（装備なし）",
+  "strength": "すこしつよい",
+  "members": [
+   {
+    "name": "アウグスト",
+    "epithet": "",
+    "job": "banner_lord",
+    "job_name": "旗頭",
+    "path": "banner",
+    "tier": 5,
+    "technique": "rally_flag",
+    "technique_name": "再起の旗",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "brace",
+      "name": "身構え"
+     },
+     {
+      "id": "command",
+      "name": "号令"
+     },
+     {
+      "id": "bn_shout",
+      "name": "声を張る"
+     },
+     {
+      "id": "tech_rally_flag_5",
+      "name": "再起の旗"
+     },
+     {
+      "id": "bn_raise_flag",
+      "name": "旗を立てる"
+     },
+     {
+      "id": "command",
+      "name": "号令"
+     },
+     {
+      "id": "bn_drum",
+      "name": "陣太鼓"
+     },
+     {
+      "id": "bn_hold",
+      "name": "死守"
+     }
+    ]
+   },
+   {
+    "name": "ハインツ",
+    "epithet": "",
+    "job": "guard",
+    "job_name": "近衛兵",
+    "path": "spear",
+    "tier": 5,
+    "technique": "pike_wall",
+    "technique_name": "槍衾",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "brace",
+      "name": "身構え"
+     },
+     {
+      "id": "leg_sweep",
+      "name": "足払い"
+     },
+     {
+      "id": "sp_tip_thrust",
+      "name": "穂先で突く"
+     },
+     {
+      "id": "tech_pike_wall_5",
+      "name": "槍衾"
+     },
+     {
+      "id": "break_guard",
+      "name": "突き崩し"
+     },
+     {
+      "id": "sp_skewer",
+      "name": "串の一突き"
+     },
+     {
+      "id": "sp_long_sweep",
+      "name": "長柄薙ぎ"
+     },
+     {
+      "id": "sp_meet_tip",
+      "name": "迎えの穂先"
+     }
+    ]
+   },
+   {
+    "name": "コンラート",
+    "epithet": "",
+    "job": "charger",
+    "job_name": "突撃兵",
+    "path": "lance",
+    "tier": 4,
+    "technique": "lc_long_charge",
+    "technique_name": "長駆突撃",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "brace",
+      "name": "身構え"
+     },
+     {
+      "id": "lc_turn_back",
+      "name": "馬首を返す"
+     },
+     {
+      "id": "lc_dash_thrust",
+      "name": "駆け寄り突き"
+     },
+     {
+      "id": "tech_lc_long_charge_4",
+      "name": "長駆突撃"
+     },
+     {
+      "id": "lc_trample",
+      "name": "蹂躙"
+     },
+     {
+      "id": "lc_three_steps",
+      "name": "三歩の突撃"
+     },
+     {
+      "id": "lc_hit_run",
+      "name": "一撃離脱"
+     }
+    ]
+   },
+   {
+    "name": "ディートリヒ",
+    "epithet": "",
+    "job": "knight",
+    "job_name": "騎士",
+    "path": "shield",
+    "tier": 5,
+    "technique": "sh_unmoving",
+    "technique_name": "不動の陣",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "shield_block",
+      "name": "盾受け"
+     },
+     {
+      "id": "sh_shield_hit",
+      "name": "盾で打つ"
+     },
+     {
+      "id": "ready",
+      "name": "備え"
+     },
+     {
+      "id": "tech_sh_unmoving_5",
+      "name": "不動の陣"
+     },
+     {
+      "id": "iron_wall",
+      "name": "鉄壁"
+     },
+     {
+      "id": "sh_x_guard",
+      "name": "総身の守り"
+     },
+     {
+      "id": "sh_gate",
+      "name": "城門"
+     },
+     {
+      "id": "sh_entrust",
+      "name": "守りを託す"
+     }
+    ]
+   },
+   {
+    "name": "ヨハン",
+    "epithet": "",
+    "job": "halberdier",
+    "job_name": "斧槍兵",
+    "path": "spear",
+    "tier": 4,
+    "technique": "sp_chain_thrust",
+    "technique_name": "連ね突き",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "brace",
+      "name": "身構え"
+     },
+     {
+      "id": "leg_sweep",
+      "name": "足払い"
+     },
+     {
+      "id": "sp_tip_thrust",
+      "name": "穂先で突く"
+     },
+     {
+      "id": "tech_sp_chain_thrust_4",
+      "name": "連ね突き"
+     },
+     {
+      "id": "sp_seam",
+      "name": "継ぎ目突き"
+     },
+     {
+      "id": "sp_chase",
+      "name": "追い突き"
+     },
+     {
+      "id": "sp_hook_pull",
+      "name": "鉤引き"
+     }
+    ]
+   }
+  ],
+  "code_version": 1,
+  "game_version": "T1.4",
+  "relics": [],
+  "deck_size": 38
+ },
+ {
+  "team_name": "鉄の門",
+  "owner": "（運営の仮の相手）",
+  "line": "ここは通さん",
+  "origin": "hand_picked",
+  "difficulty": 10,
+  "cleared": null,
+  "source": "自動で作った仮の団（装備なし）",
+  "strength": "すこしつよい",
+  "members": [
+   {
+    "name": "グスタフ",
+    "epithet": "",
+    "job": "en_castellan",
+    "job_name": "城取り",
+    "path": "en_fort",
+    "tier": 5,
+    "technique": "en_rampart",
+    "technique_name": "土塁を盛る",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "en_timber",
+      "name": "材木を積む"
+     },
+     {
+      "id": "enf_raise",
+      "name": "柵を立てる"
+     },
+     {
+      "id": "enf_mallet",
+      "name": "槌の一撃"
+     },
+     {
+      "id": "tech_en_rampart_5",
+      "name": "土塁を盛る"
+     },
+     {
+      "id": "enf_raise",
+      "name": "柵を立てる"
+     },
+     {
+      "id": "enf_siege",
+      "name": "籠城"
+     },
+     {
+      "id": "enf_brace",
+      "name": "補強"
+     },
+     {
+      "id": "enf_tower",
+      "name": "物見やぐら"
+     }
+    ]
+   },
+   {
+    "name": "ヴィルヘルム",
+    "epithet": "",
+    "job": "knight",
+    "job_name": "騎士",
+    "path": "shield",
+    "tier": 5,
+    "technique": "sh_challenge",
+    "technique_name": "挑発",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "shield_block",
+      "name": "盾受け"
+     },
+     {
+      "id": "sh_shield_hit",
+      "name": "盾で打つ"
+     },
+     {
+      "id": "ready",
+      "name": "備え"
+     },
+     {
+      "id": "tech_sh_challenge_5",
+      "name": "挑発"
+     },
+     {
+      "id": "sh_x_guard",
+      "name": "総身の守り"
+     },
+     {
+      "id": "sh_gate",
+      "name": "城門"
+     },
+     {
+      "id": "iron_wall",
+      "name": "鉄壁"
+     },
+     {
+      "id": "sh_lend_shield",
+      "name": "盾を貸す"
+     }
+    ]
+   },
+   {
+    "name": "ゼバスティアン",
+    "epithet": "",
+    "job": "magic_archer",
+    "job_name": "魔弾の射手",
+    "path": "sniper",
+    "tier": 5,
+    "technique": "vital_shot",
+    "technique_name": "急所射ち",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "take_cover",
+      "name": "身を伏せる"
+     },
+     {
+      "id": "mark",
+      "name": "目を付ける"
+     },
+     {
+      "id": "strong_draw",
+      "name": "強弓引き"
+     },
+     {
+      "id": "tech_vital_shot_5",
+      "name": "急所射ち"
+     },
+     {
+      "id": "sn_charged_shot",
+      "name": "溜めの一射"
+     },
+     {
+      "id": "bw_head",
+      "name": "頭を射る"
+     },
+     {
+      "id": "sn_finish",
+      "name": "止めの狙撃"
+     },
+     {
+      "id": "steady_breath",
+      "name": "息を整える"
+     }
+    ]
+   }
+  ],
+  "code_version": 1,
+  "game_version": "T1.4",
+  "relics": [],
+  "deck_size": 24
+ },
+ {
+  "team_name": "斧と血",
+  "owner": "（運営の仮の相手）",
+  "line": "血が騒ぐ",
+  "origin": "deserters",
+  "difficulty": 15,
+  "cleared": null,
+  "source": "自動で作った仮の団（装備なし）",
+  "strength": "つよい",
+  "members": [
+   {
+    "name": "ブルーノ",
+    "epithet": "",
+    "job": "berserker",
+    "job_name": "狂戦士",
+    "path": "axe",
+    "tier": 5,
+    "technique": "ax_berserk",
+    "technique_name": "狂化",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "shield_block",
+      "name": "盾受け"
+     },
+     {
+      "id": "ax_strip",
+      "name": "鎧剥ぎ"
+     },
+     {
+      "id": "ax_weapon_hit",
+      "name": "武器を叩く"
+     },
+     {
+      "id": "tech_ax_berserk_5",
+      "name": "狂化"
+     },
+     {
+      "id": "ax_reckless",
+      "name": "捨て身の一撃"
+     },
+     {
+      "id": "crushing_blow",
+      "name": "叩き潰し"
+     },
+     {
+      "id": "ax_behead",
+      "name": "首落とし"
+     },
+     {
+      "id": "ax_bind_wounds",
+      "name": "傷を縛る"
+     }
+    ]
+   },
+   {
+    "name": "ラインハルト",
+    "epithet": "",
+    "job": "berserker",
+    "job_name": "狂戦士",
+    "path": "axe",
+    "tier": 5,
+    "technique": "ax_whirl",
+    "technique_name": "旋風斧",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "shield_block",
+      "name": "盾受け"
+     },
+     {
+      "id": "ax_strip",
+      "name": "鎧剥ぎ"
+     },
+     {
+      "id": "ax_weapon_hit",
+      "name": "武器を叩く"
+     },
+     {
+      "id": "tech_ax_whirl_5",
+      "name": "旋風斧"
+     },
+     {
+      "id": "ax_sweep",
+      "name": "薙ぎ払う斧"
+     },
+     {
+      "id": "smash",
+      "name": "粉砕"
+     },
+     {
+      "id": "war_cry",
+      "name": "雄叫び"
+     },
+     {
+      "id": "ax_strip",
+      "name": "鎧剥ぎ"
+     }
+    ]
+   },
+   {
+    "name": "ユリアン",
+    "epithet": "",
+    "job": "sword_master",
+    "job_name": "剣豪",
+    "path": "sword",
+    "tier": 5,
+    "technique": "sw_dancing_blade",
+    "technique_name": "舞う刃",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "shield_block",
+      "name": "盾受け"
+     },
+     {
+      "id": "sw_rend",
+      "name": "裂く"
+     },
+     {
+      "id": "sw_parry_cut",
+      "name": "切り払い"
+     },
+     {
+      "id": "tech_sw_dancing_blade_5",
+      "name": "舞う刃"
+     },
+     {
+      "id": "double_slash",
+      "name": "二連斬り"
+     },
+     {
+      "id": "sw_x_flurry",
+      "name": "斬り立てる"
+     },
+     {
+      "id": "riposte",
+      "name": "返す刀"
+     },
+     {
+      "id": "sw_cut_down",
+      "name": "斬り伏せる"
+     }
+    ]
+   },
+   {
+    "name": "フランツ",
+    "epithet": "",
+    "job": "standard_bearer",
+    "job_name": "軍旗兵",
+    "path": "banner",
+    "tier": 4,
+    "technique": "war_cry",
+    "technique_name": "鬨を上げる",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "brace",
+      "name": "身構え"
+     },
+     {
+      "id": "command",
+      "name": "号令"
+     },
+     {
+      "id": "bn_shout",
+      "name": "声を張る"
+     },
+     {
+      "id": "tech_war_cry_4",
+      "name": "鬨を上げる"
+     },
+     {
+      "id": "bn_all_out",
+      "name": "総掛かりの声"
+     },
+     {
+      "id": "command",
+      "name": "号令"
+     },
+     {
+      "id": "bn_shout",
+      "name": "声を張る"
+     }
+    ]
+   },
+   {
+    "name": "エーリヒ",
+    "epithet": "",
+    "job": "knight",
+    "job_name": "騎士",
+    "path": "shield",
+    "tier": 5,
+    "technique": "shield_strike",
+    "technique_name": "盾当て",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "shield_block",
+      "name": "盾受け"
+     },
+     {
+      "id": "sh_shield_hit",
+      "name": "盾で打つ"
+     },
+     {
+      "id": "ready",
+      "name": "備え"
+     },
+     {
+      "id": "tech_shield_strike_5",
+      "name": "盾当て"
+     },
+     {
+      "id": "iron_wall",
+      "name": "鉄壁"
+     },
+     {
+      "id": "sh_x_guard",
+      "name": "総身の守り"
+     },
+     {
+      "id": "sh_over_shield",
+      "name": "盾越しの一撃"
+     },
+     {
+      "id": "sh_entrust",
+      "name": "守りを託す"
+     }
+    ]
+   }
+  ],
+  "code_version": 1,
+  "game_version": "T1.4",
+  "relics": [],
+  "deck_size": 39
+ },
+ {
+  "team_name": "王者の盾",
+  "owner": "（運営の仮の相手）",
+  "line": "王座は渡さない",
+  "origin": "named_band",
+  "difficulty": 20,
+  "cleared": null,
+  "source": "自動で作った仮の団（装備なし）",
+  "strength": "とてもつよい（ランキング1位の仮想の相手）",
+  "members": [
+   {
+    "name": "マクシミリアン",
+    "epithet": "不敗の",
+    "job": "knight",
+    "job_name": "騎士",
+    "path": "shield",
+    "tier": 5,
+    "technique": "sh_unmoving",
+    "technique_name": "不動の陣",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "shield_block",
+      "name": "盾受け"
+     },
+     {
+      "id": "sh_shield_hit",
+      "name": "盾で打つ"
+     },
+     {
+      "id": "ready",
+      "name": "備え"
+     },
+     {
+      "id": "tech_sh_unmoving_5",
+      "name": "不動の陣"
+     },
+     {
+      "id": "sh_x_guard",
+      "name": "総身の守り"
+     },
+     {
+      "id": "iron_wall",
+      "name": "鉄壁"
+     },
+     {
+      "id": "sh_gate",
+      "name": "城門"
+     },
+     {
+      "id": "sh_entrust",
+      "name": "守りを託す"
+     }
+    ]
+   },
+   {
+    "name": "レオポルト",
+    "epithet": "剣聖",
+    "job": "sword_master",
+    "job_name": "剣豪",
+    "path": "sword",
+    "tier": 5,
+    "technique": "sw_dancing_blade",
+    "technique_name": "舞う刃",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "shield_block",
+      "name": "盾受け"
+     },
+     {
+      "id": "sw_rend",
+      "name": "裂く"
+     },
+     {
+      "id": "sw_parry_cut",
+      "name": "切り払い"
+     },
+     {
+      "id": "tech_sw_dancing_blade_5",
+      "name": "舞う刃"
+     },
+     {
+      "id": "double_slash",
+      "name": "二連斬り"
+     },
+     {
+      "id": "sw_x_flurry",
+      "name": "斬り立てる"
+     },
+     {
+      "id": "riposte",
+      "name": "返す刀"
+     },
+     {
+      "id": "sw_read_cut",
+      "name": "見切り斬り"
+     }
+    ]
+   },
+   {
+    "name": "アーデルハイト",
+    "epithet": "鷹の目の",
+    "job": "magic_archer",
+    "job_name": "魔弾の射手",
+    "path": "sniper",
+    "tier": 5,
+    "technique": "vital_shot",
+    "technique_name": "急所射ち",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "take_cover",
+      "name": "身を伏せる"
+     },
+     {
+      "id": "mark",
+      "name": "目を付ける"
+     },
+     {
+      "id": "strong_draw",
+      "name": "強弓引き"
+     },
+     {
+      "id": "tech_vital_shot_5",
+      "name": "急所射ち"
+     },
+     {
+      "id": "sn_charged_shot",
+      "name": "溜めの一射"
+     },
+     {
+      "id": "bw_head",
+      "name": "頭を射る"
+     },
+     {
+      "id": "sn_finish",
+      "name": "止めの狙撃"
+     },
+     {
+      "id": "sn_see_vital",
+      "name": "急所を見抜く"
+     }
+    ]
+   },
+   {
+    "name": "ゴットフリート",
+    "epithet": "火の",
+    "job": "en_powder_master",
+    "job_name": "火薬師",
+    "path": "en_powder",
+    "tier": 5,
+    "technique": "en_chain_blast",
+    "technique_name": "連鎖爆破",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "en_timber",
+      "name": "材木を積む"
+     },
+     {
+      "id": "enp_keg",
+      "name": "火薬樽"
+     },
+     {
+      "id": "enp_toss",
+      "name": "投げ火薬"
+     },
+     {
+      "id": "tech_en_chain_blast_5",
+      "name": "連鎖爆破"
+     },
+     {
+      "id": "enp_big_keg",
+      "name": "大樽"
+     },
+     {
+      "id": "enp_chain",
+      "name": "連鎖爆発"
+     },
+     {
+      "id": "enp_fuse",
+      "name": "導火線"
+     },
+     {
+      "id": "enp_ready",
+      "name": "火薬の備え"
+     }
+    ]
+   },
+   {
+    "name": "ルートヴィヒ",
+    "epithet": "旗の",
+    "job": "banner_lord",
+    "job_name": "旗頭",
+    "path": "banner",
+    "tier": 5,
+    "technique": "rally_flag",
+    "technique_name": "再起の旗",
+    "weapon": null,
+    "armor": null,
+    "perks": [],
+    "cards": [
+     {
+      "id": "brace",
+      "name": "身構え"
+     },
+     {
+      "id": "command",
+      "name": "号令"
+     },
+     {
+      "id": "bn_shout",
+      "name": "声を張る"
+     },
+     {
+      "id": "tech_rally_flag_5",
+      "name": "再起の旗"
+     },
+     {
+      "id": "bn_raise_flag",
+      "name": "旗を立てる"
+     },
+     {
+      "id": "bn_drum",
+      "name": "陣太鼓"
+     },
+     {
+      "id": "command",
+      "name": "号令"
+     },
+     {
+      "id": "bn_x_forward",
+      "name": "全軍、前へ"
+     }
+    ]
+   }
+  ],
+  "code_version": 1,
+  "game_version": "T1.4",
+  "relics": [],
+  "deck_size": 40
+ }
+]
