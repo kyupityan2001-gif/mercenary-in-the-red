@@ -51,7 +51,7 @@ func _follow(child: Node, center: CenterContainer) -> void:
 
 func _is_popup(center: CenterContainer) -> bool:
 	var parent:= center.get_parent()
-	if parent is ScrollContainer:
+	if center.has_meta("not_popup") or parent is ScrollContainer:
 		return false
 	if not (parent is CanvasLayer or (parent is Control and not parent is Container)):
 		return false

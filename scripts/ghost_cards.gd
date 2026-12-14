@@ -18,6 +18,7 @@ const SHOW_TIME:= 0.35
 const SPEEDS:= [1.0, 0.6, 0.35]
 const HURRY:= 0.25
 
+const DetailPopup:= preload("res://scripts/detail_popup.gd")
 const BACK:= Color("#2c2140")
 const BACK_RIM:= Color("#c8a050")
 const TAG_BG:= Color("#f3ead8")
@@ -256,12 +257,13 @@ func _make_tag(play: Dictionary, order: int) -> PanelContainer:
 	tag.name = "GhostTag%d" % order
 	tag.mouse_filter = Control.MOUSE_FILTER_STOP
 	var style:= StyleBoxFlat.new()
-	# 白い丸札に、札の種類の色の縁（攻撃は赤、守りは青、樽は橙、ほかは緑）
-	style.bg_color = Color(0.99, 0.98, 0.95)
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(12)
+	style.bg_color = TAG_BG
+	style.border_color = Color(0.25, 0.18, 0.12)
+	style.set_border_width_all(1)
+	style.border_width_left = 6
+	style.set_corner_radius_all(3)
 	style.content_margin_left = 9
-	style.content_margin_right = 9
+	style.content_margin_right = 6
 	style.content_margin_top = 1
 	style.content_margin_bottom = 1
 	var card:= _card_of(play)
@@ -279,7 +281,7 @@ func _make_tag(play: Dictionary, order: int) -> PanelContainer:
 	# 名札を押すと、ふつうの大きさの札を出して中身を読めるようにする
 	tag.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed:
-			_peek(tag))
+			_open_intents(play.get("enemy")))
 	return tag
 
 
@@ -559,3 +561,53 @@ func _show_hand() -> void:
 	panel.size = panel.get_combined_minimum_size()
 	var view:= get_viewport_rect().size
 	panel.position = Vector2(view.x - panel.size.x - 60, 150)
+
+
+
+# 名札・敵の上側を押したとき：その敵が使う札をまとめて詳細に出す
+func _open_intents(enemy: Object) -> void:
+	if enemy == null or battle == null or not battle.has_method("_view_of"):
+		return
+	var view: Control = battle._view_of(enemy)
+	if view != null and "upper_detail" in view and view.upper_detail != null:
+		DetailPopup.open(view.upper_detail)
+
+
+# 詳細の左に並べる、その敵の札（予告の順）
+func faces_of(enemy: Object) -> Control:
+	var list: Array = tags.get(enemy, [])
+	if list.is_empty():
+		return null
+	var row:= HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var each: float = minf(132.0, (270.0 - 6.0 * (list.size() - 1)) / list.size())
+	for tag in list:
+		if not is_instance_valid(tag):
+			continue
+		var face:= _face_card(tag.get_meta("play"), int(enemy.tier) if "tier" in enemy else 1)
+		var ratio: float = each / maxf(face.size.x, 1.0)
+		var holder:= Control.new()
+		holder.custom_minimum_size = face.size * ratio
+		holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		face.scale = Vector2(ratio, ratio)
+		holder.add_child(face)
+		row.add_child(holder)
+	return row
+
+
+func lines_of(enemy: Object) -> Array:
+	var lines: Array = []
+	var order:= 0
+	for tag in tags.get(enemy, []):
+		order += 1
+		if not is_instance_valid(tag):
+			continue
+		var play: Dictionary = tag.get_meta("play")
+		var card:= _card_of(play)
+		var name_text:= _name_of(play, card)
+		var about:= ""
+		if card != null:
+			about = card.get_description(card.scaled(card.damage, int(enemy.tier) if "tier" in enemy else 1), func(base: int) -> int: return card.scaled(base, int(enemy.tier) if "tier" in enemy else 1), int(enemy.tier) if "tier" in enemy else 1)
+		lines.append("%s %s%s" % [_order_mark(int(tag.name.trim_prefix("GhostTag")) if tag.name.begins_with("GhostTag") else order), name_text, ("\n　" + about.replace("\n", "\n　")) if about != "" else ""])
+	return lines

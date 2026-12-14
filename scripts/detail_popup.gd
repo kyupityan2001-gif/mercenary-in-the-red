@@ -58,6 +58,12 @@ static func find_target(viewport: Viewport, at: Vector2, start: Control = null) 
 	var hovered: Control = start if start != null else viewport.gui_get_hovered_control()
 	if hovered == null:
 		return null
+	# 賭け試合・友人戦の傭兵・敵は、細かい印を押し分けなくてよいよう、上側（予告）とそれ以外の2つに分ける
+	var holder: Node = hovered
+	while holder != null and not (holder is CombatantView):
+		holder = holder.get_parent()
+	if holder is CombatantView and (holder as CombatantView).stacked:
+		return (holder as CombatantView).zone_detail(at)
 	var best: Control = null
 	var best_depth:= -1
 	var stack: Array = [[hovered, 0]]
@@ -229,6 +235,8 @@ static func open(target: Control) -> Control:
 
 
 static func _content(target: Control, info: Dictionary) -> Dictionary:
+	if info.get("content") is Callable:
+		return (info["content"] as Callable).call()
 	match info.get("kind", ""):
 		"card":
 			return _card_content(target, info)

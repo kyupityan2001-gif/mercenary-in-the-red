@@ -263,3 +263,8 @@ ui2.ghost.fence_down,"相手の柵が壊れた",An enemy fence broke
 ui2.ghost.fence_tag,"柵 {list}",Fence {list}
 ui2.ghost.rise,"{name}が再起の旗で立ち上がった",{name} rose again under the rallying banner
 ui2.ghost.exhausted_first,"相手の団が疲れ切った",The opposing company is exhausted
+ui2.drag.short,"足りない",Not enough
+ui2.drag.hint,"傭兵はつかんで、となりに重ねると入れ替えられる（エナジーを使う）",Grab a mercenary and drop it on a neighbor to swap them (costs energy)
+ui2.drag.part_block,"ブロック−{n}",Block −{n}
+ui2.drag.part_armor,"装甲−{n}",Armor −{n}
+ui2.drag.part_hp,"HP−{n}",HP −{n}

@@ -1197,3 +1197,5 @@ popup.merc_traits,"素質","Traits"
 popup.merc_perks,"特性","Perks"
 popup.merc_cards,"カード（{n}枚）","Cards ({n})"
 battle.replay.restoring,前回の続きを用意している……,Restoring where you left off...
+cv.zone.intents,"{name}の予告（使う札）","{name}: planned cards"
+cv.zone.incoming,"{name}が受ける攻撃","Attacks on {name}"

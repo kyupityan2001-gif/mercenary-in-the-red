@@ -1045,6 +1045,9 @@ func _ready() -> void:
 	var normal_cell: float = floorf((field_room - fence_room * (FENCE_WIDTH + 2) - siege_room * (SIEGE_WIDTH + 2)) / maxi(mercs.size() + egg_cell + most_enemies, 1)) - VIEW_GAP
 	if full_cells > field_room and normal_cell < NORMAL_MIN_WIDTH:
 		compact = true
+	# 賭け試合・友人戦は、人数が多くても見本の並び（絵を大きく）のまま。幅だけ縮める
+	if contract.has("bet2"):
+		compact = false
 
 	fence_width = FENCE_WIDTH if not compact else FENCE_COMPACT_WIDTH
 	siege_width = SIEGE_WIDTH if not compact else SIEGE_COMPACT_WIDTH
@@ -14811,6 +14814,7 @@ func _build_ui() -> void:
 		BetFight.dress_battle(self, get_child(get_child_count() - 1), contract["bet2"])
 		ghost_cards = GhostCards.make(self)
 		ghost_cards.dock_later(func(): return pouch_column)
+		_drag_hint.call_deferred()
 
 	var margin:= MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -15046,6 +15050,10 @@ func _build_ui() -> void:
 		var view:= _make_combatant_view(merc, false)
 		merc_views[merc] = view
 		view.clicked.connect(func(clicked_view): _act("_on_merc_clicked", [_ref(clicked_view)]))
+		if contract.has("bet2"):
+			view.drag_started.connect(_drag_begin)
+			view.drag_moved.connect(_drag_move)
+			view.drag_ended.connect(_drag_end)
 		ally_row.add_child(view)
 
 	if egg_unit != null:
@@ -17680,7 +17688,8 @@ func _refresh_ui() -> void:
 		swap_row.add_child(cell)
 
 		var front_index:= mercs.size() - 2 - slot
-		if front_index + 1 < living_mercs.size():
+		# 賭け試合・友人戦は、傭兵をつかんで隣に重ねて入れ替える（ボタンは出さない）
+		if front_index + 1 < living_mercs.size() and not contract.has("bet2"):
 			cell.add_child(_make_swap_button(front_index))
 
 	_refresh_fences()
@@ -30078,3 +30087,221 @@ func _r502_listen_intent(enemy: Enemy) -> Array:
 	var next:= L.t("battle.sep.comma").join(EnemyTypes.describe_action(_action_of(enemy)))
 	return [{ "icon": "r502_listen", "value": str(r502_listen[enemy]), "title": L.t("r502.intent.listen"),
 		"text": L.t("r502.intent.listen_text", { "n": r502_listen[enemy], "next": next }) }, { "label": L.t("r502.intent.listen") }]
+
+
+
+# ---------------------------------------------------------------- 賭け試合・友人戦：傭兵をつかんで入れ替える
+# 押したまま動かすと絵が浮いて指についてくる（指より少し上）。隣に重ねると、隣が薄くなり空いた場所へ滑る予告が出て、
+# 入れ替えた後の並びで「受けるダメージ」を出し直す。離すと入れ替わる（重ねずに離したら元に戻る）。
+# エナジーが足りないときは浮かず、エナジーの丸が揺れて「足りない」と出る。
+
+var drag_merc: Merc = null
+var drag_over: Merc = null
+var drag_ghost: Control = null
+var drag_cost: Label = null
+var drag_slide: Control = null
+const DRAG_LIFT:= 28.0
+const DRAG_COST_COLOR:= Color(1.0, 0.6, 0.15)
+
+
+func _drag_pairs(merc: Merc) -> Array:
+	var index:= mercs.find(merc)
+	var living:= _living_mercs()
+	var pairs: Array = []
+	for front in [index - 1, index]:
+		if front >= 0 and front + 1 < living.size() and index < living.size():
+			pairs.append(front)
+	return pairs
+
+
+func _drag_begin(view: CombatantView, _at: Vector2) -> void:
+	if battle_over or input_locked or selected_card >= 0 or pouch_picking >= 0 or selected_skill != null or drag_merc != null:
+		return
+	var merc: Merc = view.combatant as Merc
+	if merc == null or merc.is_dead():
+		return
+	var pairs:= _drag_pairs(merc)
+	if pairs.is_empty():
+		return
+	var cheapest: int = pairs.map(func(front): return swap_cost(front)).min()
+	if energy < cheapest:
+		_energy_short()
+		return
+	_hide_tooltip()
+	drag_merc = merc
+	drag_ghost = _art_copy(view)
+	drag_ghost.name = "DragGhost"
+	drag_ghost.z_index = 60
+	drag_ghost.rotation_degrees = -6.0
+	drag_ghost.scale = Vector2(1.08, 1.08)
+	add_child(drag_ghost)
+	view.body.modulate.a = 0.3
+	drag_cost = UI.make_label("−%d" % cheapest, 24)
+	drag_cost.name = "DragCost"
+	drag_cost.add_theme_color_override("font_color", DRAG_COST_COLOR)
+	drag_cost.add_theme_color_override("font_outline_color", Color(0.15, 0.06, 0.0))
+	drag_cost.add_theme_constant_override("outline_size", 6)
+	drag_cost.z_index = 61
+	drag_cost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(drag_cost)
+	_play_sound("draw")
+
+
+# 絵の写し（つかんだ絵・滑る予告に使う）
+func _art_copy(view: CombatantView) -> Control:
+	var art:= TextureRect.new()
+	art.texture = view.body.texture
+	art.flip_h = view.body.flip_h
+	art.self_modulate = view.body.self_modulate
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	art.size = view.body.size
+	art.pivot_offset = art.size / 2.0
+	art.global_position = view.body.global_position
+	return art
+
+
+func _drag_move(_view: CombatantView, at: Vector2) -> void:
+	if drag_merc == null or drag_ghost == null:
+		return
+	# 指で隠れないよう、指より少し上に浮かせる
+	drag_ghost.global_position = at - Vector2(drag_ghost.size.x / 2.0, drag_ghost.size.y * 0.8 + DRAG_LIFT)
+	var over: Merc = null
+	var index:= mercs.find(drag_merc)
+	for front in _drag_pairs(drag_merc):
+		var other: Merc = mercs[front] if front != index else mercs[front + 1]
+		var rect: Rect2 = merc_views[other].get_global_rect()
+		if at.x >= rect.position.x and at.x <= rect.end.x:
+			over = other
+	if over != drag_over:
+		_drag_set_over(over)
+	var cost: int = swap_cost(mini(index, mercs.find(drag_over))) if drag_over != null else _drag_pairs(drag_merc).map(func(front): return swap_cost(front)).min()
+	drag_cost.text = "−%d" % cost
+	drag_cost.add_theme_color_override("font_color", DRAG_COST_COLOR if energy >= cost else Color(0.9, 0.2, 0.15))
+	drag_cost.global_position = drag_ghost.global_position + Vector2(drag_ghost.size.x * 0.82, drag_ghost.size.y * 0.15)
+
+
+func _drag_set_over(over: Merc) -> void:
+	if drag_over != null and merc_views.has(drag_over):
+		merc_views[drag_over].modulate.a = 1.0
+	if drag_slide != null and is_instance_valid(drag_slide):
+		drag_slide.queue_free()
+	drag_slide = null
+	drag_over = over
+	if over == null:
+		_refresh_forecasts()
+		return
+	var over_view: CombatantView = merc_views[over]
+	over_view.modulate.a = 0.4
+	# 空いた場所へ滑る予告
+	drag_slide = _art_copy(over_view)
+	drag_slide.name = "DragSlide"
+	drag_slide.modulate.a = 0.6
+	drag_slide.z_index = 59
+	add_child(drag_slide)
+	var goal: Vector2 = merc_views[drag_merc].body.global_position
+	var slide:= create_tween()
+	slide.tween_property(drag_slide, "global_position", goal, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	# 入れ替えた後の並びで、受けるダメージを出し直す（並びはすぐ元に戻す）
+	var a:= mercs.find(drag_merc)
+	var b:= mercs.find(over)
+	mercs[a] = over
+	mercs[b] = drag_merc
+	_refresh_forecasts()
+	mercs[a] = drag_merc
+	mercs[b] = over
+
+
+func _drag_end(view: CombatantView, _at: Vector2) -> void:
+	if drag_merc == null:
+		return
+	var over:= drag_over
+	var index:= mercs.find(drag_merc)
+	if drag_slide != null and is_instance_valid(drag_slide):
+		drag_slide.queue_free()
+	drag_slide = null
+	if over != null and merc_views.has(over):
+		merc_views[over].modulate.a = 1.0
+	if drag_cost != null and is_instance_valid(drag_cost):
+		drag_cost.queue_free()
+	drag_cost = null
+	var ghost:= drag_ghost
+	drag_ghost = null
+	drag_merc = null
+	drag_over = null
+	var front:= mini(index, mercs.find(over)) if over != null else -1
+	if over != null and energy >= swap_cost(front):
+		if ghost != null:
+			ghost.queue_free()
+		view.body.modulate.a = 1.0
+		_act("swap_mercs", [front])
+		return
+	# 重ねずに離した：元の場所へ戻る
+	if ghost != null:
+		var back:= create_tween().set_parallel()
+		back.tween_property(ghost, "global_position", view.body.global_position, 0.16)
+		back.tween_property(ghost, "rotation_degrees", 0.0, 0.16)
+		back.tween_property(ghost, "scale", Vector2.ONE, 0.16)
+		back.chain().tween_callback(func():
+			ghost.queue_free()
+			if is_instance_valid(view):
+				view.body.modulate.a = 1.0)
+	else:
+		view.body.modulate.a = 1.0
+	_refresh_forecasts()
+
+
+# エナジーが足りない：左下のエナジーの丸を揺らして「足りない」
+func _energy_short() -> void:
+	Sfx.play("deny")
+	if energy_orb != null and is_instance_valid(energy_orb):
+		var from:= energy_orb.position
+		var shake:= create_tween()
+		for step in [10.0, -10.0, 7.0, -7.0, 3.0, 0.0]:
+			shake.tween_property(energy_orb, "position:x", from.x + step, 0.04)
+		var note:= UI.make_label(L.t("ui2.drag.short"), 20)
+		note.add_theme_color_override("font_color", Color(1.0, 0.45, 0.35))
+		note.add_theme_color_override("font_outline_color", Color(0.1, 0.0, 0.0))
+		note.add_theme_constant_override("outline_size", 6)
+		note.z_index = 61
+		add_child(note)
+		note.global_position = energy_orb.global_position + Vector2(energy_orb.size.x * 0.1, -30)
+		var fade:= create_tween()
+		fade.tween_interval(0.7)
+		fade.tween_property(note, "modulate:a", 0.0, 0.3)
+		fade.tween_callback(note.queue_free)
+
+
+# 傭兵の上側を押したときの「受ける攻撃」の一覧（どの相手から、どれだけ）
+func incoming_lines(merc: Merc) -> Array:
+	var lines: Array = []
+	for enemy in forecast_by_enemy:
+		if not (forecast_by_enemy[enemy] is Dictionary) or not forecast_by_enemy[enemy].has(merc):
+			continue
+		var row: Array = forecast_by_enemy[enemy][merc]
+		var parts: PackedStringArray = []
+		if int(row[0]) > 0:
+			parts.append(L.t("ui2.drag.part_block", { "n": row[0] }))
+		if int(row[1]) > 0:
+			parts.append(L.t("ui2.drag.part_armor", { "n": row[1] }))
+		if int(row[2]) > 0:
+			parts.append(L.t("ui2.drag.part_hp", { "n": row[2] }))
+		if parts.is_empty():
+			continue
+		var who: String = enemy.display_name if "display_name" in enemy else ""
+		lines.append("・%s：%s" % [who, "　".join(parts)])
+	return lines
+
+
+
+# 最初の賭け試合・友人戦で一度だけ、つかんで入れ替えられることを知らせる
+func _drag_hint() -> void:
+	BetData.ensure()
+	if BetData.data.get("drag_hint", false):
+		return
+	BetData.data["drag_hint"] = true
+	BetData.save()
+	await get_tree().create_timer(1.2).timeout
+	if is_instance_valid(message_label):
+		message_label.text = L.t("ui2.drag.hint")

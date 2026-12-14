@@ -7,6 +7,10 @@ extends PanelContainer
 
 
 signal clicked(view: CombatantView)
+# 賭け試合・友人戦：傭兵をつかんで動かす（押してすぐ離したら詳細、押したまま動かしたら入れ替え）
+signal drag_started(view: CombatantView, at: Vector2)
+signal drag_moved(view: CombatantView, at: Vector2)
+signal drag_ended(view: CombatantView, at: Vector2)
 
 signal tooltip_requested(target: Control, text: String)
 signal tooltip_hidden
@@ -210,6 +214,12 @@ var cell_width:= 0
 # 賭け試合・友人戦の並び：絵のすぐ下にHP、その下に状態（バフ・デバフ）、名前は一番下
 var stacked:= false
 var status_rows_max:= 2
+var drag_press:= Vector2(-1, -1)
+var dragging:= false
+const DRAG_SLOP:= 14.0
+# 上側（予告）を押したときに出す詳細
+var upper_detail: Control
+var last_intent_parts: Array = []
 
 var link_gap:= 0
 
@@ -853,8 +863,8 @@ func setup(p_combatant: Combatant, show_intent: bool, p_compact: bool = false) -
 #   予告 → 名前★ → 絵（大きく、足もとに影）→ 装甲のバー → HPのバー → 状態（バフ・デバフ）1段
 # 職・印の段は出さない。バーは今の数だけ。ブロックは装甲のバーの左端に青い札、バーの縁が青くなる
 const STACK_NAME_H:= 22
-const STACK_ARMOR_H:= 16
-const STACK_HP_H:= 20
+const STACK_ARMOR_H:= 20
+const STACK_HP_H:= 24
 const STACK_STATUS_H:= 28
 const STACK_BAR_W:= 112
 const STACK_INK:= Color(0.16, 0.11, 0.08)
@@ -886,14 +896,23 @@ func _stack_rows(info: VBoxContainer) -> void:
 	hp_row.custom_minimum_size.y = STACK_HP_H
 	armor_bar.custom_minimum_size = Vector2(bar_width, STACK_ARMOR_H)
 	hp_bar.custom_minimum_size = Vector2(bar_width, STACK_HP_H)
-	_round_bar(armor_bar, Color(0.62, 0.64, 0.68), Color(0.2, 0.2, 0.24))
+	_round_bar(armor_bar, Color(0.42, 0.47, 0.55), Color(0.2, 0.2, 0.24))
 	_round_bar(hp_bar, Color(0.8, 0.22, 0.2), Color(0.4, 0.08, 0.07))
-	for label in [hp_label, armor_label]:
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.add_theme_font_size_override("font_size", UI.fs(13 if label == hp_label else 11))
+	# 段の中身を段の高さにそろえる（前の高さのままだと下が切れる）
+	for row in [armor_row, hp_row]:
+		for child in row.get_children():
+			if child is Control:
+				child.set_anchors_preset(Control.PRESET_FULL_RECT)
+				child.offset_left = 0
+				child.offset_top = 0
+				child.offset_right = 0
+				child.offset_bottom = 0
+	# 数字を読みやすく：白い字に太い黒の縁
+	for label in [armor_label, hp_label]:
+		label.add_theme_font_size_override("font_size", 16 if label == armor_label else 18)
 		label.add_theme_color_override("font_color", Color.WHITE)
-		label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
-		label.add_theme_constant_override("outline_size", 3)
+		label.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.02))
+		label.add_theme_constant_override("outline_size", 6)
 	# 状態は HP のすぐ下に1段
 	if status_zone != null and is_instance_valid(status_zone):
 		art_zone.remove_child(status_zone)
@@ -924,6 +943,51 @@ func _stack_rows(info: VBoxContainer) -> void:
 		# 予告の数字は上に寄せ、その下に札の名札が入るようにする
 		(intent_box.get_parent() as VBoxContainer).alignment = BoxContainer.ALIGNMENT_BEGIN
 	_float_block()
+	upper_detail = Control.new()
+	upper_detail.name = "UpperDetail"
+	upper_detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	upper_detail.visible = false
+	upper_detail.set_meta("detail", { "kind": "zone", "content": _upper_content })
+	add_child(upper_detail)
+
+
+# 押した場所で、出す詳細を分ける：絵より上（予告・名前）なら予告をまとめて、それ以外はその者の詳細
+func zone_detail(at: Vector2) -> Control:
+	if upper_detail != null and at.y < art_zone.get_global_rect().position.y and not _upper_content().is_empty():
+		return upper_detail
+	return self
+
+
+func _upper_content() -> Dictionary:
+	var lines: PackedStringArray = []
+	var picture: Control = null
+	var title:= ""
+	var shown:= MercTypes.shown_name(combatant.display_name) if combatant is Merc else combatant.display_name
+	if combatant is Enemy:
+		title = L.t("cv.zone.intents", { "name": shown })
+		var battle:= Paths.battle_of(self)
+		if battle != null and "ghost_cards" in battle and battle.ghost_cards != null:
+			picture = battle.ghost_cards.faces_of(combatant)
+			for line in battle.ghost_cards.lines_of(combatant):
+				lines.append(line)
+		for part in last_intent_parts:
+			var part_title:= String(part.get("title", ""))
+			var part_text:= String(part.get("text", ""))
+			if part_title == "" and part_text == "":
+				continue
+			lines.append("・" + part_title + ("：" + part_text if part_text != "" and part_text != part_title else ""))
+	else:
+		if not forecast_tag.visible or forecast_text == "":
+			return {}
+		title = L.t("cv.zone.incoming", { "name": shown })
+		lines.append(forecast_tag.tooltip_text if forecast_tag.tooltip_text != "" else "")
+		var battle:= Paths.battle_of(self)
+		if battle != null and battle.has_method("incoming_lines"):
+			lines = PackedStringArray(battle.incoming_lines(combatant)) + lines
+	var text:= "\n".join(Array(lines).filter(func(line): return String(line).strip_edges() != ""))
+	if text == "" and picture == null:
+		return {}
+	return { "picture": picture, "title": title, "sub": "", "text": text, "breakdown": PackedStringArray(), "terms": [] }
 
 
 func _round_bar(bar: ProgressBar, fill_color: Color, rim: Color) -> void:
@@ -940,37 +1004,32 @@ func _round_bar(bar: ProgressBar, fill_color: Color, rim: Color) -> void:
 
 
 func _stack_name_line() -> HBoxContainer:
+	# 字の形・色は前のまま（名前は前の名前の字、★は前の職の段の★）。置き場所だけ絵の上
 	var line:= HBoxContainer.new()
 	line.alignment = BoxContainer.ALIGNMENT_CENTER
-	line.add_theme_constant_override("separation", 2)
+	line.add_theme_constant_override("separation", 3)
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var shown:= MercTypes.shown_name(combatant.display_name) if combatant is Merc else combatant.display_name
-	var name_label:= UI.make_label(shown, 14)
+	var name_label:= UI.make_label(shown, _font(15, 12))
 	name_label.name = "StackNameLabel"
-	name_label.add_theme_color_override("font_color", STACK_INK)
-	name_label.add_theme_color_override("font_outline_color", STACK_RIM)
-	name_label.add_theme_constant_override("outline_size", 5)
-	name_label.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	# 長い名前は字を小さくして収める（★の分をあける）
-	var room:= float(my_width() - 34)
-	var font:= UI.body_font()
-	var size:= 14
-	while font != null and size > 10 and font.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, UI.fs(size)).x > room:
-		size -= 1
-	name_label.add_theme_font_size_override("font_size", UI.fs(size))
-	line.add_child(name_label)
+	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var tier: int = int(combatant.tier) if "tier" in combatant else 0
+	# ★の幅を引いた残りに名前を収める（収まらなければ字を小さく、それでも無理なら「…」）
+	# 幅が狭いときは★を「★3」と1つにまとめて、名前に場所を回す
+	var short_stars: bool = tier >= 2 and my_width() < 130
+	var star_count: int = 2 if short_stars else tier
+	var star_room: float = (star_count * float(UI.fs(_font(13, 11))) * 0.95 + 3.0) if tier > 0 else 0.0
+	var room:= maxf(float(my_width() - 6) - star_room, 24.0)
+	var font:= UI.body_font()
+	var want: float = font.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, UI.fs(_font(15, 12))).x * 1.12 if font != null else room
+	UI.fit_text(name_label, _font(15, 12), 9)
+	name_label.custom_minimum_size.x = minf(want, room)
+	line.add_child(name_label)
 	if tier > 0:
-		var star:= UI.make_label("★", 13)
-		star.add_theme_color_override("font_color", STACK_STAR)
-		star.add_theme_color_override("font_outline_color", STACK_RIM)
-		star.add_theme_constant_override("outline_size", 4)
-		line.add_child(star)
-		var count:= UI.make_label(str(tier), 12)
-		count.add_theme_color_override("font_color", STACK_INK)
-		count.add_theme_color_override("font_outline_color", STACK_RIM)
-		count.add_theme_constant_override("outline_size", 4)
-		line.add_child(count)
+		var stars:= UI.make_stars(tier, _font(13, 11))
+		if short_stars:
+			stars.text = "★%d" % tier
+		line.add_child(stars)
 	return line
 
 
@@ -1089,6 +1148,8 @@ func _fixed_row(row_name: String, height: int, child: Control) -> Control:
 	row.custom_minimum_size.y = height
 	row.clip_contents = true
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# 段の中の CenterContainer は、画面に収める仕組み（PopupFit）の「ポップアップ」ではない
+	child.set_meta("not_popup", true)
 	row.add_child(child)
 	child.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return row
@@ -1556,7 +1617,7 @@ func refresh(intent: Array, p_targetable: bool, is_front: bool) -> void:
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if targetable else Control.CURSOR_ARROW
 
 	hp_bar.value = combatant.hp
-	hp_label.text = str(combatant.hp) if stacked else _bar_text(hp_label, combatant.hp, combatant.max_hp, _bar_width()) if side_bars else ("%d / %d" if my_width() >= 100 else "%d/%d") % [combatant.hp, combatant.max_hp]
+	hp_label.text = _bar_text(hp_label, combatant.hp, combatant.max_hp, _bar_width()) if side_bars else ("%d / %d" if my_width() >= 100 else "%d/%d") % [combatant.hp, combatant.max_hp]
 	if cap_label != null:
 		cap_label.text = BossTricks.cap_label(maxi(combatant.turn_cap, 0))
 
@@ -1587,7 +1648,7 @@ func refresh(intent: Array, p_targetable: bool, is_front: bool) -> void:
 	armor_bar.visible = armor_top_seen > 0 and not dead
 	armor_bar.max_value = maxi(armor_top_seen, 1)
 	armor_bar.value = combatant.armor
-	armor_label.text = str(combatant.armor) if stacked else _bar_text(armor_label, combatant.armor, armor_top_seen, WIDE_ARMOR_BAR_WIDTH) if side_bars else ("%d / %d" if my_width() >= 100 else "%d/%d") % [combatant.armor, armor_top_seen]
+	armor_label.text = _bar_text(armor_label, combatant.armor, armor_top_seen, WIDE_ARMOR_BAR_WIDTH) if side_bars else ("%d / %d" if my_width() >= 100 else "%d/%d") % [combatant.armor, armor_top_seen]
 	if leader_tag != null:
 		leader_tag.visible = not dead
 	if weapon_tag != null:
@@ -1876,17 +1937,7 @@ func set_forecast(text: String, harmless: bool = false) -> void:
 
 	if text.ends_with(GRIT_WORD):
 		style.bg_color = FORECAST_GRIT_COLOR
-	if stacked:
-		# 賭け試合・友人戦：地を出さず、色のついた文字だけ（受けるダメージは赤）
-		var ink: Color = Color(0.78, 0.1, 0.08)
-		if harmless:
-			ink = Color(0.3, 0.36, 0.48)
-		if text.ends_with(GRIT_WORD):
-			ink = Color(0.72, 0.5, 0.05)
-		forecast_tag.set_meta("stack_ink", ink)
-		style.bg_color = Color(0, 0, 0, 0)
 	if text == forecast_text:
-		_ink_forecast()
 		return
 	forecast_text = text
 
@@ -1991,26 +2042,7 @@ func set_forecast(text: String, harmless: bool = false) -> void:
 				if row.get_child(i).has_meta("guard_part"):
 					last_guard = i
 			row.move_child(hp_part, maxi(last_guard, 0) if last_guard > hp_part.get_index() else hp_part.get_index())
-	_ink_forecast()
 	_fit_forecast.call_deferred()
-
-
-func _ink_forecast() -> void:
-	if not stacked or not forecast_tag.has_meta("stack_ink"):
-		return
-	var ink: Color = forecast_tag.get_meta("stack_ink")
-	var todo: Array = [forecast_tag.get_child(0)]
-	while not todo.is_empty():
-		var node: Node = todo.pop_back()
-		for child in node.get_children():
-			if child is Label:
-				child.add_theme_color_override("font_color", ink)
-				child.add_theme_color_override("font_outline_color", STACK_RIM)
-				child.add_theme_constant_override("outline_size", 5)
-			elif child is Container:
-				todo.append(child)
-			elif child is Control:
-				(child as Control).modulate = ink.lightened(0.15)
 
 
 
@@ -2313,6 +2345,7 @@ const INTENT_MARK_LIMIT:= 3
 
 
 func _fill_intent(parts: Array) -> void:
+	last_intent_parts = parts.duplicate()
 	for child in intent_box.get_children():
 		intent_box.remove_child(child)
 		child.queue_free()
@@ -2597,6 +2630,29 @@ func _update_frame() -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
+	if stacked and combatant is Merc:
+		if event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			var press:= event as InputEventMouseButton
+			if press.pressed:
+				drag_press = press.global_position
+				dragging = false
+			else:
+				var was:= dragging
+				drag_press = Vector2(-1, -1)
+				dragging = false
+				if was:
+					drag_ended.emit(self, press.global_position)
+					accept_event()
+					return
+		elif event is InputEventMouseMotion and drag_press.x >= 0.0:
+			var at: Vector2 = (event as InputEventMouseMotion).global_position
+			if not dragging and at.distance_to(drag_press) > DRAG_SLOP:
+				dragging = true
+				drag_started.emit(self, drag_press)
+			if dragging:
+				drag_moved.emit(self, at)
+				accept_event()
+				return
 	if not targetable:
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
