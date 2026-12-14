@@ -1522,9 +1522,9 @@ static func _make_fame(view: Dictionary, info: Dictionary, accent: Color) -> Con
 
 const KIT_FACE:= Vector2(34, 40)
 # 1人1行の高さの目安（6人のときに縦へ収まる札の大きさを決める）
-const KIT_ROWS_HEIGHT:= 392.0
+const KIT_ROWS_HEIGHT:= 380.0
 const KIT_ROW_GAP:= 4
-const KIT_CARD_MIN:= 0.28
+const KIT_CARD_MIN:= 0.27
 const KIT_CARD_MAX:= 0.38
 const KIT_INFO_WIDTH:= 580
 const KIT_NAME_WIDTH:= 170
@@ -1532,7 +1532,9 @@ const KIT_GEAR_WIDTH:= 235
 
 const FALLEN_COLOR:= Color(0.55, 0.56, 0.6)
 
-const KIT_CHIP:= 24
+const KIT_CHIP:= 28
+# 小さい札に付ける仕込みの印の、いちばん小さい大きさ
+const KIT_FIT_MIN:= 24.0
 
 
 
@@ -1830,7 +1832,8 @@ static func _kit_card_view(entry: Dictionary, screen: Control, ratio: float = De
 		var mark:= DeckView.fitted_chip(fitting_id)
 		mark.name = "FittedMark" if marks == 0 else "FittedMark2"
 		mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var shrink:= minf(1.0, ratio / DeckView.RATIO)
+		# 小さい札でも仕込みの印が見えるよう、印は縮めすぎない
+		var shrink:= clampf(ratio / DeckView.RATIO, KIT_FIT_MIN / DeckView.FITTED_MARK_SIZE, 1.0)
 		mark.scale = Vector2(shrink, shrink)
 		mark.position = Vector2(2 + marks * (DeckView.FITTED_MARK_SIZE + 2) * shrink, CardView.SIZE.y * ratio - (DeckView.FITTED_MARK_SIZE + 2) * shrink)
 		small.add_child(mark)
