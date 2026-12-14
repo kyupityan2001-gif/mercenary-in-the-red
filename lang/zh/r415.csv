@@ -2,6 +2,8 @@ key,zh
 run_end.tabs.5,牌库与装备
 run_end.kit.team,团（{count}人）
 run_end.kit.deck,牌库（{count}张）
+run_end.kit.both,佣兵团（{team}人）与牌库（{cards}张）
+run_end.kit.card_count,{count}张
 run_end.kit.pouch,道具袋（{count}）
 run_end.kit.supplies,备品（{count}）
 run_end.kit.no_team,团中没有留下的人。

@@ -1519,10 +1519,16 @@ static func _make_fame(view: Dictionary, info: Dictionary, accent: Color) -> Con
 
 
 
-const KIT_TEAM_RATIO:= 1.0
-const KIT_DECK_RATIO:= 1.45
 
-const KIT_FACE:= Vector2(40, 46)
+const KIT_FACE:= Vector2(34, 40)
+# 1人1行の高さの目安（6人のときに縦へ収まる札の大きさを決める）
+const KIT_ROWS_HEIGHT:= 392.0
+const KIT_ROW_GAP:= 4
+const KIT_CARD_MIN:= 0.28
+const KIT_CARD_MAX:= 0.38
+const KIT_INFO_WIDTH:= 580
+const KIT_NAME_WIDTH:= 170
+const KIT_GEAR_WIDTH:= 235
 
 const FALLEN_COLOR:= Color(0.55, 0.56, 0.6)
 
@@ -1543,6 +1549,7 @@ static func capture_kit(mercs: Array) -> Dictionary:
 			"perks": Array(merc.perks).duplicate(), "path_perk": merc.path_perk() }
 		for slot in Equipment.SLOTS:
 			one[slot + "_heir"] = Heirlooms.merc_label(merc, slot) if merc.slot_item(slot) != "" and Heirlooms.of_merc(merc, slot) >= 0 else ""
+		one["who"] = team.size()
 		team.append(one)
 
 		for card_path in merc.cards:
@@ -1550,7 +1557,7 @@ static func capture_kit(mercs: Array) -> Dictionary:
 			var fit: String = merc.fitting_on(card_path)
 			var fit2: String = merc.second_fitting_on(card_path)
 			var base:= { "path": card_path, "fit": "", "fit2": "", "keep": "", "tier": merc.tier, "owner": merc.display_name, "dead": merc.is_dead(),
-				"block_add": merc.weapon_stat("block") }
+				"block_add": merc.weapon_stat("block"), "who": team.size() - 1 }
 			var kinds:= []
 			if fit != "" and left > 0:
 				kinds.append([fit, fit2, "", 1])
@@ -1590,56 +1597,56 @@ static func kit_card(entry: Dictionary) -> CardData:
 
 
 
+# デッキと装備: 1人1行。左にその兵の顔・名前・装備・技、右にその兵の札を並べる（最大6人がひと目で見えるように）。
 static func _make_kit(view: Dictionary, screen: Control, accent: Color) -> Control:
 	var kit = view.get("kit")
 	if not kit is Dictionary:
 
 		return VBoxContainer.new()
-	var columns:= HBoxContainer.new()
-	columns.name = "Kit"
-	columns.add_theme_constant_override("separation", 12)
-
 	var team: Array = Array(kit.get("team", [])).filter(func(one): return one is Dictionary)
-	var team_panel:= _panel()
-	team_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	team_panel.size_flags_stretch_ratio = KIT_TEAM_RATIO
-	columns.add_child(team_panel)
-	var team_box:= VBoxContainer.new()
-	team_box.add_theme_constant_override("separation", 6)
-	team_panel.add_child(team_box)
-	team_box.add_child(_heading(L.t("run_end.kit.team", { "count": team.size() }), accent))
-	var team_list:= VBoxContainer.new()
-	team_list.name = "KitTeam"
-	team_list.add_theme_constant_override("separation", 6)
-	team_box.add_child(_scroll(team_list))
-	for one in team:
-		team_list.add_child(_kit_merc_row(one))
-	if team.is_empty():
-		team_list.add_child(_wrapped(L.t("run_end.kit.no_team"), 15, SUB_COLOR))
-
 	var deck: Array = Array(kit.get("deck", [])).filter(func(one): return one is Dictionary)
 	var total:= 0
 	for entry in deck:
 		total += int(entry.get("count", 1))
-	var deck_panel:= _panel()
-	deck_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	deck_panel.size_flags_stretch_ratio = KIT_DECK_RATIO
-	columns.add_child(deck_panel)
-	var deck_box:= VBoxContainer.new()
-	deck_box.add_theme_constant_override("separation", 6)
-	deck_panel.add_child(deck_box)
-	deck_box.add_child(_heading(L.t("run_end.kit.deck", { "count": total }), accent))
-	var flow:= HFlowContainer.new()
-	flow.name = "KitDeck"
-	flow.add_theme_constant_override("h_separation", 6)
-	flow.add_theme_constant_override("v_separation", 6)
-	deck_box.add_child(_scroll(flow))
-	for entry in deck:
-		var shown:= _kit_card_view(entry, screen)
-		if shown != null:
-			flow.add_child(shown)
-	if flow.get_child_count() == 0:
-		flow.add_child(_wrapped(L.t("run_end.kit.no_deck"), 15, SUB_COLOR))
+
+	var panel:= _panel()
+	panel.name = "Kit"
+	var box:= VBoxContainer.new()
+	box.add_theme_constant_override("separation", 4)
+	panel.add_child(box)
+	box.add_child(_heading(L.t("run_end.kit.both", { "team": team.size(), "cards": total }), accent))
+
+	var rows:= VBoxContainer.new()
+	rows.name = "KitRows"
+	rows.add_theme_constant_override("separation", KIT_ROW_GAP)
+	box.add_child(_scroll(rows))
+	# 人数が少ないほど札を大きく見せる（6人でも縦に収まる大きさまで）
+	var ratio:= clampf((KIT_ROWS_HEIGHT / maxf(team.size(), 1.0) - KIT_ROW_GAP) / CardView.SIZE.y, KIT_CARD_MIN, KIT_CARD_MAX)
+	var used:= {}
+	for one in team:
+		var mine: Array = []
+		for i in deck.size():
+			if not used.has(i) and _kit_owns(one, deck[i]):
+				mine.append(deck[i])
+				used[i] = true
+		rows.add_child(_kit_merc_row(one, mine, screen, ratio))
+	if team.is_empty():
+		rows.add_child(_wrapped(L.t("run_end.kit.no_team"), 15, SUB_COLOR))
+	# 持ち主の分からない札（古い記録など）は、最後にまとめる
+	var rest: Array = []
+	for i in deck.size():
+		if not used.has(i):
+			rest.append(deck[i])
+	if not rest.is_empty():
+		var flow:= HFlowContainer.new()
+		flow.name = "KitRest"
+		flow.add_theme_constant_override("h_separation", 4)
+		flow.add_theme_constant_override("v_separation", 4)
+		for entry in rest:
+			var shown:= _kit_card_view(entry, screen, ratio, true)
+			if shown != null:
+				flow.add_child(shown)
+		rows.add_child(flow)
 
 	var pouch: Array = Array(kit.get("pouch", [])).filter(func(id): return Pouch.ITEMS.has(String(id)))
 	var supplies: Array = Array(kit.get("supplies", [])).filter(func(id): return Supplies.SUPPLIES.has(String(id)))
@@ -1647,7 +1654,7 @@ static func _make_kit(view: Dictionary, screen: Control, accent: Color) -> Contr
 	goods.name = "KitGoods"
 	goods.add_theme_constant_override("h_separation", 4)
 	goods.add_theme_constant_override("v_separation", 4)
-	deck_box.add_child(goods)
+	box.add_child(goods)
 	goods.add_child(_kit_small_head(L.t("run_end.kit.pouch", { "count": pouch.size() })))
 	for id in pouch:
 		goods.add_child(Icons.chip(String(Pouch.ITEMS[id]["icon"]), L.t("pouch.chip.title", { "grade": Grades.grade_name(Pouch.grade(id)), "name": Pouch.item_name(id) }),
@@ -1659,7 +1666,14 @@ static func _make_kit(view: Dictionary, screen: Control, accent: Color) -> Contr
 	for id in supplies:
 		goods.add_child(Icons.chip(id, L.t("supply.chip_title", { "grade": Supplies.grade_label(id), "name": Supplies.supply_name(id) }), Supplies.text_with_flavor(id), KIT_CHIP,
 			Supplies.RARITY_SHAPES[Supplies.CURSE] if Supplies.is_curse(id) else Grades.SHAPES[Grades.of_supply(id)], Supplies.grade_color(id)))
-	return columns
+	return panel
+
+
+# この札はこの兵のものか（新しい記録は番号で、古い記録は名前で見分ける）
+static func _kit_owns(one: Dictionary, entry: Dictionary) -> bool:
+	if one.has("who") and entry.has("who"):
+		return int(one["who"]) == int(entry["who"])
+	return String(entry.get("owner", "")) == String(one.get("name", ""))
 
 
 static func _kit_small_head(text: String) -> Label:
@@ -1670,17 +1684,19 @@ static func _kit_small_head(text: String) -> Label:
 
 
 
-static func _kit_merc_row(one: Dictionary) -> Control:
+static func _kit_merc_row(one: Dictionary, cards: Array = [], screen: Control = null, ratio: float = KIT_CARD_MAX) -> Control:
 	var dead: bool = one.get("dead", false)
 	var row:= HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
+	row.name = "KitMerc"
 	var face:= _portrait(String(one.get("type_id", "")), int(one.get("look", 0)), String(one.get("notable", "")), KIT_FACE)
 	if dead:
 		face.modulate = Color(0.6, 0.6, 0.6, 0.8)
 	row.add_child(face)
 	var lines:= VBoxContainer.new()
-	lines.add_theme_constant_override("separation", 1)
-	lines.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lines.add_theme_constant_override("separation", 0)
+	lines.custom_minimum_size.x = KIT_INFO_WIDTH
+	lines.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(lines)
 
 	var top:= HBoxContainer.new()
@@ -1688,8 +1704,7 @@ static func _kit_merc_row(one: Dictionary) -> Control:
 	lines.add_child(top)
 	var name_label:= _left(UI.make_label(_called_of(one) + (L.t("run_end.kit.fallen_mark") if dead else ""), 15))
 	name_label.name = "KitName"
-	name_label.custom_minimum_size.x = 150
-	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name_label.custom_minimum_size.x = KIT_NAME_WIDTH
 	UI.fit_text(name_label, 15, 11)
 	if dead:
 		name_label.add_theme_color_override("font_color", FALLEN_COLOR)
@@ -1698,33 +1713,51 @@ static func _kit_merc_row(one: Dictionary) -> Control:
 	var path_id:= String(one.get("path", ""))
 	if Paths.PATHS.has(path_id):
 		top.add_child(Paths.chip(path_id, 18))
+	# 1行目の右に技、2行目に装備と特技（2行に収めて、6人でも縦に入るように）
+	var technique:= String(one.get("technique", ""))
+	var known_tech:= Techniques.TECHNIQUES.has(technique)
+	var tech_label:= _left(UI.make_label(L.t("run_end.kit.technique", { "name": Techniques.technique_name(technique) }) if known_tech else L.t("run_end.kit.no_technique"), 13))
+	tech_label.name = "KitTech"
+	tech_label.add_theme_color_override("font_color", SUB_COLOR)
+	tech_label.custom_minimum_size.x = 150
+	UI.fit_text(tech_label, 13, 11)
+	if known_tech:
+		tech_label.tooltip_text = Techniques.technique_summary(technique)
+		tech_label.mouse_filter = Control.MOUSE_FILTER_PASS
+	top.add_child(tech_label)
 
 	var gear:= HBoxContainer.new()
 	gear.add_theme_constant_override("separation", 6)
 	lines.add_child(gear)
 	for slot in Equipment.SLOTS:
-		gear.add_child(_kit_gear(String(one.get(slot, "")), String(one.get(slot + "_heir", "")), slot))
-
-	var skills:= HBoxContainer.new()
-	skills.add_theme_constant_override("separation", 4)
-	lines.add_child(skills)
-	var technique:= String(one.get("technique", ""))
-	var known_tech:= Techniques.TECHNIQUES.has(technique)
-	var tech_label:= _left(UI.make_label(L.t("run_end.kit.technique", { "name": Techniques.technique_name(technique) }) if known_tech else L.t("run_end.kit.no_technique"), 13))
-	tech_label.add_theme_color_override("font_color", SUB_COLOR)
-	tech_label.custom_minimum_size.x = 120
-	tech_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	UI.fit_text(tech_label, 13, 11)
-	if known_tech:
-		tech_label.tooltip_text = Techniques.technique_summary(technique)
-		tech_label.mouse_filter = Control.MOUSE_FILTER_PASS
-	skills.add_child(tech_label)
+		var piece:= _kit_gear(String(one.get(slot, "")), String(one.get(slot + "_heir", "")), slot)
+		piece.size_flags_horizontal = Control.SIZE_FILL
+		piece.custom_minimum_size.x = KIT_GEAR_WIDTH
+		gear.add_child(piece)
 	var path_perk:= String(one.get("path_perk", ""))
 	if Perks.PERKS.has(path_perk):
-		skills.add_child(Perks.chip(path_perk, 20, true, int(one.get("tier", 1))))
+		gear.add_child(Perks.chip(path_perk, 20, true, int(one.get("tier", 1))))
 	for perk in one.get("perks", []):
 		if Perks.PERKS.has(String(perk)) and String(perk) != path_perk:
-			skills.add_child(Perks.chip(String(perk), 20, false, int(one.get("tier", 1))))
+			gear.add_child(Perks.chip(String(perk), 20, false, int(one.get("tier", 1))))
+
+	# その兵の札（同じ札は「×枚数」でまとめる）
+	var hand:= HBoxContainer.new()
+	hand.name = "KitHand"
+	hand.add_theme_constant_override("separation", 3)
+	hand.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(hand)
+	var count:= 0
+	for entry in cards:
+		count += int(entry.get("count", 1))
+		var shown:= _kit_card_view(entry, screen, ratio, false)
+		if shown != null:
+			hand.add_child(shown)
+	var tally:= UI.make_label(L.t("run_end.kit.card_count", { "count": count }), 13)
+	tally.name = "KitCount"
+	tally.add_theme_color_override("font_color", FALLEN_COLOR if dead else SUB_COLOR)
+	tally.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hand.add_child(tally)
 	return row
 
 
@@ -1733,10 +1766,10 @@ static func _kit_gear(id: String, heir_name: String, slot: String) -> Control:
 	var box:= HBoxContainer.new()
 	box.add_theme_constant_override("separation", 3)
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	box.custom_minimum_size.x = 100
+	box.custom_minimum_size.x = 190
 	var known:= id != "" and Equipment.ITEMS.has(id)
 	if known:
-		box.add_child(Grades.item_chip(id, 20))
+		box.add_child(Grades.item_chip(id, 18))
 	var shown_name: String = (heir_name if heir_name != "" else Equipment.item_name(id)) if known else L.t("camp.none")
 	var name_label:= _left(UI.make_label("%s: %s" % [Equipment.slot_name(slot), shown_name], 13))
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1753,7 +1786,7 @@ static func _kit_gear(id: String, heir_name: String, slot: String) -> Control:
 
 
 
-static func _kit_card_view(entry: Dictionary, screen: Control) -> Control:
+static func _kit_card_view(entry: Dictionary, screen: Control, ratio: float = DeckView.RATIO, show_owner: bool = true) -> Control:
 	var card:= kit_card(entry)
 	if card == null:
 		return null
@@ -1764,13 +1797,14 @@ static func _kit_card_view(entry: Dictionary, screen: Control) -> Control:
 	var column:= VBoxContainer.new()
 
 	column.add_theme_constant_override("separation", 5)
-	var owner_label:= UI.make_label(MercTypes.shown_name(String(entry.get("owner", ""))), 12)
-	owner_label.name = "KitOwner"
-	owner_label.add_theme_color_override("font_color", FALLEN_COLOR if entry.get("dead", false) else Color(0.5, 0.8, 1.0))
-	owner_label.custom_minimum_size.x = CardView.SIZE.x * DeckView.RATIO
-	owner_label.clip_text = true
-	column.add_child(owner_label)
-	var small:= CardView.make_small(card, tier, DeckView.RATIO, shown_damage, shown_block)
+	if show_owner:
+		var owner_label:= UI.make_label(MercTypes.shown_name(String(entry.get("owner", ""))), 12)
+		owner_label.name = "KitOwner"
+		owner_label.add_theme_color_override("font_color", FALLEN_COLOR if entry.get("dead", false) else Color(0.5, 0.8, 1.0))
+		owner_label.custom_minimum_size.x = CardView.SIZE.x * ratio
+		owner_label.clip_text = true
+		column.add_child(owner_label)
+	var small:= CardView.make_small(card, tier, ratio, shown_damage, shown_block)
 	small.mouse_filter = Control.MOUSE_FILTER_STOP
 	small.tooltip_text = ""
 	column.add_child(small)
@@ -1784,7 +1818,7 @@ static func _kit_card_view(entry: Dictionary, screen: Control) -> Control:
 		crown.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		crown.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		crown.custom_minimum_size = Vector2(18, 18)
-		crown.position = Vector2(CardView.SIZE.x * DeckView.RATIO - 20, 2)
+		crown.position = Vector2(CardView.SIZE.x * ratio - 20, 2)
 		crown.mouse_filter = Control.MOUSE_FILTER_PASS
 		crown.tooltip_text = L.t("crown.ally.stunning.mark")
 		small.add_child(crown)
@@ -1796,7 +1830,9 @@ static func _kit_card_view(entry: Dictionary, screen: Control) -> Control:
 		var mark:= DeckView.fitted_chip(fitting_id)
 		mark.name = "FittedMark" if marks == 0 else "FittedMark2"
 		mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		mark.position = Vector2(2 + marks * (DeckView.FITTED_MARK_SIZE + 2), CardView.SIZE.y * DeckView.RATIO - DeckView.FITTED_MARK_SIZE - 2)
+		var shrink:= minf(1.0, ratio / DeckView.RATIO)
+		mark.scale = Vector2(shrink, shrink)
+		mark.position = Vector2(2 + marks * (DeckView.FITTED_MARK_SIZE + 2) * shrink, CardView.SIZE.y * ratio - (DeckView.FITTED_MARK_SIZE + 2) * shrink)
 		small.add_child(mark)
 		marks += 1
 	if marks > 0:
@@ -1806,11 +1842,11 @@ static func _kit_card_view(entry: Dictionary, screen: Control) -> Control:
 				corner.hide()
 	var count:= int(entry.get("count", 1))
 	if count > 1:
-		var times:= UI.make_label("×%d" % count, 16)
+		var times:= UI.make_label("×%d" % count, 16 if ratio >= DeckView.RATIO else 13)
 		times.add_theme_color_override("font_color", GOLD_COLOR)
 		times.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.08))
 		times.add_theme_constant_override("outline_size", 5)
 		times.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		times.position = CardView.SIZE * DeckView.RATIO - Vector2(34, 26)
+		times.position = CardView.SIZE * ratio - (Vector2(34, 26) if ratio >= DeckView.RATIO else Vector2(26, 20))
 		small.add_child(times)
 	return column

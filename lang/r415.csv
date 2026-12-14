@@ -2,6 +2,8 @@ key,ja,en
 run_end.tabs.5,デッキと装備,Deck & Gear
 run_end.kit.team,団（{count}人）,Company ({count})
 run_end.kit.deck,デッキ（{count}枚）,Deck ({count} cards)
+run_end.kit.both,団（{team}人）とデッキ（{cards}枚）,Company ({team}) and Deck ({cards} cards)
+run_end.kit.card_count,{count}枚,{count}
 run_end.kit.pouch,道具袋（{count}）,Pouch ({count})
 run_end.kit.supplies,備品（{count}）,Supplies ({count})
 run_end.kit.no_team,団に残った者はいない。,No one remained in the Company.
