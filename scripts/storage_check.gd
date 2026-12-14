@@ -111,7 +111,7 @@ static func banner(host: Control) -> CanvasLayer:
 	copy.name = "CopyUrl"
 	copy.pressed.connect(func():
 		# ブラウザ版のクリップボードは、押した瞬間の処理の中でしか書けない
-		if Transfer.copy_text(PAGE_URL):
+		if Transfer.copy_text(PAGE_URL, false):
 			copy.text = L.t("storage.copied_url"))
 	row.add_child(copy)
 	var close:= _button("✕", null)

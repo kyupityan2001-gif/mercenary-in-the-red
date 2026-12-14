@@ -266,29 +266,49 @@ const JS_HELPER:= """
 		canvasFocus();
 		return ok;
 	};
-	// コピーできなかったとき: コードを選んだ状態で見せる
-	window.mitrShowCode = function(code, title, hint, copyLabel, closeLabel, copiedLabel) {
+	// コードを選んだ状態で見せる。HTML のボタンを押した処理の中でコピーするので、ゲームのボタンより確実
+	function fill(t, vars) { return t.replace('{n}', String(vars.n)).replace('{head}', vars.head || ''); }
+	window.mitrShowCode = function(code, title, hint, copyLabel, closeLabel, copiedLabel, shareLabel, shareFailed) {
 		var parts = overlay(); var wrap = parts[0]; var box = parts[1];
-		text(box, title, 22, '#ffffff');
-		text(box, hint, 16, '#c0c8e0');
+		wrap.style.paddingTop = '8px';
+		wrap.style.overflowY = 'auto';
+		text(box, title, 20, '#ffffff');
+		text(box, fill(hint, { n: code.length.toLocaleString() }), 15, '#c0c8e0');
 		var ta = document.createElement('textarea');
 		ta.value = code;
 		ta.setAttribute('readonly', '');
-		ta.style.cssText = 'width:100%;height:30vh;font-size:16px;box-sizing:border-box;';
+		ta.style.cssText = 'width:100%;height:18vh;min-height:60px;font-size:16px;box-sizing:border-box;background:#fff;color:#000;';
 		box.appendChild(ta);
-		var row = document.createElement('div'); row.style.cssText = 'text-align:center;margin-top:8px;';
+		var row = document.createElement('div'); row.style.cssText = 'text-align:center;margin-top:6px;';
 		box.appendChild(row);
-		var note = text(box, '', 16, '#8ce68c');
+		var note = text(box, '', 15, '#8ce68c');
 		button(row, copyLabel, function() {
-			ta.focus(); ta.select(); ta.setSelectionRange(0, code.length);
 			var ok = false;
+			ta.removeAttribute('readonly');
+			ta.focus(); ta.select(); ta.setSelectionRange(0, code.length);
 			try { ok = document.execCommand('copy'); } catch (e) {}
-			note.textContent = ok ? copiedLabel : '';
+			ta.setAttribute('readonly', '');
+			try {
+				if (navigator.clipboard && navigator.clipboard.writeText) {
+					navigator.clipboard.writeText(code).then(function() { note.style.color = '#8ce68c'; note.textContent = fill(copiedLabel, { n: code.length.toLocaleString() }); }, function() {});
+				}
+			} catch (e) {}
+			note.style.color = ok ? '#8ce68c' : '#ff9a8a';
+			note.textContent = ok ? fill(copiedLabel, { n: code.length.toLocaleString() }) : shareFailed;
 		});
+		if (navigator.share) {
+			button(row, shareLabel, function() {
+				try {
+					navigator.share({ text: code }).then(function() {}, function(e) {
+						if (e && e.name === 'AbortError') { return; }
+						note.style.color = '#ff9a8a'; note.textContent = shareFailed;
+					});
+				} catch (e) { note.style.color = '#ff9a8a'; note.textContent = shareFailed; }
+			});
+		}
 		button(row, closeLabel, function() { if (wrap.parentNode) { wrap.parentNode.removeChild(wrap); } canvasFocus(); });
 		shield(wrap);
 		root().appendChild(wrap);
-		ta.focus(); ta.select(); ta.setSelectionRange(0, code.length);
 	};
 	// 全画面のときは、全画面の要素の中に出さないと見えない（canvas が全画面なら、全画面をやめる）
 	function root() {
@@ -305,7 +325,7 @@ const JS_HELPER:= """
 			el.addEventListener(n, function(e) { e.stopPropagation(); }, false);
 		});
 	}
-	window.mitrPaste = function(cb, title, hint, placeholder, okLabel, cancelLabel, pasteLabel, promptLabel, promptText) {
+	window.mitrPaste = function(cb, title, hint, placeholder, okLabel, cancelLabel, pasteLabel, promptLabel, promptText, notCode, emptyText) {
 		var done = false;
 		var parts = overlay(); var wrap = parts[0]; var box = parts[1];
 		wrap.style.paddingTop = '8px';
@@ -319,7 +339,11 @@ const JS_HELPER:= """
 			cb(t);
 		}
 		function looksLikeCode(t) { return t && /MITR[0-9]/.test(t) && t.replace(/\\s/g, '').length > 40; }
-		function check() { if (looksLikeCode(ta.value)) { finish(ta.value); } }
+		function wrong(t) {
+			var flat = (t || '').replace(/\\s+/g, ' ');
+			note.textContent = flat.length ? fill(notCode, { n: flat.length.toLocaleString(), head: flat.substring(0, 24) }) : emptyText;
+		}
+		function check() { if (looksLikeCode(ta.value)) { finish(ta.value); } else if (ta.value.length) { wrong(ta.value); } }
 		text(box, title, 20, '#ffffff');
 		text(box, hint, 15, '#c0c8e0');
 		var ta = document.createElement('textarea');
@@ -336,6 +360,7 @@ const JS_HELPER:= """
 			var t = '';
 			try { t = (e.clipboardData || window.clipboardData).getData('text'); } catch (err) {}
 			if (looksLikeCode(t)) { e.preventDefault(); finish(t); return; }
+			if (t) { wrong(t); }
 			setTimeout(check, 0);
 			setTimeout(check, 300);
 		});
@@ -348,7 +373,7 @@ const JS_HELPER:= """
 			try {
 				if (navigator.clipboard && navigator.clipboard.readText) {
 					navigator.clipboard.readText().then(function(t) {
-						if (looksLikeCode(t)) { finish(t); } else { ta.value = t || ''; ta.focus(); }
+						if (looksLikeCode(t)) { finish(t); } else { wrong(t); ta.focus(); }
 					}, function() { ta.focus(); note.textContent = hint; });
 					return;
 				}
@@ -360,9 +385,10 @@ const JS_HELPER:= """
 		button(row, promptLabel, function() {
 			var t = null;
 			try { t = window.prompt(promptText, ''); } catch (e) { t = null; }
-			if (t) { finish(t); }
+			if (t === null) { return; }
+			if (looksLikeCode(t)) { finish(t); } else { wrong(t); }
 		});
-		button(row, okLabel, function() { finish(ta.value); });
+		button(row, okLabel, function() { if (looksLikeCode(ta.value)) { finish(ta.value); } else { wrong(ta.value); } });
 		button(row, cancelLabel, function() { finish(''); });
 		root().appendChild(wrap);
 		try {
@@ -387,16 +413,17 @@ static func _js_window():
 
 # クリップボードに入れる（ボタンを押した処理の中から直接呼ぶこと）。入れられたら true。
 # ブラウザ版で入れられなかったときは、コードを選んだ状態の欄を出す（長押しでコピーしてもらう）。
-static func copy_text(text: String) -> bool:
+static func copy_text(text: String, show_box:= true) -> bool:
 	DisplayServer.clipboard_set(text)
 	var window = _js_window()
 	if window == null:
 		return true
 	var ok = window.mitrCopy(text)
-	if ok == true:
-		return true
-	window.mitrShowCode(text, L.t("transfer.web.show_title"), L.t("transfer.web.show_hint"), L.t("transfer.copy"), L.t("backups.close"), L.t("transfer.copied_short"))
-	return false
+	# スマホのブラウザでは「コピーできた」と返っても中身が入っていないことがあるので、
+	# コードを見せる窓も出して、窓のボタン（押した処理の中で確実にコピーできる）や「共有」でも渡せるようにする
+	if show_box or ok != true:
+		window.mitrShowCode(text, L.t("transfer.web.show_title"), L.t("transfer.web.show_hint" if ok != true else "transfer.web.copied_auto"), L.t("transfer.web.copy_again"), L.t("backups.close"), L.t("storage.copied_code"), L.t("transfer.web.share"), L.t("transfer.web.share_failed"))
+	return ok == true
 
 
 # クリップボードの文字を受け取る。ブラウザ版で読めなければ、貼り付け用の欄を出す（貼った時点で受け取る）。
@@ -408,7 +435,7 @@ static func paste_text(on_text: Callable) -> void:
 	var callback:= JavaScriptBridge.create_callback(func(args: Array):
 		on_text.call(String(args[0]) if not args.is_empty() and args[0] != null else ""))
 	_js_callbacks.append(callback)
-	window.mitrPaste(callback, L.t("transfer.web.paste_title"), L.t("transfer.web.paste_hint"), L.t("transfer.import.placeholder"), L.t("transfer.web.read"), L.t("transfer.cancel"), L.t("transfer.web.paste_btn"), L.t("transfer.web.prompt_btn"), L.t("transfer.web.prompt_text"))
+	window.mitrPaste(callback, L.t("transfer.web.paste_title"), L.t("transfer.web.paste_hint"), L.t("transfer.import.placeholder"), L.t("transfer.web.read"), L.t("transfer.cancel"), L.t("transfer.web.paste_btn"), L.t("transfer.web.prompt_btn"), L.t("transfer.web.prompt_text"), L.t("transfer.web.not_code"), L.t("transfer.web.empty"))
 
 
 static func save_file(host: Node, text: String, on_done: Callable) -> void:
