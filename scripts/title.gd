@@ -691,10 +691,6 @@ func _build_options() -> void:
 	more_button.pressed.connect(open_more_options)
 	box.add_child(more_button)
 
-	var backups_button:= UI.make_button(L.t("ui.options.backups"), hover_sound)
-	backups_button.add_theme_font_size_override("font_size", UI.fs(16))
-	backups_button.pressed.connect(open_backups)
-	box.add_child(backups_button)
 	erase_button = UI.make_button(L.t("ui.options.erase"), hover_sound)
 	erase_button.add_theme_font_size_override("font_size", UI.fs(16))
 	erase_button.pressed.connect(_on_erase_pressed)
