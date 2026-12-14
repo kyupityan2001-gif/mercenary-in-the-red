@@ -918,14 +918,15 @@ func _float_block() -> void:
 	_make_block_veil()
 
 
-# ブロックがあるあいだ、装甲・HPのバーに青みがかった盾（透けた青い膜と縁）をかぶせる
+# ブロックがあるあいだ、装甲のバーに青みがかった盾（透けた青い膜と縁）をかぶせる
 const VEIL_FILL:= Color(0.35, 0.62, 1.0, 0.30)
 const VEIL_EDGE:= Color(0.5, 0.78, 1.0, 0.95)
 var block_veil: Control
 
 
 func _make_block_veil() -> void:
-	var height: int = _font(ARMOR_BAR_HEIGHT.x, ARMOR_BAR_HEIGHT.y) + ROW_GAP + _font(HP_BAR_HEIGHT.x, HP_BAR_HEIGHT.y)
+	# 装甲のバーにだけかぶせる
+	var height: int = _font(ARMOR_BAR_HEIGHT.x, ARMOR_BAR_HEIGHT.y)
 	var width: int = _bar_width() + 8
 	block_veil = Control.new()
 	block_veil.name = "BlockVeil"
@@ -936,7 +937,7 @@ func _make_block_veil() -> void:
 	block_veil.offset_left = -width / 2.0
 	block_veil.offset_right = width / 2.0
 	block_veil.offset_top = 0
-	block_veil.offset_bottom = height + 1
+	block_veil.offset_bottom = height
 	block_veil.draw.connect(func():
 		var rect:= Rect2(Vector2(1, 1), block_veil.size - Vector2(2, 2))
 		var fill:= StyleBoxFlat.new()
