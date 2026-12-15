@@ -7099,7 +7099,14 @@ func cond_partial_ready(instance: CardInstance) -> bool:
 
 func cond_ready(instance: CardInstance) -> bool:
 
-	return _card_cond_ready(instance) or _gear_cond_ready(instance)
+	return _card_cond_ready(instance) or _gear_cond_ready(instance) or _combo_fit_ready(instance)
+
+
+# 仕込み「連携の旗切れ」など（直前が別の傭兵のカードなら1枚引く）：条件を満たしていれば、札が光る
+func _combo_fit_ready(instance: CardInstance) -> bool:
+	var card:= instance.data
+	var user:= instance.owner
+	return card != null and card.combo_draw > 0 and user != null and not user.is_dead() and last_card_user != null and last_card_user != user
 
 
 func _card_cond_ready(instance: CardInstance) -> bool:
@@ -9034,6 +9041,23 @@ func _kind_met(kind: String, attacker: Combatant, target: Combatant) -> bool:
 
 
 func _attack_damage(attacker: Combatant, target: Combatant, base: int, vulnerable: int = -1, extra_strength: int = 0,
+		card: CardData = null, steps = null) -> int:
+	var dealt:= _attack_damage_core(attacker, target, base, vulnerable, extra_strength, card, steps)
+	return _hardship_bonus(attacker, dealt, steps)
+
+
+# 賭け試合・友人戦：団の難しさ 1 につき、攻撃・ブロックなどの数字を 5% 上乗せ（切り上げ）。HP と装甲は試合の始めに上乗せ済み
+func _hardship_bonus(who: Combatant, value: int, steps = null) -> int:
+	if value <= 0 or not contract.has("bet2"):
+		return value
+	var percent:= BetFight.hardship_percent(contract["bet2"], who is Merc)
+	if percent <= 0:
+		return value
+	_times(steps, L.t("ui2.bet.hardship_bonus", { "n": percent }), 1.0 + percent / 100.0, true)
+	return ceili(value * (100 + percent) / 100.0)
+
+
+func _attack_damage_core(attacker: Combatant, target: Combatant, base: int, vulnerable: int = -1, extra_strength: int = 0,
 		card: CardData = null, steps = null) -> int:
 
 	if card != null and card.copied_move:
@@ -11284,6 +11308,10 @@ func _stronger_hit_sound(a: String, b: String) -> String:
 
 
 func _block_amount(who: Combatant, base: int, card: CardData = null, steps = null, receiver: Combatant = null, field: String = "") -> int:
+	return _hardship_bonus(who, _block_amount_core(who, base, card, steps, receiver, field), steps)
+
+
+func _block_amount_core(who: Combatant, base: int, card: CardData = null, steps = null, receiver: Combatant = null, field: String = "") -> int:
 	if base <= 0:
 		return 0
 

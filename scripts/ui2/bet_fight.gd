@@ -34,7 +34,7 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 	var members: Array = team_view.get("members", [])
 	for i in members.size():
 		var merc:= BetData.merc_of(members[i])
-		boost(merc)
+		boost(merc, int(team_view["difficulty"]))
 		# 減った HP と装甲は前の試合から持ち越す（状態は、作り直した傭兵なので毎試合消えている）
 		var now:= BetData.member_state(i, merc.max_hp, merc.max_armor())
 		merc.hp = int(now["hp"])
@@ -50,7 +50,8 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 	Run.contract = { "name": L.t("ui2.bet.title"), "faction": EnemyTypes.TYPES[Mirror.TYPE_ID].get("faction", ""), "encounter": encounter,
 		"skulls": Contracts.NORMAL, "reward": 0, "merit": 0, "weapons": {}, "drops": {}, "mirror": foes,
 		"bet2": { "pay": int(opp.get("pay", 0)), "hp_mult": mult, "armor_mult": armor_mult(), "wins": BetData.wins(), "fight": BetData.run().get("results", []).size() + 1,
-			"team": String(opp.get("team", "")), "mock_id": String(theirs["id"]), "foe_supplies": Array(theirs.get("relics", [])).duplicate() } }
+			"team": String(opp.get("team", "")), "mock_id": String(theirs["id"]), "foe_supplies": Array(theirs.get("relics", [])).duplicate(),
+			"my_hardship": int(team_view["difficulty"]), "foe_hardship": int(theirs.get("difficulty", 0)) } }
 	Run.camp_state = {}
 	Run.place = "battle"
 	BetData.run()["phase"] = "arena"
@@ -81,7 +82,7 @@ static func start_friend(mine: Dictionary, theirs: Dictionary, tree: SceneTree) 
 	var party: Array[Merc] = []
 	for member in mine.get("members", []):
 		var merc:= BetData.merc_of(member)
-		boost(merc)
+		boost(merc, int(mine.get("difficulty", 0)))
 		merc.hp = merc.max_hp
 		merc.set_lost(0)
 		merc.armor = merc.max_armor()
@@ -99,6 +100,7 @@ static func start_friend(mine: Dictionary, theirs: Dictionary, tree: SceneTree) 
 	Run.contract = { "name": L.t("ui2.friend.title"), "faction": EnemyTypes.TYPES[Mirror.TYPE_ID].get("faction", ""), "encounter": encounter,
 		"skulls": Contracts.NORMAL, "reward": 0, "merit": 0, "weapons": {}, "drops": {}, "mirror": foes,
 		"bet2": { "pay": 0, "hp_mult": mult, "armor_mult": armor_mult(), "wins": 0, "fight": 1, "team": String(theirs.get("name", "")), "friend": true,
+			"my_hardship": int(mine.get("difficulty", 0)), "foe_hardship": int(theirs.get("difficulty", 0)),
 			"foe_supplies": Array(theirs.get("relics", [])).duplicate() } }
 	Run.camp_state = {}
 	Run.place = "battle"
@@ -115,10 +117,24 @@ static func armor_mult() -> int:
 
 
 # 試合のための傭兵の強さ：最大 HP と装甲を倍にする（両方の団で同じ）
-static func boost(merc: Merc) -> void:
+static func boost(merc: Merc, difficulty: int = 0) -> void:
 	merc.bonus_max_hp += merc.max_hp * (hp_mult() - 1)
 	merc.max_hp = merc.type_max_hp() + merc.bonus_max_hp
 	merc.bonus_armor += merc.max_armor() * (armor_mult() - 1)
+	# 団の難しさ 1 につき、HP・装甲も 5% 上乗せ（切り上げ）
+	var percent:= difficulty * HARDSHIP_PERCENT
+	if percent > 0:
+		merc.bonus_max_hp += ceili(merc.max_hp * percent / 100.0)
+		merc.max_hp = merc.type_max_hp() + merc.bonus_max_hp
+		merc.bonus_armor += ceili(merc.max_armor() * percent / 100.0)
+
+
+# 賭け試合・友人戦：団の難しさ 1 につき、あらゆる数字（HP・装甲・攻撃・ブロック）を 5% 上乗せ
+const HARDSHIP_PERCENT:= 5
+
+
+static func hardship_percent(info: Dictionary, mine: bool) -> int:
+	return int(info.get("my_hardship" if mine else "foe_hardship", 0)) * HARDSHIP_PERCENT
 
 
 static func turn_limit() -> int:
@@ -143,6 +159,11 @@ static func setup_foes(enemies: Array, info: Dictionary, members: Array = []) ->
 		else:
 			enemy.max_hp *= mult
 			enemy.armor *= armor_times
+		# 相手の団の難しさ 1 につき、HP・装甲も 5% 上乗せ（切り上げ）
+		var foe_percent:= hardship_percent(info, false)
+		if foe_percent > 0:
+			enemy.max_hp = ceili(enemy.max_hp * (100 + foe_percent) / 100.0)
+			enemy.armor = ceili(enemy.armor * (100 + foe_percent) / 100.0)
 		enemy.hp = enemy.max_hp
 		enemy.base_armor = enemy.armor
 		enemy.no_surrender = true

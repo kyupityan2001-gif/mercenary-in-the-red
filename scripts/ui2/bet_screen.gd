@@ -284,6 +284,8 @@ func _member_rows(face: Panel, team_view: Dictionary, top: float, hp_bar: bool, 
 	for i in members.size():
 		var member: Dictionary = members[i]
 		var merc:= BetData.merc_of(member)
+		# 試合での強さ（HP・装甲の倍率と、団の難しさの上乗せ）
+		BetFight.boost(merc, int(team_view.get("difficulty", 0)))
 		var lit:= i in highlight
 		var row:= UI2.panel(Color(1, 0.9, 0.7, 0.07) if not lit else Color(0.5, 0.38, 0.12, 0.45), UI2.GOLD if lit else Color(UI2.GOLD, 0.25), 2 if lit else 1, 4)
 		row.name = "Member%d" % i
@@ -292,7 +294,7 @@ func _member_rows(face: Panel, team_view: Dictionary, top: float, hp_bar: bool, 
 		UI2.add(row, UI2.merc_face(merc, size), 4, 3, size, size)
 		var name_label:= UI2.label(MercTypes.shown_name(merc.display_name), 16, UI2.CREAM)
 		UI2.add(row, name_label, size + 12, 2, 120, 22)
-		var job:= UI2.label(merc.job_name if hp_bar else "%s・HP %d" % [merc.job_name, merc.max_hp * mult], 12, UI2.CREAM_DIM)
+		var job:= UI2.label(merc.job_name if hp_bar else "%s・HP %d" % [merc.job_name, merc.max_hp], 12, UI2.CREAM_DIM)
 		UI2.add(row, job, size + 12 + (name_label.get_minimum_size().x + 8 if hp_bar else 0), 4 if hp_bar else 24, 140, 18 if hp_bar else 18)
 		var stars:= UI2.label(_stars(merc.tier), 14, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT)
 		UI2.add(row, stars, 180, 2, 92, 20)
@@ -302,7 +304,7 @@ func _member_rows(face: Panel, team_view: Dictionary, top: float, hp_bar: bool, 
 			UI2.add(mark, UI2.label(L.t("ui2.bet.target"), 12, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER), 0, 0, 50, 20)
 		if hp_bar:
 			# 持ち越した今の HP と装甲（HP の最大は HP 倍率をかけたあと）
-			var now:= BetData.member_state(i, merc.max_hp * mult, merc.max_armor())
+			var now:= BetData.member_state(i, merc.max_hp, merc.max_armor())
 			_meter(row, size + 12, 26, 112, 8, int(now["hp"]), int(now["max_hp"]), Color("#c8463a"))
 			UI2.add(row, UI2.label("%d/%d" % [now["hp"], now["max_hp"]], 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT), 196, 20, 76, 16)
 			if int(now["max_armor"]) > 0:

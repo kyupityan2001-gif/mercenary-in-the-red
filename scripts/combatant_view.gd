@@ -2037,6 +2037,9 @@ func _fit_skill_column(skill_row: VBoxContainer, on_left: bool = false) -> void:
 	if status_zone != null:
 		status_zone.offset_right = -(side + 4)
 		status_room = right_limit
+	# 相手の団の技の印は、絵の大きさが決まったあとで足すので、絵は縮めない（印は絵の左下に重ねる）
+	if on_left:
+		return
 	var core:= body.custom_minimum_size.x * ART_CORE
 	if core > right_limit and core > 0:
 		body.custom_minimum_size *= right_limit / core

@@ -307,3 +307,4 @@ ui2.teams.result_champion,{w}勝{l}敗・王者,{w}-{l} · Champion
 ui2.teams.ended,{m}/{d} 遠征を終えた,Finished {m}/{d}
 ui2.teams.picked,選択中,Selected
 ui2.teams.row_tip,押して選ぶ。右クリックで詳しく見る。,Click to pick. Right-click for details.
+ui2.bet.hardship_bonus,団の難しさ（＋{n}%）,Company hardship (+{n}%)
