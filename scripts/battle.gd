@@ -4247,7 +4247,10 @@ func _ghost_place_fence(enemy: Enemy, card: CardData, hp_base:= -1) -> void:
 	else:
 		hp = roundi(_ghost_work(enemy, card, card.fence_hp) * (100 + shadow.perk_stat("fence_hp_percent") + shadow.gear_stat("fence_hp_percent")) / 100.0)
 		hp = work_boosted(hp, _ghost_work_bonus(enemy), false) + shadow.gear_stat("fence_plus")
-	var fence:= { "hp": hp, "max_hp": hp, "thorns": _ghost_work(enemy, card, card.fence_thorns), "sturdy": shadow.perk_stat("fence_sturdy"), "owner": enemy, "card": card, "name": card.shown_name() }
+	# 装備の技で立てる柵は札が無い（棘なし、名前は技の名前の代わりに「柵」）
+	var fence_thorns: int = _ghost_work(enemy, card, card.fence_thorns) if card != null else 0
+	var fence_name: String = card.shown_name() if card != null else L.t("glossary.fence.name")
+	var fence:= { "hp": hp, "max_hp": hp, "thorns": fence_thorns, "sturdy": shadow.perk_stat("fence_sturdy"), "owner": enemy, "card": card, "name": fence_name }
 	if ghost_fences.size() >= FENCE_LIMIT:
 		var worst: Dictionary = ghost_fences[0]
 		for one in ghost_fences:
