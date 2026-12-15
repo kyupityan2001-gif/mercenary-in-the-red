@@ -50,7 +50,7 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 	Run.contract = { "name": L.t("ui2.bet.title"), "faction": EnemyTypes.TYPES[Mirror.TYPE_ID].get("faction", ""), "encounter": encounter,
 		"skulls": Contracts.NORMAL, "reward": 0, "merit": 0, "weapons": {}, "drops": {}, "mirror": foes,
 		"bet2": { "pay": int(opp.get("pay", 0)), "hp_mult": mult, "armor_mult": armor_mult(), "wins": BetData.wins(), "fight": BetData.run().get("results", []).size() + 1,
-			"team": String(opp.get("team", "")), "mock_id": String(theirs["id"]) } }
+			"team": String(opp.get("team", "")), "mock_id": String(theirs["id"]), "foe_supplies": Array(theirs.get("relics", [])).duplicate() } }
 	Run.camp_state = {}
 	Run.place = "battle"
 	BetData.run()["phase"] = "arena"
@@ -98,7 +98,8 @@ static func start_friend(mine: Dictionary, theirs: Dictionary, tree: SceneTree) 
 	FriendData.save()
 	Run.contract = { "name": L.t("ui2.friend.title"), "faction": EnemyTypes.TYPES[Mirror.TYPE_ID].get("faction", ""), "encounter": encounter,
 		"skulls": Contracts.NORMAL, "reward": 0, "merit": 0, "weapons": {}, "drops": {}, "mirror": foes,
-		"bet2": { "pay": 0, "hp_mult": mult, "armor_mult": armor_mult(), "wins": 0, "fight": 1, "team": String(theirs.get("name", "")), "friend": true } }
+		"bet2": { "pay": 0, "hp_mult": mult, "armor_mult": armor_mult(), "wins": 0, "fight": 1, "team": String(theirs.get("name", "")), "friend": true,
+			"foe_supplies": Array(theirs.get("relics", [])).duplicate() } }
 	Run.camp_state = {}
 	Run.place = "battle"
 	SceneSwap.go(tree, UI.BATTLE_SCENE)

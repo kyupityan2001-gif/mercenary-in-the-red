@@ -15142,6 +15142,10 @@ func _build_ui() -> void:
 	message_label.add_theme_color_override("font_color", SUB_COLOR)
 	message_label.add_theme_stylebox_override("normal", UI.text_band(0.55))
 	top.add_child(message_label)
+	# 賭け試合・友人戦：「カードを押して使う」などの一行は出さず、その場所に相手の備品を並べる（相手の山札・手札のすぐ左）
+	if contract.has("bet2"):
+		message_label.visible = false
+		top.add_child(_foe_supply_row(contract["bet2"]))
 
 
 	top.add_child(_make_pouch_column())
@@ -16143,6 +16147,26 @@ const SUPPLY_STRIP_GAP:= 22
 const SUPPLY_STRIP_X:= 148.0
 const SUPPLY_STRIP_Y:= 34.0
 
+
+
+func _foe_supply_row(info: Dictionary) -> Control:
+	var row:= HBoxContainer.new()
+	row.name = "FoeSupplies"
+	row.alignment = BoxContainer.ALIGNMENT_END
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_theme_constant_override("separation", 3)
+	var ids: Array = Array(info.get("foe_supplies", [])).filter(func(id): return Supplies.SUPPLIES.has(String(id)))
+	if ids.is_empty():
+		return row
+	var head:= UI.make_label(L.t("battle.ui.foe_supplies"), 12)
+	head.add_theme_color_override("font_color", SUB_COLOR)
+	row.add_child(head)
+	for id in ids:
+		var chip:= Supplies.chip(String(id), 30)
+		chip.name = "FoeSupply_%s" % id
+		row.add_child(chip)
+	return row
 
 
 func _supply_row_width() -> float:
