@@ -25,7 +25,8 @@ static var card_fx:= true
 
 static var background_motion:= true
 
-static var card_detail:= true
+# カーソルを合わせたときは、いつも軽い説明（詳しい説明は右クリック・クリック）。切り替えは無くした
+static var card_detail:= false
 
 static var card_term_notes:= false
 
@@ -116,7 +117,7 @@ static func load_and_apply() -> void:
 		screen_shake = file.get_value("effects", "shake", screen_shake)
 		card_fx = file.get_value("effects", "card_fx", card_fx)
 		background_motion = file.get_value("effects", "background_motion", background_motion)
-		card_detail = file.get_value("display", "card_detail", card_detail)
+		card_detail = false
 		card_term_notes = file.get_value("display", "card_term_notes", card_term_notes)
 		confirm_end_turn = file.get_value("play", "confirm_end_turn", confirm_end_turn)
 		if file.has_section_key("display", "window_choice"):

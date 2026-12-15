@@ -1196,10 +1196,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_TAB:
-		toggle_card_detail()
-		get_viewport().set_input_as_handled()
-		return
+
 
 	var esc_cancel: bool = event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE and not preload("res://scripts/detail_popup.gd").is_open(get_tree())
 	if (selected_card >= 0 or selected_skill != null or selected_siege >= 0 or pouch_picking >= 0) and (esc_cancel or (event is InputEventMouseButton \
@@ -3048,6 +3045,8 @@ func ghost_block(enemy: Enemy, shadow: Merc, card: CardData, all: bool) -> int:
 # この番、ゴーストの攻撃が当たった自分の傭兵 / ゴーストに動かされた自分の傭兵 / ゴーストの中で動いた者
 var ghost_hit_turn: Array = []
 var ghost_moved: Array = []
+# この番に相手の団の各人が攻撃した回数（「この番に攻撃した数だけ」の札に使う）
+var ghost_attacks:= {}
 var ghost_self_moved: Array = []
 # 直前にゴーストの札を使った者・その札が攻撃だったか・この戦闘で使った札の名前
 var ghost_prev_user: Object = null
@@ -7785,6 +7784,7 @@ func end_turn() -> void:
 	await _pause()
 
 	var acting_order:= enemies.duplicate()
+	ghost_attacks = {}
 	# 賭け試合：コスト0の持続の札を持つ者から先に動く（ほかの者の札がその効果を受けられる）
 	if ghost_deck != null:
 		var first_ones:= acting_order.filter(func(e): return ghost_deck.leads(e))
@@ -7832,6 +7832,8 @@ func end_turn() -> void:
 				await ghost_cards.reveal(enemy)
 			await _enemy_turn(enemy, act_round >= 1)
 			if ghost_deck != null and not enemy.flinched:
+				if acting_action.has("damage") or acting_action.has("damage_all"):
+					ghost_attacks[enemy] = int(ghost_attacks.get(enemy, 0)) + 1
 				ghost_deck.played(acting_action)
 				if not battle_over:
 					_ghost_after(enemy, acting_action)
@@ -8911,6 +8913,67 @@ func _ghost_merc_damage(enemy: Combatant, target: Combatant, card: CardData, ste
 		total += _plus(steps, L.t("battle.calc.aim_double", { "shown_name": card.shown_name() }), aim_add, true, "", "aim")
 	total += _plus(steps, Status.display_name("rally"), enemy.get_status("rally"), true, "", "rally")
 	total += _plus(steps, Status.display_name("breath"), enemy.get_status("breath"), true, "", "breath")
+	total += _ghost_path_damage(enemy, shadow, target, card, steps)
+	return total
+
+
+# 相手の団（ゴースト）：道で得た職の効果と、札の上乗せ（自分の団の _perks_350・_remake*・_path_damage* と同じ数字）。
+# 素肌・受け流し・突撃・条件・毒えぐり・集中・動かした相手の脆弱は _ghost_card_aim で入れている
+func _ghost_path_damage(enemy: Enemy, shadow: Merc, target: Combatant, card: CardData, steps) -> int:
+	var total:= 0
+	var bare: bool = target != null and target.block <= 0 and target.armor <= 0
+	var behind: bool = target != null and ghost_behind(enemy, target)
+	var met: bool = ghost_cond_met(card, enemy, target)
+	# 職の効果（道で得たもの）
+	total += _perk(steps, shadow, "low_hp_damage", enemy.hp * 2 <= enemy.max_hp, L.t("battle.calc.self_half"))
+	total += _perk(steps, shadow, "wounded_damage", enemy.hp < enemy.max_hp, L.t("battle.calc.self_hurt"))
+	total += _perk(steps, shadow, "multi_first_damage", card.hits > 1 and current_hit <= 1, L.t("battle.calc.multi_first"))
+	total += _perk(steps, shadow, "full_hp_damage", target != null and target.hp >= target.max_hp, L.t("battle.calc.vs_full"))
+	total += _perk(steps, shadow, "moved_flinched_damage", target != null and target in ghost_moved, L.t("battle.calc.vs_moved"))
+	total += _perk(steps, shadow, "bare_damage", bare, L.t("perk.calc.vs_bare"))
+	total += _perk(steps, shadow, "moved_enemy_damage", target != null and target in ghost_moved, L.t("battle.calc.vs_moved"))
+	total += _perk(steps, shadow, "weak_damage", target != null and target.get_status("weak") > 0, L.t("perk.calc.vs_weak"))
+	total += _perk(steps, shadow, "bleed_damage", target != null and target.get_status("bleed") > 0, L.t("perk.calc.vs_bleed"))
+	total += _perk(steps, shadow, "arrow_damage", card.arrow, L.t("perk.calc.arrow"))
+	total += _perk(steps, shadow, "behind_damage", behind, L.t("battle.calc.behind"))
+	if card.damage <= 0 or target == null:
+		return total
+	# 札の上乗せ
+	if card.per_attack_used > 0:
+		var used: int = int(ghost_attacks.get(enemy, 0))
+		total += _plus(steps, L.tn("battle.calc.per_attack", used, { "shown_name": card.shown_name() }), shadow.card_value(card, card.per_attack_used) * used, used > 0)
+	if card.per_status_damage > 0:
+		var sorts: int = ["weak", "vulnerable", "frail", "poison"].filter(func(id): return target.get_status(id) > 0).size()
+		total += _plus(steps, L.tn("battle.calc.status_kinds", sorts, { "shown_name": card.shown_name(), "sorts": sorts }), shadow.card_value(card, card.per_status_damage) * sorts, true)
+	if card.per_break_status > 0:
+		var breaks: int = ["weak", "vulnerable", "frail"].filter(func(id): return target.get_status(id) > 0).size()
+		total += _plus(steps, L.t("remake.calc.per_break", { "card": card.shown_name(), "n": breaks }), shadow.card_value(card, card.per_break_status) * breaks, breaks > 0)
+	var marks: int = target.get_status("vital_mark")
+	if card.per_mark_damage > 0:
+		total += _plus(steps, L.t("battle.calc.vital_marks", { "shown_name": card.shown_name(), "n": marks }), shadow.card_value(card, card.per_mark_damage) * marks, marks > 0)
+	if card.cond_per_mark_damage > 0:
+		total += _plus(steps, L.t("battle.calc.vital_marks", { "shown_name": card.shown_name(), "n": marks }), shadow.card_value(card, card.cond_per_mark_damage) * marks, marks > 0 and met)
+	if card.cond_bare_damage > 0:
+		total += _plus(steps, "%s%s" % [card.shown_name(), card.cond_name()], shadow.card_value(card, card.cond_bare_damage), met and bare, L.t("pr.calc.while_bare"))
+	if card.hidden_damage > 0:
+		total += _plus(steps, L.t("pr.calc.hidden", { "card": card.shown_name() }), shadow.card_value(card, card.hidden_damage), enemy.get_status("hide") > 0, L.t("pr.calc.while_hidden"))
+	if card.cond_focus_first > 0 and current_hit <= 0:
+		total += _plus(steps, "%s%s" % [card.shown_name(), card.cond_name()], shadow.card_value(card, card.cond_focus_first) * (2 if card.focus_double else 1), met, "", FOCUS)
+	if card.per_aim_damage > 0:
+		var aim: int = enemy.get_status("aim")
+		total += _plus(steps, L.t("pr.calc.per_aim", { "card": card.shown_name(), "n": aim }), card.per_aim_damage * aim, aim > 0)
+	if card.bleed_damage > 0:
+		total += _plus(steps, L.t("pr.calc.bleed", { "card": card.shown_name() }), shadow.card_value(card, card.bleed_damage), target.get_status("bleed") > 0, L.t("pr.calc.while_bleed"))
+	if card.behind_damage > 0:
+		total += _plus(steps, L.t("pr.calc.behind", { "card": card.shown_name() }), shadow.card_value(card, card.behind_damage), behind, L.t("battle.calc.behind"))
+	if card.per_bleed_damage > 0:
+		var bleed: int = target.get_status("bleed")
+		var per: int = card.behind_per_bleed if behind and card.behind_per_bleed > 0 else card.per_bleed_damage
+		total += _plus(steps, L.t("pr.calc.per_bleed", { "card": card.shown_name(), "n": bleed }), per * bleed, bleed > 0)
+	if card.behind_hp_percent > 0:
+		var percent: int = card.behind_hp_percent
+		var want: int = target.hp * percent / 100
+		total += _plus(steps, L.t("remake.calc.hp_percent", { "card": card.shown_name(), "n": percent }), maxi(want - shadow.card_value(card, card.damage), 0), met)
 	return total
 
 
@@ -14538,11 +14601,6 @@ func _add_battle_options(overlay: Control) -> void:
 	add.call(L.t("battle.ui.log"), func():
 		shut.call()
 		open_log(), "OptionsLog")
-	var detail: Button = add.call(detail_button.text, func(): pass, "OptionsDetail")
-	detail.tooltip_text = L.t("battle.ui.detail_tip")
-	detail.pressed.connect(func():
-		toggle_card_detail()
-		detail.text = detail_button.text)
 	if can_retreat_here() and not battle_over and not fleeing:
 		var flee: Button = add.call(L.t("battle.ui.retreat"), func():
 			shut.call()
@@ -15157,6 +15215,8 @@ func _build_ui() -> void:
 	draw_label.mouse_filter = Control.MOUSE_FILTER_STOP
 	draw_label.mouse_entered.connect(func(): _show_pile(draw_label, draw_pile, L.t("battle.ui.draw_pile"), L.t("battle.ui.draw_pile_note")))
 	draw_label.mouse_exited.connect(_hide_pile)
+	# クリックすると、大きい画面で一覧を見られる
+	draw_label.gui_input.connect(func(event: InputEvent): _pile_click(event, draw_pile, L.t("battle.ui.draw_pile"), L.t("battle.ui.draw_pile_note")))
 	var main:= VBoxContainer.new()
 	main.name = "MainColumn"
 	main.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -15411,6 +15471,7 @@ func _build_ui() -> void:
 	discard_label.mouse_filter = Control.MOUSE_FILTER_STOP
 	discard_label.mouse_entered.connect(func(): _show_pile(discard_label, discard_pile, L.t("battle.ui.discard"), L.t("battle.ui.discard_note")))
 	discard_label.mouse_exited.connect(_hide_pile)
+	discard_label.gui_input.connect(func(event: InputEvent): _pile_click(event, discard_pile, L.t("battle.ui.discard"), L.t("battle.ui.discard_note")))
 
 
 	target_lines = Control.new()
@@ -16423,6 +16484,57 @@ func _show_deck() -> void:
 				(job[0] as Control).add_child(_make_card_face(load(job[1]) as CardData, job[2], ""))
 
 
+func _pile_click(event: InputEvent, pile: Array, title: String, note: String) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		get_viewport().set_input_as_handled()
+		_show_pile_big(pile, title, note)
+
+
+# 山札・捨て札を、デッキの画面と同じ大きさの札で並べて見る（傭兵ごとの行）
+func _show_pile_big(pile: Array, title: String, note: String) -> void:
+	_hide_pile()
+	_hide_tooltip()
+	selected_card = -1
+	_refresh_ui()
+	deck_title_label.text = L.tn("battle.ui.pile_head", int(pile.size()), { "title": title, "size": pile.size() })
+	for child in deck_list.get_children():
+		child.queue_free()
+	var sub:= UI.make_label(note if not pile.is_empty() else L.t("battle.ui.pile_empty"), 18)
+	sub.add_theme_color_override("font_color", Color(0.75, 0.8, 0.9))
+	deck_list.add_child(sub)
+	var jobs: Array = []
+	var rows:= {}
+	for instance: CardInstance in pile_cards(pile):
+		var key: Variant = instance.owner
+		if not rows.has(key):
+			if instance.owner != null:
+				deck_list.add_child(UI.make_label(instance.owner.full_name(), 22))
+			var row:= HFlowContainer.new()
+			row.alignment = FlowContainer.ALIGNMENT_CENTER
+			row.add_theme_constant_override("h_separation", 10)
+			row.add_theme_constant_override("v_separation", 10)
+			deck_list.add_child(row)
+			rows[key] = row
+		jobs.append([rows[key], instance])
+	deck_overlay.show()
+	deck_generation += 1
+	var generation:= deck_generation
+	var per_frame: int = DeckView.WEB_CARDS_PER_FRAME if OS.has_feature("web") else jobs.size()
+	var at:= 0
+	while at < jobs.size():
+		if at > 0:
+			await get_tree().process_frame
+			if generation != deck_generation or not deck_overlay.visible:
+				return
+		for k in per_frame:
+			if at >= jobs.size():
+				break
+			var job: Array = jobs[at]
+			at += 1
+			if is_instance_valid(job[0]):
+				(job[0] as Control).add_child(_make_card_face(job[1].data, job[1].owner, ""))
+
+
 func _hide_deck() -> void:
 	_hide_tooltip()
 	deck_overlay.hide()
@@ -17003,7 +17115,8 @@ func _hide_tooltip(keep_pending: bool = false) -> void:
 
 
 func toggle_card_detail() -> void:
-	Settings.card_detail = not Settings.card_detail
+	# 切り替えは無くした（カーソルはいつも軽い説明、詳しくは右クリック）
+	Settings.card_detail = false
 	Settings.save()
 	_update_detail_button()
 	_hide_tooltip()

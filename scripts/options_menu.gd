@@ -275,7 +275,7 @@ static func open(host: Control, hover_sound: AudioStreamPlayer, on_close: Callab
 	size_row.add_child(size_pick)
 
 	size_row.visible = not OS.has_feature("web")
-	for entry in [["ui.options.fullscreen_long", "fullscreen", true], ["ui.options.fast", "fast_effects", true], ["ui.options.very_fast", "very_fast", true], ["ui.options.mute_unfocused", "mute_unfocused"], ["ui.options.shake", "screen_shake"], ["ui.options.card_fx", "card_fx"], ["ui.options.background_motion", "background_motion"], ["ui.options.card_detail", "card_detail"], ["ui.options.card_terms", "card_term_notes"], ["ui.options.confirm_end_turn", "confirm_end_turn"], ["ui.options.skip_narration", "skip_narration"], ["ui.options.skip_merc_lines", "skip_merc_lines"], ["ui.options.shouts", "shouts"], ["ui.options.boss_intro", "boss_intro_always"], ["ui.options.auto_repair", "auto_repair"]]:
+	for entry in [["ui.options.fullscreen_long", "fullscreen", true], ["ui.options.fast", "fast_effects", true], ["ui.options.very_fast", "very_fast", true], ["ui.options.mute_unfocused", "mute_unfocused"], ["ui.options.shake", "screen_shake"], ["ui.options.card_fx", "card_fx"], ["ui.options.background_motion", "background_motion"], ["ui.options.card_terms", "card_term_notes"], ["ui.options.confirm_end_turn", "confirm_end_turn"], ["ui.options.skip_narration", "skip_narration"], ["ui.options.skip_merc_lines", "skip_merc_lines"], ["ui.options.shouts", "shouts"], ["ui.options.boss_intro", "boss_intro_always"], ["ui.options.auto_repair", "auto_repair"]]:
 		var row:= _make_row(box if entry.size() > 2 else detail, L.t(entry[0]))
 		var check:= CheckButton.new()
 		check.set_pressed_no_signal(_setting(entry[1]))

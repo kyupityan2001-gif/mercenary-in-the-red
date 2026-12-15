@@ -1301,6 +1301,18 @@ static func skill(id: String) -> Dictionary:
 
 
 
+# カーソルを合わせたときの短い説明：技の名前と（）の補足を外して、効果だけ
+static func skill_brief(id: String) -> String:
+	var info:= skill(id)
+	if info.is_empty():
+		return ""
+	var text:= skill_text(id).trim_prefix(L.t(info["name"]) + ": ").trim_prefix(L.t(info["name"]) + ":")
+	var paren:= RegEx.create_from_string("（[^（）]*）|\\s*\\([^()]*\\)")
+	for _i in 3:
+		text = paren.sub(text, "", true)
+	return text.strip_edges()
+
+
 static func skill_text(id: String) -> String:
 	var info:= skill(id)
 	if info.is_empty():

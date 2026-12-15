@@ -7605,7 +7605,7 @@ func open_choice_detail(merc: Merc, step: String, option: String) -> void:
 			terms = _fill_path_detail(box, option)
 		Paths.CARD:
 			var card:= load(Paths.card_path(option)) as CardData
-			_fill_big_card_detail(body, card, merc.card_tier(), card.describe_for_tier(merc.card_tier()), card.get_keyword_tooltip() if Settings.card_detail else "")
+			_fill_big_card_detail(body, card, merc.card_tier(), card.describe_for_tier(merc.card_tier()), card.get_keyword_tooltip())
 		Paths.TECHNIQUE:
 			var forms:= HBoxContainer.new()
 			forms.alignment = BoxContainer.ALIGNMENT_CENTER

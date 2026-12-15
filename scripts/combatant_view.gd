@@ -200,7 +200,9 @@ var snipe_name:= ""
 var behind_mark:= false
 
 var moved_mark:= 0
-var status_box: HFlowContainer
+var status_box: FlowContainer
+# 賭け試合の並べた形：状態を絵の横に縦に並べている
+var side_status:= false
 
 var status_zone: VBoxContainer
 var status_room:= 0.0
@@ -743,7 +745,7 @@ func setup(p_combatant: Combatant, show_intent: bool, p_compact: bool = false) -
 	hp_label.set_anchors_preset(Control.PRESET_FULL_RECT)
 	hp_bar.add_child(hp_label)
 
-	status_box = HFlowContainer.new()
+	status_box = FlowContainer.new()
 	status_box.alignment = FlowContainer.ALIGNMENT_CENTER
 
 	status_box.add_theme_constant_override("h_separation", 4)
@@ -871,6 +873,9 @@ const STACK_NAME_H:= 22
 const STACK_ARMOR_H:= 20
 const STACK_HP_H:= 24
 const STACK_STATUS_H:= 28
+const STACK_GRIT_GAP:= 6
+const STACK_SIDE_W:= 64.0
+const GRIT_RIM:= Color(0.98, 0.78, 0.2)
 const STACK_BAR_W:= 112
 const STACK_INK:= Color(0.16, 0.11, 0.08)
 const STACK_RIM:= Color(0.98, 0.95, 0.88)
@@ -888,7 +893,8 @@ const STACK_BAR_GROW_MAX:= (STACK_ARMOR_MAX - STACK_ARMOR_H) + (STACK_HP_MAX - S
 
 
 static func stacked_info_height() -> int:
-	return STACK_ARMOR_H + ROW_GAP + STACK_HP_H + ROW_GAP + STACK_STATUS_H
+	# 状態は絵の横に縦に並べるので、HP の下は金の縁（古参の意地）のぶんだけ空ける
+	return STACK_ARMOR_H + ROW_GAP + STACK_HP_H + STACK_GRIT_GAP
 
 
 func stacked_bar_width() -> int:
@@ -928,19 +934,31 @@ func _stack_rows(info: VBoxContainer) -> void:
 		label.add_theme_color_override("font_color", Color.WHITE)
 		label.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.02))
 		label.add_theme_constant_override("outline_size", 6)
-	# 状態は HP のすぐ下に1段
+	# 状態は絵の横（傭兵は左、敵は右＝背中の側）に、下から縦に並べる。あふれたら隣の列へ
 	if status_zone != null and is_instance_valid(status_zone):
-		art_zone.remove_child(status_zone)
-		status_zone.alignment = BoxContainer.ALIGNMENT_BEGIN
-		status_zone.z_index = 0
-		var status_fixed:= _fixed_row("StatusRow", STACK_STATUS_H, status_zone)
-		status_fixed.clip_contents = false
+		var side:= status_zone
 		status_zone = null
 		status_room = 0.0
-		info.add_child(status_fixed)
-		info.move_child(armor_row, 0)
-		info.move_child(hp_row, 1)
-		info.move_child(status_fixed, 2)
+		side_status = true
+		side.name = "SideStatus"
+		side.z_index = 2
+		status_box.vertical = true
+		status_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		status_box.alignment = FlowContainer.ALIGNMENT_END
+		status_box.add_theme_constant_override("h_separation", 3)
+		status_box.add_theme_constant_override("v_separation", 3)
+		var on_left: bool = combatant is Merc
+		side.set_anchors_preset(Control.PRESET_LEFT_WIDE if on_left else Control.PRESET_RIGHT_WIDE)
+		side.offset_top = 4.0
+		side.offset_bottom = -2.0
+		side.offset_left = 2.0 if on_left else -STACK_SIDE_W - 2.0
+		side.offset_right = STACK_SIDE_W + 2.0 if on_left else -2.0
+		side.grow_horizontal = Control.GROW_DIRECTION_END if on_left else Control.GROW_DIRECTION_BEGIN
+		side.clip_contents = false
+		status_box.clip_contents = false
+	if grit_tag != null:
+		grit_tag.visible = false
+	hp_row.clip_contents = false
 	status_rows_max = 1
 	# 下の段が小さくなったぶん、名前の段を絵の上に足し、残りを絵に回す
 	var freed: int = int(info_zone.custom_minimum_size.y) - stacked_info_height()
@@ -1024,6 +1042,7 @@ func _round_bar(bar: ProgressBar, fill_color: Color, rim: Color) -> void:
 	fill.set_corner_radius_all(5)
 	bar.add_theme_stylebox_override("fill", fill)
 	var back:= StyleBoxFlat.new()
+	back.set_meta("rim", rim)
 	back.bg_color = Color(0.12, 0.1, 0.1, 0.85)
 	back.border_color = rim
 	back.set_border_width_all(2)
@@ -1404,7 +1423,27 @@ func _mark_rows(marks: Array, base_sizes: Array, scale: float, room: float, gap:
 	return rows
 
 
+# 古参の意地（並べた形）：HP のバーを金の縁で囲む。HP 1 のときは薄く
+func _grit_rim(ready: bool, faded: bool) -> void:
+	var back:= hp_bar.get_theme_stylebox("background") as StyleBoxFlat
+	if back == null or not back.has_meta("rim"):
+		return
+	if ready:
+		back.border_color = Color(GRIT_RIM, 0.45 if faded else 1.0)
+		back.set_border_width_all(3)
+		back.set_expand_margin_all(3)
+	else:
+		back.border_color = back.get_meta("rim")
+		back.set_border_width_all(2)
+		back.set_expand_margin_all(0)
+	hp_bar.set_meta("detail", { "kind": "info", "title": L.t("cv.grit"), "text": L.t(GRIT_AT_ONE_TEXT) if faded else L.t(GRIT_TEXT), "icon": "grit" } if ready else {})
+	if not ready:
+		hp_bar.remove_meta("detail")
+
+
 func _cap_status_rows() -> void:
+	if side_status:
+		return
 	var chips: Array = status_box.get_children().filter(func(child): return not child.is_queued_for_deletion() and (child != grit_tag or grit_tag.visible) and (child != block_tag or block_tag.visible))
 	var room: float = status_room if status_room > 0.0 else my_width() - 12.0
 	var gap: float = status_box.get_theme_constant("h_separation")
@@ -1806,7 +1845,9 @@ func refresh(intent: Array, p_targetable: bool, is_front: bool) -> void:
 		cap_label.modulate.a = 0.0 if dead else 1.0
 	front_tag.visible = is_front and not dead
 	if grit_tag != null:
-		grit_tag.visible = grit_ready and not dead
+		grit_tag.visible = grit_ready and not dead and not side_status
+		if side_status:
+			_grit_rim(grit_ready and not dead, combatant.hp == 1)
 
 		var at_one: bool = combatant.hp == 1
 		grit_tag.modulate.a = 0.4 if at_one else 1.0
@@ -2053,7 +2094,7 @@ func _make_skill_button(id: String, slot: String) -> Button:
 
 	button.set_meta("detail", { "kind": "info", "title": Equipment.skill_name(id), "text": "%s\n%s" % [Equipment.skill_text(id), L.t("cv.skill_detail", { "item_name": Equipment.item_name(id) })], "texture": Equipment.icon(id) })
 	button.mouse_entered.connect(func():
-		var skill_text:= L.t("cv.skill_tip", { "skill_text": Equipment.skill_text(id), "item_name": Equipment.item_name(id) })
+		var skill_text:= Equipment.skill_brief(id)
 		if button.get_meta("used", false):
 			skill_text += "\n" + L.t("cv.skill_used_note")
 		tooltip_requested.emit(button, skill_text))

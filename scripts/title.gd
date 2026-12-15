@@ -597,6 +597,7 @@ func _build_options() -> void:
 	var detail_row:= HBoxContainer.new()
 	detail_row.add_theme_constant_override("separation", 16)
 	box.add_child(detail_row)
+	detail_row.visible = false
 	detail_row.add_child(_make_option_name(L.t("ui.options.card_detail")))
 	detail_check = CheckButton.new()
 	detail_check.toggled.connect(func(pressed: bool): Settings.card_detail = pressed)

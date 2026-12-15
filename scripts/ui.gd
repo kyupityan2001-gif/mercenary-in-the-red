@@ -912,7 +912,8 @@ static func fit_tooltip(node: Node) -> void:
 		return
 	var label:= node as Label
 
-	if not Settings.card_detail and label.text != "" and label.is_inside_tree() and label.get_tree().get_first_node_in_group(BRIEF_GROUP) != null:
+	# カーソルを合わせたときは軽い説明だけ（詳しい説明は右クリック・クリックで開く）
+	if label.text != "":
 		label.text = brief_text(label.text)
 
 	else:

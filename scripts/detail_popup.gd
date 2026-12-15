@@ -87,6 +87,21 @@ static func find_target(viewport: Viewport, at: Vector2, start: Control = null) 
 		if up.has_meta("glossary_word"):
 			return null
 		up = up.get_parent()
+	return _tooltip_target(hovered)
+
+
+# 詳しい説明の無いものでも、カーソルの説明（軽くしたもの）が元の文より短いなら、右クリックで元の文を全部出す
+static func _tooltip_target(hovered: Control) -> Control:
+	var node: Node = hovered
+	while node is Control:
+		var full: String = (node as Control).tooltip_text
+		if full.strip_edges() != "":
+			if UI.brief_text(full).strip_edges() == full.strip_edges():
+				return null
+			var lines:= full.strip_edges().split("\n", false, 1)
+			(node as Control).set_meta("detail", { "kind": "info", "title": lines[0], "text": lines[1] if lines.size() > 1 else "" })
+			return node
+		node = node.get_parent()
 	return null
 
 
@@ -658,14 +673,23 @@ static func _combatant_content(target: Control, info: Dictionary) -> Dictionary:
 
 		var acts: Array = []
 		var scene: Node = _owner_with(target, "_action_of")
-		if scene != null and not enemy.is_dead():
+		# 相手の団（ゴースト）：行動・持ち物ではなく、写しの傭兵の装備と恒久的な強化を出す
+		var shadow: Merc = null
+		if scene != null and scene.get("ghost_deck") != null:
+			shadow = scene.ghost_deck.shadows.get(enemy)
+		if shadow != null:
+			sub.erase("★%d" % enemy.tier)
+			sub.insert(0, "%s ★%d" % [shadow.job_name, shadow.tier])
+			_merc_sections(shadow, sections, shown_words)
+			sections.append_array(_upgrade_section(shadow))
+		elif scene != null and not enemy.is_dead():
 			var now: Dictionary = scene._action_of(enemy)
 			if not now.is_empty():
 				acts.append({ "icon": _action_icon(now), "name": L.t("popup.next_action"), "text": L.t("battle.sep.comma").join(EnemyTypes.describe_action(now)), "color": TERM_COLOR })
 		var reach_name: String = Reach.label(enemy.reach) if Reach.label(enemy.reach) != "" else L.t("popup.reach1")
 		for n in enemy.pattern.size():
 			acts.append({ "icon": _action_icon(enemy.pattern[n]), "name": "", "text": "%d. %s" % [n + 1, L.t("battle.sep.comma").join(EnemyTypes.describe_action(enemy.pattern[n]))] })
-		if not acts.is_empty():
+		if shadow == null and not acts.is_empty():
 			sections.append({ "title": L.t("popup.actions", { "reach_name": reach_name }), "rows": acts })
 
 		var crown_rows: Array = []
@@ -696,16 +720,18 @@ static func _combatant_content(target: Control, info: Dictionary) -> Dictionary:
 		if not trait_rows.is_empty():
 			sections.append({ "title": L.t("popup.traits"), "rows": trait_rows })
 
-		if enemy.weapon != "":
+		if shadow != null:
+			pass
+		elif enemy.weapon != "":
 			var held:= TextureRect.new()
 			held.texture = Equipment.icon(enemy.weapon)
 			held.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			held.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			sections.append({ "title": L.t("popup.carrying"), "rows": [{ "icon": held, "name": Equipment.item_name(enemy.weapon),
 				"text": L.t("battle.sep.comma").join(Equipment.effects(enemy.weapon)), "color": Grades.color(Grades.of_item(enemy.weapon)) }] })
-		elif enemy.drop != "":
+		elif enemy.drop != "" and shadow == null:
 			sections.append({ "title": L.t("popup.drops"), "rows": [{ "icon": "fitting", "name": "", "text": Fittings.drop_line(enemy.drop).trim_prefix(L.t("popup.drops_prefix")) }] })
-		if not type.is_empty() and EnemyFlavor.text(enemy.type_id) != "":
+		if shadow == null and not type.is_empty() and EnemyFlavor.text(enemy.type_id) != "":
 			lines.append(L.t("popup.flavor", { "text": EnemyFlavor.text(enemy.type_id) }))
 	elif who is Merc:
 		var merc:= who as Merc
@@ -715,24 +741,7 @@ static func _combatant_content(target: Control, info: Dictionary) -> Dictionary:
 		picture.custom_minimum_size = Vector2(270, 340)
 		picture.modulate = merc.portrait_tint()
 		sub.append(load("res://scripts/merc_pick.gd").line_text(merc))
-		var trait_rows: Array = []
-		for id in merc.traits:
-			if id != "" and Traits.TRAITS.has(id):
-				trait_rows.append({ "icon": "", "name": Traits.trait_name(id), "text": Traits.trait_text(id),
-					"color": Color(0.55, 0.9, 0.55) if Traits.TRAITS[id]["good"] else Color(1.0, 0.5, 0.45) })
-		if not trait_rows.is_empty():
-			sections.append({ "title": L.t("popup.merc_traits"), "rows": trait_rows })
-
-		var bone_kind:= DeadBand.kind_of(merc)
-		if bone_kind in DeadBand.KINDS or bone_kind == DeadBand.KIND_DEAD:
-			sections.append({ "title": L.t("r491.popup.title"), "rows": [{ "icon": "", "name": L.t("r491.kind.%s.ability" % bone_kind),
-				"text": L.t("r491.kind.%s.ability_text" % bone_kind), "color": Merc.BONE_TINT }] })
-		var perk_rows: Array = []
-		for id in merc.perks:
-			perk_rows.append({ "icon": "", "name": Perks.perk_name(id), "text": Perks.perk_text(id, merc.tier), "color": TERM_COLOR })
-		if not perk_rows.is_empty():
-			sections.append({ "title": L.t("popup.merc_perks"), "rows": perk_rows })
-
+		_merc_sections(merc, sections, shown_words, false)
 		var tech:= merc.technique_card()
 		if tech != null:
 			card_list.append([tech, 1])
@@ -744,34 +753,8 @@ static func _combatant_content(target: Control, info: Dictionary) -> Dictionary:
 		if merc.about() != "":
 			lines.append(merc.about())
 
-		if Merc.kin_line(merc.kin) != "":
-			sections.append({ "title": L.t("popup.kin"), "rows": [{ "icon": "kin_" + merc.kin, "name": L.t("merc.kin." + merc.kin + ".name"),
-				"text": L.t("merc.kin." + merc.kin + ".text"), "color": TERM_COLOR }] })
-
-		if merc.path == "axe":
-			sections.append({ "title": L.t("popup.path_innate"), "rows": [{ "icon": "", "name": L.t("glossary.splitter.name"),
-				"text": L.t("battle.calc.splitter_note"), "color": TERM_COLOR }] })
-			shown_words.append(L.t("glossary.splitter.name"))
-
-		if merc.path == "rg_dagger":
-			sections.append({ "title": L.t("popup.path_innate"), "rows": [{ "icon": "", "name": L.t("glossary.assassinate.name"),
-				"text": L.t("path.innate.assassinate"), "color": TERM_COLOR }] })
-			shown_words.append(L.t("glossary.assassinate.name"))
-
-		if merc.crown != "":
-			sections.append({ "title": L.t("popup.ally_crown"), "rows": [{ "icon": "crown_" + merc.crown, "name": L.t("crown.chip_title", { "name": Crowns.crown_name(merc.crown) }),
-				"text": Crowns.ally_text(merc.crown, merc.tier), "color": Crowns.ALLY_COLOR }] })
-
-		var gear_rows: Array = []
-		for gear_id in merc.gear():
-			var held:= TextureRect.new()
-			held.texture = Equipment.icon(gear_id)
-			held.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			held.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			gear_rows.append({ "icon": held, "name": "%s: %s" % [Equipment.slot_name(Equipment.ITEMS[gear_id]["slot"]), Equipment.item_name(gear_id)],
-				"text": Equipment.describe(gear_id), "color": Grades.color(Grades.of_item(gear_id)) })
-		if not gear_rows.is_empty():
-			sections.append({ "title": L.t("popup.gear"), "rows": gear_rows })
+		_merc_sections_tail(merc, sections, shown_words)
+		sections.append_array(_upgrade_section(merc))
 
 	var status_rows: Array = []
 	for id in who.statuses:
@@ -793,6 +776,89 @@ static func _combatant_content(target: Control, info: Dictionary) -> Dictionary:
 	return { "picture": picture, "title": title, "sub": L.t("popup.sub_sep").join(sub), "text": text, "breakdown": PackedStringArray(),
 		"sections": sections, "terms": unique_terms(words, shown_words), "cards": card_list, "cards_tier": cards_tier }
 
+
+
+# 傭兵の特性・効果・種族・道・冠・装備（自分の傭兵と、相手の団の写しで同じものを出す）
+static func _merc_sections(merc: Merc, sections: Array, shown_words: Array, tail: bool = true) -> void:
+	var trait_rows: Array = []
+	for id in merc.traits:
+		if id != "" and Traits.TRAITS.has(id):
+			trait_rows.append({ "icon": "", "name": Traits.trait_name(id), "text": Traits.trait_text(id),
+				"color": Color(0.55, 0.9, 0.55) if Traits.TRAITS[id]["good"] else Color(1.0, 0.5, 0.45) })
+	if not trait_rows.is_empty():
+		sections.append({ "title": L.t("popup.merc_traits"), "rows": trait_rows })
+
+	var bone_kind:= DeadBand.kind_of(merc)
+	if bone_kind in DeadBand.KINDS or bone_kind == DeadBand.KIND_DEAD:
+		sections.append({ "title": L.t("r491.popup.title"), "rows": [{ "icon": "", "name": L.t("r491.kind.%s.ability" % bone_kind),
+			"text": L.t("r491.kind.%s.ability_text" % bone_kind), "color": Merc.BONE_TINT }] })
+	var perk_rows: Array = []
+	for id in merc.perks:
+		perk_rows.append({ "icon": "", "name": Perks.perk_name(id), "text": Perks.perk_text(id, merc.tier), "color": TERM_COLOR })
+	if not perk_rows.is_empty():
+		sections.append({ "title": L.t("popup.merc_perks"), "rows": perk_rows })
+
+	if tail:
+		_merc_sections_tail(merc, sections, shown_words)
+
+
+static func _merc_sections_tail(merc: Merc, sections: Array, shown_words: Array) -> void:
+	if Merc.kin_line(merc.kin) != "":
+		sections.append({ "title": L.t("popup.kin"), "rows": [{ "icon": "kin_" + merc.kin, "name": L.t("merc.kin." + merc.kin + ".name"),
+			"text": L.t("merc.kin." + merc.kin + ".text"), "color": TERM_COLOR }] })
+
+	if merc.path == "axe":
+		sections.append({ "title": L.t("popup.path_innate"), "rows": [{ "icon": "", "name": L.t("glossary.splitter.name"),
+			"text": L.t("battle.calc.splitter_note"), "color": TERM_COLOR }] })
+		shown_words.append(L.t("glossary.splitter.name"))
+
+	if merc.path == "rg_dagger":
+		sections.append({ "title": L.t("popup.path_innate"), "rows": [{ "icon": "", "name": L.t("glossary.assassinate.name"),
+			"text": L.t("path.innate.assassinate"), "color": TERM_COLOR }] })
+		shown_words.append(L.t("glossary.assassinate.name"))
+
+	if merc.crown != "":
+		sections.append({ "title": L.t("popup.ally_crown"), "rows": [{ "icon": "crown_" + merc.crown, "name": L.t("crown.chip_title", { "name": Crowns.crown_name(merc.crown) }),
+			"text": Crowns.ally_text(merc.crown, merc.tier), "color": Crowns.ALLY_COLOR }] })
+
+	var gear_rows: Array = []
+	for gear_id in merc.gear():
+		var held:= TextureRect.new()
+		held.texture = Equipment.icon(gear_id)
+		held.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		held.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		gear_rows.append({ "icon": held, "name": "%s: %s" % [Equipment.slot_name(Equipment.ITEMS[gear_id]["slot"]), Equipment.item_name(gear_id)],
+			"text": Equipment.describe(gear_id), "color": Grades.color(Grades.of_item(gear_id)) })
+	if not gear_rows.is_empty():
+		sections.append({ "title": L.t("popup.gear"), "rows": gear_rows })
+
+
+
+# 恒久的な強化（最大HP・攻撃・装甲の上乗せ、鍛錬など。特性・種族・冠は別の欄に出る）
+static func _upgrade_section(merc: Merc) -> Array:
+	var rows: Array = []
+	var ups:= TeamData.upgrades_of(merc)
+	for key in ups:
+		if key in ["traits", "kin", "crown"]:
+			continue
+		var value: Variant = ups[key]
+		var text:= ""
+		if key == "drills":
+			var names: PackedStringArray = []
+			for kind in value:
+				names.append(Merc.drill_name(String(kind)))
+			text = "・".join(names)
+		elif value is bool:
+			text = ""
+		elif value is int or value is float:
+			text = "+%d" % int(value)
+		else:
+			text = Backgrounds.background_name(str(value)) if key == "background" else MercTypes.shown_name(str(value))
+		var name: String = L.t("run_end.kit.up." + String(key)) if L.has("run_end.kit.up." + String(key)) else String(key)
+		rows.append({ "icon": "", "name": ("%s %s" % [name, text]).strip_edges(), "text": "", "color": TERM_COLOR })
+	if rows.is_empty():
+		return []
+	return [{ "title": L.t("popup.upgrades"), "rows": rows }]
 
 
 static func _action_icon(action: Dictionary) -> String:
