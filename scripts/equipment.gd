@@ -1307,9 +1307,15 @@ static func skill_brief(id: String) -> String:
 	if info.is_empty():
 		return ""
 	var text:= skill_text(id).trim_prefix(L.t(info["name"]) + ": ").trim_prefix(L.t(info["name"]) + ":")
+	# （）の補足は消すが、数字の入ったもの（「HP 32」「3回」など）は残す
 	var paren:= RegEx.create_from_string("（[^（）]*）|\\s*\\([^()]*\\)")
+	var digit:= RegEx.create_from_string("[0-9０-９]")
 	for _i in 3:
-		text = paren.sub(text, "", true)
+		var found:= paren.search_all(text)
+		for i in range(found.size() - 1, -1, -1):
+			var m: RegExMatch = found[i]
+			if digit.search(m.get_string()) == null:
+				text = text.substr(0, m.get_start()) + text.substr(m.get_end())
 	return text.strip_edges()
 
 
