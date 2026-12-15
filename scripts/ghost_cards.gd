@@ -298,6 +298,15 @@ func _make_tag(play: Dictionary, order: int) -> PanelContainer:
 	tag.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed:
 			_hover_off()
+			# 右クリック：その札の数字がどういう計算でそうなっているか
+			if event.button_index == MOUSE_BUTTON_RIGHT and battle != null and battle.has_method("ghost_card_breakdown"):
+				var why: String = battle.ghost_card_breakdown(play)
+				if why != "":
+					var shown_card:= _card_of(play)
+					tag.set_meta("detail", { "kind": "info", "title": L.t("ui2.ghost.breakdown_title", { "name": shown_card.shown_name() if shown_card != null else "" }), "text": why })
+					load("res://scripts/detail_popup.gd").open(tag)
+					tag.accept_event()
+					return
 			_open_intents(play.get("enemy")))
 	# PC：カーソルを合わせると、その札をふつうの大きさで出す（離すと消える）
 	tag.mouse_entered.connect(_hover_on.bind(tag))
@@ -532,7 +541,9 @@ func discard(enemy: Object) -> void:
 func _face_card(play: Dictionary, tier: int) -> Control:
 	var card:= _card_of(play)
 	if card != null:
-		var small:= CardView.make_small(card, tier, BIG_RATIO)
+		# 札の攻撃の数字は、予告の数字と同じ（筋力・仕込みなどを入れた数字）
+		var shown: int = battle.ghost_card_number(play) if battle != null and battle.has_method("ghost_card_number") else -1
+		var small:= CardView.make_small(card, tier, BIG_RATIO, shown)
 		small.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		small.size = CardView.SIZE * BIG_RATIO
 		return small

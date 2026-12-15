@@ -351,3 +351,6 @@ ui2.ghost.fit_draw,{name}の仕込み：次の番に{n}枚多く引く,"{name}'s
 ui2.ghost.fit_heal,{name}の仕込み：HP {n} 回復,"{name}'s fitting: heals {n} HP"
 ui2.ghost.supply,相手の備品「{supply_name}」,Their supply: {supply_name}
 ui2.ghost.supplies_start,相手の団の備品が効いた。,The opposing company's supplies take effect.
+ui2.ghost.per_hit,（1回ごと。{n}回当たる）, (per hit; {n} hits)
+ui2.ghost.breakdown_title,{name} の数字の計算,How {name}'s number is worked out
+ui2.ghost.breakdown_note,相手ごとの堅牢・ブロック・装甲は、当たるときに引く。,Each target's Sturdy / Block / Armor is applied when it hits.

@@ -3282,6 +3282,45 @@ func _foe_watch() -> void:
 			enemy.block += Supplies.part(enemy.max_hp, _foe_stat("bare_block_percent"))
 
 
+# 相手の団の札に出す数字（予告の数字と同じ計算：筋力・職・装備・仕込み・備品などを入れたもの）。札がダメージでなければ -1
+func ghost_card_number(play: Dictionary, steps = null) -> int:
+	var enemy: Object = play.get("enemy")
+	var card: CardData = play.get("data") if play.get("data") is CardData else null
+	if card == null or card.damage <= 0 or not (enemy is Enemy) or ghost_deck == null:
+		return -1
+	var shadow:= _ghost_shadow(enemy)
+	if shadow == null:
+		return -1
+	return _attack_damage(enemy, null, ghost_damage(enemy, shadow, card), -1, 0, card, steps)
+
+
+# 相手の団の札の数字の内訳（右クリックで出す）
+func ghost_card_breakdown(play: Dictionary) -> String:
+	var steps:= []
+	var total:= ghost_card_number(play, steps)
+	if total < 0:
+		return ""
+	var lines: PackedStringArray = []
+	for step in steps:
+		if not step.get("active", true):
+			continue
+		var label:= String(step.get("label", ""))
+		if step.has("factor"):
+			var f: float = float(step["factor"])
+			if absf(f - 1.0) >= 0.001:
+				lines.append("%s ×%s" % [label, String.num(f, 2)])
+		elif step.get("base", false):
+			lines.append("%s %d" % [label, int(step.get("value", 0))])
+		elif int(step.get("value", 0)) != 0:
+			var v: int = int(step["value"])
+			lines.append("%s %s%d" % [label, "+" if v > 0 else "−", absi(v)])
+	var card: CardData = play["data"]
+	var hits: int = maxi(card.hits, 1)
+	lines.append(L.t("battle.fc.why_total", { "n": total }) + (L.t("ui2.ghost.per_hit", { "n": hits }) if hits > 1 else ""))
+	lines.append(L.t("ui2.ghost.breakdown_note"))
+	return "\n".join(lines)
+
+
 # 相手の団の札（仕込みの付いたもの）。ゴーストでなければ null
 func _ghost_action_card(enemy: Object, action: Dictionary) -> CardData:
 	if not _ghost_foe(enemy):
