@@ -343,3 +343,7 @@ crest.symbol.sun,太陽,Sun
 crest.symbol.axe,斧,Axe
 crest.symbol.arrow,矢,Arrow
 ui2.bet.vs_team,対 {team},vs {team}
+ui2.teams.rename_tip,団の名前を変える,Rename this company
+ui2.teams.rename_locked,賭け試合に出た団は、名前を変えられない,Companies that entered prize fights can't be renamed
+ui2.teams.rename_head,団の名前を変える,Rename company
+ui2.teams.rename_note,賭け試合に出ると、もう変えられない,Can't be changed after entering prize fights

@@ -424,6 +424,40 @@ func _cached_merc(member: Dictionary) -> Merc:
 	return _merc_cache[key]
 
 
+# 団の名前を変える小さな窓
+func open_rename(team_view: Dictionary, back_page: String) -> void:
+	var win:= _open_overlay(380, 230, 520, 250, L.t("ui2.teams.rename_head"))
+	var edit:= LineEdit.new()
+	edit.name = "RenameEdit"
+	edit.text = String(team_view.get("name", ""))
+	edit.max_length = BetData.TEAM_NAME_MAX
+	_style_edit(edit)
+	UI2.add(win, edit, 30, 70, 460, 46)
+	var count:= UI2.label("", 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT)
+	UI2.add(win, count, 290, 120, 200, 20)
+	var refresh:= func(_t = ""):
+		count.text = L.t("ui2.bet.count_chars", { "n": edit.text.length(), "max": BetData.TEAM_NAME_MAX })
+	edit.text_changed.connect(refresh)
+	refresh.call()
+	UI2.add(win, UI2.label(L.t("ui2.teams.rename_note"), 12, UI2.CREAM_DIM), 30, 124, 260, 20)
+	var cancel:= UI2.button(L.t("ui2.bet.cancel"), "dark", 16)
+	cancel.pressed.connect(close_overlay)
+	UI2.add(win, cancel, 60, 176, 180, 48)
+	var save:= UI2.button(L.t("ui2.bet.save"), "red", 16)
+	save.name = "RenameSave"
+	var do_save:= func(_t = ""):
+		if BetData.rename_team(String(team_view["id"]), edit.text):
+			Sfx.play("choice")
+			close_overlay()
+			show_page(back_page)
+		else:
+			Sfx.play("deny")
+	save.pressed.connect(do_save)
+	edit.text_submitted.connect(do_save)
+	UI2.add(win, save, 280, 176, 180, 48)
+	edit.grab_focus.call_deferred()
+
+
 func _sorted_teams(list: Array) -> Array:
 	var sorted:= list.duplicate()
 	match team_sort:
@@ -542,6 +576,26 @@ func _team_row(team_view: Dictionary, picked: bool, for_page: String, scroll: Sc
 	for child in row.get_children():
 		if child is Control:
 			(child as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# 名前の横の「✎」：賭け試合に出たことのない団だけ、名前を変えられる
+	var pen:= UI2.button("", "ghost", 14)
+	pen.name = "RenameTeam"
+	var pen_mark:= UI2.label("✎", 16, UI2.INK, HORIZONTAL_ALIGNMENT_CENTER)
+	pen_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI2.add(pen, pen_mark, 0, 1, 28, 24)
+	pen.custom_minimum_size = Vector2(28, 26)
+	pen.focus_mode = Control.FOCUS_NONE
+	var renamable: bool = not bool(team_view.get("entered", false))
+	pen.disabled = not renamable
+	pen.tooltip_text = L.t("ui2.teams.rename_tip" if renamable else "ui2.teams.rename_locked")
+	pen.set_meta(UI.TIP_INSTANT, true)
+	pen.pressed.connect(func():
+		team_scroll = scroll.scroll_vertical
+		open_rename(team_view, for_page))
+	var name_font:= name_label.get_theme_font("font")
+	var name_w: float = name_font.get_string_size(name_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, name_label.get_theme_font_size("font_size")).x if name_font != null else 200.0
+	UI2.add(row, pen, minf(22.0 + name_w + 8.0, 262.0), 4, 28, 26)
+	if not renamable:
+		pen.modulate = Color(1, 1, 1, 0.45)
 	row.tooltip_text = L.t("ui2.teams.row_tip")
 	row.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:

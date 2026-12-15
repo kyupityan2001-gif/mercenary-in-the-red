@@ -89,6 +89,24 @@ static func profile() -> Dictionary:
 	return data["profile"]
 
 
+# 団の名前を変える（賭け試合に出たことのない団だけ）。変えられたら true
+const TEAM_NAME_MAX:= 12
+
+
+static func rename_team(id: String, name: String) -> bool:
+	ensure()
+	var state: Dictionary = data["teams"].get(id, {})
+	if state.get("entered", false):
+		return false
+	var cleaned:= clean(name, TEAM_NAME_MAX)
+	if cleaned == "":
+		return false
+	state["name"] = cleaned
+	data["teams"][id] = state
+	save()
+	return true
+
+
 static func set_profile(emblem: int, owner: String, hitokoto: String, crest: Dictionary = {}) -> void:
 	ensure()
 	data["profile"] = { "emblem": emblem, "owner": clean(owner, int(cfg("profile.owner_name_max", 10))),
