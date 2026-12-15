@@ -280,3 +280,18 @@ ui2.bet.spare_head,仮の傭兵団,Stand-in Companies
 ui2.bet.spare_note,選んだ団は「出す団」の一覧に加わる。,The company you pick joins your list of companies to enter.
 ui2.bet.spare_take,この団にする,Use This
 ui2.bet.spare_taken,選択済み,Added
+ui2.lounge.bet,賭け試合,Prize fights
+ui2.lounge.bet_about,参加料 {fee}金で団を出して、ほかの団と勝ち抜き戦。勝つほど配当が増える。どの団も出られるのは一度きり。,"Pay {fee} gold to enter a company and fight other companies in a row. The more you win, the bigger the payout. Each company may enter only once."
+ui2.lounge.friend_about,友人と団の写しを渡しあって戦う。同じ相手と何度でも。金も名声も動かない。,"Trade company codes with friends and fight them, as often as you like. No gold or renown."
+ui2.lounge.go,これにする,Choose
+ui2.lounge.line,ようこそ、控え室へ！\n今日は賭け試合？ それとも友人と腕試し？,"Welcome to the back room!\nPrize fights today? Or a friendly bout?"
+ui2.lounge.mine,自分の団,My companies
+ui2.lounge.mine_about,遠征を生きのびた団を見る。備品を3つ選んで共有コードを作り、友人に渡せる。,"See the companies that survived your expeditions. Pick 3 supplies to make a share code; give it to a friend and they can fight that company in a friend match."
+ui2.lounge.mine_line,団を選んで、持たせる備品を3つ選んでね。\n共有コードを押すとコピーされるから、友人に貼って渡して。,"Pick a company and 3 supplies to bring.\nPress the share code to copy it, then paste it to your friend."
+ui2.lounge.share_head,共有コード,Share code
+ui2.lounge.empty_slot,空き,Empty
+ui2.lounge.code_short,{code}…（{n}文字）,{code}… ({n} chars)
+ui2.lounge.code_tip,押すとコピー。友人は友人戦の「団の写しを貼る」に貼ると、この団と戦える。,"Click to copy. Your friend pastes it into ""Paste a company code"" in Friend matches to fight this company."
+ui2.lounge.copy_code,共有コードをコピー,Copy share code
+ui2.lounge.copied,共有コードをコピーしたよ（{n}文字）。\n友人に貼って渡してね。友人戦の「団の写しを貼る」で使えるよ。,"Share code copied ({n} chars).\nPaste it to your friend. It goes into ""Paste a company code"" in Friend matches."
+ui2.lounge.back,◀ 控え室の入口へ,◀ Back room entrance

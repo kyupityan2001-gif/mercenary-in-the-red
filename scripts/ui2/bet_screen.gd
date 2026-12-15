@@ -8,7 +8,7 @@ extends Control
 const ORIGIN_SCREEN:= "res://data/ui2/origin_screen.json"
 
 var hover_sound: AudioStreamPlayer
-var page:= "party"
+var page:= "lounge"
 var stage: Control
 var overlay: Control
 
@@ -72,8 +72,12 @@ func show_page(name_of_page: String) -> void:
 	add_child(stage)
 	stage.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	match page:
+		"lounge":
+			_build_lounge()
 		"party":
 			_build_party()
+		"mine":
+			_build_mine()
 		"opponent":
 			_build_opponent()
 		"boon":
@@ -82,6 +86,167 @@ func show_page(name_of_page: String) -> void:
 			_build_arena()
 		"result":
 			_build_result()
+
+
+# ================================================================ 0. 控え室の入口：賭け試合か友人戦かを選ぶ
+
+func _build_lounge() -> void:
+	_wood_backdrop()
+	var board:= _board(Color("#c9a06a"))
+	_cork(board)
+	UI2.plaque(stage, L.t("ui2.bet.prep"), 16 + 461, 28, 280, 34, 17)
+	var choices:= [
+		["LoungeMine", L.t("ui2.lounge.mine"), L.t("ui2.lounge.mine_about"), func():
+			mine_relics = []
+			show_page("mine")],
+		["LoungeBet", L.t("ui2.lounge.bet"), L.t("ui2.lounge.bet_about", { "fee": BetData.cfg("entry_fee", 100) }), func(): show_page("party")],
+		["LoungeFriend", L.t("ui2.friend.title"), L.t("ui2.lounge.friend_about"), func(): SceneSwap.go(get_tree(), UI2.FRIEND_SCENE)],
+	]
+	for i in choices.size():
+		var one: Array = choices[i]
+		var x:= 40.0 + i * 290.0
+		var sheet:= _poster_frame(board, x, 70, 250, 340, [-2.0, 1.0, -1.0][i], false)
+		UI2.add(sheet, UI2.label(String(one[1]), 26, UI2.INK, HORIZONTAL_ALIGNMENT_CENTER, true), 10, 40, 230, 44)
+		var about:= UI2.wrap_label(String(one[2]), 15, UI2.INK, 214)
+		about.name = String(one[0]) + "About"
+		UI2.add(sheet, about, 18, 100, 214, 160)
+		UI2.hit_area(board, x, 70, 250, 340, one[3]).name = String(one[0]) + "Sheet"
+		var go:= UI2.button(L.t("ui2.lounge.go"), "red", 18)
+		go.name = String(one[0])
+		go.pressed.connect(one[3])
+		UI2.add(sheet, go, 35, 274, 180, 44)
+	_receptionist_and_line(said if said != "" else L.t("ui2.lounge.line"))
+	said = ""
+	var back:= UI2.button(L.t("ui2.bet.back"), "dark", 17)
+	back.name = "LoungeBack"
+	back.pressed.connect(func(): SceneSwap.go(get_tree(), UI2.TAVERN_SCENE))
+	UI2.add(stage, back, 948 + 18, 640, 280, 50)
+
+
+# ================================================================ 0b. 自分の団：これまでの団を見て、共有コード（友人戦で使う写し）を作る
+
+var mine_team:= ""
+var mine_relics: Array = []
+var mine_at:= 0
+
+
+func _build_mine() -> void:
+	_wood_backdrop()
+	var list:= BetData.teams()
+	if mine_team == "" or not list.any(func(t): return t["id"] == mine_team):
+		mine_team = list[0]["id"] if not list.is_empty() else ""
+		mine_relics = []
+	var board:= _board(Color("#e9dcc0"))
+	board.draw.connect(func():
+		for i in 40:
+			board.draw_line(Vector2(i * 23.0, 0), Vector2(i * 23.0, 442), Color(0.55, 0.42, 0.28, 0.12), 2.0))
+	UI2.plaque(stage, L.t("ui2.lounge.mine"), 16 + 461, 28, 300, 34, 17)
+	if list.is_empty():
+		var none:= UI2.wrap_label(L.t("ui2.friend.no_teams"), 20, UI2.INK, 600)
+		none.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		UI2.add(board, none, 153, 170, 600, 100)
+	else:
+		mine_at = clampi(mine_at, 0, maxi(list.size() - 3, 0))
+		for slot in 3:
+			var index:= mine_at + slot
+			if index < list.size():
+				_banner(board, list[index], 80 + slot * 266, 90, "mine")
+		var left:= UI2.button("◀", "ghost", 26)
+		left.name = "PrevTeams"
+		left.disabled = mine_at <= 0
+		left.pressed.connect(func():
+			Sfx.play("tab")
+			mine_at = maxi(0, mine_at - 3)
+			show_page("mine"))
+		UI2.add(board, left, 10, 190, 48, 80)
+		var right:= UI2.button("▶", "ghost", 26)
+		right.name = "NextTeams"
+		right.disabled = mine_at + 3 >= list.size()
+		right.pressed.connect(func():
+			Sfx.play("tab")
+			mine_at = mini(mine_at + 3, maxi(list.size() - 3, 0))
+			show_page("mine"))
+		UI2.add(board, right, 848, 190, 48, 80)
+	_receptionist_and_line(said if said != "" else L.t("ui2.lounge.mine_line"))
+	said = ""
+	var back:= UI2.button(L.t("ui2.lounge.back"), "dark", 16)
+	back.name = "MineBack"
+	back.pressed.connect(func(): show_page("lounge"))
+	UI2.add(stage, back, 258, 620, 220, 46)
+	_mine_column(BetData.team(mine_team) if mine_team != "" else {})
+
+
+# 右の列：選んだ団の顔ぶれ、備品の空き（3つ）、共有コード
+func _mine_column(team_view: Dictionary) -> void:
+	var face:= _right_column(L.t("ui2.lounge.share_head"))
+	if team_view.is_empty():
+		return
+	UI2.add(face, UI2.label(team_view["name"], 22, UI2.CREAM, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 30, 300, 32)
+	UI2.add(face, UI2.label("%s　%s" % [L.t("ui2.bet.origin_of", { "name": Origins.origin_name(team_view["origin"]) }), L.t("ui2.bet.finished_at", { "n": team_view["difficulty"] })], 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 62, 300, 18)
+	var y:= _member_rows(face, team_view, 88, false)
+	var relic_max:= int(BetData.cfg("relic_max", 3))
+	var relics: Array = Array(team_view.get("relics", [])).filter(func(id): return BetData.is_match_supply(String(id)))
+	mine_relics = mine_relics.filter(func(id): return id in relics)
+	UI2.add(face, UI2.label(L.t("ui2.bet.relics_head", { "n": mine_relics.size(), "max": relic_max }), 15, UI2.GOLD_TEXT), 10, y + 2, 280, 22)
+	y += 28
+	# 空きの枠（選んだ備品が左から入る）
+	for i in relic_max:
+		var slot:= UI2.panel(Color(0, 0, 0, 0.35), Color(UI2.GOLD, 0.7 if i < mine_relics.size() else 0.3), 1, 4)
+		slot.name = "RelicSlot%d" % i
+		UI2.add(face, slot, 10 + i * 96, y, 88, 40)
+		if i < mine_relics.size():
+			_relic_dot(slot, String(mine_relics[i]), 6, 6, 11)
+			var tag:= UI2.label(_relic_name(String(mine_relics[i])), 11, UI2.CREAM)
+			tag.clip_text = true
+			UI2.add(slot, tag, 36, 10, 50, 20)
+		else:
+			UI2.add(slot, UI2.label(L.t("ui2.lounge.empty_slot"), 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 10, 88, 20)
+	y += 48
+	if relics.is_empty():
+		UI2.add(face, UI2.label(L.t("ui2.bet.no_relics"), 13, UI2.CREAM_DIM), 14, y, 270, 22)
+	for id in relics.slice(0, 6):
+		if y > 540:
+			break
+		var on: bool = id in mine_relics
+		var row:= UI2.button("", "ghost", 14)
+		row.name = "Relic_%s" % id
+		row.custom_minimum_size = Vector2(280, 28)
+		UI2.add(face, row, 10, y, 280, 28)
+		UI2.add(row, UI2.label("☑" if on else "☐", 18, UI2.GOLD_TEXT if on else UI2.CREAM_DIM), 8, 2, 22, 24)
+		_relic_dot(row, id, 34, 6)
+		UI2.add(row, UI2.label(_relic_name(id), 14, UI2.CREAM if on else UI2.CREAM_DIM), 58, 3, 210, 22)
+		row.tooltip_text = Relics.text_of(id)
+		row.pressed.connect(func():
+			if id in mine_relics:
+				mine_relics.erase(id)
+				Sfx.play("toggle_off")
+			elif mine_relics.size() < relic_max:
+				mine_relics.append(id)
+				Sfx.play("toggle_on")
+			else:
+				Sfx.play("deny")
+			show_page("mine"))
+		y += 31
+	# 共有コード：押すとコピー。友人は友人戦の「団の写しを貼る」で使う
+	var code:= FriendData.team_code(team_view, mine_relics)
+	var code_button:= UI2.button("", "parchment", 13)
+	code_button.name = "ShareCode"
+	code_button.tooltip_text = L.t("ui2.lounge.code_tip")
+	UI2.add(face, code_button, 10, 574, 280, 40)
+	var shown:= UI2.label(L.t("ui2.lounge.code_short", { "code": code.left(18), "n": code.length() }), 12, UI2.INK)
+	shown.clip_text = true
+	UI2.add(code_button, shown, 8, 9, 264, 22)
+	var copy:= UI2.button(L.t("ui2.lounge.copy_code"), "red", 18)
+	copy.name = "CopyShareCode"
+	UI2.add(face, copy, 10, 620, 280, 50)
+	var do_copy:= func():
+		Transfer.copy_text(code)
+		Sfx.play("choice")
+		var line:= stage.find_child("BetLine", true, false) as Label
+		if line != null:
+			line.text = UI2.lines(L.t("ui2.lounge.copied", { "n": code.length() }))
+	code_button.pressed.connect(do_copy)
+	copy.pressed.connect(do_copy)
 
 
 # ================================================================ 共通の作り
@@ -301,9 +466,10 @@ func _captain_tag(board: Panel) -> void:
 	UI2.hit_area(tag, 0, 0, 232, 50, open_profile).name = "EditProfile"
 
 
-func _banner(board: Panel, team_view: Dictionary, x: float, y: float) -> void:
-	var picked: bool = team_view["id"] == chosen_team
-	var used: bool = team_view["entered"]
+func _banner(board: Panel, team_view: Dictionary, x: float, y: float, for_page: String = "party") -> void:
+	var picked: bool = team_view["id"] == (mine_team if for_page == "mine" else chosen_team)
+	# 自分の団のページでは、賭け試合に出た団も選べる（共有コードはいつでも作れる）
+	var used: bool = team_view["entered"] and for_page == "party"
 	var w:= 236.0
 	var h:= 340.0
 	var color:= _team_color(team_view["origin"])
@@ -347,6 +513,12 @@ func _banner(board: Panel, team_view: Dictionary, x: float, y: float) -> void:
 		UI2.stamp(node, L.t("ui2.bet.used"), Color("#c0392b"), w / 2.0, 140, 170, 56, -14, 26)
 	else:
 		var pick:= UI2.hit_area(node, 0, 0, w, 250, func():
+			if for_page == "mine":
+				mine_team = team_view["id"]
+				mine_relics = []
+				Sfx.play("tab")
+				show_page("mine")
+				return
 			chosen_team = team_view["id"]
 			chosen_relics = []
 			show_page("party"))
@@ -1107,7 +1279,11 @@ func _admin_strip(entries: Array, y: float = 0.0) -> void:
 	var back:= UI2.button(L.t("ui2.bet.back"), "ghost", 12)
 	back.name = "BackToTavern"
 	back.custom_minimum_size = Vector2(0, 26)
-	back.pressed.connect(func(): SceneSwap.go(get_tree(), UI2.TAVERN_SCENE))
+	back.pressed.connect(func():
+		if page == "party" or page == "mine":
+			show_page("lounge")
+		else:
+			SceneSwap.go(get_tree(), UI2.TAVERN_SCENE))
 	box.add_child(back)
 	for entry in entries:
 		var b:= UI2.button(entry[0], "ghost", 12)

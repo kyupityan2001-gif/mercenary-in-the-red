@@ -132,7 +132,8 @@ static func team_code(team_view: Dictionary, relics: Array) -> String:
 			"owner": String(team_view.get("owner", "")) if team_view.get("mock", false) else String(prof.get("owner", "")),
 			"hitokoto": String(team_view.get("hitokoto", "")) if team_view.get("mock", false) else String(prof.get("hitokoto", "")),
 			"emblem": int(prof.get("emblem", 0)),
-			"members": members, "relics": BetData.pick_relics(String(team_view.get("id", team_view.get("name", ""))), Array(team_view.get("relics", [])) + Array(team_view.get("supplies", [])), int(BetData.cfg("relic_max", 3))),
+			"members": members, # 備品：渡す人が選んだ3つ（空なら、その団の備品から決まった選び方で）
+			"relics": relics.slice(0, int(BetData.cfg("relic_max", 3))) if not relics.is_empty() else BetData.pick_relics(String(team_view.get("id", team_view.get("name", ""))), Array(team_view.get("relics", [])) + Array(team_view.get("supplies", [])), int(BetData.cfg("relic_max", 3))),
 		},
 	}
 	return _pack(TEAM_HEAD, payload)

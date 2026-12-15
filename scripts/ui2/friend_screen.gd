@@ -78,7 +78,7 @@ func _top_bar() -> void:
 	back.custom_minimum_size = Vector2(0, 36)
 	back.pressed.connect(func():
 		if page == "home":
-			SceneSwap.go(get_tree(), UI2.TAVERN_SCENE)
+			SceneSwap.go(get_tree(), UI2.BET_SCENE)
 		else:
 			FriendData.foe = {}
 			FriendData.last_result = {}

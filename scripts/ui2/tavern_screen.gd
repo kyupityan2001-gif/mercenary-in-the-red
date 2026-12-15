@@ -85,14 +85,12 @@ func _build_menu(stage: Control) -> void:
 	var head2:= UI2.label("◆ " + L.t("ui2.tavern.group_rooms"), 14, UI2.GOLD_TEXT)
 	UI2.add(stage, head2, x, y + 158, w, 24)
 	_menu_button(stage, "Board", L.t("ui2.tavern.board"), x, y + 192, w, 48, false, _soon)
-	# 賭け試合と友人戦は、酒場が Lv2（bet.open_at_tavern_lv）になってから開く
+	# 酒場の賭け試合（控え室で、賭け試合か友人戦を選ぶ）は、酒場が Lv2（bet.open_at_tavern_lv）になってから開く
 	var open:= int(BetData.tavern_level().get("lv", 1)) >= int(BetData.cfg("open_at_tavern_lv", 2))
-	var bet:= _menu_button(stage, "Bet", L.t("ui2.tavern.bet"), x, y + 248, w, 48, false, _go.bind(UI2.BET_SCENE) if open else _locked)
-	var friend:= _menu_button(stage, "Friend", L.t("ui2.tavern.friend"), x, y + 304, w, 48, false, _go.bind(UI2.FRIEND_SCENE) if open else _locked)
+	var bet:= _menu_button(stage, "Bet", L.t("ui2.bet.title"), x, y + 248, w, 48, false, _go.bind(UI2.BET_SCENE) if open else _locked)
 	if not open:
-		for button in [bet, friend]:
-			button.modulate = Color(1, 1, 1, 0.5)
-	_menu_button(stage, "Fort", L.t("ui2.tavern.fort"), x, y + 360, w, 48, false, _go.bind(UI.BASE_SCENE))
+		bet.modulate = Color(1, 1, 1, 0.5)
+	_menu_button(stage, "Fort", L.t("ui2.tavern.fort"), x, y + 304, w, 48, false, _go.bind(UI.BASE_SCENE))
 
 
 func _menu_button(stage: Control, button_name: String, text: String, x: float, y: float, w: float, h: float, strong: bool, action: Callable) -> Button:
