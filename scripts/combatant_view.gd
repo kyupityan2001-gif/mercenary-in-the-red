@@ -946,6 +946,8 @@ func _stack_rows(info: VBoxContainer) -> void:
 	var column: Control = art_zone.get_parent()
 	var name_line:= _fixed_row("StackName", STACK_NAME_H, _stack_name_line())
 	name_line.clip_contents = false
+	# 絵の上の透明なところ（槍の穂先など）に名前が隠れないよう、絵より手前に描く
+	name_line.z_index = 2
 	column.add_child(name_line)
 	column.move_child(name_line, art_zone.get_index())
 	art_zone.custom_minimum_size.y += freed - STACK_NAME_H - ROW_GAP
@@ -1040,15 +1042,54 @@ func _stack_name_line() -> HBoxContainer:
 	var star_count: int = 2 if short_stars else tier
 	var star_room: float = (star_count * float(UI.fs(_font(13, 11))) * 0.95 + 3.0) if tier > 0 else 0.0
 	var room:= maxf(float(my_width() - 6) - star_room, 24.0)
-	var font:= UI.body_font()
-	var want: float = font.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, UI.fs(_font(15, 12))).x * 1.12 if font != null else room
+	var font:= name_label.get_theme_font("font")
+	if font == null:
+		font = UI.body_font()
+	var measure:= func(text: String, at: int) -> float:
+		return font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, at).x * 1.12 if font != null else room
+	var want: float = measure.call(shown, UI.fs(_font(15, 12)))
+	# 「大将首のゴスヴィン」のような二つ名つきで、1行に収まらないときは「の」で2行に分ける（「…」で名前を削らない）
+	var cut:= shown.rfind("の")
+	stack_name_extra = 0.0
+	if measure.call(shown, UI.fs(13)) > room and cut > 0 and cut < shown.length() - 1:
+		# 二つ名は上の行（★もここ）、名前は下の行で幅いっぱいを使う
+		var size:= UI.fs(_font(15, 12))
+		var full:= float(my_width() - 8)
+		var stack:= VBoxContainer.new()
+		stack.add_theme_constant_override("separation", -4)
+		stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		stack.size_flags_vertical = Control.SIZE_SHRINK_END
+		var top:= HBoxContainer.new()
+		top.alignment = BoxContainer.ALIGNMENT_CENTER
+		top.add_theme_constant_override("separation", 3)
+		top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var epithet:= UI.make_label(shown.substr(0, cut + 1), _font(15, 12))
+		epithet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		UI.fit_text(epithet, _font(15, 12), 9)
+		epithet.custom_minimum_size.x = minf(measure.call(epithet.text, size), room)
+		top.add_child(epithet)
+		if tier > 0:
+			var stars_top:= UI.make_stars(tier, _font(13, 11))
+			if short_stars:
+				stars_top.text = "★%d" % tier
+			top.add_child(stars_top)
+		stack.add_child(top)
+		name_label.text = shown.substr(cut + 1)
+		UI.fit_text(name_label, _font(15, 12), 9)
+		name_label.custom_minimum_size.x = minf(measure.call(name_label.text, size), full)
+		stack.add_child(name_label)
+		stack_name_extra = ceilf(size * 1.0)
+		line.add_child(stack)
+		return line
 	UI.fit_text(name_label, _font(15, 12), 9)
 	name_label.custom_minimum_size.x = minf(want, room)
+	name_label.size_flags_vertical = Control.SIZE_SHRINK_END
 	line.add_child(name_label)
 	if tier > 0:
 		var stars:= UI.make_stars(tier, _font(13, 11))
 		if short_stars:
 			stars.text = "★%d" % tier
+		stars.size_flags_vertical = Control.SIZE_SHRINK_END
 		line.add_child(stars)
 	return line
 
@@ -1081,11 +1122,16 @@ var stack_info0:= 0.0
 var stack_intent0:= 0.0
 var stack_body0:= Vector2.ZERO
 var stack_spare:= 0.0
+# 名前を2行にした分の高さ（全員で一番大きい分を使い、名前の下の端をそろえる）
+var stack_name_extra:= 0.0
 
 
-func apply_stack(shrink: float, bar_grow: int, tag_room: float = 0.0) -> void:
+func apply_stack(shrink: float, bar_grow: int, tag_room: float = 0.0, name_extra: float = 0.0) -> void:
 	if stack_info == null or not is_instance_valid(stack_info):
 		return
+	var name_row: Control = art_zone.get_parent().get_node_or_null("StackName")
+	if name_row != null:
+		name_row.custom_minimum_size.y = STACK_NAME_H + name_extra
 	art_zone.custom_minimum_size.y = stack_art0 - shrink
 	# 絵の段が絵より小さくなるときは、絵も縮める
 	if body.texture != null and stack_body0.y > 0.0 and not _is_serpent() and not _is_dragon_part():
@@ -2471,6 +2517,7 @@ func _fill_intent(parts: Array) -> void:
 	var marks:= 0
 	var icons_shown:= 0
 	var hidden_titles: PackedStringArray = []
+	var hidden_parts: Array = []
 	for part in parts:
 		if part.has("label"):
 
@@ -2529,6 +2576,7 @@ func _fill_intent(parts: Array) -> void:
 
 		if not acted and intent_box.get_child_count() > 0 and (icons_shown > 0 or not hidden_titles.is_empty()) and (not hidden_titles.is_empty() or used + width > room - 18.0 or (small and marks >= INTENT_MARK_LIMIT)):
 			hidden_titles.append(String(part["title"]))
+			hidden_parts.append(part)
 			group.free()
 			continue
 		icons_shown += 1
@@ -2549,6 +2597,15 @@ func _fill_intent(parts: Array) -> void:
 		if acted and not intent_act_groups.has(int(part["act"])):
 			intent_act_groups[int(part["act"])] = group
 
+	# 賭け試合・友人戦：入りきらない効果は「＋N」ではなく、その効果（状態異常など）の小さな印で出す
+	if stacked and not hidden_parts.is_empty():
+		for part in hidden_parts:
+			if String(part.get("icon", "")) == "":
+				continue
+			var mark:= Icons.chip(String(part["icon"]), String(part["title"]), String(part.get("text", "")), _font(16, 13))
+			mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			intent_box.add_child(mark)
+		hidden_titles.clear()
 	var more_text:= L.t("cv.more", { "size": hidden_titles.size() })
 	if not hidden_titles.is_empty() and used + UI.body_font().get_string_size(more_text, HORIZONTAL_ALIGNMENT_LEFT, -1, UI.fs(_font(14, 12))).x + 4.0 > room:
 		word_tips.append(L.t("cv.more_tip") + L.t("battle.sep.comma").join(hidden_titles))

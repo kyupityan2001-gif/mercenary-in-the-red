@@ -30336,10 +30336,12 @@ func _align_stack() -> void:
 		return
 	var spare: float = views.map(func(v): return v.stack_spare).min()
 	var room: float = CombatantView.STACK_TAG_ROOM
-	var shrink: float = maxf(spare, room)
-	var grow: int = clampi(int(spare - room), 0, CombatantView.STACK_BAR_GROW_MAX)
+	# 名前を2行にした者がいれば、全員の名前の段をその高さにする（名前の下の端がそろう）
+	var name_extra: float = views.map(func(v): return v.stack_name_extra).max()
+	var shrink: float = maxf(spare, room + name_extra)
+	var grow: int = clampi(int(spare - room - name_extra), 0, CombatantView.STACK_BAR_GROW_MAX)
 	for view in views:
-		view.apply_stack(shrink, grow, room if view.intent_box != null else 0.0)
+		view.apply_stack(shrink, grow, room if view.intent_box != null else 0.0, name_extra)
 
 
 
