@@ -1041,17 +1041,22 @@ func _stack_name_line() -> HBoxContainer:
 	var short_stars: bool = tier >= 2
 	var star_count: int = 2 if short_stars else tier
 	var star_room: float = (star_count * float(UI.fs(_font(13, 11))) * 0.95 + 3.0) if tier > 0 else 0.0
-	var room:= maxf(float(my_width() - 6) - star_room, 24.0)
 	var font:= name_label.get_theme_font("font")
 	if font == null:
 		font = UI.body_font()
+	if short_stars and font != null:
+		star_room = font.get_string_size("★%d" % tier, HORIZONTAL_ALIGNMENT_LEFT, -1, UI.fs(_font(13, 11))).x + 5.0
+	var room:= maxf(float(my_width() - 4) - star_room, 24.0)
 	var measure:= func(text: String, at: int) -> float:
-		return font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, at).x * 1.12 if font != null else room
-	var want: float = measure.call(shown, UI.fs(_font(15, 12)))
+		return font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, at).x * 1.04 if font != null else room
 	# 「大将首のゴスヴィン」のような二つ名つきで、1行に収まらないときは「の」で2行に分ける（「…」で名前を削らない）
 	var cut:= shown.rfind("の")
 	stack_name_extra = 0.0
-	if measure.call(shown, UI.fs(13)) > room and cut > 0 and cut < shown.length() - 1:
+	var has_epithet: bool = cut > 0 and cut < shown.length() - 1
+	# 「の」の無い長い名前も、★を上の行に上げて、名前は下の行で幅いっぱいを使う
+	if measure.call(shown, UI.fs(13)) > room and (has_epithet or tier > 0):
+		if not has_epithet:
+			cut = -1
 		# 二つ名は上の行（★もここ）、名前は下の行で幅いっぱいを使う
 		var size:= UI.fs(_font(15, 12))
 		var full:= float(my_width() - 8)
@@ -1063,11 +1068,11 @@ func _stack_name_line() -> HBoxContainer:
 		top.alignment = BoxContainer.ALIGNMENT_CENTER
 		top.add_theme_constant_override("separation", 3)
 		top.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var epithet:= UI.make_label(shown.substr(0, cut + 1), _font(15, 12))
-		epithet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		UI.fit_text(epithet, _font(15, 12), 9)
-		epithet.custom_minimum_size.x = minf(measure.call(epithet.text, size), room)
-		top.add_child(epithet)
+		if cut > 0:
+			var epithet:= UI.make_label(shown.substr(0, cut + 1), _font(15, 12))
+			epithet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_shrink_to(epithet, room, measure)
+			top.add_child(epithet)
 		if tier > 0:
 			var stars_top:= UI.make_stars(tier, _font(13, 11))
 			if short_stars:
@@ -1075,14 +1080,12 @@ func _stack_name_line() -> HBoxContainer:
 			top.add_child(stars_top)
 		stack.add_child(top)
 		name_label.text = shown.substr(cut + 1)
-		UI.fit_text(name_label, _font(15, 12), 9)
-		name_label.custom_minimum_size.x = minf(measure.call(name_label.text, size), full)
+		_shrink_to(name_label, full, measure)
 		stack.add_child(name_label)
 		stack_name_extra = ceilf(size * 1.0)
 		line.add_child(stack)
 		return line
-	UI.fit_text(name_label, _font(15, 12), 9)
-	name_label.custom_minimum_size.x = minf(want, room)
+	_shrink_to(name_label, room, measure)
 	name_label.size_flags_vertical = Control.SIZE_SHRINK_END
 	line.add_child(name_label)
 	if tier > 0:
@@ -1092,6 +1095,18 @@ func _stack_name_line() -> HBoxContainer:
 		stars.size_flags_vertical = Control.SIZE_SHRINK_END
 		line.add_child(stars)
 	return line
+
+
+# 名前は「…」で削らず、入らなければ字を小さくして全部見せる（いちばん小さくて 10）
+func _shrink_to(label: Label, room: float, measure: Callable) -> void:
+	var size:= UI.fs(_font(15, 12))
+	while size > 10 and float(measure.call(label.text, size)) > room:
+		size -= 1
+	label.add_theme_font_size_override("font_size", size)
+	label.set_meta(UI.SMALL_OK, "賭け試合の名前（入らないときだけ小さくする）")
+	label.clip_text = false
+	label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	label.custom_minimum_size.x = float(measure.call(label.text, size))
 
 
 # 絵が横幅で頭打ちになると、絵の上に空きができる。その空きを詰める：
