@@ -297,8 +297,43 @@ func _make_tag(play: Dictionary, order: int) -> PanelContainer:
 	# 名札を押すと、ふつうの大きさの札を出して中身を読めるようにする
 	tag.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed:
+			_hover_off()
 			_open_intents(play.get("enemy")))
+	# PC：カーソルを合わせると、その札をふつうの大きさで出す（離すと消える）
+	tag.mouse_entered.connect(_hover_on.bind(tag))
+	tag.mouse_exited.connect(_hover_off)
 	return tag
+
+
+func _hover_on(tag: Control) -> void:
+	_hover_off()
+	if not is_instance_valid(tag) or not tag.is_visible_in_tree():
+		return
+	var play: Dictionary = tag.get_meta("play")
+	var enemy: Object = play.get("enemy")
+	var shown:= _face_card(play, int(enemy.tier) if enemy != null and "tier" in enemy else 1)
+	shown.name = "GhostHover"
+	shown.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shown.z_index = 60
+	var ratio:= 1.0 / BIG_RATIO
+	shown.scale = Vector2(ratio, ratio)
+	add_child(shown)
+	var view:= get_viewport_rect().size
+	var full:= shown.size * ratio
+	var rect:= tag.get_global_rect()
+	var pos:= Vector2(rect.position.x + rect.size.x / 2.0 - full.x / 2.0, rect.end.y + 8)
+	if pos.y + full.y > view.y - 8:
+		pos.y = rect.position.y - full.y - 8
+	pos.x = clampf(pos.x, 8, view.x - full.x - 8)
+	pos.y = clampf(pos.y, 8, view.y - full.y - 8)
+	shown.global_position = pos
+
+
+func _hover_off() -> void:
+	var old:= get_node_or_null("GhostHover")
+	if old != null:
+		remove_child(old)
+		old.queue_free()
 
 
 static func _order_mark(order: int) -> String:
@@ -401,6 +436,7 @@ func _make_room(enemy: Object) -> void:
 
 
 func _clear_tags() -> void:
+	_hover_off()
 	for enemy in tags.keys():
 		var view: Control = battle._view_of(enemy) if battle.has_method("_view_of") and is_instance_valid(enemy) else null
 		if view != null and view.has_method("set_tag_space"):

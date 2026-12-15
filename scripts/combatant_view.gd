@@ -1038,7 +1038,7 @@ func _stack_name_line() -> HBoxContainer:
 	var tier: int = int(combatant.tier) if "tier" in combatant else 0
 	# ★の幅を引いた残りに名前を収める（収まらなければ字を小さく、それでも無理なら「…」）
 	# 幅が狭いときは★を「★3」と1つにまとめて、名前に場所を回す
-	var short_stars: bool = tier >= 2 and my_width() < 130
+	var short_stars: bool = tier >= 2
 	var star_count: int = 2 if short_stars else tier
 	var star_room: float = (star_count * float(UI.fs(_font(13, 11))) * 0.95 + 3.0) if tier > 0 else 0.0
 	var room:= maxf(float(my_width() - 6) - star_room, 24.0)
