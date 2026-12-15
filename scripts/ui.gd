@@ -889,7 +889,20 @@ static func tip_is_name_only(control: Control) -> bool:
 
 
 
+# 先頭にこの印がある説明は、カーソルでも本文を全部出す（用語・右クリックの案内だけ外す）
+const FULL_TIP:= "\u2060"
+
+
 static func brief_text(text: String) -> String:
+	if text.begins_with(FULL_TIP):
+		var whole: PackedStringArray = []
+		for line in text.trim_prefix(FULL_TIP).split("\n"):
+			if line.begins_with(L.t("ui.brief.terms_head")):
+				break
+			if line.strip_edges() == "" or line.begins_with(L.t("ui.brief.right_click_head")):
+				continue
+			whole.append(line)
+		return "\n".join(whole)
 	var kept: PackedStringArray = []
 	for line in text.split("\n" \
 		):

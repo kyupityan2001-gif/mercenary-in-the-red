@@ -935,8 +935,13 @@ static func chip(id: String, size: int = 22) -> Control:
 
 	if id in Run.supplies and now_line(id) != "":
 		text = text_of(id) + "\n" + now_line(id) + ("\n" + L.t("item.quoted", { "text": flavor(id) }) if flavor(id) != "" else "")
-	return Icons.chip(id, L.t("supply.chip_title", { "grade": grade_label(id), "name": L.t(info["name"]) }), text, size,
+	var made:= Icons.chip(id, L.t("supply.chip_title", { "grade": grade_label(id), "name": L.t(info["name"]) }), text, size,
 		RARITY_SHAPES[CURSE] if is_curse(id) else (RARITY_SHAPES[ORIGIN] if is_origin(id) else Grades.SHAPES[Grades.of_supply(id)]), grade_color(id))
+	# 備品は、カーソルでも効果の文を全部出す（用語の説明は出さない）
+	for node in [made] + made.find_children("*", "Control", true, false):
+		if node is Control and (node as Control).tooltip_text != "":
+			(node as Control).tooltip_text = UI.FULL_TIP + (node as Control).tooltip_text
+	return made
 
 
 
