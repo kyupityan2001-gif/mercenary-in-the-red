@@ -377,6 +377,10 @@ func _web_focus_tick(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	_web_focus_tick(delta)
+	_corner_wait -= delta
+	if _corner_wait <= 0.0:
+		_corner_wait = 0.3
+		_place_options_corner()
 	if Run.play_clock_counts(get_tree()):
 		Run.play_seconds += delta
 	_reveal_tooltips()
@@ -400,6 +404,41 @@ func _process(delta: float) -> void:
 
 
 var _tips: Array = []
+
+# どの画面でも右上にオプションの歯車を出す（その画面に歯車が無いときだけ。タイトルと戦闘は自前のものがある）
+var _corner_wait:= 0.0
+var _corner_layer: CanvasLayer = null
+var _corner_button: Button = null
+var _corner_overlay: Control = null
+
+
+func _place_options_corner() -> void:
+	var scene:= get_tree().current_scene
+	var want:= scene is Control and not Settings.script_run and scene.scene_file_path != "" \
+		and scene.scene_file_path not in [UI.TITLE_SCENE, UI.BATTLE_SCENE] \
+		and scene.find_child("OptionsButton", true, false) == null \
+		and not is_instance_valid(_corner_overlay)
+	if not want:
+		if _corner_layer != null:
+			_corner_layer.visible = false
+		return
+	if _corner_layer == null:
+		_corner_layer = CanvasLayer.new()
+		_corner_layer.name = "OptionsCorner"
+		_corner_layer.layer = 5
+		add_child(_corner_layer)
+		_corner_button = OptionsMenu.make_open_button(null)
+		_corner_button.name = "CornerOptionsButton"
+		_corner_button.pressed.connect(func():
+			var host:= get_tree().current_scene as Control
+			if host != null:
+				_corner_overlay = OptionsMenu.open(host, null)
+				_corner_layer.visible = false)
+		_corner_layer.add_child(_corner_button)
+	_corner_layer.visible = true
+	var side: float = _corner_button.get_combined_minimum_size().x
+	_corner_button.size = Vector2(side, side)
+	_corner_button.position = Vector2(get_viewport().get_visible_rect().size.x - side - 8.0, 8.0)
 
 
 func _veil_tooltip(label: Label) -> void:

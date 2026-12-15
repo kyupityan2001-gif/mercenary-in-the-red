@@ -93,9 +93,15 @@ func show_page(name_of_page: String) -> void:
 
 func _build_lounge() -> void:
 	_wood_backdrop()
-	var board:= _board(Color("#c9a06a"))
-	_cork(board)
-	UI2.plaque(stage, L.t("ui2.bet.prep"), 16 + 461, 28, 280, 34, 17)
+	# 控え室は右の列が無いので、板を画面の幅いっぱいに
+	var board:= UI2.wood_frame(stage, 16, 16, 1248, 458, Color("#c9a06a"))
+	board.draw.connect(func():
+		var rng:= RandomNumberGenerator.new()
+		rng.seed = 7
+		for i in 1200:
+			var p:= Vector2(rng.randf() * 1232, rng.randf() * 442)
+			board.draw_circle(p, rng.randf_range(0.8, 2.2), Color(0.45, 0.3, 0.15, rng.randf_range(0.08, 0.25))))
+	UI2.plaque(stage, L.t("ui2.bet.prep"), 640, 28, 280, 34, 17)
 	var choices:= [
 		["LoungeMine", L.t("ui2.lounge.mine"), L.t("ui2.lounge.mine_about"), func():
 			mine_relics = []
@@ -105,23 +111,20 @@ func _build_lounge() -> void:
 	]
 	for i in choices.size():
 		var one: Array = choices[i]
-		var x:= 40.0 + i * 290.0
-		var sheet:= _poster_frame(board, x, 70, 250, 340, [-2.0, 1.0, -1.0][i], false)
-		UI2.add(sheet, UI2.label(String(one[1]), 26, UI2.INK, HORIZONTAL_ALIGNMENT_CENTER, true), 10, 40, 230, 44)
-		var about:= UI2.wrap_label(String(one[2]), 15, UI2.INK, 214)
+		var x:= 64.0 + i * 396.0
+		var sheet:= _poster_frame(board, x, 66, 340, 350, [-2.0, 1.0, -1.0][i], false)
+		UI2.add(sheet, UI2.label(String(one[1]), 28, UI2.INK, HORIZONTAL_ALIGNMENT_CENTER, true), 10, 40, 320, 44)
+		var about:= UI2.wrap_label(String(one[2]), 16, UI2.INK, 290)
 		about.name = String(one[0]) + "About"
-		UI2.add(sheet, about, 18, 100, 214, 160)
-		UI2.hit_area(board, x, 70, 250, 340, one[3]).name = String(one[0]) + "Sheet"
+		UI2.add(sheet, about, 25, 100, 290, 160)
+		UI2.hit_area(board, x, 66, 340, 350, one[3]).name = String(one[0]) + "Sheet"
 		var go:= UI2.button(L.t("ui2.lounge.go"), "red", 18)
 		go.name = String(one[0])
 		go.pressed.connect(one[3])
-		UI2.add(sheet, go, 35, 274, 180, 44)
-	_receptionist_and_line(said if said != "" else L.t("ui2.lounge.line"))
+		UI2.add(sheet, go, 70, 284, 200, 46)
+	_receptionist_and_line(said if said != "" else L.t("ui2.lounge.line"), 1006)
 	said = ""
-	var back:= UI2.button(L.t("ui2.bet.back"), "dark", 17)
-	back.name = "LoungeBack"
-	back.pressed.connect(func(): SceneSwap.go(get_tree(), UI2.TAVERN_SCENE))
-	UI2.add(stage, back, 948 + 18, 640, 280, 50)
+	_back_button(L.t("ui2.bet.back"), func(): SceneSwap.go(get_tree(), UI2.TAVERN_SCENE)).name = "LoungeBack"
 
 
 # ================================================================ 0b. 自分の団：これまでの団を見て、共有コード（友人戦で使う写し）を作る
@@ -150,10 +153,7 @@ func _build_mine() -> void:
 		_team_list(board, list, 44, "mine")
 	_receptionist_and_line(said if said != "" else L.t("ui2.lounge.mine_line"))
 	said = ""
-	var back:= UI2.button(L.t("ui2.lounge.back"), "dark", 16)
-	back.name = "MineBack"
-	back.pressed.connect(func(): show_page("lounge"))
-	UI2.add(stage, back, 258, 620, 220, 46)
+	_back_button(L.t("ui2.lounge.back"), func(): show_page("lounge")).name = "MineBack"
 	_mine_column(BetData.team(mine_team) if mine_team != "" else {})
 
 
@@ -222,12 +222,23 @@ func _right_column(title: String) -> Panel:
 	return face
 
 
-func _receptionist_and_line(text: String) -> Label:
+func _receptionist_and_line(text: String, width: float = 680.0) -> Label:
 	UI2.receptionist_bust(stage, 16, 486, 232, 220)
 	var box_x:= 258.0
-	var line:= UI2.dialog(stage, box_x, 494, 680, 100, L.t("ui2.speaker.bookie"), text, 19)
+	var line:= UI2.dialog(stage, box_x, 494, width, 100, L.t("ui2.speaker.bookie"), text, 19)
 	line.name = "BetLine"
 	return line
+
+
+# 戻るボタン：どのページでも同じ場所（左下、受付嬢の絵の下の方）・同じ形。決めるボタンは右下の赤
+func _back_button(text: String, action: Callable) -> Button:
+	var back:= UI2.button(text, "dark", 16)
+	back.name = "BackButton"
+	back.pressed.connect(func():
+		Sfx.play("tab")
+		action.call())
+	UI2.add(stage, back, 24, 652, 216, 46)
+	return back
 
 
 func _bottom_band() -> Panel:
@@ -370,6 +381,7 @@ func _build_party() -> void:
 	spare.pressed.connect(open_spare_teams)
 	UI2.add(board, spare, 640, 18, 250, 40)
 	_receptionist_and_line(said if said != "" else L.t("ui2.bet.line_party", { "fee": BetData.cfg("entry_fee", 100) }))
+	_back_button(L.t("ui2.lounge.back"), func(): show_page("lounge")).name = "PartyBack"
 	_party_band()
 	_party_column()
 	_admin_strip([[L.t("ui2.admin.make_team"), func():
@@ -1371,7 +1383,7 @@ func _build_result() -> void:
 	back.name = "ResultBack"
 	back.pressed.connect(func():
 		BetData.close_run()
-		SceneSwap.go(get_tree(), UI2.TAVERN_SCENE))
+		show_page("lounge"))
 	UI2.add(stage, back, 948 + 18, 640, 280, 50)
 
 

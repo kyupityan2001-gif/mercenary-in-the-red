@@ -64,10 +64,10 @@ func _build_top(stage: Control) -> void:
 	UI2.add(stage, title, 32, 8, 200, 40)
 	var gold:= UI2.label(L.t("ui2.tavern.gold", { "n": BetData.wallet() }), 18, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT)
 	gold.name = "Gold"
-	UI2.add(stage, gold, 900, 8, 260, 40)
+	UI2.add(stage, gold, 844, 8, 260, 40)
 	var fame:= UI2.label(L.t("ui2.tavern.fame", { "n": Renown.points() }), 18, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT)
 	fame.name = "Fame"
-	UI2.add(stage, fame, 1176, 8, 100, 40)
+	UI2.add(stage, fame, 1120, 8, 100, 40)
 
 const CREAM_TITLE:= Color("#f3ead8")
 

@@ -142,7 +142,7 @@ ui2.bet.line_result_win,お見事！ 12勝で満願よ。今夜は団長さん�
 ui2.bet.line_result_end,おつかれさま。{w}勝{l}敗で、稼ぎは {gold}金 ね。,"Well fought. {w} wins, {l} losses, and {gold} gold earned."
 ui2.bet.line_won,勝ったね！ 配当の {pay}金 よ。,You won! Here is your {pay} gold payout.
 ui2.bet.line_lost,あら、負けちゃった。負けられるのは、あと {n}回 よ。,"Oh, a loss. You can lose only {n} more."
-ui2.bet.back,◀ 酒場へ戻る,◀ Back to the tavern
+ui2.bet.back,◀ 酒場へ,◀ Tavern
 ui2.bet.close,✕,✕
 ui2.bet.masked,＊,*
 ui2.bet.default_owner,団長,Captain
@@ -192,7 +192,7 @@ ui2.bet.turn_limit,{n}ターンで決着がつかなかった。挑んだ側の�
 ui2.friend.title,友人戦,Friend match
 ui2.friend.stage,友人戦　{team}と,Friend match vs {team}
 ui2.friend.owner_line,団長 {owner}「{hitokoto}」,Captain {owner}: "{hitokoto}"
-ui2.friend.to_tavern,◀ 酒場へ,◀ Tavern
+ui2.friend.to_tavern,◀ 控え室へ,◀ Back room
 ui2.friend.to_home,◀ 友人戦のはじめへ,◀ Friend match menu
 ui2.friend.give_head,自分の団の写しを渡す,Give a copy of your company
 ui2.friend.give_about,団を選んで「写しをコピー」を押すと、団の写しコードが出る。友人に送ると、友人がその団と戦える。,"Pick a company and press Copy to get its company code. Send it to a friend, and they can fight it."
@@ -294,7 +294,7 @@ ui2.lounge.code_short,{code}…（{n}文字）,{code}… ({n} chars)
 ui2.lounge.code_tip,押すとコピー。友人は友人戦の「団の写しを貼る」に貼ると、この団と戦える。,"Click to copy. Your friend pastes it into ""Paste a company code"" in Friend matches to fight this company."
 ui2.lounge.copy_code,共有コードをコピー,Copy share code
 ui2.lounge.copied,共有コードをコピーしたよ（{n}文字）。\n友人に貼って渡してね。友人戦の「団の写しを貼る」で使えるよ。,"Share code copied ({n} chars).\nPaste it to your friend. It goes into ""Paste a company code"" in Friend matches."
-ui2.lounge.back,◀ 控え室の入口へ,◀ Back room entrance
+ui2.lounge.back,◀ 控え室へ,◀ Back room
 ui2.teams.sort_new,新しい順,Newest
 ui2.teams.sort_level,難しさ順,By hardship
 ui2.teams.sort_wins,賭け試合の勝ち順,By prize-fight wins

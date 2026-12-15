@@ -73,7 +73,7 @@ func _top_bar() -> void:
 	var title:= UI2.label(L.t("ui2.friend.title"), 26, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_LEFT, true)
 	title.name = "FriendTitle"
 	UI2.add(stage, title, 24, 8, 300, 40)
-	var back:= UI2.button(L.t("ui2.friend.to_tavern") if page == "home" else L.t("ui2.friend.to_home"), "ghost", 14)
+	var back:= UI2.button(L.t("ui2.friend.to_tavern") if page == "home" else L.t("ui2.friend.to_home"), "dark", 16)
 	back.name = "Back"
 	back.custom_minimum_size = Vector2(0, 36)
 	back.pressed.connect(func():
@@ -84,7 +84,9 @@ func _top_bar() -> void:
 			FriendData.last_result = {}
 			BetData.last_line = ""
 			show_page("home"))
-	UI2.add(stage, back, 1080, 10, 176, 36)
+	# 戻るボタンは、賭け試合の画面と同じ左下に
+	back.custom_minimum_size = Vector2(216, 46)
+	UI2.add(stage, back, 24, 652, 216, 46)
 
 
 func _note(text: String, size: int = 15, color: Color = SUB, width: float = 560) -> Label:

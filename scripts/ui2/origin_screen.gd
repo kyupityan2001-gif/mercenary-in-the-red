@@ -56,11 +56,12 @@ func _build_ui() -> void:
 	other_button = UI2.button(L.t("ui2.origin.other"), "ghost", 15)
 	other_button.name = "OtherSettings"
 	other_button.pressed.connect(open_other)
-	UI2.add(self, other_button, 900, 10, 190, 36)
-	var back:= UI2.button(L.t("ui2.origin.back"), "gold", 15)
+	UI2.add(self, other_button, 1010, 12, 190, 36)
+	# 戻るボタンは、ほかの酒場の画面と同じ左下に
+	var back:= UI2.button(L.t("ui2.bet.back"), "dark", 16)
 	back.name = "BackToTavern"
 	back.pressed.connect(func(): SceneSwap.go(get_tree(), UI2.TAVERN_SCENE))
-	UI2.add(self, back, 1104, 10, 144, 36)
+	UI2.add(self, back, 24, 652, 216, 46)
 
 	# 右の一覧
 	var rect: Dictionary = Admin.cfg("origin_screen.list_rect", { "x": 930, "y": 72, "w": 326 })
@@ -98,8 +99,8 @@ func _build_ui() -> void:
 	# 下の名簿
 	roster_layer = Control.new()
 	roster_layer.name = "Roster"
-	var roster: Dictionary = Admin.cfg("origin_screen.roster_rect", { "x": 32, "y": 476, "w": 868, "h": 216 })
-	UI2.add(self, roster_layer, float(roster.get("x", 32)), float(roster.get("y", 476)), float(roster.get("w", 868)), float(roster.get("h", 216)))
+	var roster: Dictionary = Admin.cfg("origin_screen.roster_rect", { "x": 32, "y": 426, "w": 868, "h": 216 })
+	UI2.add(self, roster_layer, float(roster.get("x", 32)), float(roster.get("y", 426)), float(roster.get("w", 868)), float(roster.get("h", 216)))
 
 
 # ---------------------------------------------------------------- 表示用のデータ

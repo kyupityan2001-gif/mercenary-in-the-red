@@ -342,25 +342,64 @@ static func _face_region(texture: Texture2D) -> Rect2:
 	if _face_cache.has(key):
 		return _face_cache[key]
 	var whole:= texture.get_size()
-	var side:= minf(whole.x * 0.46, whole.y)
+	# 人でない者（竜・獣・骨など）は、頭が真ん中に無いので、絵のどこかで最初に太くなる所を頭とみる
+	var beast:= texture.resource_path.get_file().begins_with("kin_")
+	var side:= minf(whole.x * (0.36 if beast else 0.46), whole.y)
 	var top:= whole.y * 0.05
+	var center_x:= whole.x / 2.0
 	var image:= texture.get_image()
 	if image != null:
 		if image.is_compressed():
 			image.decompress()
-		# 真ん中の細い帯で、描いてある画素が横にいくつも並ぶ最初の行（槍の穂先や羽根飾りのような細い物は飛ばす）
 		var w:= image.get_width()
-		for y in range(0, image.get_height(), 2):
-			var filled:= 0
-			var tried:= 0
-			for x in range(int(w * 0.4), int(w * 0.6), 2):
-				tried += 1
-				if image.get_pixel(x, y).a > 0.5:
-					filled += 1
-			if tried > 0 and filled * 2 >= tried:
-				top = y * whole.y / image.get_height()
+		var h:= image.get_height()
+		var need:= int(w * 0.2)
+		# 人は、肌の色のいちばん上（顔）を探して、そこを丸の真ん中あたりに置く
+		if not beast:
+			var skin_top:= -1
+			var xs:= 0.0
+			var count:= 0
+			for y in range(0, int(h * 0.75), 2):
+				var row_hits:= 0
+				for x in range(int(w * 0.3), int(w * 0.7), 2):
+					var c:= image.get_pixel(x, y)
+					if c.a > 0.8 and c.r > 0.6 and c.r > c.g and c.g > c.b and c.r - c.b > 0.15 and c.g > 0.4 and c.b < 0.75:
+						row_hits += 1
+						if skin_top >= 0 and y < skin_top + h * 0.12:
+							xs += x
+							count += 1
+				if skin_top < 0 and row_hits >= 3:
+					skin_top = y
+				if skin_top >= 0 and y >= skin_top + h * 0.12:
+					break
+			if skin_top >= 0 and count > 0:
+				top = skin_top * whole.y / h - side * 0.26
+				center_x = (xs / count) * whole.x / w
+				var face_region:= Rect2(clampf(center_x - side / 2.0, 0.0, whole.x - side), clampf(top, 0.0, whole.y - side), side, side)
+				_face_cache[key] = face_region
+				return face_region
+		# 上の行から見て、描いてある画素が横に続く所（羽根飾り・槍・角のような細い物は飛ばす）が、頭の幅ほどある最初の行
+		for y in range(0, h, 2):
+			var run_start:= -1
+			var found:= false
+			for x in range(0, w + 1, 2):
+				var solid: bool = x < w and image.get_pixel(x, y).a > 0.5
+				if solid and run_start < 0:
+					run_start = x
+				elif not solid and run_start >= 0:
+					var run_end:= x
+					var middle:= (run_start + run_end) / 2.0
+					var over_center:= run_start <= w * 0.6 and run_end >= w * 0.4
+					if run_end - run_start >= need and (beast or over_center):
+						top = y * whole.y / h
+						if beast:
+							center_x = middle * whole.x / w
+						found = true
+						break
+					run_start = -1
+			if found:
 				break
-	var region:= Rect2((whole.x - side) / 2.0, clampf(top - side * 0.06, 0.0, whole.y - side), side, side)
+	var region:= Rect2(clampf(center_x - side / 2.0, 0.0, whole.x - side), clampf(top - side * 0.06, 0.0, whole.y - side), side, side)
 	_face_cache[key] = region
 	return region
 
