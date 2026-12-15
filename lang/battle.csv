@@ -782,7 +782,7 @@ cv.sturdy_tip,"受ける攻撃のダメージを、1発ごとに {sturdy} 減ら
 cv.trap,"罠","Trap"
 cv.keg,"火薬樽","Powder Keg"
 cv.silenced,"沈黙","Silenced"
-cv.skill_tip,"{skill_text}（{item_name}）\n装備の技: 1戦闘に 1回。エナジーは使わない。","{skill_text} ({item_name})\nGear Technique: once per battle. Costs no Energy."
+cv.skill_tip,"{skill_text}（{item_name}）","{skill_text} ({item_name})"
 cv.skill_used,"{skill_name}（使った）","{skill_name} (used)"
 cv.skill_detail,"装備「{item_name}」の技。1戦闘に 1回、エナジーは使わない。","Gear Technique of {item_name}: once per battle, costs no Energy."
 cv.skill_used_note,"この戦闘では、もう使った。","Already used this battle."

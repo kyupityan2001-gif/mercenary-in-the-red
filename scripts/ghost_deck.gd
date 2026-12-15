@@ -65,9 +65,15 @@ static func make(host: Node, members: Array, enemies: Array) -> GhostDeck:
 		var shadow: Merc = SaveGame.unpack_merc(pack.duplicate(true)) if pack is Dictionary and not pack.is_empty() else null
 		if shadow != null:
 			deck.shadows[enemies[i]] = shadow
+		# 仕込みは自分の団と同じく、同じ札の1枚目に付いている
+		var fitted_once:= {}
 		for card_path in members[i].get("deck", []):
 			if ResourceLoader.exists(String(card_path)):
-				var instance:= CardInstance.new(load(String(card_path)) as CardData)
+				var data:= load(String(card_path)) as CardData
+				if shadow != null and not fitted_once.has(card_path):
+					fitted_once[card_path] = true
+					data = shadow.card_data(String(card_path))
+				var instance:= CardInstance.new(data)
 				instance.foe = enemies[i]
 				deck.piles.draw_pile.append(instance)
 	BattleSeed.shuffle(deck.piles.draw_pile)
@@ -254,6 +260,9 @@ func _choose(foes: Array) -> void:
 func _order_rank(card: CardData) -> int:
 	if card.cost_x:
 		return 9
+	# コスト0の持続の札（陣太鼓など）は、いちばん先に場に出す（あとの札がその効果を受けられる）
+	if card.lasting and card.cost == 0:
+		return -3
 	if card.next_other_cost_cut > 0:
 		return -1
 	if card.damage <= 0 and (not card.allies_statuses.is_empty() or not card.self_statuses.is_empty()) and card.block + card.block_self + card.block_all + card.block_front == 0:
@@ -351,6 +360,15 @@ func _living_owners() -> int:
 
 
 # その敵がこの番に使う行動の並び（予告の順）
+# この者の最初の札が、コスト0の持続の札か（そういう者は敵の番でいちばん先に動く）
+func leads(enemy: Object) -> bool:
+	for play in plan:
+		var instance: CardInstance = play["card"]
+		if owner_of(instance) == enemy:
+			return instance.data.lasting and instance.data.cost == 0 and not instance.data.cost_x
+	return false
+
+
 func actions_for(enemy: Object) -> Array:
 	var list: Array = []
 	for play in plan:
@@ -362,7 +380,7 @@ func actions_for(enemy: Object) -> Array:
 		# 札を引く・エネルギーを増やすだけの札は、守りに置き換えず「次の番の支度」として働く
 		if card.damage <= 0 and card.block + card.block_self + card.block_all + card.block_front == 0 and (card.draw + card.once_draw + card.energy_gain + card.next_energy) > 0 \
 				and not action.has("player_statuses") and not action.has("self_statuses") and not action.has("allies_statuses") and not action.has("all_statuses"):
-			action = { "label": card.shown_name(), "card": card.resource_path, "ghost_prep": true }
+			action = { "label": card.shown_name(), "card": card.resource_path if card.resource_path != "" else card.source_path, "ghost_prep": true }
 		action["ghost_slot"] = int(play["slot"])
 		list.append(action)
 	return list

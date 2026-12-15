@@ -221,15 +221,14 @@ func _relic_name(id: String) -> String:
 	return Supplies.relic_name(id) if id != "" else ""
 
 
+# 備品の印：備品のアイコン（カーソルで説明、右クリックで詳しい説明）
 func _relic_dot(parent: Node, id: String, x: float, y: float, r: float = 8.0) -> void:
-	var colors:= [Color("#8a6a4a"), Color("#a83a2a"), Color("#e8c04a"), Color("#6a7a8a"), Color("#5a8a5a"), Color("#7a5a9a")]
-	var dot:= Control.new()
-	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UI2.add(parent, dot, x, y, r * 2, r * 2)
-	var color: Color = colors[absi(hash(id)) % colors.size()]
-	dot.draw.connect(func():
-		dot.draw_circle(Vector2(r, r), r, color)
-		dot.draw_arc(Vector2(r, r), r, 0, TAU, 24, Color(0, 0, 0, 0.4), 1.0, true))
+	if not Supplies.SUPPLIES.has(id):
+		return
+	var chip:= Supplies.chip(id, int(r * 2.4))
+	chip.name = "Supply_%s" % id
+	parent.add_child(chip)
+	chip.position = Vector2(x - r * 0.2, y - r * 0.2)
 
 
 # ================================================================ 1. 出す団を選ぶ
@@ -531,7 +530,7 @@ func _style_edit(edit: LineEdit) -> void:
 
 # ================================================================ 3. 団の詳細
 
-func open_detail(team_view: Dictionary) -> void:
+func open_detail(team_view: Dictionary, can_enter: bool = true) -> void:
 	var win:= _open_overlay(16, 12, 1248, 696, L.t("ui2.bet.team_detail"))
 	UI2.add(win, UI2.label(team_view.get("name", ""), 30, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT, true), 24, 44, 300, 44)
 	var result: Dictionary = team_view.get("result", {})
@@ -559,7 +558,7 @@ func open_detail(team_view: Dictionary) -> void:
 	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(sheet)
 	UI2.add(win, UI2.label(L.t("ui2.bet.sheet_note", { "n": BetFight.hp_mult(), "a": BetFight.armor_mult() }), 13, UI2.CREAM_DIM), 24, 636, 800, 22)
-	if team_view.has("id") and BetData.team(team_view["id"]).size() > 0:
+	if can_enter and team_view.has("id") and BetData.team(team_view["id"]).size() > 0:
 		_enter_button(win, team_view, 916, 626, 316, 52)
 
 
@@ -861,6 +860,14 @@ func _own_column(title: String, highlight: Array) -> Panel:
 	UI2.add(face, UI2.label("%s　%s" % [L.t("ui2.bet.origin_of", { "name": Origins.origin_name(team_view["origin"]) }), "%s %d" % [L.t("ui2.origin.hardship"), team_view["difficulty"]]], 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 62, 300, 18)
 	var y:= _member_rows(face, team_view, 88, true, highlight)
 	UI2.add(face, UI2.label(L.t("ui2.bet.relics"), 15, UI2.GOLD_TEXT), 10, y, 200, 22)
+	# 自分の団の詳しい中身（装備・札・仕込み）
+	var look:= UI2.button(L.t("ui2.bet.detail"), "gold", 13)
+	look.name = "OwnDetail"
+	look.pressed.connect(func():
+		var shown:= team_view.duplicate()
+		shown["relics"] = BetData.run().get("relics", [])
+		open_detail(shown, false))
+	UI2.add(face, look, 176, y - 4, 124, 30)
 	y += 26
 	var relics: Array = BetData.run().get("relics", [])
 	for i in relics.size():

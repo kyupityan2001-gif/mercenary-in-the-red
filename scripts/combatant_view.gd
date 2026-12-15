@@ -2623,7 +2623,13 @@ func _fill_intent(parts: Array) -> void:
 		for part in hidden_parts:
 			if String(part.get("icon", "")) == "":
 				continue
-			var mark:= Icons.chip(String(part["icon"]), String(part["title"]), String(part.get("text", "")), _font(16, 13))
+			var mark: Control
+			# 毒などの数値がある効果は、印の横にその数も出す
+			if String(part.get("value", "")) != "":
+				mark = Icons.number(String(part["icon"]), String(part["title"]), String(part["value"]), String(part.get("text", "")), _font(16, 13), _font(14, 12), INTENT_COLOR)
+				mark.name = "IntentStatusNum"
+			else:
+				mark = Icons.chip(String(part["icon"]), String(part["title"]), String(part.get("text", "")), _font(16, 13))
 			mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			intent_box.add_child(mark)
 		hidden_titles.clear()

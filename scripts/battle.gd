@@ -7784,7 +7784,14 @@ func end_turn() -> void:
 
 	await _pause()
 
-	for enemy in enemies.duplicate():
+	var acting_order:= enemies.duplicate()
+	# 賭け試合：コスト0の持続の札を持つ者から先に動く（ほかの者の札がその効果を受けられる）
+	if ghost_deck != null:
+		var first_ones:= acting_order.filter(func(e): return ghost_deck.leads(e))
+		if not first_ones.is_empty():
+			acting_order = first_ones + acting_order.filter(func(e): return not first_ones.has(e))
+
+	for enemy in acting_order:
 
 		if enemy.hostage:
 			if not enemy.is_dead() and not battle_over:
@@ -8251,7 +8258,15 @@ func _enemy_turn(enemy: Enemy, again: bool = false) -> void:
 
 			var wave_split: float = EnemyTypes.BREAK_MULTIPLIER if action.get("shield_break", false) and merc.gear_stat("no_break") <= 0 else 1.0
 			_shoulder_on(enemy, merc)
-			var dealt_all:= merc.take_damage(_attack_damage(enemy, merc, action["damage_all"]), false, -1, 1, wave_split)
+			var dealt_all: int
+			if action.get("ghost_pierce", false):
+				# 相手の団の貫通の全体攻撃：ブロックも装甲も素通り
+				last_pierced = true
+				merc.last_blocked = 0
+				merc.last_absorbed = 0
+				dealt_all = merc.lose_hp(mini(maxi(_attack_damage(enemy, merc, action["damage_all"]) - _shoulder_cut(merc), 0), merc.hp))
+			else:
+				dealt_all = merc.take_damage(_attack_damage(enemy, merc, action["damage_all"]), false, -1, 1, wave_split)
 			_shoulder_off(merc)
 			wave_attack = false
 			if Equipment.reach_cut(merc.armor_item, true) > 0:
@@ -9781,7 +9796,8 @@ func _incoming_damage() -> Dictionary:
 			var blocked:= 0
 			var block_lost:= 0
 
-			var master_pierce: bool = strike and action.get("pierce", false)
+			# 貫く攻撃（頭目の貫き・相手の団の貫通の札）は、ブロックも装甲も素通り
+			var master_pierce: bool = (strike and action.get("pierce", false)) or action.get("ghost_pierce", false)
 			if not (strike and hit[3] and action.get("phase", false)) and not master_pierce:
 
 				var held: Array = Combatant.soak(state["block"], amount, EnemyTypes.BREAK_MULTIPLIER if action.get("shield_break", false) and not unbroken else 1.0)
@@ -16850,16 +16866,18 @@ func _show_tooltip_now(target: Control, text: String, below: bool = false, name_
 				text = "%s\n%s" % [text, first_line.get_slice(L.t("battle.fc.paren_open"), 0)]
 
 	elif is_instance_valid(target) and target.has_meta("skill_of"):
-		var skill_lines:= skill_breakdown_text(target.get_meta("skill_of"), target.get_meta("skill_slot", ""))
-		if skill_lines != "":
-			text = "%s\n%s" % [text, skill_lines]
+		# 装備の技は、効果の説明だけ（ダメージの技は、いまの数字の1行だけ足す）
+		var first_line:= skill_breakdown_text(target.get_meta("skill_of"), target.get_meta("skill_slot", "")).get_slice("\n", 0)
+		if first_line != "" and Equipment.skill(target.get_meta("skill_of").slot_item(_skill_slot(target.get_meta("skill_of"), target.get_meta("skill_slot", "")))).has("damage"):
+			text = "%s\n%s" % [text, first_line.get_slice(L.t("battle.fc.paren_open"), 0)]
 
 	tooltip_plain = text
 
 	var parts:= UI.split_flavor(text)
 	var flavor_lines: PackedStringArray = parts[1]
 	var main: String = parts[0]
-	var terms:= Glossary.notes(main) if Settings.card_detail and not name_only else ""
+	var skill_tip: bool = is_instance_valid(target) and target.has_meta("skill_of")
+	var terms:= Glossary.notes(main) if Settings.card_detail and not name_only and not skill_tip else ""
 	tooltip_label.text = main if terms == "" else "%s\n\n%s" % [main, terms]
 	tooltip_main = main
 	tooltip_label.visible = tooltip_label.text != ""

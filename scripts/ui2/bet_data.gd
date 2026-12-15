@@ -204,7 +204,47 @@ static func merc_of(member: Dictionary) -> Merc:
 	if pack.is_empty() or not pack.has("type_id"):
 		var merc:= Merc.new(String(member.get("type_id", "peasant")), String(member.get("name", "")))
 		return merc
-	return SaveGame.unpack_merc(pack.duplicate(true))
+	var made:= SaveGame.unpack_merc(pack.duplicate(true))
+	# 仮の団・手で写した団（遠征の記録ではない団）は仕込みの記録が無いので、★に見合う仕込みを付ける
+	if not member.has("survived"):
+		auto_fit(made)
+	return made
+
+
+# ★に見合う数の仕込み（★3で1つ、★4で2つ、★5で3つ）を、コストの高い札から付ける。
+# 名前と職を種にした乱数なので、同じ傭兵にはいつも同じ仕込みが付く
+static func auto_fit(merc: Merc) -> void:
+	if merc == null or not merc.fittings.is_empty():
+		return
+	var count:= clampi(int(merc.tier) - 2, 0, 3)
+	if count <= 0:
+		return
+	var rng:= RandomNumberGenerator.new()
+	rng.seed = hash(["fit", merc.type_id, merc.display_name])
+	var pool: Array = Fittings.FITTINGS.keys().filter(func(id): return Fittings.circulates(id) and Fittings.grade_of(id) in [Fittings.COMMON, Fittings.GOOD, Fittings.FINE] and id != "keepsake_cord")
+	pool.sort()
+	var paths: Array = merc.cards.keys().filter(func(path): return ResourceLoader.exists(String(path)))
+	paths.sort_custom(func(a, b):
+		var ca: int = (load(String(a)) as CardData).cost
+		var cb: int = (load(String(b)) as CardData).cost
+		return ca > cb if ca != cb else String(a) < String(b))
+	for path in paths:
+		if count <= 0:
+			break
+		var card:= load(String(path)) as CardData
+		if card == null or card.unplayable:
+			continue
+		var order: Array = pool.duplicate()
+		for i in range(order.size() - 1, 0, -1):
+			var j:= rng.randi_range(0, i)
+			var held = order[i]
+			order[i] = order[j]
+			order[j] = held
+		for id in order:
+			if Fittings.blocked_reason(id, card) == "" and Fittings.merc_blocked_reason(id, merc) == "":
+				merc.fittings[Fittings.key_of(String(path))] = id
+				count -= 1
+				break
 
 
 # 管理者用：試し用の団を作る（遠征の記録がまだ無いときのため）
