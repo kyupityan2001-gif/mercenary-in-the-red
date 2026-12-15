@@ -317,39 +317,95 @@ static func portrait_path(key: String, badge: bool = true) -> String:
 static var _face_cache:= {}
 
 
+static var _circle_material: ShaderMaterial = null
+
+
+# 丸く切り抜く（丸の外は透明、ふちは少しぼかす）
+static func circle_material() -> ShaderMaterial:
+	if _circle_material == null:
+		var shader:= Shader.new()
+		shader.code = """shader_type canvas_item;
+void fragment() {
+	vec4 c = texture(TEXTURE, UV);
+	float d = distance(UV, vec2(0.5));
+	c.a *= 1.0 - smoothstep(0.47, 0.5, d);
+	COLOR = c * COLOR;
+}"""
+		_circle_material = ShaderMaterial.new()
+		_circle_material.shader = shader
+	return _circle_material
+
+
+# 絵の中の頭のあたり（いちばん上の描いてある行から下へ、四角く）。絵ごとに覚えておく
+static func _face_region(texture: Texture2D) -> Rect2:
+	var key:= texture.resource_path if texture.resource_path != "" else str(texture.get_instance_id())
+	if _face_cache.has(key):
+		return _face_cache[key]
+	var whole:= texture.get_size()
+	var side:= minf(whole.x * 0.46, whole.y)
+	var top:= whole.y * 0.05
+	var image:= texture.get_image()
+	if image != null:
+		if image.is_compressed():
+			image.decompress()
+		# 真ん中の細い帯で、描いてある画素が横にいくつも並ぶ最初の行（槍の穂先や羽根飾りのような細い物は飛ばす）
+		var w:= image.get_width()
+		for y in range(0, image.get_height(), 2):
+			var filled:= 0
+			var tried:= 0
+			for x in range(int(w * 0.4), int(w * 0.6), 2):
+				tried += 1
+				if image.get_pixel(x, y).a > 0.5:
+					filled += 1
+			if tried > 0 and filled * 2 >= tried:
+				top = y * whole.y / image.get_height()
+				break
+	var region:= Rect2((whole.x - side) / 2.0, clampf(top - side * 0.06, 0.0, whole.y - side), side, side)
+	_face_cache[key] = region
+	return region
+
+
 static func merc_face(merc: Merc, size: float) -> Control:
-	var frame:= Panel.new()
+	var frame:= Control.new()
 	frame.custom_minimum_size = Vector2(size, size)
 	frame.size = Vector2(size, size)
-	frame.clip_contents = true
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var style:= StyleBoxFlat.new()
-	style.bg_color = Color("#3a2b20")
-	style.border_color = Color(GOLD, 0.55)
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(int(size / 2.0))
-	frame.add_theme_stylebox_override("panel", style)
+	var r:= size / 2.0
+	# 下地の丸
+	var back:= Control.new()
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	back.size = Vector2(size, size)
+	back.draw.connect(func(): back.draw_circle(Vector2(r, r), r - 0.5, Color("#4a3828"), true, -1.0, true))
+	frame.add_child(back)
 	var texture: Texture2D = merc.image if merc != null else null
-	if texture == null:
-		return frame
-	var key:= texture.resource_path if texture.resource_path != "" else str(texture.get_instance_id())
-	var atlas: AtlasTexture = _face_cache.get(key)
-	if atlas == null:
+	if texture != null:
+		# 絵の頭と肩のあたり（上の方の四角）を、丸い形のまま描く
 		var whole:= texture.get_size()
-		var side:= minf(whole.x * 0.62, whole.y)
-		atlas = AtlasTexture.new()
-		atlas.atlas = texture
-		atlas.region = Rect2((whole.x - side) / 2.0, whole.y * 0.02, side, side)
-		_face_cache[key] = atlas
-	var face:= TextureRect.new()
-	face.texture = atlas
-	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	face.modulate = merc.portrait_tint()
-	frame.add_child(face)
-	face.position = Vector2(1, 1)
-	face.size = Vector2(size - 2, size - 2)
+		var region:= _face_region(texture)
+		var tint:= merc.portrait_tint()
+		var face:= Control.new()
+		face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		face.size = Vector2(size, size)
+		face.draw.connect(func():
+			var points:= PackedVector2Array()
+			var uvs:= PackedVector2Array()
+			var inner:= r - 1.5
+			for i in 48:
+				var dir:= Vector2.from_angle(TAU * i / 48.0)
+				points.append(Vector2(r, r) + dir * inner)
+				var at:= region.position + (dir * 0.5 + Vector2(0.5, 0.5)) * region.size
+				uvs.append(at / whole)
+			var colors:= PackedColorArray()
+			colors.resize(points.size())
+			colors.fill(tint)
+			face.draw_polygon(points, colors, uvs, texture))
+		frame.add_child(face)
+	# 金のふち
+	var ring:= Control.new()
+	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ring.size = Vector2(size, size)
+	ring.draw.connect(func(): ring.draw_arc(Vector2(r, r), r - 1.0, 0.0, TAU, 48, Color(GOLD, 0.8), 1.5, true))
+	frame.add_child(ring)
 	return frame
 
 
