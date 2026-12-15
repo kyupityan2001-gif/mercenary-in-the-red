@@ -13,3 +13,28 @@ run_end.kit.fallen_mark,（倒れた）,(fallen)
 run_end.kit.technique,必殺技: {name},Technique: {name}
 run_end.kit.no_technique,必殺技: なし,Technique: none
 run_end.kit.relics,備品（{count}）,Supplies ({count})
+run_end.kit.data,団のデータ,Company Data
+run_end.kit.data_tip,この団を作れるデータ（傭兵・HP・装甲・恒久的な強化・札・仕込み）を見る・写す,"View or copy the data to rebuild this company (mercs, HP, Armor, permanent upgrades, cards, fittings)"
+run_end.kit.data_title,団のデータ,Company Data
+run_end.kit.data_note,上は読みやすい形、下は団を作れるデータ（仮の団の JSON と同じ形。pack に傭兵の中身がすべて入っている）。,"Above: readable summary. Below: data to rebuild the company (same JSON shape as the mock teams; ""pack"" holds each merc in full)."
+run_end.kit.data_copy,データを写す,Copy Data
+run_end.kit.data_copied,写した,Copied
+run_end.kit.data_save,ファイルに保存,Save to File
+run_end.kit.data_saved_web,ダウンロードした（team_data.json）,Downloaded (team_data.json)
+run_end.kit.data_saved,保存した: {path},Saved: {path}
+run_end.kit.data_save_failed,保存できなかった,Could not save
+run_end.kit.up.bonus_max_hp,最大HP,Max HP
+run_end.kit.up.bonus_damage,攻撃,Damage
+run_end.kit.up.bonus_armor,装甲,Armor
+run_end.kit.up.armor_boost,装甲の補強,Armor Reinforcement
+run_end.kit.up.drills,鍛錬,Drills
+run_end.kit.up.traits,特性,Traits
+run_end.kit.up.background,生まれ,Background
+run_end.kit.up.oath_mate,誓いの相手,Oath Partner
+run_end.kit.up.oath_strength,誓いの筋力,Oath Strength
+run_end.kit.up.keystone,要,Keystone
+run_end.kit.up.proven,実証済み,Proven
+run_end.kit.up.kin,種族,Kin
+run_end.kit.up.crown,冠,Crown
+run_end.kit.stats,HP {hp}/{max}　装甲 {armor},HP {hp}/{max}  Armor {armor}
+run_end.kit.stats_up,　強化: {list},  Upgrades: {list}

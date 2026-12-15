@@ -1555,7 +1555,9 @@ static func capture_kit(mercs: Array) -> Dictionary:
 			continue
 		var one:= { "name": merc.display_name, "epithet": merc.epithet, "notable": merc.notable, "type_id": merc.type_id, "tier": merc.tier, "look": merc.look,
 			"dead": merc.is_dead(), "path": merc.path, "weapon": merc.weapon, "armor": merc.armor_item, "technique": merc.technique if merc.tier >= Techniques.FIRST_TIER else "",
-			"perks": Array(merc.perks).duplicate(), "path_perk": merc.path_perk() }
+			"perks": Array(merc.perks).duplicate(), "path_perk": merc.path_perk(),
+			# 団のデータ（この記録から同じ団を作るため）：HP・装甲・恒久的な強化と、傭兵の中身そのもの
+			"hp": merc.hp, "max_hp": merc.max_hp, "max_armor": merc.max_armor(), "upgrades": TeamData.upgrades_of(merc), "pack": SaveGame.pack_merc(merc) }
 		for slot in Equipment.SLOTS:
 			one[slot + "_heir"] = Heirlooms.merc_label(merc, slot) if merc.slot_item(slot) != "" and Heirlooms.of_merc(merc, slot) >= 0 else ""
 		one["who"] = team.size()
@@ -1627,7 +1629,21 @@ static func _make_kit(view: Dictionary, screen: Control, accent: Color) -> Contr
 	# 横に出自と難しさを添える
 	if kit.has("origin"):
 		heading += L.t("run_end.kit.setup", { "origin": Origins.origin_name(String(kit["origin"]), String(kit["origin"])), "level": int(kit.get("difficulty", 0)) })
-	box.add_child(_heading(heading, accent))
+	if kit.has("relics"):
+		box.add_child(_heading(heading, accent))
+	else:
+		# 遠征の記録：見出しの横に「団のデータ」（この団を作れるデータを見る・写す）
+		var head_row:= HBoxContainer.new()
+		head_row.add_theme_constant_override("separation", 12)
+		var head:= _heading(heading, accent)
+		head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		head_row.add_child(head)
+		var data_button:= _reveal_button(L.t("run_end.kit.data"))
+		data_button.name = "KitDataButton"
+		data_button.tooltip_text = L.t("run_end.kit.data_tip")
+		data_button.pressed.connect(func(): TeamData.open(screen, kit))
+		head_row.add_child(data_button)
+		box.add_child(head_row)
 
 	var rows:= VBoxContainer.new()
 	rows.name = "KitRows"
@@ -1800,6 +1816,24 @@ static func _kit_merc_row(one: Dictionary, cards: Array = [], screen: Control = 
 	for perk in one.get("perks", []):
 		if Perks.PERKS.has(String(perk)) and String(perk) != path_perk:
 			gear.add_child(Perks.chip(String(perk), 20, false, int(one.get("tier", 1))))
+	# HP・装甲・恒久的な強化（新しい記録だけ）
+	if one.has("max_hp"):
+		var stats_text:= L.t("run_end.kit.stats", { "hp": int(one.get("hp", 0)), "max": int(one["max_hp"]), "armor": int(one.get("max_armor", 0)) })
+		var ups: Dictionary = one.get("upgrades", {}) if one.get("upgrades") is Dictionary else {}
+		var up_lines: PackedStringArray = []
+		for key in ups:
+			var value: Variant = ups[key]
+			up_lines.append("%s %s" % [L.t("run_end.kit.up." + String(key)) if L.has("run_end.kit.up." + String(key)) else String(key), ("+%d" % value) if value is int or value is float else str(value)])
+		if not up_lines.is_empty():
+			stats_text += L.t("run_end.kit.stats_up", { "list": L.t("battle.sep.comma").join(up_lines) })
+		var stats_label:= _left(UI.make_label(stats_text, 13))
+		stats_label.name = "KitStats"
+		stats_label.add_theme_color_override("font_color", FALLEN_COLOR if dead else SUB_COLOR)
+		stats_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		stats_label.clip_text = true
+		stats_label.tooltip_text = stats_text
+		stats_label.mouse_filter = Control.MOUSE_FILTER_PASS
+		lines.add_child(stats_label)
 
 	# その兵の札（同じ札は「×枚数」でまとめる）
 	var hand:= HBoxContainer.new()

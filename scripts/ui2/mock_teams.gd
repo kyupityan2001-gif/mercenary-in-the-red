@@ -70,7 +70,7 @@ static func _load(path: String) -> Dictionary:
 		ImageTeams.apply(id, merc)
 		lines.append(merc.line())
 		var member:= { "name": merc.called(), "type_id": merc.type_id, "tier": merc.tier, "pack": SaveGame.pack_merc(merc) }
-		if ImageTeams.has_team(id):
+		if ImageTeams.has_team(id) or _fixed(one):
 			member["fit_fixed"] = true
 		members.append(member)
 	var strength_text:= String(raw.get("strength", "ふつう"))
@@ -91,6 +91,12 @@ static func _load(path: String) -> Dictionary:
 
 
 static func _merc(one: Dictionary, rng: RandomNumberGenerator, team: String) -> Merc:
+	# 遠征の記録の「団のデータ」から書き出した団：pack に傭兵の中身がすべてあるので、そのまま戻す
+	if one.get("pack") is Dictionary and Dictionary(one["pack"]).has("type_id"):
+		var packed:= SaveGame.unpack_merc(Dictionary(one["pack"]).duplicate(true))
+		if packed != null:
+			packed.hp = packed.max_hp
+			return packed
 	var type_id:= String(one.get("job", ""))
 	if not MercTypes.TYPES.has(type_id):
 		replaced.append("%s: 職 %s が無い" % [team, type_id])
@@ -151,8 +157,37 @@ static func _merc(one: Dictionary, rng: RandomNumberGenerator, team: String) -> 
 		for n in int(have[card_path]):
 			merc.pruned.append(card_path)
 	merc.refresh_cards()
+	# 恒久的な強化（HP・攻撃・装甲の上乗せ、鍛錬など）
+	var upgrades: Variant = one.get("upgrades", {})
+	if upgrades is Dictionary:
+		for key in upgrades:
+			if String(key) in TeamData.UPGRADE_KEYS and key in merc:
+				merc.set(key, upgrades[key])
+	# 札ごとの仕込み（cards の fit）
+	for card in one.get("cards", []):
+		var fits: Array = Array(card.get("fit", [])) if card is Dictionary else []
+		if fits.is_empty():
+			continue
+		var path:= Paths.card_path(Remake.current_id(String(card.get("id", ""))))
+		if not merc.cards.has(path):
+			continue
+		var key:= Fittings.key_of(path)
+		for i in mini(fits.size(), 2):
+			if Fittings.FITTINGS.has(String(fits[i])):
+				merc.fittings[key + ("" if i == 0 else Merc.SECOND_FITTING)] = String(fits[i])
+	merc.max_hp = merc.type_max_hp() + merc.bonus_max_hp
 	merc.hp = merc.max_hp
 	return merc
+
+
+# 仕込みがデータで決まっている傭兵（自動の仕込みを付けない）
+static func _fixed(one: Dictionary) -> bool:
+	if one.get("pack") is Dictionary:
+		return true
+	for card in one.get("cards", []):
+		if card is Dictionary and card.has("fit"):
+			return true
+	return false
 
 
 static func _relics(id: String, lines: Array, rng: RandomNumberGenerator) -> Array:
