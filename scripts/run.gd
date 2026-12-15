@@ -194,7 +194,8 @@ static var loot_sales:= 0
 
 const LOOT_BATTLE_CAP:= 8
 const LOOT_NEEDS:= [10, 14, 18, 22]
-const LOOT_GOLD:= [30, 45, 60]
+# 盗品袋の金（珍しい札を選んだら戻れなくした代わりに、少し増やした：30・45・60 → 35・55・70）
+const LOOT_GOLD:= [35, 55, 70]
 
 static var duelist:= -1
 

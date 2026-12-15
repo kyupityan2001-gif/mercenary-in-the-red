@@ -339,7 +339,44 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 
+# ブラウザ版：タブを切り替えた・別の窓を前にした、を Godot の通知だけでは拾えないので、ページの様子を0.5秒ごとに見る
+var _web_focus_wait:= 0.0
+
+
+var _web_focus_callback: JavaScriptObject = null
+
+
+# タブが隠れた・窓が後ろに回ったときに、すぐ知らせてもらう（隠れたタブでは毎フレームの処理が止まることがあるため）
+func _web_focus_listen() -> void:
+	if not OS.has_feature("web") or _web_focus_callback != null:
+		return
+	_web_focus_callback = JavaScriptBridge.create_callback(func(_args):
+		var away: Variant = JavaScriptBridge.eval("document.hidden || !document.hasFocus()", true)
+		if away is bool:
+			Settings.set_unfocused(away))
+	var window:= JavaScriptBridge.get_interface("window")
+	var document:= JavaScriptBridge.get_interface("document")
+	if window != null and document != null:
+		document.addEventListener("visibilitychange", _web_focus_callback)
+		window.addEventListener("blur", _web_focus_callback)
+		window.addEventListener("focus", _web_focus_callback)
+
+
+func _web_focus_tick(delta: float) -> void:
+	if not OS.has_feature("web"):
+		return
+	_web_focus_listen()
+	_web_focus_wait -= delta
+	if _web_focus_wait > 0.0:
+		return
+	_web_focus_wait = 0.5
+	var away: Variant = JavaScriptBridge.eval("document.hidden || !document.hasFocus()", true)
+	if away is bool and away != Settings.unfocused:
+		Settings.set_unfocused(away)
+
+
 func _process(delta: float) -> void:
+	_web_focus_tick(delta)
 	if Run.play_clock_counts(get_tree()):
 		Run.play_seconds += delta
 	_reveal_tooltips()

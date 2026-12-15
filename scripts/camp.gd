@@ -341,6 +341,9 @@ func _ready() -> void:
 
 	if Run.loot_sales > 0:
 		UI.when_free(self, func(): if Run.loot_sales > 0: open_loot_sale())
+	# 野営で直せる量を、着いたときの装甲で決めておく（付け替えで増やせないように）
+	if not Repair.full_here():
+		Repair.pool_left()
 
 	if not Run.raisable.is_empty() and not Run.first_camp:
 		UI.when_free(self, func(): if not Run.raisable.is_empty(): _ask_raise())
@@ -10922,9 +10925,7 @@ func open_loot_sale_cards() -> void:
 		button.tooltip_text = "%s\n%s" % [card.shown_name(), card.describe_for_tier(thieves[0].tier)]
 		button.pressed.connect(_pick_loot_sale_card.bind(card_id))
 		row.add_child(button)
-	var back:= _make_action(L.t("r493.sale.back"), open_loot_sale, true)
-	back.name = "LootSaleBack"
-	box.add_child(back)
+	# 戻るは無い：珍しい札を選んだら、3枚のどれかを必ず取る
 
 
 func _pick_loot_sale_card(card_id: String) -> void:

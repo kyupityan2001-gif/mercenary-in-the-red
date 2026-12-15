@@ -282,3 +282,9 @@ ui.options.shape.phone_port,スマホ縦（9:19.5）,Phone Portrait (9:19.5)
 ui.options.shape.tablet_port,タブレット縦（3:4）,Tablet Portrait (3:4)
 ui.options.game_scale,ゲームの大きさ,Game Scale
 ui.options.game_scale_tip,"字や絵の大きさ。小さくすると、1画面に多く入る。","Size of text and pictures. Smaller fits more on screen."
+ui.options.give_up_bet_note,"あきらめると、この試合は負けになる。","Giving up loses this match."
+ui.options.give_up_bet,この試合をあきらめる（負け）,Give Up This Match (Loss)
+ui.options.give_up_bet_confirm,"本当にあきらめる？ もう一度押すと、この試合の負け",Really give up? Press again to lose this match
+ui.options.give_up_bet_log,試合をあきらめた（負け）,Gave up the match (loss)
+dev.battle.ghost_hand,"相手の手札・山札を見る","See the Opponent's Hand and Piles"
+dev.battle.ghost_none,"相手は山札を持っていない","The opponent has no deck"

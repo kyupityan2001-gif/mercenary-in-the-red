@@ -40,7 +40,7 @@ r493.sale.gold_text,"盗品を売って金にする",Sell the loot for gold
 r493.sale.potion,"薬: {name}",Potion: {name}
 r493.sale.potion_full,"道具袋がいっぱい",The pouch is full
 r493.sale.card,"珍しい札",Rare Card
-r493.sale.card_text,"3枚から1枚を盗人のデッキへ",1 of 3 into a thief's deck
+r493.sale.card_text,"3枚から1枚を盗人のデッキへ（選んだら戻れない）","1 of 3 into a thief's deck (no going back)"
 r493.sale.card_head,"盗人のデッキに入れる札を選ぶ",Choose a card for the thief's deck
 r493.sale.back,"戻る",Back
 r493.sale.who_head,"{card}を入れるデッキを選ぶ",Choose the deck for {card}

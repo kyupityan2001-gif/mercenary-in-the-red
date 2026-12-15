@@ -85,7 +85,26 @@ static func room(merc: Merc, full: bool) -> int:
 	var lost:= merc.lost_armor()
 	if full:
 		return lost
-	return clampi(camp_cap(merc) - merc.armor_mended, 0, lost)
+	return clampi(mini(camp_cap(merc) - merc.armor_mended, pool_left()), 0, lost)
+
+
+# 野営で直せる量は、団でまとめて1回ぶん（着いたときの各自の「減っている装甲」と「最大装甲の50%」の少ない方の合計）。
+# 前は傭兵ごとの上限だけで、削れた防具を無傷の傭兵に付け替えると、その傭兵の上限でまた直せた（何回でも直せた）
+const POOL_KEY:= "repair_pool"
+
+
+static func pool_left() -> int:
+	if not Run.camp_state.has(POOL_KEY):
+		var total:= 0
+		for merc in load("res://scripts/battle.gd").party:
+			if merc != null and not merc.is_dead():
+				total += clampi(camp_cap(merc) - merc.armor_mended, 0, merc.lost_armor())
+		Run.camp_state[POOL_KEY] = total
+	return maxi(int(Run.camp_state[POOL_KEY]), 0)
+
+
+static func use_pool(amount: int) -> void:
+	Run.camp_state[POOL_KEY] = pool_left() - amount
 
 
 
@@ -111,8 +130,11 @@ static func plan(mercs: Array, full: bool, money: int = -1) -> Array:
 	order.sort_custom(func(a: Merc, b: Merc) -> bool:
 		return a.lost_armor() * maxi(b.max_armor(), 1) > b.lost_armor() * maxi(a.max_armor(), 1))
 	var steps:= []
+	var pool_used:= 0
 	for merc: Merc in order:
 		var amount:= room(merc, full)
+		if not full:
+			amount = mini(amount, pool_left() - pool_used)
 		if money >= 0:
 			amount = mini(amount, (money / unit()) * 2)
 		if amount <= 0:
@@ -126,6 +148,7 @@ static func plan(mercs: Array, full: bool, money: int = -1) -> Array:
 				continue
 			money -= price
 		steps.append({ "merc": merc, "amount": amount, "price": price })
+		pool_used += amount
 	return steps
 
 
@@ -161,6 +184,7 @@ static func repair(mercs: Array, full: bool = full_here(), no_debt: bool = false
 		merc.change_lost(-int(step["amount"]))
 		if not full:
 			merc.armor_mended += int(step["amount"])
+			use_pool(int(step["amount"]))
 	return paid
 
 

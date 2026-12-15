@@ -376,13 +376,23 @@ static func open(host: Control, hover_sound: AudioStreamPlayer, on_close: Callab
 	var in_run: bool = not (host.get_script() != null and String(host.get_script().resource_path).ends_with("title.gd"))
 	note.visible = in_run
 	give_up_button.visible = in_run
+	# 酒場の賭け試合（友人戦も）の戦闘中は、あきらめる＝その試合の負け
+	var bet_battle: bool = host.get("contract") is Dictionary and (host.get("contract") as Dictionary).has("bet2") and not bool(host.get("battle_over"))
+	if bet_battle:
+		note.text = L.t("ui.options.give_up_bet_note")
+		give_up_button.text = L.t("ui.options.give_up_bet")
 	var state:= { "asked": false }
 	give_up_button.pressed.connect(func():
 		if not state["asked"]:
 			state["asked"] = true
-			give_up_button.text = L.t("ui.options.give_up_confirm")
+			give_up_button.text = L.t("ui.options.give_up_bet_confirm" if bet_battle else "ui.options.give_up_confirm")
 			return
 		Settings.save()
+		if bet_battle:
+			overlay.queue_free()
+			if host.has_method("give_up_bet"):
+				host.give_up_bet()
+			return
 		show_given_up(overlay, give_up()))
 
 	var title_gap:= Control.new()

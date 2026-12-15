@@ -13329,6 +13329,14 @@ func _battle_key() -> String:
 
 
 
+# 賭け試合・友人戦で「あきらめる」：その試合の負け
+func give_up_bet() -> void:
+	if battle_over or not contract.has("bet2"):
+		return
+	_log(L.t("ui.options.give_up_bet_log"))
+	_finish_battle(false)
+
+
 func _finish_battle(won: bool) -> void:
 	battle_over = true
 	battle_won = won
@@ -15732,6 +15740,7 @@ func _make_dev_fold() -> Control:
 		[L.t("dev.battle.restart_same"), _dev_restart.bind(true)],
 		[L.t("dev.battle.restart_new"), _dev_restart.bind(false)],
 		[L.t("dev.battle.win"), _dev_win],
+		[L.t("dev.battle.ghost_hand"), _dev_ghost_hand],
 		[L.t("dev.section.units"), null],
 		[L.t("dev.battle.adjust"), _dev_pick_adjust],
 		[L.t("dev.battle.hit_one", { "n": DEV_HIT }), _dev_pick_hit],
@@ -15867,6 +15876,9 @@ func _dev_rewind() -> void:
 	var keep:= 0
 	while keep < moves.size() and _move_turn(moves[keep]) < target:
 		keep += 1
+	if contract.has("bet2"):
+		_dev_bet_reopen(keep)
+		return
 	if not SaveGame.exists():
 		_dev_note(L.t("dev.battle.rewind_none"))
 		return
@@ -15878,6 +15890,9 @@ func _dev_rewind() -> void:
 func _dev_restart(same_hand: bool) -> void:
 	if replaying:
 		return
+	if contract.has("bet2"):
+		_dev_bet_reopen(0 if same_hand else -1)
+		return
 	if not SaveGame.exists():
 		_dev_note(L.t("dev.battle.rewind_none"))
 		return
@@ -15888,6 +15903,39 @@ func _dev_restart(same_hand: bool) -> void:
 		Records.data = BattleSeed.records_at_start.duplicate(true)
 	BattleSeed.clear()
 	_dev_reopen(-1)
+
+
+# 賭け試合・友人戦：途中セーブは無いので、同じ相手・同じ団で試合を始め直す。
+# keep >= 0 なら同じ乱数の種で、前から keep 手だけ打ち直す（巻き戻し・同じ手札）。-1 なら新しい種で（手札も引き直す）
+func _dev_bet_reopen(keep: int) -> void:
+	var bet: Dictionary = contract["bet2"]
+	var seed_data: Variant = null
+	var moves_data: Variant = null
+	if keep >= 0:
+		BattleSeed.keep_moves(keep)
+		seed_data = Vault.read(BattleSeed.path)
+		moves_data = Vault.read(BattleSeed.moves_path)
+	BattleSeed.clear()
+	var started:= false
+	if bet.get("friend", false):
+		started = BetFight.start_friend(FriendData.data.get("mine", {}), FriendData.foe, get_tree())
+	else:
+		started = BetFight.start({ "mock_id": String(bet.get("mock_id", "")), "pay": int(bet.get("pay", 0)), "team": String(bet.get("team", "")) }, get_tree())
+	if not started:
+		_dev_note(L.t("dev.battle.rewind_none"))
+		return
+	if seed_data is Dictionary:
+		Vault.write(BattleSeed.path, seed_data)
+		if moves_data is Dictionary:
+			Vault.write(BattleSeed.moves_path, moves_data)
+
+
+# 相手の団（ゴースト）の手札・山札・捨て札の中身を見る
+func _dev_ghost_hand() -> void:
+	if ghost_cards == null:
+		_dev_note(L.t("dev.battle.ghost_none"))
+		return
+	ghost_cards._show_hand()
 
 
 # 戦闘前の途中セーブから開き直す。keep 手だけ打ち直す（-1 なら記録を消してあるので新しく始まる）。
