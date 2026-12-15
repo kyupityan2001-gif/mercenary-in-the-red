@@ -1536,6 +1536,7 @@ const KIT_CARD_MAX:= 0.38
 const KIT_INFO_WIDTH:= 580
 const KIT_NAME_WIDTH:= 170
 const KIT_GEAR_WIDTH:= 235
+const KIT_GEAR_GAP:= 6
 
 const FALLEN_COLOR:= Color(0.55, 0.56, 0.6)
 
@@ -1828,7 +1829,13 @@ static func _kit_merc_row(one: Dictionary, cards: Array = [], screen: Control = 
 		stats_label.clip_text = true
 		stats_label.tooltip_text = stats_text
 		stats_label.mouse_filter = Control.MOUSE_FILTER_PASS
-		lines.add_child(stats_label)
+		# HP・装甲の右（鎧の列の下）に、恒久的な強化を並べる
+		var stats_row:= HBoxContainer.new()
+		stats_row.name = "KitStatsRow"
+		stats_row.add_theme_constant_override("separation", KIT_GEAR_GAP)
+		stats_label.custom_minimum_size.x = KIT_GEAR_WIDTH
+		stats_row.add_child(stats_label)
+		lines.add_child(stats_row)
 		# 恒久的な強化（鍛錬・最大HPの上乗せなど）。無ければ「なし」
 		var up_text:= L.t("run_end.kit.upgrades", { "list": L.t("battle.sep.comma").join(up_lines) if not up_lines.is_empty() else L.t("run_end.kit.no_upgrades") })
 		var up_label:= _left(UI.make_label(up_text, 13))
@@ -1838,7 +1845,9 @@ static func _kit_merc_row(one: Dictionary, cards: Array = [], screen: Control = 
 		up_label.clip_text = true
 		up_label.tooltip_text = up_text
 		up_label.mouse_filter = Control.MOUSE_FILTER_PASS
-		lines.add_child(up_label)
+		up_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		up_label.custom_minimum_size.x = KIT_INFO_WIDTH - KIT_GEAR_WIDTH - KIT_GEAR_GAP
+		stats_row.add_child(up_label)
 
 	# その兵の札（同じ札は「×枚数」でまとめる）
 	var hand:= HBoxContainer.new()
