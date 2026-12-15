@@ -199,10 +199,10 @@
   {
    "name": "アルミン",
    "epithet": "殿の",
-   "job": "poisoner",
-   "job_name": "毒矢使い",
+   "job": "shadow_archer",
+   "job_name": "影の射手",
    "path": "shadow",
-   "tier": 4,
+   "tier": 5,
    "technique": "night_archer",
    "technique_name": "闇夜の射手",
    "weapon": "poison_quiver",
@@ -222,7 +222,7 @@
      "name": "目潰し"
     },
     {
-     "id": "tech_night_archer_4",
+     "id": "tech_night_archer_5",
      "name": "闇夜の射手"
     },
     {

@@ -1,0 +1,73 @@
+{
+	"_note": "渡された画像（遠征の終わりの「デッキと装備」）から写した、傭兵ごとの札の並びと仕込み。@tech はその傭兵の技の札。fit は 札id → [仕込み, 2つ目の仕込み]。同じ札が何枚あっても、仕込みは最初の1枚につく（ゲームの仕組み）。緑の札（装備の技）の仕込みは札ではないので入れていない",
+	"sample_cursed_blade": {
+		"マルテ": { "cards": ["brace", "command", "bn_shout", "bn_drum", "bn_raise_flag", "cmr_hedge", "@tech", "bg_courier"],
+			"fit": { "command": ["banner_scrap"], "cmr_hedge": ["fire_liquor"] } },
+		"エンゲルベルト": { "cards": ["brace", "command", "bn_shout", "cm_call_out", "bnc_build", "bn_drum", "@tech", "bnr_unfallen"],
+			"fit": { "command": ["banner_scrap"], "cm_call_out": ["banner_scrap"] } },
+		"ハイン": { "cards": ["enf_raise", "enf_mallet", "enf_loophole", "enfc_spear", "enf_siege", "enc_pick", "@tech", "enfr_fortress"],
+			"fit": { "enf_mallet": ["lead_weight"], "enf_loophole": ["lead_weight"], "enc_pick": ["lead_weight"], "@tech": ["veteran_sash"] } },
+		"イルゼ": { "cards": ["brace", "nb_black_order", "command", "command", "bn_shout", "bn_drum", "cm_roll_call", "@tech"],
+			"fit": { "nb_black_order": ["clasp"], "command": ["signal_ember"] } },
+		"炎の竜": { "cards": ["dr_bite", "dr_bite", "dr_wing", "dr_fire_sweep", "dr_scale_guard", "dr_roar", "dr_sky_dive", "dr_inferno", "dr_bite", "dr_bite", "dr_wing", "dr_scale", "dr_fire_sweep"],
+			"fit": { "dr_bite": ["poison_vial", "tactician_piece"], "dr_wing": ["lead_weight", "bone_dust"], "dr_fire_sweep": ["barbed_head", "master_mark"], "dr_sky_dive": ["poison_vial"], "dr_inferno": ["whetstone"] } }
+	},
+	"sample_goswin": {
+		"ゴスヴィン": { "cards": ["shield_block", "sw_rend", "cm_back_to_back", "swr_demon", "@tech", "cmr_steel_unity", "swr_mastery"],
+			"fit": { "shield_block": ["iron_studs"], "sw_rend": ["eagle_feather"], "cm_back_to_back": ["bear_fat"], "swr_demon": ["banner_scrap"], "cmr_steel_unity": ["old_charm"] } },
+		"ラドルフ": { "cards": ["shield_block", "sh_shield_hit", "ready", "sh_x_guard", "cm_back_to_back", "@tech", "bg_halt"],
+			"fit": { "shield_block": ["styptic_moss"], "sh_shield_hit": ["banner_scrap"], "sh_x_guard": ["spider_silk"] } },
+		"ダーフィト": { "cards": ["shield_block", "ax_strip", "ax_weapon_hit", "ax_behead", "war_cry", "@tech", "bg_salve"],
+			"fit": { "war_cry": ["banner_scrap"], "@tech": ["lead_weight"] } },
+		"キリアン": { "cards": ["brace", "command", "bn_shout", "cm_call_out", "bnr_unfallen", "@tech", "bg_chop"],
+			"fit": { "brace": ["bear_fat"], "bn_shout": ["bear_fat"], "cm_call_out": ["dragonbone_pin"], "bg_chop": ["trap_spring"] } },
+		"オットー": { "cards": ["take_cover", "poison_bundle", "blind", "poison_mist", "wink", "cm_quiver", "@tech", "bg_trap"],
+			"fit": { "poison_bundle": ["goblin_dart"], "blind": ["hunter_whistle"] } }
+	},
+	"sample_takaya": {
+		"ゲオルク": { "cards": ["shield_block", "sh_shield_hit", "ready", "sh_over_shield", "sh_x_guard", "@tech", "bg_halt"],
+			"fit": { "shield_block": ["thick_hide"], "sh_shield_hit": ["lead_weight"], "ready": ["thick_hide"], "sh_x_guard": ["strange_potion"] } },
+		"タカヤ": { "cards": ["shield_block", "nb_the_game", "ax_strip", "ax_weapon_hit", "smash", "ax_x_overhead", "@tech"],
+			"fit": { "ax_strip": ["trap_spring"], "ax_weapon_hit": ["goblin_dart"], "smash": ["twin_head"], "ax_x_overhead": ["blood_oath"], "@tech": ["lead_weight"] } },
+		"キリアン": { "cards": ["brace", "command", "bn_shout", "cm_call_out", "bnr_unfallen", "@tech", "bg_chop"],
+			"fit": { "brace": ["banner_scrap"], "bn_shout": ["leather_patch"], "@tech": ["veteran_sash"] } },
+		"オットー": { "cards": ["take_cover", "poison_bundle", "blind", "poison_mist", "sdr_miasma_arrow", "@tech", "bg_trap"],
+			"fit": { "take_cover": ["banner_scrap"], "poison_bundle": ["twin_head"], "blind": ["toad_fat"], "@tech": ["old_charm"] } },
+		"イーヴォ": { "cards": ["take_cover", "mark", "strong_draw", "steady_breath", "cm_quiver", "@tech", "bg_ambush", "snr_hawk"],
+			"fit": { "take_cover": ["leather_patch"], "strong_draw": ["hook_rope"], "cm_quiver": ["banner_scrap"], "@tech": ["lead_weight"], "bg_ambush": ["hunter_whistle"] } }
+	},
+	"sample_helge": {
+		"ヘルゲ": { "cards": ["poison_bundle", "blind", "sdc_share", "sd_choke", "cm_pick_arrows", "@tech", "enfc_archers", "enfc_archers"],
+			"fit": { "poison_bundle": ["goblin_dart"], "blind": ["goblin_dart"], "sd_choke": ["banner_scrap"], "@tech": ["goblin_dart"], "enfc_archers": ["troll_blood"] } },
+		"ティーロ": { "cards": ["take_cover", "poison_bundle", "blind", "sdc_share", "cmr_sky", "@tech", "bg_trap", "sdr_miasma_arrow"],
+			"fit": { "poison_bundle": ["goblin_dart"], "blind": ["banner_scrap"], "sdr_miasma_arrow": ["old_charm"] } },
+		"ギュンター": { "cards": ["take_cover", "poison_bundle", "blind", "sd_spread_wide", "cm_roll_call", "sd_choke", "@tech", "bg_salve"],
+			"fit": { "poison_bundle": ["lead_weight"], "blind": ["banner_scrap"], "sd_choke": ["hook_rope"], "bg_salve": ["styptic_moss"] } },
+		"オットー": { "cards": ["take_cover", "poison_bundle", "blind", "poison_mist", "sd_choke", "sdc_share", "@tech", "bg_trap"],
+			"fit": { "take_cover": ["bear_fat"], "poison_bundle": ["goblin_dart"], "blind": ["lead_weight"], "sd_choke": ["toad_fat"] } },
+		"アルフレート": { "cards": ["take_cover", "poison_bundle", "blind", "sdc_share", "sdc_arrows", "cm_roll_call", "@tech", "bg_trap", "sdr_night_hunter"],
+			"fit": { "take_cover": ["bear_pelt"], "poison_bundle": ["goblin_dart"], "blind": ["banner_scrap"], "sdc_share": ["signal_ember"], "@tech": ["toad_fat"], "sdr_night_hunter": ["banner_scrap"] } }
+	},
+	"m01": {
+		"キリアン": { "cards": ["shield_block", "sh_shield_hit", "ready", "sh_steady", "sh_gate", "sh_knock_down", "@tech", "shr_heavy_shield"],
+			"fit": { "sh_steady": ["banner_scrap"], "sh_gate": ["bear_fat"], "@tech": ["bear_pelt"] } },
+		"ラスロ": { "cards": ["en_timber", "enp_keg", "enp_toss", "enpc_row", "enc_measure", "@tech", "bg_whet"], "fit": {} },
+		"ベルント": { "cards": ["en_timber", "enp_keg", "enp_toss", "enc_sandbag", "enc_blueprint", "enp_ready", "@tech", "bg_chop"],
+			"fit": { "enp_keg": ["banner_scrap"], "enc_blueprint": ["dragonbone_pin"], "@tech": ["banner_scrap"], "bg_chop": ["troll_blood"] } },
+		"フェリクス": { "cards": ["enp_keg", "enp_toss", "enpc_row", "enp_fire_arrow", "enpr_child", "@tech", "bg_pick", "enpr_big"],
+			"fit": { "enp_keg": ["banner_scrap"], "enp_fire_arrow": ["twin_head"], "@tech": ["banner_scrap"], "enpr_big": ["blood_oath"] } },
+		"レムベルト": { "cards": ["enp_keg", "enp_toss", "enpc_burn", "enpr_chain", "enfr_overnight", "@tech", "bg_pick", "enp_scatter"], "fit": {} }
+	},
+	"m02": {
+		"ヴォルフ": { "cards": ["shield_block", "sh_shield_hit", "ready", "shr_heavy_shield", "sh_x_guard", "@tech", "bg_hoe", "shr_unbroken"],
+			"fit": { "bg_hoe": ["long_shaft"], "shr_unbroken": ["old_charm"] } },
+		"フィリップ": { "cards": ["shield_block", "sh_shield_hit", "ready", "sh_x_guard", "cmr_steel_unity", "cm_roll_call", "@tech", "bg_meal", "bg_meal"],
+			"fit": { "sh_x_guard": ["clasp", "tactician_piece"], "cmr_steel_unity": ["old_charm", "signal_ember"], "bg_meal": ["keepsake_cord", "bear_fat"] } },
+		"ヴィンフリート": { "cards": ["take_cover", "poison_bundle", "blind", "sdc_share", "sdr_eclipse", "sdc_shield_shade", "@tech", "sdr_miasma_arrow"],
+			"fit": { "blind": ["banner_scrap", "goblin_dart"], "sdr_miasma_arrow": ["old_charm"] } },
+		"モーリッツ": { "cards": ["take_cover", "poison_bundle", "blind", "sdc_shield_shade", "sdc_share", "sdc_arrows", "@tech", "bg_trap"],
+			"fit": { "blind": ["banner_scrap", "awl"], "@tech": ["old_charm"] } },
+		"アルミン": { "cards": ["take_cover", "poison_bundle", "blind", "sdc_arrows", "cmr_sky", "sdc_share", "@tech", "bg_trap"],
+			"fit": { "blind": ["lead_weight"], "@tech": ["dragonbone_pin", "signal_ember"] } }
+	}
+}

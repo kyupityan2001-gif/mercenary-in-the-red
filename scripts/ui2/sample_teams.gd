@@ -6,12 +6,24 @@ extends RefCounted
 const CURSED_BLADE_ID:= "sample_cursed_blade"
 const GOSWIN_ID:= "sample_goswin"
 const TAKAYA_ID:= "sample_takaya"
+const HELGE_ID:= "sample_helge"
 
 
 # 手で写した団（テスターの遠征の終わりの画面から）。友人戦の見本の相手で、
 # 管理者の「試し用の団を作る」でも、この順に自分の団として作られる。
 static func list() -> Array:
-	return [cursed_blade(), goswin(), takaya()]
+	return [cursed_blade(), goswin(), takaya(), helge()]
+
+
+# 弓兵隊・死者の行進・難しさ2（影の射手4人・毒矢使い）。札と仕込みは image_teams.json の通り
+static func helge() -> Dictionary:
+	var mercs: Array = []
+	mercs.append(_merc_auto("shadow_archer", "ヘルゲ", "undying", "", "pin_arrow", "repeater", "thick_leather"))
+	mercs.append(_merc_auto("poisoner", "ティーロ", "old_hand", "", "shadow_veil", "poison_quiver", "death_shroud"))
+	mercs.append(_merc_auto("shadow_archer", "ギュンター", "rearguard", "", "pin_arrow", "repeater", ""))
+	mercs.append(_merc_auto("shadow_archer", "オットー", "rearguard", "", "shadow_veil", "kings_bow", "hunter_leather"))
+	mercs.append(_merc_auto("shadow_archer", "アルフレート", "unscathed", "", "night_archer", "wp_black_quiver", "monk_robe"))
+	return _team(HELGE_ID, "helge", "archers", 2, mercs)
 
 
 # 生き残り・黒旗団の襲来・難しさ0（剣豪・重装歩兵・戦斧兵・軍旗兵・影の射手）
@@ -37,14 +49,24 @@ static func takaya() -> Dictionary:
 
 
 static func _team(id: String, key: String, origin: String, difficulty: int, mercs: Array) -> Dictionary:
-	var members: Array = []
-	for merc in mercs:
-		members.append({ "name": merc.called(), "type_id": merc.type_id, "tier": merc.tier, "pack": SaveGame.pack_merc(merc) })
+	var members:= _members(id, mercs)
 	return {
 		"id": id, "name": L.t("ui2.friend.sample.%s" % key), "origin": origin, "difficulty": difficulty,
 		"members": members, "relics": BetData.pick_relics(id, []),
 		"owner": L.t("ui2.friend.sample.%s_owner" % key), "hitokoto": L.t("ui2.friend.sample.%s_hitokoto" % key), "emblem": 0, "stats": {}, "game": "",
 	}
+
+
+# 画像の写し（image_teams.json）があれば、札と仕込みをその通りにして記録の形にする
+static func _members(id: String, mercs: Array) -> Array:
+	var members: Array = []
+	for merc in mercs:
+		ImageTeams.apply(id, merc)
+		var member:= { "name": merc.called(), "type_id": merc.type_id, "tier": merc.tier, "pack": SaveGame.pack_merc(merc) }
+		if ImageTeams.has_team(id):
+			member["fit_fixed"] = true
+		members.append(member)
+	return members
 
 
 # 札は画面では読めないので、その職の道の札（決まった順）を★に見合う数だけ持たせる。効果も道の効果から★に見合う数。
@@ -83,9 +105,7 @@ static func cursed_blade() -> Dictionary:
 	mercs.append(_merc("banner_lord", "イルゼ", "", "ilse", "banner", "war_cry",
 		"chase_spear", "iron_gauntlet", ["command", "bn_drum", "bn_pole_strike"], ["standard", "tactics"]))
 	mercs.append(_dragon())
-	var members: Array = []
-	for merc in mercs:
-		members.append({ "name": merc.called(), "type_id": merc.type_id, "tier": merc.tier, "pack": SaveGame.pack_merc(merc) })
+	var members:= _members(CURSED_BLADE_ID, mercs)
 	return {
 		"id": CURSED_BLADE_ID, "name": L.t("ui2.friend.sample.cursed_blade"), "origin": "cursed_blade", "difficulty": 0,
 		"members": members, "relics": BetData.pick_relics(CURSED_BLADE_ID, []),

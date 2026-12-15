@@ -66,8 +66,13 @@ static func _load(path: String) -> Dictionary:
 		var merc:= _merc(one, rng, String(raw.get("team_name", "")))
 		if merc == null:
 			continue
+		# 画像の写しがある団は、札の並びと仕込みを画像の通りに
+		ImageTeams.apply(id, merc)
 		lines.append(merc.line())
-		members.append({ "name": merc.called(), "type_id": merc.type_id, "tier": merc.tier, "pack": SaveGame.pack_merc(merc) })
+		var member:= { "name": merc.called(), "type_id": merc.type_id, "tier": merc.tier, "pack": SaveGame.pack_merc(merc) }
+		if ImageTeams.has_team(id):
+			member["fit_fixed"] = true
+		members.append(member)
 	var strength_text:= String(raw.get("strength", "ふつう"))
 	var strength:= "even"
 	for key in STRENGTH:

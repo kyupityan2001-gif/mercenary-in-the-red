@@ -206,7 +206,7 @@ static func merc_of(member: Dictionary) -> Merc:
 		return merc
 	var made:= SaveGame.unpack_merc(pack.duplicate(true))
 	# 仮の団・手で写した団（遠征の記録ではない団）は仕込みの記録が無いので、★に見合う仕込みを付ける
-	if not member.has("survived"):
+	if not member.has("survived") and not member.get("fit_fixed", false):
 		auto_fit(made)
 	return made
 

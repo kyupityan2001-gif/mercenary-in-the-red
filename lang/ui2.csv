@@ -241,6 +241,9 @@ ui2.friend.sample.goswin_hitokoto,"ちからこそパワー",Might makes power
 ui2.friend.sample.takaya,"狂戦士タカヤ",Takaya the Berserker
 ui2.friend.sample.takaya_owner,"狂戦士タカヤ",Takaya the Berserker
 ui2.friend.sample.takaya_hitokoto,"筋力上げて大暴れするぜ",Bulking up and going wild
+ui2.friend.sample.helge,"不死身の弓兵隊",The Undying Archers
+ui2.friend.sample.helge_owner,"不死身の弓兵隊",The Undying Archers
+ui2.friend.sample.helge_hitokoto,"毒でじわじわ削ります",Wearing you down with poison
 ui2.ghost.hand,"手札",Hand
 ui2.ghost.hand_hidden,"相手の手札は {n} 枚（中身は見えない）","The opponent holds {n} cards (hidden)"
 ui2.ghost.admin_head,"【管理者】相手の{turn}ターン目：{drawn}枚引いた（基本{base}枚）\nエネルギー {energy}　山札 {deck}　捨て札 {discard}　廃棄 {exhaust}\n混ぜ直し {reshuffles} 回　疲労 {fatigue} 枚\n手札（▶ はこの番に使う札）","[Admin] Opponent turn {turn}: drew {drawn} (base {base})\nEnergy {energy}  Deck {deck}  Discard {discard}  Exhausted {exhaust}\nReshuffles {reshuffles}  Fatigue {fatigue}\nHand (▶ = played this turn)"
