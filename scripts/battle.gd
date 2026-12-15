@@ -1824,7 +1824,26 @@ func _aimed_target(enemy: Enemy, living: Array[Merc]) -> Merc:
 
 	if _action_of(enemy).get("sweep", false):
 		return living[0]
+	# 相手の団（ゴースト）の単体攻撃：狙いは AI が選ぶ相手（柔らかい相手を優先）。予告の矢印も同じ相手を指す
+	var ghost_aim:= _ghost_aim_now(enemy, living)
+	if ghost_aim != null:
+		return _cover_for(ghost_aim, living)
 	return _cover_for(living[mini(enemy.target_position, living.size() - 1)], living)
+
+
+func _ghost_aim_now(enemy: Enemy, living: Array[Merc]) -> Merc:
+	if not _ghost_foe(enemy) or ghost_deck == null or enemy.called_by != null or decoy != null:
+		return null
+	var action:= _action_of(enemy)
+	if not action.has("damage") or String(action.get("card", "")) == "" or not ResourceLoader.exists(String(action["card"])):
+		return null
+	var card:= load(String(action["card"])) as CardData
+	if card == null:
+		return null
+	var keep_factor:= ghost_factor
+	var picked:= _ghost_pick(enemy, action, card)
+	ghost_factor = keep_factor
+	return picked if picked != null and picked in living else null
 
 
 
@@ -3421,6 +3440,10 @@ func _ghost_pick(enemy: Enemy, action: Dictionary, card: CardData) -> Merc:
 		var hit: float = _attack_damage(enemy, merc, int(aimed.get("damage", 0))) * float(aimed.get("hits", 1))
 		var through: float = hit if aimed.get("ghost_pierce", false) else maxf(hit - merc.block - merc.armor, 0.0)
 		var score: float = through + hit * 0.1 + aimed.get("player_statuses", {}).size() * 2.0
+		# 柔らかい相手（守りが薄く、HP が少ない相手）を先に狙う：残りの HP をどれだけ削れるかで上乗せし、
+		# 守り（ブロック＋装甲）が厚い相手は下げる
+		var soft: float = float(ghost_deck.weights.get("soft", 1.0)) if ghost_deck != null else 1.0
+		score += (minf(through / maxf(float(merc.hp), 1.0), 1.0) * 20.0 - float(merc.block + merc.armor) * 0.3) * soft
 		if through >= merc.hp:
 			score += 1000.0
 		if score > best_score:
@@ -15196,6 +15219,8 @@ func _build_ui() -> void:
 	for enemy in enemies:
 		var view:= _make_combatant_view(enemy, true)
 		view.clicked.connect(func(clicked_view): _act("_on_enemy_clicked", [_ref(clicked_view)]))
+		view.intent_hovered.connect(_on_intent_hovered)
+		view.intent_unhovered.connect(_on_intent_unhovered)
 		enemy_views.append(view)
 		enemy_row.add_child(view)
 
@@ -30481,3 +30506,19 @@ func _draw_multi_lines(i: int, enemy: Enemy, arrivals: Dictionary) -> void:
 		var side:= Vector2.DOWN.orthogonal() * 8
 		target_lines.draw_colored_polygon([end + Vector2.DOWN * 6, end - Vector2.DOWN * 12 + side, end - Vector2.DOWN * 12 - side], color)
 		shown_count += 1
+
+
+
+# PC：相手（ゴースト）の予告の数字にカーソルを合わせると、その数字の元の札を出す
+func _on_intent_hovered(view: CombatantView, act: int, target: Control) -> void:
+	if ghost_cards == null or ghost_deck == null or not is_instance_valid(view):
+		return
+	var enemy: Object = view.combatant
+	if not enemy in ghost_deck.owners:
+		return
+	ghost_cards.hover_intent(enemy, act if act >= 0 else int(enemy.turn_index), target)
+
+
+func _on_intent_unhovered() -> void:
+	if ghost_cards != null:
+		ghost_cards.hover_clear()

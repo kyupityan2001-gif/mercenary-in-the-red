@@ -172,7 +172,19 @@
       "ghost_uses_snapshot_hp": true
     },
     "start_gold": 420,
-    "_start_gold_note": "管理者モードの賭け試合で最初に持っている金（仮）"
+    "_start_gold_note": "管理者モードの賭け試合で最初に持っている金（仮）",
+    "ghost_ai": {
+      "damage": 1.4,
+      "kill": 16.0,
+      "block": 0.5,
+      "status": 2.0,
+      "buff": 2.5,
+      "draw": 3.0,
+      "energy": 4.0,
+      "self_hp_floor": 0.3,
+      "soft": 1.0
+    },
+    "_ghost_ai_note": "相手の団（ゴースト）のAIの重み。damage: 攻撃の重み（大きいほど攻撃を多く選ぶ）。block: 守りの重み。kill: 倒せそうなときの上乗せ。soft: 柔らかい相手（HP・装甲・ブロックが少ない）を狙う強さ（0で気にしない）"
   },
   "economy_reference": {
     "expedition_gold_by_difficulty": {

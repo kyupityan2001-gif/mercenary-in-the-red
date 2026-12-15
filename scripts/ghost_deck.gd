@@ -15,9 +15,10 @@ const SEARCH_LIMIT:= 2000
 const BEAM:= 64
 
 # 点数の重み（設定データ bet.ghost_ai で上書きできる）
+# 攻撃を多めに（damage を上げ、block を下げる）。soft：柔らかい相手を狙う強さ
 const WEIGHTS:= {
-	"damage": 1.0, "kill": 12.0, "block": 0.7, "status": 2.0, "buff": 2.5,
-	"draw": 3.0, "energy": 4.0, "self_hp_floor": 0.3,
+	"damage": 1.4, "kill": 16.0, "block": 0.5, "status": 2.0, "buff": 2.5,
+	"draw": 3.0, "energy": 4.0, "self_hp_floor": 0.3, "soft": 1.0,
 }
 
 var battle: Node
@@ -318,6 +319,12 @@ func _value(instance: CardInstance, foes: Array, x:= -1) -> float:
 		score += hit * float(weights["damage"])
 		if hit >= weakest:
 			score += float(weights["kill"])
+		# 届く相手に柔らかい相手（ブロック・装甲で止まらず、HP を大きく削れる相手）がいれば上乗せ
+		var soft_bonus:= 0.0
+		for foe in (battle.ghost_pool(owner, card) if battle != null and battle.has_method("ghost_pool") else foes):
+			var through:= maxf(float(hit) - float(foe.block) - float(foe.armor), 0.0)
+			soft_bonus = maxf(soft_bonus, through * 0.5 + minf(through / maxf(float(foe.hp), 1.0), 1.0) * 8.0)
+		score += soft_bonus * float(weights["soft"])
 	if action.has("damage_all"):
 		score += int(action["damage_all"]) * targets * float(weights["damage"])
 	# 守りは、次に受けそうなダメージまでを数える（相手の傭兵1人あたり 6 と見込む）

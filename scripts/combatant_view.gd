@@ -18,6 +18,9 @@ signal tooltip_hidden
 signal skill_pressed(view: CombatantView, slot: String)
 
 signal flee_pressed(view: CombatantView)
+# 予告の数字にカーソルが乗った・離れた（act: 札の何枚目か。-1 は今の札）
+signal intent_hovered(view: CombatantView, act: int, target: Control)
+signal intent_unhovered
 
 
 const WIDTH:= 140
@@ -2609,6 +2612,9 @@ func _fill_intent(parts: Array) -> void:
 			Glossary.link(group, term, true)
 			break
 		intent_box.add_child(group)
+		var act_of: int = int(part["act"]) if acted else -1
+		group.mouse_entered.connect(func(): intent_hovered.emit(self, act_of, group))
+		group.mouse_exited.connect(func(): intent_unhovered.emit())
 		if acted and not intent_act_groups.has(int(part["act"])):
 			intent_act_groups[int(part["act"])] = group
 

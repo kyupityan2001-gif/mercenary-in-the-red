@@ -309,7 +309,36 @@ func _hover_on(tag: Control) -> void:
 	_hover_off()
 	if not is_instance_valid(tag) or not tag.is_visible_in_tree():
 		return
-	var play: Dictionary = tag.get_meta("play")
+	_hover_show(tag.get_meta("play"), tag.get_global_rect())
+
+
+# 予告の数字にカーソルが乗ったとき：その敵の k 枚目の札を出す
+func hover_intent(enemy: Object, k: int, anchor: Control) -> void:
+	_hover_off()
+	var list: Array = tags.get(enemy, [])
+	if k < 0 or k >= list.size() or not is_instance_valid(list[k]) or not is_instance_valid(anchor):
+		return
+	_hover_show(list[k].get_meta("play"), anchor.get_global_rect(), true)
+	# 札を出しているあいだは、数字の説明の小窓を出さない（札にかぶるので。札に全部書いてある）
+	if anchor.tooltip_text != "":
+		anchor.set_meta("tip_kept", anchor.tooltip_text)
+		anchor.tooltip_text = ""
+	hover_anchor = anchor
+
+
+var hover_anchor: Control = null
+
+
+func hover_clear() -> void:
+	_hover_off()
+	if hover_anchor != null and is_instance_valid(hover_anchor) and hover_anchor.has_meta("tip_kept"):
+		hover_anchor.tooltip_text = String(hover_anchor.get_meta("tip_kept"))
+		hover_anchor.remove_meta("tip_kept")
+	hover_anchor = null
+
+
+# beside: 数字の横に出す（数字の下には説明の小窓が出るので、かぶらないように）
+func _hover_show(play: Dictionary, rect: Rect2, beside: bool = false) -> void:
 	var enemy: Object = play.get("enemy")
 	var shown:= _face_card(play, int(enemy.tier) if enemy != null and "tier" in enemy else 1)
 	shown.name = "GhostHover"
@@ -320,9 +349,12 @@ func _hover_on(tag: Control) -> void:
 	add_child(shown)
 	var view:= get_viewport_rect().size
 	var full:= shown.size * ratio
-	var rect:= tag.get_global_rect()
 	var pos:= Vector2(rect.position.x + rect.size.x / 2.0 - full.x / 2.0, rect.end.y + 8)
-	if pos.y + full.y > view.y - 8:
+	if beside:
+		pos = Vector2(rect.position.x - full.x - 10, maxf(rect.position.y, 80.0))
+		if pos.x < 8:
+			pos.x = rect.end.x + 10
+	elif pos.y + full.y > view.y - 8:
 		pos.y = rect.position.y - full.y - 8
 	pos.x = clampf(pos.x, 8, view.x - full.x - 8)
 	pos.y = clampf(pos.y, 8, view.y - full.y - 8)
