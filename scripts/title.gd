@@ -408,7 +408,7 @@ func _build_ui() -> void:
 		new_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		new_mark.position = Vector2(MENU_BUTTON_SIZE.x - 74, 12)
 		codex_button.add_child(new_mark)
-	menu_grid.add_child(_make_menu_button(L.t("ui.title.options"), _on_options_pressed))
+	# オプションは右上の歯車から（メニューの欄からは外した）
 	menu_grid.add_child(_make_menu_button(L.t("ui.title.intro"), _on_intro_pressed))
 
 	# データ移行（引き継ぎコードのコピー・貼り付け、ファイル）
@@ -426,8 +426,8 @@ func _build_ui() -> void:
 	fame_corner = FameCorner.make(hover_sound)
 	fame_corner.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	fame_corner.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	fame_corner.offset_left = -92
-	fame_corner.offset_right = -92
+	fame_corner.offset_left = -132
+	fame_corner.offset_right = -132
 	fame_corner.offset_top = 14
 	add_child(fame_corner)
 

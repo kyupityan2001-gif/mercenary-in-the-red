@@ -415,9 +415,10 @@ var _corner_overlay: Control = null
 func _place_options_corner() -> void:
 	var scene:= get_tree().current_scene
 	var want:= scene is Control and not Settings.script_run and scene.scene_file_path != "" \
-		and scene.scene_file_path not in [UI.TITLE_SCENE, UI.BATTLE_SCENE] \
+		and scene.scene_file_path != UI.BATTLE_SCENE \
 		and scene.find_child("OptionsButton", true, false) == null \
-		and not is_instance_valid(_corner_overlay)
+		and not is_instance_valid(_corner_overlay) \
+		and not (scene.get("options_overlay") is Control and (scene.get("options_overlay") as Control).visible)
 	if not want:
 		if _corner_layer != null:
 			_corner_layer.visible = false
@@ -431,14 +432,29 @@ func _place_options_corner() -> void:
 		_corner_button.name = "CornerOptionsButton"
 		_corner_button.pressed.connect(func():
 			var host:= get_tree().current_scene as Control
-			if host != null:
+			if host == null:
+				return
+			# タイトルは自前のオプションの画面を開く
+			if host.has_method("_on_options_pressed"):
+				host.call("_on_options_pressed")
+			else:
 				_corner_overlay = OptionsMenu.open(host, null)
-				_corner_layer.visible = false)
+			_corner_layer.visible = false)
 		_corner_layer.add_child(_corner_button)
 	_corner_layer.visible = true
-	var side: float = _corner_button.get_combined_minimum_size().x
+	var side:= 40.0
+	_corner_button.custom_minimum_size = Vector2(side, side)
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var box:= _corner_button.get_theme_stylebox(state)
+		if box != null:
+			box.set_content_margin_all(4)
 	_corner_button.size = Vector2(side, side)
-	_corner_button.position = Vector2(get_viewport().get_visible_rect().size.x - side - 8.0, 8.0)
+	# 右上に「？」（遊び方）がある画面は、その左に並べる
+	var right:= get_viewport().get_visible_rect().size.x - 8.0
+	var help:= scene.get_node_or_null("HelpButton") as Control
+	if help != null and help.visible:
+		right = help.get_global_rect().position.x - 6.0
+	_corner_button.position = Vector2(right - side, 12.0)
 
 
 func _veil_tooltip(label: Label) -> void:

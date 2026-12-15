@@ -105,16 +105,20 @@ func _menu_button(stage: Control, button_name: String, text: String, x: float, y
 	var button:= Button.new()
 	button.name = button_name
 	button.text = text
-	button.flat = true
+	# flat だと hover の枠が描かれないので、flat にしない（ふだんの見た目は空の枠）
+	button.flat = false
 	button.focus_mode = Control.FOCUS_NONE
 	button.set_meta(UI.SMALL_OK, "酒場のメニュー（見本の高さ）")
 	button.add_theme_font_size_override("font_size", 18 if strong else 17)
 	for state in ["normal", "pressed", "focus", "disabled"]:
 		button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
-	var hover:= UI2.box_style(Color(1, 0.85, 0.5, 0.12), Color(UI2.GOLD, 0.9), 1, 0, 0)
+	# カーソルが触れている項目は、明るい帯と金の太い枠・金の字で分かるように
+	var hover:= UI2.box_style(Color(1, 0.85, 0.5, 0.28) if not strong else Color(1, 0.9, 0.6, 0.22), UI2.GOLD, 2, 0, 0)
 	button.add_theme_stylebox_override("hover", hover)
-	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+	button.add_theme_stylebox_override("pressed", UI2.box_style(Color(1, 0.85, 0.5, 0.4), UI2.GOLD, 2, 0, 0))
+	for state in ["font_color", "font_pressed_color", "font_focus_color"]:
 		button.add_theme_color_override(state, Color.WHITE if strong else UI2.CREAM)
+	button.add_theme_color_override("font_hover_color", Color.WHITE if strong else UI2.GOLD_TEXT)
 	button.mouse_entered.connect(hover_sound.play)
 	button.pressed.connect(action)
 	UI2.add(stage, button, x, y, w, h)

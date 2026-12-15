@@ -87,6 +87,9 @@ func _top_bar() -> void:
 	# 戻るボタンは、賭け試合の画面と同じ左下に
 	back.custom_minimum_size = Vector2(216, 46)
 	UI2.add(stage, back, 24, 652, 216, 46)
+	# あとから足す列（ScrollContainer など）に隠れて押せなくならないよう、いちばん手前へ
+	back.z_index = 5
+	(func(): if is_instance_valid(back): back.move_to_front()).call_deferred()
 
 
 func _note(text: String, size: int = 15, color: Color = SUB, width: float = 560) -> Label:
