@@ -38,3 +38,5 @@ run_end.kit.up.kin,種族,Kin
 run_end.kit.up.crown,冠,Crown
 run_end.kit.stats,HP {hp}/{max}　装甲 {armor},HP {hp}/{max}  Armor {armor}
 run_end.kit.stats_up,　強化: {list},  Upgrades: {list}
+run_end.kit.upgrades,恒久的な強化: {list},Permanent upgrades: {list}
+run_end.kit.no_upgrades,なし,none

@@ -19,6 +19,32 @@ static func upgrades_of(merc: Merc) -> Dictionary:
 	return found
 
 
+# 恒久的な強化を「最大HP +5」「鍛錬 突き・守り」のような短い文に（特性・種族・冠は別に出すので入れない）
+static func upgrade_texts(ups: Dictionary) -> PackedStringArray:
+	var lines: PackedStringArray = []
+	for key in ups:
+		if key in ["traits", "kin", "crown"]:
+			continue
+		var value: Variant = ups[key]
+		var text:= ""
+		if key == "drills":
+			var names: PackedStringArray = []
+			for kind in Merc.DRILLS:
+				var n: int = Array(value).count(kind)
+				if n > 0:
+					names.append(L.t("merc.drill_count", { "name": Merc.drill_name(kind), "count": n }))
+			text = L.t("merc.drill_sep").join(names)
+		elif value is bool:
+			text = ""
+		elif value is int or value is float:
+			text = "+%d" % int(value)
+		else:
+			text = Backgrounds.background_name(str(value)) if key == "background" else MercTypes.shown_name(str(value))
+		var name: String = L.t("run_end.kit.up." + String(key)) if L.has("run_end.kit.up." + String(key)) else String(key)
+		lines.append(("%s %s" % [name, text]).strip_edges())
+	return lines
+
+
 static func data_of(kit: Dictionary) -> Dictionary:
 	var deck: Array = Array(kit.get("deck", [])).filter(func(one): return one is Dictionary)
 	var members: Array = []

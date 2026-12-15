@@ -1820,12 +1820,7 @@ static func _kit_merc_row(one: Dictionary, cards: Array = [], screen: Control = 
 	if one.has("max_hp"):
 		var stats_text:= L.t("run_end.kit.stats", { "hp": int(one.get("hp", 0)), "max": int(one["max_hp"]), "armor": int(one.get("max_armor", 0)) })
 		var ups: Dictionary = one.get("upgrades", {}) if one.get("upgrades") is Dictionary else {}
-		var up_lines: PackedStringArray = []
-		for key in ups:
-			var value: Variant = ups[key]
-			up_lines.append("%s %s" % [L.t("run_end.kit.up." + String(key)) if L.has("run_end.kit.up." + String(key)) else String(key), ("+%d" % value) if value is int or value is float else str(value)])
-		if not up_lines.is_empty():
-			stats_text += L.t("run_end.kit.stats_up", { "list": L.t("battle.sep.comma").join(up_lines) })
+		var up_lines:= TeamData.upgrade_texts(ups)
 		var stats_label:= _left(UI.make_label(stats_text, 13))
 		stats_label.name = "KitStats"
 		stats_label.add_theme_color_override("font_color", FALLEN_COLOR if dead else SUB_COLOR)
@@ -1834,6 +1829,16 @@ static func _kit_merc_row(one: Dictionary, cards: Array = [], screen: Control = 
 		stats_label.tooltip_text = stats_text
 		stats_label.mouse_filter = Control.MOUSE_FILTER_PASS
 		lines.add_child(stats_label)
+		# 恒久的な強化（鍛錬・最大HPの上乗せなど）。無ければ「なし」
+		var up_text:= L.t("run_end.kit.upgrades", { "list": L.t("battle.sep.comma").join(up_lines) if not up_lines.is_empty() else L.t("run_end.kit.no_upgrades") })
+		var up_label:= _left(UI.make_label(up_text, 13))
+		up_label.name = "KitUpgrades"
+		up_label.add_theme_color_override("font_color", FALLEN_COLOR if dead else (Color(0.95, 0.8, 0.5) if not up_lines.is_empty() else SUB_COLOR))
+		up_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		up_label.clip_text = true
+		up_label.tooltip_text = up_text
+		up_label.mouse_filter = Control.MOUSE_FILTER_PASS
+		lines.add_child(up_label)
 
 	# その兵の札（同じ札は「×枚数」でまとめる）
 	var hand:= HBoxContainer.new()

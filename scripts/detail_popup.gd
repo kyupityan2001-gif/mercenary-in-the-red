@@ -848,25 +848,8 @@ static func _merc_sections_tail(merc: Merc, sections: Array, shown_words: Array)
 # 恒久的な強化（最大HP・攻撃・装甲の上乗せ、鍛錬など。特性・種族・冠は別の欄に出る）
 static func _upgrade_section(merc: Merc) -> Array:
 	var rows: Array = []
-	var ups:= TeamData.upgrades_of(merc)
-	for key in ups:
-		if key in ["traits", "kin", "crown"]:
-			continue
-		var value: Variant = ups[key]
-		var text:= ""
-		if key == "drills":
-			var names: PackedStringArray = []
-			for kind in value:
-				names.append(Merc.drill_name(String(kind)))
-			text = "・".join(names)
-		elif value is bool:
-			text = ""
-		elif value is int or value is float:
-			text = "+%d" % int(value)
-		else:
-			text = Backgrounds.background_name(str(value)) if key == "background" else MercTypes.shown_name(str(value))
-		var name: String = L.t("run_end.kit.up." + String(key)) if L.has("run_end.kit.up." + String(key)) else String(key)
-		rows.append({ "icon": "", "name": ("%s %s" % [name, text]).strip_edges(), "text": "", "color": TERM_COLOR })
+	for line in TeamData.upgrade_texts(TeamData.upgrades_of(merc)):
+		rows.append({ "icon": "", "name": line, "text": "", "color": TERM_COLOR })
 	if rows.is_empty():
 		return []
 	return [{ "title": L.t("popup.upgrades"), "rows": rows }]
