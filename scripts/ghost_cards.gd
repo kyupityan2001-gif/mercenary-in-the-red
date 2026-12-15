@@ -692,14 +692,15 @@ func _open_intents(enemy: Object) -> void:
 
 
 # 詳細の左に並べる、その敵の札（予告の順）
-func faces_of(enemy: Object) -> Control:
+func faces_of(enemy: Object, total: float = 270.0, most: float = 132.0) -> Control:
 	var list: Array = tags.get(enemy, [])
 	if list.is_empty():
 		return null
 	var row:= HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
+	row.add_theme_constant_override("separation", 12 if most > 132.0 else 6)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var each: float = minf(132.0, (270.0 - 6.0 * (list.size() - 1)) / list.size())
+	var gap: float = 12.0 if most > 132.0 else 6.0
+	var each: float = minf(most, (total - gap * (list.size() - 1)) / list.size())
 	for tag in list:
 		if not is_instance_valid(tag):
 			continue

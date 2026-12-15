@@ -176,9 +176,21 @@ static func open(target: Control) -> Control:
 					later.scroll_vertical = keep
 			restore.call_deferred())
 		content["on_pick"] = picker[0]
-	if content["picture"] != null:
-		left.add_child(content["picture"])
-	_fill_text(right, content, text_width, target)
+	if content.get("picture_for") is Callable:
+		# 札だけを大きく出す（相手の団の予告など）：左の欄は使わず、幅いっぱいに札を並べる
+		left.visible = false
+		var wide: float = text_width + 280.0 + 20.0
+		_fill_text(right, content, wide, target)
+		var cards_row: Control = (content["picture_for"] as Callable).call(wide)
+		if cards_row != null:
+			var center:= CenterContainer.new()
+			center.custom_minimum_size.x = wide
+			center.add_child(cards_row)
+			right.add_child(center)
+	else:
+		if content["picture"] != null:
+			left.add_child(content["picture"])
+		_fill_text(right, content, text_width, target)
 
 	var bar:= HBoxContainer.new()
 	bar.alignment = BoxContainer.ALIGNMENT_END

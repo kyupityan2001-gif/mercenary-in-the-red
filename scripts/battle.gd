@@ -8870,6 +8870,50 @@ func _gear_label(who: Combatant, key: String = "") -> String:
 
 
 
+# 相手の団（ゴースト）の攻撃に、自分の団の傭兵なら付く上乗せ（_attack_damage の「attacker is Merc」の分）を、
+# 写しの傭兵（shadow）の特性・効果・装備と、ゴースト本人の状態（狙い・鼓舞・息）から足す
+func _ghost_merc_damage(enemy: Combatant, target: Combatant, card: CardData, steps = null) -> int:
+	if ghost_deck == null or not enemy is Enemy:
+		return 0
+	var shadow: Merc = ghost_deck.shadows.get(enemy)
+	if shadow == null:
+		return 0
+	var total:= 0
+	var from_traits: int = shadow.trait_stat("damage")
+	total += _trait(steps, shadow, "damage")
+	if enemy.bonus_damage == 0:
+		total += _plus(steps, L.t("battle.calc.trained_arm"), shadow.bonus_damage - from_traits)
+	total += _plus(steps, L.t("battle.calc.kin_orc"), Merc.kin_damage(shadow.kin))
+	var vulnerable:= 1 if target != null and target.get_status("vulnerable") > 0 else 0
+	total += _perk(steps, shadow, "damage")
+	total += _perk(steps, shadow, "heavy_damage", card.cost >= 2, L.t("battle.calc.cost2"))
+	total += _perk(steps, shadow, "first_turn_damage", turn_number <= 1, L.t("battle.calc.first_turn"))
+	total += _perk(steps, shadow, "vulnerable_damage", vulnerable > 0, L.t("battle.calc.vs_vulnerable"))
+	# 並びの効果（相手の団の中での位置）
+	var line: Array = _living_enemies().filter(func(one): return _ghost_foe(one))
+	var index:= line.find(enemy)
+	total += _perk(steps, shadow, "rear_damage", index > 0, L.t("battle.calc.not_at_front"))
+	total += _perk(steps, shadow, "back_damage", index >= 0 and index == line.size() - 1, L.t("battle.calc.at_rear"))
+	for neighbor in [index - 1, index + 1]:
+		if index >= 0 and neighbor >= 0 and neighbor < line.size() and ghost_deck.shadows.get(line[neighbor]) != null:
+			total += _perk(steps, ghost_deck.shadows[line[neighbor]], "neighbor_damage", true, L.t("battle.calc.neighbor", { "display_name": MercTypes.shown_name(line[neighbor].display_name) }))
+	var crew:= _crew()
+	total += _perk(steps, shadow, "front_enemy_damage", not crew.is_empty() and crew[0] == target, L.t("battle.calc.vs_front"))
+	total += _perk(steps, shadow, "poisoned_damage", target != null and target.get_status("poison") > 0, L.t("battle.calc.vs_poisoned"))
+	# 装備の上乗せ（何回も当たる攻撃・条件つきの武器など）
+	total += _gear_extra_damage(shadow, target, card, steps)
+	if shadow.gear_stat("lone_damage") > 0:
+		total += _plus(steps, _gear_label(shadow, "lone_damage") + L.t("battle.calc.lone_suffix"), shadow.gear_stat("lone_damage"), line.size() <= 2, L.t("battle.calc.lone"))
+	# ゴースト本人の状態
+	var aim_add: int = enemy.get_status("aim") * shadow.perk_stat("aim_percent", 100) / 100
+	total += _plus(steps, L.t("battle.calc.aim", { "get_status": enemy.get_status("aim") }), aim_add, true, "", "aim")
+	if card.aim_double and aim_add > 0:
+		total += _plus(steps, L.t("battle.calc.aim_double", { "shown_name": card.shown_name() }), aim_add, true, "", "aim")
+	total += _plus(steps, Status.display_name("rally"), enemy.get_status("rally"), true, "", "rally")
+	total += _plus(steps, Status.display_name("breath"), enemy.get_status("breath"), true, "", "breath")
+	return total
+
+
 func _weapon_damage(attacker: Combatant, target: Combatant, card: CardData, steps = null) -> int:
 	var amount: int = attacker.weapon_stat("damage")
 	var total:= 0
@@ -8987,6 +9031,9 @@ func _attack_damage(attacker: Combatant, target: Combatant, base: int, vulnerabl
 			amount += _plus(steps, L.t("egg.calc.despair"), -DragonEgg.DESPAIR)
 	else:
 		amount += attacker.bonus_damage
+		# 相手の団（ゴースト）：自分の団と同じく、写しの傭兵の特性・効果・装備・状態の上乗せも入れる
+		if card != null and base > 0:
+			amount += _ghost_merc_damage(attacker, target, card, steps)
 
 	if attacker is Enemy and attacker.traits.has("pack"):
 		var kinds: Array = [attacker.type_id] + attacker.traits.get("pack_with", [])

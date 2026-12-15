@@ -991,10 +991,13 @@ func _upper_content() -> Dictionary:
 	if combatant is Enemy:
 		title = L.t("cv.zone.intents", { "name": shown })
 		var battle:= Paths.battle_of(self)
-		if battle != null and "ghost_cards" in battle and battle.ghost_cards != null:
-			picture = battle.ghost_cards.faces_of(combatant)
-			for line in battle.ghost_cards.lines_of(combatant):
-				lines.append(line)
+		# 相手の団（ゴースト）：文は出さず、使う札をそのまま大きく並べる
+		if battle != null and "ghost_cards" in battle and battle.ghost_cards != null and not Array(battle.ghost_cards.tags.get(combatant, [])).is_empty():
+			var ghost_cards = battle.ghost_cards
+			var who:= combatant
+			var make:= func(width: float) -> Control:
+				return ghost_cards.faces_of(who, width, 300.0)
+			return { "picture": null, "picture_for": make, "title": title, "sub": "", "text": "", "breakdown": PackedStringArray(), "terms": [] }
 		for part in last_intent_parts:
 			var part_title:= String(part.get("title", ""))
 			var part_text:= String(part.get("text", ""))
