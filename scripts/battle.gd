@@ -17536,15 +17536,16 @@ func _show_tooltip_now(target: Control, text: String, below: bool = false, name_
 		text = target.get_meta("brief", UI.brief_text(text)) if is_instance_valid(target) else UI.brief_text(text)
 
 		if is_instance_valid(target) and target.has_meta("skill_of"):
-			var first_line:= skill_breakdown_text(target.get_meta("skill_of"), target.get_meta("skill_slot", "")).get_slice("\n", 0)
-			if first_line != "" and Equipment.skill(target.get_meta("skill_of").slot_item(_skill_slot(target.get_meta("skill_of"), target.get_meta("skill_slot", "")))).has("damage"):
-				text = "%s\n%s" % [text, first_line.get_slice(L.t("battle.fc.paren_open"), 0)]
+			# ダメージの技は、いまの数字の計算（基本・★・筋力などの内訳）も出す
+			var whole:= skill_breakdown_text(target.get_meta("skill_of"), target.get_meta("skill_slot", ""))
+			if whole != "" and Equipment.skill(target.get_meta("skill_of").slot_item(_skill_slot(target.get_meta("skill_of"), target.get_meta("skill_slot", "")))).has("damage"):
+				text = "%s\n%s" % [text, whole]
 
 	elif is_instance_valid(target) and target.has_meta("skill_of"):
 		# 装備の技は、効果の説明だけ（ダメージの技は、いまの数字の1行だけ足す）
-		var first_line:= skill_breakdown_text(target.get_meta("skill_of"), target.get_meta("skill_slot", "")).get_slice("\n", 0)
-		if first_line != "" and Equipment.skill(target.get_meta("skill_of").slot_item(_skill_slot(target.get_meta("skill_of"), target.get_meta("skill_slot", "")))).has("damage"):
-			text = "%s\n%s" % [text, first_line.get_slice(L.t("battle.fc.paren_open"), 0)]
+		var whole:= skill_breakdown_text(target.get_meta("skill_of"), target.get_meta("skill_slot", ""))
+		if whole != "" and Equipment.skill(target.get_meta("skill_of").slot_item(_skill_slot(target.get_meta("skill_of"), target.get_meta("skill_slot", "")))).has("damage"):
+			text = "%s\n%s" % [text, whole]
 
 	tooltip_plain = text
 
