@@ -284,7 +284,7 @@ func _member_rows(face: Panel, team_view: Dictionary, top: float, hp_bar: bool, 
 		row.name = "Member%d" % i
 		UI2.add(face, row, 10, y, 280, row_h - 4)
 		var size:= row_h - 10
-		UI2.add(row, UI2.portrait(UI2.merc_portrait_key(merc), size), 4, 3, size, size)
+		UI2.add(row, UI2.merc_face(merc, size), 4, 3, size, size)
 		var name_label:= UI2.label(MercTypes.shown_name(merc.display_name), 16, UI2.CREAM)
 		UI2.add(row, name_label, size + 12, 2, 120, 22)
 		var job:= UI2.label(merc.job_name if hp_bar else "%s・HP %d" % [merc.job_name, merc.max_hp * mult], 12, UI2.CREAM_DIM)
@@ -404,6 +404,17 @@ func _bold(label: Label, color: Color) -> Label:
 	return label
 
 
+# 一覧の顔のための傭兵（作り直しは重いので、中身が同じなら使い回す）
+static var _merc_cache:= {}
+
+
+func _cached_merc(member: Dictionary) -> Merc:
+	var key:= hash(member.get("pack", member))
+	if not _merc_cache.has(key):
+		_merc_cache[key] = BetData.merc_of(member)
+	return _merc_cache[key]
+
+
 func _sorted_teams(list: Array) -> Array:
 	var sorted:= list.duplicate()
 	match team_sort:
@@ -493,10 +504,10 @@ func _team_row(team_view: Dictionary, picked: bool, for_page: String, scroll: Sc
 	name_label.clip_text = true
 	UI2.add(row, name_label, 22, 2, 270, 28)
 	UI2.add(row, UI2.label(L.t("ui2.bet.origin_of", { "name": Origins.origin_name(String(team_view["origin"])) }), 12, UI2.INK_DIM), 22, 30, 270, 18)
-	var keys:= _member_keys(team_view).slice(0, 6)
-	var face:= 38.0 if keys.size() <= 5 else 32.0
-	var faces_w:= keys.size() * face + maxf(keys.size() - 1, 0) * 4.0
-	_portrait_row(row, keys, 300.0 + faces_w / 2.0, (h - face) / 2.0 - 1.0, face, 4)
+	var members: Array = Array(team_view.get("members", [])).slice(0, 6)
+	var face:= 40.0 if members.size() <= 5 else 34.0
+	for k in members.size():
+		UI2.add(row, UI2.merc_face(_cached_merc(members[k]), face), 300.0 + k * (face + 4.0), (h - face) / 2.0 - 1.0, face, face)
 	var badge:= UI2.panel(Color("#2a1a10"), Color(UI2.GOLD, 0.5), 1, 4)
 	UI2.add(row, badge, 522, 9, 92, 34)
 	UI2.add(badge, _bold(UI2.label(L.t("ui2.teams.level", { "n": team_view["difficulty"] }), 15, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER), UI2.GOLD_TEXT), 0, 5, 92, 24)

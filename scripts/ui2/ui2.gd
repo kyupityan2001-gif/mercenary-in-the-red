@@ -313,6 +313,46 @@ static func portrait_path(key: String, badge: bool = true) -> String:
 	return ART + "portraits/portrait_%s%s.png" % [key, "" if badge else "_nobadge"]
 
 
+# ゲームの中の傭兵の絵（戦闘と同じ絵）の、頭と肩のあたりを四角く切り出した顔
+static var _face_cache:= {}
+
+
+static func merc_face(merc: Merc, size: float) -> Control:
+	var frame:= Panel.new()
+	frame.custom_minimum_size = Vector2(size, size)
+	frame.size = Vector2(size, size)
+	frame.clip_contents = true
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style:= StyleBoxFlat.new()
+	style.bg_color = Color("#3a2b20")
+	style.border_color = Color(GOLD, 0.55)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(int(size / 2.0))
+	frame.add_theme_stylebox_override("panel", style)
+	var texture: Texture2D = merc.image if merc != null else null
+	if texture == null:
+		return frame
+	var key:= texture.resource_path if texture.resource_path != "" else str(texture.get_instance_id())
+	var atlas: AtlasTexture = _face_cache.get(key)
+	if atlas == null:
+		var whole:= texture.get_size()
+		var side:= minf(whole.x * 0.62, whole.y)
+		atlas = AtlasTexture.new()
+		atlas.atlas = texture
+		atlas.region = Rect2((whole.x - side) / 2.0, whole.y * 0.02, side, side)
+		_face_cache[key] = atlas
+	var face:= TextureRect.new()
+	face.texture = atlas
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	face.modulate = merc.portrait_tint()
+	frame.add_child(face)
+	face.position = Vector2(1, 1)
+	face.size = Vector2(size - 2, size - 2)
+	return frame
+
+
 static func portrait(key: String, size: float, badge: bool = true) -> TextureRect:
 	var node:= picture(portrait_path(key, badge), TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
 	node.custom_minimum_size = Vector2(size, size)
