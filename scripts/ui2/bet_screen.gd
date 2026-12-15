@@ -35,6 +35,32 @@ func _ready() -> void:
 		var phase:= String(BetData.run().get("phase", "opponent"))
 		page = { "opponent": "opponent", "boon": "boon", "done": "result", "arena": "arena" }.get(phase, "opponent")
 	show_page(page)
+	# 試合の途中で再読み込みした：そのまま試合の続きへ（記録した手を打ち直して、直前の所に戻る）
+	if page == "arena" and BetFight.is_live():
+		_resume_fight.call_deferred()
+	else:
+		_arrival_sound()
+
+
+# 試合から戻ったとき：勝ちは賞金の金貨の音（ボーナスがあれば重ねて）、負けは沈んだ音。旅の終わりは拍手
+func _arrival_sound() -> void:
+	if said == "" or not BetData.in_run():
+		return
+	var results: Array = BetData.run().get("results", [])
+	if page == "result":
+		Sfx.play("honor_fanfare" if BetData.wins() >= int(BetData.cfg("win_cap", 12)) else "bell")
+		Sfx.play_later("applause", 0.6)
+	elif not results.is_empty() and bool(results[-1]):
+		Sfx.play("bet_coins")
+		if BetData.run().has("bonus"):
+			Sfx.play_later("chest", 1.2)
+	elif not results.is_empty():
+		Sfx.play("deny")
+
+
+func _resume_fight() -> void:
+	if not BetFight.start(BetData.run().get("opponent", {}), get_tree()):
+		BetFight.end_live()
 
 
 func show_page(name_of_page: String) -> void:
@@ -239,6 +265,7 @@ func _build_party() -> void:
 		left.name = "PrevTeams"
 		left.disabled = team_at <= 0
 		left.pressed.connect(func():
+			Sfx.play("tab")
 			team_at = maxi(0, team_at - 3)
 			show_page("party"))
 		UI2.add(board, left, 10, 190, 48, 80)
@@ -246,9 +273,14 @@ func _build_party() -> void:
 		right.name = "NextTeams"
 		right.disabled = team_at + 3 >= team_list.size()
 		right.pressed.connect(func():
+			Sfx.play("tab")
 			team_at = mini(team_at + 3, maxi(team_list.size() - 3, 0))
 			show_page("party"))
 		UI2.add(board, right, 848, 190, 48, 80)
+	var spare:= UI2.button(L.t("ui2.bet.spare_pick"), "gold", 15)
+	spare.name = "SparePick"
+	spare.pressed.connect(open_spare_teams)
+	UI2.add(board, spare, 640, 18, 250, 40)
 	_receptionist_and_line(said if said != "" else L.t("ui2.bet.line_party", { "fee": BetData.cfg("entry_fee", 100) }))
 	_party_band()
 	_party_column()
@@ -376,8 +408,12 @@ func _party_column() -> void:
 		row.pressed.connect(func():
 			if id in chosen_relics:
 				chosen_relics.erase(id)
+				Sfx.play("toggle_off")
 			elif chosen_relics.size() < relic_max:
 				chosen_relics.append(id)
+				Sfx.play("toggle_on")
+			else:
+				Sfx.play("deny")
 			show_page("party"))
 		y += 34
 	UI2.add(face, UI2.label(L.t("ui2.bet.relics_note"), 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 596, 300, 18)
@@ -393,6 +429,7 @@ func _enter_button(parent: Node, team_view: Dictionary, x: float, y: float, w: f
 		enter.tooltip_text = L.t("ui2.bet.short_gold")
 	enter.pressed.connect(func():
 		if BetData.enter(team_view, chosen_relics):
+			Sfx.play("buy")
 			chosen_offer = 1
 			show_page("opponent"))
 	UI2.add(parent, enter, x, y, w, h)
@@ -613,6 +650,42 @@ func open_ranking(week: String = "this_week") -> void:
 	UI2.add(win, UI2.label(L.t("ui2.bet.rank_click"), 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 640, 1000, 20)
 
 
+# 仮の傭兵団から、自分の団を選ぶ（選んだ団は、遠征の記録の団と同じく「出す団」の一覧に並ぶ）
+func open_spare_teams() -> void:
+	var win:= _open_overlay(130, 20, 1020, 680, L.t("ui2.bet.spare_head"))
+	UI2.add(win, UI2.label(L.t("ui2.bet.spare_note"), 13, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 52, 1020, 22)
+	var teams:= BetData.spare_teams()
+	var have: Dictionary = BetData.data.get("made_teams", {})
+	for i in teams.size():
+		var view: Dictionary = teams[i]
+		var col:= i % 2
+		var row:= i / 2
+		var x:= 24.0 + col * 492.0
+		var y:= 82.0 + row * 82.0
+		var card:= UI2.panel(Color(UI2.DARK, 0.9), Color(UI2.GOLD, 0.5), 1, 4)
+		card.name = "Spare%d" % i
+		UI2.add(win, card, x, y, 480, 76)
+		UI2.add(card, UI2.label(String(view.get("name", "")), 16, UI2.CREAM), 10, 4, 300, 24)
+		var sub:= L.t("ui2.bet.owner", { "name": view.get("owner", "") })
+		UI2.add(card, UI2.label(sub, 12, UI2.CREAM_DIM), 10, 28, 300, 18)
+		_portrait_row(card, view.get("members", []).map(func(m): return UI2.portrait_key(String(m.get("type_id", "")))), 150, 46, 26, 3)
+		var taken: bool = have.has("k" + String(view.get("id", "")))
+		var pick:= UI2.button(L.t("ui2.bet.spare_taken" if taken else "ui2.bet.spare_take"), "dark" if taken else "red", 14)
+		pick.name = "SpareTake%d" % i
+		pick.pressed.connect(func():
+			var id:= BetData.adopt_team(view)
+			Sfx.play("hire")
+			chosen_team = id
+			chosen_relics = []
+			var listed:= BetData.teams()
+			for k in listed.size():
+				if listed[k]["id"] == id:
+					team_at = maxi(k - 1, 0)
+			close_overlay()
+			show_page("party"))
+		UI2.add(card, pick, 350, 18, 118, 40)
+
+
 func _my_rank_row() -> Array:
 	var best:= 0
 	var best_team: Dictionary = {}
@@ -688,6 +761,8 @@ func _build_opponent() -> void:
 			"difficulty": opp.get("difficulty", 0), "strength": opp.get("strength", "even"), "keys": keys, "pay": opp.get("pay", 0), "rank": opp.get("rank_badge", "") }
 		var poster:= _poster(board, poster_data, 30 + i * 296, 58, 262, 370, [-3.0, 1.5, -1.5][i % 3], i == chosen_offer, false)
 		UI2.hit_area(poster, 0, 0, 262, 370, func():
+			if chosen_offer != i:
+				Sfx.play("flip")
 			chosen_offer = i
 			show_page("opponent")).name = "Offer%d" % i
 	var opp_now: Dictionary = opps[chosen_offer]
@@ -703,6 +778,7 @@ func _build_opponent() -> void:
 		BetData.run()["opponent"] = opp_now
 		BetData.run()["phase"] = "arena"
 		BetData.save()
+		Sfx.play("march")
 		show_page("arena"))
 	UI2.add(face, fight, 10, 618, 280, 50)
 
@@ -824,6 +900,8 @@ func _build_boon() -> void:
 	for i in offers.size():
 		var poster:= _boon_poster(board, offers[i], 30 + i * 296, 58, 262, 370, [-2.0, 1.5, -1.0][i % 3], i == chosen_offer)
 		UI2.hit_area(poster, 0, 0, 262, 370, func():
+			if chosen_offer != i:
+				Sfx.play("flip")
 			chosen_offer = i
 			show_page("boon")).name = "Boon%d" % i
 	var medium:= BetData.boon_medium_now()
@@ -838,6 +916,7 @@ func _build_boon() -> void:
 			boon.erase("targets")
 			boon.erase("keys")
 			BetData.take_boon(boon)
+			Sfx.play("supply_rare")
 		chosen_offer = 1
 		show_page("opponent"))
 	UI2.add(face, take, 10, 618, 280, 50)
@@ -924,6 +1003,7 @@ func _build_arena() -> void:
 	var fight:= UI2.button(L.t("ui2.bet.fight_now"), "red", 19)
 	fight.name = "StartFight"
 	fight.pressed.connect(func():
+		Sfx.play("bell")
 		if not BetFight.start(opp, get_tree()):
 			fight.disabled = true)
 	UI2.add(panel, fight, 190, 158, 220, 52)
@@ -984,6 +1064,7 @@ func _build_result() -> void:
 
 func _open_overlay(x: float, y: float, w: float, h: float, title: String) -> Panel:
 	close_overlay()
+	Sfx.play("open")
 	overlay = Control.new()
 	overlay.name = "Overlay"
 	add_child(overlay)
@@ -1007,6 +1088,7 @@ func _open_overlay(x: float, y: float, w: float, h: float, title: String) -> Pan
 
 func close_overlay() -> void:
 	if overlay != null and is_instance_valid(overlay):
+		Sfx.play("close")
 		overlay.queue_free()
 	overlay = null
 

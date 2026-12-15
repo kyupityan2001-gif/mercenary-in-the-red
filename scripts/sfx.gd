@@ -66,6 +66,12 @@ const SOUNDS:= {
 	"applause": ["ui_applause", -4.0, 1.0],
 	"honor_fanfare": ["ui_honor_fanfare", -2.0, 1.0],
 	"flip": ["ui_flip", -4.0, 1.0],
+
+	# 賭け試合
+	"bet_coins": ["ui_bet_coins", -3.0, 1.0],
+	"bet_win": ["ui_bet_win", -2.0, 1.0],
+	"bet_lose": ["defeat", -5.0, 1.0],
+	"bet_hurt": ["hurt", -5.0, 0.9],
 }
 
 const CLICK_YIELD_MS:= 60

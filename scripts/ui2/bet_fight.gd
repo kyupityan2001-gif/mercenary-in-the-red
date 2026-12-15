@@ -19,7 +19,16 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 	if team_view.is_empty() or theirs.is_empty():
 		return false
 	var foes:= FriendData.mirror_members(theirs)
+	# 試合の途中で再読み込みしたとき：試合を始めたときの乱数の種と、それからの手の記録を残しておき、
+	# 同じ種で同じ手を打ち直して、再読み込みの直前と同じ所に戻す（結果が変わらないように）
+	var resume:= is_live()
+	var kept_seed: Variant = Vault.read(BattleSeed.path) if resume else null
+	var kept_moves: Variant = Vault.read(BattleSeed.moves_path) if resume else null
 	Battle.new_run(String(team_view["origin"]), int(team_view["difficulty"]))
+	if kept_seed is Dictionary:
+		Vault.write(BattleSeed.path, kept_seed)
+		if kept_moves is Dictionary:
+			Vault.write(BattleSeed.moves_path, kept_moves)
 	var mult:= hp_mult()
 	var party: Array[Merc] = []
 	var members: Array = team_view.get("members", [])
@@ -45,9 +54,20 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 	Run.camp_state = {}
 	Run.place = "battle"
 	BetData.run()["phase"] = "arena"
+	BetData.run()["live"] = String(theirs["id"])
 	BetData.save()
 	SceneSwap.go(tree, UI.BATTLE_SCENE)
 	return true
+
+
+# 試合の途中（始めたが、まだ結果を書いていない）か
+static func is_live() -> bool:
+	return BetData.in_run() and String(BetData.run().get("live", "")) != "" and String(BetData.run().get("phase", "")) == "arena"
+
+
+static func end_live() -> void:
+	if BetData.in_run():
+		BetData.run().erase("live")
 
 
 # 友人戦：友人の団（団の写しコードから読んだもの）と戦う。相手は山札・手札を持つゴースト（GhostDeck）。
@@ -129,6 +149,8 @@ static func setup_foes(enemies: Array, info: Dictionary, members: Array = []) ->
 
 # 戦闘画面の背景を試合場にする（見出しは stage_text）
 static func dress_battle(battle: Control, background: Control, info: Dictionary) -> void:
+	# 試合の始まりの鐘（友人戦も同じ）
+	Sfx.play_later("bell", 0.4)
 	var stage_info:= BetData.arena_stage(int(info.get("wins", 0)))
 	var art:= UI2.picture(UI2.ART + "arena/%s_fight.png" % stage_info.get("bg", "arena_stage1"), TextureRect.STRETCH_KEEP_ASPECT_COVERED)
 	art.name = "ArenaBackdrop"
@@ -162,6 +184,7 @@ static func finish(battle: Node, won: bool, info: Dictionary) -> void:
 		FriendData.note_fight(FriendData.data.get("mine", {}), FriendData.foe, won, int(battle.turn_number), my_hp, their_hp)
 		BetData.last_line = L.t("ui2.friend.line_won" if won else "ui2.friend.line_lost")
 	else:
+		end_live()
 		BetData.store_party(states)
 		after_fight(won, int(info.get("pay", 0)), bool(battle.escaped))
 	SaveGame.erase()
@@ -178,6 +201,7 @@ static func finish(battle: Node, won: bool, info: Dictionary) -> void:
 
 # 結果を記録して、受付嬢の台詞を用意する
 static func after_fight(won: bool, pay: int, forfeit: bool = false) -> void:
+	end_live()
 	BetData.note_result(won, pay)
 	# 勝ち：20%、負け：全回復、降参：回復なし（bet.heal_on_*）。降参は負けとして数える
 	BetData.recover_between("win" if won else ("forfeit" if forfeit else "loss"))

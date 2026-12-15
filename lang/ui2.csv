@@ -269,3 +269,11 @@ ui2.drag.part_block,"ブロック−{n}",Block −{n}
 ui2.drag.part_armor,"装甲−{n}",Armor −{n}
 ui2.drag.part_hp,"HP−{n}",HP −{n}
 ui2.ghost.gear_tag,技・{name},Gear: {name}
+ui2.bet.exhausted_all,"疲れ切った: 団の全員が HP を {n} 失った","Worn Out: the whole company lost {n} HP"
+ui2.ghost.exhausted_all,"相手の団が疲れ切った: 相手の全員が HP を {n} 失った","The opposing company is worn out: all of them lost {n} HP"
+ui2.bet.exhausted_tip,"疲れ切った\nデッキの疲労が {fatigue}／{total}枚（{percent}% 以上）。\n疲労を引くたびに、団の全員が HP を {n} 失う。混ぜ直すたびに {grow} 増える。\n疲労が半分を割れば戻る。相手の団も同じ。","Worn Out\nFatigue in the deck: {fatigue}/{total} ({percent}% or more).\nEach Fatigue drawn costs every merc {n} HP. Grows by {grow} with each reshuffle.\nEnds when Fatigue drops below half. The opposing company follows the same rule."
+ui2.bet.spare_pick,仮の傭兵団から選ぶ,Pick a Stand-in Company
+ui2.bet.spare_head,仮の傭兵団,Stand-in Companies
+ui2.bet.spare_note,選んだ団は「出す団」の一覧に加わる。,The company you pick joins your list of companies to enter.
+ui2.bet.spare_take,この団にする,Use This
+ui2.bet.spare_taken,選択済み,Added

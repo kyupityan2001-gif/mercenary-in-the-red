@@ -230,6 +230,30 @@ static func make_test_team() -> void:
 	save()
 
 
+# 仮の傭兵団（data/ui2/mock_teams の団と、手で写した団）を、自分が試合に出せる団に加える。
+# 加えた団の id を返す（もう加えてあれば、その id）
+static func adopt_team(view: Dictionary) -> String:
+	ensure()
+	var id:= "k" + String(view.get("id", ""))
+	var made: Dictionary = data.get("made_teams", {})
+	if not made.has(id):
+		made[id] = { "origin": view.get("origin", "survivors"), "difficulty": int(view.get("difficulty", 0)), "survivors": view.get("members", []).duplicate(true),
+			"supplies": view.get("relics", []).duplicate(), "gold": 0, "fallen": [], "ended": Records.today(), "squares": 0, "cleared": true, "sample": view.get("id", "") }
+		data["made_teams"] = made
+		var state: Dictionary = data["teams"].get(id, {})
+		state["name"] = view.get("name", "")
+		state["owner"] = view.get("owner", "")
+		state["hitokoto"] = view.get("hitokoto", "")
+		data["teams"][id] = state
+		save()
+	return id
+
+
+# 選べる仮の傭兵団の一覧
+static func spare_teams() -> Array:
+	return MockTeams.all() + SampleTeams.list()
+
+
 static func _type_of_portrait(portrait: String) -> String:
 	for type_id in UI2.PORTRAIT_OF:
 		if UI2.PORTRAIT_OF[type_id] == portrait:

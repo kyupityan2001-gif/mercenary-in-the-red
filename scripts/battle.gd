@@ -2886,13 +2886,40 @@ func _exhaust_hurt() -> void:
 	var living:= _living_mercs()
 	if living.is_empty() or battle_over:
 		return
-	var merc: Merc = living[0]
-	merc.hit_at_one = merc.hp == 1
-	merc.hp = maxi(merc.hp - lost, 0)
-	_log(L.t("battle.log.exhausted_hurt", { "name": MercTypes.shown_name(merc.display_name), "n": lost }), "", merc.hp <= 0)
-	if Effects.enabled and fx != null and _view_of(merc) != null:
-		fx.float_text(_view_of(merc).body.get_global_rect().get_center() - Vector2(0, 40), "-%d" % lost, Color(0.85, 0.6, 1.0), 26)
-	if merc.hp <= 0:
+	# 賭け試合・友人戦：疲れ切ったら団の全員が HP を失う（長い試合でも決着がつくように）
+	var hurt: Array = living.duplicate() if contract.has("bet2") else [living[0]]
+	var fell:= false
+	for merc in hurt:
+		merc.hit_at_one = merc.hp == 1
+		merc.hp = maxi(merc.hp - lost, 0)
+		fell = fell or merc.hp <= 0
+		if Effects.enabled and fx != null and _view_of(merc) != null:
+			fx.float_text(_view_of(merc).body.get_global_rect().get_center() - Vector2(0, 40), "-%d" % lost, Color(0.85, 0.6, 1.0), 26)
+	if hurt.size() > 1:
+		Sfx.play("bet_hurt")
+		_log(L.t("ui2.bet.exhausted_all", { "n": lost }), "", fell)
+	else:
+		_log(L.t("battle.log.exhausted_hurt", { "name": MercTypes.shown_name(hurt[0].display_name), "n": lost }), "", fell)
+	if fell:
+		_resolve_deaths()
+
+
+# 相手の団（ゴースト）が疲れ切っていたら、相手の全員が HP を失う（自分の団と同じ量）
+func ghost_exhaust_hurt(piles: CardPiles) -> void:
+	var lost:= piles.exhaust_pending
+	piles.exhaust_pending = 0
+	if lost <= 0 or battle_over:
+		return
+	var fell:= false
+	for enemy in _living_enemies():
+		enemy.hp = maxi(enemy.hp - lost, 0)
+		fell = fell or enemy.hp <= 0
+		var view: Control = enemy_views[enemies.find(enemy)] if enemies.find(enemy) < enemy_views.size() else null
+		if Effects.enabled and fx != null and view != null and is_instance_valid(view):
+			fx.float_text(view.body.get_global_rect().get_center() - Vector2(0, 40), "-%d" % lost, Color(0.85, 0.6, 1.0), 26)
+	Sfx.play("bet_hurt")
+	_log(L.t("ui2.ghost.exhausted_all", { "n": lost }), "", fell)
+	if fell:
 		_resolve_deaths()
 
 
@@ -2963,6 +2990,7 @@ func _draw_cards_inner(count: int, side: Object = self) -> void:
 # 相手の団（ゴースト）が札を引く。引く・混ぜ直す・疲労は、自分の団と同じ処理
 func ghost_draw(piles: CardPiles, count: int) -> void:
 	_draw_cards_inner(count, piles)
+	ghost_exhaust_hurt(piles)
 
 
 # 賭け試合・友人戦の相手の団（団の写し）の傭兵か
@@ -9557,7 +9585,21 @@ func _incoming_damage() -> Dictionary:
 	var real_mercs: Array[Merc] = mercs
 	mercs = mercs.duplicate()
 	var moved_any:= false
-	for enemy in enemies:
+	# 賭け試合・友人戦の相手（ゴースト）が1ターンに札を何枚も使うときは、札ごとに1回ずつ数える
+	var steps: Array = []
+	for one in enemies:
+		if _ghost_multi(one):
+			for k in range(one.turn_index, one.pattern.size()):
+				steps.append([one, k])
+		else:
+			steps.append([one, -1])
+	var kept_index:= {}
+	for step in steps:
+		var enemy: Enemy = step[0]
+		if int(step[1]) >= 0:
+			if not kept_index.has(enemy):
+				kept_index[enemy] = enemy.turn_index
+			enemy.turn_index = int(step[1])
 
 		if enemy.is_dead() or enemy.get_status("poison") >= enemy.hp:
 			continue
@@ -9787,6 +9829,8 @@ func _incoming_damage() -> Dictionary:
 
 		_sim_line(sim)
 		_sim_gear_armor(sim)
+	for one in kept_index:
+		one.turn_index = kept_index[one]
 	for merc in sim:
 		if sim[merc]["gritted"] and sim[merc]["hp"] > 0:
 			forecast_grit[merc] = sim[merc]["hp"]
@@ -12440,6 +12484,13 @@ func _check_battle_end() -> void:
 
 	if _crew().is_empty() or _fallen_keystone() != null or duel_downed:
 		_finish_battle(false)
+	elif contract.has("bet2") and _living_enemies().is_empty():
+		# 賭け試合・友人戦：相手が全滅しても、同じ動きの中でこちらも全滅したら挑んだ側（自分）の負け。
+		# 動きが最後まで終わってから（次のフレームで）もう一度確かめて決める
+		if not bet_end_pending:
+			bet_end_pending = true
+			input_locked = true
+			_bet_end_later.call_deferred()
 	elif _living_enemies().is_empty() or _leader_fallen():
 		if contract.get("gate", "") == "serpent" and not belly:
 
@@ -12461,6 +12512,19 @@ func _check_battle_end() -> void:
 
 
 
+
+
+var bet_end_pending:= false
+
+
+func _bet_end_later() -> void:
+	await get_tree().process_frame
+	if battle_over:
+		return
+	_resolve_deaths()
+	if battle_over:
+		return
+	_finish_battle(not _crew().is_empty())
 
 
 var swallow_layer: Control = null
@@ -13123,6 +13187,12 @@ func _finish_battle(won: bool) -> void:
 	# 酒場の賭け試合（管理者モードの試作）：結果を記録して賭け試合の画面へ戻る
 	if contract.has("bet2"):
 		Music.duck(self)
+		# 勝ち：明るい勝利の音と歓声。負け：沈んだ音
+		if won:
+			Sfx.play("bet_win")
+			Sfx.play_later("applause", 0.5)
+		else:
+			Sfx.play("bet_lose")
 		BetFight.finish(self, won, contract["bet2"])
 		return
 
@@ -17771,7 +17841,7 @@ func _refresh_ui() -> void:
 		exhaust_label.visible = is_exhausted() and not battle_over
 		if exhaust_label.visible:
 			var exhaust_share:= fatigue_share()
-			exhaust_label.tooltip_text = L.t("battle.exhausted.tip", { "fatigue": exhaust_share.x, "total": exhaust_share.y, "percent": EXHAUST_PERCENT, "n": exhaust_amount(), "grow": EXHAUST_GROW })
+			exhaust_label.tooltip_text = L.t("ui2.bet.exhausted_tip" if contract.has("bet2") else "battle.exhausted.tip", { "fatigue": exhaust_share.x, "total": exhaust_share.y, "percent": EXHAUST_PERCENT, "n": exhaust_amount(), "grow": EXHAUST_GROW })
 
 	(draw_label.get_child(1) as Label).add_theme_color_override("font_color", Color(1.0, 0.6, 0.35) if draw_pile.size() < HAND_SIZE else Color.WHITE)
 	draw_label.tooltip_text = L.t("battle.ui.draw_tip", { "v1": (L.t("battle.ui.draw_low") if draw_pile.size() < HAND_SIZE else "") })
