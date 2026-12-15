@@ -498,9 +498,10 @@ func reveal(enemy: Object) -> void:
 	var list: Array = tags.get(enemy, [])
 	if list.is_empty():
 		return
-	var tag: Control = list.pop_front()
-	if not is_instance_valid(tag):
+	var popped: Variant = list.pop_front()
+	if not is_instance_valid(popped):
 		return
+	var tag: Control = popped
 	if tag.has_meta("struck"):
 		tag.queue_free()
 		return
