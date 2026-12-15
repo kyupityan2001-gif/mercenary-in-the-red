@@ -54,8 +54,6 @@ func _arrival_sound() -> void:
 		Sfx.play("bet_coins")
 		if BetData.run().has("bonus"):
 			Sfx.play_later("chest", 1.2)
-	elif not results.is_empty():
-		Sfx.play("deny")
 
 
 func _resume_fight() -> void:
@@ -1003,7 +1001,6 @@ func _build_arena() -> void:
 	var fight:= UI2.button(L.t("ui2.bet.fight_now"), "red", 19)
 	fight.name = "StartFight"
 	fight.pressed.connect(func():
-		Sfx.play("bell")
 		if not BetFight.start(opp, get_tree()):
 			fight.disabled = true)
 	UI2.add(panel, fight, 190, 158, 220, 52)
