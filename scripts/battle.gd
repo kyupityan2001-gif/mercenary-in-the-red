@@ -1879,7 +1879,11 @@ func _toughest(living: Array) -> Merc:
 
 func _sturdy_of(who: Combatant) -> int:
 	if who is Enemy:
-		return who.sturdy() + int(ghost_sturdy.get(who, 0))
+		var foe_sturdy:= 0
+		if _ghost_foe(who):
+			var foes:= _ghost_living()
+			foe_sturdy = _foe_stat("sturdy_all") + (_foe_stat("sturdy_front") if not foes.is_empty() and foes[0] == who else 0)
+		return who.sturdy() + int(ghost_sturdy.get(who, 0)) + foe_sturdy
 	if who is Merc:
 		var front: bool = not _living_mercs().is_empty() and _living_mercs()[0] == who
 
@@ -2387,6 +2391,7 @@ func _ghost_start_statuses() -> void:
 		if allies_strength > 0:
 			for other in pairs:
 				(other[0] as Enemy).add_status("strength", allies_strength)
+	_ghost_supply_start(pairs)
 
 
 func _start_battle() -> void:
@@ -2561,6 +2566,7 @@ func _ghost_deal() -> void:
 		ghost_deck = GhostDeck.make(self, members, enemies.slice(0, members.size()))
 		_ghost_start_statuses()
 	if ghost_deck != null:
+		_ghost_supply_turn()
 		# 本当の手札から、この番に使う札を決める
 		ghost_deck.begin_turn(_living_mercs())
 		for enemy in ghost_deck.owners:
@@ -3043,6 +3049,249 @@ func ghost_draw(piles: CardPiles, count: int) -> void:
 
 
 # 賭け試合・友人戦の相手の団（団の写し）の傭兵か
+# ── 相手の団（ゴースト）の備品 ──
+# 賭け試合・友人戦の相手の団が持っている備品。自分の団の備品（Run.supplies）と同じ数字を、相手の側で使う
+func _foe_supplies() -> Array:
+	if not contract.has("bet2"):
+		return []
+	return Array(contract["bet2"].get("foe_supplies", [])).filter(func(id): return Supplies.SUPPLIES.has(String(id)))
+
+
+func _foe_stat(key: String) -> int:
+	var total:= 0
+	for id in _foe_supplies():
+		total += int(Supplies.SUPPLIES[id].get(key, 0))
+	return total
+
+
+func _foe_holder(key: String) -> String:
+	for id in _foe_supplies():
+		if Supplies.SUPPLIES[id].has(key):
+			return String(id)
+	return ""
+
+
+func _foe_party_stat(key: String) -> int:
+	var need:= 5 if key.begins_with("five_") else 4
+	return _foe_stat(key) if _ghost_living().size() >= need else 0
+
+
+func _foe_times(steps, key: String, active: bool, note: String, count: int = 1) -> float:
+	var per:= _foe_stat(key)
+	if per <= 0:
+		return 1.0
+	return _times(steps, L.t("ui2.ghost.supply", { "supply_name": Supplies.supply_name(_foe_holder(key)) }), 1.0 + per * count / 100.0, active, note, _foe_holder(key))
+
+
+# 写しの傭兵（相手の団）か
+func _is_shadow(who: Object) -> bool:
+	return ghost_deck != null and who is Merc and ghost_deck.shadows.values().has(who)
+
+
+# その側の備品の数字（自分の傭兵 → 自分の備品、相手の団 → 相手の備品）
+func _side_stat(who: Object, key: String) -> int:
+	if _is_shadow(who) or _ghost_foe(who):
+		return _foe_stat(key)
+	return Supplies.stat(key)
+
+
+# 相手の団：戦闘の始めの備品（装甲・ブロック・状態・柵）
+func _ghost_supply_start(pairs: Array) -> void:
+	if _foe_supplies().is_empty():
+		return
+	var count:= pairs.size()
+	for pair in pairs:
+		var enemy: Enemy = pair[0]
+		var shadow: Merc = pair[1]
+		var armor_percent: int = _foe_stat("armor_percent") + (_foe_stat("shield_armor_percent") if shadow.line() == "盾" else 0)
+		if enemy.armor > 0 and armor_percent > 0:
+			enemy.armor += Supplies.part(enemy.armor, armor_percent)
+		if count >= 5:
+			enemy.armor += _foe_stat("five_start_armor")
+		enemy.base_armor = maxi(enemy.base_armor, enemy.armor)
+		enemy.block += Supplies.part(enemy.max_hp, _foe_stat("start_block_percent")) + _foe_stat("start_block_all") + (_foe_stat("four_start_block") if count >= 4 else 0)
+		if shadow.line() == "弓" and _foe_stat("bow_start_aim") > 0:
+			enemy.add_status("aim", _foe_stat("bow_start_aim"))
+		if shadow.line() == ROGUE_LINE and _foe_stat("rogue_start_dodge") > 0:
+			enemy.add_status("dodge", _foe_stat("rogue_start_dodge"))
+	if not pairs.is_empty():
+		var front: Enemy = pairs[0][0]
+		var rear: Enemy = pairs[-1][0]
+		if _foe_stat("front_thorns") > 0:
+			front.add_status("thorns", Supplies.THORNS_BY_TIER[clampi(int(front.tier) - 1, 0, Supplies.THORNS_BY_TIER.size() - 1)])
+		if _foe_stat("rear_dodge") > 0:
+			rear.add_status("dodge", _foe_stat("rear_dodge"))
+		# 不敗の盾など：先頭への最初の1回の攻撃を打ち消す（回避 1 と同じ働き）
+		if _foe_stat("front_negate") > 0:
+			front.add_status("dodge", 1)
+		# 火薬車など：自分の団の全員の足もとに、相手の火薬樽
+		if _foe_stat("start_barrels") > 0:
+			var packer: Enemy = front
+			for pair in pairs:
+				if (pair[1] as Merc).perk_stat("barrel_percent") > 0:
+					packer = pair[0]
+					break
+			var packer_shadow:= _ghost_shadow(packer)
+			var packing: int = 100 + (packer_shadow.perk_stat("barrel_percent") if packer_shadow != null else 0) + _foe_stat("barrel_percent_bonus")
+			var keg: int = roundi(_foe_stat("start_barrels") * packing / 100.0)
+			for merc in _living_mercs():
+				merc.barrel = { "damage": keg, "side": keg / 2, "owner": packer, "card": null, "name": Supplies.supply_name(_foe_holder("start_barrels")) }
+		if _foe_stat("start_fence_hp") > 0:
+			var builder: Enemy = front
+			for pair in pairs:
+				if (pair[1] as Merc).line() == ENGINEER_LINE:
+					builder = pair[0]
+					break
+			var shadow_b:= _ghost_shadow(builder)
+			var timber: int = roundi(_foe_stat("start_fence_hp") * (100 + _fence_hp_percent(shadow_b)) / 100.0) if shadow_b != null else _foe_stat("start_fence_hp")
+			_ghost_place_fence(builder, null, timber)
+	# 自分の団へ：始めの弱体・脆弱
+	for merc in _living_mercs():
+		if _foe_stat("start_weak") > 0:
+			merc.add_status("weak", _foe_stat("start_weak"))
+		if _foe_stat("human_start_weak") > 0:
+			merc.add_status("weak", _foe_stat("human_start_weak"))
+		if _foe_stat("start_vulnerable") > 0:
+			merc.add_status("vulnerable", _foe_stat("start_vulnerable"))
+	_log(L.t("ui2.ghost.supplies_start"))
+
+
+# 相手の団：番の始めの備品（先頭のブロック・装甲の戻り・先頭の HP 減り・ならず者の毒）
+func _ghost_supply_turn() -> void:
+	if _foe_supplies().is_empty():
+		return
+	_foe_watch()
+	var line:= _ghost_living()
+	if line.is_empty():
+		return
+	var front: Enemy = line[0]
+	if _foe_stat("front_turn_block_percent") > 0:
+		front.block += Supplies.part(front.max_hp, _foe_stat("front_turn_block_percent"))
+	if turn_number > 1 and _foe_stat("turn_armor_percent") > 0:
+		for enemy in line:
+			var top: int = maxi(enemy.base_armor, 0)
+			if top > 0:
+				enemy.armor = mini(enemy.armor + Supplies.part(top, _foe_stat("turn_armor_percent")), top)
+	if turn_number > 1 and _foe_stat("front_turn_hp_loss_percent") > 0:
+		front.hp = maxi(front.hp - Supplies.part(front.max_hp, _foe_stat("front_turn_hp_loss_percent")), mini(front.hp, 1))
+	if _foe_stat("rogue_turn_poison") > 0 and line.any(func(one): return _ghost_shadow(one) != null and _ghost_shadow(one).line() == ROGUE_LINE):
+		var targets:= _living_mercs()
+		if not targets.is_empty():
+			targets.pick_random().add_status("poison", _foe_stat("rogue_turn_poison"))
+
+
+# 相手の団の番の手札・エネルギーに足す備品（毎ターン・最初の番・太鼓）
+func foe_turn_draw() -> int:
+	return _foe_stat("turn_draw") + (_foe_stat("first_turn_draw") if turn_number <= 1 else 0)
+
+
+func foe_turn_energy() -> int:
+	var drum:= _foe_stat("drum_turns")
+	return _foe_stat("turn_energy") + (_foe_stat("first_turn_energy") if turn_number <= 1 else 0) + (1 if drum > 0 and turn_number % drum == 0 else 0)
+
+
+# 相手の団の攻撃にかかる備品の掛け算（自分の団の備品と同じ条件）
+func _foe_damage_factors(attacker: Enemy, target: Combatant, card: CardData, steps) -> Array:
+	var out: Array = []
+	if _foe_supplies().is_empty() or card == null:
+		return out
+	var shadow:= _ghost_shadow(attacker)
+	var line:= _ghost_living()
+	out.append(_foe_times(steps, "first_turn_damage_percent", turn_number <= 1, L.t("battle.calc.first_turn")))
+	if _foe_stat("damage_percent") > 0:
+		var dead: int = ghost_deck.owners.filter(func(one): return one.is_dead()).size()
+		var roll: int = mini(_foe_stat("damage_percent") + _foe_stat("fallen_damage_percent") * dead, Supplies.DAMAGE_CAP)
+		out.append(_times(steps, L.t("ui2.ghost.supply", { "supply_name": Supplies.supply_name(_foe_holder("damage_percent")) }), 1.0 + roll / 100.0, true, "", _foe_holder("damage_percent")))
+	if shadow != null and shadow.line() == "槍":
+		out.append(_foe_times(steps, "spear_damage_percent", true, ""))
+	if shadow != null:
+		out.append(_foe_times(steps, "reach2_damage_percent", _card_reach(card, shadow) == 2, L.t("battle.calc.reach2_card")))
+	out.append(_foe_times(steps, "armored_damage_percent", target != null and target.armor > 0, L.t("battle.calc.vs_armor_left")))
+	var empty_slots: int = maxi(Run.max_party() - ghost_deck.owners.size(), 0)
+	out.append(_foe_times(steps, "empty_slot_damage_percent", empty_slots > 0, L.t("battle.calc.under_cap"), maxi(empty_slots, 1)))
+	out.append(_foe_times(steps, "solo_percent", line.size() == 1, L.t("battle.calc.solo")))
+	var single: bool = card.hits <= 1
+	out.append(_foe_times(steps, "single_damage_percent", single, L.t("battle.calc.single_attack")))
+	out.append(_foe_times(steps, "first_single_percent", single and not ghost_attacks.has(attacker), L.t("battle.calc.first_single")))
+	if _foe_stat("first_attack_card_percent") > 0:
+		var oath:= L.t("ui2.ghost.supply", { "supply_name": Supplies.supply_name(_foe_holder("first_attack_card_percent")) })
+		if ghost_attacks.is_empty():
+			out.append(_times(steps, oath, 1.0 + _foe_stat("first_attack_card_percent") / 100.0, true, L.t("battle.calc.first_attack_card")))
+		else:
+			out.append(_times(steps, oath, 0.9, true, L.t("battle.calc.second_on")))
+	return out
+
+
+# 相手の団の攻撃に足す備品（5人いるときの最初の攻撃、ならず者の連撃の初撃）
+func _foe_damage_plus(attacker: Enemy, shadow: Merc, card: CardData, steps) -> int:
+	if _foe_supplies().is_empty() or card == null:
+		return 0
+	var total:= 0
+	if _foe_stat("five_first_attack_damage") > 0:
+		total += _plus(steps, L.t("ui2.ghost.supply", { "supply_name": Supplies.supply_name(_foe_holder("five_first_attack_damage")) }), _foe_stat("five_first_attack_damage"),
+			_ghost_living().size() >= 5 and ghost_attacks.is_empty(), L.t("battle.calc.first_attack_card"))
+	if shadow.line() == ROGUE_LINE and _foe_stat("rogue_multi_first") > 0:
+		total += _plus(steps, L.t("ui2.ghost.supply", { "supply_name": Supplies.supply_name(_foe_holder("rogue_multi_first")) }), _foe_stat("rogue_multi_first"),
+			card.hits >= 2 and current_hit <= 0, L.t("battle.calc.multi_first"))
+	return total
+
+
+# 相手の団の備品：札を使い終わったとき（3枚目で引く、ならず者の毒）
+var ghost_cards_turn:= 0
+var ghost_first_attackers: Array = []
+var ghost_dead_seen: Array = []
+var ghost_scrapped: Array = []
+var ghost_rogue_poisoned:= false
+
+
+func _foe_card_done(enemy: Enemy, card: CardData, target: Combatant) -> void:
+	if _foe_supplies().is_empty() or card == null:
+		return
+	ghost_cards_turn += 1
+	if ghost_cards_turn == 3 and _foe_stat("third_card_draw") > 0:
+		ghost_deck.next_extra_draw += _foe_stat("third_card_draw")
+	var shadow:= _ghost_shadow(enemy)
+	if card.damage > 0 and shadow != null and shadow.line() == ROGUE_LINE and _foe_stat("rogue_hit_poison") > 0 and not ghost_rogue_poisoned \
+			and target != null and not target.is_dead():
+		ghost_rogue_poisoned = true
+		target.add_status("poison", _foe_stat("rogue_hit_poison"))
+
+
+# 相手の団の番の終わり：余ったエネルギーで引く・持ち越す
+func foe_end_turn(left_energy: int) -> void:
+	if _foe_supplies().is_empty() or ghost_deck == null:
+		return
+	if left_energy >= 1 and _foe_stat("saved_energy_draw") > 0:
+		ghost_deck.next_extra_draw += _foe_stat("saved_energy_draw")
+	if _foe_stat("energy_save") > 0:
+		ghost_deck.next_bonus_energy += mini(maxi(left_energy, 0), _foe_stat("energy_save"))
+
+
+# 相手の団：番の始めに確かめる備品（倒れた仲間の分の筋力、装甲が無くなった者のブロック）
+func _foe_watch() -> void:
+	if _foe_supplies().is_empty() or ghost_deck == null:
+		return
+	for enemy in ghost_deck.owners:
+		if enemy.is_dead() and enemy not in ghost_dead_seen:
+			ghost_dead_seen.append(enemy)
+			if _foe_stat("fall_strength") > 0:
+				for ally in _ghost_living():
+					ally.add_status("strength", _foe_stat("fall_strength"))
+		elif not enemy.is_dead() and enemy.base_armor > 0 and enemy.armor <= 0 and enemy not in ghost_scrapped and _foe_stat("bare_block_percent") > 0:
+			ghost_scrapped.append(enemy)
+			enemy.block += Supplies.part(enemy.max_hp, _foe_stat("bare_block_percent"))
+
+
+# 相手の団の札（仕込みの付いたもの）。ゴーストでなければ null
+func _ghost_action_card(enemy: Object, action: Dictionary) -> CardData:
+	if not _ghost_foe(enemy):
+		return null
+	if action.get("card_data") is CardData:
+		return action["card_data"]
+	var path:= String(action.get("card", ""))
+	return load(path) as CardData if path != "" and ResourceLoader.exists(path) else null
+
+
 func _ghost_foe(who: Object) -> bool:
 	return who is Enemy and who.mirrored and contract.has("bet2")
 
@@ -3355,7 +3604,16 @@ func _ghost_card_aim(enemy: Enemy, action: Dictionary, target: Combatant) -> Dic
 	var path: String = action.get("card", "")
 	if path == "" or not ResourceLoader.exists(path):
 		return action
-	var card:= load(path) as CardData
+	var card:= _ghost_action_card(enemy, action)
+	# 相手の団の備品：最初の攻撃は鎧砕き（傭兵ごとに戦闘で1回目）、番の最初の攻撃は貫く
+	if card != null and card.damage > 0 and not _foe_supplies().is_empty():
+		if _foe_stat("first_attack_break") > 0 and enemy not in ghost_first_attackers:
+			ghost_first_attackers.append(enemy)
+			action = action.duplicate()
+			action["armor_break"] = true
+		if _foe_stat("turn_first_pierce") > 0 and ghost_attacks.is_empty():
+			action = action.duplicate()
+			action["ghost_pierce"] = true
 	var shadow:= _ghost_shadow(enemy)
 	if card == null or shadow == null:
 		return action
@@ -3540,8 +3798,10 @@ func _ghost_after(enemy: Enemy, action: Dictionary) -> void:
 	var path: String = action.get("card", "")
 	if path == "" or not ResourceLoader.exists(path) or enemy.is_dead():
 		return
-	var card:= load(path) as CardData
+	var card:= _ghost_action_card(enemy, action)
 	var target:= ghost_last_target
+	_ghost_fit_after(enemy, card, target, target != null and target.is_dead())
+	_foe_card_done(enemy, card, target)
 	_ghost_lasting_after(enemy, card)
 	# 横への火薬（投げ火薬・焙烙玉）：狙った傭兵のとなりにも当たる
 	if card.side_damage > 0 and target != null:
@@ -4054,7 +4314,38 @@ func _ghost_receiver(enemy: Enemy, card: CardData) -> Enemy:
 
 
 # ③ ゴーストの札が当たる直前（狙いが決まった後）：ブロック半減・前の様子を覚える
+# 相手の団：この札で与えた HP のダメージ（仕込みの血の誓いの回復に使う）と、1ターンに1回の仕込みの記録
+var ghost_card_dealt:= 0
+var ghost_fit_used:= {}
+
+
+# 相手の団の仕込み：倒したら引く・全員にブロック、連携で引く、与えたダメージで回復（自分の団と同じ数字）
+func _ghost_fit_after(enemy: Enemy, card: CardData, target: Combatant, killed: bool) -> void:
+	if card == null or ghost_deck == null:
+		return
+	var used: Array = ghost_fit_used.get(enemy, [])
+	if killed and card.fit_kill_draw > 0 and "kill_draw" not in used:
+		used.append("kill_draw")
+		ghost_deck.next_extra_draw += card.fit_kill_draw
+		_log(L.t("ui2.ghost.fit_draw", { "name": enemy.display_name, "n": card.fit_kill_draw }))
+	if killed and card.fit_kill_block > 0 and "kill_block" not in used:
+		used.append("kill_block")
+		for ally in _living_enemies().filter(func(one): return _ghost_foe(one)):
+			ally.block += card.fit_kill_block
+	if card.combo_draw > 0 and ghost_prev_user != null and ghost_prev_user != enemy:
+		ghost_deck.next_extra_draw += card.combo_draw
+		_log(L.t("ui2.ghost.fit_draw", { "name": enemy.display_name, "n": card.combo_draw }))
+	if card.oath_percent > 0 and ghost_card_dealt > 0 and not enemy.is_dead():
+		var healed: int = mini(ghost_card_dealt * card.oath_percent / 100, enemy.max_hp - enemy.hp)
+		if healed > 0:
+			enemy.hp += healed
+			_log(L.t("ui2.ghost.fit_heal", { "name": enemy.display_name, "n": healed }))
+	ghost_fit_used[enemy] = used
+	ghost_card_dealt = 0
+
+
 func _ghost_pre_strike(enemy: Enemy, card: CardData, target: Combatant) -> void:
+	ghost_card_dealt = 0
 	ghost_before = {}
 	if target == null:
 		return
@@ -4307,7 +4598,7 @@ func _ghost_card_done(enemy: Enemy, action: Dictionary) -> void:
 	var path: String = action.get("card", "")
 	if path == "" or not ResourceLoader.exists(path):
 		return
-	var card:= load(path) as CardData
+	var card:= _ghost_action_card(enemy, action)
 	ghost_prev_user = enemy
 	ghost_last_attack = card.damage > 0
 	if card.card_name not in ghost_used_names:
@@ -4323,6 +4614,9 @@ func _ghost_card_done(enemy: Enemy, action: Dictionary) -> void:
 
 # ゴーストの番の始まり・終わりに、この番だけの記録を消す
 func _ghost_turn_reset() -> void:
+	ghost_fit_used = {}
+	ghost_cards_turn = 0
+	ghost_rogue_poisoned = false
 	ghost_hit_turn = []
 	ghost_moved = []
 	ghost_self_moved = []
@@ -4583,12 +4877,12 @@ func fence_limit() -> int:
 
 
 func _fence_hp_percent(user: Merc) -> int:
-	return user.perk_stat("fence_hp_percent") + user.gear_stat("fence_hp_percent") + Supplies.stat("fence_hp_percent")
+	return user.perk_stat("fence_hp_percent") + user.gear_stat("fence_hp_percent") + _side_stat(user, "fence_hp_percent")
 
 
 
 func _poison_bonus(user: Merc) -> int:
-	return user.perk_stat("poison_bonus") + Supplies.stat("poison_bonus") + (Supplies.stat("rogue_poison_bonus") if user.line() == ROGUE_LINE else 0)
+	return user.perk_stat("poison_bonus") + _side_stat(user, "poison_bonus") + (_side_stat(user, "rogue_poison_bonus") if user.line() == ROGUE_LINE else 0)
 
 
 
@@ -8095,7 +8389,7 @@ func _enemy_turn(enemy: Enemy, again: bool = false) -> void:
 		for merc in _living_mercs():
 			ghost_poison_before[merc] = merc.get_status("poison")
 	if _ghost_foe(enemy) and ghost_deck != null and String(action.get("card", "")) != "":
-		var ghost_card:= load(String(action["card"])) as CardData
+		var ghost_card:= _ghost_action_card(enemy, action)
 		if ghost_card != null:
 			_ghost_move_before(enemy, ghost_card)
 		if ghost_card != null and action.has("damage") and not action.get("target_back", false) and target != null \
@@ -8953,6 +9247,7 @@ func _ghost_merc_damage(enemy: Combatant, target: Combatant, card: CardData, ste
 		total += _plus(steps, L.t("battle.calc.aim_double", { "shown_name": card.shown_name() }), aim_add, true, "", "aim")
 	total += _plus(steps, Status.display_name("rally"), enemy.get_status("rally"), true, "", "rally")
 	total += _plus(steps, Status.display_name("breath"), enemy.get_status("breath"), true, "", "breath")
+	total += _foe_damage_plus(enemy, shadow, card, steps)
 	# 仕込みの足し算（ざらめ砂・鉄の芯、重りの頭）
 	if card.fit_damage > 0:
 		total += _plus(steps, Fittings.label_for(card, ["rough_grit", "iron_core"]), card.fit_damage, true, "", card.fitting)
@@ -9347,6 +9642,8 @@ func _attack_damage_core(attacker: Combatant, target: Combatant, base: int, vuln
 		mul_factors.append(_times(steps, Fittings.label_for(card, ["lynx_whisker"]), card.first_card_percent / 100.0, (cards_played == 0 if attacker is Merc else ghost_used_names.size() <= 1) and not echoing, L.t("battle.calc.first_card"), "lynx_whisker"))
 	if card != null and _fit_side(attacker) and card.wide_percent > 0:
 		mul_factors.append(_times(steps, Fittings.label_for(card, ["powder_pouch"]), card.wide_percent / 100.0, true, L.t("battle.calc.all_attack"), "powder_pouch"))
+	if card != null and _ghost_foe(attacker):
+		mul_factors.append_array(_foe_damage_factors(attacker, target, card, steps))
 
 	if attacker is Merc:
 		var opening: int = Supplies.stat("first_turn_damage_percent")
@@ -9539,6 +9836,10 @@ func _attack_damage_core(attacker: Combatant, target: Combatant, base: int, vuln
 			last_sturdy_cut = maxi(before_cut - maxi(int(amount), 0), 0)
 
 
+	# 相手の団の備品：受けるダメージを減らす
+	if attacker is Merc and _ghost_foe(target) and not skip_sturdy and _foe_stat("hurt_cut_percent") > 0:
+		amount = floorf(maxf(int(amount), 0) * _times(steps, L.t("ui2.ghost.supply", { "supply_name": Supplies.supply_name(_foe_holder("hurt_cut_percent")) }),
+			1.0 - _foe_stat("hurt_cut_percent") / 100.0, true, "", _foe_holder("hurt_cut_percent")))
 	if attacker is Enemy and target is Merc and not skip_sturdy and Supplies.stat("hurt_cut_percent") > 0:
 		amount = floorf(maxf(int(amount), 0) * _times(steps, L.t("battle.calc.supply", { "supply_name": Supplies.supply_name(Supplies.holder("hurt_cut_percent")) }),
 			1.0 - Supplies.stat("hurt_cut_percent") / 100.0, true, "", Supplies.holder("hurt_cut_percent")))
@@ -10792,10 +11093,12 @@ func _enemy_strike(enemy: Enemy, target: Combatant, action: Dictionary, single: 
 
 	_master_strike_on(action, target)
 	var powder: float = POWDER_TIMES if action.get("ghost_powder", false) else 1.0
-	var dealt:= _attack(enemy, target, _master_base(action, target, int(action["damage"])), enemy.reach, phase, null,
+	var dealt:= _attack(enemy, target, _master_base(action, target, int(action["damage"])), enemy.reach, phase, _ghost_action_card(enemy, action),
 		(EnemyTypes.ARMOR_BREAK_MULTIPLIER if action.get("armor_break", false) and not unbroken else 1.0) * powder,
 		(EnemyTypes.BREAK_MULTIPLIER if action.get("shield_break", false) and not unbroken else 1.0) * powder)
 	_master_strike_off(target)
+	if _ghost_foe(enemy):
+		ghost_card_dealt += dealt
 	var guardian:= share_guardian
 	var passed:= shared_out
 	share_guardian = null
@@ -11394,6 +11697,9 @@ func _block_amount_core(who: Combatant, base: int, card: CardData = null, steps 
 
 	var block_gains: Array = []
 	var block_from: int = steps.size() if steps != null else 0
+	if _ghost_foe(who) and not _foe_supplies().is_empty():
+		block_gains.append(_foe_times(steps, "veteran_block_percent", ghost_deck.owners.any(func(one): return not one.is_dead() and int(one.tier) >= 4), L.t("battle.calc.tier4")))
+		block_gains.append(_foe_times(steps, "solo_percent", _ghost_living().size() == 1, L.t("battle.calc.solo")))
 	if who is Merc:
 
 		if Supplies.stat("veteran_block_percent") > 0:

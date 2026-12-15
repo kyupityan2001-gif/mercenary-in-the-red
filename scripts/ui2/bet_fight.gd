@@ -43,6 +43,8 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 		party.append(merc)
 	Battle.party = party
 	Tally.enroll(party, true)
+	# 自分の団の備品：選んだ3つを、この試合のあいだ持つ（いつもの備品の効果がそのまま効く）
+	Run.supplies = Array(BetData.run().get("relics", [])).filter(func(id): return Supplies.SUPPLIES.has(String(id)))
 	wake_guard = {}
 	var encounter:= []
 	for one in foes:
@@ -89,6 +91,9 @@ static func start_friend(mine: Dictionary, theirs: Dictionary, tree: SceneTree) 
 		party.append(merc)
 	Battle.party = party
 	Tally.enroll(party, true)
+	# 自分の団の備品（団の備品から、写しと同じ選び方で3つ）
+	Run.supplies = Array(mine.get("chosen_relics", [])) if not Array(mine.get("chosen_relics", [])).is_empty() else BetData.pick_relics(String(mine.get("id", mine.get("name", ""))), Array(mine.get("relics", [])) + Array(mine.get("supplies", [])), int(BetData.cfg("relic_max", 3)))
+	Run.supplies = Run.supplies.filter(func(id): return Supplies.SUPPLIES.has(String(id)))
 	wake_guard = {}
 	var encounter:= []
 	for one in foes:

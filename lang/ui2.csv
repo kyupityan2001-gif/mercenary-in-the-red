@@ -347,3 +347,7 @@ ui2.teams.rename_tip,団の名前を変える,Rename this company
 ui2.teams.rename_locked,賭け試合に出た団は、名前を変えられない,Companies that entered prize fights can't be renamed
 ui2.teams.rename_head,団の名前を変える,Rename company
 ui2.teams.rename_note,賭け試合に出ると、もう変えられない,Can't be changed after entering prize fights
+ui2.ghost.fit_draw,{name}の仕込み：次の番に{n}枚多く引く,"{name}'s fitting: draws {n} more next turn"
+ui2.ghost.fit_heal,{name}の仕込み：HP {n} 回復,"{name}'s fitting: heals {n} HP"
+ui2.ghost.supply,相手の備品「{supply_name}」,Their supply: {supply_name}
+ui2.ghost.supplies_start,相手の団の備品が効いた。,The opposing company's supplies take effect.

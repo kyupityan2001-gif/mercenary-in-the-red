@@ -116,7 +116,7 @@ func begin_turn(foes: Array) -> void:
 			if instance.foe != null and not _alive(instance.foe):
 				list.erase(instance)
 	var before:= piles.hand.size()
-	var wanted: int = battle.base_hand_size() + next_extra_draw
+	var wanted: int = battle.base_hand_size() + next_extra_draw + battle.foe_turn_draw()
 	battle.ghost_draw(piles, wanted)
 	drawn_log.append(piles.hand.size() - before)
 	# 矢（前の番に作った矢・速射の続く効果）を手札に足す。手札が一杯なら捨て札へ（自分の団と同じ）
@@ -133,7 +133,7 @@ func begin_turn(foes: Array) -> void:
 				piles.hand.append(arrow)
 	next_arrows = []
 	wanted_log.append(wanted)
-	piles.energy = battle.base_energy() + next_bonus_energy
+	piles.energy = battle.base_energy() + next_bonus_energy + battle.foe_turn_energy()
 	next_extra_draw = 0
 	next_bonus_energy = 0
 	_choose(foes)
@@ -396,6 +396,8 @@ func card_action(enemy: Object, card: CardData, x:= -1) -> Dictionary:
 		card = battle._x_card(card, shadow, x)
 	var action:= Mirror.action_from(card, int(enemy.tier))
 	action["card"] = path
+	# 仕込みの付いた札そのもの（当たるとき・働くときは、これを使う）
+	action["card_data"] = card
 	# 数字のない札（続く効果・樽・罠・柵・矢など）は、その効果だけ働く（鏡の団の「数字のない札は守り」に置き換えない）
 	if card.damage <= 0 and card.block + card.block_self + card.block_all + card.block_front == 0 \
 			and not action.has("player_statuses") and not action.has("self_statuses") and not action.has("allies_statuses") and not action.has("all_statuses"):
@@ -458,6 +460,8 @@ func played(action: Dictionary) -> void:
 
 # ③ の終わり：使わなかった手札（予告が消えた札も）を捨て札へ
 func end_turn() -> void:
+	if battle != null and battle.has_method("foe_end_turn"):
+		battle.foe_end_turn(piles.energy)
 	for instance in piles.hand:
 		piles.discard_pile.append(instance)
 	piles.hand.clear()
