@@ -47,15 +47,19 @@ const WINDOW_SIZES:= [Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1
 const WINDOW_SIZE_NAMES:= ["1280×720 (16:9)", "1600×900 (16:9)", "1920×1080 (16:9)", "2560×1440 (16:9)", "3840×2160 (16:9)", "画面に合わせる",
 	"1024×768 (4:3)", "1280×800 (16:10)", "1440×900 (16:10)", "1680×1050 (16:10)", "1600×1200 (4:3)", "2560×1080 (21:9)", "3440×1440 (21:9)", "1170×540 (スマホ横)", "540×1170 (スマホ縦)"]
 # ゲームの画面の形（ウィンドウの中で、その形に切って見せる。ブラウザでも使える）。0 はウィンドウいっぱい
-const SCREEN_SHAPES:= [0.0, 16.0 / 9.0, 16.0 / 10.0, 4.0 / 3.0, 21.0 / 9.0, 19.5 / 9.0, 9.0 / 19.5, 20.0 / 9.0, 3.0 / 4.0]
-const SCREEN_SHAPE_KEYS:= ["fit", "16_9", "16_10", "4_3", "21_9", "phone_land", "phone_port", "phone_land_long", "tablet_port"]
+# 縦の形は無し（ゲームは横向きだけ。スマホでも横にして遊ぶ。縦にすると絵が縦に伸びて崩れる）
+const SCREEN_SHAPES:= [0.0, 16.0 / 9.0, 16.0 / 10.0, 4.0 / 3.0, 21.0 / 9.0, 19.5 / 9.0, 20.0 / 9.0]
+const SCREEN_SHAPE_KEYS:= ["fit", "16_9", "16_10", "4_3", "21_9", "phone_land", "phone_land_long"]
 # スマホの形を選んだときは、タッチの操作（長押しで詳しい説明など）も試せる
-const PHONE_SHAPES:= ["phone_land", "phone_port", "phone_land_long", "tablet_port"]
+const PHONE_SHAPES:= ["phone_land", "phone_land_long"]
 static var screen_shape:= 0
 # ゲームの大きさ（字や絵の大きさ。％）
 const GAME_SCALES:= [70, 80, 90, 100, 110, 125, 150]
 static var game_scale:= 100
 static var window_size:= 0
+# ブラウザ版の解像度（WINDOW_SIZES の番号。「画面に合わせる」ならブラウザの窓いっぱい）
+static var web_size:= 5
+static var _view_hooked:= false
 
 
 
@@ -66,6 +70,9 @@ static func window_choices() -> Array:
 	var found:= []
 	for i in WINDOW_SIZES.size():
 		var size: Vector2i = WINDOW_SIZES[i]
+		# 縦長の大きさは出さない（ゲームは横向きだけ。縦にすると絵が縦に伸びて崩れる）
+		if size.y > size.x:
+			continue
 		if size == Vector2i.ZERO or screen.x <= 0 or (size.x <= screen.x and size.y <= screen.y):
 			found.append(i)
 	return found
@@ -136,8 +143,14 @@ static func load_and_apply() -> void:
 		else:
 
 			var old_size: int = clampi(file.get_value("display", "window_size", window_size), 0, 3)
-			window_size = WINDOW_SIZES.size() - 1 if old_size == 3 else old_size
-		screen_shape = clampi(file.get_value("display", "screen_shape", screen_shape), 0, SCREEN_SHAPES.size() - 1)
+			window_size = WINDOW_SIZES.find(Vector2i.ZERO) if old_size == 3 else old_size
+		web_size = clampi(int(file.get_value("display", "web_size", web_size)), 0, WINDOW_SIZES.size() - 1)
+		# 形は名前で残す（前の版の番号で縦の形を選んでいたら、ウィンドウいっぱいに戻す）
+		var shape_key:= String(file.get_value("display", "screen_shape_key", ""))
+		if shape_key == "":
+			var old_keys:= ["fit", "16_9", "16_10", "4_3", "21_9", "phone_land", "phone_port", "phone_land_long", "tablet_port"]
+			shape_key = old_keys[clampi(int(file.get_value("display", "screen_shape", 0)), 0, old_keys.size() - 1)]
+		screen_shape = maxi(SCREEN_SHAPE_KEYS.find(shape_key), 0)
 		game_scale = int(file.get_value("display", "game_scale", game_scale))
 		if not game_scale in GAME_SCALES:
 			game_scale = 100
@@ -226,6 +239,19 @@ static func apply_view() -> void:
 		return
 	var root:= tree.root
 	var ratio: float = SCREEN_SHAPES[clampi(screen_shape, 0, SCREEN_SHAPES.size() - 1)]
+	root.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
+	# ブラウザ版の解像度：その大きさ（画素）の枠に出す。窓のほうが小さいときは、縮めて入れる
+	var web_want: Vector2i = WINDOW_SIZES[clampi(web_size, 0, WINDOW_SIZES.size() - 1)] if OS.has_feature("web") else Vector2i.ZERO
+	if OS.has_feature("web") and not _view_hooked:
+		_view_hooked = true
+		root.size_changed.connect(apply_view)
+	if web_want != Vector2i.ZERO and ratio <= 0.0:
+		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+		root.content_scale_size = web_want
+		if root.size.x >= web_want.x and root.size.y >= web_want.y:
+			root.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_INTEGER
+		root.content_scale_factor = web_want.x / 1280.0 * game_scale / 100.0
+		return
 	if ratio <= 0.0:
 		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
 		root.content_scale_size = Vector2i(1280, 720)
@@ -278,7 +304,7 @@ static func save() -> void:
 	file.set_value("audio", "volume", volume)
 	file.set_value("audio", "music_volume", music_volume)
 	file.set_value("display", "fullscreen", fullscreen)
-	file.set_value("display", "screen_shape", screen_shape)
+	file.set_value("display", "screen_shape_key", SCREEN_SHAPE_KEYS[clampi(screen_shape, 0, SCREEN_SHAPE_KEYS.size() - 1)])
 	file.set_value("display", "game_scale", game_scale)
 	file.set_value("effects", "fast", fast_effects)
 	file.set_value("effects", "shake", screen_shake)
@@ -290,6 +316,7 @@ static func save() -> void:
 
 	file.set_value("display", "window_size", window_size if window_size <= 2 else 3)
 	file.set_value("display", "window_choice", window_size)
+	file.set_value("display", "web_size", web_size)
 	file.set_value("effects", "very_fast", very_fast)
 	file.set_value("audio", "master_volume", master_volume)
 	file.set_value("audio", "mute_unfocused", mute_unfocused)

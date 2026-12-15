@@ -259,7 +259,8 @@ static func open(host: Control, hover_sound: AudioStreamPlayer, on_close: Callab
 	source_row.add_child(bench_button)
 
 
-	var size_row:= _make_row(box, L.t("ui.options.window_size"))
+	var web:= OS.has_feature("web")
+	var size_row:= _make_row(box, L.t("ui.options.web_size" if web else "ui.options.window_size"))
 	var size_pick:= OptionButton.new()
 	size_pick.name = "WindowSize"
 
@@ -268,13 +269,18 @@ static func open(host: Control, hover_sound: AudioStreamPlayer, on_close: Callab
 		if Settings.WINDOW_SIZES[size_index] == Vector2i.ZERO:
 			size_name = L.t("ui.options.window_fit")
 		size_pick.add_item(size_name, size_index)
-	size_pick.select(maxi(size_pick.get_item_index(Settings.window_size), 0))
+	size_pick.select(maxi(size_pick.get_item_index(Settings.web_size if web else Settings.window_size), 0))
+	if web:
+		size_pick.tooltip_text = L.t("ui.options.web_size_tip")
 	size_pick.item_selected.connect(func(index: int):
+		if web:
+			Settings.web_size = size_pick.get_item_id(index)
+			Settings.apply()
+			Settings.save()
+			return
 		Settings.window_size = size_pick.get_item_id(index)
 		Settings.apply())
 	size_row.add_child(size_pick)
-
-	size_row.visible = not OS.has_feature("web")
 
 	# 画面の形（スマホ・タブレットでどう見えるかも試せる）
 	var shape_row:= _make_row(box, L.t("ui.options.screen_shape"))

@@ -270,7 +270,7 @@ devmenu.check.save_normal,通常のセーブ,Normal save
 devmenu.check.save_ok,途中セーブがある。,A run save exists.
 devmenu.check.save_none,途中セーブは無い。,No run save.
 ui.options.screen_shape,画面の形,Screen Shape
-ui.options.screen_shape_tip,"ゲームを、その形の画面で見たときのように並べる（あまりは黒い帯）。スマホ・タブレットの形では、タッチの操作（長押しで詳しい説明）も試せる。","Lays the game out as on a screen of that shape (the rest is black bars). Phone/tablet shapes also try the touch controls (long-press for details)."
+ui.options.screen_shape_tip,"ゲームを、その形の画面で見たときのように並べる（あまりは黒い帯）。スマホの形では、タッチの操作（長押しで詳しい説明）も試せる。","Lays the game out as on a screen of that shape (the rest is black bars). Phone shapes also try the touch controls (long-press for details)."
 ui.options.shape.fit,ウィンドウいっぱい,Fill the Window
 ui.options.shape.16_9,16:9（ふつうの画面）,16:9 (Standard)
 ui.options.shape.16_10,16:10（ノートPC）,16:10 (Laptop)
@@ -288,3 +288,5 @@ ui.options.give_up_bet_confirm,"本当にあきらめる？ もう一度押す�
 ui.options.give_up_bet_log,試合をあきらめた（負け）,Gave up the match (loss)
 dev.battle.ghost_hand,"相手の手札・山札を見る","See the Opponent's Hand and Piles"
 dev.battle.ghost_none,"相手は山札を持っていない","The opponent has no deck"
+ui.options.web_size,解像度,Resolution
+ui.options.web_size_tip,"ブラウザの中で、その大きさ（画素）の枠に出す。ブラウザの窓のほうが小さいときは、縮めて入れる。「画面に合わせる」でブラウザの窓いっぱい。","Shows the game in a frame of that size (pixels) inside the browser. Shrinks to fit when the browser window is smaller. ""Fit to screen"" fills the browser window."
