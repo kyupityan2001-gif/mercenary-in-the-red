@@ -1201,3 +1201,4 @@ battle.replay.restoring,前回の続きを用意している……,Restoring whe
 cv.zone.intents,"{name}の予告（使う札）","{name}: planned cards"
 cv.zone.incoming,"{name}が受ける攻撃","Attacks on {name}"
 battle.ui.foe_supplies,相手の備品,Their supplies
+popup.fitting_head,仕込み「{name}」,Fitting: {name}

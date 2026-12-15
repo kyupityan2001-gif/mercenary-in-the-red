@@ -307,7 +307,8 @@ static func _card_content(target: Control, info: Dictionary, view_tier: int = -1
 		sub.append(origin)
 
 	var pickable: Array = range(Techniques.FIRST_TIER, Techniques.LAST_TIER + 1) if technique_id != "" else range(1, 6)
-	return { "picture": holder, "title": card.shown_name(), "sub": L.t("popup.sub_sep").join(sub), "text": text,
+	var picture: Control = _with_fittings(holder, card)
+	return { "picture": picture, "title": card.shown_name(), "sub": L.t("popup.sub_sep").join(sub), "text": text,
 		"breakdown": PackedStringArray() if viewing_other or target == null else _breakdown(target, first_card, info), "terms": card_terms(card, draw_tier, text),
 		"tier_table": tier_table(first_card), "tier": view_tier if viewing_other else start_tier,
 		"owner_tier": owner_tier, "pickable": pickable,
@@ -318,6 +319,32 @@ static func _card_content(target: Control, info: Dictionary, view_tier: int = -1
 
 
 
+
+
+# 札の絵の下に、付いている仕込みの名前と説明を書く（仕込みが無ければ絵だけ）
+static func _with_fittings(holder: Control, card: CardData) -> Control:
+	var ids: Array = [card.fitting, card.fitting2].filter(func(id): return String(id) != "" and Fittings.FITTINGS.has(String(id)))
+	if ids.is_empty():
+		return holder
+	var box:= VBoxContainer.new()
+	box.name = "CardWithFittings"
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_theme_constant_override("separation", 8)
+	box.add_child(holder)
+	var width: float = holder.custom_minimum_size.x
+	for id in ids:
+		var head:= UI.make_label(L.t("popup.fitting_head", { "name": Fittings.fitting_name(String(id)) }), 17)
+		head.name = "FittingHead"
+		head.add_theme_color_override("font_color", Color(1.0, 0.84, 0.45))
+		head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		head.custom_minimum_size.x = width
+		box.add_child(head)
+		var body:= UI.make_label(Fittings.text_on(card, String(id)), 15)
+		body.name = "FittingText"
+		body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		body.custom_minimum_size.x = width
+		box.add_child(body)
+	return box
 
 
 static func tier_table(card: CardData) -> Dictionary:
