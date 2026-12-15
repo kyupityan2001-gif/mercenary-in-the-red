@@ -3321,6 +3321,154 @@ func ghost_card_breakdown(play: Dictionary) -> String:
 	return "\n".join(lines)
 
 
+# ── 相手の団の AI 用：自分の団が次の番に出せそうなダメージの見積もり（手札は見ない。山札全体の平均から） ──
+var ghost_threat_turn:= -1
+var ghost_threat_sum:= 0.0
+
+
+func ghost_threat_total() -> float:
+	if ghost_threat_turn == turn_number:
+		return ghost_threat_sum
+	ghost_threat_turn = turn_number
+	var all_cards: Array = draw_pile + hand + discard_pile
+	var attacks:= 0
+	var total:= 0.0
+	for instance in all_cards:
+		var card: CardData = instance.data
+		if card == null or instance.owner == null or instance.owner.is_dead() or card.unplayable:
+			continue
+		if card.damage > 0:
+			attacks += 1
+			var each: int = _card_base_damage(card, instance.owner) + instance.owner.get_status("strength")
+			total += float(each * maxi(card.hits, 1)) * (float(_living_enemies().size()) * 0.6 if card.target_all else 1.0)
+	if attacks == 0 or all_cards.is_empty():
+		ghost_threat_sum = 0.0
+		return 0.0
+	var share:= float(attacks) / float(all_cards.size())
+	var expected_attacks: float = minf(float(HAND_SIZE) * share, float(MAX_ENERGY))
+	ghost_threat_sum = total / float(attacks) * expected_attacks
+	return ghost_threat_sum
+
+
+# その者が次の番に受けそうなダメージ（先頭・挑発している者ほど多く、柔らかい者も狙われやすい）
+func ghost_threat(enemy: Enemy) -> float:
+	var line:= _ghost_living()
+	if line.is_empty() or enemy not in line:
+		return 0.0
+	var total:= ghost_threat_total()
+	if line.size() == 1:
+		return total
+	var weight:= {}
+	var sum:= 0.0
+	for one in line:
+		var w:= 1.0
+		if one == line[0]:
+			w += 1.5
+		if one.get_status("taunt") > 0:
+			w += 3.0
+		if one.hp * 2 <= one.max_hp:
+			w += 0.8
+		if one.get_status("hide") > 0:
+			w *= 0.2
+		weight[one] = w
+		sum += w
+	return total * float(weight[enemy]) / maxf(sum, 0.01)
+
+
+# 相手の団の装備の技の、ダメージ・ブロック・状態のほかの効果（自分の団の技と同じ中身を、向きを逆に）
+var ghost_skill_effects: Array = []
+
+
+func _ghost_skill_extras(enemy: Enemy, skill: Dictionary, target: Combatant) -> void:
+	var shadow:= _ghost_shadow(enemy)
+	var living:= _living_mercs()
+	var allies:= _ghost_living()
+	var front_merc: Merc = living[0] if not living.is_empty() else null
+	var aimed: Merc = target as Merc if target is Merc and not target.is_dead() else front_merc
+	if skill.get("armor_lock_turn", false):
+		enemy.armor_lock = true
+		ghost_skill_effects.append(["armor_lock", enemy])
+		_log(L.t("battle.log.armor_lock", { "display_name": enemy.display_name }))
+	if skill.get("reflect", false):
+		ghost_skill_effects.append(["reflect", enemy, enemy.melee_reflect])
+		enemy.melee_reflect = maxi(enemy.melee_reflect, 100)
+	if skill.get("decoy", false):
+		ghost_taunter = enemy
+		if enemy.get_status("taunt") <= 0:
+			enemy.add_status("taunt", 1)
+	if skill.get("cleanse_all", false) or skill.has("cleanse"):
+		var wiped: Array = Array(skill.get("cleanse", [])) if skill.has("cleanse") else ["vulnerable", "weak", "frail", "poison", "daze", "bleed", "bind", "dull"]
+		for ally in allies:
+			for id in wiped:
+				ally.statuses.erase(String(id))
+	var fence_count: int = int(skill.get("fence_count", 1))
+	if int(skill.get("fence", 0)) > 0:
+		var hp: int = battle_skill_number(shadow, skill, "fence")
+		for i in fence_count:
+			_ghost_place_fence(enemy, null, hp)
+	if int(skill.get("rebuild_fence", 0)) > 0:
+		var broken: Dictionary = {}
+		for fence in ghost_fences:
+			if int(fence["hp"]) < int(fence["max_hp"]):
+				broken = fence
+				break
+		if not broken.is_empty():
+			broken["hp"] = broken["max_hp"]
+			_ghost_fence_show()
+		else:
+			_ghost_place_fence(enemy, null, battle_skill_number(shadow, skill, "rebuild_fence"))
+	if skill.get("pull", false) and living.size() >= 2:
+		_swap_two(living[0], living[1])
+		_sync_party()
+	if skill.get("halve_guard", false) and aimed != null:
+		aimed.block = aimed.block / 2
+		aimed.armor = aimed.armor / 2
+	if skill.get("poison_double", false):
+		for merc in living:
+			if merc.get_status("poison") > 0:
+				merc.add_status("poison", merc.get_status("poison"))
+	if int(skill.get("draw", 0)) > 0 and ghost_deck != null:
+		ghost_deck.next_extra_draw += int(skill["draw"])
+	if skill.get("flinch", false) and aimed != null:
+		aimed.add_status("weak", 1)
+	if skill.has("desperate"):
+		var pair: Array = skill["desperate"]
+		enemy.add_status("strength", int(pair[0]) if enemy.hp * 2 <= enemy.max_hp else int(pair[1]))
+	if skill.has("low_hp_statuses"):
+		if enemy.hp * 2 <= enemy.max_hp:
+			for id in skill["low_hp_statuses"]:
+				enemy.add_status(String(id), int(skill["low_hp_statuses"][id]))
+		elif int(skill.get("else_block_self", 0)) > 0:
+			enemy.block += battle_skill_number(shadow, skill, "else_block_self")
+	for id in skill.get("neighbor_statuses", {}):
+		var at:= allies.find(enemy)
+		for k in [at - 1, at + 1]:
+			if at >= 0 and k >= 0 and k < allies.size():
+				allies[k].add_status(String(id), int(skill["neighbor_statuses"][id]))
+	if int(skill.get("fallen_block_all", 0)) > 0:
+		var fallen_count: int = ghost_deck.owners.filter(func(one): return one.is_dead()).size() if ghost_deck != null else 0
+		for ally in allies:
+			ally.block += int(skill["fallen_block_all"]) * fallen_count
+	_refresh_ui()
+
+
+func battle_skill_number(shadow: Merc, skill: Dictionary, key: String) -> int:
+	return _skill_base(shadow, skill, key) if shadow != null else int(skill.get(key, 0))
+
+
+func _ghost_skill_expire() -> void:
+	for entry in ghost_skill_effects:
+		var who: Enemy = entry[1]
+		if not is_instance_valid(who):
+			continue
+		match entry[0]:
+			"armor_lock":
+				who.armor_lock = false
+			"reflect":
+				who.melee_reflect = int(entry[2])
+	ghost_skill_effects = []
+
+
 # 相手の団の札（仕込みの付いたもの）。ゴーストでなければ null
 func _ghost_action_card(enemy: Object, action: Dictionary) -> CardData:
 	if not _ghost_foe(enemy):
@@ -3835,10 +3983,14 @@ func _ghost_move_before(enemy: Enemy, card: CardData) -> void:
 # ③ ゴーストの札が働いた後：挑発・盾当て・押し出し・引き寄せ・後退（自分の団と同じ効果を、向きを逆にして）
 func _ghost_after(enemy: Enemy, action: Dictionary) -> void:
 	var path: String = action.get("card", "")
-	if path == "" or not ResourceLoader.exists(path) or enemy.is_dead():
+	if (path == "" or not ResourceLoader.exists(path)) and not (action.get("card_data") is CardData):
+		return
+	if enemy.is_dead():
 		return
 	var card:= _ghost_action_card(enemy, action)
 	var target:= ghost_last_target
+	if card != null and card.has_meta("gear_skill"):
+		_ghost_skill_extras(enemy, card.get_meta("gear_skill"), target)
 	_ghost_fit_after(enemy, card, target, target != null and target.is_dead())
 	_foe_card_done(enemy, card, target)
 	_ghost_lasting_after(enemy, card)
@@ -8158,11 +8310,29 @@ func end_turn() -> void:
 
 	var acting_order:= enemies.duplicate()
 	ghost_attacks = {}
-	# 賭け試合：コスト0の持続の札を持つ者から先に動く（ほかの者の札がその効果を受けられる）
+	# 相手の団の装備の技（不壊・棘の返し）は、技を使った番の次の自分の番が終わるまで
+	_ghost_skill_expire()
+	# 賭け試合・友人戦：相手の団の札は、者ごとではなく、団全体で決めた順（強化・持続 → 弱らせる → 攻撃 → 守り）に 1枚ずつ働く
+	# （ほかの者の号令・陣太鼓などの強化を、先に使ってから攻撃する）
+	var ghost_seq:= false
 	if ghost_deck != null:
-		var first_ones:= acting_order.filter(func(e): return ghost_deck.leads(e))
-		if not first_ones.is_empty():
-			acting_order = first_ones + acting_order.filter(func(e): return not first_ones.has(e))
+		var seq: Array = []
+		for play in ghost_deck.plan:
+			var owner: Object = ghost_deck.owner_of(play["card"])
+			if owner in acting_order:
+				seq.append(owner)
+		for enemy in acting_order:
+			if enemy not in seq:
+				seq.append(enemy)
+		acting_order = seq
+		ghost_seq = true
+		# 番の始めのブロックの消え方は、相手の団の全員まとめて先に（あとで味方からもらったブロックが消えないように）
+		ghost_block_reset = []
+		for enemy in seq:
+			if _ghost_foe(enemy) and not enemy.is_dead():
+				enemy.block = 0
+				ghost_block_reset.append(enemy)
+	var ghost_turns_done:= {}
 
 	for enemy in acting_order:
 
@@ -8181,14 +8351,20 @@ func end_turn() -> void:
 			continue
 
 		var act_rounds:= 2 if _acts_twice(enemy) else 1
-		# 相手が団の写しなら、この番に決めた札の数だけ動く
+		var round_base:= 0
+		# 相手が団の写しなら、決めた順に 1枚ずつ（この者の何枚目か）
 		if ghost_deck != null and enemy in ghost_deck.owners:
-			act_rounds = maxi(enemy.pattern.size(), 1)
+			act_rounds = 1 if ghost_seq else maxi(enemy.pattern.size(), 1)
+			round_base = int(ghost_turns_done.get(enemy, 0))
+			ghost_turns_done[enemy] = round_base + 1
+			if round_base >= maxi(enemy.pattern.size(), 1):
+				continue
 		elif contract.has("bet2"):
 			# 賭け試合・友人戦で、山札を持たない敵が動いた（前の「1人1つの行動」のAI。起きてはいけない）
 			Mirror.old_ai_calls += 1
 			push_error("賭け試合で、山札を持たない敵が動いた: " + enemy.display_name)
-		for act_round in act_rounds:
+		for act_round_i in act_rounds:
+			var act_round: int = act_round_i + round_base
 			if act_round >= 1:
 				if enemy.is_dead() or enemy.flinched or battle_over:
 					break
@@ -8290,9 +8466,15 @@ func _hostage_turn(hostage: Enemy) -> void:
 
 
 
+var ghost_block_reset: Array = []
+
+
 func _enemy_turn_start(enemy: Enemy) -> bool:
 
-	enemy.block = 0
+	if enemy in ghost_block_reset:
+		ghost_block_reset.erase(enemy)
+	else:
+		enemy.block = 0
 	enemy_skip_notes.erase(enemy)
 
 	enemy.statuses.erase("dodge")

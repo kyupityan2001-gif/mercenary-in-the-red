@@ -17,7 +17,7 @@ const BEAM:= 64
 # 点数の重み（設定データ bet.ghost_ai で上書きできる）
 # 攻撃を多めに（damage を上げ、block を下げる）。soft：柔らかい相手を狙う強さ
 const WEIGHTS:= {
-	"damage": 1.4, "kill": 16.0, "block": 0.5, "status": 2.0, "buff": 2.5,
+	"damage": 1.4, "kill": 16.0, "block": 0.9, "status": 2.0, "buff": 2.5,
 	"draw": 3.0, "energy": 4.0, "self_hp_floor": 0.3, "soft": 1.0,
 }
 
@@ -244,16 +244,31 @@ func _choose(foes: Array) -> void:
 	if results.is_empty() or float(results[0]["score"]) <= 0.0:
 		return
 	var chosen: Array = results[0]["picked"].duplicate()
+	var lead_bonus: bool = battle != null and battle.has_method("_foe_stat") and (battle._foe_stat("first_attack_card_percent") > 0 or battle._foe_stat("first_single_percent") > 0 or battle._foe_stat("five_first_attack_damage") > 0)
 	chosen.sort_custom(func(a, b):
 		var ra:= _order_rank(hand[a].data)
 		var rb:= _order_rank(hand[b].data)
-		return ra < rb if ra != rb else a < b)
+		if ra != rb:
+			return ra < rb
+		# 最初の攻撃が強くなる後備品があるときは、いちばん大きい攻撃を最初に使う
+		if ra == 2 and lead_bonus:
+			var da:= _attack_size(hand[a])
+			var db:= _attack_size(hand[b])
+			if da != db:
+				return da > db
+		return a < b)
 	var x_left:= int(results[0]["left"])
 	for index in chosen:
 		var entry:= { "slot": index, "card": hand[index] }
 		if hand[index].data.cost_x:
 			entry["x"] = x_left
 		plan.append(entry)
+
+
+# 攻撃の札の大きさ（1回の数値×回数、全体攻撃も含む）
+func _attack_size(instance: CardInstance) -> int:
+	var card:= instance.data
+	return card.damage * maxi(card.hits, 1) * (2 if card.target_all else 1)
 
 
 # 働く順番：強化 → 弱らせる → 攻撃 → 守り（強化の後の攻撃は、強化が入った数字になる）
@@ -265,6 +280,12 @@ func _order_rank(card: CardData) -> int:
 		return -3
 	if card.next_other_cost_cut > 0:
 		return -1
+	# 持続の札（攻撃を強くする・受けるダメージを減らすなど）と、この番の攻撃を強くする札は、攻撃より先に
+	if card.lasting and card.damage <= 0:
+		return -2
+	var buffs_attack: bool = card.turn_buff_damage > 0 or ("next_attack_all" in card and card.next_attack_all > 0)
+	if card.damage <= 0 and buffs_attack:
+		return 0
 	if card.damage <= 0 and (not card.allies_statuses.is_empty() or not card.self_statuses.is_empty()) and card.block + card.block_self + card.block_all + card.block_front == 0:
 		return 0
 	if card.damage <= 0 and (not card.enemy_statuses.is_empty() or not card.all_enemy_statuses.is_empty()):
@@ -323,8 +344,13 @@ func _value(instance: CardInstance, foes: Array, x:= -1) -> float:
 	var weakest:= 99999
 	for foe in foes:
 		weakest = mini(weakest, int(foe.hp) + int(foe.block))
+	# 札の本当の数字（筋力・職・装備・仕込み・備品を入れたもの）。予告と同じ計算
+	var real_number:= -1
+	if card.damage > 0 and battle != null and battle.has_method("ghost_card_number"):
+		real_number = battle.ghost_card_number({ "enemy": owner, "data": card })
 	if action.has("damage"):
-		var hit: int = int(action["damage"]) * int(action.get("hits", 1))
+		var per_hit: int = maxi(int(action["damage"]), real_number)
+		var hit: int = per_hit * int(action.get("hits", 1))
 		score += hit * float(weights["damage"])
 		if hit >= weakest:
 			score += float(weights["kill"])
@@ -335,13 +361,28 @@ func _value(instance: CardInstance, foes: Array, x:= -1) -> float:
 			soft_bonus = maxf(soft_bonus, through * 0.5 + minf(through / maxf(float(foe.hp), 1.0), 1.0) * 8.0)
 		score += soft_bonus * float(weights["soft"])
 	if action.has("damage_all"):
-		score += int(action["damage_all"]) * targets * float(weights["damage"])
-	# 守りは、次に受けそうなダメージまでを数える（相手の傭兵1人あたり 6 と見込む）
-	var incoming:= 6 * targets
+		var each_all: int = maxi(real_number * maxi(card.hits, 1), int(action["damage_all"])) if real_number > 0 else int(action["damage_all"])
+		score += each_all * targets * float(weights["damage"])
+	# 守りは、次の番に受けそうなダメージ（自分の団の山札の平均から見積もる）までを数える。HP が減っているほど守りを重く
+	var threat_me: float = battle.ghost_threat(owner) if battle != null and battle.has_method("ghost_threat") else 6.0 * targets
+	var need: float = maxf(threat_me - float(owner.block), 0.0)
+	var danger: float = 1.0 + (1.0 - clampf(float(owner.hp) / maxf(float(owner.max_hp), 1.0), 0.0, 1.0))
 	if action.has("block"):
-		score += mini(int(action["block"]), incoming) * float(weights["block"])
+		score += minf(float(action["block"]), need) * float(weights["block"]) * danger
 	if action.has("allies_block"):
-		score += mini(int(action["allies_block"]) * _living_owners(), incoming) * float(weights["block"])
+		var shared:= 0.0
+		for ally in owners:
+			if _alive(ally):
+				var ally_need: float = maxf((battle.ghost_threat(ally) if battle != null and battle.has_method("ghost_threat") else 6.0) - float(ally.block), 0.0)
+				var ally_danger: float = 1.0 + (1.0 - clampf(float(ally.hp) / maxf(float(ally.max_hp), 1.0), 0.0, 1.0))
+				shared += minf(float(action["allies_block"]), ally_need) * ally_danger
+		score += shared * float(weights["block"])
+	# 装備の技（1戦闘に1回）：守りの技は、危ないときまで取っておく。そのほかの効果も、中身で点を付ける
+	if instance.has_meta("gear_slot") and card.has_meta("gear_skill"):
+		score += _skill_extra_value(card.get_meta("gear_skill"), owner, foes, need, danger)
+		if card.damage <= 0:
+			score *= 1.0 if need >= 10.0 or danger >= 1.5 else 0.25
+			score -= 2.0
 	for id in action.get("player_statuses", {}):
 		score += int(action["player_statuses"][id]) * float(weights["status"])
 	for id in action.get("all_statuses", {}):
@@ -353,6 +394,47 @@ func _value(instance: CardInstance, foes: Array, x:= -1) -> float:
 	score += (card.draw + card.once_draw) * float(weights["draw"])
 	score += (card.energy_gain + card.next_energy) * float(weights["energy"])
 	return score
+
+
+# 装備の技の特別な効果の点数（自分の団の技と同じ中身を、今の盤面で）
+func _skill_extra_value(skill: Dictionary, owner: Object, foes: Array, need: float, danger: float) -> float:
+	var v:= 0.0
+	if skill.get("armor_lock_turn", false):
+		v += minf(need, float(owner.armor)) * 0.8 * danger
+	if skill.get("reflect", false):
+		v += need * 0.6
+	if skill.get("decoy", false):
+		# 硬い者が身代わりになるほど得（柔らかい味方の分を受ける）
+		var tough: float = float(owner.hp + owner.block + owner.armor)
+		v += minf(need + 6.0, tough * 0.2) * float(weights["block"])
+	if skill.get("cleanse_all", false) or skill.has("cleanse"):
+		var bad:= 0
+		for ally in owners:
+			if _alive(ally):
+				for id in ["vulnerable", "weak", "frail", "poison", "bleed", "bind", "dull", "daze"]:
+					bad += int(ally.get_status(id))
+		v += bad * 1.5
+	if int(skill.get("fence", 0)) > 0 or int(skill.get("rebuild_fence", 0)) > 0:
+		v += minf(float(skill.get("fence", skill.get("rebuild_fence", 15))) * float(skill.get("fence_count", 1)), need + 6.0) * float(weights["block"])
+	if skill.get("pull", false):
+		v += 3.0
+	if skill.get("halve_guard", false):
+		var best:= 0
+		for foe in foes:
+			best = maxi(best, (int(foe.armor) + int(foe.block)) / 2)
+		v += best * 0.5
+	if skill.get("poison_double", false):
+		for foe in foes:
+			v += float(foe.get_status("poison")) * 1.2
+	if int(skill.get("draw", 0)) > 0:
+		v += int(skill["draw"]) * float(weights["draw"])
+	if skill.get("flinch", false):
+		v += 3.0
+	if skill.has("desperate"):
+		v += float(int(skill["desperate"][0]) if owner.hp * 2 <= owner.max_hp else int(skill["desperate"][1])) * float(weights["buff"]) * 2.0
+	if skill.has("low_hp_statuses") and owner.hp * 2 <= owner.max_hp:
+		v += 8.0
+	return v
 
 
 func _living_owners() -> int:
@@ -401,7 +483,7 @@ func card_action(enemy: Object, card: CardData, x:= -1) -> Dictionary:
 	# 数字のない札（続く効果・樽・罠・柵・矢など）は、その効果だけ働く（鏡の団の「数字のない札は守り」に置き換えない）
 	if card.damage <= 0 and card.block + card.block_self + card.block_all + card.block_front == 0 \
 			and not action.has("player_statuses") and not action.has("self_statuses") and not action.has("allies_statuses") and not action.has("all_statuses"):
-		return { "label": card.shown_name(), "card": path, "ghost_prep": true }
+		return { "label": card.shown_name(), "card": path, "ghost_prep": true, "card_data": card }
 	if card.cost_x == false and x >= 0:
 		action["ghost_x"] = x
 	if shadow == null or battle == null:
@@ -544,4 +626,10 @@ func skill_card(shadow: Merc, skill: Dictionary) -> CardData:
 		if not given.is_empty():
 			data.set(pair[1], given.duplicate())
 			useful = true
+	# ダメージ・ブロック・状態のほかの効果（不壊・身代わり・棘の返し・柵・引き倒し・状態を消すなど）も働く
+	for key in ["armor_lock_turn", "reflect", "decoy", "cleanse_all", "cleanse", "fence", "rebuild_fence", "pull", "halve_guard", "poison_double",
+			"draw", "flinch", "desperate", "low_hp_statuses", "neighbor_statuses", "fallen_block_all"]:
+		if skill.has(key) and skill[key]:
+			useful = true
+	data.set_meta("gear_skill", skill)
 	return data if useful else null
