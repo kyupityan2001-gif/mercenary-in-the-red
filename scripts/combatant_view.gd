@@ -791,56 +791,7 @@ func setup(p_combatant: Combatant, show_intent: bool, p_compact: bool = false) -
 
 
 	if combatant is Merc:
-
-
-
-		var skill_row:= VBoxContainer.new()
-		skill_row.name = "SkillRow"
-		skill_row.alignment = BoxContainer.ALIGNMENT_END
-		skill_row.add_theme_constant_override("separation", 2)
-		skill_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var skill_slots: Array = Equipment.SLOTS.filter(func(slot):
-			var id: String = (combatant as Merc).slot_item(slot)
-			return not Equipment.skill(id).is_empty() and not Equipment.auto_skill(id))
-		for slot in skill_slots:
-			var id: String = (combatant as Merc).slot_item(slot)
-			var one:= HBoxContainer.new()
-			one.alignment = BoxContainer.ALIGNMENT_END
-			one.add_theme_constant_override("separation", 2)
-			one.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			var button:= _make_skill_button(id, slot)
-
-			var number:= UI.make_label("", _font(13, 11))
-			number.name = "SkillNumber" if slot == Equipment.WEAPON else "ArmorSkillNumber"
-			number.add_theme_color_override("font_color", Color(1.0, 0.86, 0.6))
-			number.add_theme_color_override("font_outline_color", Color.BLACK)
-			number.add_theme_constant_override("outline_size", 4)
-			number.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			number.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			number.visible = false
-			one.add_child(button)
-			button.add_child(number)
-			number.set_anchors_preset(Control.PRESET_TOP_LEFT)
-			number.position = Vector2(-4, -8)
-			number.z_index = 1
-			skill_row.add_child(one)
-			skill_numbers[slot] = number
-			if slot == Equipment.ARMOR:
-				armor_skill_button = button
-			else:
-				skill_button = button
-		if skill_row.get_child_count() > 0:
-			skill_row.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-			skill_row.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-			skill_row.grow_vertical = Control.GROW_DIRECTION_BEGIN
-
-			skill_row.offset_bottom = -2
-			skill_row.offset_top = skill_row.offset_bottom
-			skill_row.z_index = 2
-			art_zone.add_child(skill_row)
-			_fit_skill_column(skill_row)
-		else:
-			skill_row.free()
+		_build_skill_row(combatant as Merc)
 
 
 	if combatant is Merc and combatant.line() == "ならず者":
@@ -2004,7 +1955,70 @@ const SKILL_USED_MARK:= "✓"
 
 const SKILL_MIN_SIZE:= 28
 const ART_CORE:= 0.7
-func _fit_skill_column(skill_row: VBoxContainer) -> void:
+# 装備の技の印を、絵の段の端に積む（自分の傭兵は右、相手の団の者は左＝前の側）
+func _build_skill_row(holder: Merc) -> void:
+	var skill_row:= VBoxContainer.new()
+	skill_row.name = "SkillRow"
+	skill_row.alignment = BoxContainer.ALIGNMENT_END
+	skill_row.add_theme_constant_override("separation", 2)
+	skill_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var skill_slots: Array = Equipment.SLOTS.filter(func(slot):
+		var id: String = holder.slot_item(slot)
+		return not Equipment.skill(id).is_empty() and not Equipment.auto_skill(id))
+	for slot in skill_slots:
+		var id: String = holder.slot_item(slot)
+		var one:= HBoxContainer.new()
+		one.alignment = BoxContainer.ALIGNMENT_END
+		one.add_theme_constant_override("separation", 2)
+		one.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var button:= _make_skill_button(id, slot)
+
+		var number:= UI.make_label("", _font(13, 11))
+		number.name = "SkillNumber" if slot == Equipment.WEAPON else "ArmorSkillNumber"
+		number.add_theme_color_override("font_color", Color(1.0, 0.86, 0.6))
+		number.add_theme_color_override("font_outline_color", Color.BLACK)
+		number.add_theme_constant_override("outline_size", 4)
+		number.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		number.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		number.visible = false
+		one.add_child(button)
+		button.add_child(number)
+		number.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		number.position = Vector2(-4, -8)
+		number.z_index = 1
+		skill_row.add_child(one)
+		skill_numbers[slot] = number
+		if slot == Equipment.ARMOR:
+			armor_skill_button = button
+		else:
+			skill_button = button
+	var on_left: bool = not (combatant is Merc)
+	if skill_row.get_child_count() > 0:
+		skill_row.set_anchors_preset(Control.PRESET_BOTTOM_LEFT if on_left else Control.PRESET_BOTTOM_RIGHT)
+		skill_row.grow_horizontal = Control.GROW_DIRECTION_END if on_left else Control.GROW_DIRECTION_BEGIN
+		skill_row.grow_vertical = Control.GROW_DIRECTION_BEGIN
+
+		skill_row.offset_bottom = -2
+		skill_row.offset_top = skill_row.offset_bottom
+		skill_row.z_index = 2
+		art_zone.add_child(skill_row)
+		_fit_skill_column(skill_row, on_left)
+	else:
+		skill_row.free()
+
+
+# 相手の団（ゴースト）にも、写しの傭兵の装備の技の印をつける（押せない。使えるか・使ったかを見るだけ）
+var ghost_skills_added:= false
+
+
+func add_ghost_skills(shadow: Merc) -> void:
+	if ghost_skills_added or shadow == null:
+		return
+	ghost_skills_added = true
+	_build_skill_row(shadow)
+
+
+func _fit_skill_column(skill_row: VBoxContainer, on_left: bool = false) -> void:
 	var count:= skill_row.get_child_count()
 
 	var margin: int = 2 if my_width() < 84 else 6
@@ -2032,8 +2046,9 @@ func _fit_skill_column(skill_row: VBoxContainer) -> void:
 		core = right_limit
 	var shift:= zone_width / 2.0 + core / 2.0 - right_limit
 	if shift > 0:
-		body.offset_left -= shift
-		body.offset_right -= shift
+		var sign:= -1.0 if on_left else 1.0
+		body.offset_left -= shift * sign
+		body.offset_right -= shift * sign
 
 
 
@@ -2076,7 +2091,8 @@ func _make_skill_button(id: String, slot: String) -> Button:
 	button.set_meta(UI.SMALL_OK, "戦闘の札の絵の段の右の端に積む技のボタン（絵にかぶらないよう、絵の段の高さで 28〜48）")
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	button.focus_mode = Control.FOCUS_NONE
-	button.pressed.connect(func(): skill_pressed.emit(self, slot))
+	if combatant is Merc:
+		button.pressed.connect(func(): skill_pressed.emit(self, slot))
 
 	var mark:= UI.make_label(SKILL_USED_MARK, 13)
 	mark.name = "UsedMark"

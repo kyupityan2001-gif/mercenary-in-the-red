@@ -64,7 +64,7 @@ static func data_of(kit: Dictionary) -> Dictionary:
 			member["pack"] = one["pack"]
 		members.append(member)
 	return {
-		"team_name": "", "owner": "", "line": "",
+		"team_name": String(kit.get("team_name", "")), "owner": String(kit.get("owner", "")), "line": String(kit.get("line", "")),
 		"origin": String(kit.get("origin", "")), "difficulty": int(kit.get("difficulty", 0)), "strength": "ふつう",
 		"source": "遠征の記録の「団のデータ」から", "code_version": 1,
 		"supplies": Array(kit.get("supplies", [])), "pouch": Array(kit.get("pouch", [])),

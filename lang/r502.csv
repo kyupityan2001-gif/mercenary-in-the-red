@@ -33,13 +33,13 @@ notable.charles.lines.promote,昔、同じ形を見た。ここからが強い�
 notable.charles.lines.ally_fall,崩れ始めた。ここは引く。理由は三つある。,It's starting to crumble. We pull back here. For three reasons.
 notable.charles.lines.fall,……いい戦だった。誰か、この話を続けてくれ。,"...It was a good battle. Someone, carry on this story."
 card.nb_the_game.name,ザ・ゲーム,The Game
-card.nb_the_game.extra,手札が上限になるまで引く。このターン、自分の攻撃はコスト0で2回当たり、筋力＋5。ほかの傭兵のカードは使えない。ターンの終わりに、この戦闘が終わるまで気絶する,"Draw until your hand is full. This turn, your attacks cost 0, hit twice, and you gain Strength +5. Other mercenaries' cards can't be played. At end of turn, you're Stunned until this battle ends"
+card.nb_the_game.extra,手札をすべて捨て、手札が上限になるまで引く。このターン、自分の攻撃はコスト0で2回当たり、筋力＋5。ほかの傭兵のカードは使えない。ターンの終わりに、この戦闘が終わるまで気絶する,"Discard your whole hand, then draw until it is full. This turn, your attacks cost 0, hit twice, and you gain Strength +5. Other mercenaries' cards can't be played. At end of turn, you're Stunned until this battle ends"
 card.nb_thunder_back.name,雷返し,Thunder Return
 card.nb_thunder_back.extra,次の敵の番、自分への攻撃をすべて受け流す。受け流したダメージ（★3は×0.7・★4は×1・★5は×1.5）を、次のターンの始めに敵全員へ。次のターン、自分のカードは使えない,"On the next enemy turn, parry all attacks on you. At the start of next turn, the parried damage (★3 ×0.7, ★4 ×1, ★5 ×1.5) hits all enemies. Your cards can't be played next turn"
 card.nb_talk_out.name,語り尽くす,Talk Them Out
 card.nb_talk_out.extra,敵全員（ボスも）が、次の2回の敵の番、何もしない。この戦闘のあいだ、自分のカードは使えない,All enemies (Bosses too) do nothing for the next 2 enemy turns. Your cards can't be played for the rest of this battle
 r502.card.thunder_extra,次の敵の番、自分への攻撃をすべて受け流す。受け流したダメージ×{x}を、次のターンの始めに敵全員へ。次のターン、自分のカードは使えない,"On the next enemy turn, parry all attacks on you. At the start of next turn, the parried damage ×{x} hits all enemies. Your cards can't be played next turn"
-r502.face.the_game,上限まで引く。このターン、自分の攻撃はコスト0・2回・筋力＋5。ほかの傭兵は使えない。終わりに気絶,"Draw to full. This turn, your attacks cost 0, hit twice, Strength +5. Others can't play. Stunned at the end"
+r502.face.the_game,手札をすべて捨て、上限まで引く。このターン、自分の攻撃はコスト0・2回・筋力＋5。ほかの傭兵は使えない。終わりに気絶,"Discard your hand, draw to full. This turn, your attacks cost 0, hit twice, Strength +5. Others can't play. Stunned at the end"
 r502.face.thunder,次の敵の番は全部受け流す。ダメージ×{x}を次のターンに敵全員へ。次のターン使えない,Parry everything on the next enemy turn. Damage ×{x} to all enemies next turn. Can't play next turn
 r502.face.talk_out,敵全員（ボスも）が2回の番、何もしない。この戦闘のあいだ、自分は使えない,All enemies (Bosses too) do nothing for 2 turns. You can't play for this battle
 status.r502_game.name,ザ・ゲームの最中,Playing The Game

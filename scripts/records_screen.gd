@@ -167,13 +167,56 @@ func row_head(summary: Dictionary) -> String:
 
 
 
+# 管理者モード：「デッキと装備」の団のデータを試せるよう、仮の団から作った記録を後ろに足す（保存しない・数えない）
+static var _samples: Array = []
+
+
+static func shown_history() -> Array:
+	var list: Array = Records.data["history"]
+	return list + sample_records() if Admin.on else list
+
+
+static func sample_records() -> Array:
+	if not _samples.is_empty():
+		return _samples
+	var teams: Array = MockTeams.all().slice(0, 3)
+	for i in teams.size():
+		var team: Dictionary = teams[i]
+		var mercs: Array = []
+		var survivors: Array = []
+		for member in team.get("members", []):
+			var merc: Merc = BetData.merc_of(member)
+			if merc == null:
+				continue
+			mercs.append(merc)
+			survivors.append({ "name": merc.called(), "job": merc.job_name, "type_id": merc.type_id, "tier": merc.tier,
+				"pack": SaveGame.pack_merc(merc), "survived": 20 + i * 3 })
+		var kit: Dictionary = RunEnd.capture_kit(mercs)
+		kit["pouch"] = []
+		kit["supplies"] = Array(team.get("relics", [])).filter(func(one): return one is String)
+		kit["origin"] = String(team.get("origin", ""))
+		kit["difficulty"] = int(team.get("difficulty", 0))
+		kit["team_name"] = String(team.get("name", ""))
+		kit["owner"] = String(team.get("owner", ""))
+		kit["line"] = String(team.get("hitokoto", ""))
+		_samples.append({ "admin_sample": true, "origin": kit["origin"], "difficulty": kit["difficulty"], "calamity": "", "cleared": i == 0,
+			"ended": { "year": 2026, "month": 12, "day": 15 - i }, "survivors": survivors, "fallen": [], "battle": 18 + i * 4, "place": "", "vows": [], "helps": [],
+			"supplies": kit["supplies"].duplicate(), "gold": 300 + i * 120, "kit": kit,
+			"team_name": String(team.get("name", "")) })
+	return _samples
+
+
+
 func open_detail(index: int) -> void:
-	var history: Array = Records.data["history"]
+	var history: Array = shown_history()
 	if index < 0 or index >= history.size() or not history[index] is Dictionary:
 		return
 	close_detail(false)
 	var summary: Dictionary = history[index]
 	var view: Dictionary = RunEnd.view_of_record(summary).duplicate()
+	if summary.get("admin_sample", false):
+		view["kit"] = summary["kit"]
+		view["title"] = L.t("records_screen.admin_sample", { "name": String(summary.get("team_name", "")) })
 	view["extras"] = Array(extra_lines(summary))
 	var date:= date_text(summary)
 	var line:= L.t("records_screen.record_line", { "origin": Origins.origin_name(summary.get("origin", ""), L.t("records_screen.unknown_short")),
@@ -1014,7 +1057,7 @@ func _make_cell(text: String, color: Color, framed: bool) -> PanelContainer:
 func _make_history() -> Control:
 	var page:= VBoxContainer.new()
 	page.add_theme_constant_override("separation", 6)
-	var history: Array = Records.data["history"]
+	var history: Array = shown_history()
 	var hint:= _make_heading(Settings.guide_t("records_screen.history_hint") if not history.is_empty() else L.t("records_screen.no_history"))
 	hint.name = "HistoryHint"
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

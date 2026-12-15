@@ -678,3 +678,4 @@ records_screen.head.paths,"道",Paths
 records_screen.renown_points,"名声 {fame} / {cap}",Renown {fame} / {cap}
 records_screen.chapter.first,"はじめの頁",The First Page
 records_screen.chapter_locked,"{chapter}　名声 {fame}",{chapter}  Renown {fame}
+records_screen.admin_sample,（管理者モードの見本）{name},(Admin sample) {name}

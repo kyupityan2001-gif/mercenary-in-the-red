@@ -1196,7 +1196,10 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 
-
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_TAB:
+		toggle_card_detail()
+		get_viewport().set_input_as_handled()
+		return
 
 	var esc_cancel: bool = event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE and not preload("res://scripts/detail_popup.gd").is_open(get_tree())
 	if (selected_card >= 0 or selected_skill != null or selected_siege >= 0 or pouch_picking >= 0) and (esc_cancel or (event is InputEventMouseButton \
@@ -14609,6 +14612,11 @@ func _add_battle_options(overlay: Control) -> void:
 	add.call(L.t("battle.ui.log"), func():
 		shut.call()
 		open_log(), "OptionsLog")
+	var detail: Button = add.call(detail_button.text, func(): pass, "OptionsDetail")
+	detail.tooltip_text = L.t("battle.ui.detail_tip")
+	detail.pressed.connect(func():
+		toggle_card_detail()
+		detail.text = detail_button.text)
 	if can_retreat_here() and not battle_over and not fleeing:
 		var flee: Button = add.call(L.t("battle.ui.retreat"), func():
 			shut.call()
@@ -17163,8 +17171,7 @@ func _hide_tooltip(keep_pending: bool = false) -> void:
 
 
 func toggle_card_detail() -> void:
-	# 切り替えは無くした（カーソルはいつも軽い説明、詳しくは右クリック）
-	Settings.card_detail = false
+	Settings.card_detail = not Settings.card_detail
 	Settings.save()
 	_update_detail_button()
 	_hide_tooltip()
@@ -18070,6 +18077,17 @@ func _refresh_ui() -> void:
 		enemy_views[i].behind_mark = picking != null and enemies[i] in reachable and _behind_marks(picking, hand[selected_card].owner, enemies[i])
 		enemy_views[i].refresh(
 			_enemy_intent_parts(enemies[i]), enemies[i] in reachable, enemies[i] == front_enemy)
+		# 相手の団（ゴースト）：装備の技の印（使えるか・もう使ったか）
+		if ghost_deck != null and ghost_deck.shadows.get(enemies[i]) != null:
+			var shadow: Merc = ghost_deck.shadows[enemies[i]]
+			enemy_views[i].add_ghost_skills(shadow)
+			for slot in Equipment.SLOTS:
+				var gear_skill:= Equipment.skill(shadow.slot_item(slot))
+				if gear_skill.is_empty():
+					continue
+				var used: bool = String(slot) in ghost_deck.skills_used.get(enemies[i], [])
+				var ready: bool = not used and not enemies[i].is_dead() and enemies[i].get_status(DAZE) <= 0 and not battle_over
+				enemy_views[i].refresh_skill(ready, false, used, slot)
 
 	energy_label.text = "%d / %d" % [energy, MAX_ENERGY + formation_bonus(formation_count)["energy"]]
 
@@ -30374,6 +30392,15 @@ func _r502_play(card: CardData, user: Merc) -> void:
 		"the_game":
 			r502_game = user
 			user.statuses["r502_game"] = 1
+			# 手札をすべて捨ててから、上限になるまで引く
+			var thrown_cards: Array = hand.duplicate()
+			for one in thrown_cards:
+				one.held = false
+				retained.erase(one)
+				discard_pile.append(one)
+			hand.clear()
+			kept_card = null
+			_sly(thrown_cards)
 			var want:= maxi(MAX_HAND - hand.size(), 0)
 			var before:= hand.size()
 			if want > 0:

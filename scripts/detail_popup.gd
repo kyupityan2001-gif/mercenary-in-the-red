@@ -87,23 +87,7 @@ static func find_target(viewport: Viewport, at: Vector2, start: Control = null) 
 		if up.has_meta("glossary_word"):
 			return null
 		up = up.get_parent()
-	return _tooltip_target(hovered)
-
-
-# 詳しい説明の無いものでも、カーソルの説明（軽くしたもの）が元の文より短いなら、右クリックで元の文を全部出す
-static func _tooltip_target(hovered: Control) -> Control:
-	var node: Node = hovered
-	while node is Control:
-		var full: String = (node as Control).tooltip_text
-		if full.strip_edges() != "":
-			if UI.brief_text(full).strip_edges() == full.strip_edges():
-				return null
-			var lines:= full.strip_edges().split("\n", false, 1)
-			(node as Control).set_meta("detail", { "kind": "info", "title": lines[0], "text": lines[1] if lines.size() > 1 else "" })
-			return node
-		node = node.get_parent()
 	return null
-
 
 
 static func open(target: Control) -> Control:
