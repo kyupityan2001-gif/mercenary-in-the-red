@@ -2360,6 +2360,35 @@ func is_duel() -> bool:
 
 
 
+# 賭け試合・友人戦：相手の団にも、自分の団と同じく戦闘の始めの状態を付ける
+# （職の効果の狙い・集中・回避・味方全員の筋力、装備の始めの状態、名のある者の隠れ）
+func _ghost_start_statuses() -> void:
+	if ghost_deck == null:
+		return
+	var pairs:= []
+	for enemy in enemies:
+		var shadow: Merc = ghost_deck.shadows.get(enemy)
+		if shadow != null and not enemy.is_dead():
+			pairs.append([enemy, shadow])
+	for pair in pairs:
+		var enemy: Enemy = pair[0]
+		var shadow: Merc = pair[1]
+		for gear_id in shadow.gear():
+			for field in ["start_statuses", "first_turn_statuses"]:
+				var start: Dictionary = Equipment.ITEMS.get(gear_id, {}).get(field, {})
+				for id in start:
+					enemy.add_status(id, start[id])
+		for key in [["start_aim", "aim"], ["start_focus", FOCUS], ["start_dodge", "dodge"]]:
+			if shadow.perk_stat(key[0]) > 0:
+				enemy.add_status(key[1], shadow.perk_stat(key[0]))
+		if Notables.stat(shadow, "start_hide") > 0:
+			enemy.add_status("hide", Notables.stat(shadow, "start_hide"))
+		var allies_strength: int = shadow.perk_stat("start_allies_strength") + shadow.gear_stat("start_allies_strength")
+		if allies_strength > 0:
+			for other in pairs:
+				(other[0] as Enemy).add_status("strength", allies_strength)
+
+
 func _start_battle() -> void:
 
 	CardData.live_arrows = 0
@@ -2530,6 +2559,7 @@ func _ghost_deal() -> void:
 	if ghost_deck == null and contract.has("mirror") and contract.has("bet2"):
 		var members: Array = contract["mirror"]
 		ghost_deck = GhostDeck.make(self, members, enemies.slice(0, members.size()))
+		_ghost_start_statuses()
 	if ghost_deck != null:
 		# 本当の手札から、この番に使う札を決める
 		ghost_deck.begin_turn(_living_mercs())
@@ -8923,8 +8953,19 @@ func _ghost_merc_damage(enemy: Combatant, target: Combatant, card: CardData, ste
 		total += _plus(steps, L.t("battle.calc.aim_double", { "shown_name": card.shown_name() }), aim_add, true, "", "aim")
 	total += _plus(steps, Status.display_name("rally"), enemy.get_status("rally"), true, "", "rally")
 	total += _plus(steps, Status.display_name("breath"), enemy.get_status("breath"), true, "", "breath")
+	# 仕込みの足し算（ざらめ砂・鉄の芯、重りの頭）
+	if card.fit_damage > 0:
+		total += _plus(steps, Fittings.label_for(card, ["rough_grit", "iron_core"]), card.fit_damage, true, "", card.fitting)
+	if card.far_bonus > 0:
+		total += _plus(steps, Fittings.label_for(card, ["weighted_head"]), card.far_bonus,
+			target != null and _crew().find(target) >= 1, L.t("battle.calc.vs_behind_front"), "weighted_head")
 	total += _ghost_path_damage(enemy, shadow, target, card, steps)
 	return total
+
+
+# 仕込みの掛け算などを使う側か（自分の傭兵か、相手の団の写しの傭兵）
+func _fit_side(who: Combatant) -> bool:
+	return who is Merc or (ghost_deck != null and who is Enemy and ghost_deck.shadows.get(who) != null)
 
 
 # 相手の団（ゴースト）：道で得た職の効果と、札の上乗せ（自分の団の _perks_350・_remake*・_path_damage* と同じ数字）。
@@ -9297,14 +9338,14 @@ func _attack_damage_core(attacker: Combatant, target: Combatant, base: int, vuln
 		mul_factors.append(_times(steps, card.shown_name() if card.fitting == "" else Fittings.label_for(card, ["fang"]), card.finisher_percent / 100.0,
 			target != null and target.hp * 2 <= target.max_hp, L.t("battle.calc.vs_half"), card.fitting))
 
-	if card != null and attacker is Merc and card.fit_power > 0:
+	if card != null and _fit_side(attacker) and card.fit_power > 0:
 		mul_factors.append(_times(steps, Fittings.label_for(card, ["master_mark"]), card.fit_power / 100.0, true, "", "master_mark"))
 
-	if card != null and attacker is Merc and card.power_damage > 0:
+	if card != null and _fit_side(attacker) and card.power_damage > 0:
 		mul_factors.append(_times(steps, Fittings.label_for(card, ["orc_warpaint"]), card.power_damage / 100.0, true, "", "orc_warpaint"))
-	if card != null and attacker is Merc and card.first_card_percent > 0:
-		mul_factors.append(_times(steps, Fittings.label_for(card, ["lynx_whisker"]), card.first_card_percent / 100.0, cards_played == 0 and not echoing, L.t("battle.calc.first_card"), "lynx_whisker"))
-	if card != null and attacker is Merc and card.wide_percent > 0:
+	if card != null and _fit_side(attacker) and card.first_card_percent > 0:
+		mul_factors.append(_times(steps, Fittings.label_for(card, ["lynx_whisker"]), card.first_card_percent / 100.0, (cards_played == 0 if attacker is Merc else ghost_used_names.size() <= 1) and not echoing, L.t("battle.calc.first_card"), "lynx_whisker"))
+	if card != null and _fit_side(attacker) and card.wide_percent > 0:
 		mul_factors.append(_times(steps, Fittings.label_for(card, ["powder_pouch"]), card.wide_percent / 100.0, true, L.t("battle.calc.all_attack"), "powder_pouch"))
 
 	if attacker is Merc:
@@ -11331,7 +11372,7 @@ func _block_amount_core(who: Combatant, base: int, card: CardData = null, steps 
 	if main_block and card.five_block > 0:
 		base += _plus(steps, L.t("battle.calc.five_up", { "shown_name": card.shown_name() }), (who as Merc).card_value(card, card.five_block), _living_mercs().size() >= 5, L.t("battle.calc.condition"))
 
-	if main_block and card.fit_block > 0:
+	if card != null and card.fit_block > 0 and (main_block or (who is Enemy and _fit_side(who))):
 		base += _plus(steps, Fittings.label_for(card, ["leather_patch"]), card.fit_block, true, "", card.fitting)
 	if main_block and card.per_weak_block > 0:
 		var weak_count: int = _living_enemies().filter(func(enemy): return enemy.get_status("weak") > 0).size()
@@ -11366,10 +11407,10 @@ func _block_amount_core(who: Combatant, base: int, card: CardData = null, steps 
 			block_gains.append(_times(steps, L.t("battle.calc.cond_named", { "shown_name": card.shown_name(), "cond_word": card.cond_name() }), card.cond_block_percent / 100.0,
 				_cond_met(card, who as Merc, null, receiver), L.t("battle.calc.condition")))
 
-	if who is Merc and card != null and card.fit_power > 0:
+	if _fit_side(who) and card != null and card.fit_power > 0:
 		block_gains.append(_times(steps, Fittings.label_for(card, ["master_mark"]), card.fit_power / 100.0, true, "", "master_mark"))
 
-	if who is Merc and card != null and card.power_block > 0:
+	if _fit_side(who) and card != null and card.power_block > 0:
 		block_gains.append(_times(steps, Fittings.label_for(card, ["bear_fat"]), card.power_block / 100.0, true, "", "bear_fat"))
 
 	var raised: float = _settle_factors(base, block_gains.filter(func(one): return float(one) > 1.0), steps, block_from)
@@ -17490,7 +17531,45 @@ func _place_by_card(panel: Control, button: Control, by_hand: bool) -> void:
 
 
 
+# カーソルを合わせた敵の上に、短い一言を出す（隠れていて狙えない、など）。離れると消える
+var hover_note: PanelContainer = null
+
+
+func _show_hover_note(enemy: Enemy, text: String) -> void:
+	_hide_hover_note()
+	var at:= enemies.find(enemy)
+	if at < 0 or at >= enemy_views.size():
+		return
+	var view: Control = enemy_views[at]
+	hover_note = PanelContainer.new()
+	hover_note.name = "HoverNote"
+	hover_note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hover_note.z_index = 40
+	var style:= StyleBoxFlat.new()
+	style.bg_color = Color(0.1, 0.08, 0.07, 0.94)
+	style.border_color = Color(1.0, 0.75, 0.4)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(6)
+	style.set_content_margin_all(8)
+	hover_note.add_theme_stylebox_override("panel", style)
+	var label:= UI.make_label(text, 16)
+	label.add_theme_color_override("font_color", Color(1.0, 0.9, 0.75))
+	hover_note.add_child(label)
+	add_child(hover_note)
+	var rect:= view.get_global_rect()
+	var note_size:= hover_note.get_combined_minimum_size()
+	hover_note.global_position = Vector2(clampf(rect.get_center().x - note_size.x / 2.0, 6.0, size.x - note_size.x - 6.0), maxf(rect.position.y + rect.size.y * 0.35, 70.0))
+
+
+func _hide_hover_note() -> void:
+	if hover_note != null and is_instance_valid(hover_note):
+		hover_note.queue_free()
+	hover_note = null
+
+
 func _set_hovered_enemy(enemy: Enemy, inside: bool) -> void:
+	if not inside:
+		_hide_hover_note()
 	if inside:
 		hovered_enemy = enemy
 	elif hovered_enemy == enemy:
@@ -17500,6 +17579,7 @@ func _set_hovered_enemy(enemy: Enemy, inside: bool) -> void:
 		var picking_card: CardData = hand[selected_card].data if selected_skill == null else null
 		if enemy_hidden(enemy, picking_card, hand[selected_card].owner if selected_skill == null else null):
 			message_label.text = L.t("battle.msg.target_hidden", { "display_name": enemy.display_name })
+			_show_hover_note(enemy, L.t("battle.msg.target_hidden_hover"))
 		elif provoked_target(enemy) != enemy:
 			message_label.text = L.t("battle.msg.provoked_hover", { "display_name": enemy.display_name, "display_name2": provoked_target(enemy).display_name })
 

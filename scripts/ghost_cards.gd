@@ -711,7 +711,31 @@ func faces_of(enemy: Object, total: float = 270.0, most: float = 132.0) -> Contr
 		holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		face.scale = Vector2(ratio, ratio)
 		holder.add_child(face)
-		row.add_child(holder)
+		# 大きく出すとき（予告の詳しい画面）は、札の下に仕込みの名前と効果を書く
+		var card:= _card_of(tag.get_meta("play"))
+		var fits: Array = [] if card == null or most <= 132.0 else [card.fitting, card.fitting2].filter(func(id): return String(id) != "" and Fittings.FITTINGS.has(String(id)))
+		if fits.is_empty():
+			row.add_child(holder)
+			continue
+		var column:= VBoxContainer.new()
+		column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		column.add_theme_constant_override("separation", 4)
+		column.add_child(holder)
+		for id in fits:
+			var head:= Label.new()
+			head.text = L.t("popup.fitting_head", { "name": Fittings.fitting_name(String(id)) })
+			head.add_theme_font_size_override("font_size", 15)
+			head.add_theme_color_override("font_color", Color(1.0, 0.84, 0.45))
+			head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			head.custom_minimum_size.x = holder.custom_minimum_size.x
+			column.add_child(head)
+			var body:= Label.new()
+			body.text = Fittings.text_on(card, String(id))
+			body.add_theme_font_size_override("font_size", 13)
+			body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			body.custom_minimum_size.x = holder.custom_minimum_size.x
+			column.add_child(body)
+		row.add_child(column)
 	return row
 
 
