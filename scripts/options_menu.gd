@@ -275,6 +275,33 @@ static func open(host: Control, hover_sound: AudioStreamPlayer, on_close: Callab
 	size_row.add_child(size_pick)
 
 	size_row.visible = not OS.has_feature("web")
+
+	# 画面の形（スマホ・タブレットでどう見えるかも試せる）
+	var shape_row:= _make_row(box, L.t("ui.options.screen_shape"))
+	var shape_pick:= OptionButton.new()
+	shape_pick.name = "ScreenShape"
+	for i in Settings.SCREEN_SHAPE_KEYS.size():
+		shape_pick.add_item(L.t("ui.options.shape." + Settings.SCREEN_SHAPE_KEYS[i]), i)
+	shape_pick.select(Settings.screen_shape)
+	shape_pick.tooltip_text = L.t("ui.options.screen_shape_tip")
+	shape_pick.item_selected.connect(func(index: int):
+		Settings.screen_shape = shape_pick.get_item_id(index)
+		Settings.apply()
+		Settings.save())
+	shape_row.add_child(shape_pick)
+
+	var scale_row:= _make_row(box, L.t("ui.options.game_scale"))
+	var scale_pick:= OptionButton.new()
+	scale_pick.name = "GameScale"
+	for percent in Settings.GAME_SCALES:
+		scale_pick.add_item("%d%%" % percent, percent)
+	scale_pick.select(maxi(scale_pick.get_item_index(Settings.game_scale), 0))
+	scale_pick.tooltip_text = L.t("ui.options.game_scale_tip")
+	scale_pick.item_selected.connect(func(index: int):
+		Settings.game_scale = scale_pick.get_item_id(index)
+		Settings.apply()
+		Settings.save())
+	scale_row.add_child(scale_pick)
 	for entry in [["ui.options.fullscreen_long", "fullscreen", true], ["ui.options.fast", "fast_effects", true], ["ui.options.very_fast", "very_fast", true], ["ui.options.mute_unfocused", "mute_unfocused"], ["ui.options.shake", "screen_shake"], ["ui.options.card_fx", "card_fx"], ["ui.options.background_motion", "background_motion"], ["ui.options.card_terms", "card_term_notes"], ["ui.options.confirm_end_turn", "confirm_end_turn"], ["ui.options.skip_narration", "skip_narration"], ["ui.options.skip_merc_lines", "skip_merc_lines"], ["ui.options.shouts", "shouts"], ["ui.options.boss_intro", "boss_intro_always"], ["ui.options.auto_repair", "auto_repair"]]:
 		var row:= _make_row(box if entry.size() > 2 else detail, L.t(entry[0]))
 		var check:= CheckButton.new()

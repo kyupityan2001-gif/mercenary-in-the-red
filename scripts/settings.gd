@@ -42,8 +42,20 @@ static var transfer_copied_runs:= -1
 
 
 
-const WINDOW_SIZES:= [Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080), Vector2i(2560, 1440), Vector2i(3840, 2160), Vector2i.ZERO]
-const WINDOW_SIZE_NAMES:= ["1280×720", "1600×900", "1920×1080", "2560×1440", "3840×2160", "画面に合わせる"]
+# 「画面に合わせる」(5番目) より後ろは、あとから足した形のちがう大きさ（前の保存の番号を変えないため後ろに足す）
+const WINDOW_SIZES:= [Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080), Vector2i(2560, 1440), Vector2i(3840, 2160), Vector2i.ZERO,
+	Vector2i(1024, 768), Vector2i(1280, 800), Vector2i(1440, 900), Vector2i(1680, 1050), Vector2i(1600, 1200), Vector2i(2560, 1080), Vector2i(3440, 1440), Vector2i(1170, 540), Vector2i(540, 1170)]
+const WINDOW_SIZE_NAMES:= ["1280×720 (16:9)", "1600×900 (16:9)", "1920×1080 (16:9)", "2560×1440 (16:9)", "3840×2160 (16:9)", "画面に合わせる",
+	"1024×768 (4:3)", "1280×800 (16:10)", "1440×900 (16:10)", "1680×1050 (16:10)", "1600×1200 (4:3)", "2560×1080 (21:9)", "3440×1440 (21:9)", "1170×540 (スマホ横)", "540×1170 (スマホ縦)"]
+# ゲームの画面の形（ウィンドウの中で、その形に切って見せる。ブラウザでも使える）。0 はウィンドウいっぱい
+const SCREEN_SHAPES:= [0.0, 16.0 / 9.0, 16.0 / 10.0, 4.0 / 3.0, 21.0 / 9.0, 19.5 / 9.0, 9.0 / 19.5, 20.0 / 9.0, 3.0 / 4.0]
+const SCREEN_SHAPE_KEYS:= ["fit", "16_9", "16_10", "4_3", "21_9", "phone_land", "phone_port", "phone_land_long", "tablet_port"]
+# スマホの形を選んだときは、タッチの操作（長押しで詳しい説明など）も試せる
+const PHONE_SHAPES:= ["phone_land", "phone_port", "phone_land_long", "tablet_port"]
+static var screen_shape:= 0
+# ゲームの大きさ（字や絵の大きさ。％）
+const GAME_SCALES:= [70, 80, 90, 100, 110, 125, 150]
+static var game_scale:= 100
 static var window_size:= 0
 
 
@@ -126,6 +138,10 @@ static func load_and_apply() -> void:
 
 			var old_size: int = clampi(file.get_value("display", "window_size", window_size), 0, 3)
 			window_size = WINDOW_SIZES.size() - 1 if old_size == 3 else old_size
+		screen_shape = clampi(file.get_value("display", "screen_shape", screen_shape), 0, SCREEN_SHAPES.size() - 1)
+		game_scale = int(file.get_value("display", "game_scale", game_scale))
+		if not game_scale in GAME_SCALES:
+			game_scale = 100
 		very_fast = file.get_value("effects", "very_fast", very_fast)
 		master_volume = clampi(file.get_value("audio", "master_volume", master_volume), 0, 100)
 		mute_unfocused = file.get_value("audio", "mute_unfocused", mute_unfocused)
@@ -199,7 +215,32 @@ static func apply() -> void:
 	AudioServer.set_bus_mute(0, master_volume <= 0 or (mute_unfocused and unfocused) or script_run)
 	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(master_volume, 1) / 100.0))
 	apply_window()
+	apply_view()
 
+
+# 画面の形とゲームの大きさ。形は、横長なら高さ720、縦長なら幅1280を基にして、ウィンドウの中にその形で収める（余りは黒い帯）
+static func apply_view() -> void:
+	if DisplayServer.get_name() == "headless" or script_run:
+		return
+	var tree:= Engine.get_main_loop() as SceneTree
+	if tree == null:
+		return
+	var root:= tree.root
+	var ratio: float = SCREEN_SHAPES[clampi(screen_shape, 0, SCREEN_SHAPES.size() - 1)]
+	if ratio <= 0.0:
+		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+		root.content_scale_size = Vector2i(1280, 720)
+	else:
+		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+		if ratio >= 16.0 / 9.0:
+			root.content_scale_size = Vector2i(roundi(720.0 * ratio), 720)
+		else:
+			root.content_scale_size = Vector2i(1280, roundi(1280.0 / ratio))
+	root.content_scale_factor = game_scale / 100.0
+
+
+static func phone_shape() -> bool:
+	return SCREEN_SHAPE_KEYS[clampi(screen_shape, 0, SCREEN_SHAPE_KEYS.size() - 1)] in PHONE_SHAPES
 
 
 static func set_unfocused(away: bool) -> void:
@@ -238,6 +279,8 @@ static func save() -> void:
 	file.set_value("audio", "volume", volume)
 	file.set_value("audio", "music_volume", music_volume)
 	file.set_value("display", "fullscreen", fullscreen)
+	file.set_value("display", "screen_shape", screen_shape)
+	file.set_value("display", "game_scale", game_scale)
 	file.set_value("effects", "fast", fast_effects)
 	file.set_value("effects", "shake", screen_shake)
 	file.set_value("effects", "card_fx", card_fx)
@@ -280,7 +323,7 @@ static func save() -> void:
 
 
 static func touch_mode() -> bool:
-	return force_touch or OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")
+	return force_touch or phone_shape() or OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")
 
 
 
