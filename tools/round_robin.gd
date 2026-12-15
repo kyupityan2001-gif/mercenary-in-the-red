@@ -8,6 +8,7 @@ extends SceneTree
 #   xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 -s tools/round_robin.gd -- [--quick] [--out=ファイル]
 #   --quick : 各団の最初の 3団ぶんだけ（確かめ用）
 #   --part=i/n : 組を n に分けた i 番目だけ戦う（並べて走らせる用。結果は --json= のファイルに書く）
+#   --pairs=3,15,… : この番号の組だけ（エラーの出た組の確かめ直し用）
 #   --merge=a.json,b.json,... : 分けて走らせた結果をまとめて表にする（戦わない）
 # 結果は表（Markdown）にして、標準出力と --out のファイル（既定は user://round_robin.md）に書く。
 
@@ -56,6 +57,7 @@ func _initialize() -> void:
 	var part:= 0
 	var parts:= 1
 	var merge: Array = []
+	var only: Array = []
 	for arg in args:
 		var text_arg:= String(arg)
 		if text_arg.begins_with("--out="):
@@ -66,6 +68,8 @@ func _initialize() -> void:
 			var pieces:= text_arg.trim_prefix("--part=").split("/")
 			part = int(pieces[0])
 			parts = maxi(int(pieces[1]), 1)
+		elif text_arg.begins_with("--pairs="):
+			only = Array(text_arg.trim_prefix("--pairs=").split(",")).filter(func(x): return x != "").map(func(x): return int(x))
 		elif text_arg.begins_with("--merge="):
 			merge = Array(text_arg.trim_prefix("--merge=").split(","))
 
@@ -105,7 +109,7 @@ func _initialize() -> void:
 			if a == b:
 				continue
 			pair_i += 1
-			if pair_i % parts != part:
+			if pair_i % parts != part or (not only.is_empty() and pair_i not in only):
 				continue
 			var seed_now: int = SEED_BASE + pair_i
 			var errors_before:= errors
