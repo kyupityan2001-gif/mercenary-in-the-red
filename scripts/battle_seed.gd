@@ -106,5 +106,11 @@ static func shuffle(cards: Array) -> void:
 
 
 # 新しいシード。時刻や randomize() ではなく、OS の乱数（Crypto）から作る。
+# 自動テスト用：0 でなければ、新しい戦闘のシードをこれにする（同じ種で同じ結果になるかを見る）
+static var fixed_seed:= 0
+
+
 static func _fresh_seed() -> int:
+	if fixed_seed != 0:
+		return fixed_seed
 	return Crypto.new().generate_random_bytes(8).decode_s64(0)

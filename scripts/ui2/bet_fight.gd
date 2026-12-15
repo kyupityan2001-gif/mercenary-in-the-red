@@ -197,7 +197,14 @@ static func stage_text(info: Dictionary) -> String:
 
 
 # 戦闘が終わったとき（battle.gd の _finish_battle から呼ぶ）
+# 自動テスト用：勝負がついたときに (battle, won) で呼ぶ。設定されていれば、結果の画面へは進まない
+static var watch:= Callable()
+
+
 static func finish(battle: Node, won: bool, info: Dictionary) -> void:
+	if watch.is_valid():
+		watch.call(battle, won)
+		return
 	wake_guard = {}
 	var states: Array = []
 	for merc in battle.start_order:

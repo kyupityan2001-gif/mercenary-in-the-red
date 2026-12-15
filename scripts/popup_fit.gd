@@ -24,8 +24,12 @@ func _on_node_added(node: Node) -> void:
 		_watch.call_deferred(node)
 
 
-func _watch(center: CenterContainer) -> void:
-	if not is_instance_valid(center) or not center.is_inside_tree() or center.has_meta(META):
+# 呼ばれる前に消えた部品も来る（遅れて呼ぶため）。型を付けると、消えた部品で変換の失敗になるので付けない
+func _watch(node) -> void:
+	if not is_instance_valid(node) or not node is CenterContainer:
+		return
+	var center: CenterContainer = node
+	if not center.is_inside_tree() or center.has_meta(META):
 		return
 	if not _is_popup(center):
 		return
@@ -79,9 +83,12 @@ func _room(center: CenterContainer) -> Vector2:
 	return center.get_viewport_rect().size
 
 
-func _fit(center: CenterContainer) -> void:
-	_queued.erase(center)
-	if not is_instance_valid(center) or not center.is_inside_tree():
+func _fit(node) -> void:
+	_queued.erase(node)
+	if not is_instance_valid(node) or not node is CenterContainer:
+		return
+	var center: CenterContainer = node
+	if not center.is_inside_tree():
 		return
 	var room:= _room(center) - Vector2(MARGIN, MARGIN) * 2.0
 	if room.x <= 0.0 or room.y <= 0.0:
