@@ -852,6 +852,8 @@ const TIP_RIGHT_ONLY:= 2
 const TIP_MODE_KEYS:= ["ui.options.tip_mode.wait", "ui.options.tip_mode.now", "ui.options.tip_mode.right"]
 
 const TIP_DELAY:= 0.6
+# この印のある部品は、設定にかかわらずカーソルを合わせてすぐ説明を出す
+const TIP_INSTANT:= &"tip_instant"
 
 static var tips_hushed:= false
 

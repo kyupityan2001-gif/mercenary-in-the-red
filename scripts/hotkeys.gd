@@ -406,7 +406,7 @@ func _veil_tooltip(label: Label) -> void:
 	var popup:= label.get_parent() as Window
 	if popup == null:
 		return
-	var entry:= { "popup": popup, "label": label, "control": get_viewport().gui_get_hovered_control(), "ready": Settings.tip_mode == UI.TIP_NOW, "shown": true }
+	var entry:= { "popup": popup, "label": label, "control": get_viewport().gui_get_hovered_control(), "ready": Settings.tip_mode == UI.TIP_NOW or _instant(get_viewport().gui_get_hovered_control()), "shown": true }
 	_tips.append(entry)
 	_apply_tip(entry, _tip_allowed(entry))
 
@@ -428,7 +428,19 @@ func _reveal_tooltips() -> void:
 func _tip_allowed(entry: Dictionary) -> bool:
 	if UI.tips_hushed or not entry["ready"] or UI.custom_tip_open(get_tree()):
 		return false
-	return Settings.tip_mode != UI.TIP_RIGHT_ONLY or _name_only(entry)
+	return Settings.tip_mode != UI.TIP_RIGHT_ONLY or _name_only(entry) or _instant(entry["control"])
+
+
+# すぐ説明を出す部品か（その部品か、親に UI.TIP_INSTANT の印がある）
+func _instant(control: Variant) -> bool:
+	var node: Node = control if control is Node and is_instance_valid(control) else null
+	for i in 4:
+		if node == null:
+			return false
+		if node.has_meta(UI.TIP_INSTANT):
+			return true
+		node = node.get_parent()
+	return false
 
 
 func _name_only(entry: Dictionary) -> bool:

@@ -17,6 +17,7 @@ var team_list: Array = []
 var team_at:= 0
 var chosen_team:= ""
 var chosen_relics: Array = []
+var relics_filled_for:= ""
 
 # 控え室
 var chosen_offer:= 1
@@ -350,6 +351,7 @@ func _relic_dot(parent: Node, id: String, x: float, y: float, r: float = 8.0) ->
 		return
 	var chip:= Supplies.chip(id, int(r * 2.4))
 	chip.name = "Supply_%s" % id
+	chip.set_meta(UI.TIP_INSTANT, true)
 	parent.add_child(chip)
 	chip.position = Vector2(x - r * 0.2, y - r * 0.2)
 
@@ -643,8 +645,11 @@ func _party_column() -> void:
 	var y:= _member_rows(face, team_view, 88, false)
 	var relic_max:= int(BetData.cfg("relic_max", 3))
 	var relics: Array = team_view["relics"]
-	if chosen_relics.is_empty() and not relics.is_empty():
-		chosen_relics = relics.slice(0, relic_max)
+	# はじめてこの団を選んだときだけ、先頭から3つを入れておく（全部外しても入れ直さない）
+	if relics_filled_for != chosen_team:
+		relics_filled_for = chosen_team
+		if chosen_relics.is_empty():
+			chosen_relics = relics.slice(0, relic_max)
 	UI2.add(face, UI2.label(L.t("ui2.bet.relics_head", { "n": chosen_relics.size(), "max": relic_max }), 15, UI2.GOLD_TEXT), 10, y + 2, 280, 22)
 	y += 28
 	if relics.is_empty():
@@ -673,6 +678,7 @@ func _relic_picker(face: Panel, relics: Array, picked: Array, top: float, bottom
 		var on: bool = id in picked
 		var row:= UI2.button("", "ghost", 14)
 		row.name = "Relic_%s" % id
+		row.set_meta(UI.TIP_INSTANT, true)
 		row.custom_minimum_size = Vector2(272, 28)
 		box.add_child(row)
 		UI2.add(row, UI2.label("☑" if on else "☐", 18, UI2.GOLD_TEXT if on else UI2.CREAM_DIM), 8, 2, 22, 24)
