@@ -446,7 +446,9 @@ func sync() -> void:
 	for enemy in tags.keys():
 		var gone: bool = enemy.is_dead() or enemy.flinched or ("asleep" in enemy and enemy.asleep)
 		for tag in tags[enemy]:
-			_strike(tag, gone)
+			# 消えた名札（配り直しの途中など）は飛ばす
+			if is_instance_valid(tag):
+				_strike(tag, gone)
 
 
 func _strike(tag: Control, gone: bool) -> void:
