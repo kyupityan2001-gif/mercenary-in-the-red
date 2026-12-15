@@ -187,7 +187,8 @@ static func stage_text(info: Dictionary) -> String:
 	var marks:= ""
 	for result in BetData.run().get("results", []):
 		marks += "○" if result else "×"
-	return "%s　%s　%s" % [L.t("ui2.bet.title"), L.t("ui2.bet.nth", { "n": info.get("fight", 1) }), marks]
+	# 何戦目の右に、相手の団の名前
+	return "%s　%s　%s　%s" % [L.t("ui2.bet.title"), L.t("ui2.bet.nth", { "n": info.get("fight", 1) }), L.t("ui2.bet.vs_team", { "team": info.get("team", "") }), marks]
 
 
 # 戦闘が終わったとき（battle.gd の _finish_battle から呼ぶ）

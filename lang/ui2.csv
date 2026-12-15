@@ -308,3 +308,38 @@ ui2.teams.ended,{m}/{d} 遠征を終えた,Finished {m}/{d}
 ui2.teams.picked,選択中,Selected
 ui2.teams.row_tip,押して選ぶ。右クリックで詳しく見る。,Click to pick. Right-click for details.
 ui2.bet.hardship_bonus,団の難しさ（＋{n}%）,Company hardship (+{n}%)
+crest.row.shape,形,Shape
+crest.row.pattern,模様,Pattern
+crest.row.color,地の色,Field color
+crest.row.color2,模様の色,Pattern color
+crest.row.symbol,印,Charge
+crest.row.symbol_color,印の色,Charge color
+crest.random,おまかせ,Random
+crest.shape.round,丸,Round
+crest.shape.heater,盾,Shield
+crest.shape.spade,丸底の盾,Round-bottom shield
+crest.shape.banner,旗,Banner
+crest.shape.lozenge,菱形,Lozenge
+crest.shape.square,四角,Square
+crest.pattern.plain,無地,Plain
+crest.pattern.pale,縦割り,Per pale
+crest.pattern.fess,横割り,Per fess
+crest.pattern.bend,斜め割り,Per bend
+crest.pattern.quarterly,四分割,Quarterly
+crest.pattern.chevron,山形,Chevron
+crest.pattern.cross,十字,Cross
+crest.pattern.saltire,斜め十字,Saltire
+crest.pattern.chief,上帯,Chief
+crest.symbol.none,なし,None
+crest.symbol.triangle,三角,Triangle
+crest.symbol.star,星,Star
+crest.symbol.cross,十字,Cross
+crest.symbol.crown,冠,Crown
+crest.symbol.sword,剣,Sword
+crest.symbol.moon,三日月,Crescent
+crest.symbol.lozenge,菱,Lozenge
+crest.symbol.tower,塔,Tower
+crest.symbol.sun,太陽,Sun
+crest.symbol.axe,斧,Axe
+crest.symbol.arrow,矢,Arrow
+ui2.bet.vs_team,対 {team},vs {team}

@@ -394,7 +394,7 @@ func _captain_tag(board: Panel) -> void:
 	tag.name = "CaptainTag"
 	# 左上は「戻る」ボタンの場所なので、団長の札は並べ替えのタブの右へ
 	UI2.add(board, tag, 340, 60, 232, 46)
-	UI2.emblem(tag, BetData.emblem_color(int(prof["emblem"])), 22, 25, 15)
+	Crest.make(tag, Crest.of_profile(prof), 22, 25, 17)
 	UI2.add(tag, UI2.label(L.t("ui2.bet.owner_head", { "name": prof["owner"] }), 15, UI2.CREAM), 44, 3, 170, 22)
 	UI2.add(tag, UI2.label("「%s」" % prof["hitokoto"], 12, UI2.CREAM_DIM), 44, 25, 170, 20)
 	UI2.add(tag, UI2.label("✎", 16, UI2.GOLD_TEXT), 210, 4, 20, 20)
@@ -751,44 +751,96 @@ func _enter_button(parent: Node, team_view: Dictionary, x: float, y: float, w: f
 
 func open_profile() -> void:
 	var prof:= BetData.profile().duplicate()
-	var win:= _open_overlay(240, 70, 800, 576, L.t("ui2.bet.profile_head"))
-	var state:= { "emblem": int(prof["emblem"]) }
-	var colors: Array = BetData.cfg("profile.emblem_colors", [])
-	UI2.add(win, UI2.label(L.t("ui2.bet.emblem"), 16, UI2.GOLD_TEXT), 30, 52, 200, 24)
-	var preview_box:= Control.new()
+	var win:= _open_overlay(140, 34, 1000, 652, L.t("ui2.bet.profile_head"))
+	var crest:= Crest.of_profile(prof)
 	var owner_max:= int(BetData.cfg("profile.owner_name_max", 10))
 	var word_max:= int(BetData.cfg("profile.hitokoto_max", 16))
 	var owner_edit:= LineEdit.new()
 	var word_edit:= LineEdit.new()
-	var refresh_preview:= func(): pass
-	for i in colors.size():
-		var dot:= UI2.hit_area(win, 30 + i * 62, 80, 52, 52, func():
-			state["emblem"] = i
-			refresh_preview.call())
-		dot.name = "Emblem%d" % i
-		UI2.emblem(dot, BetData.emblem_color(i), 26, 26, 22)
-	var ring:= Control.new()
-	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UI2.add(win, ring, 0, 0, 800, 576)
-	ring.draw.connect(func():
-		ring.draw_arc(Vector2(30 + state["emblem"] * 62 + 26, 106), 27, 0, TAU, 40, UI2.CREAM, 3.0, true))
-	UI2.add(win, UI2.label(L.t("ui2.bet.owner_name"), 16, UI2.GOLD_TEXT), 30, 150, 200, 24)
+	var preview_box:= Control.new()
+	# あとで中身を入れる呼び出し（ラムダは作ったときの変数を写すので、辞書に入れて差し替える）
+	var hooks:= { "refresh": func(): pass }
+	var refresh_preview:= func(): hooks["refresh"].call()
+	# 紋章：形・模様・地の色・模様の色・印・印の色を ◀ ▶ で選んで組み合わせる
+	UI2.add(win, UI2.label(L.t("ui2.bet.emblem"), 16, UI2.GOLD_TEXT), 30, 50, 200, 24)
+	var big:= Control.new()
+	big.name = "CrestPreview"
+	big.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI2.add(win, big, 30, 82, 128, 128)
+	big.draw.connect(func():
+		big.draw_circle(Vector2(64, 64), 64, Color(0, 0, 0, 0.25))
+		Crest.draw(big, crest, Vector2(64, 64), 56))
+	var rows:= [["shape", Crest.SHAPES.size()], ["pattern", Crest.PATTERNS.size()], ["color", Crest.COLORS.size()],
+		["color2", Crest.COLORS.size()], ["symbol", Crest.SYMBOLS.size()], ["symbol_color", Crest.SYMBOL_COLORS.size()]]
+	var value_labels:= {}
+	var swatches:= {}
+	var name_of:= func(key: String) -> String:
+		match key:
+			"shape":
+				return L.t("crest.shape." + Crest.SHAPES[crest["shape"]])
+			"pattern":
+				return L.t("crest.pattern." + Crest.PATTERNS[crest["pattern"]])
+			"symbol":
+				return L.t("crest.symbol." + Crest.SYMBOLS[crest["symbol"]])
+		return ""
+	var redraw_crest:= func():
+		for key in value_labels:
+			(value_labels[key] as Label).text = name_of.call(key)
+		for key in swatches:
+			var list: Array = Crest.SYMBOL_COLORS if key == "symbol_color" else Crest.COLORS
+			(swatches[key] as ColorRect).color = Color(list[crest[key]])
+		big.queue_redraw()
+		refresh_preview.call()
+	for k in rows.size():
+		var key: String = rows[k][0]
+		var count: int = rows[k][1]
+		var y:= 74.0 + k * 34.0
+		UI2.add(win, UI2.label(L.t("crest.row." + key), 14, UI2.CREAM_DIM), 176, y + 6, 96, 22)
+		for dir in [-1, 1]:
+			var step:= UI2.button("◀" if dir < 0 else "▶", "ghost", 13)
+			step.name = "Crest_%s_%s" % [key, "prev" if dir < 0 else "next"]
+			step.custom_minimum_size = Vector2(32, 30)
+			step.pressed.connect(func():
+				crest[key] = posmod(int(crest[key]) + dir, count)
+				Sfx.play("tab")
+				redraw_crest.call())
+			UI2.add(win, step, 272 if dir < 0 else 430, y, 32, 30)
+		if key in ["color", "color2", "symbol_color"]:
+			var swatch:= ColorRect.new()
+			swatch.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			UI2.add(win, swatch, 312, y + 4, 110, 22)
+			swatches[key] = swatch
+		else:
+			var value:= UI2.label("", 14, UI2.CREAM, HORIZONTAL_ALIGNMENT_CENTER)
+			UI2.add(win, value, 308, y + 5, 118, 22)
+			value_labels[key] = value
+	var dice:= UI2.button(L.t("crest.random"), "ghost", 13)
+	dice.name = "CrestRandom"
+	dice.custom_minimum_size = Vector2(0, 30)
+	dice.pressed.connect(func():
+		crest = Crest.normalized({ "shape": randi() % Crest.SHAPES.size(), "pattern": randi() % Crest.PATTERNS.size(), "color": randi() % Crest.COLORS.size(),
+			"color2": randi() % Crest.COLORS.size(), "symbol": randi() % Crest.SYMBOLS.size(), "symbol_color": randi() % Crest.SYMBOL_COLORS.size() })
+		Sfx.play("flip")
+		redraw_crest.call())
+	UI2.add(win, dice, 44, 220, 100, 30)
+	# 団長名・ひとこと
+	UI2.add(win, UI2.label(L.t("ui2.bet.owner_name"), 16, UI2.GOLD_TEXT), 30, 288, 200, 24)
 	var owner_count:= UI2.label("", 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT)
-	UI2.add(win, owner_count, 250, 152, 170, 20)
+	UI2.add(win, owner_count, 280, 290, 190, 20)
 	owner_edit.name = "OwnerEdit"
 	owner_edit.text = prof["owner"]
 	owner_edit.max_length = owner_max
 	_style_edit(owner_edit)
-	UI2.add(win, owner_edit, 30, 176, 390, 44)
-	UI2.add(win, UI2.label(L.t("ui2.bet.hitokoto"), 16, UI2.GOLD_TEXT), 30, 240, 200, 24)
+	UI2.add(win, owner_edit, 30, 312, 440, 42)
+	UI2.add(win, UI2.label(L.t("ui2.bet.hitokoto"), 16, UI2.GOLD_TEXT), 30, 366, 200, 24)
 	var word_count:= UI2.label("", 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT)
-	UI2.add(win, word_count, 250, 242, 170, 20)
+	UI2.add(win, word_count, 280, 368, 190, 20)
 	word_edit.name = "HitokotoEdit"
 	word_edit.text = prof["hitokoto"]
 	word_edit.max_length = word_max
 	_style_edit(word_edit)
-	UI2.add(win, word_edit, 30, 266, 390, 44)
-	UI2.add(win, UI2.label(L.t("ui2.bet.examples"), 13, UI2.CREAM_DIM), 30, 322, 300, 20)
+	UI2.add(win, word_edit, 30, 390, 440, 42)
+	UI2.add(win, UI2.label(L.t("ui2.bet.examples"), 13, UI2.CREAM_DIM), 30, 442, 300, 20)
 	var examples:= L.t("ui2.bet.examples_list").split("|")
 	for i in examples.size():
 		var ex:= UI2.button(examples[i], "ghost", 14)
@@ -797,13 +849,13 @@ func open_profile() -> void:
 		ex.pressed.connect(func():
 			word_edit.text = examples[i].left(word_max)
 			refresh_preview.call())
-		UI2.add(win, ex, 30, 346 + i * 36, 390, 32)
-	UI2.add(win, UI2.label(L.t("ui2.bet.mask_note"), 12, UI2.CREAM_DIM), 30, 466, 390, 20)
+		UI2.add(win, ex, 30, 466 + i * 36, 440, 32)
+	UI2.add(win, UI2.label(L.t("ui2.bet.mask_note"), 12, UI2.CREAM_DIM), 30, 580, 440, 20)
 	# 右：相手の張り紙での見え方
-	UI2.add(win, UI2.label(L.t("ui2.bet.preview"), 16, UI2.GOLD_TEXT), 440, 52, 300, 24)
-	UI2.add(win, preview_box, 0, 0, 800, 576)
+	UI2.add(win, UI2.label(L.t("ui2.bet.preview"), 16, UI2.GOLD_TEXT), 520, 50, 300, 24)
+	UI2.add(win, preview_box, 0, 0, 1000, 652)
 	preview_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	refresh_preview = func():
+	hooks["refresh"] = func():
 		owner_count.text = L.t("ui2.bet.count_chars", { "n": owner_edit.text.length(), "max": owner_max })
 		word_count.text = L.t("ui2.bet.count_chars", { "n": word_edit.text.length(), "max": word_max })
 		for child in preview_box.get_children():
@@ -812,25 +864,25 @@ func open_profile() -> void:
 		var poster_data:= { "team": team_view.get("name", "—"), "owner": BetData.clean(owner_edit.text, owner_max),
 			"hitokoto": BetData.clean(word_edit.text, word_max), "difficulty": team_view.get("difficulty", 0), "strength": "even",
 			"keys": _member_keys(team_view) }
-		_poster(preview_box, poster_data, 470, 84, 236, 300, 3.0, false, true)
-		ring.queue_redraw()
+		var poster:= _poster(preview_box, poster_data, 600, 84, 280, 340, 3.0, false, true)
+		Crest.make(poster, crest, 42, 296, 24)
 	owner_edit.text_changed.connect(func(_t): refresh_preview.call())
 	word_edit.text_changed.connect(func(_t): refresh_preview.call())
-	refresh_preview.call()
-	var note:= UI2.wrap_label("%s\n%s" % [L.t("ui2.bet.profile_note"), L.t("ui2.bet.profile_note2")], 12, UI2.CREAM_DIM, 330)
+	redraw_crest.call()
+	var note:= UI2.wrap_label("%s\n%s" % [L.t("ui2.bet.profile_note"), L.t("ui2.bet.profile_note2")], 12, UI2.CREAM_DIM, 420)
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UI2.add(win, note, 440, 418, 330, 40)
+	UI2.add(win, note, 540, 470, 420, 40)
 	var cancel:= UI2.button(L.t("ui2.bet.cancel"), "dark", 17)
 	cancel.name = "ProfileCancel"
 	cancel.pressed.connect(close_overlay)
-	UI2.add(win, cancel, 440, 486, 158, 48)
+	UI2.add(win, cancel, 560, 572, 180, 50)
 	var save:= UI2.button(L.t("ui2.bet.save"), "red", 17)
 	save.name = "ProfileSave"
 	save.pressed.connect(func():
-		BetData.set_profile(int(state["emblem"]), owner_edit.text, word_edit.text)
+		BetData.set_profile(int(crest["color"]), owner_edit.text, word_edit.text, crest)
 		close_overlay()
 		show_page(page))
-	UI2.add(win, save, 612, 486, 158, 48)
+	UI2.add(win, save, 760, 572, 200, 50)
 
 
 func _style_edit(edit: LineEdit) -> void:

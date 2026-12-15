@@ -89,10 +89,12 @@ static func profile() -> Dictionary:
 	return data["profile"]
 
 
-static func set_profile(emblem: int, owner: String, hitokoto: String) -> void:
+static func set_profile(emblem: int, owner: String, hitokoto: String, crest: Dictionary = {}) -> void:
 	ensure()
 	data["profile"] = { "emblem": emblem, "owner": clean(owner, int(cfg("profile.owner_name_max", 10))),
 		"hitokoto": clean(hitokoto, int(cfg("profile.hitokoto_max", 16))) }
+	if not crest.is_empty():
+		data["profile"]["crest"] = Crest.normalized(crest)
 	save()
 
 

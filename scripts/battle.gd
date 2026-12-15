@@ -15112,12 +15112,14 @@ func _build_ui() -> void:
 	var help:= Guide.help_button(self, "battle")
 	help.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top_left.add_child(help)
-	# 開発者モードでは、開発者コマンドのタブを上の帯に出す。
+	# 開発者モードでは、開発者コマンドのタブを、上の帯の下の左端に出す（上の帯を見出しに使えるように）
 	if Dev.active():
 		var dev_tab:= _make_dev_fold()
+		dev_tab.name = "DevFoldLeft"
 		dev_tab.set_anchors_preset(Control.PRESET_TOP_LEFT)
-		dev_tab.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		top_left.add_child(dev_tab)
+		dev_tab.z_index = 20
+		add_child(dev_tab)
+		dev_tab.position = Vector2(8, 82)
 
 	var stage_text:= L.t("battle.ui.stage", { "place_text": WorldMap.place_text(), "v2": stage + 1 }) if not Run.map.is_empty() else L.t("battle.ui.stage_plain", { "v1": (stage + 1) })
 
