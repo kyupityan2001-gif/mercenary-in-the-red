@@ -2543,7 +2543,8 @@ func _make_lasting_chip(card: CardData) -> PanelContainer:
 	var tier: int = (combatant as Merc).tier if combatant is Merc else 0
 
 	var said:= Array(card.get_description(0, Callable(), tier).split("\n")).filter(func(line): return line != L.t("remake.rule.lasting"))
-	var text:= "%s\n%s" % [L.t("remake.lasting_chip", { "card": card.shown_name() }), L.t("battle.sep.comma").join(PackedStringArray(said))]
+	# カーソルでも効果の文を全部出す（短くしない）
+	var text:= UI.FULL_TIP + "%s\n%s" % [L.t("remake.lasting_chip", { "card": card.shown_name() }), "\n".join(PackedStringArray(said))]
 
 	var stat: Dictionary = lasting_stats.get(card, {})
 	if int(stat.get("times", 0)) > 0:

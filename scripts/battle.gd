@@ -9378,6 +9378,9 @@ func _kind_met(kind: String, attacker: Combatant, target: Combatant) -> bool:
 
 func _attack_damage(attacker: Combatant, target: Combatant, base: int, vulnerable: int = -1, extra_strength: int = 0,
 		card: CardData = null, steps = null) -> int:
+	# 相手の団：札が渡されていないとき（全体攻撃・予告・被ダメの予測など）は、いま使う札（仕込み付き）で計算する
+	if card == null and base > 0 and _ghost_foe(attacker) and ghost_deck != null:
+		card = _ghost_action_card(attacker, _action_of(attacker))
 	var dealt:= _attack_damage_core(attacker, target, base, vulnerable, extra_strength, card, steps)
 	return _hardship_bonus(attacker, dealt, steps)
 
@@ -10564,6 +10567,7 @@ func _card_damage_preview(instance: CardInstance) -> Dictionary:
 	preview_flinch = {}
 	preview_spared = {}
 	preview_capped = {}
+	preview_notes = {}
 	var user:= instance.owner
 
 	var card:= x_preview(instance.data, user)
@@ -10617,6 +10621,10 @@ func _card_damage_preview(instance: CardInstance) -> Dictionary:
 			foe["block_lost"] = foe["block"] - foe["block"] / 2
 			foe["block"] = foe["block"] / 2
 		var dodge_ok: bool = not (card.ignore_dodge or Supplies.stat("all_ranged") > 0 or remake_sees(user, card))
+		var note_steps:= []
+		var note_hits: Array = []
+		var note_mults:= [1.0, 1.0]
+		var start_foe:= foe.duplicate()
 
 		for step in _hit_plan(card, user, _card_reach(card, user), card.needs_target() or enemy == targets[0], enemy):
 
@@ -10626,12 +10634,17 @@ func _card_damage_preview(instance: CardInstance) -> Dictionary:
 			current_hit = step["n"]
 
 			var step_card: CardData = _bare_card(card) if step.get("bare", false) else card
-			var amount:= int(_attack_damage(user, enemy, _card_base_damage(step_card, user), -1, 0, step_card) * step["factor"])
+			var hit_steps = [] if note_hits.is_empty() else null
+			var amount:= int(_attack_damage(user, enemy, _card_base_damage(step_card, user), -1, 0, step_card, hit_steps) * step["factor"])
+			if hit_steps != null:
+				note_steps = hit_steps
+			note_hits.append(amount)
 			path_sim_bare.erase(enemy)
 			current_hit = 0
 
 			var block_mult: float = break_times(user, EnemyTypes.BREAK_MULTIPLIER if step_card.shield_break or step.get("shield", false) else 1.0, step_card)
 			var armor_mult: float = break_times(user, card_armor_times(step_card, step["break"]), step_card)
+			note_mults = [block_mult, armor_mult]
 			_sim_strike(foe, amount, step["pierce"], block_mult, armor_mult, _usable_block(user, foe["block"]), dodge_ok, card)
 		var result:= _foe_result(foe)
 
@@ -10647,6 +10660,7 @@ func _card_damage_preview(instance: CardInstance) -> Dictionary:
 			preview_capped[enemy] = true
 		preview[enemy] = result["hp"]
 		preview_parts[enemy] = result
+		preview_notes[enemy] = _forecast_explain(note_steps, note_hits, note_mults, start_foe, result)
 		preview_stopped[enemy] = [result["block"], foe["armor_stopped"]]
 
 	_path_preview_follow(card, user, sim_foes, preview)
@@ -10665,6 +10679,45 @@ func _card_damage_preview(instance: CardInstance) -> Dictionary:
 
 
 var preview_parts:= {}
+# 敵の上の予測（−69 など）にカーソルを合わせたときの内訳
+var preview_notes:= {}
+
+
+func _forecast_explain(steps: Array, hits: Array, mults: Array, before: Dictionary, result: Dictionary) -> String:
+	if hits.is_empty():
+		return ""
+	var lines: PackedStringArray = [L.t("battle.fc.why_head")]
+	for step in steps:
+		if not step.get("active", true):
+			continue
+		var label:= String(step.get("label", ""))
+		if step.has("factor"):
+			var f: float = float(step["factor"])
+			if absf(f - 1.0) < 0.001:
+				continue
+			lines.append("  %s ×%s" % [label, String.num(f, 2).trim_suffix("0").trim_suffix(".") if fmod(f * 100.0, 10.0) != 0.0 else String.num(f, 1)])
+		elif step.get("base", false):
+			lines.append("  %s %d" % [label, int(step.get("value", 0))])
+		else:
+			var v: int = int(step.get("value", 0))
+			if v != 0:
+				lines.append("  %s %s%d" % [label, "+" if v > 0 else "−", absi(v)])
+	if hits.size() == 1:
+		lines.append(L.t("battle.fc.why_total", { "n": hits[0] }))
+	else:
+		lines.append(L.t("battle.fc.why_hits", { "list": " + ".join(PackedStringArray(hits.map(func(one): return str(one)))), "count": hits.size() }))
+	if float(mults[0]) > 1.0:
+		lines.append(L.t("battle.fc.why_block_mult", { "x": String.num(float(mults[0]), 2) }))
+	if float(mults[1]) > 1.0:
+		lines.append(L.t("battle.fc.why_armor_mult", { "x": String.num(float(mults[1]), 2) }))
+	var split: PackedStringArray = []
+	if int(result["block"]) > 0:
+		split.append(L.t("battle.fc.why_block", { "from": int(before["block"]), "n": int(result["block"]) }))
+	if int(result["armor"]) > 0:
+		split.append(L.t("battle.fc.why_armor", { "from": int(before["armor"]), "n": int(result["armor"]) }))
+	split.append(L.t("battle.fc.why_hp", { "from": int(before["hp"]), "n": int(result["hp"]) }))
+	lines.append(L.t("battle.fc.why_split") + " ／ ".join(split))
+	return UI.FULL_TIP + "\n".join(lines)
 
 var hovered_skill: Array = []
 var hovered_siege:= -1
@@ -11014,7 +11067,11 @@ func _refresh_forecasts() -> void:
 			enemy_views[i].set_forecast(_enemy_forecast_text(result), int(result["hp"]) == 0)
 
 			var reason: Array = result.get("no_spare", [])
-			enemy_views[i].set_forecast_note("" if reason.is_empty() else String(reason[1]))
+			var why:= String(preview_notes.get(enemy, "")) if shown_card >= 0 and shown_card < hand.size() else ""
+			var note_text:= "" if reason.is_empty() else String(reason[1])
+			if why != "":
+				note_text = why if note_text == "" else why + "\n" + note_text
+			enemy_views[i].set_forecast_note(note_text)
 		else:
 			enemy_views[i].set_forecast("")
 			enemy_views[i].set_forecast_note("")
@@ -15420,6 +15477,8 @@ func _build_ui() -> void:
 		BetFight.dress_battle(self, get_child(get_child_count() - 1), contract["bet2"])
 		ghost_cards = GhostCards.make(self)
 		ghost_cards.dock_later(func(): return pouch_column)
+		# 予告の名札にカーソルが届くよう、画面の部品より手前に（見た目は z_index で手前だが、カーソルは木の順で決まる）
+		(func(): if is_instance_valid(ghost_cards): ghost_cards.move_to_front()).call_deferred()
 		_drag_hint.call_deferred()
 
 	var margin:= MarginContainer.new()

@@ -1203,3 +1203,12 @@ cv.zone.incoming,"{name}が受ける攻撃","Attacks on {name}"
 battle.ui.foe_supplies,相手の備品,Their supplies
 popup.fitting_head,仕込み「{name}」,Fitting: {name}
 battle.msg.target_hidden_hover,相手が隠れているので、対象に指定できない。,This enemy is hidden and can't be targeted.
+battle.fc.why_head,この攻撃の内訳,Breakdown of this attack
+battle.fc.why_total,＝ {n} ダメージ,= {n} damage
+battle.fc.why_hits,＝ {list}（{count}回）,= {list} ({count} hits)
+battle.fc.why_block_mult,盾砕き：ブロックへは ×{x},Shield Break: ×{x} vs Block
+battle.fc.why_armor_mult,鎧砕き：装甲へは ×{x},Armor Break: ×{x} vs Armor
+battle.fc.why_split,当たり方：,Result: 
+battle.fc.why_block,ブロック {from} → −{n},Block {from} → −{n}
+battle.fc.why_armor,装甲 {from} → −{n},Armor {from} → −{n}
+battle.fc.why_hp,HP {from} → −{n},HP {from} → −{n}
