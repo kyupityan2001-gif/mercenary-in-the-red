@@ -170,19 +170,7 @@ func _mine_column(team_view: Dictionary) -> void:
 	mine_relics = mine_relics.filter(func(id): return id in relics)
 	UI2.add(face, UI2.label(L.t("ui2.bet.relics_head", { "n": mine_relics.size(), "max": relic_max }), 15, UI2.GOLD_TEXT), 10, y + 2, 280, 22)
 	y += 28
-	# 空きの枠（選んだ備品が左から入る）
-	for i in relic_max:
-		var slot:= UI2.panel(Color(0, 0, 0, 0.35), Color(UI2.GOLD, 0.7 if i < mine_relics.size() else 0.3), 1, 4)
-		slot.name = "RelicSlot%d" % i
-		UI2.add(face, slot, 10 + i * 96, y, 88, 40)
-		if i < mine_relics.size():
-			_relic_dot(slot, String(mine_relics[i]), 6, 6, 11)
-			var tag:= UI2.label(_relic_name(String(mine_relics[i])), 11, UI2.CREAM)
-			tag.clip_text = true
-			UI2.add(slot, tag, 36, 10, 50, 20)
-		else:
-			UI2.add(slot, UI2.label(L.t("ui2.lounge.empty_slot"), 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 10, 88, 20)
-	y += 48
+	y = _relic_slots(face, mine_relics, y)
 	if relics.is_empty():
 		UI2.add(face, UI2.label(L.t("ui2.bet.no_relics"), 13, UI2.CREAM_DIM), 14, y, 270, 22)
 	_relic_picker(face, relics, mine_relics, y, 566, "mine")
@@ -652,12 +640,34 @@ func _party_column() -> void:
 			chosen_relics = relics.slice(0, relic_max)
 	UI2.add(face, UI2.label(L.t("ui2.bet.relics_head", { "n": chosen_relics.size(), "max": relic_max }), 15, UI2.GOLD_TEXT), 10, y + 2, 280, 22)
 	y += 28
+	y = _relic_slots(face, chosen_relics, y)
 	if relics.is_empty():
 		UI2.add(face, UI2.label(L.t("ui2.bet.no_relics"), 13, UI2.CREAM_DIM), 14, y, 270, 22)
 		y += 26
-	_relic_picker(face, relics, chosen_relics, y, 590, "party")
-	UI2.add(face, UI2.label(L.t("ui2.bet.relics_note"), 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 596, 300, 18)
+	_relic_picker(face, relics, chosen_relics, y, 584, "party")
+	var note:= UI2.wrap_label(L.t("ui2.bet.relics_note"), 11, UI2.CREAM_DIM, 290)
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UI2.add(face, note, 5, 586, 290, 30)
 	_enter_button(face, team_view, 10, 618, 280, 50)
+
+
+# 持っていく備品の空きの枠（選んだ備品が左から入る）。次の y を返す
+func _relic_slots(face: Panel, picked: Array, y: float) -> float:
+	var relic_max:= int(BetData.cfg("relic_max", 3))
+	for i in relic_max:
+		var slot:= UI2.panel(Color(0, 0, 0, 0.35), Color(UI2.GOLD, 0.7 if i < picked.size() else 0.3), 1, 4)
+		slot.name = "RelicSlot%d" % i
+		UI2.add(face, slot, 10 + i * 96, y, 88, 40)
+		if i < picked.size():
+			slot.set_meta(UI.TIP_INSTANT, true)
+			slot.tooltip_text = Relics.text_of(String(picked[i]))
+			_relic_dot(slot, String(picked[i]), 6, 6, 11)
+			var tag:= UI2.label(_relic_name(String(picked[i])), 11, UI2.CREAM)
+			tag.clip_text = true
+			UI2.add(slot, tag, 36, 10, 50, 20)
+		else:
+			UI2.add(slot, UI2.label(L.t("ui2.lounge.empty_slot"), 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 10, 88, 20)
+	return y + 48
 
 
 # 備品の候補（多いときはスクロール）。picked に選んだ備品が入る。押すたびにページを作り直す（スクロールの位置は残す）
