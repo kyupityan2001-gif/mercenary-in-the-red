@@ -837,9 +837,12 @@ func _style_edit(edit: LineEdit) -> void:
 
 func open_detail(team_view: Dictionary, can_enter: bool = true) -> void:
 	var win:= _open_overlay(16, 12, 1248, 696, L.t("ui2.bet.team_detail"))
-	UI2.add(win, UI2.label(team_view.get("name", ""), 30, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT, true), 24, 44, 300, 44)
+	# 団の名前は上に1行で、その下に団長・成績などを1行で（重ならないように）
+	var title:= UI2.label(team_view.get("name", ""), 28, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT, true)
+	title.clip_text = true
+	UI2.add(win, title, 24, 40, 760, 40)
 	var result: Dictionary = team_view.get("result", {})
-	var result_text:= L.t("ui2.bet.detail_result_none") if result.is_empty() and not team_view.get("entered", false) else (L.t("ui2.bet.used") if result.is_empty() else L.t("ui2.bet.result_line", { "w": result["w"], "l": result["l"], "gold": result["gold"] }))
+	var result_text:= L.t("ui2.bet.result_none") if result.is_empty() and not team_view.get("entered", false) else (L.t("ui2.bet.used") if result.is_empty() else L.t("ui2.bet.result_line", { "w": result["w"], "l": result["l"], "gold": result["gold"] }))
 	var stats: Dictionary = team_view.get("stats", {})
 	var date: Dictionary = stats.get("date", {})
 	var parts:= [result_text, "%s %s" % [L.t("ui2.bet.stat_kills"), stats.get("kills", 0)], "%s %s" % [L.t("ui2.bet.stat_gold"), L.t("ui2.bet.gold_n", { "n": stats.get("gold", 0) })],
@@ -849,7 +852,10 @@ func open_detail(team_view: Dictionary, can_enter: bool = true) -> void:
 	var owner:= String(team_view.get("owner", ""))
 	if owner != "":
 		parts.push_front(L.t("ui2.friend.owner_line", { "owner": owner, "hitokoto": team_view.get("hitokoto", "") }))
-	UI2.add(win, UI2.label("　｜　".join(parts), 14, UI2.CREAM_DIM), 230, 54, 1000, 30)
+	var info:= UI2.label("　｜　".join(parts), 14, UI2.CREAM_DIM)
+	info.clip_text = true
+	info.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	UI2.add(win, info, 26, 80, 1196, 24)
 	# 団の中身は「デッキと装備」と同じ形（1人1行で、装備と札が見える）
 	var mercs: Array = []
 	for member in team_view.get("members", []):
@@ -857,7 +863,7 @@ func open_detail(team_view: Dictionary, can_enter: bool = true) -> void:
 	var scroll:= ScrollContainer.new()
 	scroll.name = "MemberScroll"
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	UI2.add(win, scroll, 12, 92, 1224, 528)
+	UI2.add(win, scroll, 12, 108, 1224, 512)
 	var sheet:= RunEnd.team_sheet(mercs, team_view.get("relics", []).slice(0, 3), String(team_view.get("origin", "survivors")), int(team_view.get("difficulty", 0)), self, UI2.GOLD_TEXT)
 	sheet.name = "TeamSheet"
 	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
