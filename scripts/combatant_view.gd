@@ -953,8 +953,15 @@ func _stack_rows(info: VBoxContainer) -> void:
 	_close_art_gap(info, column)
 	_add_shadow()
 	if intent_box != null:
-		# 予告の数字は上に寄せ、その下に札の名札が入るようにする
-		(intent_box.get_parent() as VBoxContainer).alignment = BoxContainer.ALIGNMENT_BEGIN
+		# 予告の数字は名前のすぐ上。札の名札が出たら、その高さぶん上へずらす（set_tag_space）
+		var intent_column:= intent_box.get_parent() as VBoxContainer
+		intent_column.alignment = BoxContainer.ALIGNMENT_END
+		intent_column.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		intent_column.get_parent().clip_contents = false
+		var tag_space:= Control.new()
+		tag_space.name = "TagSpace"
+		tag_space.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		intent_column.add_child(tag_space)
 	_float_block()
 	upper_detail = Control.new()
 	upper_detail.name = "UpperDetail"
@@ -1113,6 +1120,14 @@ func apply_stack(shrink: float, bar_grow: int, tag_room: float = 0.0) -> void:
 	var intent_zone: Control = art_zone.get_parent().get_node_or_null("IntentZone")
 	if intent_zone != null:
 		intent_zone.custom_minimum_size.y = stack_intent0 + tag_room
+
+
+func set_tag_space(height: float) -> void:
+	if intent_box == null:
+		return
+	var space: Control = intent_box.get_parent().get_node_or_null("TagSpace")
+	if space != null:
+		space.custom_minimum_size.y = height
 
 
 # バーの数字：バーの幅に収まるよう字を小さくする

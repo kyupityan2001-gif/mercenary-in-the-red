@@ -43,6 +43,10 @@ var lasting_pile: Array = []
 var next_arrows: Array = []
 const ARROW_CARD:= "res://cards/rm_arrow.tres"
 const MAX_HAND:= 9
+# 装備の技（1戦闘に1回・エナジー無し）。使った技: 敵 → [装備の欄]
+var skills_used:= {}
+# この番に試す装備の技（手札の後ろに並べて、札と同じように選ぶ）
+var skill_options: Array = []
 
 
 # members: 鏡の団の並び（"deck" に札のパスの並び）。enemies: 戦場の敵（同じ順）
@@ -160,7 +164,9 @@ func _cost(card: CardData, left: int) -> int:
 func _choose(foes: Array) -> void:
 	plan = []
 	top = []
-	var hand:= piles.hand
+	skill_options = _skill_options()
+	var hand: Array = piles.hand.duplicate()
+	hand.append_array(skill_options)
 	var usable: Array = []
 	for i in hand.size():
 		if _usable(hand[i]):
@@ -393,7 +399,7 @@ func card_action(enemy: Object, card: CardData, x:= -1) -> Dictionary:
 
 # この番に使う札が、すべて手札の中にあるか（確かめ用）
 func plan_in_hand() -> bool:
-	return plan.all(func(play): return piles.hand.has(play["card"]))
+	return plan.all(func(play): return play["card"].has_meta("gear_slot") or piles.hand.has(play["card"]))
 
 
 # ③ 札が働いたとき：使った札は捨て札へ（【消える】札は廃棄へ）。引く札・エネルギーの札は、次の番に効く
@@ -403,6 +409,11 @@ func played(action: Dictionary) -> void:
 	for play in plan:
 		if int(play["slot"]) == slot:
 			instance = play["card"]
+	if instance != null and instance.has_meta("gear_slot"):
+		var used: Array = skills_used.get(instance.foe, [])
+		used.append(String(instance.get_meta("gear_slot")))
+		skills_used[instance.foe] = used
+		return
 	if instance == null or not piles.hand.has(instance):
 		return
 	var card:= instance.data
@@ -443,3 +454,65 @@ func pile_names(list: Array) -> Array:
 
 func fatigue_count() -> int:
 	return battle.fatigue_share(null, piles).x
+
+
+
+# ── 装備の技 ─────────────────────────────────────────────
+# 相手の傭兵が持つ装備の技を、コスト0の札にして選べるようにする（自分の団と同じく、1戦闘に1回ずつ）。
+# 働くのは、ダメージ・回数・狙い（先頭／誰でも／全員）・貫通・ブロック（自分／全員）・状態異常（相手／自分／味方）。
+# それ以外の特別な働き（怯ませる・守り半減・柵・引き寄せなど）は、まだ働かない。
+func _skill_options() -> Array:
+	var list: Array = []
+	for owner in owners:
+		if not _alive(owner) or not shadows.has(owner):
+			continue
+		var shadow: Merc = shadows[owner]
+		for slot in Equipment.SLOTS:
+			if String(slot) in skills_used.get(owner, []):
+				continue
+			var skill:= Equipment.skill(shadow.slot_item(slot))
+			if skill.is_empty() or skill.get("auto", false):
+				continue
+			if owner.get_status("daze") > 0:
+				continue
+			var data:= skill_card(shadow, skill)
+			if data == null:
+				continue
+			var instance:= CardInstance.new(data)
+			instance.foe = owner
+			instance.set_meta("gear_slot", String(slot))
+			if _usable(instance):
+				list.append(instance)
+	return list
+
+
+# 装備の技を札の形にする。働かせられる中身が無ければ null
+func skill_card(shadow: Merc, skill: Dictionary) -> CardData:
+	var data:= CardData.new()
+	data.card_name = L.t(String(skill.get("name", "")))
+	data.cost = 0
+	data.fixed_numbers = true
+	var base:= func(key: String) -> int: return battle._skill_base(shadow, skill, key) if battle != null else int(skill.get(key, 0))
+	var useful:= false
+	if int(skill.get("damage", 0)) > 0:
+		data.damage = base.call("damage")
+		data.hits = maxi(int(skill.get("hits", 1)), 1)
+		data.piercing = skill.get("pierce", false)
+		match String(skill.get("target", "")):
+			"all":
+				data.target_all = true
+			"any":
+				data.reach = Reach.RANGED
+		useful = true
+	if int(skill.get("block_self", 0)) > 0:
+		data.block_self = base.call("block_self")
+		useful = true
+	if int(skill.get("block_all", 0)) > 0:
+		data.block_all = base.call("block_all")
+		useful = true
+	for pair in [["enemy_statuses", "enemy_statuses"], ["self_statuses", "self_statuses"], ["allies_statuses", "allies_statuses"]]:
+		var given: Dictionary = skill.get(pair[0], {})
+		if not given.is_empty():
+			data.set(pair[1], given.duplicate())
+			useful = true
+	return data if useful else null

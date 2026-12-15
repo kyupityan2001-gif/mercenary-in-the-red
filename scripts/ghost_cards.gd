@@ -220,7 +220,15 @@ func deal(plays: Array, deck: GhostDeck = null) -> void:
 		var play: Dictionary = plays[i]
 		var slot: int = int(play.get("slot", i))
 		used_slots.append(slot)
-		var card: Control = fan[clampi(slot, 0, fan.size() - 1)]
+		var card: Control
+		if play.get("gear", false) or slot >= fan.size():
+			# 装備の技：手札からではなく、その者の足もとから出る
+			card = _back_card(SMALL)
+			add_child(card)
+			var owner_view: Control = battle._view_of(play["enemy"]) if battle.has_method("_view_of") else null
+			card.position = (owner_view.get_global_rect().get_center() - get_global_rect().position - SMALL / 2.0) if owner_view != null else deck_pile.position
+		else:
+			card = fan[clampi(slot, 0, fan.size() - 1)]
 		var tag:= _make_tag(play, i + 1)
 		add_child(tag)
 		var stacked: Array = tags.get(play["enemy"], [])
@@ -244,6 +252,7 @@ func deal(plays: Array, deck: GhostDeck = null) -> void:
 		show.tween_property(tag, "modulate:a", 1.0, _time(TAG_TIME) * 0.4)
 		stacked.append(tag)
 		tags[play["enemy"]] = stacked
+		_make_room(play["enemy"])
 	# 使わない札は、裏向きのまま「相手の手札」へ
 	for i in fan.size():
 		if i in used_slots:
@@ -297,6 +306,8 @@ static func _order_mark(order: int) -> String:
 
 
 func _card_of(play: Dictionary) -> CardData:
+	if play.get("data") is CardData:
+		return play["data"]
 	var card_path:= String(play.get("card", ""))
 	if card_path != "" and ResourceLoader.exists(card_path):
 		return load(card_path) as CardData
@@ -304,6 +315,8 @@ func _card_of(play: Dictionary) -> CardData:
 
 
 func _name_of(play: Dictionary, card: CardData) -> String:
+	if play.get("gear", false):
+		return String(play.get("label", ""))
 	return card.shown_name() if card != null else String(play.get("label", "?"))
 
 
@@ -375,7 +388,23 @@ func _strike(tag: Control, gone: bool) -> void:
 			line.size = label.size
 
 
+# 名札の高さぶん、その者の予告の数字を上へずらす（名札と数字が重ならないように）
+func _make_room(enemy: Object) -> void:
+	var view: Control = battle._view_of(enemy) if battle.has_method("_view_of") else null
+	if view == null or not view.has_method("set_tag_space"):
+		return
+	var height:= 0.0
+	for tag in tags.get(enemy, []):
+		if is_instance_valid(tag):
+			height += tag.size.y + 2.0
+	view.set_tag_space(height)
+
+
 func _clear_tags() -> void:
+	for enemy in tags.keys():
+		var view: Control = battle._view_of(enemy) if battle.has_method("_view_of") and is_instance_valid(enemy) else null
+		if view != null and view.has_method("set_tag_space"):
+			view.set_tag_space(0.0)
 	for list in tags.values():
 		for tag in list:
 			if is_instance_valid(tag):

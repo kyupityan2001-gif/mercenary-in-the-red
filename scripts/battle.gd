@@ -2522,7 +2522,8 @@ func _ghost_deal() -> void:
 			enemy.turn_index = 0
 		for play in ghost_deck.plan:
 			var card: CardData = play["card"].data
-			plays.append({ "enemy": play["card"].foe, "card": card.resource_path if card.resource_path != "" else card.source_path, "label": card.shown_name(), "slot": int(play["slot"]) })
+			plays.append({ "enemy": play["card"].foe, "card": card.resource_path if card.resource_path != "" else card.source_path, "label": L.t("ui2.ghost.gear_tag", { "name": card.shown_name() }) if play["card"].has_meta("gear_slot") else card.shown_name(), "slot": int(play["slot"]),
+				"data": card, "gear": play["card"].has_meta("gear_slot") })
 		_refresh_ui()
 		ghost_cards.deal(plays, ghost_deck)
 		return
@@ -7993,7 +7994,7 @@ func _enemy_turn(enemy: Enemy, again: bool = false) -> void:
 		ghost_poison_before = {}
 		for merc in _living_mercs():
 			ghost_poison_before[merc] = merc.get_status("poison")
-	if _ghost_foe(enemy) and ghost_deck != null and action.has("card"):
+	if _ghost_foe(enemy) and ghost_deck != null and String(action.get("card", "")) != "":
 		var ghost_card:= load(String(action["card"])) as CardData
 		if ghost_card != null:
 			_ghost_move_before(enemy, ghost_card)

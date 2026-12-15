@@ -268,3 +268,4 @@ ui2.drag.hint,"傭兵はつかんで、となりに重ねると入れ替えら�
 ui2.drag.part_block,"ブロック−{n}",Block −{n}
 ui2.drag.part_armor,"装甲−{n}",Armor −{n}
 ui2.drag.part_hp,"HP−{n}",HP −{n}
+ui2.ghost.gear_tag,技・{name},Gear: {name}
