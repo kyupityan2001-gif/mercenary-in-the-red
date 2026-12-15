@@ -232,13 +232,7 @@ func _receptionist_and_line(text: String, width: float = 680.0) -> Label:
 
 # 戻るボタン：どのページでも同じ場所（左下、受付嬢の絵の下の方）・同じ形。決めるボタンは右下の赤
 func _back_button(text: String, action: Callable) -> Button:
-	var back:= UI2.button(text, "dark", 16)
-	back.name = "BackButton"
-	back.pressed.connect(func():
-		Sfx.play("tab")
-		action.call())
-	UI2.add(stage, back, 24, 652, 216, 46)
-	return back
+	return UI2.top_back(stage, text, action)
 
 
 func _bottom_band() -> Panel:
@@ -396,7 +390,8 @@ func _captain_tag(board: Panel) -> void:
 	var prof:= BetData.profile()
 	var tag:= UI2.panel(Color(UI2.DARK, 0.92), UI2.GOLD, 1, 4)
 	tag.name = "CaptainTag"
-	UI2.add(board, tag, 16, 12, 232, 50)
+	# 左上は「戻る」ボタンの場所なので、団長の札は並べ替えのタブの右へ
+	UI2.add(board, tag, 340, 60, 232, 46)
 	UI2.emblem(tag, BetData.emblem_color(int(prof["emblem"])), 22, 25, 15)
 	UI2.add(tag, UI2.label(L.t("ui2.bet.owner_head", { "name": prof["owner"] }), 15, UI2.CREAM), 44, 3, 170, 22)
 	UI2.add(tag, UI2.label("「%s」" % prof["hitokoto"], 12, UI2.CREAM_DIM), 44, 25, 170, 20)
@@ -1424,18 +1419,10 @@ func _admin_strip(entries: Array, y: float = 0.0) -> void:
 	var box:= HBoxContainer.new()
 	box.name = "AdminStrip"
 	box.add_theme_constant_override("separation", 6)
-	UI2.add(stage, box, 24, y, 0, 0)
+	# 左上の「戻る」ボタンと重ならないよう、右へずらす
+	UI2.add(stage, box, 300 if y == 0.0 else 24, y, 0, 0)
 	var tag:= UI2.label(L.t("ui2.admin.tools"), 12, Color(1, 0.7, 0.4))
 	box.add_child(tag)
-	var back:= UI2.button(L.t("ui2.bet.back"), "ghost", 12)
-	back.name = "BackToTavern"
-	back.custom_minimum_size = Vector2(0, 26)
-	back.pressed.connect(func():
-		if page == "party" or page == "mine":
-			show_page("lounge")
-		else:
-			SceneSwap.go(get_tree(), UI2.TAVERN_SCENE))
-	box.add_child(back)
 	for entry in entries:
 		var b:= UI2.button(entry[0], "ghost", 12)
 		b.custom_minimum_size = Vector2(0, 26)

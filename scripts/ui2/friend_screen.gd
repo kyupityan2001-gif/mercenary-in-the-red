@@ -73,10 +73,8 @@ func _top_bar() -> void:
 	var title:= UI2.label(L.t("ui2.friend.title"), 26, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_LEFT, true)
 	title.name = "FriendTitle"
 	UI2.add(stage, title, 24, 8, 300, 40)
-	var back:= UI2.button(L.t("ui2.friend.to_tavern") if page == "home" else L.t("ui2.friend.to_home"), "dark", 16)
-	back.name = "Back"
-	back.custom_minimum_size = Vector2(0, 36)
-	back.pressed.connect(func():
+	# 戻るボタンは、酒場の「◀ タイトルへ」と同じ左上に
+	var back:= UI2.top_back(stage, L.t("ui2.friend.to_tavern") if page == "home" else L.t("ui2.friend.to_home"), func():
 		if page == "home":
 			SceneSwap.go(get_tree(), UI2.BET_SCENE)
 		else:
@@ -84,12 +82,7 @@ func _top_bar() -> void:
 			FriendData.last_result = {}
 			BetData.last_line = ""
 			show_page("home"))
-	# 戻るボタンは、賭け試合の画面と同じ左下に
-	back.custom_minimum_size = Vector2(216, 46)
-	UI2.add(stage, back, 24, 652, 216, 46)
-	# あとから足す列（ScrollContainer など）に隠れて押せなくならないよう、いちばん手前へ
-	back.z_index = 5
-	(func(): if is_instance_valid(back): back.move_to_front()).call_deferred()
+	back.name = "Back"
 
 
 func _note(text: String, size: int = 15, color: Color = SUB, width: float = 560) -> Label:

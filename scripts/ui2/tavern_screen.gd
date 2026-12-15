@@ -80,7 +80,7 @@ func _build_menu(stage: Control) -> void:
 	var head1:= UI2.label(L.t("ui2.tavern.group_desk"), 14, UI2.GOLD_TEXT)
 	head1.text = "◆ " + head1.text
 	UI2.add(stage, head1, x, y + 2, w, 24)
-	_menu_button(stage, "Expedition", L.t("ui2.tavern.expedition"), x, y + 38, w, 52, true, _go.bind(UI2.ORIGIN_SCENE))
+	_menu_button(stage, "Expedition", L.t("ui2.tavern.expedition"), x, y + 38, w, 52, false, _go.bind(UI2.ORIGIN_SCENE))
 	_menu_button(stage, "Hire", L.t("ui2.tavern.hire"), x, y + 96, w, 48, false, _soon)
 	var head2:= UI2.label("◆ " + L.t("ui2.tavern.group_rooms"), 14, UI2.GOLD_TEXT)
 	UI2.add(stage, head2, x, y + 158, w, 24)

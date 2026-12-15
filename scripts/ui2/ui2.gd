@@ -250,6 +250,23 @@ static func dialog(parent: Node, x: float, y: float, w: float, h: float, speaker
 
 
 # 受付嬢の上半身（帳簿を持った姿）。全身の絵の上の方を切り出して使う。
+# 酒場の中の画面の「ひとつ前へ戻る」ボタン。酒場の「◀ タイトルへ」と同じ場所・同じ形（左上）
+const TOP_BACK_POS:= Vector2(120, 10)
+
+
+static func top_back(parent: Node, text: String, action: Callable) -> Button:
+	var back:= button(text, "ghost", 13)
+	back.name = "TopBack"
+	back.custom_minimum_size = Vector2(0, 34)
+	back.pressed.connect(func():
+		Sfx.play("tab")
+		action.call())
+	add(parent, back, TOP_BACK_POS.x, TOP_BACK_POS.y, 0, 34)
+	back.z_index = 5
+	(func(): if is_instance_valid(back): back.move_to_front()).call_deferred()
+	return back
+
+
 static func receptionist_bust(parent: Node, x: float, y: float, w: float, h: float) -> Control:
 	var face:= wood_frame(parent, x, y, w, h, Color("#6b4a2a"))
 	face.clip_contents = true

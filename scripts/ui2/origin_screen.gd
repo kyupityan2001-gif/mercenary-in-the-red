@@ -50,18 +50,17 @@ func _build_ui() -> void:
 	top.draw.connect(func():
 		var colors:= PackedColorArray([Color(UI2.DARK, 0.95), Color(UI2.DARK, 0.95), Color(UI2.DARK, 0.6), Color(UI2.DARK, 0.6)])
 		top.draw_polygon(PackedVector2Array([Vector2(0, 0), Vector2(1280, 0), Vector2(1280, 56), Vector2(0, 56)]), colors))
+	# 左上は「戻る」ボタン（酒場の「◀ タイトルへ」と同じ場所）。見出しはその右に
+	var back:= UI2.top_back(self, L.t("ui2.bet.back"), func(): SceneSwap.go(get_tree(), UI2.TAVERN_SCENE))
+	back.name = "BackToTavern"
+	var title_x: float = UI2.TOP_BACK_POS.x + back.get_combined_minimum_size().x + 20.0
 	var title:= UI2.label(L.t("ui2.origin.title"), 24, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT, true)
-	UI2.add(self, title, 32, 8, 200, 40)
-	UI2.add(self, UI2.label(L.t("ui2.origin.sub"), 15, UI2.CREAM_DIM), 32 + title.get_minimum_size().x + 14, 14, 200, 32)
+	UI2.add(self, title, title_x, 8, 200, 40)
+	UI2.add(self, UI2.label(L.t("ui2.origin.sub"), 15, UI2.CREAM_DIM), title_x + title.get_minimum_size().x + 14, 14, 200, 32)
 	other_button = UI2.button(L.t("ui2.origin.other"), "ghost", 15)
 	other_button.name = "OtherSettings"
 	other_button.pressed.connect(open_other)
 	UI2.add(self, other_button, 1010, 12, 190, 36)
-	# 戻るボタンは、ほかの酒場の画面と同じ左下に
-	var back:= UI2.button(L.t("ui2.bet.back"), "dark", 16)
-	back.name = "BackToTavern"
-	back.pressed.connect(func(): SceneSwap.go(get_tree(), UI2.TAVERN_SCENE))
-	UI2.add(self, back, 24, 652, 216, 46)
 
 	# 右の一覧
 	var rect: Dictionary = Admin.cfg("origin_screen.list_rect", { "x": 930, "y": 72, "w": 326 })
@@ -99,8 +98,8 @@ func _build_ui() -> void:
 	# 下の名簿
 	roster_layer = Control.new()
 	roster_layer.name = "Roster"
-	var roster: Dictionary = Admin.cfg("origin_screen.roster_rect", { "x": 32, "y": 426, "w": 868, "h": 216 })
-	UI2.add(self, roster_layer, float(roster.get("x", 32)), float(roster.get("y", 426)), float(roster.get("w", 868)), float(roster.get("h", 216)))
+	var roster: Dictionary = Admin.cfg("origin_screen.roster_rect", { "x": 32, "y": 476, "w": 868, "h": 216 })
+	UI2.add(self, roster_layer, float(roster.get("x", 32)), float(roster.get("y", 476)), float(roster.get("w", 868)), float(roster.get("h", 216)))
 
 
 # ---------------------------------------------------------------- 表示用のデータ
