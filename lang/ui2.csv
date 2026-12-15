@@ -295,3 +295,15 @@ ui2.lounge.code_tip,押すとコピー。友人は友人戦の「団の写しを
 ui2.lounge.copy_code,共有コードをコピー,Copy share code
 ui2.lounge.copied,共有コードをコピーしたよ（{n}文字）。\n友人に貼って渡してね。友人戦の「団の写しを貼る」で使えるよ。,"Share code copied ({n} chars).\nPaste it to your friend. It goes into ""Paste a company code"" in Friend matches."
 ui2.lounge.back,◀ 控え室の入口へ,◀ Back room entrance
+ui2.teams.sort_new,新しい順,Newest
+ui2.teams.sort_level,難しさ順,By hardship
+ui2.teams.sort_wins,賭け試合の勝ち順,By prize-fight wins
+ui2.teams.count,成功した遠征 {n}件,Successful expeditions: {n}
+ui2.teams.level,難しさ {n},Hardship {n}
+ui2.teams.bet_head,賭け試合,Prize fights
+ui2.teams.not_yet,まだ出ていない,Not entered yet
+ui2.teams.result,{w}勝{l}敗・{gold}金,{w}-{l} · {gold} gold
+ui2.teams.result_champion,{w}勝{l}敗・王者,{w}-{l} · Champion
+ui2.teams.ended,{m}/{d} 遠征を終えた,Finished {m}/{d}
+ui2.teams.picked,選択中,Selected
+ui2.teams.row_tip,押して選ぶ。右クリックで詳しく見る。,Click to pick. Right-click for details.

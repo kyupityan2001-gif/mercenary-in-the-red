@@ -146,27 +146,7 @@ func _build_mine() -> void:
 		none.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		UI2.add(board, none, 153, 170, 600, 100)
 	else:
-		mine_at = clampi(mine_at, 0, maxi(list.size() - 3, 0))
-		for slot in 3:
-			var index:= mine_at + slot
-			if index < list.size():
-				_banner(board, list[index], 80 + slot * 266, 90, "mine")
-		var left:= UI2.button("◀", "ghost", 26)
-		left.name = "PrevTeams"
-		left.disabled = mine_at <= 0
-		left.pressed.connect(func():
-			Sfx.play("tab")
-			mine_at = maxi(0, mine_at - 3)
-			show_page("mine"))
-		UI2.add(board, left, 10, 190, 48, 80)
-		var right:= UI2.button("▶", "ghost", 26)
-		right.name = "NextTeams"
-		right.disabled = mine_at + 3 >= list.size()
-		right.pressed.connect(func():
-			Sfx.play("tab")
-			mine_at = mini(mine_at + 3, maxi(list.size() - 3, 0))
-			show_page("mine"))
-		UI2.add(board, right, 848, 190, 48, 80)
+		_team_list(board, list, 44, "mine")
 	_receptionist_and_line(said if said != "" else L.t("ui2.lounge.mine_line"))
 	said = ""
 	var back:= UI2.button(L.t("ui2.lounge.back"), "dark", 16)
@@ -389,34 +369,12 @@ func _build_party() -> void:
 			board.draw_line(Vector2(i * 23.0, 0), Vector2(i * 23.0, 442), Color(0.55, 0.42, 0.28, 0.12), 2.0))
 	_captain_tag(board)
 	UI2.plaque(stage, L.t("ui2.bet.pick_team"), 16 + 461, 28, 300, 34, 17)
-	var rod:= UI2.panel(Color("#4a2e1c"), Color.TRANSPARENT, 0, 3)
-	UI2.add(board, rod, 40, 78, 826, 8)
 	if team_list.is_empty():
 		var none:= UI2.wrap_label(L.t("ui2.bet.no_team"), 20, UI2.INK, 600)
 		none.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		UI2.add(board, none, 153, 170, 600, 100)
 	else:
-		team_at = clampi(team_at, 0, maxi(team_list.size() - 3, 0))
-		for slot in 3:
-			var index:= team_at + slot
-			if index < team_list.size():
-				_banner(board, team_list[index], 80 + slot * 266, 90)
-		var left:= UI2.button("◀", "ghost", 26)
-		left.name = "PrevTeams"
-		left.disabled = team_at <= 0
-		left.pressed.connect(func():
-			Sfx.play("tab")
-			team_at = maxi(0, team_at - 3)
-			show_page("party"))
-		UI2.add(board, left, 10, 190, 48, 80)
-		var right:= UI2.button("▶", "ghost", 26)
-		right.name = "NextTeams"
-		right.disabled = team_at + 3 >= team_list.size()
-		right.pressed.connect(func():
-			Sfx.play("tab")
-			team_at = mini(team_at + 3, maxi(team_list.size() - 3, 0))
-			show_page("party"))
-		UI2.add(board, right, 848, 190, 48, 80)
+		_team_list(board, team_list, 70, "party")
 	var spare:= UI2.button(L.t("ui2.bet.spare_pick"), "gold", 15)
 	spare.name = "SparePick"
 	spare.pressed.connect(open_spare_teams)
@@ -442,6 +400,156 @@ func _captain_tag(board: Panel) -> void:
 	UI2.add(tag, UI2.label("「%s」" % prof["hitokoto"], 12, UI2.CREAM_DIM), 44, 25, 170, 20)
 	UI2.add(tag, UI2.label("✎", 16, UI2.GOLD_TEXT), 210, 4, 20, 20)
 	UI2.hit_area(tag, 0, 0, 232, 50, open_profile).name = "EditProfile"
+
+
+# 団の一覧（1団1行）。並べ方のタブ・成功した遠征の数・行（色の帯・名前と出自・顔・難しさ・賭け試合の成績・遠征を終えた日）
+var team_sort:= "new"
+var team_scroll:= 0
+
+
+# 太字に見せる（同じ色の細い縁）
+func _bold(label: Label, color: Color) -> Label:
+	label.add_theme_constant_override("outline_size", 1)
+	label.add_theme_color_override("font_outline_color", color)
+	return label
+
+
+func _sorted_teams(list: Array) -> Array:
+	var sorted:= list.duplicate()
+	match team_sort:
+		"level":
+			sorted.sort_custom(func(a, b): return int(a["difficulty"]) > int(b["difficulty"]) or (int(a["difficulty"]) == int(b["difficulty"]) and int(a.get("order", 0)) < int(b.get("order", 0))))
+		"wins":
+			sorted.sort_custom(func(a, b):
+				var wa:= int(Dictionary(a.get("result", {})).get("w", -1))
+				var wb:= int(Dictionary(b.get("result", {})).get("w", -1))
+				return wa > wb or (wa == wb and int(a.get("order", 0)) < int(b.get("order", 0))))
+	return sorted
+
+
+func _team_list(board: Panel, list: Array, top: float, for_page: String) -> void:
+	var x:= 18.0
+	for key in ["new", "level", "wins"]:
+		var tab:= UI2.button(L.t("ui2.teams.sort_" + key), "dark" if team_sort == key else "parchment", 14)
+		tab.name = "Sort_" + key
+		tab.custom_minimum_size = Vector2(0, 30)
+		tab.pressed.connect(func():
+			Sfx.play("tab")
+			team_sort = key
+			team_scroll = 0
+			show_page(for_page))
+		UI2.add(board, tab, x, top, 0, 30)
+		x += tab.get_minimum_size().x + 8.0
+	var count:= _bold(UI2.label(L.t("ui2.teams.count", { "n": list.size() }), 15, UI2.INK, HORIZONTAL_ALIGNMENT_RIGHT), UI2.INK)
+	UI2.add(board, count, 560, top + 4, 330, 24)
+	var scroll:= ScrollContainer.new()
+	scroll.name = "TeamListScroll"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	UI2.add(board, scroll, 8, top + 38, 890, 442 - top - 46)
+	var box:= VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	box.custom_minimum_size.x = 870
+	scroll.add_child(box)
+	var picked_id:= mine_team if for_page == "mine" else chosen_team
+	var picked_row: Control = null
+	for team_view in _sorted_teams(list):
+		var row:= _team_row(team_view, team_view["id"] == picked_id, for_page, scroll)
+		box.add_child(row)
+		if team_view["id"] == picked_id:
+			picked_row = row
+	var keep:= team_scroll
+	team_scroll = 0
+	# 選び直したときはスクロールの位置を残す。はじめて開いたときは、選んでいる団が見えるように
+	var settle:= func():
+		await get_tree().process_frame
+		if not is_instance_valid(scroll):
+			return
+		if keep > 0:
+			scroll.scroll_vertical = keep
+		elif picked_row != null and is_instance_valid(picked_row):
+			scroll.ensure_control_visible(picked_row)
+	settle.call()
+
+
+func _team_row(team_view: Dictionary, picked: bool, for_page: String, scroll: ScrollContainer) -> Control:
+	var w:= 866.0
+	var h:= 54.0
+	var used: bool = team_view["entered"] and for_page == "party"
+	var row:= Button.new()
+	row.name = "TeamRow_%s" % team_view["id"]
+	row.flat = true
+	row.focus_mode = Control.FOCUS_NONE
+	row.custom_minimum_size = Vector2(w, h)
+	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
+		row.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	var color:= _team_color(String(team_view["origin"]))
+	row.draw.connect(func():
+		var hover:= row.is_hovered()
+		row.draw_rect(Rect2(Vector2(2, 2), Vector2(w - 2, h - 2)), Color(0, 0, 0, 0.12), true)
+		row.draw_rect(Rect2(Vector2.ZERO, Vector2(w - 2, h - 2)), Color("#f6eedc") if not used else Color("#ddd3bf"), true)
+		row.draw_rect(Rect2(Vector2.ZERO, Vector2(9, h - 2)), color, true)
+		if picked:
+			row.draw_rect(Rect2(Vector2(1, 1), Vector2(w - 4, h - 4)), UI2.GOLD, false, 3.0)
+		elif hover:
+			row.draw_rect(Rect2(Vector2(1, 1), Vector2(w - 4, h - 4)), Color(UI2.GOLD, 0.6), false, 2.0)
+		else:
+			row.draw_rect(Rect2(Vector2.ZERO, Vector2(w - 2, h - 2)), Color(UI2.INK_DIM, 0.35), false, 1.0))
+	row.mouse_entered.connect(func():
+		hover_sound.play()
+		row.queue_redraw())
+	row.mouse_exited.connect(row.queue_redraw)
+	var ink:= UI2.INK if not used else UI2.INK_DIM
+	var name_label:= _bold(UI2.label(String(team_view["name"]), 19, ink, HORIZONTAL_ALIGNMENT_LEFT), ink)
+	name_label.clip_text = true
+	UI2.add(row, name_label, 22, 2, 270, 28)
+	UI2.add(row, UI2.label(L.t("ui2.bet.origin_of", { "name": Origins.origin_name(String(team_view["origin"])) }), 12, UI2.INK_DIM), 22, 30, 270, 18)
+	var keys:= _member_keys(team_view).slice(0, 6)
+	var face:= 38.0 if keys.size() <= 5 else 32.0
+	var faces_w:= keys.size() * face + maxf(keys.size() - 1, 0) * 4.0
+	_portrait_row(row, keys, 300.0 + faces_w / 2.0, (h - face) / 2.0 - 1.0, face, 4)
+	var badge:= UI2.panel(Color("#2a1a10"), Color(UI2.GOLD, 0.5), 1, 4)
+	UI2.add(row, badge, 522, 9, 92, 34)
+	UI2.add(badge, _bold(UI2.label(L.t("ui2.teams.level", { "n": team_view["difficulty"] }), 15, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER), UI2.GOLD_TEXT), 0, 5, 92, 24)
+	UI2.add(row, UI2.label(L.t("ui2.teams.bet_head"), 11, UI2.INK_DIM), 630, 5, 120, 16)
+	var result: Dictionary = team_view.get("result", {})
+	var result_text:= L.t("ui2.teams.not_yet")
+	if not result.is_empty():
+		var champion: bool = int(result.get("w", 0)) >= int(BetData.cfg("win_cap", 12))
+		result_text = L.t("ui2.teams.result_champion" if champion else "ui2.teams.result", { "w": result["w"], "l": result["l"], "gold": result["gold"] })
+	elif used:
+		result_text = L.t("ui2.bet.used")
+	var result_color: Color = ink if not result.is_empty() else UI2.INK_DIM
+	UI2.add(row, _bold(UI2.label(result_text, 15, result_color, HORIZONTAL_ALIGNMENT_LEFT), result_color) if not result.is_empty() else UI2.label(result_text, 15, result_color), 630, 22, 140, 24)
+	var date: Dictionary = Dictionary(team_view.get("stats", {})).get("date", {}) if team_view.get("stats") is Dictionary else {}
+	if date.has("month"):
+		UI2.add(row, UI2.label(L.t("ui2.teams.ended", { "m": int(date["month"]), "d": int(date.get("day", 1)) }), 12, UI2.INK_DIM, HORIZONTAL_ALIGNMENT_RIGHT), 700, 18, 154, 18)
+	if picked:
+		var tag:= UI2.panel(UI2.GOLD, Color.TRANSPARENT, 0, 8)
+		UI2.add(row, tag, 770, -2, 72, 18)
+		UI2.add(tag, UI2.label(L.t("ui2.teams.picked"), 11, Color("#2a1a10"), HORIZONTAL_ALIGNMENT_CENTER, true), 0, 0, 72, 18)
+	elif used:
+		UI2.add(row, UI2.label(L.t("ui2.bet.used"), 12, Color("#b8322a"), HORIZONTAL_ALIGNMENT_RIGHT, true), 700, 0, 154, 18)
+	for child in row.get_children():
+		if child is Control:
+			(child as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.tooltip_text = L.t("ui2.teams.row_tip")
+	row.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+			open_detail(team_view))
+	row.pressed.connect(func():
+		if used:
+			Sfx.play("deny")
+			return
+		team_scroll = scroll.scroll_vertical
+		Sfx.play("tab")
+		if for_page == "mine":
+			mine_team = team_view["id"]
+			mine_relics = []
+		else:
+			chosen_team = team_view["id"]
+			chosen_relics = []
+		show_page(for_page))
+	return row
 
 
 func _banner(board: Panel, team_view: Dictionary, x: float, y: float, for_page: String = "party") -> void:
