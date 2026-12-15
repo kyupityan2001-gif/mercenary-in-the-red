@@ -17177,6 +17177,9 @@ func _draw_target_lines() -> void:
 	var arrivals:= {}
 	for i in enemies.size():
 		var enemy:= enemies[i]
+		if not enemy.is_dead() and _ghost_multi(enemy) and i < enemy_views.size():
+			_draw_multi_lines(i, enemy, arrivals)
+			continue
 		if enemy.is_dead() or not EnemyTypes.targets_merc(_action_of(enemy)):
 			continue
 		var target:= _enemy_target(enemy)
@@ -17440,6 +17443,8 @@ func _enemy_intent_parts(enemy: Enemy) -> Array:
 		var egg_text:= L.t("egg.intent.text", { "n": DragonEgg.THIEF_HIT })
 		return [{ "icon": "intent_attack", "value": str(DragonEgg.THIEF_HIT), "title": L.t("egg.intent.title"), "text": egg_text },
 			{ "label": "→ %s" % L.t("egg.unit.name"), "tip": egg_text }]
+	if _ghost_multi(enemy):
+		return _ghost_multi_parts(enemy)
 	var target:= _enemy_target(enemy)
 
 	if forecast_aim.has(enemy) and forecast_aim[enemy][0] in _living_mercs():
@@ -30334,3 +30339,72 @@ func _align_stack() -> void:
 	var grow: int = clampi(int(spare - room), 0, CombatantView.STACK_BAR_GROW_MAX)
 	for view in views:
 		view.apply_stack(shrink, grow, room if view.intent_box != null else 0.0)
+
+
+
+# ---------------------------------------------------------------- 賭け試合・友人戦：相手が札を何枚も使うとき
+# 頭の上に札ごとの数字を別々に出し、攻撃の数字それぞれから、その狙う相手へ矢印を引く
+func _ghost_multi(enemy: Enemy) -> bool:
+	return contract.has("bet2") and ghost_deck != null and enemy in ghost_deck.owners and not enemy.flinched \
+		and enemy.pattern.size() - enemy.turn_index >= 2
+
+
+# 札 k を使うときの狙い（turn_index を一時的に k にして調べる）
+func _ghost_act_target(enemy: Enemy, k: int) -> Array:
+	var keep:= enemy.turn_index
+	enemy.turn_index = k
+	var action:= _action_of(enemy)
+	var aims: bool = EnemyTypes.targets_merc(action)
+	var target:= _enemy_target(enemy)
+	var to_fence: bool = aims and _fence_takes(enemy)
+	var shown: Dictionary = _shown_action(enemy, target) if target != null else action
+	enemy.turn_index = keep
+	return [target if aims else null, to_fence, shown]
+
+
+func _ghost_multi_parts(enemy: Enemy) -> Array:
+	var parts: Array = []
+	for k in range(enemy.turn_index, enemy.pattern.size()):
+		var found:= _ghost_act_target(enemy, k)
+		var icons: Array = EnemyTypes.intent_parts(found[2]).filter(func(part): return not part.has("label"))
+		if icons.is_empty():
+			continue
+		# 札1枚につき数字は1つ（いちばん大事な数字）。ほかの効果は名札・詳細で見る
+		var one: Dictionary = icons[0].duplicate()
+		one["act"] = k
+		parts.append(one)
+	return parts
+
+
+func _draw_multi_lines(i: int, enemy: Enemy, arrivals: Dictionary) -> void:
+	var enemy_view:= enemy_views[i]
+	var base: Color = TARGET_LINE_COLORS[i % TARGET_LINE_COLORS.size()]
+	var shown_count:= 0
+	for k in range(enemy.turn_index, enemy.pattern.size()):
+		var found:= _ghost_act_target(enemy, k)
+		var target: Merc = found[0]
+		if target == null or not merc_views.has(target):
+			continue
+		var merc_view: CombatantView = merc_views[target]
+		var front_layer: Control = _front_layer_view()
+		var to_fence: bool = found[1] and front_layer != null
+		var strong: bool = enemy_view.hovered or merc_view.hovered
+		var color:= base.lightened(0.18 * shown_count)
+		color.a = 1.0 if strong else 0.7
+		var arrival_key = "fence" if to_fence else target
+		var count: int = arrivals.get(arrival_key, 0)
+		arrivals[arrival_key] = count + 1
+		var group: Control = enemy_view.intent_act_groups.get(k)
+		var from_rect: Rect2 = group.get_global_rect() if group != null and is_instance_valid(group) and group.is_visible_in_tree() else enemy_view.get_global_rect()
+		var to_rect:= front_layer.get_global_rect() if to_fence else merc_view.forecast_slot.get_global_rect()
+		var start:= Vector2(from_rect.get_center().x, from_rect.position.y + 2)
+		var end:= Vector2(to_rect.get_center().x + [0, -20, 20][count % 3], to_rect.position.y - 4)
+		var top:= minf(start.y, end.y) - 40 - (i * 2 + shown_count) * (9 if enemies.size() > 3 else 14)
+		var points: PackedVector2Array = []
+		for step in 33:
+			points.append(start.bezier_interpolate(Vector2(start.x, top), Vector2(end.x, top), end, step / 32.0))
+		target_lines.draw_polyline(points, color, 5.0 if strong else 3.0, true)
+		target_lines.draw_circle(start, 5, color)
+		var side:= Vector2.DOWN.orthogonal() * 8
+		target_lines.draw_colored_polygon([end + Vector2.DOWN * 6, end - Vector2.DOWN * 12 + side, end - Vector2.DOWN * 12 - side], color)
+		shown_count += 1

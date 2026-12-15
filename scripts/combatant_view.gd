@@ -219,6 +219,8 @@ var dragging:= false
 const DRAG_SLOP:= 14.0
 # 上側（予告）を押したときに出す詳細
 var upper_detail: Control
+# 相手の札ごとの数字（札の番号 → 数字の印）。矢印の出どころ
+var intent_act_groups: Dictionary = {}
 var last_intent_parts: Array = []
 
 var link_gap:= 0
@@ -2443,6 +2445,7 @@ const INTENT_MARK_LIMIT:= 3
 
 func _fill_intent(parts: Array) -> void:
 	last_intent_parts = parts.duplicate()
+	intent_act_groups = {}
 	for child in intent_box.get_children():
 		intent_box.remove_child(child)
 		child.queue_free()
@@ -2478,7 +2481,9 @@ func _fill_intent(parts: Array) -> void:
 			intent_box.add_child(framed)
 			continue
 
-		var small: bool = intent_box.get_child_count() > 0
+		# 相手が札を何枚も使うとき（act）は、どの数字も同じ大きさで並べる（それぞれに矢印が出る）
+		var acted: bool = part.has("act")
+		var small: bool = acted or intent_box.get_child_count() > 0
 		var group:= Icons.number(part["icon"], part["title"], part["value"], part["text"], _font(17, 14) if small else _font(24, 19),
 			_font(14, 12) if small else _font(16, 13), INTENT_COLOR)
 		group.get_child(1).visible = part["value"] != ""
@@ -2507,13 +2512,13 @@ func _fill_intent(parts: Array) -> void:
 		var width: float = measure.call(value_label.get_theme_font_size("font_size")) + 6.0
 
 
-		if intent_box.get_child_count() > 0 and (icons_shown > 0 or not hidden_titles.is_empty()) and (not hidden_titles.is_empty() or used + width > room - 18.0 or (small and marks >= INTENT_MARK_LIMIT)):
+		if not acted and intent_box.get_child_count() > 0 and (icons_shown > 0 or not hidden_titles.is_empty()) and (not hidden_titles.is_empty() or used + width > room - 18.0 or (small and marks >= INTENT_MARK_LIMIT)):
 			hidden_titles.append(String(part["title"]))
 			group.free()
 			continue
 		icons_shown += 1
 		used += width
-		if small:
+		if small and not acted:
 			marks += 1
 
 		if part.get("before", "") != "":
@@ -2526,6 +2531,8 @@ func _fill_intent(parts: Array) -> void:
 			Glossary.link(group, term, true)
 			break
 		intent_box.add_child(group)
+		if acted and not intent_act_groups.has(int(part["act"])):
+			intent_act_groups[int(part["act"])] = group
 
 	var more_text:= L.t("cv.more", { "size": hidden_titles.size() })
 	if not hidden_titles.is_empty() and used + UI.body_font().get_string_size(more_text, HORIZONTAL_ALIGNMENT_LEFT, -1, UI.fs(_font(14, 12))).x + 4.0 > room:
