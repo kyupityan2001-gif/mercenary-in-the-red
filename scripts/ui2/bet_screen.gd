@@ -204,29 +204,7 @@ func _mine_column(team_view: Dictionary) -> void:
 	y += 48
 	if relics.is_empty():
 		UI2.add(face, UI2.label(L.t("ui2.bet.no_relics"), 13, UI2.CREAM_DIM), 14, y, 270, 22)
-	for id in relics.slice(0, 6):
-		if y > 540:
-			break
-		var on: bool = id in mine_relics
-		var row:= UI2.button("", "ghost", 14)
-		row.name = "Relic_%s" % id
-		row.custom_minimum_size = Vector2(280, 28)
-		UI2.add(face, row, 10, y, 280, 28)
-		UI2.add(row, UI2.label("☑" if on else "☐", 18, UI2.GOLD_TEXT if on else UI2.CREAM_DIM), 8, 2, 22, 24)
-		_relic_dot(row, id, 34, 6)
-		UI2.add(row, UI2.label(_relic_name(id), 14, UI2.CREAM if on else UI2.CREAM_DIM), 58, 3, 210, 22)
-		row.tooltip_text = Relics.text_of(id)
-		row.pressed.connect(func():
-			if id in mine_relics:
-				mine_relics.erase(id)
-				Sfx.play("toggle_off")
-			elif mine_relics.size() < relic_max:
-				mine_relics.append(id)
-				Sfx.play("toggle_on")
-			else:
-				Sfx.play("deny")
-			show_page("mine"))
-		y += 31
+	_relic_picker(face, relics, mine_relics, y, 566, "mine")
 	# 共有コード：押すとコピー。友人は友人戦の「団の写しを貼る」で使う
 	var code:= FriendData.team_code(team_view, mine_relics)
 	var code_button:= UI2.button("", "parchment", 13)
@@ -564,29 +542,49 @@ func _party_column() -> void:
 	if relics.is_empty():
 		UI2.add(face, UI2.label(L.t("ui2.bet.no_relics"), 13, UI2.CREAM_DIM), 14, y, 270, 22)
 		y += 26
-	for id in relics.slice(0, 6):
-		var on: bool = id in chosen_relics
+	_relic_picker(face, relics, chosen_relics, y, 590, "party")
+	UI2.add(face, UI2.label(L.t("ui2.bet.relics_note"), 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 596, 300, 18)
+	_enter_button(face, team_view, 10, 618, 280, 50)
+
+
+# 備品の候補（多いときはスクロール）。picked に選んだ備品が入る。押すたびにページを作り直す（スクロールの位置は残す）
+var relic_scroll:= 0
+
+
+func _relic_picker(face: Panel, relics: Array, picked: Array, top: float, bottom: float, page_name: String) -> void:
+	var relic_max:= int(BetData.cfg("relic_max", 3))
+	var scroll:= ScrollContainer.new()
+	scroll.name = "RelicScroll"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	UI2.add(face, scroll, 10, top, 286, maxf(bottom - top, 40.0))
+	var box:= VBoxContainer.new()
+	box.add_theme_constant_override("separation", 3)
+	box.custom_minimum_size.x = 272
+	scroll.add_child(box)
+	for id in relics:
+		var on: bool = id in picked
 		var row:= UI2.button("", "ghost", 14)
 		row.name = "Relic_%s" % id
-		row.custom_minimum_size = Vector2(280, 30)
-		UI2.add(face, row, 10, y, 280, 30)
-		UI2.add(row, UI2.label("☑" if on else "☐", 18, UI2.GOLD_TEXT if on else UI2.CREAM_DIM), 8, 3, 22, 24)
-		_relic_dot(row, id, 34, 7)
-		UI2.add(row, UI2.label(_relic_name(id), 14, UI2.CREAM if on else UI2.CREAM_DIM), 58, 4, 210, 22)
+		row.custom_minimum_size = Vector2(272, 28)
+		box.add_child(row)
+		UI2.add(row, UI2.label("☑" if on else "☐", 18, UI2.GOLD_TEXT if on else UI2.CREAM_DIM), 8, 2, 22, 24)
+		_relic_dot(row, id, 34, 6)
+		UI2.add(row, UI2.label(_relic_name(id), 14, UI2.CREAM if on else UI2.CREAM_DIM), 58, 3, 200, 22)
 		row.tooltip_text = Relics.text_of(id)
 		row.pressed.connect(func():
-			if id in chosen_relics:
-				chosen_relics.erase(id)
+			if id in picked:
+				picked.erase(id)
 				Sfx.play("toggle_off")
-			elif chosen_relics.size() < relic_max:
-				chosen_relics.append(id)
+			elif picked.size() < relic_max:
+				picked.append(id)
 				Sfx.play("toggle_on")
 			else:
 				Sfx.play("deny")
-			show_page("party"))
-		y += 34
-	UI2.add(face, UI2.label(L.t("ui2.bet.relics_note"), 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 596, 300, 18)
-	_enter_button(face, team_view, 10, 618, 280, 50)
+			relic_scroll = scroll.scroll_vertical
+			show_page(page_name))
+	var keep:= relic_scroll
+	relic_scroll = 0
+	(func(): if is_instance_valid(scroll): scroll.scroll_vertical = keep).call_deferred()
 
 
 func _enter_button(parent: Node, team_view: Dictionary, x: float, y: float, w: float, h: float) -> Button:

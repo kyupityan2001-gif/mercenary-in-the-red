@@ -43,6 +43,11 @@ static func ensure() -> void:
 		if loaded is Dictionary:
 			for key in loaded:
 				data[key] = loaded[key]
+	# 前に作った試し用の団にも、試しの備品を足す（1度だけ）
+	for id in data.get("made_teams", {}):
+		var made_one: Dictionary = data["made_teams"][id]
+		if String(id).begins_with("m") and not made_one.get("test_supplies", false):
+			_add_test_supplies(made_one, String(id))
 
 
 static func save() -> void:
@@ -259,6 +264,7 @@ static func make_test_team() -> void:
 	var supplies: Array = sample.get("relics", []).duplicate()
 	made[id] = { "origin": sample.get("origin", "survivors"), "difficulty": int(sample.get("difficulty", 0)), "survivors": sample.get("members", []).duplicate(true),
 		"supplies": supplies, "gold": 300, "fallen": [], "ended": Records.today(), "squares": 40 + randi() % 120, "cleared": true, "sample": sample.get("id", "") }
+	_add_test_supplies(made[id], id)
 	data["made_teams"] = made
 	# 団の名前・団長名・ひとことも、写した団のものにする
 	var state: Dictionary = data["teams"].get(id, {})
@@ -268,6 +274,24 @@ static func make_test_team() -> void:
 	data["teams"][id] = state
 	data["made"] = made_count + 1
 	save()
+
+
+# 試し用の団の備品に、試合に持っていける備品を 10 個ほど足す（団ごとの乱数。同じ団ならいつも同じ）
+const TEST_SUPPLY_COUNT:= 10
+
+
+static func _add_test_supplies(made_one: Dictionary, id: String) -> void:
+	var have: Array = Array(made_one.get("supplies", [])).duplicate()
+	var pool: Array = Supplies.SUPPLIES.keys().filter(func(one): return is_match_supply(String(one)) and one not in have)
+	pool.sort()
+	var rng:= RandomNumberGenerator.new()
+	rng.seed = hash("test_supplies_" + id)
+	for i in TEST_SUPPLY_COUNT:
+		if pool.is_empty():
+			break
+		have.append(pool.pop_at(rng.randi_range(0, pool.size() - 1)))
+	made_one["supplies"] = have
+	made_one["test_supplies"] = true
 
 
 # 仮の傭兵団（data/ui2/mock_teams の団と、手で写した団）を、自分が試合に出せる団に加える。
