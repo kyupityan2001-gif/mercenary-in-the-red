@@ -216,7 +216,10 @@ var cards_played:= 0
 var last_card_user: Merc
 var playing:= {}
 
-var acting_merc: Merc
+var acting_merc: Merc:
+	set(value):
+		acting_merc = value
+		EpithetDeeds.actor = value
 var acting_enemy: Enemy
 var killers: Array[Enemy] = []
 var deeds:= {}
@@ -696,6 +699,7 @@ static func new_run(origin_id: String = Origins.DEFAULT, level: int = 0, chosen_
 	party = Origins.make_party(origin_id)
 	for merc in party:
 		merc.history["joined"] = L.t("battle.joined_start")
+		merc.history["ep_founder"] = 1
 	Run.vows = chosen_vows.duplicate()
 	Run.helps = chosen_helps.duplicate()
 	Run.reset()
@@ -737,6 +741,9 @@ func _ready() -> void:
 	# 記録した手をあとで打ち直す（_replay_moves）。
 	move_count = 0
 	replay_queue = []
+	# 二つ名の数え（友人戦では数えない）
+	EpithetDeeds.begin(not bool(Dictionary(Run.contract.get("bet2", {})).get("friend", false)))
+	EpithetDeeds.live = func(who): return who in mercs or who in enemies
 	if BattleSeed.begin(_battle_key()):
 		if not BattleSeed.records_at_start.is_empty():
 			Records.data = BattleSeed.records_at_start.duplicate(true)
@@ -2926,6 +2933,7 @@ func _on_fatigue_drawn(drawn: CardInstance, side: Object = self) -> void:
 		return
 	if side.exhaust_start < 0:
 		side.exhaust_start = side.reshuffles
+		EpithetDeeds.fatigue_started = true
 		if side == self:
 			message_label.text = L.t("battle.msg.exhausted_first")
 			_log(message_label.text, "", true)
@@ -5348,6 +5356,8 @@ func _spring_traps(enemy: Enemy, acting: bool) -> bool:
 		var notes: PackedStringArray = []
 		if trap["damage"] > 0 and not enemy.is_dead():
 			notes.append(L.t("battle.trap.damage", { "_work_hit": _work_hit(trap["owner"], enemy, trap["damage"], float(trap.get("armor_mult", 1.0)), 1.0, trap.get("card")) }))
+			if enemy.is_dead():
+				EpithetDeeds.on_trap_kill(trap["owner"])
 		for id in trap["statuses"]:
 			if not enemy.is_dead():
 				enemy.add_status(id, trap["statuses"][id])
@@ -5413,8 +5423,13 @@ func _blast(enemy: Enemy) -> void:
 		victims.append([near, numbers[1], keg_armor_times(keg, false)])
 	_remake5_on_blast(victims)
 	var parts: PackedStringArray = []
+	var blast_felled:= 0
 	for victim in victims:
+		var was_up: bool = not victim[0].is_dead()
 		parts.append("%s %d" % [victim[0].display_name, _work_hit(keg["owner"], victim[0], victim[1], victim[2], POWDER_TIMES, keg.get("card"))])
+		if was_up and victim[0].is_dead():
+			blast_felled += 1
+	EpithetDeeds.on_blast(keg["owner"], blast_felled)
 	_play_sound("fx_blast")
 	if Effects.enabled and fx != null and at >= 0:
 		var spot: Vector2 = enemy_views[at].body.get_global_rect().get_center()
@@ -5998,6 +6013,7 @@ func play_card(index: int, target: Enemy = null, ally: Merc = null) -> void:
 			enemy.block -= stolen
 			user.block += stolen
 			Tally.give_block(user, user, stolen)
+			EpithetDeeds.on_steal(user)
 			guarded.append(merc_views[user])
 			_log(L.t("battle.log.steal_block", { "display_name": MercTypes.shown_name(user.display_name), "enemy": enemy.display_name, "n": stolen }))
 
@@ -12022,6 +12038,8 @@ func _apply_poison(who: Combatant) -> bool:
 
 	if who is Merc and who.is_dead() and who.slain_by == "":
 		who.slain_by = who.poison_from if who.poison_from != "" else "poison"
+	if who is Enemy and who.is_dead():
+		EpithetDeeds.on_poison_kill(who)
 	_play_sound("poison")
 	if Effects.enabled and fx != null:
 
@@ -12103,6 +12121,7 @@ func _resolve_deaths() -> void:
 			_log(L.t("battle.log.grit_at_one", { "display_name": MercTypes.shown_name(merc.display_name) }))
 		if merc.is_dead() and merc not in fallen and _grit_ready(merc) and not merc.hit_at_one:
 			merc.hp = 1
+			EpithetDeeds.on_revive(merc)
 
 			if merc.tier >= Run.grit_tier() and merc not in grit_used:
 				grit_used.append(merc)
@@ -12124,6 +12143,7 @@ func _resolve_deaths() -> void:
 			if rise_flags > 0 and merc.is_dead() and merc not in fallen and not merc.hit_at_one:
 				merc.hp = 1
 				rise_flags -= 1
+				EpithetDeeds.on_revive(merc)
 				_path_rise(merc)
 				message_label.text = (L.t("battle.msg.rise_flag", { "text": message_label.text, "display_name": MercTypes.shown_name(merc.display_name) })).strip_edges()
 				_log(L.t("battle.log.rise_flag_saved", { "display_name": MercTypes.shown_name(merc.display_name) }), "", true)
@@ -13809,6 +13829,8 @@ func _refresh_spent_supplies() -> void:
 
 
 func _exit_tree() -> void:
+	EpithetDeeds.on = false
+	EpithetDeeds.live = Callable()
 
 	if battle_over:
 		BattleSeed.clear()
@@ -14264,6 +14286,8 @@ func _finish_battle(won: bool) -> void:
 			deed_now["witnessed"] = fallen.size()
 			deed_now["collector"] = contract.get("collector", false) and (ALBRECHT in deed_now.get("kills", []) or "debt_collector" in deed_now.get("kills", []))
 
+			EpithetDeeds.add(merc, "hp_taken", merc.hurt)
+			EpithetDeeds.fill(merc, deed_now)
 			var earned:= Epithets.earned(merc, deed_now, survivors.size() == 1 and mercs.size() > 1, Epithets.taken(merc)) if merc.epithet == "" and not Notables.has(merc.notable) else ""
 			if earned != "":
 				var plain_name:= merc.display_name
@@ -14637,6 +14661,13 @@ func _finish_battle(won: bool) -> void:
 			if first_mid:
 				details.append_array(Records.note_mid_boss(Run.origin))
 
+			# 地図を越えた：古参の・安上がりの
+			for merc in mercs:
+				var map_title:= Epithets.cross_map(merc)
+				if map_title != "":
+					epithet_mercs.append(merc)
+					details.append(L.t("battle.after.epithet", { "plain_name": MercTypes.shown_name(merc.display_name), "called": merc.called() }))
+					details.append_array(Records.note_epithet(map_title))
 			WorldMap.start_act(1 if first_mid else 2)
 
 			Run.narrate_act = Run.act
@@ -25355,6 +25386,7 @@ func _path_add_loot(amount: int, source: String) -> void:
 		_log(L.t("r493.log.loot_full", { "card": source }))
 		return
 	path_loot_battle += add
+	EpithetDeeds.on_steal(acting_merc)
 	Run.loot = mini(Run.loot + add, Run.loot_need())
 	CardData.live_loot_full = path_loot_battle >= loot_cap()
 	_log(L.t("r493.log.loot", { "card": source, "n": add, "now": Run.loot, "need": Run.loot_need() }))
@@ -25450,6 +25482,7 @@ func _path_steal_buff(user: Merc, enemy: Enemy) -> bool:
 			var n: int = enemy.get_status(id)
 			enemy.statuses.erase(id)
 			user.add_status(id, n)
+			EpithetDeeds.on_steal(user)
 			_log(L.t("pr.log.steal_buff", { "name": MercTypes.shown_name(user.display_name), "enemy": enemy.display_name, "status": Status.display_name(id), "n": n }))
 			return true
 	if enemy.block > 0:
@@ -25457,6 +25490,7 @@ func _path_steal_buff(user: Merc, enemy: Enemy) -> bool:
 		enemy.block = 0
 		user.block += stolen
 		Tally.give_block(user, user, stolen)
+		EpithetDeeds.on_steal(user)
 		_log(L.t("battle.log.steal_block", { "display_name": MercTypes.shown_name(user.display_name), "enemy": enemy.display_name, "n": stolen }))
 		return true
 	return false
@@ -25872,6 +25906,7 @@ func _thief_play_493(card: CardData, user: Merc, foe: Enemy) -> void:
 		var copied:= _copy_card_of(foe)
 		if copied != null:
 			_give_stolen(copied, user, "copy", card.shown_name(), true)
+			EpithetDeeds.on_steal(user)
 	var more: int = card.max_tier_plus if user.tier >= 5 else 0
 	if card.line_pick > 0:
 		var lines: Array = thief_lines()

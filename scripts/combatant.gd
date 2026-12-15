@@ -94,6 +94,8 @@ func weapon_stat(key: String) -> int:
 func add_status(id: String, amount: int) -> void:
 	if id == "poison" and amount > 0 and status_source != "":
 		poison_from = status_source
+	if amount > 0 and EpithetDeeds.on:
+		EpithetDeeds.on_status(self, id, amount)
 	var value:= get_status(id) + amount
 	if value > 0:
 		statuses[id] = value

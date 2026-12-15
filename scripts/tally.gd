@@ -195,6 +195,8 @@ static func note_attack(attacker: Combatant, target: Combatant, card: CardData, 
 		var striker:= attacker as Merc
 		entry(striker)["dealt"] += total
 		if card != null:
+			EpithetDeeds.on_hit(striker, total)
+		if card != null:
 			_card(striker, card)["damage"] += total
 		var blow: Dictionary = data()["blow"]
 		if dealt > blow.get("amount", 0):
@@ -226,6 +228,7 @@ static func _add_guard(merc_name: String, amount: int) -> void:
 static func give_block(giver: Merc, who: Merc, amount: int) -> void:
 	if giver == null or giver == who or amount <= 0:
 		return
+	EpithetDeeds.on_block_given(giver, amount)
 	if not givers.has(who):
 		givers[who] = []
 	givers[who].append([giver.display_name, amount])
