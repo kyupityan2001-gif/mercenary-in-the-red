@@ -1838,15 +1838,14 @@ func rule_lines(tier: int = 0) -> PackedStringArray:
 	if lure_mark > 0:
 		lines.append(L.t("card.rule.lure_mark", { "n": scaled(lure_mark, tier) }))
 
-	if fitting == "":
-		if push_one:
-			lines.append(L.t("card.rule.push_one"))
-		if pull_one:
-			lines.append(L.t("card.rule.pull_one"))
-		if lasting_block_percent >= 100:
-			lines.append(L.t("card.rule.lasting_block"))
-		if flinch_percent > 0:
-			lines.append(L.t("card.rule.flinch_easy"))
+	if push_one:
+		lines.append(L.t("card.rule.push_one"))
+	if pull_one:
+		lines.append(L.t("card.rule.pull_one"))
+	if lasting_block_percent >= 100:
+		lines.append(L.t("card.rule.lasting_block"))
+	if flinch_percent > 0:
+		lines.append(L.t("card.rule.flinch_easy"))
 
 	if neighbor_only and block <= 0 and share_block_percent <= 0:
 		lines.append(L.t("card.rule.neighbor"))
@@ -2003,7 +2002,7 @@ func remake1_lines(tier: int = 0) -> PackedStringArray:
 	if force_flinch and extra_text == "" and not technique:
 		lines.append(L.t("remake.line.force_flinch"))
 
-	if lasting_block_percent > 0 and lasting_block_percent < 100 and fitting == "":
+	if lasting_block_percent > 0 and lasting_block_percent < 100:
 		lines.append(L.t("remake.line.half_lasting") if lasting_block_percent == 50 else L.t("remake.line.part_lasting", { "n": lasting_block_percent }))
 	if per_crew_block > 0:
 		lines.append(L.t("remake.line.per_crew_block", { "who": Remake.keys_text(cond_with), "n": scaled(per_crew_block, tier) }))
@@ -2636,7 +2635,7 @@ func taught_lines(tier: int = 0) -> PackedStringArray:
 	if burst_cap > 0:
 		lines.append(L.t("card.taught.burst_cap", { "n": burst_cap }))
 
-	if heal_owner > 0 and (fitting == "" or fitting2 != ""):
+	if heal_owner > 0:
 		lines.append(L.t("card.taught.heal_owner", { "n": heal_owner }))
 	if self_cleanse > 0:
 		lines.append(L.t("card.taught.self_cleanse", { "n": self_cleanse }))
@@ -2963,6 +2962,27 @@ func _cure_names() -> String:
 
 
 func get_description(shown_damage: int, shown_block: Callable = Callable(), tier: int = 0) -> String:
+	var text:= _description_base(shown_damage, shown_block, tier)
+	var extra:= fitting_lines()
+	if extra.is_empty():
+		return text
+	return text + ("\n" if text != "" else "") + "\n".join(extra)
+
+
+# 仕込みの効果のうち、札の文や数字にまだ出ていないもの（札の面と説明に、そのまま書き足す）
+func fitting_lines() -> PackedStringArray:
+	var lines: PackedStringArray = []
+	for id in [fitting, fitting2]:
+		if id == "" or not Fittings.FITTINGS.has(id) or id in Fittings.SHOWN_ON_CARD:
+			continue
+		# 鉛の錘は、札の文に「怯ませる」が出ているときは書かない
+		if id == "lead_weight" and extra_text == "" and not technique:
+			continue
+		lines.append(Fittings.text_on(self, id))
+	return lines
+
+
+func _description_base(shown_damage: int, shown_block: Callable = Callable(), tier: int = 0) -> String:
 	var lines: PackedStringArray = head_rules()
 
 	if cost_x:
@@ -3017,7 +3037,7 @@ func get_description(shown_damage: int, shown_block: Callable = Callable(), tier
 		lines.append(L.t("card.line.receiver_gain", { "status": Status.display_name(id), "n": st("receiver_statuses", id, tier) }))
 	if energy_gain > 0:
 		lines.append(L.t("card.line.energy", { "n": energy_gain }))
-	if total_draw() > 0 and (fitting == "" or fitting2 != ""):
+	if total_draw() > 0:
 		lines.append(L.tn("card.line.draw", total_draw()))
 
 	for id in self_statuses:
@@ -3090,6 +3110,12 @@ func head_rules() -> PackedStringArray:
 
 
 func detail_lines(tier: int = 0, shown_block: Callable = Callable(), with_statuses: bool = true) -> PackedStringArray:
+	var lines:= _detail_lines_base(tier, shown_block, with_statuses)
+	lines.append_array(fitting_lines())
+	return lines
+
+
+func _detail_lines_base(tier: int = 0, shown_block: Callable = Callable(), with_statuses: bool = true) -> PackedStringArray:
 	var lines: PackedStringArray = head_rules()
 
 	if cost_x:
@@ -3157,7 +3183,7 @@ func detail_lines(tier: int = 0, shown_block: Callable = Callable(), with_status
 		lines.append(L.t("card.line.receiver_gain", { "status": Status.display_name(id), "n": st("receiver_statuses", id, tier) }))
 	if energy_gain > 0 and with_statuses:
 		lines.append(L.t("card.line.energy", { "n": energy_gain }))
-	if total_draw() > 0 and (fitting == "" or fitting2 != ""):
+	if total_draw() > 0:
 		lines.append(L.tn("card.line.draw", total_draw()))
 	for id in (self_statuses if with_statuses else {}):
 		lines.append(L.t("card.line.self_gain", { "status": Status.display_name(id), "n": st("self_statuses", id, tier) }))
@@ -3217,6 +3243,10 @@ func face_shorts(tier: int = 0) -> Dictionary:
 	var add:= func(full: String, short: String) -> void:
 		if short != "" and short != full:
 			shorts[full] = short
+	# 仕込みの文の短い形（札の面に入りきらないとき）
+	for id in [fitting, fitting2]:
+		if id != "" and L.has("fitting.%s.short" % id):
+			add.call(Fittings.text_on(self, id), L.t("fitting.%s.short" % id))
 	if powder:
 		add.call(L.t("pr.line.powder"), L.t("pr.line.powder_short"))
 

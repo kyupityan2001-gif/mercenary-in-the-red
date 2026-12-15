@@ -1576,3 +1576,27 @@ item.skill.bare_plus,"【守りなし】の敵なら 1発ごとに ＋{n}","+{n}
 item.skill.break_double,"ブロックと装甲に 2倍","double vs Block and Armor"
 item.skill.halve_guard,"敵 1体の装甲とブロックを半分にする","halve one enemy's Armor and Block"
 item.skill.siege_up,"兵器があれば 1つを 1段上げる","raise 1 engine by 1 stage if any"
+fitting.banner_scrap.short,連携なら1枚引く,Combo: draw 1
+fitting.strong_drink.short,使うと HP 5%回復,On play: heal 5% HP
+fitting.lynx_whisker.short,ターンの初手ならダメージ1.5倍,First card this turn: ×1.5 damage
+fitting.signal_ember.short,次のカードのコスト−1,Next card costs −1
+fitting.headhunter_cord.short,倒すと2枚引く,Kill: draw 2
+fitting.golden_clasp.short,倒すと1枚引く,Kill: draw 1
+fitting.ancestor_shard.short,倒すと全員にブロック5,Kill: 5 Block to all
+fitting.master_mark.short,ダメージとブロック2倍・廃棄,×2 damage and Block; Exhaust
+fitting.dragonbone_pin.short,使ったあと1度手札に戻る,Returns to Hand once
+fitting.blood_oath.short,与えたダメージの半分回復・廃棄,Heal half the damage; Exhaust
+fitting.veteran_sash.short,ブロックが戦闘のあいだ残る,Block lasts all battle
+fitting.powder_pouch.short,敵全員に半分のダメージ,Hits all enemies for half
+fitting.lord_seal.short,全員の次のカードのコスト−1,Everyone's next card costs −1
+fitting.cloth_grip.short,最後の1体をHP1で止める,Stops the last enemy at 1 HP
+fitting.horn_shard.short,使うと2枚引く（1戦闘1度）,Draw 2 (once per battle)
+fitting.weighted_head.short,2番目より後ろの敵にダメージ＋3,+3 damage vs 2nd enemy or further
+fitting.toad_fat.short,当てた敵の毒をすぐ1回効かせる,Trigger the enemy's Poison once
+fitting.clasp.short,保留（手札に残る）,Held (stays in Hand)
+fitting.lead_weight.short,溜めている敵を必ず怯ませる,Always Staggers a winding-up enemy
+fitting.burial_cloth.short,自分の悪い状態を全部消す,Clear all your bad statuses
+fitting.styptic_moss.short,自分の毒と弱体を消す,Clear your Poison and Weak
+fitting.bear_fat.short,ブロック1.5倍,Block ×1.5
+fitting.orc_warpaint.short,ダメージ1.5倍,Damage ×1.5
+fitting.tallow_oil.short,コスト−1,Cost −1

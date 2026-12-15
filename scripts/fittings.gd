@@ -70,6 +70,12 @@ static func is_junk(id: String) -> bool:
 const SHOP_SIZE:= 2
 
 
+# 効果が札の文・数字・言葉にもう出る仕込み（札の面に仕込みの文を書き足さない）
+const SHOWN_ON_CARD:= ["whetstone", "awl", "poison_vial", "fang", "barbed_head", "hook_rope", "heavy_chain", "long_shaft", "iron_studs",
+	"thick_hide", "old_charm", "bear_pelt", "eagle_feather", "stag_antler", "goblin_dart", "bone_dust", "fire_liquor", "black_feather",
+	"trap_spring", "hunter_whistle", "twin_head", "rough_grit", "leather_patch", "iron_core", "keepsake_cord",
+	"troll_blood", "tactician_piece", "spider_silk", "strange_potion"]
+
 const FITTINGS:= {
 	"whetstone": { "name": "fitting.whetstone.name", "kind": ATTACK, "grade": GOOD, "text": "fitting.whetstone.text" },
 	"awl": { "name": "fitting.awl.name", "kind": ATTACK, "grade": RARE, "text": "fitting.awl.text" },
