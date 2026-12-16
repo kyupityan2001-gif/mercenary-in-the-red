@@ -158,8 +158,10 @@ static func _piece(name: String, size: int) -> String:
 	var icon:= String(info.get("icon", ""))
 	var img:= "[img=%dx%d]%s[/img]" % [px, px, icon] if icon != "" and ResourceLoader.exists(icon) else ""
 	if info["kind"] == "card":
-		var bg: Color = CURSE_BG if info.get("curse", false) else CARD_BG
-		return "[bgcolor=#%s][color=#%s] %s%s [/color][/bgcolor]" % [bg.to_html(false), CARD_INK.to_html(false), img, name]
+		# カードは［名前］の色文字（呪い・使えない札は赤茶、ふつうの札は紫）。帯にすると上下の行に掛かる
+		var ink: Color = Color("#8a2b22") if info.get("curse", false) else Color("#4a3470")
+		var small:= "[img height=%d]%s[/img]" % [size + 2, icon] if img != "" else ""
+		return "%s[b][color=#%s]［%s］[/color][/b]" % [small, ink.to_html(false), name]
 	return "%s[b]%s[/b]" % [img, name]
 
 
@@ -176,6 +178,7 @@ static func label(text: String, size: int, color: Color, width: float, short: bo
 	rich.add_theme_font_size_override("bold_font_size", size)
 	rich.add_theme_color_override("default_color", color)
 	rich.add_theme_constant_override("outline_size", 0)
+	rich.add_theme_constant_override("line_separation", 4)
 	rich.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
 	# 日誌の字（明朝）にそろえる
 	var probe:= Label.new()

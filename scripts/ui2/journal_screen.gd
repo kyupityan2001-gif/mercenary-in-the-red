@@ -590,6 +590,16 @@ func _turn_page() -> void:
 		main_box.add_child(rich)
 		main_box.move_child(rich, result_label.get_index())
 		result_label.hide()
+	# 得た物の横に「を手に入れた。」（緑）
+	if gained_row.visible and gained_row.get_child_count() > 0 and gained_row.get_node_or_null("GotLine") == null:
+		var got:= _ink(L.t("ui2.journal.got"), 17, GREEN_INK, true)
+		got.name = "GotLine"
+		var at:= 0
+		for child in gained_row.get_children():
+			if not child is BaseButton:
+				at = child.get_index() + 1
+		gained_row.add_child(got)
+		gained_row.move_child(got, at)
 	# めくる音と、右のページが横から入ってくる動き
 	Sfx.play("tab")
 	page_scroll.scroll_vertical = 0
