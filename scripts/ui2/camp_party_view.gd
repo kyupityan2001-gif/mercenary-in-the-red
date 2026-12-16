@@ -1144,12 +1144,109 @@ func _attach_card(merc: Merc, path: String, id: String, index: int, ratio: float
 			hint.visible = false)
 		tile.gui_input.connect(func(event: InputEvent):
 			if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-				var at:= Run.fittings.find(id)
-				if at >= 0 and camp.fit(merc, path, at):
-					picked_fit = id if Run.fittings.has(id) else ""
-					mode = "fit"
-					camp._refresh())
+				_confirm_fit(merc, path, id))
 	return tile
+
+
+# 付ける前の確認：今 → 仕込むと の2枚を大きく並べ、変わる所を出す。「付ける」で装着
+func _confirm_fit(merc: Merc, path: String, id: String) -> void:
+	var old_layer:= get_node_or_null("FitConfirm")
+	if old_layer != null:
+		old_layer.queue_free()
+	var layer:= Control.new()
+	layer.name = "FitConfirm"
+	layer.z_index = 40
+	layer.mouse_filter = Control.MOUSE_FILTER_STOP
+	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(layer)
+	var shade:= ColorRect.new()
+	shade.color = Color(0, 0, 0, 0.72)
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(shade)
+	shade.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed:
+			layer.queue_free())
+	var view: Vector2 = size
+	var now: CardData = merc.card_data(path)
+	var after: CardData = camp.fit_result(merc, path, id)
+	var zoom:= 1.35
+	var card_size: Vector2 = CardView.SIZE * zoom
+	var gap:= 90.0
+	var left:= (view.x - card_size.x * 2 - gap) / 2
+	var y0:= 120.0
+	var head:= OptionsScreen._text(L.t("camp.fit.confirm_head", { "card": now.shown_name(), "fit": Fittings.fitting_name(id) }), 26, GOLD)
+	UI.use_title_font(head)
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	head.position = Vector2(0, 62)
+	head.size = Vector2(view.x, 36)
+	layer.add_child(head)
+	for k in 2:
+		var card: CardData = now if k == 0 else after
+		var face: Array = camp._fit_face(merc, card)
+		var big:= CardView.make(card, merc.card_tier(), "", face[0], face[1])
+		big.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		big.size = CardView.SIZE
+		big.scale = Vector2(zoom, zoom)
+		var x:= left + k * (card_size.x + gap)
+		big.position = Vector2(x, y0 + 28)
+		layer.add_child(big)
+		var tag:= OptionsScreen._text(L.t("camp.fit.before" if k == 0 else "camp.fit.after"), 20, INK if k == 0 else Color(0.5, 0.85, 0.55))
+		UI.use_title_font(tag)
+		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		tag.position = Vector2(x, y0)
+		tag.size = Vector2(card_size.x, 26)
+		layer.add_child(tag)
+	var arrow:= OptionsScreen._text("▶", 40, GOLD)
+	arrow.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	arrow.position = Vector2(left + card_size.x, y0 + 28 + card_size.y / 2 - 28)
+	arrow.size = Vector2(gap, 56)
+	layer.add_child(arrow)
+	var lines: Array = []
+	lines.append(Fittings.fitting_text(id))
+	var changes: Array = Fittings.diff_lines(now, after, merc.tier)
+	if after.cost_cut > now.cost_cut:
+		changes.append(L.t("camp.fit.cost", { "before": maxi(now.cost - now.cost_cut, 0), "after": maxi(after.cost - after.cost_cut, 0) }))
+	if not changes.is_empty():
+		lines.append("[color=#7fd08a]" + L.t("camp.fit.changes", { "list": L.t("camp.sep").join(changes) }) + "[/color]")
+	if id == "keepsake_cord":
+		lines.append("[color=#7fd08a]" + L.t("camp.fit.keepsake_copy", { "card": now.shown_name() }) + "[/color]")
+	var olds: Array = camp.fittings_on(merc, path)
+	if not olds.is_empty() and olds.size() >= camp.card_fit_slots(merc, path):
+		lines.append("[color=#ff9a6a]" + L.t("camp.fit.overwrite", { "name": Fittings.fitting_name(olds[0]) }) + "[/color]")
+	lines.append("[color=#e07060]" + L.t("camp.fit.no_undo") + "[/color]")
+	var text:= RichTextLabel.new()
+	text.bbcode_enabled = true
+	text.fit_content = true
+	text.scroll_active = false
+	text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	text.add_theme_font_size_override("normal_font_size", 17)
+	text.add_theme_color_override("default_color", INK)
+	text.text = "[center]" + "\n".join(lines) + "[/center]"
+	text.position = Vector2(view.x / 2 - 360, y0 + 40 + card_size.y)
+	text.size = Vector2(720, 80)
+	layer.add_child(text)
+	var buttons:= HBoxContainer.new()
+	buttons.add_theme_constant_override("separation", 60)
+	layer.add_child(buttons)
+	var yes:= OptionsScreen._link(L.t("camp.fit.attach"), 28, GOLD, null)
+	yes.name = "FitYes"
+	UI.use_title_font(yes)
+	buttons.add_child(yes)
+	var no:= OptionsScreen._link(L.t("camp.fit.cancel"), 24, INK, null)
+	no.name = "FitNo"
+	UI.use_title_font(no)
+	buttons.add_child(no)
+	buttons.reset_size()
+	buttons.position = Vector2(view.x / 2 - buttons.size.x / 2, view.y - 92)
+	no.pressed.connect(func(): layer.queue_free())
+	yes.pressed.connect(func():
+		layer.queue_free()
+		var at:= Run.fittings.find(id)
+		if at >= 0 and camp.fit(merc, path, at):
+			picked_fit = id if Run.fittings.has(id) else ""
+			mode = "fit"
+			camp._refresh())
 
 
 # 町・休息地だけの入口（タブの段の右、道具袋の左）：店・酒場／鍛冶屋／休息地の札

@@ -267,6 +267,18 @@ const INFO:= {
 		"text": "status.necro_avatar.text",
 	},
 
+	"shell": {
+		"name": "status.shell.name",
+		"color": Color(0.7, 0.62, 0.45),
+		"decays": false,
+		"text": "status.shell.text",
+	},
+	"scatter": {
+		"name": "status.scatter.name",
+		"color": Color(0.55, 0.75, 0.8),
+		"decays": false,
+		"text": "status.scatter.text",
+	},
 	"burn": {
 		"name": "status.burn.name",
 		"color": Color(0.95, 0.5, 0.15),
@@ -315,6 +327,8 @@ const SHORT:= {
 	"necro_fused": "status.short.necro_fused",
 	"necro_avatar": "status.short.necro_avatar",
 	"burn": "status.short.burn",
+	"shell": "status.short.shell",
+	"scatter": "status.short.scatter",
 }
 
 

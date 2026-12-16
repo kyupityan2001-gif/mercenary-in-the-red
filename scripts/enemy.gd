@@ -137,6 +137,10 @@ func _init(type: Dictionary, p_type_id: String = "") -> void:
 
 	if int(traits.get("thorns", 0)) > 0:
 		statuses["thorns"] = int(traits["thorns"])
+	if int(traits.get("shell", 0)) > 0:
+		statuses["shell"] = int(traits["shell"])
+	if traits.get("scatter", false):
+		statuses["scatter"] = 1
 
 	if armor_enabled:
 		armor = type.get("armor", 0)
@@ -501,6 +505,8 @@ func apply_power(hp_scale: float, hit_scale: float) -> void:
 		traits["sturdy"] = power_scaled(traits["sturdy"], hit_scale)
 	bonus_sturdy = power_scaled(bonus_sturdy, hit_scale)
 
+	if int(traits.get("shell", 0)) > 0 and get_status("shell") > 0:
+		statuses["shell"] = power_scaled(int(traits["shell"]), hit_scale)
 	if int(traits.get("riposte", 0)) > 0:
 		traits = traits.duplicate()
 		traits["riposte"] = power_scaled(int(traits["riposte"]), hit_scale)

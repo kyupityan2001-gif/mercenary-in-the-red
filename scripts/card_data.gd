@@ -1541,6 +1541,18 @@ static var _ja_keys:= {}
 
 
 
+# 2体以上に当たる攻撃（散り身の敵には半分）
+func multi_target() -> bool:
+	return target_all or wide_percent > 0 or behind_percent > 0 or side_damage > 0 or random_hits or chain_blast
+
+
+# 条件が2つ重なって初めて強くなる「難しいが強い」カード（カードの左に赤い菱形の印）
+const RISKY_CONDS:= ["vuln_low", "vuln_winding", "weak_poison"]
+
+func risky() -> bool:
+	return moved_vuln_damage > 0 or cond_partial_percent > 0 or cond in RISKY_CONDS
+
+
 func shown_name() -> String:
 	return text_of(card_name)
 

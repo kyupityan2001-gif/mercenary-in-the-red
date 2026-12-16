@@ -97,3 +97,15 @@ camp.site.rest_done,"休息（済み）",Rest (done)
 camp.band.promote_mark,"▲ 昇進",▲ Promote
 ui.options.row.card_formula,"カードの計算式",Card Math
 ui.options.card_formula_tip,"カードの数字の横に、もとの数と、ふえた（へった）分を小さく出す（例: 8 の横に 5+3）",Show the base number and the change beside card numbers (e.g. 5+3 next to 8)
+camp.fit.confirm_head,"「{card}」に {fit} を付ける？",Fit {fit} to {card}?
+camp.fit.cancel,"やめる",Cancel
+card.risky.mark,"難",!!
+card.risky.line,"【難】条件が2つそろうと大きく伸びる（難しいが強い）","[!!] Two conditions stack for a big payoff (hard but strong)"
+status.shell.name,"殻",Shell
+status.shell.text,"数字より弱い一撃は、まるごと弾く（ダメージ 0）。数字以上の一撃で割れて、なくなる。","Hits weaker than this number are bounced (0 damage). A hit at least this strong cracks it for good."
+status.short.shell,"殻: 数字より弱い一撃は弾く。強い一撃で割れる",Shell: bounces hits below this number; a strong hit cracks it
+status.scatter.name,"散り身",Scattered
+status.scatter.text,"2体以上に当たる攻撃（全体・両隣・後ろ・連鎖など）から受けるダメージが半分。単体攻撃はそのまま。","Takes half damage from attacks that hit 2+ targets (all, sides, behind, chains). Single-target attacks hit normally."
+status.short.scatter,"散り身: 範囲・巻き込み攻撃は半分",Scattered: half damage from multi-target attacks
+battle.fx.shell_bounced,"殻が弾いた",Bounced off the shell
+battle.fx.shell_broke,"殻が割れた！",Shell cracked!

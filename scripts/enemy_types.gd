@@ -2402,12 +2402,22 @@ const POISON_GUARD:= {
 }
 
 
+# 単体攻撃が生きる敵：殻（強い一撃でないと割れない）と散り身（範囲・巻き込みは半分）
+const SINGLE_GIMMICKS:= {
+	"badger": { "shell": 6 }, "giant_toad": { "shell": 9 }, "bison": { "shell": 12 },
+	"toad_lord": { "shell": 12 }, "bone_heap": { "shell": 16 },
+	"raven": { "scatter": true }, "wild_dog": { "scatter": true }, "old_raven": { "scatter": true },
+	"lynx": { "scatter": true }, "lynx_leader": { "scatter": true }, "thief": { "scatter": true },
+	"messenger": { "scatter": true },
+}
+
 static func traits_of(type_id: String) -> Dictionary:
 	var traits: Dictionary = TYPES.get(type_id, {}).get("traits", {})
 	var extra:= front_sturdy(type_id)
-	if extra <= 0 and not POISON_GUARD.has(type_id):
+	if extra <= 0 and not POISON_GUARD.has(type_id) and not SINGLE_GIMMICKS.has(type_id):
 		return traits
 	traits = traits.duplicate()
+	traits.merge(SINGLE_GIMMICKS.get(type_id, {}))
 	if extra > 0:
 		traits["sturdy"] = extra
 	traits.merge(POISON_GUARD.get(type_id, {}))

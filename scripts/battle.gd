@@ -9759,7 +9759,12 @@ func _attack_damage(attacker: Combatant, target: Combatant, base: int, vulnerabl
 		card = _ghost_action_card(attacker, _action_of(attacker))
 	var dealt:= _attack_damage_core(attacker, target, base, vulnerable, extra_strength, card, steps)
 	dealt = _boon_damage(attacker, dealt, card, steps)
-	return _hardship_bonus(attacker, dealt, steps)
+	dealt = _hardship_bonus(attacker, dealt, steps)
+	if target != null and target is Enemy and card != null and target.get_status("scatter") > 0 and card.multi_target() and dealt > 0:
+		dealt = dealt / 2
+		if steps != null:
+			steps.append({ "label": Status.display_name("scatter"), "factor": 0.5, "active": true, "note": "", "icon": "" })
+	return dealt
 
 
 # 賭け試合のごほうび：攻撃カードのダメージ ＋N・＋N%
@@ -9786,6 +9791,14 @@ func _hardship_bonus(who: Combatant, value: int, steps = null) -> int:
 		return value
 	_times(steps, L.t("ui2.bet.hardship_bonus", { "n": percent }), 1.0 + percent / 100.0, true)
 	return ceili(value * (100 + percent) / 100.0)
+
+
+# 殻が弾いた／割れたを敵の上に出す
+func _shell_fx(target: Combatant) -> void:
+	if target.last_shell == "" or not Effects.enabled or fx == null or _view_of(target) == null:
+		return
+	var broke: bool = target.last_shell == "broke"
+	fx.float_text(_view_of(target).body.get_global_rect().get_center() - Vector2(50, 40), L.t("battle.fx.shell_broke" if broke else "battle.fx.shell_bounced"), Color(1.0, 0.8, 0.4) if broke else Color(0.75, 0.7, 0.6), 20)
 
 
 func _attack_damage_core(attacker: Combatant, target: Combatant, base: int, vulnerable: int = -1, extra_strength: int = 0,
@@ -11672,6 +11685,7 @@ func _attack(attacker: Combatant, target: Combatant, base: int, reach: int, igno
 		_shoulder_on(attacker, target)
 		dealt = target.take_damage(hit_amount, ignore_block, usable_block, break_times(attacker, armor_multiplier, card), break_times(attacker, block_multiplier, card))
 		_shoulder_off(target)
+		_shell_fx(target)
 	if ghost_fenced:
 		target.outer_layers = []
 		_ghost_fence_settle(attacker, reach)

@@ -546,6 +546,8 @@ static func _make_face(card: CardData, tier: int, owner_name: String = "",
 	elif cost < card.cost:
 		cost_badge.get_child(0).add_theme_color_override("font_color", UP_COLOR)
 	button.add_child(cost_badge)
+	if card.risky():
+		button.add_child(_risk_mark())
 
 	_add_origin_mark(button, card, ORIGIN_MARK_SIZE)
 	if owner_name != "":
@@ -1159,6 +1161,35 @@ static func make_cost_badge(text: String) -> Panel:
 	var made:= _cost_badge_raw(text)
 	UI.raw_depth -= 1
 	return made
+
+
+# 二重条件のカードの印：コストの下に赤い菱形の「難」
+const RISK_COLOR:= Color(0.86, 0.2, 0.16)
+
+static func _risk_mark() -> Control:
+	var mark:= Control.new()
+	mark.name = "RiskMark"
+	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var side:= 30.0
+	mark.size = Vector2(side, side)
+	mark.position = Vector2(COST_BADGE_MARGIN + (COST_BADGE_SIZE - side) / 2, COST_BADGE_MARGIN + COST_BADGE_SIZE + 4)
+	mark.draw.connect(func():
+		var c:= Vector2(side / 2, side / 2)
+		var r:= side / 2
+		var pts:= PackedVector2Array([c + Vector2(0, -r), c + Vector2(r, 0), c + Vector2(0, r), c + Vector2(-r, 0)])
+		mark.draw_colored_polygon(pts, RISK_COLOR)
+		pts.append(pts[0])
+		mark.draw_polyline(pts, Color(1.0, 0.85, 0.6), 2.0, true))
+	var label:= UI.make_label(L.t("card.risky.mark"), 15)
+	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.add_theme_color_override("font_color", Color.WHITE)
+	label.add_theme_color_override("font_outline_color", Color(0.3, 0, 0))
+	label.add_theme_constant_override("outline_size", 3)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mark.add_child(label)
+	return mark
 
 
 static func _cost_badge_raw(text: String) -> Panel:
