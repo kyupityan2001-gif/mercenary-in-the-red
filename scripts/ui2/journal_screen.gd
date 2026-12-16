@@ -41,11 +41,11 @@ func _build_ui() -> void:
 	UI2.add(self, UI2.label(L.t("ui2.journal.title"), 22, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT, true), 32, 6, 300, 40)
 	gold_label = Icons.number("gold", L.t("event.ui.gold"), "", "", 22, 20, GOLD_COLOR)
 	gold_label.alignment = BoxContainer.ALIGNMENT_END
-	UI2.add(self, gold_label, 1000, 8, 240, 36)
+	UI2.add(self, gold_label, 960, 8, 240, 36)
 	if not Run.preview_event:
 		var options_button:= OptionsMenu.make_open_button(hover_sound)
 		options_button.pressed.connect(func(): OptionsMenu.open(self, hover_sound))
-		UI2.add(self, options_button, 900, 4, 80, 44)
+		UI2.add(self, options_button, 1280 - 8 - UI.PRESS_MIN, 4, UI.PRESS_MIN, UI.PRESS_MIN)
 	# event.gd が使う、見せない部品
 	party_row = HFlowContainer.new()
 	party_row.visible = false
@@ -76,9 +76,15 @@ func _left_page() -> void:
 		frame.clip_contents = true
 	else:
 		var foes:= context.has("ambush") or context.has("foe")
-		var faint:= _ink(Events.event_name(id), 30, Color(PAPER_DIM, 0.35), true)
+		var art_path:= "" if foes else Events.picture_path(id)
+		var faint:= _ink(Events.event_name(id), 30, Color(PAPER_DIM, 0.35 if art_path == "" else 0.8), true)
 		faint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		UI2.add(frame, faint, 0, 14 if foes else 0, 470, 48 if foes else 360)
+		UI2.add(frame, faint, 0, 14 if foes or art_path != "" else 0, 470, 48 if foes or art_path != "" else 360)
+		# 出来事の挿絵（元の出来事の画面と同じ絵）を枠に入れる
+		if art_path != "":
+			var art:= UI2.picture(art_path, TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
+			art.name = "EventArt"
+			UI2.add(frame, art, 8, 70, 454, 280)
 		# 敵の顔ぶれ（待ち伏せ・一騎打ち）は、挿絵の枠の中に出す
 		if foes:
 			var view: Control = Icons.contract_view(context["ambush"], 76, true) if context.has("ambush") else Icons.enemy_tile(context["foe"], true, false, false, "", 120)
@@ -267,33 +273,45 @@ func _ledger_row(choice: Dictionary, index: int, number: int) -> Control:
 	var reason:= Events.blocked_reason(choice, context)
 	var money:= _money(choice)
 	var sub:= _sub_text(choice, money)
+	if reason != "":
+		sub = L.t("event.ui.blocked", { "why": reason })
+	# 「出入り」の欄に入るのは、短いもの（金・割合・戦闘）だけ。長い書き込みは、左の説明の下に折り返して書く
+	var short_other: bool = money["kind"] == "other" and _text_width(String(money["text"]), 13) <= 122.0 * 2.0 - 20.0
+	var other:= String(money["text"]) if money["kind"] == "other" and not short_other else ""
+	var right_text:= "" if other != "" else String(money["text"])
+	var tag_text:= _needs_tag(choice)
+	var tag_w:= minf(_text_width(tag_text, 12) + 22, 150) if tag_text != "" else 0.0
+	var sub_w:= 312.0
+	var sub_lines:= _lines_for(sub, 13, sub_w)
+	var other_w:= 440.0
+	var other_lines:= _lines_for(other, 13, other_w) if other != "" else 0
+	var tag_y:= 38.0 + sub_lines * 20.0 + 2.0
+	var other_y:= tag_y + (26.0 if tag_text != "" else 0.0)
+	var height:= maxf(66.0, other_y + other_lines * 20.0 + 8.0)
 	var row:= Control.new()
 	row.name = "Entry%d" % index
-	row.custom_minimum_size = Vector2(470, 66)
+	row.custom_minimum_size = Vector2(470, height)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var lit:= index == marked
 	row.draw.connect(func():
-		row.draw_line(Vector2(0, 65), Vector2(470, 65), Color("#b8c4cc"), 1.5)
-		row.draw_line(Vector2(342, 0), Vector2(342, 66), Color(RED_INK, 0.45), 1.5)
+		row.draw_line(Vector2(0, height - 1), Vector2(470, height - 1), Color("#b8c4cc"), 1.5)
+		row.draw_line(Vector2(342, 0), Vector2(342, minf(height, 66.0) if other != "" else height), Color(RED_INK, 0.45), 1.5)
 		if lit:
 			# 赤インクの手書き風の丸
 			var points:= PackedVector2Array()
+			var half:= height / 2.0
 			for k in 49:
 				var a:= -PI * 0.95 + TAU * 1.04 * k / 48.0
 				var wobble:= sin(a * 3.0) * 2.5
-				points.append(Vector2(234 + cos(a) * (234 + wobble), 34 + sin(a) * (36 + wobble * 0.6)))
+				points.append(Vector2(234 + cos(a) * (234 + wobble), half + sin(a) * (half + 2.0 + wobble * 0.6)))
 			row.draw_polyline(points, Color(RED_INK, 0.85), 3.0, true))
 	var name_label:= _ink("%d. %s" % [number, Events.choice_name(choice, context)], 19, PAPER_INK, true)
 	name_label.clip_text = true
 	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	UI2.add(row, name_label, 10, 6, 326, 30)
 	var sub_label:= _ink(sub, 13, PAPER_DIM)
-	sub_label.clip_text = true
-	sub_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	sub_label.tooltip_text = sub
-	sub_label.mouse_filter = Control.MOUSE_FILTER_PASS
-	var tag_text:= _needs_tag(choice)
-	var sub_w:= 320.0
+	sub_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	UI2.add(row, sub_label, 30, 38, sub_w, sub_lines * 20.0 + 2.0)
 	if tag_text != "":
 		var tag:= PanelContainer.new()
 		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -302,35 +320,37 @@ func _ledger_row(choice: Dictionary, index: int, number: int) -> Control:
 		style.content_margin_right = 10
 		tag.add_theme_stylebox_override("panel", style)
 		tag.add_child(_ink(tag_text, 12, BLUE_TAG))
-		var tag_w:= minf(_text_width(tag_text, 12) + 22, 150)
-		UI2.add(row, tag, 336 - tag_w, 38, tag_w, 22)
-		sub_w = 330 - tag_w - 22
-	UI2.add(row, sub_label, 30, 38, sub_w, 22)
-	var money_label:= _ink(money["text"], 17 if money["kind"] != "other" else 13, money["color"], true)
-	money_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	money_label.clip_text = true
-	money_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	money_label.tooltip_text = money["text"]
-	money_label.mouse_filter = Control.MOUSE_FILTER_PASS
-	if money["kind"] == "battle":
-		var cross:= _ink("✕", 26, PAPER_INK, true)
-		UI2.add(row, cross, 364, 12, 36, 40)
-		UI2.add(row, money_label, 400, 12, 64, 40)
-	else:
-		UI2.add(row, money_label, 340, 12, 128, 40)
-		if money["kind"] == "other":
-			money_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			money_label.clip_text = false
-			money_label.max_lines_visible = 2
+		UI2.add(row, tag, 30, tag_y, tag_w, 22)
+	if other != "":
+		var other_label:= _ink(other, 13, money["color"], true)
+		other_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		UI2.add(row, other_label, 30, other_y, other_w, other_lines * 20.0 + 2.0)
+	if right_text != "":
+		var money_label:= _ink(right_text, 17 if money["kind"] != "other" else 13, money["color"], true)
+		money_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		money_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		if money["kind"] == "battle":
+			var cross:= _ink("✕", 26, PAPER_INK, true)
+			UI2.add(row, cross, 364, 12, 36, 40)
+			UI2.add(row, money_label, 400, 12, 64, 40)
+		else:
+			UI2.add(row, money_label, 346, 8, 122, 50)
 	if reason != "":
 		row.modulate.a = 0.45
-		sub_label.text = L.t("event.ui.blocked", { "why": reason })
 	elif not decided:
-		var hit:= UI2.hit_area(row, 0, 0, 470, 66, _press_entry.bind(index))
+		var hit:= UI2.hit_area(row, 0, 0, 470, height, _press_entry.bind(index))
 		hit.name = "Press"
-		hit.tooltip_text = sub
 	return row
 
+
+# 折り返したときの行数（だいたい）
+func _lines_for(text: String, size: int, width: float) -> int:
+	if text == "":
+		return 1
+	var count:= 0
+	for line in text.split("\n"):
+		count += maxi(1, ceili(_text_width(line, size) / maxf(width - 8.0, 1.0)))
+	return count
 
 func _text_width(text: String, size: int) -> float:
 	var font:= get_theme_default_font()
