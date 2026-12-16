@@ -998,10 +998,49 @@ static func describe_with_flavor(id: String) -> String:
 
 
 static func describe(id: String) -> String:
+	if Admin.new_ui() and ITEMS.get(id, {}).get("slot", "") == WEAPON:
+		return describe_weapon(id)
 	var item: Dictionary = ITEMS[id]
 	var kind:= L.t("item.describe.kind", { "grade": Grades.grade_name(Grades.of_item(id)), "slot": slot_name(item["slot"]) })
 	return L.t("item.describe.line", { "kind": kind, "effects": L.t("item.sep.list").join(effects(id, false)) }) + ("\n" + drawback_text(id) if drawback_text(id) != "" else "")
 
+
+
+# 武器の説明（短く）：先頭に「【斧】 ダメージ ＋1」。格・得意・系統だけが持てる・（★で伸びる）は出さない
+static func describe_weapon(id: String) -> String:
+	var item: Dictionary = ITEMS[id]
+	var kind_id: String = item.get("kind", "")
+	var head: String = ""
+	if KIND_NAMES.has(kind_id):
+		if kind_id == "shield" and item.has("block"):
+			head = L.t("item.short2.block", { "kind": kind_name(kind_id), "n": item["block"] })
+		elif item.get("damage", 0) > 0:
+			head = L.t("item.short2.damage", { "kind": kind_name(kind_id), "n": item["damage"] })
+	var drop: Array = [L.t("item.fx.special"), wield_block_text(id)]
+	if item.get("damage", 0) > 0 and KIND_NAMES.has(kind_id):
+		drop.append(L.t("item.fx.kind_damage", { "kind": kind_name(kind_id), "n": item["damage"] }))
+	if item.has("block"):
+		drop.append(L.t("item.fx.shield_block" if kind_id == "shield" else "item.fx.block", { "n": item["block"] }))
+	if KIND_TEXTS.has(kind_id):
+		drop.append(L.t(KIND_TEXTS[kind_id], { "n": KIND_BONUS }))
+	var blade_lines: PackedStringArray = CursedBlade.detail_lines(id) if CursedBlade.is_blade(id) else PackedStringArray()
+	var rest: PackedStringArray = []
+	if CursedBlade.is_blade(id):
+		var at: int = CursedBlade.stage_of_id(id)
+		rest.append(L.t("item.short2.curse", { "n": at, "stage": CursedBlade.stage_name(at), "drain": int(CursedBlade.STAGES[at - 1]["drain"]) }))
+	for line in effects(id, false):
+		if line in drop or line in blade_lines and not line.begins_with(L.t("blade.perk.demon").get_slice(":", 0)):
+			continue
+		rest.append(line.replace(L.t("item.skill.scaled"), ""))
+	if head == "" and not rest.is_empty():
+		head = rest[0]
+		rest.remove_at(0)
+	var text: String = head
+	if not rest.is_empty():
+		text += "\n" + L.t("item.sep.list").join(rest)
+	if not party_can_wear(id):
+		text += "\n" + L.t("item.wield.party_none")
+	return text + ("\n" + drawback_text(id) if drawback_text(id) != "" else "")
 
 
 static func effects(id: String, with_drawback: bool = true) -> PackedStringArray:

@@ -173,3 +173,6 @@ map_screen.here_word,"今ここ",You Are Here
 camp.step_short,"{title}　{current}／{total}",{title}  {current}/{total}
 camp.details_more,"詳しく ›",Details ›
 medal_toast.head,"勲章を手に入れた！",Medal earned!
+item.short2.damage,"【{kind}】 ダメージ ＋{n}",[{kind}] Damage +{n}
+item.short2.block,"【{kind}】 ブロック ＋{n}",[{kind}] Block +{n}
+item.short2.curse,"【呪い】段{n}「{stage}」 とどめのたびに 最大HP −{drain}",[Curse] Stage {n} "{stage}": −{drain} Max HP per kill
