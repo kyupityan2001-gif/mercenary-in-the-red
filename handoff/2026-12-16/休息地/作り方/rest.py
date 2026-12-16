@@ -9,7 +9,7 @@ def rest(hover=1,chosen=None,left=2,out='/tmp/mk/rest/休息地.png'):
        (I+'merit.png','鍛える','1人に戦功 +3',None),
        (IM+'ui/card_remove.png','削る','1人のカードを 1枚外す',None),
        (I+'rest_talk.png','語らう','1人の悪い素質を消す',None),
-       (I+'rest_forage.png','野草と獲物','薬草か毛皮を 2つ',None),
+       (I+'rest_forage.png','野草と獲物','@forage',None),
        (I+'rest_mend.png','手入れ','並か良品の装備 1つを上質に',None)]
     sh((1740,300),f'あと {left}',f(30),GOLD,anchor='ra')
     for i,(ic,nm,txt,no) in enumerate(C):
@@ -22,7 +22,14 @@ def rest(hover=1,chosen=None,left=2,out='/tmp/mk/rest/休息地.png'):
         col=GOLD if i==hover else (DIM if (no or i==chosen) else W)
         sh((cx,y+124),nm,f(40),col,anchor='ma')
         if i==hover: ImageDraw.Draw(p.im).line((cx-40,y+176,cx+40,y+176),fill=GOLD,width=2)
-        sh((cx,y+186),txt,f(23,R),DIM if (no or i==chosen) else W,anchor='ma')
+        if txt=='@forage':
+            ft=f(23,R); tc=DIM if (no or i==chosen) else W
+            parts=[('i','tr_herb'),('t','か'),('i','tr_fur'),('t','× 2')]
+            dd=ImageDraw.Draw(p.im); tot=sum(36 if k=='i' else dd.textlength(v,font=ft)+8 for k,v in parts); x=cx-tot/2
+            for k,v in parts:
+                if k=='i': p.icon(I+v+'.png',x,y+182,34); x+=36
+                else: sh((x+4,y+186),v,ft,tc); x+=dd.textlength(v,font=ft)+8
+        else: sh((cx,y+186),txt,f(23,R),DIM if (no or i==chosen) else W,anchor='ma')
         if no: sh((cx,y+222),no,f(21,R),RED,anchor='ma')
         if i==chosen: sh((cx,y+222),'選んだ',f(21),GOLD,anchor='ma')
     p.band(1340,1740,950,'出発')
