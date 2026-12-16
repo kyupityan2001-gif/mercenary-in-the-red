@@ -258,7 +258,7 @@ func _build_party(view: Vector2) -> void:
 	var area_left:= 40.0
 	var area_w:= view.x - 80.0
 	var step:= area_w / count
-	var base_y:= view.y - BAND_H - 24.0
+	var base_y:= view.y - BAND_H + 6.0
 	for i in count:
 		var merc: Merc = party[i]
 		var cx:= area_left + step * (i + 0.5)
@@ -267,8 +267,8 @@ func _build_party(view: Vector2) -> void:
 		spot.mouse_filter = Control.MOUSE_FILTER_STOP
 		spot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		var w:= minf(step - 10, 200)
-		spot.size = Vector2(w, 330)
-		spot.position = Vector2(cx - w / 2, base_y - 330)
+		spot.size = Vector2(w, 360)
+		spot.position = Vector2(cx - w / 2, base_y - 360)
 		add_child(spot)
 		merc_spots.append(spot)
 		spot.gui_input.connect(_on_merc_input.bind(merc, spot))
@@ -294,7 +294,12 @@ func _build_party(view: Vector2) -> void:
 					var rect:= Rect2(x0 + k * (size + 4), 0, size, size)
 					if full:
 						medals.draw_circle(rect.get_center(), size * 0.7, Color(1, 0.8, 0.3, 0.35))
-					medals.draw_texture_rect(medal_tex, rect, false, Color(1, 1, 1) if k < merc.merit else Color(0.35, 0.35, 0.35, 0.9)))
+					# 絵は縦長なので、縦横の比を保って枠の真ん中に置く（引き伸ばさない）
+					var tex_size:= medal_tex.get_size()
+					var fit:= minf(rect.size.x / tex_size.x, rect.size.y / tex_size.y)
+					var draw_size:= tex_size * fit
+					var draw_rect:= Rect2(rect.get_center() - draw_size / 2.0, draw_size)
+					medals.draw_texture_rect(medal_tex, draw_rect, false, Color(1, 1, 1) if k < merc.merit else Color(0.35, 0.35, 0.35, 0.9)))
 		y -= 16
 		var bars:= Control.new()
 		bars.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -356,11 +361,11 @@ func _build_party(view: Vector2) -> void:
 		spot.add_child(stars)
 		if merc.can_promote():
 			y -= 24
-			var up:= OptionsScreen._text("▲", 22 if full else 18, GOLD)
-			up.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			up.size = Vector2(w, 22)
-			up.position = Vector2(0, y)
-			spot.add_child(up)
+			# 昇進できる者は、戦功のメダルの下に金の「昇進」ボタン（押すと昇進。光らせてひと目で分かるように）
+			var go:= _promote_button(merc)
+			go.name = "PromoteButton_%d" % i
+			go.position = Vector2((w - 120) / 2, 330)
+			spot.add_child(go)
 
 
 func _gear_ring(id: String, size: float) -> Control:
@@ -492,7 +497,8 @@ func _build_band(view: Vector2) -> void:
 		var medal:= TextureRect.new()
 		medal.texture = Icons.texture("merit")
 		medal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		medal.custom_minimum_size = Vector2(18, 18)
+		medal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		medal.custom_minimum_size = Vector2(18, 22)
 		medal.modulate = Color.WHITE if k < merc.merit else Color(0.35, 0.35, 0.35)
 		promo.add_child(medal)
 	if next_id != "":
@@ -506,10 +512,7 @@ func _build_band(view: Vector2) -> void:
 		var next_name:= OptionsScreen._text(MercTypes.job_name(next_id) + "★".repeat(merc.tier + 1), 13, INK)
 		_put(next_name, 622, view.y - BAND_H + 66)
 		if merc.can_promote():
-			var go:= OptionsScreen._link(L.t("camp.band.promote"), 16, GOLD, null)
-			go.name = "BandPromote"
-			go.pressed.connect(func(): camp.promote(merc))
-			_put(go, 622, view.y - BAND_H + 86)
+			pass
 	var give:= OptionsScreen._link(L.t("camp.band.give"), 18, GOLD if Run.can_give_merit(merc) else DIM, null)
 	give.name = "BandGive"
 	give.icon = Icons.texture("merit")
@@ -517,10 +520,10 @@ func _build_band(view: Vector2) -> void:
 	give.add_theme_constant_override("icon_max_width", 20)
 	give.disabled = not Run.can_give_merit(merc)
 	give.pressed.connect(func(): camp.give_merit(merc))
-	_put(give, 622, view.y - BAND_H + 112)
+	_put(give, 622, view.y - BAND_H + 118)
 	if Run.free_merit > 0:
 		var left:= _badge(Run.free_merit, Vector2.ZERO, GOLD, Color(0.15, 0.1, 0.02))
-		_put(left, 712, view.y - BAND_H + 116)
+		_put(left, 712, view.y - BAND_H + 122)
 	# ④ 装備：印＋名前（武器・鎧の2行）、その下に「装備」
 	var gear_y:= view.y - BAND_H + 22
 	for slot in [Equipment.WEAPON, Equipment.ARMOR]:
@@ -1095,3 +1098,35 @@ func _build_site_links(view: Vector2) -> void:
 		links.queue_free()
 		return
 	_put(links, 760, top + 10)
+
+
+func _promote_button(merc: Merc) -> Button:
+	var go:= Button.new()
+	go.text = L.t("camp.band.promote_mark")
+	go.focus_mode = Control.FOCUS_NONE
+	go.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	go.set_meta(UI.SMALL_OK, "野営の傭兵の下の「昇進」（メダルの下に収める）")
+	go.custom_minimum_size = Vector2(120, 30)
+	go.size = Vector2(120, 30)
+	go.add_theme_font_size_override("font_size", 18)
+	UI.use_title_font(go)
+	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		go.add_theme_color_override(state, Color(0.2, 0.12, 0.02))
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var box:= StyleBoxFlat.new()
+		box.bg_color = GOLD.lightened(0.15) if state == "hover" else GOLD
+		box.border_color = Color(1, 0.95, 0.7)
+		box.set_border_width_all(2)
+		box.set_corner_radius_all(6)
+		box.content_margin_left = 10
+		box.content_margin_right = 10
+		box.content_margin_top = 1
+		box.content_margin_bottom = 1
+		box.shadow_color = Color(1, 0.75, 0.2, 0.6)
+		box.shadow_size = 8
+		go.add_theme_stylebox_override(state, box)
+	go.pressed.connect(func(): camp.promote(merc))
+	var pulse:= go.create_tween().set_loops()
+	pulse.tween_property(go, "modulate", Color(1.15, 1.1, 0.9), 0.55).set_trans(Tween.TRANS_SINE)
+	pulse.tween_property(go, "modulate", Color.WHITE, 0.55).set_trans(Tween.TRANS_SINE)
+	return go

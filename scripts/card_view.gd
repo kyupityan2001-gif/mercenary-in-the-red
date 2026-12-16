@@ -1145,7 +1145,7 @@ static func _add_number(flow: Control, icon_kind: String, text: String, value: i
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(label)
 
-	if value != base:
+	if value != base and Settings.card_formula:
 		var breakdown:= UI.make_label("%d%s%d" % [base, "+" if value > base else "-", absi(value - base)], 11)
 		breakdown.add_theme_color_override("font_color", color)
 		breakdown.size_flags_vertical = Control.SIZE_SHRINK_END

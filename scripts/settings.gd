@@ -18,6 +18,8 @@ static var music_volume:= 45
 static var fullscreen:= false
 
 static var fast_effects:= false
+# カードの数字の横に計算式（もとの数＋ふえた分）を出す
+static var card_formula:= false
 # 軽量モード：低い解像度で描いて広げる・動きがないときは描き直さない・30コマ。スマホ・タブレットのブラウザでは最初からオン
 static var light_mode:= OS.has_feature("web_android") or OS.has_feature("web_ios")
 
@@ -134,6 +136,7 @@ static func load_and_apply() -> void:
 		music_volume = clampi(file.get_value("audio", "music_volume", music_volume), 0, 100)
 		fullscreen = file.get_value("display", "fullscreen", fullscreen)
 		fast_effects = file.get_value("effects", "fast", fast_effects)
+		card_formula = bool(file.get_value("display", "card_formula", card_formula))
 		light_mode = bool(file.get_value("display", "light_mode", light_mode))
 		screen_shake = file.get_value("effects", "shake", screen_shake)
 		card_fx = file.get_value("effects", "card_fx", card_fx)
@@ -313,6 +316,7 @@ static func save() -> void:
 	file.set_value("display", "screen_shape_key", SCREEN_SHAPE_KEYS[clampi(screen_shape, 0, SCREEN_SHAPE_KEYS.size() - 1)])
 	file.set_value("display", "game_scale", game_scale)
 	file.set_value("effects", "fast", fast_effects)
+	file.set_value("display", "card_formula", card_formula)
 	file.set_value("display", "light_mode", light_mode)
 	file.set_value("effects", "shake", screen_shake)
 	file.set_value("effects", "card_fx", card_fx)

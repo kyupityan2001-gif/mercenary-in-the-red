@@ -681,6 +681,8 @@ static func _setting(key: String):
 			return Settings.fast_effects
 		"light_mode":
 			return Settings.light_mode
+		"card_formula":
+			return Settings.card_formula
 		"screen_shake":
 			return Settings.screen_shake
 		"card_fx":
@@ -724,6 +726,8 @@ static func _set_setting(key: String, value) -> void:
 			Settings.fast_effects = value
 		"light_mode":
 			Settings.light_mode = value
+		"card_formula":
+			Settings.card_formula = value
 		"screen_shake":
 			Settings.screen_shake = value
 		"card_fx":

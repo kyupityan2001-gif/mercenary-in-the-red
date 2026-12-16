@@ -278,6 +278,7 @@ static func _fill_guide(box: VBoxContainer, host: Control, hover: AudioStreamPla
 	_space(box)
 	_toggle_row(box, "ui.options.row.card_detail", "card_detail", ["ui.options.word.show", "ui.options.word.hide"], hover)
 	_toggle_row(box, "ui.options.row.card_terms", "card_term_notes", ["ui.options.word.show", "ui.options.word.hide"], hover)
+	_toggle_row(box, "ui.options.row.card_formula", "card_formula", ["ui.options.word.show", "ui.options.word.hide"], hover, "ui.options.card_formula_tip")
 	var again:= _more_link(box, "ui.options.reset_guide_link", Callable(), hover)
 	again.pressed.connect(func():
 		Guide.reset()
