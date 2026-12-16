@@ -1,0 +1,45 @@
+import sys; sys.path.insert(0,'/tmp/mk'); from pbase import *
+GR=(120,200,120); BL=(110,160,240)
+def shelf(p,y,x0=236,x1=1290):
+    d=ImageDraw.Draw(p.im)
+    d.rectangle((x0,y,x1,y+16),fill=(96,66,40),outline=INK,width=4); d.rectangle((x0,y+16,x1,y+26),fill=(40,28,20))
+def goods(p,rows,sel,mode='buy'):
+    for ri,(ry,its) in enumerate(rows):
+        shelf(p,ry)
+        for k,it in enumerate(its):
+            path,v,old,col=it; x=330+k*200
+            if (ri,k)==sel: p.glow((x-70,ry-110,x+70,ry+6))
+            p.icon(path,x-44,ry-92,88)
+            c=ORANGE if old else (GOLD if (ri,k)==sel else W)
+            p.price(x,ry+30,v,22,c,anchor='m')
+def buy():
+    p=make('店','/tmp/dev/images/backgrounds/bg_shop.png',0.75,top_title='町')
+    sh=p.sh; X=1340
+    sh((X,330),'買う',f(28),W); ImageDraw.Draw(p.im).line((X-4,372,X+60,372),fill=GOLD,width=3); sh((X+100,330),'売る',f(28),DIM)
+    I=IM
+    rows=[(480,[(I+'items/patched_armor.png',30,50,GR),(I+'items/padded_jack.png',50,None,GR),(I+'items/bamboo_spear.png',35,None,W),(I+'items/carpenter_hammer.png',35,None,DIM),(I+'items/ar_herb_leather.png',50,None,GR)]),
+          (680,[(I+'icons/weighted_head.png',35,None,W),(I+'icons/thick_hide.png',50,None,GR),(I+'icons/cloth_grip.png',70,None,BL),(I+'icons/lead_weight.png',70,None,BL),(I+'icons/stag_antler.png',42,70,BL)]),
+          (880,[(I+'icons/company_banner.png',80,None,W),(I+'icons/sp_golden_idol.png',140,None,BL),(I+'icons/shadow_cloak.png',140,None,BL),(I+'icons/tr_scrap.png',25,None,W),(I+'icons/pouch_stone.png',25,None,W)])]
+    goods(p,rows,(0,0))
+    sh((X,420),'継ぎ当ての鎧',f(34),GR)
+    sh((X,470),'中の鎧',f(22,R),DIM)
+    sh((X,512),'装甲 12',f(28),W)
+    sh((X,556),'ヴィガント +12',f(24,R),GR)
+    p.band(X,1740,800,'')
+    sh((X+110,808),'買う',f(36),W,anchor='ma'); p.price(X+230,810,30,30,ORANGE)
+    p.back()
+    p.im.convert('RGB').save('/tmp/mk/town/町_店_買う.png')
+def sell():
+    p=make('店','/tmp/dev/images/backgrounds/bg_shop.png',0.75,top_title='町')
+    sh=p.sh; X=1340
+    sh((X,330),'買う',f(28),DIM); sh((X+100,330),'売る',f(28),W); ImageDraw.Draw(p.im).line((X+96,372,X+160,372),fill=GOLD,width=3)
+    sh((240,330),'欲しいもの　鎧',f(26),GOLD)
+    I=IM
+    rows=[(560,[(I+'items/mail.png',22,None,GR),(I+'items/ar_rusty_mail.png',5,None,W)])]
+    goods(p,rows,(0,0))
+    sh((X,420),'鎖帷子',f(34),GR); sh((X,470),'中の鎧',f(22,R),DIM); sh((X,512),'装甲 28',f(28),W)
+    p.band(X,1740,800,''); sh((X+110,808),'売る',f(36),W,anchor='ma'); p.price(X+230,810,22,30,GOLD)
+    p.back()
+    p.im.convert('RGB').save('/tmp/mk/town/町_店_売る.png')
+import os; os.makedirs('/tmp/mk/town',exist_ok=True)
+buy(); sell()
