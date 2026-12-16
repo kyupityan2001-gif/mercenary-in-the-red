@@ -2059,7 +2059,7 @@ func _build_rest_board() -> void:
 	rest_left_label.name = "RestLeft"
 	rest_left_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(rest_left_label)
-	var sub:= UI.make_label(Settings.guide_t("camp.rest.sub", { "picks": RestSite.PICKS }, rest_overlay), 15)
+	var sub:= UI.make_label(Settings.guide_t("camp.rest.sub", { "picks": RestSite.picks() }, rest_overlay), 15)
 	sub.add_theme_color_override("font_color", SUB_COLOR)
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sub.custom_minimum_size.x = 10
@@ -2099,7 +2099,7 @@ func _refresh_rest_board() -> void:
 	if rest_overlay == null or not is_instance_valid(rest_overlay):
 		return
 	var left:= RestSite.left(WorldMap.current())
-	rest_left_label.text = L.t("camp.rest.left", { "left": left }) if left > 0 else L.t("camp.rest.picked", { "picks": RestSite.PICKS })
+	rest_left_label.text = L.t("camp.rest.left", { "left": left }) if left > 0 else L.t("camp.rest.picked", { "picks": RestSite.picks() })
 	rest_left_label.add_theme_color_override("font_color", GOLD_COLOR if left > 0 else SUB_COLOR)
 	rest_note_label.text = rest_note
 	rest_note_label.visible = rest_note != ""
@@ -4468,7 +4468,7 @@ func _refresh() -> void:
 		WorldMap.TOWN:
 			depart_hint.text = L.t("camp.hint.town", { "premium": Market.premium_name(Market.town().get("premium", "fine")) }) + depart_hint.text
 		WorldMap.REST:
-			depart_hint.text = (L.t("camp.hint.rest", { "left": RestSite.left(WorldMap.current()) }) if can_use_rest() else L.t("camp.hint.rest_done", { "picks": RestSite.PICKS })) + depart_hint.text
+			depart_hint.text = (L.t("camp.hint.rest", { "left": RestSite.left(WorldMap.current()) }) if can_use_rest() else L.t("camp.hint.rest_done", { "picks": RestSite.picks() })) + depart_hint.text
 		_:
 
 			if due <= 0 or Run.gold - Run.interest_due() - due >= 0:
@@ -4497,7 +4497,7 @@ func _refresh() -> void:
 		child.queue_free()
 
 	if site_kind() == WorldMap.REST:
-		var board_button:= _make_action(L.t("camp.rest_board_button", { "text": (L.t("camp.rest.left", { "left": RestSite.left(WorldMap.current()) }) if can_use_rest() else L.t("camp.rest.picked", { "picks": RestSite.PICKS })) }), open_rest_board, true)
+		var board_button:= _make_action(L.t("camp.rest_board_button", { "text": (L.t("camp.rest.left", { "left": RestSite.left(WorldMap.current()) }) if can_use_rest() else L.t("camp.rest.picked", { "picks": RestSite.picks() })) }), open_rest_board, true)
 		board_button.name = "RestBoardButton"
 		board_button.add_theme_font_size_override("font_size", UI.fs(16))
 		board_button.custom_minimum_size = Vector2(260, 80)
@@ -6975,6 +6975,8 @@ func choice_label(step: String, choice: String) -> String:
 
 
 func choose(merc: Merc, step: String, choice: String) -> void:
+	if step == Paths.PATH and choice == Paths.locked_path(merc, Paths.choices(merc, step)):
+		return
 	close_choice_detail()
 
 	var chosen_tier: int = merc.tier
@@ -7367,6 +7369,12 @@ func _open_choice(merc: Merc, cancellable: bool) -> void:
 		pick.clip_text = true
 		pick.pressed.connect(choose.bind(merc, step, option))
 		buttons.add_child(pick)
+		# 難しさ 13：道（職の昇進先）の 3つのうち、1つはランダムに選べない（灰色）
+		if step == Paths.PATH and option == Paths.locked_path(merc, options):
+			pick.disabled = true
+			pick.text = L.t("camp.pick.locked")
+			panel.modulate = Color(0.55, 0.55, 0.55, 1.0)
+			panel.tooltip_text = L.t("camp.pick.locked_tip") + "\n" + panel.tooltip_text
 
 	if step == Paths.CARD:
 		_make_combo_glow_row(technique_box)

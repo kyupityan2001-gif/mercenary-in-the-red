@@ -54,12 +54,14 @@ static func done(node: Dictionary) -> Array:
 
 
 
-static func hidden(node: Dictionary) -> String:
-	if not Run.rule(18) or node.is_empty():
-		return ""
-	if not node.has("rest_hidden"):
-		node["rest_hidden"] = CHOICES.filter(func(id): return id != REST).pick_random()
-	return String(node["rest_hidden"])
+# （前の難しさ 18 の「選べる物が1つ隠れる」は無くした。今は picks() が 1つになる）
+static func hidden(_node: Dictionary) -> String:
+	return ""
+
+
+# 休息地で選べる数（難しさ 18 で 2つではなく 1つ）
+static func picks() -> int:
+	return 1 if Run.rule(18) else PICKS
 
 
 
@@ -72,7 +74,7 @@ static func shown(node: Dictionary = {}) -> Array:
 
 
 static func left(node: Dictionary) -> int:
-	return maxi(PICKS - done(node).size(), 0)
+	return maxi(picks() - done(node).size(), 0)
 
 
 
@@ -148,7 +150,7 @@ static func block(id: String, node: Dictionary = {}) -> String:
 	if id in done(node):
 		return L.t("rest.block.done")
 	if left(node) <= 0:
-		return L.t("rest.block.picked", { "picks": PICKS })
+		return L.t("rest.block.picked", { "picks": picks() })
 	var party: Array = Battle.party
 	match id:
 		REST:

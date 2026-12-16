@@ -476,14 +476,14 @@ const TRIAL_BOSS_HP_PERCENT:= 10
 
 
 
-const ENRAGE_PERCENT:= 20
+const ENRAGE_PERCENT:= 25
 
 const NORMAL_ELITE_CHANCE:= 20
 
 
 
 # 難しさ 1 から: 敵の HP・攻撃・装甲・ブロックがそろって増える割合。
-const HARDSHIP_ONE_PERCENT:= 10
+const HARDSHIP_ONE_PERCENT:= 15
 
 
 # 敵の装甲とブロック（守り）の倍率。HP と攻撃は enemy_hp_percent・enemy_attack_percent が持つ。
@@ -493,22 +493,23 @@ static func enemy_guard_percent() -> int:
 
 static func enemy_hp_percent() -> int:
 
-	return 100 + HARDSHIP_ONE_PERCENT * int(rule(1)) + (5 if rule(2) else 0) + (10 if rule(10) else 0) + (10 if rule(20) else 0) - Vows.help_stat("enemy_power_cut")
+	return 100 + HARDSHIP_ONE_PERCENT * int(rule(1)) + (10 if rule(10) else 0) + (10 if rule(20) else 0) - Vows.help_stat("enemy_power_cut")
 
 
 
 static func enemy_attack_percent() -> int:
-	return 100 + HARDSHIP_ONE_PERCENT * int(rule(1)) + (5 if rule(5) else 0) + (5 if rule(10) else 0) + (10 if rule(20) else 0) - Vows.help_stat("enemy_power_cut")
+	return 100 + HARDSHIP_ONE_PERCENT * int(rule(1)) + (5 if rule(10) else 0) + (10 if rule(20) else 0) - Vows.help_stat("enemy_power_cut")
 
 
 
 static func wage_markup_percent() -> int:
-	return (15 if rule(1) else 0) + (10 if rule(13) else 0)
+	return 20 if rule(1) else 0
 
 
 
 static func start_fatigue() -> int:
-	return 2 if rule(19) else (1 if rule(7) else 0)
+	# 難しさ 6 で 2枚（19 も 2枚）
+	return 2 if rule(6) or rule(19) else 0
 
 
 
@@ -526,7 +527,7 @@ static func grit_tier() -> int:
 
 
 static func shop_markup(price: int) -> int:
-	return (price * 110 + 99) / 100 if rule(17) else price
+	return (price * 115 + 99) / 100 if rule(17) else price
 
 
 
@@ -566,12 +567,25 @@ static func natural_heal_percent() -> int:
 
 
 
-const HARD_HIRE_PERCENT:= 25
+# 雇う金と町の治療：難しさ 2 で ＋50%、難しさ 5 でさらに ＋50%（合わせて ＋100%）
+const HARD_HIRE_PERCENT:= 50
 
+
+static func hire_markup_percent() -> int:
+	return HARD_HIRE_PERCENT * (int(rule(2)) + int(rule(5)))
 
 
 static func hire_markup(cost: int) -> int:
-	return (cost * (100 + HARD_HIRE_PERCENT) + 99) / 100 if rule(3) else cost
+	var percent:= hire_markup_percent()
+	return (cost * (100 + percent) + 99) / 100 if percent > 0 else cost
+
+
+# 難しさ 3：出発のときに連れていける人数
+const HARD_START_PARTY:= 2
+
+
+static func start_party_cap() -> int:
+	return HARD_START_PARTY if rule(3) else 99
 
 
 static func reset() -> void:
@@ -1017,8 +1031,6 @@ static func debt_limit() -> int:
 		return 0
 
 	var limit: int = DEBT_LIMITS[clampi(act, 0, DEBT_LIMITS.size() - 1)]
-	if rule(13):
-		limit = limit * 3 / 4
 
 
 	var times: int = maxi(Notables.party_max(Battle.party, "debt_limit_times"), 2 if Notables.party_stat(Battle.party, "debt_limit_double") > 0 else 1)
@@ -1147,8 +1159,6 @@ static func _loot_rate_at(step: int, faction: String) -> int:
 
 	var rate: int = LOOT_START_BY_FACTION[faction] if step == 0 and LOOT_START_BY_FACTION.has(faction) else LOOT_RATES[step]
 
-	if step == 0 and rule(14):
-		rate = rate * 85 / 100
 	if step == 0 and Supplies.stat("loot_bonus") > 0:
 		rate += LOOT_BONUS_START
 

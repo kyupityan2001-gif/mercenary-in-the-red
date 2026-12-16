@@ -543,6 +543,17 @@ static func steps_text(next_tier: int, has_path: bool) -> String:
 
 
 
+# 難しさ 13：道（職の昇進先）の選択肢のうち、選べない1つ（傭兵ごとに決めて覚える）。無ければ ""
+static func locked_path(merc: Merc, options: Array) -> String:
+	if not Run.rule(13) or options.size() < 3:
+		return ""
+	var kept:= String(merc.offers.get("path_locked", ""))
+	if kept == "" or kept not in options:
+		kept = String(options.pick_random())
+		merc.offers["path_locked"] = kept
+	return kept
+
+
 static func choices(merc: Merc, step: String) -> Array:
 	match step:
 		PATH:

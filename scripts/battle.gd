@@ -14608,6 +14608,9 @@ func _finish_battle(won: bool) -> void:
 				sure.append(lifted_one)
 		for enemy in carriers:
 			var last_blow: bool = enemy in sure
+			# 難しさ 14：とどめを刺した敵のほかは、物を落とさない
+			if not last_blow and Run.rule(14):
+				continue
 			if not last_blow and not Run.roll_loot():
 				continue
 

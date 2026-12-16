@@ -225,6 +225,47 @@ func depart() -> void:
 		Run.hearth_pick = hearth_pick
 		Records.set_guard_away(hearth_pick, true)
 
+	_leave_one_or_go()
+
+
+# 難しさ 3：連れていけるのは 2人まで。多ければ、置いていく1人を選ばせる（2人になるまで）
+func _leave_one_or_go() -> void:
+	if Battle.party.size() > Run.start_party_cap():
+		_open_leave_choice()
+		return
+	_go_after_party()
+
+
+func _open_leave_choice() -> void:
+	var box:= _open_popup("LeavePopup", L.t("setup.leave.title"), L.t("setup.leave.note", { "n": Run.start_party_cap() }))
+	var row:= HBoxContainer.new()
+	row.name = "LeaveRow"
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 16)
+	box.add_child(row)
+	for merc: Merc in Battle.party:
+		var column:= VBoxContainer.new()
+		column.add_theme_constant_override("separation", 6)
+		row.add_child(column)
+		var picture:= TextureRect.new()
+		picture.texture = merc.image if "image" in merc and merc.image != null else null
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		picture.custom_minimum_size = Vector2(150, 150)
+		column.add_child(picture)
+		var line:= UI.make_label("%s\n%s ★%d・HP %d" % [MercTypes.shown_name(merc.display_name), merc.job_name, merc.tier, merc.max_hp], 15)
+		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		column.add_child(line)
+		var leave:= UI.make_button(L.t("setup.leave.pick"), hover_sound)
+		leave.name = "Leave_" + str(Battle.party.find(merc))
+		leave.pressed.connect(func():
+			Battle.party.erase(merc)
+			close_popup()
+			_leave_one_or_go())
+		column.add_child(leave)
+
+
+func _go_after_party() -> void:
 	if Origins.is_lottery(origin) and LotteryFlip.enabled:
 		var flip:= LotteryFlip.new()
 		flip.setup(Battle.party)

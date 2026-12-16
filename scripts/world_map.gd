@@ -148,7 +148,7 @@ static func rest_heal_percent() -> int:
 
 
 	return (REST_HEAL_PERCENT + Supplies.stat("rest_bonus_percent") + Supplies.party_stat("four_rest_bonus_percent") \
-		+Vows.help_stat("rest_bonus_percent") + Equipment.party_stat("rest_heal_bonus")) / (2 if Run.rule(6) else 1)
+		+Vows.help_stat("rest_bonus_percent") + Equipment.party_stat("rest_heal_bonus")) / (2 if Run.rule(7) else 1)
 
 const TRAIN_MERIT:= 3
 const TRAIN_PERCENT:= 30
