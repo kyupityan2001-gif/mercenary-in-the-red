@@ -1917,6 +1917,46 @@ static func add_corner_help(host: Control, screen: String = "", margin: Vector2 
 
 
 
+# ヘルプ（操作）と用語集の上に出すタブ。押すと、もう一方を開き直す
+static func add_help_tabs(overlay: Control, host: Control, current: String, screen: String = "") -> void:
+	var bar:= HBoxContainer.new()
+	bar.name = "HelpTabs"
+	bar.add_theme_constant_override("separation", 6)
+	bar.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	bar.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	bar.offset_top = 8
+	bar.z_index = 5
+	for key in ["help", "glossary"]:
+		var tab:= Button.new()
+		tab.name = "Tab_" + key
+		tab.text = L.t("guide.tab_" + key)
+		tab.focus_mode = Control.FOCUS_NONE
+		tab.toggle_mode = true
+		tab.button_pressed = key == current
+		tab.custom_minimum_size = Vector2(150, 38)
+		tab.add_theme_font_size_override("font_size", UI.fs(17))
+		if key == current:
+			tab.add_theme_color_override("font_color", Color(1.0, 0.82, 0.3))
+			tab.add_theme_color_override("font_pressed_color", Color(1.0, 0.82, 0.3))
+		tab.pressed.connect(func():
+			if key == current:
+				tab.button_pressed = true
+				return
+			if is_instance_valid(overlay):
+				overlay.get_parent().remove_child(overlay)
+				overlay.queue_free()
+			if key == "help":
+				open_help(host, screen)
+			else:
+				Glossary.open(host, null))
+		bar.add_child(tab)
+	overlay.add_child(bar)
+	# 中身はタブの下から
+	for child in overlay.get_children():
+		if child is MarginContainer:
+			(child as MarginContainer).add_theme_constant_override("margin_top", 56)
+
+
 static func open_help(host: Control, screen: String = "") -> ColorRect:
 	Sfx.play("open")
 	if screen == "":
@@ -1929,6 +1969,7 @@ static func open_help(host: Control, screen: String = "") -> ColorRect:
 	var entry: Array = HELP.get(screen, ["guide.help_default", []])
 	var parts:= _make_sheet(host, "Help", L.t("guide.help_title", { "screen": L.t(entry[0]) }), null)
 	var list: VBoxContainer = parts[1]
+	add_help_tabs(parts[0], host, "help", screen)
 
 	if host.has_method("help_extra"):
 		var extra = host.help_extra()

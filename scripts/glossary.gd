@@ -422,4 +422,5 @@ static func open(host: Control, hover_sound: AudioStreamPlayer, focus: String = 
 	search.text = focus
 	fill.call(focus)
 	search.text_changed.connect(fill)
+	Guide.add_help_tabs(overlay, host, "glossary")
 	return overlay

@@ -27489,6 +27489,9 @@ var merc_drag_cost: Label
 
 
 func merc_drag_allowed() -> bool:
+	# 賭け試合・友人戦（並んだ傭兵の絵をつかんで動かす新しい入れ替え：_drag_begin）では、古い入れ替えは使わない
+	if contract.has("bet2"):
+		return false
 	return not battle_over and not input_locked and not enemy_phase and not picking_now() and discard_pending <= 0 \
 		and not (boss_intro != null and is_instance_valid(boss_intro)) and swallow_wait.is_empty()
 
@@ -31449,10 +31452,17 @@ func _drag_move(_view: CombatantView, at: Vector2) -> void:
 	drag_ghost.global_position = at - Vector2(drag_ghost.size.x / 2.0, drag_ghost.size.y * 0.8 + DRAG_LIFT)
 	var over: Merc = null
 	var index:= mercs.find(drag_merc)
+	# 隣の傭兵の上まで行かなくても、自分の絵の幅の 3割ほど隣の側へ動かせば、その隣と入れ替える
+	var own: Rect2 = merc_views[drag_merc].get_global_rect()
+	var own_center:= own.get_center().x
+	var reach:= 0.0
 	for front in _drag_pairs(drag_merc):
 		var other: Merc = mercs[front] if front != index else mercs[front + 1]
 		var rect: Rect2 = merc_views[other].get_global_rect()
-		if at.x >= rect.position.x and at.x <= rect.end.x:
+		var side:= signf(rect.get_center().x - own_center)
+		var moved:= (at.x - own_center) * side
+		if moved > own.size.x * 0.3 and moved > reach:
+			reach = moved
 			over = other
 	if over != drag_over:
 		_drag_set_over(over)
