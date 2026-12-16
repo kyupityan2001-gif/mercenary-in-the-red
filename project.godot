@@ -29,6 +29,7 @@ driver/output_latency.web=200
 Hotkeys="*res://scripts/hotkeys.gd"
 AdminInput="*res://scripts/admin_input.gd"
 PopupFit="*res://scripts/popup_fit.gd"
+OptionsCorner="*res://scripts/options_corner.gd"
 
 [display]
 

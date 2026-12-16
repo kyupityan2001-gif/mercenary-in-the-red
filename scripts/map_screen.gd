@@ -125,6 +125,9 @@ func _ready() -> void:
 	_refresh()
 	if view_only:
 		message_label.text = L.t("map_view.note")
+	if LotteTalk.elder_intro and not view_only:
+		LotteTalk.elder_intro = false
+		_elder_intro.call_deferred()
 
 	if Run.shortcut_note != "" and not view_only:
 		message_label.text = Run.shortcut_note.replace("\n", L.t("map_screen.wide_space"))
@@ -2041,3 +2044,43 @@ func cancel_quest(id: int) -> void:
 	SaveGame.save("map")
 
 	get_tree().reload_current_scene()
+
+
+# 最初の地図で、古株がロッテから案内を引き継ぐ
+func _elder_intro() -> void:
+	var lines_left: Array = Array(L.t("map_screen.elder_intro").split("／"))
+	var layer:= Control.new()
+	layer.name = "ElderIntro"
+	layer.z_index = 90
+	var hidden_guide: Array = []
+	var hide_guide:= func() -> void:
+		for name in [Guide.BUBBLE, Guide.GLOW, Guide.HINT]:
+			var node:= find_child(name, true, false)
+			if node is CanvasItem and node.visible:
+				node.hide()
+				hidden_guide.append(node)
+	get_tree().process_frame.connect(hide_guide)
+	add_child(layer)
+	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var dim:= ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.45)
+	layer.add_child(dim)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var face:= TextureRect.new()
+	face.texture = load(Guide.PICTURE)
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI2.add(layer, face, 40, 270, 270, 324)
+	var said:= UI2.dialog(layer, 32, 720 - 28 - 132, 1280 - 64, 132, L.t(Guide.SPEAKER), String(lines_left.pop_front()), 20)
+	dim.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			Sfx.play("tab")
+			if lines_left.is_empty():
+				get_tree().process_frame.disconnect(hide_guide)
+				for node in hidden_guide:
+					if is_instance_valid(node):
+						node.show()
+				layer.queue_free()
+				return
+			said.text = UI2.lines(String(lines_left.pop_front())))

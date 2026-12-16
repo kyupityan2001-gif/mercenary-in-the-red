@@ -25,6 +25,8 @@ static var arrival:= false
 static var arrival_lines: Array = []
 # スタートから来て、はじめて「遠征に出る」を押したとき：出自を選ぶ画面でロッテが話す
 static var expedition_intro:= false
+# 出発のあと、最初の地図で古株が案内を引き継ぐ
+static var elder_intro:= false
 # 直前に話した台詞（同じものが続けて出ないように）
 static var last_text:= ""
 static var face:= "normal"

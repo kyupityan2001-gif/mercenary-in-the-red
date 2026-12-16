@@ -986,3 +986,5 @@ transfer.web.prompt_text,"引き継ぎコードを長押しして貼り付け、
 camp.pick.locked,選べない,Unavailable
 camp.pick.locked_tip,この難しさでは、この道は選べない（難しさ 3 で 3つのうち 2つ、難しさ 13 で 1つしか選べない。選べる道はランダム）,This path can't be chosen at this hardship (only 2 of 3 paths at Hardship 3 and only 1 at Hardship 13; which ones is random)
 transfer.error.beta_to_test,"ベータ版（B）の記録は、テスト版（T）には移せません（テスト版からベータ版へは移せます）","Beta (B) records cannot be moved to a test (T) version (test to beta works)."
+icons.carries_plain,"持ち物: {item_name}","Carrying: {item_name}"
+icons.drops_plain,"落とす物: {text}","Drops: {text}"

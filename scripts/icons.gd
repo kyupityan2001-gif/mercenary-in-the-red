@@ -642,7 +642,6 @@ static func enemy_tile(type_id: String, known: bool = true, is_front: bool = fal
 		about.append("%s%s" % [L.t("icons.leader_tag") if is_leader else "", L.t(Calamities.UNKNOWN_NAME)])
 		about.append(L.t(Calamities.UNKNOWN_HINT))
 	else:
-		var reach: int = type.get("reach", 1)
 		if elite:
 			about.append(L.t("icons.elite_line"))
 			for crown in crowns:
@@ -651,21 +650,12 @@ static func enemy_tile(type_id: String, known: bool = true, is_front: bool = fal
 			about.append(L.t("icons.crowned_line"))
 			for crown in plain_crowns:
 				about.append(L.t("icons.crown_line", { "crown_name": Crowns.crown_name(crown), "describe": Crowns.describe(crown, type["tier"]) }))
-		about.append(L.t("icons.foe_line", { "leader": L.t("icons.leader_tag") if is_leader else "", "name": L.shown(type["name"]), "stars": "★".repeat(type["tier"]), "hp": shown_hp, "armor": L.t("icons.foe_armor", { "armor": base_armor }) if base_armor > 0 else "", "reach": Reach.label(reach) if Reach.label(reach) != "" else L.t("icons.reach1") }))
-		var shown_pattern: Array = EnemyTypes.guarded_pattern(type_id, type["pattern"]) if mirror_member.is_empty() else type["pattern"]
-		for n in shown_pattern.size():
-			about.append("%d. %s" % [n + 1, L.t("icons.sep").join(EnemyTypes.describe_action(shown_pattern[n]))])
-		if type.get("magic", false):
-			about.append(L.t("icons.magic_line"))
-		about.append_array(EnemyTypes.describe_traits(EnemyTypes.traits_of(type_id) if mirror_member.is_empty() else type.get("traits", {})))
-		if EnemyTypes.immovable_line(type_id) != "":
-			about.append(EnemyTypes.immovable_line(type_id))
-		if EnemyTypes.double_act_line(type_id) != "":
-			about.append(EnemyTypes.double_act_line(type_id))
+		# 地図の下見では、攻撃の中身は出さない（名前・★・HP・装甲だけ）
+		about.append(L.t("icons.foe_line", { "leader": L.t("icons.leader_tag") if is_leader else "", "name": L.shown(type["name"]), "stars": "★".repeat(type["tier"]), "hp": shown_hp, "armor": L.t("icons.foe_armor", { "armor": base_armor }) if base_armor > 0 else "", "reach": "" }).strip_edges())
 		if weapon != "":
-			about.append(L.t("icons.carries", { "item_name": Equipment.item_name(weapon), "effects": L.t("icons.sep").join(Equipment.effects(weapon)) }))
+			about.append(L.t("icons.carries_plain", { "item_name": Equipment.item_name(weapon) }))
 		elif drop != "":
-			about.append(Fittings.drop_line(drop))
+			about.append(L.t("icons.drops_plain", { "text": Fittings.drop_short(drop) }))
 		if EnemyFlavor.text(type_id) != "":
 			about.append("")
 			about.append(L.t("icons.flavor", { "text": EnemyFlavor.text(type_id) }))

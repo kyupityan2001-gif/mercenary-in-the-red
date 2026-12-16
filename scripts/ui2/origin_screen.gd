@@ -590,6 +590,7 @@ func _lotte_intro() -> void:
 	if not LotteTalk.expedition_intro:
 		return
 	LotteTalk.expedition_intro = false
+	LotteTalk.elder_intro = true
 	var lines_left: Array = Array(L.t("ui2.origin.arrival").split("／"))
 	var layer:= Control.new()
 	layer.name = "LotteIntro"
