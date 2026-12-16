@@ -1481,6 +1481,9 @@ func _card_tricks(card: CardData, user: Merc, user_view: CombatantView, results:
 	var kind:= card_trick_kind(card)
 	if kind != "":
 		_trick(kind, user_view, _card_fx_opts(card, user, results))
+	elif fx != null and is_instance_valid(fx):
+
+		fx.flourish(card, card.motion(), user_view, _card_fx_opts(card, user, results))
 
 
 

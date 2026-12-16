@@ -151,6 +151,11 @@ func _land(view: CombatantView, result: Dictionary, direction: float, strength: 
 		_burst("spark", center, Color(1.0, 0.95, 0.7), 6, 26.0, 0.25)
 	else:
 		view.recoil(direction, 8.0 + 14.0 * strength)
+		if card_fx:
+
+			_add({ "kind": "glow", "to": center, "radius": maxf(body_rect.size.x, body_rect.size.y) * 0.38, "color": Color(1.0, 1.0, 0.92, 0.16 + 0.2 * strength), "life": 0.14 })
+			_add({ "kind": "ring", "to": center, "radius": 40.0 + 60.0 * strength, "color": Color(1.0, 0.95, 0.75), "width": 5.0 + 4.0 * strength, "life": 0.22 })
+			_burst("spark", center, Color(1.0, 0.9, 0.55), 6 + int(10.0 * strength), 45.0 + 70.0 * strength, 0.3)
 
 		var behind_big: bool = result.get("behind", false) and card_fx
 		float_text(top, str(result["dealt"]), Color(1.0, 0.85, 0.3).lerp(Color(1.0, 0.3, 0.2), strength), int(22 + 22 * strength) + (BEHIND_NUMBER_PLUS if behind_big else 0), behind_big)
@@ -781,7 +786,7 @@ func _burst(kind: String, center: Vector2, color: Color, count: int, distance: f
 	for n in count:
 		var direction:= Vector2.RIGHT.rotated(TAU * n / count + rng.randf_range(-0.3, 0.3))
 		_add({ "kind": kind, "from": center + direction * 8.0, "to": center + direction * distance * rng.randf_range(0.6, 1.0),
-			"color": color, "width": 3.0, "life": life, "delay": delay })
+			"color": color, "width": 3.0, "size": 9.0, "life": life, "delay": delay })
 
 
 func _process(delta: float) -> void:
@@ -3275,3 +3280,200 @@ func _star(at: Vector2, r: float, color: Color) -> void:
 		var rr:= r if k % 2 == 0 else r * 0.45
 		pts.append(at + Vector2.UP.rotated(TAU * k / 10.0) * rr)
 	draw_colored_polygon(pts, color)
+
+
+
+# ---- 専用の演出がないカード用の、種類ごとの派手な演出（flourish）----
+const FLOURISH_GOLD:= Color(1.0, 0.86, 0.45)
+const FLOURISH_HEAL:= Color(0.55, 1.0, 0.6)
+const FLOURISH_DRAW:= Color(0.75, 0.9, 1.0)
+const FLOURISH_ENERGY:= Color(1.0, 0.75, 0.25)
+const FLOURISH_MOVE:= Color(0.95, 0.95, 0.85)
+const FLOURISH_DEBUFF:= Color(0.62, 0.42, 0.9)
+
+
+func _soft_flash(rect: Rect2, color: Color, life: float = 0.2, delay: float = 0.0) -> void:
+	_add({ "kind": "glow", "to": rect.get_center(), "radius": maxf(rect.size.x, rect.size.y) * 0.42, "color": Color(color, color.a * 0.8), "life": life, "delay": delay })
+
+
+static func flourish_power(card: CardData) -> int:
+	if card == null:
+		return 0
+	var dmg:= card.damage * maxi(card.hits, 1)
+	var score:= card.cost * 2 + dmg / 4 + (card.block + card.block_all * 2 + card.block_front) / 4
+	if card.target_all or card.front_count > 0:
+		score += 2
+	if card.technique:
+		score += 3
+	return 2 if score >= 8 else (1 if score >= 4 else 0)
+
+
+func flourish(card: CardData, style: String, user_view, opts: Dictionary) -> void:
+	if not card_fx_on() or card == null or user_view == null or not is_instance_valid(user_view):
+		return
+	var power:= flourish_power(card)
+	var d:= t(float(opts.get("delay", 0.0)))
+	var u:= _rect_of(user_view)
+	if u.size == Vector2.ZERO:
+		return
+	var uc:= u.get_center()
+	var targets:= _views_in(opts, "targets", [])
+	var allies:= _views_in(opts, "allies", [user_view])
+	var foes:= _views_in(opts, "foes", targets)
+	var scale:= 1.0 + 0.35 * power
+	var before:= shapes.size()
+
+	# 攻撃：武器の振り方ごとに、当たった所へ大きな形
+	if card.damage > 0 and not targets.is_empty():
+		for i in targets.size():
+			var r:= _rect_of(targets[i])
+			var c:= r.get_center()
+			var dd:= d + t(0.05 * i)
+			match style:
+				SLASH:
+					var ang:= -0.75 + rng.randf_range(-0.15, 0.15)
+					_slash(c, ang, 150.0 * scale, Color.WHITE, 10.0 * scale, 0.28, dd)
+					_slash(c, ang, 170.0 * scale, FLOURISH_GOLD, 18.0 * scale, 0.22, dd + t(0.03))
+					if power >= 1:
+						_slash(c, ang + 1.35, 130.0 * scale, Color.WHITE, 8.0 * scale, 0.26, dd + t(0.08))
+					_burst("spark", c, FLOURISH_GOLD, 8 + 4 * power, 70.0 * scale, 0.35, dd)
+				THRUST:
+					var side:= 1.0 if c.x >= uc.x else -1.0
+					for k in 3 + power:
+						var y:= c.y - 24.0 + 16.0 * k
+						_add({ "kind": "streak", "from": Vector2(c.x - side * 200.0 * scale, y), "to": Vector2(c.x + side * 20.0, y),
+							"color": Color.WHITE if k % 2 == 0 else FLOURISH_GOLD, "width": 5.0, "life": 0.22, "delay": dd + t(0.02 * k) })
+					_add({ "kind": "ring", "to": c, "radius": 50.0 * scale, "color": Color.WHITE, "width": 6.0, "life": 0.3, "delay": dd + t(0.06) })
+					for k in 6 + 2 * power:
+						var way:= Vector2(side, 0).rotated(rng.randf_range(-0.6, 0.6))
+						_add({ "kind": "spark", "from": c, "to": c + way * rng.randf_range(60.0, 110.0) * scale, "color": FLOURISH_GOLD,
+							"width": 3.0, "life": 0.3, "delay": dd + t(0.06) })
+				BASH:
+					var feet:= Vector2(c.x, r.end.y - 6.0)
+					_add({ "kind": "ring", "to": c, "radius": 80.0 * scale, "color": Color.WHITE, "width": 10.0, "life": 0.32, "delay": dd })
+					_add({ "kind": "ripple", "to": feet, "radius": 110.0 * scale, "color": FLOURISH_GOLD, "width": 4.0, "life": 0.45, "delay": dd })
+					_add({ "kind": "crack", "to": feet, "radius": 70.0 * scale, "flat": 0.35, "color": Color(0.95, 0.85, 0.6), "life": 0.5, "delay": dd })
+					_clods(feet, 1.0, 5 + 3 * power, 0.6, dd)
+					_soft_flash(r, Color(1, 1, 0.85, 0.4), 0.18, dd)
+				SWEEP:
+					_add({ "kind": "arc", "to": c, "radius": 90.0 * scale, "spin": 1.0, "color": Color.WHITE, "width": 12.0 * scale, "life": 0.3, "delay": dd })
+					_add({ "kind": "arc", "to": c, "radius": 110.0 * scale, "spin": 1.0, "color": FLOURISH_GOLD, "width": 6.0, "life": 0.34, "delay": dd + t(0.03) })
+					_burst("spark", c, FLOURISH_GOLD, 6 + 3 * power, 60.0 * scale, 0.3, dd)
+				SHOOT, RAIN:
+					_add({ "kind": "ring", "to": c, "radius": 44.0 * scale, "color": Color.WHITE, "width": 5.0, "life": 0.26, "delay": dd })
+					_add({ "kind": "reticle", "to": c, "radius": 40.0 * scale, "color": Color(1.0, 0.5, 0.4), "life": 0.35, "delay": dd })
+					_burst("spark", c, Color.WHITE, 6 + 3 * power, 55.0 * scale, 0.28, dd)
+				_:
+					_burst("spark", c, FLOURISH_GOLD, 8, 60.0 * scale, 0.3, dd)
+			_soft_flash(r, Color(1, 1, 0.9, 0.45), 0.16, dd)
+			if card.armor_break or card.strip_block or card.piercing or card.ignore_block:
+				_burst("shard", c, ARMOR_COLOR, 10, 90.0, 0.45, dd + t(0.04))
+		if power >= 2:
+			_add({ "kind": "dim", "color": Color(1.0, 0.95, 0.8, 0.18), "life": 0.16, "delay": d })
+			_shake_at(d, 9.0, 0.2)
+		elif power == 1:
+			_shake_at(d, 4.0, 0.12)
+
+	# 動かす：押す・引く・入れ替え
+	if card.push_back or card.pull_front or card.push_one or card.pull_one or card.swap_ally:
+		var who:= targets if not targets.is_empty() else foes.slice(0, 1)
+		for v in who:
+			var r:= _rect_of(v)
+			var side:= -1.0 if card.pull_front or card.pull_one else 1.0
+			for k in 3:
+				_add({ "kind": "chevron", "to": r.get_center() + Vector2(side * (30.0 + 26.0 * k), 0), "side": side, "color": FLOURISH_MOVE,
+					"life": 0.4, "delay": d + t(0.06 * k) })
+			_add({ "kind": "dust", "to": Vector2(r.get_center().x, r.end.y - 4.0), "radius": 30.0, "color": Color(0.7, 0.6, 0.45, 0.6), "life": 0.45, "delay": d })
+	if card.self_front or card.self_back or card.step_forward:
+		_add({ "kind": "dust", "to": Vector2(uc.x, u.end.y - 4.0), "radius": 34.0, "color": Color(0.7, 0.6, 0.45, 0.6), "life": 0.45, "delay": d })
+		_burst("spark", Vector2(uc.x, u.end.y - 10.0), FLOURISH_MOVE, 6, 50.0, 0.3, d)
+
+	# 守り：盾が開いて光る
+	var guarded:= []
+	if card.block_all > 0:
+		guarded = allies
+	elif card.block > 0 or card.block_self > 0:
+		guarded = [user_view]
+	if card.block_front > 0 and not allies.is_empty():
+		guarded = guarded + [allies[0]] if not guarded.has(allies[0]) else guarded
+	for i in guarded.size():
+		var r:= _rect_of(guarded[i])
+		var c:= r.get_center()
+		var dd:= d + t(0.05 * i)
+		_add({ "kind": "shield", "to": c, "radius": 95.0 * scale, "color": GUARD_COLOR.lightened(0.2), "width": 9.0, "life": 0.6, "delay": dd })
+		_add({ "kind": "shield", "to": c, "radius": 70.0 * scale, "color": Color.WHITE, "width": 4.0, "life": 0.45, "delay": dd + t(0.06) })
+		_soft_flash(r, Color(0.6, 0.8, 1.0, 0.4), 0.25, dd)
+		_add({ "kind": "ring", "to": c, "radius": 90.0 * scale, "color": Color.WHITE, "width": 4.0, "life": 0.35, "delay": dd })
+		for k in 10 + 3 * power:
+			var way:= Vector2.UP.rotated(rng.randf_range(-1.4, 1.4))
+			_add({ "kind": "star", "from": c, "to": c + way * rng.randf_range(90.0, 150.0), "size": 11.0, "color": GUARD_COLOR.lightened(0.4),
+				"life": 0.45, "delay": dd + t(0.04) })
+
+	# 味方を強くする：足もとから金の光が立ちのぼる
+	if not card.allies_statuses.is_empty() or (not card.self_statuses.is_empty() and card.damage <= 0 and guarded.is_empty()):
+		var lifted:= allies if not card.allies_statuses.is_empty() else [user_view]
+		for i in lifted.size():
+			var r:= _rect_of(lifted[i])
+			var feet:= Vector2(r.get_center().x, r.end.y - 6.0)
+			var dd:= d + t(0.04 * i)
+			_add({ "kind": "ripple", "to": feet, "radius": 100.0, "color": RALLY_COLOR, "width": 5.0, "life": 0.55, "delay": dd })
+			_soft_flash(r, Color(1.0, 0.9, 0.5, 0.3), 0.3, dd)
+			_burst("star", r.get_center(), RALLY_COLOR, 6, 90.0, 0.5, dd + t(0.1))
+			for k in 10 + 3 * power:
+				var x:= feet.x + rng.randf_range(-r.size.x * 0.45, r.size.x * 0.45)
+				_add({ "kind": "streak", "from": Vector2(x, feet.y), "to": Vector2(x, feet.y - rng.randf_range(120.0, 220.0)), "color": RALLY_COLOR if k % 3 else Color.WHITE,
+					"width": 5.0, "life": 0.5, "delay": dd + t(0.03 * k) })
+
+	# 弱らせる：紫のうずと、落ちる滴
+	var debuffs:= card.enemy_statuses.duplicate()
+	debuffs.merge(card.all_enemy_statuses)
+	if not debuffs.is_empty() and not debuffs.has("poison"):
+		var hit:= foes if not card.all_enemy_statuses.is_empty() else (targets if not targets.is_empty() else foes.slice(0, 1))
+		for i in hit.size():
+			var r:= _rect_of(hit[i])
+			var dd:= d + t(0.15 + 0.04 * i)
+			_add({ "kind": "spiral", "to": r.get_center(), "width": r.size.x * 0.8, "height": r.size.y * 0.9, "color": FLOURISH_DEBUFF, "life": 0.6, "delay": dd })
+			_soft_flash(r, Color(0.5, 0.3, 0.8, 0.35), 0.3, dd)
+			_burst("star", r.get_center(), FLOURISH_DEBUFF.lightened(0.3), 6, 80.0, 0.45, dd + t(0.1))
+			for k in 4:
+				_add({ "kind": "drop", "from": Vector2(r.get_center().x - 30.0 + 20.0 * k, r.position.y), "to": Vector2(r.get_center().x - 30.0 + 20.0 * k, r.end.y),
+					"color": FLOURISH_DEBUFF, "life": 0.5, "delay": dd + t(0.05 * k) })
+
+	# 治す・清める：白緑の光と星
+	if card.heal_owner > 0 or card.heal_ally > 0 or card.cleanse > 0 or not card.cure.is_empty():
+		var healed: Array = opts.get("ally", [user_view]) if card.heal_ally > 0 else [user_view]
+		for v in healed:
+			var r:= _rect_of(v)
+			var c:= r.get_center()
+			_add({ "kind": "glow", "to": c, "radius": 90.0, "color": Color(FLOURISH_HEAL, 0.45), "life": 0.6, "delay": d })
+			_soft_flash(r, Color(0.7, 1.0, 0.7, 0.4), 0.3, d)
+			_add({ "kind": "ring", "to": c, "radius": 100.0, "color": Color.WHITE, "width": 5.0, "life": 0.4, "delay": d })
+			for k in 14:
+				var x:= c.x + rng.randf_range(-40.0, 40.0)
+				_add({ "kind": "star", "from": Vector2(x, r.end.y - 10.0), "to": Vector2(x, r.position.y - 60.0), "size": 11.0, "color": FLOURISH_HEAL if k % 2 else Color.WHITE,
+					"life": 0.6, "delay": d + t(0.04 * k) })
+
+	# 引く・エナジー：手札のほうへ光が飛ぶ
+	var gives_cards:= card.draw + card.once_draw + card.tier_draw > 0
+	var gives_energy:= card.energy_gain + card.next_energy > 0
+	if gives_cards or gives_energy:
+		var hand:= Vector2(size.x * 0.5, size.y - 60.0)
+		var col:= FLOURISH_ENERGY if gives_energy else FLOURISH_DRAW
+		var n:= clampi(card.draw + card.once_draw + card.energy_gain + card.next_energy + card.tier_draw, 1, 4)
+		for k in 6 + 3 * n:
+			var start:= uc + Vector2(rng.randf_range(-20.0, 20.0), rng.randf_range(-30.0, 10.0))
+			_add({ "kind": "star", "from": start, "to": hand + Vector2(rng.randf_range(-160.0, 160.0), 0), "size": 11.0, "color": col,
+				"life": 0.55, "delay": d + t(0.04 * k) })
+		_add({ "kind": "ring", "to": uc, "radius": 100.0, "color": col, "width": 7.0, "life": 0.4, "delay": d })
+		_add({ "kind": "glow", "to": uc, "radius": 70.0, "color": Color(col, 0.35), "life": 0.4, "delay": d })
+		_soft_flash(u, Color(col, 0.35), 0.25, d)
+
+	# どれにも当たらないカード：使った傭兵のまわりに金の輪と星
+	if shapes.size() == before:
+		_add({ "kind": "ring", "to": uc, "radius": 110.0, "color": FLOURISH_GOLD, "width": 8.0, "life": 0.45, "delay": d })
+		_add({ "kind": "glow", "to": uc, "radius": 70.0, "color": Color(FLOURISH_GOLD, 0.35), "life": 0.4, "delay": d })
+		_soft_flash(u, Color(1.0, 0.9, 0.6, 0.35), 0.25, d)
+		_burst("spark", uc, FLOURISH_GOLD, 14, 110.0, 0.45, d)
+		for k in 8:
+			var way:= Vector2.UP.rotated(TAU * k / 8.0)
+			_add({ "kind": "star", "from": uc, "to": uc + way * 110.0, "size": 11.0, "color": FLOURISH_GOLD, "life": 0.45, "delay": d + t(0.03) })
