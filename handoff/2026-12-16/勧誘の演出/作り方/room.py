@@ -46,6 +46,6 @@ for i,(k,st,n,sub) in enumerate(roster):
     d.text((cx+(cw-d.textlength(n,font=fn))/2,cy+chh-58),n,font=fn,fill=CREAM)
     d.text((cx+(cw-d.textlength(sub,font=f(15,False)))/2,cy+chh-32),sub,font=f(15,False),fill=(200,185,160))
 # empty slots note
-d.text((px0+36,py1-46),"空き 3人ぶん　｜　能力の数値はまだ決めていないので表示しない",font=f(18,False),fill=(170,150,120))
+d.text((px0+36,py1-46),"空き 3人ぶん",font=f(18,False),fill=(170,150,120))
 d.rounded_rectangle((px1-170,py1-58,px1-30,py1-14),10,fill=(60,44,28,255),outline=GOLD+(255,),width=2); d.text((px1-128,py1-52),"戻る",font=f(24),fill=CREAM)
 im.convert('RGB').save('/tmp/mock/3_待機所の画面.png'); im.resize((W//2,H//2)).convert('RGB').save('/tmp/mock/s3.png')
