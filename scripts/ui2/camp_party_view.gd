@@ -23,6 +23,7 @@ var dragging:= false
 var merc_spots: Array = []
 # 今のタブ（party＝団 / gear＝装備 / fit＝仕込み）
 var mode:= "party"
+var town_opened:= false
 # 装備タブで選んだ荷物の装備（id）と、帯のずらし
 var picked_item:= ""
 var stash_scroll:= 0
@@ -48,7 +49,16 @@ func setup(host: Control, header_room: float) -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	if selected == null and not Battle_party().is_empty():
 		selected = Battle_party()[0]
+	# 町に着いたら、まず「町」タブ（通り）
+	if _town_street() and not town_opened:
+		town_opened = true
+		mode = "town"
 	rebuild()
+
+
+# 町（店のある町）では、タブの先頭に「町」＝通り
+func _town_street() -> bool:
+	return _site() == "town" and camp != null and camp.merchant_here()
 
 
 static func Battle_party() -> Array:
@@ -78,8 +88,11 @@ func rebuild() -> void:
 		dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(dim)
+	if mode == "town":
+		_build_street_back()
 	_build_tabs(view)
-	_build_site_links(view)
+	if not _town_street():
+		_build_site_links(view)
 	_build_supplies(view)
 	match mode:
 		"gear":
@@ -89,6 +102,9 @@ func rebuild() -> void:
 			_build_fit_list(view)
 		"attach":
 			_build_attach(view)
+		"town":
+			_build_street(view)
+			_build_depart(view)
 		_:
 			_build_party(view)
 			_build_band(view)
@@ -106,13 +122,106 @@ func show_mode(next: String) -> void:
 		Fittings.mark_seen()
 
 
+# ---------------------------------------------------------------- 町の通り
+const STREET_BACK:= "res://images/backgrounds/bg_town_street.png"
+# 場所：店のタブ・名前・看板の絵・建物の真ん中（画面の幅に対する割合）
+const STREET_PLACES:= [
+	["tavern", "camp.store.tavern", "res://images/ui/tavern.png", 0.11],
+	["heal", "camp.store.heal", "res://images/icons/pouch_bandage.png", 0.30],
+	["buy", "camp.street.shop", "res://images/icons/war_purse.png", 0.50],
+	["smith", "camp.store.smith", "res://images/icons/master_anvil.png", 0.70],
+	["dojo", "camp.store.dojo", "res://images/icons/wooden_sword.png", 0.905],
+]
+
+
+func _build_street_back() -> void:
+	var back:= TextureRect.new()
+	back.name = "StreetBack"
+	back.texture = load(STREET_BACK)
+	back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	back.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(back)
+
+
+# 看板（同じ高さで横一列）と、そのすぐ下の石畳に名前。建物・看板・名前のどこを押してもその場所へ
+func _build_street(view: Vector2) -> void:
+	var sign_y:= view.y * 0.47
+	var smith_ready: bool = Smithy.open_here() and Smithy.sets() > 0
+	for place in STREET_PLACES:
+		var cx: float = view.x * float(place[3])
+		var tab: String = place[0]
+		var spot:= Control.new()
+		spot.name = "Place_" + tab
+		spot.mouse_filter = Control.MOUSE_FILTER_STOP
+		spot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		spot.size = Vector2(190, view.y * 0.5)
+		spot.position = Vector2(cx - 95, view.y * 0.22)
+		add_child(spot)
+		var local_y:= sign_y - spot.position.y
+		var board:= Control.new()
+		board.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		board.size = Vector2(120, 104)
+		board.position = Vector2(35, local_y)
+		spot.add_child(board)
+		var glow: bool = tab == "smith" and smith_ready
+		board.draw.connect(func():
+			if glow:
+				board.draw_circle(Vector2(60, 56), 74, Color(1, 0.78, 0.35, 0.22))
+			board.draw_line(Vector2(-6, -14), Vector2(126, -14), INK, 4.0)
+			for x in [16.0, 104.0]:
+				board.draw_line(Vector2(x, -14), Vector2(x, 2), Color(0.28, 0.23, 0.2), 2.0)
+			var plate:= StyleBoxFlat.new()
+			plate.bg_color = Color(0.44, 0.3, 0.18)
+			plate.border_color = GOLD if glow else INK
+			plate.set_border_width_all(3)
+			plate.set_corner_radius_all(8)
+			board.draw_style_box(plate, Rect2(0, 0, 120, 100))
+			board.draw_rect(Rect2(88, 4, 26, 92), Color(0.37, 0.25, 0.15)))
+		var icon:= TextureRect.new()
+		icon.texture = load(String(place[2]))
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon.size = Vector2(76, 76)
+		icon.position = Vector2(12, 12)
+		board.add_child(icon)
+		if glow:
+			var dot:= Control.new()
+			dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			dot.position = Vector2(112, -4)
+			dot.draw.connect(func():
+				dot.draw_circle(Vector2.ZERO, 11, Color(0.82, 0.18, 0.16))
+				dot.draw_arc(Vector2.ZERO, 11, 0, TAU, 20, INK, 2.0, true))
+			board.add_child(dot)
+		var name_label:= OptionsScreen._text(L.t(String(place[1])), 30, INK)
+		UI.use_title_font(name_label)
+		name_label.add_theme_constant_override("outline_size", 6)
+		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		name_label.size = Vector2(190, 40)
+		name_label.position = Vector2(0, local_y + 116)
+		spot.add_child(name_label)
+		spot.mouse_entered.connect(func():
+			board.modulate = Color(1.2, 1.12, 0.95)
+			name_label.add_theme_color_override("font_color", GOLD))
+		spot.mouse_exited.connect(func():
+			board.modulate = Color.WHITE
+			name_label.add_theme_color_override("font_color", INK))
+		spot.gui_input.connect(func(event: InputEvent):
+			if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+				camp.open_store(tab))
+
+
 # ---------------------------------------------------------------- 上の段：タブ・道具袋
 
 func _build_tabs(view: Vector2) -> void:
 	# 団・装備・仕込みを同じ幅の区画に分け、あいだに金の縦線。区画のどこを押してもそのタブへ
-	var cell_w:= 210.0
-	var left:= 60.0
 	var entries: Array = [["party", L.t("camp.tab.party"), 0], ["gear", L.t("camp.tab.gear"), Run.stash.size()], ["fit", L.t("camp.tab.fit"), Run.fittings.size()]]
+	if _town_street():
+		entries.push_front(["town", L.t("camp.tab.town"), 0])
+	var cell_w:= 210.0 if entries.size() <= 3 else 170.0
+	var left:= 60.0
 	var tabs:= Control.new()
 	tabs.name = "CampTabs"
 	_put(tabs, left, top + 2, cell_w * entries.size(), 54)
@@ -647,6 +756,10 @@ func _build_band(view: Vector2) -> void:
 	gear_link.name = "BandGear"
 	gear_link.pressed.connect(func(): show_mode("gear"))
 	_put(gear_link, 776, gear_y + 6)
+	_build_depart(view)
+
+
+func _build_depart(view: Vector2) -> void:
 	# 右下：出発。枠ごと押せる大きなボタン（赤茶の地に金の縁）と払う額
 	var depart:= Button.new()
 	depart.name = "CampDepart"
