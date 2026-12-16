@@ -733,9 +733,6 @@ static func contract_view(contract: Dictionary, tile_width: int = 92, compact: b
 		else:
 			box.add_child(line(prize[0], prize[2], 14, prize[3]))
 
-	var fit_grades:= Fittings.contract_grades(contract)
-	if not fit_grades.is_empty():
-		box.add_child(Fittings.grades_line(fit_grades, 14))
 	if contract.has("revenant"):
 		var grave: Dictionary = contract["revenant"]
 		var grave_text:= L.t("icons.revenant", { "name": MercTypes.shown_name(grave["name"]), "job": grave["job"], "stars": "★".repeat(grave["tier"]), "nth": grave["index"] + 1 })
