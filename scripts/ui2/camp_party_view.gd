@@ -1,0 +1,595 @@
+class_name CampPartyView
+extends Control
+# 野営の「団」のタブ（12/16 の作り直し・案2）。
+# 箱や枠を並べず、焚き火の野営の絵の上に傭兵が横一列に立っている場面にする。
+# 中身の操作（戦功を与える・昇進・並べ替え・出発・装備・仕込み）は camp.gd の今の処理を呼ぶ。
+
+const BACKGROUND:= "res://images/backgrounds/bg_camp_fire.png"
+const GOLD:= Color(1.0, 0.82, 0.36)
+const GOLD_LINE:= Color(0.86, 0.68, 0.3, 0.85)
+const INK:= Color(0.95, 0.91, 0.82)
+const DIM:= Color(0.66, 0.62, 0.55)
+const RED:= Color(0.92, 0.32, 0.28)
+const HP_RED:= Color(0.86, 0.22, 0.2)
+const ARMOR_BLUE:= Color(0.45, 0.62, 0.95)
+const BAND_H:= 158.0
+
+var camp: Control
+var selected: Merc = null
+var top:= 52.0
+var drag_merc: Merc = null
+var drag_from:= Vector2.ZERO
+var dragging:= false
+var merc_spots: Array = []
+
+
+static func wanted(host: Control) -> bool:
+	return Admin.new_ui() and host.has_method("site_kind") and host.site_kind() == "" and not Endless.active()
+
+
+func setup(host: Control, header_room: float) -> void:
+	camp = host
+	top = header_room
+	name = "CampPartyView"
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	if selected == null and not Battle_party().is_empty():
+		selected = Battle_party()[0]
+	rebuild()
+
+
+static func Battle_party() -> Array:
+	return load("res://scripts/battle.gd").party
+
+
+func rebuild() -> void:
+	for child in get_children():
+		remove_child(child)
+		child.queue_free()
+	merc_spots.clear()
+	if not Battle_party().has(selected):
+		selected = Battle_party()[0] if not Battle_party().is_empty() else null
+	var view:= get_viewport_rect().size
+	var back:= TextureRect.new()
+	back.texture = load(BACKGROUND)
+	back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	back.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(back)
+	_build_tabs(view)
+	_build_supplies(view)
+	_build_party(view)
+	_build_band(view)
+
+
+# ---------------------------------------------------------------- 上の段：タブ・道具袋
+
+func _build_tabs(view: Vector2) -> void:
+	var tabs:= HBoxContainer.new()
+	tabs.name = "CampTabs"
+	tabs.add_theme_constant_override("separation", 46)
+	_put(tabs, 96, top + 6)
+	var entries: Array = [["party", L.t("camp.tab.party"), 0], ["gear", L.t("camp.tab.gear"), Run.stash.size()], ["fit", L.t("camp.tab.fit"), Fittings.new_count()]]
+	for entry in entries:
+		var holder:= Control.new()
+		holder.custom_minimum_size = Vector2(90, 46)
+		tabs.add_child(holder)
+		var link:= OptionsScreen._link(entry[1], 26, INK, null)
+		UI.use_title_font(link)
+		link.name = "Tab_" + entry[0]
+		holder.add_child(link)
+		if entry[0] == "party":
+			OptionsScreen._mark(link, true)
+		elif entry[0] == "gear":
+			link.pressed.connect(func(): camp._open_gear())
+		else:
+			link.pressed.connect(func(): camp.open_fittings())
+		if int(entry[2]) > 0:
+			holder.add_child(_badge(int(entry[2]), Vector2(_text_w(entry[1], 26) + 2, -2)))
+	var line:= Control.new()
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_put(line, 90, top + 54, 640, 2)
+	line.draw.connect(func(): line.draw_line(Vector2(0, 1), Vector2(640, 1), GOLD_LINE, 1.0))
+	# 右上：道具袋（戦闘と同じ）
+	var pouch:= HBoxContainer.new()
+	pouch.name = "CampPouch"
+	pouch.add_theme_constant_override("separation", 8)
+	var limit:= Pouch.limit()
+	var label:= OptionsScreen._text(L.t("camp.pouch_word"), 16, DIM)
+	pouch.add_child(label)
+	for i in limit:
+		var slot:= Panel.new()
+		slot.custom_minimum_size = Vector2(40, 40)
+		var has: bool = i < Run.pouch.size()
+		var style:= StyleBoxFlat.new()
+		style.bg_color = Color(0, 0, 0, 0.35)
+		style.border_color = GOLD if has else Color(0.45, 0.43, 0.4)
+		style.set_border_width_all(2)
+		style.set_corner_radius_all(4)
+		slot.add_theme_stylebox_override("panel", style)
+		if has:
+			var chip:= Pouch.chip(Run.pouch[i], 30)
+			slot.add_child(chip)
+			chip.position = Vector2(5, 5)
+			slot.mouse_filter = Control.MOUSE_FILTER_STOP
+			slot.tooltip_text = Pouch.item_name(Run.pouch[i])
+			slot.gui_input.connect(_on_pouch_input.bind(i, slot))
+		pouch.add_child(slot)
+	_put(pouch, view.x - 36 - (limit * 48 + 70), top + 8)
+
+
+func _on_pouch_input(event: InputEvent, index: int, slot: Control) -> void:
+	if not (event is InputEventMouseButton and event.pressed):
+		return
+	if event.button_index != MOUSE_BUTTON_LEFT and event.button_index != MOUSE_BUTTON_RIGHT:
+		return
+	if index >= Run.pouch.size():
+		return
+	var id: String = Run.pouch[index]
+	var menu:= _menu_at(slot.get_global_rect().position + Vector2(0, 46))
+	var sell:= OptionsScreen._link(L.t("camp.pouch_sell", { "n": Pouch.sell_price(id) }), 16, INK, null)
+	sell.pressed.connect(func():
+		Pouch.sell(index)
+		Sfx.play("coin")
+		menu.queue_free()
+		camp._refresh())
+	(menu.get_meta("box") as VBoxContainer).add_child(sell)
+	var drop:= OptionsScreen._link(L.t("camp.pouch_drop"), 16, RED, null)
+	drop.pressed.connect(func():
+		if index < Run.pouch.size():
+			Run.pouch.remove_at(index)
+		menu.queue_free()
+		camp._refresh())
+	(menu.get_meta("box") as VBoxContainer).add_child(drop)
+
+
+# ---------------------------------------------------------------- 備品と依頼（タブの段の下、左上から）
+
+func _build_supplies(view: Vector2) -> void:
+	var row:= HBoxContainer.new()
+	row.name = "CampSupplies"
+	row.add_theme_constant_override("separation", 10)
+	_put(row, 96, top + 66)
+	var bag:= TextureRect.new()
+	bag.texture = Icons.texture("big_pack")
+	bag.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bag.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	bag.custom_minimum_size = Vector2(34, 34)
+	bag.mouse_filter = Control.MOUSE_FILTER_STOP
+	bag.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	bag.tooltip_text = L.t("camp.supplies_all")
+	bag.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			_open_supply_list())
+	row.add_child(bag)
+	var counts:= {}
+	var order: Array = []
+	for id in Run.supplies:
+		if not counts.has(id):
+			order.append(id)
+		counts[id] = int(counts.get(id, 0)) + 1
+	var room: int = 9
+	for i in mini(order.size(), room):
+		var holder:= Control.new()
+		holder.custom_minimum_size = Vector2(34, 34)
+		var chip:= Supplies.chip(String(order[i]), 28)
+		holder.add_child(chip)
+		chip.position = Vector2(2, 2)
+		if int(counts[order[i]]) > 1:
+			var n:= OptionsScreen._text(str(counts[order[i]]), 13, INK)
+			holder.add_child(n)
+			n.position = Vector2(24, 18)
+		row.add_child(holder)
+	if order.size() > room:
+		row.add_child(OptionsScreen._text("…", 18, INK))
+	# 依頼：備品の右に1行ずつ（達成したものは金色で ✓）
+	for entry in Quests.held():
+		var done: bool = int(entry.get("progress", 0)) >= int(entry.get("need", 999999))
+		var line:= OptionsScreen._text(Quests.line_of(entry) + ("　✓" if done else ""), 16, GOLD if done else INK)
+		line.mouse_filter = Control.MOUSE_FILTER_PASS
+		line.tooltip_text = Quests.detail(entry)
+		var gap:= Control.new()
+		gap.custom_minimum_size.x = 18
+		row.add_child(gap)
+		row.add_child(line)
+
+
+func _open_supply_list() -> void:
+	var menu:= _menu_at(Vector2(96, top + 104))
+	var flow:= HFlowContainer.new()
+	flow.custom_minimum_size.x = 520
+	flow.add_theme_constant_override("h_separation", 8)
+	flow.add_theme_constant_override("v_separation", 8)
+	(menu.get_meta("box") as VBoxContainer).add_child(flow)
+	for id in Run.supplies:
+		flow.add_child(Supplies.chip(String(id), 34))
+
+
+# ---------------------------------------------------------------- 傭兵の並び
+
+func _build_party(view: Vector2) -> void:
+	var party: Array = Battle_party()
+	var count:= party.size()
+	if count == 0:
+		return
+	var scale_by:= 0.72 if count >= 6 else 0.8
+	var body:= Vector2(220, 240) * scale_by
+	var area_left:= 40.0
+	var area_w:= view.x - 80.0
+	var step:= area_w / count
+	var base_y:= view.y - BAND_H - 24.0
+	for i in count:
+		var merc: Merc = party[i]
+		var cx:= area_left + step * (i + 0.5)
+		var spot:= Control.new()
+		spot.name = "Merc_%d" % i
+		spot.mouse_filter = Control.MOUSE_FILTER_STOP
+		spot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		var w:= minf(step - 10, 200)
+		spot.size = Vector2(w, 330)
+		spot.position = Vector2(cx - w / 2, base_y - 330)
+		add_child(spot)
+		merc_spots.append(spot)
+		spot.gui_input.connect(_on_merc_input.bind(merc, spot))
+		var sel:= merc == selected
+		var y:= 330.0
+		# 下から：戦功の勲章 → HP・装甲の帯 → 絵 → 名前 → ★ → ▲
+		var goal:= merc.merit_goal()
+		var shown:= clampi(goal, 3, 5) if goal > 0 else 0
+		var full: bool = goal > 0 and merc.merit >= goal
+		y -= 26
+		if shown > 0:
+			var medals:= Control.new()
+			medals.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			medals.size = Vector2(w, 26)
+			medals.position = Vector2(0, y)
+			spot.add_child(medals)
+			var medal_tex:= Icons.texture("merit")
+			var size:= 24.0 if full else 20.0
+			medals.draw.connect(func():
+				var total_w:= shown * (size + 4)
+				var x0:= (w - total_w) / 2
+				for k in shown:
+					var rect:= Rect2(x0 + k * (size + 4), 0, size, size)
+					if full:
+						medals.draw_circle(rect.get_center(), size * 0.7, Color(1, 0.8, 0.3, 0.35))
+					medals.draw_texture_rect(medal_tex, rect, false, Color(1, 1, 1) if k < merc.merit else Color(0.35, 0.35, 0.35, 0.9)))
+		y -= 16
+		var bars:= Control.new()
+		bars.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bars.size = Vector2(w, 12)
+		bars.position = Vector2(0, y)
+		spot.add_child(bars)
+		var bar_w:= minf(w - 30, 140)
+		bars.draw.connect(func():
+			var x0:= (w - bar_w) / 2
+			bars.draw_rect(Rect2(x0, 0, bar_w, 5), Color(0.15, 0.08, 0.07))
+			bars.draw_rect(Rect2(x0, 0, bar_w * clampf(float(merc.hp) / maxf(merc.max_hp, 1), 0, 1), 5), HP_RED)
+			var top_armor:= merc.max_armor()
+			if top_armor > 0:
+				bars.draw_rect(Rect2(x0, 7, bar_w, 4), Color(0.08, 0.1, 0.18))
+				bars.draw_rect(Rect2(x0, 7, bar_w * clampf(float(merc.armor) / top_armor, 0, 1), 4), ARMOR_BLUE))
+		y -= body.y + 4
+		if sel:
+			var glow:= Control.new()
+			glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			glow.size = Vector2(w, 30)
+			glow.position = Vector2(0, y + body.y - 18)
+			spot.add_child(glow)
+			glow.draw.connect(func():
+				for k in 6:
+					var r:= (w * 0.42) * (1.0 - k * 0.12)
+					glow.draw_set_transform(Vector2(w / 2, 15), 0, Vector2(1, 0.22))
+					glow.draw_circle(Vector2.ZERO, r, Color(1, 0.8, 0.3, 0.07 + k * 0.02))
+				glow.draw_set_transform(Vector2.ZERO, 0, Vector2.ONE))
+		var art:= TextureRect.new()
+		art.texture = load(MercTypes.image_path(merc.type_id, merc.look))
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		art.size = body
+		art.position = Vector2((w - body.x) / 2, y)
+		spot.add_child(art)
+		# 装備の印（絵の右下に丸い枠で。武器・鎧の2つまで）
+		var gear_x:= (w + body.x) / 2 - 34
+		for slot_id in [merc.armor_item, merc.slot_item(Equipment.WEAPON)]:
+			if String(slot_id) == "":
+				continue
+			var ring:= _gear_ring(String(slot_id), 30)
+			ring.position = Vector2(gear_x, y + body.y - 40)
+			spot.add_child(ring)
+			gear_x -= 32
+		y -= 30
+		var name_label:= OptionsScreen._text(MercTypes.shown_name(merc.display_name), 20 if count < 6 else 18, GOLD if sel else INK)
+		UI.use_title_font(name_label)
+		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		name_label.size = Vector2(w, 28)
+		name_label.position = Vector2(0, y)
+		name_label.clip_text = true
+		spot.add_child(name_label)
+		y -= 20
+		var stars:= OptionsScreen._text("★".repeat(merc.tier), 15, GOLD)
+		stars.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		stars.size = Vector2(w, 18)
+		stars.position = Vector2(0, y)
+		spot.add_child(stars)
+		if merc.can_promote():
+			y -= 24
+			var up:= OptionsScreen._text("▲", 22 if full else 18, GOLD)
+			up.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			up.size = Vector2(w, 22)
+			up.position = Vector2(0, y)
+			spot.add_child(up)
+
+
+func _gear_ring(id: String, size: float) -> Control:
+	var ring:= Control.new()
+	ring.size = Vector2(size, size)
+	ring.mouse_filter = Control.MOUSE_FILTER_PASS
+	ring.tooltip_text = Equipment.item_name(id)
+	var icon:= Equipment.icon(id)
+	ring.draw.connect(func():
+		var c:= Vector2(size, size) / 2
+		ring.draw_circle(c, size / 2, Color(0.12, 0.1, 0.08, 0.95))
+		ring.draw_arc(c, size / 2 - 1, 0, TAU, 32, GOLD, 1.5, true)
+		if icon != null:
+			ring.draw_texture_rect(icon, Rect2(c - Vector2(size, size) * 0.33, Vector2(size, size) * 0.66), false))
+	return ring
+
+
+func _on_merc_input(event: InputEvent, merc: Merc, spot: Control) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			drag_merc = merc
+			drag_from = event.global_position
+			dragging = false
+		else:
+			if dragging and drag_merc != null:
+				_drop(event.global_position)
+			elif drag_merc == merc:
+				selected = merc
+				Sfx.play("tab")
+				rebuild()
+			drag_merc = null
+			dragging = false
+	elif event is InputEventMouseMotion and drag_merc != null:
+		if not dragging and event.global_position.distance_to(drag_from) > 16:
+			dragging = true
+		if dragging:
+			spot.modulate.a = 0.6
+
+
+# 絵をつかんで動かすと、落とした所の並びに入れ替える（左が先頭）
+func _drop(at: Vector2) -> void:
+	var party: Array = Battle_party()
+	var from:= party.find(drag_merc)
+	var to:= from
+	var best:= INF
+	for i in merc_spots.size():
+		var spot: Control = merc_spots[i]
+		var d:= absf(spot.get_global_rect().get_center().x - at.x)
+		if d < best:
+			best = d
+			to = i
+	if from < 0 or to == from:
+		rebuild()
+		return
+	party.remove_at(from)
+	party.insert(to, drag_merc)
+	Sfx.play("swap")
+	camp._refresh()
+
+
+# ---------------------------------------------------------------- 下の帯（選んだ傭兵）
+
+func _build_band(view: Vector2) -> void:
+	var band:= Control.new()
+	band.name = "CampBand"
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_put(band, 0, view.y - BAND_H, view.x, BAND_H)
+	band.draw.connect(func():
+		var colors:= PackedColorArray([Color(0, 0, 0, 0.0), Color(0, 0, 0, 0.0), Color(0, 0, 0, 0.72), Color(0, 0, 0, 0.72)])
+		band.draw_polygon(PackedVector2Array([Vector2(0, 0), Vector2(view.x, 0), Vector2(view.x, 40), Vector2(0, 40)]),
+			PackedColorArray([Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 0.72), Color(0, 0, 0, 0.72)]))
+		band.draw_rect(Rect2(0, 40, view.x, BAND_H - 40), Color(0, 0, 0, 0.72))
+		for x in [372.0, 610.0, 760.0]:
+			for k in 10:
+				var a:= sin(PI * (k + 0.5) / 10.0) * 0.8
+				band.draw_line(Vector2(x, 18 + k * 13), Vector2(x, 18 + (k + 1) * 13), Color(GOLD_LINE, a), 1.0))
+	if selected == null:
+		return
+	var merc:= selected
+	# ① 名前・職★・HP・装甲・生まれと素質
+	var name_label:= OptionsScreen._text(MercTypes.shown_name(merc.display_name), 30, INK)
+	UI.use_title_font(name_label)
+	_put(name_label, 40, view.y - BAND_H + 14)
+	var stats:= HBoxContainer.new()
+	stats.add_theme_constant_override("separation", 12)
+	stats.add_child(OptionsScreen._text(merc.job_name + " " + "★".repeat(merc.tier), 17, DIM))
+	stats.add_child(Icons.number("hp", L.t("camp.stat.hp"), "%d/%d" % [merc.hp, merc.max_hp], "", 18, 18, INK))
+	if merc.max_armor() > 0:
+		stats.add_child(Icons.number("armor", L.t("camp.stat.armor"), "%d/%d" % [merc.armor, merc.max_armor()], "", 18, 18, INK))
+	_put(stats, 40, view.y - BAND_H + 56)
+	var traits: Array = []
+	if merc.background != "":
+		traits.append(Backgrounds.background_name(merc.background))
+	for t in merc.traits:
+		traits.append(Traits.trait_name(String(t)))
+	for row in 2:
+		var line:= OptionsScreen._text("　".join(PackedStringArray(traits.slice(row * 2, row * 2 + 2))), 14, INK)
+		_put(line, 40, view.y - BAND_H + 88 + row * 24)
+	# ② カード（手札のように左から重ねる）
+	var deck_box:= Control.new()
+	deck_box.name = "BandCards"
+	deck_box.mouse_filter = Control.MOUSE_FILTER_STOP
+	deck_box.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_put(deck_box, 384, view.y - BAND_H + 22, 214, 120)
+	deck_box.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			camp.open_deck())
+	var paths: Array = merc.cards.keys()
+	var mini_scale:= 0.5
+	var shift:= minf(22.0, (190.0 - CardView.SIZE.x * mini_scale) / maxf(paths.size() - 1, 1))
+	for i in paths.size():
+		var data:= merc.card_data(String(paths[i]))
+		if data == null:
+			continue
+		var face:= CardView.make(data, merc.card_tier())
+		face.scale = Vector2(mini_scale, mini_scale)
+		face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		face.position = Vector2(i * shift, 0)
+		deck_box.add_child(face)
+	var count_label:= OptionsScreen._text(str(merc.card_count()), 15, DIM)
+	_put(count_label, 584, view.y - BAND_H + 112)
+	# ③ 昇進：勲章 ▶ 次の職の小さな絵＋名前。「与える」と余った戦功
+	var next_id:= merc.next_type()
+	var promo:= HBoxContainer.new()
+	promo.add_theme_constant_override("separation", 6)
+	_put(promo, 622, view.y - BAND_H + 22)
+	var goal:= merc.merit_goal()
+	for k in clampi(goal, 0, 5):
+		var medal:= TextureRect.new()
+		medal.texture = Icons.texture("merit")
+		medal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		medal.custom_minimum_size = Vector2(18, 18)
+		medal.modulate = Color.WHITE if k < merc.merit else Color(0.35, 0.35, 0.35)
+		promo.add_child(medal)
+	if next_id != "":
+		promo.add_child(OptionsScreen._text("▶", 13, GOLD))
+		var next_art:= TextureRect.new()
+		next_art.texture = load(MercTypes.image_path(next_id, merc.look))
+		next_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		next_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		next_art.custom_minimum_size = Vector2(34, 40)
+		promo.add_child(next_art)
+		var next_name:= OptionsScreen._text(MercTypes.job_name(next_id) + "★".repeat(merc.tier + 1), 13, INK)
+		_put(next_name, 622, view.y - BAND_H + 66)
+		if merc.can_promote():
+			var go:= OptionsScreen._link(L.t("camp.band.promote"), 16, GOLD, null)
+			go.name = "BandPromote"
+			go.pressed.connect(func(): camp.promote(merc))
+			_put(go, 622, view.y - BAND_H + 86)
+	var give:= OptionsScreen._link(L.t("camp.band.give"), 18, GOLD if Run.can_give_merit(merc) else DIM, null)
+	give.name = "BandGive"
+	give.icon = Icons.texture("merit")
+	give.expand_icon = false
+	give.add_theme_constant_override("icon_max_width", 20)
+	give.disabled = not Run.can_give_merit(merc)
+	give.pressed.connect(func(): camp.give_merit(merc))
+	_put(give, 622, view.y - BAND_H + 112)
+	if Run.free_merit > 0:
+		var left:= _badge(Run.free_merit, Vector2.ZERO, GOLD, Color(0.15, 0.1, 0.02))
+		_put(left, 712, view.y - BAND_H + 116)
+	# ④ 装備：印＋名前（武器・鎧の2行）、その下に「装備」
+	var gear_y:= view.y - BAND_H + 22
+	for slot in [Equipment.WEAPON, Equipment.ARMOR]:
+		var id:= merc.slot_item(slot)
+		var line:= HBoxContainer.new()
+		line.add_theme_constant_override("separation", 6)
+		if id != "":
+			var icon:= TextureRect.new()
+			icon.texture = Equipment.icon(id)
+			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			icon.custom_minimum_size = Vector2(24, 24)
+			line.add_child(icon)
+			line.add_child(OptionsScreen._text(Equipment.item_name(id), 14, INK))
+		else:
+			line.add_child(OptionsScreen._text("—", 14, DIM))
+		_put(line, 776, gear_y)
+		gear_y += 30
+	var gear_link:= OptionsScreen._link(L.t("camp.band.gear"), 18, INK, null)
+	gear_link.name = "BandGear"
+	gear_link.pressed.connect(func(): camp._open_gear())
+	_put(gear_link, 776, gear_y + 6)
+	# 右下：出発（上下に金の線）と払う額
+	var depart_box:= Control.new()
+	depart_box.name = "DepartBox"
+	_put(depart_box, view.x - 300, view.y - 92, 260, 64)
+	depart_box.draw.connect(func():
+		depart_box.draw_line(Vector2(0, 2), Vector2(260, 2), GOLD_LINE, 1.5)
+		depart_box.draw_line(Vector2(0, 62), Vector2(260, 62), GOLD_LINE, 1.5))
+	var depart:= OptionsScreen._link(L.t("camp.band.depart"), 28, INK, null)
+	depart.name = "CampDepart"
+	UI.use_title_font(depart)
+	depart.custom_minimum_size = Vector2(150, 58)
+	depart.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	depart.pressed.connect(func(): camp._on_map_pressed())
+	depart_box.add_child(depart)
+	depart.position = Vector2(10, 3)
+	var cost:= depart_cost()
+	var money:= Icons.number("gold", L.t("camp.band.depart_cost"), "−%d" % cost, "", 20, 20, RED if Run.gold < cost else INK)
+	money.mouse_filter = Control.MOUSE_FILTER_PASS
+	money.tooltip_text = L.t("camp.band.depart_cost_tip", { "wage": Run.wages_due(), "repair": repair_cost() })
+	depart_box.add_child(money)
+	money.position = Vector2(170, 18)
+
+
+static func repair_cost() -> int:
+	if not Settings.auto_repair:
+		return 0
+	var full:= Repair.full_here()
+	return Repair.total(Repair.affordable(Battle_party(), full))
+
+
+static func depart_cost() -> int:
+	return Run.wages_due() + repair_cost()
+
+
+# ---------------------------------------------------------------- 部品
+
+func _badge(n: int, at: Vector2, fill: Color = Color(0.82, 0.18, 0.16), ink: Color = Color.WHITE) -> Control:
+	var dot:= Control.new()
+	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dot.size = Vector2(22, 22)
+	dot.position = at
+	dot.draw.connect(func():
+		dot.draw_circle(Vector2(11, 11), 11, fill)
+		var font:= dot.get_theme_default_font()
+		var text:= str(n)
+		var w:= font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+		dot.draw_string(font, Vector2(11 - w / 2, 16), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, ink))
+	return dot
+
+
+func _menu_at(at: Vector2) -> Control:
+	var old:= get_node_or_null("CampMenu")
+	if old != null:
+		old.free()
+	var veil:= Control.new()
+	veil.name = "CampMenu"
+	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	veil.mouse_filter = Control.MOUSE_FILTER_STOP
+	veil.z_index = 20
+	veil.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed:
+			veil.queue_free())
+	add_child(veil)
+	var panel:= PanelContainer.new()
+	var style:= StyleBoxFlat.new()
+	style.bg_color = Color(0.08, 0.06, 0.05, 0.94)
+	style.border_color = GOLD_LINE
+	style.border_width_top = 1
+	style.border_width_bottom = 1
+	style.set_content_margin_all(12)
+	panel.add_theme_stylebox_override("panel", style)
+	veil.add_child(panel)
+	var box:= VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	panel.add_child(box)
+	var view:= get_viewport_rect().size
+	panel.position = Vector2(clampf(at.x, 8, view.x - 560), clampf(at.y, 8, view.y - 200))
+	veil.set_meta("box", box)
+	return veil
+
+
+func _put(node: Control, x: float, y: float, w: float = -1, h: float = -1) -> void:
+	add_child(node)
+	node.position = Vector2(x, y)
+	if w > 0 or h > 0:
+		node.size = Vector2(w if w > 0 else node.size.x, h if h > 0 else node.size.y)
+
+
+func _text_w(text: String, size: int) -> float:
+	var font:= get_theme_default_font()
+	return font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x if font != null else text.length() * size

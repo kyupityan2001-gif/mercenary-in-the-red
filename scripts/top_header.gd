@@ -47,6 +47,11 @@ var hp_chip: HBoxContainer
 var quest_chip: HBoxContainer
 var place_label: Label
 var calamity_button: Button
+var ledger_button: Button = null
+
+
+func ledger_here() -> bool:
+	return here == "camp" and Admin.new_ui()
 var deck_button: Button
 var party_button: Button
 var map_button: Button
@@ -229,6 +234,11 @@ func _build() -> void:
 	calamity_button = _make_button("HeaderCalamity", "", "res://images/ui/calamity.png", _open_calamity)
 	calamity_button.flat = true
 	center_box.add_child(calamity_button)
+	# 12/16：野営では「緑肌 あと14」の代わりに「帳簿」（借金があるときは印に赤い丸）
+	if ledger_here():
+		ledger_button = _make_button("HeaderLedger", L.t("header.ledger"), Icons.texture("ledger"), _open_ledger)
+		ledger_button.flat = true
+		center_box.add_child(ledger_button)
 
 	deck_button = _make_button("HeaderDeck", L.t("header.deck"), Icons.texture("deck"), open_deck_view)
 	deck_button.tooltip_text = L.t("header.deck_tip")
@@ -331,7 +341,18 @@ func refresh() -> void:
 	place_label.tooltip_text = place
 	UI.fit_text(place_label, 15, 13)
 
-	calamity_button.visible = not Endless.active() and Run.calamity != ""
+	calamity_button.visible = not Endless.active() and Run.calamity != "" and not ledger_here()
+	if ledger_button != null:
+		var dot:= ledger_button.get_node_or_null("DebtDot")
+		if Run.gold < 0 and dot == null:
+			dot = Control.new()
+			dot.name = "DebtDot"
+			dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			dot.position = Vector2(14, 2)
+			dot.draw.connect(func(): dot.draw_circle(Vector2(5, 5), 5, RED))
+			ledger_button.add_child(dot)
+		elif Run.gold >= 0 and dot != null:
+			dot.queue_free()
 	if calamity_button.visible:
 		calamity_button.text = calamity_short()
 		calamity_button.tooltip_text = "%s\n%s\n%s" % [Calamities.calamity_name(Run.calamity), calamity_countdown(), L.t("camp.calamity_tip") if _can_open_calamity() else ""]

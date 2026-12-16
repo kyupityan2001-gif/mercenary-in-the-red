@@ -253,6 +253,7 @@ const TOP_SLOT:= 48
 var guide_slot: VBoxContainer
 
 var top_header: TopHeader
+var party_view: CampPartyView = null
 var rest_header: TopHeader
 var store_header: TopHeader
 
@@ -3834,6 +3835,15 @@ func _build_ui() -> void:
 	contract_row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	bottom.add_child(contract_row)
 	show_page(page)
+	# 12/16 の作り直し：野営の「団」は、焚き火の場面に傭兵が並ぶ見せ方（新しい画面のときだけ）
+	if CampPartyView.wanted(self):
+		party_view = CampPartyView.new()
+		add_child(party_view)
+		party_view.setup(self, float(TopHeader.height()) + 6.0 if top_header != null else 8.0)
+		# 上の帯は場面の上に見せたままにする
+		if top_header != null:
+			move_child(party_view, top_header.get_index())
+		screen_margin.visible = false
 
 
 
@@ -4323,6 +4333,16 @@ func wage_after_texts(recruit: Merc = null) -> Array:
 
 
 func _refresh() -> void:
+	_refresh_inner()
+	if party_view != null and is_instance_valid(party_view):
+		party_view.rebuild()
+		if map_dock != null and is_instance_valid(map_dock):
+			map_dock.visible = false
+		if top_header != null and top_header.supply_strip != null and is_instance_valid(top_header.supply_strip):
+			top_header.supply_strip.visible = false
+
+
+func _refresh_inner() -> void:
 
 	CursedBlade.refit(CursedBlade.owner())
 

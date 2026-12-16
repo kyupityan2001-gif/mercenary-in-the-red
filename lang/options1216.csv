@@ -59,3 +59,17 @@ ui.options.word.less,"少ない",Less
 ui.options.word.none,"なし",None
 ui.options.to_title_short,"タイトルへ",To Title
 ui.options.dev_unlock_short,"ロック解除（開発）",Unlock All (dev)
+camp.tab.party,"団",Company
+camp.tab.gear,"装備",Gear
+camp.tab.fit,"仕込み",Fittings
+camp.pouch_word,"道具袋",Pouch
+camp.pouch_sell,"売る（{n}）",Sell ({n})
+camp.pouch_drop,"捨てる",Discard
+camp.supplies_all,"備品の一覧",All supplies
+camp.band.promote,"昇進",Promote
+camp.band.give,"与える",Give
+camp.band.gear,"装備",Gear
+camp.band.depart,"出発",Depart
+camp.band.depart_cost,"出発で払う",Paid on departure
+camp.band.depart_cost_tip,"日当 {wage}・修理 {repair}",Wages {wage} · Repair {repair}
+header.ledger,"帳簿",Ledger
