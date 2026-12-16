@@ -11,7 +11,7 @@ const GOLD_LINE:= Color(0.86, 0.68, 0.3, 0.85)
 const INK:= Color(0.93, 0.89, 0.8)
 const DIM:= Color(0.62, 0.58, 0.52)
 const RED:= Color(0.95, 0.45, 0.38)
-const TABS:= ["sound", "screen", "speed", "guide", "lines"]
+const TABS:= ["sound", "screen", "text", "speed", "guide", "lines"]
 const LEFT:= 48.0
 const LABEL_W:= 200.0
 
@@ -214,6 +214,29 @@ static func _fill(tab: String, box: VBoxContainer, host: Control, hover: AudioSt
 			_fill_guide(box, host, hover)
 		"lines":
 			_fill_lines(box, host, hover)
+		"text":
+			_fill_text(box, host, hover)
+
+
+# 文字の大きさ：全体・UI・カード・上の列・下側・オプション（いまの大きさが 100%、大きくだけできる）
+static func _fill_text(box: VBoxContainer, host: Control, hover: AudioStreamPlayer) -> void:
+	var names: Array = Settings.TEXT_STEPS.map(func(p): return "%d%%" % p)
+	for area in Settings.TEXT_AREAS:
+		var now: int = Settings.TEXT_STEPS.find(int(Settings.text_scale.get(area, 100)))
+		var key: String = area
+		_cycle_row(box, "ui.options.text." + area, names, maxi(now, 0), func(i):
+			Settings.text_scale[key] = int(Settings.TEXT_STEPS[i])
+			Settings.save()
+			TextScale.refresh_all(), hover, "ui.options.text." + area + "_tip")
+	_more_link(box, "ui.options.text.reset", func():
+		for area in Settings.TEXT_AREAS:
+			Settings.text_scale[area] = 100
+		Settings.save()
+		for child in box.get_children():
+			box.remove_child(child)
+			child.queue_free()
+		_fill_text(box, host, hover)
+		TextScale.refresh_all(), hover)
 
 
 static func _fill_sound(box: VBoxContainer, host: Control, hover: AudioStreamPlayer) -> void:

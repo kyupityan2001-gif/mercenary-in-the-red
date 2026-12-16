@@ -112,3 +112,17 @@ battle.fx.shell_broke,"硬皮を破った！ 脆弱2",Shell cracked!
 battle.focus.name,"狙い続け",Focus
 battle.focus.float,"狙い続け ＋{n}%",Focus +{n}%
 battle.focus.text,"同じ敵へ単体攻撃を続けて使うと、2枚目から ＋15%（最大 ＋45%）。範囲・巻き込みの攻撃を使うと途切れる。","Keep using single-target attacks on the same foe: +15% from the 2nd (max +45%). A multi-target attack breaks the chain."
+ui.options.tab.text,"文字",Text
+ui.options.text.all,"全体",Everything
+ui.options.text.all_tip,"すべての文字を大きくする（下の設定と掛け合わさる）",Enlarges all text (multiplies with the settings below)
+ui.options.text.ui,"UI",UI
+ui.options.text.ui_tip,"カード以外の文字（ボタン・説明・名前など）",All text except on cards (buttons, descriptions, names...)
+ui.options.text.cards,"カード",Cards
+ui.options.text.cards_tip,"カードの上の文字",Text on cards
+ui.options.text.top,"上の列",Top Bar
+ui.options.text.top_tip,"画面の上の列（金・日当・HP・デッキなど）",The bar at the top (gold / wages / HP / deck...)
+ui.options.text.bottom,"下側",Bottom
+ui.options.text.bottom_tip,"画面の下側（戦闘の手札の段・野営の傭兵の帯など）",The bottom area (battle hand row / camp merc band...)
+ui.options.text.options,"オプション",Options
+ui.options.text.options_tip,"このオプションの画面",This options screen
+ui.options.text.reset,"文字の大きさを元に戻す",Reset text sizes

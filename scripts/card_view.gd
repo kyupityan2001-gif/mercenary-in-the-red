@@ -140,6 +140,7 @@ static func make(card: CardData, tier: int, owner_name: String = "",
 static func _make_face(card: CardData, tier: int, owner_name: String = "",
 		shown_damage: int = -1, shown_block: Callable = Callable(), shown_cost: int = -1) -> Button:
 	var button:= Button.new()
+	button.set_meta("ts_card", true)
 	button.custom_minimum_size = SIZE
 
 	button.set_meta("detail", { "kind": "card", "card": card, "tier": tier, "shown_damage": shown_damage, "shown_block": shown_block, "shown_cost": shown_cost })
