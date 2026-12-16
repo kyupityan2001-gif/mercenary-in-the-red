@@ -1,0 +1,370 @@
+class_name ShopView
+extends RefCounted
+# 町の店（新しい画面）：棚3段（上＝装備、中＝仕込み、下＝備品・交易品・道具など）。
+# 品の下に名前（格の色）と種類・値段。押すと右に説明と「買う 値段」。左上に店の主人の胸像とひとこと。
+
+const GOLD:= Color(1.0, 0.82, 0.36)
+const GOLD_LINE:= Color(0.86, 0.68, 0.3, 0.85)
+const INK:= Color(0.95, 0.91, 0.82)
+const DIM:= Color(0.7, 0.66, 0.58)
+const SALE:= Color(1.0, 0.6, 0.25)
+const DEBT:= Color(1.0, 0.36, 0.3)
+const GREEN:= Color(0.5, 0.85, 0.55)
+const WOOD:= Color(0.38, 0.25, 0.15)
+const KEEPER:= "res://images/porter.png"
+const PANEL_W:= 330.0
+const PER_SHELF:= 6
+
+static var picked_key:= ""
+
+
+static func fill(camp: Control) -> void:
+	var view: Vector2 = camp.get_viewport_rect().size
+	var w: float = view.x - 32.0
+	var h: float = maxf(view.y - 150.0, 440.0)
+	var canvas:= Control.new()
+	canvas.name = "ShopCanvas"
+	canvas.custom_minimum_size = Vector2(w, h)
+	canvas.mouse_filter = Control.MOUSE_FILTER_PASS
+	camp.store_box.add_child(canvas)
+	var shelves: Array = _shelves(camp)
+	var panel:= Control.new()
+	panel.name = "ShopInfo"
+	panel.position = Vector2(w - PANEL_W, 0)
+	panel.size = Vector2(PANEL_W, h - 70)
+	canvas.add_child(panel)
+	var keeper_h:= 64.0
+	_build_keeper(canvas)
+	var area_w: float = w - PANEL_W - 30.0
+	var shelf_h: float = (h - keeper_h - 8.0) / 3.0
+	var all: Array = []
+	for row in shelves.size():
+		for entry in shelves[row]:
+			all.append(entry)
+	var chosen: Dictionary = {}
+	for entry in all:
+		if entry["key"] == picked_key:
+			chosen = entry
+	var tiles: Array = []
+	var show:= func(entry: Dictionary) -> void:
+		picked_key = entry["key"]
+		for tile in tiles:
+			tile.get_meta("glow").visible = tile.get_meta("key") == picked_key
+		_fill_info(camp, panel, entry)
+	for row in shelves.size():
+		var y: float = keeper_h + row * shelf_h
+		var board:= Control.new()
+		board.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		board.position = Vector2(0, y + shelf_h * 0.46)
+		board.size = Vector2(area_w, 10)
+		board.draw.connect(func():
+			board.draw_rect(Rect2(0, 0, area_w, 8), WOOD)
+			board.draw_rect(Rect2(0, 8, area_w, 3), Color(0.18, 0.11, 0.06)))
+		canvas.add_child(board)
+		var list: Array = shelves[row]
+		var count: int = mini(list.size(), PER_SHELF + (2 if row == 2 else 0))
+		if count == 0:
+			continue
+		var step: float = area_w / maxf(count, 5)
+		for k in count:
+			var entry: Dictionary = list[k]
+			var tile:= _tile(entry, step, shelf_h, show)
+			tile.position = Vector2(step * k, y)
+			canvas.add_child(tile)
+			tiles.append(tile)
+	if chosen.is_empty() and not all.is_empty():
+		chosen = all[0]
+	if not chosen.is_empty():
+		show.call(chosen)
+
+
+# 左上（備品の下）：店の主人の小さな胸像と「店の主人」、ひとこと1行
+static func _build_keeper(canvas: Control) -> void:
+	var bust:= TextureRect.new()
+	bust.texture = load(KEEPER)
+	bust.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bust.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	bust.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bust.size = Vector2(56, 60)
+	canvas.add_child(bust)
+	var who:= OptionsScreen._text(L.t("camp.shop.keeper"), 13, DIM)
+	who.position = Vector2(66, 0)
+	canvas.add_child(who)
+	var lines: Array = L.t("camp.shop.keeper_lines").split("|")
+	var seed_index: int = absi(hash(str(Run.map_pos) + str(Run.act))) % maxi(lines.size(), 1)
+	var said:= OptionsScreen._text(L.t("camp.quote", { "text": String(lines[seed_index]) }), 17, INK)
+	said.position = Vector2(66, 20)
+	canvas.add_child(said)
+
+
+static func _tile(entry: Dictionary, step: float, shelf_h: float, show: Callable) -> Control:
+	var tile:= Control.new()
+	tile.name = "Shelf_" + String(entry["key"])
+	tile.size = Vector2(step, shelf_h)
+	tile.mouse_filter = Control.MOUSE_FILTER_STOP
+	tile.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	tile.tooltip_text = String(entry["name"])
+	tile.set_meta("key", entry["key"])
+	var art_size: float = clampf(shelf_h * 0.36, 40.0, 72.0)
+	var glow:= Control.new()
+	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	glow.visible = false
+	glow.size = tile.size
+	glow.draw.connect(func():
+		for k in 5:
+			glow.draw_circle(Vector2(step / 2, shelf_h * 0.46 - art_size / 2), art_size * 0.75 - k * 6, Color(1, 0.8, 0.35, 0.07)))
+	tile.add_child(glow)
+	tile.set_meta("glow", glow)
+	var art: Control = entry["art"].call(int(art_size))
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	art.position = Vector2(step / 2 - art_size / 2, shelf_h * 0.46 - art_size - 2)
+	tile.add_child(art)
+	var name_label:= OptionsScreen._text(String(entry["name"]), 15, entry["color"])
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.clip_text = true
+	name_label.position = Vector2(2, shelf_h * 0.46 + 12)
+	name_label.size = Vector2(step - 4, 20)
+	tile.add_child(name_label)
+	var line:= HBoxContainer.new()
+	line.alignment = BoxContainer.ALIGNMENT_CENTER
+	line.add_theme_constant_override("separation", 8)
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.position = Vector2(0, shelf_h * 0.46 + 34)
+	line.size = Vector2(step, 22)
+	tile.add_child(line)
+	if String(entry["tag"]) != "":
+		line.add_child(OptionsScreen._text(String(entry["tag"]), 13, DIM))
+	var price: int = entry["price"]
+	var price_color: Color = DEBT if price > Run.gold else (SALE if entry.get("sale", false) else INK)
+	var money:= Icons.number("gold", L.t("camp.purse"), str(price), "", 16, 15, price_color)
+	money.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.add_child(money)
+	if not entry["can"]:
+		art.modulate = Color(0.6, 0.6, 0.6)
+	tile.mouse_entered.connect(func(): art.modulate = Color(1.15, 1.1, 0.95) if entry["can"] else Color(0.7, 0.7, 0.7))
+	tile.mouse_exited.connect(func(): art.modulate = Color.WHITE if entry["can"] else Color(0.6, 0.6, 0.6))
+	tile.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			Sfx.play("tab")
+			show.call(entry)
+			if event.double_click and entry["can"]:
+				(entry["buy"] as Callable).call())
+	return tile
+
+
+# 右：名前（格の色）／格・種類／強さ／効果の文／フレーバー／線の下に傭兵ごとの変化／「買う 値段」
+static func _fill_info(camp: Control, panel: Control, entry: Dictionary) -> void:
+	for child in panel.get_children():
+		panel.remove_child(child)
+		child.queue_free()
+	var column:= VBoxContainer.new()
+	column.add_theme_constant_override("separation", 6)
+	column.size = Vector2(PANEL_W, panel.size.y - 80)
+	panel.add_child(column)
+	var title:= OptionsScreen._text(String(entry["name"]), 26, entry["color"])
+	UI.use_title_font(title)
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title.custom_minimum_size.x = PANEL_W
+	column.add_child(title)
+	if String(entry.get("kind_line", "")) != "":
+		column.add_child(OptionsScreen._text(String(entry["kind_line"]), 16, DIM))
+	if String(entry.get("power", "")) != "":
+		var power:= Icons.rich_label(String(entry["power"]), 20, INK, false)
+		power.custom_minimum_size = Vector2(PANEL_W, 28)
+		column.add_child(power)
+	var text:= Icons.rich_label(String(entry["text"]), 16, INK, false)
+	text.custom_minimum_size.x = PANEL_W
+	column.add_child(text)
+	if String(entry.get("flavor", "")) != "":
+		var flavor:= OptionsScreen._text(String(entry["flavor"]), 14, DIM)
+		flavor.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		flavor.custom_minimum_size.x = PANEL_W
+		flavor.max_lines_visible = 2
+		column.add_child(flavor)
+	var who: Array = entry.get("who", [])
+	if not who.is_empty():
+		var line:= Control.new()
+		line.custom_minimum_size = Vector2(PANEL_W, 8)
+		line.draw.connect(func(): line.draw_line(Vector2(0, 4), Vector2(PANEL_W, 4), GOLD_LINE, 1.0))
+		column.add_child(line)
+		for row in who.slice(0, 5):
+			var label:= Icons.rich_label(String(row[0]), 15, row[1], false)
+			label.custom_minimum_size = Vector2(PANEL_W, 22)
+			column.add_child(label)
+	# 下：「買う 値段」（金の線ではさむ）
+	var box:= Control.new()
+	box.position = Vector2(0, panel.size.y - 66)
+	box.size = Vector2(PANEL_W, 62)
+	box.draw.connect(func():
+		box.draw_line(Vector2(0, 2), Vector2(PANEL_W, 2), GOLD_LINE, 1.5)
+		box.draw_line(Vector2(0, 60), Vector2(PANEL_W, 60), GOLD_LINE, 1.5))
+	panel.add_child(box)
+	var price: int = entry["price"]
+	var verb:= OptionsScreen._link(L.t("camp.shop.buy_n", { "n": price }), 26, INK if entry["can"] else DIM, null)
+	verb.name = "ShopBuy"
+	UI.use_title_font(verb)
+	verb.custom_minimum_size = Vector2(PANEL_W, 56)
+	verb.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	verb.position = Vector2(0, 3)
+	verb.disabled = not entry["can"]
+	verb.tooltip_text = String(entry.get("why", ""))
+	if price > Run.gold:
+		verb.add_theme_color_override("font_color", DEBT)
+	verb.pressed.connect(func(): (entry["buy"] as Callable).call())
+	box.add_child(verb)
+	if entry.has("pilfer"):
+		var lift:= OptionsScreen._link(L.t("camp.store.pilfer"), 16, Color(0.8, 0.6, 1.0), null)
+		OptionsScreen._box(lift)
+		lift.tooltip_text = L.t("camp.store.pilfer_tip_wanted" if Market.pilfer_wanted_next() else "camp.store.pilfer_tip", { "towns": Market.WANTED_TOWNS })
+		lift.position = Vector2(0, panel.size.y - 104)
+		lift.pressed.connect(entry["pilfer"])
+		panel.add_child(lift)
+
+
+# ---------------------------------------------------------------- 品の一覧
+
+static func _chip_art(maker: Callable) -> Callable:
+	return func(size: int) -> Control:
+		var made: Control = maker.call(size)
+		made.custom_minimum_size = Vector2(size, size)
+		made.size = Vector2(size, size)
+		return made
+
+
+static func _texture_art(texture: Texture2D) -> Callable:
+	return func(size: int) -> Control:
+		var art:= TextureRect.new()
+		art.texture = texture
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art.size = Vector2(size, size)
+		return art
+
+
+# 古い作りの行（交易品・道具・道具袋・くず）を見えない所で作って、その「買う」ボタンを押す
+static func _legacy_buy(camp: Control, make_row: Callable) -> Callable:
+	return func():
+		var holder:= VBoxContainer.new()
+		holder.visible = false
+		camp.add_child(holder)
+		make_row.call(holder)
+		var buttons: Array = holder.find_children("*", "Button", true, false)
+		if not buttons.is_empty():
+			(buttons[0] as Button).pressed.emit()
+		if is_instance_valid(holder):
+			holder.queue_free()
+
+
+static func _shelves(camp: Control) -> Array:
+	var town: Dictionary = Market.shop_node()
+	var no_buy: bool = Vows.active("no_buy")
+	var gear: Array = []
+	var fits: Array = []
+	var misc: Array = []
+	for kind in [Market.GEAR, Market.FITTING, Market.SUPPLY]:
+		var goods: Array = Market.shelf(kind)
+		for i in goods.size():
+			var id: String = goods[i]
+			if id == "":
+				continue
+			var price: int = Market.buy_price(kind, i)
+			var grade: String = Market.grade_of(kind, id)
+			var entry:= {
+				"key": "%s_%d" % [kind, i], "name": Market.name_of(kind, id), "color": Grades.color(grade),
+				"price": price, "sale": Market.on_sale(town, kind, i), "can": Run.can_afford(price) and not no_buy,
+				"text": Market.text_of(kind, id), "why": L.t("camp.store.cant_buy") if no_buy else "",
+			}
+			var index: int = i
+			var kind_name: String = kind
+			if kind == Market.GEAR:
+				entry["art"] = _texture_art(Equipment.icon(id))
+				entry["tag"] = _gear_tag(id)
+				entry["kind_line"] = "%s　%s" % [Grades.grade_name(grade), _gear_kind(id)]
+				var is_armor: bool = Equipment.ITEMS[id]["slot"] == Equipment.ARMOR
+				entry["power"] = _gear_power(id) if is_armor else ""
+				var extra: String = Equipment.describe(id).get_slice("\n", 1) if Equipment.describe(id).contains("\n") else ""
+				entry["text"] = extra if is_armor else (Equipment.short_effect(id).replace("　", " ") + ("\n" + extra if extra != "" else ""))
+				entry["flavor"] = Equipment.flavor(id)
+				entry["who"] = _gear_who(id)
+				entry["buy"] = func(): camp._ask_buy_gear(index)
+				gear.append(entry)
+			elif kind == Market.FITTING:
+				entry["art"] = _chip_art(func(size: int): return Fittings.chip(id, size))
+				entry["tag"] = L.t("camp.shop.tag_fitting")
+				entry["kind_line"] = Grades.grade_name(grade) + "　" + L.t("camp.shop.tag_fitting")
+				entry["buy"] = func(): camp._buy_in_store(kind_name, index)
+				fits.append(entry)
+			else:
+				entry["art"] = _chip_art(func(size: int): return Supplies.chip(id, size))
+				entry["tag"] = L.t("camp.shop.tag_supply")
+				entry["kind_line"] = L.t("camp.shop.tag_supply")
+				entry["buy"] = func(): camp._buy_in_store(kind_name, index)
+				misc.append(entry)
+			if Market.can_pilfer(kind, i):
+				entry["pilfer"] = func(): camp._pilfer_in_store(kind_name, index)
+	var good: String = Trade.local_good(town)
+	if good != "":
+		var trade_price: int = Trade.buy_price(town)
+		var block: String = Trade.buy_block()
+		misc.append({ "key": "trade", "name": Trade.good_name(good), "color": Trade.COLOR, "price": trade_price, "can": block == "",
+			"text": Trade.text(good), "why": block, "tag": L.t("camp.shop.tag_trade"), "kind_line": L.t("camp.shop.tag_trade"),
+			"art": _chip_art(func(size: int): return Trade.chip(good, size)), "buy": func(): camp._buy_trade() })
+	for item_id in Consumables.ITEMS:
+		if not Consumables.town_stock(town).has(item_id):
+			continue
+		var item_price: int = Consumables.buy_price(item_id)
+		var item_block: String = Consumables.buy_block(item_id)
+		var item: String = item_id
+		misc.append({ "key": "item_" + item_id, "name": Consumables.item_name(item_id), "color": Consumables.COLOR, "price": item_price,
+			"can": item_block == "", "text": Consumables.text(item_id), "why": item_block, "tag": L.t("camp.shop.tag_item"),
+			"kind_line": L.t("camp.shop.tag_item"), "art": _chip_art(func(size: int): return Consumables.chip(item, size)),
+			"buy": _legacy_buy(camp, func(holder: Control): holder.add_child(camp._make_item_buy_row(item))) })
+	var pouch_shelf: Array = Pouch.town_shelf(town)
+	for k in pouch_shelf.size():
+		var pid: String = pouch_shelf[k]
+		var pouch_price: int = Pouch.buy_price(pid)
+		var pouch_block: String = Pouch.buy_block(town, k)
+		var pouch_index: int = k
+		misc.append({ "key": "pouch_%d" % k, "name": Pouch.item_name(pid), "color": Pouch.color(pid), "price": pouch_price,
+			"can": pouch_block == "", "text": Pouch.text(pid), "why": pouch_block, "tag": L.t("camp.shop.tag_pouch"),
+			"kind_line": L.t("camp.shop.tag_pouch"), "art": _chip_art(func(size: int): return Pouch.chip(pid, size)),
+			"buy": _legacy_buy(camp, func(holder: Control): holder.add_child(camp._make_pouch_buy_row(town, pouch_index))) })
+	return [gear, fits, misc]
+
+
+static func _gear_tag(id: String) -> String:
+	if Equipment.ITEMS[id]["slot"] == Equipment.ARMOR:
+		var weight: String = Equipment.weight_name(id)
+		return "［%s］" % weight if weight != "" else ""
+	var line: String = Equipment.wield_line(id)
+	return "［%s］" % line if line != "" else ""
+
+
+static func _gear_kind(id: String) -> String:
+	if Equipment.ITEMS[id]["slot"] == Equipment.ARMOR:
+		var weight: String = Equipment.weight_name(id)
+		return L.t("camp.shop.armor_kind", { "weight": weight }) if weight != "" else Equipment.slot_name(Equipment.ARMOR)
+	return Equipment.slot_name(Equipment.WEAPON)
+
+
+# 強さの行：装甲は印＋数字
+static func _gear_power(id: String) -> String:
+	var item: Dictionary = Equipment.ITEMS[id]
+	if item["slot"] == Equipment.ARMOR:
+		return "[img=22]%s[/img] %d" % [Icons.texture("armor").resource_path, int(item.get("armor", 0))]
+	return Equipment.short_effect(id).replace("　", " ")
+
+
+# 付けられる傭兵ごとの変化（良くなる人は緑、変わらない人はうすく）
+static func _gear_who(id: String) -> Array:
+	var rows: Array = []
+	var camp_script = load("res://scripts/camp.gd")
+	for merc: Merc in load("res://scripts/battle.gd").party:
+		if merc.is_dead() or merc.escort or not merc.can_equip(id):
+			continue
+		var gain: int = camp_script.gear_gain(merc, id)
+		var key: String = camp_script.gear_key(id)
+		var old: String = merc.slot_item(Equipment.ITEMS[id]["slot"])
+		var text: String = "%s　%s → %s" % [merc.called(), camp_script.gear_value_text(old, key), L.t("camp.buy.short_%s" % key, { "n": Equipment.stat(id, key) })]
+		rows.append([text, GREEN if gain > 0 else DIM])
+	return rows

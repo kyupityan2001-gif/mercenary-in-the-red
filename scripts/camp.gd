@@ -8587,7 +8587,10 @@ func _refresh_store() -> void:
 	store_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	store_info.add_theme_color_override("font_color", GOLD_COLOR)
 	if store_tab == "buy":
-		_fill_store_buy(town)
+		if town_place_ui():
+			ShopView.fill(self)
+		else:
+			_fill_store_buy(town)
 	elif store_tab == "tavern":
 		if town_place_ui():
 			TavernView.fill(self)
@@ -8672,7 +8675,7 @@ func _town_place_frame(old_tabs: Control, old_head: Control) -> void:
 	store_info.tooltip_text = ""
 	if store_guide_slot != null and is_instance_valid(store_guide_slot):
 		store_guide_slot.hide()
-	store_bottom.visible = store_tab in ["buy", "sell"]
+	store_bottom.visible = store_tab == "sell"
 	if store_header != null and is_instance_valid(store_header):
 		store_overlay.get_child(0).add_theme_constant_override("margin_top", 56)
 	var row:= HBoxContainer.new()

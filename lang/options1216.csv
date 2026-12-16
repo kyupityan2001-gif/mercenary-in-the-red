@@ -134,3 +134,12 @@ camp.street.shop,"店",Shop
 camp.tavern.notable_tag,"名のある傭兵",Renowned Merc
 camp.tavern.wage_n,"日当 {n}",Wage {n}
 camp.tavern.hire_n,"雇う　{n}",Hire  {n}
+camp.shop.keeper,"店の主人",Shopkeeper
+camp.shop.keeper_lines,"今日は鎧が安いよ。継ぎ当てだがね、穴よりはましさ。|見ていきな。値切りは聞かないがね。|赤字の団にも売るさ。払えるうちはね。|仕込みは早いもん勝ちだよ。|いい刃が入ったよ。前の持ち主？　聞かないほうがいい。","Armor's cheap today. Patched, but better than holes.|Take a look. No haggling, mind.|I'll sell to a company in the red. While it can pay.|Fittings go fast. First come, first served.|Got a fine blade in. The last owner? Better not ask."
+camp.shop.buy_n,"買う　{n}",Buy  {n}
+camp.shop.tag_fitting,"仕込み",Fitting
+camp.shop.tag_supply,"備品",Supply
+camp.shop.tag_trade,"交易品",Trade Good
+camp.shop.tag_item,"道具",Item
+camp.shop.tag_pouch,"道具袋",Pouch
+camp.shop.armor_kind,"{weight}の鎧",{weight} Armor
