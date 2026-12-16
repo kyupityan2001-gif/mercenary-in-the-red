@@ -49,6 +49,10 @@ def mk(sel,out):
     for i,(ic,nm,sk) in enumerate(r3): node(cols[i],Y[3],ic,nm,sk,'far')
     # right detail
     X=1260
+    sh=p.sh
+    dk=Image.new('RGBA',im.size,(0,0,0,0)); dd2=ImageDraw.Draw(dk)
+    for xx in range(1180,1768): dd2.line((xx,250,xx,1032),fill=(10,9,11,int(min(1,(xx-1180)/60)*170)))
+    im.alpha_composite(dk)
     ImageDraw.Draw(im).line((1225,300,1225,1010),fill=(226,184,84,90),width=1)
     if sel=='town':
         p.icon(I+'map_town.png',X,312,56); sh((X+70,312),'酒蔵の町',f(42,MIN),W)
@@ -60,25 +64,25 @@ def mk(sel,out):
         sh((X,746),'「酒蔵の町じゃ、樽が人より多い。」',f(21,R),DIM)
         p.band(X,1740,860,'ここへ向かう'); p.band(X,1740,950,'休息地に戻る')
     elif sel=='fight':
+        sh=p.sh
         p.icon(I+'map_skirmish.png',X,312,56); sh((X+70,312),'人間の兵士',f(42,MIN),W)
-        w=sh((X,384),'戦闘　1マス先',f(22,R),DIM)
-        for k in range(2): p.icon(I+'skull.png',X+w+14+k*26,386,22)
-        ImageDraw.Draw(im).line((X,424,1740,424),fill=(226,184,84,90),width=1)
-        O2=Image.open('/mnt/user-data/uploads/5d0e723f-image.png').convert('RGBA')
+        w=sh((X,384),'戦闘　1マス先',f(24,R),(200,195,185))
+        for k in range(2): p.icon(I+'skull.png',X+w+14+k*28,386,24)
+        ImageDraw.Draw(im).line((X,428,1740,428),fill=(226,184,84,120),width=1)
         EN=[('watchman.png','夜警',23,2),('watchman.png','夜警',23,2),('hunter.png','狩人',19,1)]
         for k,(fn,nm,hp,ar) in enumerate(EN):
-            cx=X+75+k*160
-            fig=Image.open(IM+fn).convert('RGBA').resize((126,151),Image.LANCZOS); im.alpha_composite(fig,(cx-63,446))
-            sh((cx,604),nm,f(24),W,anchor='ma'); sh((cx,636),'★',f(18),GOLD,anchor='ma')
-            hs=f'{hp}'; tw=ImageDraw.Draw(im).textlength(hs,font=f(22))+ImageDraw.Draw(im).textlength(str(ar),font=f(22))+80; x0=cx-tw/2
-            im.alpha_composite(O2.crop((1366,484,1392,510)).resize((24,24)),(int(x0),666)); sh((x0+28,662),hs,f(22),W)
-            p.icon(IM+'icons/armor.png',x0+40+ImageDraw.Draw(im).textlength(hs,font=f(22)),664,24); sh((x0+68+ImageDraw.Draw(im).textlength(hs,font=f(22)),662),str(ar),f(22),W)
-        ImageDraw.Draw(im).line((X,712,1740,712),fill=(226,184,84,90),width=1)
-        p.price(X,726,48,26,GOLD); p.icon(I+'merit.png',X+110,728,30); sh((X+146,724),'3',f(28),W)
-        sh((X,772),'装備が出やすい',f(22,R),W)
-        w=sh((X,806),'落とす物',f(22,R),DIM); p.icon(I+'tr_scrap.png',X+w+12,804,28); p.icon(I+'tr_wheat.png' if __import__('os').path.exists(I+'tr_wheat.png') else I+'tr_herb.png',X+w+46,804,28)
-        p.icon(I+'skull.png',X,840,22); sh((X+30,836),'群れが多い',f(22,R),(150,190,230))
-        p.band(X,1740,880,'ここへ向かう'); p.band(X,1740,960,'休息地に戻る')
+            cx=X+80+k*160
+            fig=Image.open(IM+fn).convert('RGBA').resize((110,132),Image.LANCZOS); im.alpha_composite(fig,(cx-55,440))
+            sh((cx,578),nm,f(26),W,anchor='ma'); sh((cx,610),'★',f(18),GOLD,anchor='ma')
+            dd=ImageDraw.Draw(im); hs=str(hp); tw=dd.textlength(hs,font=f(24)); tot=26+tw+14+26+dd.textlength(str(ar),font=f(24)); x0=cx-tot/2
+            dd.text((x0,636),'♥',font=f(24),fill=(220,60,60)); sh((x0+26,634),hs,f(24),W)
+            p.icon(IM+'icons/armor.png',x0+26+tw+12,638,24); sh((x0+26+tw+40,634),str(ar),f(24),W)
+        ImageDraw.Draw(im).line((X,684,1740,684),fill=(226,184,84,120),width=1)
+        p.price(X,700,48,28,GOLD); p.icon(I+'merit.png',X+120,702,32); sh((X+160,698),'3',f(30),W)
+        sh((X,752),'装備が出やすい',f(26),W)
+        w=sh((X,796),'落とす物',f(26),W); p.icon(I+'tr_scrap.png',X+w+14,794,34); p.icon(I+'tr_herb.png',X+w+56,794,34)
+        p.icon(I+'skull.png',X,842,28); sh((X+38,838),'群れが多い',f(26),(160,200,240))
+        p.band(X,1740,890,'ここへ向かう'); p.band(X,1740,966,'休息地に戻る')
     else:
         p.icon(I+'map_rest.png',X,312,56); sh((X+70,312),'休息地',f(42,MIN),W)
         sh((X,384),'今ここ　6つから2つ選ぶ',f(22,R),GOLD)
