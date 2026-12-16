@@ -49,7 +49,14 @@ def sell():
     I=IM
     rows=[(560,[(I+'items/mail.png',22,None,GR,'鎖帷子','［中］'),(I+'items/ar_rusty_mail.png',5,None,W,'錆びた鎖鎧','［重］')])]
     goods(p,rows,(0,0))
-    sh((X,420),'鎖帷子',f(34),GR); sh((X,470),'中の鎧',f(22,R),DIM); p.icon(IM+'icons/armor.png',X,512,36); sh((X+46,512),'28',f(28),W)
+    sh((X,410),'鎖帷子',f(34),GR)
+    sh((X,458),'並　中の鎧',f(22,R),DIM)
+    p.icon(IM+'icons/armor.png',X,500,36); sh((X+46,500),'28',f(28),W)
+    sh((X,542),'山札を混ぜ直すたびに 疲労 +1',f(24,R),W)
+    sh((X,590),'欲しいもの　高く売れる',f(22),GOLD)
+    ImageDraw.Draw(p.im).line((X,640,1740,640),fill=(226,184,84,90),width=1)
+    sh((X,654),'荷物の中',f(22,R),DIM)
+    sh((X,688),'ヴィガントが付けると',f(22,R),W); sh((1740,688),'0 → 28',f(22),GR,anchor='ra'); p.icon(IM+'icons/armor.png',1640,688,26)
     p.band(X,1740,800,''); sh((X+110,808),'売る',f(36),W,anchor='ma'); p.price(X+230,810,22,30,GOLD)
     p.back()
     p.im.convert('RGB').save('/tmp/mk/town/町_店_売る.png')
