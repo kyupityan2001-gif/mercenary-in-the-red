@@ -214,3 +214,153 @@ static func fill_dojo(camp: Control) -> void:
 		learn.reset_size()
 		learn.position = Vector2(x + card_w / 2 - learn.size.x / 2, 60 + CardView.SIZE.y * ratio)
 	_speaker(canvas, TEACHER, L.t("camp.dojo.teacher"), L.t("camp.dojo.teacher_line"))
+
+
+# ---------------------------------------------------------------- 鍛冶屋
+# 左：荷物の装備を等級の段で（3つ以上ある段は金の枠）。まん中：金床と材料の丸3つ。右：「鍛え直す」「合わせる」
+
+static func fill_smith(camp: Control) -> void:
+	var canvas:= _canvas(camp, "SmithCanvas")
+	var w: float = canvas.custom_minimum_size.x
+	var h: float = canvas.custom_minimum_size.y
+	var keys: Array = SmithyView.picked_keys(camp)
+	var picked: Array = Smithy.entries(keys)
+	var all: Array = Smithy.materials()
+	if all.is_empty():
+		var none:= OptionsScreen._text(L.t("smithy.none"), 17, DIM)
+		none.position = Vector2(10, 10)
+		canvas.add_child(none)
+	var y:= 0.0
+	var tile:= 72.0
+	for grade in SmithyView.GRADE_ROWS:
+		var group: Array = all.filter(func(one): return one["grade"] == grade)
+		if group.is_empty():
+			continue
+		var ready: bool = group.size() >= Smithy.NEED
+		var head:= HBoxContainer.new()
+		head.add_theme_constant_override("separation", 20)
+		head.position = Vector2(4, y)
+		canvas.add_child(head)
+		var grade_label:= OptionsScreen._text(Grades.grade_name(grade), 20, Grades.color(grade))
+		UI.use_title_font(grade_label)
+		head.add_child(grade_label)
+		head.add_child(OptionsScreen._text(L.t("camp.smith.ready") if ready else "%d / %d" % [group.size(), Smithy.NEED], 17, GOLD if ready else DIM))
+		y += 32
+		var x:= 4.0
+		for one in group:
+			if x + tile > w * 0.5:
+				x = 4.0
+				y += tile + 10
+			var chosen: bool = one["key"] in keys
+			var cell:= _smith_tile(camp, one, tile, ready, chosen)
+			cell.position = Vector2(x, y)
+			canvas.add_child(cell)
+			x += tile + 12
+		y += tile + 18
+	# まん中：金床と丸3つ
+	var mid: float = w * 0.62
+	var anvil:= TextureRect.new()
+	anvil.texture = load("res://images/icons/master_anvil.png")
+	anvil.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	anvil.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	anvil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	anvil.position = Vector2(mid - 90, 40)
+	anvil.size = Vector2(180, 150)
+	canvas.add_child(anvil)
+	for k in Smithy.NEED:
+		var c:= Vector2(mid - 110 + k * 110, 250)
+		var ring:= Control.new()
+		ring.position = c - Vector2(42, 42)
+		ring.size = Vector2(84, 84)
+		var filled: bool = k < picked.size()
+		ring.draw.connect(func():
+			ring.draw_circle(Vector2(42, 42), 40, Color(0.08, 0.06, 0.05, 0.85))
+			ring.draw_arc(Vector2(42, 42), 40, 0, TAU, 40, GOLD if filled else Color(INK.r, INK.g, INK.b, 0.35), 2.5, true))
+		canvas.add_child(ring)
+		if filled:
+			var one: Dictionary = picked[k]
+			var icon:= TextureRect.new()
+			icon.texture = Equipment.icon(one["id"])
+			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			icon.position = Vector2(14, 14)
+			icon.size = Vector2(56, 56)
+			icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			ring.add_child(icon)
+			ring.mouse_filter = Control.MOUSE_FILTER_STOP
+			ring.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			ring.tooltip_text = Equipment.item_name(one["id"])
+			var key: String = one["key"]
+			ring.gui_input.connect(func(event: InputEvent):
+				if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+					SmithyView.toggle(camp, key))
+	var count:= OptionsScreen._text("%d / %d" % [picked.size(), Smithy.NEED], 22, GOLD if picked.size() >= Smithy.NEED else INK)
+	count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	count.position = Vector2(mid - 60, 300)
+	count.size = Vector2(120, 30)
+	canvas.add_child(count)
+	# 右：2つの仕方
+	var family: String = SmithyView.chosen_family(camp, picked)
+	var bx: float = w - 300.0
+	var by:= 60.0
+	for mode in Smithy.MODES:
+		var reason: String = Smithy.block_reason(mode, keys, load("res://scripts/battle.gd").party, family if mode == Smithy.REFORGE else "")
+		var ok: bool = reason == ""
+		var button:= _verb(canvas, L.t("smithy.%s.button" % mode), SmithyView.ask.bind(camp, mode), ok, Vector2(bx, by))
+		button.name = "Smith_" + mode
+		if ok:
+			button.add_theme_color_override("font_color", GOLD)
+			var lit: Control = button.get_parent()
+			lit.draw.connect(func(): lit.draw_rect(Rect2(0, 4, 280, 54), Color(1, 0.78, 0.3, 0.16)))
+		button.tooltip_text = (Smithy.plan_line(mode, keys, load("res://scripts/battle.gd").party, family) + "\n" if picked.size() >= Smithy.NEED else "") + L.t("smithy.%s.sub" % mode) + ("\n" + reason if reason != "" and picked.size() >= Smithy.NEED else "")
+		var sub:= OptionsScreen._text(L.t("camp.smith.%s_line" % mode), 15, DIM)
+		sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		sub.position = Vector2(bx, by + 66)
+		sub.size = Vector2(280, 22)
+		canvas.add_child(sub)
+		by += 130
+	# 武器と防具がまざった時だけ：鍛え直す種類を選ぶ
+	var counts: Dictionary = Smithy.family_counts(picked)
+	if picked.size() >= Smithy.NEED and counts.size() > 1:
+		var row:= HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		row.position = Vector2(bx, by)
+		canvas.add_child(row)
+		for one_family in counts:
+			var pick:= OptionsScreen._link(L.t("smithy.family_button", { "family": Smithy.family_name(one_family), "n": counts[one_family] }), 14, GOLD if one_family == family else INK, null)
+			OptionsScreen._box(pick, 8)
+			pick.pressed.connect(SmithyView.pick_family.bind(camp, one_family))
+			row.add_child(pick)
+
+
+static func _smith_tile(camp: Control, one: Dictionary, size: float, ready: bool, chosen: bool) -> Control:
+	var cell:= Control.new()
+	cell.size = Vector2(size, size)
+	cell.mouse_filter = Control.MOUSE_FILTER_STOP
+	cell.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	cell.tooltip_text = Equipment.item_name(one["id"]) + "\n" + Equipment.describe(one["id"]) + ("\n" + L.t("camp.shop.worn_by", { "name": String(one.get("merc_name", "")) }) if one.get("where", "") != "stash" and String(one.get("merc_name", "")) != "" else "")
+	cell.draw.connect(func():
+		var box:= StyleBoxFlat.new()
+		box.bg_color = Color(0.1, 0.09, 0.1, 0.9)
+		box.border_color = GOLD if ready else Color(0.5, 0.5, 0.55)
+		box.set_border_width_all(2)
+		box.set_corner_radius_all(6)
+		if ready:
+			box.shadow_color = Color(1, 0.8, 0.3, 0.35)
+			box.shadow_size = 6
+		cell.draw_style_box(box, Rect2(Vector2.ZERO, cell.size)))
+	var icon:= TextureRect.new()
+	icon.texture = Equipment.icon(one["id"])
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.position = Vector2(8, 8)
+	icon.size = Vector2(size - 16, size - 16)
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if chosen:
+		icon.modulate = Color(0.4, 0.4, 0.4)
+	cell.add_child(icon)
+	var key: String = one["key"]
+	cell.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			SmithyView.toggle(camp, key))
+	return cell

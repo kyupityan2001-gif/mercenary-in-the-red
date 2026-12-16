@@ -8607,7 +8607,10 @@ func _refresh_store() -> void:
 		else:
 			_fill_store_dojo()
 	elif store_tab == "smith":
-		SmithyView.fill(self)
+		if town_place_ui():
+			TownRooms.fill_smith(self)
+		else:
+			SmithyView.fill(self)
 	elif town_place_ui():
 		ShopView.fill(self, true)
 	else:

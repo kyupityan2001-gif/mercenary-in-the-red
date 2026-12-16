@@ -157,3 +157,6 @@ camp.heal.doctor_debt,"赤字の団からは、2割増しでもらうよ。",For
 camp.dojo.left,"残り {n}",Left {n}
 camp.dojo.teacher,"修練場の教官",Drill Master
 camp.dojo.teacher_line,"一度に覚えられるのは、二つまでだ。欲張るやつから、剣を落とす。",Two at a time. The greedy ones drop their swords first.
+camp.smith.ready,"3 そろった",Set of 3
+camp.smith.reforge_line,"同じ等級の装備になる",Becomes gear of the same grade
+camp.smith.combine_line,"1つ上の等級の装備になる",Becomes gear one grade higher
