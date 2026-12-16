@@ -249,9 +249,7 @@ func _lord_text(tag: Panel, offer: Dictionary, width: float) -> void:
 			lines.append(_c(GRAY_INK, L.t("ui2.lord.traits", { "traits": Traits.names(merc.traits) })))
 	if offer.has("item"):
 		lines.append(_img(Equipment.icon(offer["item"]), 26) + L.t("ui2.lord.item", { "name": _c(BLUE_INK, Equipment.item_name(offer["item"])) }))
-		var effects:= L.t("item.sep.list").join(Equipment.effects(offer["item"]))
-		if effects != "":
-			lines.append(effects)
+		lines.append(_gear_line(String(offer["item"])))
 	if offer.has("target"):
 		lines.append(_img(Icons.texture("merit")) + L.t("provision.merit", { "name": MercTypes.shown_name(offer["target"].display_name), "job": offer["target"].job_name, "n": info["merit"] }))
 	if info.has("max_hp"):
@@ -386,3 +384,23 @@ func _decide(i: int) -> void:
 		camp.choose_provision(i)
 	if layer != null:
 		layer.queue_free()
+
+
+# 支度の装備は短く：鎧なら「中鎧・(装甲の絵)装甲28」だけ。ほかは、持てる系統と疲労の話を省く
+static func _gear_line(id: String) -> String:
+	var item: Dictionary = Equipment.ITEMS[id]
+	if item.has("armor"):
+		var head:= L.t("ui2.lord.armor_weight", { "w": Equipment.weight_name(id) }) if Equipment.weight(id) != "" else ""
+		return head + _img(Icons.texture("armor")) + L.t("item.fx.armor", { "n": item["armor"] })
+	var skip: Array = []
+	if Equipment.wield_line(id) != "":
+		skip.append(Equipment.wield_block_text(id))
+	if Equipment.weight(id) != "":
+		skip.append(L.t("item.fx.weight", { "w": Equipment.weight_name(id), "who": Equipment.weight_block_text(id) }))
+	if int(item.get("fatigue", 0)) > 0:
+		skip.append(L.tn("item.fx.fatigue", item["fatigue"]))
+	var kept: Array = []
+	for part in Equipment.effects(id):
+		if not part in skip:
+			kept.append(part)
+	return L.t("item.sep.list").join(PackedStringArray(kept))
