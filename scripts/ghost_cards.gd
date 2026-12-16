@@ -541,12 +541,19 @@ func discard(enemy: Object) -> void:
 		_update_counts())
 
 
+static var game_theme: Theme = null
+
+
 func _face_card(play: Dictionary, tier: int) -> Control:
 	var card:= _card_of(play)
 	if card != null:
 		# 札の攻撃の数字は、予告の数字と同じ（筋力・仕込みなどを入れた数字）
 		var shown: int = battle.ghost_card_number(play) if battle != null and battle.has_method("ghost_card_number") else -1
 		var small:= CardView.make_small(card, tier, BIG_RATIO, shown)
+		# どこに置かれても（予告の詳しい画面など）、手札の札と同じゲームの字で
+		if game_theme == null:
+			game_theme = UI.make_theme()
+		small.theme = game_theme
 		small.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		small.size = CardView.SIZE * BIG_RATIO
 		return small
