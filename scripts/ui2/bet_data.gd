@@ -462,6 +462,27 @@ static func opponents() -> Array:
 	return shown
 
 
+# 相手の格（配当の倍率にも使う）：相手の稼いだ額と、自分の今回の稼ぎを比べる。
+# 差が「幅」（bet.rank_band：自分の稼ぎの rank_band_percent%、少なくとも rank_band_min 金）以上なら格上／格下、
+# 幅の 1/3 を超えればやや格上／やや格下、それより近ければ同格
+static func rank_against(mine: int, theirs: int) -> String:
+	var band:= maxf(float(cfg("rank_band_min", 100)), mine * float(cfg("rank_band_percent", 30)) / 100.0)
+	var diff:= float(theirs - mine)
+	if diff <= -band:
+		return "weak"
+	if diff < -band / 3.0:
+		return "slightly_weak"
+	if diff <= band / 3.0:
+		return "even"
+	if diff < band:
+		return "slightly_strong"
+	return "strong"
+
+
+static func earned_now() -> int:
+	return int(run().get("earned", 0))
+
+
 # 三択の相手：仮の対戦相手（MockTeams、指示文 5-4）から、弱め・五分・強めを1つずつ。勝ち数と試合の数を種にする。
 # 数が足りないうちは、同じ団が何度出てもよい。王者の盾は三択には出さない（ランキング1位の仮想の相手）。
 static func mock_offers() -> Array:
@@ -476,12 +497,12 @@ static func mock_offers() -> Array:
 	var groups:= [["weak", "slightly_weak"], ["even"], ["slightly_strong", "strong"]]
 	var offers: Array = []
 	for group in groups:
-		var pool: Array = teams.filter(func(view): return String(view["strength"]) in group)
+		var pool: Array = teams.filter(func(view): return rank_against(earned_now(), int(view.get("earned", 0))) in group)
 		if pool.is_empty():
 			pool = teams
 		var view: Dictionary = pool[rng.randi_range(0, pool.size() - 1)]
-		offers.append({ "team": view["name"], "owner": view["owner"], "hitokoto": view["hitokoto"], "strength": view["strength"],
-			"difficulty": view["difficulty"], "members": view["members"].map(func(m): return String(m["type_id"])), "mock_id": view["id"] })
+		offers.append({ "team": view["name"], "owner": view["owner"], "hitokoto": view["hitokoto"], "strength": rank_against(earned_now(), int(view.get("earned", 0))),
+			"earned": int(view.get("earned", 0)), "difficulty": view["difficulty"], "members": view["members"].map(func(m): return String(m["type_id"])), "mock_id": view["id"] })
 	return offers
 
 
@@ -492,22 +513,22 @@ static func _net_offers() -> Array:
 	var teams:= Net.pool_teams()
 	if teams.size() < 3:
 		return []
-	var mine:= Net.power_of(team(String(run().get("team", ""))))
+	var mine:= earned_now()
 	var rng:= RandomNumberGenerator.new()
 	rng.seed = hash([wins(), run().get("results", []).size(), String(run().get("team", "")), "net"])
 	var groups:= [["weak", "slightly_weak"], ["even"], ["slightly_strong", "strong"]]
 	var offers: Array = []
 	var used: Array = []
 	for group in groups:
-		var pool: Array = teams.filter(func(view): return Net.strength_against(mine, Net.power_of(view)) in group and view["id"] not in used)
+		var pool: Array = teams.filter(func(view): return rank_against(mine, int(view.get("earned", 0))) in group and view["id"] not in used)
 		if pool.is_empty():
 			pool = teams.filter(func(view): return view["id"] not in used)
 		if pool.is_empty():
 			pool = teams
 		var view: Dictionary = pool[rng.randi_range(0, pool.size() - 1)]
 		used.append(view["id"])
-		offers.append({ "team": view["name"], "owner": view["owner"], "hitokoto": view["hitokoto"], "strength": Net.strength_against(mine, Net.power_of(view)),
-			"difficulty": view["difficulty"], "members": view["members"].map(func(m): return String(m["type_id"])), "mock_id": view["id"], "net": true })
+		offers.append({ "team": view["name"], "owner": view["owner"], "hitokoto": view["hitokoto"], "strength": rank_against(mine, int(view.get("earned", 0))),
+			"earned": int(view.get("earned", 0)), "difficulty": view["difficulty"], "members": view["members"].map(func(m): return String(m["type_id"])), "mock_id": view["id"], "net": true })
 	return offers
 
 

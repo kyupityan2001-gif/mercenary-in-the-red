@@ -1286,7 +1286,8 @@ func _build_opponent() -> void:
 		var opp: Dictionary = opps[i]
 		var keys: Array = opp.get("members", []).map(func(m): return UI2.portrait_key(String(m)))
 		var poster_data:= { "team": opp.get("team", ""), "owner": opp.get("owner", ""), "hitokoto": opp.get("hitokoto", ""),
-			"difficulty": opp.get("difficulty", 0), "strength": opp.get("strength", "even"), "keys": keys, "pay": opp.get("pay", 0), "rank": opp.get("rank_badge", "") }
+			"difficulty": opp.get("difficulty", 0), "strength": opp.get("strength", "even"), "keys": keys, "pay": opp.get("pay", 0), "rank": opp.get("rank_badge", ""),
+			"earned": opp.get("earned", 0) }
 		var poster:= _poster(board, poster_data, 30 + i * 296, 58, 262, 370, [-3.0, 1.5, -1.5][i % 3], i == chosen_offer, false)
 		UI2.hit_area(poster, 0, 0, 262, 370, func():
 			if chosen_offer != i:
@@ -1348,15 +1349,20 @@ func _poster(parent: Node, info: Dictionary, x: float, y: float, w: float, h: fl
 	UI2.add(node, word, 8, 82, w - 16, 22)
 	var keys: Array = info.get("keys", [])
 	_portrait_row(node, keys.slice(0, 6), w / 2.0, 116, 46 if keys.size() <= 4 else 38, 3)
-	UI2.add(node, UI2.label(L.t("ui2.bet.team_hardship"), 14, UI2.INK_DIM.darkened(0.2)), 20, 196, 120, 24)
-	UI2.add(node, UI2.label(str(info.get("difficulty", 0)), 18, UI2.INK, HORIZONTAL_ALIGNMENT_RIGHT), w - 80, 194, 60, 26)
+	UI2.add(node, UI2.label(L.t("ui2.bet.team_hardship"), 14, UI2.INK_DIM.darkened(0.2)), 20, 192, 120, 24)
+	UI2.add(node, UI2.label(str(info.get("difficulty", 0)), 18, UI2.INK, HORIZONTAL_ALIGNMENT_RIGHT), w - 80, 190, 60, 26)
+	var row_y:= 216.0
+	if info.has("earned"):
+		UI2.add(node, UI2.label(L.t("ui2.bet.their_earned"), 14, UI2.INK_DIM.darkened(0.2)), 20, row_y, 120, 24)
+		UI2.add(node, UI2.label(L.t("ui2.bet.gold_n", { "n": info["earned"] }), 18, UI2.INK, HORIZONTAL_ALIGNMENT_RIGHT), w - 130, row_y - 2, 110, 26)
+		row_y += 26.0
 	if info.has("pay"):
-		UI2.add(node, UI2.label(L.t("ui2.bet.payout"), 14, UI2.INK_DIM.darkened(0.2)), 20, 228, 120, 24)
+		UI2.add(node, UI2.label(L.t("ui2.bet.payout"), 14, UI2.INK_DIM.darkened(0.2)), 20, row_y, 120, 24)
 		var pay:= UI2.label(L.t("ui2.bet.gold_n", { "n": info["pay"] }), 22, Color("#a8781a"), HORIZONTAL_ALIGNMENT_RIGHT)
-		UI2.add(node, pay, w - 130, 222, 110, 32)
+		UI2.add(node, pay, w - 130, row_y - 6, 110, 32)
 	if String(info.get("rank", "")) != "":
 		var badge:= UI2.panel(Color("#e0b84a"), Color("#8a6a1a"), 1, 10)
-		UI2.add(node, badge, 26, 262, 110, 24)
+		UI2.add(node, badge, 26, 270, 110, 24)
 		UI2.add(badge, UI2.label(L.t("ui2.bet.rank_mark", { "text": info["rank"] }), 12, UI2.INK, HORIZONTAL_ALIGNMENT_CENTER), 0, 0, 110, 24)
 	var strength:= String(info.get("strength", "even"))
 	UI2.stamp(node, L.t("ui2.bet." + strength), UI2.STRENGTH_COLORS.get(strength, UI2.GOLD), w / 2.0, h - 54 if not small else h - 48, 136, 54, -10, 28)
@@ -1365,7 +1371,11 @@ func _poster(parent: Node, info: Dictionary, x: float, y: float, w: float, h: fl
 
 func _record_band() -> void:
 	var band:= _bottom_band()
-	UI2.add(band, UI2.label(L.t("ui2.bet.record"), 15, UI2.GOLD_TEXT), 16, 18, 80, 24)
+	UI2.add(band, UI2.label(L.t("ui2.bet.record"), 15, UI2.GOLD_TEXT), 16, 10, 80, 24)
+	# 今回の稼ぎ（相手の格は、これと相手の稼いだ額で決まる）
+	var earned_label:= UI2.label(L.t("ui2.bet.my_earned", { "n": BetData.earned_now() }), 12, UI2.CREAM_DIM)
+	earned_label.name = "EarnedNow"
+	UI2.add(band, earned_label, 16, 36, 84, 20)
 	var results: Array = BetData.run().get("results", [])
 	UI2.record_dots(band, 100, 14, results, int(BetData.cfg("win_cap", 12)), 40.0, 12.0)
 	UI2.add(band, UI2.label(L.t("ui2.bet.lives"), 13, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER), 592, 8, 60, 18)

@@ -21,7 +21,9 @@ CREATE TABLE IF NOT EXISTS teams (
   created INTEGER NOT NULL,
   reports INTEGER NOT NULL DEFAULT 0,
   hidden INTEGER NOT NULL DEFAULT 0,
-  deleted INTEGER NOT NULL DEFAULT 0
+  deleted INTEGER NOT NULL DEFAULT 0,
+  -- 賭け試合で稼いだ額（相手の格の目安）。前からある DB には migrations/001_earned.sql で足す
+  earned INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS teams_pick ON teams (game, hidden, deleted, power);
 CREATE INDEX IF NOT EXISTS teams_player ON teams (player_id, deleted);

@@ -134,6 +134,7 @@ static func refresh_pool(my_power: int) -> bool:
 		view["id"] = "n" + String(one.get("id", ""))
 		view["net_id"] = String(one.get("id", ""))
 		view["power"] = int(one.get("power", 0))
+		view["earned"] = int(one.get("earned", view.get("earned", 0)))
 		fresh[view["id"]] = view
 	if fresh.is_empty():
 		return false

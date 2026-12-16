@@ -62,9 +62,9 @@ ui2.bet.pick_opp,次の相手を選べ,Choose your next opponent
 ui2.bet.owner,団長：{name},Captain: {name}
 ui2.bet.team_hardship,団の難しさ,Company hardship
 ui2.bet.payout,配当,Payout
-ui2.bet.weak,よわい,Weak
-ui2.bet.even,ふつう,Even
-ui2.bet.strong,つよい,Strong
+ui2.bet.weak,格下,Outclassed
+ui2.bet.even,同格,Even
+ui2.bet.strong,格上,Above you
 ui2.bet.fight,この相手と戦う,Fight this opponent
 ui2.bet.record,星取り,Record
 ui2.bet.lives,残り,Left
@@ -151,8 +151,8 @@ ui2.bet.boon_none,（まだ無い）,(none yet)
 ui2.bet.left_n,あと {n}つ,{n} left
 ui2.bet.wake_guard,起き上がり,Recovering
 ui2.bet.wake_guard_tip,朦朧が解けたばかり。次の自分のターンが終わるまで、朦朧にならない（賭け試合だけ）。,"Just recovered from daze. Can't be dazed again until the end of its next turn (prize fights only)."
-ui2.bet.slightly_weak,すこしよわい,Slightly weak
-ui2.bet.slightly_strong,すこしつよい,Slightly strong
+ui2.bet.slightly_weak,やや格下,Slightly below
+ui2.bet.slightly_strong,やや格上,Slightly above
 ui2.bet.word_slightly_weak,やや分がいい,slightly in your favor
 ui2.bet.word_slightly_strong,やや分が悪い,slightly against you
 ui2.bet.line_bonus,12勝おめでとう！ 別に {gold}金 をどうぞ。,"Twelve wins, congratulations! Here is an extra {gold} gold."
@@ -446,3 +446,5 @@ ui2.bet.relic_sort_got,手に入れた順,Order found
 ui2.bet.relic_sort_grade,格の高い順,By grade
 ui2.bet.relic_sort_name,名前順,By name
 ui2.bet.boon_was,（{stat} {a} → {b}）,({stat} {a} → {b})
+ui2.bet.their_earned,稼いだ額,Earned
+ui2.bet.my_earned,稼ぎ {n}金,Earned {n}g

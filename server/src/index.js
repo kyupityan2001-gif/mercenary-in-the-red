@@ -106,9 +106,11 @@ async function uploadTeam(request, env, player) {
   if (Number(count?.n ?? 0) >= TEAMS_PER_PLAYER) return json({ error: "too_many" }, 400);
   const info = checked.info;
   const id = crypto.randomUUID();
+  // 賭け試合で稼いだ額（相手として出るときの格の目安）
+  const earned = clampInt(payload.team?.earned, 0, 20000, 0);
   await env.DB.prepare(
-    "INSERT INTO teams (id, player_id, name, owner, hitokoto, game, power, members, code, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-  ).bind(id, player.id, info.name, info.owner, info.hitokoto, info.game, info.power, info.members, code, nowSec()).run();
+    "INSERT INTO teams (id, player_id, name, owner, hitokoto, game, power, members, code, created, earned) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+  ).bind(id, player.id, info.name, info.owner, info.hitokoto, info.game, info.power, info.members, code, nowSec(), earned).run();
   return json({ id, power: info.power });
 }
 
@@ -144,7 +146,7 @@ async function opponents(url, env, player) {
   const power = clampInt(url.searchParams.get("power"), 0, 60, 15);
   const line = channel(url.searchParams.get("game"));
   const rows = await env.DB.prepare(
-    `SELECT id, name, owner, hitokoto, game, power, members, code FROM teams
+    `SELECT id, name, owner, hitokoto, game, power, members, code, earned FROM teams
      WHERE deleted = 0 AND hidden = 0 AND player_id != ? AND (? = '' OR ${CHANNEL_SQL("game")} = ?)
      ORDER BY ABS(power - ?) ASC, RANDOM() LIMIT ?`
   ).bind(player.id, line, line, power, n * 3).all();
