@@ -1064,7 +1064,7 @@ func _ready() -> void:
 	if full_cells > field_room and normal_cell < NORMAL_MIN_WIDTH:
 		compact = true
 	# 賭け試合・友人戦は、人数が多くても見本の並び（絵を大きく）のまま。幅だけ縮める
-	if contract.has("bet2"):
+	if bet_look():
 		compact = false
 
 	fence_width = FENCE_WIDTH if not compact else FENCE_COMPACT_WIDTH
@@ -16166,7 +16166,7 @@ func _build_ui() -> void:
 		var view:= _make_combatant_view(merc, false)
 		merc_views[merc] = view
 		view.clicked.connect(func(clicked_view): _act("_on_merc_clicked", [_ref(clicked_view)]))
-		if contract.has("bet2"):
+		if bet_look():
 			view.drag_started.connect(_drag_begin)
 			view.drag_moved.connect(_drag_move)
 			view.drag_ended.connect(_drag_end)
@@ -17148,7 +17148,7 @@ func _swap_lift() -> float:
 
 # 賭け試合・友人戦は HP が名前より上にあるので、入れ替えのボタンも HP の高さまで上げる
 func _stacked_bar_lift() -> float:
-	if not contract.has("bet2") or compact:
+	if not bet_look() or compact:
 		return 0.0
 	# 足もと（装甲のバーのすぐ上）の、傭兵と傭兵のあいだ
 	return float(CombatantView.stacked_info_height() + 16)
@@ -17174,7 +17174,7 @@ func _make_combatant_view(who: Combatant, show_intent: bool) -> CombatantView:
 	view.field_height = field_height_px
 	view.merc_reserve = merc_reserve_px
 	view.link_gap = view_gap
-	view.stacked = contract.has("bet2")
+	view.stacked = bet_look()
 	view.setup(who, show_intent, compact)
 
 	view.tooltip_requested.connect(_show_tooltip.bind(true))
@@ -19039,7 +19039,7 @@ func _refresh_ui() -> void:
 		view.shoulder = _shoulder_cut(mercs[i]) if not mercs[i].is_dead() else 0
 
 		# 賭け試合・友人戦（傭兵が詰めて並ぶ）では、持続の札は傭兵の足元でなく、手札の左の置き場にまとめる
-		view.lasting = lasting_of(mercs[i]) if not contract.has("bet2") else []
+		view.lasting = lasting_of(mercs[i]) if not bet_look() else []
 		view.lasting_stats = lasting_stats
 		view.refresh([], choosing_ally, i == 0)
 
@@ -19049,7 +19049,7 @@ func _refresh_ui() -> void:
 			view.set_skill_number(slot, skill_number_text(mercs[i], slot) if not Equipment.skill(mercs[i].slot_item(slot)).is_empty() else "")
 		view.refresh_spent(spent_marks(mercs[i]))
 		view.refresh_flee(flee_ready == mercs[i] and not battle_over and not input_locked and not enemy_phase)
-	if contract.has("bet2"):
+	if bet_look():
 		_refresh_lasting_tray()
 
 	if egg_view != null and is_instance_valid(egg_view):
@@ -19073,7 +19073,7 @@ func _refresh_ui() -> void:
 
 		var front_index:= mercs.size() - 2 - slot
 		# 賭け試合・友人戦は、傭兵をつかんで隣に重ねて入れ替える（ボタンは出さない）
-		if front_index + 1 < living_mercs.size() and not contract.has("bet2"):
+		if front_index + 1 < living_mercs.size() and not bet_look():
 			cell.add_child(_make_swap_button(front_index))
 
 	_refresh_fences()
@@ -27655,9 +27655,15 @@ var merc_drag_cost: Label
 
 
 
+# 賭け試合と同じ見た目（大きな絵・名前と HP の並び・つかんで入れ替え・持続の札の置き場）。
+# 新しい画面の版では、遠征の戦闘もこの見た目にする（相手の手札などは賭け試合だけ）
+func bet_look() -> bool:
+	return contract.has("bet2") or Admin.new_ui()
+
+
 func merc_drag_allowed() -> bool:
 	# 賭け試合・友人戦（並んだ傭兵の絵をつかんで動かす新しい入れ替え：_drag_begin）では、古い入れ替えは使わない
-	if contract.has("bet2"):
+	if bet_look():
 		return false
 	return not battle_over and not input_locked and not enemy_phase and not picking_now() and discard_pending <= 0 \
 		and not (boss_intro != null and is_instance_valid(boss_intro)) and swallow_wait.is_empty()
