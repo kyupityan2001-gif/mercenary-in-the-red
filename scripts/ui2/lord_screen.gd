@@ -37,12 +37,30 @@ static func open(camp_node: Node) -> void:
 	layer.name = "LordLayer"
 	layer.layer = 40
 	camp_node.add_child(layer)
+	# 余った所は暗く塗る（画面の形が 16:9 でないとき）
+	var shade:= ColorRect.new()
+	shade.color = UI2.DARK
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	layer.add_child(shade)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var screen:= LordScreen.new()
 	screen.name = "LordScreen"
 	screen.camp = camp_node
 	layer.add_child(screen)
-	screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	screen._build()
+	screen._fit()
+	screen.get_viewport().size_changed.connect(screen._fit)
+
+
+# 1280×720 の板として作り、窓の大きさ・形に合わせて縮めて真ん中に置く（全画面の切り替えでもずれない）
+func _fit() -> void:
+	if not is_inside_tree():
+		return
+	var view:= get_viewport_rect().size
+	var by:= minf(view.x / 1280.0, view.y / 720.0)
+	size = Vector2(1280, 720)
+	scale = Vector2(by, by)
+	position = (view - Vector2(1280, 720) * by) / 2.0
 
 
 func _build() -> void:
@@ -86,7 +104,12 @@ func _top_bar() -> void:
 	UI2.add(self, title, 32, 6, 400, 40)
 	UI2.add(self, UI2.label(sub, 14, UI2.CREAM_DIM), 32 + title.get_minimum_size().x + 28, 10, 500, 32)
 	if not spoils:
-		UI2.add(self, UI2.label(L.t("ui2.lord.gold", { "n": Run.gold }), 17, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT), 900, 8, 340, 36)
+		UI2.add(self, UI2.label(L.t("ui2.lord.gold", { "n": Run.gold }), 17, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT), 840, 8, 340, 36)
+	# 右上の歯車（オプション）
+	var cog:= OptionsMenu.make_open_button(null)
+	cog.name = "OptionsButton"
+	cog.pressed.connect(func(): OptionsMenu.open(self, null))
+	UI2.add(self, cog, 1280 - 8 - UI.PRESS_MIN, 4, UI.PRESS_MIN, UI.PRESS_MIN)
 
 
 # ---------------------------------------------------------------- 品と札
@@ -157,7 +180,12 @@ func _offer(i: int) -> void:
 		_spoil_text(tag, offer, tag_w)
 	else:
 		_lord_text(tag, offer, tag_w)
-	UI2.hit_area(self, cx - tag_w / 2, top, tag_w, tag_h, _press.bind(i))
+	# 札そのものを押せるようにする（中の文のアイコンに説明を出すため、上に押す板を重ねない）
+	tag.mouse_filter = Control.MOUSE_FILTER_STOP
+	tag.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	tag.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			_press(i))
 	var note:= UI2.panel(Color("#e8b84a"), Color("#8a5a1a"), 1, 12)
 	note.name = "Again%d" % i
 	note.visible = false
@@ -196,7 +224,8 @@ func _rich(text: String, size: int, width: float) -> RichTextLabel:
 	label.scroll_active = false
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# アイコンにカーソルを合わせると説明（[hint]）が出るように、マウスは通しつつ受ける
+	label.mouse_filter = Control.MOUSE_FILTER_PASS
 	label.add_theme_font_size_override("normal_font_size", size)
 	label.add_theme_font_size_override("bold_font_size", size)
 	label.add_theme_color_override("default_color", INK)
@@ -248,7 +277,7 @@ func _lord_text(tag: Panel, offer: Dictionary, width: float) -> void:
 		if not merc.traits.is_empty():
 			lines.append(_c(GRAY_INK, L.t("ui2.lord.traits", { "traits": Traits.names(merc.traits) })))
 	if offer.has("item"):
-		lines.append(_img(Equipment.icon(offer["item"]), 26) + L.t("ui2.lord.item", { "name": _c(BLUE_INK, Equipment.item_name(offer["item"])) }))
+		lines.append(_hint(Equipment.describe(offer["item"]), _img(Equipment.icon(offer["item"]), 26) + L.t("ui2.lord.item", { "name": _c(BLUE_INK, Equipment.item_name(offer["item"])) })))
 		lines.append(_gear_line(String(offer["item"])))
 	if offer.has("target"):
 		lines.append(_img(Icons.texture("merit")) + L.t("provision.merit", { "name": MercTypes.shown_name(offer["target"].display_name), "job": offer["target"].job_name, "n": info["merit"] }))
@@ -260,7 +289,7 @@ func _lord_text(tag: Panel, offer: Dictionary, width: float) -> void:
 			counts[id] = int(counts.get(id, 0)) + 1
 		var parts: Array = []
 		for id in counts:
-			parts.append(_img(Icons.texture(String(Pouch.ITEMS.get(String(id), {}).get("icon", id))), 24) + Pouch.item_name(String(id)) + (L.t("provision.pouch_times", { "n": counts[id] }) if int(counts[id]) > 1 else ""))
+			parts.append(_hint(Pouch.item_name(String(id)) + "\n" + Pouch.text(String(id)), _img(Icons.texture(String(Pouch.ITEMS.get(String(id), {}).get("icon", id))), 24) + Pouch.item_name(String(id)) + (L.t("provision.pouch_times", { "n": counts[id] }) if int(counts[id]) > 1 else "")))
 		lines.append(L.t("ui2.lord.pouch_line", { "list": "　".join(PackedStringArray(parts)) }))
 	# ほかの行（口利きなど）はそのまま出す
 	var done_keys:= [L.t("provision.gold", { "n": info.get("gold", 0) })]
@@ -284,6 +313,11 @@ func _lord_text(tag: Panel, offer: Dictionary, width: float) -> void:
 
 
 # 文の中に入れる小さなアイコン
+# カーソルを合わせると出る説明を付ける
+static func _hint(tip: String, body: String) -> String:
+	return "[hint=%s]%s[/hint]" % [tip.replace("[", "［").replace("]", "］").replace("\"", "”"), body]
+
+
 static func _img(texture: Texture2D, size: int = 22) -> String:
 	if texture == null or texture.resource_path == "":
 		return ""
