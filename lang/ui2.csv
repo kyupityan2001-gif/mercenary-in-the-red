@@ -14,8 +14,8 @@ ui2.origin.title,遠征の支度,Expedition prep
 ui2.origin.sub,出自を選ぶ,Choose an origin
 ui2.origin.back,◀ 酒場へ戻る,◀ Back to the tavern
 ui2.origin.list_head,◆ 出自,◆ Origins
-ui2.origin.more_up,▲ 上に {n}つ,▲ {n} above
-ui2.origin.more_down,▼ あと {n}つ,▼ {n} more
+ui2.origin.more_up,▲,▲
+ui2.origin.more_down,▼,▼
 ui2.origin.roster,団の名簿,Company roster
 ui2.origin.gold,所持金,Gold
 ui2.origin.cap,団の上限,Company limit
