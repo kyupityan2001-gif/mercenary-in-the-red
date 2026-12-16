@@ -397,3 +397,12 @@ lotte.talk.epithets,"二つ名、もう{n}個も見たよ。全部で{all}個あ
 lotte.talk.bet_running,"賭け試合、いま{wins}勝{losses}敗。\n裏庭のお客さん、次を待ってるよ。","The yard bouts stand at {wins}–{losses}.\nThe crowd's waiting for the next one."
 lotte.talk.bet_best,"賭け試合のいちばんの稼ぎは{gold}金。\nあれは盛り上がったなあ。","Your best haul from the yard bouts was {gold} gold.\nWhat a night that was."
 lotte.talk.wallet,"金庫には{gold}金あるよ。\n使い道、考えといてね。","There's {gold} gold in the safe.\nThink about how to spend it."
+ui2.speaker.hans,ハンス,Hans
+hans.talk.drink,"おう、団長。ロッテが帳簿とにらめっこしてる間に、\n一杯どうだ。……ツケでいいぞ。","Hey, Captain. While Lotte's glaring at the ledger,\nhow about a drink? ...Put it on the tab."
+hans.talk.wanderer,"わしも若い頃は流れ者でな。\n帰る場所がないってのは、こたえるもんだ。","I was a drifter myself, back in the day.\nHaving nowhere to come home to... that wears on a man."
+hans.talk.red,"店の赤字？ ……ははは、\nそれは言わん約束だろう。","The tavern's in the red? ...Ha ha,\nwe agreed not to talk about that."
+hans.talk.fallen,"{name}のことは聞いた。\n……あいつの席、しばらく空けておくよ。","I heard about {name}.\n...I'll keep that seat empty for a while."
+hans.talk.cleared,"{calamity}を退けたって？\n今夜の酒は、わしのおごりだ！","You drove off {calamity}?\nTonight's drinks are on me!"
+hans.talk.failed,"引き返すのも、腕のうちだ。\n生きてりゃ、また出られる。","Knowing when to turn back is a skill too.\nAs long as you're alive, you can go again."
+hans.talk.runs,"{n}回出ていって、{n}回ともこの店に帰ってきた。\n……それだけで、わしはうれしいよ。","You've headed out {n} times, and come back here every time.\n...That alone makes me glad."
+hans.talk.bet,"裏庭の賭けか。ほどほどにな……と言いたいが、\n{gold}金も稼がれちゃ、何も言えんな。","The yard bouts, eh? I'd tell you to go easy...\nbut with {gold} gold earned, what can I say."

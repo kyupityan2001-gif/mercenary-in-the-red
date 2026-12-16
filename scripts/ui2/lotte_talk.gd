@@ -18,10 +18,17 @@ static var queue: Array = []
 static var told_small: Array = []
 static var clicks_in_row:= 0
 static var stars_told:= false
+# いま話しているのはだれか（"lotte" か "hans"）と、その表情
+static var speaker:= "lotte"
+static var face:= "normal"
+# 世間話の中に、ハンスおやじがたまに顔を出す数（1回り分の世間話に 1つ）
+const HANS_PER_ROUND:= 1
 
 
 # 画面を開いたとき。最初のひとこと（知らせがあれば、その見出し）を返す
 static func begin() -> String:
+	speaker = "lotte"
+	face = "normal"
 	queue = []
 	told_small = []
 	clicks_in_row = 0
@@ -40,10 +47,13 @@ static func next() -> String:
 	# 知らせを話し終えたあと、続けて何度も押すと、一度だけ帳簿の落書きに気づく
 	if clicks_in_row >= 6 and not stars_told and queue.is_empty():
 		stars_told = true
+		speaker = "lotte"
+		face = "normal"
 		return L.t("lotte.hint.stars")
 	if queue.is_empty():
 		queue = _small_talk()
 	if queue.is_empty():
+		speaker = "lotte"
 		return _greet_line()
 	return _take()
 
@@ -52,6 +62,8 @@ static func _take() -> String:
 	var entry: Dictionary = queue.pop_front()
 	if entry.has("seen"):
 		_mark_seen(String(entry["seen"][0]), String(entry["seen"][1]))
+	speaker = String(entry.get("speaker", "lotte"))
+	face = String(entry.get("face", "normal"))
 	return String(entry["text"])
 
 
@@ -234,10 +246,47 @@ static func _small_talk() -> Array:
 		fresh = pool
 	for entry in fresh:
 		told_small.append(String(entry["text"]))
+	# ハンスおやじは、ときどきだけ（1回りに 1つ、真ん中あたりに）
+	var hans:= _hans_lines()
+	hans.shuffle()
+	for i in mini(HANS_PER_ROUND, hans.size()):
+		fresh.insert(clampi(fresh.size() / 2 + i, 0, fresh.size()), hans[i])
 	return fresh
 
 
+# ---------------------------------------------------------------- ハンスおやじ
+# 酒場のオーナー。帳簿と取り立てはロッテ任せ。話すのは、本当にあったことか、自分の昔話・店の話だけ
+
+static func _hans_lines() -> Array:
+	var out: Array = []
+	out.append(_hans("hans.talk.drink", "smile", {}))
+	out.append(_hans("hans.talk.wanderer", "normal", {}))
+	out.append(_hans("hans.talk.red", "sweat", {}))
+	var run:= last_run()
+	if not run.is_empty():
+		var fallen: Array = run.get("fallen", [])
+		if not fallen.is_empty():
+			out.append(_hans("hans.talk.fallen", "sad", { "name": String(Dictionary(fallen[0]).get("name", "")) }))
+		var calamity:= Calamities.calamity_name(String(run.get("calamity", "")))
+		if run.get("cleared", false) and calamity != "":
+			out.append(_hans("hans.talk.cleared", "smile", { "calamity": calamity }))
+		elif not run.get("cleared", false):
+			out.append(_hans("hans.talk.failed", "normal", {}))
+	var runs:= int(Records.data.get("runs", 0))
+	if runs >= MANY_RUNS:
+		out.append(_hans("hans.talk.runs", "smile", { "n": runs }))
+	if int(BetData.data.get("best", 0)) > 0:
+		out.append(_hans("hans.talk.bet", "sweat", { "gold": int(BetData.data["best"]) }))
+	return out
+
+
+static func _hans(key: String, hans_face: String, args: Dictionary) -> Dictionary:
+	return { "text": L.t(key, args), "speaker": "hans", "face": hans_face }
+
+
 static func _greet_line() -> String:
+	speaker = "lotte"
+	face = "normal"
 	var lv:= clampi(int(BetData.tavern_level().get("lv", 1)), 1, 4)
 	return L.t(_greet_keys(lv).pick_random())
 

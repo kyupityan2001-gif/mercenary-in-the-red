@@ -5,6 +5,8 @@ extends Control
 var hover_sound: AudioStreamPlayer
 var line_label: Label
 var layers: Control
+# 酒場のオーナー、ハンスおやじ。ハンスが話すときだけ、ロッテの横に出てくる
+var hans: TextureRect
 var admin_note: Label
 
 
@@ -56,6 +58,20 @@ func _talk_spot(stage: Control, spot_name: String, x: float, y: float, w: float,
 func _talk() -> void:
 	Sfx.play("tab")
 	line_label.text = UI2.lines(LotteTalk.next())
+	_show_speaker()
+
+
+# 話し手に合わせて、名札とハンスの絵を変える
+func _show_speaker() -> void:
+	var is_hans:= LotteTalk.speaker == "hans"
+	var tag: Variant = line_label.get_meta("speaker_label", null)
+	if tag is Label:
+		(tag as Label).text = L.t("ui2.speaker.hans" if is_hans else "ui2.speaker.receptionist")
+	if hans != null:
+		hans.visible = is_hans
+		if is_hans:
+			var path:= UI2.ART + "hans/hans_%s.png" % LotteTalk.face
+			hans.texture = load(path) if ResourceLoader.exists(path) else load(UI2.ART + "hans/hans_normal.png")
 
 
 func _build_layers(stage: Control) -> void:
@@ -71,6 +87,11 @@ func _build_layers(stage: Control) -> void:
 	var lady:= UI2.picture(UI2.ART + "receptionist/receptionist.png", TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
 	lady.name = "Receptionist"
 	UI2.add(layers, lady, float(rect["x"]), float(rect["y"]), float(rect["w"]), float(rect["h"]))
+	var hans_rect: Dictionary = Admin.cfg("tavern.hans_rect", { "x": 566, "y": 200, "w": 258, "h": 336 })
+	hans = UI2.picture(UI2.ART + "hans/hans_normal.png", TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
+	hans.name = "Hans"
+	hans.visible = false
+	UI2.add(layers, hans, float(hans_rect["x"]), float(hans_rect["y"]), float(hans_rect["w"]), float(hans_rect["h"]))
 	UI2.full_picture(layers, base + "front.png").name = "Front"
 	UI2.full_picture(layers, base + "light.png").name = "Light"
 

@@ -246,6 +246,8 @@ static func dialog(parent: Node, x: float, y: float, w: float, h: float, speaker
 	add(box, body, 34, 14, w - 68, h - 28)
 	var arrow:= label("▼", 12, GOLD)
 	add(box, arrow, w - 30, h - 28, 16, 16)
+	# 話し手の名札（あとで名前を変えるとき用）
+	body.set_meta("speaker_label", tag_text)
 	return body
 
 
