@@ -126,3 +126,5 @@ ui.options.text.bottom_tip,"画面の下側（戦闘の手札の段・野営の�
 ui.options.text.options,"オプション",Options
 ui.options.text.options_tip,"このオプションの画面",This options screen
 ui.options.text.reset,"文字の大きさを元に戻す",Reset text sizes
+camp.egg.spot_line,"HP {hp}　温もり {warmth}/{full}",HP {hp}  Warmth {warmth}/{full}
+camp.egg.spot_tip,"竜の卵　HP {hp}/{max}\n温もり {warmth}/{full}（たまるとかえる）\n戦闘では団の後ろに立つ。卵狙いに気をつけて","Dragon Egg  HP {hp}/{max}\nWarmth {warmth}/{full} (hatches when full)\nStands behind the company in battle. Watch for egg thieves."

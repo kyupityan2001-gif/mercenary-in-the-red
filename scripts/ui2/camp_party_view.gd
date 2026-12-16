@@ -272,20 +272,69 @@ func _open_supply_list() -> void:
 
 # ---------------------------------------------------------------- 傭兵の並び
 
+# 隊列の卵：絵・名前・HP・温もり（押しても何もしない。カーソルで説明）
+func _build_egg_spot(cx: float, w: float, base_y: float, body: Vector2) -> void:
+	var spot:= Control.new()
+	spot.name = "EggSpot"
+	spot.mouse_filter = Control.MOUSE_FILTER_PASS
+	spot.size = Vector2(w, 360)
+	spot.position = Vector2(cx - w / 2, base_y - 360)
+	spot.tooltip_text = L.t("camp.egg.spot_tip", { "hp": DragonEgg.egg_hp(), "max": DragonEgg.EGG_HP, "warmth": DragonEgg.warmth(), "full": DragonEgg.FULL_WARMTH })
+	add_child(spot)
+	var art:= TextureRect.new()
+	art.texture = load(DragonEgg.egg_image())
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var art_h:= body.y * 0.8
+	art.size = Vector2(w, art_h)
+	art.position = Vector2(0, 288 - art_h)
+	spot.add_child(art)
+	var name_label:= OptionsScreen._text(L.t("egg.unit.name"), 20, GOLD)
+	UI.use_title_font(name_label)
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.size = Vector2(w, 28)
+	name_label.position = Vector2(0, 288 - art_h - 32)
+	spot.add_child(name_label)
+	var bars:= Control.new()
+	bars.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bars.size = Vector2(w, 30)
+	bars.position = Vector2(0, 292)
+	spot.add_child(bars)
+	var bar_w:= minf(w - 30, 140)
+	var hp_ratio:= clampf(float(DragonEgg.egg_hp()) / DragonEgg.EGG_HP, 0, 1)
+	var warm_ratio:= clampf(float(DragonEgg.warmth()) / DragonEgg.FULL_WARMTH, 0, 1)
+	bars.draw.connect(func():
+		var x0:= (w - bar_w) / 2
+		bars.draw_rect(Rect2(x0, 0, bar_w, 5), Color(0.2, 0.08, 0.08))
+		bars.draw_rect(Rect2(x0, 0, bar_w * hp_ratio, 5), Color(0.85, 0.2, 0.18))
+		bars.draw_rect(Rect2(x0, 9, bar_w, 4), Color(0.2, 0.14, 0.05))
+		bars.draw_rect(Rect2(x0, 9, bar_w * warm_ratio, 4), Color(1.0, 0.65, 0.2)))
+	var line:= OptionsScreen._text(L.t("camp.egg.spot_line", { "hp": DragonEgg.egg_hp(), "warmth": DragonEgg.warmth(), "full": DragonEgg.FULL_WARMTH }), 14, INK)
+	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	line.size = Vector2(w, 20)
+	line.position = Vector2(0, 310)
+	spot.add_child(line)
+
+
 func _build_party(view: Vector2) -> void:
 	var party: Array = Battle_party()
 	var count:= party.size()
 	if count == 0:
 		return
-	var scale_by:= 0.72 if count >= 6 else 0.8
+	# 竜の卵を運んでいる団は、卵を隊列のいちばん初めに並べる
+	var egg:= 1 if DragonEgg.carrying() else 0
+	var scale_by:= 0.72 if count + egg >= 6 else 0.8
 	var body:= Vector2(220, 240) * scale_by
 	var area_left:= 40.0
 	var area_w:= view.x - 80.0
-	var step:= area_w / count
+	var step:= area_w / (count + egg)
 	var base_y:= view.y - BAND_H + 6.0
+	if egg > 0:
+		_build_egg_spot(area_left + step * 0.5, minf(step - 10, 200), base_y, body)
 	for i in count:
 		var merc: Merc = party[i]
-		var cx:= area_left + step * (i + 0.5)
+		var cx:= area_left + step * (i + egg + 0.5)
 		var spot:= Control.new()
 		spot.name = "Merc_%d" % i
 		spot.mouse_filter = Control.MOUSE_FILTER_STOP
