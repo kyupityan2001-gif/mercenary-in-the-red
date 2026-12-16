@@ -93,27 +93,38 @@ func _build_ui() -> void:
 	level_audience_label = UI2.label("", 15, Color("#2a1a10"), HORIZONTAL_ALIGNMENT_CENTER, true)
 	level_audience.add_child(level_audience_label)
 	effect_band.add_child(level_audience)
-	var level_box:= UI2.panel(Color(0.06, 0.05, 0.04, 0.9), Color(UI2.GOLD, 0.35), 1, 3)
-	UI2.add(self, level_box, list_x, 600, list_w, 36)
-	UI2.add(self, UI2.label(L.t("ui2.origin.hardship"), 16, UI2.CREAM_DIM), list_x + 14, 602, 120, 32)
+	# 難しさを変える所は、名簿の紙の上（団の名前の右上）に置く。選ぶと、すぐ上の帯に中身が出るので目を動かさずに済む
+	var lx:= 32.0 + 214.0
+	var ly:= 476.0 + 3.0
+	var level_box:= UI2.panel(Color(0.06, 0.05, 0.04, 0.9), Color(UI2.GOLD, 0.45), 1, 4)
+	level_box.name = "DifficultyBox"
+	level_box.z_index = 5
+	UI2.add(self, level_box, lx, ly, 232, 34)
+	var level_word:= UI2.label(L.t("ui2.origin.hardship"), 15, UI2.CREAM_DIM)
+	level_word.z_index = 5
+	UI2.add(self, level_word, lx + 10, ly + 2, 60, 32)
 	# 難しさの中身：この段階で足されるものと、それまでの積み重ね
 	var hardship_rules:= UI2.button(L.t("ui2.origin.hardship_rules"), "ghost", 13)
 	hardship_rules.name = "HardshipRules"
 	hardship_rules.tooltip_text = L.t("ui2.origin.hardship_rules_tip")
 	hardship_rules.pressed.connect(open_rules)
-	UI2.add(self, hardship_rules, list_x + 96, 604, 120, 28)
+	hardship_rules.z_index = 5
+	UI2.add(self, hardship_rules, lx + 148, ly + 4, 78, 28)
 	lower_button = UI2.button("◀", "ghost", 16)
 	lower_button.name = "LowerDifficulty"
+	lower_button.z_index = 5
 	lower_button.pressed.connect(change_difficulty.bind(-1))
-	UI2.add(self, lower_button, list_x + 226, 602, 30, 32)
+	UI2.add(self, lower_button, lx + 60, ly + 2, 28, 32)
 	level_label = UI2.label("0", 18, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER, true)
 	level_label.name = "DifficultyLevel"
+	level_label.z_index = 5
 	level_label.mouse_filter = Control.MOUSE_FILTER_PASS
-	UI2.add(self, level_label, list_x + 256, 602, 34, 32)
+	UI2.add(self, level_label, lx + 88, ly + 2, 30, 32)
 	raise_button = UI2.button("▶", "ghost", 16)
 	raise_button.name = "RaiseDifficulty"
+	raise_button.z_index = 5
 	raise_button.pressed.connect(change_difficulty.bind(1))
-	UI2.add(self, raise_button, list_x + 290, 602, 30, 32)
+	UI2.add(self, raise_button, lx + 118, ly + 2, 28, 32)
 
 	depart_button = UI2.button(L.t("ui2.origin.depart"), "red", 20)
 	depart_button.name = "DepartButton"
