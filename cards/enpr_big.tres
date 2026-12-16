@@ -11,6 +11,7 @@ damage = 40
 armor_break = true
 side_damage = 20
 self_blast = 6
+all_enemy_statuses = {"burn": 3}
 exhaust = true
 rare = true
 axis = "heavy"

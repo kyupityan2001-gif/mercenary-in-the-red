@@ -413,6 +413,11 @@ var _corner_overlay: Control = null
 
 
 func _place_options_corner() -> void:
+	# 右上の歯車は OptionsCorner（scripts/options_corner.gd）にまとめた。ここでは出さない
+	if _corner_layer != null:
+		_corner_layer.visible = false
+	return
+	@warning_ignore("unreachable_code")
 	var scene:= get_tree().current_scene
 	var want:= scene is Control and not Settings.script_run and scene.scene_file_path != "" \
 		and scene.scene_file_path != UI.BATTLE_SCENE \

@@ -32,7 +32,27 @@ func _build_ui() -> void:
 	back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	UI2.full_picture(self, ART + "journal_book.png")
 
-	# 上の帯（題と所持金）
+	# 上の帯：ほかの画面と同じ、いつも出ている帯（所持金・日当・HP・地図・デッキ・団・歯車・備品）
+	top_header = TopHeader.attach(self, self, "event", hover_sound)
+	if top_header == null:
+		_plain_bar()
+	else:
+		gold_label = Icons.number("gold", L.t("event.ui.gold"), "", "", 22, 20, GOLD_COLOR)
+		gold_label.visible = false
+		add_child(gold_label)
+	# event.gd が使う、見せない部品
+	party_row = HFlowContainer.new()
+	party_row.visible = false
+	add_child(party_row)
+
+	_left_page()
+	_right_page()
+	if top_header != null:
+		_fit_book_under_header()
+
+
+# 帯が無いとき（準備の画面から見るだけのとき）の、題と所持金の帯
+func _plain_bar() -> void:
 	var bar:= Control.new()
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UI2.add(self, bar, 0, 0, 1280, 52)
@@ -47,13 +67,32 @@ func _build_ui() -> void:
 		var options_button:= OptionsMenu.make_open_button(hover_sound)
 		options_button.pressed.connect(func(): OptionsMenu.open(self, hover_sound))
 		UI2.add(self, options_button, 1280 - 8 - UI.PRESS_MIN, 4, UI.PRESS_MIN, UI.PRESS_MIN)
-	# event.gd が使う、見せない部品
-	party_row = HFlowContainer.new()
-	party_row.visible = false
-	add_child(party_row)
 
-	_left_page()
-	_right_page()
+
+# 本（見開き）を、帯の下に収まるよう少し縮めて下げる
+const BOOK_TOP:= 55.0
+
+
+func _fit_book_under_header() -> void:
+	var book:= Control.new()
+	book.name = "Book"
+	book.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	book.size = Vector2(1280, 720)
+	var moving: Array = []
+	for child in get_children():
+		if child == top_header or child is ColorRect and child.get_index() == 0 or child == gold_label or child == choice_row or child == party_row:
+			continue
+		if child is CanvasItem:
+			moving.append(child)
+	add_child(book)
+	move_child(book, 1)
+	for child in moving:
+		child.reparent(book, false)
+	var top:= float(TopHeader.room(top_header))
+	var room:= get_viewport_rect().size
+	var scale_by:= minf((room.y - top) / (720.0 - BOOK_TOP), room.x / 1280.0)
+	book.scale = Vector2(scale_by, scale_by)
+	book.position = Vector2((room.x - 1280.0 * scale_by) / 2.0, top - BOOK_TOP * scale_by)
 
 
 # ---------------------------------------------------------------- 左のページ
