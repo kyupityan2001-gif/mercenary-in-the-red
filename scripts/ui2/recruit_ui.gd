@@ -729,8 +729,12 @@ func _open_person(n: int) -> void:
 	UI2.add(win, UI2.label("★".repeat(star) + "　" + L.t("ui2.recruit.race_job", { "race": who.get("race", ""), "job": who.get("job", "") }), 16, UI2.GOLD_TEXT), 350, 40, 420, 24)
 	UI2.add(win, UI2.label(String(who.get("name", "")), 30, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT, true), 350, 70, 430, 44)
 	var text:= UI2.label(String(who.get("line", "")), 17, UI2.CREAM)
+	text.name = "PersonLine"
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	UI2.add(win, text, 350, 130, 420, 120)
+	# 名前のすぐ下から上詰めで書く（下の「帰ってもらう」と重ねない）
+	text.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	text.clip_text = true
+	UI2.add(win, text, 350, 130, 420, 280)
 	var bye:= UI2.button(L.t("ui2.room.dismiss"), "ghost", 16)
 	bye.name = "Dismiss"
 	UI2.add(win, bye, 350, 430, 220, 44)
