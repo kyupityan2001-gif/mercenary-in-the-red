@@ -1214,3 +1214,4 @@ battle.fc.why_armor,装甲 {from} → −{n},Armor {from} → −{n}
 battle.fc.why_hp,HP {from} → −{n},HP {from} → −{n}
 battle.msg.guard_cleanse,"{display_name}は守りながら毒を {n} 抜いた","{display_name} treats its wounds while guarding, removing {n} Poison"
 battle.log.gear_poison_cut,"{name}の毒が {n} 減った（{item}）","{name}'s Poison fell by {n} ({item})"
+battle.intent.cut_by_target,"狙われた傭兵の守りで、{was} → {now}（踏みとどまる・重装・装備などで減る）","Reduced by the target's defenses: {was} → {now} (Stand Fast, Heavy Armor, gear, etc.)"

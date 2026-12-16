@@ -257,6 +257,12 @@ var rogue_swap_used: Array = []
 
 # 騎兵の「身軽」で、このターンに並び替えをただにした傭兵（1人につき 1ターン 1回まで）。
 var nimble_swap_used: Array = []
+# 並び替えをただにする効果は、どれも 1つにつき 1ターンに 1回（重ねて持てば、その数だけ）
+# 備品の「並び替えがただ」・出自の「並び替えがただ」を、このターンに何回使ったか
+var supply_free_used:= 0
+var origin_free_used:= 0
+# 良い資質「身軽」（並び替えがただ）を、このターンに使った傭兵
+var trait_swap_used: Array = []
 
 var moved_this_turn: Array[Merc] = []
 
@@ -2136,23 +2142,12 @@ func swap_mercs(index: int) -> bool:
 		return false
 
 	swap_undo.append({ "mercs": mercs.duplicate(), "energy": energy, "supply_swaps_left": supply_swaps_left,
-		"free_swap_used": free_swap_used, "rogue_swap": rogue_swap_used.duplicate(), "nimble_swap": nimble_swap_used.duplicate(), "moved": moved_this_turn.duplicate(), "discount": swap_discount_ready, "charged": charged_mercs.duplicate(),
+		"free_swap_used": free_swap_used, "rogue_swap": rogue_swap_used.duplicate(), "nimble_swap": nimble_swap_used.duplicate(), "trait_swap": trait_swap_used.duplicate(), "supply_free": supply_free_used, "origin_free": origin_free_used, "moved": moved_this_turn.duplicate(), "discount": swap_discount_ready, "charged": charged_mercs.duplicate(),
 
 		"guards": _guard_snapshot(), "gear_armor_on": gear_armor_on.duplicate(),
 
 		"once": turn_once.duplicate() })
-	if supply_swaps_left > 0 and Supplies.stat("swap_free") <= 0:
-		supply_swaps_left -= 1
-		_flash_supply("free_swaps")
-	elif _free_swap_available():
-		free_swap_used = true
-	elif _nimble_free_merc(index) != null:
-		nimble_swap_used.append(_nimble_free_merc(index))
-	else:
-
-		var rogue:= _rogue_free_merc(index)
-		if rogue != null:
-			rogue_swap_used.append(rogue)
+	_spend_free_swap(index, true)
 	energy -= cost
 
 	var front:= mercs[index]
@@ -2210,6 +2205,10 @@ func undo_swap() -> bool:
 		rogue_swap_used.assign(snap["rogue_swap"])
 	if snap.has("nimble_swap"):
 		nimble_swap_used.assign(snap["nimble_swap"])
+	if snap.has("trait_swap"):
+		trait_swap_used.assign(snap["trait_swap"])
+	supply_free_used = int(snap.get("supply_free", supply_free_used))
+	origin_free_used = int(snap.get("origin_free", origin_free_used))
 	moved_this_turn.assign(snap["moved"])
 	swap_discount_ready = snap["discount"]
 	if snap.has("charged"):
@@ -2267,7 +2266,7 @@ func swap_cost(index: int) -> int:
 func _swap_base_cost(index: int) -> int:
 
 
-	if Supplies.stat("swap_free") > 0 or supply_swaps_left > 0 or Origins.stat(Run.origin, "swap_free", 0) > 0:
+	if _supply_free_left() or supply_swaps_left > 0 or _origin_free_left():
 		return 0
 
 	if _free_swap_available():
@@ -2277,7 +2276,7 @@ func _swap_base_cost(index: int) -> int:
 
 	if _nimble_free_merc(index) != null:
 		return 0
-	if pair.any(func(merc): return Traits.any(merc.traits, "swap", "free")):
+	if _trait_free_merc(index) != null:
 		cost = 0
 	elif _rogue_free_merc(index) != null:
 
@@ -2291,12 +2290,12 @@ func _swap_base_cost(index: int) -> int:
 func _rogue_free_merc(index: int) -> Merc:
 	if index < 0 or index + 1 >= mercs.size():
 		return null
-	if Supplies.stat("swap_free") > 0 or supply_swaps_left > 0 or Origins.stat(Run.origin, "swap_free", 0) > 0 or _free_swap_available():
+	if _supply_free_left() or supply_swaps_left > 0 or _origin_free_left() or _free_swap_available():
 		return null
 	var pair:= [mercs[index], mercs[index + 1]]
 	if _nimble_free_merc(index) != null:
 		return null
-	if pair.any(func(merc): return Traits.any(merc.traits, "swap", "free")):
+	if _trait_free_merc(index) != null:
 		return null
 	for merc in pair:
 		if rogue_swap_left(merc):
@@ -2310,10 +2309,10 @@ func _rogue_free_merc(index: int) -> Merc:
 func _nimble_free_merc(index: int) -> Merc:
 	if index < 0 or index + 1 >= mercs.size():
 		return null
-	if Supplies.stat("swap_free") > 0 or supply_swaps_left > 0 or Origins.stat(Run.origin, "swap_free", 0) > 0 or _free_swap_available():
+	if _supply_free_left() or supply_swaps_left > 0 or _origin_free_left() or _free_swap_available():
 		return null
 	var pair:= [mercs[index], mercs[index + 1]]
-	if pair.any(func(merc): return Traits.any(merc.traits, "swap", "free")):
+	if _trait_free_merc(index) != null:
 		return null
 	for merc in pair:
 		if merc != null and not merc.is_dead() and merc.perk_stat("own_swap_free") > 0 and merc not in nimble_swap_used:
@@ -2325,6 +2324,49 @@ func _nimble_free_merc(index: int) -> Merc:
 func rogue_swap_left(merc: Merc) -> bool:
 	return merc != null and not merc.is_dead() and merc.line() == "ならず者" and merc not in rogue_swap_used
 
+
+
+# 備品・出自の「並び替えがただ」：持っている数だけ、1ターンに使える
+func _supply_free_left() -> bool:
+	return Supplies.stat("swap_free") > supply_free_used
+
+
+func _origin_free_left() -> bool:
+	return int(Origins.stat(Run.origin, "swap_free", 0)) > origin_free_used
+
+
+# 良い資質「身軽」：その傭兵が関わる並び替えが、1ターンに 1回ただ（身軽が 2人いれば 2回）
+func _trait_free_merc(index: int) -> Merc:
+	if index < 0 or index + 1 >= mercs.size():
+		return null
+	for merc in [mercs[index], mercs[index + 1]]:
+		if merc != null and not merc.is_dead() and Traits.any(merc.traits, "swap", "free") and merc not in trait_swap_used:
+			return merc
+	return null
+
+
+# ただの並び替えを1つ使う（どれを使うかの順は、_swap_base_cost と同じ）
+func _spend_free_swap(index: int, flash: bool) -> void:
+	if _supply_free_left():
+		supply_free_used += 1
+		if flash:
+			_flash_supply("swap_free")
+	elif supply_swaps_left > 0:
+		supply_swaps_left -= 1
+		if flash:
+			_flash_supply("free_swaps")
+	elif _origin_free_left():
+		origin_free_used += 1
+	elif _free_swap_available():
+		free_swap_used = true
+	elif _nimble_free_merc(index) != null:
+		nimble_swap_used.append(_nimble_free_merc(index))
+	elif _trait_free_merc(index) != null:
+		trait_swap_used.append(_trait_free_merc(index))
+	else:
+		var rogue:= _rogue_free_merc(index)
+		if rogue != null:
+			rogue_swap_used.append(rogue)
 
 
 func _free_swap_available() -> bool:
@@ -2732,6 +2774,9 @@ func _start_player_turn() -> void:
 	free_swap_used = false
 	rogue_swap_used = []
 	nimble_swap_used = []
+	trait_swap_used = []
+	supply_free_used = 0
+	origin_free_used = 0
 	gear_kill_used = []
 
 	nameless_kills = {}
@@ -3437,8 +3482,17 @@ func _ghost_skill_extras(enemy: Enemy, skill: Dictionary, target: Combatant) -> 
 				merc.add_status("poison", merc.get_status("poison"))
 	if int(skill.get("draw", 0)) > 0 and ghost_deck != null:
 		ghost_deck.next_extra_draw += int(skill["draw"])
-	if skill.get("flinch", false) and aimed != null:
-		aimed.add_status("weak", 1)
+	# 掴み取る：相手の団が使うと、狙った傭兵を次のターン気絶させる（気絶が効かない・起きたばかりの傭兵には効かない）
+	if skill.get("flinch", false) and aimed is Merc:
+		# 気絶が効かない相手を狙っていたら、効く傭兵のうち★のいちばん高い者に変える
+		if not _can_daze(aimed):
+			var choices: Array = _living_mercs().filter(func(m): return _can_daze(m))
+			choices.sort_custom(func(x, y): return x.tier > y.tier)
+			if not choices.is_empty():
+				aimed = choices[0]
+		var stunned:= _daze(aimed)
+		if stunned != "":
+			_log(stunned)
 	if skill.has("desperate"):
 		var pair: Array = skill["desperate"]
 		enemy.add_status("strength", int(pair[0]) if enemy.hp * 2 <= enemy.max_hp else int(pair[1]))
@@ -18574,7 +18628,9 @@ func _enemy_intent_parts(enemy: Enemy) -> Array:
 			return _watch_windup_parts(enemy, target, tip)
 		return [{ "icon": "intent_wait", "value": L.t("battle.intent.winding"), "title": L.t("battle.intent.winding"), "text": tip, "windup": true },
 			{ "label": windup_word(enemy), "tip": tip }]
-	var parts:= EnemyTypes.intent_parts(_shown_action(enemy, target))
+	var shown_now:= _shown_action(enemy, target)
+	var parts:= EnemyTypes.intent_parts(shown_now)
+	_mark_cut(parts, enemy, shown_now)
 
 	var hit_lines:= _intent_hit_lines(enemy)
 	if EnemyTypes.targets_merc(_action_of(enemy)):
@@ -27513,22 +27569,15 @@ func merc_drag_cost_of(from: int, to: int) -> int:
 	var keep_free:= free_swap_used
 	var keep_rogue:= rogue_swap_used.duplicate()
 	var keep_nimble:= nimble_swap_used.duplicate()
+	var keep_trait:= trait_swap_used.duplicate()
+	var keep_supply_free:= supply_free_used
+	var keep_origin_free:= origin_free_used
 	var total:= 0
 	var at:= from
 	while at != to:
 		var index: int = at if to > at else at - 1
 		total += swap_cost(index)
-
-		if supply_swaps_left > 0 and Supplies.stat("swap_free") <= 0:
-			supply_swaps_left -= 1
-		elif _free_swap_available():
-			free_swap_used = true
-		elif _nimble_free_merc(index) != null:
-			nimble_swap_used.append(_nimble_free_merc(index))
-		else:
-			var rogue:= _rogue_free_merc(index)
-			if rogue != null:
-				rogue_swap_used.append(rogue)
+		_spend_free_swap(index, false)
 		var front:= mercs[index]
 		mercs[index] = mercs[index + 1]
 		mercs[index + 1] = front
@@ -27538,6 +27587,9 @@ func merc_drag_cost_of(from: int, to: int) -> int:
 	free_swap_used = keep_free
 	rogue_swap_used.assign(keep_rogue)
 	nimble_swap_used.assign(keep_nimble)
+	trait_swap_used.assign(keep_trait)
+	supply_free_used = keep_supply_free
+	origin_free_used = keep_origin_free
 	return total
 
 
@@ -31512,6 +31564,23 @@ func _ghost_act_target(enemy: Enemy, k: int) -> Array:
 	return [target if aims else null, to_fence, shown]
 
 
+# 狙われた傭兵の守り（踏みとどまる・重装など）で攻撃の数字が下がるとき、もとの数字も添える（予告で、打ち消し線を引いて出す）
+func _mark_cut(parts: Array, enemy: Enemy, shown: Dictionary) -> void:
+	var action:= _action_of(enemy)
+	if not action.has("damage") or not shown.has("damage"):
+		return
+	skip_sturdy = true
+	var raw:= _attack_damage(enemy, null, int(action["damage"]), 0)
+	skip_sturdy = false
+	if raw <= int(shown["damage"]):
+		return
+	for part in parts:
+		if String(part.get("icon", "")) == "intent_attack":
+			part["was"] = str(raw)
+			part["text"] = String(part.get("text", "")) + "\n" + L.t("battle.intent.cut_by_target", { "was": raw, "now": int(shown["damage"]) })
+			break
+
+
 func _ghost_multi_parts(enemy: Enemy) -> Array:
 	var parts: Array = []
 	for k in range(enemy.turn_index, enemy.pattern.size()):
@@ -31519,6 +31588,10 @@ func _ghost_multi_parts(enemy: Enemy) -> Array:
 		var icons: Array = EnemyTypes.intent_parts(found[2]).filter(func(part): return not part.has("label"))
 		if icons.is_empty():
 			continue
+		var keep_index:= enemy.turn_index
+		enemy.turn_index = k
+		_mark_cut(icons, enemy, found[2])
+		enemy.turn_index = keep_index
 		# 札1枚につき数字は1つ（いちばん大事な数字）。ほかの効果は名札・詳細で見る
 		var one: Dictionary = icons[0].duplicate()
 		one["act"] = k

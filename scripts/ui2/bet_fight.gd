@@ -108,7 +108,8 @@ static func start_friend(mine: Dictionary, theirs: Dictionary, tree: SceneTree) 
 	FriendData.save()
 	Run.contract = { "name": L.t("ui2.friend.title"), "faction": EnemyTypes.TYPES[Mirror.TYPE_ID].get("faction", ""), "encounter": encounter,
 		"skulls": Contracts.NORMAL, "reward": 0, "merit": 0, "weapons": {}, "drops": {}, "mirror": foes,
-		"bet2": { "pay": 0, "hp_mult": mult, "armor_mult": armor_mult(), "wins": 0, "fight": 1, "team": String(theirs.get("name", "")), "friend": true,
+		# 友人戦は、相手の団の HP・装甲だけを friend_*_multiplier 倍（ふつうは 3。自分の団は賭け試合と同じ倍率）
+		"bet2": { "pay": 0, "hp_mult": friend_hp_mult(), "armor_mult": friend_armor_mult(), "wins": 0, "fight": 1, "team": String(theirs.get("name", "")), "friend": true,
 			"my_hardship": int(mine.get("difficulty", 0)), "foe_hardship": int(theirs.get("difficulty", 0)),
 			"foe_supplies": Array(theirs.get("relics", [])).duplicate() } }
 	Run.camp_state = {}
@@ -123,6 +124,15 @@ static func hp_mult() -> int:
 
 static func armor_mult() -> int:
 	return maxi(int(BetData.cfg("armor_multiplier", 2)), 1)
+
+
+# 友人戦の相手の団の倍率（HP・装甲）
+static func friend_hp_mult() -> int:
+	return maxi(int(BetData.cfg("friend_hp_multiplier", 3)), 1)
+
+
+static func friend_armor_mult() -> int:
+	return maxi(int(BetData.cfg("friend_armor_multiplier", 3)), 1)
 
 
 # 試合のための傭兵の強さ：最大 HP と装甲を倍にする（両方の団で同じ）

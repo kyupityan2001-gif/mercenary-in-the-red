@@ -428,8 +428,13 @@ func _skill_extra_value(skill: Dictionary, owner: Object, foes: Array, need: flo
 			v += float(foe.get_status("poison")) * 1.2
 	if int(skill.get("draw", 0)) > 0:
 		v += int(skill["draw"]) * float(weights["draw"])
+	# 掴み取る：いちばん怖い傭兵を次のターン気絶させる（気絶できる相手がいれば）
 	if skill.get("flinch", false):
-		v += 3.0
+		var best_threat:= 0.0
+		for foe in foes:
+			if battle != null and battle.has_method("_can_daze") and foe is Merc and battle._can_daze(foe):
+				best_threat = maxf(best_threat, float(foe.tier) * 1.5)
+		v += 2.0 + best_threat * 0.4
 	if skill.has("desperate"):
 		v += float(int(skill["desperate"][0]) if owner.hp * 2 <= owner.max_hp else int(skill["desperate"][1])) * float(weights["buff"]) * 2.0
 	if skill.has("low_hp_statuses") and owner.hp * 2 <= owner.max_hp:

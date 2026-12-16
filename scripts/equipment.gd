@@ -1318,11 +1318,12 @@ static func skill(id: String) -> Dictionary:
 
 
 # カーソルを合わせたときの短い説明：技の名前と（）の補足を外して、効果だけ
-static func skill_brief(id: String) -> String:
+# foe：相手の団（賭け試合・友人戦）が使うときの説明（効き方がちがう技がある）
+static func skill_brief(id: String, foe: bool = false) -> String:
 	var info:= skill(id)
 	if info.is_empty():
 		return ""
-	var text:= skill_text(id).trim_prefix(L.t(info["name"]) + ": ").trim_prefix(L.t(info["name"]) + ":")
+	var text:= skill_text(id, foe).trim_prefix(L.t(info["name"]) + ": ").trim_prefix(L.t(info["name"]) + ":")
 	# （）の補足は消すが、数字の入ったもの（「HP 32」「3回」など）は残す
 	var paren:= RegEx.create_from_string("（[^（）]*）|\\s*\\([^()]*\\)")
 	var digit:= RegEx.create_from_string("[0-9０-９]")
@@ -1335,7 +1336,7 @@ static func skill_brief(id: String) -> String:
 	return text.strip_edges()
 
 
-static func skill_text(id: String) -> String:
+static func skill_text(id: String, foe: bool = false) -> String:
 	var info:= skill(id)
 	if info.is_empty():
 		return ""
@@ -1372,7 +1373,8 @@ static func skill_text(id: String) -> String:
 	if info.has("draw"):
 		parts.append(L.tn("item.skill.draw", info["draw"]))
 	if info.get("flinch", false):
-		parts.append(L.t("item.skill.flinch"))
+		# 相手の団が使うと、狙った傭兵を次のターン気絶させる
+		parts.append(L.t("item.skill.flinch_foe" if foe else "item.skill.flinch"))
 
 	if info.get("pierce", false):
 		parts.append(L.t("item.skill.pierce"))

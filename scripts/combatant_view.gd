@@ -2111,9 +2111,10 @@ func _make_skill_button(id: String, slot: String) -> Button:
 	mark.visible = false
 	button.add_child(mark)
 
-	button.set_meta("detail", { "kind": "info", "title": Equipment.skill_name(id), "text": "%s\n%s" % [Equipment.skill_text(id), L.t("cv.skill_detail", { "item_name": Equipment.item_name(id) })], "texture": Equipment.icon(id) })
+	var foe: bool = combatant is Enemy and combatant.mirrored
+	button.set_meta("detail", { "kind": "info", "title": Equipment.skill_name(id), "text": "%s\n%s" % [Equipment.skill_text(id, foe), L.t("cv.skill_detail", { "item_name": Equipment.item_name(id) })], "texture": Equipment.icon(id) })
 	button.mouse_entered.connect(func():
-		var skill_text:= Equipment.skill_brief(id)
+		var skill_text:= Equipment.skill_brief(id, foe)
 		if button.get_meta("used", false):
 			skill_text += "\n" + L.t("cv.skill_used_note")
 		tooltip_requested.emit(button, skill_text))
@@ -2631,6 +2632,7 @@ func _fill_intent(parts: Array) -> void:
 		var group:= Icons.number(part["icon"], part["title"], part["value"], part["text"], _font(17, 14) if small else _font(24, 19),
 			_font(14, 12) if small else _font(16, 13), INTENT_COLOR)
 		group.get_child(1).visible = part["value"] != ""
+		_add_was(group, part, _font(14, 12) if small else _font(16, 13))
 		if part.get("windup", false):
 			group.name = "IntentWindup"
 
@@ -2692,6 +2694,7 @@ func _fill_intent(parts: Array) -> void:
 			if String(part.get("value", "")) != "":
 				mark = Icons.number(String(part["icon"]), String(part["title"]), String(part["value"]), String(part.get("text", "")), _font(16, 13), _font(14, 12), INTENT_COLOR)
 				mark.name = "IntentStatusNum"
+				_add_was(mark, part, _font(12, 11))
 			else:
 				mark = Icons.chip(String(part["icon"]), String(part["title"]), String(part.get("text", "")), _font(16, 13))
 			mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2924,3 +2927,22 @@ func _gui_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		clicked.emit(self)
+
+
+# 予告の数字が、狙われた傭兵の守りで下がっているとき：もとの数字を小さく、打ち消し線を引いて数字の前に出す
+func _add_was(group: Control, part: Dictionary, font_size: int) -> void:
+	if not part.has("was") or group.get_child_count() < 2:
+		return
+	var was:= Label.new()
+	was.name = "IntentWas"
+	was.text = String(part["was"])
+	was.add_theme_font_size_override("font_size", UI.fs(font_size))
+	was.add_theme_color_override("font_color", Color(INTENT_COLOR, 0.6))
+	was.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	was.add_theme_constant_override("outline_size", 3)
+	was.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	was.draw.connect(func():
+		var y:= was.size.y * 0.52
+		was.draw_line(Vector2(0, y), Vector2(was.size.x, y), Color(1.0, 0.85, 0.8, 0.95), 2.0))
+	group.add_child(was)
+	group.move_child(was, 1)
