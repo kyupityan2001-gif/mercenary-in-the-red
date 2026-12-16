@@ -410,9 +410,9 @@ const DANGER_POWER:= [1.25, 1.2]
 
 const STEP_POWER_ACT:= 2
 # 3枚目の地図（act 2）の敵の強さ [HP, 攻撃]：地図の始め → 終わりへ上がる。4枚目からは終わりの値のまま
-const STEP_POWER_FIRST:= [1.25, 1.2]
+const STEP_POWER_FIRST:= [1.5, 1.4]
 
-const STEP_POWER_LAST:= [1.6, 1.3]
+const STEP_POWER_LAST:= [1.9, 1.55]
 const STEP_POWER_STEPS:= 15
 
 const HIT_KEYS:= ["damage", "damage_all"]
