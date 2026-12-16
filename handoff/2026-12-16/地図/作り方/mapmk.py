@@ -1,7 +1,7 @@
 import sys; sys.path.insert(0,'/tmp/mk'); from pbase import *
 I=IM+'icons/'
 def mk(sel,out):
-    p=make('',IM+'backgrounds/bg_map.png',1.0,tabs=(),top_title=None); sh=p.sh; im=p.im
+    p=make('地図',IM+'backgrounds/bg_map.png',1.0,tabs=('地図','団','装備','仕込み'),top_title=None); sh=p.sh; im=p.im
     # cover tab line
     d=ImageDraw.Draw(im); d.rectangle((690,128,1000,174),fill=(17,20,28)); sh((845,132),'地図　1枚目 14／15',f(30,R),(235,235,235),anchor='ma')
     # omen next to supplies
