@@ -15,7 +15,11 @@ for st in [6,5,4,3,2,1]:
         cairosvg.svg2png(bytestring=svg.encode(),write_to=f'/tmp/races/all/{k}.png',output_width=300,output_height=360)
         items.append((k,n,sub))
     for k,n,sub in extra.get(st,[]):
-        os.system(f'cp /tmp/races/{k}.png /tmp/races/{k}.svg /tmp/races/all/')
+        import draw, gen
+        body=draw.C[k]
+        if k=="bulga": body=body.replace(draw.dome(draw.G if hasattr(draw,'G') else "#7da24c",34,266,208), draw.dome("#7da24c",34,266,208)+gen.body_armor(4),1)
+        svg=draw.wrap(body); open(f'/tmp/races/all/{k}.svg','w').write(svg)
+        cairosvg.svg2png(bytestring=svg.encode(),write_to=f'/tmp/races/all/{k}.png',output_width=300,output_height=360)
         items.append((k,n,sub))
     cols=4 if len(items)>3 else 3; rows=(len(items)+cols-1)//cols
     CW,CH=300,360+70; W=cols*CW+40; H=rows*CH+110

@@ -128,3 +128,64 @@ def pauld(c="#9aa0a8"): return f'<path d="M40 252 C48 220 84 206 116 212 L110 25
 def fur(c="#b89a72"): return f'<path d="M76 236 C100 206 200 206 224 236 C200 226 100 226 76 236 Z M76 236 l10 -12 8 10 10 -12 8 12 10 -12 8 12 10 -12 8 12 10 -12 8 12 10 -12 8 10 10 -12 8 12" fill="{c}"/>'
 def plate(c="#a8aeb6"): return f'<path d="M100 224 L200 224 L194 330 L106 330 Z" fill="{c}"/><path d="M150 224 L150 330" stroke="#000" opacity=".2" stroke-width="3"/>'
 def stripes(c="#e8e2d4"): return ''.join(f'<path d="M{96-i*6} {256+i*22} L{204+i*6} {256+i*22}" stroke="{c}" stroke-width="6" opacity=".9"/>' for i in range(4))
+
+# ---------- rarity gear
+STEEL="#a8aeb6"; STEEL2="#7e848c"; LEATH="#8a5a32"; LEATH2="#6a4224"; GOLD="#d8b048"
+def _paul(c,trim=None,big=False):
+    y=250 if not big else 262
+    s=f'<path d="M36 {y} C42 214 84 200 120 208 L114 {y+4} C86 {y} 60 {y+4} 36 {y} Z M264 {y} C258 214 216 200 180 208 L186 {y+4} C214 {y} 240 {y+4} 264 {y} Z" fill="{c}"/>'
+    if big: s+=f'<path d="M44 232 C56 214 84 206 112 210 M256 232 C244 214 216 206 188 210" fill="none" stroke="{c}" stroke-width="0"/><path d="M40 240 C60 226 90 222 116 226 M260 240 C240 226 210 222 184 226" fill="none" stroke="#000" opacity=".2" stroke-width="3"/>'
+    if trim: s+=f'<path d="M36 {y} C60 {y+4} 86 {y} 114 {y+4} M264 {y} C240 {y+4} 214 {y} 186 {y+4}" fill="none" stroke="{trim}" stroke-width="5"/>'
+    return s
+def body_armor(lv):
+    if lv<=1: return ""
+    if lv==2: return _paul(LEATH)+'<path d="M122 214 L178 214" stroke="'+LEATH2+'" stroke-width="6"/>'
+    if lv==3: return (f'<path d="M96 222 L204 222 L198 336 L102 336 Z" fill="{LEATH}"/><path d="M104 262 L196 262 M106 300 L194 300" stroke="{LEATH2}" stroke-width="3"/>'
+                      +''.join(f'<circle cx="{x}" cy="{y}" r="3" fill="#c8b070" stroke-width="1.5"/>' for x in (112,188) for y in (240,280,318))+_paul(LEATH2))
+    if lv==4: return (f'<path d="M92 220 L208 220 L202 336 L98 336 Z" fill="{STEEL2}"/>'
+                      +''.join(f'<circle cx="{x}" cy="{y}" r="2.6" fill="#5a5e66" stroke="none"/>' for x in range(104,200,12) for y in range(232,334,12))
+                      +_paul(STEEL,big=True)+'<path d="M118 212 C130 226 170 226 182 212" fill="'+STEEL+'"/>')
+    return (f'<path d="M94 218 L206 218 L200 336 L100 336 Z" fill="{STEEL}"/><path d="M150 218 L150 336" stroke="#000" opacity=".18" stroke-width="4"/>'
+            f'<path d="M104 258 C130 270 170 270 196 258 M102 298 C130 310 170 310 198 298" fill="none" stroke="{STEEL2}" stroke-width="4"/>'
+            f'<path d="M94 218 L206 218" stroke="{GOLD}" stroke-width="6"/>'+_paul(STEEL,GOLD,True)+f'<path d="M116 210 C130 230 170 230 184 210 L180 222 C168 236 132 236 120 222 Z" fill="{STEEL}"/>')
+def helmet(lv):
+    if lv<=1: return ""
+    if lv==2: return f'<path d="M112 122 C110 90 130 78 150 78 C170 78 190 90 188 122 Z" fill="{LEATH}"/><path d="M110 122 L190 122" stroke-width="6"/>'
+    if lv==3: return f'<path d="M114 118 C112 86 130 74 150 74 C170 74 188 86 186 118 Z" fill="{STEEL}"/><ellipse cx="150" cy="120" rx="58" ry="9" fill="{STEEL2}"/>'
+    if lv==4: return (f'<path d="M108 136 C104 86 128 70 150 70 C172 70 196 86 192 136 L182 136 L182 118 L118 118 L118 136 Z" fill="{STEEL}"/>'
+                      f'<path d="M146 118 L154 118 L154 138 L146 138 Z" fill="{STEEL2}" stroke-width="3"/><path d="M108 118 L192 118" stroke-width="5"/>'
+                      f'<path d="M108 136 C108 160 114 172 120 176 L122 140 Z M192 136 C192 160 186 172 180 176 L178 140 Z" fill="{STEEL}"/>')
+    return (f'<path d="M106 138 C100 84 126 66 150 66 C174 66 200 84 194 138 L182 138 L182 116 L118 116 L118 138 Z" fill="{STEEL}"/>'
+            f'<path d="M106 116 L194 116" stroke="{GOLD}" stroke-width="6"/><path d="M150 66 L150 116" stroke="{GOLD}" stroke-width="5"/>'
+            f'<path d="M106 138 C106 166 114 178 122 182 L122 140 Z M194 138 C194 166 186 178 178 182 L178 140 Z" fill="{STEEL}"/>'
+            f'<path d="M150 66 C146 40 166 20 196 18 C182 30 172 46 168 72 Z" fill="#b8262a"/>')
+def shield_lv(lv,col="#3a5a8a"):
+    if lv<=1: return f'<path d="M30 250 L98 250 L98 326 L30 326 Z" fill="#a07a4a"/><path d="M30 274 L98 274 M30 300 L98 300" stroke="#6a4a2a" stroke-width="3"/>'
+    if lv==2: return '<circle cx="64" cy="288" r="42" fill="#8a6a42"/><path d="M30 274 L98 274 M26 294 L102 294 M30 314 L98 314" stroke="#000" opacity=".22" stroke-width="3"/><circle cx="64" cy="290" r="11" fill="#9aa0a6"/>'
+    if lv==3: return '<circle cx="64" cy="288" r="46" fill="#8a6a42"/><circle cx="64" cy="288" r="46" fill="none" stroke="#8a8f96" stroke-width="7"/><path d="M64 244 L64 332 M20 288 L108 288" stroke="#7a7e86" stroke-width="5"/><circle cx="64" cy="288" r="12" fill="#b8bcc2"/>'
+    if lv==4: return f'<path d="M24 228 L104 228 L102 288 C98 320 80 338 64 346 C48 338 30 320 26 288 Z" fill="{col}"/><path d="M24 228 L104 228 L102 288 C98 320 80 338 64 346 C48 338 30 320 26 288 Z" fill="none" stroke="{STEEL}" stroke-width="6"/><path d="M64 248 L64 318 M42 272 L86 272" stroke="#e8e2d4" stroke-width="7"/>'
+    return (f'<path d="M18 222 L110 222 L108 286 C104 322 84 342 64 350 C44 342 24 322 20 286 Z" fill="#8a1e2a"/>'
+            f'<path d="M18 222 L110 222 L108 286 C104 322 84 342 64 350 C44 342 24 322 20 286 Z" fill="none" stroke="{GOLD}" stroke-width="7"/>'
+            f'<path d="M64 244 l14 18 -14 30 -14 -30z" fill="{GOLD}"/><path d="M40 300 L88 300" stroke="{GOLD}" stroke-width="4"/>')
+HEAVY={"盾":0,"槍":0,"弓":1,"斥候":1,"技師":1}
+def gear(c):
+    st=c.get("star",1); job=c.get("job","")
+    if c.get("noarmor"): return "","",""
+    lv=max(1,st-HEAVY.get(job,1))
+    if st>=5 and job=="盾": lv=5
+    body="" if c.get("hasarmor") else body_armor(lv)
+    hl=lv if job in ("盾","槍") else max(1,lv-1)
+    helm="" if c.get("hat") or c.get("nohelm") else helmet(hl)
+    sh=""
+    if job=="盾" or (job=="槍" and st>=4): sh=shield_lv(st,c.get("body","#3a5a8a"))
+    return body,helm,sh
+_build=build
+def build(c):
+    body,helm,sh=gear(c)
+    if sh:
+        c=dict(c); c["wep"]=c.get("wep","") if not c.get("wep","").startswith("shield") else ""; c["lhand"]=False
+        c["post"]=sh+hand(98,290,SK.get(c.get("skin","light"),c.get("skin")),10)+c.get("post","")
+        if "shield" in c.get("post","")[:0]: pass
+    if body: c=dict(c); c["torso"]=body+c.get("torso","")
+    if helm: c=dict(c); c["face2"]=c.get("face2","")+helm
+    return _build(c)
