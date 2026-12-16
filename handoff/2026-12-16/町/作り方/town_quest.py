@@ -1,0 +1,28 @@
+import sys; sys.path.insert(0,'/tmp/mk'); from town_rest import *
+tavern('hover')
+p=tavern('open',save=False); sh=p.sh
+dk=Image.new('RGBA',p.im.size,(0,0,0,0)); ImageDraw.Draw(dk).rectangle((152,180,1768,1032),fill=(0,0,0,170)); p.im.alpha_composite(dk)
+# big paper
+x0,y0,w,h=560,250,800,700
+n=Image.new('RGBA',(w+20,h+20),(0,0,0,0)); d=ImageDraw.Draw(n)
+d.rectangle((10,10,w+10,h+10),fill=(206,186,146),outline=INK,width=4)
+d.ellipse((w//2,12,w//2+22,34),fill=(160,40,40),outline=INK,width=2)
+C=(50,36,24); C2=(80,62,44); RW=(120,70,20)
+d.text((50,56),'賞金首',font=f(26),fill=(150,40,30))
+d.text((50,92),'人食いの大狼',font=f(52),fill=C)
+d.text((50,164),'1マス先・右寄りの戦闘',font=f(26,R),fill=C2)
+d.line((50,214,w-30,214),fill=(150,120,80),width=2)
+wolf=Image.open(IM+'dire_wolf.png').convert('RGBA').resize((300,360),Image.LANCZOS)
+n.alpha_composite(wolf,(40,230))
+d.text((360,262),'あらゆる強さが 15% 増す。',font=f(26,R),fill=C)
+d.text((360,302),'倒すと、この戦闘の',font=f(26,R),fill=C); d.text((360,340),'報酬の金が 1.5倍。',font=f(26,R),fill=C)
+d.text((360,410),'「村の羊が三晩続けて消えた。',font=f(24,R),fill=C2)
+d.text((360,446),'　足跡は、人の頭より大きい。」',font=f(24,R),fill=C2)
+d.line((50,600,w-30,600),fill=(150,120,80),width=2)
+d.text((50,624),'報酬　地図',font=f(30),fill=RW)
+n=n.rotate(1,resample=Image.BICUBIC,expand=True)
+shd=Image.new('RGBA',n.size,(0,0,0,0)); shd.paste((0,0,0,150),(0,0),n.getchannel('A'))
+p.im.alpha_composite(shd.filter(ImageFilter.GaussianBlur(8)),(x0+8,y0+10)); p.im.alpha_composite(n,(x0,y0))
+p.band(1400,1740,830,''); sh((1570,838),'受ける',f(36),W,anchor='ma')
+p.back()
+p.im.convert('RGB').save('/tmp/mk/town/町_酒場_依頼_クリック.png')

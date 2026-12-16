@@ -12,7 +12,7 @@ def note(p,x,y,w,h,ang,title,sub,rew):
     n=n.rotate(ang,resample=Image.BICUBIC,expand=True)
     sh=Image.new('RGBA',n.size,(0,0,0,0)); sh.paste((0,0,0,120),(0,0),n.getchannel('A')); p.im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(4)),(x+4,y+6))
     p.im.alpha_composite(n,(x,y))
-def tavern():
+def tavern(mode='merc',save=True):
     p=make('酒場',BGS,0.7,top_title='町'); sh=p.sh
     bust(p,IM+'rg_vagrant.png',225,425,0.42)
     p.icon(IM+'ui/tavern.png',262,360,44)
@@ -23,27 +23,61 @@ def tavern():
     C=[('kin_goblin_rogue_1.png','拾い屋のグリック','★★',63,True),('shieldbearer.png','エギーノ','★★',48,False),('looks/en_sapper_1.png','ヴィンフリート','★★',52,False)]
     for i,(fn,nm,st,pr,sel) in enumerate(C):
         cx=360+i*300
+        sel=sel and mode=='merc'
         if sel: p.glow((cx-110,feet-30,cx+110,feet+20),(255,200,90,130),10)
         bust(p,IM+fn,cx,feet)
         sh((cx,feet-330),st,f(22),GOLD,anchor='ma')
         sh((cx,feet-300),nm,f(28) if len(nm)<7 else f(25),GOLD if sel else W,anchor='ma')
         p.price(cx,feet+24,pr,24,GOLD if sel else W,anchor='m')
-    note(p,1340,300,380,140,3,'人食いの大狼','1マス先・右寄りの戦闘','報酬 地図')
+    if mode!='hover': note(p,1340,300,380,140,3,'人食いの大狼','1マス先・右寄りの戦闘','報酬 地図')
     note(p,1360,450,380,140,-2,'護衛','次の戦闘 1回','報酬 70')
     note(p,1335,600,380,140,2,'調査','2マス先・真ん中の出来事','報酬 地図')
+    if mode!='merc':
+        if mode=='hover':
+            p.glow((1330,290,1740,460),(255,200,90,90),14)
+            note(p,1330,292,400,150,0,'人食いの大狼','1マス先・右寄りの戦闘','報酬 地図')
+            d=ImageDraw.Draw(p.im)
+            tip=Image.new('RGBA',p.im.size,(0,0,0,0)); td=ImageDraw.Draw(tip)
+            td.rectangle((1075,430,1325,550),fill=(14,12,16,225)); p.im.alpha_composite(tip)
+            d.line((1075,430,1325,430),fill=GOLD,width=2); d.line((1075,550,1325,550),fill=GOLD,width=2)
+            sh((1095,444),'賞金首',f(24),GOLD)
+            sh((1095,480),'大狼　強さ +15%',f(22,R),W)
+            sh((1095,512),'倒すと 金 1.5倍',f(22,R),W)
+            cx0,cy0=1560,400
+            cur=[(0,0),(0,40),(10,30),(18,48),(25,45),(17,27),(30,27)]
+            ImageDraw.Draw(p.im).polygon([(cx0+a,cy0+b) for a,b in cur],fill=(245,240,230),outline=(10,10,10),width=3)
+        if save: p.im.convert('RGB').save('/tmp/mk/town/町_酒場_依頼_カーソル.png')
+        return p
     # bottom band detail like camp
     band=Image.new('RGBA',p.im.size,(0,0,0,0)); bd=ImageDraw.Draw(band)
-    for yy in range(830,1032): bd.line((152,yy,1768,yy),fill=(14,12,16,int(min(1,(yy-830)/40)*215)))
+    for yy in range(810,1032): bd.line((152,yy,1768,yy),fill=(14,12,16,int(min(1,(yy-810)/40)*215)))
     p.im.alpha_composite(band)
-    sh((190,858),'拾い屋のグリック',f(38),W)
-    nw=ImageDraw.Draw(p.im).textlength('拾い屋のグリック',font=f(38))
-    sh((190+nw+24,872),'名のある傭兵',f(22),GOLD)
+    O=Image.open('/mnt/user-data/uploads/8ad9d109-image.png').convert('RGBA')
+    by=846
+    sh((190,by),'拾い屋のグリック',f(36),W)
+    nw=ImageDraw.Draw(p.im).textlength('拾い屋のグリック',font=f(36))
+    sh((190+nw+20,by+14),'名のある傭兵',f(22),GOLD)
+    sh((192,by+52),'猟兵 ★★',f(24,R),DIM)
+    p.im.alpha_composite(O.crop((1398,446,1428,474)),(314,by+56)); sh((348,by+52),'6/6',f(26),W)
+    p.im.alpha_composite(O.crop((1612,446,1640,474)),(420,by+56)); sh((454,by+52),'1',f(26),W)
+    sh((500,by+54),'日当 5',f(24,R),W)
+    def ic(x,y,n,ring):
+        dd=ImageDraw.Draw(p.im); dd.ellipse((x,y,x+32,y+32),fill=(30,30,36),outline=ring,width=2)
+        m=Image.open(IM+'icons/'+n+'.png').convert('RGBA').resize((22,22),Image.LANCZOS); p.im.alpha_composite(m,(x+5,y+5))
+    ic(190,by+92,'loot_sack',(90,200,110)); sh((228,by+92),'拾い屋　戦闘のあと、落とす物 +1',f(21,R),W)
+    ic(190,by+132,'awkward',(210,90,80)); sh((228,by+132),'打たれ弱い　最大HP 半分',f(21,R),W)
+    cb=[(1352,567,1419,657),(1422,567,1489,657),(1491,567,1558,657)]
+    for k,j in enumerate([0,1,2,1,0]):
+        c=O.crop(cb[j]).resize((84,113),Image.LANCZOS); sx=640+k*30
+        ImageDraw.Draw(p.im).rectangle((sx-2,by+18,sx+85,by+133),fill=(0,0,0)); p.im.alpha_composite(c,(sx,by+20))
+    sh((780+84,by+100),'5',f(26),DIM)
+    for k,(n,nm) in enumerate([('ambush_dagger','錆びた小刀'),('patched_armor','継ぎ当ての鎧')]):
+        m=Image.open(IM+'items/'+n+'.png').convert('RGBA').resize((40,40),Image.LANCZOS); p.im.alpha_composite(m,(940,by+22+k*48))
+        sh((990,by+28+k*48),nm,f(21,R),W)
+    sh((940,by+124),'「メシ、くれる？ なら、拾う。」',f(21,R),DIM)
     cx0,cy0=455,640
     cur=[(0,0),(0,40),(10,30),(18,48),(25,45),(17,27),(30,27)]
     ImageDraw.Draw(p.im).polygon([(cx0+a,cy0+b) for a,b in cur],fill=(245,240,230),outline=(10,10,10),width=3)
-    sh((190,914),'猟兵★★',f(24,R),DIM); sh((330,912),'♥ 6　装甲 1　日当 5',f(24),W)
-    sh((190,958),'拾い屋　戦闘のあと、必ず何か拾ってくる',f(22,R),W)
-    sh((190,994),'「メシ、くれる？ なら、拾う。」',f(22,R),DIM)
     p.band(1340,1740,950,''); sh((1450,958),'雇う',f(36),W,anchor='ma'); p.price(1560,960,63,30,GOLD)
     p.im.convert('RGB').save('/tmp/mk/town/町_酒場.png')
 def heal():
@@ -80,6 +114,10 @@ def dojo():
         p.im.alpha_composite(c,(cx,y))
         sh((cx+109,y+330),'教わる',f(30),GOLD if i==1 else W,anchor='ma')
         if i==1: ImageDraw.Draw(p.im).line((cx+60,y+376,cx+158,y+376),fill=GOLD,width=2)
+    bust(p,IM+'sword_master.png',250,1020,0.5)
+    sh((330,878),'修練場の教官',f(20,R),DIM)
+    sh((330,910),'「一度に覚えられるのは、二つまでだ。',f(26),W)
+    sh((330,948),'　欲張るやつから、剣を落とす。」',f(26),W)
     p.back()
     p.im.convert('RGB').save('/tmp/mk/town/町_修練場.png')
 def smith():
