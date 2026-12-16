@@ -74,6 +74,23 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 	return true
 
 
+# オプションの「この挑戦を諦める」：挑戦をここで終える（稼いだ金はそのまま、結果は今の勝ち負けで残す）。
+# 試合の途中なら、その試合は記録せずに終える
+static func quit_challenge(host: Node) -> void:
+	if not BetData.in_run():
+		return
+	end_live()
+	BattleSeed.fixed_seed = 0
+	var result:= BetData.close_run()
+	BetData.last_line = L.t("ui2.bet.line_quit", { "w": result["w"], "l": result["l"], "gold": result["gold"] })
+	if host.has_method("show_page") and String(host.get_script().resource_path).ends_with("bet_screen.gd"):
+		host.call("show_page", "lounge")
+		return
+	SaveGame.erase()
+	BattleSeed.clear()
+	SceneSwap.go(host.get_tree(), UI2.BET_SCENE)
+
+
 # 試合の途中（始めたが、まだ結果を書いていない）か
 static func is_live() -> bool:
 	return BetData.in_run() and String(BetData.run().get("live", "")) != "" and String(BetData.run().get("phase", "")) == "arena"

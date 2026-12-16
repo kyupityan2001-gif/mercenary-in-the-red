@@ -379,9 +379,34 @@ static func open(host: Control, hover_sound: AudioStreamPlayer, on_close: Callab
 	give_up_button.add_theme_color_override("font_color", WARN_COLOR)
 	box.add_child(give_up_button)
 
-	var in_run: bool = not (host.get_script() != null and String(host.get_script().resource_path).ends_with("title.gd"))
-	note.visible = in_run
-	give_up_button.visible = in_run
+	var host_path: String = String(host.get_script().resource_path) if host.get_script() != null else ""
+	var in_run: bool = not host_path.ends_with("title.gd")
+	# 酒場まわりの画面（ui2）は遠征の外なので「遠征をあきらめる」は出さない
+	var expedition: bool = in_run and not host_path.contains("/ui2/")
+	note.visible = expedition
+	give_up_button.visible = expedition
+	# 酒場の賭け試合の挑戦（12勝か3敗まで）をここで終える。試合の途中なら、その試合も終わる
+	var bet_fight_now: bool = host.get("contract") is Dictionary and (host.get("contract") as Dictionary).has("bet2") and not bool((host.get("contract") as Dictionary)["bet2"].get("friend", false))
+	if BetData.in_run() and (host_path.ends_with("bet_screen.gd") or bet_fight_now):
+		var quit_note:= UI.make_label(L.t("ui.options.quit_bet_note", { "w": BetData.wins(), "l": BetData.losses(), "gold": int(BetData.run().get("earned", 0)) }), 14)
+		quit_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		quit_note.custom_minimum_size.x = 460
+		quit_note.add_theme_color_override("font_color", SUB_COLOR)
+		box.add_child(quit_note)
+		var quit_button:= UI.make_button(L.t("ui.options.quit_bet"), hover_sound)
+		quit_button.name = "QuitBet"
+		quit_button.add_theme_font_size_override("font_size", UI.fs(16))
+		quit_button.add_theme_color_override("font_color", WARN_COLOR)
+		box.add_child(quit_button)
+		var asked:= { "yes": false }
+		quit_button.pressed.connect(func():
+			if not asked["yes"]:
+				asked["yes"] = true
+				quit_button.text = L.t("ui.options.quit_bet_confirm")
+				return
+			Settings.save()
+			overlay.queue_free()
+			BetFight.quit_challenge(host))
 	# 酒場の賭け試合（友人戦も）の戦闘中は、あきらめる＝その試合の負け
 	var bet_battle: bool = host.get("contract") is Dictionary and (host.get("contract") as Dictionary).has("bet2") and not bool(host.get("battle_over"))
 	if bet_battle:

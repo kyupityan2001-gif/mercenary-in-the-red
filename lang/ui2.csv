@@ -449,3 +449,4 @@ ui2.bet.boon_was,（{stat} {a} → {b}）,({stat} {a} → {b})
 ui2.bet.their_earned,稼いだ額,Earned
 ui2.bet.my_earned,稼ぎ {n}金,Earned {n}g
 ui2.bet.boon_calc,ごほうび,Boon
+ui2.bet.line_quit,挑戦はここまでね。{w}勝{l}敗、稼ぎは {gold}金。また来てね。,"That’s the end of this run: {w}W {l}L, {gold}g earned. Come again."

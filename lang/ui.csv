@@ -290,3 +290,6 @@ dev.battle.ghost_hand,"相手の手札・山札を見る","See the Opponent's Ha
 dev.battle.ghost_none,"相手は山札を持っていない","The opponent has no deck"
 ui.options.web_size,解像度,Resolution
 ui.options.web_size_tip,"ブラウザの中で、その大きさ（画素）の枠に出す。ブラウザの窓のほうが小さいときは、縮めて入れる。「画面に合わせる」でブラウザの窓いっぱい。","Shows the game in a frame of that size (pixels) inside the browser. Shrinks to fit when the browser window is smaller. ""Fit to screen"" fills the browser window."
+ui.options.quit_bet_note,"賭け試合の挑戦をここで終える（今は {w}勝{l}敗、稼ぎ {gold}金）。稼いだ金はそのまま。試合の途中なら、その試合は無かったことになる。","End this prize-fight challenge here (now {w}W {l}L, earned {gold}g). You keep what you earned. A match in progress is dropped."
+ui.options.quit_bet,この挑戦を諦める,Give Up This Challenge
+ui.options.quit_bet_confirm,本当に諦める？ もう一度押すと、挑戦を終える,Really give up? Press again to end the challenge
