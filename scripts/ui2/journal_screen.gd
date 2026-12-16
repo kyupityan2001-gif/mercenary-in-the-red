@@ -10,6 +10,7 @@ const SKETCHES:= { "tax": "sketch_road_checkpoint.png" }
 const PAPER_INK:= Color("#3a2a1e")
 const PAPER_DIM:= Color("#7a6650")
 const RED_INK:= Color("#b8423a")
+const GREEN_INK:= Color("#2f7a3a")
 const BLUE_TAG:= Color("#2f4f7a")
 const KANJI:= ["〇", "一", "二", "三", "四", "五", "六", "七", "八", "九"]
 
@@ -203,9 +204,6 @@ func _right_page() -> void:
 	continue_button.hide()
 	column.add_child(continue_button)
 
-	var hint:= _ink(L.t("ui2.journal.hint"), 12, PAPER_DIM, true)
-	hint.name = "Hint"
-	UI2.add(self, hint, 690, 612, 470, 20)
 
 	_build_pick_layer()
 	_fill_choices()
@@ -290,7 +288,7 @@ func _fit_result() -> void:
 
 
 func _ledger_row(choice: Dictionary, index: int, number: int) -> Control:
-	# 選択肢の名前と、その下に「何が起こるか」だけを書く（失うものは赤、得るものは茶。品やカードはアイコン・小さな札で）
+	# 選択肢の名前と、その下に「何が起こるか」だけを書く（失うものは赤、得るものは緑。品やカードはアイコン・小さな札で）
 	IconText.learn_context(context)
 	var reason:= Events.blocked_reason(choice, context)
 	var costs: PackedStringArray = Events.costs(choice, context)
@@ -306,7 +304,9 @@ func _ledger_row(choice: Dictionary, index: int, number: int) -> Control:
 	else:
 		for line in costs:
 			lines.append([line, RED_INK])
-		for line in gains + notes:
+		for line in gains:
+			lines.append([line, GREEN_INK])
+		for line in notes:
 			lines.append([line, PAPER_DIM])
 	var row:= MarginContainer.new()
 	row.name = "Entry%d" % index
