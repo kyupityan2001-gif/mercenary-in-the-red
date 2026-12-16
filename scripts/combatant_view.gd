@@ -146,6 +146,9 @@ var was_dead:= false
 var fall_delay:= 0.0
 
 var last_statuses:= {}
+# 前回と同じなら、行動の札・状態の印を作り直さない（賭け試合などで重くなるのを防ぐ）
+var _intent_key:= ""
+var _status_key:= ""
 
 var frame_style: StyleBoxFlat
 
@@ -1774,6 +1777,16 @@ func _foot_mark(icon_id: String, rim: Color, badge: Color, number: String, icon_
 	return mark
 
 
+func _status_signature(dead: bool) -> String:
+	var parts: Array = [dead, combatant.statuses, combatant.hp, combatant.max_hp, combatant.block, lasting.map(func(card): return str(card)), moved_mark, behind_mark, sturdy, sturdy_text, shoulder, my_width(), TranslationServer.get_locale(), grit_tag.visible if grit_tag != null else false, block_tag.visible, status_room, status_rows_max]
+	if combatant is Merc:
+		parts.append(BetFight.guarded(combatant))
+	if combatant is Enemy:
+		var foe: Enemy = combatant
+		parts.append_array([foe.pinned, foe.traps, foe.barrel, foe.trick, foe.counter, foe.trick_role, foe.flag_hp])
+	return var_to_str(parts)
+
+
 func refresh(intent: Array, p_targetable: bool, is_front: bool) -> void:
 	_refresh_foot_marks.call_deferred()
 	if job_row_ref != null and is_instance_valid(job_row_ref):
@@ -1833,17 +1846,24 @@ func refresh(intent: Array, p_targetable: bool, is_front: bool) -> void:
 			tag.position.y = tag_top
 			tag_top += tag.get_combined_minimum_size().y + 2
 	if intent_box != null:
-
-		_fill_intent([] if dead and not (combatant is Enemy and combatant.will_rise) else intent)
+		var shown_intent: Array = [] if dead and not (combatant is Enemy and combatant.will_rise) else intent
+		var key:= var_to_str([shown_intent, combatant.hp, combatant.max_hp, my_width(), snipe_name, turn_now, TranslationServer.get_locale()])
+		if key != _intent_key or intent_box.get_child_count() == 0 and not shown_intent.is_empty():
+			_fill_intent(shown_intent)
+			_intent_key = key
 
 
 	if combatant is Enemy:
 		body.tooltip_text = body_tip([] if dead else intent)
 
-	for child in status_box.get_children():
-		if child != grit_tag and child != block_tag:
-			child.queue_free()
-	if not dead:
+	var status_key:= _status_signature(dead)
+	var status_same:= status_key == _status_key
+	_status_key = status_key
+	if not status_same:
+		for child in status_box.get_children():
+			if child != grit_tag and child != block_tag:
+				child.queue_free()
+	if not dead and not status_same:
 
 		var status_ids: Array = combatant.statuses.keys().filter(func(one): return one not in STATUS_BAD) + combatant.statuses.keys().filter(func(one): return one in STATUS_BAD)
 		for id in status_ids:

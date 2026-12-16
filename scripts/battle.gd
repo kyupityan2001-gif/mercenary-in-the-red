@@ -11368,10 +11368,17 @@ static func forecast_line(block: int, armor: int, hp: int, fatal: bool, ally: bo
 
 
 
+# _refresh_ui の中で計算したばかりなら、それを使う（同じ計算を2回しない）
+var _incoming_cache: Variant = null
+
+
 func _refresh_forecasts() -> void:
 	var incoming:= {}
-	if not battle_over and not input_locked:
+	if _incoming_cache is Dictionary and not battle_over and not input_locked:
+		incoming = _incoming_cache
+	elif not battle_over and not input_locked:
 		incoming = _incoming_damage()
+	_incoming_cache = null
 	for merc in mercs:
 		var view: CombatantView = merc_views[merc]
 		if incoming.has(merc):
@@ -19053,7 +19060,7 @@ func _refresh_ui() -> void:
 	forecast_by_enemy = {}
 	forecast_aim = {}
 	if not battle_over and not input_locked:
-		_incoming_damage()
+		_incoming_cache = _incoming_damage()
 	for i in enemies.size():
 
 		enemy_views[i].sturdy = enemies[i].sturdy() if enemies[i].bonus_sturdy > 0 and not enemies[i].traits.has("sturdy") else 0
