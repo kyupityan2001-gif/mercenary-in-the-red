@@ -131,3 +131,6 @@ camp.gear.right_detail,"（右クリックで詳しく）",(Right-click for deta
 ui.options.language_head,"言語 / Language",Language / 言語
 camp.tab.town,"町",Town
 camp.street.shop,"店",Shop
+camp.tavern.notable_tag,"名のある傭兵",Renowned Merc
+camp.tavern.wage_n,"日当 {n}",Wage {n}
+camp.tavern.hire_n,"雇う　{n}",Hire  {n}

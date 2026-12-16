@@ -51,7 +51,7 @@ var ledger_button: Button = null
 
 
 func ledger_here() -> bool:
-	return here in ["camp", "town", "rest"] and Admin.new_ui()
+	return here in ["camp", "town", "rest", "shop"] and Admin.new_ui()
 var deck_button: Button
 var party_button: Button
 var map_button: Button
@@ -332,7 +332,8 @@ func refresh() -> void:
 		(quest_chip.get_child(1) as Label).text = L.t("header.quests", { "n": held.size() })
 		quest_chip.tooltip_text = L.t("header.quest_tip", { "n": held.size() })
 
-	var place:= L.t("header.place", { "kind": L.t(KINDS.get(here, "header.kind.camp")), "place": WorldMap.place_text() if not Run.map.is_empty() else "" })
+	var kind_key: String = "header.kind.town" if here == "shop" and Admin.new_ui() else KINDS.get(here, "header.kind.camp")
+	var place:= L.t("header.place", { "kind": L.t(kind_key), "place": WorldMap.place_text() if not Run.map.is_empty() else "" })
 	if Endless.active():
 		place = Endless.title()
 	if Run.difficulty > 0:

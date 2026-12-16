@@ -8589,7 +8589,10 @@ func _refresh_store() -> void:
 	if store_tab == "buy":
 		_fill_store_buy(town)
 	elif store_tab == "tavern":
-		_fill_store_tavern()
+		if town_place_ui():
+			TavernView.fill(self)
+		else:
+			_fill_store_tavern()
 	elif store_tab == "heal":
 		_fill_store_heal()
 	elif store_tab == "dojo":
@@ -8609,6 +8612,8 @@ func _refresh_store() -> void:
 	store_bottom.move_child(store_reroll_box, 1)
 	_fill_reroll_box(store_reroll_box)
 	_store_hint()
+	if town_place_ui():
+		_town_place_frame(tab_row, head)
 	restore_scrolls(store_box, kept_scrolls)
 
 	Guide.watch_common(self)
@@ -8653,6 +8658,89 @@ func guide_mark(screen: String) -> RefCounted:
 func new_guide_mark(screen: String) -> void:
 	guide_marks[screen] = RefCounted.new()
 
+
+
+# 新しい画面の町：場所の中の枠（タブ＝場所の名前、見出し・所持金・「町へ戻る」・下の説明は出さず、右下に「戻る」）
+func town_place_ui() -> bool:
+	return Admin.new_ui() and merchant_here()
+
+
+func _town_place_frame(old_tabs: Control, old_head: Control) -> void:
+	old_tabs.hide()
+	old_head.hide()
+	store_info.text = ""
+	store_info.tooltip_text = ""
+	if store_guide_slot != null and is_instance_valid(store_guide_slot):
+		store_guide_slot.hide()
+	store_bottom.visible = store_tab in ["buy", "sell"]
+	if store_header != null and is_instance_valid(store_header):
+		store_overlay.get_child(0).add_theme_constant_override("margin_top", 56)
+	var row:= HBoxContainer.new()
+	row.name = "PlaceTabs"
+	row.add_theme_constant_override("separation", 40)
+	store_top.add_child(row)
+	store_top.move_child(row, 0)
+	var places: Array = [["tavern", "camp.store.tavern"], ["buy", "camp.street.shop"], ["heal", "camp.store.heal"], ["dojo", "camp.store.dojo"], ["smith", "camp.store.smith"]]
+	for place in places:
+		var tab: String = place[0]
+		var link:= OptionsScreen._link(L.t(String(place[1])), 26, OptionsScreen.INK, hover_sound)
+		link.name = "Place_" + tab
+		UI.use_title_font(link)
+		OptionsScreen._mark(link, store_tab == tab or (tab == "buy" and store_tab == "sell"))
+		link.pressed.connect(func():
+			Sfx.play("tab")
+			store_tab = tab
+			_refresh_store())
+		if tab == "smith" and Smithy.open_here() and Smithy.sets() > 0:
+			var dot:= Control.new()
+			dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			dot.draw.connect(func(): dot.draw_circle(Vector2(0, 0), 7, Color(0.82, 0.18, 0.16)))
+			link.add_child(dot)
+			dot.position = Vector2(link.get_minimum_size().x + 4, 8)
+		row.add_child(link)
+	var spacer:= Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(spacer)
+	# 店の中だけ：右上で 買う／売る を切り替え
+	if store_tab in ["buy", "sell"]:
+		for side in [["buy", "camp.store.buy"], ["sell", "camp.store.sell"]]:
+			var to: String = side[0]
+			var pick:= OptionsScreen._link(L.t(String(side[1])), 22, OptionsScreen.INK, hover_sound)
+			pick.name = "Shop_" + to
+			OptionsScreen._mark(pick, store_tab == to)
+			pick.pressed.connect(func():
+				Sfx.play("tab")
+				store_tab = to
+				_refresh_store())
+			row.add_child(pick)
+	var line:= Control.new()
+	line.custom_minimum_size = Vector2(0, 4)
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.draw.connect(func(): line.draw_line(Vector2(0, 1), Vector2(minf(line.size.x, 900), 1), OptionsScreen.GOLD_LINE, 1.0))
+	store_top.add_child(line)
+	store_top.move_child(line, 1)
+	# 右下「戻る」（金の線ではさむ）→ 通りへ
+	var old_back:= store_overlay.get_node_or_null("PlaceBack")
+	if old_back != null:
+		old_back.queue_free()
+	var back_box:= Control.new()
+	back_box.name = "PlaceBack"
+	back_box.z_index = 5
+	store_overlay.add_child(back_box)
+	var view:= get_viewport_rect().size
+	back_box.position = Vector2(view.x - 300, view.y - 74)
+	back_box.size = Vector2(260, 60)
+	back_box.draw.connect(func():
+		back_box.draw_line(Vector2(0, 2), Vector2(260, 2), OptionsScreen.GOLD_LINE, 1.5)
+		back_box.draw_line(Vector2(0, 58), Vector2(260, 58), OptionsScreen.GOLD_LINE, 1.5))
+	var back:= OptionsScreen._link(L.t("ui.options.back"), 26, OptionsScreen.INK, hover_sound)
+	back.name = "PlaceBackButton"
+	UI.use_title_font(back)
+	back.custom_minimum_size = Vector2(260, 56)
+	back.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	back.pressed.connect(close_store)
+	back_box.add_child(back)
+	back.position = Vector2(0, 2)
 
 
 func _store_hint() -> void:
