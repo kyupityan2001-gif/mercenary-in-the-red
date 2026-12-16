@@ -21,6 +21,11 @@ var drag_merc: Merc = null
 var drag_from:= Vector2.ZERO
 var dragging:= false
 var merc_spots: Array = []
+# 今のタブ（party＝団 / gear＝装備 / fit＝仕込み）
+var mode:= "party"
+# 装備タブで選んだ荷物の装備（id）と、帯のずらし
+var picked_item:= ""
+var stash_scroll:= 0
 
 
 static func wanted(host: Control) -> bool:
@@ -59,8 +64,21 @@ func rebuild() -> void:
 	add_child(back)
 	_build_tabs(view)
 	_build_supplies(view)
-	_build_party(view)
-	_build_band(view)
+	match mode:
+		"gear":
+			_build_gear_party(view)
+			_build_stash(view)
+		_:
+			_build_party(view)
+			_build_band(view)
+
+
+func show_mode(next: String) -> void:
+	mode = next
+	picked_item = ""
+	stash_scroll = 0
+	Sfx.play("tab")
+	rebuild()
 
 
 # ---------------------------------------------------------------- 上の段：タブ・道具袋
@@ -79,12 +97,12 @@ func _build_tabs(view: Vector2) -> void:
 		UI.use_title_font(link)
 		link.name = "Tab_" + entry[0]
 		holder.add_child(link)
-		if entry[0] == "party":
-			OptionsScreen._mark(link, true)
-		elif entry[0] == "gear":
-			link.pressed.connect(func(): camp._open_gear())
-		else:
+		OptionsScreen._mark(link, entry[0] == mode)
+		if entry[0] == "fit":
 			link.pressed.connect(func(): camp.open_fittings())
+		else:
+			var to: String = entry[0]
+			link.pressed.connect(func(): show_mode(to))
 		if int(entry[2]) > 0:
 			holder.add_child(_badge(int(entry[2]), Vector2(_text_w(entry[1], 26) + 2, -2)))
 	var line:= Control.new()
@@ -500,7 +518,7 @@ func _build_band(view: Vector2) -> void:
 		gear_y += 30
 	var gear_link:= OptionsScreen._link(L.t("camp.band.gear"), 18, INK, null)
 	gear_link.name = "BandGear"
-	gear_link.pressed.connect(func(): camp._open_gear())
+	gear_link.pressed.connect(func(): show_mode("gear"))
 	_put(gear_link, 776, gear_y + 6)
 	# 右下：出発（上下に金の線）と払う額
 	var depart_box:= Control.new()
@@ -593,3 +611,184 @@ func _put(node: Control, x: float, y: float, w: float = -1, h: float = -1) -> vo
 func _text_w(text: String, size: int) -> float:
 	var font:= get_theme_default_font()
 	return font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x if font != null else text.length() * size
+
+
+# ---------------------------------------------------------------- 装備タブ
+
+const GRADE_ORDER:= ["master", "rare", "fine", "good", "common"]
+
+
+# 傭兵を並べ、名前の下に丸い枠を2つ（武器・鎧）。選んだ装備が付けられる枠は金に光る
+func _build_gear_party(view: Vector2) -> void:
+	var party: Array = Battle_party()
+	var count:= party.size()
+	if count == 0:
+		return
+	var scale_by:= 0.62 if count >= 6 else 0.7
+	var body:= Vector2(220, 240) * scale_by
+	var step:= (view.x - 80.0) / count
+	var slot_kind:= String(Equipment.ITEMS[picked_item]["slot"]) if picked_item != "" else ""
+	for i in count:
+		var merc: Merc = party[i]
+		var cx:= 40.0 + step * (i + 0.5)
+		var art:= TextureRect.new()
+		art.texture = load(MercTypes.image_path(merc.type_id, merc.look))
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_put(art, cx - body.x / 2, top + 130, body.x, body.y)
+		var name_label:= OptionsScreen._text(MercTypes.shown_name(merc.display_name), 20, INK)
+		UI.use_title_font(name_label)
+		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_put(name_label, cx - 100, top + 134 + body.y, 200, 28)
+		var x:= cx - 40.0
+		for slot in [Equipment.WEAPON, Equipment.ARMOR]:
+			var id:= merc.slot_item(slot)
+			var lit: bool = slot_kind == slot and merc.can_equip(picked_item)
+			var ring:= _slot_ring(id, slot, lit, 40)
+			ring.name = "Slot_%d_%s" % [i, slot]
+			_put(ring, x - 20, top + 168 + body.y)
+			ring.gui_input.connect(_on_slot_input.bind(merc, slot, lit))
+			x += 80.0
+
+
+func _slot_ring(id: String, slot: String, lit: bool, size: float) -> Control:
+	var ring:= Control.new()
+	ring.size = Vector2(size, size)
+	ring.custom_minimum_size = ring.size
+	ring.mouse_filter = Control.MOUSE_FILTER_STOP
+	ring.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	ring.tooltip_text = Equipment.item_name(id) if id != "" else Equipment.slot_name(slot)
+	var icon: Texture2D = Equipment.icon(id) if id != "" else Icons.texture("slot_armor" if slot == Equipment.ARMOR else "slot_weapon")
+	ring.draw.connect(func():
+		var c:= Vector2(size, size) / 2
+		if lit:
+			ring.draw_circle(c, size / 2 + 5, Color(1, 0.8, 0.3, 0.35))
+		ring.draw_circle(c, size / 2, Color(0.1, 0.09, 0.08, 0.95))
+		ring.draw_arc(c, size / 2 - 1, 0, TAU, 40, GOLD if lit or id != "" else Color(0.45, 0.43, 0.4), 2.0, true)
+		if icon != null:
+			ring.draw_texture_rect(icon, Rect2(c - Vector2(size, size) * 0.32, Vector2(size, size) * 0.64), false, Color.WHITE if id != "" else Color(1, 1, 1, 0.35)))
+	return ring
+
+
+func _on_slot_input(event: InputEvent, merc: Merc, slot: String, lit: bool) -> void:
+	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
+		return
+	if lit and picked_item != "":
+		var index:= Run.stash.find(picked_item)
+		if index >= 0:
+			picked_item = ""
+			camp.swap_item(merc, index)
+			return
+	# 何も選んでいないときに付いている物を押すと、外して荷物へ
+	if picked_item == "" and merc.slot_item(slot) != "":
+		camp.remove_item(merc, slot)
+
+
+# 荷物の装備：1行の帯（印・数・名前・右に系統と強さ）を 3列×4行。格の高い順、同じ物はまとめて数
+func _build_stash(view: Vector2) -> void:
+	var counts:= {}
+	var order: Array = []
+	for id in Run.stash:
+		if Equipment.bound(id):
+			continue
+		if not counts.has(id):
+			order.append(id)
+		counts[id] = int(counts.get(id, 0)) + 1
+	order.sort_custom(func(a, b):
+		var ga:= GRADE_ORDER.find(Grades.of_item(a))
+		var gb:= GRADE_ORDER.find(Grades.of_item(b))
+		return ga < gb if ga != gb else Equipment.item_name(a) < Equipment.item_name(b))
+	var cols:= 3
+	var rows:= 4
+	var cell:= Vector2(minf((view.x - 300) / cols, 330), 40)
+	var start:= stash_scroll * cols
+	var y0:= view.y - rows * (cell.y + 8) - 14
+	for k in mini(cols * rows, order.size() - start):
+		var id: String = order[start + k]
+		var col:= k % cols
+		var row:= k / cols
+		var bar:= _stash_bar(id, int(counts[id]), cell)
+		_put(bar, 40 + col * (cell.x + 10), y0 + row * (cell.y + 8), cell.x, cell.y)
+	var left:= order.size() - (start + cols * rows)
+	if left > 0 or stash_scroll > 0:
+		var more:= OptionsScreen._link(L.t("camp.gear.more", { "n": maxi(left, 0) }) if left > 0 else L.t("camp.gear.back_up"), 15, DIM, null)
+		more.pressed.connect(func():
+			stash_scroll = stash_scroll + 1 if left > 0 else 0
+			rebuild())
+		_put(more, view.x - 210, view.y - 40)
+	if order.is_empty():
+		var none:= OptionsScreen._text(L.t("camp.gear.none"), 16, DIM)
+		_put(none, 40, view.y - 60)
+	# 右下：売る（選んだ物に効く）
+	if picked_item != "":
+		var index:= Run.stash.find(picked_item)
+		if index >= 0:
+			var box:= Control.new()
+			box.name = "SellBox"
+			_put(box, view.x - 220, view.y - 120, 180, 60)
+			box.draw.connect(func():
+				box.draw_line(Vector2(0, 2), Vector2(180, 2), GOLD_LINE, 1.5)
+				box.draw_line(Vector2(0, 58), Vector2(180, 58), GOLD_LINE, 1.5))
+			var sell:= OptionsScreen._link(L.t("camp.gear.sell", { "n": Repair.stash_sell_price(index) }), 22, INK, null)
+			sell.name = "SellPicked"
+			sell.icon = Icons.texture("gold")
+			sell.add_theme_constant_override("icon_max_width", 22)
+			sell.pressed.connect(func():
+				camp.sell(index)
+				picked_item = ""
+				camp._refresh())
+			box.add_child(sell)
+			sell.position = Vector2(16, 12)
+
+
+func _stash_bar(id: String, count: int, cell: Vector2) -> Control:
+	var bar:= Control.new()
+	bar.mouse_filter = Control.MOUSE_FILTER_STOP
+	bar.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	bar.tooltip_text = Equipment.describe(id)
+	var picked:= id == picked_item
+	var grade_color:= Grades.color(Grades.of_item(id))
+	bar.draw.connect(func():
+		bar.draw_rect(Rect2(Vector2.ZERO, cell), Color(0, 0, 0, 0.55))
+		bar.draw_rect(Rect2(Vector2.ZERO, cell), GOLD if picked else Color(1, 1, 1, 0.12), false, 2.0 if picked else 1.0)
+		bar.draw_rect(Rect2(4, 4, 32, 32), Color(0.1, 0.09, 0.08))
+		bar.draw_rect(Rect2(4, 4, 32, 32), grade_color, false, 2.0))
+	var icon_rect:= TextureRect.new()
+	icon_rect.texture = Equipment.icon(id)
+	icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon_rect.position = Vector2(7, 7)
+	icon_rect.size = Vector2(26, 26)
+	bar.add_child(icon_rect)
+	if count > 1:
+		var n:= OptionsScreen._text(str(count), 12, INK)
+		bar.add_child(n)
+		n.position = Vector2(30, 20)
+	var name_label:= OptionsScreen._text(Equipment.item_name(id), 16, grade_color.lightened(0.2) if Grades.of_item(id) != "common" else INK)
+	bar.add_child(name_label)
+	name_label.position = Vector2(46, 8)
+	var power:= OptionsScreen._text(_power_text(id), 14, DIM)
+	power.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	bar.add_child(power)
+	power.position = Vector2(cell.x - 190, 10)
+	power.size = Vector2(182, 20)
+	bar.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			picked_item = "" if picked_item == id else id
+			Sfx.play("tab")
+			rebuild())
+	return bar
+
+
+static func _power_text(id: String) -> String:
+	var item: Dictionary = Equipment.ITEMS[id]
+	if item.get("slot", "") == Equipment.ARMOR:
+		var w:= Equipment.weight_name(id)
+		return ("［%s］" % w if w != "" else "") + L.t("camp.gear.armor_n", { "n": int(item.get("armor", 0)) })
+	var line:= Equipment.wield_line(id)
+	var tag:= "［%s］" % line if line != "" else ""
+	if int(item.get("block", 0)) > 0:
+		return tag + L.t("camp.gear.block_n", { "n": int(item["block"]) })
+	return tag + L.t("camp.gear.damage_n", { "n": int(item.get("damage", 0)) })

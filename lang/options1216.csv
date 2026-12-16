@@ -73,3 +73,10 @@ camp.band.depart,"出発",Depart
 camp.band.depart_cost,"出発で払う",Paid on departure
 camp.band.depart_cost_tip,"日当 {wage}・修理 {repair}",Wages {wage} · Repair {repair}
 header.ledger,"帳簿",Ledger
+camp.gear.more,"▼ あと{n}つ",▼ {n} more
+camp.gear.back_up,"▲ 先頭へ",▲ Top
+camp.gear.none,"荷物の装備は無い",No spare gear
+camp.gear.sell,"売る {n}",Sell {n}
+camp.gear.armor_n,"装甲 {n}",Armor {n}
+camp.gear.block_n,"ブロック +{n}",Block +{n}
+camp.gear.damage_n,"ダメージ +{n}",Damage +{n}
