@@ -177,12 +177,14 @@ async function betStart(request, env, player) {
   if (!teamName || [...teamName].length > LIMITS.team_name_max || [...owner].length > LIMITS.owner_max) return json({ error: "name" }, 400);
   if ([...hitokoto].length > LIMITS.hitokoto_max) return json({ error: "hitokoto" }, 400);
   if (hasNgWord(teamName) || hasNgWord(owner) || hasNgWord(hitokoto)) return json({ error: "ng_word" }, 400);
+  // 団長の紋章（形・模様・色・色2・印・印の色の番号を「,」でつないだもの）
+  const crest = String(body.crest ?? "").replace(/[^0-9,]/g, "").slice(0, 32);
   const id = crypto.randomUUID();
   // 種は 31 ビットの正の数（ゲームの BattleSeed.fixed_seed に入れる）
   const seed = 1 + Math.floor(Math.random() * 0x7ffffffe);
   await env.DB.prepare(
-    "INSERT INTO bet_runs (id, player_id, team_id, team_name, owner, origin, hitokoto, game, seed, started, week) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-  ).bind(id, player.id, String(body.team_id ?? "").slice(0, 64), teamName, owner, origin, hitokoto, game, seed, nowSec(), weekKey(new Date())).run();
+    "INSERT INTO bet_runs (id, player_id, team_id, team_name, owner, origin, hitokoto, game, seed, started, week, crest) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+  ).bind(id, player.id, String(body.team_id ?? "").slice(0, 64), teamName, owner, origin, hitokoto, game, seed, nowSec(), weekKey(new Date()), crest).run();
   return json({ run_id: id, seed });
 }
 
@@ -216,7 +218,7 @@ async function ranking(url, env) {
   const week = weekKey(date);
   const line = channel(url.searchParams.get("game"));
   const rows = await env.DB.prepare(
-    `SELECT r.owner, r.team_name, r.origin, r.hitokoto, r.gold, r.wins, r.losses, t.id AS team_id FROM bet_runs r
+    `SELECT r.owner, r.team_name, r.origin, r.hitokoto, r.gold, r.wins, r.losses, r.crest, t.id AS team_id FROM bet_runs r
      LEFT JOIN teams t ON t.id = r.team_id AND t.deleted = 0 AND t.hidden = 0
      JOIN (SELECT player_id, MAX(gold) AS best FROM bet_runs
            WHERE week = ? AND finished IS NOT NULL AND flagged = 0 AND (? = '' OR ${CHANNEL_SQL("game")} = ?) GROUP BY player_id) b

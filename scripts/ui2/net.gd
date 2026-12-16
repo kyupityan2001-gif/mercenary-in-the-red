@@ -188,11 +188,29 @@ static func strength_against(mine: int, theirs: int) -> String:
 # ---------------------------------------------------------------- 賭け試合とランキング
 
 # 挑戦を始めたことをサーバーに知らせて、種をもらう。{ ok, run_id, seed }
+# 紋章 ⇔ 「0,1,2,6,1,0」の形（サーバーに置くとき）
+const CREST_KEYS:= ["shape", "pattern", "color", "color2", "symbol", "symbol_color"]
+
+
+static func crest_text(crest: Dictionary) -> String:
+	return ",".join(CREST_KEYS.map(func(key): return str(int(crest.get(key, 0)))))
+
+
+static func crest_of_text(text: String) -> Dictionary:
+	var parts:= text.split(",")
+	if parts.size() != CREST_KEYS.size():
+		return {}
+	var crest:= {}
+	for i in CREST_KEYS.size():
+		crest[CREST_KEYS[i]] = int(parts[i])
+	return Crest.normalized(crest)
+
+
 static func bet_start(team_view: Dictionary, profile: Dictionary) -> Dictionary:
 	var answer:= await request(HTTPClient.METHOD_POST, "/v1/bet/start", {
 		"team_id": String(team_view.get("id", "")), "team_name": String(team_view.get("name", "")),
 		"owner": String(profile.get("owner", "")), "hitokoto": String(profile.get("hitokoto", "")),
-		"origin": String(team_view.get("origin", "")), "game": Transfer.game_version() })
+		"origin": String(team_view.get("origin", "")), "game": Transfer.game_version(), "crest": crest_text(Crest.of_profile(profile)) })
 	return { "ok": answer["ok"], "run_id": String(answer["data"].get("run_id", "")), "seed": int(answer["data"].get("seed", 0)) }
 
 
@@ -220,6 +238,6 @@ static func fetch_ranking(week: String) -> bool:
 		if one is Dictionary:
 			rows.append([int(one.get("rank", 0)), String(one.get("team_name", "")), String(one.get("owner", "")), String(one.get("origin", "")),
 				"%d-%d" % [int(one.get("wins", 0)), int(one.get("losses", 0))], int(one.get("gold", 0)), String(one.get("hitokoto", "")),
-				"", String(one.get("team_id", "") if one.get("team_id") != null else "")])
+				"", String(one.get("team_id", "") if one.get("team_id") != null else ""), crest_of_text(String(one.get("crest", "") if one.get("crest") != null else ""))])
 	ranking_cache[week] = rows
 	return true

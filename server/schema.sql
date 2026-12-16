@@ -55,7 +55,9 @@ CREATE TABLE IF NOT EXISTS bet_runs (
   gold INTEGER,
   moves TEXT,
   week TEXT NOT NULL,
-  flagged INTEGER NOT NULL DEFAULT 0
+  flagged INTEGER NOT NULL DEFAULT 0,
+  -- 団長の紋章（番号を「,」でつないだもの）。前からある DB には migrations/002_crest.sql で足す
+  crest TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS runs_rank ON bet_runs (week, game, finished, gold);
 

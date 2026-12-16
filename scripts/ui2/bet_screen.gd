@@ -736,12 +736,12 @@ func _banner(board: Panel, team_view: Dictionary, x: float, y: float, for_page: 
 func _party_band() -> void:
 	var band:= _bottom_band()
 	var fee:= int(BetData.cfg("entry_fee", 100))
-	var cols:= [[L.t("ui2.bet.fee"), L.t("ui2.bet.gold_n", { "n": fee })], [L.t("ui2.origin.gold"), L.t("ui2.bet.gold_n", { "n": BetData.wallet() })],
-		[L.t("ui2.bet.my_best"), L.t("ui2.bet.gold_n", { "n": int(BetData.data.get("best", 0)) })]]
+	var cols:= [[L.t("ui2.bet.fee"), fee], [L.t("ui2.origin.gold"), BetData.wallet()],
+		[L.t("ui2.bet.my_best"), int(BetData.data.get("best", 0))]]
 	for i in cols.size():
 		var x:= 18.0 + i * 160.0
 		UI2.add(band, UI2.label(cols[i][0], 13, UI2.CREAM_DIM), x, 8, 140, 20)
-		UI2.add(band, UI2.label(cols[i][1], 24, UI2.GOLD_TEXT), x, 30, 150, 40)
+		UI2.add(band, _gold_amount(int(cols[i][1]), 24), x, 30, 150, 40)
 		if i > 0:
 			var sep:= UI2.panel(Color(UI2.GOLD, 0.25), Color.TRANSPARENT, 0, 0)
 			UI2.add(band, sep, x - 14, 12, 1, 60)
@@ -881,6 +881,22 @@ func _relic_picker(face: Panel, relics: Array, picked: Array, top: float, bottom
 
 func _enter_button(parent: Node, team_view: Dictionary, x: float, y: float, w: float, h: float) -> Button:
 	var enter:= UI2.button(L.t("ui2.bet.enter", { "fee": BetData.cfg("entry_fee", 100) }), "red", 19)
+	# 参加料の「金」は金貨の印（文字のすぐ右に、ボタンの真ん中に並べる）
+	var words:= enter.text
+	enter.text = ""
+	var line:= HBoxContainer.new()
+	line.alignment = BoxContainer.ALIGNMENT_CENTER
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.set_anchors_preset(Control.PRESET_FULL_RECT)
+	line.add_theme_constant_override("separation", 6)
+	var word_label:= UI2.label(words, 19, Color.WHITE)
+	word_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(word_label)
+	var coin:= UI2.picture(GOLD_ICON)
+	coin.custom_minimum_size = Vector2(22, 22)
+	coin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(coin)
+	enter.add_child(line)
 	enter.name = "EnterButton"
 	var block:= BetData.can_enter(team_view)
 	enter.disabled = block != ""
@@ -1232,7 +1248,10 @@ func _my_rank_row(rows: Array = []) -> Array:
 	for row in rows:
 		if int(row[5]) > best:
 			place += 1
-	return [place, best_team["name"], L.t("ui2.bet.you"), best_team["origin"], "%d-%d" % [result["w"], result["l"]], best, best_team.get("hitokoto", ""), best_team["id"]]
+	var prof:= BetData.profile()
+	var me:= String(prof.get("owner", ""))
+	me = "%s（%s）" % [me, L.t("ui2.bet.you")] if me != "" else L.t("ui2.bet.you")
+	return [place, best_team["name"], me, best_team["origin"], "%d-%d" % [result["w"], result["l"]], best, String(prof.get("hitokoto", "")), best_team["id"], "", Crest.of_profile(prof)]
 
 
 var ranking_asked:= {}
@@ -1250,9 +1269,12 @@ func _rank_row(win: Control, row: Array, y: float, mine: bool) -> void:
 	var rank:= int(row[0])
 	var rank_color: Color = { 1: Color("#e8b84a"), 2: Color("#c8ccd4"), 3: Color("#c87a3a") }.get(rank, UI2.CREAM_DIM)
 	UI2.add(panel, UI2.label(str(rank), 22 if rank <= 3 else 18, rank_color, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 4, 60, 40)
-	UI2.add(panel, UI2.label(String(row[1]), 17, UI2.CREAM), 96, 2, 360, 24)
-	var who:= L.t("ui2.bet.owner", { "name": row[2] }) + ("　「%s」" % row[6] if String(row[6]) != "" else "")
-	UI2.add(panel, UI2.label(who, 12, UI2.CREAM_DIM), 96, 24, 400, 20)
+	# 団の紋章（サーバーの記録に無ければ、団の名前から決まった紋章）
+	var crest: Dictionary = row[9] if row.size() > 9 and row[9] is Dictionary and not (row[9] as Dictionary).is_empty() else _name_crest(String(row[1]))
+	Crest.make(panel, crest, 80, 24, 18)
+	UI2.add(panel, UI2.label(String(row[1]), 17, UI2.CREAM), 106, 2, 350, 24)
+	var who:= L.t("ui2.bet.rank_player", { "name": row[2] }) + ("　「%s」" % row[6] if String(row[6]) != "" else "")
+	UI2.add(panel, UI2.label(who, 12, UI2.CREAM_DIM), 106, 24, 360, 20)
 	UI2.add(panel, UI2.label(Origins.origin_name(String(row[3])), 14, UI2.CREAM), 466, 12, 170, 24)
 	var wl:= String(row[4]).split("-")
 	UI2.add(panel, UI2.label(L.t("ui2.bet.wins_losses", { "w": wl[0], "l": wl[1] if wl.size() > 1 else "0" }), 14, UI2.CREAM), 646, 12, 150, 24)
@@ -1285,6 +1307,30 @@ func _net_rank_team(row: Array, code: String = "") -> Dictionary:
 				view["stats"] = { "kills": 0, "gold": 0, "fallen": 0, "date": {} }
 			return view
 	return _mock_team(row)
+
+
+func _name_crest(name: String) -> Dictionary:
+	var h:= absi(hash(name))
+	return Crest.normalized({ "shape": h % Crest.SHAPES.size(), "pattern": (h / 7) % Crest.PATTERNS.size(), "color": (h / 63) % Crest.COLORS.size(),
+		"color2": (h / 511) % Crest.COLORS.size(), "symbol": 1 + (h / 4093) % (Crest.SYMBOLS.size() - 1), "symbol_color": (h / 49999) % Crest.SYMBOL_COLORS.size() })
+
+
+# 金額を「数＋金貨の印」で
+const GOLD_ICON:= "res://images/icons/gold.png"
+
+
+func _gold_amount(n: int, size: int) -> HBoxContainer:
+	var row:= HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var number:= UI2.label(str(n), size, UI2.GOLD_TEXT)
+	number.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(number)
+	var coin:= UI2.picture(GOLD_ICON)
+	coin.custom_minimum_size = Vector2(size, size)
+	coin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(coin)
+	return row
 
 
 func _commas(n: int) -> String:

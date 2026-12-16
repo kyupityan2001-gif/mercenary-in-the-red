@@ -29,8 +29,8 @@ ui2.bet.used,出場済み,Already entered
 ui2.bet.not_yet,まだ出ていない,Not entered yet
 ui2.bet.detail,詳しく見る ▶,Details ▶
 ui2.bet.relics_head,◆ 持っていく備品（{n} / {max}）,◆ Supplies to bring ({n} / {max})
-ui2.bet.relics_note,選んだ備品は 12戦のあいだ変えられない（遺物は持っていけない）,Chosen supplies are fixed for all 12 fights (relics can't be brought)
-ui2.bet.enter,この団で参加（{fee}金）,Enter this company ({fee} gold)
+ui2.bet.relics_note,選んだ備品は 12戦のあいだ変えられない,Chosen supplies are fixed for all 12 fights
+ui2.bet.enter,この団で参加　{fee},Enter this company  {fee}
 ui2.bet.fee,参加料,Entry fee
 ui2.bet.my_best,自分の最高,Your best
 ui2.bet.ranking,ランキング ▶,Ranking ▶
@@ -450,3 +450,4 @@ ui2.bet.their_earned,稼いだ額,Earned
 ui2.bet.my_earned,稼ぎ {n}金,Earned {n}g
 ui2.bet.boon_calc,ごほうび,Boon
 ui2.bet.line_quit,挑戦はここまでね。{w}勝{l}敗、稼ぎは {gold}金。また来てね。,"That’s the end of this run: {w}W {l}L, {gold}g earned. Come again."
+ui2.bet.rank_player,プレイヤー：{name},Player: {name}
