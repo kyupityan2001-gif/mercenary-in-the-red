@@ -7,6 +7,8 @@ for (const key of ["types", "equipment", "supplies", "fittings", "epithets", "or
   sets[key] = new Set(gamedata[key]);
 }
 export const LIMITS = gamedata.limits;
+// 賭け試合・友人戦に持っていけない備品（遺物と呪い）
+const banned = new Set(gamedata.banned_supplies ?? []);
 
 // 名前・ひとことに使わせない言葉（仮。運用しながら足す）
 const NG_WORDS = ["死ね", "殺す", "fuck", "shit"];
@@ -57,7 +59,7 @@ export function validateTeam(payload) {
   }
   const relics = team.relics ?? [];
   if (!Array.isArray(relics) || relics.length > LIMITS.relic_max) return fail("relics");
-  if (!relics.every((id) => sets.supplies.has(String(id)))) return fail("relics");
+  if (!relics.every((id) => sets.supplies.has(String(id)) && !banned.has(String(id)))) return fail("relics");
   return { ok: true, info: { game, name, owner, hitokoto, power, members: members.length } };
 }
 

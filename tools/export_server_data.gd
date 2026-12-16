@@ -14,6 +14,8 @@ func _initialize() -> void:
 		"types": _keys(MercTypes.TYPES),
 		"equipment": _keys(Equipment.ITEMS),
 		"supplies": _keys(Supplies.SUPPLIES),
+		# 賭け試合・友人戦に持っていけない備品（遺物と呪い。BetData.is_match_supply と同じ決まり）
+		"banned_supplies": _keys(Supplies.SUPPLIES).filter(func(id): return not BetData.is_match_supply(String(id))),
 		"fittings": _keys(Fittings.FITTINGS),
 		"epithets": _keys(Epithets.EPITHETS),
 		"origins": _keys(Origins.ORIGINS),

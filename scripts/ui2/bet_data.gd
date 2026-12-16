@@ -180,8 +180,8 @@ static func _team_view(id: String, summary: Dictionary, index: int) -> Dictionar
 static func is_match_supply(id: String) -> bool:
 	if not Supplies.SUPPLIES.has(id) or Supplies.is_curse(id) or id in Supplies.OLD_RELICS:
 		return false
-	# ふつうの備品（店・宝箱・ボスの品）だけ。遺物（old）・塚・決闘・催し・出自・組合の品は持っていけない
-	return String(Supplies.SUPPLIES[id].get("rarity", "")) in [Supplies.START, Supplies.NORMAL, Supplies.RARE, Supplies.EPIC, Supplies.BOSS]
+	# 持っていけないのは遺物（赤い、とても強い備品）だけ。催し・塚・決闘・出自・組合の品も持っていける（呪いは持っていかない）
+	return String(Supplies.SUPPLIES[id].get("rarity", "")) != Supplies.OLD
 
 
 # 相手の団が持ってくる備品を、適当に3つ選ぶ（同じ団ならいつも同じ3つ）。

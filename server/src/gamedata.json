@@ -1,4 +1,15 @@
 {
+	"banned_supplies": [
+		"dead_whisper",
+		"lullaby_flute",
+		"old_forge_ember",
+		"old_medicine",
+		"old_signal_mirror",
+		"old_signpost",
+		"old_spyglass",
+		"old_vault_key",
+		"warm_stone"
+	],
 	"cards": [
 		"advance",
 		"aimed_shot",

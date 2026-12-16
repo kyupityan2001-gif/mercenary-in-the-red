@@ -28,8 +28,7 @@ static func helge() -> Dictionary:
 
 
 # 王国の脱走兵・緑肌の大移動・難しさ20（αテストの古い記録から）。
-# 騎士・両手剣兵（無敗のゴットフリート）・槍騎士・軍旗兵・魔弾の射手。備品は破城槌・長槍の束
-# （赤い覆面も持っていたが、催しの品なので賭け試合・友人戦には持っていけない）
+# 騎士・両手剣兵（無敗のゴットフリート）・槍騎士・軍旗兵・魔弾の射手。備品は破城槌・長槍の束・赤い覆面
 static func alpha_ghost() -> Dictionary:
 	var mercs: Array = []
 	mercs.append(_merc_auto("knight", "ロルフ", "old_hand", "", "shield_strike", "barrow_shield", "vanguard_plate", 8))
@@ -38,7 +37,7 @@ static func alpha_ghost() -> Dictionary:
 	mercs.append(_merc_auto("standard_bearer", "ハンス", "undying", "", "bn_rouse", "old_banner_spear", "captain_cloak", 8))
 	mercs.append(_merc_auto("magic_archer", "クルト", "unscathed", "", "read_move", "wp_far_bow", "black_leather", 8))
 	var team:= _team(ALPHA_ID, "alpha_ghost", "deserters", 20, mercs)
-	team["relics"] = ["battering_ram", "pike_bundle"]
+	team["relics"] = ["battering_ram", "pike_bundle", "sp_red_mask"]
 	return team
 
 
