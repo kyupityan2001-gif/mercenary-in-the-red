@@ -7242,6 +7242,75 @@ func _wrap_technique_later() -> void:
 
 
 
+# 新しい画面：昇進の画面を、箱をやめて細い金の線で区切る（道を選ぶ）。見出しは短く、説明の行は消す
+func _restyle_choice(step: String, row: HBoxContainer, purpose: Label, step_head: Label, note: Label, current: int, total: int, title: String) -> void:
+	purpose.add_theme_font_size_override("font_size", 26)
+	purpose.add_theme_color_override("font_color", Color(0.98, 0.95, 0.88))
+	UI.use_title_font(purpose)
+	step_head.text = L.t("camp.step_short", { "title": title, "current": current + 1, "total": total })
+	step_head.add_theme_font_size_override("font_size", 17)
+	step_head.add_theme_color_override("font_color", SUB_COLOR)
+	note.text = ""
+	note.custom_minimum_size.x = 10
+	var tent: TextureRect = technique_overlay.get_node_or_null("TentBack")
+	if tent == null and ResourceLoader.exists("res://images/backgrounds/bg_interior.png"):
+		tent = TextureRect.new()
+		tent.name = "TentBack"
+		tent.texture = load("res://images/backgrounds/bg_interior.png")
+		tent.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tent.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		tent.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		tent.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tent.modulate = Color(0.42, 0.4, 0.38)
+		technique_overlay.add_child(tent)
+		technique_overlay.move_child(tent, 0)
+	if tent != null:
+		tent.visible = step == Paths.PATH
+	if step != Paths.PATH:
+		return
+	var panels: Array = row.get_children()
+	for k in panels.size():
+		var panel: PanelContainer = panels[k]
+		var empty:= StyleBoxEmpty.new()
+		empty.set_content_margin_all(12)
+		panel.add_theme_stylebox_override("panel", empty)
+		var lit:= { "on": false }
+		var first: bool = k == 0
+		panel.draw.connect(func():
+			if lit["on"]:
+				panel.draw_rect(Rect2(Vector2.ZERO, panel.size), Color(1, 0.8, 0.35, 0.08))
+			if not first:
+				panel.draw_line(Vector2(-CHOICE_GAP / 2.0, 10), Vector2(-CHOICE_GAP / 2.0, panel.size.y - 10), Color(GOLD_COLOR, 0.55), 1.0))
+		panel.mouse_entered.connect(func():
+			lit["on"] = true
+			panel.queue_redraw())
+		panel.mouse_exited.connect(func():
+			lit["on"] = false
+			panel.queue_redraw())
+		var detail: Button = panel.find_child("ChoiceDetail", true, false)
+		var pick: Button = panel.find_child("ChoicePick", true, false)
+		if detail != null:
+			detail.flat = true
+			detail.text = L.t("camp.details_more")
+			for state in ["normal", "hover", "pressed", "focus"]:
+				detail.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+			detail.add_theme_color_override("font_color", SUB_COLOR)
+			detail.add_theme_color_override("font_hover_color", GOLD_COLOR)
+		if pick != null and not pick.disabled:
+			pick.flat = false
+			pick.custom_minimum_size.y = 52
+			pick.add_theme_font_size_override("font_size", 24)
+			UI.use_title_font(pick)
+			pick.add_theme_color_override("font_hover_color", GOLD_COLOR)
+			for state in ["normal", "hover", "pressed", "focus"]:
+				var line:= StyleBoxFlat.new()
+				line.bg_color = Color(0, 0, 0, 0)
+				line.border_color = Color(GOLD_COLOR, 0.8)
+				line.border_width_top = 1
+				line.border_width_bottom = 1
+				pick.add_theme_stylebox_override(state, line)
+
+
 func choice_purpose(merc: Merc) -> String:
 	if promoting == merc:
 		var before_job: String = MercTypes.job_name(promotion_backup.get("type_id", ""))
@@ -7452,6 +7521,8 @@ func _open_choice(merc: Merc, cancellable: bool) -> void:
 
 	if step == Paths.CARD:
 		_make_combo_glow_row(technique_box)
+	if Admin.new_ui():
+		_restyle_choice(step, row, purpose, step_head, note, current, maxi(choice_plan.size(), 1), titles[step])
 
 	var note_id:= Consumables.item_for(Consumables.PROMOTE)
 	if step in [Paths.TECHNIQUE, Paths.CARD] and Consumables.count(note_id) > 0 and choice_test_options.is_empty():
