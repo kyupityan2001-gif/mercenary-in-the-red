@@ -39,10 +39,18 @@ def mk(sel,out):
         col=GOLD if state=='sel' else (DIM if dim else W)
         sh((cx,cy+(62 if sk else 44)),nm,f(22) if len(nm)<5 else f(20),col,anchor='ma')
         if sk:
-            pw=sk*28+10; dd=ImageDraw.Draw(im); dd.rounded_rectangle((cx-pw/2,cy+24,cx+pw/2,cy+56),16,fill=(20,18,20),outline=ring,width=2)
+            DC={1:(235,228,215),2:(245,160,60),3:(235,65,55)}[sk]
+            pw=sk*28+10; dd=ImageDraw.Draw(im)
+            if sk==3:
+                g=Image.new('RGBA',im.size,(0,0,0,0)); ImageDraw.Draw(g).ellipse((cx-54,cy-54,cx+54,cy+54),outline=(235,60,50,200),width=10); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(8)))
+                dd.ellipse((cx-38,cy-38,cx+38,cy+38),outline=(220,60,50),width=4)
+            dd.rounded_rectangle((cx-pw/2,cy+24,cx+pw/2,cy+56),16,fill=(20,18,20),outline=DC,width=2)
             for k in range(sk):
                 s_=Image.open(I+'skull.png').convert('RGBA').resize((26,26),Image.LANCZOS)
-                if dim: s_.putalpha(s_.getchannel('A').point(lambda v:v*0.75))
+                a=s_.getchannel('A'); L_=s_.convert('L').point(lambda v:v/255)
+                tint=Image.new('RGBA',s_.size,DC+(255,)); dark=Image.new('RGBA',s_.size,(20,15,15,255))
+                s_=Image.composite(tint,dark,s_.convert('L').point(lambda v:255 if v>90 else 0)); s_.putalpha(a)
+                if dim: s_.putalpha(a.point(lambda v:v*0.8))
                 im.alpha_composite(s_,(int(cx-pw/2+6+k*28),cy+27))
         if state=='cur': sh((cx,cy-66),'今ここ',f(20),GOLD,anchor='ma')
     node(750,Y[0],'map_elite','先鋒',0,'done')
@@ -69,7 +77,10 @@ def mk(sel,out):
         sh=p.sh
         p.icon(I+'map_skirmish.png',X,312,56); sh((X+70,312),'人間の兵士',f(42,MIN),W)
         w=sh((X,384),'戦闘　1マス先',f(24,R),(200,195,185))
-        for k in range(2): p.icon(I+'skull.png',X+w+14+k*32,382,30)
+        for k in range(2):
+            s_=Image.open(I+'skull.png').convert('RGBA').resize((30,30),Image.LANCZOS); a=s_.getchannel('A')
+            s_=Image.composite(Image.new('RGBA',s_.size,(245,160,60,255)),Image.new('RGBA',s_.size,(20,15,15,255)),s_.convert('L').point(lambda v:255 if v>90 else 0)); s_.putalpha(a)
+            im.alpha_composite(s_,(int(X+w+14+k*32),382))
         ImageDraw.Draw(im).line((X,428,1740,428),fill=(226,184,84,120),width=1)
         EN=[('watchman.png','夜警',23,2),('watchman.png','夜警',23,2),('hunter.png','狩人',19,1)]
         for k,(fn,nm,hp,ar) in enumerate(EN):
