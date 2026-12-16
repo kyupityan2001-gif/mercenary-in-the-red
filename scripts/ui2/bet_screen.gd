@@ -36,6 +36,7 @@ func _ready() -> void:
 		var phase:= String(BetData.run().get("phase", "opponent"))
 		page = { "opponent": "opponent", "boon": "boon", "done": "result", "arena": "arena" }.get(phase, "opponent")
 	show_page(page)
+	_start_rank_refresh.call_deferred()
 	# 試合の途中で再読み込みした：そのまま試合の続きへ（記録した手を打ち直して、直前の所に戻る）
 	if page == "arena" and BetFight.is_live():
 		_resume_fight.call_deferred()
@@ -611,8 +612,12 @@ func _team_row(team_view: Dictionary, picked: bool, for_page: String, scroll: Sc
 	var badge:= UI2.panel(Color("#2a1a10"), Color(UI2.GOLD, 0.5), 1, 4)
 	UI2.add(row, badge, 522, 9, 92, 34)
 	UI2.add(badge, _bold(UI2.label(L.t("ui2.teams.level", { "n": team_view["difficulty"] }), 15, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER), UI2.GOLD_TEXT), 0, 5, 92, 24)
-	UI2.add(row, UI2.label(L.t("ui2.teams.bet_head"), 11, UI2.INK_DIM), 630, 5, 120, 16)
 	var result: Dictionary = team_view.get("result", {})
+	# 出場済みの団は、今週のランキングでの順位も（ランキングは一定時間ごとに取り寄せ直す）
+	var head_text:= L.t("ui2.teams.bet_head")
+	if not result.is_empty() and int(result.get("gold", 0)) > 0:
+		head_text += "　" + L.t("ui2.teams.week_rank", { "n": _week_place(int(result["gold"])) })
+	UI2.add(row, UI2.label(head_text, 11, UI2.INK_DIM if result.is_empty() else Color("#8a6a1a")), 630, 5, 150, 16)
 	var result_text:= L.t("ui2.teams.not_yet")
 	if not result.is_empty():
 		var champion: bool = int(result.get("w", 0)) >= int(BetData.cfg("win_cap", 12))
@@ -1331,6 +1336,36 @@ func _gold_amount(n: int, size: int) -> HBoxContainer:
 	coin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(coin)
 	return row
+
+
+# 今週のランキングでの順位（その稼ぎより多く稼いだ団の数 ＋1）
+func _week_place(gold: int) -> int:
+	var place:= 1
+	for row in BetData.ranking("this_week"):
+		if int(row[5]) > gold:
+			place += 1
+	return place
+
+
+# ランキングを一定時間ごとに取り寄せ直す（自分の団の順位も新しくなる）
+const RANK_REFRESH_SECONDS:= 300.0
+
+
+func _start_rank_refresh() -> void:
+	if not Net.enabled():
+		return
+	_refresh_rank_now()
+	var timer:= Timer.new()
+	timer.name = "RankRefresh"
+	timer.wait_time = RANK_REFRESH_SECONDS
+	timer.autostart = true
+	add_child(timer)
+	timer.timeout.connect(_refresh_rank_now)
+
+
+func _refresh_rank_now() -> void:
+	if await Net.fetch_ranking("this_week") and is_inside_tree() and page in ["party", "mine"] and (overlay == null or not is_instance_valid(overlay)):
+		show_page(page)
 
 
 func _commas(n: int) -> String:

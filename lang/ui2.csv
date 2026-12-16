@@ -458,3 +458,4 @@ ui2.bet.res_win,勝ち,Win
 ui2.bet.res_lose,負け,Loss
 ui2.bet.res_turns,{n}手番,{n} turns
 ui2.bet.res_none,（記録がない）,(no record)
+ui2.teams.week_rank,今週 {n}位,This week #{n}
