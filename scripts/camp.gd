@@ -11353,7 +11353,7 @@ func _refresh_fittings() -> void:
 	head.add_child(tab_row)
 	var fresh:= Fittings.new_count()
 	for tab_id in ["fit", "pack"]:
-		var tab_text: String = L.t("camp.pack_tab", { "count": Run.goods.size() + Run.cargo.size() + Run.consumables.size() })
+		var tab_text: String = L.t("camp.pack_tab", { "count": Run.goods.size() + Run.cargo.size() })
 		if tab_id == "fit":
 			tab_text = L.t("camp.fit_button", { "count": Run.fittings.size() }) + (L.t("camp.fit_new_mark", { "n": fresh }) if fresh > 0 else "")
 		var tab_button:= UI.make_button(tab_text, hover_sound)
@@ -11385,6 +11385,10 @@ func _refresh_fittings() -> void:
 		fit_overlay.hide()
 		_refresh())
 	head.add_child(close)
+	# 右上の歯車（オプション）と重ならないように空ける
+	var cog_room:= Control.new()
+	cog_room.custom_minimum_size.x = 52
+	head.add_child(cog_room)
 	var note:= UI.make_label((L.t("camp.fit.note_oath") if Vows.active("no_fit") else "") + Settings.guide_t("camp.fit.note", {}, guide_mark("fit")), 14)
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

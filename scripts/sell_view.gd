@@ -36,6 +36,11 @@ static func fill(camp, box: Control, info_label: Label, after: Callable, hint_ca
 	columns.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	columns.add_theme_constant_override("separation", COLUMN_GAP)
 	box.add_child(columns)
+	# 野営の「荷物」では、売れるのは売るだけの品と交易品だけ（装備・使い切りの品は出さない）
+	if not fittings:
+		var only: Array = _column(camp, columns, "SellTrade", L.t("sell458.col.trade"))
+		_fill_trade(camp, only[0], only[1], after)
+		return
 	var pack_count: int = Run.stash.size() + (Run.fittings.size() if fittings else 0) + Run.consumables.size() + (Run.pouch.size() if camp.shop_here() else 0)
 	var left: Array = _column(camp, columns, "SellPack", L.t("sell458.col.pack", { "count": pack_count }))
 	var middle: Array = _column(camp, columns, "SellTrade", L.t("sell458.col.trade"))

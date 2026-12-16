@@ -30,6 +30,8 @@ func _process(delta: float) -> void:
 		return
 	_wait = 0.25
 	button.visible = _wanted()
+	if button.visible:
+		_dodge()
 
 
 func _wanted() -> bool:
@@ -59,3 +61,30 @@ func _open() -> void:
 		else:
 			OptionsMenu.open(scene, null)
 		button.hide()
+
+
+# 右上にほかのボタン（「戻る」など）があれば、その左へずらす
+func _dodge() -> void:
+	var width:= get_viewport().get_visible_rect().size.x
+	var spot:= Rect2(width - UI.PRESS_MIN - 8, 8, UI.PRESS_MIN, UI.PRESS_MIN)
+	var right_edge:= width - 8
+	for _i in 4:
+		var hit:= _button_at(get_tree().current_scene, spot)
+		if hit == null:
+			break
+		right_edge = hit.get_global_rect().position.x - 6
+		spot.position.x = right_edge - UI.PRESS_MIN
+	button.offset_right = right_edge - width
+	button.offset_left = button.offset_right - UI.PRESS_MIN
+
+
+func _button_at(node: Node, spot: Rect2) -> Control:
+	for child in node.get_children():
+		if child is CanvasItem and not child.visible:
+			continue
+		if child is BaseButton and (child as Control).get_global_rect().intersects(spot):
+			return child
+		var found:= _button_at(child, spot)
+		if found != null:
+			return found
+	return null
