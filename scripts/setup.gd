@@ -1348,9 +1348,69 @@ static func rules_text(level: int) -> String:
 
 func open_rules() -> void:
 	var box:= _open_popup("RulesPopup", L.t("setup.rules_title", { "level": difficulty }), "")
-	var list:= UI.make_label(rules_text(difficulty), 15)
-	list.name = "RulesList"
-	list.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	list.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	list.custom_minimum_size.x = 800
-	box.add_child(list)
+	if difficulty <= 0:
+		var none:= UI.make_label(rules_text(0), 16)
+		none.name = "RulesList"
+		none.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		none.custom_minimum_size.x = 800
+		box.add_child(none)
+		return
+	# 番号の札と、字下げをそろえた文で1行ずつ。今の段階は金色で目立たせる
+	var scroll:= ScrollContainer.new()
+	scroll.name = "RulesList"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2(840, mini(difficulty * 60 + 80, 520))
+	box.add_child(scroll)
+	var rows:= VBoxContainer.new()
+	rows.add_theme_constant_override("separation", 4)
+	rows.custom_minimum_size.x = 820
+	scroll.add_child(rows)
+	rows.add_child(_rules_head(L.t("setup.rules_this")))
+	rows.add_child(_rules_row(difficulty, true))
+	if difficulty > 1:
+		rows.add_child(_rules_head(L.t("setup.rules_before")))
+		for number in range(difficulty - 1, 0, -1):
+			rows.add_child(_rules_row(number, false))
+
+
+func _rules_head(text: String) -> Label:
+	var head:= UI.make_label(text, 14)
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	head.add_theme_color_override("font_color", Color(0.75, 0.7, 0.6))
+	return head
+
+
+func _rules_row(number: int, now: bool) -> PanelContainer:
+	var panel:= PanelContainer.new()
+	var style:= StyleBoxFlat.new()
+	style.bg_color = Color(0.45, 0.33, 0.1, 0.4) if now else (Color(1, 1, 1, 0.04) if number % 2 == 0 else Color(1, 1, 1, 0.09))
+	style.border_color = Color("#d9a441") if now else Color.TRANSPARENT
+	style.set_border_width_all(1 if now else 0)
+	style.set_corner_radius_all(5)
+	style.content_margin_left = 8
+	style.content_margin_right = 10
+	style.content_margin_top = 5
+	style.content_margin_bottom = 5
+	panel.add_theme_stylebox_override("panel", style)
+	var row:= HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	panel.add_child(row)
+	var badge:= PanelContainer.new()
+	var badge_style:= StyleBoxFlat.new()
+	badge_style.bg_color = Color("#d9a441") if now else Color(0.25, 0.2, 0.15)
+	badge_style.set_corner_radius_all(4)
+	badge.add_theme_stylebox_override("panel", badge_style)
+	badge.custom_minimum_size = Vector2(44, 30)
+	badge.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	var number_label:= UI.make_label(str(number), 17)
+	number_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	number_label.add_theme_color_override("font_color", Color("#2a1a10") if now else Color("#e8b84a"))
+	badge.add_child(number_label)
+	row.add_child(badge)
+	var text:= UI.make_label(L.t(Run.DIFFICULTY_RULES[number]), 16)
+	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text.custom_minimum_size.x = 720
+	row.add_child(text)
+	return panel

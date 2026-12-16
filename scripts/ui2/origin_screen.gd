@@ -73,7 +73,16 @@ func _build_ui() -> void:
 	UI2.add(self, list_layer, list_x, 64, list_w, 500)
 	list_layer.gui_input.connect(_on_list_wheel)
 
-	# 難しさ
+	# 難しさ：選んだ段階で足されるものを、難しさの欄のすぐ上にいつも出す
+	# （名簿の紙のすぐ上に、暗い帯で読みやすく）
+	var effect_band:= UI2.panel(Color(0.08, 0.06, 0.05, 0.85), Color(UI2.GOLD, 0.45), 1, 6)
+	effect_band.name = "DifficultyEffectBand"
+	UI2.add(self, effect_band, 32, 414, 868, 56)
+	level_effect = UI2.label("", 15, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT)
+	level_effect.name = "DifficultyEffect"
+	level_effect.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	level_effect.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	UI2.add(effect_band, level_effect, 14, 4, 840, 48)
 	var level_box:= UI2.panel(Color(0.06, 0.05, 0.04, 0.9), Color(UI2.GOLD, 0.35), 1, 3)
 	UI2.add(self, level_box, list_x, 600, list_w, 36)
 	UI2.add(self, UI2.label(L.t("ui2.origin.hardship"), 16, UI2.CREAM_DIM), list_x + 14, 602, 120, 32)
@@ -369,7 +378,7 @@ func _refresh_icons() -> void:
 			if job == "":
 				tiles.append({ "key": "unknown", "name": L.t("ui2.origin.choose"), "line": L.t("ui2.origin.pick_free"), "press": open_pick.bind(i), "mark": "?" })
 			else:
-				tiles.append({ "key": UI2.portrait_key(job), "name": MercTypes.job_name(job), "line": _pick_line(job), "press": open_pick.bind(i) })
+				tiles.append({ "key": UI2.portrait_key(job), "merc": _face_merc(job), "name": MercTypes.job_name(job), "line": _pick_line(job), "press": open_pick.bind(i) })
 	elif naming:
 		if Origins.named_short() > 0:
 			var short:= UI2.label(L.t("setup.named.short", { "n": Origins.named_short() }), 15, UI2.RED)
@@ -394,7 +403,7 @@ func _refresh_icons() -> void:
 			var background: String = Origins.START_BACKGROUNDS.get(origin, [])[i] if i < Origins.START_BACKGROUNDS.get(origin, []).size() else ""
 			var hp: int = type["max_hp"] * Merc.kin_hp_percent(kin) / 100 + Backgrounds.stat(background, "max_hp")
 			var key:= "cursed" if origin == "cursed_blade" and i == 0 else UI2.portrait_key(type_id, kin)
-			tiles.append({ "key": key, "name": MercTypes.job_name(type_id), "line": L.t("ui2.origin.member_short", { "tier": type["tier"], "hp": hp }),
+			tiles.append({ "key": key, "merc": _face_merc(type_id, kin) if key != "cursed" else null, "name": MercTypes.job_name(type_id), "line": L.t("ui2.origin.member_short", { "tier": type["tier"], "hp": hp }),
 				"tip": Backgrounds.background_name(background) if background != "" else "" })
 	_draw_tiles(tiles)
 	# 羊皮紙の上の字は縁取りなし（明るい紙の上で太って見えるため）
@@ -403,6 +412,16 @@ func _refresh_icons() -> void:
 		label.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
 	if level_label != null:
 		_refresh_level()
+
+
+# 顔を描くための傭兵（その職のふつうの見た目）
+func _face_merc(type_id: String, kin: String = "") -> Merc:
+	if not MercTypes.TYPES.has(type_id):
+		return null
+	var merc:= Merc.new(type_id, "")
+	if kin != "":
+		merc.set_kin(kin)
+	return merc
 
 
 func _draw_tiles(tiles: Array) -> void:
@@ -416,7 +435,8 @@ func _draw_tiles(tiles: Array) -> void:
 		var tile: Dictionary = tiles[i]
 		var cx:= area_x + step * (i + 0.5)
 		var top:= 40.0 if face >= 80 else 48.0
-		var picture:= UI2.portrait(String(tile["key"]), face, String(tile["key"]) != "unknown")
+		# 傭兵の顔は、ゲームの中で使う傭兵の絵（戦闘と同じ絵）から
+		var picture: Control = UI2.merc_face(tile["merc"], face) if tile.get("merc") is Merc else UI2.portrait(String(tile["key"]), face, String(tile["key"]) != "unknown")
 		UI2.add(roster_layer, picture, cx - face / 2, top, face, face)
 		if tile.has("mark"):
 			var r:= face * 0.15
@@ -445,8 +465,17 @@ func _draw_tiles(tiles: Array) -> void:
 			picture.tooltip_text = UI.glue(tip)
 
 
+var level_effect: Label
+
+
 func _refresh_level() -> void:
 	level_label.text = str(difficulty)
+	if level_effect != null:
+		if difficulty <= 0:
+			level_effect.text = L.t("ui2.origin.level_effect_0")
+		else:
+			level_effect.text = L.t("ui2.origin.level_effect", { "n": difficulty, "rule": L.t(Run.DIFFICULTY_RULES[difficulty]), "more": difficulty - 1 if difficulty > 1 else 0 }) \
+				+ (L.t("ui2.origin.level_effect_more", { "n": difficulty - 1 }) if difficulty > 1 else "")
 	lower_button.disabled = difficulty <= 0
 	raise_button.disabled = difficulty >= Records.selectable_difficulty()
 	var milestone: bool = Run.is_milestone(difficulty)
