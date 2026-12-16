@@ -164,3 +164,8 @@ camp.tab.rest,"休息地",Rest Site
 camp.rest.left_short,"あと {n}",{n} left
 camp.rest.chosen,"選んだ",Chosen
 camp.rest.forage_icons,"{herb} か {fur} を ×{n} 手に入れる",Get {herb} or {fur} ×{n}
+camp.rest.talk_drop,"を消す",— remove it
+camp.rest.talk_good,"良い素質",Good trait
+camp.rest.talk_add,"を1つ足す",— add one
+camp.rest.train_ready,"昇進できる",Can promote
+camp.rest.train_left,"昇進まで あと {n}",{n} to promotion

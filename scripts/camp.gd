@@ -2461,13 +2461,31 @@ func _open_rest_pick_panel(title: String, note: String, lift_hp: bool = false) -
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
 	style.set_content_margin_all(20)
-	panel.add_theme_stylebox_override("panel", style)
+	var boxless: bool = CampPartyView.wanted(self)
+	if boxless:
+		# 新しい画面：箱はやめて、後ろをほぼ真っ黒に。上に名前（明朝）と金の線
+		rest_pick_overlay.color = Color(0, 0, 0, 0.92)
+		var empty:= StyleBoxEmpty.new()
+		empty.set_content_margin_all(10)
+		panel.add_theme_stylebox_override("panel", empty)
+	else:
+		panel.add_theme_stylebox_override("panel", style)
 	center.add_child(panel)
 	var box:= VBoxContainer.new()
-	box.custom_minimum_size.x = REST_PICK_WIDTH
-	box.add_theme_constant_override("separation", 10)
+	box.custom_minimum_size.x = RestPickView.WIDTH if boxless else REST_PICK_WIDTH
+	box.add_theme_constant_override("separation", 14 if boxless else 10)
 	panel.add_child(box)
-	box.add_child(UI.make_title(title, 26))
+	var title_label:= UI.make_title(title, 34 if boxless else 26)
+	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if boxless:
+		UI.use_title_font(title_label)
+	box.add_child(title_label)
+	if boxless:
+		var rule:= Control.new()
+		rule.custom_minimum_size = Vector2(RestPickView.WIDTH, 6)
+		rule.draw.connect(func(): rule.draw_line(Vector2(RestPickView.WIDTH * 0.25, 3), Vector2(RestPickView.WIDTH * 0.75, 3), OptionsScreen.GOLD_LINE, 1.5))
+		box.add_child(rule)
+		note = ""
 	var note_label:= UI.make_label(note, 15)
 	note_label.add_theme_color_override("font_color", SUB_COLOR)
 	note_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -2493,6 +2511,32 @@ func _add_rest_pick_buttons(box: VBoxContainer, back: Callable = Callable()) -> 
 	cancel.name = "RestPickCancel"
 	cancel.custom_minimum_size = Vector2(180, 44)
 	row.add_child(cancel)
+	if CampPartyView.wanted(self):
+		# 新しい画面：「選び直す」は小さな囲い、「やめる」は金の線2本ではさむ
+		for button in row.get_children():
+			if button is Button:
+				var text: String = (button as Button).text
+				var press: Callable = back if button.name == "RestPickBack" else close_rest_pick
+				var link:= OptionsScreen._link(text, 24 if button.name == "RestPickCancel" else 18, OptionsScreen.INK, hover_sound)
+				link.name = button.name
+				UI.use_title_font(link)
+				link.pressed.connect(press)
+				if button.name == "RestPickCancel":
+					link.custom_minimum_size = Vector2(260, 52)
+					link.alignment = HORIZONTAL_ALIGNMENT_CENTER
+					var frame:= Control.new()
+					frame.custom_minimum_size = Vector2(260, 58)
+					frame.draw.connect(func():
+						frame.draw_line(Vector2(0, 1), Vector2(260, 1), OptionsScreen.GOLD_LINE, 1.5)
+						frame.draw_line(Vector2(0, 57), Vector2(260, 57), OptionsScreen.GOLD_LINE, 1.5))
+					frame.add_child(link)
+					link.position = Vector2(0, 3)
+					row.add_child(frame)
+				else:
+					OptionsScreen._box(link)
+					link.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+					row.add_child(link)
+				button.queue_free()
 
 
 
@@ -2544,7 +2588,10 @@ func open_rest_pick(kind: String, merc: Merc = null) -> void:
 				reason = RestSite.one_block(each)
 				line = L.t("camp.rest_pick.rest_line", { "gain": mini(each.healed((each.max_hp * RestSite.one_percent() + 99) / 100), each.max_hp - each.hp) })
 				action = rest_one.bind(each)
-		row.add_child(_make_rest_merc(each, line, reason, action))
+		var extra: Control = RestPickView.extra_for(self, kind, each) if CampPartyView.wanted(self) else null
+		row.add_child(_make_rest_merc(each, line, reason, action, extra))
+	if CampPartyView.wanted(self):
+		row.add_theme_constant_override("separation", 0)
 	_add_rest_pick_buttons(box, open_rest_choice if kind == RestSite.REST else Callable())
 
 
@@ -2641,6 +2688,8 @@ const REST_MEND_HEIGHT:= 110
 
 
 func _make_rest_option(icon: Control, title: String, text: String, color: Color, on_pick: Callable, width: int, reason: String = "") -> Button:
+	if CampPartyView.wanted(self):
+		return RestPickView.option_tile(self, icon, title, text, color, on_pick, width, reason)
 	var tile:= _make_action("", on_pick, reason == "")
 
 	tile.custom_minimum_size = Vector2(width, 146)
@@ -2685,7 +2734,9 @@ func _make_rest_option(icon: Control, title: String, text: String, color: Color,
 
 
 
-func _make_rest_merc(merc: Merc, line: String, reason: String, on_pick: Callable) -> Button:
+func _make_rest_merc(merc: Merc, line: String, reason: String, on_pick: Callable, extra: Control = null) -> Button:
+	if CampPartyView.wanted(self):
+		return RestPickView.merc_tile(self, merc, line, reason, on_pick, extra)
 	var card:= _make_action("", on_pick, reason == "")
 	card.name = "RestMerc_%d" % Battle.party.find(merc)
 	var width: int = (REST_PICK_WIDTH - REST_PICK_GAP * 4) / 5
