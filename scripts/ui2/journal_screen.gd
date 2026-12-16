@@ -538,7 +538,13 @@ const GAIN_WORDS:= ["得", "＋", "回復", "増え", "加わ", "仲間", "も�
 func _result_bbcode(text: String, size: int) -> String:
 	var out: PackedStringArray = []
 	var first:= true
-	for line in text.split("\n"):
+	var all_lines: Array = Array(text.split("\n"))
+	for line in all_lines:
+		# 選ぶ前の「こうなる」の文は、あとに「こうなった」の文があれば省く（同じことを2度書かない）
+		if line in _cost_lines or line in _gain_lines:
+			var head: String = String(line).left(mini(10, String(line).length()))
+			if all_lines.any(func(other): return other != line and other.begins_with(head)):
+				continue
 		var color:= PAPER_INK
 		if line in _cost_lines or IconText.mentions_curse(line):
 			color = RED_INK

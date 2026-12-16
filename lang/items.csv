@@ -1346,7 +1346,7 @@ supply.now.crown_worn,"今: {name}が冠「{crown}」をかぶっている","Now
 supply.now.crown_waiting,"今: まだ、誰にもかぶせていない（野営で選ぶ）","Now: not given to anyone yet (choose at camp)"
 supply.now.crown_lost,"今: 冠は失われた（かぶった傭兵が、もういない）","Now: the crown is lost (its wearer is gone)"
 supply.old_survey.name,"古い測量図","Old Survey Map"
-supply.old_survey.text,"地図に入るたびに、抜け道を 1つもらう","Gain 1 Shortcut each time you enter a map"
+supply.old_survey.text,"手に入れたとき、抜け道を 2つもらう。地図に入るたびに、抜け道を 1つもらう","On gain, get 2 Shortcuts. Gain 1 Shortcut each time you enter a map"
 # 追加要素 308番: 新しい逸品 8つ
 item.sep.dot,"・"," / "
 item.skill.pierce,"【貫通】","[Pierce]"

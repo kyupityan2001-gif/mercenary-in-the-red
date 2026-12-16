@@ -259,7 +259,7 @@ const SUPPLIES:= {
 	"courier_horse": { "name": "supply.courier_horse.name", "rarity": RARE, "text": "supply.courier_horse.text", "third_card_draw": 1 },
 	"watchtower": { "name": "supply.watchtower.name", "rarity": RARE, "text": "supply.watchtower.text", "keep_card": 1 },
 
-	"old_survey": { "name": "supply.old_survey.name", "rarity": RARE, "text": "supply.old_survey.text", "map_shortcut": 1 },
+	"old_survey": { "name": "supply.old_survey.name", "rarity": RARE, "text": "supply.old_survey.text", "map_shortcut": 1, "gain_shortcut": 2 },
 	"big_pack": { "name": "supply.big_pack.name", "rarity": EPIC, "text": "supply.big_pack.text", "turn_draw": 1 },
 	"drover_whip": { "name": "supply.drover_whip.name", "rarity": EPIC, "text": "supply.drover_whip.text", "turn_energy": 1, "front_turn_hp_loss_percent": 10 },
 	"spare_tent": { "name": "supply.spare_tent.name", "rarity": NORMAL, "text": "supply.spare_tent.text", "rest_bonus_percent": 15 },
@@ -605,6 +605,10 @@ static func gain(id: String) -> void:
 
 	if SUPPLIES[id].get("stolen_crown", 0) > 0:
 		Run.crown_offers = Crowns.roll_ally()
+
+	# 手に入れたその場で、抜け道をもらう（古い測量図など）
+	if SUPPLIES[id].get("gain_shortcut", 0) > 0:
+		WorldMap.gain_shortcut(int(SUPPLIES[id]["gain_shortcut"]))
 
 	if id == WRIT:
 		Run.camp_state["free_rerolls"] = Run.camp_state.get("free_rerolls", 0) + 1
