@@ -155,8 +155,8 @@ technique.en_bear_trap.flavor,能夹断熊腿的铁。人腿就更不用说了�
 technique.en_cornered.name,瓮中之鳖
 technique.en_cornered.summary,与陷阱格上的敌人换位
 technique.en_cornered.flavor,看着脚下的敌人，没在看前面。
-technique.en_demolish.name,大爆破
-technique.en_demolish.summary,对 1个及两侧重击
+technique.en_demolish.name,爆破
+technique.en_demolish.summary,击碎护甲与格挡，并将敌人炸退
 technique.en_demolish.flavor,不需要信号。听声音就知道。
 technique.en_magazine.name,火药库
 technique.en_magazine.summary,给多个敌人装上火药桶
@@ -1181,9 +1181,9 @@ card.tech_en_big_fence_5.name,大栅
 card.tech_en_cornered_3.name,瓮中之鳖
 card.tech_en_cornered_4.name,瓮中之鳖
 card.tech_en_cornered_5.name,瓮中之鳖
-card.tech_en_demolish_3.name,大爆破
-card.tech_en_demolish_4.name,大爆破
-card.tech_en_demolish_5.name,大爆破
+card.tech_en_demolish_3.name,爆破
+card.tech_en_demolish_4.name,爆破
+card.tech_en_demolish_5.name,爆破
 card.tech_en_fortress_3.name,不落之砦
 card.tech_en_fortress_4.name,不落之砦
 card.tech_en_fortress_5.name,不落之砦
