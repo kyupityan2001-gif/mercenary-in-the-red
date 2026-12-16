@@ -256,10 +256,11 @@ func _list_row(id: String, y: float) -> void:
 		var edge:= shape.duplicate()
 		edge.append(Vector2(0, 0))
 		mark.draw_polyline(edge, Color(UI2.GOLD, 0.8), 1.5))
-	var text:= Origins.origin_name(id) if unlocked else L.t("ui2.origin.locked")
+	# 開いていない出自も、名前は出す（灰色で、選べないことが分かるように）
+	var text:= Origins.origin_name(id)
 	if unlocked and Origins.is_trial(id):
 		text += L.t("setup.trial_mark")
-	var name_label:= UI2.label(text, 17, UI2.CREAM if unlocked else UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_LEFT, true)
+	var name_label:= UI2.label(text, 17, UI2.CREAM if unlocked else Color(UI2.CREAM_DIM, 0.55), HORIZONTAL_ALIGNMENT_LEFT, true)
 	name_label.clip_text = true
 	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	UI2.add(row, name_label, 44, 6, w - 90, 32)
@@ -288,7 +289,10 @@ func _press_row(id: String) -> void:
 		Sfx.play("tab")
 		select_origin(id)
 		return
-	# 開いていない出自：開け方を語りの場所に出し、買えるなら買う小窓を開く
+	# 開いていない出自：どんな団かは見せる（出発はできない）。開け方を語りの場所に出し、買えるなら買う小窓を開く
+	Sfx.play("tab")
+	origin = id
+	_refresh()
 	narration_label.text = UI.glue(L.t("setup.unlock_condition", { "text": Origins.unlock_text(id).replace("\n", " ") }))
 	if Origins.price(id) > 0 and not Records.all_open() and Records.buy_origin_block(id) == "":
 		open_buy(id)
@@ -370,6 +374,12 @@ func _refresh_icons() -> void:
 	var drawing:= Origins.is_lottery(origin)
 	depart_button.disabled = (picking and not picks_ready()) or (naming and not named_ready())
 	depart_button.tooltip_text = (L.t("setup.named.need") if naming else L.t("setup.pick.need")) if depart_button.disabled else ""
+	# まだ開いていない出自は見るだけ（出発できない）
+	var locked_now:= not Origins.is_unlocked(origin)
+	depart_button.text = L.t("ui2.origin.depart_locked") if locked_now else L.t("ui2.origin.depart")
+	if locked_now:
+		depart_button.disabled = true
+		depart_button.tooltip_text = Origins.unlock_text(origin)
 
 	var tiles: Array = []
 	if picking:
@@ -529,3 +539,10 @@ func open_other() -> void:
 	possible.add_theme_color_override("font_color", SUB_COLOR)
 	box.add_child(possible)
 	_refresh_help_note()
+
+
+# まだ開いていない出自では出発しない（見るだけ）
+func depart() -> void:
+	if not Origins.is_unlocked(origin):
+		return
+	super.depart()

@@ -463,3 +463,4 @@ ui2.origin.level_effect_0,難しさ 0：標準（足される決まりはない�
 ui2.origin.level_effect,難しさ {n}：{rule},Hardship {n}: {rule}
 ui2.origin.level_effect_more,（ほかに 1〜{n} の決まりも効く）, (rules 1–{n} also apply)
 ui2.lord.pouch_line,道具袋に {list},To your pouch: {list}
+ui2.origin.depart_locked,まだ選べない,Not available yet
