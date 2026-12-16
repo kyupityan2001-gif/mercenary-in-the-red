@@ -1,0 +1,13 @@
+{
+  "name": "mercenary-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "db:local": "wrangler d1 execute mercenary --local --file=schema.sql",
+    "test": "node --test test/api.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.1"
+  }
+}

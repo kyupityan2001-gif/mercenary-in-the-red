@@ -1,0 +1,64 @@
+-- 匿名の遊ぶ人（ブラウザごとに1つ。token は SHA-256 だけ持つ）
+CREATE TABLE IF NOT EXISTS players (
+  id TEXT PRIMARY KEY,
+  token_hash TEXT NOT NULL,
+  created INTEGER NOT NULL,
+  last_seen INTEGER NOT NULL,
+  banned INTEGER NOT NULL DEFAULT 0
+);
+
+-- 上げられた団（団の写しのコードをそのまま持つ）
+CREATE TABLE IF NOT EXISTS teams (
+  id TEXT PRIMARY KEY,
+  player_id TEXT NOT NULL,
+  name TEXT NOT NULL,
+  owner TEXT NOT NULL,
+  hitokoto TEXT NOT NULL,
+  game TEXT NOT NULL,
+  power INTEGER NOT NULL,
+  members INTEGER NOT NULL,
+  code TEXT NOT NULL,
+  created INTEGER NOT NULL,
+  reports INTEGER NOT NULL DEFAULT 0,
+  hidden INTEGER NOT NULL DEFAULT 0,
+  deleted INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS teams_pick ON teams (game, hidden, deleted, power);
+CREATE INDEX IF NOT EXISTS teams_player ON teams (player_id, deleted);
+
+-- 通報（1人1団に1回）
+CREATE TABLE IF NOT EXISTS reports (
+  team_id TEXT NOT NULL,
+  player_id TEXT NOT NULL,
+  created INTEGER NOT NULL,
+  PRIMARY KEY (team_id, player_id)
+);
+
+-- 賭け試合の挑戦。始めるときにサーバーが種を渡し、終わったら結果と手の記録を受け取る
+-- （手の記録は今は保存だけ。あとで打ち直して確かめるときに使う）
+CREATE TABLE IF NOT EXISTS bet_runs (
+  id TEXT PRIMARY KEY,
+  player_id TEXT NOT NULL,
+  team_id TEXT NOT NULL,
+  team_name TEXT NOT NULL,
+  owner TEXT NOT NULL,
+  game TEXT NOT NULL,
+  seed INTEGER NOT NULL,
+  started INTEGER NOT NULL,
+  finished INTEGER,
+  wins INTEGER,
+  losses INTEGER,
+  gold INTEGER,
+  moves TEXT,
+  week TEXT NOT NULL,
+  flagged INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS runs_rank ON bet_runs (week, game, finished, gold);
+
+-- 送る回数の制限（1人・種類・時間の区切りごと）
+CREATE TABLE IF NOT EXISTS rate (
+  player_id TEXT NOT NULL,
+  bucket TEXT NOT NULL,
+  count INTEGER NOT NULL,
+  PRIMARY KEY (player_id, bucket)
+);

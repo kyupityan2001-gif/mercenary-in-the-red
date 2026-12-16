@@ -1,0 +1,14 @@
+# 赤字の傭兵団：ランキングと団の共有のサーバー（Cloudflare Workers + D1）
+name = "mercenary-server"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mercenary"
+# 本番のデータベースを作ったら（wrangler d1 create mercenary）、出てきた id をここに書く
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[vars]
+# 通信を受け付けるページ（ブラウザ版を置く場所）。カンマで区切る
+ALLOWED_ORIGINS = "https://kyupityan2001-gif.github.io,https://html-classic.itch.zone,https://evinmo.itch.io"

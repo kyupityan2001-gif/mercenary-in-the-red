@@ -1,0 +1,125 @@
+// サーバーの API を手元で動かして確かめる（wrangler dev --local）。
+// 走らせ方：server/ で  npm test
+// 団の写しのコードは test/team_code.txt（ゲームで作った見本の団）を使う。
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { spawn, execFileSync } from "node:child_process";
+import { readFileSync, rmSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, "..");
+const PORT = 8799;
+const BASE = `http://127.0.0.1:${PORT}`;
+const ORIGIN = "https://kyupityan2001-gif.github.io";
+const CODE = readFileSync(path.join(here, "team_code.txt"), "utf8").trim();
+const env = { ...process.env, WRANGLER_SEND_METRICS: "false", CI: "1" };
+let server;
+
+before(async () => {
+  rmSync(path.join(root, ".wrangler/state"), { recursive: true, force: true });
+  execFileSync("npx", ["wrangler", "d1", "execute", "mercenary", "--local", "--file=schema.sql"], { cwd: root, env, stdio: "ignore" });
+  server = spawn("npx", ["wrangler", "dev", "--local", "--port", String(PORT), "--ip", "127.0.0.1"], { cwd: root, env, stdio: "ignore" });
+  for (let i = 0; i < 120; i++) {
+    try {
+      const r = await fetch(`${BASE}/v1/health`);
+      if (r.ok) return;
+    } catch {}
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  throw new Error("server did not start");
+});
+
+after(() => server?.kill());
+
+function sql(command) {
+  execFileSync("npx", ["wrangler", "d1", "execute", "mercenary", "--local", "--command", command], { cwd: root, env, stdio: "ignore" });
+}
+
+async function call(method, url, body, token) {
+  const headers = { "Content-Type": "application/json", Origin: ORIGIN };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const r = await fetch(BASE + url, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+  return { status: r.status, data: await r.json(), cors: r.headers.get("access-control-allow-origin") };
+}
+
+async function newPlayer() {
+  const r = await call("POST", "/v1/players");
+  assert.equal(r.status, 200);
+  return `${r.data.id}.${r.data.token}`;
+}
+
+test("players, teams, opponents, report, delete", async () => {
+  const a = await newPlayer();
+  const b = await newPlayer();
+  const c = await newPlayer();
+  const d = await newPlayer();
+  // 鍵なし・偽の鍵ははじく
+  assert.equal((await call("GET", "/v1/opponents")).status, 401);
+  assert.equal((await call("GET", "/v1/opponents", undefined, a.slice(0, -2) + "00")).status, 401);
+  // 団を上げる
+  const up = await call("POST", "/v1/teams", { code: CODE }, a);
+  assert.equal(up.status, 200, JSON.stringify(up.data));
+  assert.equal(up.cors, ORIGIN);
+  // 壊れたコード・書き換えたコードははじく
+  assert.equal((await call("POST", "/v1/teams", { code: CODE.slice(0, 200) }, a)).status, 400);
+  assert.equal((await call("POST", "/v1/teams", { code: "hello" }, a)).status, 400);
+  // 自分の団は相手に出ない。ほかの人には出る
+  assert.equal((await call("GET", "/v1/opponents?n=5", undefined, a)).data.teams.length, 0);
+  const seen = await call("GET", "/v1/opponents?n=5&power=20", undefined, b);
+  assert.equal(seen.data.teams.length, 1);
+  assert.ok(seen.data.teams[0].code.startsWith("MITR2F:"));
+  // 自分の団の一覧
+  assert.equal((await call("GET", "/v1/teams/mine", undefined, a)).data.teams.length, 1);
+  // 通報：自分の団は通報できない。3人の通報で見えなくなる。同じ人の2回目は数えない
+  const id = up.data.id;
+  assert.equal((await call("POST", `/v1/teams/${id}/report`, {}, a)).status, 400);
+  await call("POST", `/v1/teams/${id}/report`, {}, b);
+  await call("POST", `/v1/teams/${id}/report`, {}, b);
+  await call("POST", `/v1/teams/${id}/report`, {}, c);
+  assert.equal((await call("GET", "/v1/opponents", undefined, d)).data.teams.length, 1);
+  await call("POST", `/v1/teams/${id}/report`, {}, d);
+  assert.equal((await call("GET", "/v1/opponents", undefined, b)).data.teams.length, 0);
+  // 下げる（ほかの人の団は下げられない）
+  assert.equal((await call("DELETE", `/v1/teams/${id}`, undefined, b)).status, 404);
+  assert.equal((await call("DELETE", `/v1/teams/${id}`, undefined, a)).status, 200);
+  assert.equal((await call("GET", "/v1/teams/mine", undefined, a)).data.teams.length, 0);
+});
+
+test("bet runs and ranking", async () => {
+  const a = await newPlayer();
+  const b = await newPlayer();
+  const start = await call("POST", "/v1/bet/start", { team_name: "おねがいドラゴン", owner: "団長A", game: "B1.6" }, a);
+  assert.equal(start.status, 200);
+  assert.ok(start.data.seed > 0);
+  // ありえない結果ははじく
+  assert.equal((await call("POST", "/v1/bet/finish", { run_id: start.data.run_id, wins: 13, losses: 0, gold: 10 }, a)).status, 400);
+  assert.equal((await call("POST", "/v1/bet/finish", { run_id: start.data.run_id, wins: 5, losses: 3, gold: 999999 }, a)).status, 400);
+  assert.equal((await call("POST", "/v1/bet/finish", { run_id: start.data.run_id, wins: 5, losses: 1, gold: 300 }, a)).status, 400); // まだ終わっていない
+  // ほかの人の挑戦は終えられない
+  assert.equal((await call("POST", "/v1/bet/finish", { run_id: start.data.run_id, wins: 5, losses: 3, gold: 300 }, b)).status, 404);
+  // すぐ終えた挑戦は受け取るが、ランキングには出ない
+  const fin = await call("POST", "/v1/bet/finish", { run_id: start.data.run_id, wins: 5, losses: 3, gold: 300, moves: [["play_card", [0]]] }, a);
+  assert.equal(fin.status, 200);
+  assert.equal(fin.data.counted, false);
+  assert.equal((await call("POST", "/v1/bet/finish", { run_id: start.data.run_id, wins: 5, losses: 3, gold: 300 }, a)).status, 400);
+  const rank = await call("GET", "/v1/ranking?week=this");
+  assert.equal(rank.status, 200);
+  assert.ok(/^\d{4}-W\d{2}$/.test(rank.data.week));
+  assert.equal(rank.data.rows.length, 0);
+  // ランキング：印を外した挑戦と、別の人の挑戦（もっと稼いだ）を入れて、並びを見る
+  sql(`UPDATE bet_runs SET flagged = 0 WHERE id = '${start.data.run_id}'`);
+  const s3 = await call("POST", "/v1/bet/start", { team_name: "強い団", owner: "団長C", game: "B1.6" }, b);
+  await call("POST", "/v1/bet/finish", { run_id: s3.data.run_id, wins: 12, losses: 1, gold: 1500 }, b);
+  sql(`UPDATE bet_runs SET flagged = 0 WHERE id = '${s3.data.run_id}'`);
+  const rank2 = await call("GET", "/v1/ranking?week=this&game=B1.6");
+  assert.deepEqual(rank2.data.rows.map((r) => [r.rank, r.owner, r.gold]), [[1, "団長C", 1500], [2, "団長A", 300]]);
+  assert.equal((await call("GET", "/v1/ranking?week=last")).data.rows.length, 0);
+  // 降参（retired）は、負けが3つでなくても終えられる。0勝で稼ぎがあるのははじく
+  const s2 = await call("POST", "/v1/bet/start", { team_name: "テスト団", owner: "団長B", game: "B1.6" }, b);
+  assert.equal((await call("POST", "/v1/bet/finish", { run_id: s2.data.run_id, wins: 0, losses: 1, gold: 50, retired: true }, b)).status, 400);
+  assert.equal((await call("POST", "/v1/bet/finish", { run_id: s2.data.run_id, wins: 0, losses: 1, gold: 0, retired: true }, b)).status, 200);
+  // NG ワード
+  assert.equal((await call("POST", "/v1/bet/start", { team_name: "死ね団", owner: "x", game: "B1.6" }, b)).status, 400);
+});
