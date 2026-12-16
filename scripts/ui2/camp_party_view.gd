@@ -53,7 +53,15 @@ func setup(host: Control, header_room: float) -> void:
 	if _town_street() and not town_opened:
 		town_opened = true
 		mode = "town"
+	if _rest_site() and not town_opened:
+		town_opened = true
+		mode = "rest"
 	rebuild()
+
+
+# 休息地では、タブの先頭に「休息地」＝6つの札
+func _rest_site() -> bool:
+	return _site() == WorldMap.REST and camp != null and camp.has_method("open_rest_board")
 
 
 # 町（店のある町）では、タブの先頭に「町」＝通り
@@ -90,6 +98,12 @@ func rebuild() -> void:
 		add_child(dim)
 	if mode == "town":
 		_build_street_back()
+	elif mode == "rest":
+		var dark:= ColorRect.new()
+		dark.color = Color(0, 0, 0, 0.3)
+		dark.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(dark)
 	_build_tabs(view)
 	if not _town_street():
 		_build_site_links(view)
@@ -104,6 +118,9 @@ func rebuild() -> void:
 			_build_attach(view)
 		"town":
 			_build_street(view)
+			_build_depart(view)
+		"rest":
+			_build_rest_board(view)
 			_build_depart(view)
 		_:
 			_build_party(view)
@@ -213,6 +230,140 @@ func _build_street(view: Vector2) -> void:
 				camp.open_store(tab))
 
 
+# ---------------------------------------------------------------- 休息地の6つの札
+# 絵＋名前（大きく）＋効果1行を 3×2。札の間にうすい金の線（縦2本・横1本、交わる所は空ける）。右上に「あと N」
+
+func _build_rest_board(view: Vector2) -> void:
+	var node: Dictionary = WorldMap.current()
+	var ids: Array = RestSite.shown(node)
+	var left_n: int = RestSite.left(node)
+	var remain:= OptionsScreen._text(L.t("camp.rest.left_short", { "n": left_n }) if left_n > 0 else L.t("camp.rest.picked", { "picks": RestSite.picks() }), 24, GOLD if left_n > 0 else DIM)
+	UI.use_title_font(remain)
+	add_child(remain)
+	remain.reset_size()
+	remain.position = Vector2(view.x - remain.size.x - 60, top + 76)
+	var area_x:= 180.0
+	var area_w: float = view.x - 360.0
+	var area_y: float = top + 110.0
+	var area_h: float = view.y - area_y - 110.0
+	var cell: Vector2 = Vector2(area_w / 3.0, area_h / 2.0)
+	var lines:= Control.new()
+	lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lines.position = Vector2(area_x, area_y)
+	lines.size = Vector2(area_w, area_h)
+	lines.draw.connect(func():
+		var faint:= Color(GOLD_LINE.r, GOLD_LINE.g, GOLD_LINE.b, 0.55)
+		for k in [1, 2]:
+			var x: float = cell.x * k
+			lines.draw_line(Vector2(x, 10), Vector2(x, cell.y - 14), faint, 1.0)
+			lines.draw_line(Vector2(x, cell.y + 14), Vector2(x, area_h - 10), faint, 1.0)
+		for k in 3:
+			lines.draw_line(Vector2(cell.x * k + 14, cell.y), Vector2(cell.x * (k + 1) - 14, cell.y), faint, 1.0))
+	add_child(lines)
+	for i in ids.size():
+		var id: String = ids[i]
+		var at:= Vector2(area_x + cell.x * (i % 3), area_y + cell.y * (i / 3))
+		_rest_card(id, at, cell)
+	if camp.rest_note != "":
+		var note:= OptionsScreen._text(camp.rest_note, 16, INK)
+		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		note.position = Vector2(area_x, area_y + area_h + 4)
+		note.size = Vector2(area_w, 44)
+		add_child(note)
+
+
+func _rest_card(id: String, at: Vector2, cell: Vector2) -> void:
+	var why: String = RestSite.block(id)
+	var done: bool = why == L.t("rest.block.done")
+	var spot:= Control.new()
+	spot.name = "Rest_" + id
+	spot.position = at
+	spot.size = cell
+	spot.mouse_filter = Control.MOUSE_FILTER_STOP
+	spot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if why == "" else Control.CURSOR_ARROW
+	spot.tooltip_text = "%s\n%s" % [L.t(RestSite.NAMES[id]), RestSite.detail(id)]
+	add_child(spot)
+	var pic_size: float = clampf(cell.y * 0.42, 60.0, 110.0)
+	var glow:= Control.new()
+	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	glow.visible = false
+	glow.size = cell
+	glow.draw.connect(func():
+		for k in 5:
+			glow.draw_circle(Vector2(cell.x / 2, 14 + pic_size / 2), pic_size * 0.7 - k * 7, Color(1, 0.8, 0.35, 0.07)))
+	spot.add_child(glow)
+	var pic:= TextureRect.new()
+	pic.texture = Icons.texture(RestSite.ICONS[id]) if not String(RestSite.ICONS[id]).contains("/") else load("res://images/%s.png" % RestSite.ICONS[id])
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pic.position = Vector2(cell.x / 2 - pic_size / 2, 14)
+	pic.size = Vector2(pic_size, pic_size)
+	spot.add_child(pic)
+	var name_label:= OptionsScreen._text(L.t(RestSite.NAMES[id]), 30, INK)
+	UI.use_title_font(name_label)
+	name_label.add_theme_constant_override("outline_size", 5)
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.position = Vector2(0, 20 + pic_size)
+	name_label.size = Vector2(cell.x, 40)
+	spot.add_child(name_label)
+	var under:= Control.new()
+	under.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	under.visible = false
+	under.position = Vector2(cell.x / 2 - 50, 62 + pic_size)
+	under.size = Vector2(100, 2)
+	under.draw.connect(func(): under.draw_line(Vector2(0, 1), Vector2(100, 1), GOLD, 2.0))
+	spot.add_child(under)
+	var effect_text: String = RestSite.line(id)
+	if id == RestSite.FORAGE:
+		effect_text = L.t("camp.rest.forage_icons", { "herb": "[img=22]%s[/img]" % Icons.texture("tr_herb").resource_path, "fur": "[img=22]%s[/img]" % Icons.texture("tr_fur").resource_path, "n": RestSite.FORAGE_COUNT })
+	var effect:= RichTextLabel.new()
+	effect.bbcode_enabled = true
+	effect.scroll_active = false
+	effect.autowrap_mode = TextServer.AUTOWRAP_OFF
+	effect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	effect.add_theme_font_size_override("normal_font_size", 17)
+	effect.add_theme_color_override("default_color", INK)
+	effect.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.75))
+	effect.add_theme_constant_override("outline_size", 4)
+	effect.text = "[center]%s[/center]" % effect_text
+	effect.position = Vector2(4, 68 + pic_size)
+	effect.size = Vector2(cell.x - 8, 28)
+	spot.add_child(effect)
+	if done:
+		pic.modulate = Color(1, 1, 1, 0.35)
+		name_label.modulate = Color(1, 1, 1, 0.45)
+		effect.modulate = Color(1, 1, 1, 0.45)
+		var chosen:= OptionsScreen._text(L.t("camp.rest.chosen"), 18, GOLD)
+		chosen.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		chosen.position = Vector2(0, 98 + pic_size)
+		chosen.size = Vector2(cell.x, 24)
+		spot.add_child(chosen)
+	elif why != "":
+		pic.modulate = Color(1, 1, 1, 0.4)
+		name_label.modulate = Color(1, 1, 1, 0.5)
+		effect.modulate = Color(1, 1, 1, 0.5)
+		var reason:= OptionsScreen._text(why, 16, Color(0.95, 0.4, 0.35))
+		reason.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		reason.clip_text = true
+		reason.position = Vector2(0, 98 + pic_size)
+		reason.size = Vector2(cell.x, 22)
+		spot.add_child(reason)
+	else:
+		spot.mouse_entered.connect(func():
+			glow.visible = true
+			under.visible = true
+			name_label.add_theme_color_override("font_color", GOLD))
+		spot.mouse_exited.connect(func():
+			glow.visible = false
+			under.visible = false
+			name_label.add_theme_color_override("font_color", INK))
+		spot.gui_input.connect(func(event: InputEvent):
+			if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+				camp._press_rest_tile(id))
+
+
 # ---------------------------------------------------------------- 上の段：タブ・道具袋
 
 func _build_tabs(view: Vector2) -> void:
@@ -220,6 +371,8 @@ func _build_tabs(view: Vector2) -> void:
 	var entries: Array = [["party", L.t("camp.tab.party"), 0], ["gear", L.t("camp.tab.gear"), Run.stash.size()], ["fit", L.t("camp.tab.fit"), Run.fittings.size()]]
 	if _town_street():
 		entries.push_front(["town", L.t("camp.tab.town"), 0])
+	elif _rest_site():
+		entries.push_front(["rest", L.t("camp.tab.rest"), 0])
 	var cell_w:= 210.0 if entries.size() <= 3 else 170.0
 	var left:= 60.0
 	var tabs:= Control.new()
@@ -1527,7 +1680,7 @@ func _build_site_links(view: Vector2) -> void:
 		shop.add_theme_constant_override("icon_max_width", 26)
 		shop.pressed.connect(func(): camp.open_store("buy" if camp.shop_here() else "smith"))
 		links.add_child(shop)
-	if _site() == WorldMap.REST:
+	if _site() == WorldMap.REST and not _rest_site():
 		var left: int = RestSite.left(WorldMap.current())
 		var rest:= OptionsScreen._link(L.t("camp.site.rest", { "n": left }) if camp.can_use_rest() else L.t("camp.site.rest_done"), 22, GOLD if camp.can_use_rest() else INK, null)
 		OptionsScreen._box(rest)

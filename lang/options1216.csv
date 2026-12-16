@@ -160,3 +160,7 @@ camp.dojo.teacher_line,"一度に覚えられるのは、二つまでだ。欲�
 camp.smith.ready,"3 そろった",Set of 3
 camp.smith.reforge_line,"同じ等級の装備になる",Becomes gear of the same grade
 camp.smith.combine_line,"1つ上の等級の装備になる",Becomes gear one grade higher
+camp.tab.rest,"休息地",Rest Site
+camp.rest.left_short,"あと {n}",{n} left
+camp.rest.chosen,"選んだ",Chosen
+camp.rest.forage_icons,"{herb} か {fur} を ×{n} 手に入れる",Get {herb} or {fur} ×{n}

@@ -2093,6 +2093,9 @@ func _build_rest_board() -> void:
 	rest_bottom.name = "RestBottom"
 	rest_bottom.add_theme_constant_override("separation", 10)
 	box.add_child(rest_bottom)
+	# 新しい画面では、札は野営の画面の「休息地」タブに出す（この板は使わない）
+	if CampPartyView.wanted(self):
+		rest_overlay.hide()
 
 
 
