@@ -7,12 +7,13 @@ const CURSED_BLADE_ID:= "sample_cursed_blade"
 const GOSWIN_ID:= "sample_goswin"
 const TAKAYA_ID:= "sample_takaya"
 const HELGE_ID:= "sample_helge"
+const ALPHA_ID:= "sample_alpha_ghost"
 
 
 # 手で写した団（テスターの遠征の終わりの画面から）。友人戦の見本の相手で、
 # 管理者の「試し用の団を作る」でも、この順に自分の団として作られる。
 static func list() -> Array:
-	return [cursed_blade(), goswin(), takaya(), helge()]
+	return [cursed_blade(), goswin(), takaya(), helge(), alpha_ghost()]
 
 
 # 弓兵隊・死者の行進・難しさ2（影の射手4人・毒矢使い）。札と仕込みは image_teams.json の通り
@@ -24,6 +25,21 @@ static func helge() -> Dictionary:
 	mercs.append(_merc_auto("shadow_archer", "オットー", "rearguard", "", "shadow_veil", "kings_bow", "hunter_leather"))
 	mercs.append(_merc_auto("shadow_archer", "アルフレート", "unscathed", "", "night_archer", "wp_black_quiver", "monk_robe"))
 	return _team(HELGE_ID, "helge", "archers", 2, mercs)
+
+
+# 王国の脱走兵・緑肌の大移動・難しさ20（αテストの古い記録から）。
+# 騎士・両手剣兵（無敗のゴットフリート）・槍騎士・軍旗兵・魔弾の射手。備品は破城槌・長槍の束
+# （赤い覆面も持っていたが、催しの品なので賭け試合・友人戦には持っていけない）
+static func alpha_ghost() -> Dictionary:
+	var mercs: Array = []
+	mercs.append(_merc_auto("knight", "ロルフ", "old_hand", "", "shield_strike", "barrow_shield", "vanguard_plate", 8))
+	mercs.append(_merc_auto("greatswordsman", "ゴットフリート", "", "gottfried", "coup_de_grace", "war_axe", "thick_leather", 8))
+	mercs.append(_merc_auto("lance_knight", "ヴィリ", "quick", "", "lc_long_charge", "giant_spear", "light_mail", 7))
+	mercs.append(_merc_auto("standard_bearer", "ハンス", "undying", "", "bn_rouse", "old_banner_spear", "captain_cloak", 8))
+	mercs.append(_merc_auto("magic_archer", "クルト", "unscathed", "", "read_move", "wp_far_bow", "black_leather", 8))
+	var team:= _team(ALPHA_ID, "alpha_ghost", "deserters", 20, mercs)
+	team["relics"] = ["battering_ram", "pike_bundle"]
+	return team
 
 
 # 生き残り・黒旗団の襲来・難しさ0（剣豪・重装歩兵・戦斧兵・軍旗兵・影の射手）

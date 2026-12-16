@@ -117,6 +117,17 @@ func _build_lounge() -> void:
 		var about:= UI2.wrap_label(String(one[2]), 16, UI2.INK, 290)
 		about.name = String(one[0]) + "About"
 		UI2.add(sheet, about, 25, 100, 290, 160)
+		# 点線の下：試合での HP・装甲の倍率（賭け試合は両方の団 2倍、友人戦は相手の団だけ 3倍）
+		var rule:= ""
+		if String(one[0]) == "LoungeBet":
+			rule = L.t("ui2.lounge.bet_mult", { "hp": BetFight.hp_mult(), "armor": BetFight.armor_mult() })
+		elif String(one[0]) == "LoungeFriend":
+			rule = L.t("ui2.lounge.friend_mult", { "hp": BetFight.hp_mult(), "armor": BetFight.armor_mult(), "foe_hp": BetFight.friend_hp_mult(), "foe_armor": BetFight.friend_armor_mult() })
+		if rule != "":
+			var note:= UI2.wrap_label(rule, 14, Color(UI2.INK, 0.85), 290)
+			note.name = String(one[0]) + "Rule"
+			note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			UI2.add(sheet, note, 25, 220, 290, 44)
 		UI2.hit_area(board, x, 66, 340, 350, one[3]).name = String(one[0]) + "Sheet"
 		var go:= UI2.button(L.t("ui2.lounge.go"), "red", 18)
 		go.name = String(one[0])

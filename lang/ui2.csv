@@ -423,3 +423,8 @@ ui2.net.error.ng_word,名前かひとことに使えない言葉があります,
 ui2.net.error.too_many,貼れる団の数がいっぱいです,You've posted too many companies
 ui2.net.error.auth,サーバーに受け付けてもらえませんでした,The server didn't accept us
 ui2.ghost.supply_short,相手の備品,Opponent supplies
+ui2.friend.sample.alpha_ghost,"αテストの亡霊",Ghost of the Alpha Test
+ui2.friend.sample.alpha_ghost_owner,"αテストの亡霊",Ghost of the Alpha Test
+ui2.friend.sample.alpha_ghost_hitokoto,"めちゃ無理して踏破しました",Cleared it by pushing way too hard
+ui2.lounge.bet_mult,"試合では、どちらの団も HP {hp}倍・装甲 {armor}倍で計算します","In matches, both companies fight with HP ×{hp} and Armor ×{armor}"
+ui2.lounge.friend_mult,"自分の団は HP {hp}倍・装甲 {armor}倍、相手の団は HP {foe_hp}倍・装甲 {foe_armor}倍で計算します","Your company fights with HP ×{hp} and Armor ×{armor}; the opponent with HP ×{foe_hp} and Armor ×{foe_armor}"
