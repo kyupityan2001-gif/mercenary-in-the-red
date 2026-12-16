@@ -7,6 +7,7 @@ var line_label: Label
 var layers: Control
 # 酒場のオーナー、ハンスおやじ。ハンスが話すときだけ、ロッテの横に出てくる
 var hans: TextureRect
+var lotte: TextureRect
 var admin_note: Label
 
 
@@ -32,13 +33,17 @@ func _build() -> void:
 	_build_top(stage)
 	_build_menu(stage)
 	# ロッテのひとこと。前回の遠征などの知らせがあれば、それから話す
-	var greet:= LotteTalk.begin()
+	# （酒場にいるのは、ふだんはロッテだけ。ときどき 2人、ときどきハンスだけ）
+	var greet:= LotteTalk.begin(String(Admin.cfg("tavern.cast", "")))
 	line_label = UI2.dialog(stage, 32, 720 - 28 - 132, 1280 - 64, 132, L.t("ui2.speaker.receptionist"), greet, 20)
 	line_label.name = "TavernLine"
 	# ロッテと台詞の枠は、押すと次のひとことを話す
 	var rect: Dictionary = Admin.cfg("tavern.receptionist_rect", { "x": 380, "y": 210, "w": 260, "h": 338 })
 	_talk_spot(stage, "TalkLotte", float(rect["x"]), float(rect["y"]), float(rect["w"]), float(rect["h"]))
+	if hans != null:
+		_talk_spot(stage, "TalkHans", hans.position.x, hans.position.y, hans.size.x, hans.size.y)
 	_talk_spot(stage, "TalkLine", 32, 720 - 28 - 132, 1280 - 64, 132)
+	_show_speaker()
 	_build_admin_tools(stage)
 
 
@@ -61,17 +66,34 @@ func _talk() -> void:
 	_show_speaker()
 
 
-# 話し手に合わせて、名札とハンスの絵を変える
+# 話し手に合わせて、名札と絵（だれがいるか・表情）を変える
 func _show_speaker() -> void:
 	var is_hans:= LotteTalk.speaker == "hans"
 	var tag: Variant = line_label.get_meta("speaker_label", null)
 	if tag is Label:
 		(tag as Label).text = L.t("ui2.speaker.hans" if is_hans else "ui2.speaker.receptionist")
+	var cast:= LotteTalk.cast
+	if lotte != null:
+		lotte.visible = cast != LotteTalk.CAST_HANS
+		# ロッテが話すときだけ表情を変える（ハンスが話す間は、さっきの顔のまま）
+		if not is_hans:
+			_set_face(lotte, "lotte/lotte_%s.png" % LotteTalk.face, "lotte/lotte_normal.png")
 	if hans != null:
-		hans.visible = is_hans
+		hans.visible = cast != LotteTalk.CAST_LOTTE
+		# ハンスだけの日は、ロッテの場所に立つ
+		var rect: Dictionary = Admin.cfg("tavern.receptionist_rect", { "x": 380, "y": 210, "w": 260, "h": 338 }) if cast == LotteTalk.CAST_HANS else Admin.cfg("tavern.hans_rect", HANS_RECT)
+		UI2.place(hans, float(rect["x"]), float(rect["y"]), float(rect["w"]), float(rect["h"]))
+		var spot: Control = find_child("TalkHans", true, false)
+		if spot != null:
+			spot.visible = hans.visible
+			UI2.place(spot, float(rect["x"]), float(rect["y"]), float(rect["w"]), float(rect["h"]))
 		if is_hans:
-			var path:= UI2.ART + "hans/hans_%s.png" % LotteTalk.face
-			hans.texture = load(path) if ResourceLoader.exists(path) else load(UI2.ART + "hans/hans_normal.png")
+			_set_face(hans, "hans/hans_%s.png" % LotteTalk.face, "hans/hans_normal.png")
+
+
+func _set_face(picture: TextureRect, path: String, fallback: String) -> void:
+	var full:= UI2.ART + path
+	picture.texture = load(full) if ResourceLoader.exists(full) else load(UI2.ART + fallback)
 
 
 func _build_layers(stage: Control) -> void:
@@ -86,8 +108,9 @@ func _build_layers(stage: Control) -> void:
 	var rect: Dictionary = Admin.cfg("tavern.receptionist_rect", { "x": 380, "y": 210, "w": 260, "h": 338 })
 	var lady:= UI2.picture(UI2.ART + "receptionist/receptionist.png", TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
 	lady.name = "Receptionist"
+	lotte = lady
 	UI2.add(layers, lady, float(rect["x"]), float(rect["y"]), float(rect["w"]), float(rect["h"]))
-	var hans_rect: Dictionary = Admin.cfg("tavern.hans_rect", { "x": 566, "y": 200, "w": 258, "h": 336 })
+	var hans_rect: Dictionary = Admin.cfg("tavern.hans_rect", HANS_RECT)
 	hans = UI2.picture(UI2.ART + "hans/hans_normal.png", TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
 	hans.name = "Hans"
 	hans.visible = false
@@ -114,6 +137,8 @@ func _build_top(stage: Control) -> void:
 	UI2.add(stage, fame, 1120, 8, 100, 40)
 
 const CREAM_TITLE:= Color("#f3ead8")
+# ハンスの立つ場所（ロッテの右、カウンターの後ろ）
+const HANS_RECT:= { "x": 566, "y": 200, "w": 258, "h": 336 }
 
 
 func _build_menu(stage: Control) -> void:

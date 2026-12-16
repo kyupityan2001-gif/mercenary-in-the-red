@@ -20,18 +20,55 @@ static var clicks_in_row:= 0
 static var stars_told:= false
 # いま話しているのはだれか（"lotte" か "hans"）と、その表情
 static var speaker:= "lotte"
+# 直前に話した台詞（同じものが続けて出ないように）
+static var last_text:= ""
 static var face:= "normal"
-# 世間話の中に、ハンスおやじがたまに顔を出す数（1回り分の世間話に 1つ）
-const HANS_PER_ROUND:= 1
+# 酒場にいるのはだれか。ふだんはロッテだけ。ときどき 2人そろっていて、ときどきロッテが休みでハンスだけ
+# （酒場に入るたびに決める。割合は 100 のうち）
+const CAST_LOTTE:= "lotte"
+const CAST_BOTH:= "both"
+const CAST_HANS:= "hans"
+const BOTH_CHANCE:= 20
+const HANS_ONLY_CHANCE:= 12
+static var cast:= CAST_LOTTE
+# 2人いるとき、世間話の何回に 1回ハンスが話すか
+const HANS_EVERY:= 3
+
+# ロッテの表情（台詞ごと）。書いていないものは normal
+const FACES:= {
+	"lotte.greet.lv1.0": "normal", "lotte.greet.lv1.1": "pout", "lotte.greet.lv1.2": "worried",
+	"lotte.greet.lv2.0": "smile", "lotte.greet.lv2.1": "normal", "lotte.greet.lv2.2": "proud",
+	"lotte.greet.lv3.0": "smile", "lotte.greet.lv3.1": "normal", "lotte.greet.lv3.2": "smile",
+	"lotte.greet.lv4.0": "smile", "lotte.greet.lv4.1": "humming", "lotte.greet.lv4.2": "shy",
+	"lotte.return.cleared": "worried", "lotte.return.cleared_all": "smile", "lotte.return.failed": "worried",
+	"lotte.hint.stars": "humming",
+	"lotte.run.cleared": "surprised", "lotte.run.cleared_hard": "surprised", "lotte.run.failed_after_mid": "smile",
+	"lotte.run.failed_at": "worried", "lotte.run.failed_battle": "worried",
+	"lotte.run.fallen_one": "teary", "lotte.run.fallen_one_at": "teary", "lotte.run.fallen_many": "teary",
+	"lotte.run.named": "proud", "lotte.run.blow": "surprised", "lotte.run.veteran": "smile", "lotte.run.long": "tired",
+	"lotte.news.bet": "smile", "lotte.news.bet_zero": "worried", "lotte.news.bet_max": "laugh",
+	"lotte.news.friend_won": "wink", "lotte.news.friend_lost": "pout",
+	"lotte.talk.no_run": "smile", "lotte.talk.runs": "tired", "lotte.talk.no_clear": "worried", "lotte.talk.clears": "proud",
+	"lotte.talk.best_difficulty": "wink", "lotte.talk.fallen_total": "worried", "lotte.talk.epithets": "humming",
+	"lotte.talk.bet_running": "normal", "lotte.talk.bet_best": "laugh", "lotte.talk.wallet": "normal",
+}
 
 
 # 画面を開いたとき。最初のひとこと（知らせがあれば、その見出し）を返す
-static func begin() -> String:
+static func begin(forced_cast: String = "") -> String:
 	speaker = "lotte"
 	face = "normal"
 	queue = []
 	told_small = []
 	clicks_in_row = 0
+	cast = forced_cast if forced_cast != "" else _roll_cast()
+	# ロッテが休みの日は、ハンスだけが話す（知らせはロッテが戻った日に話すので、まだ話したことにしない）
+	if cast == CAST_HANS:
+		queue = _hans_round()
+		var intro:= _hans("hans.off." + str(randi() % 2), "sweat", {})
+		speaker = "hans"
+		face = "sweat"
+		return String(intro["text"])
 	var news:= _news_lines()
 	if not news.is_empty():
 		queue = news
@@ -44,18 +81,30 @@ static func begin() -> String:
 # ロッテ（または台詞の枠）を押したとき。次のひとことを返す
 static func next() -> String:
 	clicks_in_row += 1
+	if cast == CAST_HANS:
+		if queue.is_empty():
+			queue = _hans_round()
+			_avoid_repeat()
+		return _take()
 	# 知らせを話し終えたあと、続けて何度も押すと、一度だけ帳簿の落書きに気づく
 	if clicks_in_row >= 6 and not stars_told and queue.is_empty():
 		stars_told = true
 		speaker = "lotte"
-		face = "normal"
+		face = "humming"
 		return L.t("lotte.hint.stars")
 	if queue.is_empty():
 		queue = _small_talk()
+		_avoid_repeat()
 	if queue.is_empty():
 		speaker = "lotte"
 		return _greet_line()
 	return _take()
+
+
+# 新しい1回りの最初が、直前と同じ台詞なら後ろへ回す
+static func _avoid_repeat() -> void:
+	if queue.size() > 1 and String(queue[0]["text"]) == last_text:
+		queue.push_back(queue.pop_front())
 
 
 static func _take() -> String:
@@ -64,7 +113,8 @@ static func _take() -> String:
 		_mark_seen(String(entry["seen"][0]), String(entry["seen"][1]))
 	speaker = String(entry.get("speaker", "lotte"))
 	face = String(entry.get("face", "normal"))
-	return String(entry["text"])
+	last_text = String(entry["text"])
+	return last_text
 
 
 # ---------------------------------------------------------------- 知らせ
@@ -112,14 +162,8 @@ static func _run_news() -> Array:
 	var fallen: Array = run.get("fallen", [])
 	var cleared: bool = run.get("cleared", false)
 	# 見出し：勝って全員そろって／勝ったが倒れた仲間がいる／負けた
-	var head: String
-	if cleared and fallen.is_empty():
-		head = L.t("lotte.return.cleared_all")
-	elif cleared:
-		head = L.t("lotte.return.cleared")
-	else:
-		head = L.t("lotte.return.failed")
-	out.append({ "text": head, "seen": ["run", sign] })
+	var head_key:= "lotte.return.cleared_all" if cleared and fallen.is_empty() else ("lotte.return.cleared" if cleared else "lotte.return.failed")
+	out.append({ "text": L.t(head_key), "seen": ["run", sign], "face": String(FACES.get(head_key, "normal")) })
 	out.append_array(_run_details(run))
 	return out
 
@@ -237,7 +281,7 @@ static func _small_talk() -> Array:
 	# 店の段階のあいさつ
 	var lv:= clampi(int(BetData.tavern_level().get("lv", 1)), 1, 4)
 	for key in _greet_keys(lv):
-		pool.append({ "text": L.t(key) })
+		pool.append(_line(key, {}))
 	# 直前に話したものは後ろへ
 	pool.shuffle()
 	var fresh: Array = pool.filter(func(e): return String(e["text"]) not in told_small)
@@ -246,20 +290,44 @@ static func _small_talk() -> Array:
 		fresh = pool
 	for entry in fresh:
 		told_small.append(String(entry["text"]))
-	# ハンスおやじは、ときどきだけ（1回りに 1つ、真ん中あたりに）
-	var hans:= _hans_lines()
-	hans.shuffle()
-	for i in mini(HANS_PER_ROUND, hans.size()):
-		fresh.insert(clampi(fresh.size() / 2 + i, 0, fresh.size()), hans[i])
+	# ハンスおやじもいる日は、ロッテの話の合間に（HANS_EVERY 回に 1回）
+	if cast == CAST_BOTH:
+		var hans:= _hans_lines()
+		hans.shuffle()
+		var mixed: Array = []
+		for entry in fresh:
+			mixed.append(entry)
+			if mixed.size() % HANS_EVERY == HANS_EVERY - 1 and not hans.is_empty():
+				mixed.append(hans.pop_front())
+		return mixed
 	return fresh
+
+
+static func _roll_cast() -> String:
+	var roll:= randi() % 100
+	if roll < HANS_ONLY_CHANCE:
+		return CAST_HANS
+	if roll < HANS_ONLY_CHANCE + BOTH_CHANCE:
+		return CAST_BOTH
+	return CAST_LOTTE
+
+
+# ハンスだけの日に話す1回り（同じものが続かないように混ぜる）
+static func _hans_round() -> Array:
+	var lines:= _hans_lines(true)
+	lines.append(_hans("hans.solo.ledger", "sweat", {}))
+	lines.append(_hans("hans.solo.lotte", "smile", {}))
+	lines.shuffle()
+	return lines
 
 
 # ---------------------------------------------------------------- ハンスおやじ
 # 酒場のオーナー。帳簿と取り立てはロッテ任せ。話すのは、本当にあったことか、自分の昔話・店の話だけ
 
-static func _hans_lines() -> Array:
+static func _hans_lines(solo: bool = false) -> Array:
 	var out: Array = []
-	out.append(_hans("hans.talk.drink", "smile", {}))
+	# ロッテが休みの日は、ロッテがそこにいる前提の台詞は言わない
+	out.append(_hans("hans.solo.drink" if solo else "hans.talk.drink", "smile", {}))
 	out.append(_hans("hans.talk.wanderer", "normal", {}))
 	out.append(_hans("hans.talk.red", "sweat", {}))
 	var run:= last_run()
@@ -286,9 +354,10 @@ static func _hans(key: String, hans_face: String, args: Dictionary) -> Dictionar
 
 static func _greet_line() -> String:
 	speaker = "lotte"
-	face = "normal"
 	var lv:= clampi(int(BetData.tavern_level().get("lv", 1)), 1, 4)
-	return L.t(_greet_keys(lv).pick_random())
+	var key: String = _greet_keys(lv).pick_random()
+	face = String(FACES.get(key, "normal"))
+	return L.t(key)
 
 
 # 店の段階のあいさつ。いまの様子と食い違うもの（お金があるのに「赤字」など）は出さない
@@ -306,4 +375,4 @@ static func _greet_keys(lv: int) -> Array:
 
 
 static func _line(key: String, args: Dictionary) -> Dictionary:
-	return { "text": L.t(key, args) }
+	return { "text": L.t(key, args), "face": String(FACES.get(key, "normal")) }

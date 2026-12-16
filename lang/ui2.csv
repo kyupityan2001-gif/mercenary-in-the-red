@@ -406,3 +406,8 @@ hans.talk.cleared,"{calamity}を退けたって？\n今夜の酒は、わしの�
 hans.talk.failed,"引き返すのも、腕のうちだ。\n生きてりゃ、また出られる。","Knowing when to turn back is a skill too.\nAs long as you're alive, you can go again."
 hans.talk.runs,"{n}回出ていって、{n}回ともこの店に帰ってきた。\n……それだけで、わしはうれしいよ。","You've headed out {n} times, and come back here every time.\n...That alone makes me glad."
 hans.talk.bet,"裏庭の賭けか。ほどほどにな……と言いたいが、\n{gold}金も稼がれちゃ、何も言えんな。","The yard bouts, eh? I'd tell you to go easy...\nbut with {gold} gold earned, what can I say."
+hans.off.0,"おう、団長。ロッテなら今日は休みだ。\n帳簿は……まあ、明日でいいだろう。","Hey, Captain. Lotte's got the day off.\nThe ledger can... well, it can wait till tomorrow."
+hans.off.1,"今日はわしが店番だ。ロッテは買い出しでな。\n……注文を間違えても、怒らんでくれよ。","I'm minding the shop today. Lotte's out buying supplies.\n...Don't get mad if I mix up your order."
+hans.solo.ledger,"この帳簿、どこに何が書いてあるのか……。\nロッテがいないと、さっぱりだ。","This ledger... I can't tell what's written where.\nWithout Lotte, I'm lost."
+hans.solo.lotte,"ロッテは小さい頃から、この店の帳簿をつけててな。\nあの子がいなきゃ、とっくに潰れとるよ。","Lotte's been keeping this place's books since she was little.\nWithout her, we'd have gone under long ago."
+hans.solo.drink,"ロッテがいない間に、一杯どうだ。\n……ツケのことは、あの子には内緒だぞ。","How about a drink while Lotte's away?\n...Keep the tab a secret from her."
