@@ -112,7 +112,7 @@ for i,(ic,t,sub,col) in enumerate(R7):
     sh(im,(cx,690),t,f(40 if big else 28),col,anchor='ma'); sh(im,(cx,742),sub,f(22,R),SOFT,anchor='ma')
     if i<6: d.line((cx+110,590,cx+110,770),fill=(200,165,80,110),width=1)
 g=ico('merit',40); t='勲章　死霊祓い'; w=d.textlength(t,font=f(32)); gx=int(960-(w+50)/2); im.alpha_composite(g,(gx,808)); sh(im,(gx+50,810),t,f(32),WARM)
-sh(im,(960,858),'仕込みを3つ手に入れた',f(24,R),SOFT,anchor='ma')
+sh(im,(960,858),'死霊術師を倒す',f(24,R),SOFT,anchor='ma')
 band(im,960,950,'野営へ',False,170)
 sh(im,(1830,976),'戦闘の記録',f(28,R),SOFT,anchor='ra')
 im.convert('RGB').save('/tmp/mk/promo/勝利.png')
