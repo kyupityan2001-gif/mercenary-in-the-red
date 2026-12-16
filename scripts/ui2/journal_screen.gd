@@ -148,7 +148,8 @@ func _right_page() -> void:
 	title.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	column.add_child(title)
 	title_label = title
-	column.add_child(_rule(470, PAPER_INK, 1.5))
+	var rule:= _rule(470, PAPER_INK, 1.5)
+	column.add_child(rule)
 	text_label = _ink(Events.text(context), 18, PAPER_INK, true)
 	text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
@@ -161,11 +162,9 @@ func _right_page() -> void:
 	var head:= Control.new()
 	head.custom_minimum_size = Vector2(470, 26)
 	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	head.set_meta("journal_head", true)
 	column.add_child(head)
 	UI2.add(head, _ink(L.t("ui2.journal.what"), 13, PAPER_DIM, true), 0, 6, 200, 20)
-	var money:= _ink(L.t("ui2.journal.money"), 13, PAPER_DIM, true)
-	money.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	UI2.add(head, money, 330, 6, 140, 20)
 
 	rows_box = VBoxContainer.new()
 	rows_box.name = "Ledger"
@@ -210,6 +209,8 @@ func _right_page() -> void:
 
 	_build_pick_layer()
 	_fill_choices()
+	page_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	_fit_page.call_deferred()
 
 
 func _rule(width: float, color: Color, thick: float) -> Control:
@@ -265,37 +266,61 @@ func _fit_choices() -> void:
 	pass
 
 
+# スクロールさせずに1ページに収める：はみ出すときは、本文・題の字を少しずつ小さくする
+func _fit_page() -> void:
+	for step in 4:
+		await get_tree().process_frame
+		if not is_instance_valid(main_box) or main_box.get_combined_minimum_size().y <= page_scroll.size.y:
+			return
+		match step:
+			0:
+				text_label.add_theme_font_size_override("font_size", 16)
+				text_label.add_theme_constant_override("line_spacing", 2)
+			1:
+				title_label.add_theme_font_size_override("font_size", 28)
+				main_box.add_theme_constant_override("separation", 2)
+			2:
+				text_label.add_theme_font_size_override("font_size", 14)
+			3:
+				page_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+
+
 func _fit_result() -> void:
 	pass
 
 
 func _ledger_row(choice: Dictionary, index: int, number: int) -> Control:
+	# 選択肢の名前と、その下に「何が起こるか」だけを書く（失うものは赤、得るものは茶。品やカードはアイコン・小さな札で）
+	IconText.learn_context(context)
 	var reason:= Events.blocked_reason(choice, context)
-	var money:= _money(choice)
-	var sub:= _sub_text(choice, money)
+	var costs: PackedStringArray = Events.costs(choice, context)
+	var gains: PackedStringArray = Events.rewards(choice, context)
+	var notes: PackedStringArray = []
+	if choice.get("effects", []).is_empty() and not Events.leave_bonus(choice, context) and costs.is_empty() and gains.is_empty():
+		notes.append(L.t("event.ui.nothing"))
+	if choice.has("pick"):
+		notes.append(L.t("event.ui.pick_one"))
+	var lines: Array = []
 	if reason != "":
-		sub = L.t("event.ui.blocked", { "why": reason })
-	# 「出入り」の欄に入るのは、短いもの（金・割合・戦闘）だけ。長い書き込みは、左の説明の下に折り返して書く
-	var short_other: bool = money["kind"] == "other" and _text_width(String(money["text"]), 13) <= 122.0 * 2.0 - 20.0
-	var other:= String(money["text"]) if money["kind"] == "other" and not short_other else ""
-	var right_text:= "" if other != "" else String(money["text"])
-	var tag_text:= _needs_tag(choice)
-	var tag_w:= minf(_text_width(tag_text, 12) + 22, 150) if tag_text != "" else 0.0
-	var sub_w:= 312.0
-	var sub_lines:= _lines_for(sub, 13, sub_w)
-	var other_w:= 440.0
-	var other_lines:= _lines_for(other, 13, other_w) if other != "" else 0
-	var tag_y:= 38.0 + sub_lines * 20.0 + 2.0
-	var other_y:= tag_y + (26.0 if tag_text != "" else 0.0)
-	var height:= maxf(66.0, other_y + other_lines * 20.0 + 8.0)
-	var row:= Control.new()
+		lines.append([L.t("event.ui.blocked", { "why": reason }), PAPER_DIM])
+	else:
+		for line in costs:
+			lines.append([line, RED_INK])
+		for line in gains + notes:
+			lines.append([line, PAPER_DIM])
+	var row:= MarginContainer.new()
 	row.name = "Entry%d" % index
-	row.custom_minimum_size = Vector2(470, height)
+	row.custom_minimum_size = Vector2(470, 52)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("margin_left", 10)
+	row.add_theme_constant_override("margin_right", 10)
+	row.add_theme_constant_override("margin_top", 6)
+	row.add_theme_constant_override("margin_bottom", 8)
 	var lit:= index == marked
+	row.resized.connect(row.queue_redraw)
 	row.draw.connect(func():
+		var height:= row.size.y
 		row.draw_line(Vector2(0, height - 1), Vector2(470, height - 1), Color("#b8c4cc"), 1.5)
-		row.draw_line(Vector2(342, 0), Vector2(342, minf(height, 66.0) if other != "" else height), Color(RED_INK, 0.45), 1.5)
 		if lit:
 			# 赤インクの手書き風の丸
 			var points:= PackedVector2Array()
@@ -305,41 +330,50 @@ func _ledger_row(choice: Dictionary, index: int, number: int) -> Control:
 				var wobble:= sin(a * 3.0) * 2.5
 				points.append(Vector2(234 + cos(a) * (234 + wobble), half + sin(a) * (half + 2.0 + wobble * 0.6)))
 			row.draw_polyline(points, Color(RED_INK, 0.85), 3.0, true))
+	var box:= VBoxContainer.new()
+	box.add_theme_constant_override("separation", 2)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(box)
 	var name_label:= _ink("%d. %s" % [number, Events.choice_name(choice, context)], 19, PAPER_INK, true)
 	name_label.clip_text = true
 	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	UI2.add(row, name_label, 10, 6, 326, 30)
-	var sub_label:= _ink(sub, 13, PAPER_DIM)
-	sub_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	UI2.add(row, sub_label, 30, 38, sub_w, sub_lines * 20.0 + 2.0)
+	name_label.custom_minimum_size = Vector2(440, 28)
+	box.add_child(name_label)
+	for line in lines:
+		var rich:= IconText.label(String(line[0]), 14, line[1], 430, true)
+		rich.mouse_filter = Control.MOUSE_FILTER_PASS
+		var holder:= MarginContainer.new()
+		holder.add_theme_constant_override("margin_left", 20)
+		holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		holder.add_child(rich)
+		box.add_child(holder)
+	var tag_text:= _needs_tag(choice)
 	if tag_text != "":
 		var tag:= PanelContainer.new()
 		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tag.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		var style:= UI2.box_style(Color("#dfe6ee"), BLUE_TAG, 1, 9, 0)
 		style.content_margin_left = 10
 		style.content_margin_right = 10
 		tag.add_theme_stylebox_override("panel", style)
 		tag.add_child(_ink(tag_text, 12, BLUE_TAG))
-		UI2.add(row, tag, 30, tag_y, tag_w, 22)
-	if other != "":
-		var other_label:= _ink(other, 13, money["color"], true)
-		other_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		UI2.add(row, other_label, 30, other_y, other_w, other_lines * 20.0 + 2.0)
-	if right_text != "":
-		var money_label:= _ink(right_text, 17 if money["kind"] != "other" else 13, money["color"], true)
-		money_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		money_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		if money["kind"] == "battle":
-			var cross:= _ink("✕", 26, PAPER_INK, true)
-			UI2.add(row, cross, 364, 12, 36, 40)
-			UI2.add(row, money_label, 400, 12, 64, 40)
-		else:
-			UI2.add(row, money_label, 346, 8, 122, 50)
+		var tag_holder:= MarginContainer.new()
+		tag_holder.add_theme_constant_override("margin_left", 20)
+		tag_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tag_holder.add_child(tag)
+		box.add_child(tag_holder)
 	if reason != "":
 		row.modulate.a = 0.45
 	elif not decided:
-		var hit:= UI2.hit_area(row, 0, 0, 470, height, _press_entry.bind(index))
+		var hit:= Button.new()
 		hit.name = "Press"
+		hit.flat = true
+		hit.focus_mode = Control.FOCUS_NONE
+		hit.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		for state in ["normal", "hover", "pressed", "focus", "disabled"]:
+			hit.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+		hit.pressed.connect(_press_entry.bind(index))
+		row.add_child(hit)
 	return row
 
 
@@ -449,20 +483,43 @@ func choose(index: int) -> void:
 		_fill_choices()
 
 
-# 選んだあと：選択肢はそのまま残し、結果をその下に書き足す
+# 選んだあと：ページをめくって、次のページに結果だけを書く（スクロールしない）
 func _show_done() -> void:
 	super()
 	if rows_box == null:
 		return
 	choice_row.hide()
 	decided = true
-	_fill_choices()
 	var hint:= get_node_or_null("Hint")
 	if hint != null:
 		hint.visible = false
-	await get_tree().process_frame
-	if is_instance_valid(page_scroll):
-		page_scroll.scroll_vertical = int(page_scroll.get_v_scroll_bar().max_value)
+	_turn_page()
+
+
+func _turn_page() -> void:
+	# 前のページ（本文と選択肢）を消す。題・結果・得た物・進むボタンは残す
+	text_label.hide()
+	rows_box.hide()
+	for child in main_box.get_children():
+		if child.has_meta("journal_head") or child.has_meta("journal_rule2"):
+			child.hide()
+	# 結果の文も、品やカードはアイコン・小さな札で書く
+	if result_label.visible and result_label.text != "":
+		IconText.learn_context(context)
+		var rich:= IconText.label(result_label.text, 17, PAPER_INK, 460)
+		rich.name = "ResultRich"
+		rich.add_theme_constant_override("line_separation", 6)
+		main_box.add_child(rich)
+		main_box.move_child(rich, result_label.get_index())
+		result_label.hide()
+	# めくる音と、右のページが横から入ってくる動き
+	Sfx.play("tab")
+	page_scroll.scroll_vertical = 0
+	page_scroll.modulate.a = 0.0
+	page_scroll.position.x += 40.0
+	var tween:= page_scroll.create_tween().set_parallel()
+	tween.tween_property(page_scroll, "modulate:a", 1.0, 0.25)
+	tween.tween_property(page_scroll, "position:x", page_scroll.position.x - 40.0, 0.25).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 
 
 func _show_head() -> void:

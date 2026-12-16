@@ -1,0 +1,150 @@
+class_name IconText
+extends RefCounted
+# 文の中の「名前」（装備・備品・仕込み・使い切りの品・腰袋の品・カード）を、アイコン付きの書き方にする。
+# RichTextLabel の bbcode を返す。カードは、小さな札（色の付いた枠に名前）にする。
+
+static var _names:= {}
+static var _ready:= false
+
+const CARD_BG:= Color("#3a2f4a")
+const CURSE_BG:= Color("#5a2626")
+const CARD_INK:= Color("#f4ead6")
+
+
+static func _build() -> void:
+	if _ready:
+		return
+	_ready = true
+	for id in Equipment.ITEMS:
+		var icon:= Equipment.icon(id)
+		_add(Equipment.item_name(id), { "kind": "item", "icon": icon.resource_path if icon != null else "" })
+	for id in Supplies.SUPPLIES:
+		_add(Supplies.supply_name(id), { "kind": "supply", "icon": _icon_path(id) })
+	for id in Fittings.FITTINGS:
+		_add(Fittings.fitting_name(id), { "kind": "fitting", "icon": _icon_path(id) })
+	for id in Consumables.ITEMS:
+		_add(Consumables.item_name(id), { "kind": "item", "icon": _icon_path(id) })
+	for id in Pouch.ITEMS:
+		_add(Pouch.item_name(id), { "kind": "item", "icon": _icon_path(String(Pouch.ITEMS[id].get("icon", id))) })
+	for path in [Merc.WOUND_CARD, Merc.NIGHTMARE_CARD, Merc.BURDEN_CARD, Merc.DREAD_CARD, Merc.BOND_CARD]:
+		add_card(load(path) as CardData)
+	for id in Ev313.JUNK_IDS:
+		add_card(Ev313.junk_card(id))
+
+
+static func _add(name: String, info: Dictionary) -> void:
+	if name != "" and not _names.has(name):
+		_names[name] = info
+
+
+static func _icon_path(id: String) -> String:
+	var texture:= Icons.texture(id)
+	return texture.resource_path if texture != null else ""
+
+
+# 出来事の中で名前の出るカード（教わる札など）を足す
+static func add_card(card: CardData) -> void:
+	if card == null:
+		return
+	_build()
+	var curse: bool = card.unplayable if "unplayable" in card else false
+	_names[card.shown_name()] = { "kind": "card", "curse": curse, "icon": CardView.art_path(card) }
+
+
+# 出来事の中身（context）にあるカードを覚える
+static func learn_context(context: Dictionary) -> void:
+	_build()
+	for value in context.values():
+		if value is CardData:
+			add_card(value)
+		elif value is String and String(value).begins_with("res://cards/") and ResourceLoader.exists(value):
+			add_card(load(value) as CardData)
+
+
+static func bbcode(text: String, size: int = 13, short: bool = false) -> String:
+	_build()
+	var out:= ""
+	var known_seen:= false
+	var rest:= text.replace("[", "［").replace("]", "］")
+	while true:
+		var open:= rest.find("「")
+		if open < 0:
+			out += rest
+			break
+		var close:= rest.find("」", open + 1)
+		if close < 0:
+			out += rest
+			break
+		var name:= rest.substr(open + 1, close - open - 1)
+		out += rest.left(open)
+		out += _piece(name, size)
+		rest = rest.substr(close + 1)
+		# 短く書くとき：品やカードのすぐあとの説明（「（使えない）」「（効果…）」）は省く（アイコンで分かる）
+		if short and _names.has(name):
+			known_seen = true
+			if rest.begins_with("（"):
+				var paren_end:= _paren_end(rest)
+				var inside:= rest.substr(1, paren_end - 1)
+				# 格（並・上質・逸品など、短いもの）は残す
+				if inside.length() > 3:
+					rest = rest.substr(paren_end + 1)
+	# 短く書くとき：品の名前のあとの「: 説明」は省く
+	if short and known_seen:
+		for mark in ["を得る: ", "を得る："]:
+			var at:= out.find(mark)
+			if at >= 0:
+				out = out.left(at + 3)
+	return out
+
+
+static func _paren_end(text: String) -> int:
+	var depth:= 0
+	for i in text.length():
+		var c:= text[i]
+		if c == "（":
+			depth += 1
+		elif c == "）":
+			depth -= 1
+			if depth == 0:
+				return i
+	return text.length() - 1
+
+
+static func _piece(name: String, size: int) -> String:
+	if not _names.has(name):
+		return "「%s」" % name
+	var info: Dictionary = _names[name]
+	var px:= size + 9
+	var icon:= String(info.get("icon", ""))
+	var img:= "[img=%dx%d]%s[/img]" % [px, px, icon] if icon != "" and ResourceLoader.exists(icon) else ""
+	if info["kind"] == "card":
+		var bg: Color = CURSE_BG if info.get("curse", false) else CARD_BG
+		return "[bgcolor=#%s][color=#%s] %s%s [/color][/bgcolor]" % [bg.to_html(false), CARD_INK.to_html(false), img, name]
+	return "%s[b]%s[/b]" % [img, name]
+
+
+static func label(text: String, size: int, color: Color, width: float, short: bool = false) -> RichTextLabel:
+	var rich:= RichTextLabel.new()
+	rich.bbcode_enabled = true
+	rich.fit_content = true
+	rich.scroll_active = false
+	rich.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	rich.custom_minimum_size.x = width
+	rich.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rich.set_meta(UI.SMALL_OK, "日誌の書き込み（見本の大きさに合わせる）")
+	rich.add_theme_font_size_override("normal_font_size", size)
+	rich.add_theme_font_size_override("bold_font_size", size)
+	rich.add_theme_color_override("default_color", color)
+	rich.add_theme_constant_override("outline_size", 0)
+	rich.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
+	# 日誌の字（明朝）にそろえる
+	var probe:= Label.new()
+	UI.use_title_font(probe)
+	var font:= probe.get_theme_font("font")
+	probe.free()
+	if font != null:
+		rich.add_theme_font_override("normal_font", font)
+		rich.add_theme_font_override("bold_font", font)
+	rich.text = bbcode(text, size, short)
+	rich.tooltip_text = text
+	return rich

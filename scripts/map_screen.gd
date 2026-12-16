@@ -436,9 +436,11 @@ func _build_ui() -> void:
 	top.add_theme_constant_override("separation", 16)
 	root.add_child(top)
 
-	var options_button:= OptionsMenu.make_open_button(hover_sound)
-	options_button.pressed.connect(open_options)
-	top.add_child(options_button)
+	# 上の帯（TopHeader）があるときは、その歯車を使う（二重に出して帯からはみ出さない）
+	if top_header == null:
+		var options_button:= OptionsMenu.make_open_button(hover_sound)
+		options_button.pressed.connect(open_options)
+		top.add_child(options_button)
 	var heading:= UI.make_label(L.t("map_screen.heading", { "place": WorldMap.place_text(), "boss": Calamities.preview_name(WorldMap.contract_of(Run.map["boss"])) }), 24)
 
 	if Run.act == TrueCalamity.ACT:
