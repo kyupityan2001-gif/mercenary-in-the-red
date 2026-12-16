@@ -554,11 +554,30 @@ static func screen_of(host: Node) -> String:
 	return { "map_screen": "map", "records_screen": "records", "base_screen": "base" }.get(file, file)
 
 
-static func face_texture() -> Texture2D:
+static func face_texture(host: Node = null) -> Texture2D:
 	var face:= AtlasTexture.new()
+	if lotte_guides(host):
+		face.atlas = load(LOTTE_PICTURE)
+		face.region = LOTTE_FACE_REGION
+		return face
 	face.atlas = load(PICTURE)
 	face.region = FACE_REGION
 	return face
+
+
+# 酒場の中から出発まで（新しい酒場の画面：scripts/ui2/）は、ロッテが案内する。戦闘・遠征の中は古株
+const LOTTE_PICTURE:= "res://images/ui2/lotte/lotte_smile.png"
+const LOTTE_FACE_REGION:= Rect2(240, 90, 320, 320)
+
+
+static func lotte_guides(host: Node) -> bool:
+	if host == null or host.get_script() == null or not Admin.new_ui():
+		return false
+	return String(host.get_script().resource_path).contains("/ui2/")
+
+
+static func speaker_name(host: Node = null) -> String:
+	return L.t("ui2.speaker.receptionist") if lotte_guides(host) else L.t(SPEAKER)
 
 
 static func _show(host: Control, id: String, args: Dictionary, target: Control, more: Array = []) -> void:
@@ -614,13 +633,13 @@ static func _show(host: Control, id: String, args: Dictionary, target: Control, 
 	row.add_child(who)
 	var face:= TextureRect.new()
 	face.name = "Face"
-	face.texture = face_texture()
+	face.texture = face_texture(host)
 	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	face.custom_minimum_size = Vector2(spot[4], spot[4])
 	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	who.add_child(face)
-	var name_label:= UI.make_label(L.t(SPEAKER), 15)
+	var name_label:= UI.make_label(speaker_name(host), 15)
 	name_label.name = "Speaker"
 	name_label.add_theme_color_override("font_color", COLOR)
 	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE

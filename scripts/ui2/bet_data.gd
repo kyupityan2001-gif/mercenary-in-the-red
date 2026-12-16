@@ -32,6 +32,8 @@ static func fresh() -> Dictionary:
 	return {
 		"profile": { "emblem": 0, "owner": L.t("ui2.bet.default_owner"), "hitokoto": L.t("ui2.bet.default_hitokoto") },
 		"teams": {}, "wallet": int(cfg("start_gold", 420)), "best": 0, "tavern_upgrades": 0, "run": {}, "made": 0,
+		# 傭兵の勧誘・待機所・酒場の改修（RecruitData）
+		"vault_lv": 1, "room_lv": 1, "recruits": [], "recruit_count": 0, "lotte_day": {}, "recruit_seen": [], "upgrade_seen": false,
 	}
 
 
@@ -640,7 +642,8 @@ static func note_result(won: bool, pay: int) -> void:
 			state["bonus"] = bonus
 			pay += bonus
 		state["earned"] = int(state.get("earned", 0)) + pay
-		data["wallet"] = wallet() + pay
+		# 所持金は金庫の上限まで（あふれた分は入らない。ロッテが一度だけ言う）
+		RecruitData.gain(pay)
 		BetBoons.after_win()
 	state["phase"] = "done" if finished() else ("boon" if won else "opponent")
 	state["offer_seed"] = randi()

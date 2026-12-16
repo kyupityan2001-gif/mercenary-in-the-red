@@ -20,6 +20,11 @@ static var clicks_in_row:= 0
 static var stars_told:= false
 # いま話しているのはだれか（"lotte" か "hans"）と、その表情
 static var speaker:= "lotte"
+# スタートから酒場に入ったとき：ロッテのあいさつと、酒場の案内（押すたびに次の行）
+static var arrival:= false
+static var arrival_lines: Array = []
+# スタートから来て、はじめて「遠征に出る」を押したとき：出自を選ぶ画面でロッテが話す
+static var expedition_intro:= false
 # 直前に話した台詞（同じものが続けて出ないように）
 static var last_text:= ""
 static var face:= "normal"

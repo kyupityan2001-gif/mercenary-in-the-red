@@ -1,0 +1,297 @@
+class_name RecruitData
+extends RefCounted
+# 傭兵の勧誘（ロッテの口利き・一杯おごる）、待機所、酒場の改修（金庫・待機所）の記録と計算。
+# 記録は BetData.data（admin_bet.dat）に一緒に置く（引き継ぎコードでそのまま運べる）。数字は ui_config の recruit / tavern_upgrade / expedition_pay。
+
+const PATH:= "res://data/ui2/recruits.json"
+const JOBS:= ["盾", "槍", "弓", "斥候", "技師", "魔法"]
+
+static var _all: Array = []
+
+
+# ---------------------------------------------------------------- 名簿
+
+static func all() -> Array:
+	if _all.is_empty():
+		var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH))
+		if raw is Dictionary:
+			_all = Array(raw.get("recruits", []))
+	return _all
+
+
+static func person(id: String) -> Dictionary:
+	for one in all():
+		if String(one.get("id", "")) == id:
+			return one
+	return {}
+
+
+static func art(id: String) -> String:
+	return "res://images/recruits/%s.png" % id
+
+
+static func stand_art(id: String) -> String:
+	var path:= "res://images/recruits/stand/%s.png" % id
+	return path if ResourceLoader.exists(path) else art(id)
+
+
+# ---------------------------------------------------------------- 記録
+
+static func _d() -> Dictionary:
+	BetData.ensure()
+	var d: Dictionary = BetData.data
+	for key in ["vault_lv", "room_lv"]:
+		if not d.has(key):
+			d[key] = 1
+	if not d.get("recruits") is Array:
+		d["recruits"] = []
+	if not d.has("recruit_count"):
+		d["recruit_count"] = 0
+	if not d.get("lotte_day") is Dictionary:
+		d["lotte_day"] = {}
+	if not d.get("recruit_seen") is Array:
+		d["recruit_seen"] = []
+	if not d.has("upgrade_seen"):
+		d["upgrade_seen"] = false
+	return d
+
+
+static func cfg(dotted: String, fallback: Variant = null) -> Variant:
+	return Admin.cfg(dotted, fallback)
+
+
+static func room() -> Array:
+	return _d()["recruits"]
+
+
+static func has(id: String) -> bool:
+	return room().any(func(one): return String(one.get("id", "")) == id)
+
+
+# ---------------------------------------------------------------- 金庫と待機所（酒場の改修）
+
+static func beta_max_lv() -> int:
+	return int(cfg("tavern_upgrade.beta_max_lv", 3))
+
+
+static func levels(kind: String) -> Array:
+	var list: Array = Array(cfg("tavern_upgrade." + kind, []))
+	if Transfer.game_version().begins_with("B"):
+		list = list.filter(func(one): return int(one.get("lv", 1)) <= beta_max_lv())
+	return list
+
+
+static func lv(kind: String) -> int:
+	return int(_d().get("vault_lv" if kind == "vault" else "room_lv", 1))
+
+
+static func level_info(kind: String, at: int) -> Dictionary:
+	for one in levels(kind):
+		if int(one.get("lv", 0)) == at:
+			return one
+	return {}
+
+
+static func next_info(kind: String) -> Dictionary:
+	return level_info(kind, lv(kind) + 1)
+
+
+static func vault_cap() -> int:
+	return int(level_info("vault", lv("vault")).get("cap", 1000))
+
+
+static func room_slots() -> int:
+	return int(level_info("room", lv("room")).get("slots", 5))
+
+
+static func room_free() -> int:
+	return maxi(room_slots() - room().size(), 0)
+
+
+# 広げる（足りなければ false）
+static func upgrade(kind: String) -> bool:
+	var next:= next_info(kind)
+	if next.is_empty() or not can_pay(int(next.get("price", 0))):
+		return false
+	pay(int(next.get("price", 0)))
+	_d()["vault_lv" if kind == "vault" else "room_lv"] = int(next["lv"])
+	var more:= int(cfg("tavern_upgrade.add_tavern_upgrades_per_buy", 1))
+	if more > 0:
+		BetData.add_tavern_upgrades(more)
+	BetData.save()
+	return true
+
+
+# ---------------------------------------------------------------- お金（酒場の所持金）
+
+static func can_pay(n: int) -> bool:
+	return BetData.wallet() >= n
+
+
+static func pay(n: int) -> void:
+	_d()["wallet"] = maxi(BetData.wallet() - n, 0)
+	BetData.save()
+
+
+# 所持金を増やす（金庫の上限で止める）。入りきらなかった分を返す
+static func gain(n: int) -> int:
+	var d:= _d()
+	var room_left:= maxi(vault_cap() - BetData.wallet(), 0)
+	var put:= mini(maxi(n, 0), room_left)
+	d["wallet"] = BetData.wallet() + put
+	var lost:= maxi(n, 0) - put
+	if lost > 0:
+		d["vault_spilled"] = true
+	BetData.save()
+	return lost
+
+
+# 金庫からあふれたことを一度だけ知らせる（ロッテが言う）
+static func take_spilled() -> bool:
+	var d:= _d()
+	if d.get("vault_spilled", false):
+		d.erase("vault_spilled")
+		BetData.save()
+		return true
+	return false
+
+
+# 遠征から戻ったときの金（難しさで上がる）
+static func expedition_pay(difficulty: int) -> int:
+	var n:= mini(int(cfg("expedition_pay.min", 200)) + maxi(difficulty, 0) * int(cfg("expedition_pay.per_difficulty", 40)), int(cfg("expedition_pay.max", 600)))
+	gain(n)
+	_d()["expedition_paid"] = n
+	BetData.save()
+	return n
+
+
+# ---------------------------------------------------------------- ロッテの口利き（1日 N 回）
+
+static func _today() -> String:
+	if String(cfg("recruit.lotte.day_reset", "date")) == "expedition":
+		return "run%d" % int(Records.data.get("runs", 0)) if Records.data is Dictionary else "run0"
+	var t:= Time.get_date_dict_from_system()
+	return "%04d-%02d-%02d" % [t["year"], t["month"], t["day"]]
+
+
+static func lotte_left() -> int:
+	var day: Dictionary = _d()["lotte_day"]
+	var used:= int(day.get("used", 0)) if String(day.get("day", "")) == _today() else 0
+	return maxi(int(cfg("recruit.lotte.per_day", 3)) - used, 0)
+
+
+static func _use_lotte() -> void:
+	var d:= _d()
+	var day: Dictionary = d["lotte_day"]
+	if String(day.get("day", "")) != _today():
+		day = { "day": _today(), "used": 0 }
+	day["used"] = int(day.get("used", 0)) + 1
+	d["lotte_day"] = day
+
+
+# ---------------------------------------------------------------- 抽選
+
+static func roll_star(odds: Dictionary) -> int:
+	var total:= 0.0
+	for k in odds:
+		total += float(odds[k])
+	var r:= randf() * total
+	for k in odds:
+		r -= float(odds[k])
+		if r < 0.0:
+			return int(k)
+	return int(odds.keys().back())
+
+
+static func roll_person(star: int) -> Dictionary:
+	var pool: Array = all().filter(func(p): return int(p["star"]) == star and not has(String(p["id"])))
+	if pool.is_empty() or not bool(cfg("recruit.no_duplicates", true)):
+		pool = all().filter(func(p): return int(p["star"]) == star)
+	return pool.pick_random() if not pool.is_empty() else {}
+
+
+# 前ぶれ：★4 以上のときだけ、hint_upgrade_chance の確率で「一つ下」から始めて途中で格上げ
+static func hint_start(star: int) -> int:
+	if star >= 4 and randf() < float(cfg("recruit.hint_upgrade_chance", 0.25)):
+		return star - 1
+	return star
+
+
+# 勧誘を決める（払う・抽選・すぐ保存）。kind は "lotte" か "drink"。止まる理由があれば { "error": ... }
+static func begin(kind: String, force_star: int = 0, force_id: String = "") -> Dictionary:
+	var price:= int(cfg("recruit.%s.price" % kind, 400 if kind == "lotte" else 50))
+	if kind == "lotte" and lotte_left() <= 0 and force_star == 0:
+		return { "error": "day" }
+	if room_free() <= 0:
+		return { "error": "room" }
+	if not can_pay(price) and force_star == 0:
+		return { "error": "gold" }
+	if force_star == 0:
+		pay(price)
+		if kind == "lotte":
+			_use_lotte()
+	var star:= force_star if force_star > 0 else roll_star(Dictionary(cfg("recruit.%s.odds" % kind, {})))
+	var who:= person(force_id) if force_id != "" else roll_person(star)
+	if who.is_empty():
+		return { "error": "none" }
+	var d:= _d()
+	var pending:= { "kind": kind, "id": String(who["id"]), "star": int(who["star"]), "hint": hint_start(int(who["star"])) }
+	d["recruit_pending"] = pending
+	BetData.save()
+	return pending
+
+
+static func pending() -> Dictionary:
+	var p: Variant = _d().get("recruit_pending")
+	return p if p is Dictionary else {}
+
+
+# 待機所に入れる（決まった勧誘を終える）
+static func accept() -> void:
+	var p:= pending()
+	if p.is_empty():
+		return
+	var d:= _d()
+	d["recruit_count"] = int(d.get("recruit_count", 0)) + 1
+	d["recruits"].append({ "id": String(p["id"]), "n": int(d["recruit_count"]) })
+	_seen(String(p["id"]))
+	d.erase("recruit_pending")
+	BetData.save()
+
+
+# やめておく（一杯おごったときだけ。お金は戻らない）
+static func decline() -> void:
+	var p:= pending()
+	if not p.is_empty():
+		_seen(String(p["id"]))
+	_d().erase("recruit_pending")
+	BetData.save()
+
+
+static func _seen(id: String) -> void:
+	var seen: Array = _d()["recruit_seen"]
+	if id not in seen:
+		seen.append(id)
+
+
+static func seen(id: String) -> bool:
+	return id in _d()["recruit_seen"]
+
+
+static func dismiss(n: int) -> void:
+	var list: Array = room()
+	for i in list.size():
+		if int(list[i].get("n", -1)) == n:
+			list.remove_at(i)
+			break
+	BetData.save()
+
+
+# 確かめ用：N 回まわして ★ごとの数を返す
+static func simulate(kind: String, times: int) -> Dictionary:
+	var counts:= {}
+	var odds: Dictionary = cfg("recruit.%s.odds" % kind, {})
+	for i in times:
+		var s:= roll_star(odds)
+		counts[s] = int(counts.get(s, 0)) + 1
+	return counts

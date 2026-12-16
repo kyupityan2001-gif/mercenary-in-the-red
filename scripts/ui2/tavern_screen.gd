@@ -35,6 +35,15 @@ func _build() -> void:
 	# ロッテのひとこと。前回の遠征などの知らせがあれば、それから話す
 	# （酒場にいるのは、ふだんはロッテだけ。ときどき 2人、ときどきハンスだけ）
 	var greet:= LotteTalk.begin(String(Admin.cfg("tavern.cast", "")))
+	# スタートから来たときは、ロッテのあいさつと酒場の案内から
+	if LotteTalk.arrival:
+		LotteTalk.arrival = false
+		LotteTalk.expedition_intro = true
+		LotteTalk.arrival_lines = Array(L.t("ui2.tavern.arrival").split("／"))
+		LotteTalk.cast = LotteTalk.CAST_LOTTE
+		LotteTalk.speaker = "lotte"
+		LotteTalk.face = "laugh"
+		greet = String(LotteTalk.arrival_lines.pop_front())
 	line_label = UI2.dialog(stage, 32, 720 - 28 - 132, 1280 - 64, 132, L.t("ui2.speaker.receptionist"), greet, 20)
 	line_label.name = "TavernLine"
 	# ロッテと台詞の枠は、押すと次のひとことを話す
@@ -45,6 +54,16 @@ func _build() -> void:
 	_talk_spot(stage, "TalkLine", 32, 720 - 28 - 132, 1280 - 64, 132)
 	_show_speaker()
 	_build_admin_tools(stage)
+	# お金の知らせ（遠征の稼ぎ・金庫からあふれた）と、途中で閉じた勧誘の続き（あいさつから）
+	var paid:= int(RecruitData._d().get("expedition_paid", 0))
+	if paid > 0:
+		RecruitData._d().erase("expedition_paid")
+		BetData.save()
+		say(L.t("ui2.recruit.expedition_paid", { "n": paid }))
+	if RecruitData.take_spilled():
+		say(L.t("ui2.recruit.vault_full"))
+	if not RecruitData.pending().is_empty():
+		RecruitUI.open(self, "show")
 
 
 func _talk_spot(stage: Control, spot_name: String, x: float, y: float, w: float, h: float) -> void:
@@ -60,8 +79,28 @@ func _talk_spot(stage: Control, spot_name: String, x: float, y: float, w: float,
 	UI2.add(stage, spot, x, y, w, h)
 
 
+# ロッテのひとことを出す（勧誘・改修の窓から使う）
+func say(text: String) -> void:
+	if line_label != null:
+		LotteTalk.speaker = "lotte"
+		line_label.text = UI2.lines(text)
+		_show_speaker()
+
+
+func refresh_gold() -> void:
+	var gold:= find_child("Gold", true, false) as Label
+	if gold != null:
+		gold.text = L.t("ui2.tavern.gold", { "n": BetData.wallet() })
+
+
 func _talk() -> void:
 	Sfx.play("tab")
+	if not LotteTalk.arrival_lines.is_empty():
+		LotteTalk.speaker = "lotte"
+		LotteTalk.face = "smile"
+		line_label.text = UI2.lines(String(LotteTalk.arrival_lines.pop_front()))
+		_show_speaker()
+		return
 	line_label.text = UI2.lines(LotteTalk.next())
 	_show_speaker()
 
@@ -150,17 +189,24 @@ func _build_menu(stage: Control) -> void:
 	head1.text = "◆ " + head1.text
 	UI2.add(stage, head1, x, y + 2, w, 24)
 	_menu_button(stage, "Expedition", L.t("ui2.tavern.expedition"), x, y + 38, w, 52, false, _go.bind(UI2.ORIGIN_SCENE))
-	_menu_button(stage, "Hire", L.t("ui2.tavern.hire"), x, y + 96, w, 48, false, _soon)
+	_menu_button(stage, "Hire", L.t("ui2.tavern.recruit"), x, y + 96, w, 48, false, func(): RecruitUI.open(self, "menu"))
 	var head2:= UI2.label("◆ " + L.t("ui2.tavern.group_rooms"), 14, UI2.GOLD_TEXT)
-	UI2.add(stage, head2, x, y + 158, w, 24)
-	_menu_button(stage, "Board", L.t("ui2.tavern.board"), x, y + 192, w, 48, false, _soon)
+	UI2.add(stage, head2, x, y + 156, w, 24)
+	# 施設：掲示板・酒場の賭け試合・酒場の改修・砦へ（4つ入るよう、間隔を少し詰める）
+	_menu_button(stage, "Board", L.t("ui2.tavern.board"), x, y + 186, w, 44, false, _soon)
 	# 酒場の賭け試合（控え室で、賭け試合か友人戦を選ぶ）は、酒場が Lv2（bet.open_at_tavern_lv）になってから開く
 	# ベータ版では、新しい要素を試せるように最初から開く（ui_config の beta.bet_open_from_start）
 	var open:= int(BetData.tavern_level().get("lv", 1)) >= int(BetData.cfg("open_at_tavern_lv", 2)) or (not Admin.on and Admin.new_ui() and bool(Admin.cfg("beta.bet_open_from_start", true)))
-	var bet:= _menu_button(stage, "Bet", L.t("ui2.bet.title"), x, y + 248, w, 48, false, _go.bind(UI2.BET_SCENE) if open else _locked)
+	var bet:= _menu_button(stage, "Bet", L.t("ui2.bet.title"), x, y + 236, w, 44, false, _go.bind(UI2.BET_SCENE) if open else _locked)
 	if not open:
 		bet.modulate = Color(1, 1, 1, 0.5)
-	_menu_button(stage, "Fort", L.t("ui2.tavern.fort"), x, y + 304, w, 48, false, _go.bind(UI.BASE_SCENE))
+	var upgrade:= _menu_button(stage, "Upgrade", L.t("ui2.tavern.upgrade"), x, y + 286, w, 44, false, func(): RecruitUI.open(self, "upgrade"))
+	if not bool(RecruitData._d().get("upgrade_seen", false)):
+		var new_mark:= UI2.label(L.t("ui2.tavern.new_mark"), 12, Color(1.0, 0.55, 0.3), HORIZONTAL_ALIGNMENT_RIGHT, true)
+		new_mark.name = "UpgradeNew"
+		new_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		UI2.add(upgrade, new_mark, w - 70, 12, 56, 20)
+	_menu_button(stage, "Fort", L.t("ui2.tavern.fort"), x, y + 336, w, 44, false, _go.bind(UI.BASE_SCENE))
 
 
 func _menu_button(stage: Control, button_name: String, text: String, x: float, y: float, w: float, h: float, strong: bool, action: Callable) -> Button:
@@ -230,6 +276,28 @@ func _build_admin_tools(stage: Control) -> void:
 			BetData.add_tavern_upgrades(pair[1])
 			_build())
 		box.add_child(step)
+	# 勧誘の確かめ：好きな★の演出を出す／1万回まわす
+	for star in [1, 3, 4, 5, 6]:
+		var force:= UI2.button("★%d" % star, "ghost", 12)
+		force.name = "ForceStar%d" % star
+		force.custom_minimum_size = Vector2(38, 34)
+		force.pressed.connect(func():
+			var ui:= RecruitUI.open(self, "menu")
+			var id:= ""
+			if star == 6:
+				var sixes: Array = ["vil", "ilsa", "wurm"]
+				id = sixes[int(RecruitData._d().get("six_turn", 0)) % 3]
+				RecruitData._d()["six_turn"] = int(RecruitData._d().get("six_turn", 0)) + 1
+			ui._start("lotte" if star >= 4 else "drink", star, id))
+		box.add_child(force)
+	var sim:= UI2.button(L.t("ui2.admin.recruit_sim"), "ghost", 12)
+	sim.name = "RecruitSim"
+	sim.custom_minimum_size = Vector2(0, 34)
+	sim.pressed.connect(func():
+		var a:= RecruitData.simulate("lotte", 10000)
+		var b:= RecruitData.simulate("drink", 10000)
+		say("ロッテ: %s\n一杯: %s" % [str(a), str(b)]))
+	box.add_child(sim)
 	var level:= BetData.tavern_level()
 	admin_note = UI2.label(L.t("ui2.admin.upgrades", { "n": BetData.tavern_upgrades(), "lv": int(level.get("lv", 1)), "name": level.get("name", "") }), 13, Color(1, 0.75, 0.45))
 	box.add_child(admin_note)

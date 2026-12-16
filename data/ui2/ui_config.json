@@ -1,5 +1,24 @@
 {
   "_note": "数値はすべて仮。ここだけ変えれば調整できるようにする",
+  "recruit": {
+    "_note": "傭兵の勧誘。数字は 12/16 に決めたもの。★1〜3 の確率だけ仮",
+    "lotte": { "price": 400, "per_day": 3, "day_reset": "date", "odds": { "4": 70.0, "5": 29.5, "6": 0.5 } },
+    "drink": { "price": 50, "odds": { "1": 42.0, "2": 33.0, "3": 16.0, "4": 7.0, "5": 2.0 } },
+    "hint_upgrade_chance": 0.25,
+    "no_duplicates": true
+  },
+  "tavern_upgrade": {
+    "_note": "施設 → 酒場の改修。beta_max_lv までしか上げられない",
+    "beta_max_lv": 3,
+    "vault": [ { "lv": 1, "cap": 1000, "price": 0 }, { "lv": 2, "cap": 2500, "price": 300 }, { "lv": 3, "cap": 6000, "price": 1000 }, { "lv": 4, "cap": 15000, "price": 5000 } ],
+    "room": [ { "lv": 1, "slots": 5, "price": 0 }, { "lv": 2, "slots": 10, "price": 50 }, { "lv": 3, "slots": 15, "price": 1000 }, { "lv": 4, "slots": 20, "price": 5000 } ],
+    "add_tavern_upgrades_per_buy": 1
+  },
+  "expedition_pay": {
+    "_note": "遠征から戻ったときに酒場の所持金に入る金。難しさで上がる（仮）",
+    "min": 200, "max": 600, "per_difficulty": 40
+  },
+
   "beta": {
     "_note": "ベータ版（版の名前が B で始まる）では、管理者モードに入らなくても新しい画面（酒場から始まる流れ）を使う",
     "new_ui_for_all": true,

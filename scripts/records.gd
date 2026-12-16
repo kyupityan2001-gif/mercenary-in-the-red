@@ -1398,6 +1398,9 @@ static func keep_end_view(view: Dictionary) -> void:
 
 static func finish_run(summary: Dictionary) -> PackedStringArray:
 	_ensure_loaded()
+	# 新しい酒場：遠征から戻ると、酒場の所持金に金が入る（難しさで上がる。金庫の上限まで）
+	if Admin.new_ui():
+		RecruitData.expedition_pay(int(summary.get("difficulty", summary.get("level", 0))))
 
 	Ruins.finish_dig()
 	var notices: PackedStringArray = []

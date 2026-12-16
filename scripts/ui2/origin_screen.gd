@@ -101,6 +101,7 @@ func _build_ui() -> void:
 	level_box.z_index = 5
 	UI2.add(self, level_box, lx, ly, 232, 34)
 	var level_word:= UI2.label(L.t("ui2.origin.hardship"), 15, UI2.CREAM_DIM)
+	level_word.name = "DifficultyWord"
 	level_word.z_index = 5
 	UI2.add(self, level_word, lx + 10, ly + 2, 60, 32)
 	# 難しさの中身：この段階で足されるものと、それまでの積み重ね
@@ -139,6 +140,13 @@ func _build_ui() -> void:
 
 
 # ---------------------------------------------------------------- 表示用のデータ
+
+	# 難しさを変える所は名簿の紙の上に重ねてあるので、押せるよう紙より手前（あと）に置き直す
+	for node_name in ["DifficultyBox", "DifficultyWord", "HardshipRules", "LowerDifficulty", "DifficultyLevel", "RaiseDifficulty"]:
+		var node:= get_node_or_null(node_name)
+		if node != null:
+			move_child(node, -1)
+	_lotte_intro.call_deferred()
 
 func _screen_info(id: String) -> Dictionary:
 	for one in Admin.json(SCREEN_PATH).get("origins", []):
@@ -575,3 +583,32 @@ func depart() -> void:
 	if not Origins.is_unlocked(origin):
 		return
 	super.depart()
+
+
+# スタートから来て、はじめて「遠征に出る」を押したとき：ロッテが下の台詞の枠で話す（押すたびに次、最後で閉じる）
+func _lotte_intro() -> void:
+	if not LotteTalk.expedition_intro:
+		return
+	LotteTalk.expedition_intro = false
+	var lines_left: Array = Array(L.t("ui2.origin.arrival").split("／"))
+	var layer:= Control.new()
+	layer.name = "LotteIntro"
+	layer.z_index = 60
+	add_child(layer)
+	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var dim:= ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.45)
+	layer.add_child(dim)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var face:= UI2.picture(UI2.ART + "lotte/lotte_smile.png")
+	UI2.add(layer, face, 40, 250, 260, 338)
+	var said:= UI2.dialog(layer, 32, 720 - 28 - 132, 1280 - 64, 132, L.t("ui2.speaker.receptionist"), String(lines_left.pop_front()), 20)
+	dim.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			Sfx.play("tab")
+			if lines_left.is_empty():
+				layer.queue_free()
+				return
+			said.text = UI2.lines(String(lines_left.pop_front()))
+			if lines_left.is_empty():
+				face.texture = load(UI2.ART + "lotte/lotte_laugh.png"))

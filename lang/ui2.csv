@@ -466,3 +466,71 @@ ui2.lord.pouch_line,道具袋に {list},To your pouch: {list}
 ui2.origin.depart_locked,まだ選べない,Not available yet
 ui2.origin.audience_0,この手のゲームが初めての人向け,For players new to this kind of game
 ui2.origin.audience_1,この手のゲームの経験者向け,For players experienced with this kind of game
+ui2.tavern.recruit,傭兵の勧誘,Recruit mercenaries
+ui2.tavern.upgrade,酒場の改修,Tavern upgrades
+ui2.tavern.new_mark,NEW,NEW
+ui2.recruit.head,傭兵の勧誘,Recruit mercenaries
+ui2.recruit.lotte,ロッテの口利き,Lotte's introduction
+ui2.recruit.lotte_price,{n}金,{n} gold
+ui2.recruit.lotte_left,今日はあと{n}回,{n} left today
+ui2.recruit.drink,自分で声をかける,Approach someone yourself
+ui2.recruit.buy_drink,一杯おごる　{n}金,Buy a drink  {n} gold
+ui2.recruit.room,待機所を見る,See the waiting room
+ui2.recruit.to_room,待機所に入れる,Send to the waiting room
+ui2.recruit.decline,やめておく,Pass
+ui2.recruit.back,戻る,Back
+ui2.recruit.letter,紹介状を開く,Open the letter
+ui2.recruit.pick_seat,声をかける客を選ぶ,Pick a patron to approach
+ui2.recruit.patron,客,Patron
+ui2.recruit.legend,伝説の傭兵,Legendary mercenary
+ui2.recruit.race_job,{race}・{job},{race} · {job}
+ui2.recruit.err_day,今日はもう心当たりがないよ。また明日ね！,I'm out of leads for today. Come back tomorrow!
+ui2.recruit.err_gold,{n}金かかるんだ……ごめんね,That costs {n} gold... sorry!
+ui2.recruit.err_room,待機所がいっぱいだよ。広げるか、だれかに帰ってもらってね,The waiting room is full. Expand it or send someone home.
+ui2.recruit.lotte_go,まかせて！ いい人、知ってるんだ！,Leave it to me! I know just the person!
+ui2.recruit.lotte_low,えっと……,Umm...
+ui2.recruit.lotte_shake,わっ、紹介状が……震えてる！？,Whoa, the letter is... shaking!?
+ui2.recruit.say_1,えっと……この子！,Umm... this one!
+ui2.recruit.say_3,お、いい感じじゃない？,"Oh, not bad, right?"
+ui2.recruit.say_4,ほらね！！\nわたしの目に狂いはないんだから！,See!!\nMy eye never fails!
+ui2.recruit.say_5,う、うそ……本物だ……！\nおやじさん！ おやじさーん！！,"N-no way... the real thing...!\nBoss! BOSS!!"
+ui2.recruit.say_6,……え？\nわたし、こんな人……紹介したっけ……？,"...Huh?\nDid I... introduce this person...?"
+ui2.recruit.hint_drink_1,一気に飲み干して、大きなげっぷをした。,Downed it in one go and let out a big belch.
+ui2.recruit.hint_drink_3,ゆっくり飲んで、ジョッキを静かに置いた。,Drank slowly and set the mug down quietly.
+ui2.recruit.hint_drink_4,ジョッキを置いた音に、まわりの客が振り向いた。,Heads turned at the sound of the mug hitting the table.
+ui2.recruit.hint_drink_5,酒場が急に静まり返り、ろうそくが揺れた。,"The tavern fell silent, and the candles flickered."
+ui2.recruit.hint_change,……いや、様子が変わった。,"...No, something's changed."
+ui2.recruit.hush,ざわめきが、ふっと止んだ。客がみんな、扉のほうを見ている。,"The chatter suddenly stops. Everyone is looking at the door."
+ui2.recruit.six_vil,酒場じゅうのジョッキが、同時にかちんと鳴った。……気がつくと、壁の的に矢が刺さっている。,"Every mug in the tavern clinks at once... and an arrow is suddenly stuck in the target on the wall."
+ui2.recruit.six_ilsa,ろうそくの炎がすべて緑に変わって灯り直す。床に鱗の模様の光が広がっていく。,"Every candle flares back to life in green. A glow of scale patterns spreads across the floor."
+ui2.recruit.six_wurm,酒場が急に暑くなり、ジョッキの酒が泡立つ。窓の外を、大きな竜の影が横切った。,"The tavern turns hot, ale bubbles in the mugs, and a huge dragon's shadow passes the window."
+ui2.recruit.vault_full,金庫がいっぱい！\n入りきらなかった分は……おやじさんのツケに消えました,"The vault is full!\nWhatever didn't fit... went to pay off the boss's tab."
+ui2.recruit.expedition_paid,おかえり！ 遠征の稼ぎ {n}金、金庫に入れておいたよ,"Welcome back! I put the {n} gold from the expedition in the vault."
+ui2.room.title,待機所,Waiting room
+ui2.room.count,{n} / {cap}人,{n} / {cap}
+ui2.room.sort,並べ替え,Sort
+ui2.room.sort_star,★の高い順,By ★
+ui2.room.sort_job,職ごと,By role
+ui2.room.sort_order,来た順,By arrival
+ui2.room.all,すべて,All
+ui2.room.dismiss,帰ってもらう,Send home
+ui2.room.dismiss_confirm,本当に帰ってもらう？ もう一度押すと帰る,Really? Press again to send them home
+ui2.room.empty,まだだれもいない,Nobody here yet
+ui2.upgrade.title,酒場の改修,Tavern upgrades
+ui2.upgrade.vault,金庫,Vault
+ui2.upgrade.vault_sub,持てるお金の上限,The most gold you can hold
+ui2.upgrade.room,待機所,Waiting room
+ui2.upgrade.room_sub,勧誘した傭兵を置いておける数,How many recruits you can keep
+ui2.upgrade.vault_lv,Lv{lv}　{n}金,Lv{lv}  {n} gold
+ui2.upgrade.room_lv,Lv{lv}　{n}人,Lv{lv}  {n}
+ui2.upgrade.now,いまここ,Now
+ui2.upgrade.next,次,Next
+ui2.upgrade.buy,広げる　{n}金,Expand  {n} gold
+ui2.upgrade.max,これ以上は広げられない,Can't expand further
+ui2.upgrade.gold,所持金 {n},Gold {n}
+ui2.upgrade.short,お金が足りないよ〜,Not enough gold~
+ui2.upgrade.done_vault,金庫が大きくなった！ これで安心だね,The vault got bigger! What a relief.
+ui2.upgrade.done_room,待機所に寝床が増えたよ！,More beds in the waiting room!
+ui2.admin.recruit_sim,勧誘1万回,Recruit ×10000
+ui2.tavern.arrival,"団長さん！ とってもひさしぶりだね！ 会えて嬉しい！／ちょうどよかった。最近、あちこちで変なことが起きてるの。\n山から獣とかオークが下りてきたり、野盗が増えたり。／おかげで依頼がいっぱい来てるんだ。\n団長さんなら、いい稼ぎになるよ！／さ、「遠征に出る」を押してみて。","Captain! It's been forever! I'm so glad to see you!／Perfect timing. Strange things have been happening everywhere lately.\nBeasts and orcs coming down from the mountains, more bandits...／So we've got tons of requests coming in.\nYou'd make good money, Captain!／Go on, press ""Head out""."
+ui2.origin.arrival,"団長さんと一緒に行きたいって人たち、ちゃんといるんだよ。／みんな、この酒場の顔なじみ。\n腕はまだまだだけど、いい人たちだから。／気に入った仲間を選んで、いってらっしゃい！ ちゃんと帰ってきてね。","There are people who want to go with you, you know.／They're all regulars here.\nNot very skilled yet, but they're good folks.／Pick the comrades you like, and off you go! Make sure you come back."

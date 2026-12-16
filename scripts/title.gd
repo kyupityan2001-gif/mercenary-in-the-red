@@ -183,8 +183,13 @@ func _on_start_pressed() -> void:
 		start_confirmed = true
 		start_button.text = L.t("ui.title.start_confirm")
 		return
-	# 管理者モードでは、新しい酒場の画面から始める
-	SceneSwap.go(get_tree(), UI2.TAVERN_SCENE if Admin.new_ui() else UI.SETUP_SCENE)
+	# 新しい画面では、酒場の扉をくぐる語りを出してから、酒場に入る
+	if Admin.new_ui():
+		start_button.disabled = true
+		LotteTalk.arrival = true
+		Narration.show(self, Narration.split(L.t("narration.enter_tavern")), func(): SceneSwap.go(get_tree(), UI2.TAVERN_SCENE), true)
+		return
+	SceneSwap.go(get_tree(), UI.SETUP_SCENE)
 
 
 
