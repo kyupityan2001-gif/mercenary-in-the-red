@@ -131,7 +131,7 @@ static func refresh_pool(my_power: int) -> bool:
 		return false
 	pool = fresh
 	pool_loaded = true
-	_write(POOL_PATH, pool)
+	_write(POOL_PATH, { "url": url(), "teams": pool })
 	return true
 
 
@@ -149,8 +149,9 @@ static func _load_pool() -> void:
 	if pool_loaded:
 		return
 	pool_loaded = true
+	# 別のサーバー（URL が変わった・試しのサーバー）から取り寄せた候補は使わない
 	var saved: Variant = _read(POOL_PATH)
-	pool = saved if saved is Dictionary else {}
+	pool = Dictionary(saved.get("teams", {})) if saved is Dictionary and String(saved.get("url", "")) == url() and url() != "" else {}
 
 
 # 団の★の合計（強さの目安。サーバーの power と同じ数え方）

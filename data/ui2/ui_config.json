@@ -200,7 +200,7 @@
     "_note": "遠征1回で手に入る金の目安（200＋難しさ×20）。賭け試合の稼ぎはこれと比べて決めた"
   },
   "net": {
-    "url": "",
+    "url": "https://mercenary-server.kyupityan2001.workers.dev",
     "_note": "ランキングと団の共有のサーバー（server/）の URL。空ならサーバーを使わない（仮の相手と仮のランキング）。例：https://mercenary-server.<名前>.workers.dev"
   }
 }

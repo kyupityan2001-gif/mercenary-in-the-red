@@ -27,6 +27,13 @@ xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 -s t
 ```
 団を10貼る → 別の人として相手を取り寄せる → 賭け試合を始めて種をもらう → 1試合始める → 結果を送る → ランキングを読む、まで通れば `RESULT true`。
 
+## 今の本番
+- URL：https://mercenary-server.kyupityan2001.workers.dev（ゲームの `net.url` に入っている）
+- データベース：D1 `mercenary`（アジア太平洋）。`wrangler.toml` の `database_id`
+- 仮の相手10団と見本の団4団を、種まき用の匿名の人で貼ってある（遊ぶ人の団がそろうまでの相手）。
+  貼り直すときは `tools/seed_server.gd`（Godot から直接つなげる場所で）か、curl で `/v1/players` → `/v1/teams`
+  （1人1時間に10団まで）。
+
 ## 本番に置く（Cloudflare のアカウントが要る）
 
 1. Cloudflare のアカウントを作る（無料）

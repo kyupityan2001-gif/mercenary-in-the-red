@@ -6,8 +6,8 @@ compatibility_date = "2025-06-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "mercenary"
-# 本番のデータベースを作ったら（wrangler d1 create mercenary）、出てきた id をここに書く
-database_id = "00000000-0000-0000-0000-000000000000"
+# 本番のデータベース（wrangler d1 create mercenary --location apac で作った）
+database_id = "2091682f-ef19-42e9-9ea2-2f35f712fac0"
 
 [vars]
 # 通信を受け付けるページ（ブラウザ版を置く場所）。カンマで区切る
