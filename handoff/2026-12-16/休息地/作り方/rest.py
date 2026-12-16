@@ -24,7 +24,7 @@ def rest(hover=1,chosen=None,left=2,out='/tmp/mk/rest/休息地.png'):
         if i==hover: ImageDraw.Draw(p.im).line((cx-40,y+176,cx+40,y+176),fill=GOLD,width=2)
         if txt=='@forage':
             ft=f(23,R); tc=DIM if (no or i==chosen) else W
-            parts=[('i','tr_herb'),('t','か'),('i','tr_fur'),('t','× 2')]
+            parts=[('i','tr_herb'),('t','か'),('i','tr_fur'),('t','を ×2 手に入れる')]
             dd=ImageDraw.Draw(p.im); tot=sum(36 if k=='i' else dd.textlength(v,font=ft)+8 for k,v in parts); x=cx-tot/2
             for k,v in parts:
                 if k=='i': p.icon(I+v+'.png',x,y+182,34); x+=36
