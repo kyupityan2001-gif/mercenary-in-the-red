@@ -80,22 +80,26 @@ static func open(host: Control, hover_sound: AudioStreamPlayer, on_close: Callab
 	var state:= { "tab": clampi(last_tab, 0, TABS.size() - 1) }
 	var from_title: bool = _script_path(host).ends_with("title.gd")
 
-	# 右上：言語（押すと選ぶ）
+	# 右上：言語。上に小さく「言語 / Language」、下に大きく言語の名前を並べ、選んでいる方を金字＋金の下線
 	if not from_title and L.english_enabled():
-		var lang_button:= _link(L.t("ui.options.language_link"), 13, DIM, hover_sound)
-		lang_button.name = "LanguageLink"
-		_place(overlay, lang_button, minf(view.x - 220, 700), 22)
 		var lang_row:= HBoxContainer.new()
 		lang_row.name = "LanguageRow"
-		lang_row.add_theme_constant_override("separation", 14)
-		lang_row.visible = false
-		_place(overlay, lang_row, minf(view.x - 220, 700), 46)
+		lang_row.add_theme_constant_override("separation", 26)
 		for code in L.LANGS:
-			var pick:= _link(L.t("ui.lang." + code), 15, GOLD if code == L.lang else INK, hover_sound)
+			var pick:= _link(L.t("ui.lang." + code), 24, INK, hover_sound)
 			pick.name = "Language_" + code
+			UI.use_title_font(pick)
+			_mark(pick, code == L.lang)
 			pick.pressed.connect(func(): OptionsMenu._switch_language(overlay, host, code, on_close))
 			lang_row.add_child(pick)
-		lang_button.pressed.connect(func(): lang_row.visible = not lang_row.visible)
+		overlay.add_child(lang_row)
+		lang_row.reset_size()
+		var right_x:= view.x - 48.0
+		lang_row.position = Vector2(right_x - lang_row.size.x, 46)
+		var head:= _text(L.t("ui.options.language_head"), 14, DIM)
+		overlay.add_child(head)
+		head.reset_size()
+		head.position = Vector2(right_x - head.size.x, 22)
 
 	# タブ（野営の 団／装備／仕込み と同じ形）
 	var tabs:= HBoxContainer.new()

@@ -128,3 +128,4 @@ camp.egg.spot_tip,"竜の卵　HP {hp}/{max}\n温もり {warmth}/{full}（たま
 camp.gear.detail_close,"どこかを押すと閉じる",Click anywhere to close
 camp.band.slot_empty,"{slot}（空き）",{slot} (empty)
 camp.gear.right_detail,"（右クリックで詳しく）",(Right-click for details)
+ui.options.language_head,"言語 / Language",Language / 言語
