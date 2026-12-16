@@ -5134,7 +5134,7 @@ func _swap_two(one: Merc, other: Merc) -> void:
 		_remake2_moved(mover)
 	_sync_party()
 	_refresh_gear_armor()
-	if Effects.enabled and has_views:
+	if Effects.enabled and has_views and not step_back_moving:
 		_animate_swap.call_deferred(views, old_x)
 
 
@@ -25246,12 +25246,44 @@ func _path_follow_hits(card: CardData, user: Merc, reach: int, results: Array, d
 
 
 func _path_step_back(user: Merc, count: int) -> void:
+	# 攻撃のあとに下がる札（馬首を返す など）：下がる前の位置を覚えておき、並びが変わったあとに、
+	# 下がる傭兵が後ろへ戻っていく（すれ違う傭兵は前へ出る）ように滑らせる
+	var before:= {}
+	for merc in mercs:
+		if merc_views.has(merc) and is_instance_valid(merc_views[merc]):
+			before[merc] = merc_views[merc].global_position.x
+	step_back_moving = true
 	for i in maxi(count, 0):
 		var living:= _living_mercs()
 		var at:= living.find(user)
 		if at < 0 or at + 1 >= living.size():
-			return
+			break
 		_swap_two(user, living[at + 1])
+	step_back_moving = false
+	if Effects.enabled and not before.is_empty():
+		_slide_after_step_back.call_deferred(before, user)
+
+
+var step_back_moving:= false
+
+
+func _slide_after_step_back(before: Dictionary, user: Merc) -> void:
+	# 並び替えた画面の位置が決まるのを待ってから
+	await get_tree().process_frame
+	await get_tree().process_frame
+	for merc in before:
+		if not merc_views.has(merc) or not is_instance_valid(merc_views[merc]):
+			continue
+		var view: CombatantView = merc_views[merc]
+		var gap: float = float(before[merc]) - view.global_position.x
+		if absf(gap) < 2.0:
+			continue
+		view.slide_from(gap)
+		# 下がる本人は、少し跳ねて後ろへ（馬や人が引き返す感じ）
+		if merc == user and view.body != null:
+			var hop:= view.body.create_tween()
+			hop.tween_property(view.body, "position:y", view.body.position.y - 14.0, 0.13).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			hop.tween_property(view.body, "position:y", view.body.position.y, 0.15).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
 
 
