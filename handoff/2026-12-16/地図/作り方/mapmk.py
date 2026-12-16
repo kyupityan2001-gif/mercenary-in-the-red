@@ -80,7 +80,9 @@ def mk(sel,out):
         ImageDraw.Draw(im).line((X,684,1740,684),fill=(226,184,84,120),width=1)
         p.price(X,700,48,28,GOLD); p.icon(I+'merit.png',X+120,702,32); sh((X+160,698),'3',f(30),W)
         sh((X,752),'装備が出やすい',f(26),W)
-        w=sh((X,796),'落とす物',f(26),W); p.icon(I+'tr_scrap.png',X+w+14,794,34); p.icon(I+'tr_herb.png',X+w+56,794,34)
+        w=sh((X,796),'落とす物',f(26),W)
+        for k,n in enumerate(['tr_scrap','tr_herb']):
+            bx=X+w+16+k*54; ImageDraw.Draw(im).rounded_rectangle((bx,788,bx+46,834),6,fill=(24,24,30,230),outline=GOLD,width=2); p.icon(I+n+'.png',bx+5,793,36)
         p.icon(I+'skull.png',X,842,28); sh((X+38,838),'群れが多い',f(26),(160,200,240))
         p.band(X,1740,890,'ここへ向かう'); p.band(X,1740,966,'休息地に戻る')
     else:
