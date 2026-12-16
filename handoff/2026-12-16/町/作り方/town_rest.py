@@ -71,27 +71,31 @@ def dojo():
     p.back()
     p.im.convert('RGB').save('/tmp/mk/town/町_修練場.png')
 def smith():
-    p=make('鍛冶屋',BGS,0.55,top_title='町'); sh=p.sh; d=ImageDraw.Draw(p.im)
-    # anvil + 3 slots center
-    p.icon(IM+'icons/master_anvil.png',820,420,200)
-    items=[(IM+'items/mail.png',True),(IM+'items/ar_rusty_mail.png',True),(IM+'items/padded_jack.png',False),(IM+'items/patched_armor.png',False)]
-    # your gear on left shelf
-    sh((240,340),'荷物',f(24,R),DIM)
-    for i,(pth,chosen) in enumerate(items):
-        x=260+(i%2)*150; y=400+(i//2)*170
-        d=ImageDraw.Draw(p.im); d.rounded_rectangle((x,y,x+110,y+110),10,fill=(24,24,30,200),outline=GOLD if chosen else (90,90,100),width=3)
-        p.icon(pth,x+11,y+11,88)
+    p=make('鍛冶屋',BGS,0.55,top_title='町'); sh=p.sh
+    p.icon(IM+'icons/master_anvil.png',820,400,200)
+    groups=[('並',W,[IM+'items/padded_jack.png',IM+'items/patched_armor.png',IM+'items/bamboo_spear.png'],True),
+            ('上質',(120,200,120),[IM+'items/mail.png',IM+'items/ar_herb_leather.png'],False)]
+    y=340
+    for gname,gcol,its,ready in groups:
+        sh((240,y),gname,f(24),gcol); sh((320,y+2),f'{len(its)} / 3' if not ready else '3 そろった',f(22,R),GOLD if ready else DIM)
+        y+=44
+        for i,pth in enumerate(its):
+            x=240+i*130
+            if ready: p.glow((x-8,y-8,x+118,y+118),(255,200,90,120),10)
+            d=ImageDraw.Draw(p.im); d.rounded_rectangle((x,y,x+110,y+110),10,fill=(24,24,30,200),outline=GOLD if ready else (90,90,100),width=3)
+            p.icon(pth,x+11,y+11,88)
+        y+=160
     d=ImageDraw.Draw(p.im)
+    chosen=groups[0][2]
     for k in range(3):
-        sx=760+k*120; sy=650
-        d.ellipse((sx,sy,sx+96,sy+96),fill=(24,24,30,220),outline=GOLD if k<2 else (110,100,90),width=3)
-        if k<2: p.icon(items[k][0],sx+10,sy+10,76)
-    sh((920,770),'2 / 3',f(26),W,anchor='ma')
-    # actions
-    p.band(1340,1740,560,''); sh((1540,568),'鍛え直す',f(34),DIM,anchor='ma')
-    sh((1540,640),'同じ等級の装備になる',f(20,R),DIM,anchor='ma')
-    p.band(1340,1740,700,''); sh((1540,708),'合わせる',f(34),DIM,anchor='ma')
-    sh((1540,780),'1つ上の等級の装備になる',f(20,R),DIM,anchor='ma')
+        sx=760+k*120; sy=640
+        d.ellipse((sx,sy,sx+96,sy+96),fill=(24,24,30,220),outline=GOLD,width=3)
+        p.icon(chosen[k],sx+10,sy+10,76); d=ImageDraw.Draw(p.im)
+    sh((920,760),'3 / 3',f(26),GOLD,anchor='ma')
+    for yy,lab,sub in [(560,'鍛え直す','同じ等級の装備になる'),(700,'合わせる','1つ上の等級の装備になる')]:
+        p.glow((1330,yy-6,1750,yy+72),(255,200,90,90),14)
+        p.band(1340,1740,yy,''); sh((1540,yy+8),lab,f(34),GOLD,anchor='ma')
+        sh((1540,yy+80),sub,f(20,R),DIM,anchor='ma')
     p.back()
     p.im.convert('RGB').save('/tmp/mk/town/町_鍛冶屋.png')
 def street():

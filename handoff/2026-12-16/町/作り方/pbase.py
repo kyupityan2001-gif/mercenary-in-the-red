@@ -38,6 +38,7 @@ def make(SEL,BGP,dark=0.8,tabs=('酒場','店','治療','修練場','鍛冶屋')
         sel=t==SEL
         w=sh((x,196),t,f(32),W if sel else DIM)
         if sel: ImageDraw.Draw(im).line((x-6,244,x+w+6,244),fill=GOLD,width=3)
+        if t=='鍛冶屋': ImageDraw.Draw(im).ellipse((x+w+2,192,x+w+18,208),fill=(200,60,50))
         x+=w+60
     ImageDraw.Draw(im).line((240,250,1100,250),fill=(226,184,84,90),width=1)
     # supplies top-left
