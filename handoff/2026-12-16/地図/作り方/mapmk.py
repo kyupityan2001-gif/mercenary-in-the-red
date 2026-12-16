@@ -9,7 +9,7 @@ def mk(sel,out):
     cols=[270+i*160 for i in range(6)]
     R0=(750,360,('map_boss' if False else 'map_elite','先鋒',0,'done'))
     r1=[('map_rest','休息地',0)]*6
-    r2=[('map_event','出来事',0),('map_fight','異端の徒',2),('map_fight','緑肌',2),('map_skirmish','人間の兵士',1),('map_town','酒蔵の町',0),('map_town','塩井の町',0)]
+    r2=[('map_event','出来事',0),('map_fight','異端の徒',2),('map_fight','緑肌',2),('map_skirmish','人間の兵士',2),('map_town','酒蔵の町',0),('map_town','塩井の町',0)]
     r3=[('map_elite','緑肌',3),('map_fight','人間の兵士',2),('map_event','出来事',0),('map_town','麦穂の村',0),('map_fight','北の民',2),('map_rest','休息地',0)]
     Y=[360,540,730,920]; cur=3
     e12=[(0,0),(0,1),(1,1),(1,2),(2,2),(2,3),(3,2),(3,3),(3,4),(4,4),(4,5),(5,5)]
@@ -23,8 +23,8 @@ def mk(sel,out):
             t2=min(n,t+seg); ld.line((x0+(x1-x0)*t/n,y0+(y1-y0)*t/n,x0+(x1-x0)*t2/n,y0+(y1-y0)*t2/n),fill=col,width=w); t+=seg+gap
     for i in range(6): dash((750,Y[0]+74),(cols[i],Y[1]-(80 if i==cur else 44)),(200,190,170,60) if i!=cur else (226,184,84,230),3 if i!=cur else 4)
     for i,j in e12: dash((cols[i],Y[1]+74),(cols[j],Y[2]-44),(226,184,84,200) if (i==cur) else (200,190,170,60),4 if i==cur else 3)
-    for i,j in e23: dash((cols[i],Y[2]+98),(cols[j],Y[3]-44),(200,190,170,70),3)
-    for i in range(6): dash((cols[i],Y[3]+98),(cols[i],1040),(200,190,170,50),3)
+    for i,j in e23: dash((cols[i],Y[2]+92),(cols[j],Y[3]-44),(200,190,170,70),3)
+    for i in range(6): dash((cols[i],Y[3]+92),(cols[i],1040),(200,190,170,50),3)
     im.alpha_composite(L)
     def node(cx,cy,ic,nm,sk,state):
         dim=state in ('far','done','other')
@@ -37,11 +37,13 @@ def mk(sel,out):
             a=m.getchannel('A').point(lambda v:v*0.45); m=ImageEnhance.Brightness(m.convert('RGB')).enhance(0.6).convert('RGBA'); m.putalpha(a)
         im.alpha_composite(m,(cx-25,cy-25))
         col=GOLD if state=='sel' else (DIM if dim else W)
-        sh((cx,cy+44),nm,f(22) if len(nm)<5 else f(20),col,anchor='ma')
-        for k in range(sk):
-            s=Image.open(I+'skull.png').convert('RGBA').resize((18,18),Image.LANCZOS)
-            if dim: s.putalpha(s.getchannel('A').point(lambda v:v*0.45))
-            im.alpha_composite(s,(int(cx-sk*10+k*20),cy+74))
+        sh((cx,cy+(62 if sk else 44)),nm,f(22) if len(nm)<5 else f(20),col,anchor='ma')
+        if sk:
+            pw=sk*28+10; dd=ImageDraw.Draw(im); dd.rounded_rectangle((cx-pw/2,cy+24,cx+pw/2,cy+56),16,fill=(20,18,20),outline=ring,width=2)
+            for k in range(sk):
+                s_=Image.open(I+'skull.png').convert('RGBA').resize((26,26),Image.LANCZOS)
+                if dim: s_.putalpha(s_.getchannel('A').point(lambda v:v*0.75))
+                im.alpha_composite(s_,(int(cx-pw/2+6+k*28),cy+27))
         if state=='cur': sh((cx,cy-66),'今ここ',f(20),GOLD,anchor='ma')
     node(750,Y[0],'map_elite','先鋒',0,'done')
     for i,(ic,nm,sk) in enumerate(r1): node(cols[i],Y[1],ic,nm,sk,'cur' if i==cur else 'other')
@@ -67,7 +69,7 @@ def mk(sel,out):
         sh=p.sh
         p.icon(I+'map_skirmish.png',X,312,56); sh((X+70,312),'人間の兵士',f(42,MIN),W)
         w=sh((X,384),'戦闘　1マス先',f(24,R),(200,195,185))
-        for k in range(2): p.icon(I+'skull.png',X+w+14+k*28,386,24)
+        for k in range(2): p.icon(I+'skull.png',X+w+14+k*32,382,30)
         ImageDraw.Draw(im).line((X,428,1740,428),fill=(226,184,84,120),width=1)
         EN=[('watchman.png','夜警',23,2),('watchman.png','夜警',23,2),('hunter.png','狩人',19,1)]
         for k,(fn,nm,hp,ar) in enumerate(EN):
