@@ -51,6 +51,7 @@ ui.options.window_fit,画面に合わせる,Fit to Screen
 ui.options.fullscreen,フルスクリーン,Fullscreen
 ui.options.fullscreen_long,全画面（枠なし。F11 でも切り替え）,Fullscreen (borderless; F11 also toggles)
 ui.options.fast,演出を速くする,Faster Animations
+ui.options.light_mode,軽量モード（スマホ・タブレット向け。画面を少し粗くして動作を軽くする）,Light Mode (for phones and tablets: slightly coarser screen, smoother play)
 ui.options.very_fast,演出を、とても速くする,Very Fast Animations
 ui.options.mute_unfocused,窓がうしろにあるとき、音を消す,Mute When in Background
 ui.options.shake,画面の揺れ,Screen Shake

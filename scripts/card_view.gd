@@ -892,7 +892,7 @@ static func _add_luxe(button: Control, tier: int, technique: bool) -> void:
 
 
 static func motion_on() -> bool:
-	return Effects.enabled and not Settings.fast_effects and not Settings.very_fast and Settings.background_motion
+	return Effects.enabled and not Settings.fast_effects and not Settings.very_fast and Settings.background_motion and not Settings.light_mode
 
 
 

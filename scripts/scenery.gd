@@ -162,7 +162,7 @@ static func dress(back: ColorRect, id: String) -> void:
 
 
 static func moving() -> bool:
-	return Effects.enabled and Settings.background_motion
+	return Effects.enabled and Settings.background_motion and not Settings.light_mode
 
 
 

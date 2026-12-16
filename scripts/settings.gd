@@ -18,6 +18,8 @@ static var music_volume:= 45
 static var fullscreen:= false
 
 static var fast_effects:= false
+# 軽量モード：低い解像度で描いて広げる・動きがないときは描き直さない・30コマ。スマホ・タブレットのブラウザでは最初からオン
+static var light_mode:= OS.has_feature("web_android") or OS.has_feature("web_ios")
 
 static var screen_shake:= true
 
@@ -132,6 +134,7 @@ static func load_and_apply() -> void:
 		music_volume = clampi(file.get_value("audio", "music_volume", music_volume), 0, 100)
 		fullscreen = file.get_value("display", "fullscreen", fullscreen)
 		fast_effects = file.get_value("effects", "fast", fast_effects)
+		light_mode = bool(file.get_value("display", "light_mode", light_mode))
 		screen_shake = file.get_value("effects", "shake", screen_shake)
 		card_fx = file.get_value("effects", "card_fx", card_fx)
 		background_motion = file.get_value("effects", "background_motion", background_motion)
@@ -238,6 +241,9 @@ static func apply_view() -> void:
 	if tree == null:
 		return
 	var root:= tree.root
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT if light_mode else Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	OS.low_processor_usage_mode = light_mode
+	Engine.max_fps = 30 if light_mode else 0
 	var ratio: float = SCREEN_SHAPES[clampi(screen_shape, 0, SCREEN_SHAPES.size() - 1)]
 	root.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
 	# ブラウザ版の解像度：その大きさ（画素）の枠に出す。窓のほうが小さいときは、縮めて入れる
@@ -307,6 +313,7 @@ static func save() -> void:
 	file.set_value("display", "screen_shape_key", SCREEN_SHAPE_KEYS[clampi(screen_shape, 0, SCREEN_SHAPE_KEYS.size() - 1)])
 	file.set_value("display", "game_scale", game_scale)
 	file.set_value("effects", "fast", fast_effects)
+	file.set_value("display", "light_mode", light_mode)
 	file.set_value("effects", "shake", screen_shake)
 	file.set_value("effects", "card_fx", card_fx)
 	file.set_value("effects", "background_motion", background_motion)

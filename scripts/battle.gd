@@ -18437,9 +18437,16 @@ func _set_hovered_enemy(enemy: Enemy, inside: bool) -> void:
 		detail_panel.hide()
 
 
-func _process(_delta: float) -> void:
+# 狙いの線は、何か変わったときだけ描き直す（毎フレーム描き直すと、止まっている画面もずっと描き続けて重い）
+var _lines_key:= ""
+var _ui_round:= 0
 
-	target_lines.queue_redraw()
+
+func _process(_delta: float) -> void:
+	var lines_key:= _target_lines_key()
+	if lines_key != _lines_key:
+		_lines_key = lines_key
+		target_lines.queue_redraw()
 
 
 	if tip_watch and not Settings.touch_mode() and not UI.shift_down:
@@ -18456,6 +18463,19 @@ func _process(_delta: float) -> void:
 		if is_instance_valid(target) and (target as Control).is_visible_in_tree() and not picking_now():
 			shown.call()
 
+
+
+func _target_lines_key() -> String:
+	var parts: Array = [_ui_round, UI.mouse_at, selected_card, hovered_card, selected_skill != null, selected_siege, pouch_picking, battle_over, input_locked, enemy_phase, get_tree().get_processed_tweens().size()]
+	for view in merc_views.values():
+		if is_instance_valid(view):
+			parts.append((view as Control).get_global_rect())
+			parts.append(view.hovered)
+	for view in enemy_views:
+		if is_instance_valid(view):
+			parts.append((view as Control).get_global_rect())
+			parts.append(view.hovered)
+	return var_to_str(parts)
 
 
 func _source_under(source: Control, mouse: Vector2) -> bool:
@@ -18944,6 +18964,7 @@ func _shown_action(enemy: Enemy, target: Combatant) -> Dictionary:
 
 
 func _refresh_ui() -> void:
+	_ui_round += 1
 	if ghost_cards != null:
 		ghost_cards.sync()
 
