@@ -172,3 +172,4 @@ camp.rest.train_left,"昇進まで あと {n}",{n} to promotion
 map_screen.here_word,"今ここ",You Are Here
 camp.step_short,"{title}　{current}／{total}",{title}  {current}/{total}
 camp.details_more,"詳しく ›",Details ›
+medal_toast.head,"勲章を手に入れた！",Medal earned!

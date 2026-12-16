@@ -1189,6 +1189,7 @@ static func _award(ids: Array) -> PackedStringArray:
 		if id not in data["medals"]:
 			data["medals"].append(id)
 			notices.append(L.t("records.medal_notice", { "name": medal_name(id) }))
+			MedalToast.queue(id)
 			reveal("medal", id, medal_name(id), medal_text(id), L.t("records.head.medal"), L.t("records.head.medal"))
 
 			if MEDAL_SUPPLIES.has(id) and not all_open():
