@@ -8,8 +8,8 @@ def sign(cx,y,ic):
     d.rounded_rectangle((cx-72,y-8,cx+72,y+112),12,fill=(112,78,46),outline=INK,width=5)
     d.rectangle((cx+34,y,cx+66,y+104),fill=(94,64,38))
     p.icon(IM+'icons/'+ic+'.png',cx-50,y+2,100)
-for cx,y,ic,lb in [(330,470,'tr_ale','酒場'),(640,500,'pouch_bandage','治療'),(960,420,'war_purse','店'),(1290,540,'master_anvil','鍛冶屋'),(1680,560,'wooden_sword','修練場')]:
-    sign(cx,y,ic)
-    p.sh((cx,792),lb,f(40),W,anchor='ma')
+for cx,ic,lb in [(330,'tr_ale','酒場'),(640,'pouch_bandage','治療'),(960,'war_purse','店'),(1290,'master_anvil','鍛冶屋'),(1620,'wooden_sword','修練場')]:
+    sign(cx,650,ic)
+    p.sh((cx,786),lb,f(40),W,anchor='ma')
 p.band(1340,1740,950,'出発')
 im.convert('RGB').save('/tmp/mk/town/町_通り.png')
