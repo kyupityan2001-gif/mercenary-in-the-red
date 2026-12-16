@@ -1,7 +1,7 @@
 import sys; sys.path.insert(0,'/tmp/mk'); from rest import *
 rest(hover=-1,chosen=4,left=1,out='/tmp/mk/_rb.png')
 im=Image.open('/tmp/mk/_rb.png').convert('RGBA')
-dk=Image.new('RGBA',im.size,(0,0,0,0)); ImageDraw.Draw(dk).rectangle((152,180,1768,1032),fill=(8,8,10,250)); im.alpha_composite(dk)
+dk=Image.new('RGBA',im.size,(0,0,0,0)); ImageDraw.Draw(dk).rectangle((152,180,1768,1032),fill=(12,11,13,255)); im.alpha_composite(dk)
 class Q: pass
 def sh(xy,t,ft,fill=W,anchor='la'):
     x,y=xy; dd=ImageDraw.Draw(im)
