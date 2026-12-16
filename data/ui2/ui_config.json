@@ -1,5 +1,10 @@
 {
   "_note": "数値はすべて仮。ここだけ変えれば調整できるようにする",
+  "beta": {
+    "_note": "ベータ版（版の名前が B で始まる）では、管理者モードに入らなくても新しい画面（酒場から始まる流れ）を使う",
+    "new_ui_for_all": true,
+    "bet_open_from_start": true
+  },
   "difficulty_bonus": {
     "_note": "賭け試合・友人戦：団の難しさ 1 につき、攻撃・ブロック・HP・装甲を何%上乗せするか（切り上げ）",
     "percent_per_level": 5

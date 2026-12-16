@@ -77,6 +77,12 @@ static func _whole_numbers(value: Variant) -> Variant:
 	return value
 
 
+# 新しい画面（酒場・賭け試合・団長の日誌など、ui2）を使うか。管理者モードのときと、ベータ版（版の名前が B で始まる）では
+# 管理者モードに入らなくても使う（ui_config の beta.new_ui_for_all）。管理者のコマンドや試し用の物は、これまでどおり管理者モードだけ
+static func new_ui() -> bool:
+	return on or (String(ProjectSettings.get_setting("application/config/version", "")).begins_with("B") and bool(cfg("beta.new_ui_for_all", true)))
+
+
 static func toggle() -> void:
 	set_on(not on)
 

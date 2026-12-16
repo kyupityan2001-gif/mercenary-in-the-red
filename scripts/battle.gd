@@ -819,6 +819,11 @@ func _ready() -> void:
 			merc.kept_block += Supplies.head_bag_block()
 
 		merc.kept_block += merc.gear_stat("start_block")
+		merc.kept_block += int(merc.boon.get("first_block", 0))
+		# 回避と引き受けは手番の始めに消えるので、最初の手番の始めに入れる（下の turn_number == 1）
+		for id in merc.boon.get("start", {}):
+			if String(id) not in ["dodge", "taunt"]:
+				merc.add_status(String(id), int(merc.boon["start"][id]))
 
 		if start_count >= 4:
 			merc.kept_block += merc.gear_stat("four_block")
@@ -2842,6 +2847,9 @@ func _start_player_turn() -> void:
 		for merc in _living_mercs():
 			if merc.perk_stat("start_dodge") > 0:
 				merc.add_status("dodge", merc.perk_stat("start_dodge"))
+			for id in ["dodge", "taunt"]:
+				if int(merc.boon.get("start", {}).get(id, 0)) > 0:
+					merc.add_status(id, int(merc.boon["start"][id]))
 
 			if merc.line() == ROGUE_LINE and Supplies.stat("rogue_start_dodge") > 0:
 				merc.add_status("dodge", Supplies.stat("rogue_start_dodge"))
@@ -2937,7 +2945,7 @@ func _start_player_turn() -> void:
 	if not battle_over:
 
 
-		var draws: int = HAND_SIZE + Supplies.stat("turn_draw") + (Supplies.stat("first_turn_draw") if turn_number == 1 else 0)
+		var draws: int = maxi(HAND_SIZE + Supplies.stat("turn_draw") + (Supplies.stat("first_turn_draw") if turn_number == 1 else 0) + (BetBoons.draw_bonus(mercs, turn_number) if contract.has("bet2") else 0), 1)
 
 		for merc in _living_mercs():
 			draws += merc.perk_stat("turn_draw")
@@ -6262,6 +6270,11 @@ func play_card(index: int, target: Enemy = null, ally: Merc = null) -> void:
 		for id in card.enemy_statuses:
 
 			enemy.add_status(id, card.st("enemy_statuses", id, user.card_tier()) + (_poison_bonus(user) + path_behind_poison(card, user, enemy) if id == "poison" else 0) + (card.knock_more if id == "knock" and knock_before > 0 else 0) + (user.perk_stat("knock_bonus") if id == "knock" else 0))
+		# 賭け試合のごほうび「毒に鞍替え」：攻撃カードに毒が付く
+		if card.damage > 0 and int(user.boon.get("attack_poison", 0)) > 0 and not enemy.is_dead():
+			enemy.add_status("poison", int(user.boon["attack_poison"]) + _poison_bonus(user))
+			if _view_of(enemy) not in debuffed:
+				debuffed.append(_view_of(enemy))
 		if not card.enemy_statuses.is_empty() and not enemy.is_dead():
 			debuffed.append(_view_of(enemy))
 
@@ -9712,7 +9725,23 @@ func _attack_damage(attacker: Combatant, target: Combatant, base: int, vulnerabl
 	if card == null and base > 0 and _ghost_foe(attacker) and ghost_deck != null:
 		card = _ghost_action_card(attacker, _action_of(attacker))
 	var dealt:= _attack_damage_core(attacker, target, base, vulnerable, extra_strength, card, steps)
+	dealt = _boon_damage(attacker, dealt, card, steps)
 	return _hardship_bonus(attacker, dealt, steps)
+
+
+# 賭け試合のごほうび：攻撃カードのダメージ ＋N・＋N%
+func _boon_damage(attacker: Combatant, dealt: int, card: CardData, steps = null) -> int:
+	if not attacker is Merc or card == null or dealt <= 0 or (attacker as Merc).boon.is_empty():
+		return dealt
+	var boon: Dictionary = (attacker as Merc).boon
+	var plus:= int(boon.get("boon_dmg", 0))
+	if plus != 0:
+		dealt = maxi(dealt + _plus(steps, L.t("ui2.bet.boon_calc"), plus), 0)
+	var percent:= int(boon.get("boon_dmg_percent", 0))
+	if percent != 0:
+		_times(steps, L.t("ui2.bet.boon_calc"), 1.0 + percent / 100.0, true)
+		dealt = ceili(dealt * (100 + percent) / 100.0)
+	return dealt
 
 
 # 賭け試合・友人戦：団の難しさ 1 につき、攻撃・ブロックなどの数字を 5% 上乗せ（切り上げ）。HP と装甲は試合の始めに上乗せ済み
@@ -11926,6 +11955,9 @@ func card_cost(instance: CardInstance) -> int:
 		return 0
 
 	var cost:= _cost_for(instance.data, instance.owner)
+	# 賭け試合のごほうび「軽い足取り」
+	if instance.owner is Merc and instance.data.resource_path in Array((instance.owner as Merc).boon.get("cost_cut", [])):
+		cost = maxi(cost - 1, 0)
 	if instance != null and remake_card_cut.has(instance):
 		cost = maxi(cost - int(remake_card_cut[instance]), 0)
 
@@ -12072,6 +12104,9 @@ func _block_amount_core(who: Combatant, base: int, card: CardData = null, steps 
 	if main_block and card.per_fence_block > 0:
 		base += _plus(steps, L.t("remake.calc.per_fence", { "card": card.shown_name(), "n": fences.size() }), (who as Merc).card_value(card, card.per_fence_block) * fences.size(), not fences.is_empty())
 	base += _plus(steps, _gear_label(who), who.weapon_stat("block"))
+
+	if main_block and int((who as Merc).boon.get("boon_block", 0)) != 0:
+		base = maxi(base + _plus(steps, L.t("ui2.bet.boon_calc"), int((who as Merc).boon["boon_block"])), 0)
 
 	if main_block and Equipment.stat((who as Merc).armor_item, "card_block_plus") > 0:
 		base += _plus(steps, Equipment.item_name((who as Merc).armor_item), Equipment.stat((who as Merc).armor_item, "card_block_plus"))

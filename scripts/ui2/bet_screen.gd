@@ -339,9 +339,10 @@ func _member_rows(face: Panel, team_view: Dictionary, top: float, hp_bar: bool, 
 	var recovered:= BetData.take_recovered() if hp_bar else 0
 	for i in members.size():
 		var member: Dictionary = members[i]
-		var merc:= BetData.merc_of(member)
-		# 試合での強さ（HP・装甲の倍率と、団の難しさの上乗せ）
-		BetFight.boost(merc, int(team_view.get("difficulty", 0)))
+		# 試合での強さ（HP・装甲の倍率と、団の難しさの上乗せ。挑戦中は取ったごほうびも）
+		var merc:= BetBoons.run_merc(i, member, int(team_view.get("difficulty", 0))) if hp_bar and BetData.in_run() else BetData.merc_of(member)
+		if not (hp_bar and BetData.in_run()):
+			BetFight.boost(merc, int(team_view.get("difficulty", 0)))
 		var lit:= i in highlight
 		var row:= UI2.panel(Color(1, 0.9, 0.7, 0.07) if not lit else Color(0.5, 0.38, 0.12, 0.45), UI2.GOLD if lit else Color(UI2.GOLD, 0.25), 2 if lit else 1, 4)
 		row.name = "Member%d" % i
@@ -1471,6 +1472,17 @@ func _build_boon() -> void:
 # 仮のごほうびの「対象」を、自分の団の顔ぶれに当てはめる
 func _boons_for_team() -> Array:
 	var team_view:= _current_team()
+	if BetData.in_run():
+		var made:= BetBoons.offers(team_view)
+		var members_now: Array = team_view.get("members", [])
+		for one in made:
+			var mercs_now: Array = []
+			for j in members_now.size():
+				mercs_now.append(BetBoons.run_merc(j, members_now[j], int(team_view.get("difficulty", 0))))
+			one["faces"] = Array(one.get("targets", [])).map(func(j): return mercs_now[j])
+			one["keys"] = Array(one.get("targets", [])).map(func(j): return UI2.merc_portrait_key(mercs_now[j]))
+			one["was"] = _boon_was_lines(String(one.get("text", "")), one.get("targets", []), mercs_now)
+		return made
 	var members: Array = team_view.get("members", [])
 	var mercs: Array = members.map(func(m): return BetData.merc_of(m))
 	# 試合での強さ（右の列と同じ数）
@@ -1680,6 +1692,9 @@ func close_overlay() -> void:
 
 
 func _admin_strip(entries: Array, y: float = 0.0) -> void:
+	# 管理者のコマンドは管理者モードだけ（ベータ版の通常モードでも画面は使える）
+	if not Admin.on:
+		return
 	var box:= HBoxContainer.new()
 	box.name = "AdminStrip"
 	box.add_theme_constant_override("separation", 6)

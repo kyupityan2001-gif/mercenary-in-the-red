@@ -130,7 +130,7 @@ static func rewards(offer: Dictionary) -> PackedStringArray:
 		lines.append(L.t("provision.pouch", { "list": L.t("item.sep.list").join(PackedStringArray(_pouch_counts(info["pouch"]))) }))
 
 	# 管理者モード（試作）では、支度にずっと効く効果が無いので「ずっと: 〜」を出さない
-	var kept: Dictionary = Supplies.SUPPLIES.get(info.get("supply", ""), {}) if not Admin.on else {}
+	var kept: Dictionary = Supplies.SUPPLIES.get(info.get("supply", ""), {}) if not Admin.new_ui() else {}
 	if not kept.is_empty() and not L.text_in(L.SOURCE, kept["text"]).begins_with("（"):
 		lines.append(L.t("provision.kept", { "text": L.t(kept["text"]) }))
 	return lines
@@ -169,13 +169,13 @@ static func apply(offer: Dictionary, party: Array) -> void:
 
 	# 管理者モード（試作）では、ずっと効く備品はもらわない（道具袋に入る物は今までどおり）
 	if info.has("supply") and info.has("pouch"):
-		if not Admin.on:
+		if not Admin.new_ui():
 			Supplies.gain(info["supply"])
 		for pouch_id in info["pouch"]:
 			Pouch.gain(pouch_id)
 		return
 
-	if info.has("supply") and not Admin.on:
+	if info.has("supply") and not Admin.new_ui():
 		Supplies.gain(info["supply"])
 
 

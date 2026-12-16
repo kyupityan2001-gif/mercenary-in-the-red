@@ -836,7 +836,11 @@ func all_perks() -> Array:
 
 func perk_stat(key: String, fallback: int = 0) -> int:
 
-	return Perks.stat(all_perks(), key, fallback, tier)
+	return Perks.stat(all_perks(), key, fallback, tier) + (int(boon[key]) if boon.has(key) and boon[key] is int else 0)
+
+
+# 賭け試合のごほうび（BetBoons）：試合のあいだの上乗せ。毎試合、傭兵を作り直すたびに入れ直す（保存しない）
+var boon:= {}
 
 
 

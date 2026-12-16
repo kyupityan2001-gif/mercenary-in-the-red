@@ -457,7 +457,9 @@ static func opponents() -> Array:
 		var opp: Dictionary = (one as Dictionary).duplicate(true)
 		if milestone and String(opp.get("strength", "")) in WEAKER:
 			opp["strength"] = "even"
-		opp["pay"] = payout(String(opp.get("strength", "even")), wins() + 1)
+		if run().get("strong_only", false):
+			opp["strength"] = "strong"
+		opp["pay"] = BetBoons.pay_with_boons(payout(String(opp.get("strength", "even")), wins() + 1))
 		shown.append(opp)
 	return shown
 
@@ -494,7 +496,7 @@ static func mock_offers() -> Array:
 		return mock().get("opponents", [])
 	var rng:= RandomNumberGenerator.new()
 	rng.seed = hash([wins(), run().get("results", []).size(), String(run().get("team", ""))])
-	var groups:= [["weak", "slightly_weak"], ["even"], ["slightly_strong", "strong"]]
+	var groups:= _rank_groups()
 	var offers: Array = []
 	for group in groups:
 		var pool: Array = teams.filter(func(view): return rank_against(earned_now(), int(view.get("earned", 0))) in group)
@@ -516,7 +518,7 @@ static func _net_offers() -> Array:
 	var mine:= earned_now()
 	var rng:= RandomNumberGenerator.new()
 	rng.seed = hash([wins(), run().get("results", []).size(), String(run().get("team", "")), "net"])
-	var groups:= [["weak", "slightly_weak"], ["even"], ["slightly_strong", "strong"]]
+	var groups:= _rank_groups()
 	var offers: Array = []
 	var used: Array = []
 	for group in groups:
@@ -530,6 +532,13 @@ static func _net_offers() -> Array:
 		offers.append({ "team": view["name"], "owner": view["owner"], "hitokoto": view["hitokoto"], "strength": rank_against(mine, int(view.get("earned", 0))),
 			"earned": int(view.get("earned", 0)), "difficulty": view["difficulty"], "members": view["members"].map(func(m): return String(m["type_id"])), "mock_id": view["id"], "net": true })
 	return offers
+
+
+# 三択の格の組（ごほうび「積み増し」のあとは、3つとも格上）
+static func _rank_groups() -> Array:
+	if run().get("strong_only", false):
+		return [["strong", "slightly_strong"], ["strong", "slightly_strong"], ["strong", "slightly_strong"]]
+	return [["weak", "slightly_weak"], ["even"], ["slightly_strong", "strong"]]
 
 
 # 相手の団（仮の相手か、サーバーから取り寄せた団）
@@ -578,6 +587,9 @@ static func recover_between(result: String = "win") -> void:
 	var state:= run()
 	var saved: Dictionary = state.get("hp", {})
 	var share:= float(cfg("heal_on_" + result, 0.0))
+	# ごほうび「長めの休み」「古株の助言」：回復の上乗せ（降参は回復なしのまま）
+	if share > 0.0:
+		share += int(state.get("recover_bonus", 0)) / 100.0
 	for i in saved:
 		var one: Dictionary = saved[i]
 		var max_hp:= int(one.get("max_hp", 0))
@@ -629,6 +641,7 @@ static func note_result(won: bool, pay: int) -> void:
 			pay += bonus
 		state["earned"] = int(state.get("earned", 0)) + pay
 		data["wallet"] = wallet() + pay
+		BetBoons.after_win()
 	state["phase"] = "done" if finished() else ("boon" if won else "opponent")
 	state["offer_seed"] = randi()
 	save()
@@ -636,6 +649,7 @@ static func note_result(won: bool, pay: int) -> void:
 
 static func take_boon(boon: Dictionary) -> void:
 	var state:= run()
+	BetBoons.on_take(boon, team(String(state.get("team", ""))))
 	state["boons"].append(boon)
 	state["phase"] = "opponent"
 	save()

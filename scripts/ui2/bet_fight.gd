@@ -32,9 +32,15 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 	var mult:= hp_mult()
 	var party: Array[Merc] = []
 	var members: Array = team_view.get("members", [])
+	# ごほうび「控えに回す」で休む傭兵（この1試合だけ）
+	var bench:= int(BetData.run().get("bench", -1))
+	var fighting: Array = []
 	for i in members.size():
-		var merc:= BetData.merc_of(members[i])
-		boost(merc, int(team_view["difficulty"]))
+		if i == bench and members.size() > 1:
+			continue
+		fighting.append(i)
+		# 団の写しから作り、取ったごほうびを当てる（試合の強さもここで）
+		var merc:= BetBoons.run_merc(i, members[i], int(team_view["difficulty"]))
 		# 減った HP と装甲は前の試合から持ち越す（状態は、作り直した傭兵なので毎試合消えている）
 		var now:= BetData.member_state(i, merc.max_hp, merc.max_armor())
 		merc.hp = int(now["hp"])
@@ -42,6 +48,7 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 		merc.armor = int(now["armor"])
 		party.append(merc)
 	Battle.party = party
+	BetData.run()["fighting"] = fighting
 	Tally.enroll(party, true)
 	# 自分の団の備品：選んだ3つを、この試合のあいだ持つ（いつもの備品の効果がそのまま効く）
 	Run.supplies = Array(BetData.run().get("relics", [])).filter(func(id): return Supplies.SUPPLIES.has(String(id)))
@@ -247,6 +254,17 @@ static func finish(battle: Node, won: bool, info: Dictionary) -> void:
 		BetData.last_line = L.t("ui2.friend.line_won" if won else "ui2.friend.line_lost")
 	else:
 		end_live()
+		# 休んだ傭兵がいたときは、団の顔ぶれの順に戻す（休んだ傭兵は前のまま）
+		var fighting: Array = BetData.run().get("fighting", [])
+		if not fighting.is_empty() and fighting.size() == states.size():
+			var full: Array = []
+			var old: Dictionary = BetData.run().get("hp", {})
+			var count: int = Array(BetData.team(String(BetData.run().get("team", ""))).get("members", [])).size()
+			for i in count:
+				var at:= fighting.find(i)
+				full.append(states[at] if at >= 0 else old.get(i, {}))
+			states = full
+		BetData.run().erase("bench")
 		BetData.store_party(states)
 		after_fight(won, int(info.get("pay", 0)), bool(battle.escaped))
 	SaveGame.erase()

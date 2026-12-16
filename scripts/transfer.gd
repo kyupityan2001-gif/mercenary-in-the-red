@@ -51,7 +51,7 @@ static func gather() -> Dictionary:
 			var file_path: String = BattleSeed.path if key == "seed" else BattleSeed.moves_path
 			if FileAccess.file_exists(file_path):
 				payload[key] = FileAccess.get_file_as_bytes(file_path)
-	if Admin.on and FileAccess.file_exists(BetData.PATH):
+	if Admin.new_ui() and FileAccess.file_exists(BetData.PATH):
 		var file:= FileAccess.open(BetData.PATH, FileAccess.READ)
 		if file != null:
 			payload["bet"] = file.get_var()
@@ -249,7 +249,7 @@ static func apply(payload: Dictionary) -> void:
 				DirAccess.remove_absolute(ProjectSettings.globalize_path(file_path))
 	else:
 		SaveGame.erase()
-	if Admin.on and payload.get("bet", null) is Dictionary:
+	if Admin.new_ui() and payload.get("bet", null) is Dictionary:
 		var file:= FileAccess.open(BetData.PATH, FileAccess.WRITE)
 		if file != null:
 			file.store_var(payload["bet"])

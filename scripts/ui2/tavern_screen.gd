@@ -155,7 +155,8 @@ func _build_menu(stage: Control) -> void:
 	UI2.add(stage, head2, x, y + 158, w, 24)
 	_menu_button(stage, "Board", L.t("ui2.tavern.board"), x, y + 192, w, 48, false, _soon)
 	# 酒場の賭け試合（控え室で、賭け試合か友人戦を選ぶ）は、酒場が Lv2（bet.open_at_tavern_lv）になってから開く
-	var open:= int(BetData.tavern_level().get("lv", 1)) >= int(BetData.cfg("open_at_tavern_lv", 2))
+	# ベータ版では、新しい要素を試せるように最初から開く（ui_config の beta.bet_open_from_start）
+	var open:= int(BetData.tavern_level().get("lv", 1)) >= int(BetData.cfg("open_at_tavern_lv", 2)) or (not Admin.on and Admin.new_ui() and bool(Admin.cfg("beta.bet_open_from_start", true)))
 	var bet:= _menu_button(stage, "Bet", L.t("ui2.bet.title"), x, y + 248, w, 48, false, _go.bind(UI2.BET_SCENE) if open else _locked)
 	if not open:
 		bet.modulate = Color(1, 1, 1, 0.5)
@@ -208,6 +209,8 @@ func _soon() -> void:
 
 # 管理者用の小さな道具（酒場の強化を変えて、見た目の段階を確かめる）
 func _build_admin_tools(stage: Control) -> void:
+	if not Admin.on:
+		return
 	var box:= HBoxContainer.new()
 	box.name = "AdminTools"
 	box.add_theme_constant_override("separation", 6)

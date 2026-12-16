@@ -448,3 +448,4 @@ ui2.bet.relic_sort_name,名前順,By name
 ui2.bet.boon_was,（{stat} {a} → {b}）,({stat} {a} → {b})
 ui2.bet.their_earned,稼いだ額,Earned
 ui2.bet.my_earned,稼ぎ {n}金,Earned {n}g
+ui2.bet.boon_calc,ごほうび,Boon
