@@ -109,28 +109,50 @@ func show_mode(next: String) -> void:
 # ---------------------------------------------------------------- 上の段：タブ・道具袋
 
 func _build_tabs(view: Vector2) -> void:
-	var tabs:= HBoxContainer.new()
-	tabs.name = "CampTabs"
-	tabs.add_theme_constant_override("separation", 46)
-	_put(tabs, 96, top + 6)
+	# 団・装備・仕込みを同じ幅の区画に分け、あいだに金の縦線。区画のどこを押してもそのタブへ
+	var cell_w:= 210.0
+	var left:= 60.0
 	var entries: Array = [["party", L.t("camp.tab.party"), 0], ["gear", L.t("camp.tab.gear"), Run.stash.size()], ["fit", L.t("camp.tab.fit"), Run.fittings.size()]]
-	for entry in entries:
-		var holder:= Control.new()
-		holder.custom_minimum_size = Vector2(90, 46)
-		tabs.add_child(holder)
-		var link:= OptionsScreen._link(entry[1], 26, INK, null)
-		UI.use_title_font(link)
-		link.name = "Tab_" + entry[0]
-		holder.add_child(link)
-		OptionsScreen._mark(link, entry[0] == mode or (entry[0] == "fit" and mode == "attach"))
+	var tabs:= Control.new()
+	tabs.name = "CampTabs"
+	_put(tabs, left, top + 2, cell_w * entries.size(), 54)
+	for k in entries.size():
+		var entry: Array = entries[k]
+		var on: bool = entry[0] == mode or (entry[0] == "fit" and mode == "attach")
+		var cell:= Button.new()
+		cell.name = "Tab_" + entry[0]
+		cell.text = entry[1]
+		cell.focus_mode = Control.FOCUS_NONE
+		cell.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		cell.set_meta(UI.SMALL_OK, "野営のタブ")
+		cell.add_theme_font_size_override("font_size", 26)
+		UI.use_title_font(cell)
+		for state in ["font_color", "font_focus_color", "font_pressed_color"]:
+			cell.add_theme_color_override(state, GOLD if on else INK)
+		cell.add_theme_color_override("font_hover_color", GOLD)
+		cell.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.7))
+		cell.add_theme_constant_override("outline_size", 3)
+		for state in ["normal", "hover", "pressed", "focus"]:
+			var box:= StyleBoxFlat.new()
+			box.bg_color = Color(1, 0.8, 0.3, 0.12) if on else (Color(1, 1, 1, 0.06) if state == "hover" else Color(0, 0, 0, 0))
+			box.border_color = GOLD
+			box.border_width_bottom = 3 if on else 0
+			cell.add_theme_stylebox_override(state, box)
+		cell.position = Vector2(k * cell_w, 0)
+		cell.size = Vector2(cell_w, 54)
+		tabs.add_child(cell)
 		var to: String = entry[0]
-		link.pressed.connect(func(): show_mode(to))
+		cell.pressed.connect(func(): show_mode(to))
 		if int(entry[2]) > 0:
-			holder.add_child(_badge(int(entry[2]), Vector2(_text_w(entry[1], 26) + 2, -2)))
-	var line:= Control.new()
-	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_put(line, 90, top + 54, 640, 2)
-	line.draw.connect(func(): line.draw_line(Vector2(0, 1), Vector2(640, 1), GOLD_LINE, 1.0))
+			var dot:= _badge(int(entry[2]), Vector2(cell_w / 2 + _text_w(entry[1], 26) / 2 + 2, 2))
+			cell.add_child(dot)
+	var dividers:= Control.new()
+	dividers.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_put(dividers, left, top + 2, cell_w * entries.size(), 56)
+	dividers.draw.connect(func():
+		for k in range(1, entries.size()):
+			dividers.draw_line(Vector2(k * cell_w, 8), Vector2(k * cell_w, 46), GOLD_LINE, 1.5)
+		dividers.draw_line(Vector2(0, 55), Vector2(cell_w * entries.size(), 55), GOLD_LINE, 1.0))
 	# 右上：道具袋（戦闘と同じ）
 	var pouch:= HBoxContainer.new()
 	pouch.name = "CampPouch"
@@ -545,31 +567,41 @@ func _build_band(view: Vector2) -> void:
 	gear_link.name = "BandGear"
 	gear_link.pressed.connect(func(): show_mode("gear"))
 	_put(gear_link, 776, gear_y + 6)
-	# 右下：出発（上下に金の線）と払う額
-	var depart_box:= Control.new()
-	depart_box.name = "DepartBox"
-	_put(depart_box, view.x - 300, view.y - 92, 260, 64)
-	depart_box.draw.connect(func():
-		depart_box.draw_line(Vector2(0, 2), Vector2(260, 2), GOLD_LINE, 1.5)
-		depart_box.draw_line(Vector2(0, 62), Vector2(260, 62), GOLD_LINE, 1.5))
-	var depart:= OptionsScreen._link(L.t("camp.band.depart"), 28, INK, null)
+	# 右下：出発。枠ごと押せる大きなボタン（赤茶の地に金の縁）と払う額
+	var depart:= Button.new()
 	depart.name = "CampDepart"
+	depart.text = "  " + L.t("camp.band.depart") + "  ▶"
+	depart.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	depart.focus_mode = Control.FOCUS_NONE
+	depart.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	depart.set_meta(UI.SMALL_OK, "出発ボタン")
+	depart.add_theme_font_size_override("font_size", 30)
 	UI.use_title_font(depart)
-	depart.custom_minimum_size = Vector2(150, 58)
-	depart.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	for state in ["font_color", "font_focus_color", "font_pressed_color", "font_hover_color"]:
+		depart.add_theme_color_override(state, Color(1, 0.93, 0.75))
+	depart.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	depart.add_theme_constant_override("outline_size", 4)
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var box:= StyleBoxFlat.new()
+		box.bg_color = {"normal": Color(0.5, 0.16, 0.1, 0.92), "hover": Color(0.62, 0.22, 0.12, 0.95), "pressed": Color(0.38, 0.12, 0.08, 0.95), "focus": Color(0.5, 0.16, 0.1, 0.92)}[state]
+		box.border_color = GOLD
+		box.set_border_width_all(2)
+		box.set_corner_radius_all(6)
+		box.shadow_color = Color(0, 0, 0, 0.5)
+		box.shadow_size = 6
+		depart.add_theme_stylebox_override(state, box)
+	_put(depart, view.x - 320, view.y - 96, 280, 70)
 	depart.pressed.connect(func():
 		if _site() == WorldMap.REST:
 			camp.depart_from_rest()
 		else:
 			camp._on_map_pressed())
-	depart_box.add_child(depart)
-	depart.position = Vector2(10, 3)
 	var cost:= depart_cost()
-	var money:= Icons.number("gold", L.t("camp.band.depart_cost"), "−%d" % cost, "", 20, 20, RED if Run.gold < cost else INK)
+	var money:= Icons.number("gold", L.t("camp.band.depart_cost"), "−%d" % cost, "", 20, 20, Color(1, 0.55, 0.5) if Run.gold < cost else Color(1, 0.93, 0.75))
 	money.mouse_filter = Control.MOUSE_FILTER_PASS
 	money.tooltip_text = L.t("camp.band.depart_cost_tip", { "wage": Run.wages_due(), "repair": repair_cost() })
-	depart_box.add_child(money)
-	money.position = Vector2(170, 18)
+	depart.add_child(money)
+	money.position = Vector2(170, 22)
 
 
 static func repair_cost() -> int:
@@ -670,6 +702,7 @@ func _build_gear_party(view: Vector2) -> void:
 		UI.use_title_font(name_label)
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_put(name_label, cx - 100, top + 134 + body.y, 200, 28)
+		_put_line_tag(merc, cx, top + 92)
 		var x:= cx - 40.0
 		for slot in [Equipment.WEAPON, Equipment.ARMOR]:
 			var id:= merc.slot_item(slot)
@@ -679,6 +712,41 @@ func _build_gear_party(view: Vector2) -> void:
 			_put(ring, x - 20, top + 168 + body.y)
 			ring.gui_input.connect(_on_slot_input.bind(merc, slot, lit))
 			x += 80.0
+
+
+# 系統（盾・槍・弓…）を一目で：系統アイコン＋「盾」＋職名の札を頭の上に
+func _put_line_tag(merc: Merc, cx: float, y: float) -> void:
+	var line: String = MercTypes.line_of(merc.type_id)
+	if line == "":
+		return
+	var tag:= PanelContainer.new()
+	tag.name = "LineTag"
+	tag.mouse_filter = Control.MOUSE_FILTER_PASS
+	tag.tooltip_text = L.t("camp.gear.line", { "line": MercTypes.line_name(line) })
+	var box:= StyleBoxFlat.new()
+	box.bg_color = Color(0.08, 0.06, 0.04, 0.78)
+	box.border_color = GOLD_LINE
+	box.set_border_width_all(1)
+	box.set_corner_radius_all(12)
+	box.content_margin_left = 8
+	box.content_margin_right = 10
+	box.content_margin_top = 2
+	box.content_margin_bottom = 2
+	tag.add_theme_stylebox_override("panel", box)
+	var row:= HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tag.add_child(row)
+	var chip:= Icons.chip(str(MercTypes.LINE_ICONS.get(line, "")), MercTypes.line_name(line), "", 22)
+	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(chip)
+	var head:= OptionsScreen._text(MercTypes.line_name(line), 18, GOLD)
+	UI.use_title_font(head)
+	row.add_child(head)
+	row.add_child(OptionsScreen._text(MercTypes.job_name(merc.type_id) + " " + "★".repeat(merc.tier), 15, INK))
+	add_child(tag)
+	tag.reset_size()
+	tag.position = Vector2(cx - tag.size.x / 2, y)
 
 
 func _slot_ring(id: String, slot: String, lit: bool, size: float) -> Control:
