@@ -384,7 +384,18 @@ static func enter(team_view: Dictionary, relics: Array) -> bool:
 	data["run"] = { "team": team_view["id"], "relics": relics.slice(0, int(cfg("relic_max", 3))), "results": [], "earned": 0,
 		"boons": [], "phase": "opponent", "offer_seed": randi(), "chosen": 1, "hp": {} }
 	save()
+	# サーバーを使うときは、相手の候補を取り寄せ、挑戦を知らせて種をもらう（待たずに進む。だめなら今までどおり）
+	if Net.enabled():
+		_net_enter.bind(team_view).call_deferred()
 	return true
+
+
+static func _net_enter(team_view: Dictionary) -> void:
+	await Net.refresh_pool(Net.power_of(team_view))
+	var started:= await Net.bet_start(team_view, profile())
+	if started["ok"] and in_run() and String(run().get("team", "")) == String(team_view.get("id", "")):
+		run()["net"] = { "run_id": started["run_id"], "seed": started["seed"] }
+		save()
 
 
 static func wins() -> int:
@@ -421,6 +432,9 @@ static func opponents() -> Array:
 # 三択の相手：仮の対戦相手（MockTeams、指示文 5-4）から、弱め・五分・強めを1つずつ。勝ち数と試合の数を種にする。
 # 数が足りないうちは、同じ団が何度出てもよい。王者の盾は三択には出さない（ランキング1位の仮想の相手）。
 static func mock_offers() -> Array:
+	var online:= _net_offers()
+	if not online.is_empty():
+		return online
 	var teams: Array = MockTeams.all().filter(func(view): return not view.get("champion", false))
 	if teams.is_empty():
 		return mock().get("opponents", [])
@@ -436,6 +450,38 @@ static func mock_offers() -> Array:
 		offers.append({ "team": view["name"], "owner": view["owner"], "hitokoto": view["hitokoto"], "strength": view["strength"],
 			"difficulty": view["difficulty"], "members": view["members"].map(func(m): return String(m["type_id"])), "mock_id": view["id"] })
 	return offers
+
+
+# サーバーから取り寄せた相手の候補から、弱め・五分・強めを1つずつ（3団そろわなければ空：仮の相手に戻る）
+static func _net_offers() -> Array:
+	if not Net.enabled():
+		return []
+	var teams:= Net.pool_teams()
+	if teams.size() < 3:
+		return []
+	var mine:= Net.power_of(team(String(run().get("team", ""))))
+	var rng:= RandomNumberGenerator.new()
+	rng.seed = hash([wins(), run().get("results", []).size(), String(run().get("team", "")), "net"])
+	var groups:= [["weak", "slightly_weak"], ["even"], ["slightly_strong", "strong"]]
+	var offers: Array = []
+	var used: Array = []
+	for group in groups:
+		var pool: Array = teams.filter(func(view): return Net.strength_against(mine, Net.power_of(view)) in group and view["id"] not in used)
+		if pool.is_empty():
+			pool = teams.filter(func(view): return view["id"] not in used)
+		if pool.is_empty():
+			pool = teams
+		var view: Dictionary = pool[rng.randi_range(0, pool.size() - 1)]
+		used.append(view["id"])
+		offers.append({ "team": view["name"], "owner": view["owner"], "hitokoto": view["hitokoto"], "strength": Net.strength_against(mine, Net.power_of(view)),
+			"difficulty": view["difficulty"], "members": view["members"].map(func(m): return String(m["type_id"])), "mock_id": view["id"], "net": true })
+	return offers
+
+
+# 相手の団（仮の相手か、サーバーから取り寄せた団）
+static func offer_team(id: String) -> Dictionary:
+	var view:= MockTeams.find(id)
+	return view if not view.is_empty() else Net.find(id)
 
 
 # n勝目に勝ったときの配当 ＝（base ＋ step×n）× 相手の強さの倍率。round_to 金単位で丸める。
@@ -545,6 +591,10 @@ static func take_boon(boon: Dictionary) -> void:
 static func close_run() -> Dictionary:
 	var state:= run()
 	var result:= { "w": wins(), "l": losses(), "gold": int(state.get("earned", 0)) }
+	# サーバーに結果を送る（種と手の記録も。待たずに進む）
+	var net_run: Dictionary = state.get("net", {})
+	if Net.enabled() and String(net_run.get("run_id", "")) != "":
+		Net.bet_finish.bind(String(net_run["run_id"]), int(result["w"]), int(result["l"]), int(result["gold"]), not finished(), Array(state.get("net_moves", []))).call_deferred()
 	if data["teams"].has(state.get("team", "")):
 		data["teams"][state["team"]]["result"] = result
 	data["best"] = maxi(int(data.get("best", 0)), result["gold"])
@@ -565,6 +615,9 @@ static func arena_stage(wins_now: int) -> Dictionary:
 
 
 static func ranking(week: String) -> Array:
+	# サーバーを使うときは、取り寄せたランキング（取り寄せる前・失敗したときは仮のもの）
+	if Net.enabled() and Net.ranking_cache.has(week):
+		return Array(Net.ranking_cache[week]).duplicate(true)
 	var rows: Array = mock().get("ranking", []).duplicate(true)
 	if week == "last_week":
 		rows.reverse()

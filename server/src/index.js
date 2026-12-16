@@ -6,7 +6,7 @@
 // DELETE /v1/teams/:id      (鍵)     自分の団を下げる
 // POST   /v1/teams/:id/report (鍵)   団を通報する（3人で見えなくなる）
 // GET    /v1/opponents      (鍵)     賭け試合の相手の候補              ?power=&n=&game= → { teams: [{ id, code, ... }] }
-// POST   /v1/bet/start      (鍵)     賭け試合の挑戦を始める（種をもらう） { team_id? , team_name, owner, game } → { run_id, seed }
+// POST   /v1/bet/start      (鍵)     賭け試合の挑戦を始める（種をもらう） { team_id?, team_name, owner, origin, hitokoto, game } → { run_id, seed }
 // POST   /v1/bet/finish     (鍵)     挑戦の結果                        { run_id, wins, losses, gold, moves? } → { ok, rank? }
 // GET    /v1/ranking                 週ごとのランキング                ?week=this|last&game= → { week, rows }
 //
@@ -161,14 +161,17 @@ async function betStart(request, env, player) {
   const teamName = String(body.team_name ?? "").trim();
   const owner = String(body.owner ?? "").trim();
   const game = String(body.game ?? "").slice(0, 16);
+  const origin = String(body.origin ?? "").slice(0, 32);
+  const hitokoto = String(body.hitokoto ?? "").trim();
   if (!teamName || [...teamName].length > LIMITS.team_name_max || [...owner].length > LIMITS.owner_max) return json({ error: "name" }, 400);
-  if (hasNgWord(teamName) || hasNgWord(owner)) return json({ error: "ng_word" }, 400);
+  if ([...hitokoto].length > LIMITS.hitokoto_max) return json({ error: "hitokoto" }, 400);
+  if (hasNgWord(teamName) || hasNgWord(owner) || hasNgWord(hitokoto)) return json({ error: "ng_word" }, 400);
   const id = crypto.randomUUID();
   // 種は 31 ビットの正の数（ゲームの BattleSeed.fixed_seed に入れる）
   const seed = 1 + Math.floor(Math.random() * 0x7ffffffe);
   await env.DB.prepare(
-    "INSERT INTO bet_runs (id, player_id, team_id, team_name, owner, game, seed, started, week) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
-  ).bind(id, player.id, String(body.team_id ?? "").slice(0, 64), teamName, owner, game, seed, nowSec(), weekKey(new Date())).run();
+    "INSERT INTO bet_runs (id, player_id, team_id, team_name, owner, origin, hitokoto, game, seed, started, week) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+  ).bind(id, player.id, String(body.team_id ?? "").slice(0, 64), teamName, owner, origin, hitokoto, game, seed, nowSec(), weekKey(new Date())).run();
   return json({ run_id: id, seed });
 }
 
@@ -202,7 +205,7 @@ async function ranking(url, env) {
   const week = weekKey(date);
   const game = String(url.searchParams.get("game") ?? "").slice(0, 16);
   const rows = await env.DB.prepare(
-    `SELECT r.owner, r.team_name, r.gold, r.wins, r.losses FROM bet_runs r
+    `SELECT r.owner, r.team_name, r.origin, r.hitokoto, r.gold, r.wins, r.losses FROM bet_runs r
      JOIN (SELECT player_id, MAX(gold) AS best FROM bet_runs
            WHERE week = ? AND finished IS NOT NULL AND flagged = 0 AND (? = '' OR game = ?) GROUP BY player_id) b
        ON r.player_id = b.player_id AND r.gold = b.best

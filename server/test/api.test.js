@@ -20,7 +20,8 @@ let server;
 before(async () => {
   rmSync(path.join(root, ".wrangler/state"), { recursive: true, force: true });
   execFileSync("npx", ["wrangler", "d1", "execute", "mercenary", "--local", "--file=schema.sql"], { cwd: root, env, stdio: "ignore" });
-  server = spawn("npx", ["wrangler", "dev", "--local", "--port", String(PORT), "--ip", "127.0.0.1"], { cwd: root, env, stdio: "ignore" });
+  // 子の子（workerd）まで止められるように、別のプロセスの組で動かす
+  server = spawn("npx", ["wrangler", "dev", "--local", "--port", String(PORT), "--ip", "127.0.0.1"], { cwd: root, env, stdio: "ignore", detached: true });
   for (let i = 0; i < 120; i++) {
     try {
       const r = await fetch(`${BASE}/v1/health`);
@@ -31,7 +32,11 @@ before(async () => {
   throw new Error("server did not start");
 });
 
-after(() => server?.kill());
+after(() => {
+  try {
+    process.kill(-server.pid, "SIGTERM");
+  } catch {}
+});
 
 function sql(command) {
   execFileSync("npx", ["wrangler", "d1", "execute", "mercenary", "--local", "--command", command], { cwd: root, env, stdio: "ignore" });
@@ -110,11 +115,13 @@ test("bet runs and ranking", async () => {
   assert.equal(rank.data.rows.length, 0);
   // ランキング：印を外した挑戦と、別の人の挑戦（もっと稼いだ）を入れて、並びを見る
   sql(`UPDATE bet_runs SET flagged = 0 WHERE id = '${start.data.run_id}'`);
-  const s3 = await call("POST", "/v1/bet/start", { team_name: "強い団", owner: "団長C", game: "B1.6" }, b);
+  const s3 = await call("POST", "/v1/bet/start", { team_name: "強い団", owner: "団長C", origin: "survivors", hitokoto: "負けない。", game: "B1.6" }, b);
   await call("POST", "/v1/bet/finish", { run_id: s3.data.run_id, wins: 12, losses: 1, gold: 1500 }, b);
   sql(`UPDATE bet_runs SET flagged = 0 WHERE id = '${s3.data.run_id}'`);
   const rank2 = await call("GET", "/v1/ranking?week=this&game=B1.6");
   assert.deepEqual(rank2.data.rows.map((r) => [r.rank, r.owner, r.gold]), [[1, "団長C", 1500], [2, "団長A", 300]]);
+  assert.equal(rank2.data.rows[0].hitokoto, "負けない。");
+  assert.equal(rank2.data.rows[0].origin, "survivors");
   assert.equal((await call("GET", "/v1/ranking?week=last")).data.rows.length, 0);
   // 降参（retired）は、負けが3つでなくても終えられる。0勝で稼ぎがあるのははじく
   const s2 = await call("POST", "/v1/bet/start", { team_name: "テスト団", owner: "団長B", game: "B1.6" }, b);

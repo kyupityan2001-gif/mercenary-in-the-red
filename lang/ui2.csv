@@ -411,3 +411,14 @@ hans.off.1,"今日はわしが店番だ。ロッテは買い出しでな。\n…
 hans.solo.ledger,"この帳簿、どこに何が書いてあるのか……。\nロッテがいないと、さっぱりだ。","This ledger... I can't tell what's written where.\nWithout Lotte, I'm lost."
 hans.solo.lotte,"ロッテは小さい頃から、この店の帳簿をつけててな。\nあの子がいなきゃ、とっくに潰れとるよ。","Lotte's been keeping this place's books since she was little.\nWithout her, we'd have gone under long ago."
 hans.solo.drink,"ロッテがいない間に、一杯どうだ。\n……ツケのことは、あの子には内緒だぞ。","How about a drink while Lotte's away?\n...Keep the tab a secret from her."
+ui2.lounge.post_team,掲示板に貼る,Post to Board
+ui2.lounge.post_tip,この団の写しをサーバーに上げます。ほかの団長の賭け試合の相手として出るようになります,Uploads a copy of this company to the server. It will appear as an opponent in other captains' prize fights.
+ui2.lounge.posted,掲示板に貼ったよ！\nほかの団長さんの賭け試合に、この団が出てくるようになるね。,"Posted it on the board!\nNow this company can show up in other captains' prize fights."
+ui2.lounge.post_failed,ごめん、貼れなかった……（{why}）,"Sorry, I couldn't post it... ({why})"
+ui2.net.error.off,サーバーを使わない設定です,The server is turned off
+ui2.net.error.network,サーバーにつながりません,Can't reach the server
+ui2.net.error.rate,少し時間をおいてください,Please wait a little and try again
+ui2.net.error.broken,団の写しが壊れています,The company copy is broken
+ui2.net.error.ng_word,名前かひとことに使えない言葉があります,The name or comment has words that can't be used
+ui2.net.error.too_many,貼れる団の数がいっぱいです,You've posted too many companies
+ui2.net.error.auth,サーバーに受け付けてもらえませんでした,The server didn't accept us

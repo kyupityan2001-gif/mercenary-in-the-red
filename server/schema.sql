@@ -42,6 +42,8 @@ CREATE TABLE IF NOT EXISTS bet_runs (
   team_id TEXT NOT NULL,
   team_name TEXT NOT NULL,
   owner TEXT NOT NULL,
+  origin TEXT NOT NULL DEFAULT '',
+  hitokoto TEXT NOT NULL DEFAULT '',
   game TEXT NOT NULL,
   seed INTEGER NOT NULL,
   started INTEGER NOT NULL,

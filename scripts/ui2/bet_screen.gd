@@ -185,7 +185,22 @@ func _mine_column(team_view: Dictionary) -> void:
 	UI2.add(code_button, shown, 8, 9, 264, 22)
 	var copy:= UI2.button(L.t("ui2.lounge.copy_code"), "red", 18)
 	copy.name = "CopyShareCode"
-	UI2.add(face, copy, 10, 620, 280, 50)
+	UI2.add(face, copy, 10, 620, 280 if not Net.enabled() else 136, 50)
+	# サーバーを使うときは「掲示板に貼る」：ほかの人の賭け試合の相手に出るようになる
+	if Net.enabled():
+		var post:= UI2.button(L.t("ui2.lounge.post_team"), "dark", 15)
+		post.name = "PostTeam"
+		post.tooltip_text = L.t("ui2.lounge.post_tip")
+		UI2.add(face, post, 154, 620, 136, 50)
+		post.pressed.connect(func():
+			post.disabled = true
+			Sfx.play("choice")
+			var answer:= await Net.upload_team(code)
+			post.disabled = false
+			var line:= stage.find_child("BetLine", true, false) as Label
+			if line != null:
+				var why:= String(answer["error"])
+				line.text = UI2.lines(L.t("ui2.lounge.posted") if answer["ok"] else L.t("ui2.lounge.post_failed", { "why": L.t("ui2.net.error." + why) if L.has("ui2.net.error." + why) else why })))
 	var do_copy:= func():
 		Transfer.copy_text(code)
 		Sfx.play("choice")
@@ -1062,6 +1077,10 @@ func open_ranking(week: String = "this_week") -> void:
 	for i in cols.size():
 		UI2.add(win, UI2.label(cols[i], 12, UI2.CREAM_DIM), col_x[i], 94, 200, 18)
 	var rows:= BetData.ranking(week)
+	# サーバーを使うときは、まだ取り寄せていない週を取り寄せて、開き直す
+	if Net.enabled() and not Net.ranking_cache.has(week) and not ranking_asked.has(week):
+		ranking_asked[week] = true
+		_fetch_ranking.call_deferred(week)
 	var y:= 114.0
 	for row in rows.slice(0, 8):
 		_rank_row(win, row, y, false)
@@ -1121,6 +1140,14 @@ func _my_rank_row() -> Array:
 		return []
 	var result: Dictionary = best_team["result"]
 	return [42, best_team["name"], L.t("ui2.bet.you"), best_team["origin"], "%d-%d" % [result["w"], result["l"]], best, best_team.get("hitokoto", ""), best_team["id"]]
+
+
+var ranking_asked:= {}
+
+
+func _fetch_ranking(week: String) -> void:
+	if await Net.fetch_ranking(week) and is_inside_tree() and find_child("RankRow*", true, false) != null:
+		open_ranking(week)
 
 
 func _rank_row(win: Panel, row: Array, y: float, mine: bool) -> void:

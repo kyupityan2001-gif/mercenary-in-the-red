@@ -15,7 +15,7 @@ static var wake_guard:= {}
 static func start(opp: Dictionary, tree: SceneTree) -> bool:
 	var team_view:= BetData.team(String(BetData.run().get("team", "")))
 	# 相手は、仮の対戦相手の団（山札・手札を持つゴースト）。前の「遠征の敵の型」の相手は使わない
-	var theirs:= MockTeams.find(String(opp.get("mock_id", "")))
+	var theirs:= BetData.offer_team(String(opp.get("mock_id", "")))
 	if team_view.is_empty() or theirs.is_empty():
 		return false
 	var foes:= FriendData.mirror_members(theirs)
@@ -58,6 +58,10 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 	Run.place = "battle"
 	BetData.run()["phase"] = "arena"
 	BetData.run()["live"] = String(theirs["id"])
+	# サーバーからもらった種があれば、この試合の種はそれから決める（試合ごとに違う種）
+	var net_seed:= int(Dictionary(BetData.run().get("net", {})).get("seed", 0))
+	if net_seed > 0 and not resume:
+		BattleSeed.fixed_seed = 1 + (hash([net_seed, BetData.run().get("results", []).size()]) & 0x7ffffffe)
 	BetData.save()
 	SceneSwap.go(tree, UI.BATTLE_SCENE)
 	return true
@@ -210,6 +214,12 @@ static func finish(battle: Node, won: bool, info: Dictionary) -> void:
 	for merc in battle.start_order:
 		states.append({ "hp": 0 if merc.is_dead() else maxi(merc.hp, 0), "armor": clampi(merc.armor, 0, merc.max_armor()),
 			"max_hp": merc.max_hp, "max_armor": merc.max_armor() })
+	BattleSeed.fixed_seed = 0
+	# 賭け試合の手の記録を挑戦に残す（サーバーに送る。あとで打ち直して確かめるとき用）
+	if not info.get("friend", false) and Net.enabled() and BetData.in_run():
+		var kept: Array = BetData.run().get("net_moves", [])
+		kept.append({ "seed": BattleSeed.base_seed, "moves": BattleSeed.moves.duplicate(true), "won": won })
+		BetData.run()["net_moves"] = kept
 	if info.get("friend", false):
 		var their_hp: Array = []
 		for enemy in battle.enemies:
