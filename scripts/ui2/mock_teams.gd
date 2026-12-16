@@ -141,6 +141,10 @@ static func _merc(one: Dictionary, rng: RandomNumberGenerator, team: String) -> 
 		elif gear_id != "":
 			replaced.append("%s: 装備 %s が無い" % [team, gear_id])
 	merc.refresh_cards()
+	# 札が書いてない団（ダミーの団など）：道の札を★に見合う数だけ乱数で選び、技が無ければ系統の技から乱数で1つ
+	if Array(one.get("cards", [])).is_empty():
+		_random_cards(merc, rng)
+		return merc
 	# 札を JSON の並びに合わせる
 	var want: Array = []
 	for card in one.get("cards", []):
@@ -183,6 +187,27 @@ static func _merc(one: Dictionary, rng: RandomNumberGenerator, team: String) -> 
 	merc.max_hp = merc.type_max_hp() + merc.bonus_max_hp
 	merc.hp = merc.max_hp
 	return merc
+
+
+static func _random_cards(merc: Merc, rng: RandomNumberGenerator) -> void:
+	var path_id:= merc.effective_path()
+	if path_id != "" and Paths.PATHS.has(path_id):
+		var offer: Array = Paths.ordered_cards(path_id).filter(func(id): return ResourceLoader.exists(Paths.card_path(id)))
+		var due:= mini(Paths.cards_due(merc.tier), offer.size())
+		merc.picked_cards = []
+		while merc.picked_cards.size() < due and not offer.is_empty():
+			merc.picked_cards.append(offer.pop_at(rng.randi_range(0, offer.size() - 1)))
+		if merc.perks.is_empty():
+			var perk_offer: Array = Array(Paths.info(path_id).get("perks", [])).duplicate()
+			while merc.perks.size() < mini(Paths.perks_due(merc.tier), perk_offer.size()) and not perk_offer.is_empty():
+				merc.perks.append(perk_offer.pop_at(rng.randi_range(0, perk_offer.size() - 1)))
+	if merc.technique == "" and merc.tier >= Techniques.FIRST_TIER:
+		var techs: Array = Techniques.for_line(merc.line())
+		if not techs.is_empty():
+			merc.technique = techs[rng.randi_range(0, techs.size() - 1)]
+	merc.refresh_cards()
+	merc.max_hp = merc.type_max_hp() + merc.bonus_max_hp
+	merc.hp = merc.max_hp
 
 
 # 仕込みがデータで決まっている傭兵（自動の仕込みを付けない）
