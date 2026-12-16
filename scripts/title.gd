@@ -421,13 +421,13 @@ func _build_ui() -> void:
 
 	row.add_child(_make_decoration(EnemyTypes.TYPES["knight"]["image"]))
 
-	Guide.add_corner_help(self, "title")
+	# タイトルの右上は歯車（オプション）だけ（「？」は置かない。歯車は少し大きく：hotkeys.gd）
 
 	fame_corner = FameCorner.make(hover_sound)
 	fame_corner.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	fame_corner.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	fame_corner.offset_left = -132
-	fame_corner.offset_right = -132
+	fame_corner.offset_left = -72
+	fame_corner.offset_right = -72
 	fame_corner.offset_top = 14
 	add_child(fame_corner)
 

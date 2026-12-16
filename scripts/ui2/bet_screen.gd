@@ -1244,8 +1244,23 @@ func _rank_row(win: Panel, row: Array, y: float, mine: bool) -> void:
 	UI2.add(panel, UI2.label(L.t("ui2.bet.wins_losses", { "w": wl[0], "l": wl[1] if wl.size() > 1 else "0" }), 14, UI2.CREAM), 646, 12, 150, 24)
 	UI2.add(panel, UI2.label("%s 金" % _commas(int(row[5])) if L.lang == "ja" else L.t("ui2.bet.gold_n", { "n": _commas(int(row[5])) }), 20, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT), 760, 6, 180, 36)
 	UI2.hit_area(panel, 0, 0, 960, 48, func():
-		var view: Dictionary = BetData.team(String(row[7])) if row.size() > 7 else _mock_team(row)
+		var view: Dictionary = BetData.team(String(row[7])) if row.size() > 7 and String(row[7]) != "" else _net_rank_team(row)
 		open_detail(view))
+
+
+# サーバーのランキングの団：団の写しのコードがあれば、その中身で見せる（無ければ仮の顔ぶれ）
+func _net_rank_team(row: Array) -> Dictionary:
+	if row.size() > 8 and String(row[8]) != "":
+		var read:= FriendData.read_team(String(row[8]))
+		if read.get("ok", false):
+			var view: Dictionary = read["team"]
+			var wl:= String(row[4]).split("-")
+			view["entered"] = true
+			view["result"] = { "w": int(wl[0]), "l": int(wl[1]) if wl.size() > 1 else 0, "gold": int(row[5]) }
+			if not view.has("stats"):
+				view["stats"] = { "kills": 0, "gold": 0, "fallen": 0, "date": {} }
+			return view
+	return _mock_team(row)
 
 
 func _commas(n: int) -> String:

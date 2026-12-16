@@ -211,6 +211,7 @@ static func fetch_ranking(week: String) -> bool:
 	for one in answer["data"].get("rows", []):
 		if one is Dictionary:
 			rows.append([int(one.get("rank", 0)), String(one.get("team_name", "")), String(one.get("owner", "")), String(one.get("origin", "")),
-				"%d-%d" % [int(one.get("wins", 0)), int(one.get("losses", 0))], int(one.get("gold", 0)), String(one.get("hitokoto", ""))])
+				"%d-%d" % [int(one.get("wins", 0)), int(one.get("losses", 0))], int(one.get("gold", 0)), String(one.get("hitokoto", "")),
+				"", String(one.get("code", "") if one.get("code") != null else "")])
 	ranking_cache[week] = rows
 	return true

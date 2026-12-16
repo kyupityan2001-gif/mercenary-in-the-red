@@ -442,7 +442,7 @@ func _place_options_corner() -> void:
 			_corner_layer.visible = false)
 		_corner_layer.add_child(_corner_button)
 	_corner_layer.visible = true
-	var side:= 40.0
+	var side:= 52.0 if scene.scene_file_path == UI.TITLE_SCENE else 40.0
 	_corner_button.custom_minimum_size = Vector2(side, side)
 	for state in ["normal", "hover", "pressed", "focus"]:
 		var box:= _corner_button.get_theme_stylebox(state)
