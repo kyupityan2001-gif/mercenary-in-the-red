@@ -51,7 +51,7 @@ var ledger_button: Button = null
 
 
 func ledger_here() -> bool:
-	return here == "camp" and Admin.new_ui()
+	return here in ["camp", "town", "rest"] and Admin.new_ui()
 var deck_button: Button
 var party_button: Button
 var map_button: Button

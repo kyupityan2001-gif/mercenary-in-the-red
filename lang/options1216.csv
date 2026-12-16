@@ -91,3 +91,6 @@ map_screen.town.wants,"欲しいもの",Wants
 map_screen.town.sells_high,"高く売れる",sells high
 map_screen.town.specialty_line,"名物: {name} {price}",Specialty: {name} {price}
 map_screen.town.wants_line,"欲しいもの: {names}",Wants: {names}
+camp.site.shop,"店・酒場",Shop & Tavern
+camp.site.rest,"休息（あと{n}）",Rest ({n} left)
+camp.site.rest_done,"休息（済み）",Rest (done)

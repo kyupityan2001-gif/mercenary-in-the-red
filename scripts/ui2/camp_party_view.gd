@@ -32,7 +32,12 @@ var fit_scroll:= 0
 
 
 static func wanted(host: Control) -> bool:
-	return Admin.new_ui() and host.has_method("site_kind") and host.site_kind() == "" and not Endless.active()
+	return Admin.new_ui() and host.has_method("site_kind") and not Endless.active()
+
+
+# 町・休息地では、その場所の絵（camp.gd の背景）をそのまま見せる
+func _site() -> String:
+	return String(camp.site_kind()) if camp != null else ""
 
 
 func setup(host: Control, header_room: float) -> void:
@@ -58,14 +63,23 @@ func rebuild() -> void:
 	if not Battle_party().has(selected):
 		selected = Battle_party()[0] if not Battle_party().is_empty() else null
 	var view:= get_viewport_rect().size
-	var back:= TextureRect.new()
-	back.texture = load(BACKGROUND)
-	back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	back.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(back)
+	if _site() == "":
+		var back:= TextureRect.new()
+		back.texture = load(BACKGROUND)
+		back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		back.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(back)
+	else:
+		# 町・休息地の絵の上は、少しだけ暗くして字を読みやすく
+		var dim:= ColorRect.new()
+		dim.color = Color(0, 0, 0, 0.25)
+		dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(dim)
 	_build_tabs(view)
+	_build_site_links(view)
 	_build_supplies(view)
 	match mode:
 		"gear":
@@ -540,7 +554,11 @@ func _build_band(view: Vector2) -> void:
 	UI.use_title_font(depart)
 	depart.custom_minimum_size = Vector2(150, 58)
 	depart.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	depart.pressed.connect(func(): camp._on_map_pressed())
+	depart.pressed.connect(func():
+		if _site() == WorldMap.REST:
+			camp.depart_from_rest()
+		else:
+			camp._on_map_pressed())
 	depart_box.add_child(depart)
 	depart.position = Vector2(10, 3)
 	var cost:= depart_cost()
@@ -1049,3 +1067,31 @@ func _attach_card(merc: Merc, path: String, id: String, index: int, ratio: float
 					mode = "fit"
 					camp._refresh())
 	return tile
+
+
+# 町・休息地だけの入口（タブの段の右、道具袋の左）：店・酒場／鍛冶屋／休息地の札
+func _build_site_links(view: Vector2) -> void:
+	var links:= HBoxContainer.new()
+	links.name = "SiteLinks"
+	links.add_theme_constant_override("separation", 26)
+	if camp.shop_here() or Smithy.rest_open():
+		var shop:= OptionsScreen._link(L.t("camp.site.shop") if camp.merchant_here() else (L.t("camp.smithy_button") if not camp.shop_here() else L.t("camp.site.shop")), 22, GOLD, null)
+		shop.name = "SiteShop"
+		UI.use_title_font(shop)
+		shop.icon = load("res://images/ui/smithy.png") if not camp.shop_here() else load(camp.MERCHANT_ICON)
+		shop.add_theme_constant_override("icon_max_width", 26)
+		shop.pressed.connect(func(): camp.open_store("buy" if camp.shop_here() else "smith"))
+		links.add_child(shop)
+	if _site() == WorldMap.REST:
+		var left: int = RestSite.left(WorldMap.current())
+		var rest:= OptionsScreen._link(L.t("camp.site.rest", { "n": left }) if camp.can_use_rest() else L.t("camp.site.rest_done"), 22, GOLD if camp.can_use_rest() else INK, null)
+		rest.name = "SiteRest"
+		UI.use_title_font(rest)
+		rest.icon = Icons.texture("map_rest")
+		rest.add_theme_constant_override("icon_max_width", 26)
+		rest.pressed.connect(func(): camp.open_rest_board())
+		links.add_child(rest)
+	if links.get_child_count() == 0:
+		links.queue_free()
+		return
+	_put(links, 760, top + 10)
