@@ -207,6 +207,10 @@ async function betFinish(request, env, player) {
   const flagged = elapsed < (wins + losses) * MIN_SECONDS_PER_FIGHT ? 1 : 0;
   await env.DB.prepare("UPDATE bet_runs SET finished = ?, wins = ?, losses = ?, gold = ?, moves = ?, flagged = ? WHERE id = ?")
     .bind(nowSec(), wins, losses, gold, moves, flagged, run.id).run();
+  // 自動で貼られた団は、いちばん稼いだ額を覚える（相手として出るときの格）
+  if (!flagged && run.team_id) {
+    await env.DB.prepare("UPDATE teams SET earned = MAX(earned, ?) WHERE id = ? AND player_id = ?").bind(gold, run.team_id, player.id).run();
+  }
   return json({ ok: true, counted: flagged === 0 });
 }
 

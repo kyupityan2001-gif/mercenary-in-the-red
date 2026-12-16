@@ -410,9 +410,12 @@ const DANGER_POWER:= [1.25, 1.2]
 
 const STEP_POWER_ACT:= 2
 # 3枚目の地図（act 2）の敵の強さ [HP, 攻撃]：地図の始め → 終わりへ上がる。4枚目からは終わりの値のまま
-const STEP_POWER_FIRST:= [1.0, 1.0]
+const STEP_POWER_FIRST:= [1.15, 1.08]
 
-const STEP_POWER_LAST:= [1.5, 1.15]
+const STEP_POWER_LAST:= [1.65, 1.22]
+# 2枚目の地図（act 1）の敵の強さ [HP, 攻撃]：始め → 終わり（ほどほどに上げる）
+const STEP_POWER_ACT1_FIRST:= [1.0, 1.0]
+const STEP_POWER_ACT1_LAST:= [1.15, 1.08]
 const STEP_POWER_STEPS:= 15
 
 const HIT_KEYS:= ["damage", "damage_all"]
@@ -463,6 +466,9 @@ static func boss_fight_damp(contract: Dictionary) -> Array:
 
 
 static func step_power(act: int, step: int) -> Array:
+	if act == STEP_POWER_ACT - 1:
+		var t1: float = clampf((step - 1) / float(STEP_POWER_STEPS - 1), 0.0, 1.0)
+		return [lerpf(STEP_POWER_ACT1_FIRST[0], STEP_POWER_ACT1_LAST[0], t1), lerpf(STEP_POWER_ACT1_FIRST[1], STEP_POWER_ACT1_LAST[1], t1)]
 	if act < STEP_POWER_ACT:
 		return [1.0, 1.0]
 	var t: float = 1.0 if act > STEP_POWER_ACT else clampf((step - 1) / float(STEP_POWER_STEPS - 1), 0.0, 1.0)

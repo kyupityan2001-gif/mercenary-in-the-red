@@ -172,12 +172,25 @@ static func teams() -> Array:
 		if not (summary is Dictionary) or (summary as Dictionary).get("survivors", []).is_empty():
 			continue
 		var id:= team_id(summary)
+		# 自分の団になれるのは、3枚目のラスボスまでたどり着いた団だけ（前に出場した団は残す）
+		if not reached_final(summary) and not data["teams"].has(id):
+			continue
 		list.append(_team_view(id, summary, index))
 		index += 1
 	for id in data.get("made_teams", {}):
 		list.append(_team_view(id, data["made_teams"][id], index))
 		index += 1
 	return list
+
+
+# 3枚目の地図のラスボスまで行ったか（倒した・ラスボス戦で倒れた）
+static func reached_final(summary: Dictionary) -> bool:
+	if summary.get("cleared", false) or summary.get("serpent") is Dictionary:
+		return true
+	var at: Variant = summary.get("place_at", {})
+	if not at is Dictionary or (at as Dictionary).is_empty():
+		return false
+	return int(at.get("act", 0)) >= 2 and int(at.get("row", -1)) >= int(at.get("rows", 99)) - 1
 
 
 static func team_id(summary: Dictionary) -> String:
@@ -414,7 +427,8 @@ static func enter(team_view: Dictionary, relics: Array) -> bool:
 		return false
 	data["wallet"] = wallet() - int(cfg("entry_fee", 100))
 	var prof:= profile()
-	data["teams"][team_view["id"]] = { "entered": true, "name": team_view["name"], "owner": prof["owner"], "hitokoto": prof["hitokoto"],
+	var net_id:= String(data["teams"].get(team_view["id"], {}).get("net_id", ""))
+	data["teams"][team_view["id"]] = { "net_id": net_id, "entered": true, "name": team_view["name"], "owner": prof["owner"], "hitokoto": prof["hitokoto"],
 		"emblem": prof["emblem"], "result": {} }
 	data["run"] = { "team": team_view["id"], "relics": relics.slice(0, int(cfg("relic_max", 3))), "results": [], "earned": 0,
 		"boons": [], "phase": "opponent", "offer_seed": randi(), "chosen": 1, "hp": {} }
@@ -427,8 +441,21 @@ static func enter(team_view: Dictionary, relics: Array) -> bool:
 
 static func _net_enter(team_view: Dictionary) -> void:
 	await Net.refresh_pool(Net.power_of(team_view))
-	var started:= await Net.bet_start(team_view, profile())
-	if started["ok"] and in_run() and String(run().get("team", "")) == String(team_view.get("id", "")):
+	# 賭け試合に出た団は、自動で掲示板に貼る（ほかの人の相手に出る。稼ぎの順に強い相手として出る）
+	var local_id:= String(team_view.get("id", ""))
+	var state: Dictionary = data["teams"].get(local_id, {})
+	if String(state.get("net_id", "")) == "" and not team_view.get("mock", false) and not data.get("made_teams", {}).has(local_id):
+		var code:= FriendData.team_code(team_view, Array(run().get("relics", [])))
+		var posted:= await Net.upload_team(code)
+		if posted["ok"] and posted["id"] != "":
+			state["net_id"] = posted["id"]
+			data["teams"][local_id] = state
+			save()
+	var sent:= team_view.duplicate()
+	if String(state.get("net_id", "")) != "":
+		sent["id"] = state["net_id"]
+	var started:= await Net.bet_start(sent, profile())
+	if started["ok"] and in_run() and String(run().get("team", "")) == local_id:
 		run()["net"] = { "run_id": started["run_id"], "seed": started["seed"] }
 		save()
 
