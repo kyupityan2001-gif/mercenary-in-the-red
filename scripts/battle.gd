@@ -8232,6 +8232,8 @@ func end_turn() -> void:
 
 	_kin_turn_end_491()
 
+	_gear_poison_cut()
+
 	var carried: Array[CardInstance] = []
 	for instance in hand:
 		if instance == kept_card and Supplies.stat("keep_card") > 0:
@@ -12026,6 +12028,18 @@ func _block_amount_core(who: Combatant, base: int, card: CardData = null, steps 
 		return int(settled * _times(steps, L.t("battle.calc.frail"), FRAIL_FACTOR, true, "", "frail"))
 	return settled
 
+
+
+# 番の終わりに、毒を減らす防具（turn_poison_cut）を着ている傭兵の毒を減らす
+func _gear_poison_cut() -> void:
+	for merc in _living_mercs():
+		var cut: int = merc.gear_stat("turn_poison_cut")
+		var poison: int = merc.get_status("poison")
+		if cut <= 0 or poison <= 0:
+			continue
+		var removed: int = mini(cut, poison)
+		merc.add_status("poison", -removed)
+		_log(L.t("battle.log.gear_poison_cut", { "name": MercTypes.shown_name(merc.display_name), "item": Equipment.item_name(merc.armor_item) if merc.armor_item != "" else "", "n": removed }))
 
 
 # 守る行動のときに毒を抜く敵（guard_cleanse）

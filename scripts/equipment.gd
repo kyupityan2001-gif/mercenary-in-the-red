@@ -79,6 +79,12 @@ const ITEMS:= {
 	"ar_plague_mail": { "name": "item.ar_plague_mail.name", "slot": ARMOR, "weight": "medium", "quality": FINE, "price": 60, "armor": 24, "fatigue": 1,
 		"poison_resist": 50, "flavor": "item.ar_plague_mail.flavor" },
 
+	# 番の終わりに、着ている傭兵の毒を減らす（turn_poison_cut）
+	"ar_antidote_vest": { "name": "item.ar_antidote_vest.name", "slot": ARMOR, "weight": "light", "quality": COMMON, "grade": "good", "price": 40, "armor": 12,
+		"turn_poison_cut": 2, "flavor": "item.ar_antidote_vest.flavor" },
+	"ar_physician_robe": { "name": "item.ar_physician_robe.name", "slot": ARMOR, "weight": "light", "quality": FINE, "price": 60, "armor": 16,
+		"turn_poison_cut": 3, "flavor": "item.ar_physician_robe.flavor" },
+
 	"studded_leather": { "name": "item.studded_leather.name", "retired": 418, "slot": ARMOR, "weight": "light", "quality": COMMON, "price": 25, "armor": 8, "sturdy": 1 },
 	"scale_armor": { "name": "item.scale_armor.name", "slot": ARMOR, "weight": "medium", "quality": FINE, "price": 70, "armor": 16, "sturdy": 2 },
 	"giant_cuirass": { "name": "item.giant_cuirass.name", "slot": ARMOR, "weight": "heavy", "quality": RELIC, "price": 150, "armor": 20, "sturdy": 3, "late": true,
@@ -1088,6 +1094,8 @@ static func armor_effects(id: String) -> PackedStringArray:
 	var parts: PackedStringArray = []
 	if item.has("poison_resist"):
 		parts.append(L.t("item.armor.poison_resist", { "n": item["poison_resist"] }))
+	if item.has("turn_poison_cut"):
+		parts.append(L.t("item.armor.turn_poison_cut", { "n": item["turn_poison_cut"] }))
 	if item.has("shatter_block_all"):
 		parts.append(L.t("item.armor.shatter_block_all", { "n": item["shatter_block_all"] }))
 	if item.has("shatter_strength"):
