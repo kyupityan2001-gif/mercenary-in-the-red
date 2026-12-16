@@ -22,8 +22,9 @@ var armor_lock:= false
 
 var bonus_damage:= 0
 var last_blocked:= 0
-# 硬皮：数字より弱い一撃は弾く（"bounced"）。数字以上の一撃で割れる（"broke"）
+# 殻：数字より弱い一撃は 25% しか通らない（"bounced"）。数字以上の一撃で割れる（"broke"）
 var last_shell:= ""
+const SHELL_THROUGH:= 25
 var last_absorbed:= 0
 
 var prevented:= 0
@@ -118,11 +119,10 @@ func take_damage(amount: int, ignore_block: bool = false, usable_block: int = -1
 	if shell > 0 and amount > 0:
 		if amount < shell:
 			last_shell = "bounced"
-			last_blocked = 0
-			last_absorbed = 0
-			return 0
-		statuses.erase("shell")
-		last_shell = "broke"
+			amount = roundi(amount * SHELL_THROUGH / 100.0)
+		else:
+			statuses.erase("shell")
+			last_shell = "broke"
 
 
 	var block_before:= block

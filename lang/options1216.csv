@@ -101,17 +101,14 @@ camp.fit.confirm_head,"「{card}」に {fit} を付ける？",Fit {fit} to {card
 camp.fit.cancel,"やめる",Cancel
 card.risky.mark,"難",!!
 card.risky.line,"【難】条件が2つそろうと大きく伸びる（難しいが強い）","[!!] Two conditions stack for a big payoff (hard but strong)"
-status.shell.name,"硬皮",Hide
-status.shell.text,"数字より弱い一撃は、まるごと弾く（ダメージ 0）。数字以上の一撃で破れて、なくなる。破った敵には脆弱 2。","Hits weaker than this number are bounced (0 damage). A hit at least this strong cracks it for good."
-status.short.shell,"硬皮: 数字より弱い一撃は弾く。強い一撃で破れ、脆弱2",Shell: bounces hits below this number; a strong hit cracks it
+status.shell.name,"殻",Shell
+status.shell.text,"数字より弱い一撃は、25% しか通らない。数字以上の一撃で割れて、なくなる。","Hits weaker than this number deal only 25%. A hit at least this strong cracks it for good."
+status.short.shell,"殻: 数字より弱い一撃は 25% だけ。強い一撃で割れる",Shell: hits below this number deal 25%; a strong hit cracks it
 status.scatter.name,"散り身",Scattered
 status.scatter.text,"2体以上に当たる攻撃（全体・両隣・後ろ・連鎖など）から受けるダメージが半分。単体攻撃はそのまま。","Takes half damage from attacks that hit 2+ targets (all, sides, behind, chains). Single-target attacks hit normally."
 status.short.scatter,"散り身: 範囲・巻き込み攻撃は半分",Scattered: half damage from multi-target attacks
-battle.fx.shell_bounced,"硬皮が弾いた",Bounced off the shell
-battle.fx.shell_broke,"硬皮を破った！ 脆弱2",Shell cracked!
-battle.focus.name,"狙い続け",Focus
-battle.focus.float,"狙い続け ＋{n}%",Focus +{n}%
-battle.focus.text,"同じ敵へ単体攻撃を続けて使うと、2枚目から ＋15%（最大 ＋45%）。範囲・巻き込みの攻撃を使うと途切れる。","Keep using single-target attacks on the same foe: +15% from the 2nd (max +45%). A multi-target attack breaks the chain."
+battle.fx.shell_bounced,"殻で弱まった",Blunted by the shell
+battle.fx.shell_broke,"殻が割れた！",Shell cracked!
 ui.options.tab.text,"文字",Text
 ui.options.text.all,"全体",Everything
 ui.options.text.all_tip,"すべての文字を大きくする（下の設定と掛け合わさる）",Enlarges all text (multiplies with the settings below)

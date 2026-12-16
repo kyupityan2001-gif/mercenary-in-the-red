@@ -2402,14 +2402,21 @@ const POISON_GUARD:= {
 }
 
 
-# 単体攻撃が生きる敵：硬皮（強い一撃でないと破れない）と散り身（範囲・巻き込みは半分）
+# 単体攻撃が生きる敵：殻（弱い一撃は 25% しか通らない。強い一撃で割れる）と散り身（範囲・巻き込みは半分）
 const SINGLE_GIMMICKS:= {
-	"badger": { "shell": 6 }, "giant_toad": { "shell": 9 }, "bison": { "shell": 12 },
-	"toad_lord": { "shell": 12 }, "bone_heap": { "shell": 16 },
-	"raven": { "scatter": true }, "wild_dog": { "scatter": true }, "old_raven": { "scatter": true },
-	"lynx": { "scatter": true }, "lynx_leader": { "scatter": true }, "thief": { "scatter": true },
-	"messenger": { "scatter": true },
+	"badger": { "shell": 8 }, "rotting_corpse": { "shell": 8 },
+	"giant_toad": { "shell": 12 }, "young_bear": { "shell": 12 }, "skeleton": { "shell": 12 },
+	"bison": { "shell": 16 }, "toad_lord": { "shell": 16 }, "sow": { "shell": 16 }, "great_stag": { "shell": 16 },
+	"bone_heap": { "shell": 20 }, "bear": { "shell": 20 }, "maul_orc": { "shell": 20 },
+	"troll": { "shell": 24 },
+	"raven": { "scatter": true }, "wild_dog": { "scatter": true }, "wolf": { "scatter": true }, "grave_dog": { "scatter": true },
+	"slinger": { "scatter": true }, "bandit_lookout": { "scatter": true },
+	"old_raven": { "scatter": true }, "lynx": { "scatter": true }, "thief": { "scatter": true }, "messenger": { "scatter": true },
+	"net_thrower": { "scatter": true },
+	"lynx_leader": { "scatter": true }, "dire_wolf": { "scatter": true }, "poacher": { "scatter": true },
+	"white_wolf": { "scatter": true },
 }
+
 
 static func traits_of(type_id: String) -> Dictionary:
 	var traits: Dictionary = TYPES.get(type_id, {}).get("traits", {})
