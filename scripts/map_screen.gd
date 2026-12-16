@@ -907,7 +907,7 @@ func _add_node_button(node: Dictionary) -> void:
 	if kind in [WorldMap.TOWN, WorldMap.REST] and Repair.site_line(Battle.party) != "":
 		about += "\n" + Repair.site_line(Battle.party)
 
-	button.tooltip_text = "%s\n%s" % [about, L.t("map.kind_texts.world_end") if node.get("gate", "") == "serpent" else WorldMap.kind_text(kind)]
+	button.tooltip_text = about.strip_edges()
 
 	if kind in WorldMap.COMBAT and kind != WorldMap.BOSS and Contracts.grace_line(Run.act, int(node.get("row", -1))) != "":
 		button.tooltip_text += "\n" + Contracts.grace_line(Run.act, int(node["row"]))
@@ -1476,22 +1476,6 @@ func _show_node_body(node: Dictionary) -> void:
 	_show_node_inner(node)
 	_fit_info.call_deferred()
 
-	var about: String = L.t("map.kind_texts.world_end") if node.get("gate", "") == "serpent" else WorldMap.kind_text(node["kind"])
-
-	if about != "" and _info_has_text(about):
-		about = ""
-	if about != "":
-		var kind_line:= UI.make_label(about, 12)
-		kind_line.name = "KindLine"
-		kind_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		kind_line.add_theme_color_override("font_color", SUB_COLOR)
-		kind_line.clip_text = true
-		kind_line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		kind_line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		kind_line.custom_minimum_size.x = 40
-		kind_line.tooltip_text = about
-		kind_line.mouse_filter = Control.MOUSE_FILTER_PASS
-		info_box.add_child(kind_line)
 
 
 
