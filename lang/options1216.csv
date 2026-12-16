@@ -149,3 +149,11 @@ camp.shop.wanted_line,"欲しいもの　高く売れる",Wanted: sells high
 camp.shop.in_stash,"荷物の中",In the pack
 camp.shop.worn_by,"{name}が付けている",Worn by {name}
 camp.shop.tag_goods,"売り物",Goods
+camp.heal.verb,"治す",Heal
+camp.heal.all_n,"全員 治す　{n}",Heal All  {n}
+camp.heal.doctor,"町の医者",Town Doctor
+camp.heal.doctor_line,"失った血は 1 につき金 {unit} 枚。骨になっちまった者は、わたしにも治せないよ。",One drop of lost blood costs {unit} gold. Those already bones are beyond even me.
+camp.heal.doctor_debt,"赤字の団からは、2割増しでもらうよ。",For a company in the red, I charge two tenths more.
+camp.dojo.left,"残り {n}",Left {n}
+camp.dojo.teacher,"修練場の教官",Drill Master
+camp.dojo.teacher_line,"一度に覚えられるのは、二つまでだ。欲張るやつから、剣を落とす。",Two at a time. The greedy ones drop their swords first.

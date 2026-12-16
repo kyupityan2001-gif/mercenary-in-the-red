@@ -8597,9 +8597,15 @@ func _refresh_store() -> void:
 		else:
 			_fill_store_tavern()
 	elif store_tab == "heal":
-		_fill_store_heal()
+		if town_place_ui():
+			TownRooms.fill_heal(self)
+		else:
+			_fill_store_heal()
 	elif store_tab == "dojo":
-		_fill_store_dojo()
+		if town_place_ui():
+			TownRooms.fill_dojo(self)
+		else:
+			_fill_store_dojo()
 	elif store_tab == "smith":
 		SmithyView.fill(self)
 	elif town_place_ui():
