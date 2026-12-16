@@ -140,6 +140,11 @@ static var last_tab:= 0
 
 
 static func open(host: Control, hover_sound: AudioStreamPlayer, on_close: Callable = Callable()) -> ColorRect:
+	return OptionsScreen.open(host, hover_sound, on_close)
+
+
+# 前の作り（箱の窓）。今は使っていない
+static func open_classic(host: Control, hover_sound: AudioStreamPlayer, on_close: Callable = Callable()) -> ColorRect:
 	Sfx.play("open")
 	var overlay:= ColorRect.new()
 	overlay.name = "OptionsMenu"

@@ -1,0 +1,61 @@
+key,ja,en
+# 12/16 オプションの作り直し（音・画面・速さ・案内・台詞）
+ui.options.tab.sound,"音",Sound
+ui.options.tab.screen,"画面",Screen
+ui.options.tab.speed,"速さ",Speed
+ui.options.tab.guide,"案内",Guide
+ui.options.tab.lines,"台詞",Lines
+ui.options.language_link,"日本語 / Language",Language / 日本語
+ui.options.back,"戻る",Back
+ui.options.glossary_short,"用語",Terms
+ui.options.codex_short,"図鑑",Codex
+ui.options.keys_short,"操作",Controls
+ui.options.to_title_confirm,"もう一度押すとタイトルへ",Press again for title
+ui.options.give_up_short,"あきらめる",Give Up
+ui.options.give_up_short_bet,"この試合をあきらめる",Give Up This Match
+ui.options.sound_bench_link,"聴き比べ ›",Compare sounds ›
+ui.options.reset_guide_link,"案内を最初から出し直す ›",Show the guide from the start ›
+ui.options.row.master,"全体",Master
+ui.options.row.sfx,"効果音",Effects
+ui.options.row.music,"音楽",Music
+ui.options.row.hit_sound,"攻撃の音",Hit Sounds
+ui.options.row.unfocused,"裏にいる時の音",Sound in Background
+ui.options.row.scale,"大きさ",Scale
+ui.options.row.fullscreen,"全画面",Fullscreen
+ui.options.row.shake,"揺れ",Shake
+ui.options.row.background_motion,"背景の動き",Background Motion
+ui.options.row.card_fx,"カードの演出",Card Effects
+ui.options.row.light_mode,"軽量モード",Light Mode
+ui.options.row.title_font,"題字",Title Font
+ui.options.row.effects,"演出",Animations
+ui.options.row.ghost_speed,"相手の札",Rival Cards
+ui.options.row.boss_intro,"ボスの登場",Boss Intro
+ui.options.row.confirm_end_turn,"ターン終了の確認",Confirm End Turn
+ui.options.row.auto_repair,"出発時に修理",Repair on Depart
+ui.options.row.guide,"古株の案内",Old Hand's Guide
+ui.options.row.guide_text,"操作の文",Control Hints
+ui.options.row.tip_mode,"説明",Tooltips
+ui.options.row.card_detail,"カードの詳細",Card Details
+ui.options.row.card_terms,"カードに用語",Terms on Cards
+ui.options.row.narration,"語り",Narration
+ui.options.row.merc_lines,"傭兵の台詞",Mercenary Lines
+ui.options.row.shouts,"掛け声",Battle Cries
+ui.options.row.battle_lines,"戦闘中のひとこと",Battle Chatter
+ui.options.word.show,"出す",Show
+ui.options.word.hide,"出さない",Hide
+ui.options.word.do,"する",On
+ui.options.word.dont,"しない",Off
+ui.options.word.normal,"ふつう",Normal
+ui.options.word.fast,"速い",Fast
+ui.options.word.very_fast,"とても速い",Very Fast
+ui.options.word.first_only,"初めだけ",First Time
+ui.options.word.every_time,"毎回",Every Time
+ui.options.word.always,"いつも",Always
+ui.options.word.wait,"少し待つ",Delayed
+ui.options.word.now,"すぐ",Instant
+ui.options.word.right_click,"右クリック",Right Click
+ui.options.word.more,"多い",More
+ui.options.word.less,"少ない",Less
+ui.options.word.none,"なし",None
+ui.options.to_title_short,"タイトルへ",To Title
+ui.options.dev_unlock_short,"ロック解除（開発）",Unlock All (dev)

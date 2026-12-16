@@ -1,0 +1,541 @@
+class_name OptionsScreen
+extends RefCounted
+# オプション（12/16 の作り直し・案2）。
+# 箱の窓をやめ、上の帯（お金・日当・歯車）は残したまま、その下を団長のテントの中にする。
+# タブ：音・画面・速さ・案内・台詞。値は「音量の四角」「言葉を並べて選ぶ」「◀ 値 ▶」の3種類だけ。
+# 説明の文は画面に出さず、カーソルを合わせたときの説明へ。
+
+const BACKGROUND:= "res://images/backgrounds/bg_interior.png"
+const GOLD:= Color(1.0, 0.82, 0.36)
+const GOLD_LINE:= Color(0.86, 0.68, 0.3, 0.85)
+const INK:= Color(0.93, 0.89, 0.8)
+const DIM:= Color(0.62, 0.58, 0.52)
+const RED:= Color(0.95, 0.45, 0.38)
+const TABS:= ["sound", "screen", "speed", "guide", "lines"]
+const LEFT:= 48.0
+const LABEL_W:= 200.0
+
+static var last_tab:= 0
+
+
+static func open(host: Control, hover_sound: AudioStreamPlayer, on_close: Callable = Callable()) -> ColorRect:
+	Sfx.play("open")
+	var overlay:= ColorRect.new()
+	overlay.name = "OptionsMenu"
+	overlay.color = Color(0, 0, 0, 0)
+	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	overlay.z_index = 60
+	host.add_child(overlay)
+	# 上の帯（TopHeader）は見せたまま、その下だけを覆う
+	var header: Control = host.find_child("TopHeader", true, false) as Control
+	if header == null:
+		header = host.find_child("TopBar", true, false) as Control
+	var top:= 0.0
+	if header != null and header.is_visible_in_tree():
+		top = header.get_global_rect().end.y
+		header.z_index = maxi(header.z_index, 61)
+	overlay.offset_top = top
+	if hover_sound == null:
+		hover_sound = UI.make_hover_sound()
+		overlay.add_child(hover_sound)
+
+	var back:= TextureRect.new()
+	back.name = "Tent"
+	back.texture = load(BACKGROUND)
+	back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	back.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	back.set_anchors_preset(Control.PRESET_FULL_RECT)
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.add_child(back)
+	# 左側を暗くして、字を読みやすくする
+	var shade:= Control.new()
+	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.add_child(shade)
+	shade.draw.connect(func():
+		var w:= shade.size.x
+		var h:= shade.size.y
+		shade.draw_rect(Rect2(0, 0, w, h), Color(0, 0, 0, 0.35))
+		var steps:= 24
+		for i in steps:
+			var x0:= w * 0.62 * i / steps
+			var alpha:= 0.5 * (1.0 - float(i) / steps)
+			shade.draw_rect(Rect2(x0, 0, w * 0.62 / steps + 1, h), Color(0, 0, 0, alpha)))
+	shade.resized.connect(shade.queue_redraw)
+
+	var view: Vector2 = host.get_viewport_rect().size - Vector2(0, top)
+	var title:= _text(L.t("ui.options.title"), 30, INK)
+	UI.use_title_font(title)
+	_place(overlay, title, LEFT, 14)
+
+	var state:= { "tab": clampi(last_tab, 0, TABS.size() - 1) }
+	var from_title: bool = _script_path(host).ends_with("title.gd")
+
+	# 右上：言語（押すと選ぶ）
+	if not from_title and L.english_enabled():
+		var lang_button:= _link(L.t("ui.options.language_link"), 13, DIM, hover_sound)
+		lang_button.name = "LanguageLink"
+		_place(overlay, lang_button, minf(view.x - 220, 700), 22)
+		var lang_row:= HBoxContainer.new()
+		lang_row.name = "LanguageRow"
+		lang_row.add_theme_constant_override("separation", 14)
+		lang_row.visible = false
+		_place(overlay, lang_row, minf(view.x - 220, 700), 46)
+		for code in L.LANGS:
+			var pick:= _link(L.t("ui.lang." + code), 15, GOLD if code == L.lang else INK, hover_sound)
+			pick.name = "Language_" + code
+			pick.pressed.connect(func(): OptionsMenu._switch_language(overlay, host, code, on_close))
+			lang_row.add_child(pick)
+		lang_button.pressed.connect(func(): lang_row.visible = not lang_row.visible)
+
+	# タブ（野営の 団／装備／仕込み と同じ形）
+	var tabs:= HBoxContainer.new()
+	tabs.name = "OptionTabs"
+	tabs.add_theme_constant_override("separation", 30)
+	_place(overlay, tabs, LEFT, 62)
+	var tab_line:= Control.new()
+	tab_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_place(overlay, tab_line, LEFT - 4, 100, 460, 2)
+	tab_line.draw.connect(func(): tab_line.draw_line(Vector2(0, 1), Vector2(460, 1), GOLD_LINE, 1.0))
+
+	var pages:= Control.new()
+	pages.name = "Pages"
+	pages.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_place(overlay, pages, LEFT, 118, 760, maxf(view.y - 118 - 80, 200))
+	var tab_buttons: Array = []
+	for i in TABS.size():
+		var tab:= _link(L.t("ui.options.tab." + TABS[i]), 20, INK, hover_sound)
+		tab.name = "Tab_" + TABS[i]
+		tabs.add_child(tab)
+		tab_buttons.append(tab)
+	var show_tab:= func(index: int) -> void:
+		state["tab"] = index
+		last_tab = index
+		for i in tab_buttons.size():
+			_mark(tab_buttons[i], i == index)
+		for child in pages.get_children():
+			pages.remove_child(child)
+			child.queue_free()
+		var box:= VBoxContainer.new()
+		box.name = "Page_" + TABS[index]
+		box.add_theme_constant_override("separation", 8)
+		pages.add_child(box)
+		_fill(TABS[index], box, host, hover_sound)
+	for i in tab_buttons.size():
+		tab_buttons[i].pressed.connect(func(): show_tab.call(i))
+	show_tab.call(state["tab"])
+
+	# 画面ごとの追加（戦闘の「記録」「退却」など）は、右の列に入る
+	var extra:= VBoxContainer.new()
+	extra.name = "Box"
+	extra.add_theme_constant_override("separation", 8)
+	_place(overlay, extra, minf(view.x - 420, 840), 118, 380, 0)
+
+	# 下の左：用語・図鑑・操作、タイトルへ・あきらめる
+	var foot:= HBoxContainer.new()
+	foot.name = "FootLeft"
+	foot.add_theme_constant_override("separation", 22)
+	_place(overlay, foot, LEFT, view.y - 56)
+	var glossary:= _link(L.t("ui.options.glossary_short"), 16, INK, hover_sound)
+	glossary.name = "GlossaryButton"
+	glossary.pressed.connect(func(): Glossary.open(host, hover_sound))
+	foot.add_child(glossary)
+	if not from_title:
+		var codex:= _link(L.t("ui.options.codex_short"), 16, INK, hover_sound)
+		codex.name = "CodexButton"
+		codex.pressed.connect(func(): OptionsMenu.Codex.open_overlay(host))
+		foot.add_child(codex)
+	if not Settings.touch_mode():
+		var keys:= _link(L.t("ui.options.keys_short"), 16, INK, hover_sound)
+		keys.name = "KeysButton"
+		keys.pressed.connect(func(): Guide.open_keys(host, hover_sound))
+		foot.add_child(keys)
+	var gap:= Control.new()
+	gap.custom_minimum_size.x = 8
+	foot.add_child(gap)
+	_add_exits(foot, overlay, host, hover_sound)
+
+	# 下の右：戻る（野営の「出発」と同じ形。上下に金の線）
+	var close_box:= Control.new()
+	close_box.name = "BackBox"
+	_place(overlay, close_box, view.x - 260, view.y - 74, 220, 56)
+	close_box.draw.connect(func():
+		close_box.draw_line(Vector2(0, 2), Vector2(220, 2), GOLD_LINE, 1.5)
+		close_box.draw_line(Vector2(0, 54), Vector2(220, 54), GOLD_LINE, 1.5))
+	var close:= _link(L.t("ui.options.back"), 24, INK, hover_sound)
+	close.name = "CloseOptions"
+	UI.use_title_font(close)
+	close.custom_minimum_size = Vector2(220, 52)
+	close.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	close_box.add_child(close)
+	close.position = Vector2(0, 2)
+	var do_close:= func() -> void:
+		if not is_instance_valid(overlay):
+			return
+		Settings.save()
+		if header != null and is_instance_valid(header):
+			header.z_index = 0
+		overlay.queue_free()
+		if on_close.is_valid():
+			on_close.call()
+	close.pressed.connect(do_close)
+	# Esc でも戻る
+	var esc:= EscCloser.new()
+	esc.on_escape = do_close
+	overlay.add_child(esc)
+	return overlay
+
+
+# ---------------------------------------------------------------- 中身
+
+static func _fill(tab: String, box: VBoxContainer, host: Control, hover: AudioStreamPlayer) -> void:
+	match tab:
+		"sound":
+			_fill_sound(box, host, hover)
+		"screen":
+			_fill_screen(box, host, hover)
+		"speed":
+			_fill_speed(box, host, hover)
+		"guide":
+			_fill_guide(box, host, hover)
+		"lines":
+			_fill_lines(box, host, hover)
+
+
+static func _fill_sound(box: VBoxContainer, host: Control, hover: AudioStreamPlayer) -> void:
+	_volume_row(box, "ui.options.row.master", "master_volume", hover)
+	_volume_row(box, "ui.options.row.sfx", "volume", hover)
+	_volume_row(box, "ui.options.row.music", "music_volume", hover)
+	_space(box)
+	_choice_row(box, "ui.options.row.hit_sound", ["ui.options.sfx_recorded", "ui.options.sfx_synth"], 0 if Settings.sfx_recorded else 1,
+		func(i): Settings.sfx_recorded = i == 0, hover, "ui.options.sfx_source_tip")
+	_choice_row(box, "ui.options.row.unfocused", ["ui.options.word.show", "ui.options.word.hide"], 1 if Settings.mute_unfocused else 0,
+		func(i): Settings.mute_unfocused = i == 1, hover)
+	_more_link(box, "ui.options.sound_bench_link", func(): HitSounds.open_bench(host, hover), hover)
+
+static func _fill_screen(box: VBoxContainer, host: Control, hover: AudioStreamPlayer) -> void:
+	var web:= OS.has_feature("web")
+	var sizes: Array = Settings.window_choices()
+	var size_names: Array = sizes.map(func(i): return L.t("ui.options.window_fit") if Settings.WINDOW_SIZES[i] == Vector2i.ZERO else Settings.WINDOW_SIZE_NAMES[i])
+	_cycle_row(box, "ui.options.web_size" if web else "ui.options.window_size", size_names, maxi(sizes.find(Settings.web_size if web else Settings.window_size), 0),
+		func(i):
+			if web:
+				Settings.web_size = sizes[i]
+			else:
+				Settings.window_size = sizes[i], hover, "ui.options.web_size_tip" if web else "")
+	var shapes: Array = Array(Settings.SCREEN_SHAPE_KEYS).map(func(key): return L.t("ui.options.shape." + key))
+	_cycle_row(box, "ui.options.screen_shape", shapes, Settings.screen_shape, func(i): Settings.screen_shape = i, hover, "ui.options.screen_shape_tip")
+	var scales: Array = Array(Settings.GAME_SCALES)
+	_cycle_row(box, "ui.options.row.scale", scales.map(func(p): return "%d%%" % p), maxi(scales.find(Settings.game_scale), 0),
+		func(i): Settings.game_scale = scales[i], hover, "ui.options.game_scale_tip")
+	if not web:
+		_choice_row(box, "ui.options.row.fullscreen", ["ui.options.word.do", "ui.options.word.dont"], 0 if Settings.fullscreen else 1,
+			func(i): Settings.fullscreen = i == 0, hover)
+	_space(box)
+	_toggle_row(box, "ui.options.row.shake", "screen_shake", ["ui.options.word.do", "ui.options.word.dont"], hover)
+	_toggle_row(box, "ui.options.row.background_motion", "background_motion", ["ui.options.word.show", "ui.options.word.hide"], hover)
+	_toggle_row(box, "ui.options.row.card_fx", "card_fx", ["ui.options.word.show", "ui.options.word.hide"], hover)
+	_toggle_row(box, "ui.options.row.light_mode", "light_mode", ["ui.options.word.do", "ui.options.word.dont"], hover, "ui.options.light_mode")
+	if L.lang == L.SOURCE:
+		var fonts: Array = UI.TITLE_FONTS.keys()
+		var row:= _choice_row(box, "ui.options.row.title_font", fonts.map(func(id): return "font." + id), maxi(fonts.find(UI.title_choice), 0),
+			func(i): UI.set_title_choice(fonts[i], box.get_tree()), hover)
+		var words: HBoxContainer = row.get_child(1)
+		for i in fonts.size():
+			(words.get_child(i) as Button).add_theme_font_override("font", UI.title_font(fonts[i]))
+
+static func _fill_speed(box: VBoxContainer, host: Control, hover: AudioStreamPlayer) -> void:
+	_choice_row(box, "ui.options.row.effects", ["ui.options.word.normal", "ui.options.word.fast", "ui.options.word.very_fast"],
+		2 if Settings.very_fast else (1 if Settings.fast_effects else 0),
+		func(i):
+			Settings.fast_effects = i == 1
+			Settings.very_fast = i == 2, hover)
+	_choice_row(box, "ui.options.row.ghost_speed", ["ui.options.word.normal", "ui.options.word.fast", "ui.options.word.very_fast"],
+		clampi(Settings.ghost_speed, 0, 2), func(i): Settings.ghost_speed = i, hover)
+	_choice_row(box, "ui.options.row.boss_intro", ["ui.options.word.first_only", "ui.options.word.every_time"], 1 if Settings.boss_intro_always else 0,
+		func(i): Settings.boss_intro_always = i == 1, hover)
+	_space(box)
+	_toggle_row(box, "ui.options.row.confirm_end_turn", "confirm_end_turn", ["ui.options.word.do", "ui.options.word.dont"], hover)
+	_toggle_row(box, "ui.options.row.auto_repair", "auto_repair", ["ui.options.word.do", "ui.options.word.dont"], hover)
+
+static func _fill_guide(box: VBoxContainer, host: Control, hover: AudioStreamPlayer) -> void:
+	_choice_row(box, "ui.options.row.guide", ["ui.options.word.show", "ui.options.word.hide"], 0 if Settings.show_guide else 1,
+		func(i): Settings.show_guide = i == 0, hover, "ui.options.show_guide_tip")
+	_choice_row(box, "ui.options.row.guide_text", ["ui.options.word.always", "ui.options.word.first_only", "ui.options.word.hide"],
+		clampi(Settings.guide_text, 0, 2), func(i): Settings.guide_text = i, hover, "ui.options.guide_text_tip")
+	_choice_row(box, "ui.options.row.tip_mode", ["ui.options.word.wait", "ui.options.word.now", "ui.options.word.right_click"],
+		clampi(Settings.tip_mode, 0, 2), func(i): Settings.tip_mode = i, hover, "ui.options.tip_mode_tip")
+	_space(box)
+	_toggle_row(box, "ui.options.row.card_detail", "card_detail", ["ui.options.word.show", "ui.options.word.hide"], hover)
+	_toggle_row(box, "ui.options.row.card_terms", "card_term_notes", ["ui.options.word.show", "ui.options.word.hide"], hover)
+	var again:= _more_link(box, "ui.options.reset_guide_link", Callable(), hover)
+	again.pressed.connect(func():
+		Guide.reset()
+		Settings.reset_guide_text()
+		Settings.save()
+		again.text = L.t("ui.options.reset_guide_done"))
+
+static func _fill_lines(box: VBoxContainer, host: Control, hover: AudioStreamPlayer) -> void:
+	_choice_row(box, "ui.options.row.narration", ["ui.options.word.show", "ui.options.word.hide"], 1 if Settings.skip_narration else 0,
+		func(i): Settings.skip_narration = i == 1, hover)
+	_choice_row(box, "ui.options.row.merc_lines", ["ui.options.word.show", "ui.options.word.hide"], 1 if Settings.skip_merc_lines else 0,
+		func(i): Settings.skip_merc_lines = i == 1, hover)
+	_toggle_row(box, "ui.options.row.shouts", "shouts", ["ui.options.word.show", "ui.options.word.hide"], hover)
+	_choice_row(box, "ui.options.row.battle_lines", ["ui.options.word.more", "ui.options.word.normal", "ui.options.word.less", "ui.options.word.none"],
+		Chatter.level(), func(i): Settings.battle_lines = i, hover, "ui.options.battle_lines_tip")
+
+
+
+
+# 下の左の「タイトルへ」「あきらめる」（2度押しで確かめる）
+static func _add_exits(foot: HBoxContainer, overlay: Control, host: Control, hover: AudioStreamPlayer) -> void:
+	var host_path:= _script_path(host)
+	var in_run: bool = not host_path.ends_with("title.gd")
+	if not in_run:
+		return
+	var to_title:= _link(L.t("ui.options.to_title_short"), 13, DIM, hover)
+	to_title.name = "ToTitle"
+	to_title.tooltip_text = L.t("ui.options.to_title_tip")
+	_twice(to_title, L.t("ui.options.to_title_confirm"), func():
+		Settings.save()
+		SceneSwap.go(host.get_tree(), UI.TITLE_SCENE))
+	foot.add_child(to_title)
+	var expedition: bool = not host_path.contains("/ui2/")
+	var contract: Variant = host.get("contract")
+	var bet_battle: bool = contract is Dictionary and (contract as Dictionary).has("bet2") and not bool(host.get("battle_over"))
+	if expedition or bet_battle:
+		var give_up:= _link(L.t("ui.options.give_up_short_bet" if bet_battle else "ui.options.give_up_short"), 13, RED, hover)
+		give_up.name = "GiveUp"
+		give_up.tooltip_text = L.t("ui.options.give_up_bet_note" if bet_battle else "ui.options.give_up_note")
+		_twice(give_up, L.t("ui.options.give_up_bet_confirm" if bet_battle else "ui.options.give_up_confirm"), func():
+			Settings.save()
+			if bet_battle:
+				overlay.queue_free()
+				if host.has_method("give_up_bet"):
+					host.give_up_bet()
+				return
+			OptionsMenu.show_given_up(overlay, OptionsMenu.give_up()))
+		foot.add_child(give_up)
+	# 賭け試合の挑戦（12勝か3敗まで）をここで終える
+	var bet_fight_now: bool = contract is Dictionary and (contract as Dictionary).has("bet2") and not bool((contract as Dictionary)["bet2"].get("friend", false))
+	if BetData.in_run() and (host_path.ends_with("bet_screen.gd") or bet_fight_now):
+		var quit:= _link(L.t("ui.options.quit_bet"), 13, RED, hover)
+		quit.name = "QuitBet"
+		quit.tooltip_text = L.t("ui.options.quit_bet_note", { "w": BetData.wins(), "l": BetData.losses(), "gold": int(BetData.run().get("earned", 0)) })
+		_twice(quit, L.t("ui.options.quit_bet_confirm"), func():
+			Settings.save()
+			overlay.queue_free()
+			BetFight.quit_challenge(host))
+		foot.add_child(quit)
+	if Dev.available():
+		var unlock:= _link(L.t("ui.options.dev_unlock_short"), 13, DIM, hover)
+		unlock.name = "UnlockAll"
+		unlock.pressed.connect(func():
+			Records.unlock_everything()
+			unlock.text = L.t("ui.options.dev_unlocked"))
+		foot.add_child(unlock)
+
+
+static func _twice(button: Button, ask: String, then: Callable) -> void:
+	var asked:= { "yes": false }
+	button.pressed.connect(func():
+		if not asked["yes"]:
+			asked["yes"] = true
+			button.text = ask
+			return
+		then.call())
+
+
+# ---------------------------------------------------------------- 行の作り
+
+static func _row(box: VBoxContainer, label_key: String, tip_key: String = "") -> HBoxContainer:
+	var row:= HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	row.custom_minimum_size.y = 30
+	box.add_child(row)
+	var label:= _text(L.t(label_key), 17, INK)
+	label.custom_minimum_size.x = LABEL_W
+	if tip_key != "":
+		label.tooltip_text = L.t(tip_key)
+		label.mouse_filter = Control.MOUSE_FILTER_PASS
+	row.add_child(label)
+	return row
+
+
+static func _space(box: VBoxContainer) -> void:
+	var gap:= Control.new()
+	gap.custom_minimum_size.y = 6
+	box.add_child(gap)
+
+
+# 言葉を横に並べて選ぶ。選んでいる方は金字＋金の下線
+static func _choice_row(box: VBoxContainer, label_key: String, words: Array, chosen: int, on_pick: Callable, hover: AudioStreamPlayer, tip_key: String = "") -> HBoxContainer:
+	var row:= _row(box, label_key, tip_key)
+	var list:= HBoxContainer.new()
+	list.add_theme_constant_override("separation", 22)
+	row.add_child(list)
+	var buttons: Array = []
+	for i in words.size():
+		var word:= _link(L.t(words[i]), 16, INK, hover)
+		word.name = "Pick_%d" % i
+		list.add_child(word)
+		buttons.append(word)
+	var show:= func(index: int) -> void:
+		for i in buttons.size():
+			_mark(buttons[i], i == index)
+	for i in buttons.size():
+		buttons[i].pressed.connect(func():
+			on_pick.call(i)
+			show.call(i)
+			Settings.apply()
+			Settings.save())
+	show.call(chosen)
+	return row
+
+
+static func _toggle_row(box: VBoxContainer, label_key: String, key: String, words: Array, hover: AudioStreamPlayer, tip_key: String = "") -> HBoxContainer:
+	return _choice_row(box, label_key, words, 0 if OptionsMenu._setting(key) else 1, func(i): OptionsMenu._set_setting(key, i == 0), hover, tip_key)
+
+
+# ◀ 値 ▶ で切り替える
+static func _cycle_row(box: VBoxContainer, label_key: String, names: Array, chosen: int, on_pick: Callable, hover: AudioStreamPlayer, tip_key: String = "") -> HBoxContainer:
+	var row:= _row(box, label_key, tip_key)
+	var state:= { "i": clampi(chosen, 0, maxi(names.size() - 1, 0)) }
+	var left:= _link("◀", 15, GOLD, hover)
+	var value:= _text(String(names[state["i"]]) if not names.is_empty() else "", 16, INK)
+	value.custom_minimum_size.x = 120
+	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var right:= _link("▶", 15, GOLD, hover)
+	row.add_child(left)
+	row.add_child(value)
+	row.add_child(right)
+	var step:= func(by: int) -> void:
+		if names.is_empty():
+			return
+		state["i"] = posmod(int(state["i"]) + by, names.size())
+		value.text = String(names[state["i"]])
+		on_pick.call(state["i"])
+		Settings.apply()
+		Settings.save()
+	left.pressed.connect(func(): step.call(-1))
+	right.pressed.connect(func(): step.call(1))
+	return row
+
+
+# 音量：金の四角10個（1つ=10）＋数字。押した所まで埋まる
+static func _volume_row(box: VBoxContainer, label_key: String, key: String, hover: AudioStreamPlayer) -> HBoxContainer:
+	var row:= _row(box, label_key)
+	var bar:= Control.new()
+	bar.name = "Volume_" + key
+	bar.custom_minimum_size = Vector2(160, 26)
+	bar.mouse_filter = Control.MOUSE_FILTER_STOP
+	bar.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	row.add_child(bar)
+	var number:= _text(str(OptionsMenu._setting(key)), 15, INK)
+	number.custom_minimum_size.x = 40
+	row.add_child(number)
+	bar.draw.connect(func():
+		var level: int = int(OptionsMenu._setting(key))
+		for i in 10:
+			var filled: bool = level >= (i + 1) * 10
+			var rect:= Rect2(i * 16.0, 8, 10, 10)
+			bar.draw_rect(rect, GOLD if filled else Color(0.3, 0.27, 0.22, 0.9)))
+	bar.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			var step: int = clampi(int(event.position.x / 16.0) + 1, 0, 10)
+			var now: int = int(OptionsMenu._setting(key))
+			# いちばん左の1つ目をもう一度押すと 0
+			var value: int = 0 if step == 1 and now == 10 else step * 10
+			OptionsMenu._set_setting(key, value)
+			Settings.apply()
+			Settings.save()
+			number.text = str(value)
+			bar.queue_redraw()
+			if key == "volume" and hover != null:
+				hover.play())
+	return row
+
+
+static func _more_link(box: VBoxContainer, key: String, on_press: Callable, hover: AudioStreamPlayer) -> Button:
+	var holder:= HBoxContainer.new()
+	box.add_child(holder)
+	var gap:= Control.new()
+	gap.custom_minimum_size.x = LABEL_W + 12
+	holder.add_child(gap)
+	var link:= _link(L.t(key), 13, DIM, hover)
+	if on_press.is_valid():
+		link.pressed.connect(on_press)
+	holder.add_child(link)
+	return link
+
+
+# ---------------------------------------------------------------- 部品
+
+static func _text(text: String, size: int, color: Color) -> Label:
+	var label:= Label.new()
+	label.text = text
+	label.add_theme_font_size_override("font_size", size)
+	label.add_theme_color_override("font_color", color)
+	label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.85))
+	label.add_theme_constant_override("shadow_offset_x", 1)
+	label.add_theme_constant_override("shadow_offset_y", 2)
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.set_meta(UI.SMALL_OK, "オプション（見本の大きさに合わせる）")
+	return label
+
+
+# 箱の無い、字だけのボタン（影つき）
+static func _link(text: String, size: int, color: Color, hover: AudioStreamPlayer) -> Button:
+	var button:= Button.new()
+	button.text = text
+	button.flat = true
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.set_meta(UI.SMALL_OK, "オプション（見本の大きさに合わせる）")
+	button.add_theme_font_size_override("font_size", size)
+	for state in ["font_color", "font_focus_color", "font_pressed_color"]:
+		button.add_theme_color_override(state, color)
+	button.add_theme_color_override("font_hover_color", GOLD)
+	button.add_theme_color_override("font_hover_pressed_color", GOLD)
+	button.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.7))
+	button.add_theme_constant_override("outline_size", 3)
+	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
+		var empty:= StyleBoxEmpty.new()
+		empty.content_margin_left = 0
+		empty.content_margin_right = 0
+		empty.content_margin_top = 2
+		empty.content_margin_bottom = 4
+		button.add_theme_stylebox_override(state, empty)
+	if hover != null:
+		button.mouse_entered.connect(hover.play)
+	button.set_meta("base_color", color)
+	return button
+
+
+# 選んでいるものは金字＋金の下線
+static func _mark(button: Button, on: bool) -> void:
+	var color: Color = GOLD if on else button.get_meta("base_color", INK)
+	if not on and color == GOLD:
+		color = INK
+	for state in ["font_color", "font_focus_color", "font_pressed_color"]:
+		button.add_theme_color_override(state, color)
+	button.set_meta("marked", on)
+	if not button.has_meta("underline_hooked"):
+		button.set_meta("underline_hooked", true)
+		button.draw.connect(func():
+			if button.get_meta("marked", false):
+				button.draw_line(Vector2(0, button.size.y - 1), Vector2(button.size.x, button.size.y - 1), GOLD, 2.0))
+	button.queue_redraw()
+
+
+static func _place(parent: Control, node: Control, x: float, y: float, w: float = -1, h: float = -1) -> void:
+	parent.add_child(node)
+	node.position = Vector2(x, y)
+	if w > 0 or h > 0:
+		node.size = Vector2(w if w > 0 else node.size.x, h if h > 0 else node.size.y)
+
+
+static func _script_path(host: Node) -> String:
+	return String(host.get_script().resource_path) if host != null and host.get_script() != null else ""

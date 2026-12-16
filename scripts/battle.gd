@@ -15469,7 +15469,7 @@ func _add_battle_options(overlay: Control) -> void:
 	box.move_child(head, 0)
 	var flow:= HFlowContainer.new()
 	flow.name = "BattleOptions"
-	flow.add_theme_constant_override("h_separation", 8)
+	flow.add_theme_constant_override("h_separation", 22)
 	flow.add_theme_constant_override("v_separation", 8)
 	box.add_child(flow)
 	box.move_child(flow, 1)
@@ -15478,11 +15478,9 @@ func _add_battle_options(overlay: Control) -> void:
 			overlay.queue_free()
 		_update_detail_button()
 	var add:= func(text: String, action: Callable, button_name: String) -> Button:
-		var button:= Button.new()
+		# オプション（12/16 の作り）と同じ、字だけのボタン
+		var button:= OptionsScreen._link(text, 17, OptionsScreen.INK, null)
 		button.name = button_name
-		button.text = text
-		button.focus_mode = Control.FOCUS_NONE
-		button.custom_minimum_size = Vector2(150, UI.PRESS_MIN)
 		button.pressed.connect(action)
 		flow.add_child(button)
 		return button
@@ -15518,9 +15516,7 @@ func _add_battle_options(overlay: Control) -> void:
 			add.call(entry[0], func():
 				shut.call()
 				action.call(), "OptionsDev")
-	var line:= HSeparator.new()
-	box.add_child(line)
-	box.move_child(line, 2)
+	head.add_theme_font_size_override("font_size", 15)
 
 
 

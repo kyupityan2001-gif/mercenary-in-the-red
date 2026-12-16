@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://b53rr4nku2kad"
+
+[deps]
+
+files=["res://lang/options1216.ja.translation", "res://lang/options1216.en.translation"]
+
+source_file="res://lang/options1216.csv"
+dest_files=["res://lang/options1216.ja.translation", "res://lang/options1216.en.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
