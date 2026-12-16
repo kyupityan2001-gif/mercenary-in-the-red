@@ -22,7 +22,7 @@ var armor_lock:= false
 
 var bonus_damage:= 0
 var last_blocked:= 0
-# 殻：数字より弱い一撃は弾く（"bounced"）。数字以上の一撃で割れる（"broke"）
+# 硬皮：数字より弱い一撃は弾く（"bounced"）。数字以上の一撃で割れる（"broke"）
 var last_shell:= ""
 var last_absorbed:= 0
 

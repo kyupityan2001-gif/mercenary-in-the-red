@@ -2699,6 +2699,9 @@ func _start_player_turn() -> void:
 	for merc in mercs:
 		merc.hit_cap = 0
 	played_this_turn = []
+	focus_target = null
+	focus_n = 0
+	focus_play = -1
 
 	turn_once = {}
 	parry_lore_used = {}
@@ -9760,6 +9763,11 @@ func _attack_damage(attacker: Combatant, target: Combatant, base: int, vulnerabl
 	var dealt:= _attack_damage_core(attacker, target, base, vulnerable, extra_strength, card, steps)
 	dealt = _boon_damage(attacker, dealt, card, steps)
 	dealt = _hardship_bonus(attacker, dealt, steps)
+	var focus:= _focus_count(attacker, target, card)
+	if focus > 0 and dealt > 0:
+		dealt = dealt * (100 + FOCUS_STEP * focus) / 100
+		if steps != null:
+			steps.append({ "label": L.t("battle.focus.name"), "factor": (100 + FOCUS_STEP * focus) / 100.0, "active": true, "note": "", "icon": "" })
 	if target != null and target is Enemy and card != null and target.get_status("scatter") > 0 and card.multi_target() and dealt > 0:
 		dealt = dealt / 2
 		if steps != null:
@@ -9793,8 +9801,39 @@ func _hardship_bonus(who: Combatant, value: int, steps = null) -> int:
 	return ceili(value * (100 + percent) / 100.0)
 
 
+# 硬皮を割った一撃のあと、その敵に脆弱
+const SHELL_BREAK_VULN:= 2
+
+
+# 狙い続けの段数（この攻撃に乗る分）。まだ数えていない札なら、使った時の見込みを返す
+func _focus_count(attacker: Combatant, target: Combatant, card: CardData) -> int:
+	if card == null or not attacker is Merc or not target is Enemy or card.multi_target():
+		return 0
+	if focus_play == cards_played:
+		return focus_n if focus_target == target else 0
+	return mini(focus_n + 1, FOCUS_MAX) if focus_target == target else 0
+
+
+# 実際に当てた時に数える（1枚につき1回）
+func _focus_note(attacker: Combatant, target: Combatant, card: CardData) -> void:
+	if card == null or not attacker is Merc or not target is Enemy or focus_play == cards_played:
+		return
+	var next:= _focus_count(attacker, target, card)
+	focus_play = cards_played
+	if card.multi_target():
+		focus_target = null
+		focus_n = 0
+		return
+	focus_target = target
+	focus_n = next
+	if next > 0 and Effects.enabled and fx != null and _view_of(target) != null:
+		fx.float_text(_view_of(target).body.get_global_rect().get_center() + Vector2(-60, -70), L.t("battle.focus.float", { "n": FOCUS_STEP * next }), Color(1.0, 0.85, 0.45), 18)
+
+
 # 殻が弾いた／割れたを敵の上に出す
 func _shell_fx(target: Combatant) -> void:
+	if target.last_shell == "broke":
+		target.add_status("vulnerable", SHELL_BREAK_VULN)
 	if target.last_shell == "" or not Effects.enabled or fx == null or _view_of(target) == null:
 		return
 	var broke: bool = target.last_shell == "broke"
@@ -11657,6 +11696,7 @@ func _attack(attacker: Combatant, target: Combatant, base: int, reach: int, igno
 		_log(L.t("battle.log.dodge_ignored", { "display_name": MercTypes.shown_name(attacker.display_name), "shown_name": card.shown_name(), "display_name3": MercTypes.shown_name(target.display_name) }))
 
 	target.hold_one = Surrender.spares(attacker, card, target, _living_enemies())
+	_focus_note(attacker, target, card)
 
 	if attacker is Merc and _ghost_foe(target) and not ghost_lastings.is_empty():
 		_ghost_pike(attacker, target)
@@ -12893,6 +12933,12 @@ func _ilse_parley() -> bool:
 
 
 var played_this_turn: Array = []
+# 狙い続け：同じ敵へ単体攻撃を続けて使うたび、2枚目から ＋15%（最大 ＋45%）。範囲攻撃で途切れる
+const FOCUS_STEP:= 15
+const FOCUS_MAX:= 3
+var focus_target: Combatant = null
+var focus_n:= 0
+var focus_play:= -1
 
 
 
@@ -15496,6 +15542,7 @@ func _add_battle_options(overlay: Control) -> void:
 	var add:= func(text: String, action: Callable, button_name: String) -> Button:
 		# オプション（12/16 の作り）と同じ、字だけのボタン
 		var button:= OptionsScreen._link(text, 17, OptionsScreen.INK, null)
+		OptionsScreen._box(button)
 		button.name = button_name
 		button.pressed.connect(action)
 		flow.add_child(button)

@@ -2402,7 +2402,7 @@ const POISON_GUARD:= {
 }
 
 
-# 単体攻撃が生きる敵：殻（強い一撃でないと割れない）と散り身（範囲・巻き込みは半分）
+# 単体攻撃が生きる敵：硬皮（強い一撃でないと破れない）と散り身（範囲・巻き込みは半分）
 const SINGLE_GIMMICKS:= {
 	"badger": { "shell": 6 }, "giant_toad": { "shell": 9 }, "bison": { "shell": 12 },
 	"toad_lord": { "shell": 12 }, "bone_heap": { "shell": 16 },

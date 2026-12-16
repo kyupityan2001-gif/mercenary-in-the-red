@@ -191,6 +191,7 @@ func _on_pouch_input(event: InputEvent, index: int, slot: Control) -> void:
 	var id: String = Run.pouch[index]
 	var menu:= _menu_at(slot.get_global_rect().position + Vector2(0, 46))
 	var sell:= OptionsScreen._link(L.t("camp.pouch_sell", { "n": Pouch.sell_price(id) }), 16, INK, null)
+	OptionsScreen._box(sell)
 	sell.pressed.connect(func():
 		Pouch.sell(index)
 		Sfx.play("coin")
@@ -198,6 +199,7 @@ func _on_pouch_input(event: InputEvent, index: int, slot: Control) -> void:
 		camp._refresh())
 	(menu.get_meta("box") as VBoxContainer).add_child(sell)
 	var drop:= OptionsScreen._link(L.t("camp.pouch_drop"), 16, RED, null)
+	OptionsScreen._box(drop)
 	drop.pressed.connect(func():
 		if index < Run.pouch.size():
 			Run.pouch.remove_at(index)
@@ -536,6 +538,7 @@ func _build_band(view: Vector2) -> void:
 		if merc.can_promote():
 			pass
 	var give:= OptionsScreen._link(L.t("camp.band.give"), 18, GOLD if Run.can_give_merit(merc) else DIM, null)
+	OptionsScreen._box(give)
 	give.name = "BandGive"
 	give.icon = Icons.texture("merit")
 	give.expand_icon = false
@@ -564,6 +567,7 @@ func _build_band(view: Vector2) -> void:
 		_put(line, 776, gear_y)
 		gear_y += 30
 	var gear_link:= OptionsScreen._link(L.t("camp.band.gear"), 18, INK, null)
+	OptionsScreen._box(gear_link)
 	gear_link.name = "BandGear"
 	gear_link.pressed.connect(func(): show_mode("gear"))
 	_put(gear_link, 776, gear_y + 6)
@@ -828,6 +832,7 @@ func _build_stash(view: Vector2) -> void:
 				box.draw_line(Vector2(0, 2), Vector2(180, 2), GOLD_LINE, 1.5)
 				box.draw_line(Vector2(0, 58), Vector2(180, 58), GOLD_LINE, 1.5))
 			var sell:= OptionsScreen._link(L.t("camp.gear.sell", { "n": Repair.stash_sell_price(index) }), 22, INK, null)
+			OptionsScreen._box(sell)
 			sell.name = "SellPicked"
 			sell.icon = Icons.texture("gold")
 			sell.add_theme_constant_override("icon_max_width", 22)
@@ -941,6 +946,7 @@ func _build_fit_list(view: Vector2) -> void:
 				box.draw_line(Vector2(0, 2), Vector2(260, 2), GOLD_LINE, 1.5)
 				box.draw_line(Vector2(0, 62), Vector2(260, 62), GOLD_LINE, 1.5))
 			var attach:= OptionsScreen._link(L.t("camp.fit.attach"), 28, GOLD, null)
+			OptionsScreen._box(attach)
 			attach.name = "FitAttach"
 			UI.use_title_font(attach)
 			attach.custom_minimum_size = Vector2(260, 58)
@@ -949,6 +955,7 @@ func _build_fit_list(view: Vector2) -> void:
 			box.add_child(attach)
 			attach.position = Vector2(0, 3)
 			var sell:= OptionsScreen._link(L.t("camp.gear.sell", { "n": Fittings.sell_price(picked_fit) }), 20, INK, null)
+			OptionsScreen._box(sell)
 			sell.name = "FitSell"
 			sell.icon = Icons.texture("gold")
 			sell.add_theme_constant_override("icon_max_width", 20)
@@ -1024,6 +1031,7 @@ func _fit_sell_menu(id: String, anchor: Control) -> void:
 	var menu:= _menu_at(anchor.get_global_rect().position + Vector2(0, anchor.size.y + 4))
 	var box: VBoxContainer = menu.get_meta("box")
 	var one:= OptionsScreen._link(L.t("camp.gear.sell", { "n": Fittings.sell_price(id) }), 16, INK, null)
+	OptionsScreen._box(one)
 	one.pressed.connect(func():
 		var at:= Run.fittings.find(id)
 		if at >= 0:
@@ -1035,6 +1043,7 @@ func _fit_sell_menu(id: String, anchor: Control) -> void:
 		if not Run.fittings.any(func(f): return Fittings.grade_of(f) == grade):
 			continue
 		var all:= OptionsScreen._link(L.t("camp.fit.sell_grade", { "grade": L.t(Fittings.GRADE_NAMES[grade]) }), 16, INK, null)
+		OptionsScreen._box(all)
 		all.pressed.connect(func():
 			menu.queue_free()
 			camp.ask_sell_fittings(grade))
@@ -1060,6 +1069,7 @@ func _build_attach(view: Vector2) -> void:
 	_put(title_marks, 100 + title.get_minimum_size().x, top + 114)
 	_put(OptionsScreen._text(Fittings.fitting_text(id), 16, INK), 90, top + 140)
 	var again:= OptionsScreen._link(L.t("camp.fit.repick"), 18, INK, null)
+	OptionsScreen._box(again)
 	again.name = "FitRepick"
 	again.pressed.connect(func(): show_mode("fit"))
 	_put(again, view.x - 160, top + 114)
@@ -1230,10 +1240,12 @@ func _confirm_fit(merc: Merc, path: String, id: String) -> void:
 	buttons.add_theme_constant_override("separation", 60)
 	layer.add_child(buttons)
 	var yes:= OptionsScreen._link(L.t("camp.fit.attach"), 28, GOLD, null)
+	OptionsScreen._box(yes)
 	yes.name = "FitYes"
 	UI.use_title_font(yes)
 	buttons.add_child(yes)
 	var no:= OptionsScreen._link(L.t("camp.fit.cancel"), 24, INK, null)
+	OptionsScreen._box(no)
 	no.name = "FitNo"
 	UI.use_title_font(no)
 	buttons.add_child(no)
@@ -1256,6 +1268,7 @@ func _build_site_links(view: Vector2) -> void:
 	links.add_theme_constant_override("separation", 26)
 	if camp.shop_here() or Smithy.rest_open():
 		var shop:= OptionsScreen._link(L.t("camp.site.shop") if camp.merchant_here() else (L.t("camp.smithy_button") if not camp.shop_here() else L.t("camp.site.shop")), 22, GOLD, null)
+		OptionsScreen._box(shop)
 		shop.name = "SiteShop"
 		UI.use_title_font(shop)
 		shop.icon = load("res://images/ui/smithy.png") if not camp.shop_here() else load(camp.MERCHANT_ICON)
@@ -1265,6 +1278,7 @@ func _build_site_links(view: Vector2) -> void:
 	if _site() == WorldMap.REST:
 		var left: int = RestSite.left(WorldMap.current())
 		var rest:= OptionsScreen._link(L.t("camp.site.rest", { "n": left }) if camp.can_use_rest() else L.t("camp.site.rest_done"), 22, GOLD if camp.can_use_rest() else INK, null)
+		OptionsScreen._box(rest)
 		rest.name = "SiteRest"
 		UI.use_title_font(rest)
 		rest.icon = Icons.texture("map_rest")

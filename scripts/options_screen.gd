@@ -146,16 +146,19 @@ static func open(host: Control, hover_sound: AudioStreamPlayer, on_close: Callab
 	foot.add_theme_constant_override("separation", 22)
 	_place(overlay, foot, LEFT, view.y - 56)
 	var glossary:= _link(L.t("ui.options.glossary_short"), 16, INK, hover_sound)
+	_box(glossary)
 	glossary.name = "GlossaryButton"
 	glossary.pressed.connect(func(): Glossary.open(host, hover_sound))
 	foot.add_child(glossary)
 	if not from_title:
 		var codex:= _link(L.t("ui.options.codex_short"), 16, INK, hover_sound)
+		_box(codex)
 		codex.name = "CodexButton"
 		codex.pressed.connect(func(): OptionsMenu.Codex.open_overlay(host))
 		foot.add_child(codex)
 	if not Settings.touch_mode():
 		var keys:= _link(L.t("ui.options.keys_short"), 16, INK, hover_sound)
+		_box(keys)
 		keys.name = "KeysButton"
 		keys.pressed.connect(func(): Guide.open_keys(host, hover_sound))
 		foot.add_child(keys)
@@ -172,6 +175,7 @@ static func open(host: Control, hover_sound: AudioStreamPlayer, on_close: Callab
 		close_box.draw_line(Vector2(0, 2), Vector2(220, 2), GOLD_LINE, 1.5)
 		close_box.draw_line(Vector2(0, 54), Vector2(220, 54), GOLD_LINE, 1.5))
 	var close:= _link(L.t("ui.options.back"), 24, INK, hover_sound)
+	_box(close)
 	close.name = "CloseOptions"
 	UI.use_title_font(close)
 	close.custom_minimum_size = Vector2(220, 52)
@@ -305,6 +309,7 @@ static func _add_exits(foot: HBoxContainer, overlay: Control, host: Control, hov
 	if not in_run:
 		return
 	var to_title:= _link(L.t("ui.options.to_title_short"), 13, DIM, hover)
+	_box(to_title)
 	to_title.name = "ToTitle"
 	to_title.tooltip_text = L.t("ui.options.to_title_tip")
 	_twice(to_title, L.t("ui.options.to_title_confirm"), func():
@@ -316,6 +321,7 @@ static func _add_exits(foot: HBoxContainer, overlay: Control, host: Control, hov
 	var bet_battle: bool = contract is Dictionary and (contract as Dictionary).has("bet2") and not bool(host.get("battle_over"))
 	if expedition or bet_battle:
 		var give_up:= _link(L.t("ui.options.give_up_short_bet" if bet_battle else "ui.options.give_up_short"), 13, RED, hover)
+		_box(give_up)
 		give_up.name = "GiveUp"
 		give_up.tooltip_text = L.t("ui.options.give_up_bet_note" if bet_battle else "ui.options.give_up_note")
 		_twice(give_up, L.t("ui.options.give_up_bet_confirm" if bet_battle else "ui.options.give_up_confirm"), func():
@@ -331,6 +337,7 @@ static func _add_exits(foot: HBoxContainer, overlay: Control, host: Control, hov
 	var bet_fight_now: bool = contract is Dictionary and (contract as Dictionary).has("bet2") and not bool((contract as Dictionary)["bet2"].get("friend", false))
 	if BetData.in_run() and (host_path.ends_with("bet_screen.gd") or bet_fight_now):
 		var quit:= _link(L.t("ui.options.quit_bet"), 13, RED, hover)
+		_box(quit)
 		quit.name = "QuitBet"
 		quit.tooltip_text = L.t("ui.options.quit_bet_note", { "w": BetData.wins(), "l": BetData.losses(), "gold": int(BetData.run().get("earned", 0)) })
 		_twice(quit, L.t("ui.options.quit_bet_confirm"), func():
@@ -340,6 +347,7 @@ static func _add_exits(foot: HBoxContainer, overlay: Control, host: Control, hov
 		foot.add_child(quit)
 	if Dev.available():
 		var unlock:= _link(L.t("ui.options.dev_unlock_short"), 13, DIM, hover)
+		_box(unlock)
 		unlock.name = "UnlockAll"
 		unlock.pressed.connect(func():
 			Records.unlock_everything()
@@ -474,6 +482,7 @@ static func _more_link(box: VBoxContainer, key: String, on_press: Callable, hove
 	gap.custom_minimum_size.x = LABEL_W + 12
 	holder.add_child(gap)
 	var link:= _link(L.t(key), 13, DIM, hover)
+	_box(link, 10)
 	if on_press.is_valid():
 		link.pressed.connect(on_press)
 	holder.add_child(link)
@@ -521,6 +530,25 @@ static func _link(text: String, size: int, color: Color, hover: AudioStreamPlaye
 	if hover != null:
 		button.mouse_entered.connect(hover.play)
 	button.set_meta("base_color", color)
+	return button
+
+
+# 選択肢のボタンに囲いを付ける（押せる所が一目で分かるように）
+static func _box(button: Button, margin_x: int = 14) -> Button:
+	button.flat = false
+	var base: Color = button.get_meta("base_color", INK)
+	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
+		var box:= StyleBoxFlat.new()
+		var lit: bool = state == "hover" or state == "pressed"
+		box.bg_color = Color(1, 0.85, 0.5, 0.12) if lit else Color(0, 0, 0, 0.4)
+		box.border_color = GOLD if lit else Color(base.r, base.g, base.b, 0.65)
+		box.set_border_width_all(2 if lit else 1)
+		box.set_corner_radius_all(5)
+		box.content_margin_left = margin_x
+		box.content_margin_right = margin_x
+		box.content_margin_top = 4
+		box.content_margin_bottom = 6
+		button.add_theme_stylebox_override(state, box)
 	return button
 
 
