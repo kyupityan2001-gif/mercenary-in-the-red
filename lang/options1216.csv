@@ -80,3 +80,9 @@ camp.gear.sell,"売る {n}",Sell {n}
 camp.gear.armor_n,"装甲 {n}",Armor {n}
 camp.gear.block_n,"ブロック +{n}",Block +{n}
 camp.gear.damage_n,"ダメージ +{n}",Damage +{n}
+camp.fit.none,"荷物の仕込みは無い",No fittings in the pack
+camp.fit.attach,"付ける",Fit
+camp.fit.sell_grade,"{grade}をまとめて売る",Sell all {grade}
+camp.fit.repick,"選び直す",Pick another
+camp.fit.here,"ここに付ける",Fit here
+camp.fit.no_undo,"付けたら外せない",Can't be removed

@@ -26,6 +26,9 @@ var mode:= "party"
 # 装備タブで選んだ荷物の装備（id）と、帯のずらし
 var picked_item:= ""
 var stash_scroll:= 0
+# 仕込みタブで選んだ仕込み（id）と、付ける画面のホバー
+var picked_fit:= ""
+var fit_scroll:= 0
 
 
 static func wanted(host: Control) -> bool:
@@ -68,6 +71,10 @@ func rebuild() -> void:
 		"gear":
 			_build_gear_party(view)
 			_build_stash(view)
+		"fit":
+			_build_fit_list(view)
+		"attach":
+			_build_attach(view)
 		_:
 			_build_party(view)
 			_build_band(view)
@@ -77,8 +84,12 @@ func show_mode(next: String) -> void:
 	mode = next
 	picked_item = ""
 	stash_scroll = 0
+	if next != "attach":
+		fit_scroll = 0
 	Sfx.play("tab")
 	rebuild()
+	if next == "fit":
+		Fittings.mark_seen()
 
 
 # ---------------------------------------------------------------- 上の段：タブ・道具袋
@@ -88,7 +99,7 @@ func _build_tabs(view: Vector2) -> void:
 	tabs.name = "CampTabs"
 	tabs.add_theme_constant_override("separation", 46)
 	_put(tabs, 96, top + 6)
-	var entries: Array = [["party", L.t("camp.tab.party"), 0], ["gear", L.t("camp.tab.gear"), Run.stash.size()], ["fit", L.t("camp.tab.fit"), Fittings.new_count()]]
+	var entries: Array = [["party", L.t("camp.tab.party"), 0], ["gear", L.t("camp.tab.gear"), Run.stash.size()], ["fit", L.t("camp.tab.fit"), Run.fittings.size()]]
 	for entry in entries:
 		var holder:= Control.new()
 		holder.custom_minimum_size = Vector2(90, 46)
@@ -97,12 +108,9 @@ func _build_tabs(view: Vector2) -> void:
 		UI.use_title_font(link)
 		link.name = "Tab_" + entry[0]
 		holder.add_child(link)
-		OptionsScreen._mark(link, entry[0] == mode)
-		if entry[0] == "fit":
-			link.pressed.connect(func(): camp.open_fittings())
-		else:
-			var to: String = entry[0]
-			link.pressed.connect(func(): show_mode(to))
+		OptionsScreen._mark(link, entry[0] == mode or (entry[0] == "fit" and mode == "attach"))
+		var to: String = entry[0]
+		link.pressed.connect(func(): show_mode(to))
 		if int(entry[2]) > 0:
 			holder.add_child(_badge(int(entry[2]), Vector2(_text_w(entry[1], 26) + 2, -2)))
 	var line:= Control.new()
@@ -792,3 +800,252 @@ static func _power_text(id: String) -> String:
 	if int(item.get("block", 0)) > 0:
 		return tag + L.t("camp.gear.block_n", { "n": int(item["block"]) })
 	return tag + L.t("camp.gear.damage_n", { "n": int(item.get("damage", 0)) })
+
+
+# ---------------------------------------------------------------- 仕込みタブ
+
+# 仕込みは1行の帯（印・数・名前・効果）を 2列×8行。格の高い順、同じ物はまとめて数。まだ見ていない物は赤い点
+func _build_fit_list(view: Vector2) -> void:
+	var counts:= {}
+	var fresh:= {}
+	var order: Array = []
+	var flags: Array = Fittings.new_flags()
+	for i in Run.fittings.size():
+		var id: String = Run.fittings[i]
+		if not counts.has(id):
+			order.append(id)
+		counts[id] = int(counts.get(id, 0)) + 1
+		if i < flags.size() and flags[i]:
+			fresh[id] = true
+	order.sort_custom(func(a, b):
+		var ga:= Fittings.GRADE_ORDER.find(Fittings.grade_of(a))
+		var gb:= Fittings.GRADE_ORDER.find(Fittings.grade_of(b))
+		return ga < gb if ga != gb else Fittings.fitting_name(a) < Fittings.fitting_name(b))
+	var cols:= 2
+	var rows:= 8
+	var cell:= Vector2((view.x - 100) / cols, 34)
+	var start:= fit_scroll * cols
+	var y0:= top + 108
+	for k in mini(cols * rows, order.size() - start):
+		var id: String = order[start + k]
+		var col:= k % cols
+		var row:= k / cols
+		var bar:= _fit_bar(id, int(counts[id]), fresh.has(id), cell)
+		_put(bar, 40 + col * (cell.x + 20), y0 + row * (cell.y + 6), cell.x, cell.y)
+	var left:= order.size() - (start + cols * rows)
+	if left > 0 or fit_scroll > 0:
+		var more:= OptionsScreen._link(L.t("camp.gear.more", { "n": maxi(left, 0) }) if left > 0 else L.t("camp.gear.back_up"), 15, DIM, null)
+		more.pressed.connect(func():
+			fit_scroll = fit_scroll + 1 if left > 0 else 0
+			rebuild())
+		_put(more, 40, y0 + rows * (cell.y + 6) + 4)
+	if order.is_empty():
+		_put(OptionsScreen._text(L.t("camp.fit.none"), 16, DIM), 40, y0)
+	# 右下：付ける（金の線ではさむ）と売る
+	if picked_fit != "":
+		var index:= Run.fittings.find(picked_fit)
+		if index >= 0:
+			var box:= Control.new()
+			box.name = "FitActions"
+			_put(box, view.x - 300, view.y - 130, 260, 64)
+			box.draw.connect(func():
+				box.draw_line(Vector2(0, 2), Vector2(260, 2), GOLD_LINE, 1.5)
+				box.draw_line(Vector2(0, 62), Vector2(260, 62), GOLD_LINE, 1.5))
+			var attach:= OptionsScreen._link(L.t("camp.fit.attach"), 28, GOLD, null)
+			attach.name = "FitAttach"
+			UI.use_title_font(attach)
+			attach.custom_minimum_size = Vector2(260, 58)
+			attach.alignment = HORIZONTAL_ALIGNMENT_CENTER
+			attach.pressed.connect(func(): show_mode("attach"))
+			box.add_child(attach)
+			attach.position = Vector2(0, 3)
+			var sell:= OptionsScreen._link(L.t("camp.gear.sell", { "n": Fittings.sell_price(picked_fit) }), 20, INK, null)
+			sell.name = "FitSell"
+			sell.icon = Icons.texture("gold")
+			sell.add_theme_constant_override("icon_max_width", 20)
+			sell.pressed.connect(func():
+				var at:= Run.fittings.find(picked_fit)
+				if at >= 0:
+					camp.sell_fitting(at)
+				if not Run.fittings.has(picked_fit):
+					picked_fit = ""
+				camp._refresh())
+			_put(sell, view.x - 230, view.y - 56)
+
+
+func _fit_bar(id: String, count: int, fresh: bool, cell: Vector2) -> Control:
+	var bar:= Control.new()
+	bar.mouse_filter = Control.MOUSE_FILTER_STOP
+	bar.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	bar.tooltip_text = Fittings.fit_text(id)
+	var picked:= id == picked_fit
+	var grade_color:= Grades.color(Fittings.grade_of(id))
+	bar.draw.connect(func():
+		bar.draw_rect(Rect2(Vector2.ZERO, cell), Color(0, 0, 0, 0.55))
+		bar.draw_rect(Rect2(Vector2.ZERO, cell), GOLD if picked else Color(1, 1, 1, 0.12), false, 2.0 if picked else 1.0)
+		bar.draw_rect(Rect2(4, 3, 28, 28), Color(0.1, 0.09, 0.08))
+		bar.draw_rect(Rect2(4, 3, 28, 28), grade_color, false, 2.0)
+		if fresh:
+			bar.draw_circle(Vector2(cell.x - 10, 8), 4, RED))
+	var icon:= TextureRect.new()
+	icon.texture = Icons.texture(id)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.position = Vector2(6, 5)
+	icon.size = Vector2(24, 24)
+	bar.add_child(icon)
+	if count > 1:
+		var n:= OptionsScreen._text(str(count), 12, INK)
+		bar.add_child(n)
+		n.position = Vector2(30, 16)
+	var name_label:= OptionsScreen._text(Fittings.fitting_name(id), 16, grade_color.lightened(0.2) if Fittings.grade_of(id) != "common" else INK)
+	bar.add_child(name_label)
+	name_label.position = Vector2(44, 5)
+	var effect:= OptionsScreen._text(Fittings.fitting_text(id), 14, INK)
+	effect.clip_text = true
+	effect.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	bar.add_child(effect)
+	effect.position = Vector2(200, 7)
+	effect.size = Vector2(cell.x - 214, 20)
+	bar.gui_input.connect(func(event: InputEvent):
+		if not (event is InputEventMouseButton and event.pressed):
+			return
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			picked_fit = "" if picked_fit == id else id
+			Sfx.play("tab")
+			rebuild()
+		elif event.button_index == MOUSE_BUTTON_RIGHT:
+			_fit_sell_menu(id, bar))
+	return bar
+
+
+# 右クリック：この1つを売る・格ごとにまとめて売る
+func _fit_sell_menu(id: String, anchor: Control) -> void:
+	var menu:= _menu_at(anchor.get_global_rect().position + Vector2(0, anchor.size.y + 4))
+	var box: VBoxContainer = menu.get_meta("box")
+	var one:= OptionsScreen._link(L.t("camp.gear.sell", { "n": Fittings.sell_price(id) }), 16, INK, null)
+	one.pressed.connect(func():
+		var at:= Run.fittings.find(id)
+		if at >= 0:
+			camp.sell_fitting(at)
+		menu.queue_free()
+		camp._refresh())
+	box.add_child(one)
+	for grade in [Fittings.COMMON, Fittings.GOOD, Fittings.FINE]:
+		if not Run.fittings.any(func(f): return Fittings.grade_of(f) == grade):
+			continue
+		var all:= OptionsScreen._link(L.t("camp.fit.sell_grade", { "grade": L.t(Fittings.GRADE_NAMES[grade]) }), 16, INK, null)
+		all.pressed.connect(func():
+			menu.queue_free()
+			camp.ask_sell_fittings(grade))
+		box.add_child(all)
+
+
+# ---------------------------------------------------------------- 付ける画面
+
+func _build_attach(view: Vector2) -> void:
+	if picked_fit == "" or not Run.fittings.has(picked_fit):
+		mode = "fit"
+		_build_fit_list(view)
+		return
+	var id:= picked_fit
+	var head_icon:= TextureRect.new()
+	head_icon.texture = Icons.texture(id)
+	head_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	head_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_put(head_icon, 40, top + 112, 40, 40)
+	var title:= OptionsScreen._text(Fittings.fitting_name(id), 24, Grades.color(Fittings.grade_of(id)).lightened(0.2))
+	_put(title, 90, top + 108)
+	_put(OptionsScreen._text(Fittings.fitting_text(id), 16, INK), 90, top + 140)
+	var again:= OptionsScreen._link(L.t("camp.fit.repick"), 18, INK, null)
+	again.name = "FitRepick"
+	again.pressed.connect(func(): show_mode("fit"))
+	_put(again, view.x - 160, top + 114)
+	var party: Array = Battle_party()
+	var area_top:= top + 172
+	var row_h:= (view.y - area_top - 10) / maxf(party.size(), 1)
+	var ratio:= clampf((row_h - 26) / CardView.SIZE.y, 0.3, 0.62)
+	var index:= Run.fittings.find(id)
+	for r in party.size():
+		var merc: Merc = party[r]
+		var y:= area_top + r * row_h
+		var art:= TextureRect.new()
+		art.texture = load(MercTypes.image_path(merc.type_id, merc.look))
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_put(art, 60, y, 90, row_h - 28)
+		var name_label:= OptionsScreen._text(MercTypes.shown_name(merc.display_name), 16, INK)
+		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_put(name_label, 40, y + row_h - 30, 130, 22)
+		var scroll:= ScrollContainer.new()
+		scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		_put(scroll, 190, y, view.x - 230, row_h)
+		var line:= HBoxContainer.new()
+		line.add_theme_constant_override("separation", 10)
+		scroll.add_child(line)
+		for path in merc.cards.keys():
+			line.add_child(_attach_card(merc, String(path), id, index, ratio))
+
+
+func _attach_card(merc: Merc, path: String, id: String, index: int, ratio: float) -> Control:
+	var base:= load(path) as CardData
+	var on: Array = camp.fittings_on(merc, path)
+	var reason: String = Fittings.blocked_reason(id, base, on)
+	if reason == "":
+		reason = Fittings.merc_blocked_reason(id, merc)
+	if merc.undead:
+		reason = "undead"
+	var ok: bool = reason == "" and on.size() < camp.card_fit_slots(merc, path)
+	var now: CardData = merc.card_data(path)
+	var tile:= Control.new()
+	var w:= CardView.SIZE.x * ratio
+	var h:= CardView.SIZE.y * ratio
+	tile.custom_minimum_size = Vector2(w, h + 20)
+	tile.mouse_filter = Control.MOUSE_FILTER_STOP if ok else Control.MOUSE_FILTER_IGNORE
+	tile.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var face:= CardView.make_small(now, merc.card_tier(), ratio)
+	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tile.add_child(face)
+	if not ok:
+		face.modulate = Color(0.45, 0.45, 0.45, 0.85)
+	# 付け口：カードの下の ○（付いている物は印）
+	var slots:= Control.new()
+	slots.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	slots.position = Vector2(0, h + 2)
+	slots.size = Vector2(w, 16)
+	tile.add_child(slots)
+	var count: int = camp.card_fit_slots(merc, path)
+	slots.draw.connect(func():
+		for k in count:
+			var c:= Vector2(w / 2 + (k - (count - 1) / 2.0) * 18, 8)
+			slots.draw_arc(c, 6, 0, TAU, 20, INK if k >= on.size() else GOLD, 1.5, true)
+			if k < on.size():
+				slots.draw_circle(c, 4, GOLD))
+	if ok:
+		var hint:= Control.new()
+		hint.visible = false
+		hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var here:= OptionsScreen._text(L.t("camp.fit.here"), 18, GOLD)
+		hint.add_child(here)
+		var note:= OptionsScreen._text(L.t("camp.fit.no_undo"), 14, INK)
+		hint.add_child(note)
+		note.position = Vector2(0, 24)
+		hint.z_index = 5
+		tile.add_child(hint)
+		hint.position = Vector2(w + 8, h * 0.4)
+		tile.mouse_entered.connect(func():
+			face.modulate = Color(1.15, 1.05, 0.8)
+			hint.visible = true)
+		tile.mouse_exited.connect(func():
+			face.modulate = Color.WHITE
+			hint.visible = false)
+		tile.gui_input.connect(func(event: InputEvent):
+			if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+				var at:= Run.fittings.find(id)
+				if at >= 0 and camp.fit(merc, path, at):
+					picked_fit = id if Run.fittings.has(id) else ""
+					mode = "fit"
+					camp._refresh())
+	return tile
