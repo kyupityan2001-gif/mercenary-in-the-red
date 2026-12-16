@@ -602,19 +602,46 @@ func _build_band(view: Vector2) -> void:
 	var gear_y:= view.y - BAND_H + 22
 	for slot in [Equipment.WEAPON, Equipment.ARMOR]:
 		var id:= merc.slot_item(slot)
+		# 1枠ずつ囲い。空きは枠だけ（押すと装備の画面へ）。付いている物は右クリックで詳しく
+		var cell:= PanelContainer.new()
+		cell.name = "BandSlot_" + slot
+		cell.custom_minimum_size = Vector2(176, 28)
+		cell.mouse_filter = Control.MOUSE_FILTER_STOP
+		cell.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		cell.tooltip_text = (Equipment.item_name(id) + "\n" + Equipment.describe(id) + "\n" + L.t("camp.gear.right_detail") if id != "" else L.t("camp.band.slot_empty", { "slot": Equipment.slot_name(slot) }))
+		var frame:= StyleBoxFlat.new()
+		frame.bg_color = Color(0, 0, 0, 0.35)
+		frame.border_color = Color(INK.r, INK.g, INK.b, 0.5) if id != "" else Color(GOLD.r, GOLD.g, GOLD.b, 0.55)
+		frame.set_border_width_all(1)
+		frame.set_corner_radius_all(4)
+		frame.content_margin_left = 4
+		frame.content_margin_right = 8
+		cell.add_theme_stylebox_override("panel", frame)
 		var line:= HBoxContainer.new()
 		line.add_theme_constant_override("separation", 6)
-		if id != "":
-			var icon:= TextureRect.new()
-			icon.texture = Equipment.icon(id)
-			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			icon.custom_minimum_size = Vector2(24, 24)
-			line.add_child(icon)
-			line.add_child(OptionsScreen._text(Equipment.item_name(id), 14, INK))
-		else:
-			line.add_child(OptionsScreen._text("—", 14, DIM))
-		_put(line, 776, gear_y)
-		gear_y += 30
+		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cell.add_child(line)
+		var icon:= TextureRect.new()
+		icon.texture = Equipment.icon(id) if id != "" else Icons.texture("slot_armor" if slot == Equipment.ARMOR else "slot_weapon")
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.custom_minimum_size = Vector2(22, 22)
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if id == "":
+			icon.modulate = Color(1, 1, 1, 0.45)
+		line.add_child(icon)
+		var word:= OptionsScreen._text(Equipment.item_name(id) if id != "" else L.t("camp.band.slot_empty", { "slot": Equipment.slot_name(slot) }), 14, INK if id != "" else DIM)
+		word.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		line.add_child(word)
+		var item_id:= id
+		cell.gui_input.connect(func(event: InputEvent):
+			if event is InputEventMouseButton and event.pressed:
+				if event.button_index == MOUSE_BUTTON_RIGHT and item_id != "":
+					_item_detail(item_id)
+				elif event.button_index == MOUSE_BUTTON_LEFT:
+					show_mode("gear"))
+		_put(cell, 776, gear_y - 2)
+		gear_y += 32
 	var gear_link:= OptionsScreen._link(L.t("camp.band.gear"), 18, INK, null)
 	OptionsScreen._box(gear_link)
 	gear_link.name = "BandGear"
@@ -808,7 +835,7 @@ func _slot_ring(id: String, slot: String, lit: bool, size: float) -> Control:
 	ring.custom_minimum_size = ring.size
 	ring.mouse_filter = Control.MOUSE_FILTER_STOP
 	ring.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	ring.tooltip_text = Equipment.item_name(id) if id != "" else Equipment.slot_name(slot)
+	ring.tooltip_text = Equipment.item_name(id) + "\n" + Equipment.describe(id) + "\n" + L.t("camp.gear.right_detail") if id != "" else Equipment.slot_name(slot)
 	var icon: Texture2D = Equipment.icon(id) if id != "" else Icons.texture("slot_armor" if slot == Equipment.ARMOR else "slot_weapon")
 	ring.draw.connect(func():
 		var c:= Vector2(size, size) / 2
@@ -822,6 +849,10 @@ func _slot_ring(id: String, slot: String, lit: bool, size: float) -> Control:
 
 
 func _on_slot_input(event: InputEvent, merc: Merc, slot: String, lit: bool) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+		if merc.slot_item(slot) != "":
+			_item_detail(merc.slot_item(slot))
+		return
 	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
 		return
 	if lit and picked_item != "":
@@ -833,6 +864,63 @@ func _on_slot_input(event: InputEvent, merc: Merc, slot: String, lit: bool) -> v
 	# 何も選んでいないときに付いている物を押すと、外して荷物へ
 	if picked_item == "" and merc.slot_item(slot) != "":
 		camp.remove_item(merc, slot)
+
+
+# 右クリックで装備の詳しい説明（もう一度押すか、どこかを押すと閉じる）
+func _item_detail(id: String) -> void:
+	var old_layer:= get_node_or_null("ItemDetail")
+	if old_layer != null:
+		old_layer.queue_free()
+	var layer:= Control.new()
+	layer.name = "ItemDetail"
+	layer.z_index = 40
+	layer.mouse_filter = Control.MOUSE_FILTER_STOP
+	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(layer)
+	var shade:= ColorRect.new()
+	shade.color = Color(0, 0, 0, 0.55)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(shade)
+	layer.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed:
+			layer.queue_free())
+	var panel:= PanelContainer.new()
+	var box:= StyleBoxFlat.new()
+	box.bg_color = Color(0.07, 0.06, 0.05, 0.96)
+	box.border_color = GOLD_LINE
+	box.set_border_width_all(2)
+	box.set_corner_radius_all(6)
+	box.set_content_margin_all(18)
+	panel.add_theme_stylebox_override("panel", box)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(panel)
+	var column:= VBoxContainer.new()
+	column.add_theme_constant_override("separation", 10)
+	panel.add_child(column)
+	var head:= HBoxContainer.new()
+	head.add_theme_constant_override("separation", 12)
+	column.add_child(head)
+	var icon:= TextureRect.new()
+	icon.texture = Equipment.icon(id)
+	icon.custom_minimum_size = Vector2(56, 56)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	head.add_child(icon)
+	var title:= OptionsScreen._text(Equipment.item_name(id), 26, GOLD)
+	UI.use_title_font(title)
+	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(title)
+	var text:= OptionsScreen._text(Equipment.describe_with_flavor(id), 18, INK)
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text.custom_minimum_size.x = 560
+	column.add_child(text)
+	var power:= OptionsScreen._text(_power_text(id), 16, DIM)
+	column.add_child(power)
+	var hint:= OptionsScreen._text(L.t("camp.gear.detail_close"), 13, DIM)
+	column.add_child(hint)
+	panel.reset_size()
+	panel.position = (size - panel.size) / 2
 
 
 # 荷物の装備：1行の帯（印・数・名前・右に系統と強さ）を 3列×4行。格の高い順、同じ物はまとめて数
@@ -897,7 +985,7 @@ func _stash_bar(id: String, count: int, cell: Vector2) -> Control:
 	var bar:= Control.new()
 	bar.mouse_filter = Control.MOUSE_FILTER_STOP
 	bar.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	bar.tooltip_text = Equipment.describe(id)
+	bar.tooltip_text = Equipment.describe(id) + "\n" + L.t("camp.gear.right_detail")
 	var picked:= id == picked_item
 	var grade_color:= Grades.color(Grades.of_item(id))
 	bar.draw.connect(func():
@@ -926,7 +1014,9 @@ func _stash_bar(id: String, count: int, cell: Vector2) -> Control:
 	power.position = Vector2(cell.x - 190, 10)
 	power.size = Vector2(182, 20)
 	bar.gui_input.connect(func(event: InputEvent):
-		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+			_item_detail(id)
+		elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			picked_item = "" if picked_item == id else id
 			Sfx.play("tab")
 			rebuild())
