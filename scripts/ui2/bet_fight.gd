@@ -286,12 +286,30 @@ static func finish(battle: Node, won: bool, info: Dictionary) -> void:
 		after_fight(won, int(info.get("pay", 0)), bool(battle.escaped))
 	SaveGame.erase()
 	BattleSeed.clear()
-	var note:= UI2.label(BetData.last_line, 28, UI2.GOLD_TEXT if won else UI2.CREAM, HORIZONTAL_ALIGNMENT_CENTER, true)
-	note.add_theme_constant_override("outline_size", 8)
+	# 結果の帯：画面の上のほう（傭兵の名前や数字に重ならない所）に、枠つきで大きく
+	var band:= PanelContainer.new()
+	band.name = "ResultBand"
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var band_style:= StyleBoxFlat.new()
+	band_style.bg_color = Color(0.08, 0.06, 0.05, 0.92)
+	band_style.border_color = UI2.GOLD if won else Color("#a8322a")
+	band_style.set_border_width_all(3)
+	band_style.set_corner_radius_all(10)
+	band_style.content_margin_left = 48
+	band_style.content_margin_right = 48
+	band_style.content_margin_top = 14
+	band_style.content_margin_bottom = 14
+	band_style.shadow_color = Color(0, 0, 0, 0.5)
+	band_style.shadow_size = 10
+	band.add_theme_stylebox_override("panel", band_style)
+	var note:= UI2.label(BetData.last_line, 40, UI2.GOLD_TEXT if won else UI2.CREAM, HORIZONTAL_ALIGNMENT_CENTER, true)
+	note.add_theme_constant_override("outline_size", 6)
 	note.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
-	note.z_index = 50
-	battle.add_child(note)
-	UI2.place(note, 0, 300, 1280, 80)
+	band.add_child(note)
+	band.z_index = 50
+	battle.add_child(band)
+	band.reset_size()
+	band.position = Vector2((battle.get_viewport_rect().size.x - band.size.x) / 2.0, 150.0)
 	await battle.get_tree().create_timer(1.6).timeout
 	SceneSwap.go(battle.get_tree(), UI2.FRIEND_SCENE if info.get("friend", false) else UI2.BET_SCENE)
 
