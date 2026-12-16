@@ -78,6 +78,8 @@ static func _load(path: String) -> Dictionary:
 	for key in STRENGTH:
 		if strength_text.begins_with(key):
 			strength = STRENGTH[key]
+	# 画面から写した団は、持っていた備品をすべて持つ（試合に出すときはこの中から3つ）
+	var supplies: Array = Array(raw.get("supplies", [])).filter(func(one): return Supplies.SUPPLIES.has(String(one)))
 	var origin:= String(raw.get("origin", "")) if raw.get("origin") != null else ""
 	if not Origins.ORIGINS.has(origin):
 		origin = "survivors"
@@ -85,7 +87,8 @@ static func _load(path: String) -> Dictionary:
 		"id": id, "name": String(raw.get("team_name", id)), "owner": String(raw.get("owner", "")), "hitokoto": String(raw.get("line", "")),
 		"origin": origin, "difficulty": int(raw.get("difficulty", 0)) if raw.get("difficulty") != null else 0,
 		"strength": strength, "champion": strength_text.contains("とてもつよい"),
-		"members": members, "relics": _relics(id, lines, rng), "emblem": 0, "stats": {}, "game": String(raw.get("game_version", "")),
+		"members": members, "relics": BetData.pick_relics(id, supplies) if not supplies.is_empty() else _relics(id, lines, rng),
+		"supplies": supplies, "emblem": 0, "stats": {}, "game": String(raw.get("game_version", "")),
 		"mock": true,
 	}
 

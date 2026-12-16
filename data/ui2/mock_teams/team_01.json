@@ -243,5 +243,25 @@
  "code_version": 1,
  "game_version": "T1.4",
  "relics": [],
- "deck_size": 39
+ "deck_size": 39,
+ "supplies": [
+  "origin_miners",
+  "ration_cart",
+  "sp_dried_mushroom",
+  "spare_timber",
+  "stolen_crown",
+  "guild_license",
+  "layered_shield",
+  "old_survey",
+  "muster_writ",
+  "sp_golden_idol",
+  "siege_shield",
+  "peddler_pass",
+  "ledger",
+  "courier_horse",
+  "thick_cloak",
+  "black_cloak",
+  "battering_ram",
+  "spare_powder"
+ ]
 }

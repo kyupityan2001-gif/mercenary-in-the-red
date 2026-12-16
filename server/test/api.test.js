@@ -120,6 +120,9 @@ test("bet runs and ranking", async () => {
   sql(`UPDATE bet_runs SET flagged = 0 WHERE id = '${s3.data.run_id}'`);
   const rank2 = await call("GET", "/v1/ranking?week=this&game=B1.6");
   assert.deepEqual(rank2.data.rows.map((r) => [r.rank, r.owner, r.gold]), [[1, "団長C", 1500], [2, "団長A", 300]]);
+  // 版が違ってもベータ同士は混ぜる。製品版とは混ぜない
+  assert.equal((await call("GET", "/v1/ranking?week=this&game=B1.7")).data.rows.length, 2);
+  assert.equal((await call("GET", "/v1/ranking?week=this&game=1.0")).data.rows.length, 0);
   assert.equal(rank2.data.rows[0].hitokoto, "負けない。");
   assert.equal(rank2.data.rows[0].origin, "survivors");
   assert.equal((await call("GET", "/v1/ranking?week=last")).data.rows.length, 0);

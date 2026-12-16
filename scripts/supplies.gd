@@ -937,6 +937,10 @@ static func chip(id: String, size: int = 22) -> Control:
 		text = text_of(id) + "\n" + now_line(id) + ("\n" + L.t("item.quoted", { "text": flavor(id) }) if flavor(id) != "" else "")
 	var made:= Icons.chip(id, L.t("supply.chip_title", { "grade": grade_label(id), "name": L.t(info["name"]) }), text, size,
 		RARITY_SHAPES[CURSE] if is_curse(id) else (RARITY_SHAPES[ORIGIN] if is_origin(id) else Grades.SHAPES[Grades.of_supply(id)]), grade_color(id))
+	# 傭兵の★（段階）で数字が変わる備品は、詳細に★ごとの表を出す
+	if info.has("front_thorns"):
+		made.set_meta("detail", { "kind": "info", "title": L.t(info["name"]), "text": L.t("supply.%s.text_short" % id) if L.has("supply.%s.text_short" % id) else text, "icon": id,
+			"tier_table": { "rows": [[L.t("status.thorns.name"), THORNS_BY_TIER.map(func(n): return str(n))]] }, "tier_note": L.t("supply.tier_table_note") })
 	# 備品は、カーソルでも効果の文を全部出す（用語の説明は出さない）
 	for node in [made] + made.find_children("*", "Control", true, false):
 		if node is Control and (node as Control).tooltip_text != "":

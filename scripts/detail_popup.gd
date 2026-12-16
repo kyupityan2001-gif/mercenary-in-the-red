@@ -634,7 +634,13 @@ static func _info_content(target: Control, info: Dictionary) -> Dictionary:
 		if Glossary.text_of(word).strip_edges() == text.strip_edges():
 			continue
 		terms.append([word, Glossary.text_of(word)])
-	return { "picture": picture, "title": title, "sub": info.get("sub", ""), "text": text, "breakdown": PackedStringArray(), "terms": unique_terms(terms) }
+	var made:= { "picture": picture, "title": title, "sub": info.get("sub", ""), "text": text, "breakdown": PackedStringArray(), "terms": unique_terms(terms) }
+	# ★ごとに数字が変わるもの（道の特性・備品など）は、カードと同じ★ごとの表を出す
+	if info.has("tier_table"):
+		made["tier_table"] = info["tier_table"]
+		made["owner_tier"] = int(info.get("owner_tier", 0))
+		made["tier_note"] = String(info.get("tier_note", ""))
+	return made
 
 
 static func _big_chip(from: Icons.Chip) -> Control:
@@ -953,7 +959,7 @@ static func _fill_text(box: VBoxContainer, content: Dictionary, width: float, _t
 
 	if content.has("tier_table"):
 		_add_tier_table(box, content["tier_table"], content.get("tier", 0), width, content.get("owner_tier", 0),
-			content.get("on_pick", Callable()), content.get("pickable", []))
+			content.get("on_pick", Callable()), content.get("pickable", []), String(content.get("tier_note", "")))
 	var terms: Array = content["terms"]
 	if not terms.is_empty():
 		box.add_child(_heading(L.t("popup.terms"), width))
@@ -982,7 +988,7 @@ const TIER_LABEL_WIDTH:= 150.0
 
 
 static func _add_tier_table(box: VBoxContainer, table: Dictionary, tier: int, width: float, owner_tier: int = 0,
-		on_pick: Callable = Callable(), pickable: Array = []) -> void:
+		on_pick: Callable = Callable(), pickable: Array = [], below: String = "") -> void:
 	var rows: Array = table.get("rows", [])
 	var note: String = table.get("note", "")
 	box.add_child(_heading(L.t("popup.per_tier"), width))
@@ -1064,7 +1070,7 @@ static func _add_tier_table(box: VBoxContainer, table: Dictionary, tier: int, wi
 							cell.accept_event()
 							on_pick.call(column))
 				line.add_child(cell)
-	var small:= UI.make_label(Settings.guide_t("popup.card_only", {}, box), 12)
+	var small:= UI.make_label(below if below != "" else Settings.guide_t("popup.card_only", {}, box), 12)
 	small.name = "TierTableNote"
 	small.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	small.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

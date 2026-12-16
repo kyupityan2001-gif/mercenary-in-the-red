@@ -102,6 +102,11 @@ func _build_lounge() -> void:
 			var p:= Vector2(rng.randf() * 1232, rng.randf() * 442)
 			board.draw_circle(p, rng.randf_range(0.8, 2.2), Color(0.45, 0.3, 0.15, rng.randf_range(0.08, 0.25))))
 	UI2.plaque(stage, L.t("ui2.bet.prep"), 640, 28, 280, 34, 17)
+	# サーバーとつながっているか（右上）
+	var net_mark:= UI2.label(L.t("ui2.net.checking"), 13, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT)
+	net_mark.name = "NetStatus"
+	UI2.add(stage, net_mark, 760, 30, 440, 24)
+	_show_net_status.call_deferred(net_mark)
 	var choices:= [
 		["LoungeMine", L.t("ui2.lounge.mine"), L.t("ui2.lounge.mine_about"), func():
 			mine_relics = []
@@ -138,6 +143,15 @@ func _build_lounge() -> void:
 	_back_button(L.t("ui2.bet.back"), func(): SceneSwap.go(get_tree(), UI2.TAVERN_SCENE)).name = "LoungeBack"
 
 
+func _show_net_status(mark: Label) -> void:
+	var state:= await Net.ping()
+	if not is_instance_valid(mark):
+		return
+	mark.text = L.t("ui2.net.status_" + state)
+	mark.add_theme_color_override("font_color", Color("#8fd17a") if state == "ok" else (Color("#e08a7a") if state == "ng" else UI2.CREAM_DIM))
+	mark.tooltip_text = L.t("ui2.net.status_tip", { "url": Net.url() }) if Net.enabled() else ""
+
+
 # ================================================================ 0b. 自分の団：これまでの団を見て、共有コード（友人戦で使う写し）を作る
 
 var mine_team:= ""
@@ -168,13 +182,29 @@ func _build_mine() -> void:
 	_mine_column(BetData.team(mine_team) if mine_team != "" else {})
 
 
+# 団の名前の下の行：「出自：〇〇」と、右端に難しさボーナスの札（難しさは左の一覧の札で分かるので、ここには書かない）
+func _origin_line(face: Control, team_view: Dictionary) -> void:
+	var row:= HBoxContainer.new()
+	row.name = "OriginLine"
+	row.add_theme_constant_override("separation", 8)
+	var origin_label:= UI2.label(L.t("ui2.bet.origin_of", { "name": Origins.origin_name(team_view["origin"]) }), 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER)
+	origin_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	origin_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(origin_label)
+	var badge:= UI2.difficulty_bonus_badge(int(team_view.get("difficulty", 0)), 12)
+	if badge != null:
+		badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(badge)
+	UI2.add(face, row, 10, 59, 280, 22)
+
+
 # 右の列：選んだ団の顔ぶれ、備品の空き（3つ）、共有コード
 func _mine_column(team_view: Dictionary) -> void:
 	var face:= _right_column(L.t("ui2.lounge.share_head"))
 	if team_view.is_empty():
 		return
 	UI2.add(face, UI2.label(team_view["name"], 22, UI2.CREAM, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 30, 300, 32)
-	UI2.add(face, UI2.label("%s　%s" % [L.t("ui2.bet.origin_of", { "name": Origins.origin_name(team_view["origin"]) }), L.t("ui2.bet.finished_at", { "n": team_view["difficulty"] })], 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 62, 300, 18)
+	_origin_line(face, team_view)
 	var y:= _member_rows(face, team_view, 88, false)
 	var relic_max:= int(BetData.cfg("relic_max", 3))
 	var relics: Array = Array(team_view.get("relics", [])).filter(func(id): return BetData.is_match_supply(String(id)))
@@ -729,7 +759,7 @@ func _party_column() -> void:
 	if team_view.is_empty():
 		return
 	UI2.add(face, UI2.label(team_view["name"], 22, UI2.CREAM, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 30, 300, 32)
-	UI2.add(face, UI2.label("%s　%s" % [L.t("ui2.bet.origin_of", { "name": Origins.origin_name(team_view["origin"]) }), L.t("ui2.bet.finished_at", { "n": team_view["difficulty"] })], 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 62, 300, 18)
+	_origin_line(face, team_view)
 	var y:= _member_rows(face, team_view, 88, false)
 	var relic_max:= int(BetData.cfg("relic_max", 3))
 	var relics: Array = team_view["relics"]
@@ -774,8 +804,45 @@ func _relic_slots(face: Panel, picked: Array, y: float) -> float:
 var relic_scroll:= 0
 
 
+# 備品の一覧の並べ方（手に入れた順／格の高い順／名前順）。選んだ並べ方は画面を開き直しても残す
+const RELIC_SORTS:= ["got", "grade", "name"]
+var relic_sort:= "got"
+
+
+func _sorted_relics(relics: Array) -> Array:
+	var list:= relics.duplicate()
+	match relic_sort:
+		"grade":
+			var got:= relics.duplicate()
+			list.sort_custom(func(a, b):
+				var ga:= Grades.ORDER.find(Grades.of_supply(String(a)))
+				var gb:= Grades.ORDER.find(Grades.of_supply(String(b)))
+				return ga > gb if ga != gb else got.find(a) < got.find(b))
+		"name":
+			list.sort_custom(func(a, b): return _relic_name(String(a)) < _relic_name(String(b)))
+	return list
+
+
 func _relic_picker(face: Panel, relics: Array, picked: Array, top: float, bottom: float, page_name: String) -> void:
 	var relic_max:= int(BetData.cfg("relic_max", 3))
+	# 並べ方の切り替え（一覧の上に小さく）
+	if relics.size() > 1:
+		var sort_x:= 10.0
+		for mode in RELIC_SORTS:
+			var sort_button:= UI2.button(L.t("ui2.bet.relic_sort_" + mode), "ghost" if mode != relic_sort else "dark", 12)
+			sort_button.name = "RelicSort_" + mode
+			var sort_w:= 92.0
+			UI2.add(face, sort_button, sort_x, top, sort_w, 22)
+			sort_x += sort_w + 4
+			sort_button.pressed.connect(func():
+				if relic_sort == mode:
+					return
+				relic_sort = mode
+				relic_scroll = 0
+				Sfx.play("toggle_on")
+				show_page(page_name))
+		top += 26
+	relics = _sorted_relics(relics)
 	var scroll:= ScrollContainer.new()
 	scroll.name = "RelicScroll"
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

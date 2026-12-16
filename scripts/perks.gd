@@ -242,5 +242,19 @@ static func chip(id: String, size: int = 20, from_path: bool = false, tier: int 
 	var icon:= Icons.chip("perk_" + id, title, perk_text(id, tier), size, Icons.PLAIN,
 		Color(1.0, 0.85, 0.3) if from_path else Color(1.0, 0.65, 0.95))
 	if tiered(id):
-		icon.set_meta("detail", { "kind": "info", "title": title, "text": perk_text(id, tier) + "\n" + tier_line(id), "icon": "perk_" + id })
+		icon.set_meta("detail", { "kind": "info", "title": title, "text": perk_text(id, tier), "icon": "perk_" + id,
+			"tier_table": tier_table(id), "owner_tier": tier, "tier_note": L.t("perk.tier_table_note") })
 	return icon
+
+
+# ★ごとの数字の表（カードの詳細と同じ形）。道の特性は★3 で付くので、★1・★2 は「—」
+static func tier_table(id: String) -> Dictionary:
+	if not tiered(id):
+		return {}
+	var rows: Array = []
+	for key in PERKS[id]["tiers"]:
+		var values: Array = []
+		for t in range(1, 6):
+			values.append(str(value(id, key, t)) if t >= 3 else "—")
+		rows.append([L.t("perk.stat." + String(key)) if L.has("perk.stat." + String(key)) else perk_name(id), values])
+	return { "rows": rows }

@@ -118,6 +118,10 @@ static func _fail(key: String) -> Dictionary:
 # ---------------------------------------------------------------- 団の写し
 
 # 団の写しを作る。団の強さに関わるもの（傭兵の pack：札・装備・仕込み・特性・★・★4と★5で選んだ効果）は全部入れる。
+static func _keeps_own_words(team_view: Dictionary) -> bool:
+	return team_view.get("mock", false) or String(team_view.get("id", "")).begins_with("sample_")
+
+
 static func team_code(team_view: Dictionary, relics: Array) -> String:
 	var prof:= BetData.profile()
 	var members: Array = []
@@ -128,9 +132,9 @@ static func team_code(team_view: Dictionary, relics: Array) -> String:
 		"v": CODE_VERSION, "game": Transfer.game_version(),
 		"team": {
 			"name": String(team_view.get("name", "")), "origin": String(team_view.get("origin", "survivors")), "difficulty": int(team_view.get("difficulty", 0)),
-			# 仮の対戦相手（MockTeams）は、その団の団長名とひとことのまま
-			"owner": String(team_view.get("owner", "")) if team_view.get("mock", false) else String(prof.get("owner", "")),
-			"hitokoto": String(team_view.get("hitokoto", "")) if team_view.get("mock", false) else String(prof.get("hitokoto", "")),
+			# 仮の対戦相手（MockTeams）と見本の団（SampleTeams）は、その団の団長名とひとことのまま
+			"owner": String(team_view.get("owner", "")) if _keeps_own_words(team_view) else String(prof.get("owner", "")),
+			"hitokoto": String(team_view.get("hitokoto", "")) if _keeps_own_words(team_view) else String(prof.get("hitokoto", "")),
 			"emblem": int(prof.get("emblem", 0)), "crest": Crest.of_profile(prof),
 			"members": members, # 備品：渡す人が選んだ3つ（空なら、その団の備品から決まった選び方で）
 			"relics": relics.slice(0, int(BetData.cfg("relic_max", 3))) if not relics.is_empty() else BetData.pick_relics(String(team_view.get("id", team_view.get("name", ""))), Array(team_view.get("relics", [])) + Array(team_view.get("supplies", [])), int(BetData.cfg("relic_max", 3))),

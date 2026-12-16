@@ -557,3 +557,76 @@ static func dress_admin_title(title: Control, title_label: Label, version_label:
 	title_label.add_theme_color_override("font_color", Color("#ffd98a"))
 	# 版の文字は長さを変えずに色だけ変える（下のクレジットと重ならないように）
 	version_label.add_theme_color_override("font_color", GOLD_TEXT)
+
+
+# 難しさボーナスの札「全能力 +X%」。カーソルを乗せる（スマホは押す）と、下に内訳（難しさ N／攻撃・ブロック・HP・装甲）が出る。
+# 難しさ 0（ボーナスが無い）なら null
+static func difficulty_bonus_badge(difficulty: int, font_size: int = 13) -> Control:
+	var parts: Array = BetFight.hardship_breakdown(difficulty)
+	var values: Array = parts.map(func(part): return int(part[1]))
+	if int(values.max()) <= 0:
+		return null
+	var badge:= PanelContainer.new()
+	badge.name = "DifficultyBonus"
+	badge.mouse_filter = Control.MOUSE_FILTER_STOP
+	var style:= StyleBoxFlat.new()
+	style.bg_color = WOOD_DARK
+	style.border_color = GOLD
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(3)
+	style.content_margin_left = 8
+	style.content_margin_right = 8
+	style.content_margin_top = 1
+	style.content_margin_bottom = 1
+	badge.add_theme_stylebox_override("panel", style)
+	var top: int = int(values.max())
+	var same: bool = int(values.min()) == top
+	var text:= L.t("ui2.bonus.all", { "n": top }) if same else L.t("ui2.bonus.some", { "n": top })
+	var word:= label(text, font_size, GOLD_TEXT)
+	word.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge.add_child(word)
+	# 内訳（札の子だが、ほかの枠に切られないよう top_level）
+	var pop:= PanelContainer.new()
+	pop.name = "DifficultyBonusDetail"
+	pop.top_level = true
+	pop.visible = false
+	pop.z_index = 50
+	pop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var pop_style:= StyleBoxFlat.new()
+	pop_style.bg_color = DARK
+	pop_style.border_color = GOLD
+	pop_style.set_border_width_all(2)
+	pop_style.set_corner_radius_all(4)
+	pop_style.set_content_margin_all(10)
+	pop.add_theme_stylebox_override("panel", pop_style)
+	var lines:= VBoxContainer.new()
+	lines.add_theme_constant_override("separation", 6)
+	pop.add_child(lines)
+	lines.add_child(label(L.t("ui2.bonus.level", { "n": difficulty }), font_size + 1, GOLD_TEXT))
+	for part in parts:
+		var row:= HBoxContainer.new()
+		row.custom_minimum_size = Vector2(150, 0)
+		var name_label:= label(L.t("ui2.bonus.stat_" + String(part[0])), font_size, CREAM)
+		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(name_label)
+		row.add_child(label("+%d%%" % int(part[1]), font_size, CREAM, HORIZONTAL_ALIGNMENT_RIGHT))
+		lines.add_child(row)
+	badge.add_child(pop)
+	var show_pop:= func(on: bool) -> void:
+		if not is_instance_valid(pop):
+			return
+		pop.visible = on
+		if on:
+			pop.reset_size()
+			var at:= badge.global_position + Vector2(badge.size.x - pop.size.x, badge.size.y + 4)
+			var view:= badge.get_viewport_rect().size
+			at.x = clampf(at.x, 4.0, view.x - pop.size.x - 4.0)
+			if at.y + pop.size.y > view.y - 4.0:
+				at.y = badge.global_position.y - pop.size.y - 4.0
+			pop.global_position = at
+	badge.mouse_entered.connect(func(): show_pop.call(true))
+	badge.mouse_exited.connect(func(): show_pop.call(false))
+	badge.gui_input.connect(func(event: InputEvent):
+		if event is InputEventScreenTouch and event.pressed:
+			show_pop.call(not pop.visible))
+	return badge

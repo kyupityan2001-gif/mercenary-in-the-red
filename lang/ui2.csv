@@ -237,7 +237,7 @@ ui2.friend.sample.owner,"おねがいドラゴン",Please, Dragon
 ui2.friend.sample.hitokoto,"ねばり勝ちします",Winning by hanging on
 ui2.friend.sample.goswin,"チームゴスヴィン",Team Goswin
 ui2.friend.sample.goswin_owner,"チームゴスヴィン",Team Goswin
-ui2.friend.sample.goswin_hitokoto,"ちからこそパワー",Might makes power
+ui2.friend.sample.goswin_hitokoto,"力こそパワー",Might makes power
 ui2.friend.sample.takaya,"狂戦士タカヤ",Takaya the Berserker
 ui2.friend.sample.takaya_owner,"狂戦士タカヤ",Takaya the Berserker
 ui2.friend.sample.takaya_hitokoto,"筋力上げて大暴れするぜ",Bulking up and going wild
@@ -430,3 +430,18 @@ ui2.lounge.bet_mult,"試合では、どちらの団も HP {hp}倍・装甲 {armo
 ui2.lounge.friend_mult,"自分の団は HP {hp}倍・装甲 {armor}倍、相手の団は HP {foe_hp}倍・装甲 {foe_armor}倍で計算します","Your company fights with HP ×{hp} and Armor ×{armor}; the opponent with HP ×{foe_hp} and Armor ×{foe_armor}"
 ui2.origin.hardship_rules,内容を見る,See rules
 ui2.origin.hardship_rules_tip,この難しさで足される決まりと、それまでに足された決まり（すべて効く）を見る,See the rule added at this hardship and all earlier rules (they all apply)
+ui2.net.checking,サーバー：確かめています…,Server: checking…
+ui2.net.status_ok,● サーバー：つながっています,● Server: connected
+ui2.net.status_ng,● サーバー：つながっていません,● Server: not connected
+ui2.net.status_off,サーバー：使わない設定,Server: off
+ui2.net.status_tip,ランキングと、賭け試合の相手（ほかの人の団）はこのサーバーから取り寄せる：{url},Rankings and prize-fight opponents (other players' companies) come from this server: {url}
+ui2.bonus.all,全能力 +{n}%,All stats +{n}%
+ui2.bonus.some,能力 +{n}%,Stats up to +{n}%
+ui2.bonus.level,難しさ {n},Hardship {n}
+ui2.bonus.stat_attack,攻撃,Attack
+ui2.bonus.stat_block,ブロック,Block
+ui2.bonus.stat_hp,HP,HP
+ui2.bonus.stat_armor,装甲,Armor
+ui2.bet.relic_sort_got,手に入れた順,Order found
+ui2.bet.relic_sort_grade,格の高い順,By grade
+ui2.bet.relic_sort_name,名前順,By name

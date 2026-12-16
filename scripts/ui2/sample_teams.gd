@@ -36,7 +36,8 @@ static func alpha_ghost() -> Dictionary:
 	mercs.append(_merc_auto("lance_knight", "ヴィリ", "quick", "", "lc_long_charge", "giant_spear", "light_mail", 7))
 	mercs.append(_merc_auto("standard_bearer", "ハンス", "undying", "", "bn_rouse", "old_banner_spear", "captain_cloak", 8))
 	mercs.append(_merc_auto("magic_archer", "クルト", "unscathed", "", "read_move", "wp_far_bow", "black_leather", 8))
-	var team:= _team(ALPHA_ID, "alpha_ghost", "deserters", 20, mercs)
+	var team:= _team(ALPHA_ID, "alpha_ghost", "deserters", 20, mercs, ["origin_deserters", "ration_cart", "big_cart", "haggle_scale", "muster_writ",
+		"sp_dried_mushroom", "siege_lore", "sp_red_mask", "loot_sack", "battering_ram", "generals_baton", "ledger", "pike_bundle", "sp_golden_idol", "rope_coil", "tactics_book"])
 	team["relics"] = ["battering_ram", "pike_bundle", "sp_red_mask"]
 	return team
 
@@ -49,7 +50,8 @@ static func goswin() -> Dictionary:
 	mercs.append(_merc_auto("war_axeman", "ダーフィト", "old_hand", "", "frenzy", "whet_blade", "smoke_padding", 8))
 	mercs.append(_merc_auto("standard_bearer", "キリアン", "unscathed", "", "bn_under_flag", "first_spear", "smoke_padding", 7))
 	mercs.append(_merc_auto("shadow_archer", "オットー", "rearguard", "", "shadow_veil", "poison_quiver", "monk_robe", 8))
-	return _team(GOSWIN_ID, "goswin", "survivors", 0, mercs)
+	return _team(GOSWIN_ID, "goswin", "survivors", 0, mercs, ["origin_survivors", "ration_cart", "muster_writ", "old_survey", "guild_license", "thick_cloak",
+		"gambling_tiles", "spare_tent", "ledger", "drill_manual", "generals_baton", "stew_pot", "war_drum", "flint", "standing_orders", "veteran_oath"])
 
 
 # 自警団・緑肌の大移動・難しさ1（重装歩兵・戦斧兵タカヤ・軍旗兵・毒矢使い・狙撃兵）
@@ -60,14 +62,18 @@ static func takaya() -> Dictionary:
 	mercs.append(_merc_auto("standard_bearer", "キリアン", "unscathed", "", "bn_under_flag", "wp_wolf_spear", "iron_gauntlet", 9))
 	mercs.append(_merc_auto("poisoner", "オットー", "rearguard", "", "shadow_veil", "poison_quiver", "hunter_leather", 8))
 	mercs.append(_merc_auto("sniper", "イーヴォ", "unscathed", "", "ricochet", "great_bow", "monk_robe", 8))
-	return _team(TAKAYA_ID, "takaya", "militia", 1, mercs)
+	return _team(TAKAYA_ID, "takaya", "militia", 1, mercs, ["origin_militia", "referral_letter", "big_cart", "cauldron", "royal_charter", "head_bag",
+		"sp_red_mask", "watch_horn", "long_tent", "saving_glass", "master_letter", "ledger", "peddler_pass", "duty_roster", "maul_head", "company_banner",
+		"spare_tent", "guild_ledger", "sp_dried_mushroom", "sp_golden_idol"])
 
 
-static func _team(id: String, key: String, origin: String, difficulty: int, mercs: Array) -> Dictionary:
+# supplies：画面に写っていた備品すべて（自分の団に取り込むと、試合ではこの中から3つ選ぶ）。相手として出るときは、この中から3つ
+static func _team(id: String, key: String, origin: String, difficulty: int, mercs: Array, supplies: Array = []) -> Dictionary:
 	var members:= _members(id, mercs)
+	var owned: Array = supplies.filter(func(one): return Supplies.SUPPLIES.has(String(one)))
 	return {
 		"id": id, "name": L.t("ui2.friend.sample.%s" % key), "origin": origin, "difficulty": difficulty,
-		"members": members, "relics": BetData.pick_relics(id, []),
+		"members": members, "relics": BetData.pick_relics(id, owned), "supplies": owned,
 		"owner": L.t("ui2.friend.sample.%s_owner" % key), "hitokoto": L.t("ui2.friend.sample.%s_hitokoto" % key), "emblem": 0, "stats": {}, "game": "",
 	}
 
@@ -121,9 +127,13 @@ static func cursed_blade() -> Dictionary:
 		"chase_spear", "iron_gauntlet", ["command", "bn_drum", "bn_pole_strike"], ["standard", "tactics"]))
 	mercs.append(_dragon())
 	var members:= _members(CURSED_BLADE_ID, mercs)
+	# 画面に写っていた備品（26のうち、画面の外にはみ出した4つは分からないので入れていない）
+	var owned: Array = ["origin_cursed_blade", "ration_cart", "matching_cloaks", "sp_golden_idol", "haggle_scale", "standing_orders", "watch_horn",
+		"shadow_cloak", "guild_license", "spare_timber", "spare_tent", "spear_rack", "stolen_crown", "medicine_chest", "sp_red_mask", "siege_lore",
+		"maul_head", "abatis", "spare_powder", "trap_parts", "sp_dried_mushroom", "elite_necklace"]
 	return {
 		"id": CURSED_BLADE_ID, "name": L.t("ui2.friend.sample.cursed_blade"), "origin": "cursed_blade", "difficulty": 0,
-		"members": members, "relics": BetData.pick_relics(CURSED_BLADE_ID, []),
+		"members": members, "relics": BetData.pick_relics(CURSED_BLADE_ID, owned), "supplies": owned,
 		"owner": L.t("ui2.friend.sample.owner"), "hitokoto": L.t("ui2.friend.sample.hitokoto"), "emblem": 0, "stats": {}, "game": "",
 	}
 

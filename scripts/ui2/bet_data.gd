@@ -7,6 +7,8 @@ extends RefCounted
 # - 数値は ui_config.json の bet から読む。
 
 const PATH:= "user://admin_bet.dat"
+# 写した団（仮の団・見本の団）の中身を直したら 1つ上げる（取り込み済みの団の備品・ひとことを直す）
+const SAMPLE_REV:= 2
 const MOCK_PATH:= "res://data/ui2/bet_mock.json"
 const ORIGIN_SCREEN_PATH:= "res://data/ui2/origin_screen.json"
 # ふさわしくない言葉（今は簡単な一覧で伏せ字にする）
@@ -43,6 +45,30 @@ static func ensure() -> void:
 		if loaded is Dictionary:
 			for key in loaded:
 				data[key] = loaded[key]
+	# 消した仮の団（data/ui2/mock_teams から外した団）を取り込んでいたら、自分の団からも外す
+	var made_all: Dictionary = data.get("made_teams", {})
+	for id in made_all.keys():
+		var sample_id:= String(made_all[id].get("sample", ""))
+		if String(id).begins_with("km") and sample_id.begins_with("m") and MockTeams.find(sample_id).is_empty():
+			made_all.erase(id)
+			data.get("teams", {}).erase(id)
+	# 写した団の中身（備品・ひとこと）を直したら、取り込み済みの団も新しい中身にする
+	for id in made_all.keys():
+		var made_one: Dictionary = made_all[id]
+		var sample_id:= String(made_one.get("sample", ""))
+		if sample_id == "" or int(made_one.get("sample_rev", 0)) >= SAMPLE_REV:
+			continue
+		var source:= _spare_team(sample_id)
+		if source.is_empty():
+			continue
+		made_one["supplies"] = Array(source.get("supplies", source.get("relics", []))).duplicate()
+		made_one["origin"] = source.get("origin", made_one.get("origin", "survivors"))
+		made_one["difficulty"] = int(source.get("difficulty", made_one.get("difficulty", 0)))
+		made_one["sample_rev"] = SAMPLE_REV
+		var state: Dictionary = data.get("teams", {}).get(id, {})
+		state["hitokoto"] = source.get("hitokoto", state.get("hitokoto", ""))
+		state["owner"] = source.get("owner", state.get("owner", ""))
+		data["teams"][id] = state
 	# 前に作った試し用の団にも、試しの備品を足す（1度だけ）
 	for id in data.get("made_teams", {}):
 		var made_one: Dictionary = data["made_teams"][id]
@@ -322,7 +348,7 @@ static func adopt_team(view: Dictionary) -> String:
 	var made: Dictionary = data.get("made_teams", {})
 	if not made.has(id):
 		made[id] = { "origin": view.get("origin", "survivors"), "difficulty": int(view.get("difficulty", 0)), "survivors": view.get("members", []).duplicate(true),
-			"supplies": view.get("relics", []).duplicate(), "gold": 0, "fallen": [], "ended": Records.today(), "squares": 0, "cleared": true, "sample": view.get("id", "") }
+			"supplies": Array(view.get("supplies", view.get("relics", []))).duplicate(), "sample_rev": SAMPLE_REV, "gold": 0, "fallen": [], "ended": Records.today(), "squares": 0, "cleared": true, "sample": view.get("id", "") }
 		data["made_teams"] = made
 		var state: Dictionary = data["teams"].get(id, {})
 		state["name"] = view.get("name", "")
@@ -331,6 +357,13 @@ static func adopt_team(view: Dictionary) -> String:
 		data["teams"][id] = state
 		save()
 	return id
+
+
+static func _spare_team(sample_id: String) -> Dictionary:
+	for view in spare_teams():
+		if String(view.get("id", "")) == sample_id:
+			return view
+	return {}
 
 
 # 選べる仮の傭兵団の一覧

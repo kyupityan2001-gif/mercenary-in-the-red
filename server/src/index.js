@@ -142,12 +142,12 @@ async function opponents(url, env, player) {
   if (!(await allow(env, player.id, "read"))) return json({ error: "rate" }, 429);
   const n = clampInt(url.searchParams.get("n"), 1, 20, 10);
   const power = clampInt(url.searchParams.get("power"), 0, 60, 15);
-  const game = String(url.searchParams.get("game") ?? "").slice(0, 16);
+  const line = channel(url.searchParams.get("game"));
   const rows = await env.DB.prepare(
     `SELECT id, name, owner, hitokoto, game, power, members, code FROM teams
-     WHERE deleted = 0 AND hidden = 0 AND player_id != ? AND (? = '' OR game = ?)
+     WHERE deleted = 0 AND hidden = 0 AND player_id != ? AND (? = '' OR ${CHANNEL_SQL("game")} = ?)
      ORDER BY ABS(power - ?) ASC, RANDOM() LIMIT ?`
-  ).bind(player.id, game, game, power, n * 3).all();
+  ).bind(player.id, line, line, power, n * 3).all();
   const list = rows.results ?? [];
   shuffle(list);
   return json({ teams: list.slice(0, n) });
@@ -203,21 +203,30 @@ async function ranking(url, env) {
   const date = new Date();
   if (which === "last") date.setUTCDate(date.getUTCDate() - 7);
   const week = weekKey(date);
-  const game = String(url.searchParams.get("game") ?? "").slice(0, 16);
+  const line = channel(url.searchParams.get("game"));
   const rows = await env.DB.prepare(
     `SELECT r.owner, r.team_name, r.origin, r.hitokoto, r.gold, r.wins, r.losses FROM bet_runs r
      JOIN (SELECT player_id, MAX(gold) AS best FROM bet_runs
-           WHERE week = ? AND finished IS NOT NULL AND flagged = 0 AND (? = '' OR game = ?) GROUP BY player_id) b
+           WHERE week = ? AND finished IS NOT NULL AND flagged = 0 AND (? = '' OR ${CHANNEL_SQL("game")} = ?) GROUP BY player_id) b
        ON r.player_id = b.player_id AND r.gold = b.best
-     WHERE r.week = ? AND r.finished IS NOT NULL AND r.flagged = 0 AND (? = '' OR r.game = ?)
+     WHERE r.week = ? AND r.finished IS NOT NULL AND r.flagged = 0 AND (? = '' OR ${CHANNEL_SQL("r.game")} = ?)
      GROUP BY r.player_id
      ORDER BY r.gold DESC, r.wins DESC, MIN(r.finished) ASC LIMIT ?`
-  ).bind(week, game, game, week, game, game, RANK_ROWS).all();
+  ).bind(week, line, line, week, line, line, RANK_ROWS).all();
   const list = (rows.results ?? []).map((row, i) => ({ rank: i + 1, ...row }));
   return json({ week, rows: list });
 }
 
 // ---------------------------------------------------------------- 道具
+
+// ベータ版（版の名前が B で始まる。例 B1.6）と製品版は、対戦相手もランキングも混ぜない。
+// 同じ側の中では版が違っても混ぜる（版を上げるたびに相手がいなくなるのを防ぐ）。
+export function channel(game) {
+  const text = String(game ?? "").trim();
+  if (text === "") return "";
+  return /^B/i.test(text) ? "beta" : "release";
+}
+const CHANNEL_SQL = (column) => `(CASE WHEN ${column} LIKE 'B%' THEN 'beta' ELSE 'release' END)`;
 
 async function allow(env, key, kind) {
   const [limit, span] = RATE[kind];

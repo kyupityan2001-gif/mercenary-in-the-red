@@ -1631,7 +1631,19 @@ static func _make_kit(view: Dictionary, screen: Control, accent: Color) -> Contr
 	if kit.has("origin"):
 		heading += L.t("run_end.kit.setup", { "origin": Origins.origin_name(String(kit["origin"]), String(kit["origin"])), "level": int(kit.get("difficulty", 0)) })
 	if kit.has("relics"):
-		box.add_child(_heading(heading, accent))
+		# 賭け試合の団の詳細：見出しの「難しさ N」のすぐ右に、難しさボーナスの札
+		var badge:= UI2.difficulty_bonus_badge(int(kit.get("difficulty", 0)), 15) if kit.has("origin") else null
+		if badge == null:
+			box.add_child(_heading(heading, accent))
+		else:
+			var head_line:= HBoxContainer.new()
+			head_line.name = "KitHeadLine"
+			head_line.alignment = BoxContainer.ALIGNMENT_CENTER
+			head_line.add_theme_constant_override("separation", 14)
+			head_line.add_child(_heading(heading, accent))
+			badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			head_line.add_child(badge)
+			box.add_child(head_line)
 	else:
 		# 遠征の記録：見出しの横に「団のデータ」（この団を作れるデータを見る・写す）
 		var head_row:= HBoxContainer.new()

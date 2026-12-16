@@ -141,19 +141,26 @@ static func boost(merc: Merc, difficulty: int = 0) -> void:
 	merc.max_hp = merc.type_max_hp() + merc.bonus_max_hp
 	merc.bonus_armor += merc.max_armor() * (armor_mult() - 1)
 	# 団の難しさ 1 につき、HP・装甲も 5% 上乗せ（切り上げ）
-	var percent:= difficulty * HARDSHIP_PERCENT
+	var percent:= hardship_bonus(difficulty)
 	if percent > 0:
 		merc.bonus_max_hp += ceili(merc.max_hp * percent / 100.0)
 		merc.max_hp = merc.type_max_hp() + merc.bonus_max_hp
 		merc.bonus_armor += ceili(merc.max_armor() * percent / 100.0)
 
 
-# 賭け試合・友人戦：団の難しさ 1 につき、あらゆる数字（HP・装甲・攻撃・ブロック）を 5% 上乗せ
-const HARDSHIP_PERCENT:= 5
+# 賭け試合・友人戦：団の難しさ 1 につき、あらゆる数字（HP・装甲・攻撃・ブロック）を上乗せ（ui_config の difficulty_bonus）
+static func hardship_bonus(difficulty: int) -> int:
+	return maxi(difficulty, 0) * int(Admin.cfg("difficulty_bonus.percent_per_level", 5))
+
+
+# 能力ごとの上乗せ（%）。今はすべて同じ割合。並びは画面の内訳の並び
+static func hardship_breakdown(difficulty: int) -> Array:
+	var percent:= hardship_bonus(difficulty)
+	return [["attack", percent], ["block", percent], ["hp", percent], ["armor", percent]]
 
 
 static func hardship_percent(info: Dictionary, mine: bool) -> int:
-	return int(info.get("my_hardship" if mine else "foe_hardship", 0)) * HARDSHIP_PERCENT
+	return hardship_bonus(int(info.get("my_hardship" if mine else "foe_hardship", 0)))
 
 
 static func turn_limit() -> int:

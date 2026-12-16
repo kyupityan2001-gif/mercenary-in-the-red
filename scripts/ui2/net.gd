@@ -102,6 +102,14 @@ static func _write(path: String, value: Variant) -> void:
 		file.store_var(value)
 
 
+# サーバーとつながっているか（鍵なしで /v1/health を聞く）。"off"（使わない設定）／"ok"／"ng"
+static func ping() -> String:
+	if not enabled():
+		return "off"
+	var answer:= await request(HTTPClient.METHOD_GET, "/v1/health", null, false)
+	return "ok" if answer["ok"] and answer["data"].get("ok", false) else "ng"
+
+
 # ---------------------------------------------------------------- 団の共有
 
 # 団の写しのコードをサーバーに上げる。{ ok, id, error }

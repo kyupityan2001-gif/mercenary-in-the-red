@@ -1617,3 +1617,5 @@ item.ar_antidote_vest.flavor,"毒消しの草を詰めた胴着。汗をかく�
 item.ar_physician_robe.name,"薬師の長衣","Physician's Robe"
 item.ar_physician_robe.flavor,"袖口ごとに薬包を縫い込んだ長衣。旅の薬師が手放したもの。","A robe with medicine packets sewn into every cuff, given up by a wandering physician."
 item.skill.flinch_foe,"狙った傭兵を、次のターン気絶させる（気絶が効かない傭兵・起きたばかりの傭兵には効かない）","Stuns the targeted mercenary for its next turn (not mercenaries immune to Stun or who just woke up)"
+supply.abatis.text_short,"先頭の傭兵は、戦闘の開始時にトゲを得る（その傭兵の★で数が変わる）","The front mercenary gains Thorns at the start of battle (amount depends on that mercenary's ★)"
+supply.tier_table_note,"その傭兵の★（段階）で決まる数字","Numbers set by that mercenary's ★ (rank)"

@@ -1460,3 +1460,5 @@ person.elmar,エルマー,Elmar
 person.kaspar,カスパー,Kaspar
 person.gotthard,ゴットハルト,Gotthard
 person.eckhard,エックハルト,Eckhard
+perk.tier_table_note,"道の特性は ★3 で付き、★4・★5 で強くなる","Path traits arrive at ★3 and grow stronger at ★4 and ★5"
+perk.stat.front_guard,"受けるダメージ −","Damage taken −"

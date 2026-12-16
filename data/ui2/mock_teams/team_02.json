@@ -1,10 +1,10 @@
 {
  "team_name": "ヴェノム団",
- "owner": "（あなた）",
+ "owner": "ヴェノム団",
  "line": "じっくりじわじわ",
- "origin": null,
- "difficulty": null,
- "cleared": "死者の行進を退けた",
+ "origin": "archers",
+ "difficulty": 7,
+ "cleared": "大地を巻く蛇を討った（死者の行進）",
  "source": "スクショから。ヴォルフの3枚とフィリップの2枚だけ、隠れていて読めなかったので推定",
  "strength": "つよい",
  "members": [
@@ -243,5 +243,25 @@
  "code_version": 1,
  "game_version": "T1.4",
  "relics": [],
- "deck_size": 39
+ "deck_size": 39,
+ "supplies": [
+  "origin_archers",
+  "muster_call",
+  "big_cart",
+  "stew_pot",
+  "courier_horse",
+  "muster_writ",
+  "repeater_plan",
+  "cauldron",
+  "spare_tent",
+  "sp_red_mask",
+  "medicine_chest",
+  "layered_shield",
+  "watch_horn",
+  "master_anvil",
+  "company_banner",
+  "capture_rope",
+  "poison_cask",
+  "peddler_pass"
+ ]
 }
