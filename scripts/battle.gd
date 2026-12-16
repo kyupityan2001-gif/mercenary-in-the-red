@@ -17006,8 +17006,80 @@ func _foe_supply_row(info: Dictionary) -> Control:
 	for id in ids:
 		var chip:= Supplies.chip(String(id), 30)
 		chip.name = "FoeSupply_%s" % id
+		# 押すと、相手の備品を3つまとめて、効果つきで見せる
+		chip.gui_input.connect(func(event: InputEvent):
+			if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+				chip.accept_event()
+				_open_foe_supplies(ids))
 		row.add_child(chip)
+	head.mouse_filter = Control.MOUSE_FILTER_STOP
+	head.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			_open_foe_supplies(ids))
 	return row
+
+
+# 相手の備品の一覧（アイコン・名前・格・効果）。どこかを押すと閉じる
+func _open_foe_supplies(ids: Array) -> void:
+	var old:= get_node_or_null("FoeSupplySheet")
+	if old != null:
+		old.queue_free()
+		return
+	_play_sound("draw")
+	var sheet:= ColorRect.new()
+	sheet.name = "FoeSupplySheet"
+	sheet.color = Color(0, 0, 0, 0.55)
+	sheet.z_index = 90
+	sheet.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(sheet)
+	sheet.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed:
+			sheet.queue_free())
+	var panel:= PanelContainer.new()
+	var style:= StyleBoxFlat.new()
+	style.bg_color = Color(0.1, 0.09, 0.08, 0.97)
+	style.border_color = Color(1.0, 0.8, 0.3)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(8)
+	style.set_content_margin_all(16)
+	panel.add_theme_stylebox_override("panel", style)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sheet.add_child(panel)
+	var box:= VBoxContainer.new()
+	box.add_theme_constant_override("separation", 12)
+	panel.add_child(box)
+	var title:= UI.make_label(L.t("battle.ui.foe_supplies"), 20)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	title.add_theme_color_override("font_color", Color(1.0, 0.82, 0.4))
+	box.add_child(title)
+	for id in ids:
+		var row:= HBoxContainer.new()
+		row.add_theme_constant_override("separation", 14)
+		var icon:= Supplies.chip(String(id), 48)
+		icon.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(icon)
+		var words:= VBoxContainer.new()
+		words.add_theme_constant_override("separation", 2)
+		var name_label:= UI.make_label("%s　%s" % [L.t(Supplies.SUPPLIES[id]["name"]), Supplies.grade_label(String(id))], 17)
+		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		name_label.add_theme_color_override("font_color", Supplies.grade_color(String(id)).lightened(0.3))
+		words.add_child(name_label)
+		var text:= UI.make_label(Supplies.text_of(String(id)), 15)
+		text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		text.custom_minimum_size.x = 560
+		words.add_child(text)
+		row.add_child(words)
+		box.add_child(row)
+	var hint:= UI.make_label(L.t("battle.ui.tap_close"), 12)
+	hint.add_theme_color_override("font_color", SUB_COLOR)
+	box.add_child(hint)
+	panel.reset_size()
+	await get_tree().process_frame
+	if is_instance_valid(panel):
+		panel.reset_size()
+		panel.position = (get_viewport_rect().size - panel.size) / 2.0
 
 
 func _supply_row_width() -> float:
@@ -31768,33 +31840,90 @@ func _on_intent_unhovered() -> void:
 
 
 # ---------------------------------------------------------------- 持続の札の置き場（賭け試合・友人戦）
-var lasting_tray: VBoxContainer = null
+# 手札の左（エネルギーの丸の右）に、場に出ている持続の札を、札の絵の小さなアイコンで横に並べる（入りきらなければ上の段へ）。
+# カーソルを乗せると、その札が小さく出る
+var lasting_tray: HFlowContainer = null
+var lasting_peek: Control = null
+const LASTING_ICON:= 40.0
+const LASTING_TRAY_W:= 172.0
 
 
 func _refresh_lasting_tray() -> void:
 	if lasting_tray == null or not is_instance_valid(lasting_tray):
-		lasting_tray = VBoxContainer.new()
+		lasting_tray = HFlowContainer.new()
 		lasting_tray.name = "LastingTray"
-		lasting_tray.add_theme_constant_override("separation", 3)
+		lasting_tray.add_theme_constant_override("h_separation", 4)
+		lasting_tray.add_theme_constant_override("v_separation", 4)
 		lasting_tray.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		lasting_tray.z_index = 20
-		lasting_tray.scale = Vector2(1.35, 1.35)
 		add_child(lasting_tray)
 	for child in lasting_tray.get_children():
 		lasting_tray.remove_child(child)
 		child.queue_free()
 	var count:= 0
 	for merc in mercs:
-		if merc.is_dead() or not merc_views.has(merc):
+		if merc.is_dead():
 			continue
 		for card in lasting_of(merc):
-			var view: CombatantView = merc_views[merc]
-			view.lasting_stats = lasting_stats
-			var chip: PanelContainer = view.call("_make_lasting_chip", card)
-			lasting_tray.add_child(chip)
+			lasting_tray.add_child(_lasting_icon(card, merc))
 			count += 1
 	lasting_tray.visible = count > 0
-	# 手札の左、エネルギーの丸の右（隊列の表の上）
 	var vp:= get_viewport_rect().size
+	var scale_x:= vp.x / 1280.0
+	lasting_tray.custom_minimum_size = Vector2(LASTING_TRAY_W, 0)
+	lasting_tray.size = Vector2(LASTING_TRAY_W, 0)
 	lasting_tray.reset_size()
-	lasting_tray.position = Vector2(206.0 * vp.x / 1280.0, 562.0 * vp.y / 720.0 - lasting_tray.size.y * lasting_tray.scale.y)
+	var rows:= ceili(float(count) / maxf(floorf((LASTING_TRAY_W + 4.0) / (LASTING_ICON + 4.0)), 1.0))
+	var height:= rows * (LASTING_ICON + 4.0)
+	lasting_tray.position = Vector2(206.0 * scale_x, 560.0 * vp.y / 720.0 - height)
+
+
+func _lasting_icon(card: CardData, owner: Merc) -> Control:
+	var icon:= PanelContainer.new()
+	icon.name = "Lasting_" + card.resource_path.get_file().get_basename()
+	icon.custom_minimum_size = Vector2(LASTING_ICON, LASTING_ICON)
+	icon.mouse_filter = Control.MOUSE_FILTER_STOP
+	var style:= StyleBoxFlat.new()
+	style.bg_color = Color(0.16, 0.14, 0.12, 0.95)
+	style.border_color = Color(1.0, 0.8, 0.3)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(5)
+	style.set_content_margin_all(3)
+	icon.add_theme_stylebox_override("panel", style)
+	var art_path:= CardView.art_path(card)
+	if art_path != "":
+		var art:= TextureRect.new()
+		art.texture = load(art_path)
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon.add_child(art)
+	else:
+		var word:= UI.make_label(card.shown_name().left(2), 13)
+		word.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon.add_child(word)
+	icon.mouse_entered.connect(func(): _show_lasting_peek(card, owner, icon))
+	icon.mouse_exited.connect(_hide_lasting_peek)
+	return icon
+
+
+func _show_lasting_peek(card: CardData, owner: Merc, icon: Control) -> void:
+	_hide_lasting_peek()
+	var ratio:= 0.6
+	var small:= CardView.make_small(card, owner.tier, ratio)
+	small.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	small.z_index = 80
+	small.name = "LastingPeek"
+	add_child(small)
+	var size:= CardView.SIZE * ratio
+	var at:= icon.global_position + Vector2(icon.size.x / 2.0 - size.x / 2.0, -size.y - 8.0)
+	at.x = clampf(at.x, 4.0, get_viewport_rect().size.x - size.x - 4.0)
+	at.y = maxf(at.y, 4.0)
+	small.global_position = at
+	lasting_peek = small
+
+
+func _hide_lasting_peek() -> void:
+	if lasting_peek != null and is_instance_valid(lasting_peek):
+		lasting_peek.queue_free()
+	lasting_peek = null
