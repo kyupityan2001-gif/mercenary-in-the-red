@@ -1485,6 +1485,14 @@ func _card_tricks(card: CardData, user: Merc, user_view: CombatantView, results:
 
 		fx.flourish(card, card.motion(), user_view, _card_fx_opts(card, user, results))
 
+	if fx != null and is_instance_valid(fx):
+		var popped:= []
+		for result in results:
+			var view = result.get("view")
+			if view != null and is_instance_valid(view) and view not in popped and view.combatant != null and view.combatant.is_dead():
+				popped.append(view)
+				fx.kill_pop(view, charge_hit_lag / maxf(Effects.speed, 0.01) + 0.1)
+
 
 
 

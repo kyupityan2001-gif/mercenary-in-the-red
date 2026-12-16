@@ -3477,3 +3477,23 @@ func flourish(card: CardData, style: String, user_view, opts: Dictionary) -> voi
 		for k in 8:
 			var way:= Vector2.UP.rotated(TAU * k / 8.0)
 			_add({ "kind": "star", "from": uc, "to": uc + way * 110.0, "size": 11.0, "color": FLOURISH_GOLD, "life": 0.45, "delay": d + t(0.03) })
+
+
+# 倒したときの、気持ちいい止め（どのカードでも）
+func kill_pop(view, delay: float = 0.0) -> void:
+	if not card_fx_on() or view == null or not is_instance_valid(view):
+		return
+	var r:= _rect_of(view)
+	if r.size == Vector2.ZERO:
+		return
+	var c:= r.get_center()
+	var d:= t(delay)
+	_add({ "kind": "ring", "to": c, "radius": 140.0, "color": Color.WHITE, "width": 10.0, "life": 0.35, "delay": d })
+	_add({ "kind": "ring", "to": c, "radius": 190.0, "color": FLOURISH_GOLD, "width": 5.0, "life": 0.5, "delay": d + t(0.05) })
+	_add({ "kind": "glow", "to": c, "radius": maxf(r.size.x, r.size.y) * 0.5, "color": Color(1.0, 0.95, 0.8, 0.45), "life": 0.2, "delay": d })
+	for k in 12:
+		var way:= Vector2.RIGHT.rotated(TAU * k / 12.0 + rng.randf_range(-0.15, 0.15))
+		_add({ "kind": "star", "from": c, "to": c + way * rng.randf_range(110.0, 170.0), "size": 10.0, "color": FLOURISH_GOLD if k % 2 else Color.WHITE,
+			"life": 0.55, "delay": d })
+	_burst("spark", c, Color(1.0, 0.9, 0.6), 14, 150.0, 0.45, d)
+	_shake_at(d, 7.0, 0.16)
