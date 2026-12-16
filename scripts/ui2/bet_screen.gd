@@ -1463,6 +1463,9 @@ func _boons_for_team() -> Array:
 	var team_view:= _current_team()
 	var members: Array = team_view.get("members", [])
 	var mercs: Array = members.map(func(m): return BetData.merc_of(m))
+	# 試合での強さ（右の列と同じ数）
+	for merc in mercs:
+		BetFight.boost(merc, int(team_view.get("difficulty", 0)))
 	var offers: Array = []
 	var i:= 0
 	for boon in BetData.boon_offers():
@@ -1482,9 +1485,34 @@ func _boons_for_team() -> Array:
 			one["target"] = new_name
 		one["targets"] = targets
 		one["keys"] = targets.map(func(j): return UI2.merc_portrait_key(mercs[j]))
+		# 顔はゲームの中の顔（右の列と同じ絵）
+		one["faces"] = targets.map(func(j): return mercs[j])
+		one["was"] = _boon_was_lines(String(one.get("text", "")), targets, mercs)
 		offers.append(one)
 		i += 1
 	return offers
+
+
+# 「装甲 ＋3」のような数の強化なら、元の数と強化後の数（今の試合の最大の値）を下に書く
+const BOON_STATS:= { "装甲": "max_armor", "HP": "max_hp" }
+
+
+func _boon_was_lines(text: String, targets: Array, mercs: Array) -> Array:
+	var found:= RegEx.create_from_string("(装甲|HP)\\s*[＋+]\\s*(\\d+)").search(text)
+	if found == null:
+		return []
+	var stat:= found.get_string(1)
+	var add:= int(found.get_string(2))
+	var lines: Array = []
+	for j in targets:
+		var merc: Merc = mercs[j]
+		var now:= BetData.member_state(int(j), merc.max_hp, merc.max_armor())
+		var before:= int(now[BOON_STATS[stat]])
+		var line:= L.t("ui2.bet.boon_was", { "stat": stat, "a": before, "b": before + add })
+		if targets.size() > 1:
+			line = "%s　%s" % [MercTypes.shown_name(merc.display_name), line]
+		lines.append(line)
+	return lines
 
 
 func _boon_poster(parent: Node, boon: Dictionary, x: float, y: float, w: float, h: float, angle: float, lit: bool) -> Control:
@@ -1494,10 +1522,23 @@ func _boon_poster(parent: Node, boon: Dictionary, x: float, y: float, w: float, 
 	UI2.add(node, tag, w / 2.0 - 50, 30, 100, 28)
 	UI2.add(tag, UI2.label(L.t("ui2.bet.boon_" + kind), 14, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER), 0, 0, 100, 28)
 	UI2.add(node, UI2.label(String(boon.get("title", "")), 26, UI2.INK, HORIZONTAL_ALIGNMENT_CENTER, true), 8, 66, w - 16, 40)
-	_portrait_row(node, boon.get("keys", []).slice(0, 4), w / 2.0, 118, 60, 6)
+	var faces: Array = Array(boon.get("faces", [])).slice(0, 4)
+	if faces.is_empty():
+		_portrait_row(node, boon.get("keys", []).slice(0, 4), w / 2.0, 118, 60, 6)
+	else:
+		var face_x:= w / 2.0 - (faces.size() * 60 + (faces.size() - 1) * 6) / 2.0
+		for merc in faces:
+			UI2.add(node, UI2.merc_face(merc, 60), face_x, 118, 60, 60)
+			face_x += 66
 	var text:= UI2.wrap_label("%s\n%s" % [boon.get("target", ""), boon.get("text", "")], 16, UI2.INK, w - 40)
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	UI2.add(node, text, 20, 214, w - 40, 96)
+	var was: Array = boon.get("was", [])
+	if not was.is_empty():
+		var was_label:= UI2.wrap_label("\n".join(was.slice(0, 4)), 14, UI2.INK_DIM, w - 40)
+		was_label.name = "BoonWas"
+		was_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		UI2.add(node, was_label, 20, 270, w - 40, 70)
 	UI2.add(node, UI2.label(L.t("ui2.bet.boon_only_this"), 12, UI2.INK_DIM, HORIZONTAL_ALIGNMENT_CENTER), 8, h - 40, w - 16, 20)
 	return node
 

@@ -445,3 +445,4 @@ ui2.bonus.stat_armor,装甲,Armor
 ui2.bet.relic_sort_got,手に入れた順,Order found
 ui2.bet.relic_sort_grade,格の高い順,By grade
 ui2.bet.relic_sort_name,名前順,By name
+ui2.bet.boon_was,（{stat} {a} → {b}）,({stat} {a} → {b})
