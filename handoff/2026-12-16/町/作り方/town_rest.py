@@ -53,6 +53,10 @@ def heal():
             d.rectangle((bx+int(w*hp/mx),feet+24,bx+w,feet+32),outline=(120,200,120),width=2)
             c=(mx-hp)*2; tot+=c
             sh((cx,feet+50),'治す',f(26),W,anchor='ma'); p.price(cx,feet+92,c,22,GOLD,anchor='m')
+    bust(p,IM+'herb_woman.png',250,1020,0.5)
+    sh((330,878),'町の医者',f(20,R),DIM)
+    sh((330,910),'「失った血は 1 につき金 2 枚。',f(26),W)
+    sh((330,948),'　骨になっちまった者は、わたしにも治せないよ。」',f(26),W)
     p.band(1340,1740,850,''); sh((1460,858),'全員 治す',f(34),W,anchor='ma'); p.price(1600,860,tot,30,GOLD)
     p.back()
     p.im.convert('RGB').save('/tmp/mk/town/町_治療.png')
