@@ -86,3 +86,8 @@ camp.fit.sell_grade,"{grade}をまとめて売る",Sell all {grade}
 camp.fit.repick,"選び直す",Pick another
 camp.fit.here,"ここに付ける",Fit here
 camp.fit.no_undo,"付けたら外せない",Can't be removed
+map_screen.town.specialty,"名物",Specialty
+map_screen.town.wants,"欲しいもの",Wants
+map_screen.town.sells_high,"高く売れる",sells high
+map_screen.town.specialty_line,"名物: {name} {price}",Specialty: {name} {price}
+map_screen.town.wants_line,"欲しいもの: {names}",Wants: {names}

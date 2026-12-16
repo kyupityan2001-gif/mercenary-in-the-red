@@ -436,11 +436,9 @@ func _build_ui() -> void:
 	top.add_theme_constant_override("separation", 16)
 	root.add_child(top)
 
-	# 上の帯（TopHeader）があるときは、その歯車を使う（二重に出して帯からはみ出さない）
-	if top_header == null:
-		var options_button:= OptionsMenu.make_open_button(hover_sound)
-		options_button.pressed.connect(open_options)
-		top.add_child(options_button)
+	var options_button:= OptionsMenu.make_open_button(hover_sound)
+	options_button.pressed.connect(open_options)
+	top.add_child(options_button)
 	var heading:= UI.make_label(L.t("map_screen.heading", { "place": WorldMap.place_text(), "boss": Calamities.preview_name(WorldMap.contract_of(Run.map["boss"])) }), 24)
 
 	if Run.act == TrueCalamity.ACT:
@@ -858,6 +856,8 @@ func _add_node_button(node: Dictionary) -> void:
 
 		if Consumables.preview_line(node) != "":
 			about += "\n" + Consumables.preview_line(node)
+		if Admin.new_ui():
+			about = "%s\n%s" % [text, "\n".join(town_brief(node))]
 
 	if kind == WorldMap.EVENT and int(node.get("row", -1)) > int(Run.map_pos[0]):
 		var event_hint:= Ev313.map_hint(node, Battle.party)
@@ -1523,6 +1523,11 @@ func _show_node_inner(node: Dictionary) -> void:
 	_clear_info()
 	var kind: String = node["kind"]
 	var near:= WorldMap.can_go(node)
+	# 12/16：町・村の説明は「名物」と「欲しいもの」の2つだけ
+	if kind == WorldMap.TOWN and node.has("trade") and Admin.new_ui():
+		_town_info(node)
+		_add_route_lines(node)
+		return
 	if kind not in WorldMap.COMBAT:
 
 		var shown:= node_lines(node, near)
@@ -2069,3 +2074,63 @@ func _elder_intro() -> void:
 				layer.queue_free()
 				return
 			said.text = UI2.lines(String(lines_left.pop_front())))
+
+
+# 町・村の説明（12/16）：名物（ここで安く買える物）と、欲しいもの（ここが高く買う物）
+static func town_brief(node: Dictionary) -> PackedStringArray:
+	var lines: PackedStringArray = []
+	var local:= Trade.local_good(node)
+	if local != "":
+		lines.append(L.t("map_screen.town.specialty_line", { "name": Trade.good_name(local), "price": Trade.base_price(local) }))
+	var wanted:= town_wants(node)
+	if not wanted.is_empty():
+		lines.append(L.t("map_screen.town.wants_line", { "names": L.t("fitting.sep.dot").join(wanted) }))
+	return lines
+
+
+static func town_wants(node: Dictionary) -> PackedStringArray:
+	var wanted: PackedStringArray = []
+	for id in Trade.wants_of(node):
+		wanted.append(Trade.good_name(id))
+	if node.has("premium"):
+		wanted.append(Market.premium_name(node["premium"]))
+	return wanted
+
+
+func _town_info(node: Dictionary) -> void:
+	var head:= Icons.line(Icons.chip("map_town", WorldMap.kind_name(WorldMap.TOWN), "", 30), Trade.town_name(node), 20)
+	head.name = "TownTitle"
+	info_box.add_child(head)
+	var grid:= GridContainer.new()
+	grid.name = "TownTrade"
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 18)
+	grid.add_theme_constant_override("v_separation", 10)
+	info_box.add_child(grid)
+	var local:= Trade.local_good(node)
+	if local != "":
+		var key:= UI.make_label(L.t("map_screen.town.specialty"), 17)
+		key.add_theme_color_override("font_color", GOLD_COLOR)
+		grid.add_child(key)
+		var value:= HBoxContainer.new()
+		value.add_theme_constant_override("separation", 8)
+		value.add_child(UI.make_label(Trade.good_name(local), 18))
+		value.add_child(Icons.number("gold", L.t("camp.purse"), str(Trade.base_price(local)), "", 18, 16, Color.WHITE))
+		grid.add_child(value)
+	var wanted:= town_wants(node)
+	if not wanted.is_empty():
+		var key:= UI.make_label(L.t("map_screen.town.wants"), 17)
+		key.add_theme_color_override("font_color", GOLD_COLOR)
+		grid.add_child(key)
+		var value:= VBoxContainer.new()
+		value.add_theme_constant_override("separation", 2)
+		var names:= UI.make_label(L.t("fitting.sep.dot").join(wanted), 18)
+		names.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		names.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		names.custom_minimum_size.x = 230
+		value.add_child(names)
+		var note:= UI.make_label(L.t("map_screen.town.sells_high"), 14)
+		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		note.add_theme_color_override("font_color", SUB_COLOR)
+		value.add_child(note)
+		grid.add_child(value)
