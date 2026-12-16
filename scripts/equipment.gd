@@ -73,6 +73,12 @@ const ITEMS:= {
 	"fur_cloak": { "name": "item.fur_cloak.name", "slot": ARMOR, "weight": "light", "quality": FINE, "price": 60, "armor": 16,
 		"immune": ["poison"] },
 
+	# 毒除けの防具：受ける毒を半分に（poison_resist は割合）
+	"ar_herb_leather": { "name": "item.ar_herb_leather.name", "slot": ARMOR, "weight": "light", "quality": COMMON, "grade": "good", "price": 40, "armor": 14,
+		"poison_resist": 50, "flavor": "item.ar_herb_leather.flavor" },
+	"ar_plague_mail": { "name": "item.ar_plague_mail.name", "slot": ARMOR, "weight": "medium", "quality": FINE, "price": 60, "armor": 24, "fatigue": 1,
+		"poison_resist": 50, "flavor": "item.ar_plague_mail.flavor" },
+
 	"studded_leather": { "name": "item.studded_leather.name", "retired": 418, "slot": ARMOR, "weight": "light", "quality": COMMON, "price": 25, "armor": 8, "sturdy": 1 },
 	"scale_armor": { "name": "item.scale_armor.name", "slot": ARMOR, "weight": "medium", "quality": FINE, "price": 70, "armor": 16, "sturdy": 2 },
 	"giant_cuirass": { "name": "item.giant_cuirass.name", "slot": ARMOR, "weight": "heavy", "quality": RELIC, "price": 150, "armor": 20, "sturdy": 3, "late": true,
@@ -1080,6 +1086,8 @@ static func effects(id: String, with_drawback: bool = true) -> PackedStringArray
 static func armor_effects(id: String) -> PackedStringArray:
 	var item: Dictionary = ITEMS[id]
 	var parts: PackedStringArray = []
+	if item.has("poison_resist"):
+		parts.append(L.t("item.armor.poison_resist", { "n": item["poison_resist"] }))
 	if item.has("shatter_block_all"):
 		parts.append(L.t("item.armor.shatter_block_all", { "n": item["shatter_block_all"] }))
 	if item.has("shatter_strength"):

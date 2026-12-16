@@ -932,3 +932,8 @@ enemy.act.watching,"様子を見ている",Sizing things up
 enemy.intent.watching_text,"呼ばれて出てきたばかり。次の番は、何もしない。",Just summoned. Does nothing on its next turn.
 enemy.act.breath,"息を整えている",Catching its breath
 enemy.intent.breath_text,"2ターン続けて攻撃した。この番は攻撃しない。",Attacked 2 turns in a row. Won't attack this turn.
+enemy.trait.poison_resist,"毒に強い: 受ける毒が {n}% 減る（切り捨て）","Poison Resistant: Poison taken −{n}% (rounded down)"
+enemy.trait.guard_cleanse,"守りの手当て: 守る行動のときに、自分の毒を {n}% 消す","Guarded Treatment: when it guards, removes {n}% of its own Poison"
+enemy.trait.guard_cleanse_all,"守りの手当て: 守る行動のときに、自分の毒を全部消す","Guarded Treatment: when it guards, removes all of its own Poison"
+enemy.trait_name.poison_resist,"毒に強い","Poison Resistant"
+enemy.trait_name.guard_cleanse,"守りの手当て","Guarded Treatment"

@@ -230,7 +230,7 @@ const TYPES:= {
 		"name": "enemy.goblin.name", "faction": "greenskin", "tier": 1, "slot": "front", "max_hp": 20,
 		"image": "res://images/goblin.png", "size": Vector2(125, 150),
 		"pattern": [
-			{ "damage": 4, "player_statuses": { "poison": 2 } },
+			{ "damage": 4, "player_statuses": { "poison": 3 } },
 			{ "damage": 5 },
 			{ "damage": 3, "player_statuses": { "weak": 1 } },
 		],
@@ -317,7 +317,7 @@ const TYPES:= {
 		"image": "res://images/gs_wolf_rider.png", "size": Vector2(150, 180),
 		"pattern": [
 			{ "damage": 6, "hits": 2 },
-			{ "damage": 5, "player_statuses": { "poison": 2 } },
+			{ "damage": 5, "player_statuses": { "poison": 3 } },
 			{ "damage": 8, "target_back": true },
 		],
 	},
@@ -337,7 +337,7 @@ const TYPES:= {
 		"pattern": [
 			{ "allies_statuses": { "strength": 1 }, "label": "enemy.gs_shaman.pattern.0.label" },
 			{ "damage": 6, "player_statuses": { "weak": 2 }, "label": "enemy.gs_shaman.pattern.1.label" },
-			{ "player_statuses": { "poison": 3 }, "label": "enemy.gs_shaman.pattern.2.label" },
+			{ "player_statuses": { "poison": 4 }, "label": "enemy.gs_shaman.pattern.2.label" },
 		],
 	},
 	"gs_warchief": {
@@ -396,7 +396,7 @@ const TYPES:= {
 			{ "revive": true },
 			{ "damage": 13, "target_back": true, "armor_shave": true, "player_statuses": { "frail": 2 }, "label": "enemy.ud_acolyte.pattern.1.label" },
 			{ "allies_statuses": { "strength": 1 } },
-			{ "all_statuses": { "poison": 2 } },
+			{ "all_statuses": { "poison": 3 } },
 			{ "damage_all": 6, "label": "enemy.ud_acolyte.pattern.4.label" },
 		],
 	},
@@ -677,7 +677,7 @@ const TYPES:= {
 		"name": "enemy.sp_core.name", "faction": "serpent", "immovable": true, "double_act": true, "tier": 0, "max_hp": 240, "reach": Reach.RANGED, "plain_hp": true, "no_weapon": true,
 		"image": "res://images/sp_core.png", "size": Vector2(220, 264),
 		"pattern": [
-			{ "damage": 12, "hits": 2, "armor_shave": true, "all_statuses": { "frail": 2, "poison": 3 }, "label": "enemy.sp_core.pattern.0.label" },
+			{ "damage": 12, "hits": 2, "armor_shave": true, "all_statuses": { "frail": 2, "poison": 4 }, "label": "enemy.sp_core.pattern.0.label" },
 			{ "windup": true, "block": 20, "label": "enemy.sp_core.pattern.1.label" },
 			{ "damage_all": 16, "label": "enemy.sp_core.pattern.2.label" },
 			{ "damage": 12, "hits": 2, "block": 20, "target_back": true, "label": "enemy.sp_core.pattern.3.label" },
@@ -719,7 +719,7 @@ const TYPES:= {
 		"name": "enemy.gs_wolf_master.name", "faction": "greenskin", "tier": 0, "max_hp": 34, "reach": Reach.RANGED,
 		"image": "res://images/gs_wolf_master.png", "size": Vector2(165, 198),
 		"pattern": [
-			{ "damage": 4, "player_statuses": { "poison": 2 } },
+			{ "damage": 4, "player_statuses": { "poison": 3 } },
 			{ "call": true },
 			{ "allies_statuses": { "strength": 1 } },
 			{ "damage": 5, "target_back": true, "shield_break": true, "label": "enemy.gs_wolf_master.pattern.3.label" },
@@ -900,9 +900,9 @@ const TYPES:= {
 		"traits": { "thorns": 3 },
 		"image": "res://images/giant_spider.png", "size": Vector2(150, 180),
 		"pattern": [
-			{ "damage": 5, "player_statuses": { "poison": 3 } },
+			{ "damage": 5, "player_statuses": { "poison": 4 } },
 			{ "player_statuses": { "weak": 2, "frail": 1 }, "label": "enemy.giant_spider.pattern.1.label" },
-			{ "damage": 7, "player_statuses": { "poison": 2 } },
+			{ "damage": 7, "player_statuses": { "poison": 3 } },
 		],
 	},
 	"dire_wolf": {
@@ -972,7 +972,7 @@ const TYPES:= {
 		"image": "res://images/poacher.png", "size": Vector2(150, 180),
 		"pattern": [
 			{ "damage": 7 },
-			{ "damage": 5, "player_statuses": { "poison": 2 } },
+			{ "damage": 5, "player_statuses": { "poison": 3 } },
 			{ "damage": 6, "target_back": true },
 		],
 	},
@@ -1097,7 +1097,7 @@ const TYPES:= {
 		"name": "enemy.goblin_archer.name", "faction": "greenskin", "tier": 2, "slot": "back", "max_hp": 16, "reach": Reach.RANGED,
 		"image": "res://images/goblin_archer.png", "size": Vector2(125, 150),
 		"pattern": [
-			{ "damage": 4, "target_back": true, "player_statuses": { "poison": 2 } },
+			{ "damage": 4, "target_back": true, "player_statuses": { "poison": 3 } },
 			{ "damage": 5, "target_back": true },
 			{ "block": 4 },
 		],
@@ -1218,7 +1218,7 @@ const TYPES:= {
 		"pattern": [
 
 			{ "tend": 8 },
-			{ "damage": 3, "target_back": true, "player_statuses": { "poison": 3 } },
+			{ "damage": 3, "target_back": true, "player_statuses": { "poison": 4 } },
 			{ "heal_ally": 8 },
 		],
 	},
@@ -1238,7 +1238,7 @@ const TYPES:= {
 		"pattern": [
 			{ "fatigue": 1 },
 			{ "all_statuses": { "frail": 1, "weak": 1 }, "label": "enemy.witch.pattern.1.label" },
-			{ "damage": 6, "player_statuses": { "poison": 3 } },
+			{ "damage": 6, "player_statuses": { "poison": 4 } },
 			{ "heal_ally": 12 },
 		],
 	},
@@ -1384,9 +1384,9 @@ const TYPES:= {
 		"gold_drop": [3, 6],
 		"image": "res://images/poison_blade.png", "size": Vector2(150, 180),
 		"pattern": [
-			{ "damage": 4, "player_statuses": { "poison": 3 } },
+			{ "damage": 4, "player_statuses": { "poison": 4 } },
 			{ "damage": 5 },
-			{ "damage": 3, "target_back": true, "player_statuses": { "poison": 2 } },
+			{ "damage": 3, "target_back": true, "player_statuses": { "poison": 3 } },
 		],
 	},
 	"machete": {
@@ -1467,7 +1467,7 @@ const TYPES:= {
 		"image": "res://images/giant_toad.png", "size": Vector2(130, 156),
 		"pattern": [
 			{ "self_statuses": { "thorns": 3 }, "label": "enemy.giant_toad.pattern.0.label" },
-			{ "damage": 4, "player_statuses": { "poison": 3 } },
+			{ "damage": 4, "player_statuses": { "poison": 4 } },
 			{ "damage": 5 },
 		],
 	},
@@ -1498,7 +1498,7 @@ const TYPES:= {
 		"name": "enemy.toad_lord.name", "faction": "beast", "tier": 3, "slot": "mid", "max_hp": 42, "reach": 2,
 		"image": "res://images/toad_lord.png", "size": Vector2(155, 186),
 		"pattern": [
-			{ "damage_all": 3, "all_statuses": { "poison": 2 }, "label": "enemy.toad_lord.pattern.0.label" },
+			{ "damage_all": 3, "all_statuses": { "poison": 3 }, "label": "enemy.toad_lord.pattern.0.label" },
 			{ "damage": 8, "target_back": true, "label": "enemy.toad_lord.pattern.1.label" },
 			{ "self_statuses": { "thorns": 3 }, "label": "enemy.toad_lord.pattern.2.label" },
 		],
@@ -2382,13 +2382,35 @@ static func front_sturdy(type_id: String) -> int:
 
 
 
+# 毒への備え（敵）：
+# - poison_resist: 受ける毒を n% 減らす（毒に強い）
+# - guard_cleanse: 守る行動（ブロック）のときに、自分の毒を n% 消す（100 で全部）
+const POISON_GUARD:= {
+	# 毒に強い（皮の厚い獣・毒を持つ獣・大柄な緑肌・北の大男・毒使い）
+	"giant_spider": { "poison_resist": 50 }, "giant_toad": { "poison_resist": 50 }, "toad_lord": { "poison_resist": 50 },
+	"bear": { "poison_resist": 50 }, "man_eater": { "poison_resist": 50 }, "resin_boar": { "poison_resist": 50 }, "bison": { "poison_resist": 50 },
+	"orc": { "poison_resist": 50 }, "scrap_orc": { "poison_resist": 50 }, "maul_orc": { "poison_resist": 50 }, "orc_crusher": { "poison_resist": 50 }, "troll": { "poison_resist": 50 },
+	"bearskin": { "poison_resist": 50 }, "huscarl": { "poison_resist": 50 }, "jarl": { "poison_resist": 50 },
+	"poison_blade": { "poison_resist": 50 }, "poacher": { "poison_resist": 50 }, "herb_woman": { "poison_resist": 50 },
+	# 守りながら毒を半分抜く（盾を持つ兵）
+	"shieldbearer": { "guard_cleanse": 50 }, "man_at_arms": { "guard_cleanse": 50 }, "halberdier": { "guard_cleanse": 50 },
+	"shield_warrior": { "guard_cleanse": 50 }, "brigand": { "guard_cleanse": 50 }, "bouncer": { "guard_cleanse": 50 },
+	"bb_soldier": { "guard_cleanse": 50 }, "kg_footman": { "guard_cleanse": 50 }, "squire": { "guard_cleanse": 50 },
+	# 守りながら毒を全部抜く（手当ての心得のある騎士・古参）
+	"knight": { "guard_cleanse": 100 }, "guard": { "guard_cleanse": 100 }, "field_captain": { "guard_cleanse": 100 },
+	"kg_knight": { "guard_cleanse": 100 }, "im_knight": { "guard_cleanse": 100 }, "robber_knight": { "guard_cleanse": 100 }, "bb_veteran": { "guard_cleanse": 100 },
+}
+
+
 static func traits_of(type_id: String) -> Dictionary:
 	var traits: Dictionary = TYPES.get(type_id, {}).get("traits", {})
 	var extra:= front_sturdy(type_id)
-	if extra <= 0:
+	if extra <= 0 and not POISON_GUARD.has(type_id):
 		return traits
 	traits = traits.duplicate()
-	traits["sturdy"] = extra
+	if extra > 0:
+		traits["sturdy"] = extra
+	traits.merge(POISON_GUARD.get(type_id, {}))
 	return traits
 
 
@@ -2471,13 +2493,19 @@ static func describe_traits(traits: Dictionary) -> PackedStringArray:
 		lines.append(L.t("empire.trait.veteran"))
 	if int(traits.get("riposte", 0)) > 0:
 		lines.append(L.t("empire.trait.riposte", { "n": traits["riposte"] }))
+	if int(traits.get("poison_resist", 0)) > 0:
+		lines.append(L.t("enemy.trait.poison_resist", { "n": traits["poison_resist"] }))
+	if int(traits.get("guard_cleanse", 0)) >= 100:
+		lines.append(L.t("enemy.trait.guard_cleanse_all"))
+	elif int(traits.get("guard_cleanse", 0)) > 0:
+		lines.append(L.t("enemy.trait.guard_cleanse", { "n": traits["guard_cleanse"] }))
 	return lines
 
 
 
 static func trait_names(traits: Dictionary) -> PackedStringArray:
 	var names: PackedStringArray = []
-	for key in ["pack", "rise", "regen", "rage", "death", "coward", "drain", "hollow", "bare_rage", "sturdy", "purge_at", "spit_poison", "veteran", "riposte"]:
+	for key in ["pack", "rise", "regen", "rage", "death", "coward", "drain", "hollow", "bare_rage", "sturdy", "purge_at", "spit_poison", "veteran", "riposte", "poison_resist", "guard_cleanse"]:
 		if traits.has(key):
 			names.append(L.t("enemy.trait_name." + key))
 	return names
@@ -2616,7 +2644,7 @@ static func hp_cut(type_id: String) -> int:
 
 static func trait_entries(traits: Dictionary) -> Array:
 	var entries:= []
-	for key in ["sturdy", "pack", "rise", "regen", "rage", "death", "coward", "drain", "hollow", "bare_rage", "purge_at", "spit_poison", "veteran", "riposte"]:
+	for key in ["sturdy", "pack", "rise", "regen", "rage", "death", "coward", "drain", "hollow", "bare_rage", "purge_at", "spit_poison", "veteran", "riposte", "poison_resist", "guard_cleanse"]:
 		if traits.has(key):
 			var line: String = describe_traits({ key: traits[key] })[0]
 			entries.append([key, line.get_slice(": ", 0), line.get_slice(": ", 1)])

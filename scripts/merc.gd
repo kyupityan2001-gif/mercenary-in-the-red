@@ -986,6 +986,11 @@ func unequip_all() -> Array:
 func add_status(id: String, amount: int) -> void:
 	if amount > 0 and is_immune(id):
 		return
+	# 毒除けの防具：受ける毒を減らす（切り捨て。0 になれば付かない）
+	if id == "poison" and amount > 0 and poison_resist_percent() > 0:
+		amount = amount * (100 - poison_resist_percent()) / 100
+		if amount <= 0:
+			return
 
 	if id == "concentration" and amount > 0:
 		amount += perk_stat("focus_plus")
@@ -1038,6 +1043,14 @@ var last_wear:= 0
 
 var gear_form:= 234
 
+
+
+# 装備で受ける毒を減らす割合（重ねても 100 まで）
+func poison_resist_percent() -> int:
+	var total:= 0
+	for gear_id in gear():
+		total += int(Equipment.ITEMS.get(gear_id, {}).get("poison_resist", 0))
+	return mini(total, 100)
 
 
 func is_immune(id: String) -> bool:

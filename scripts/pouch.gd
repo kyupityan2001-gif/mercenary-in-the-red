@@ -34,10 +34,14 @@ const ITEMS:= {
 	"pc_stone": { "grade": Grades.COMMON, "target": ENEMY, "icon": "pouch_stone", "damage": 6, "knock": 2 },
 	"pc_sand": { "grade": Grades.COMMON, "target": ENEMY, "icon": "pouch_sand", "weak": 2 },
 	"pc_liquor": { "grade": Grades.COMMON, "target": ALLY, "icon": "pouch_liquor", "rally": 5 },
+	# 毒消し草：味方 1人の毒を半分（切り上げ）消す
+	"pc_antidote_herb": { "grade": Grades.COMMON, "target": ALLY, "icon": "pouch_antidote_herb", "cure_half": ["poison"] },
 
 	"pc_arrows": { "grade": Grades.GOOD, "target": NONE, "icon": "pouch_arrows", "arrows": 3, "arrows_bow": 4 },
 	"pc_tourniquet": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_tourniquet", "cure": ["bleed"], "resolve": 1 },
 	"pc_poultice": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_poultice", "cure": ["poison"], "heal": 4 },
+	# 傷薬：味方 1人の HP を大きく戻す（戦闘の外でも使える）
+	"pc_salve": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_salve", "heal": 16 },
 	"pc_rivets": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_rivets", "armor_mend": 10 },
 	"pc_whet": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_whet", "armor_break": 1 },
 	"pc_hook": { "grade": Grades.GOOD, "target": ENEMY, "icon": "pouch_hook", "pull": 1 },
@@ -48,6 +52,8 @@ const ITEMS:= {
 	"pc_soot": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_soot", "hide": 1, "rogue_dodge": 1 },
 
 	"pc_salts": { "grade": Grades.FINE, "target": ALLY, "icon": "pouch_salts", "cure_all": 1 },
+	# 解毒薬：味方全員の毒を全部消す
+	"pc_antidote": { "grade": Grades.FINE, "target": NONE, "icon": "pouch_antidote", "cure_poison_all": 1 },
 	"pc_whistle": { "grade": Grades.FINE, "target": NONE, "icon": "pouch_whistle", "draw": 2 },
 	"pc_keg": { "grade": Grades.FINE, "target": ENEMY, "icon": "pouch_keg", "keg": 12 },
 	"pc_net": { "grade": Grades.FINE, "target": ENEMY, "icon": "pouch_net", "bind": 1 },
@@ -428,7 +434,7 @@ static func _item_line(id: String, size: int, stacked: bool = false) -> Control:
 
 
 
-const OUTSIDE_USABLE:= ["pc_bandage", "pc_jerky", "pc_poultice", "pc_holy"]
+const OUTSIDE_USABLE:= ["pc_bandage", "pc_jerky", "pc_poultice", "pc_holy", "pc_salve"]
 
 
 static func usable_outside(id: String) -> bool:

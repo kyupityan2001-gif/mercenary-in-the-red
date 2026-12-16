@@ -8867,6 +8867,7 @@ func _enemy_turn(enemy: Enemy, again: bool = false) -> void:
 	if action.has("block"):
 		enemy.block += _block_amount(enemy, action["block"])
 		messages.append(L.t("battle.msg.guarding", { "display_name": enemy.display_name }))
+		_guard_cleanse(enemy, messages)
 		_play_sound("enemy_block")
 		fx.guard([enemy_view])
 
@@ -12025,6 +12026,18 @@ func _block_amount_core(who: Combatant, base: int, card: CardData = null, steps 
 		return int(settled * _times(steps, L.t("battle.calc.frail"), FRAIL_FACTOR, true, "", "frail"))
 	return settled
 
+
+
+# 守る行動のときに毒を抜く敵（guard_cleanse）
+func _guard_cleanse(enemy: Enemy, messages: Array) -> void:
+	var percent: int = mini(int(enemy.traits.get("guard_cleanse", 0)), 100)
+	var poison: int = enemy.get_status("poison")
+	if percent <= 0 or poison <= 0 or enemy.is_dead():
+		return
+	var removed: int = poison if percent >= 100 else ceili(poison * percent / 100.0)
+	enemy.add_status("poison", -removed)
+	messages.append(L.t("battle.msg.guard_cleanse", { "display_name": enemy.display_name, "n": removed }))
+	_log(L.t("battle.msg.guard_cleanse", { "display_name": enemy.display_name, "n": removed }))
 
 
 func _apply_poison(who: Combatant) -> bool:
@@ -27078,6 +27091,9 @@ func _pouch_apply(id: String, who: Combatant) -> void:
 			merc.hp = mini(merc.hp + merc.healed(int(info["heal"])), merc.max_hp)
 		for status in info.get("cure", []):
 			merc.statuses.erase(status)
+		for status in info.get("cure_half", []):
+			if merc.get_status(status) > 0:
+				merc.add_status(status, -ceili(merc.get_status(status) / 2.0))
 		if info.has("cure_all"):
 			for status in Fittings.BAD_STATUSES + [DAZE, "bleed", "dull", "bind"]:
 				merc.statuses.erase(status)
@@ -27125,6 +27141,9 @@ func _pouch_apply(id: String, who: Combatant) -> void:
 	if info.has("heal_all"):
 		for one in living:
 			one.hp = mini(one.hp + one.healed(int(info["heal_all"])), one.max_hp)
+	if info.has("cure_poison_all"):
+		for one in living:
+			one.statuses.erase("poison")
 	if info.has("dodge_all"):
 		for one in living:
 			one.add_status("dodge", int(info["dodge_all"]))

@@ -176,6 +176,11 @@ func add_status(id: String, amount: int) -> void:
 	if id == "bind" and amount > 0 and bind_proof.is_valid() and bind_proof.call(self):
 		return
 
+	# 毒に強い：受ける毒を減らす（切り捨て。0 なら付かない）
+	if id == "poison" and amount > 0 and int(traits.get("poison_resist", 0)) > 0:
+		amount = amount * (100 - mini(int(traits["poison_resist"]), 100)) / 100
+		if amount <= 0:
+			return
 	if amount > 0 and traits.get("veteran", false) and id in VETERAN_HALF:
 		amount /= 2
 		if amount <= 0:
