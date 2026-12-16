@@ -6975,7 +6975,7 @@ func choice_label(step: String, choice: String) -> String:
 
 
 func choose(merc: Merc, step: String, choice: String) -> void:
-	if step == Paths.PATH and choice == Paths.locked_path(merc, Paths.choices(merc, step)):
+	if step == Paths.PATH and choice in Paths.locked_paths(merc, Paths.choices(merc, step)):
 		return
 	close_choice_detail()
 
@@ -7370,7 +7370,7 @@ func _open_choice(merc: Merc, cancellable: bool) -> void:
 		pick.pressed.connect(choose.bind(merc, step, option))
 		buttons.add_child(pick)
 		# 難しさ 13：道（職の昇進先）の 3つのうち、1つはランダムに選べない（灰色）
-		if step == Paths.PATH and option == Paths.locked_path(merc, options):
+		if step == Paths.PATH and option in Paths.locked_paths(merc, options):
 			pick.disabled = true
 			pick.text = L.t("camp.pick.locked")
 			panel.modulate = Color(0.55, 0.55, 0.55, 1.0)

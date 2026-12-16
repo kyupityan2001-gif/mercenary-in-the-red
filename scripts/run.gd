@@ -508,8 +508,8 @@ static func wage_markup_percent() -> int:
 
 
 static func start_fatigue() -> int:
-	# 難しさ 6 で 2枚（19 も 2枚）
-	return 2 if rule(6) or rule(19) else 0
+	# 難しさ 6 で 2枚、難しさ 19 で 4枚
+	return 4 if rule(19) else (2 if rule(6) else 0)
 
 
 
@@ -567,12 +567,12 @@ static func natural_heal_percent() -> int:
 
 
 
-# 雇う金と町の治療：難しさ 2 で ＋50%、難しさ 5 でさらに ＋50%（合わせて ＋100%）
+# 雇う金と町の治療：難しさ 3 で ＋50%、難しさ 5 でさらに ＋50%（合わせて ＋100%）
 const HARD_HIRE_PERCENT:= 50
 
 
 static func hire_markup_percent() -> int:
-	return HARD_HIRE_PERCENT * (int(rule(2)) + int(rule(5)))
+	return HARD_HIRE_PERCENT * (int(rule(3)) + int(rule(5)))
 
 
 static func hire_markup(cost: int) -> int:
@@ -580,12 +580,12 @@ static func hire_markup(cost: int) -> int:
 	return (cost * (100 + percent) + 99) / 100 if percent > 0 else cost
 
 
-# 難しさ 3：出発のときに連れていける人数
+# 難しさ 2：出発のときに連れていける人数
 const HARD_START_PARTY:= 2
 
 
 static func start_party_cap() -> int:
-	return HARD_START_PARTY if rule(3) else 99
+	return HARD_START_PARTY if rule(2) else 99
 
 
 static func reset() -> void:

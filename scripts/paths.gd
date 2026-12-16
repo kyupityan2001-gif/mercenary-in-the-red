@@ -543,18 +543,25 @@ static func steps_text(next_tier: int, has_path: bool) -> String:
 
 
 
-# 難しさ 13：道（職の昇進先）の選択肢のうち、選べない1つ（傭兵ごとに決めて覚える）。無ければ ""
-static func locked_path(merc: Merc, options: Array) -> String:
-	if not Run.rule(13) or options.size() < 3:
-		return ""
-	var kept:= String(merc.offers.get("path_locked", ""))
-	if kept == "" or kept not in options:
-		kept = String(options.pick_random())
-		merc.offers["path_locked"] = kept
-	return kept
+# 道（職の昇進先）の選べない選択肢：難しさ 3 で 3つのうち 1つ、難しさ 13 で 2つが灰色になる。
+# どれが選べるかは、傭兵ごとに並びを決めて覚える（選び直しても変わらない）
+static func locked_paths(merc: Merc, options: Array) -> Array:
+	var open_count: int = 1 if Run.rule(13) else (2 if Run.rule(3) else options.size())
+	if options.size() <= open_count:
+		return []
+	var order: Array = Array(merc.offers.get("path_order", []))
+	if order.size() != options.size() or not options.all(func(id): return id in order):
+		order = options.duplicate()
+		order.shuffle()
+		merc.offers["path_order"] = order
+	return order.slice(open_count)
 
 
 static func choices(merc: Merc, step: String) -> Array:
+	return _choices(merc, step)
+
+
+static func _choices(merc: Merc, step: String) -> Array:
 	match step:
 		PATH:
 

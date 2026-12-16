@@ -984,4 +984,4 @@ transfer.web.paste_btn,"ここで貼り付け","Paste here"
 transfer.web.prompt_btn,"別の入力欄で貼る","Use another box"
 transfer.web.prompt_text,"引き継ぎコードを長押しして貼り付け、OK を押してください。","Long-press to paste the transfer code, then press OK."
 camp.pick.locked,選べない,Unavailable
-camp.pick.locked_tip,この難しさでは、この道は選べない（3つのうち 1つはランダムで選べない）,This path can't be chosen at this hardship (a random one of the three is unavailable)
+camp.pick.locked_tip,この難しさでは、この道は選べない（難しさ 3 で 3つのうち 2つ、難しさ 13 で 1つしか選べない。選べる道はランダム）,This path can't be chosen at this hardship (only 2 of 3 paths at Hardship 3 and only 1 at Hardship 13; which ones is random)
