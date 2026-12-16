@@ -8602,6 +8602,8 @@ func _refresh_store() -> void:
 		_fill_store_dojo()
 	elif store_tab == "smith":
 		SmithyView.fill(self)
+	elif town_place_ui():
+		ShopView.fill(self, true)
 	else:
 		_fill_store_sell()
 	store_info_box.add_child(store_info)
@@ -8675,7 +8677,7 @@ func _town_place_frame(old_tabs: Control, old_head: Control) -> void:
 	store_info.tooltip_text = ""
 	if store_guide_slot != null and is_instance_valid(store_guide_slot):
 		store_guide_slot.hide()
-	store_bottom.visible = store_tab == "sell"
+	store_bottom.visible = false
 	if store_header != null and is_instance_valid(store_header):
 		store_overlay.get_child(0).add_theme_constant_override("margin_top", 56)
 	var row:= HBoxContainer.new()

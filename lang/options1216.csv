@@ -143,3 +143,9 @@ camp.shop.tag_trade,"交易品",Trade Good
 camp.shop.tag_item,"道具",Item
 camp.shop.tag_pouch,"道具袋",Pouch
 camp.shop.armor_kind,"{weight}の鎧",{weight} Armor
+camp.shop.sell_n,"売る　{n}",Sell  {n}
+camp.shop.wants,"欲しいもの　{what}",Wanted here: {what}
+camp.shop.wanted_line,"欲しいもの　高く売れる",Wanted: sells high
+camp.shop.in_stash,"荷物の中",In the pack
+camp.shop.worn_by,"{name}が付けている",Worn by {name}
+camp.shop.tag_goods,"売り物",Goods

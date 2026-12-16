@@ -16,9 +16,10 @@ const PANEL_W:= 330.0
 const PER_SHELF:= 6
 
 static var picked_key:= ""
+static var pages:= [0, 0, 0]
 
 
-static func fill(camp: Control) -> void:
+static func fill(camp: Control, selling: bool = false) -> void:
 	var view: Vector2 = camp.get_viewport_rect().size
 	var w: float = view.x - 32.0
 	var h: float = maxf(view.y - 150.0, 440.0)
@@ -27,14 +28,17 @@ static func fill(camp: Control) -> void:
 	canvas.custom_minimum_size = Vector2(w, h)
 	canvas.mouse_filter = Control.MOUSE_FILTER_PASS
 	camp.store_box.add_child(canvas)
-	var shelves: Array = _shelves(camp)
+	var shelves: Array = _sell_shelves(camp) if selling else _shelves(camp)
 	var panel:= Control.new()
 	panel.name = "ShopInfo"
 	panel.position = Vector2(w - PANEL_W, 0)
 	panel.size = Vector2(PANEL_W, h - 70)
 	canvas.add_child(panel)
 	var keeper_h:= 64.0
-	_build_keeper(canvas)
+	if selling:
+		_build_wants(canvas)
+	else:
+		_build_keeper(canvas)
 	var area_w: float = w - PANEL_W - 30.0
 	var shelf_h: float = (h - keeper_h - 8.0) / 3.0
 	var all: Array = []
@@ -62,12 +66,22 @@ static func fill(camp: Control) -> void:
 			board.draw_rect(Rect2(0, 8, area_w, 3), Color(0.18, 0.11, 0.06)))
 		canvas.add_child(board)
 		var list: Array = shelves[row]
-		var count: int = mini(list.size(), PER_SHELF + (2 if row == 2 else 0))
+		var per: int = 5 if selling else PER_SHELF + (2 if row == 2 else 0)
+		var page_count: int = maxi(ceili(list.size() / float(per)), 1)
+		var page: int = clampi(int(pages[row]), 0, page_count - 1)
+		var shown: Array = list.slice(page * per, page * per + per)
+		var count: int = shown.size()
+		if page_count > 1:
+			_pager(camp, canvas, row, page, page_count, Vector2(area_w - 120, y + shelf_h * 0.46 + 58))
 		if count == 0:
+			if selling and row == 0 and list.is_empty():
+				var none:= OptionsScreen._text(L.t("sell458.pack_none"), 15, DIM)
+				none.position = Vector2(10, y + shelf_h * 0.46 - 26)
+				canvas.add_child(none)
 			continue
 		var step: float = area_w / maxf(count, 5)
 		for k in count:
-			var entry: Dictionary = list[k]
+			var entry: Dictionary = shown[k]
 			var tile:= _tile(entry, step, shelf_h, show)
 			tile.position = Vector2(step * k, y)
 			canvas.add_child(tile)
@@ -135,10 +149,26 @@ static func _tile(entry: Dictionary, step: float, shelf_h: float, show: Callable
 	if String(entry["tag"]) != "":
 		line.add_child(OptionsScreen._text(String(entry["tag"]), 13, DIM))
 	var price: int = entry["price"]
-	var price_color: Color = DEBT if price > Run.gold else (SALE if entry.get("sale", false) else INK)
-	var money:= Icons.number("gold", L.t("camp.purse"), str(price), "", 16, 15, price_color)
+	var wanted: bool = entry.get("wanted", false)
+	var price_color: Color = GOLD if wanted else (DEBT if price > Run.gold and not entry.has("verb") else (SALE if entry.get("sale", false) else INK))
+	var money:= Icons.number("gold", L.t("camp.purse"), str(price), "", 20 if wanted else 16, 19 if wanted else 15, price_color)
 	money.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	line.add_child(money)
+	if wanted:
+		line.add_child(OptionsScreen._text("▲", 16, GOLD))
+		var halo:= Control.new()
+		halo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		halo.show_behind_parent = true
+		halo.size = Vector2(step, 22)
+		halo.draw.connect(func(): halo.draw_rect(Rect2(step * 0.2, 0, step * 0.6, 22), Color(1, 0.8, 0.35, 0.14)))
+		line.add_child(halo)
+		halo.top_level = false
+	if String(entry.get("worn_by", "")) != "":
+		var by:= OptionsScreen._text(String(entry["worn_by"]), 12, DIM)
+		by.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		by.position = Vector2(0, shelf_h * 0.46 - art_size - 20)
+		by.size = Vector2(step, 16)
+		tile.add_child(by)
 	if not entry["can"]:
 		art.modulate = Color(0.6, 0.6, 0.6)
 	tile.mouse_entered.connect(func(): art.modulate = Color(1.15, 1.1, 0.95) if entry["can"] else Color(0.7, 0.7, 0.7))
@@ -175,6 +205,8 @@ static func _fill_info(camp: Control, panel: Control, entry: Dictionary) -> void
 	var text:= Icons.rich_label(String(entry["text"]), 16, INK, false)
 	text.custom_minimum_size.x = PANEL_W
 	column.add_child(text)
+	if entry.get("wanted", false):
+		column.add_child(OptionsScreen._text(L.t("camp.shop.wanted_line"), 16, GOLD))
 	if String(entry.get("flavor", "")) != "":
 		var flavor:= OptionsScreen._text(String(entry["flavor"]), 14, DIM)
 		flavor.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -182,6 +214,8 @@ static func _fill_info(camp: Control, panel: Control, entry: Dictionary) -> void
 		flavor.max_lines_visible = 2
 		column.add_child(flavor)
 	var who: Array = entry.get("who", [])
+	if String(entry.get("where", "")) != "":
+		who = [[String(entry["where"]), DIM]] + who
 	if not who.is_empty():
 		var line:= Control.new()
 		line.custom_minimum_size = Vector2(PANEL_W, 8)
@@ -200,7 +234,7 @@ static func _fill_info(camp: Control, panel: Control, entry: Dictionary) -> void
 		box.draw_line(Vector2(0, 60), Vector2(PANEL_W, 60), GOLD_LINE, 1.5))
 	panel.add_child(box)
 	var price: int = entry["price"]
-	var verb:= OptionsScreen._link(L.t("camp.shop.buy_n", { "n": price }), 26, INK if entry["can"] else DIM, null)
+	var verb:= OptionsScreen._link(L.t(String(entry.get("verb", "camp.shop.buy_n")), { "n": price }), 26, INK if entry["can"] else DIM, null)
 	verb.name = "ShopBuy"
 	UI.use_title_font(verb)
 	verb.custom_minimum_size = Vector2(PANEL_W, 56)
@@ -208,7 +242,7 @@ static func _fill_info(camp: Control, panel: Control, entry: Dictionary) -> void
 	verb.position = Vector2(0, 3)
 	verb.disabled = not entry["can"]
 	verb.tooltip_text = String(entry.get("why", ""))
-	if price > Run.gold:
+	if price > Run.gold and not entry.has("verb"):
 		verb.add_theme_color_override("font_color", DEBT)
 	verb.pressed.connect(func(): (entry["buy"] as Callable).call())
 	box.add_child(verb)
@@ -368,3 +402,124 @@ static func _gear_who(id: String) -> Array:
 		var text: String = "%s　%s → %s" % [merc.called(), camp_script.gear_value_text(old, key), L.t("camp.buy.short_%s" % key, { "n": Equipment.stat(id, key) })]
 		rows.append([text, GREEN if gain > 0 else DIM])
 	return rows
+
+
+# ---------------------------------------------------------------- 売る
+
+static func _build_wants(canvas: Control) -> void:
+	var town: Dictionary = Market.shop_node()
+	var want: String = Market.premium_name(town.get("premium", "fine"))
+	var line:= OptionsScreen._text(L.t("camp.shop.wants", { "what": want }), 22, GOLD)
+	UI.use_title_font(line)
+	line.position = Vector2(4, 14)
+	canvas.add_child(line)
+
+
+static func _pager(camp: Control, canvas: Control, row: int, page: int, count: int, at: Vector2) -> void:
+	var box:= HBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	box.position = at
+	canvas.add_child(box)
+	var left:= OptionsScreen._link("◀", 16, GOLD, null)
+	left.disabled = page <= 0
+	left.pressed.connect(func():
+		pages[row] = page - 1
+		camp._refresh_store())
+	box.add_child(left)
+	box.add_child(OptionsScreen._text("%d / %d" % [page + 1, count], 15, INK))
+	var right:= OptionsScreen._link("▶", 16, GOLD, null)
+	right.disabled = page >= count - 1
+	right.pressed.connect(func():
+		pages[row] = page + 1
+		camp._refresh_store())
+	box.add_child(right)
+
+
+static func _sell_entry(key: String, name: String, color: Color, price: int, text: String, art: Callable, on_sell: Callable, tag: String = "", wanted: bool = false) -> Dictionary:
+	return { "key": key, "name": name, "color": color, "price": price, "can": true, "text": text, "tag": tag, "art": art,
+		"buy": on_sell, "verb": "camp.shop.sell_n", "wanted": wanted, "kind_line": tag }
+
+
+static func _sell_shelves(camp: Control) -> Array:
+	var after: Callable = camp._refresh_store
+	var party: Array = load("res://scripts/battle.gd").party
+	var gear: Array = []
+	var fits: Array = []
+	var misc: Array = []
+	for i in Run.stash.size():
+		var id: String = Run.stash[i]
+		if Equipment.bound(id):
+			continue
+		var heir_at: int = Heirlooms.stash_index(i)
+		var shown: String = Heirlooms.name_of(heir_at) if heir_at >= 0 else Equipment.item_name(id)
+		var index: int = i
+		var entry:= _sell_entry("sg_%d" % i, shown, Grades.color(Grades.of_item(id)), Repair.stash_sell_price(i), Equipment.short_effect(id).replace("　", " "),
+			_texture_art(Equipment.icon(id)), func():
+				camp.sell(index)
+				after.call(), _gear_tag(id), Market.is_premium(Market.GEAR, id))
+		entry["kind_line"] = "%s　%s" % [Grades.grade_name(Grades.of_item(id)), _gear_kind(id)]
+		entry["power"] = _gear_power(id) if Equipment.ITEMS[id]["slot"] == Equipment.ARMOR else ""
+		entry["where"] = L.t("camp.shop.in_stash")
+		entry["who"] = _gear_who(id)
+		gear.append(entry)
+	for merc: Merc in party:
+		for slot in Equipment.SLOTS:
+			var id: String = merc.slot_item(slot)
+			if id == "" or merc.gear_locked(slot) or Equipment.bound(id):
+				continue
+			var price: int = Repair.merc_sell_price(merc, slot)
+			var shown: String = Heirlooms.merc_label(merc, slot)
+			var who_merc: Merc = merc
+			var which: String = slot
+			var entry:= _sell_entry("sw_%d_%s" % [party.find(merc), slot], shown, Grades.color(Grades.of_item(id)), price, Equipment.short_effect(id).replace("　", " "),
+				_texture_art(Equipment.icon(id)), func():
+					camp.ask_confirm(L.t("camp.sell.worn_ask", { "name": MercTypes.shown_name(who_merc.display_name), "slot": Equipment.slot_name(which) }),
+						[L.t("camp.heir.sell_item", { "item": shown }), L.t("camp.heir.sell_price", { "price": price }), L.t("camp.sold_gone")], L.t("camp.sell.worn_yes"), func():
+							camp.sell_equipped(who_merc, which)
+							after.call()), _gear_tag(id), Market.is_premium(Market.GEAR, id))
+			entry["worn_by"] = merc.called()
+			entry["where"] = L.t("camp.shop.worn_by", { "name": merc.called() })
+			entry["kind_line"] = "%s　%s" % [Grades.grade_name(Grades.of_item(id)), _gear_kind(id)]
+			entry["power"] = _gear_power(id) if slot == Equipment.ARMOR else ""
+			gear.append(entry)
+	for i in Run.fittings.size():
+		var id: String = Run.fittings[i]
+		var index: int = i
+		fits.append(_sell_entry("sf_%d" % i, Fittings.fitting_name(id), Grades.color(Fittings.grade_of(id)), Fittings.sell_price(id), Fittings.fit_text(id),
+			_chip_art(func(size: int): return Fittings.chip(id, size)), func():
+				camp.sell_fitting(index)
+				after.call(), L.t("camp.shop.tag_fitting"), Market.is_premium(Market.FITTING, id)))
+	if camp.merchant_here() and Supplies.has("enemy_head"):
+		misc.append(_sell_entry("head", Supplies.supply_name("enemy_head"), Grades.color(Grades.MASTER), Market.head_price(), Supplies.text_of("enemy_head"),
+			_chip_art(func(size: int): return Supplies.chip("enemy_head", size)), camp.ask_sell_head, L.t("camp.shop.tag_supply")))
+	var town: Dictionary = Market.town()
+	for stack in Trade.stacks():
+		var cargo: Dictionary = stack[0]
+		var good: String = cargo["id"]
+		var wanted: bool = not town.is_empty() and Trade.wants_of(town).has(good)
+		misc.append(_sell_entry("sc_" + good + str(Run.cargo.find(cargo)), L.t("sell458.stack", { "name": Trade.good_name(good), "n": stack[1] }), Trade.COLOR, Trade.sell_price(cargo),
+			Trade.text(good) + "\n" + Trade.origin_line(cargo), _chip_art(func(size: int): return Trade.chip(good, size, cargo)), func():
+				Trade.sell(Run.cargo.find(cargo))
+				after.call(), L.t("camp.shop.tag_trade"), wanted))
+	for stack in Goods.stacks(Run.goods):
+		var good_id: String = stack[0]
+		misc.append(_sell_entry("sgd_" + good_id, L.t("sell458.stack", { "name": Goods.good_name(good_id), "n": stack[1] }), Grades.color(Goods.grade_of(good_id)),
+			Market.sell_price(Market.GOODS, good_id), Market.text_of(Market.GOODS, good_id),
+			_chip_art(func(size: int): return Goods.chip(good_id, size)), func():
+				Goods.sell(Run.goods.find(good_id))
+				after.call(), L.t("camp.shop.tag_goods"), Market.is_premium(Market.GOODS, good_id)))
+	for stack in Consumables.stacks():
+		var item_id: String = stack[0]
+		misc.append(_sell_entry("si_" + item_id, L.t("sell458.stack", { "name": Consumables.item_name(item_id), "n": stack[1] }), Consumables.COLOR,
+			Consumables.sell_price(item_id), Consumables.text(item_id), _chip_art(func(size: int): return Consumables.chip(item_id, size)), func():
+				Consumables.sell(item_id)
+				after.call(), L.t("camp.shop.tag_item")))
+	if camp.shop_here():
+		for i in Run.pouch.size():
+			var pid: String = Run.pouch[i]
+			var index: int = i
+			misc.append(_sell_entry("sp_%d" % i, Pouch.item_name(pid), Grades.color(Pouch.grade(pid)), Pouch.sell_price(pid), Pouch.text(pid),
+				_chip_art(func(size: int): return Pouch.chip(pid, size)), func():
+					Pouch.sell(index)
+					after.call(), L.t("camp.shop.tag_pouch")))
+	return [gear, fits, misc]
