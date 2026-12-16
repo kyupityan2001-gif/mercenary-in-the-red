@@ -232,6 +232,7 @@ func _heading(tag: Panel, text: String, size: int, width: float, y: float) -> vo
 
 
 # 札の説明（領主の支度）。provisions.gd の rewards と costs を1行ずつ。色分けする語は色を変える。
+# もらえる物は、アイコンで見せられるものはすべてアイコンを添える（金・装備・戦功・最大HP・道具袋の品）
 func _lord_text(tag: Panel, offer: Dictionary, width: float) -> void:
 	var info: Dictionary = Provisions.PROVISIONS[offer["id"]]
 	_heading(tag, L.t(info["name"]), 24, width, 8)
@@ -239,7 +240,7 @@ func _lord_text(tag: Panel, offer: Dictionary, width: float) -> void:
 	for line in Provisions.costs(offer):
 		lines.append(_c(RED_INK, line))
 	if info.has("gold"):
-		lines.append(L.t("ui2.lord.gold_line", { "n": _c(GOLD_INK, "＋%d" % int(info["gold"])) }))
+		lines.append(_img(Icons.texture("gold")) + L.t("ui2.lord.gold_line", { "n": _c(GOLD_INK, "＋%d" % int(info["gold"])) }))
 	if offer.has("recruit"):
 		var merc: Merc = offer["recruit"]
 		lines.append(L.t("ui2.lord.recruit", { "name": MercTypes.shown_name(merc.display_name), "job": merc.job_name, "tier": merc.tier }))
@@ -247,21 +248,48 @@ func _lord_text(tag: Panel, offer: Dictionary, width: float) -> void:
 		if not merc.traits.is_empty():
 			lines.append(_c(GRAY_INK, L.t("ui2.lord.traits", { "traits": Traits.names(merc.traits) })))
 	if offer.has("item"):
-		lines.append(L.t("ui2.lord.item", { "name": _c(BLUE_INK, Equipment.item_name(offer["item"])) }))
+		lines.append(_img(Equipment.icon(offer["item"]), 26) + L.t("ui2.lord.item", { "name": _c(BLUE_INK, Equipment.item_name(offer["item"])) }))
 		var effects:= L.t("item.sep.list").join(Equipment.effects(offer["item"]))
 		if effects != "":
 			lines.append(effects)
-	# ほかの行（戦功・最大HP・口利き・道具袋など）はそのまま出す
+	if offer.has("target"):
+		lines.append(_img(Icons.texture("merit")) + L.t("provision.merit", { "name": MercTypes.shown_name(offer["target"].display_name), "job": offer["target"].job_name, "n": info["merit"] }))
+	if info.has("max_hp"):
+		lines.append(_img(Icons.texture("hp")) + L.t("provision.max_hp", { "n": info["max_hp"] }))
+	if info.has("pouch"):
+		var counts:= {}
+		for id in info["pouch"]:
+			counts[id] = int(counts.get(id, 0)) + 1
+		var parts: Array = []
+		for id in counts:
+			parts.append(_img(Icons.texture(String(Pouch.ITEMS.get(String(id), {}).get("icon", id))), 24) + Pouch.item_name(String(id)) + (L.t("provision.pouch_times", { "n": counts[id] }) if int(counts[id]) > 1 else ""))
+		lines.append(L.t("ui2.lord.pouch_line", { "list": "　".join(PackedStringArray(parts)) }))
+	# ほかの行（口利きなど）はそのまま出す
+	var done_keys:= [L.t("provision.gold", { "n": info.get("gold", 0) })]
 	for line in Provisions.rewards(offer):
-		if info.has("gold") and line == L.t("provision.gold", { "n": info["gold"] }):
+		if line in done_keys:
 			continue
-		if offer.has("recruit") or offer.has("item"):
-			if line.begins_with(MercTypes.shown_name(offer["recruit"].display_name) if offer.has("recruit") else Equipment.item_name(offer["item"])):
-				continue
+		if offer.has("recruit") and line.begins_with(MercTypes.shown_name(offer["recruit"].display_name)):
+			continue
+		if offer.has("item") and line.begins_with(Equipment.item_name(offer["item"])):
+			continue
+		if offer.has("target") and line == L.t("provision.merit", { "name": MercTypes.shown_name(offer["target"].display_name), "job": offer["target"].job_name, "n": info["merit"] }):
+			continue
+		if info.has("max_hp") and line == L.t("provision.max_hp", { "n": info["max_hp"] }):
+			continue
+		if info.has("pouch") and line == L.t("provision.pouch", { "list": L.t("item.sep.list").join(PackedStringArray(Provisions._pouch_counts(info["pouch"]))) }):
+			continue
 		lines.append(line)
 	var column:= _column(tag, 54, width)
 	for k in mini(lines.size(), 3):
 		column.add_child(_rich(lines[k], 16 if k == 0 else 14, width - 24))
+
+
+# 文の中に入れる小さなアイコン
+static func _img(texture: Texture2D, size: int = 22) -> String:
+	if texture == null or texture.resource_path == "":
+		return ""
+	return "[img=%dx%d]%s[/img] " % [size, size, texture.resource_path]
 
 
 # 札の説明（頭目の備品）
