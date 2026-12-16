@@ -5,6 +5,8 @@ extends RefCounted
 
 static var _names:= {}
 static var _ready:= false
+# 傭兵の名前 → 絵と説明（出来事の文に名前が出たとき、どの傭兵か分かるように）
+static var _mercs:= {}
 
 const CARD_BG:= Color("#3a2f4a")
 const CURSE_BG:= Color("#5a2626")
@@ -54,6 +56,13 @@ static func add_card(card: CardData) -> void:
 # 出来事の中身（context）にあるカードを覚える
 static func learn_context(context: Dictionary) -> void:
 	_build()
+	_mercs = {}
+	for merc in context.get("party", []):
+		if merc is Merc:
+			_learn_merc(merc)
+	for value in context.values():
+		if value is Merc:
+			_learn_merc(value)
 	for value in context.values():
 		if value is CardData:
 			add_card(value)
@@ -61,11 +70,42 @@ static func learn_context(context: Dictionary) -> void:
 			add_card(load(value) as CardData)
 
 
+static func _learn_merc(merc: Merc) -> void:
+	if merc == null:
+		return
+	var name:= MercTypes.shown_name(merc.display_name)
+	if name == "":
+		return
+	_mercs[name] = { "icon": MercTypes.image_path(merc.type_id, merc.look), "hint": "%s　%s %s" % [name, merc.job_name, "★".repeat(merc.tier)] }
+
+
+static func _with_mercs(text: String, size: int) -> String:
+	if _mercs.is_empty():
+		return text
+	var names: Array = _mercs.keys()
+	# 長い名前から先に（短い名前が長い名前の一部のときに、取り違えない）
+	names.sort_custom(func(a, b): return String(a).length() > String(b).length())
+	var marks:= {}
+	for i in names.size():
+		var name: String = names[i]
+		if not text.contains(name):
+			continue
+		var mark:= "\u0001%d\u0002" % i
+		text = text.replace(name, mark)
+		var info: Dictionary = _mercs[name]
+		var icon:= String(info["icon"])
+		var img:= "[img height=%d]%s[/img]" % [size + 16, icon] if ResourceLoader.exists(icon) else ""
+		marks[mark] = "[hint=%s]%s[u]%s[/u][/hint]" % [String(info["hint"]).replace("]", ""), img, name]
+	for mark in marks:
+		text = text.replace(mark, marks[mark])
+	return text
+
+
 static func bbcode(text: String, size: int = 13, short: bool = false) -> String:
 	_build()
 	var out:= ""
 	var known_seen:= false
-	var rest:= text.replace("[", "［").replace("]", "］")
+	var rest:= _with_mercs(text.replace("[", "［").replace("]", "］"), size)
 	while true:
 		var open:= rest.find("「")
 		if open < 0:
@@ -130,7 +170,7 @@ static func label(text: String, size: int, color: Color, width: float, short: bo
 	rich.scroll_active = false
 	rich.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rich.custom_minimum_size.x = width
-	rich.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rich.mouse_filter = Control.MOUSE_FILTER_PASS
 	rich.set_meta(UI.SMALL_OK, "日誌の書き込み（見本の大きさに合わせる）")
 	rich.add_theme_font_size_override("normal_font_size", size)
 	rich.add_theme_font_size_override("bold_font_size", size)
