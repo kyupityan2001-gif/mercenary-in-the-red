@@ -923,12 +923,17 @@ func _fit_bar(id: String, count: int, fresh: bool, cell: Vector2) -> Control:
 	var name_label:= OptionsScreen._text(Fittings.fitting_name(id), 16, grade_color.lightened(0.2) if Fittings.grade_of(id) != "common" else INK)
 	bar.add_child(name_label)
 	name_label.position = Vector2(44, 5)
+	# 付けられるカードの種類（攻撃・ブロックなど）を印で
+	var marks:= Fittings.fit_row(id, 20)
+	marks.mouse_filter = Control.MOUSE_FILTER_PASS
+	bar.add_child(marks)
+	marks.position = Vector2(184, 6)
 	var effect:= OptionsScreen._text(Fittings.fitting_text(id), 14, INK)
 	effect.clip_text = true
 	effect.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	bar.add_child(effect)
-	effect.position = Vector2(200, 7)
-	effect.size = Vector2(cell.x - 214, 20)
+	effect.position = Vector2(252, 7)
+	effect.size = Vector2(cell.x - 266, 20)
 	bar.gui_input.connect(func(event: InputEvent):
 		if not (event is InputEventMouseButton and event.pressed):
 			return
@@ -983,6 +988,8 @@ func _build_attach(view: Vector2) -> void:
 	_put(head_icon, 40, top + 112, 40, 40)
 	var title:= OptionsScreen._text(Fittings.fitting_name(id), 24, Grades.color(Fittings.grade_of(id)).lightened(0.2))
 	_put(title, 90, top + 108)
+	var title_marks:= Fittings.fit_row(id, 22)
+	_put(title_marks, 100 + title.get_minimum_size().x, top + 114)
 	_put(OptionsScreen._text(Fittings.fitting_text(id), 16, INK), 90, top + 140)
 	var again:= OptionsScreen._link(L.t("camp.fit.repick"), 18, INK, null)
 	again.name = "FitRepick"
