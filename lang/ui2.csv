@@ -535,3 +535,6 @@ ui2.admin.recruit_sim,勧誘1万回,Recruit ×10000
 ui2.tavern.arrival,"団長さん！ とってもひさしぶりだね！ 会えて嬉しい！／ちょうどよかった。最近、あちこちで変なことが起きてるの。\n山から獣とかオークが下りてきたり、野盗が増えたり。／おかげで依頼がいっぱい来てるんだ。\n団長さんなら、いい稼ぎになるよ！／さ、「遠征に出る」を押してみて。","Captain! It's been forever! I'm so glad to see you!／Perfect timing. Strange things have been happening everywhere lately.\nBeasts and orcs coming down from the mountains, more bandits...／So we've got tons of requests coming in.\nYou'd make good money, Captain!／Go on, press ""Head out""."
 ui2.origin.arrival,"団長さんと一緒に行きたいって人たち、ちゃんといるんだよ。／みんな、この酒場の顔なじみ。\n腕はまだまだだけど、いい人たちだから。／気に入った仲間を選んで、いってらっしゃい！ ちゃんと帰ってきてね。","There are people who want to go with you, you know.／They're all regulars here.\nNot very skilled yet, but they're good folks.／Pick the comrades you like, and off you go! Make sure you come back."
 ui2.lord.armor_weight,"{w}鎧・","{w} armor · "
+ui2.friend.sample.gido,"ギードの毒矢隊",Gido's Venom Archers
+ui2.friend.sample.gido_owner,"ギード",Gido
+ui2.friend.sample.gido_hitokoto,"死者の行進も退けた毒と影",Poison and shadow that turned back the Dead March

@@ -8,12 +8,13 @@ const GOSWIN_ID:= "sample_goswin"
 const TAKAYA_ID:= "sample_takaya"
 const HELGE_ID:= "sample_helge"
 const ALPHA_ID:= "sample_alpha_ghost"
+const GIDO_ID:= "sample_gido"
 
 
 # 手で写した団（テスターの遠征の終わりの画面から）。友人戦の見本の相手で、
 # 管理者の「試し用の団を作る」でも、この順に自分の団として作られる。
 static func list() -> Array:
-	return [cursed_blade(), goswin(), takaya(), helge(), alpha_ghost()]
+	return [cursed_blade(), goswin(), takaya(), helge(), alpha_ghost(), gido()]
 
 
 # 弓兵隊・死者の行進・難しさ2（影の射手4人・毒矢使い）。札と仕込みは image_teams.json の通り
@@ -25,6 +26,17 @@ static func helge() -> Dictionary:
 	mercs.append(_merc_auto("shadow_archer", "オットー", "rearguard", "", "shadow_veil", "kings_bow", "hunter_leather"))
 	mercs.append(_merc_auto("shadow_archer", "アルフレート", "unscathed", "", "night_archer", "wp_black_quiver", "monk_robe"))
 	return _team(HELGE_ID, "helge", "archers", 2, mercs)
+
+
+# 弓兵隊・死者の行進・難しさ4（毒矢使い2人・影の射手3人）。札は画面では読めないので、道の札で埋めてある
+static func gido() -> Dictionary:
+	var mercs: Array = []
+	mercs.append(_merc_auto("poisoner", "ギード", "", "", "shadow_veil", "", "hunter_leather", 7))
+	mercs.append(_merc_auto("poisoner", "エルンスト", "head_taker", "", "shadow_veil", "guide_staff", "layered_tunic", 7))
+	mercs.append(_merc_auto("shadow_archer", "エンゲルベルト", "penniless", "", "shadow_veil", "appraiser_dagger", "fur_cloak", 9))
+	mercs.append(_merc_auto("shadow_archer", "ヴェンデル", "", "", "pin_arrow", "wp_black_quiver", "leather_armor", 8))
+	mercs.append(_merc_auto("shadow_archer", "ティーロ", "old_hand", "", "shadow_veil", "poison_quiver", "great_cloak", 8))
+	return _team(GIDO_ID, "gido", "archers", 4, mercs, ["origin_archers"])
 
 
 # 王国の脱走兵・緑肌の大移動・難しさ20（αテストの古い記録から）。
