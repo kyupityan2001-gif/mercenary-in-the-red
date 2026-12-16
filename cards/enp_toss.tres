@@ -8,5 +8,5 @@ card_name = "投げ火薬"
 cost = 1
 reach = 2
 damage = 3
-enemy_statuses = {"burn": 2}
+enemy_statuses = {"burn": 5}
 powder = true

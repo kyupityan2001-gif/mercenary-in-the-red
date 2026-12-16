@@ -1216,3 +1216,4 @@ battle.msg.guard_cleanse,"{display_name}は守りながら毒を {n} 抜いた",
 battle.log.gear_poison_cut,"{name}の毒が {n} 減った（{item}）","{name}'s Poison fell by {n} ({item})"
 battle.intent.cut_by_target,"狙われた傭兵の守りで、{was} → {now}（踏みとどまる・重装・装備などで減る）","Reduced by the target's defenses: {was} → {now} (Stand Fast, Heavy Armor, gear, etc.)"
 battle.ui.tap_close,どこかを押すと閉じる,Tap anywhere to close
+battle.log.keg_ignite,"{name}の火薬樽に火が回った！","The keg on {name} caught fire!"

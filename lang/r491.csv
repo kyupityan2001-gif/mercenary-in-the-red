@@ -28,7 +28,7 @@ r491.kind.vampire.ability,"血を吸う",Bloodsucking
 r491.kind.vampire.ability_text,"攻撃で与えたダメージの 30%、HP が戻る（最大 HP まで）",Recover HP equal to 30% of attack damage dealt (up to max HP)
 r491.kind.wyvern.name,"飛竜の骨",Wyvern Bones
 r491.kind.wyvern.ability,"竜の空",Dragon's Sky
-r491.kind.wyvern.ability_text,"前を狙う攻撃は当たらない。焼きを受けない。団に 1体だけ",Attacks aimed at the front don't hit. Immune to Burn. Only 1 per Company
+r491.kind.wyvern.ability_text,"前を狙う攻撃は当たらない。炎上しない。団に 1体だけ",Attacks aimed at the front don't hit. Immune to Burn. Only 1 per Company
 r491.kind.dead.name,"死者",The Dead
 r491.kind.dead.ability,"もとから死者",Dead Already
 r491.kind.dead.ability_text,"最大 HP ＋10",Max HP +10
@@ -39,9 +39,9 @@ r491.raise.button_swap,"入れ替えて起こす: {name} → {kind} ★{tier}",S
 r491.extra.pack_bite,"ほかの狼の骨1体につき＋{n}ダメージ",+{n} damage per other Wolf Bones
 r491.extra.pack_hunt,"狼の骨全員が、選んだ敵に1回ずつ{n}ダメージ。倒れたら残りは次の敵へ","Every Wolf Bones deals {n} damage once to the chosen enemy. If it falls, the rest go to the next enemy"
 r491.extra.blood_lord,"選んだ敵からHPを{n}吸い取り、骸骨全員に等しく分けて回復",Drain {n} HP from the chosen enemy and split it evenly to heal all Skeletons
-status.burn.name,"焼き",Burn
-status.burn.text,"敵の番の始めに、数字ぶん HP を失う（ブロックと装甲は素通り）。そのあと 1減る。","At the start of the enemy's turn, loses HP equal to the number (passes through Block and Armor). Then it goes down by 1."
-status.short.burn,"焼き: 番の始めに HP を失う",Burn: loses HP at turn start
+status.burn.name,"炎上",Ablaze
+status.burn.text,"敵の番の始めに、数字ぶんの火のダメージを受ける。そのあと 1減る。毒と違って、ブロックと装甲で防げる（その分、付く数字は多め）。炎上している敵に火薬樽が付くと、その場で爆ぜる。","At the start of the enemy turn, takes fire damage equal to the number, then it drops by 1. Unlike Poison, Block and Armor stop it (so it comes in bigger numbers). A keg on an Ablaze foe goes off at once."
+status.short.burn,"炎上: 番の始めに火のダメージ（ブロック・装甲で防げる）。樽はすぐ爆ぜる",Ablaze: fire damage at turn start (Block and Armor stop it); kegs go off at once
 r491.block.swallow,"丸呑みできるのは、ボス・精鋭でない HP 20 以下の先頭の敵だけ",Can only swallow the front enemy if it has 20 HP or less and isn't a Boss or Elite
 r491.block.no_wolves,"狼の骨がいない",No Wolf Bones
 r491.log.howl,"{name} の遠吠え: このターン、骸骨全員の攻撃 ＋{n}",{name}'s Howl: all Skeletons' attacks +{n} this turn
@@ -63,7 +63,7 @@ r491.log.heal,"{name} の HP ＋{n}",{name}'s HP +{n}
 r491.log.bat,"{name} は蝙蝠になった（次の敵の番、受けるダメージは半分）",{name} became a bat (damage taken halved on the next enemy turn)
 r491.log.blood_lord,"{name} が {enemy} から HP を {n} 吸い取り、骸骨に分けた",{name} drained {n} HP from {enemy} and shared it with the Skeletons
 r491.log.regen,"{name} の骨の再生: HP ＋{n}",{name}'s Bone Regeneration: HP +{n}
-r491.log.burn,"{name} は焼きで {n} を失った",{name} lost {n} to Burn
+r491.log.burn,"{name} は炎上で {n} を受けた",{name} lost {n} to Burn
 r491.log.quick,"小鬼の骨のすばしこさで、{n}枚多く引いた","Thanks to the Goblin Bones' nimbleness, drew {n} extra"
 r491.calc.pack,"群れ",Pack
 r491.calc.rage,"怒り",Rage
@@ -129,5 +129,5 @@ card.kb_wyvern_a.name,"骨の翼",Bone Wings
 card.kb_wyvern_b.name,"骨の爪",Bone Claws
 card.kb_wyvern_c.name,"残り火",Embers
 card.kb_wyvern_d.name,"竜の骨の息",Dragon-Bone Breath
-r491.skip.burn_died,"焼きで倒れた",Fell to Burn
+r491.skip.burn_died,"炎上で倒れた",Fell to Burn
 r491.block.beckon,"骸骨にできない敵には使えない",Can't be used on enemies that can't become Skeletons

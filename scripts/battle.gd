@@ -5383,7 +5383,20 @@ func _set_trap(enemy: Enemy, card: CardData, user: Merc) -> void:
 
 
 
+# 炎上している敵に火薬樽が付くと、その場で爆ぜる（樽を付けた時も、樽の付いた敵が炎上した時も）
+func _ignite_kegs() -> void:
+	for enemy in enemies.duplicate():
+		if not enemy.is_dead() and not enemy.barrel.is_empty() and enemy.get_status("burn") > 0:
+			_log(L.t("battle.log.keg_ignite", { "name": enemy.display_name }))
+			_blast(enemy)
+
+
 func _set_barrel(enemy: Enemy, card: CardData, user: Merc) -> void:
+	_set_barrel_inner(enemy, card, user)
+	_ignite_kegs()
+
+
+func _set_barrel_inner(enemy: Enemy, card: CardData, user: Merc) -> void:
 
 	var packing: int = 100 + user.perk_stat("barrel_percent") + Supplies.stat("barrel_percent_bonus")
 	var damage: int = roundi((_work_number(card, user, card.barrel_damage) + user.perk_stat("barrel_damage") + user.gear_stat("barrel_plus")) * packing / 100.0)
@@ -6270,6 +6283,8 @@ func play_card(index: int, target: Enemy = null, ally: Merc = null) -> void:
 		for id in card.enemy_statuses:
 
 			enemy.add_status(id, card.st("enemy_statuses", id, user.card_tier()) + (_poison_bonus(user) + path_behind_poison(card, user, enemy) if id == "poison" else 0) + (card.knock_more if id == "knock" and knock_before > 0 else 0) + (user.perk_stat("knock_bonus") if id == "knock" else 0))
+		if card.enemy_statuses.has("burn"):
+			_ignite_kegs()
 		# 賭け試合のごほうび「毒に鞍替え」：攻撃カードに毒が付く
 		if card.damage > 0 and int(user.boon.get("attack_poison", 0)) > 0 and not enemy.is_dead():
 			enemy.add_status("poison", int(user.boon["attack_poison"]) + _poison_bonus(user))
@@ -6416,6 +6431,8 @@ func play_card(index: int, target: Enemy = null, ally: Merc = null) -> void:
 			enemy.add_status(id, card.st("all_enemy_statuses", id, user.card_tier()))
 			if _view_of(enemy) not in debuffed:
 				debuffed.append(_view_of(enemy))
+	if card.all_enemy_statuses.has("burn"):
+		_ignite_kegs()
 
 	if card.damage > 0:
 		user.statuses.erase("focus")
@@ -26679,6 +26696,7 @@ func _put_keg(enemy: Enemy, user: Merc, damage: int, side: int, keg_name: String
 
 
 	enemy.barrel = { "damage": keg_percent_410(user, work_boosted(damage, bonus)) + cmr_works_plus, "side": keg_percent_410(user, work_boosted(side, bonus)) + cmr_works_plus, "fuse": 0, "owner": user, "card": _spare_card_now(), "name": keg_name, "bonus": bonus }
+	_ignite_kegs()
 
 
 
@@ -31196,7 +31214,10 @@ func _kin_burn_491(who: Combatant) -> bool:
 		return false
 	who.last_blocked = 0
 	who.last_absorbed = 0
-	var lost: int = who.lose_hp(burn)
+	# 炎上は、毒と違ってブロックと装甲で防げる（その代わり、付ける数字は毒より多め）
+	var hp_before:= who.hp
+	who.take_damage(burn)
+	var lost: int = hp_before - who.hp
 	who.add_status("burn", -1)
 	_log(L.t("r491.log.burn", { "name": who.display_name, "n": lost }))
 	if Effects.enabled and fx != null and _view_of(who) != null:
