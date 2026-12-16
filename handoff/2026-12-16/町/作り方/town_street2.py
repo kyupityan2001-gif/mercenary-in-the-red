@@ -7,8 +7,8 @@ def sign(cx,y,ic):
     for x in (cx-54,cx+54): d.line((x,y-24,x,y-6),fill=(70,60,50),width=4)
     d.rounded_rectangle((cx-72,y-8,cx+72,y+112),12,fill=(112,78,46),outline=INK,width=5)
     d.rectangle((cx+34,y,cx+66,y+104),fill=(94,64,38))
-    p.icon(IM+'icons/'+ic+'.png',cx-50,y+2,100)
-for cx,ic,lb in [(330,'tr_ale','酒場'),(640,'pouch_bandage','治療'),(960,'war_purse','店'),(1290,'master_anvil','鍛冶屋'),(1620,'wooden_sword','修練場')]:
+    p.icon(IM+(ic if '/' in ic else 'icons/'+ic)+'.png',cx-50,y+2,100)
+for cx,ic,lb in [(330,'ui/tavern','酒場'),(640,'pouch_bandage','治療'),(960,'war_purse','店'),(1290,'master_anvil','鍛冶屋'),(1620,'wooden_sword','修練場')]:
     sign(cx,650,ic)
     p.sh((cx,786),lb,f(40),W,anchor='ma')
 p.band(1340,1740,950,'出発')
