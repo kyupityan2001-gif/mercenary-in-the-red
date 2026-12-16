@@ -77,12 +77,12 @@ func _build_ui() -> void:
 	# （名簿の紙のすぐ上に、暗い帯で読みやすく）
 	var effect_band:= UI2.panel(Color(0.08, 0.06, 0.05, 0.85), Color(UI2.GOLD, 0.45), 1, 6)
 	effect_band.name = "DifficultyEffectBand"
-	UI2.add(self, effect_band, 32, 414, 868, 56)
+	UI2.add(self, effect_band, 32, 474, 868, 50)
 	level_effect = UI2.label("", 15, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT)
 	level_effect.name = "DifficultyEffect"
 	level_effect.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	level_effect.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	UI2.add(effect_band, level_effect, 14, 4, 840, 48)
+	UI2.add(effect_band, level_effect, 14, 2, 840, 46)
 	# 難しさ 0・1 は、誰向けかを札で（右端）
 	level_audience = PanelContainer.new()
 	level_audience.name = "DifficultyAudience"
@@ -94,8 +94,8 @@ func _build_ui() -> void:
 	level_audience.add_child(level_audience_label)
 	effect_band.add_child(level_audience)
 	# 難しさを変える所は、名簿の紙の上（団の名前の右上）に置く。選ぶと、すぐ上の帯に中身が出るので目を動かさずに済む
-	var lx:= 32.0 + 214.0
-	var ly:= 476.0 + 3.0
+	var lx:= 32.0 + 560.0
+	var ly:= 528.0 + 4.0
 	var level_box:= UI2.panel(Color(0.06, 0.05, 0.04, 0.9), Color(UI2.GOLD, 0.45), 1, 4)
 	level_box.name = "DifficultyBox"
 	level_box.z_index = 5
@@ -359,36 +359,35 @@ func _refresh_icons() -> void:
 			y += 12)
 	var chosen: Dictionary = Origins.ORIGINS[origin]
 	var info:= _screen_info(origin)
-	UI2.add(roster_layer, UI2.label(L.t("ui2.origin.roster"), 13, UI2.INK_DIM), 28, 16, 200, 22)
 	var name_text:= Origins.origin_name(origin) + (L.t("setup.trial_mark") if Origins.is_trial(origin) else "")
 	var name_label:= UI2.label(name_text, 30, UI2.INK, HORIZONTAL_ALIGNMENT_LEFT, true)
 	name_label.name = "OriginName"
 	name_label.clip_text = true
-	UI2.add(roster_layer, name_label, 28, 36, 420, 44)
+	UI2.add(roster_layer, name_label, 28, 12, 420, 44)
 	var summary:= UI2.label(UI.glue(_summary_text(origin, info)), 14, UI2.INK)
 	summary.name = "OriginSummary"
 	summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	summary.max_lines_visible = 2
-	UI2.add(roster_layer, summary, 28, 80, 420, 44)
+	UI2.add(roster_layer, summary, 28, 54, 420, 44)
 	var rule:= _rule_text(origin, info)
 	if rule != "":
 		var band:= UI2.panel(Color(UI2.PARCHMENT_DARK, 0.9))
-		UI2.add(roster_layer, band, 28, 128, 410, 30)
-		UI2.add(roster_layer, UI2.panel(UI2.RED.darkened(0.2)), 28, 128, 4, 30)
+		UI2.add(roster_layer, band, 28, 102, 410, 30)
+		UI2.add(roster_layer, UI2.panel(UI2.RED.darkened(0.2)), 28, 102, 4, 30)
 		var rule_label:= UI2.label(rule, 14, UI2.INK, HORIZONTAL_ALIGNMENT_LEFT, true)
 		rule_label.name = "OriginRule"
 		rule_label.clip_text = true
 		rule_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		rule_label.tooltip_text = UI.glue(Origins.origin_rule(origin))
 		rule_label.mouse_filter = Control.MOUSE_FILTER_PASS
-		UI2.add(roster_layer, rule_label, 42, 128, 392, 30)
+		UI2.add(roster_layer, rule_label, 42, 102, 392, 30)
 	var front: int = Origins.front_party(origin)
 	var gold:= 0 if difficulty >= 9 else int(chosen["gold"])
 	var cap_text:= str(front) if front == chosen["max_party"] else "%d → %d" % [front, mini(front + 2, Run.MAX_PARTY)]
-	UI2.add(roster_layer, UI2.label(L.t("ui2.origin.gold"), 14, UI2.INK), 28, 168, 60, 30)
-	UI2.add(roster_layer, UI2.label(str(gold), 20, UI2.GOLD_DIM, HORIZONTAL_ALIGNMENT_LEFT, true), 80, 164, 60, 34)
-	UI2.add(roster_layer, UI2.label(L.t("ui2.origin.cap"), 14, UI2.INK), 130, 168, 70, 30)
-	UI2.add(roster_layer, UI2.label(cap_text, 18, UI2.INK, HORIZONTAL_ALIGNMENT_LEFT, true), 200, 165, 100, 34)
+	UI2.add(roster_layer, UI2.label(L.t("ui2.origin.gold"), 14, UI2.INK), 28, 142, 60, 30)
+	UI2.add(roster_layer, UI2.label(str(gold), 20, UI2.GOLD_DIM, HORIZONTAL_ALIGNMENT_LEFT, true), 80, 138, 60, 34)
+	UI2.add(roster_layer, UI2.label(L.t("ui2.origin.cap"), 14, UI2.INK), 130, 142, 70, 30)
+	UI2.add(roster_layer, UI2.label(cap_text, 18, UI2.INK, HORIZONTAL_ALIGNMENT_LEFT, true), 200, 139, 100, 34)
 
 	var picking:= Origins.is_pick(origin)
 	var naming:= Origins.is_named_pick(origin)
@@ -461,11 +460,11 @@ func _draw_tiles(tiles: Array) -> void:
 	var area_x:= 470.0
 	var area_w:= roster_layer.size.x - area_x - 16
 	var step:= area_w / tiles.size()
-	var face:= minf(88.0, step - 18)
+	var face:= minf(72.0, step - 18)
 	for i in tiles.size():
 		var tile: Dictionary = tiles[i]
 		var cx:= area_x + step * (i + 0.5)
-		var top:= 40.0 if face >= 80 else 48.0
+		var top:= 44.0
 		# 傭兵の顔は、ゲームの中で使う傭兵の絵（戦闘と同じ絵）から
 		var picture: Control = UI2.merc_face(tile["merc"], face) if tile.get("merc") is Merc else UI2.portrait(String(tile["key"]), face, String(tile["key"]) != "unknown")
 		UI2.add(roster_layer, picture, cx - face / 2, top, face, face)
@@ -508,7 +507,7 @@ func _refresh_level() -> void:
 		level_audience.visible = who != ""
 		level_audience_label.text = who
 		level_audience.reset_size()
-		level_audience.position = Vector2(868 - 12 - level_audience.size.x, (56 - level_audience.size.y) / 2.0)
+		level_audience.position = Vector2(868 - 12 - level_audience.size.x, (50 - level_audience.size.y) / 2.0)
 		level_effect.size.x = 840 - (level_audience.size.x + 16 if who != "" else 0)
 	if level_effect != null:
 		if difficulty <= 0:
