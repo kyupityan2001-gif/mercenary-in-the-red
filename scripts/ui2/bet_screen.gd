@@ -1160,14 +1160,23 @@ func open_ranking(week: String = "this_week") -> void:
 	if Net.enabled() and not Net.ranking_cache.has(week) and not ranking_asked.has(week):
 		ranking_asked[week] = true
 		_fetch_ranking.call_deferred(week)
-	var y:= 114.0
-	for row in rows.slice(0, 8):
-		_rank_row(win, row, y, false)
+	# 上位から（サーバーは 300位まで）。下へスクロールして見る。自分の行は下に固定
+	var mine:= _my_rank_row(rows)
+	var list_h:= 430.0 if not mine.is_empty() else 510.0
+	var scroll:= ScrollContainer.new()
+	scroll.name = "RankScroll"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	UI2.add(win, scroll, 0, 114, 1000, list_h)
+	var holder:= Control.new()
+	holder.name = "RankRows"
+	holder.custom_minimum_size = Vector2(990, rows.size() * 54.0)
+	scroll.add_child(holder)
+	var y:= 0.0
+	for row in rows:
+		_rank_row(holder, row, y, false)
 		y += 54
-	UI2.add(win, UI2.label("⋮", 18, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, y - 4, 1000, 20)
-	var mine:= _my_rank_row()
 	if not mine.is_empty():
-		_rank_row(win, mine, y + 18, true)
+		_rank_row(win, mine, 114 + list_h + 12, true)
 	UI2.add(win, UI2.label(L.t("ui2.bet.rank_click"), 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 640, 1000, 20)
 
 
@@ -1207,7 +1216,7 @@ func open_spare_teams() -> void:
 		UI2.add(card, pick, 350, 18, 118, 40)
 
 
-func _my_rank_row() -> Array:
+func _my_rank_row(rows: Array = []) -> Array:
 	var best:= 0
 	var best_team: Dictionary = {}
 	for one in BetData.teams():
@@ -1218,7 +1227,12 @@ func _my_rank_row() -> Array:
 	if best_team.is_empty():
 		return []
 	var result: Dictionary = best_team["result"]
-	return [42, best_team["name"], L.t("ui2.bet.you"), best_team["origin"], "%d-%d" % [result["w"], result["l"]], best, best_team.get("hitokoto", ""), best_team["id"]]
+	# 自分の順位：自分より稼いだ行の数 ＋1
+	var place:= 1
+	for row in rows:
+		if int(row[5]) > best:
+			place += 1
+	return [place, best_team["name"], L.t("ui2.bet.you"), best_team["origin"], "%d-%d" % [result["w"], result["l"]], best, best_team.get("hitokoto", ""), best_team["id"]]
 
 
 var ranking_asked:= {}
@@ -1229,7 +1243,7 @@ func _fetch_ranking(week: String) -> void:
 		open_ranking(week)
 
 
-func _rank_row(win: Panel, row: Array, y: float, mine: bool) -> void:
+func _rank_row(win: Control, row: Array, y: float, mine: bool) -> void:
 	var panel:= UI2.panel(Color(1, 0.9, 0.7, 0.07) if not mine else Color(0.45, 0.33, 0.1, 0.5), UI2.GOLD if mine else Color(UI2.GOLD, 0.25), 2 if mine else 1, 4)
 	panel.name = "RankRow%d" % int(row[0])
 	UI2.add(win, panel, 20, y, 960, 48)
@@ -1244,14 +1258,24 @@ func _rank_row(win: Panel, row: Array, y: float, mine: bool) -> void:
 	UI2.add(panel, UI2.label(L.t("ui2.bet.wins_losses", { "w": wl[0], "l": wl[1] if wl.size() > 1 else "0" }), 14, UI2.CREAM), 646, 12, 150, 24)
 	UI2.add(panel, UI2.label("%s 金" % _commas(int(row[5])) if L.lang == "ja" else L.t("ui2.bet.gold_n", { "n": _commas(int(row[5])) }), 20, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT), 760, 6, 180, 36)
 	UI2.hit_area(panel, 0, 0, 960, 48, func():
-		var view: Dictionary = BetData.team(String(row[7])) if row.size() > 7 and String(row[7]) != "" else _net_rank_team(row)
-		open_detail(view))
+		if row.size() > 7 and String(row[7]) != "":
+			open_detail(BetData.team(String(row[7])))
+		else:
+			_open_net_rank_team(row))
 
 
-# サーバーのランキングの団：団の写しのコードがあれば、その中身で見せる（無ければ仮の顔ぶれ）
-func _net_rank_team(row: Array) -> Dictionary:
+# サーバーのランキングの団：その団の写しのコードを取り寄せて、その中身で見せる（取れなければ仮の顔ぶれ）
+func _open_net_rank_team(row: Array) -> void:
+	var code:= ""
 	if row.size() > 8 and String(row[8]) != "":
-		var read:= FriendData.read_team(String(row[8]))
+		code = await Net.team_code(String(row[8]))
+	if is_inside_tree():
+		open_detail(_net_rank_team(row, code))
+
+
+func _net_rank_team(row: Array, code: String = "") -> Dictionary:
+	if code != "":
+		var read:= FriendData.read_team(code)
 		if read.get("ok", false):
 			var view: Dictionary = read["team"]
 			var wl:= String(row[4]).split("-")

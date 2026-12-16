@@ -26,7 +26,7 @@ const RATE = {
 };
 const REPORTS_TO_HIDE = 3;
 const TEAMS_PER_PLAYER = 30;
-const RANK_ROWS = 50;
+const RANK_ROWS = 300;
 // 1試合にかかる時間の下限（秒）。これより早く終わった挑戦は、ランキングに出さない
 const MIN_SECONDS_PER_FIGHT = 15;
 
@@ -51,6 +51,9 @@ async function route(request, env) {
   const method = request.method;
   if (method === "POST" && path === "/v1/players") return newPlayer(request, env);
   if (method === "GET" && path === "/v1/ranking") return ranking(url, env);
+  // ランキングの団の中身（団の写しのコード）。押されたときだけ取り寄せる
+  const teamCode = path.match(/^\/v1\/teams\/([0-9a-f-]{36})\/code$/);
+  if (method === "GET" && teamCode) return publicTeamCode(env, teamCode[1]);
   if (method === "GET" && path === "/v1/health") return json({ ok: true, game: LIMITS ? "ok" : "" });
 
   const player = await auth(request, env);
@@ -112,6 +115,12 @@ async function uploadTeam(request, env, player) {
     "INSERT INTO teams (id, player_id, name, owner, hitokoto, game, power, members, code, created, earned) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
   ).bind(id, player.id, info.name, info.owner, info.hitokoto, info.game, info.power, info.members, code, nowSec(), earned).run();
   return json({ id, power: info.power });
+}
+
+async function publicTeamCode(env, id) {
+  const row = await env.DB.prepare("SELECT code FROM teams WHERE id = ? AND deleted = 0 AND hidden = 0").bind(id).first();
+  if (!row) return json({ error: "not_found" }, 404);
+  return json({ code: row.code });
 }
 
 async function myTeams(env, player) {
@@ -207,7 +216,7 @@ async function ranking(url, env) {
   const week = weekKey(date);
   const line = channel(url.searchParams.get("game"));
   const rows = await env.DB.prepare(
-    `SELECT r.owner, r.team_name, r.origin, r.hitokoto, r.gold, r.wins, r.losses, t.code AS code FROM bet_runs r
+    `SELECT r.owner, r.team_name, r.origin, r.hitokoto, r.gold, r.wins, r.losses, t.id AS team_id FROM bet_runs r
      LEFT JOIN teams t ON t.id = r.team_id AND t.deleted = 0 AND t.hidden = 0
      JOIN (SELECT player_id, MAX(gold) AS best FROM bet_runs
            WHERE week = ? AND finished IS NOT NULL AND flagged = 0 AND (? = '' OR ${CHANNEL_SQL("game")} = ?) GROUP BY player_id) b

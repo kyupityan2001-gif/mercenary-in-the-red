@@ -203,6 +203,14 @@ static func bet_finish(run_id: String, wins: int, losses: int, gold: int, retire
 
 
 # ランキングを取り寄せて、ゲームの並びの形（[順位, 団, 団長, 出自, "勝-負", 稼ぎ, ひとこと]）で覚える
+# ランキングの団の写しのコード（押されたときだけ取り寄せる）。取れなければ ""
+static func team_code(team_id: String) -> String:
+	if team_id == "":
+		return ""
+	var answer:= await request(HTTPClient.METHOD_GET, "/v1/teams/%s/code" % team_id, null, false)
+	return String(answer["data"].get("code", "")) if answer["ok"] and answer["data"] is Dictionary else ""
+
+
 static func fetch_ranking(week: String) -> bool:
 	var answer:= await request(HTTPClient.METHOD_GET, "/v1/ranking?week=%s&game=%s" % ["last" if week == "last_week" else "this", Transfer.game_version().uri_encode()], null, false)
 	if not answer["ok"]:
@@ -212,6 +220,6 @@ static func fetch_ranking(week: String) -> bool:
 		if one is Dictionary:
 			rows.append([int(one.get("rank", 0)), String(one.get("team_name", "")), String(one.get("owner", "")), String(one.get("origin", "")),
 				"%d-%d" % [int(one.get("wins", 0)), int(one.get("losses", 0))], int(one.get("gold", 0)), String(one.get("hitokoto", "")),
-				"", String(one.get("code", "") if one.get("code") != null else "")])
+				"", String(one.get("team_id", "") if one.get("team_id") != null else "")])
 	ranking_cache[week] = rows
 	return true
