@@ -80,12 +80,50 @@ for _ in range(26):
     d.ellipse((x-r,y-r*.5,x+r,y+r*.5),fill=(240,196,80,230),outline=(140,100,30,255),width=2)
 pre["★4"]=im.copy(); out["★4"]=dialog(im,"ロッテ","ほらね！！\nわたしの目に狂いはないんだから！","proud")
 # ★5
-im=dim(base,.18).filter(ImageFilter.GaussianBlur(6))
-sp=Image.new('RGBA',(W,H)); ImageDraw.Draw(sp).polygon([(300,-20),(380,-20),(620,640),(60,640)],fill=(255,236,190,80)); im.alpha_composite(sp.filter(ImageFilter.GaussianBlur(30)))
-im.alpha_composite(rays(330,300,(255,200,90),26,80,5))
-im=frame_card(im,"irene",5,"「赤い風」のイレーネ","人間・槍",dict(card=(90,30,24,255),edge=(255,214,110,255),ew=12,cardglow=70,sr=36,star=(255,226,120,255),starglow=60,sub=(255,220,160),name=(255,240,190),nsz=58,nstroke=3))
-im.alpha_composite(particles((255,190,90),120,6,(3,9)))
-d=ImageDraw.Draw(im,'RGBA'); d.text((W-560,40),"── 伝説の傭兵 ──",font=f(34,S),fill=(255,220,150))
+im=dim(base,.16).filter(ImageFilter.GaussianBlur(6))
+# red velvet banners hanging behind
+bn=Image.new('RGBA',(W,H)); bd=ImageDraw.Draw(bn)
+for x in (90,1380):
+    bd.polygon([(x,0),(x+150,0),(x+150,560),(x+75,610),(x,560)],fill=(130,20,28,235),outline=(220,170,70,255))
+    bd.line((x+14,0,x+14,556),fill=(220,170,70,255),width=4); bd.line((x+136,0,x+136,556),fill=(220,170,70,255),width=4)
+    star(bd,x+75,300,34,(240,200,90,255),(110,70,20,255),3)
+im.alpha_composite(bn)
+sp=Image.new('RGBA',(W,H)); ImageDraw.Draw(sp).polygon([(560,-20),(760,-20),(1080,700),(240,700)],fill=(255,236,190,95)); im.alpha_composite(sp.filter(ImageFilter.GaussianBlur(35)))
+im.alpha_composite(rays(660,330,(255,200,90),30,95,5))
+# big ornate card, centered
+cw,chh=480,576; cx=(W-cw)//2; cy=30
+fr=Image.new('RGBA',(W,H)); d=ImageDraw.Draw(fr)
+d.rounded_rectangle((cx-14,cy-14,cx+cw+14,cy+chh+14),24,fill=(70,14,18,255),outline=(255,214,110,255),width=8)
+d.rounded_rectangle((cx,cy,cx+cw,cy+chh),16,fill=(110,26,24,255),outline=(255,236,170,255),width=3)
+for (x,y) in [(cx-14,cy-14),(cx+cw+14,cy-14),(cx-14,cy+chh+14),(cx+cw+14,cy+chh+14)]:
+    d.polygon([(x,y-30),(x+30,y),(x,y+30),(x-30,y)],fill=(255,214,110,255),outline=(110,70,20,255)); d.ellipse((x-9,y-9,x+9,y+9),fill=(190,30,40,255),outline=(110,70,20,255),width=2)
+for (x,y) in [(cx+cw//2,cy-14),(cx+cw//2,cy+chh+14)]:
+    d.polygon([(x-44,y),(x,y-22),(x+44,y),(x,y+22)],fill=(255,214,110,255),outline=(110,70,20,255))
+im.alpha_composite(glow(fr,90,(255,190,80),3)); im.alpha_composite(fr)
+p=Image.open(A+'irene.png').convert('RGBA').resize((cw,chh)); im.alpha_composite(p,(cx,cy))
+# laurel + stars under card
+L=Image.new('RGBA',(W,H)); ld=ImageDraw.Draw(L); sy=cy+chh+62
+for side in (-1,1):
+    for i in range(7):
+        x=W/2+side*(150+i*22); y=sy+4-i*6
+        ld.ellipse((x-14,y-7,x+14,y+7),fill=(230,190,80,255),outline=(110,70,20,255),width=2)
+for k in range(5): star(ld,W/2+(k-2)*58,sy,26,(255,230,130,255),(110,70,20,255),3)
+im.alpha_composite(glow(L,40,(255,210,100),3)); im.alpha_composite(L)
+# ribbon with title above
+d=ImageDraw.Draw(im,'RGBA')
+rx0,rx1,ry=cx-120,cx+cw+120,cy+chh-20
+im.alpha_composite(particles((255,200,100),150,6,(3,9)))
+pet=Image.new('RGBA',(W,H)); pd=ImageDraw.Draw(pet); random.seed(15)
+for _ in range(40):
+    x=random.uniform(0,W); y=random.uniform(0,H-240); r=random.uniform(6,11)
+    pd.ellipse((x-r,y-r*.55,x+r,y+r*.55),fill=(200,30,50,220))
+im.alpha_composite(pet)
+d=ImageDraw.Draw(im,'RGBA')
+d.polygon([(rx0-40,ry+10),(rx0,ry-6),(rx0,ry+56),(rx0-40,ry+40)],fill=(120,16,24,255)); d.polygon([(rx1+40,ry+10),(rx1,ry-6),(rx1,ry+56),(rx1+40,ry+40)],fill=(120,16,24,255))
+d.rectangle((rx0,ry-6,rx1,ry+56),fill=(170,26,36,255),outline=(255,214,110,255),width=3)
+t="「赤い風」のイレーネ"; fn=f(42,S); d.text((W/2-d.textlength(t,font=fn)/2,ry-2),t,font=fn,fill=(255,240,200),stroke_width=2,stroke_fill=(90,20,10))
+t2="── 伝説の傭兵 ──"; d.text((W/2-d.textlength(t2,font=f(30,S))/2,cy+chh+100-10+0),"",font=f(10))
+d.text((1170,40),"伝説の傭兵",font=f(40,S),fill=(255,226,150)); d.text((1170,96),"人間・槍",font=f(26),fill=(240,210,160))
 pre["★5"]=im.copy(); out["★5"]=dialog(im,"ロッテ","う、うそ……本物だ……！\nおやじさん！ おやじさーん！！","surprised")
 # ★6
 im=Image.new('RGBA',(W,H),(6,6,10,255))
