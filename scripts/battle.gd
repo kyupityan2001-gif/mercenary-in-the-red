@@ -1895,12 +1895,18 @@ func _sturdy_of(who: Combatant) -> int:
 		var foe_sturdy:= 0
 		if _ghost_foe(who):
 			var foes:= _ghost_living()
-			foe_sturdy = _foe_stat("sturdy_all") + (_foe_stat("sturdy_front") if not foes.is_empty() and foes[0] == who else 0)
+			var foe_front: bool = not foes.is_empty() and foes[0] == who
+			foe_sturdy = _foe_stat("sturdy_all") + (_foe_stat("sturdy_front") if foe_front else 0)
+			# 道の特性「盾の心得」など（先頭にいるあいだ、1発ごとに受けるダメージ −）も堅牢として数える
+			var shadow:= _ghost_shadow(who)
+			if foe_front and shadow != null:
+				foe_sturdy += shadow.perk_stat("front_guard")
 		return who.sturdy() + int(ghost_sturdy.get(who, 0)) + foe_sturdy
 	if who is Merc:
 		var front: bool = not _living_mercs().is_empty() and _living_mercs()[0] == who
 
-		return who.sturdy() + Supplies.stat("sturdy_all") + (Supplies.stat("sturdy_front") + who.gear_stat("front_sturdy") if front else 0) + _front_guard() + crown_sturdy(who)
+		# 道の特性「盾の心得」（先頭にいるあいだ、1発ごとに受けるダメージ −）も堅牢として数える
+		return who.sturdy() + Supplies.stat("sturdy_all") + (Supplies.stat("sturdy_front") + who.gear_stat("front_sturdy") + who.perk_stat("front_guard") if front else 0) + _front_guard() + crown_sturdy(who)
 	return 0
 
 
@@ -1909,6 +1915,31 @@ func _front_guard() -> int:
 	var living:= _living_mercs()
 	return Notables.stat(living[0], "front_guard") if not living.is_empty() else 0
 
+
+
+# 「先頭で受けるダメージ −」を持つ道の特性の名前（盾の心得など）
+func _front_guard_name(merc: Merc) -> String:
+	for id in merc.all_perks():
+		if int(Perks.PERKS.get(id, {}).get("front_guard", 0)) > 0:
+			return L.t(Perks.PERKS[id]["name"])
+	return L.t("cv.sturdy", { "sturdy": "" }).strip_edges()
+
+
+# 相手の団の堅牢の内訳（備品・道の特性・仕込みなど）
+func ghost_sturdy_sources(enemy: Enemy) -> String:
+	var parts: PackedStringArray = []
+	if enemy.sturdy() > 0:
+		parts.append("%s %d" % [enemy.display_name, enemy.sturdy()])
+	if int(ghost_sturdy.get(enemy, 0)) > 0:
+		parts.append("%s %d" % [L.t("battle.calc.fitting"), int(ghost_sturdy[enemy])])
+	var foes:= _ghost_living()
+	var front: bool = not foes.is_empty() and foes[0] == enemy
+	var shadow:= _ghost_shadow(enemy)
+	if front and shadow != null and shadow.perk_stat("front_guard") > 0:
+		parts.append("%s %d" % [_front_guard_name(shadow), shadow.perk_stat("front_guard")])
+	if _foe_stat("sturdy_all") + (_foe_stat("sturdy_front") if front else 0) > 0:
+		parts.append("%s %d" % [L.t("ui2.ghost.supply_short"), _foe_stat("sturdy_all") + (_foe_stat("sturdy_front") if front else 0)])
+	return L.t("battle.sep.comma").join(parts)
 
 
 func sturdy_sources(merc: Merc) -> String:
@@ -1921,6 +1952,8 @@ func sturdy_sources(merc: Merc) -> String:
 	var front: bool = not _living_mercs().is_empty() and _living_mercs()[0] == merc
 	if _front_guard() > 0:
 		parts.append("%s %d" % [L.t(Notables.NOTABLES[_living_mercs()[0].notable]["power"]), _front_guard()])
+	if front and merc.perk_stat("front_guard") > 0:
+		parts.append("%s %d" % [_front_guard_name(merc), merc.perk_stat("front_guard")])
 	if front and merc.gear_stat("front_sturdy") > 0:
 		parts.append(L.t("battle.calc.front_sturdy", { "item_name": Equipment.item_name(merc.gear_with("front_sturdy")), "gear_stat": merc.gear_stat("front_sturdy") }))
 	if crown_sturdy(merc) > 0:
@@ -10092,8 +10125,6 @@ func _attack_damage_core(attacker: Combatant, target: Combatant, base: int, vuln
 			shared_out = int(amount * share_guardian.gear_stat("guard_share") / 100.0)
 			amount -= shared_out
 
-	if attacker is Enemy and target is Merc and _living_mercs().find(target) == 0:
-		amount -= target.perk_stat("front_guard")
 
 	if attacker is Enemy and target is Merc and _necro_castle_on(target):
 		amount += _plus(steps, L.t("r487.calc.castle"), -DeadBand.GIANT_CASTLE_CUT, true)
@@ -18913,6 +18944,10 @@ func _refresh_ui() -> void:
 	for i in enemies.size():
 
 		enemy_views[i].sturdy = enemies[i].sturdy() if enemies[i].bonus_sturdy > 0 and not enemies[i].traits.has("sturdy") else 0
+		# 相手の団：堅牢（盾の心得・備品・仕込みなど）を自分の団と同じ印で出す
+		if _ghost_foe(enemies[i]) and not enemies[i].is_dead():
+			enemy_views[i].sturdy = _sturdy_of(enemies[i])
+			enemy_views[i].sturdy_text = ghost_sturdy_sources(enemies[i])
 
 		enemy_views[i].turn_now = turn_number
 		enemy_views[i].snipe_name = MercTypes.shown_name(_snipe_target(enemies[i]).display_name) if _snipe_target(enemies[i]) != null else ""

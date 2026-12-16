@@ -422,3 +422,4 @@ ui2.net.error.broken,団の写しが壊れています,The company copy is broke
 ui2.net.error.ng_word,名前かひとことに使えない言葉があります,The name or comment has words that can't be used
 ui2.net.error.too_many,貼れる団の数がいっぱいです,You've posted too many companies
 ui2.net.error.auth,サーバーに受け付けてもらえませんでした,The server didn't accept us
+ui2.ghost.supply_short,相手の備品,Opponent supplies
