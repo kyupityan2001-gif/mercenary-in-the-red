@@ -173,11 +173,12 @@ def gear(c):
     if c.get("noarmor"): return "","",""
     lv=max(1,st-HEAVY.get(job,1))
     if st>=5 and job=="盾": lv=5
-    body="" if c.get("hasarmor") else body_armor(lv)
+    body="" if c.get("hasarmor") else c.get("gearbody",body_armor(lv))
     hl=lv if job in ("盾","槍") else max(1,lv-1)
-    helm="" if c.get("hat") or c.get("nohelm") else helmet(hl)
+    helm="" if c.get("hat") or c.get("nohelm") else c.get("gearhelm",helmet(hl))
     sh=""
     if job=="盾" or (job=="槍" and st>=4): sh=shield_lv(st,c.get("body","#3a5a8a"))
+    if "gearshield" in c: sh=c["gearshield"]
     return body,helm,sh
 _build=build
 def build(c):

@@ -1,8 +1,9 @@
 import sys; sys.path.insert(0,'/tmp/races')
 from gen import *
+from v4 import V4
 R=[]  # (star, key, name, sub, cfg)
 def add(st,k,n,sub,**c):
-    c['star']=st; c['job']=sub.split('・')[-1]; R.append((st,k,n,sub,c))
+    c['star']=st; c['job']=sub.split('・')[-1]; c.update(V4.get(k,{})); R.append((st,k,n,sub,c))
 # ★6
 add(6,"vil","負け知らずのヴィルフリート","人間・剣",noarmor=True,skin="old",hair="long",hairback="long",hc="#ece8e0",hc2="#ece8e0",beard="long",brow="thick",bc="#ece8e0",eyes="narrow",mouth="none",fx=["wrinkle","scar"],body="#5a463a",torso=V("#8a7a64")+belt("#2a1e16",296)+'<path d="M70 286 C66 300 72 312 84 312 C96 312 100 300 96 286 Z" fill="#7a5a3a"/>',wep="sword",face2=beard("droop","#ece8e0"))
 add(6,"ilsa","「鱗の手」イルザ","人間・魔法",noarmor=True,skin="pale",hair="long",hairback="long",hc="#17171d",eyes="gold",mouth="smile",brow="angry",body="#1e3434",torso=V("#0e1c1c")+'<path d="M150 252 L150 340" stroke="#8ff0d8" stroke-width="3"/><path d="M80 240 C76 280 74 310 76 340 M220 240 C224 280 226 310 224 340" fill="none" stroke="#8ff0d8" stroke-width="3"/>',face2='<path d="M126 100 L150 88 L174 100" fill="none" stroke="#8ff0d8" stroke-width="4"/><path d="M150 76 l8 12 -8 12 -8 -12z" fill="#8ff0d8" stroke-width="2"/>',wep="",lhand=False,post='<circle cx="232" cy="268" r="34" fill="#8ff0d8" opacity=".35" stroke="none"/>'+hand(232,272,"#ece2dc",13)+'<g fill="#8ff0d8" stroke-width="1.5"><path d="M226 268 l5 -4 5 4 -5 4z"/><path d="M234 278 l5 -4 5 4 -5 4z"/></g>'+hand(70,296,"#3a2a3a"))
