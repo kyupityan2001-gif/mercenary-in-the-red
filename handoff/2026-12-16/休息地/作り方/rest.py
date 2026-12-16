@@ -13,7 +13,7 @@ def rest(hover=1,chosen=None,left=2,out='/tmp/mk/rest/休息地.png'):
        (I+'rest_mend.png','手入れ','並か良品の装備 1つを上質に',None)]
     sh((1740,300),f'あと {left}',f(30),GOLD,anchor='ra')
     for i,(ic,nm,txt,no) in enumerate(C):
-        cx=560+(i%3)*400; y=330+(i//3)*290
+        cx=560+(i%3)*400; y=330+(i//3)*310
         if i==hover: p.glow((cx-90,y-10,cx+90,y+120),(255,200,90,120),18)
         m=Image.open(ic).convert('RGBA').resize((110,110),Image.LANCZOS)
         if no or i==chosen:
@@ -32,6 +32,11 @@ def rest(hover=1,chosen=None,left=2,out='/tmp/mk/rest/休息地.png'):
         else: sh((cx,y+186),txt,f(23,R),DIM if (no or i==chosen) else W,anchor='ma')
         if no: sh((cx,y+222),no,f(21,R),RED,anchor='ma')
         if i==chosen: sh((cx,y+222),'選んだ',f(21),GOLD,anchor='ma')
+    sep=Image.new('RGBA',p.im.size,(0,0,0,0)); sd=ImageDraw.Draw(sep)
+    for x in (760,1160):
+        for y0,y1 in ((340,600),(650,910)): sd.line((x,y0,x,y1),fill=(226,184,84,110),width=2)
+    for x0,x1 in ((390,730),(790,1130),(1190,1530)): sd.line((x0,624,x1,624),fill=(226,184,84,110),width=2)
+    p.im.alpha_composite(sep)
     p.band(1340,1740,950,'出発')
     p.im.convert('RGB').save(out)
 rest()
