@@ -1290,17 +1290,24 @@ func _add_fame_line(box: VBoxContainer) -> void:
 
 
 
-func open_rules() -> void:
-	if difficulty <= 1:
-		return
-	var box:= _open_popup("RulesPopup", L.t("setup.rules_title", { "level": difficulty }), "")
+# 難しさ level で足される決まりと、それまでに足された決まり（すべて効く）の文
+static func rules_text(level: int) -> String:
+	if level <= 0:
+		return L.t("setup.standard") + "\n" + L.t("setup.rules_none")
 	var lines: PackedStringArray = []
 	lines.append(L.t("setup.rules_this"))
-	lines.append(L.t("setup.rules_line", { "level": difficulty, "rule": L.t(Run.DIFFICULTY_RULES[difficulty]) }))
-	lines.append(L.t("setup.rules_before"))
-	for number in range(difficulty - 1, 0, -1):
-		lines.append(L.t("setup.rules_line", { "level": number, "rule": L.t(Run.DIFFICULTY_RULES[number]) }))
-	var list:= UI.make_label("\n".join(lines), 15)
+	lines.append(L.t("setup.rules_line", { "level": level, "rule": L.t(Run.DIFFICULTY_RULES[level]) }))
+	if level > 1:
+		lines.append("")
+		lines.append(L.t("setup.rules_before"))
+		for number in range(level - 1, 0, -1):
+			lines.append(L.t("setup.rules_line", { "level": number, "rule": L.t(Run.DIFFICULTY_RULES[number]) }))
+	return "\n".join(lines)
+
+
+func open_rules() -> void:
+	var box:= _open_popup("RulesPopup", L.t("setup.rules_title", { "level": difficulty }), "")
+	var list:= UI.make_label(rules_text(difficulty), 15)
 	list.name = "RulesList"
 	list.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	list.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

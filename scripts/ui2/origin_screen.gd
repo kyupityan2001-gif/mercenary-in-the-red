@@ -77,6 +77,12 @@ func _build_ui() -> void:
 	var level_box:= UI2.panel(Color(0.06, 0.05, 0.04, 0.9), Color(UI2.GOLD, 0.35), 1, 3)
 	UI2.add(self, level_box, list_x, 600, list_w, 36)
 	UI2.add(self, UI2.label(L.t("ui2.origin.hardship"), 16, UI2.CREAM_DIM), list_x + 14, 602, 120, 32)
+	# 難しさの中身：この段階で足されるものと、それまでの積み重ね
+	var hardship_rules:= UI2.button(L.t("ui2.origin.hardship_rules"), "ghost", 13)
+	hardship_rules.name = "HardshipRules"
+	hardship_rules.tooltip_text = L.t("ui2.origin.hardship_rules_tip")
+	hardship_rules.pressed.connect(open_rules)
+	UI2.add(self, hardship_rules, list_x + 96, 604, 120, 28)
 	lower_button = UI2.button("◀", "ghost", 16)
 	lower_button.name = "LowerDifficulty"
 	lower_button.pressed.connect(change_difficulty.bind(-1))
@@ -445,7 +451,7 @@ func _refresh_level() -> void:
 	raise_button.disabled = difficulty >= Records.selectable_difficulty()
 	var milestone: bool = Run.is_milestone(difficulty)
 	level_label.add_theme_color_override("font_color", Run.MILESTONE_COLORS[Run.MILESTONES[difficulty]].lightened(0.15) if milestone else UI2.GOLD_TEXT)
-	level_label.tooltip_text = L.t("setup.standard") if difficulty == 0 else L.t("setup.added_rule_tip", { "level": difficulty, "rule": L.t(Run.DIFFICULTY_RULES[difficulty]) })
+	level_label.tooltip_text = rules_text(difficulty)
 	if difficulty <= Records.FREE_DIFFICULTY:
 		level_label.tooltip_text = L.t("setup.audience.%d" % difficulty) + "\n" + level_label.tooltip_text
 
