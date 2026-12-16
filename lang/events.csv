@@ -363,7 +363,7 @@ event.fx.hp_percent_up,"{who}の HP が、最大 HP の {n}% 回復する","{who
 event.fx.stay,"{who}は残る","{who} stays"
 event.fx.change_calamity,"最後の敵が「{name}」に変わる。先鋒・中ボスも、その災いのものになる","The final enemy becomes ""{name}"" (the Vanguard, Warlord and final boss all switch to that Calamity)"
 event.fx.revive_any,"倒れた仲間 1人","1 fallen comrade"
-event.fx.revive,"{who}が骸骨になって団に戻る。最大 HP は 7割、日当 0。毒を受けないが、治せず、育たない","{who} rejoins the company as a skeleton (70% max HP. No wage, immune to Poison, can't be healed, can't grow)"
+event.fx.revive,"{who}が骸骨になって団に戻る。最大 HP は 70%、日当 0。毒を受けないが、治せず、育たない","{who} rejoins the company as a skeleton (70% max HP. No wage, immune to Poison, can't be healed, can't grow)"
 event.fx.tier_gold,"金 ＋{n}（餞別の返礼）","Gold +{n} (a parting gift in return)"
 event.fx.drifter,"{name} {stars} {about}が加わる（日当 {wage}）","{name} {stars} {about} joins (wage {wage})"
 event.note.max_hp_cut,"{name}の最大 HP が 4 減った。","{name}'s max HP dropped by 4."

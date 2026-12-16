@@ -75,7 +75,7 @@ dead470.camp.done_infuse_none,"{name}には、強くできるカードが無か�
 dead470.camp.done_forge,"{name}を鍛えた（★{tier}）。",Tempered {name} (★{tier}).
 dead470.camp.fit_pair,"{card}に{fitting}",{fitting} on {card}
 merc.kin.necromancer.name,"ネクロマンサー",Necromancer
-merc.kin.necromancer.text,"脆い: 最大 HP 7割・生まれつきの装甲 0","Fragile: max HP 70%, natural Armor 0"
+merc.kin.necromancer.text,"脆い: 最大 HP 70%・生まれつきの装甲 0","Fragile: max HP 70%, natural Armor 0"
 technique.necro_dark_pact.name,"冥い契り",Dark Pact
 technique.necro_dark_pact.summary,"骸骨を崩すたびに引く（魂で強くなる）",Draw each time a Skeleton crumbles (grows with Souls)
 technique.necro_dark_pact.flavor,"崩れた骨の数だけ、次の手が見える。","For every crumbled bone, the next move comes into view."

@@ -25,7 +25,7 @@ r491.kind.wraith.ability,"すり抜ける体",Incorporeal
 r491.kind.wraith.ability_text,"受けるダメージ −2。ブロックは付かない",Damage taken −2. Can't gain Block
 r491.kind.vampire.name,"吸血鬼の骨",Vampire Bones
 r491.kind.vampire.ability,"血を吸う",Bloodsucking
-r491.kind.vampire.ability_text,"攻撃で与えたダメージの 3割、HP が戻る（最大 HP まで）",Recover HP equal to 30% of attack damage dealt (up to max HP)
+r491.kind.vampire.ability_text,"攻撃で与えたダメージの 30%、HP が戻る（最大 HP まで）",Recover HP equal to 30% of attack damage dealt (up to max HP)
 r491.kind.wyvern.name,"飛竜の骨",Wyvern Bones
 r491.kind.wyvern.ability,"竜の空",Dragon's Sky
 r491.kind.wyvern.ability_text,"前を狙う攻撃は当たらない。焼きを受けない。団に 1体だけ",Attacks aimed at the front don't hit. Immune to Burn. Only 1 per Company

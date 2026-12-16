@@ -3592,7 +3592,7 @@ func ghost_damage(enemy: Enemy, shadow: Merc, card: CardData) -> int:
 func ghost_block(enemy: Enemy, shadow: Merc, card: CardData, all: bool) -> int:
 	var base: int = card.block_all if all else maxi(maxi(card.block, card.block_self), card.block_front)
 	var amount: int = shadow.card_value(card, base)
-	# 条件つきの守り（「仲間がHP3割以下なら＋14」など）。狙う相手のいらない条件だけ、ここで確かめる
+	# 条件つきの守り（「仲間がHP30%以下なら＋14」など）。狙う相手のいらない条件だけ、ここで確かめる
 	if card.cond != "" and card.cond not in CardData.TARGET_CONDS and card.cond != "behind" and ghost_cond_met(card, enemy):
 		if card.cond_block > 0:
 			amount += shadow.card_value(card, card.cond_block)

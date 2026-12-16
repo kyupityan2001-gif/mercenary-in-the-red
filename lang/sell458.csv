@@ -14,7 +14,7 @@ sell458.pack_none,"売れる物は無い",Nothing to sell
 sell458.worn_none,"外して売れる装備は無い",No gear to take off and sell
 sell458.info.plain,"売値 {price}",Sell price {price}
 sell458.info.premium,"高価買取: ふつうの売値 {base} の 1.5倍 → {price}",Premium buy: 1.5× the usual price {base} → {price}
-sell458.info.camp,"野営なので町の 6割: {price}（町なら {town}）",60% of town price at camp: {price} (in town {town})
+sell458.info.camp,"野営なので町の 60%: {price}（町なら {town}）",60% of town price at camp: {price} (in town {town})
 sell458.touch_again,"もう一度押すと売る",Press again to sell
-sell458.hint.camp,"野営では町の 6割。仕込みは「仕込み」の札で売る。","At camp, 60% of town price. Sell Fittings from the ""Fitting"" tile."
+sell458.hint.camp,"野営では町の 60%。仕込みは「仕込み」の札で売る。","At camp, 60% of town price. Sell Fittings from the ""Fitting"" tile."
 sell458.hint.merchant,"連戦の商人は町の値段で買う（高価買取は無い）。",The gauntlet merchant buys at town prices (no premium buys).

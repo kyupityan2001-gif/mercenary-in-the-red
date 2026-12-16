@@ -39,7 +39,7 @@ notable.nina.lines.fall,……顔を、見られちまった,...They saw my face
 notable.benno.title,七本指の,Seven-Fingers
 notable.benno.power,盗み癖,Sticky Fingers
 notable.benno.power_text,"強み: 団にいるあいだ、戦闘に勝つと、契約金とは別に契約金の 20% を持って来る。町に入るたび、店の品を 1つ、ただで持って来る（いちばん安い物）
-弱み: 手癖が悪い。町に入るたび、団の金の 1割が消える","Strength: While in the Company, each battle won he brings back 20% of the Pay on top of the Pay. Each time you enter a town, he brings back 1 item from the shop for free (the cheapest)\nWeakness: Light-fingered. Each time you enter a town, 10% of the Company's gold vanishes"
+弱み: 手癖が悪い。町に入るたび、団の金の 10%が消える","Strength: While in the Company, each battle won he brings back 20% of the Pay on top of the Pay. Each time you enter a town, he brings back 1 item from the shop for free (the cheapest)\nWeakness: Light-fingered. Each time you enter a town, 10% of the Company's gold vanishes"
 notable.benno.about,指が 1本足りないのは、昔しくじったから。それでも、ほかの誰より手が早い。,One finger short from a job gone wrong long ago. Still quicker with his hands than anyone.
 notable.benno.condition,どの町でも,Any town
 notable.benno.hint,財布の軽くなる酒場があるらしい,There's said to be a tavern where purses get lighter

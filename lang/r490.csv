@@ -72,11 +72,11 @@ card.tech_necro_last_cry_4.extra,"骸骨1体の札を全部、コストなしで
 card.tech_necro_last_cry_5.name,"最期の叫び",Last Cry
 card.tech_necro_last_cry_5.extra,"骸骨1体の札を全部、コストなしで1回ずつ使ってから、その骸骨を崩す。使った札1枚につき魂＋1","Play all of 1 Skeleton's cards once each at no cost, then crumble it. Souls +1 per card played"
 card.tech_necro_bone_bullet_3.name,"骨の弾丸",Bone Bullet
-card.tech_necro_bone_bullet_3.extra,"崩した骸骨の最大HPの5割ぶんダメージ（屍兵なら10）",Damage equal to 50% of the crumbled Skeleton's max HP (10 for a Corpse Soldier)
+card.tech_necro_bone_bullet_3.extra,"崩した骸骨の最大HPの50%ぶんダメージ（屍兵なら10）",Damage equal to 50% of the crumbled Skeleton's max HP (10 for a Corpse Soldier)
 card.tech_necro_bone_bullet_4.name,"骨の弾丸",Bone Bullet
-card.tech_necro_bone_bullet_4.extra,"崩した骸骨の最大HPの6割ぶんダメージ（屍兵なら10）",Damage equal to 60% of the crumbled Skeleton's max HP (10 for a Corpse Soldier)
+card.tech_necro_bone_bullet_4.extra,"崩した骸骨の最大HPの60%ぶんダメージ（屍兵なら10）",Damage equal to 60% of the crumbled Skeleton's max HP (10 for a Corpse Soldier)
 card.tech_necro_bone_bullet_5.name,"骨の弾丸",Bone Bullet
-card.tech_necro_bone_bullet_5.extra,"崩した骸骨の最大HPの7割ぶんダメージ。後ろの敵にも半分",Damage equal to 70% of the crumbled Skeleton's max HP. Half to the enemy behind too
+card.tech_necro_bone_bullet_5.extra,"崩した骸骨の最大HPの70%ぶんダメージ。後ろの敵にも半分",Damage equal to 70% of the crumbled Skeleton's max HP. Half to the enemy behind too
 card.tech_necro_reaper_scythe_3.name,"死神の鎌",Reaper's Scythe
 card.tech_necro_reaper_scythe_3.extra,"HPが半分以下の敵には2倍、4分の1以下なら3倍。これで倒した敵1体につき魂＋2","×2 vs enemies at half HP or less, ×3 at a quarter or less. Souls +2 per enemy killed by this"
 card.tech_necro_reaper_scythe_4.name,"死神の鎌",Reaper's Scythe
@@ -86,7 +86,7 @@ card.tech_necro_reaper_scythe_5.extra,"HPが半分以下の敵には2倍、4分�
 card.tech_necro_death_chain_3.name,"死の連鎖",Chain of Death
 card.tech_necro_death_chain_3.extra,"ネクロマンサーか骸骨がとどめを刺すたびに、その一撃のダメージの半分が次の敵へ跳ぶ","Each time the Necromancer or a Skeleton lands a finishing blow, half that blow's damage leaps to the next enemy"
 card.tech_necro_death_chain_4.name,"死の連鎖",Chain of Death
-card.tech_necro_death_chain_4.extra,"ネクロマンサーか骸骨がとどめを刺すたびに、その一撃のダメージの7割が次の敵へ跳ぶ","Each time the Necromancer or a Skeleton lands a finishing blow, 70% of that blow's damage leaps to the next enemy"
+card.tech_necro_death_chain_4.extra,"ネクロマンサーか骸骨がとどめを刺すたびに、その一撃のダメージの70%が次の敵へ跳ぶ","Each time the Necromancer or a Skeleton lands a finishing blow, 70% of that blow's damage leaps to the next enemy"
 card.tech_necro_death_chain_5.name,"死の連鎖",Chain of Death
 card.tech_necro_death_chain_5.extra,"ネクロマンサーか骸骨がとどめを刺すたびに、その一撃のダメージの全部が次の敵へ跳ぶ","Each time the Necromancer or a Skeleton lands a finishing blow, all of that blow's damage leaps to the next enemy"
 card.tech_necro_hades_avatar_3.name,"冥府の化身",Avatar of the Underworld
