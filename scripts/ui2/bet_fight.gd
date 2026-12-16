@@ -81,10 +81,12 @@ static func quit_challenge(host: Node) -> void:
 		return
 	end_live()
 	BattleSeed.fixed_seed = 0
-	var result:= BetData.close_run()
-	BetData.last_line = L.t("ui2.bet.line_quit", { "w": result["w"], "l": result["l"], "gold": result["gold"] })
+	# 挑戦のリザルトを出してから終える（リザルトの「控え室へ」で挑戦を閉じる）
+	BetData.run()["quit"] = true
+	BetData.run()["phase"] = "done"
+	BetData.save()
 	if host.has_method("show_page") and String(host.get_script().resource_path).ends_with("bet_screen.gd"):
-		host.call("show_page", "lounge")
+		host.call("show_page", "result")
 		return
 	SaveGame.erase()
 	BattleSeed.clear()
@@ -272,6 +274,7 @@ static func finish(battle: Node, won: bool, info: Dictionary) -> void:
 		BetData.last_line = L.t("ui2.friend.line_won" if won else "ui2.friend.line_lost")
 	else:
 		end_live()
+		_log_fight(battle, won, info)
 		# 休んだ傭兵がいたときは、団の顔ぶれの順に戻す（休んだ傭兵は前のまま）
 		var fighting: Array = BetData.run().get("fighting", [])
 		if not fighting.is_empty() and fighting.size() == states.size():
@@ -313,6 +316,29 @@ static func finish(battle: Node, won: bool, info: Dictionary) -> void:
 	band.position = Vector2((battle.get_viewport_rect().size.x - band.size.x) / 2.0, 150.0)
 	await battle.get_tree().create_timer(1.6).timeout
 	SceneSwap.go(battle.get_tree(), UI2.FRIEND_SCENE if info.get("friend", false) else UI2.BET_SCENE)
+
+
+# 挑戦のリザルト用に、この試合の記録を残す（相手・勝ち負け・手番・配当・傭兵ごとの与えた／受けたダメージなど）
+static func _log_fight(battle: Node, won: bool, info: Dictionary) -> void:
+	if not BetData.in_run():
+		return
+	var mercs:= {}
+	var all: Dictionary = Tally.data().get("mercs", {})
+	# 自分の団の傭兵だけ（相手の団の傭兵は数えない）
+	var mine: Array = []
+	for merc in battle.get("start_order") if battle.get("start_order") is Array else []:
+		if merc is Merc:
+			mine.append(merc.display_name)
+	for key in all:
+		if not mine.is_empty() and key not in mine:
+			continue
+		var one: Dictionary = all[key]
+		mercs[String(one.get("called", key))] = { "dealt": int(one.get("dealt", 0)), "kills": int(one.get("kills", 0)),
+			"taken": int(one.get("taken", 0)), "guard": int(one.get("guard", 0)), "type_id": String(one.get("type_id", "")) }
+	var log: Array = BetData.run().get("log", [])
+	log.append({ "n": log.size() + 1, "team": String(info.get("team", "")), "won": won, "turns": int(battle.get("turn_number")) if battle.get("turn_number") != null else 0,
+		"pay": int(info.get("pay", 0)) if won else 0, "forfeit": bool(battle.get("escaped")) if battle.get("escaped") != null else false, "mercs": mercs })
+	BetData.run()["log"] = log
 
 
 # 結果を記録して、受付嬢の台詞を用意する

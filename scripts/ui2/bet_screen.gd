@@ -1729,9 +1729,12 @@ func _build_result() -> void:
 	var w:= BetData.wins()
 	var l:= BetData.losses()
 	var gold:= int(BetData.run().get("earned", 0))
-	UI2.add(board, UI2.label(L.t("ui2.bet.result_body", { "w": w, "l": l, "gold": gold }), 30, UI2.INK, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 120, 906, 60)
-	UI2.record_dots(board, 213, 220, BetData.run().get("results", []), int(BetData.cfg("win_cap", 12)), 40.0, 13.0)
+	UI2.add(board, UI2.label(L.t("ui2.bet.result_body", { "w": w, "l": l, "gold": gold }), 26, UI2.INK, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 62, 906, 40)
+	UI2.record_dots(board, 213, 104, BetData.run().get("results", []), int(BetData.cfg("win_cap", 12)), 40.0, 13.0)
+	_result_details(board)
 	var line:= L.t("ui2.bet.line_result_win") if w >= int(BetData.cfg("win_cap", 12)) else L.t("ui2.bet.line_result_end", { "w": w, "l": l, "gold": gold })
+	if BetData.run().get("quit", false):
+		line = L.t("ui2.bet.line_quit", { "w": w, "l": l, "gold": gold })
 	_receptionist_and_line(line)
 	_record_band()
 	_own_column(L.t("ui2.bet.my_team"), [])
@@ -1741,6 +1744,69 @@ func _build_result() -> void:
 		BetData.close_run()
 		show_page("lounge"))
 	UI2.add(stage, back, 948 + 18, 640, 280, 50)
+
+
+# リザルトの中身：左に試合ごとの記録（相手・勝ち負け・手番・配当）、右に傭兵ごとの合計（与えた・受けた・倒した・防いだ）
+func _result_details(board: Control) -> void:
+	var log: Array = BetData.run().get("log", [])
+	var left:= UI2.panel(Color(0, 0, 0, 0.06), Color(UI2.INK_DIM, 0.4), 1, 6)
+	UI2.add(board, left, 16, 150, 430, 268)
+	UI2.add(left, UI2.label(L.t("ui2.bet.res_fights"), 15, UI2.INK, HORIZONTAL_ALIGNMENT_LEFT, true), 10, 4, 300, 22)
+	var scroll:= ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	UI2.add(left, scroll, 6, 30, 418, 232)
+	var rows:= VBoxContainer.new()
+	rows.add_theme_constant_override("separation", 2)
+	rows.custom_minimum_size.x = 404
+	scroll.add_child(rows)
+	if log.is_empty():
+		rows.add_child(UI2.label(L.t("ui2.bet.res_none"), 13, UI2.INK_DIM))
+	for one in log:
+		var row:= HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		var mark:= UI2.label(L.t("ui2.bet.res_win") if one.get("won", false) else L.t("ui2.bet.res_lose"), 14, Color("#2f6b3a") if one.get("won", false) else Color("#a8322a"), HORIZONTAL_ALIGNMENT_CENTER, true)
+		mark.custom_minimum_size.x = 34
+		var n:= UI2.label("%d" % int(one.get("n", 0)), 13, UI2.INK_DIM, HORIZONTAL_ALIGNMENT_RIGHT)
+		n.custom_minimum_size.x = 22
+		var name_label:= UI2.label(String(one.get("team", "")), 14, UI2.INK)
+		name_label.custom_minimum_size.x = 190
+		name_label.clip_text = true
+		var turns:= UI2.label(L.t("ui2.bet.res_turns", { "n": int(one.get("turns", 0)) }), 13, UI2.INK_DIM)
+		turns.custom_minimum_size.x = 64
+		var pay:= UI2.label("+%d" % int(one.get("pay", 0)) if int(one.get("pay", 0)) > 0 else "—", 14, Color("#8a6a1a"), HORIZONTAL_ALIGNMENT_RIGHT)
+		pay.custom_minimum_size.x = 50
+		for part in [n, mark, name_label, turns, pay]:
+			row.add_child(part)
+		rows.add_child(row)
+	# 傭兵ごとの合計
+	var totals:= {}
+	for one in log:
+		var mercs: Dictionary = one.get("mercs", {})
+		for key in mercs:
+			var t: Dictionary = totals.get(key, { "dealt": 0, "taken": 0, "kills": 0, "guard": 0, "type_id": mercs[key].get("type_id", "") })
+			for stat in ["dealt", "taken", "kills", "guard"]:
+				t[stat] = int(t[stat]) + int(mercs[key].get(stat, 0))
+			totals[key] = t
+	var right:= UI2.panel(Color(0, 0, 0, 0.06), Color(UI2.INK_DIM, 0.4), 1, 6)
+	UI2.add(board, right, 460, 150, 430, 268)
+	UI2.add(right, UI2.label(L.t("ui2.bet.res_mercs"), 15, UI2.INK, HORIZONTAL_ALIGNMENT_LEFT, true), 10, 4, 200, 22)
+	var heads:= L.t("ui2.bet.res_cols").split("|")
+	var col_x:= [190, 250, 310, 370]
+	for i in heads.size():
+		UI2.add(right, UI2.label(heads[i], 12, UI2.INK_DIM, HORIZONTAL_ALIGNMENT_RIGHT), col_x[i] - 10, 8, 56, 18)
+	var names: Array = totals.keys()
+	names.sort_custom(func(a, b): return int(totals[a]["dealt"]) > int(totals[b]["dealt"]))
+	var y:= 32.0
+	for i in names.size():
+		var t: Dictionary = totals[names[i]]
+		var top:= i == 0 and int(t["dealt"]) > 0
+		UI2.add(right, UI2.label(("★ " if top else "") + MercTypes.shown_name(String(names[i])), 14, Color("#8a6a1a") if top else UI2.INK, HORIZONTAL_ALIGNMENT_LEFT, top), 12, y, 170, 22)
+		var values:= [t["dealt"], t["taken"], t["kills"], t["guard"]]
+		for k in values.size():
+			UI2.add(right, UI2.label(str(int(values[k])), 14, UI2.INK, HORIZONTAL_ALIGNMENT_RIGHT), col_x[k] - 10, y, 56, 22)
+		y += 26.0
+	if names.is_empty():
+		UI2.add(right, UI2.label(L.t("ui2.bet.res_none"), 13, UI2.INK_DIM), 12, 34, 300, 20)
 
 
 # ================================================================ 小窓・管理者用

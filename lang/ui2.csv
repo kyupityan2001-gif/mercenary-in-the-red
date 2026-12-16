@@ -451,3 +451,10 @@ ui2.bet.my_earned,稼ぎ {n}金,Earned {n}g
 ui2.bet.boon_calc,ごほうび,Boon
 ui2.bet.line_quit,挑戦はここまでね。{w}勝{l}敗、稼ぎは {gold}金。また来てね。,"That’s the end of this run: {w}W {l}L, {gold}g earned. Come again."
 ui2.bet.rank_player,プレイヤー：{name},Player: {name}
+ui2.bet.res_fights,試合ごとの記録,Each fight
+ui2.bet.res_mercs,傭兵ごとの合計,Totals per mercenary
+ui2.bet.res_cols,与えた|受けた|倒した|防いだ,Dealt|Taken|Kills|Blocked
+ui2.bet.res_win,勝ち,Win
+ui2.bet.res_lose,負け,Loss
+ui2.bet.res_turns,{n}手番,{n} turns
+ui2.bet.res_none,（記録がない）,(no record)
