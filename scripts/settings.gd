@@ -243,30 +243,58 @@ static func apply() -> void:
 
 
 # 画面の形とゲームの大きさ。形は、横長なら高さ720、縦長なら幅1280を基にして、ウィンドウの中にその形で収める（余りは黒い帯）
+static var _view_busy:= false
+static var _view_queued:= false
+
+
+# 窓の大きさが変わった時は、次のフレームに1度だけ直す（直すと大きさの合図がまた出て、呼び合いが止まらなくなるのを防ぐ）
+static func _on_view_resized() -> void:
+	if _view_busy or _view_queued:
+		return
+	_view_queued = true
+	(func():
+		_view_queued = false
+		apply_view()).call_deferred()
+
+
 static func apply_view() -> void:
 	if DisplayServer.get_name() == "headless" or script_run:
 		return
+	if _view_busy:
+		return
+	_view_busy = true
+	_apply_view_inner()
+	_view_busy = false
+
+
+static func _apply_view_inner() -> void:
 	var tree:= Engine.get_main_loop() as SceneTree
 	if tree == null:
 		return
 	var root:= tree.root
-	root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT if light_mode else Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	var mode:= Window.CONTENT_SCALE_MODE_VIEWPORT if light_mode else Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	if root.content_scale_mode != mode:
+		root.content_scale_mode = mode
 	OS.low_processor_usage_mode = light_mode
 	Engine.max_fps = 30 if light_mode else 0
 	var ratio: float = SCREEN_SHAPES[clampi(screen_shape, 0, SCREEN_SHAPES.size() - 1)]
-	root.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
+	var stretch:= Window.CONTENT_SCALE_STRETCH_FRACTIONAL
 	# ブラウザ版の解像度：その大きさ（画素）の枠に出す。窓のほうが小さいときは、縮めて入れる
 	var web_want: Vector2i = WINDOW_SIZES[clampi(web_size, 0, WINDOW_SIZES.size() - 1)] if OS.has_feature("web") else Vector2i.ZERO
 	if OS.has_feature("web") and not _view_hooked:
 		_view_hooked = true
-		root.size_changed.connect(apply_view)
+		root.size_changed.connect(_on_view_resized)
 	if web_want != Vector2i.ZERO and ratio <= 0.0:
 		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
 		root.content_scale_size = web_want
 		if root.size.x >= web_want.x and root.size.y >= web_want.y:
-			root.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_INTEGER
+			stretch = Window.CONTENT_SCALE_STRETCH_INTEGER
+		if root.content_scale_stretch != stretch:
+			root.content_scale_stretch = stretch
 		root.content_scale_factor = web_want.x / 1280.0 * game_scale / 100.0
 		return
+	if root.content_scale_stretch != stretch:
+		root.content_scale_stretch = stretch
 	if ratio <= 0.0:
 		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
 		root.content_scale_size = Vector2i(1280, 720)
