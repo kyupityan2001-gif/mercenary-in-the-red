@@ -933,6 +933,11 @@ func _fit_bar(id: String, count: int, fresh: bool, cell: Vector2) -> Control:
 		if not (event is InputEventMouseButton and event.pressed):
 			return
 		if event.button_index == MOUSE_BUTTON_LEFT:
+			# ダブルクリックで、そのまま付ける画面へ
+			if event.double_click:
+				picked_fit = id
+				show_mode("attach")
+				return
 			picked_fit = "" if picked_fit == id else id
 			Sfx.play("tab")
 			rebuild()
