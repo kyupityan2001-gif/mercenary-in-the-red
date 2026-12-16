@@ -148,3 +148,12 @@ static func label(text: String, size: int, color: Color, width: float, short: bo
 	rich.text = bbcode(text, size, short)
 	rich.tooltip_text = text
 	return rich
+
+
+# 文の中に、使えないカード（呪い・悪夢など）の名前があるか
+static func mentions_curse(text: String) -> bool:
+	_build()
+	for name in _names:
+		if _names[name].get("kind", "") == "card" and _names[name].get("curse", false) and text.contains("「%s」" % name):
+			return true
+	return false

@@ -475,12 +475,44 @@ func _press_entry(index: int) -> void:
 	_fill_choices()
 
 
+var _cost_lines: PackedStringArray = []
+var _gain_lines: PackedStringArray = []
+
+
 func choose(index: int) -> void:
+	var choices: Array = Events.EVENTS[context["id"]]["choices"]
+	if index >= 0 and index < choices.size():
+		_cost_lines = Events.costs(choices[index], context)
+		_gain_lines = Events.rewards(choices[index], context)
 	super(index)
 	if rows_box != null and result_label.visible:
 		decided = true
 		marked = index
 		_fill_choices()
+
+
+# 結果の文の色：失うものは赤、得るものは緑（選んだ、の行などは黒のまま）
+const LOSS_WORDS:= ["失", "減", "−", "払", "傷", "疲", "奪われ", "倒れ", "去っ", "離れ", "渡し", "壊れ", "呪"]
+const GAIN_WORDS:= ["得", "＋", "回復", "増え", "加わ", "仲間", "もらっ", "手に入", "上が", "覚え"]
+
+
+func _result_bbcode(text: String, size: int) -> String:
+	var out: PackedStringArray = []
+	var first:= true
+	for line in text.split("\n"):
+		var color:= PAPER_INK
+		if line in _cost_lines or IconText.mentions_curse(line):
+			color = RED_INK
+		elif line in _gain_lines:
+			color = GREEN_INK
+		elif not first:
+			if LOSS_WORDS.any(func(word): return line.contains(word)):
+				color = RED_INK
+			elif GAIN_WORDS.any(func(word): return line.contains(word)):
+				color = GREEN_INK
+		first = false
+		out.append("[color=#%s]%s[/color]" % [color.to_html(false), IconText.bbcode(line, size)])
+	return "\n".join(out)
 
 
 # 選んだあと：ページをめくって、次のページに結果だけを書く（スクロールしない）
@@ -507,6 +539,7 @@ func _turn_page() -> void:
 	if result_label.visible and result_label.text != "":
 		IconText.learn_context(context)
 		var rich:= IconText.label(result_label.text, 17, PAPER_INK, 460)
+		rich.text = _result_bbcode(result_label.text, 17)
 		rich.name = "ResultRich"
 		rich.add_theme_constant_override("line_separation", 6)
 		main_box.add_child(rich)
