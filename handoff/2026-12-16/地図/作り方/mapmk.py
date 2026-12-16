@@ -9,8 +9,8 @@ def mk(sel,out):
     cols=[270+i*160 for i in range(6)]
     R0=(750,360,('map_boss' if False else 'map_elite','先鋒',0,'done'))
     r1=[('map_rest','休息地',0)]*6
-    r2=[('map_event','出来事',0),('map_fight','異端の徒',2),('map_fight','緑肌',2),('map_skirmish','人間の兵士',2),('map_town','酒蔵の町',0),('map_town','塩井の町',0)]
-    r3=[('map_elite','緑肌',3),('map_fight','人間の兵士',2),('map_event','出来事',0),('map_town','麦穂の村',0),('map_fight','北の民',2),('map_rest','休息地',0)]
+    r2=[('map_event','出来事',0),('@dr_cultist','異端の徒',2),('@orc','緑肌',2),('@kg_footman','人間の兵士',2),('map_town','酒蔵の町',0),('map_town','塩井の町',0)]
+    r3=[('@orc','緑肌',3),('@kg_footman','人間の兵士',2),('map_event','出来事',0),('map_town','麦穂の村',0),('@huscarl','北の民',2),('map_rest','休息地',0)]
     Y=[360,540,730,920]; cur=3
     e12=[(0,0),(0,1),(1,1),(1,2),(2,2),(2,3),(3,2),(3,3),(3,4),(4,4),(4,5),(5,5)]
     e23=[(0,0),(1,0),(1,1),(2,1),(2,2),(3,2),(3,3),(4,3),(4,4),(5,4),(5,5)]
@@ -32,10 +32,15 @@ def mk(sel,out):
         dd=ImageDraw.Draw(im)
         ring=GOLD if state in ('cur','sel') else ((150,140,120) if state=='reach' else (70,66,60))
         dd.ellipse((cx-38,cy-38,cx+38,cy+38),fill=(30,27,28),outline=ring,width=4 if state in ('cur','sel') else 3)
-        m=Image.open(I+ic+'.png').convert('RGBA').resize((50,50),Image.LANCZOS)
+        if ic.startswith('@'):
+            b=Image.open(IM+ic[1:]+'.png').convert('RGBA').resize((300,360),Image.LANCZOS).crop((72,40,228,196)).resize((68,68),Image.LANCZOS)
+            mk_=Image.new('L',(68,68),0); ImageDraw.Draw(mk_).ellipse((0,0,67,67),fill=255)
+            b.putalpha(Image.composite(b.getchannel('A'),Image.new('L',(68,68),0),mk_))
+            m=b
+        else: m=Image.open(I+ic+'.png').convert('RGBA').resize((50,50),Image.LANCZOS)
         if dim:
-            a=m.getchannel('A').point(lambda v:v*0.45); m=ImageEnhance.Brightness(m.convert('RGB')).enhance(0.6).convert('RGBA'); m.putalpha(a)
-        im.alpha_composite(m,(cx-25,cy-25))
+            a=m.getchannel('A').point(lambda v:v*0.7); m=ImageEnhance.Brightness(m.convert('RGB')).enhance(0.7).convert('RGBA'); m.putalpha(a)
+        im.alpha_composite(m,(cx-m.width//2,cy-m.height//2))
         col=GOLD if state=='sel' else (DIM if dim else W)
         sh((cx,cy+(62 if sk else 44)),nm,f(22) if len(nm)<5 else f(20),col,anchor='ma')
         if sk:
@@ -75,7 +80,7 @@ def mk(sel,out):
         p.band(X,1740,860,'ここへ向かう'); p.band(X,1740,950,'休息地に戻る')
     elif sel=='fight':
         sh=p.sh
-        p.icon(I+'map_skirmish.png',X,312,56); sh((X+70,312),'人間の兵士',f(42,MIN),W)
+        b=Image.open(IM+'kg_footman.png').convert('RGBA').resize((300,360),Image.LANCZOS).crop((72,40,228,196)).resize((60,60),Image.LANCZOS); im.alpha_composite(b,(X,308)); sh((X+70,312),'人間の兵士',f(42,MIN),W)
         w=sh((X,384),'戦闘　1マス先',f(24,R),(200,195,185))
         for k in range(2):
             s_=Image.open(I+'skull.png').convert('RGBA').resize((30,30),Image.LANCZOS); a=s_.getchannel('A')
