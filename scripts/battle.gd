@@ -18907,7 +18907,8 @@ func _refresh_ui() -> void:
 
 		view.shoulder = _shoulder_cut(mercs[i]) if not mercs[i].is_dead() else 0
 
-		view.lasting = lasting_of(mercs[i])
+		# 賭け試合・友人戦（傭兵が詰めて並ぶ）では、持続の札は傭兵の足元でなく、手札の左の置き場にまとめる
+		view.lasting = lasting_of(mercs[i]) if not contract.has("bet2") else []
 		view.lasting_stats = lasting_stats
 		view.refresh([], choosing_ally, i == 0)
 
@@ -18917,6 +18918,8 @@ func _refresh_ui() -> void:
 			view.set_skill_number(slot, skill_number_text(mercs[i], slot) if not Equipment.skill(mercs[i].slot_item(slot)).is_empty() else "")
 		view.refresh_spent(spent_marks(mercs[i]))
 		view.refresh_flee(flee_ready == mercs[i] and not battle_over and not input_locked and not enemy_phase)
+	if contract.has("bet2"):
+		_refresh_lasting_tray()
 
 	if egg_view != null and is_instance_valid(egg_view):
 		_sync_egg_hp()
@@ -31730,3 +31733,36 @@ func _on_intent_hovered(view: CombatantView, act: int, target: Control) -> void:
 func _on_intent_unhovered() -> void:
 	if ghost_cards != null:
 		ghost_cards.hover_clear()
+
+
+# ---------------------------------------------------------------- 持続の札の置き場（賭け試合・友人戦）
+var lasting_tray: VBoxContainer = null
+
+
+func _refresh_lasting_tray() -> void:
+	if lasting_tray == null or not is_instance_valid(lasting_tray):
+		lasting_tray = VBoxContainer.new()
+		lasting_tray.name = "LastingTray"
+		lasting_tray.add_theme_constant_override("separation", 3)
+		lasting_tray.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		lasting_tray.z_index = 20
+		lasting_tray.scale = Vector2(1.35, 1.35)
+		add_child(lasting_tray)
+	for child in lasting_tray.get_children():
+		lasting_tray.remove_child(child)
+		child.queue_free()
+	var count:= 0
+	for merc in mercs:
+		if merc.is_dead() or not merc_views.has(merc):
+			continue
+		for card in lasting_of(merc):
+			var view: CombatantView = merc_views[merc]
+			view.lasting_stats = lasting_stats
+			var chip: PanelContainer = view.call("_make_lasting_chip", card)
+			lasting_tray.add_child(chip)
+			count += 1
+	lasting_tray.visible = count > 0
+	# 手札の左、エネルギーの丸の右（隊列の表の上）
+	var vp:= get_viewport_rect().size
+	lasting_tray.reset_size()
+	lasting_tray.position = Vector2(206.0 * vp.x / 1280.0, 562.0 * vp.y / 720.0 - lasting_tray.size.y * lasting_tray.scale.y)
