@@ -1,0 +1,15 @@
+import sys; sys.path.insert(0,'/tmp/mk'); from pbase import *
+p=make('町','/tmp/mk/bg_town_作り直し.png',1.0,tabs=('町','団','装備','仕込み'),top_title='町')
+im=p.im
+def sign(cx,y,ic):
+    d=ImageDraw.Draw(im)
+    d.line((cx-80,y-24,cx+80,y-24),fill=INK,width=8)
+    for x in (cx-54,cx+54): d.line((x,y-24,x,y-6),fill=(70,60,50),width=4)
+    d.rounded_rectangle((cx-72,y-8,cx+72,y+112),12,fill=(112,78,46),outline=INK,width=5)
+    d.rectangle((cx+34,y,cx+66,y+104),fill=(94,64,38))
+    p.icon(IM+'icons/'+ic+'.png',cx-50,y+2,100)
+for cx,y,ic,lb in [(330,470,'tr_ale','酒場'),(640,500,'pouch_bandage','治療'),(960,420,'war_purse','店'),(1290,540,'master_anvil','鍛冶屋'),(1680,560,'wooden_sword','修練場')]:
+    sign(cx,y,ic)
+    p.sh((cx,792),lb,f(40),W,anchor='ma')
+p.band(1340,1740,950,'出発')
+im.convert('RGB').save('/tmp/mk/town/町_通り.png')
