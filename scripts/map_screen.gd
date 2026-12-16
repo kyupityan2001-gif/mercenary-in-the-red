@@ -1588,7 +1588,6 @@ func _show_node_inner(node: Dictionary) -> void:
 		trait_line.name = "FactionTraitLine"
 
 		trait_line.mouse_filter = Control.MOUSE_FILTER_STOP
-		trait_line.tooltip_text = L.t("map_screen.loot_start", { "rate": Run.loot_start_rate(String(contract["faction"])) })
 		info_box.add_child(trait_line)
 
 		var kind_ids: Array = contract.get("encounter", [])

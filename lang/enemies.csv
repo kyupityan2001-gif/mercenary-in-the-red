@@ -407,7 +407,7 @@ contract.magic_contract_names.necromancer,"死霊術師の隠れ家","Necromance
 contract.magic_contract_names.vampire,"吸血鬼の館","The Vampire's Manor"
 contract.faction_trait.human.1,"装備が出やすい","Gear drops often"
 contract.faction_trait.bandit.1,"金を多く落とす。契約金は少なめ","Lots of money (drop coin when killed; pay is lower)"
-contract.faction_trait.beast.1,"素材と売り物が多い（装備は落とさない）","Lots of Material and Loot (no Gear drops)"
+contract.faction_trait.beast.1,"素材と売り物が多い","Lots of Material and Loot"
 contract.faction_trait.north.1,"売り物が出る（略奪品）","Drops Loot (plunder)"
 contract.faction_trait.greenskin.1,"素材が多い","Lots of Material"
 contract.faction_trait.undead.1,"物が少ない・契約金が高い","Few drops, high pay"
