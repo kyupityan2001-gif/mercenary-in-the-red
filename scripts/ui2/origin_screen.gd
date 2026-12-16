@@ -83,6 +83,16 @@ func _build_ui() -> void:
 	level_effect.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	level_effect.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	UI2.add(effect_band, level_effect, 14, 4, 840, 48)
+	# 難しさ 0・1 は、誰向けかを札で（右端）
+	level_audience = PanelContainer.new()
+	level_audience.name = "DifficultyAudience"
+	var aud_style:= UI2.box_style(Color("#d9a441"), Color.TRANSPARENT, 0, 6, 0)
+	aud_style.content_margin_left = 12
+	aud_style.content_margin_right = 12
+	level_audience.add_theme_stylebox_override("panel", aud_style)
+	level_audience_label = UI2.label("", 15, Color("#2a1a10"), HORIZONTAL_ALIGNMENT_CENTER, true)
+	level_audience.add_child(level_audience_label)
+	effect_band.add_child(level_audience)
 	var level_box:= UI2.panel(Color(0.06, 0.05, 0.04, 0.9), Color(UI2.GOLD, 0.35), 1, 3)
 	UI2.add(self, level_box, list_x, 600, list_w, 36)
 	UI2.add(self, UI2.label(L.t("ui2.origin.hardship"), 16, UI2.CREAM_DIM), list_x + 14, 602, 120, 32)
@@ -476,10 +486,19 @@ func _draw_tiles(tiles: Array) -> void:
 
 
 var level_effect: Label
+var level_audience: PanelContainer
+var level_audience_label: Label
 
 
 func _refresh_level() -> void:
 	level_label.text = str(difficulty)
+	if level_audience != null:
+		var who:= L.t("ui2.origin.audience_%d" % difficulty) if difficulty <= 1 else ""
+		level_audience.visible = who != ""
+		level_audience_label.text = who
+		level_audience.reset_size()
+		level_audience.position = Vector2(868 - 12 - level_audience.size.x, (56 - level_audience.size.y) / 2.0)
+		level_effect.size.x = 840 - (level_audience.size.x + 16 if who != "" else 0)
 	if level_effect != null:
 		if difficulty <= 0:
 			level_effect.text = L.t("ui2.origin.level_effect_0")
