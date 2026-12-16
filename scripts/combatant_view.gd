@@ -2885,12 +2885,14 @@ func _set_hovered(value: bool) -> void:
 
 
 func _update_frame() -> void:
+	# 狙える相手は、太い黄色の枠と薄い黄色の地で目立たせる（カーソルを乗せた相手はさらに濃く）
+	frame_style.set_border_width_all(5 if targetable and hovered else (4 if targetable else 2))
 	if targetable and hovered:
 		frame_style.border_color = TARGET_COLOR
-		frame_style.bg_color = Color(TARGET_COLOR, 0.15)
+		frame_style.bg_color = Color(TARGET_COLOR, 0.26)
 	elif targetable:
-		frame_style.border_color = Color(TARGET_COLOR, 0.5)
-		frame_style.bg_color = Color.TRANSPARENT
+		frame_style.border_color = Color(TARGET_COLOR, 0.95)
+		frame_style.bg_color = Color(TARGET_COLOR, 0.10)
 	elif highlighted:
 		frame_style.border_color = HIGHLIGHT_COLOR
 		frame_style.bg_color = Color(HIGHLIGHT_COLOR, 0.12)

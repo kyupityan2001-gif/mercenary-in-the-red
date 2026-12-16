@@ -224,7 +224,8 @@ static func dress_battle(battle: Control, background: Control, info: Dictionary)
 	# 試合の始まりの鐘（友人戦も同じ）
 	Sfx.play_later("bell", 0.4)
 	var stage_info:= BetData.arena_stage(int(info.get("wins", 0)))
-	var art:= UI2.picture(UI2.ART + "arena/%s_fight.png" % stage_info.get("bg", "arena_stage1"), TextureRect.STRETCH_KEEP_ASPECT_COVERED)
+	# 酒場の裏の試合場（柵と観客が見える絵）
+	var art:= UI2.picture(UI2.ART + "arena/%s.png" % stage_info.get("bg", "arena_stage1"), TextureRect.STRETCH_KEEP_ASPECT_COVERED)
 	art.name = "ArenaBackdrop"
 	background.add_child(art)
 	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
