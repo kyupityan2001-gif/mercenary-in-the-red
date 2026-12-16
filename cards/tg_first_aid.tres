@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1")
 card_name = "応急手当"
+self_cure = ["all"]
 cost = 1
 heal_owner = 4
 exhaust = true

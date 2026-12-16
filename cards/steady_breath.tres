@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1")
 card_name = "息を整える"
+self_cure = ["poison"]
 cost = 1
 block_self = 5
 self_statuses = {"concentration": 4}

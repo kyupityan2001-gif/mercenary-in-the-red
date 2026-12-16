@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1")
 card_name = "落ち着け"
+guard_cure = ["weak", "frail"]
 cost = 1
 block = 4
 receiver_statuses = {"resolve": 1}

@@ -35,7 +35,7 @@ const ITEMS:= {
 	"pc_sand": { "grade": Grades.COMMON, "target": ENEMY, "icon": "pouch_sand", "weak": 2 },
 	"pc_liquor": { "grade": Grades.COMMON, "target": ALLY, "icon": "pouch_liquor", "rally": 5 },
 	# 毒消し草：味方 1人の毒を半分（切り上げ）消す
-	"pc_antidote_herb": { "grade": Grades.COMMON, "target": ALLY, "icon": "pouch_antidote_herb", "cure_half": ["poison"] },
+	"pc_antidote_herb": { "grade": Grades.COMMON, "target": ALLY, "icon": "pouch_antidote_herb", "cure_half": ["poison"], "heal": 6 },
 
 	"pc_arrows": { "grade": Grades.GOOD, "target": NONE, "icon": "pouch_arrows", "arrows": 3, "arrows_bow": 4 },
 	"pc_tourniquet": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_tourniquet", "cure": ["bleed"], "resolve": 1 },

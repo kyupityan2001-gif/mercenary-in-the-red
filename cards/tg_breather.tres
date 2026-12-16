@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1")
 card_name = "一息入れる"
+self_cure = ["weak", "frail"]
 cost = 1
 draw = 3
 no_attack_turn = true

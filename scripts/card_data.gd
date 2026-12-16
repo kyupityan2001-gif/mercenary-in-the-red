@@ -2951,6 +2951,22 @@ func siege_card() -> bool:
 
 
 
+# ブロックを受けた味方・自分の悪い状態を消す（guard_cure・self_cure）の行
+func _cure_lines() -> Array:
+	var out:= []
+	if not guard_cure.is_empty():
+		out.append(L.t("card.line.guard_cure", { "statuses": _status_names(guard_cure) }))
+	if not self_cure.is_empty():
+		out.append(L.t("card.line.self_cure", { "statuses": _status_names(self_cure) }))
+	return out
+
+
+func _status_names(ids: Array) -> String:
+	if "all" in ids:
+		return L.t("card.word.bad_statuses")
+	return L.t("card.word.and").join(ids.map(func(id): return Status.display_name(id)))
+
+
 func _cure_names() -> String:
 
 	if cure_all:
@@ -3080,6 +3096,7 @@ func _description_base(shown_damage: int, shown_block: Callable = Callable(), ti
 		lines.append(L.t("card.line.taunt"))
 	if lure:
 		lines.append(L.t("card.line.lure"))
+	lines.append_array(_cure_lines())
 	if exhaust:
 		lines.append(L.t("card.line.exhaust"))
 	return "\n".join(lines)
@@ -3220,6 +3237,8 @@ func _detail_lines_base(tier: int = 0, shown_block: Callable = Callable(), with_
 		lines.append(L.t("card.line.step_back"))
 	if taunt and with_statuses:
 		lines.append(L.t("card.line.taunt"))
+	if with_statuses:
+		lines.append_array(_cure_lines())
 	if exhaust and with_statuses:
 		lines.append(L.t("card.line.exhaust"))
 
@@ -3356,6 +3375,10 @@ func keyword_parts() -> Array:
 		parts.append(_kw("card_move", "", "swap"))
 	if not cure.is_empty():
 		parts.append(_kw("card_cure", "", "cure", { "statuses": _cure_names() }))
+	if not guard_cure.is_empty():
+		parts.append(_kw("card_cure", "", "guard_cure", { "statuses": _status_names(guard_cure) }))
+	if not self_cure.is_empty():
+		parts.append(_kw("card_cure", "", "self_cure", { "statuses": _status_names(self_cure) }))
 	if strip_block:
 		parts.append(_kw("card_strip", "", "strip"))
 	if push_back:

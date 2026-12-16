@@ -1614,3 +1614,10 @@ remake.cond.deal_damage,"ダメージを与える",Deal damage
 card.tip.daze_enemy,"気絶\n次の番の行動を止める。溜めていた行動は、その次の番に出す。",Stunned\nStops its next action. A Windup action goes off the turn after.
 card.tip.good_status,"奪える良い状態\n筋力・トゲ・回避・ブロック。相手にある物を、この順に奪う。","Stealable good statuses\nStrength, Thorns, Dodge, Block. Steals whichever the target has, in that order."
 card.tip.reward,"報酬\n戦闘に勝つともらう金。",Reward\nGold received for winning a battle.
+card.line.guard_cure,"ブロックを受けた味方の{statuses}を消す","Remove {statuses} from the ally given Block"
+card.line.self_cure,"自分の{statuses}を消す","Remove your own {statuses}"
+card.word.bad_statuses,"悪い状態すべて","all bad statuses"
+card.kw.guard_cure.name,"{statuses}を消す","Remove {statuses}"
+card.kw.guard_cure.text,"ブロックを受けた味方の、その状態を消す。","Removes that status from the ally given Block."
+card.kw.self_cure.name,"自分の{statuses}を消す","Remove your {statuses}"
+card.kw.self_cure.text,"このカードを使った傭兵の、その状態を消す。","Removes that status from the mercenary who played this card."

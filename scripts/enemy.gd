@@ -196,6 +196,13 @@ func add_status(id: String, amount: int) -> void:
 const VETERAN_HALF:= ["weak", "vulnerable", "knock", "bind"]
 
 
+# この毒を受けたら、実際に何点付くか（毒に強い敵は減る）
+func poison_taken(amount: int) -> int:
+	if amount <= 0:
+		return 0
+	return amount * (100 - mini(int(traits.get("poison_resist", 0)), 100)) / 100
+
+
 func has_crown(id: String) -> bool:
 	return id in crowns
 

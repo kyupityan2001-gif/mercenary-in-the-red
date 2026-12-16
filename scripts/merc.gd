@@ -1045,6 +1045,13 @@ var gear_form:= 234
 
 
 
+# この毒を受けたら、実際に何点付くか（効かない・毒除けの防具を入れて）
+func poison_taken(amount: int) -> int:
+	if amount <= 0 or is_immune("poison"):
+		return 0
+	return amount * (100 - poison_resist_percent()) / 100
+
+
 # 装備で受ける毒を減らす割合（重ねても 100 まで）
 func poison_resist_percent() -> int:
 	var total:= 0

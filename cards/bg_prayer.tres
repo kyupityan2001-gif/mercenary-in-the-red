@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1")
 card_name = "祈り"
+guard_cure = ["poison"]
 cost = 0
 exhaust = true
 block = 5

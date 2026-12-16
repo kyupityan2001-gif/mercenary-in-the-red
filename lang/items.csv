@@ -1601,7 +1601,7 @@ fitting.bear_fat.short,ブロック1.5倍,Block ×1.5
 fitting.orc_warpaint.short,ダメージ1.5倍,Damage ×1.5
 fitting.tallow_oil.short,コスト−1,Cost −1
 pouch.pc_antidote_herb.name,"毒消し草","Antidote Herb"
-pouch.pc_antidote_herb.text,"味方 1人の毒を半分（切り上げ）消す","Remove half (rounded up) of one ally's Poison"
+pouch.pc_antidote_herb.text,"味方 1人の毒を半分（切り上げ）消し、HP を 6 戻す","Remove half (rounded up) of one ally's Poison and restore 6 HP"
 pouch.pc_salve.name,"傷薬","Healing Salve"
 pouch.pc_salve.text,"味方 1人の HP を 16 戻す。戦闘の外でも使える","Restore 16 HP to one ally. Usable outside battle"
 pouch.pc_antidote.name,"解毒薬","Antidote"

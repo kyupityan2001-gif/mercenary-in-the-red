@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1")
 card_name = "手当ての旗"
+guard_cure = ["poison", "bleed"]
 cost = 1
 block = 5
 cond = "ally_wounded"

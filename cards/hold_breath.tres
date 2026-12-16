@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1")
 card_name = "息を止める"
+self_cure = ["poison"]
 cost = 0
 exhaust = true
 self_statuses = {

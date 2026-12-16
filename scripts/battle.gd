@@ -11171,7 +11171,7 @@ func poison_execute_kills(card: CardData, user: Merc, enemy: Enemy, hp_left: int
 		return false
 	var venom: int = enemy.get_status("poison")
 	if card.enemy_statuses.has("poison"):
-		venom += card.st("enemy_statuses", "poison", user.card_tier()) + _poison_bonus(user) + path_behind_poison(card, user, enemy)
+		venom += enemy.poison_taken(card.st("enemy_statuses", "poison", user.card_tier()) + _poison_bonus(user) + path_behind_poison(card, user, enemy))
 	return venom > 0 and venom * 100 >= hp * card.poison_execute
 
 
@@ -18713,6 +18713,13 @@ func _shown_action(enemy: Enemy, target: Combatant) -> Dictionary:
 
 	if shown.has("provoke"):
 		shown["block"] = _block_amount(enemy, _provoke_block(enemy))
+	# 毒除けの防具：予告の毒も、受ける側の減り方で出す
+	if target is Merc and Dictionary(shown.get("player_statuses", {})).has("poison"):
+		var given: Dictionary = Dictionary(shown["player_statuses"]).duplicate()
+		given["poison"] = (target as Merc).poison_taken(int(given["poison"]))
+		if int(given["poison"]) <= 0:
+			given.erase("poison")
+		shown["player_statuses"] = given
 	skip_sturdy = false
 	return shown
 
