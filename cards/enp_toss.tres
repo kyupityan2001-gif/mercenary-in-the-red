@@ -9,4 +9,6 @@ cost = 1
 reach = 2
 damage = 3
 enemy_statuses = {"burn": 5}
+behind_percent = 100
+behind_burn = 5
 powder = true

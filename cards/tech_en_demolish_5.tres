@@ -4,12 +4,12 @@
 
 [resource]
 script = ExtResource("1")
-card_name = "発破"
+card_name = "火攻め"
 cost = 1
 reach = 2
-damage = 30
+damage = 20
 armor_break = true
-shield_break = true
-push_back = true
+enemy_statuses = {"burn": 10}
+side_burn = 10
 technique = true
 powder = true

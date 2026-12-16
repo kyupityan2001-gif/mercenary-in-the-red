@@ -597,6 +597,9 @@ const KNIGHT_CHARGE_PER:= 3
 @export var per_attack_used: int = 0
 
 @export var behind_percent: int = 0
+# すぐ後ろの敵にも炎上を付ける・両隣の敵にも炎上を付ける（火薬の道）
+@export var behind_burn: int = 0
+@export var side_burn: int = 0
 
 @export var next_attack_double: bool = false
 
@@ -2688,6 +2691,10 @@ func path_tech_lines(tier: int = 0) -> PackedStringArray:
 		lines.append(L.t("card.tech.per_attack", { "n": scaled(per_attack_used, tier) }))
 	if behind_percent > 0:
 		lines.append(L.t("card.tech.behind", { "n": behind_percent }))
+	if behind_burn > 0:
+		lines.append(L.t("card.burn.behind", { "n": scaled(behind_burn, tier) }))
+	if side_burn > 0:
+		lines.append(L.t("card.burn.side", { "n": scaled(side_burn, tier) }))
 	if ricochet:
 		lines.append(L.t("card.tech.ricochet"))
 	if bowl_percent > 0:

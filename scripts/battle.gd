@@ -2911,6 +2911,8 @@ func _start_player_turn() -> void:
 			merc.add_status("parrying", merc.perk_stat("turn_parry"))
 		if _apply_poison(merc):
 			poisoned.append(MercTypes.shown_name(merc.display_name))
+		# 自分に付いた炎上（大爆発など）も、番の始めに燃える
+		_kin_burn_491(merc)
 
 	if not fences.is_empty():
 		for keeper in _living_mercs():
@@ -7141,6 +7143,20 @@ func _path_tech_hits(card: CardData, user: Merc, target: Enemy, reach: int, resu
 			current_hit = 0
 	if card.behind_percent > 0 and target != null:
 		hit_sound = _extra_hit(card, user, _living_neighbor(target, 1), reach, card.behind_percent / 100.0, results, hit_sound)
+	# 炎上を後ろ・両隣にも付ける（火薬の道）
+	if target != null and (card.behind_burn > 0 or card.side_burn > 0):
+		var lit:= false
+		var behind:= _living_neighbor(target, 1)
+		if card.behind_burn > 0 and behind != null and not behind.is_dead():
+			behind.add_status("burn", card.scaled(card.behind_burn, user.card_tier()))
+			lit = true
+		if card.side_burn > 0:
+			for near in keg_sides(target):
+				if near != null and not near.is_dead() and not near.hostage:
+					near.add_status("burn", card.scaled(card.side_burn, user.card_tier()))
+					lit = true
+		if lit:
+			_ignite_kegs()
 	if card.ricochet and target != null:
 		var step: int = 1 if _living_neighbor(target, 1) != null else -1
 		var factor:= 0.5
