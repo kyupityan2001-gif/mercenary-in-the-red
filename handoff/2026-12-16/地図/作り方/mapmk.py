@@ -54,11 +54,21 @@ def mk(sel,out):
         p.icon(I+'map_town.png',X,312,56); sh((X+70,312),'酒蔵の町',f(42,MIN),W)
         sh((X,384),'町　1マス先',f(22,R),DIM)
         ImageDraw.Draw(im).line((X,424,1740,424),fill=(226,184,84,90),width=1)
+        pl=[('ui/tavern','酒場'),('icons/pouch_bandage','治療'),('icons/war_purse','店'),('icons/master_anvil','鍛冶屋'),('icons/wooden_sword','修練場')]
+        for k,(ic,lb) in enumerate(pl):
+            yy=446+k*58; p.icon(IM+ic+'.png',X,yy,44); sh((X+60,yy+6),lb,f(26),W)
+        sh((X,746),'「酒蔵の町じゃ、樽が人より多い。」',f(21,R),DIM)
         p.band(X,1740,860,'ここへ向かう'); p.band(X,1740,950,'休息地に戻る')
     else:
         p.icon(I+'map_rest.png',X,312,56); sh((X+70,312),'休息地',f(42,MIN),W)
-        sh((X,384),'今ここ',f(22,R),GOLD)
+        sh((X,384),'今ここ　6つから2つ選ぶ',f(22,R),GOLD)
         ImageDraw.Draw(im).line((X,424,1740,424),fill=(226,184,84,90),width=1)
+        C=[('map_rest','休む','全員の HP を 30% 戻す'),('merit','鍛える','1人に戦功 +3'),('../ui/card_remove','削る','1人のカードを1枚外す'),('rest_talk','語らう','1人の悪い素質を消す'),('rest_forage','野草と獲物','@'),('rest_mend','手入れ','並か良品の装備1つを上質に')]
+        for k,(ic,lb,tx) in enumerate(C):
+            yy=440+k*66; p.icon(I+ic+'.png',X,yy,44); sh((X+58,yy-2),lb,f(24),W)
+            if tx=='@':
+                xx=X+58; p.icon(I+'tr_herb.png',xx,yy+28,24); sh((xx+28,yy+28),'か',f(19,R),DIM); p.icon(I+'tr_fur.png',xx+50,yy+28,24); sh((xx+78,yy+28),'を ×2 手に入れる',f(19,R),DIM)
+            else: sh((X+58,yy+28),tx,f(19,R),DIM)
         p.band(X,1740,950,'休息地に戻る')
     p.back() if False else None
     im.convert('RGB').save(out)
