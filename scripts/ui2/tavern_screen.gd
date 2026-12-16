@@ -29,10 +29,33 @@ func _build() -> void:
 	_build_layers(stage)
 	_build_top(stage)
 	_build_menu(stage)
-	var greet:= L.t("ui2.line.tavern_greet")
+	# ロッテのひとこと。前回の遠征などの知らせがあれば、それから話す
+	var greet:= LotteTalk.begin()
 	line_label = UI2.dialog(stage, 32, 720 - 28 - 132, 1280 - 64, 132, L.t("ui2.speaker.receptionist"), greet, 20)
 	line_label.name = "TavernLine"
+	# ロッテと台詞の枠は、押すと次のひとことを話す
+	var rect: Dictionary = Admin.cfg("tavern.receptionist_rect", { "x": 380, "y": 210, "w": 260, "h": 338 })
+	_talk_spot(stage, "TalkLotte", float(rect["x"]), float(rect["y"]), float(rect["w"]), float(rect["h"]))
+	_talk_spot(stage, "TalkLine", 32, 720 - 28 - 132, 1280 - 64, 132)
 	_build_admin_tools(stage)
+
+
+func _talk_spot(stage: Control, spot_name: String, x: float, y: float, w: float, h: float) -> void:
+	var spot:= Button.new()
+	spot.name = spot_name
+	spot.flat = true
+	spot.focus_mode = Control.FOCUS_NONE
+	spot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	spot.set_meta(UI.SMALL_OK, "ロッテと話す（押す場所だけ）")
+	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
+		spot.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	spot.pressed.connect(_talk)
+	UI2.add(stage, spot, x, y, w, h)
+
+
+func _talk() -> void:
+	Sfx.play("tab")
+	line_label.text = UI2.lines(LotteTalk.next())
 
 
 func _build_layers(stage: Control) -> void:

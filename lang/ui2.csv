@@ -7,8 +7,8 @@ ui2.tavern.hire,傭兵を雇う,Hire mercenaries
 ui2.tavern.board,掲示板,Notice board
 ui2.tavern.bet,賭け試合,Prize fights
 ui2.tavern.fort,砦へ,To the stronghold
-ui2.speaker.receptionist,受付嬢,Receptionist
-ui2.speaker.bookie,受付嬢（胴元）,Receptionist (bookie)
+ui2.speaker.receptionist,ロッテ,Lotte
+ui2.speaker.bookie,ロッテ（胴元）,Lotte (bookie)
 ui2.line.tavern_greet,ひさしぶり、団長さん！\n冒険する気になったの？,"Long time no see, Captain!\nFeeling adventurous?"
 ui2.origin.title,遠征の支度,Expedition prep
 ui2.origin.sub,出自を選ぶ,Choose an origin
@@ -354,3 +354,46 @@ ui2.ghost.supplies_start,相手の団の備品が効いた。,The opposing compa
 ui2.ghost.per_hit,（1回ごと。{n}回当たる）, (per hit; {n} hits)
 ui2.ghost.breakdown_title,{name} の数字の計算,How {name}'s number is worked out
 ui2.ghost.breakdown_note,相手ごとの堅牢・ブロック・装甲は、当たるときに引く。,Each target's Sturdy / Block / Armor is applied when it hits.
+lotte.greet.lv1.0,"ひさしぶり、団長さん！\nまた、遠征に出る気になったの？","Long time no see, Captain!\nReady to head out again?"
+lotte.greet.lv1.1,"……雨漏り、直してくれる気はある？\nないよね。知ってる。","...Any plans to fix the leaky roof?\nNo? Figured."
+lotte.greet.lv1.2,"いらっしゃい。お客は団長さんだけ。\n今日も、明日もたぶんね。","Welcome. You're my only customer.\nToday, and probably tomorrow too."
+lotte.greet.lv2.0,"おかえり、団長さん。\n椅子、ちゃんと4本脚になったでしょ？","Welcome back, Captain.\nThe chairs all have four legs now, see?"
+lotte.greet.lv2.1,"裏庭、片付けたの。\n腕に覚えのある人たちが、勝手に賭けを始めちゃって。","I cleaned up the back yard.\nNow the tough types have started betting on fights out there."
+lotte.greet.lv2.2,"今月も赤字ね。\n……顔に書いてあるよ。","In the red again this month.\n...It's written all over your face."
+lotte.greet.lv3.0,"おかえり！ 今日は満席だよ。\n団長さんの席は、取っといた。","Welcome back! We're full tonight.\nI saved your seat, Captain."
+lotte.greet.lv3.1,"掲示板に、変わった依頼が来てるの。\n……団長さんなら、って思って。","There's an odd request on the board.\n...I thought of you, Captain."
+lotte.greet.lv3.2,"最近ね、団長さんの名前を\n聞くようになったよ。","Lately I keep hearing\nyour name around here, Captain."
+lotte.greet.lv4.0,"おかえりなさい、団長さん。\nこの店、すっかり立派になったね。","Welcome home, Captain.\nThis place has become quite something."
+lotte.greet.lv4.1,"♪……あ。聞いてた？\nいいの、今日はなんだか歌いたい気分。","♪... Oh. Did you hear that?\nIt's fine. I just feel like singing today."
+lotte.greet.lv4.2,"ここまで来られたのは、\n団長さんのおかげだよ。……ほんとに。","We made it this far\nthanks to you, Captain. ...Really."
+lotte.return.cleared,"おかえり！ ……全員じゃ、ないんだね。\nでも、帰ってきてくれてよかった。","Welcome back! ...Not everyone, huh.\nBut I'm glad you made it home."
+lotte.return.cleared_all,"おかえり！ みんな無事？\n……すごい。今日は一杯おごっちゃう。","Welcome back! Everyone's safe?\n...Amazing. Drinks are on me tonight."
+lotte.return.failed,"……おかえり。\n座って。あったかいの、出すから。","...Welcome back.\nSit down. I'll bring you something warm."
+lotte.hint.stars,"（帳簿の端に、星の印がいくつも描いてある）","(Little stars are doodled all along the edge of the ledger.)"
+lotte.run.cleared,"{calamity}を退けたって、ほんと？\n……団長さん、やっぱりすごいよ。","You drove off {calamity}? Really?\n...You really are something, Captain."
+lotte.run.cleared_hard,"難しさ{level}で{calamity}を退けたって。\n常連さんたち、目を丸くしてたよ。","{calamity}, at hardship {level}!\nThe regulars could hardly believe it."
+lotte.run.failed_after_mid,"中ボスは越えたんでしょ？ {n}戦目まで行ったって。\n次は、もっと先まで行けるよ。","You got past the mid-boss, right? All the way to battle {n}.\nNext time you'll go even further."
+lotte.run.failed_at,"{place}で引き返したんだってね。{n}戦目だっけ。\n……生きて帰ってくれたら、それでいいよ。","I heard you turned back at {place}. Battle {n}, was it?\n...Coming home alive is what matters."
+lotte.run.failed_battle,"{n}戦目で引き返したんだってね。\n……生きて帰ってくれたら、それでいいよ。","I heard you turned back at battle {n}.\n...Coming home alive is what matters."
+lotte.run.fallen_one,"{name}のこと、聞いたよ。\n……帳簿の名前、消さないでおくね。","I heard about {name}.\n...I won't cross the name out of the ledger."
+lotte.run.fallen_one_at,"{name}、{place}で倒れたって。\n……帳簿の名前、消さないでおくね。","{name} fell at {place}, they said.\n...I won't cross the name out of the ledger."
+lotte.run.fallen_many,"{name}と、ほかに{n}人……。\n裏の木に、名前を彫っておくね。","{name}, and {n} more...\nI'll carve their names on the tree out back."
+lotte.run.named,"「{called}」って呼ばれてるんだって？\nもう町じゅうの噂だよ。","They're calling someone ""{called}"" now?\nThe whole town's talking about it."
+lotte.run.blow,"{who}の一撃、{amount}も出たんだって？\n{foe}も気の毒にね。","{who} hit for {amount} in one blow?\nPoor {foe}."
+lotte.run.veteran,"{name}は{n}戦もくぐり抜けたんだってね。\n頼もしい仲間だね。","{name} made it through {n} battles.\nThat's someone you can count on."
+lotte.run.long,"{h}時間も戦ってたの？\n帳簿をつけてたら、夜が明けちゃったよ。","You were out there for {h} hours?\nI was doing the books until dawn."
+lotte.news.bet,"裏庭の賭け試合、「{team}」は{wins}勝{losses}敗だったね。\n稼ぎの{gold}金、ちゃんと帳簿につけたよ。","In the yard bouts, {team} went {wins}–{losses}.\nI logged the {gold} gold in the ledger."
+lotte.news.bet_zero,"「{team}」、今回は1つも勝てなかったね。\n……次は、きっと大丈夫。","{team} didn't win a single bout this time.\n...Next time will go better."
+lotte.news.bet_max,"「{team}」、12勝！ 裏庭がひっくり返るかと思った。\n稼ぎは{gold}金。今夜は団長さんが主役だよ。","{team} won 12! I thought the yard would collapse.\nYou earned {gold} gold. You're the star tonight, Captain."
+lotte.news.friend_won,"「{foe}」との友人戦、勝ったんだって？\n{turns}ターンで決めるなんて、やるね。","You beat {foe} in a friendly match?\nWrapping it up in {turns} turns, nice."
+lotte.news.friend_lost,"「{foe}」との友人戦、負けちゃったの？\n……次は勝てるよ。たぶんね。","You lost the friendly match to {foe}?\n...You'll win next time. Probably."
+lotte.talk.no_run,"最初の遠征、楽しみだね。\n準備ができたら、右のメニューからどうぞ。","Your first expedition... I'm excited.\nWhen you're ready, pick it from the menu on the right."
+lotte.talk.runs,"団長さんの遠征、もう{n}回目だよ。\n帳簿が一冊、いっぱいになっちゃった。","That's {n} expeditions now, Captain.\nI've filled a whole ledger."
+lotte.talk.no_clear,"決戦まではまだ届いてないね。\n……焦らなくていいよ。","You haven't reached the final battle yet.\n...No need to rush."
+lotte.talk.clears,"決戦を越えたのは{n}回。\n酒場の柱に、印を刻んでおいたよ。","You've won the final battle {n} times.\nI've been carving a mark on the pillar for each."
+lotte.talk.best_difficulty,"決戦を越えたいちばん上の難しさは{level}だよね。\n……次は、もっと上？","The highest hardship you've beaten the final battle on is {level}, right?\n...Going higher next?"
+lotte.talk.fallen_total,"これまでに倒れた仲間は{n}人。\n……忘れないでいようね。","{n} companions have fallen so far.\n...Let's not forget them."
+lotte.talk.epithets,"二つ名、もう{n}個も見たよ。全部で{all}個あるんだって。\n残りも見てみたいな。","I've seen {n} epithets now. There are {all} in all.\nI'd love to see the rest."
+lotte.talk.bet_running,"賭け試合、いま{wins}勝{losses}敗。\n裏庭のお客さん、次を待ってるよ。","The yard bouts stand at {wins}–{losses}.\nThe crowd's waiting for the next one."
+lotte.talk.bet_best,"賭け試合のいちばんの稼ぎは{gold}金。\nあれは盛り上がったなあ。","Your best haul from the yard bouts was {gold} gold.\nWhat a night that was."
+lotte.talk.wallet,"金庫には{gold}金あるよ。\n使い道、考えといてね。","There's {gold} gold in the safe.\nThink about how to spend it."

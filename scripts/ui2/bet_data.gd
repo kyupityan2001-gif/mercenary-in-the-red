@@ -548,6 +548,9 @@ static func close_run() -> Dictionary:
 	if data["teams"].has(state.get("team", "")):
 		data["teams"][state["team"]]["result"] = result
 	data["best"] = maxi(int(data.get("best", 0)), result["gold"])
+	# ロッテが話す「この前の賭け試合」（n は何回目の挑戦か）
+	var last_n: int = int(Dictionary(data.get("last_bet", {})).get("n", 0)) + 1
+	data["last_bet"] = { "team": String(team(String(state.get("team", ""))).get("name", "")), "w": result["w"], "l": result["l"], "gold": result["gold"], "n": last_n }
 	data["run"] = {}
 	save()
 	return result

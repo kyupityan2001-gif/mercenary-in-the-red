@@ -220,6 +220,9 @@ static func note_fight(mine: Dictionary, theirs: Dictionary, won: bool, turns: i
 	record["w"] = int(record["w"]) + (1 if won else 0)
 	record["l"] = int(record["l"]) + (0 if won else 1)
 	data["records"][key] = record
+	# ロッテが話す「この前の友人戦」（n は何戦目か）
+	var last_n: int = int(Dictionary(data.get("last_fight", {})).get("n", 0)) + 1
+	data["last_fight"] = { "foe": String(theirs.get("name", "")), "won": won, "turns": turns, "n": last_n }
 	save()
 	var prof:= BetData.profile()
 	last_result = {
