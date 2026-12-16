@@ -14,8 +14,11 @@ def note(p,x,y,w,h,ang,title,sub,rew):
     p.im.alpha_composite(n,(x,y))
 def tavern():
     p=make('酒場',BGS,0.7,top_title='町'); sh=p.sh
-    sh((240,330),'「引き際を知ってた団の話だ。昔、この辺で倒れた傭兵がいた。',f(24,R),DIM)
-    sh((240,366),'　ヘルゲといった。団は、名簿に線を引いて、先へ行ったそうだ。」',f(24,R),DIM)
+    bust(p,IM+'rg_vagrant.png',225,425,0.42)
+    p.icon(IM+'ui/tavern.png',262,360,44)
+    sh((310,306),'酒場の客',f(20,R),DIM)
+    sh((310,336),'「引き際を知ってた団の話だ。昔、この辺で倒れた傭兵がいた。',f(24,R),W)
+    sh((310,372),'　ヘルゲといった。団は、名簿に線を引いて、先へ行ったそうだ。」',f(24,R),W)
     feet=760
     C=[('kin_goblin_rogue_1.png','拾い屋のグリック','★★',63,True),('shieldbearer.png','エギーノ','★★',48,False),('looks/en_sapper_1.png','ヴィンフリート','★★',52,False)]
     for i,(fn,nm,st,pr,sel) in enumerate(C):
@@ -33,6 +36,11 @@ def tavern():
     for yy in range(830,1032): bd.line((152,yy,1768,yy),fill=(14,12,16,int(min(1,(yy-830)/40)*215)))
     p.im.alpha_composite(band)
     sh((190,858),'拾い屋のグリック',f(38),W)
+    nw=ImageDraw.Draw(p.im).textlength('拾い屋のグリック',font=f(38))
+    sh((190+nw+24,872),'名のある傭兵',f(22),GOLD)
+    cx0,cy0=455,640
+    cur=[(0,0),(0,40),(10,30),(18,48),(25,45),(17,27),(30,27)]
+    ImageDraw.Draw(p.im).polygon([(cx0+a,cy0+b) for a,b in cur],fill=(245,240,230),outline=(10,10,10),width=3)
     sh((190,914),'猟兵★★',f(24,R),DIM); sh((330,912),'♥ 6　装甲 1　日当 5',f(24),W)
     sh((190,958),'拾い屋　戦闘のあと、必ず何か拾ってくる',f(22,R),W)
     sh((190,994),'「メシ、くれる？ なら、拾う。」',f(22,R),DIM)
