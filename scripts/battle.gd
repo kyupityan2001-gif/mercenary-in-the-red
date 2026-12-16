@@ -15452,6 +15452,8 @@ func skip_mid_show() -> void:
 
 func open_options() -> Control:
 	var overlay:= OptionsMenu.open(self, null, _update_detail_button)
+	if overlay == null:
+		return null
 	_add_battle_options(overlay)
 	return overlay
 

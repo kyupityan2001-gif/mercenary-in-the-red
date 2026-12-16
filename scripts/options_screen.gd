@@ -19,6 +19,14 @@ static var last_tab:= 0
 
 
 static func open(host: Control, hover_sound: AudioStreamPlayer, on_close: Callable = Callable()) -> ColorRect:
+	# もう開いているときに歯車をもう一度押したら、閉じる
+	var open_now:= host.get_node_or_null("OptionsMenu")
+	if open_now != null and not open_now.is_queued_for_deletion():
+		if open_now.has_meta("close"):
+			(open_now.get_meta("close") as Callable).call()
+		else:
+			open_now.queue_free()
+		return null
 	Sfx.play("open")
 	var overlay:= ColorRect.new()
 	overlay.name = "OptionsMenu"
@@ -180,6 +188,7 @@ static func open(host: Control, hover_sound: AudioStreamPlayer, on_close: Callab
 		if on_close.is_valid():
 			on_close.call()
 	close.pressed.connect(do_close)
+	overlay.set_meta("close", do_close)
 	# Esc でも戻る
 	var esc:= EscCloser.new()
 	esc.on_escape = do_close
