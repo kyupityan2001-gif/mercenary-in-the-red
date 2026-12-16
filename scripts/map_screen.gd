@@ -63,6 +63,8 @@ var dev_free:= false
 var rumor_marks: Array = []
 
 var guide_slot: VBoxContainer
+# 新しい画面：右下の「ここへ向かう」（行ける所を選んだときだけ）
+var map_go: Button
 
 var top_header: TopHeader
 
@@ -111,6 +113,8 @@ func _ready() -> void:
 		SKULL_LEFT = 0.0
 		ICON_WIDTH = 26
 		ICON_ON_TOP = true
+	if Admin.new_ui():
+		NODE_SIZE = Vector2(minf(NODE_SIZE.x, 132.0), 120.0)
 	var need:= most_cols * COL_STEP + 60.0
 	if lane_map():
 		need = (most_cols - 1) * COL_STEP + NODE_SIZE.x + LANE_PAD * 2
@@ -199,6 +203,8 @@ func unpin() -> void:
 		return
 	pinned = []
 	picked = []
+	if map_go != null:
+		map_go.hide()
 	if Settings.touch_mode():
 		clear_route()
 	Sfx.play("close")
@@ -224,6 +230,9 @@ func decide(node: Dictionary) -> void:
 
 func _show_pinned(node: Dictionary) -> void:
 	_show_node(node)
+	if Admin.new_ui():
+		_show_go(node)
+		return
 	var bar:= HBoxContainer.new()
 	bar.name = "PinBar"
 	bar.add_theme_constant_override("separation", 6)
@@ -575,6 +584,8 @@ func _build_ui() -> void:
 	book_row.add_child(ledger_button)
 
 	message_label = UI.make_label(L.t(MESSAGE_START), 16)
+	if Admin.new_ui():
+		_restyle_right(right, book_row, camp_button, deck_button, ledger_button)
 
 	message_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	message_label.custom_minimum_size.x = 200
@@ -582,6 +593,10 @@ func _build_ui() -> void:
 	message_label.mouse_filter = Control.MOUSE_FILTER_PASS
 	message_label.add_theme_color_override("font_color", GOLD_COLOR)
 	root.add_child(message_label)
+	if Admin.new_ui():
+		message_label.modulate.a = 0.0
+		message_label.custom_minimum_size.y = 0
+		message_label.max_lines_visible = 1
 
 
 
@@ -1014,7 +1029,7 @@ func _add_node_button(node: Dictionary) -> void:
 	button.gui_input.connect(_on_node_gui_input.bind(node))
 	button.mouse_entered.connect(_on_node_hovered.bind(node))
 	button.mouse_exited.connect(_on_node_unhovered.bind(node))
-	if omen_glow != null:
+	if omen_glow != null and not Admin.new_ui():
 		area.add_child(omen_glow)
 	area.add_child(button)
 
@@ -1033,6 +1048,8 @@ func _add_node_button(node: Dictionary) -> void:
 	if not hint.is_empty():
 		area.add_child(rumor_marks[-1])
 	node_buttons[node] = button
+	if Admin.new_ui():
+		_round_node(button, node)
 
 
 
@@ -1725,6 +1742,9 @@ func _make_info_panel(parent: Control) -> VBoxContainer:
 
 
 func _draw_lines() -> void:
+	if Admin.new_ui():
+		_draw_round_lines()
+		return
 	var rows: Array = Run.map["rows"]
 	var options:= WorldMap.options()
 	var current:= WorldMap.current()
@@ -1842,6 +1862,9 @@ func _refresh() -> void:
 		var color: Color = WorldMap.KIND_COLORS[node["kind"]]
 		var visited: bool = [node["row"], node["col"]] in Run.map_path
 		var open: bool = node in options
+		if Admin.new_ui():
+			_tint_round(button, node, open, visited, not open and node in way_options, node == current)
+			continue
 
 		var by_way: bool = not open and node in way_options
 		var style:= StyleBoxFlat.new()
@@ -2134,3 +2157,273 @@ func _town_info(node: Dictionary) -> void:
 		note.add_theme_color_override("font_color", SUB_COLOR)
 		value.add_child(note)
 		grid.add_child(value)
+
+
+
+# ---------------------------------------------------------------- 新しい画面：丸い印の地図
+# 行き先は暗い丸＋細い輪の中にアイコン、下に危なさのどくろ札と名前。今いる所は金の輪＋「今ここ」。道は点線
+
+const ROUND_R:= 30.0
+const FACTION_FACES:= { "human": "kg_footman", "kingdom": "kg_footman", "bandit": "brigand", "north": "huscarl", "cult": "dr_cultist",
+	"beast": "wolf", "greenskin": "orc", "undead": "skeleton", "black_banner": "bb_soldier", "dragon": "dr_wyvern", "serpent": "sp_head", "mirror": "mr_merc" }
+const SKULL_COLORS:= [Color(0.95, 0.93, 0.88), Color(0.95, 0.93, 0.88), Color(1.0, 0.62, 0.25), Color(0.95, 0.3, 0.25)]
+
+
+func round_center(node: Dictionary) -> Vector2:
+	return node_center(node) + Vector2(0, -NODE_SIZE.y / 2 + 4 + ROUND_R)
+
+
+static func faction_face(faction: String) -> Texture2D:
+	var id: String = FACTION_FACES.get(faction, "")
+	if id == "" or not EnemyTypes.TYPES.has(id):
+		return null
+	return load(EnemyTypes.TYPES[id]["image"])
+
+
+func _skull_count(node: Dictionary) -> int:
+	return int(node.get("contract", {}).get("skulls", 0)) if node["kind"] in WorldMap.COMBAT else 0
+
+
+func _round_node(button: Button, node: Dictionary) -> void:
+	var name_line: String = String(button.get_meta("name_line", button.text.split("\n")[0]))
+	button.text = ""
+	button.icon = null
+	button.flat = true
+	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
+		button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	for old_name in ["KindIcon", "Skulls", "FactionTrait"]:
+		var old: Node = button.get_node_or_null(old_name)
+		if old != null:
+			old.queue_free()
+	for child in button.get_children():
+		if child is HBoxContainer and child.name.begins_with("@"):
+			child.queue_free()
+	var kind: String = node["kind"]
+	var skulls: int = _skull_count(node)
+	var round:= Control.new()
+	round.name = "Round"
+	round.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	round.position = Vector2(NODE_SIZE.x / 2 - ROUND_R, 4)
+	round.size = Vector2(ROUND_R * 2, ROUND_R * 2)
+	round.set_meta("ring", Color(0.6, 0.56, 0.5))
+	round.set_meta("glow", false)
+	round.draw.connect(func():
+		var c:= Vector2(ROUND_R, ROUND_R)
+		var ring: Color = round.get_meta("ring")
+		if skulls >= 3:
+			for k in 3:
+				round.draw_circle(c, ROUND_R + 9 - k * 3, Color(0.9, 0.2, 0.15, 0.12))
+		if round.get_meta("glow"):
+			for k in 4:
+				round.draw_circle(c, ROUND_R + 14 - k * 4, Color(1, 0.8, 0.35, 0.12))
+		round.draw_circle(c, ROUND_R, Color(0.11, 0.09, 0.08, 0.96))
+		round.draw_arc(c, ROUND_R - 1, 0, TAU, 48, ring, 2.5, true))
+	button.add_child(round)
+	button.move_child(round, 0)
+	var face: Texture2D = null
+	if kind in WorldMap.COMBAT and kind != WorldMap.BOSS:
+		face = faction_face(String(node.get("contract", {}).get("faction", "")))
+	if face != null:
+		var clip:= Control.new()
+		clip.clip_contents = true
+		clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		clip.position = Vector2(ROUND_R * 0.32, ROUND_R * 0.3)
+		clip.size = Vector2(ROUND_R * 1.36, ROUND_R * 1.4)
+		round.add_child(clip)
+		var pic:= TextureRect.new()
+		pic.texture = face
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		pic.position = Vector2(-ROUND_R * 0.4, -ROUND_R * 0.12)
+		pic.size = Vector2(ROUND_R * 2.16, ROUND_R * 2.3)
+		clip.add_child(pic)
+	else:
+		var icon:= TextureRect.new()
+		icon.texture = Icons.texture("map_" + kind)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon.position = Vector2(ROUND_R * 0.42, ROUND_R * 0.42)
+		icon.size = Vector2(ROUND_R * 1.16, ROUND_R * 1.16)
+		if rare_event(node):
+			icon.modulate = GOLD_COLOR
+		round.add_child(icon)
+	var label_y: float = 8 + ROUND_R * 2
+	if skulls > 0:
+		var plate:= PanelContainer.new()
+		plate.name = "SkullPlate"
+		plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var tint: Color = SKULL_COLORS[clampi(skulls, 0, 3)]
+		var box:= StyleBoxFlat.new()
+		box.bg_color = Color(0.1, 0.08, 0.07, 0.95)
+		box.border_color = tint
+		box.set_border_width_all(1)
+		box.set_corner_radius_all(9)
+		box.content_margin_left = 6
+		box.content_margin_right = 6
+		plate.add_theme_stylebox_override("panel", box)
+		var row:= Icons.skulls(skulls, 16)
+		row.modulate = tint
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		plate.add_child(row)
+		button.add_child(plate)
+		plate.reset_size()
+		plate.position = Vector2(NODE_SIZE.x / 2 - plate.size.x / 2, ROUND_R * 2 - 4)
+		label_y = ROUND_R * 2 + plate.size.y - 2
+	var name_label:= Label.new()
+	name_label.name = "RoundName"
+	name_label.text = name_line
+	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.clip_text = true
+	name_label.add_theme_font_size_override("font_size", 16)
+	name_label.add_theme_color_override("font_color", GOLD_COLOR if rare_event(node) else Color(0.92, 0.88, 0.8))
+	name_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	name_label.add_theme_constant_override("outline_size", 4)
+	UI.use_title_font(name_label)
+	name_label.position = Vector2(-10, label_y)
+	name_label.size = Vector2(NODE_SIZE.x + 20, 24)
+	button.add_child(name_label)
+	var here:= Label.new()
+	here.name = "HereMark"
+	here.text = L.t("map_screen.here_word")
+	here.visible = false
+	here.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	here.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	here.add_theme_font_size_override("font_size", 15)
+	here.add_theme_color_override("font_color", GOLD_COLOR)
+	here.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	here.add_theme_constant_override("outline_size", 4)
+	here.position = Vector2(0, -18)
+	here.size = Vector2(NODE_SIZE.x, 20)
+	button.add_child(here)
+	button.mouse_entered.connect(func(): name_label.add_theme_color_override("font_color", GOLD_COLOR))
+	button.mouse_exited.connect(func(): name_label.add_theme_color_override("font_color", GOLD_COLOR if rare_event(node) or picked.has(node) else Color(0.92, 0.88, 0.8)))
+
+
+func _tint_round(button: Button, node: Dictionary, open: bool, visited: bool, by_way: bool, is_current: bool) -> void:
+	var round: Control = button.get_node_or_null("Round")
+	if round == null:
+		return
+	var skulls: int = _skull_count(node)
+	var ring:= Color(0.55, 0.52, 0.47)
+	if is_current:
+		ring = GOLD_COLOR
+	elif skulls >= 3:
+		ring = SKULL_COLORS[3]
+	elif open:
+		ring = Color(0.98, 0.94, 0.85)
+	elif by_way:
+		ring = SHORTCUT_COLOR
+	round.set_meta("ring", ring)
+	round.set_meta("glow", picked.has(node))
+	round.queue_redraw()
+	var here: Control = button.get_node_or_null("HereMark")
+	if here != null:
+		here.visible = is_current
+	var name_label: Label = button.get_node_or_null("RoundName")
+	if name_label != null:
+		name_label.add_theme_color_override("font_color", GOLD_COLOR if picked.has(node) or rare_event(node) else Color(0.92, 0.88, 0.8))
+	button.modulate.a = 1.0 if open or visited or by_way or is_current else (DIM if skulls < 1 else maxf(DIM, 0.7))
+
+
+func _draw_round_lines() -> void:
+	var rows: Array = Run.map["rows"]
+	var options:= WorldMap.options()
+	var current:= WorldMap.current()
+	var faint:= Color(0.62, 0.58, 0.5, 0.45)
+	# 段と段の間に、ごくうすい金の横線（地図の幅だけ）
+	for row in rows.size():
+		if rows[row].is_empty():
+			continue
+		var y: float = node_center(rows[row][0]).y - NODE_SIZE.y / 2 - (ROW_STEP - NODE_SIZE.y) / 2
+		area.draw_line(Vector2(20, y), Vector2(AREA.x - 20, y), Color(GOLD_COLOR, 0.1), 1.0)
+	for row in rows.size():
+		for node in rows[row]:
+			var targets:= []
+			if row == rows.size() - 1:
+				targets.append(Run.map["boss"])
+			else:
+				for col in node["next"]:
+					targets.append(rows[row + 1][col])
+			for target in targets:
+				var walked: bool = [node["row"], node["col"]] in Run.map_path and [target["row"], target["col"]] in Run.map_path
+				var open: bool = node == current and target in options
+				var on_route: bool = not route.is_empty() and [route_key(node), route_key(target)] in route["edges"]
+				var color: Color = GOLD_COLOR if open or on_route else (Color(GOLD_COLOR, 0.55) if walked else faint)
+				var from: Vector2 = round_center(node) + Vector2(0, -ROUND_R - 2)
+				var to: Vector2 = node_center(target) + Vector2(0, NODE_SIZE.y / 2 - 6)
+				area.draw_dashed_line(from, to, color, 3.0 if open or on_route else 2.0, 9.0, true)
+
+
+
+# 新しい画面：右の欄は箱をやめ、うすい金の縦線で区切って後ろを暗く。下に「ここへ向かう」と戻るボタン
+func _restyle_right(right: VBoxContainer, book_row: HBoxContainer, camp_button: Button, deck_button: Button, ledger_button: Button) -> void:
+	for panel in right.get_children():
+		if panel is PanelContainer:
+			var empty:= StyleBoxEmpty.new()
+			empty.set_content_margin_all(8)
+			empty.content_margin_left = 20
+			panel.add_theme_stylebox_override("panel", empty)
+	right.draw.connect(func():
+		var h: float = right.size.y
+		for k in 12:
+			right.draw_rect(Rect2(k * right.size.x / 12.0, 0, right.size.x / 12.0 + 1, h), Color(0, 0, 0, 0.18 + k * 0.035))
+		right.draw_line(Vector2(2, 8), Vector2(2, h - 8), Color(GOLD_COLOR, 0.45), 1.0))
+	right.resized.connect(right.queue_redraw)
+	deck_button.hide()
+	ledger_button.hide()
+	book_row.remove_child(camp_button)
+	var column:= VBoxContainer.new()
+	column.name = "MapBottom"
+	column.add_theme_constant_override("separation", 12)
+	right.add_child(column)
+	right.move_child(column, right.get_child_count() - 1)
+	map_go = Button.new()
+	map_go.name = "MapGo"
+	map_go.text = L.t("map_pin.go")
+	map_go.focus_mode = Control.FOCUS_NONE
+	map_go.custom_minimum_size = Vector2(0, 62)
+	map_go.add_theme_font_size_override("font_size", 28)
+	UI.use_title_font(map_go)
+	map_go.add_theme_color_override("font_color", Color.WHITE)
+	map_go.add_theme_color_override("font_hover_color", Color.WHITE)
+	map_go.add_theme_color_override("font_outline_color", Color(0.2, 0.1, 0, 0.9))
+	map_go.add_theme_constant_override("outline_size", 5)
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var box:= StyleBoxFlat.new()
+		box.bg_color = Color(0.72, 0.5, 0.16) if state != "hover" else Color(0.82, 0.6, 0.2)
+		box.bg_color = box.bg_color.darkened(0.15) if state == "pressed" else box.bg_color
+		box.border_color = Color(1.0, 0.86, 0.45)
+		box.set_border_width_all(3)
+		box.set_corner_radius_all(8)
+		box.shadow_color = Color(1, 0.78, 0.3, 0.35)
+		box.shadow_size = 8
+		map_go.add_theme_stylebox_override(state, box)
+	map_go.hide()
+	column.add_child(map_go)
+	camp_button.icon = null
+	camp_button.custom_minimum_size = Vector2(0, 52)
+	camp_button.add_theme_font_size_override("font_size", 22)
+	UI.use_title_font(camp_button)
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var box:= StyleBoxFlat.new()
+		box.bg_color = Color(0.2, 0.13, 0.08, 0.95) if state != "hover" else Color(0.28, 0.18, 0.1, 0.95)
+		box.border_color = Color(GOLD_COLOR, 0.85)
+		box.set_border_width_all(2)
+		box.set_corner_radius_all(8)
+		camp_button.add_theme_stylebox_override(state, box)
+	column.add_child(camp_button)
+	book_row.hide()
+
+
+func _show_go(node: Dictionary) -> void:
+	if map_go == null or view_only:
+		return
+	var reachable: bool = dev_free or WorldMap.can_go(node)
+	map_go.visible = reachable or WorldMap.can_shortcut(node)
+	map_go.text = L.t("map_pin.go") if reachable else L.t("map_pin.go_shortcut")
+	for connection in map_go.pressed.get_connections():
+		map_go.pressed.disconnect(connection["callable"])
+	map_go.pressed.connect(decide.bind(node))
