@@ -57,19 +57,19 @@ def frame_card(img,ch,stars,name,sub,style):
     fn=f(style['nsz'],S); d.text((nx,cy+196),name,font=fn,fill=style['name'],stroke_width=style.get('nstroke',0),stroke_fill=(60,30,10))
     return img
 def dim(b,k): return ImageEnhance.Brightness(b).enhance(k)
-out={}
+out={}; pre={}
 # ★1-2
 im=dim(base,.6).filter(ImageFilter.GaussianBlur(3))
 im=frame_card(im,"pippin",1,"ピピン","人間・斥候",dict(card=(70,52,34,255),edge=(120,92,58,255),ew=5,sr=20,star=(176,150,110,255),sub=(200,185,160),name=(246,236,214),nsz=56))
 d=ImageDraw.Draw(im,'RGBA')
 for (x,y,r) in [(250,560,26),(290,575,18),(210,570,20)]: d.ellipse((x-r,y-r*.6,x+r,y+r*.6),fill=(200,190,170,120))
-out["★1と★2"]=dialog(im,"ロッテ","えっと……この子！\n逃げ足ならだれにも負けないって！","smile")
+pre["★1と★2"]=im.copy(); out["★1と★2"]=dialog(im,"ロッテ","えっと……この子！\n逃げ足ならだれにも負けないって！","smile")
 # ★3
 im=dim(base,.5).filter(ImageFilter.GaussianBlur(4))
 cg=Image.new('RGBA',(W,H)); ImageDraw.Draw(cg).ellipse((330-300,320-300,330+300,320+300),fill=(255,190,100,90)); im.alpha_composite(cg.filter(ImageFilter.GaussianBlur(60)))
 im=frame_card(im,"timo",3,"ティーモ","人間・弓",dict(card=(70,62,56,255),edge=(200,206,214,255),ew=7,sr=26,star=(226,232,240,255),starglow=20,sub=(210,215,225),name=(250,250,255),nsz=60))
 im.alpha_composite(particles((255,240,200),30,3,(3,6),(200,60,700,640)))
-out["★3"]=dialog(im,"ロッテ","お、いい感じじゃない？\n山の猟師さんと、わんちゃん！","smile")
+pre["★3"]=im.copy(); out["★3"]=dialog(im,"ロッテ","お、いい感じじゃない？\n山の猟師さんと、わんちゃん！","smile")
 # ★4
 im=dim(base,.42).filter(ImageFilter.GaussianBlur(5))
 im.alpha_composite(rays(330,320,(255,220,140),18,55,4))
@@ -78,15 +78,53 @@ d=ImageDraw.Draw(im,'RGBA'); random.seed(9)
 for _ in range(26):
     x=random.uniform(80,W-80); y=random.uniform(40,H-260); r=random.uniform(8,14)
     d.ellipse((x-r,y-r*.5,x+r,y+r*.5),fill=(240,196,80,230),outline=(140,100,30,255),width=2)
-out["★4"]=dialog(im,"ロッテ","ほらね！！\nわたしの目に狂いはないんだから！","proud")
+pre["★4"]=im.copy(); out["★4"]=dialog(im,"ロッテ","ほらね！！\nわたしの目に狂いはないんだから！","proud")
 # ★5
-im=dim(base,.18).filter(ImageFilter.GaussianBlur(6))
-sp=Image.new('RGBA',(W,H)); ImageDraw.Draw(sp).polygon([(300,-20),(380,-20),(620,640),(60,640)],fill=(255,236,190,80)); im.alpha_composite(sp.filter(ImageFilter.GaussianBlur(30)))
-im.alpha_composite(rays(330,300,(255,200,90),26,80,5))
-im=frame_card(im,"irene",5,"「赤い風」のイレーネ","人間・槍",dict(card=(90,30,24,255),edge=(255,214,110,255),ew=12,cardglow=70,sr=36,star=(255,226,120,255),starglow=60,sub=(255,220,160),name=(255,240,190),nsz=58,nstroke=3))
-im.alpha_composite(particles((255,190,90),120,6,(3,9)))
-d=ImageDraw.Draw(im,'RGBA'); d.text((W-560,40),"── 伝説の傭兵 ──",font=f(34,S),fill=(255,220,150))
-out["★5"]=dialog(im,"ロッテ","う、うそ……本物だ……！\nおやじさん！ おやじさーん！！","surprised")
+im=dim(base,.16).filter(ImageFilter.GaussianBlur(6))
+# red velvet banners hanging behind
+bn=Image.new('RGBA',(W,H)); bd=ImageDraw.Draw(bn)
+for x in (90,1380):
+    bd.polygon([(x,0),(x+150,0),(x+150,560),(x+75,610),(x,560)],fill=(130,20,28,235),outline=(220,170,70,255))
+    bd.line((x+14,0,x+14,556),fill=(220,170,70,255),width=4); bd.line((x+136,0,x+136,556),fill=(220,170,70,255),width=4)
+    star(bd,x+75,300,34,(240,200,90,255),(110,70,20,255),3)
+im.alpha_composite(bn)
+sp=Image.new('RGBA',(W,H)); ImageDraw.Draw(sp).polygon([(560,-20),(760,-20),(1080,700),(240,700)],fill=(255,236,190,95)); im.alpha_composite(sp.filter(ImageFilter.GaussianBlur(35)))
+im.alpha_composite(rays(660,330,(255,200,90),30,95,5))
+# big ornate card, centered
+cw,chh=480,576; cx=(W-cw)//2; cy=30
+fr=Image.new('RGBA',(W,H)); d=ImageDraw.Draw(fr)
+d.rounded_rectangle((cx-14,cy-14,cx+cw+14,cy+chh+14),24,fill=(70,14,18,255),outline=(255,214,110,255),width=8)
+d.rounded_rectangle((cx,cy,cx+cw,cy+chh),16,fill=(110,26,24,255),outline=(255,236,170,255),width=3)
+for (x,y) in [(cx-14,cy-14),(cx+cw+14,cy-14),(cx-14,cy+chh+14),(cx+cw+14,cy+chh+14)]:
+    d.polygon([(x,y-30),(x+30,y),(x,y+30),(x-30,y)],fill=(255,214,110,255),outline=(110,70,20,255)); d.ellipse((x-9,y-9,x+9,y+9),fill=(190,30,40,255),outline=(110,70,20,255),width=2)
+for (x,y) in [(cx+cw//2,cy-14),(cx+cw//2,cy+chh+14)]:
+    d.polygon([(x-44,y),(x,y-22),(x+44,y),(x,y+22)],fill=(255,214,110,255),outline=(110,70,20,255))
+im.alpha_composite(glow(fr,90,(255,190,80),3)); im.alpha_composite(fr)
+p=Image.open(A+'irene.png').convert('RGBA').resize((cw,chh)); im.alpha_composite(p,(cx,cy))
+# laurel + stars under card
+L=Image.new('RGBA',(W,H)); ld=ImageDraw.Draw(L); sy=cy+chh+62
+for side in (-1,1):
+    for i in range(7):
+        x=W/2+side*(150+i*22); y=sy+4-i*6
+        ld.ellipse((x-14,y-7,x+14,y+7),fill=(230,190,80,255),outline=(110,70,20,255),width=2)
+for k in range(5): star(ld,W/2+(k-2)*58,sy,26,(255,230,130,255),(110,70,20,255),3)
+im.alpha_composite(glow(L,40,(255,210,100),3)); im.alpha_composite(L)
+# ribbon with title above
+d=ImageDraw.Draw(im,'RGBA')
+rx0,rx1,ry=cx-120,cx+cw+120,cy+chh-20
+im.alpha_composite(particles((255,200,100),150,6,(3,9)))
+pet=Image.new('RGBA',(W,H)); pd=ImageDraw.Draw(pet); random.seed(15)
+for _ in range(40):
+    x=random.uniform(0,W); y=random.uniform(0,H-240); r=random.uniform(6,11)
+    pd.ellipse((x-r,y-r*.55,x+r,y+r*.55),fill=(200,30,50,220))
+im.alpha_composite(pet)
+d=ImageDraw.Draw(im,'RGBA')
+d.polygon([(rx0-40,ry+10),(rx0,ry-6),(rx0,ry+56),(rx0-40,ry+40)],fill=(120,16,24,255)); d.polygon([(rx1+40,ry+10),(rx1,ry-6),(rx1,ry+56),(rx1+40,ry+40)],fill=(120,16,24,255))
+d.rectangle((rx0,ry-6,rx1,ry+56),fill=(170,26,36,255),outline=(255,214,110,255),width=3)
+t="「赤い風」のイレーネ"; fn=f(42,S); d.text((W/2-d.textlength(t,font=fn)/2,ry-2),t,font=fn,fill=(255,240,200),stroke_width=2,stroke_fill=(90,20,10))
+t2="── 伝説の傭兵 ──"; d.text((W/2-d.textlength(t2,font=f(30,S))/2,cy+chh+100-10+0),"",font=f(10))
+d.text((1170,40),"伝説の傭兵",font=f(40,S),fill=(255,226,150)); d.text((1170,96),"人間・槍",font=f(26),fill=(240,210,160))
+pre["★5"]=im.copy(); out["★5"]=dialog(im,"ロッテ","う、うそ……本物だ……！\nおやじさん！ おやじさーん！！","surprised")
 # ★6
 im=Image.new('RGBA',(W,H),(6,6,10,255))
 cr=dim(base,.25).filter(ImageFilter.GaussianBlur(2)); 
@@ -103,6 +141,21 @@ d=ImageDraw.Draw(im,'RGBA')
 for k,(x,y) in enumerate([(120,140),(250,90),(1360,110),(1480,170),(1400,300),(160,300)]):
     d.line((x-40,y,x+40,y),fill=(150,255,220,140),width=2)
 d.text((60,40),"？",font=f(120,S),fill=(150,255,220,200)); d.text((W-150,520),"？",font=f(90,S),fill=(150,255,220,160))
-out["★6"]=dialog(im,"ロッテ","……え？\nわたし、こんな人……紹介したっけ……？","worried")
+pre["★6"]=im.copy(); out["★6"]=dialog(im,"ロッテ","……え？\nわたし、こんな人……紹介したっけ……？","worried")
+
+G={"★1と★2":("ピピン","よ、よろしく！\n危なくなったら、いちばんに逃げ道を教えるよ！","pippin"),
+   "★3":("ティーモ","山の猟師、ティーモだ。こいつは相棒の犬。\n獲物の気配なら任せてくれ。","timo"),
+   "★4":("ラースロー","闘技場仕込みの槍さばき、見せてやるよ！\n見物人が多いほど燃えるんだ。","laszlo"),
+   "★5":("イレーネ","……イレーネ。\n走れる場所さえくれれば、騎兵はひとりも残さない。","irene"),
+   "★6":("イルザ","……「鱗の手」と呼ばれている。\nあなたが呼んだんじゃない。わたしが来たの。",None)}
+def greet(img,who,text,key):
+    d=ImageDraw.Draw(img,'RGBA')
+    d.rounded_rectangle((40,H-200,W-40,H-30),10,fill=(24,16,12,235),outline=(214,168,74,255),width=4)
+    tw=d.textlength(who,font=f(24))+40
+    d.rectangle((68,H-222,68+tw,H-186),fill=(120,150,190,255)); d.text((88,H-220),who,font=f(24),fill=(20,24,36))
+    y=H-160
+    for line in text.split('\n'): d.text((84,y),line,font=f(30),fill=(246,236,214)); y+=46
+    return img
+for k,(who,t,key) in G.items(): out[k+"_2あいさつ"]=greet(pre[k].copy(),who,t,key)
 import os; os.makedirs('/tmp/mock/rev',exist_ok=True)
 for k,v in out.items(): v.convert('RGB').save(f'/tmp/mock/rev/{k}_出た瞬間.png'); v.resize((W//2,H//2)).convert('RGB').save(f'/tmp/mock/rev/s_{k}.png')
