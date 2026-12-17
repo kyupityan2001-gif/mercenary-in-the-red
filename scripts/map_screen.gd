@@ -1596,7 +1596,11 @@ func _show_node_inner(node: Dictionary) -> void:
 		trait_line.name = "FactionTraitLine"
 
 		trait_line.mouse_filter = Control.MOUSE_FILTER_STOP
-		info_box.add_child(trait_line)
+		if Admin.new_ui():
+			trait_line.queue_free()
+			_faction_block(contract["faction"], trait_entry[1])
+		else:
+			info_box.add_child(trait_line)
 
 		var kind_ids: Array = contract.get("encounter", [])
 		if kind_ids.is_empty():
@@ -2427,3 +2431,45 @@ func _show_go(node: Dictionary) -> void:
 	for connection in map_go.pressed.get_connections():
 		map_go.pressed.disconnect(connection["callable"])
 	map_go.pressed.connect(decide.bind(node))
+
+
+# 新しい画面：勢力の性質を1行、その下に「落とす物」と印（1つずつ小さな四角で囲む）。上下にうすい金の線
+func _faction_block(faction: String, trait_text: String) -> void:
+	info_box.add_child(_info_rule())
+	var trait_label:= UI.make_label(trait_text, 20)
+	trait_label.name = "FactionTraitLine"
+	trait_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	trait_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	trait_label.add_theme_color_override("font_color", Color(0.95, 0.91, 0.82))
+	info_box.add_child(trait_label)
+	var drops: Array = Trade.FACTION_DROPS.get(faction, []) if Trade.drops_enabled else []
+	if not drops.is_empty():
+		var row:= HBoxContainer.new()
+		row.name = "FactionDrops"
+		row.add_theme_constant_override("separation", 8)
+		info_box.add_child(row)
+		var head:= UI.make_label(L.t("map_screen.drops_head"), 20)
+		head.add_theme_color_override("font_color", Color(0.95, 0.91, 0.82))
+		head.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(head)
+		for id in drops:
+			var frame:= PanelContainer.new()
+			var box:= StyleBoxFlat.new()
+			box.bg_color = Color(0.08, 0.07, 0.06, 0.95)
+			box.border_color = Color(GOLD_COLOR, 0.85)
+			box.set_border_width_all(1)
+			box.set_corner_radius_all(3)
+			box.set_content_margin_all(3)
+			frame.add_theme_stylebox_override("panel", box)
+			frame.tooltip_text = Trade.good_name(id)
+			frame.add_child(Trade.chip(id, 30))
+			row.add_child(frame)
+	info_box.add_child(_info_rule())
+
+
+func _info_rule() -> Control:
+	var rule:= Control.new()
+	rule.custom_minimum_size = Vector2(0, 6)
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rule.draw.connect(func(): rule.draw_line(Vector2(0, 3), Vector2(rule.size.x, 3), Color(GOLD_COLOR, 0.35), 1.0))
+	return rule

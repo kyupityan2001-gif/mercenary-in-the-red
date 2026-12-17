@@ -176,3 +176,4 @@ medal_toast.head,"勲章を手に入れた！",Medal earned!
 item.short2.damage,"【{kind}】 ダメージ ＋{n}",[{kind}] Damage +{n}
 item.short2.block,"【{kind}】 ブロック ＋{n}",[{kind}] Block +{n}
 item.short2.curse,"【呪い】段{n}「{stage}」 とどめのたびに 最大HP −{drain}",[Curse] Stage {n} "{stage}": −{drain} Max HP per kill
+map_screen.drops_head,"落とす物",Drops
