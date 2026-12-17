@@ -7363,31 +7363,26 @@ func _promo_header(purpose: Label, step_head: Label, note: Label, current: int, 
 	title_holder.add_child(rays)
 	rays.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	rays.draw.connect(func():
-		var c: Vector2 = Vector2(rays.size.x / 2.0, 34)
-		for k in 7:
-			rays.draw_circle(c, 150.0 - k * 18.0, Color(1, 0.78, 0.3, 0.035))
-		for k in 18:
-			var a: float = PI + PI * (k + 0.5) / 18.0
-			var p1: Vector2 = c + Vector2(cos(a), sin(a)) * 60.0
-			var p2: Vector2 = c + Vector2(cos(a - 0.05), sin(a - 0.05)) * 230.0
-			var p3: Vector2 = c + Vector2(cos(a + 0.05), sin(a + 0.05)) * 230.0
-			rays.draw_colored_polygon(PackedVector2Array([p1, p2, p3]), Color(1, 0.8, 0.35, 0.06))
-		for star in [[Vector2(-150, 0), 9.0], [Vector2(150, -2), 11.0], [Vector2(-200, 26), 6.0], [Vector2(196, 24), 7.0], [Vector2(-70, -22), 5.0], [Vector2(100, -24), 5.0]]:
-			var at: Vector2 = c + star[0]
-			var r: float = star[1]
-			rays.draw_colored_polygon(PackedVector2Array([at + Vector2(0, -r * 1.6), at + Vector2(r * 0.3, -r * 0.3), at + Vector2(r * 1.6, 0), at + Vector2(r * 0.3, r * 0.3), at + Vector2(0, r * 1.6), at + Vector2(-r * 0.3, r * 0.3), at + Vector2(-r * 1.6, 0), at + Vector2(-r * 0.3, -r * 0.3)]), Color(1, 0.92, 0.6, 0.9)))
-	var big:= UI.make_label(L.t("camp.promote.big"), 48)
+		# 控えめな飾り：題の両脇に細い金の線と菱形
+		var c: Vector2 = Vector2(rays.size.x / 2.0, 32)
+		var gold:= Color(0.86, 0.7, 0.4, 0.8)
+		for side in [-1.0, 1.0]:
+			var x0: float = c.x + side * 92.0
+			var x1: float = c.x + side * 250.0
+			rays.draw_line(Vector2(x0, c.y), Vector2(x1, c.y), gold, 1.5)
+			var d: Vector2 = Vector2(x0 + side * 4.0, c.y)
+			rays.draw_colored_polygon(PackedVector2Array([d + Vector2(0, -5), d + Vector2(5, 0), d + Vector2(0, 5), d + Vector2(-5, 0)]), gold)
+			var tip: Vector2 = Vector2(x1, c.y)
+			rays.draw_circle(tip, 2.5, gold))
+	var big:= UI.make_label(L.t("camp.promote.big"), 38)
 	UI.use_title_font(big)
-	big.add_theme_color_override("font_color", Color(1, 0.82, 0.3))
-	big.add_theme_color_override("font_outline_color", Color(0.35, 0.18, 0.05))
-	big.add_theme_constant_override("outline_size", 10)
+	big.add_theme_color_override("font_color", Color(0.93, 0.8, 0.52))
+	big.add_theme_color_override("font_outline_color", Color(0.12, 0.08, 0.04))
+	big.add_theme_constant_override("outline_size", 4)
 	big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	big.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	title_holder.add_child(big)
 	big.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var shine:= big.create_tween().set_loops()
-	shine.tween_property(big, "modulate", Color(1.2, 1.15, 1.0), 0.9).set_trans(Tween.TRANS_SINE)
-	shine.tween_property(big, "modulate", Color.WHITE, 0.9).set_trans(Tween.TRANS_SINE)
 	var line:= HBoxContainer.new()
 	line.alignment = BoxContainer.ALIGNMENT_CENTER
 	line.add_theme_constant_override("separation", 14)
@@ -8061,14 +8056,14 @@ func _fill_path_choice_new(column: VBoxContainer, path_id: String, inner: float)
 	UI.use_title_font(path_title)
 	path_title.add_theme_color_override("font_color", Color(0.98, 0.95, 0.88))
 	path_head.add_child(path_title)
-	var text:= UI.make_label(Paths.path_text(path_id).trim_suffix("。"), 15)
-	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var text:= UI.make_label(Paths.path_short(path_id), 16)
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	text.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	text.add_theme_color_override("font_color", Color(0.85, 0.82, 0.74))
-	# 説明は 2行ぶんの高さを取る（1行の道でも、下のカードと絵の高さが3列でそろう）
-	text.custom_minimum_size = Vector2(inner, 62)
-	text.max_lines_visible = 2
+	# 説明は 1行（はみ出す道は字を小さくする）
+	text.custom_minimum_size = Vector2(inner, 26)
+	text.clip_text = true
+	UI.fit_text(text, 16, 12)
 	text.tooltip_text = Paths.base_note(path_id)
 	text.mouse_filter = Control.MOUSE_FILTER_PASS
 	column.add_child(text)
@@ -8088,7 +8083,7 @@ func _fill_path_choice_new(column: VBoxContainer, path_id: String, inner: float)
 		rule.draw_line(Vector2(inner * 0.06, 12), Vector2(half - gap_half, 12), Color(0.85, 0.72, 0.45, 0.6), 1.0)
 		rule.draw_line(Vector2(half + gap_half, 12), Vector2(inner * 0.94, 12), Color(0.85, 0.72, 0.45, 0.6), 1.0))
 	column.add_child(rule)
-	column.add_child(_path_base_cards(path_id, 0.44))
+	column.add_child(_path_base_cards(path_id, 0.72))
 	var jobs:= HBoxContainer.new()
 	jobs.alignment = BoxContainer.ALIGNMENT_CENTER
 	jobs.add_theme_constant_override("separation", 2)

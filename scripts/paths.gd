@@ -394,6 +394,14 @@ static func path_text(id: String) -> String:
 
 
 
+# 昇進の道選び用の 1行の説明
+static func path_short(id: String) -> String:
+	var key:= "path.%s.short" % id
+	var text:= L.t(key)
+	return path_text(id) if text == key or text == "" else text
+
+
+
 static func path_flavor(id: String) -> String:
 	return L.t(PATHS.get(id, {}).get("flavor", ""))
 

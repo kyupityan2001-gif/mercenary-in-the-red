@@ -196,7 +196,7 @@ camp.tavern.reward,"報酬",Reward
 camp.tavern.taken,"受注済",Taken
 camp.promote.changing_cards,"変わるカード",Cards that change
 camp.promote.go,"進む",Go
-camp.promote.big,"昇進！",Promoted!
+camp.promote.big,"昇 進",Promotion
 camp.promote.base_change,"選んだ道のカードに、基本カード2枚が変わる",Two basic cards change into the chosen path's cards
 camp.promote.changing_tip,"道を選ぶと、攻撃の基本カードがこのカードに変わる",Choosing this path turns a basic attack into this card
 run.wage_leave,"日当が払えず、{names}が団を抜けた（装備は置いていった）","Unable to pay wages, {names} left the band (gear left behind)"
@@ -233,3 +233,18 @@ item.fx.poison_each_hit,"当てた敵に毒 {n}","Poison {n} to the enemy hit"
 item.armor.block_card_armor_twice,"ブロックのカードを使うたび、装甲が {n} 戻る（最大まで。1ターンに 2回）","Each Block card you play restores {n} Armor (up to max; twice per turn)"
 battle.calc.single_suffix,"（単発）"," (single hit)"
 event.block.hand_over_short,"引き渡しても限度の内に戻らない","Handing over a merc won't bring the debt under the limit"
+path.shield.short,"守り。先頭で受け止める","Defense. Takes the hits up front"
+path.sword.short,"攻め。大剣を持ち、殴れる前衛","Offense. A big sword on the front line"
+path.spear.short,"敵を動かし、動いた敵を突く","Moves foes, then stabs the moved"
+path.banner.short,"旗を立て、団の全員を強くする","Banners that strengthen the whole company"
+path.bow.short,"矢の連射で、群れと素早い敵を狩る","Rapid arrows for swarms and fast foes"
+path.shadow.short,"毒と弱体で、じわじわ削る","Wears foes down with Poison and Weak"
+path.axe.short,"ブロックと装甲を割る。守りは捨てる","Splits Block and Armor. No defense"
+path.lance.short,"後ろから突っ込み、進んだ分だけ強く突く","Charges from the back; farther hits harder"
+path.sniper.short,"集中を溜め、重い1発で仕留める","Builds Focus for one heavy shot"
+path.rg_dagger.short,"隠れて、2倍の一撃で仕留める","Strikes from hiding for double damage"
+path.rg_venom.short,"前に出て、毒と弱体で削る","Poison and Weak from the front line"
+path.rg_thief.short,"敵の手と宝を盗んで使う","Steals foes' moves and treasure"
+path.en_fort.short,"柵を立てて守り、固くしていく","Builds and reinforces fences"
+path.en_trap.short,"罠を置き、敵を罠のマスへ追い込む","Sets traps and drives foes onto them"
+path.en_powder.short,"火薬樽を付けて殴り、爆ぜさせる","Fixes powder kegs and blows them up"
