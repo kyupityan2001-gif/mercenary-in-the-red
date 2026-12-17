@@ -782,12 +782,20 @@ func _build_party(view: Vector2) -> void:
 		name_label.position = Vector2(0, y)
 		name_label.clip_text = true
 		spot.add_child(name_label)
-		y -= 20
-		var stars:= OptionsScreen._text("★".repeat(merc.tier), 15, GOLD)
-		stars.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		stars.size = Vector2(w, 18)
-		stars.position = Vector2(0, y)
-		spot.add_child(stars)
+		# 名前の上に系統の札（装備の画面と同じ見え方）。系統の無い者は★だけ
+		var tag:= _line_tag(merc, count >= 5)
+		if tag != null:
+			y -= 32
+			spot.add_child(tag)
+			tag.reset_size()
+			tag.position = Vector2((w - tag.size.x) / 2, y)
+		else:
+			y -= 20
+			var stars:= UI.make_stars(merc.tier, 15)
+			stars.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			stars.size = Vector2(w, 18)
+			stars.position = Vector2(0, y)
+			spot.add_child(stars)
 		if merc.can_promote():
 			y -= 24
 			# 昇進できる者は、戦功のメダルの下に金の「昇進」ボタン（押すと昇進。光らせてひと目で分かるように）
@@ -890,7 +898,13 @@ func _build_band(view: Vector2) -> void:
 	_put(name_label, 40, view.y - BAND_H + 14)
 	var stats:= HBoxContainer.new()
 	stats.add_theme_constant_override("separation", 12)
-	stats.add_child(OptionsScreen._text(merc.job_name + " " + "★".repeat(merc.tier), 17, DIM))
+	var job_box:= HBoxContainer.new()
+	job_box.add_theme_constant_override("separation", 4)
+	job_box.add_child(OptionsScreen._text(merc.job_name, 17, DIM))
+	var job_stars:= UI.make_stars(merc.tier, 16)
+	job_stars.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	job_box.add_child(job_stars)
+	stats.add_child(job_box)
 	stats.add_child(Icons.number("hp", L.t("camp.stat.hp"), "%d/%d" % [merc.hp, merc.max_hp], "", 18, 18, INK))
 	if merc.max_armor() > 0:
 		stats.add_child(Icons.number("armor", L.t("camp.stat.armor"), "%d/%d" % [merc.armor, merc.max_armor()], "", 18, 18, INK))
@@ -1206,9 +1220,19 @@ func _build_gear_party(view: Vector2) -> void:
 
 # 系統（盾・槍・弓…）を一目で：系統アイコン＋「盾」＋職名の札を頭の上に
 func _put_line_tag(merc: Merc, cx: float, y: float) -> void:
+	var tag:= _line_tag(merc)
+	if tag == null:
+		return
+	add_child(tag)
+	tag.reset_size()
+	tag.position = Vector2(cx - tag.size.x / 2, y)
+
+
+# 系統の札：系統の印・系統名・職名・★（★はゲーム内と同じ、★の数ごとの色）
+func _line_tag(merc: Merc, small: bool = false) -> PanelContainer:
 	var line: String = MercTypes.line_of(merc.type_id)
 	if line == "":
-		return
+		return null
 	var tag:= PanelContainer.new()
 	tag.name = "LineTag"
 	tag.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -1227,16 +1251,17 @@ func _put_line_tag(merc: Merc, cx: float, y: float) -> void:
 	row.add_theme_constant_override("separation", 6)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tag.add_child(row)
-	var chip:= Icons.chip(str(MercTypes.LINE_ICONS.get(line, "")), MercTypes.line_name(line), "", 22)
+	var chip:= Icons.chip(str(MercTypes.LINE_ICONS.get(line, "")), MercTypes.line_name(line), "", 18 if small else 22)
 	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(chip)
-	var head:= OptionsScreen._text(MercTypes.line_name(line), 18, GOLD)
+	var head:= OptionsScreen._text(MercTypes.line_name(line), 15 if small else 18, GOLD)
 	UI.use_title_font(head)
 	row.add_child(head)
-	row.add_child(OptionsScreen._text(MercTypes.job_name(merc.type_id) + " " + "★".repeat(merc.tier), 15, INK))
-	add_child(tag)
-	tag.reset_size()
-	tag.position = Vector2(cx - tag.size.x / 2, y)
+	row.add_child(OptionsScreen._text(MercTypes.job_name(merc.type_id), 13 if small else 15, INK))
+	var stars:= UI.make_stars(merc.tier, 13 if small else 15)
+	stars.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(stars)
+	return tag
 
 
 func _slot_ring(id: String, slot: String, lit: bool, size: float) -> Control:
