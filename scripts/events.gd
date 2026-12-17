@@ -2941,9 +2941,7 @@ static func _more_costs(effect: Dictionary, context: Dictionary) -> PackedString
 			lines.append(L.t("event.fx.give_supply", { "name": Supplies.supply_name(context.get("give_supply", "")) }))
 		"seize":
 			var plan:= seize_plan(context["party"])
-			if plan.is_empty():
-				lines.append(L.t("event.fx.seize_none"))
-			else:
+			if not plan.is_empty():
 				lines.append(L.t("event.fx.seize", { "list": L.t("event.sep.list").join(plan.map(func(entry): return L.t("event.fx.seize_item", { "name": entry["name"], "price": entry["price"] }))) }))
 		"hand_over":
 			var leaver = context.get(effect["who"])
@@ -3009,7 +3007,8 @@ static func _more_rewards(effect: Dictionary, context: Dictionary) -> PackedStri
 			var seized:= 0
 			for entry in seize_plan(context["party"]):
 				seized += entry["price"]
-			lines.append(L.t("event.fx.seize_debt", { "from": Run.debt(), "to": maxi(Run.debt() - seized, 0), "limit": Run.debt_limit() }))
+			if seized > 0:
+				lines.append(L.t("event.fx.seize_debt", { "from": Run.debt(), "to": maxi(Run.debt() - seized, 0), "limit": Run.debt_limit() }))
 		"hand_over":
 			var worker = context.get(effect["who"])
 			lines.append(L.t("event.fx.hand_over_debt", { "n": worker.tier * Run.HANDOVER_GOLD, "from": Run.debt(), "to": maxi(Run.debt() - worker.tier * Run.HANDOVER_GOLD, 0) }) if worker != null

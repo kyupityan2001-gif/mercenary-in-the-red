@@ -25,7 +25,7 @@ albrecht.fx.rage,"取り立ての本気",Serious Collection
 albrecht.fx.interest,"利子 ＋{n}",Interest +{n}
 albrecht.fx.spared,"見逃して去った",Let you off and left
 albrecht.after.spared,アルブレヒトは見逃して去った。,Albrecht let you off and left.
-event.collector.text_again,"また借金が限度を越えた。\n野営を出ると、道の先に、黒い長外套の男が待っていた。\n鉄帳のアルブレヒト。後ろの用心棒は、前より数が多い。\n「また会ったな。貸した額は、帳簿が覚えている」","Your debt has gone over the limit again.\nLeaving camp, a man in a long black coat was waiting up the road.\nAlbrecht the Iron Book. There are more bodyguards behind him than before.\n""We meet again. The ledger remembers what you owe."""
+event.collector.text_again,また借金が限度を越えた。\n道の先で、鉄帳のアルブレヒトが待っていた。用心棒は、前より多い。\n「貸した額は、帳簿が覚えている」,"Your debt has gone over the limit again.\nLeaving camp, a man in a long black coat was waiting up the road.\nAlbrecht the Iron Book. There are more bodyguards behind him than before.\n""We meet again. The ledger remembers what you owe."""
 event.fx.collector_strength,"取り立て人は桁違いに強い（戦えば、まず負ける）","The collector is in another league (fight him and you will likely lose)"
 met.tab,"出会った者",People Met
 met.heading.foes,"敵として出会った者",Met as Enemies

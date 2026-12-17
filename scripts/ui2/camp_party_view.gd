@@ -794,21 +794,28 @@ func _build_party(view: Vector2) -> void:
 				var who: Merc = merc
 				plus.pressed.connect(func(): camp.give_merit(who))
 				spot.add_child(plus)
-		y -= 16
+		y -= 22
 		var bars:= Control.new()
 		bars.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		bars.size = Vector2(w, 12)
+		bars.size = Vector2(w, 20)
 		bars.position = Vector2(0, y)
 		spot.add_child(bars)
-		var bar_w:= minf(w - 30, 140)
+		var bar_w:= minf(w - 70, 120)
 		bars.draw.connect(func():
-			var x0:= (w - bar_w) / 2
-			bars.draw_rect(Rect2(x0, 0, bar_w, 5), Color(0.15, 0.08, 0.07))
-			bars.draw_rect(Rect2(x0, 0, bar_w * clampf(float(merc.hp) / maxf(merc.max_hp, 1), 0, 1), 5), HP_RED)
+			# HP と装甲：それぞれ太めの帯と、右に数字
+			var font:= ThemeDB.fallback_font
+			var x0:= (w - bar_w) / 2 - 16
+			bars.draw_rect(Rect2(x0, 0, bar_w, 7), Color(0.15, 0.08, 0.07))
+			bars.draw_rect(Rect2(x0, 0, bar_w * clampf(float(merc.hp) / maxf(merc.max_hp, 1), 0, 1), 7), HP_RED)
+			bars.draw_string_outline(font, Vector2(x0 + bar_w + 5, 8), "%d/%d" % [merc.hp, merc.max_hp], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 3, Color(0, 0, 0, 0.8))
+			bars.draw_string(font, Vector2(x0 + bar_w + 5, 8), "%d/%d" % [merc.hp, merc.max_hp], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1, 0.75, 0.72))
 			var top_armor:= merc.max_armor()
 			if top_armor > 0:
-				bars.draw_rect(Rect2(x0, 7, bar_w, 4), Color(0.08, 0.1, 0.18))
-				bars.draw_rect(Rect2(x0, 7, bar_w * clampf(float(merc.armor) / top_armor, 0, 1), 4), ARMOR_BLUE))
+				bars.draw_rect(Rect2(x0, 10, bar_w, 7), Color(0.08, 0.1, 0.18))
+				bars.draw_rect(Rect2(x0, 10, bar_w * clampf(float(merc.armor) / top_armor, 0, 1), 7), ARMOR_BLUE)
+				bars.draw_rect(Rect2(x0, 10, bar_w, 7), Color(0.55, 0.7, 1.0, 0.5), false, 1.0)
+				bars.draw_string_outline(font, Vector2(x0 + bar_w + 5, 19), "%d/%d" % [merc.armor, top_armor], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 3, Color(0, 0, 0, 0.8))
+				bars.draw_string(font, Vector2(x0 + bar_w + 5, 19), "%d/%d" % [merc.armor, top_armor], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.72, 0.82, 1.0)))
 		y -= body.y + 4
 		if sel:
 			var glow:= Control.new()
@@ -969,34 +976,14 @@ func _build_band(view: Vector2) -> void:
 	var job_stars:= UI.make_stars(merc.tier, 16)
 	job_stars.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	job_box.add_child(job_stars)
-	stats.add_child(job_box)
-	stats.add_child(Icons.number("hp", L.t("camp.stat.hp"), "%d/%d" % [merc.hp, merc.max_hp], "", 18, 18, INK))
+	_put(job_box, 40, view.y - BAND_H + 52)
+	stats.add_child(Icons.number("hp", L.t("camp.stat.hp"), "%d/%d" % [merc.hp, merc.max_hp], "", 17, 17, INK))
 	if merc.max_armor() > 0:
-		stats.add_child(Icons.number("armor", L.t("camp.stat.armor"), "%d/%d" % [merc.armor, merc.max_armor()], "", 18, 18, INK))
-	_put(stats, 40, view.y - BAND_H + 56)
-	# 生まれと素質：アイコン＋名前（カーソルで説明）
-	var marks: Array = []
-	if merc.background != "":
-		var about: String = Backgrounds.describe(merc.background, merc.tier)
-		marks.append([Icons.chip("bg_" + merc.background, L.t("icons.background_head") + Backgrounds.background_name(merc.background), about.get_slice(": ", 1), 20, Icons.SQUARE, Color(0.75, 0.8, 0.9)), Backgrounds.background_name(merc.background), INK])
-	for t in merc.traits:
-		var good: bool = Traits.TRAITS.get(String(t), {}).get("good", true)
-		marks.append([Traits.chips([t], 20)[0], Traits.trait_name(String(t)), Color(0.75, 0.95, 0.7) if good else Color(1, 0.6, 0.5)])
-	for row in 2:
-		var line:= HBoxContainer.new()
-		line.add_theme_constant_override("separation", 6)
-		for k in range(row * 2, mini(row * 2 + 2, marks.size())):
-			var one: Array = marks[k]
-			var chip: Control = one[0]
-			chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			line.add_child(chip)
-			var word:= OptionsScreen._text(String(one[1]), 14, one[2])
-			word.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			line.add_child(word)
-			var gap:= Control.new()
-			gap.custom_minimum_size.x = 8
-			line.add_child(gap)
-		_put(line, 40, view.y - BAND_H + 86 + row * 26)
+		stats.add_child(Icons.number("armor", L.t("camp.stat.armor"), "%d/%d" % [merc.armor, merc.max_armor()], "", 17, 17, INK))
+	# 生まれと素質は、HP・装甲の右にアイコンだけで並べる（カーソルで名前と説明）
+	for mark in _band_marks(merc):
+		stats.add_child(mark)
+	_put(stats, 40, view.y - BAND_H + 80)
 	# ② カード（手札のように左から重ねる）
 	var deck_box:= Control.new()
 	deck_box.name = "BandCards"
@@ -2120,3 +2107,17 @@ static func _ignore_mouse(node: Node) -> void:
 		(node as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for child in node.get_children():
 		_ignore_mouse(child)
+
+
+
+# 生まれと素質のアイコン（カーソルで名前と説明）
+func _band_marks(merc: Merc) -> Array:
+	var marks: Array = []
+	if merc.background != "":
+		var about: String = Backgrounds.describe(merc.background, merc.tier)
+		marks.append(Icons.chip("bg_" + merc.background, L.t("icons.background_head") + Backgrounds.background_name(merc.background), about.get_slice(": ", 1), 24, Icons.SQUARE, Color(0.75, 0.8, 0.9)))
+	for t in merc.traits:
+		marks.append(Traits.chips([t], 24)[0])
+	for chip in marks:
+		(chip as Control).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return marks
