@@ -465,7 +465,9 @@ static func _make_face(card: CardData, tier: int, owner_name: String = "",
 	detail_lines = rows
 	used += DETAIL_ROW * detail_lines.size()
 	var hints: PackedStringArray = []
-	if not Settings.card_term_notes:
+	# 新しい見た目では、カードに用語の説明を付けない（詳しくはカーソルで）
+	var term_notes: bool = Settings.card_term_notes and not Admin.new_ui()
+	if not term_notes:
 		status_parts = []
 		keyword_parts = []
 	for part in status_parts:
@@ -474,7 +476,7 @@ static func _make_face(card: CardData, tier: int, owner_name: String = "",
 	for word in keyword_parts:
 		if HINTS.has(word[0]):
 			hints.append(L.t(HINTS[word[0]]))
-	for term in (card.cond_terms() if Settings.card_term_notes else []):
+	for term in (card.cond_terms() if term_notes else []):
 		if COND_HINT_KEYS.has(term) and L.t(HINTS[COND_HINT_KEYS[term]]) not in hints:
 			hints.append(L.t(HINTS[COND_HINT_KEYS[term]]))
 	for hint in hints:

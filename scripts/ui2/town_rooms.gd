@@ -206,6 +206,9 @@ static func fill_dojo(camp: Control) -> void:
 		canvas.add_child(face)
 		var learn:= OptionsScreen._link(L.t("camp.dojo.learn"), 24, INK if left > 0 else DIM, null)
 		learn.name = "Dojo_%d" % i
+		OptionsScreen._box(learn)
+		learn.custom_minimum_size = Vector2(150, 50)
+		learn.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		UI.use_title_font(learn)
 		learn.disabled = left <= 0
 		var index: int = i
