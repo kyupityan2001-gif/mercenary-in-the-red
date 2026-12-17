@@ -742,7 +742,8 @@ func _build_party(view: Vector2) -> void:
 		var y:= 330.0
 		# 下から：戦功の勲章 → HP・装甲の帯 → 絵 → 名前 → ★ → ▲
 		var goal:= merc.merit_goal()
-		var shown:= clampi(goal, 3, 10) if goal > 0 else 0
+		var shown:= clampi(goal, 3, 5) if goal > 0 else 0
+		var as_number: bool = goal > 5
 		var full: bool = goal > 0 and merc.merit >= goal
 		y -= 26
 		if shown > 0:
@@ -753,8 +754,20 @@ func _build_party(view: Vector2) -> void:
 			medals.position = Vector2(0, y)
 			spot.add_child(medals)
 			var medal_tex:= Icons.texture("merit")
-			var size:= minf(24.0 if full else 20.0, (w - 34.0) / shown - 4.0)
+			var size:= 24.0 if full else 20.0
 			medals.draw.connect(func():
+				if as_number:
+					# 6つ以上要るときは「勲章 5/10」と数字で
+					var text:= "%d/%d" % [merc.merit, goal]
+					var font:= ThemeDB.fallback_font
+					var tw:= font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
+					var x1:= (w - (size + 4 + tw)) / 2
+					var ts:= medal_tex.get_size()
+					var fit1:= minf(size / ts.x, size / ts.y)
+					medals.draw_texture_rect(medal_tex, Rect2(Vector2(x1, 0) + (Vector2(size, size) - ts * fit1) / 2, ts * fit1), false)
+					medals.draw_string_outline(font, Vector2(x1 + size + 4, 17), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 3, Color(0, 0, 0, 0.8))
+					medals.draw_string(font, Vector2(x1 + size + 4, 17), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, GOLD if full else Color(0.95, 0.9, 0.8))
+					return
 				var total_w:= shown * (size + 4)
 				var x0:= (w - total_w) / 2
 				for k in shown:
@@ -789,8 +802,8 @@ func _build_party(view: Vector2) -> void:
 				plus.custom_minimum_size = Vector2(26, 26)
 				plus.size = Vector2(26, 26)
 				plus.add_theme_font_size_override("font_size", 16)
-				var medal_size:= minf(24.0 if full else 20.0, (w - 34.0) / shown - 4.0)
-				plus.position = Vector2((w + shown * (medal_size + 4)) / 2 + 6, y - 3)
+				var medal_size:= 24.0 if full else 20.0
+				plus.position = Vector2((w + (80.0 if as_number else shown * (medal_size + 4))) / 2 + 6, y - 3)
 				var who: Merc = merc
 				plus.pressed.connect(func(): camp.give_merit(who))
 				spot.add_child(plus)
@@ -967,7 +980,29 @@ func _build_band(view: Vector2) -> void:
 	# ① 名前・職★・HP・装甲・生まれと素質
 	var name_label:= OptionsScreen._text(MercTypes.shown_name(merc.display_name), 30, INK)
 	UI.use_title_font(name_label)
-	_put(name_label, 40, view.y - BAND_H + 14)
+	# 名前の横に「名前を変える」「解雇」
+	var name_row:= HBoxContainer.new()
+	name_row.name = "BandNameRow"
+	name_row.add_theme_constant_override("separation", 6)
+	name_row.add_child(name_label)
+	var who: Merc = merc
+	var name_text: String = MercTypes.shown_name(merc.display_name)
+	if name_text.length() * 30 > 230:
+		name_label.add_theme_font_size_override("font_size", maxi(int(230.0 / name_text.length()), 16))
+	var rename:= _band_small_button("", L.t("r494.rename.tip"))
+	rename.icon = Icons.texture("rename_brush")
+	rename.expand_icon = true
+	rename.custom_minimum_size = Vector2(34, 30)
+	rename.name = "BandRename"
+	rename.pressed.connect(func(): camp.open_rename(who))
+	name_row.add_child(rename)
+	if load("res://scripts/battle.gd").party.size() > 1 and not merc.keystone:
+		var fire:= _band_small_button(L.t("camp.dismiss"), L.t("camp.dismiss.ask", { "name": MercTypes.shown_name(merc.display_name) }))
+		fire.name = "BandDismiss"
+		fire.add_theme_color_override("font_color", Color(1, 0.6, 0.5))
+		fire.pressed.connect(func(): camp.ask_dismiss(who))
+		name_row.add_child(fire)
+	_put(name_row, 40, view.y - BAND_H + 14)
 	var stats:= HBoxContainer.new()
 	stats.add_theme_constant_override("separation", 12)
 	var job_box:= HBoxContainer.new()
@@ -2121,3 +2156,28 @@ func _band_marks(merc: Merc) -> Array:
 	for chip in marks:
 		(chip as Control).size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	return marks
+
+
+
+# 帯の名前の横の小さなボタン
+func _band_small_button(text: String, tip: String) -> Button:
+	var button:= Button.new()
+	button.text = text
+	button.tooltip_text = tip
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.set_meta(UI.SMALL_OK, "帯の名前の横の小さなボタン")
+	button.add_theme_font_size_override("font_size", 14)
+	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var box:= StyleBoxFlat.new()
+		box.bg_color = Color(0.22, 0.16, 0.1) if state != "hover" else Color(0.32, 0.24, 0.14)
+		box.border_color = Color(GOLD, 0.6)
+		box.set_border_width_all(1)
+		box.set_corner_radius_all(4)
+		box.content_margin_left = 8
+		box.content_margin_right = 8
+		box.content_margin_top = 2
+		box.content_margin_bottom = 2
+		button.add_theme_stylebox_override(state, box)
+	return button

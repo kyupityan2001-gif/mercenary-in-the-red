@@ -2455,11 +2455,13 @@ func _show_go(node: Dictionary) -> void:
 # 新しい画面：勢力の性質を1行、その下に「落とす物」と印（1つずつ小さな四角で囲む）。上下にうすい金の線
 func _faction_block(faction: String, trait_text: String) -> void:
 	info_box.add_child(_info_rule())
-	var trait_label:= UI.make_label(trait_text, 20)
+	# 勢力の性質は「人間の兵士の敵は、装備が出やすい」のように文で。落とす物の見出しとは違う、細身の明朝・淡い色で
+	var trait_label:= UI.make_label(L.t("map_screen.faction_sentence", { "faction": EnemyTypes.faction_name(faction), "trait": trait_text }), 16)
+	UI.use_title_font(trait_label)
 	trait_label.name = "FactionTraitLine"
 	trait_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	trait_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	trait_label.add_theme_color_override("font_color", Color(0.95, 0.91, 0.82))
+	trait_label.add_theme_color_override("font_color", Color(0.78, 0.86, 0.7))
 	info_box.add_child(trait_label)
 	var drops: Array = Trade.FACTION_DROPS.get(faction, []) if Trade.drops_enabled else []
 	if not drops.is_empty():

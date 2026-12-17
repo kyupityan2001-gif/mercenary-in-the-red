@@ -249,3 +249,5 @@ path.en_fort.short,"柵を立てて守り、固くしていく","Builds and rein
 path.en_trap.short,"罠を置き、敵を罠のマスへ追い込む","Sets traps and drives foes onto them"
 path.en_powder.short,"火薬樽を付けて殴り、爆ぜさせる","Fixes powder kegs and blows them up"
 camp.band.merit_tip,"戦功 {now} / {goal}（集まると昇進・鍛錬できる）","Merit {now} / {goal} (enough lets you promote or train)"
+camp.band.rename,"名前を変える",Rename
+map_screen.faction_sentence,"{faction}の敵は、{trait}","{faction} foes: {trait}"
