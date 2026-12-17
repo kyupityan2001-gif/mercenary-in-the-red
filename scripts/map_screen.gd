@@ -15,7 +15,7 @@ const DIM:= 0.62
 
 
 
-const ROW_STEP:= 156.0
+const ROW_STEP:= 196.0
 var AREA:= Vector2(850, WorldMap.ROWS * ROW_STEP + 72.0)
 
 
@@ -276,8 +276,16 @@ func _mark_picked() -> void:
 		var button: Button = node_values[i]
 		if is_instance_valid(button):
 
-			var tint:= Color(1.35, 1.2, 0.7) if pinned == [node["row"], node["col"]] else Color.WHITE
-			button.modulate = Color(tint.r, tint.g, tint.b, button.modulate.a)
+			var chosen: bool = pinned == [node["row"], node["col"]]
+			var tint:= Color(1.2, 1.1, 0.8) if chosen else Color.WHITE
+			button.modulate = Color(tint.r, tint.g, tint.b, 1.0 if chosen else button.modulate.a)
+			var round: Control = button.get_node_or_null("Round")
+			if round != null:
+				round.set_meta("glow", chosen)
+				round.queue_redraw()
+			var name_label: Label = button.get_node_or_null("RoundName")
+			if name_label != null:
+				name_label.add_theme_color_override("font_color", GOLD_COLOR if chosen or rare_event(node) else Color(0.92, 0.88, 0.8))
 
 
 
@@ -2221,11 +2229,14 @@ func _round_node(button: Button, node: Dictionary) -> void:
 		if skulls >= 3:
 			for k in 3:
 				round.draw_circle(c, ROUND_R + 9 - k * 3, Color(0.9, 0.2, 0.15, 0.12))
-		if round.get_meta("glow"):
-			for k in 4:
-				round.draw_circle(c, ROUND_R + 14 - k * 4, Color(1, 0.8, 0.35, 0.12))
+		var chosen: bool = round.get_meta("glow")
+		if chosen:
+			# 選んでいるマス：太い金の光の輪と、外側の二重線
+			for k in 6:
+				round.draw_circle(c, ROUND_R + 24 - k * 4, Color(1, 0.8, 0.3, 0.16))
+			round.draw_arc(c, ROUND_R + 9, 0, TAU, 64, Color(1, 0.86, 0.4), 3.0, true)
 		round.draw_circle(c, ROUND_R, Color(0.11, 0.09, 0.08, 0.96))
-		round.draw_arc(c, ROUND_R - 1, 0, TAU, 48, ring, 2.5, true))
+		round.draw_arc(c, ROUND_R - 1, 0, TAU, 48, Color(1, 0.86, 0.42) if chosen else ring, 4.5 if chosen else 2.5, true))
 	button.add_child(round)
 	button.move_child(round, 0)
 	var face: Texture2D = null
@@ -2307,7 +2318,7 @@ func _round_node(button: Button, node: Dictionary) -> void:
 	here.size = Vector2(NODE_SIZE.x, 20)
 	button.add_child(here)
 	button.mouse_entered.connect(func(): name_label.add_theme_color_override("font_color", GOLD_COLOR))
-	button.mouse_exited.connect(func(): name_label.add_theme_color_override("font_color", GOLD_COLOR if rare_event(node) or picked.has(node) else Color(0.92, 0.88, 0.8)))
+	button.mouse_exited.connect(func(): name_label.add_theme_color_override("font_color", GOLD_COLOR if rare_event(node) or pinned == [node["row"], node["col"]] else Color(0.92, 0.88, 0.8)))
 
 
 func _tint_round(button: Button, node: Dictionary, open: bool, visited: bool, by_way: bool, is_current: bool) -> void:
@@ -2325,14 +2336,14 @@ func _tint_round(button: Button, node: Dictionary, open: bool, visited: bool, by
 	elif by_way:
 		ring = SHORTCUT_COLOR
 	round.set_meta("ring", ring)
-	round.set_meta("glow", picked.has(node))
+	round.set_meta("glow", pinned == [node["row"], node["col"]])
 	round.queue_redraw()
 	var here: Control = button.get_node_or_null("HereMark")
 	if here != null:
 		here.visible = is_current
 	var name_label: Label = button.get_node_or_null("RoundName")
 	if name_label != null:
-		name_label.add_theme_color_override("font_color", GOLD_COLOR if picked.has(node) or rare_event(node) else Color(0.92, 0.88, 0.8))
+		name_label.add_theme_color_override("font_color", GOLD_COLOR if pinned == [node["row"], node["col"]] or rare_event(node) else Color(0.92, 0.88, 0.8))
 	button.modulate.a = 1.0 if open or visited or by_way or is_current else (DIM if skulls < 1 else maxf(DIM, 0.7))
 
 
@@ -2340,7 +2351,7 @@ func _draw_round_lines() -> void:
 	var rows: Array = Run.map["rows"]
 	var options:= WorldMap.options()
 	var current:= WorldMap.current()
-	var faint:= Color(0.86, 0.8, 0.68, 0.62)
+	var faint:= Color(0.86, 0.8, 0.68, 0.8)
 	# 段と段の間に、ごくうすい金の横線（地図の幅だけ）
 	for row in rows.size():
 		if rows[row].is_empty():
@@ -2360,9 +2371,13 @@ func _draw_round_lines() -> void:
 				var open: bool = node == current and target in options
 				var on_route: bool = not route.is_empty() and [route_key(node), route_key(target)] in route["edges"]
 				var color: Color = Color(1.0, 0.86, 0.42) if open or on_route else (Color(GOLD_COLOR, 0.7) if walked else faint)
-				var from: Vector2 = round_center(node) + Vector2(0, -ROUND_R - 2)
-				var to: Vector2 = node_center(target) + Vector2(0, NODE_SIZE.y / 2 - 6)
-				area.draw_dashed_line(from, to, color, 5.0 if open or on_route else 4.0, 10.0, true)
+				var from: Vector2 = round_center(node) + Vector2(0, -ROUND_R - 4)
+				var to: Vector2 = node_center(target) + Vector2(0, NODE_SIZE.y / 2 + 2)
+				# 黒い下地の上に、太い実線（行ける道は明るく太く）
+				var width: float = 5.0 if open or on_route else 3.5
+				area.draw_line(from, to, Color(0, 0, 0, 0.7), width + 4.0, true)
+				area.draw_line(from, to, color, width, true)
+				area.draw_circle(from, width * 0.9, color)
 
 
 
