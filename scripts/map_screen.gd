@@ -15,7 +15,7 @@ const DIM:= 0.62
 
 
 
-const ROW_STEP:= 196.0
+const ROW_STEP:= 236.0
 var AREA:= Vector2(850, WorldMap.ROWS * ROW_STEP + 72.0)
 
 
@@ -1624,7 +1624,8 @@ func _show_node_inner(node: Dictionary) -> void:
 			var kind_line:= Icons.short_line(Icons.chip("skull", Glossary.shown_word("敵の型"), "", 20), L.t("enemy.kind.common", { "kinds": L.t("enemy.sep.dot").join(kind_names) }),
 				"\n" \
 		.join(kind_lines), 13, CombatantView.KIND_COLOR, "EnemyKindsLine")
-			info_box.add_child(kind_line)
+			# 敵の型の行（「群れが多い」など）は出さない
+			kind_line.queue_free()
 
 		var spoil_faction: String = contract["faction"]
 		if FactionSpoils.line_of(spoil_faction) != "":
@@ -1693,7 +1694,7 @@ func _add_route_lines(node: Dictionary) -> void:
 
 func _tile_width(count: int) -> int:
 	var room: float = info_box.get_parent().size.x - 14.0 if info_box != null and info_box.get_parent().size.x > 100.0 else 340.0
-	return clampi(floori((room - 4.0 * (count - 1)) / maxi(count, 1)), 56, 92)
+	return clampi(floori((room - 4.0 * (count - 1)) / maxi(count, 1)), 52, 112)
 
 
 func _clear_info() -> void:
@@ -2375,8 +2376,8 @@ func _draw_round_lines() -> void:
 				var to: Vector2 = node_center(target) + Vector2(0, NODE_SIZE.y / 2 + 2)
 				# 黒い下地の上に、太い実線（行ける道は明るく太く）
 				var width: float = 5.0 if open or on_route else 3.5
-				area.draw_line(from, to, Color(0, 0, 0, 0.7), width + 4.0, true)
-				area.draw_line(from, to, color, width, true)
+				area.draw_dashed_line(from, to, Color(0, 0, 0, 0.75), width + 4.0, 12.0, true)
+				area.draw_dashed_line(from, to, color, width, 12.0, true)
 				area.draw_circle(from, width * 0.9, color)
 
 

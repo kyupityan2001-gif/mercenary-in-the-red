@@ -618,7 +618,13 @@ static func enemy_tile(type_id: String, known: bool = true, is_front: bool = fal
 		numbers.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		column.add_child(numbers)
 		if type["tier"] > 0:
-			numbers.add_child(UI.make_stars(type["tier"], 10))
+			# ★は「★5」のように数字で（6体並んでも収まる）
+			var stars:= Label.new()
+			stars.text = "★%d" % int(type["tier"])
+			stars.add_theme_font_size_override("font_size", UI.fs(12))
+			stars.add_theme_color_override("font_color", Color(1.0, 0.8, 0.3))
+			stars.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			numbers.add_child(stars)
 		var hp:= number("hp", "HP", str(shown_hp), "", 13, 12)
 		hp.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		numbers.add_child(hp)
