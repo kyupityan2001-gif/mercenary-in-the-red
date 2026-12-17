@@ -456,7 +456,7 @@ supply.mark.barrow,·무덤의 물건
 supply.company_banner.name,단기
 supply.company_banner.text,전투 시작에 전원이 최대 HP의 10%만큼 방어도를 얻는다
 supply.cauldron.name,큰 솥
-supply.cauldron.text,전투에서 이길 때마다 전원의 HP가 최대 HP의 5% 회복된다
+supply.cauldron.text,용병단이 4명 이상이면 전투에서 이길 때마다 살아 있는 전원의 HP가 최대 HP의 5% 회복된다
 supply.ledger.name,장부
 supply.ledger.text,전투 보수 골드가 20% 늘어난다
 supply.medicine_chest.name,약상자
@@ -516,7 +516,7 @@ supply.thick_cloak.text,선두 용병에게 견고 1(받는 공격 피해를 한
 supply.banner_pole.name,단기의 깃대
 supply.banner_pole.text,"용병단이 4명 이상이면 전투의 첫 턴, 전원이 방어도 3을 얻는다"
 supply.stew_pot.name,배식용 큰 솥
-supply.stew_pot.text,용병단이 4명 이상이면 전투에서 이길 때마다 살아 있는 전원의 HP가 최대 HP의 5% 회복된다
+supply.stew_pot.text,전투에서 이길 때마다 전원의 HP가 최대 HP의 5% 회복된다
 supply.long_tent.name,긴 천막
 supply.long_tent.text,용병단이 4명 이상이면 휴식처 「쉰다」의 회복이 최대 HP의 10% 늘어난다
 supply.master_letter.name,사범 소개장

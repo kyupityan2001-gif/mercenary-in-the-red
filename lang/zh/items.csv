@@ -456,7 +456,7 @@ supply.mark.barrow,・古冢之物
 supply.company_banner.name,团旗
 supply.company_banner.text,战斗开始时，全员获得最大 HP 1成的格挡
 supply.cauldron.name,大锅
-supply.cauldron.text,每次赢得战斗，全员恢复最大 HP 的 5%
+supply.cauldron.text,团有 4人以上时，每次赢得战斗，所有存活者恢复最大 HP 的 5%
 supply.ledger.name,账簿
 supply.ledger.text,战斗报酬的金币增加 2成
 supply.medicine_chest.name,药箱
@@ -516,7 +516,7 @@ supply.thick_cloak.text,最前的佣兵获得坚固 1（受到的攻击伤害每
 supply.banner_pole.name,团旗杆
 supply.banner_pole.text,团有 4人以上时，战斗的第一回合，全员获得格挡 3
 supply.stew_pot.name,施粥大锅
-supply.stew_pot.text,团有 4人以上时，每次赢得战斗，所有存活者恢复最大 HP 的 5%
+supply.stew_pot.text,每次赢得战斗，全员恢复最大 HP 的 5%
 supply.long_tent.name,长帐篷
 supply.long_tent.text,团有 4人以上时，休息地「休息」的恢复量增加最大 HP 的 10%
 supply.master_letter.name,给师范的介绍信

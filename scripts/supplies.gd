@@ -241,7 +241,7 @@ const CROWN_TAKER_LIMIT:= 5
 const SUPPLIES:= {
 
 	"company_banner": { "name": "supply.company_banner.name", "rarity": NORMAL, "text": "supply.company_banner.text", "start_block_percent": 10 },
-	"cauldron": { "name": "supply.cauldron.name", "rarity": NORMAL, "text": "supply.cauldron.text", "win_heal_percent": 5 },
+	"cauldron": { "name": "supply.cauldron.name", "rarity": NORMAL, "text": "supply.cauldron.text", "four_win_heal_percent": 5 },
 	"ledger": { "name": "supply.ledger.name", "rarity": NORMAL, "text": "supply.ledger.text", "reward_percent": 20 },
 	"medicine_chest": { "name": "supply.medicine_chest.name", "rarity": NORMAL, "text": "supply.medicine_chest.text", "visit_heal_percent": 3 },
 	"wagon": { "name": "supply.wagon.name", "rarity": NORMAL, "text": "supply.wagon.text", "free_swaps": 1 },
@@ -282,7 +282,7 @@ const SUPPLIES:= {
 	"thick_cloak": { "name": "supply.thick_cloak.name", "rarity": NORMAL, "text": "supply.thick_cloak.text", "sturdy_front": 1 },
 
 	"banner_pole": { "name": "supply.banner_pole.name", "rarity": NORMAL, "text": "supply.banner_pole.text", "four_start_block": 3 },
-	"stew_pot": { "name": "supply.stew_pot.name", "rarity": NORMAL, "text": "supply.stew_pot.text", "four_win_heal_percent": 5 },
+	"stew_pot": { "name": "supply.stew_pot.name", "rarity": NORMAL, "text": "supply.stew_pot.text", "win_heal_percent": 5 },
 	"long_tent": { "name": "supply.long_tent.name", "rarity": NORMAL, "text": "supply.long_tent.text", "four_rest_bonus_percent": 10 },
 
 	"master_letter": { "name": "supply.master_letter.name", "rarity": NORMAL, "text": "supply.master_letter.text", "dojo_reroll": 1 },
