@@ -210,3 +210,8 @@ camp.street.goods,"よろず屋",General Store
 camp.shop.head_gear,"武器と鎧",Weapons and Armor
 camp.shop.head_other,"備品・道具・交易品","Supplies, Items and Trade Goods"
 camp.shop.nobody_short,"武器を持てる人がいない",No one can wield it
+camp.gear.sort,"並べ替え",Sort
+camp.gear.sort_grade,"格",Grade
+camp.gear.sort_slot,"武器・鎧",Weapon/Armor
+camp.gear.sort_line,"系統",Line
+camp.gear.sort_name,"名前",Name

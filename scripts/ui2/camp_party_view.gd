@@ -27,6 +27,8 @@ var town_opened:= false
 # 装備タブで選んだ荷物の装備（id）と、帯のずらし
 var picked_item:= ""
 var stash_scroll:= 0
+# 荷物の装備の並べ替え："grade" 格 ／ "slot" 武器・鎧 ／ "line" 系統 ／ "name" 名前
+static var stash_sort:= "grade"
 # 仕込みタブで選んだ仕込み（id）と、付ける画面のホバー
 var picked_fit:= ""
 var fit_scroll:= 0
@@ -1437,22 +1439,37 @@ func _build_stash(view: Vector2) -> void:
 		if not counts.has(id):
 			order.append(id)
 		counts[id] = int(counts.get(id, 0)) + 1
-	order.sort_custom(func(a, b):
-		var ga:= GRADE_ORDER.find(Grades.of_item(a))
-		var gb:= GRADE_ORDER.find(Grades.of_item(b))
-		return ga < gb if ga != gb else Equipment.item_name(a) < Equipment.item_name(b))
-	var cols:= 3
+	order.sort_custom(func(a, b): return _stash_less(a, b))
+	# 1品1行の横長（仕込みと同じ）。傭兵の丸い枠の下から並べる
+	var cols:= 1
 	var rows:= 3
-	var cell:= Vector2(minf((view.x - 300) / cols, 330), 36)
+	var cell:= Vector2(view.x - 380, 34)
 	var start:= stash_scroll * cols
-	# 傭兵の丸い枠（団のタブと同じ高さ）の下から並べる
-	var y0:= view.y - rows * (cell.y + 6) - 10
+	var y0:= view.y - rows * (cell.y + 5) - 8
+	# 並べ替え（一覧のすぐ上）
+	if order.size() > 1:
+		var sorts:= HBoxContainer.new()
+		sorts.name = "StashSort"
+		sorts.add_theme_constant_override("separation", 14)
+		sorts.add_child(OptionsScreen._text(L.t("camp.gear.sort"), 14, DIM))
+		for pair in [["grade", "camp.gear.sort_grade"], ["slot", "camp.gear.sort_slot"], ["line", "camp.gear.sort_line"], ["name", "camp.gear.sort_name"]]:
+			var key: String = pair[0]
+			var pick:= OptionsScreen._link(L.t(String(pair[1])), 15, INK, null)
+			pick.name = "Sort_" + key
+			OptionsScreen._mark(pick, stash_sort == key)
+			pick.pressed.connect(func():
+				stash_sort = key
+				stash_scroll = 0
+				Sfx.play("tab")
+				rebuild())
+			sorts.add_child(pick)
+		_put(sorts, 40, y0 - 32)
 	for k in mini(cols * rows, order.size() - start):
 		var id: String = order[start + k]
 		var col:= k % cols
 		var row:= k / cols
 		var bar:= _stash_bar(id, int(counts[id]), cell)
-		_put(bar, 40 + col * (cell.x + 10), y0 + row * (cell.y + 6), cell.x, cell.y)
+		_put(bar, 40 + col * (cell.x + 10), y0 + row * (cell.y + 5), cell.x, cell.y)
 	var left:= order.size() - (start + cols * rows)
 	if left > 0 or stash_scroll > 0:
 		var more:= OptionsScreen._link(L.t("camp.gear.more", { "n": maxi(left, 0) }) if left > 0 else L.t("camp.gear.back_up"), 15, DIM, null)
@@ -1513,15 +1530,31 @@ func _stash_bar(id: String, count: int, cell: Vector2) -> Control:
 	var name_label:= OptionsScreen._text(Equipment.item_name(id), 16, grade_color.lightened(0.2) if Grades.of_item(id) != "common" else INK)
 	bar.add_child(name_label)
 	name_label.position = Vector2(46, 8)
+	name_label.clip_text = true
+	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	name_label.size = Vector2(180, 22)
+	# 札（［弓］［重］など）と、効果の文（全部）。持てる人がいなければ右に赤く
 	var nobody: bool = not Equipment.party_can_wear(id)
-	var power:= OptionsScreen._text(L.t("camp.gear.nobody") if nobody else _power_text(id), 15 if nobody else 14, Color(1.0, 0.4, 0.35) if nobody else DIM)
+	var tag_text:= _gear_tag_text(id)
+	var tag:= OptionsScreen._text(tag_text, 14, Color(0.95, 0.84, 0.6))
+	bar.add_child(tag)
+	tag.position = Vector2(232, 8)
+	var effect_text:= _gear_effect_text(id, tag_text)
+	var right_w:= 150.0 if nobody else 0.0
+	var effect:= OptionsScreen._text(effect_text, 14, INK)
+	effect.clip_text = true
+	effect.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	effect.tooltip_text = Equipment.describe(id)
+	effect.mouse_filter = Control.MOUSE_FILTER_PASS
+	bar.add_child(effect)
+	effect.position = Vector2(300, 8)
+	effect.size = Vector2(cell.x - 308 - right_w, 20)
 	if nobody:
-		power.tooltip_text = _power_text(id)
-		power.mouse_filter = Control.MOUSE_FILTER_PASS
-	power.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	bar.add_child(power)
-	power.position = Vector2(cell.x - 190, 10)
-	power.size = Vector2(182, 20)
+		var power:= OptionsScreen._text(L.t("camp.shop.nobody_short"), 14, Color(1.0, 0.45, 0.38))
+		power.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		bar.add_child(power)
+		power.position = Vector2(cell.x - right_w - 8, 8)
+		power.size = Vector2(right_w, 20)
 	bar.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 			_item_detail(id)
@@ -1530,6 +1563,62 @@ func _stash_bar(id: String, count: int, cell: Vector2) -> Control:
 			Sfx.play("tab")
 			rebuild())
 	return bar
+
+
+# 並べ替えの順
+static func _stash_less(a: String, b: String) -> bool:
+	var ga:= GRADE_ORDER.find(Grades.of_item(a))
+	var gb:= GRADE_ORDER.find(Grades.of_item(b))
+	match stash_sort:
+		"slot":
+			var sa: String = String(Equipment.ITEMS[a].get("slot", ""))
+			var sb: String = String(Equipment.ITEMS[b].get("slot", ""))
+			if sa != sb:
+				return sa == Equipment.WEAPON
+		"line":
+			var la: String = MercTypes.line_name(Equipment.wield_line(a)) if Equipment.wield_line(a) != "" else Equipment.weight_name(a)
+			var lb: String = MercTypes.line_name(Equipment.wield_line(b)) if Equipment.wield_line(b) != "" else Equipment.weight_name(b)
+			if la != lb:
+				return la < lb
+		"name":
+			return Equipment.item_name(a) < Equipment.item_name(b)
+	return ga < gb if ga != gb else Equipment.item_name(a) < Equipment.item_name(b)
+
+
+# 装備の札：武器は［系統］、鎧は［重さ］
+static func _gear_tag_text(id: String) -> String:
+	var item: Dictionary = Equipment.ITEMS[id]
+	if item.get("slot", "") == Equipment.ARMOR:
+		var w:= Equipment.weight_name(id)
+		return "［%s］" % w if w != "" else ""
+	var line:= Equipment.wield_line(id)
+	return "［%s］" % MercTypes.line_name(line) if line != "" else ""
+
+
+# 効果の文：強さ（ダメージ・ブロック・装甲）と、ほかの効果を1行に
+static func _gear_effect_text(id: String, tag_text: String) -> String:
+	var item: Dictionary = Equipment.ITEMS[id]
+	var parts: Array = []
+	if item.get("slot", "") == Equipment.ARMOR:
+		parts.append(L.t("camp.gear.armor_n", { "n": int(item.get("armor", 0)) }))
+	else:
+		var short: String = Equipment.short_effect(id).replace("　", " ").strip_edges()
+		if tag_text != "" and short.begins_with(tag_text):
+			short = short.substr(tag_text.length()).strip_edges()
+		if short != "":
+			parts.append(short)
+	var perk_key: String = "item.%s.perk_text" % id
+	if L.has(perk_key) and not parts.any(func(seen): return String(seen).contains(L.t(perk_key))):
+		parts.append(L.t(perk_key))
+	var lines: PackedStringArray = Equipment.describe(id).split("\n")
+	for k in range(1, lines.size()):
+		var more: String = lines[k].strip_edges()
+		if more == "" or more == L.t("item.wield.party_none"):
+			continue
+		if parts.any(func(seen): return String(seen).contains(more) or more.contains(String(seen))):
+			continue
+		parts.append(more)
+	return "　".join(PackedStringArray(parts))
 
 
 static func _power_text(id: String) -> String:
