@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1")
+moved_pierce = true
 card_name = "乱れを突く"
 cost = 1
 reach = 2

@@ -498,7 +498,7 @@ card.word.ranged,"遠隔","Ranged"
 card.word.reach,"射程{n}","Reach {n}"
 card.word.and,"と"," & "
 card.cond.status,"{status}{n}","{status} {n}"
-card.cond.pierce_plus,"貫通＋{n}","Pierce +{n}"
+card.cond.pierce_plus,＋{n}と【貫通】,Pierce +{n}
 card.cond.plus,"＋{n}","+{n}"
 card.cond.dmg,"{n}ダメージ","{n} dmg"
 card.cond.dmg_short,"{n}","{n}"

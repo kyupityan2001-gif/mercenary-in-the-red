@@ -9,6 +9,7 @@ cost = 2
 reach = 2
 damage = 10
 cond = "moved"
+cond_pierce = true
 cond_damage = 14
 moved_vuln_damage = 12
 axis = "move"

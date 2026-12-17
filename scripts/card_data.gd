@@ -196,6 +196,8 @@ static var scaling_enabled:= true
 
 @export var cond_all: bool = false
 @export var cond_pierce: bool = false
+# 相手が【動かされた】敵なら、その攻撃は【貫通】（槍の道）
+@export var moved_pierce: bool = false
 @export var cond_flinch: bool = false
 
 @export var block_damage_cap: int = 0
@@ -1873,7 +1875,7 @@ func rule_lines(tier: int = 0) -> PackedStringArray:
 	if strength_times > 1:
 		lines.append(L.t("card.rule.strength_times", { "n": strength_times }))
 	if hit_moved:
-		lines.append(L.t("card.rule.hit_moved"))
+		lines.append(L.t("card.rule.hit_moved") + (L.t("card.line.moved_pierce_tail") if moved_pierce else ""))
 	if poison_burst > 0 and burst_cap > 0:
 		pass
 
@@ -2345,6 +2347,8 @@ func path_lines_336(tier: int = 0) -> PackedStringArray:
 		lines.append(L.t("pr.line.per_mover", { "n": scaled(per_mover_damage, tier), "max": scaled(per_mover_cap, tier) }))
 	if per_moved_foe_damage > 0:
 		lines.append(L.t("pr.line.per_moved_foe", { "n": scaled(per_moved_foe_damage, tier), "max": scaled(per_moved_foe_cap, tier) }))
+		if moved_pierce:
+			lines.append(L.t("card.line.moved_pierce"))
 	if meet_tip_damage > 0:
 		lines.append(L.t("pr.line.meet_tip", { "n": scaled(meet_tip_damage, tier), "w": meet_tip_weak }))
 	if swap_pair:
@@ -3236,6 +3240,8 @@ func _detail_lines_base(tier: int = 0, shown_block: Callable = Callable(), with_
 		lines.append(L.t("card.line.pierce"))
 	if pierce_first and not piercing and with_statuses:
 		lines.append(L.t("card.line.pierce_first"))
+	if moved_pierce and not piercing and with_statuses and per_moved_foe_damage <= 0 and not hit_moved:
+		lines.append(L.t("card.line.moved_pierce"))
 	if twin_half:
 		lines.append(L.t("card.line.twin_half"))
 	if guard_proof and with_statuses:

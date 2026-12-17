@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1")
+moved_pierce = true
 card_name = "連ね突き"
 style = "bash"
 cost = 1

@@ -10,6 +10,7 @@ reach = 2
 damage = 5
 halve_block = true
 cond = "moved"
+cond_pierce = true
 cond_damage = 8
 axis = "break"
 role = "link"

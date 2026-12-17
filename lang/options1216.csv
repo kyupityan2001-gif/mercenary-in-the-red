@@ -284,3 +284,5 @@ smithy2.block.done_here,"この町では、もう打った","Already forged in t
 smithy2.block.bullion,"地金が {n} 要る","Needs {n} bullion"
 smithy2.block.no_pool,"団のだれも身に付けられる物が無い","Nothing anyone in the company can use"
 smithy2.preview,"鍛冶屋：地金 {n} で打てる","Smithy: you can forge with {n} bullion"
+card.line.moved_pierce,"相手が【動かされた】敵なら【貫通】","Pierces [Moved] foes"
+card.line.moved_pierce_tail,"、【貫通】",", [Pierce]"

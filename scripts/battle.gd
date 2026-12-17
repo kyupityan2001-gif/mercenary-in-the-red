@@ -3983,7 +3983,7 @@ func _ghost_card_aim(enemy: Enemy, action: Dictionary, target: Combatant) -> Dic
 			aimed["armor_break"] = true
 		if met and (card.cond_shield_break or card.cond_breaks):
 			aimed["shield_break"] = true
-		if card.piercing or (met and card.cond_pierce):
+		if card.piercing or (met and card.cond_pierce) or (card.moved_pierce and target in moved_enemies):
 			aimed["ghost_pierce"] = true
 	if met and not card.cond_statuses.is_empty():
 		var given: Dictionary = aimed.get("player_statuses", {})
@@ -7411,7 +7411,7 @@ func _hit_plan(card: CardData, user: Merc, reach: int, lead: bool, target: Enemy
 
 		plan.append({ "factor": 0.5 if card.twin_half and i == count - 1 and count >= 2 else 1.0, "n": i, "if_bare": i >= count,
 
-			"pierce": card.piercing or (card.pierce_first and i == 0) or (met and card.cond_pierce) or (card.bleed_pierce and target != null and target.get_status("bleed") > 0) or user.gear_stat("pierce_all") > 0,
+			"pierce": card.piercing or (card.pierce_first and i == 0) or (met and card.cond_pierce) or (card.moved_pierce and target is Enemy and target in moved_enemies) or (card.bleed_pierce and target != null and target.get_status("bleed") > 0) or user.gear_stat("pierce_all") > 0,
 
 
 			"break": card.armor_break or user in pouch_break or user.gear_stat("armor_break") > 0 or (first and Supplies.stat("first_attack_break") > 0 and user not in first_attackers) or user.crown == "sundering" or (met and (card.cond_breaks or card.cond_armor_break)),

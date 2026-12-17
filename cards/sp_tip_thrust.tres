@@ -9,6 +9,7 @@ cost = 1
 reach = 2
 damage = 5
 cond = "moved"
+cond_pierce = true
 cond_damage = 6
 axis = "move"
 role = "link"
