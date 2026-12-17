@@ -595,15 +595,59 @@ func _build_supplies(view: Vector2) -> void:
 	if order.size() > room:
 		row.add_child(OptionsScreen._text("…", 18, INK))
 	# 依頼：備品の右に1行ずつ（達成したものは金色で ✓）
+	# 依頼の札：種類のアイコン・内容・報酬。枠は依頼の色、達成したら金の枠と ✓
 	for entry in Quests.held():
 		var done: bool = int(entry.get("progress", 0)) >= int(entry.get("need", 999999))
-		var line:= OptionsScreen._text(Quests.line_of(entry) + ("　✓" if done else ""), 16, GOLD if done else INK)
-		line.mouse_filter = Control.MOUSE_FILTER_PASS
-		line.tooltip_text = Quests.detail(entry)
 		var gap:= Control.new()
-		gap.custom_minimum_size.x = 18
+		gap.custom_minimum_size.x = 12
 		row.add_child(gap)
-		row.add_child(line)
+		row.add_child(_quest_tag(entry, done))
+
+
+func _quest_tag(entry: Dictionary, done: bool) -> Control:
+	var kind: String = entry["kind"]
+	var color: Color = Quests.color_of(kind)
+	var tag:= PanelContainer.new()
+	tag.name = "QuestTag_%d" % int(entry.get("id", 0))
+	tag.mouse_filter = Control.MOUSE_FILTER_STOP
+	tag.tooltip_text = Quests.detail(entry)
+	var style:= StyleBoxFlat.new()
+	style.bg_color = Color(0.08, 0.06, 0.04, 0.88)
+	style.border_color = GOLD if done else color
+	style.set_border_width_all(2)
+	style.border_width_left = 5
+	style.set_corner_radius_all(6)
+	style.content_margin_left = 6
+	style.content_margin_right = 10
+	style.content_margin_top = 2
+	style.content_margin_bottom = 2
+	tag.add_theme_stylebox_override("panel", style)
+	var line:= HBoxContainer.new()
+	line.add_theme_constant_override("separation", 6)
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tag.add_child(line)
+	var icon:= Icons.chip(String(Quests.ICONS.get(kind, "")), Quests.kind_name(kind), "", 24)
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(icon)
+	var text:= OptionsScreen._text(Quests.line_of(entry), 15, GOLD if done else INK)
+	text.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(text)
+	var reward: int = int(entry.get("reward", 0))
+	if reward > 0:
+		var money:= Icons.number("gold", L.t("camp.purse"), str(reward), "", 16, 15, GOLD)
+		money.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		money.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		line.add_child(money)
+	if done:
+		line.add_child(OptionsScreen._text("✓", 18, GOLD))
+	if not Quests.map_spots(entry).is_empty():
+		tag.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		tag.tooltip_text += "\n" + L.t("quest.map.row_tip")
+		tag.gui_input.connect(func(event: InputEvent):
+			if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+				load("res://scripts/quest_map_peek.gd").open(camp, entry, null))
+	return tag
 
 
 func _open_supply_list() -> void:
