@@ -1447,9 +1447,10 @@ func _build_fit_list(view: Vector2) -> void:
 		var ga:= Fittings.GRADE_ORDER.find(Fittings.grade_of(a))
 		var gb:= Fittings.GRADE_ORDER.find(Fittings.grade_of(b))
 		return ga < gb if ga != gb else Fittings.fitting_name(a) < Fittings.fitting_name(b))
-	var cols:= 2
-	var rows:= 8
-	var cell:= Vector2((view.x - 100) / cols, 34)
+	# 1列の横長：効果の文が途中で切れないように
+	var cols:= 1
+	var rows:= 10
+	var cell:= Vector2(view.x - 100, 34)
 	var start:= fit_scroll * cols
 	var y0:= top + 108
 	for k in mini(cols * rows, order.size() - start):
