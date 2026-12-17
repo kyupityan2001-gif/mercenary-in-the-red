@@ -8434,9 +8434,19 @@ func _fill_path_more_face(face: ScrollContainer, path: Dictionary) -> void:
 	var jobs:= HBoxContainer.new()
 	jobs.name = "PathJobs"
 	jobs.alignment = BoxContainer.ALIGNMENT_CENTER
-	jobs.add_theme_constant_override("separation", 40)
+	jobs.add_theme_constant_override("separation", 16)
 	column.add_child(jobs)
+	var first_job:= true
 	for job_id in path["jobs"]:
+		# 職と職のあいだに「›」（昇進の順）
+		if not first_job:
+			var arrow:= UI.make_label("›", 40)
+			arrow.name = "PathJobArrow"
+			arrow.add_theme_color_override("font_color", GOLD_COLOR)
+			arrow.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			arrow.size_flags_vertical = Control.SIZE_FILL
+			jobs.add_child(arrow)
+		first_job = false
 		var type: Dictionary = MercTypes.TYPES[job_id]
 		var job_box:= VBoxContainer.new()
 		job_box.add_theme_constant_override("separation", 2)
