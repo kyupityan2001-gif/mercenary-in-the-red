@@ -17047,7 +17047,7 @@ func _fx_body_rects() -> Array:
 
 
 const FALL_SLOW_SCALE:= 0.3
-const FALL_SLOW_SECONDS:= 0.4
+const FALL_SLOW_SECONDS:= 0.6
 var slow_motion_on:= false
 
 
