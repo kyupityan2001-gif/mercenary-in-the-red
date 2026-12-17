@@ -545,7 +545,7 @@ supply.shadow_cloak.text,"戦闘の開始時、いちばん後ろの傭兵が回
 supply.fitting_kit.name,"仕込みの道具箱","Fitting Kit"
 supply.fitting_kit.text,"強敵が落とす仕込みが、2つになる","Deadly Foes drop 2 Fittings"
 supply.elite_necklace.name,"精鋭狩りの首飾り","Elite Hunter's Necklace"
-supply.elite_necklace.text,"精鋭に与えるダメージが 20%増える。精鋭を倒すと、金 40（1ターンに 1回）","Damage to Elites +20%. Killing an Elite gives 40 gold (once per turn)"
+supply.elite_necklace.text,"精鋭に与えるダメージが 20%増える。精鋭を倒すと、金 20（1ターンに 1回）","Damage to Elites +20%. Killing an Elite gives 20 gold (once per turn)"
 supply.field_hospital.name,"野戦病院の天幕","Field Hospital Tent"
 supply.field_hospital.text,"戦闘に勝つたび、いちばん HP の割合が低い傭兵が、最大 HP の 15%を回復する","Each battle won, the merc with the lowest HP% recovers 15% of max HP"
 supply.drill_manual.name,"教練書","Drill Manual"

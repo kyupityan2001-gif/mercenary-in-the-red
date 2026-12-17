@@ -301,7 +301,7 @@ const SUPPLIES:= {
 	"battering_ram": { "name": "supply.battering_ram.name", "rarity": RARE, "text": "supply.battering_ram.text", "armored_damage_percent": 30 },
 	"shadow_cloak": { "name": "supply.shadow_cloak.name", "rarity": RARE, "text": "supply.shadow_cloak.text", "rear_dodge": 1 },
 	"fitting_kit": { "name": "supply.fitting_kit.name", "rarity": EPIC, "text": "supply.fitting_kit.text", "double_drop": 1 },
-	"elite_necklace": { "name": "supply.elite_necklace.name", "rarity": RARE, "text": "supply.elite_necklace.text", "elite_damage_percent": 20, "elite_gold": 40 },
+	"elite_necklace": { "name": "supply.elite_necklace.name", "rarity": RARE, "text": "supply.elite_necklace.text", "elite_damage_percent": 20, "elite_gold": 20 },
 	"field_hospital": { "name": "supply.field_hospital.name", "rarity": RARE, "text": "supply.field_hospital.text", "win_heal_lowest_percent": 15 },
 	"drill_manual": { "name": "supply.drill_manual.name", "rarity": RARE, "text": "supply.drill_manual.text", "promotion_discount": 1 },
 	"veteran_oath": { "name": "supply.veteran_oath.name", "rarity": RARE, "text": "supply.veteran_oath.text", "veteran_block_percent": 10 },
