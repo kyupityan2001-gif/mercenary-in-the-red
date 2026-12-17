@@ -998,13 +998,15 @@ const TYPES:= {
 
 
 	"albrecht": {
-		"name": "enemy.albrecht.name", "faction": "bandit", "tier": 0, "slot": "back", "max_hp": 60, "armor": 8, "reach": 2, "special": true, "plain_hp": true,
+		"name": "enemy.albrecht.name", "faction": "bandit", "tier": 0, "slot": "back", "max_hp": 60, "armor": 30, "reach": 2, "special": true, "plain_hp": true,
+		"traits": { "veteran": true, "sturdy": 4, "riposte": 6 },
 		"image": "res://images/albrecht.png", "size": Vector2(190, 230),
+		# 帝国騎士と同じくらいの強さ：全体攻撃・前2体攻撃・複数回攻撃
 		"pattern": [
-			{ "damage_all": 10, "allies_statuses": { "strength": 2 }, "label": "enemy.albrecht.pattern.0.label" },
-			{ "damage": 16, "hits": 2, "label": "enemy.albrecht.pattern.1.label" },
-			{ "damage": 20, "allies_block": 12, "block": 6, "label": "enemy.albrecht.pattern.2.label" },
-			{ "damage": 14, "hits": 2, "interest": 10, "label": "enemy.albrecht.pattern.3.label" },
+			{ "damage_all": 9, "all_hits": 2, "allies_statuses": { "strength": 2 }, "label": "enemy.albrecht.pattern.0.label" },
+			{ "damage": 13, "hits": 2, "front_n": 2, "label": "enemy.albrecht.pattern.1.label" },
+			{ "damage_all": 8, "allies_block": 12, "block": 16, "label": "enemy.albrecht.pattern.2.label" },
+			{ "damage": 16, "hits": 3, "armor_break": true, "interest": 10, "label": "enemy.albrecht.pattern.3.label" },
 		],
 	},
 	"deserter": {
