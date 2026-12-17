@@ -139,25 +139,9 @@ static func _list_row(entry: Dictionary, width: float, show: Callable) -> Contro
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	art.position = Vector2(8, 10)
 	line.add_child(art)
-	var x:= 50.0
-	var badge_text: String = String(entry.get("badge", entry.get("tag", "")))
-	if badge_text != "":
-		var badge:= PanelContainer.new()
-		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var badge_style:= StyleBoxFlat.new()
-		badge_style.bg_color = Color(0.1, 0.07, 0.05, 0.95)
-		badge_style.border_color = grade_color
-		badge_style.set_border_width_all(1)
-		badge_style.set_corner_radius_all(4)
-		badge.add_theme_stylebox_override("panel", badge_style)
-		var badge_word:= OptionsScreen._text(badge_text, 12, INK)
-		badge_word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		badge.add_child(badge_word)
-		badge.custom_minimum_size = Vector2(54, 22)
-		line.add_child(badge)
-		badge.position = Vector2(x, 14)
-		badge.size = Vector2(54, 22)
-	x += 62.0
+	# 何の品かは、横の［工兵］［短剣］［軽］などの札で分かる（武器・鎧の札は出さない）
+	var x:= 52.0
+	var badge_text: String = ""
 	var name_label:= OptionsScreen._text(String(entry["name"]), 17, grade_color.lightened(0.15))
 	name_label.clip_text = true
 	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -167,8 +151,8 @@ static func _list_row(entry: Dictionary, width: float, show: Callable) -> Contro
 	x += 198.0
 	var tag_text: String = String(entry.get("tag", ""))
 	if tag_text != "" and tag_text != badge_text:
-		var tag:= OptionsScreen._text(tag_text, 13, DIM)
-		tag.position = Vector2(x, 16)
+		var tag:= OptionsScreen._text(tag_text, 15, Color(0.95, 0.84, 0.6))
+		tag.position = Vector2(x, 13)
 		line.add_child(tag)
 	x += 86.0
 	# 効果の文（全部。長ければ小さく2行）
@@ -180,6 +164,11 @@ static func _list_row(entry: Dictionary, width: float, show: Callable) -> Contro
 		if clean != "" and not parts.has(clean) and not parts.any(func(seen): return seen.contains(clean)):
 			parts.append(clean)
 	var body: String = "　".join(PackedStringArray(parts))
+	var tag_prefix: String = String(entry.get("tag", "")).strip_edges()
+	if tag_prefix != "" and body.begins_with(tag_prefix):
+		body = body.substr(tag_prefix.length()).strip_edges()
+	if tag_prefix != "" and text.begins_with(tag_prefix):
+		text = text.substr(tag_prefix.length()).strip_edges()
 	if text != "" and body != "":
 		text += "　" + body
 	elif text == "":
