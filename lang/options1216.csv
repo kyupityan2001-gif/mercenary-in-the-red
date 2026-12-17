@@ -204,7 +204,7 @@ battle.card.debt_cleared,"借金は全部帳消しになった","All debt is wip
 battle.card.debt_closed,"もう借金できない","No more borrowing"
 battle.card.debt_closed_text,"この挑戦では、もう借金できない。日当が払えないと、傭兵が1人ずつ抜けていく。","For the rest of this run you can't borrow. If wages can't be paid, mercs leave one by one."
 battle.after.collector_clear,"取り立て人を倒した。借金 {debt} が帳消しになり、金 {gold} を得た（今 {gold_text}）。この挑戦では、もう借金できない。","The collector is beaten. Debt of {debt} wiped out and {gold} gold gained (now {gold_text}). No more borrowing this run."
-event.fx.collector_win_all,"倒せば借金は全部帳消し＋金 {gold}。ただし、この挑戦ではもう借金できない（日当が払えないと、傭兵が1人ずつ抜ける）","Win: all debt wiped + {gold} gold. But no more borrowing this run (unpaid wages make mercs leave one by one)"
+event.fx.collector_win_all,"倒せば借金は全部帳消し＋金 {gold}。ただし、この挑戦ではもう借金できない","Win and all debt is wiped, plus {gold} gold. But you can't borrow again this run"
 camp.street.arms,"武具屋",Armory
 camp.street.goods,"よろず屋",General Store
 camp.shop.head_gear,"武器と鎧",Weapons and Armor
@@ -232,3 +232,4 @@ item.fx.guard_each_hit,"当てるたびに、自分にブロック {n}","Each hi
 item.fx.poison_each_hit,"当てた敵に毒 {n}","Poison {n} to the enemy hit"
 item.armor.block_card_armor_twice,"ブロックのカードを使うたび、装甲が {n} 戻る（最大まで。1ターンに 2回）","Each Block card you play restores {n} Armor (up to max; twice per turn)"
 battle.calc.single_suffix,"（単発）"," (single hit)"
+event.block.hand_over_short,"引き渡しても限度の内に戻らない","Handing over a merc won't bring the debt under the limit"

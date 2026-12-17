@@ -3364,6 +3364,9 @@ func open_map() -> void:
 			SceneSwap.go(get_tree(), UI.EVENT_SCENE)
 		return
 	if Run.collector_on_depart() and not Battle.party.is_empty():
+		# 日当は、限度を越えてもいったん払う（差し押さえ・引き渡しで限度の内まで戻す）
+		Run.pay_wages()
+		Run.wages_prepaid = true
 		Run.collector_visits += 1
 		Run.pending_event = Events.make("collector", Battle.party, Battle.stage)
 		Run.place = "event"

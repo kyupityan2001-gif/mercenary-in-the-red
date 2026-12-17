@@ -85,7 +85,7 @@ const EVENTS:= {
 		"text": "event.collector.text",
 		"choices": [
 			{ "name": "event.collector.choices.0.name", "effects": [{ "type": "seize" }] },
-			{ "name": "event.collector.choices.1.name", "pick": { "not_keystone": true }, "effects": [{ "type": "hand_over", "who": "p" }] },
+			{ "name": "event.collector.choices.1.name", "pick": { "not_keystone": true, "pays_debt": true }, "effects": [{ "type": "hand_over", "who": "p" }] },
 			{ "name": "event.collector.choices.2.name", "effects": [{ "type": "battle", "key": "collector_fight" }] },
 		],
 	},
@@ -2007,7 +2007,8 @@ static func _reward_lines(effect: Dictionary, context: Dictionary) -> PackedStri
 			lines.append(_drifter_line(context["drifters"][effect["key"]]))
 		"battle":
 			var fight: Dictionary = context[effect["key"]]
-			lines.append(L.t("event.fx.battle", { "foes": Contracts.describe_encounter(fight["encounter"]) }))
+			if not fight.get("collector", false):
+				lines.append(L.t("event.fx.battle", { "foes": Contracts.describe_encounter(fight["encounter"]) }))
 
 			if int(fight.get("reward", 0)) > 0 or fight.get("fitting", "") != "":
 				lines.append(L.t("event.fx.battle_gold", { "n": fight["reward"],
@@ -2575,7 +2576,7 @@ static func seize_plan(party: Array) -> Array:
 	var plan:= []
 	var left: int = Run.debt()
 	for entry in pool:
-		if left * 2 <= Run.debt_limit():
+		if left < Run.debt_limit():
 			break
 		plan.append(entry)
 		left -= entry["price"]
@@ -2587,7 +2588,7 @@ static func seize_enough(party: Array) -> bool:
 	var left: int = Run.debt()
 	for entry in seize_plan(party):
 		left -= entry["price"]
-	return left * 2 <= Run.debt_limit()
+	return left < Run.debt_limit()
 
 
 
@@ -3036,7 +3037,6 @@ static func _more_rewards(effect: Dictionary, context: Dictionary) -> PackedStri
 			var fight: Dictionary = context[effect["key"]]
 			if fight.get("collector", false):
 				lines.append(L.t("event.fx.collector_win_all", { "gold": 300 }))
-				lines.append(L.t("event.fx.collector_strength"))
 
 			if fight.get("loot", "") != "":
 				lines.append(L.t("event.fx.win_loot", { "item": Equipment.item_name(fight["loot"]) }))
@@ -3091,6 +3091,8 @@ static func _more_blocked(effect: Dictionary, context: Dictionary) -> String:
 				return L.t("event.block.alone")
 			if context["party"].all(func(merc): return merc.keystone):
 				return L.t("event.block.no_hand_over")
+			if context.get("collector_fight", {}).size() > 0 and not context["party"].any(func(merc): return not merc.keystone and Run.debt() - merc.tier * Run.HANDOVER_GOLD < Run.debt_limit()):
+				return L.t("event.block.hand_over_short")
 		"supply", "swap_supply":
 			if context.get(effect["key"], "") == "" or (effect["type"] == "swap_supply" and context.get("give_supply", "") == ""):
 				return L.t("event.block.no_supply")
@@ -3450,6 +3452,7 @@ static func pick_pool(choice: Dictionary, context: Dictionary, with_cards: bool 
 		and not (rules.get("bad_trait", false) and first_bad_trait(merc) == "") \
 		and not (rules.get("fitted", false) and merc.fitted_cards().is_empty()) \
 		and not (rules.get("not_keystone", false) and merc.keystone) \
+		and not (rules.get("pays_debt", false) and Run.debt() - merc.tier * Run.HANDOVER_GOLD >= Run.debt_limit()) \
 		and not rules.get("refuse", []).any(func(id): return id in merc.traits) \
 		and not (rules.get("risable", false) and merc.merit_needed() <= 0 and not merc.drilling()) \
 		and not (rules.get("two", false) and merc.oath_mate != "") \

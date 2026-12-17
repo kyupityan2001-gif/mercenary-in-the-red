@@ -318,6 +318,8 @@ static var collector_off:= -1
 static var collector_beaten:= false
 # 取り立て人を倒したあと：この挑戦ではもう借金できない。日当が払えなければ傭兵が1人ずつ抜ける
 static var debt_closed:= false
+# 取り立て人が出た出発で、日当を先に払った（次の戦闘マスでは払わない）
+static var wages_prepaid:= false
 static var collector_visits:= 0
 
 static var notable_scenes:= {}
@@ -624,6 +626,7 @@ static func reset() -> void:
 	collector_off = -1
 	collector_beaten = false
 	debt_closed = false
+	wages_prepaid = false
 	collector_visits = 0
 	notable_scenes = {}
 	narrate_act = -1
@@ -1455,7 +1458,7 @@ static func snapshot() -> Dictionary:
 		"serpent": serpent, "endless_wave": endless_wave, "endless_rest": endless_rest, "endless_told": endless_told, "smith_master": smith_master, "gate_wins": gate_wins, "mirror": mirror,
 		"omens": omens, "omen_extra": omen_extra, "omen_lines": omen_lines, "omen_sources": omen_sources, "chest_omen": chest_omen, "pursuit_again": pursuit_again, "true_scenes": true_scenes,
 		"books": books, "lender_met": lender_met, "ever_debt": ever_debt,
-		"collector_off": collector_off, "collector_beaten": collector_beaten, "debt_closed": debt_closed, "collector_visits": collector_visits, "notable_scenes": notable_scenes,
+		"collector_off": collector_off, "collector_beaten": collector_beaten, "debt_closed": debt_closed, "wages_prepaid": wages_prepaid, "collector_visits": collector_visits, "notable_scenes": notable_scenes,
 		"loot_step": loot_step, "loot_cool": loot_cool, "loot_counts": loot_counts, "narrate_act": narrate_act,
 		"origin": origin, "difficulty": difficulty, "beat_mid": beat_mid,
 		"referral": referral, "advance_taken": advance_taken,
@@ -1499,6 +1502,7 @@ static func restore(saved: Dictionary) -> void:
 	collector_off = saved.get("collector_off", -1)
 	collector_beaten = saved.get("collector_beaten", false)
 	debt_closed = saved.get("debt_closed", false)
+	wages_prepaid = saved.get("wages_prepaid", false)
 	collector_visits = saved.get("collector_visits", 0)
 	notable_scenes = saved.get("notable_scenes", {})
 	narrate_act = saved.get("narrate_act", -1)

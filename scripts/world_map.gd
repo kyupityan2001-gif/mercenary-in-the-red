@@ -1303,7 +1303,10 @@ static func arrive(node: Dictionary, force: bool = false, shortcut: bool = false
 	if not route_lines.is_empty():
 		Run.quest_note = "\n".join(route_lines) if Run.quest_note == "" else Run.quest_note + "\n" + "\n".join(route_lines)
 	if combat:
-		Run.pay_wages()
+		if Run.wages_prepaid:
+			Run.wages_prepaid = false
+		else:
+			Run.pay_wages()
 
 		Run.repaired_on_depart = Repair.auto_depart(Battle.party)
 
