@@ -151,7 +151,7 @@ camp.shop.worn_by,"{name}が付けている",Worn by {name}
 camp.shop.tag_goods,"売り物",Goods
 camp.heal.verb,"治す",Heal
 camp.heal.all_n,"全員 治す　{n}",Heal All  {n}
-camp.heal.doctor,"町の医者",Town Doctor
+camp.heal.doctor,"療養所の修道女",Infirmary Sister
 camp.heal.doctor_line,"失った血は 1 につき金 {unit} 枚。骨になっちまった者は、わたしにも治せないよ。",One drop of lost blood costs {unit} gold. Those already bones are beyond even me.
 camp.heal.doctor_debt,"赤字の団からは、2割増しでもらうよ。",For a company in the red, I charge two tenths more.
 camp.dojo.left,"残り {n}",Left {n}
@@ -215,3 +215,9 @@ camp.gear.sort_grade,"格",Grade
 camp.gear.sort_slot,"武器・鎧",Weapon/Armor
 camp.gear.sort_line,"系統",Line
 camp.gear.sort_name,"名前",Name
+camp.shop.keeper_arms,"武具屋の主人",Armorer
+camp.shop.keeper_goods,"よろず屋の主人",Shopkeeper
+camp.tavern.keeper,"酒場の主人",Innkeeper
+camp.smith.keeper,"鍛冶屋の親方",Master Smith
+camp.smith.keeper_line,"材料を三つ持ってこい。叩き直すか、溶かして打ち直すか、そっちで決めな。","Bring me three pieces. Reforge or melt and remake — your call."
+camp.shop.goods_lines,"仕込みは早いもん勝ちだよ。|薬草も道具も、旅の前にそろえておきな。|ほこりをかぶってるが、使える物ばかりさ。|値札どおり。まけたら商売にならないよ。","First come, first served on fittings.|Herbs and tools — stock up before the road.|Dusty, but every bit of it works.|Price is on the tag. Haggling ruins business."

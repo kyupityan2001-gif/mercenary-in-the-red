@@ -243,17 +243,17 @@ static func _list_row(entry: Dictionary, width: float, show: Callable) -> Contro
 static func _build_keeper(canvas: Control, width: float = 860.0) -> void:
 	canvas.add_child(GameFrame.board(Rect2(-8, -6, width + 16, 66)))
 	var bust:= TextureRect.new()
-	bust.texture = load(KEEPER)
+	bust.texture = load("res://images/town/keeper_%s.png" % ("arms" if section == "arms" else "goods"))
 	bust.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bust.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	bust.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bust.size = Vector2(52, 52)
 	bust.position = Vector2(4, 0)
 	canvas.add_child(bust)
-	var who:= OptionsScreen._text(L.t("camp.shop.keeper"), 13, DIM)
+	var who:= OptionsScreen._text(L.t("camp.shop.keeper_arms" if section == "arms" else "camp.shop.keeper_goods"), 13, DIM)
 	who.position = Vector2(66, 0)
 	canvas.add_child(who)
-	var lines: Array = L.t("camp.shop.keeper_lines").split("|")
+	var lines: Array = L.t("camp.shop.keeper_lines" if section == "arms" else "camp.shop.goods_lines").split("|")
 	var seed_index: int = absi(hash(str(Run.map_pos) + str(Run.act))) % maxi(lines.size(), 1)
 	var said:= OptionsScreen._text(L.t("camp.quote", { "text": String(lines[seed_index]) }), 17, INK)
 	said.position = Vector2(66, 20)

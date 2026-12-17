@@ -1266,27 +1266,43 @@ func _build_gear_party(view: Vector2) -> void:
 	var art_y:= GEAR_PARTY_Y + 62.0
 	body.y = 0.0
 	var slot_kind:= String(Equipment.ITEMS[picked_item]["slot"]) if picked_item != "" else ""
+	# 1人ぶん：左に小さな絵、右に系統の札・名前・丸い枠2つ（6人でも収まる幅）
+	var small: bool = count + egg >= 5
 	for i in count:
 		var merc: Merc = party[i]
 		var cx:= 40.0 + step * (i + egg + 0.5)
-		var name_label:= OptionsScreen._text(MercTypes.shown_name(merc.display_name), 20 if count < 6 else 18, INK)
-		UI.use_title_font(name_label)
-		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_put(name_label, cx - 100, art_y - 30, 200, 28)
-		var tag:= _line_tag(merc, count + egg >= 5)
+		var block_w: float = minf(step - 8.0, 280.0)
+		var left: float = cx - block_w / 2.0
+		var pic_w: float = 56.0 if small else 70.0
+		var art:= TextureRect.new()
+		art.texture = load(MercTypes.image_path(merc.type_id, merc.look))
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_put(art, left, GEAR_PARTY_Y, pic_w, pic_w * 1.2)
+		var rx: float = left + pic_w + 6.0
+		var room: float = block_w - pic_w - 6.0
+		var tag:= _line_tag(merc, small)
 		if tag != null:
 			add_child(tag)
 			tag.reset_size()
-			tag.position = Vector2(cx - tag.size.x / 2, art_y - 62)
-		var x:= cx - 40.0
+			tag.position = Vector2(rx, GEAR_PARTY_Y)
+			if tag.size.x > room:
+				tag.scale = Vector2.ONE * (room / tag.size.x)
+		var name_label:= OptionsScreen._text(MercTypes.shown_name(merc.display_name), 17 if small else 19, INK)
+		UI.use_title_font(name_label)
+		name_label.clip_text = true
+		name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		_put(name_label, rx + 4, GEAR_PARTY_Y + 30, room - 4, 26)
+		var x:= rx + 18.0
 		for slot in [Equipment.WEAPON, Equipment.ARMOR]:
 			var id:= merc.slot_item(slot)
 			var lit: bool = slot_kind == slot and merc.can_equip(picked_item)
-			var ring:= _slot_ring(id, slot, lit, 40)
+			var ring:= _slot_ring(id, slot, lit, 36)
 			ring.name = "Slot_%d_%s" % [i, slot]
-			_put(ring, x - 20, art_y + body.y + 8)
+			_put(ring, x - 18, GEAR_PARTY_Y + 58)
 			ring.gui_input.connect(_on_slot_input.bind(merc, slot, lit))
-			x += 80.0
+			x += 46.0
 
 
 # 系統（盾・槍・弓…）を一目で：系統アイコン＋「盾」＋職名の札を頭の上に
@@ -1444,8 +1460,16 @@ func _build_stash(view: Vector2) -> void:
 	var cols:= 1
 	var cell:= Vector2(view.x - 380, 34)
 	var y0:= GEAR_LIST_Y
-	var rows: int = maxi(int((view.y - y0 - 12) / (cell.y + 5)), 3)
-	var start:= stash_scroll * rows
+	# 全部を縦に並べ、収まらなければスクロール
+	var rows: int = order.size()
+	var start:= 0
+	var list_scroll:= ScrollContainer.new()
+	list_scroll.name = "StashScroll"
+	list_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_put(list_scroll, 40, y0, cell.x + 16, view.y - y0 - 8)
+	var list_box:= VBoxContainer.new()
+	list_box.add_theme_constant_override("separation", 5)
+	list_scroll.add_child(list_box)
 	# 並べ替え（一覧のすぐ上）
 	if order.size() > 1:
 		var sorts:= HBoxContainer.new()
@@ -1469,9 +1493,10 @@ func _build_stash(view: Vector2) -> void:
 		var col:= k % cols
 		var row:= k / cols
 		var bar:= _stash_bar(id, int(counts[id]), cell)
-		_put(bar, 40 + col * (cell.x + 10), y0 + row * (cell.y + 5), cell.x, cell.y)
-	var left:= order.size() - (start + cols * rows)
-	if left > 0 or stash_scroll > 0:
+		bar.custom_minimum_size = cell
+		list_box.add_child(bar)
+	var left:= 0
+	if false:
 		var more:= OptionsScreen._link(L.t("camp.gear.more", { "n": maxi(left, 0) }) if left > 0 else L.t("camp.gear.back_up"), 15, DIM, null)
 		more.pressed.connect(func():
 			stash_scroll = stash_scroll + 1 if left > 0 else 0
@@ -1606,6 +1631,9 @@ static func _gear_effect_text(id: String, tag_text: String) -> String:
 		var short: String = Equipment.short_effect(id).replace("　", " ").strip_edges()
 		if tag_text != "" and short.begins_with(tag_text):
 			short = short.substr(tag_text.length()).strip_edges()
+		# 先頭の［特殊］などの札は出さない（数字の無い武器は、効果だけ）
+		if short.begins_with("［") and short.find("］") > 0:
+			short = short.substr(short.find("］") + 1).strip_edges()
 		if short != "":
 			parts.append(short)
 	var perk_key: String = "item.%s.perk_text" % id

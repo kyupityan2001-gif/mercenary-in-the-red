@@ -9,8 +9,9 @@ const INK:= Color(0.95, 0.91, 0.82)
 const DIM:= Color(0.7, 0.66, 0.58)
 const RED:= Color(0.85, 0.2, 0.18)
 const GREEN:= Color(0.45, 0.85, 0.5)
-const DOCTOR:= "res://images/herb_woman.png"
-const TEACHER:= "res://images/sword_master.png"
+const DOCTOR:= "res://images/town/keeper_heal.png"
+const TEACHER:= "res://images/town/keeper_dojo.png"
+const SMITH:= "res://images/town/keeper_smith.png"
 
 
 static func _canvas(camp: Control, canvas_name: String) -> Control:
@@ -297,6 +298,23 @@ static func fill_smith(camp: Control) -> void:
 			ring.gui_input.connect(func(event: InputEvent):
 				if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 					SmithyView.toggle(camp, key))
+	# 鍛冶屋の主人（金床の下）
+	var smith_bust:= TextureRect.new()
+	smith_bust.texture = load(SMITH)
+	smith_bust.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	smith_bust.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	smith_bust.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	smith_bust.position = Vector2(mid - 230, h - 120)
+	smith_bust.size = Vector2(100, 118)
+	canvas.add_child(smith_bust)
+	var smith_who:= OptionsScreen._text(L.t("camp.smith.keeper"), 15, DIM)
+	smith_who.position = Vector2(mid - 120, h - 108)
+	canvas.add_child(smith_who)
+	var smith_said:= OptionsScreen._text(L.t("camp.quote", { "text": L.t("camp.smith.keeper_line") }), 17, INK)
+	smith_said.position = Vector2(mid - 120, h - 84)
+	smith_said.size = Vector2(minf(w * 0.4, 520), 60)
+	smith_said.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	canvas.add_child(smith_said)
 	var count:= OptionsScreen._text("%d / %d" % [picked.size(), Smithy.NEED], 22, GOLD if picked.size() >= Smithy.NEED else INK)
 	count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	count.position = Vector2(mid - 60, 300)

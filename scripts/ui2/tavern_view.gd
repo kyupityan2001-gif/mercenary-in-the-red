@@ -10,7 +10,7 @@ const DIM:= Color(0.7, 0.66, 0.58)
 const PAPER:= Color(0.86, 0.78, 0.6)
 const PAPER_INK:= Color(0.24, 0.17, 0.1)
 const PIN:= Color(0.75, 0.16, 0.14)
-const CUSTOMER:= "res://images/rg_vagrant.png"
+const CUSTOMER:= "res://images/town/keeper_tavern.png"
 const MUG:= "res://images/ui/tavern.png"
 const POSTER_W:= 330.0
 const BAND_H:= 150.0
@@ -71,7 +71,7 @@ static func _build_rumor(canvas: Control, width: float) -> void:
 	mug.position = Vector2(56, 40)
 	mug.size = Vector2(34, 34)
 	canvas.add_child(mug)
-	var who:= _text(L.t("camp.tavern.customer"), 14, DIM)
+	var who:= _text(L.t("camp.tavern.keeper"), 14, DIM)
 	who.position = Vector2(104, 0)
 	canvas.add_child(who)
 	var words:= RichTextLabel.new()
