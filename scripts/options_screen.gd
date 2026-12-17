@@ -148,20 +148,20 @@ static func open(host: Control, hover_sound: AudioStreamPlayer, on_close: Callab
 	var foot:= HBoxContainer.new()
 	foot.name = "FootLeft"
 	foot.add_theme_constant_override("separation", 22)
-	_place(overlay, foot, LEFT, view.y - 56)
-	var glossary:= _link(L.t("ui.options.glossary_short"), 16, INK, hover_sound)
+	_place(overlay, foot, LEFT, view.y - 64)
+	var glossary:= _link(L.t("ui.options.glossary_short"), 22, INK, hover_sound)
 	_box(glossary)
 	glossary.name = "GlossaryButton"
 	glossary.pressed.connect(func(): Glossary.open(host, hover_sound))
 	foot.add_child(glossary)
 	if not from_title:
-		var codex:= _link(L.t("ui.options.codex_short"), 16, INK, hover_sound)
+		var codex:= _link(L.t("ui.options.codex_short"), 22, INK, hover_sound)
 		_box(codex)
 		codex.name = "CodexButton"
 		codex.pressed.connect(func(): OptionsMenu.Codex.open_overlay(host))
 		foot.add_child(codex)
 	if not Settings.touch_mode():
-		var keys:= _link(L.t("ui.options.keys_short"), 16, INK, hover_sound)
+		var keys:= _link(L.t("ui.options.keys_short"), 22, INK, hover_sound)
 		_box(keys)
 		keys.name = "KeysButton"
 		keys.pressed.connect(func(): Guide.open_keys(host, hover_sound))
@@ -174,15 +174,15 @@ static func open(host: Control, hover_sound: AudioStreamPlayer, on_close: Callab
 	# 下の右：戻る（野営の「出発」と同じ形。上下に金の線）
 	var close_box:= Control.new()
 	close_box.name = "BackBox"
-	_place(overlay, close_box, view.x - 260, view.y - 74, 220, 56)
+	_place(overlay, close_box, view.x - 290, view.y - 80, 250, 62)
 	close_box.draw.connect(func():
-		close_box.draw_line(Vector2(0, 2), Vector2(220, 2), GOLD_LINE, 1.5)
-		close_box.draw_line(Vector2(0, 54), Vector2(220, 54), GOLD_LINE, 1.5))
-	var close:= _link(L.t("ui.options.back"), 24, INK, hover_sound)
+		close_box.draw_line(Vector2(0, 2), Vector2(250, 2), GOLD_LINE, 1.5)
+		close_box.draw_line(Vector2(0, 60), Vector2(250, 60), GOLD_LINE, 1.5))
+	var close:= _link(L.t("ui.options.back"), 28, INK, hover_sound)
 	_box(close)
 	close.name = "CloseOptions"
 	UI.use_title_font(close)
-	close.custom_minimum_size = Vector2(220, 52)
+	close.custom_minimum_size = Vector2(250, 58)
 	close.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	close_box.add_child(close)
 	close.position = Vector2(0, 2)
@@ -368,7 +368,7 @@ static func _add_exits(foot: HBoxContainer, overlay: Control, host: Control, hov
 	var in_run: bool = not host_path.ends_with("title.gd")
 	if not in_run:
 		return
-	var to_title:= _link(L.t("ui.options.to_title_short"), 13, DIM, hover)
+	var to_title:= _link(L.t("ui.options.to_title_short"), 19, DIM, hover)
 	_box(to_title)
 	to_title.name = "ToTitle"
 	to_title.tooltip_text = L.t("ui.options.to_title_tip")
@@ -380,7 +380,7 @@ static func _add_exits(foot: HBoxContainer, overlay: Control, host: Control, hov
 	var contract: Variant = host.get("contract")
 	var bet_battle: bool = contract is Dictionary and (contract as Dictionary).has("bet2") and not bool(host.get("battle_over"))
 	if expedition or bet_battle:
-		var give_up:= _link(L.t("ui.options.give_up_short_bet" if bet_battle else "ui.options.give_up_short"), 13, RED, hover)
+		var give_up:= _link(L.t("ui.options.give_up_short_bet" if bet_battle else "ui.options.give_up_short"), 19, RED, hover)
 		_box(give_up)
 		give_up.name = "GiveUp"
 		give_up.tooltip_text = L.t("ui.options.give_up_bet_note" if bet_battle else "ui.options.give_up_note")
@@ -396,7 +396,7 @@ static func _add_exits(foot: HBoxContainer, overlay: Control, host: Control, hov
 	# 賭け試合の挑戦（12勝か3敗まで）をここで終える
 	var bet_fight_now: bool = contract is Dictionary and (contract as Dictionary).has("bet2") and not bool((contract as Dictionary)["bet2"].get("friend", false))
 	if BetData.in_run() and (host_path.ends_with("bet_screen.gd") or bet_fight_now):
-		var quit:= _link(L.t("ui.options.quit_bet"), 13, RED, hover)
+		var quit:= _link(L.t("ui.options.quit_bet"), 19, RED, hover)
 		_box(quit)
 		quit.name = "QuitBet"
 		quit.tooltip_text = L.t("ui.options.quit_bet_note", { "w": BetData.wins(), "l": BetData.losses(), "gold": int(BetData.run().get("earned", 0)) })
@@ -406,7 +406,7 @@ static func _add_exits(foot: HBoxContainer, overlay: Control, host: Control, hov
 			BetFight.quit_challenge(host))
 		foot.add_child(quit)
 	if Dev.available():
-		var unlock:= _link(L.t("ui.options.dev_unlock_short"), 13, DIM, hover)
+		var unlock:= _link(L.t("ui.options.dev_unlock_short"), 19, DIM, hover)
 		_box(unlock)
 		unlock.name = "UnlockAll"
 		unlock.pressed.connect(func():
