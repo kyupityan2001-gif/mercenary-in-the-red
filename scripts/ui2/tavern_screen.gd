@@ -197,7 +197,7 @@ func _build_menu(stage: Control) -> void:
 	head1.text = "◆ " + head1.text
 	UI2.add(stage, head1, x, y + 2, w, 24)
 	_menu_button(stage, "Expedition", L.t("ui2.tavern.expedition"), x, y + 38, w, 52, false, _go.bind(UI2.ORIGIN_SCENE))
-	_menu_button(stage, "Hire", L.t("ui2.tavern.recruit"), x, y + 96, w, 48, false, func(): RecruitUI.open(self, "menu"))
+	_menu_button(stage, "Hire", L.t("ui2.tavern.recruit"), x, y + 96, w, 48, false, func(): _first_time("hire", func(): RecruitUI.open(self, "menu")))
 	var head2:= UI2.label("◆ " + L.t("ui2.tavern.group_rooms"), 14, UI2.GOLD_TEXT)
 	UI2.add(stage, head2, x, y + 156, w, 24)
 	# 施設：掲示板・酒場の賭け試合・酒場の改修・砦へ（4つ入るよう、間隔を少し詰める）
@@ -205,16 +205,16 @@ func _build_menu(stage: Control) -> void:
 	# 酒場の賭け試合（控え室で、賭け試合か友人戦を選ぶ）は、酒場が Lv2（bet.open_at_tavern_lv）になってから開く
 	# ベータ版では、新しい要素を試せるように最初から開く（ui_config の beta.bet_open_from_start）
 	var open:= int(BetData.tavern_level().get("lv", 1)) >= int(BetData.cfg("open_at_tavern_lv", 2)) or (not Admin.on and Admin.new_ui() and bool(Admin.cfg("beta.bet_open_from_start", true)))
-	var bet:= _menu_button(stage, "Bet", L.t("ui2.bet.title"), x, y + 236, w, 44, false, _go.bind(UI2.BET_SCENE) if open else _locked)
+	var bet:= _menu_button(stage, "Bet", L.t("ui2.bet.title"), x, y + 236, w, 44, false, func(): _first_time("bet", _go.bind(UI2.BET_SCENE)) if open else _locked)
 	if not open:
 		bet.modulate = Color(1, 1, 1, 0.5)
-	var upgrade:= _menu_button(stage, "Upgrade", L.t("ui2.tavern.upgrade"), x, y + 286, w, 44, false, func(): RecruitUI.open(self, "upgrade"))
+	var upgrade:= _menu_button(stage, "Upgrade", L.t("ui2.tavern.upgrade"), x, y + 286, w, 44, false, func(): _first_time("upgrade", func(): RecruitUI.open(self, "upgrade")))
 	if not bool(RecruitData._d().get("upgrade_seen", false)):
 		var new_mark:= UI2.label(L.t("ui2.tavern.new_mark"), 12, Color(1.0, 0.55, 0.3), HORIZONTAL_ALIGNMENT_RIGHT, true)
 		new_mark.name = "UpgradeNew"
 		new_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		UI2.add(upgrade, new_mark, w - 70, 12, 56, 20)
-	_menu_button(stage, "Fort", L.t("ui2.tavern.fort"), x, y + 336, w, 44, false, _go.bind(UI.BASE_SCENE))
+	_menu_button(stage, "Fort", L.t("ui2.tavern.fort"), x, y + 336, w, 44, false, func(): _first_time("fort", _go.bind(UI.BASE_SCENE)))
 
 
 func _menu_button(stage: Control, button_name: String, text: String, x: float, y: float, w: float, h: float, strong: bool, action: Callable) -> Button:
@@ -247,6 +247,22 @@ func _menu_button(stage: Control, button_name: String, text: String, x: float, y
 	button.pressed.connect(action)
 	UI2.add(stage, button, x, y, w, h)
 	return button
+
+
+# はじめて押したときだけ、ロッテが短く案内してから開く（2回目からはすぐ開く）
+func _first_time(key: String, then: Callable) -> void:
+	var seen: Dictionary = RecruitData._d().get("guides_seen", {})
+	if bool(seen.get(key, false)):
+		then.call()
+		return
+	seen[key] = true
+	RecruitData._d()["guides_seen"] = seen
+	BetData.save()
+	if lotte != null:
+		lotte.visible = false
+	LotteGuide.show(self, Array(L.t("ui2.guide.first_" + key).split("／")), null, "", func():
+		_show_speaker()
+		then.call())
 
 
 func _go(scene: String) -> void:

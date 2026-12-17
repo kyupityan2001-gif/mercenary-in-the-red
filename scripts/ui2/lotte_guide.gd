@@ -20,6 +20,11 @@ static func show(host: Control, lines: Array, target: Control = null, point_text
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var face:= UI2.picture(UI2.ART + "lotte/lotte_smile.png")
 	UI2.add(layer, face, 40, 250, 260, 338)
+	# 下の台詞の枠の裏を塗りつぶす（後ろの画面の台詞が透けないように）
+	var backing:= ColorRect.new()
+	backing.color = Color(0.07, 0.05, 0.04, 1.0)
+	backing.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI2.add(layer, backing, 34, 720 - 26 - 132, 1280 - 68, 128)
 	var said:= UI2.dialog(layer, 32, 720 - 28 - 132, 1280 - 64, 132, L.t("ui2.speaker.receptionist"), "", 20)
 	var show_next:= func() -> void:
 		var line:= String(left.pop_front())
