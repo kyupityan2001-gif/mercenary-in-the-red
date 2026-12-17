@@ -12648,6 +12648,8 @@ const ALBRECHT_GLOW:= "res://images/albrecht_glow.png"
 const COLLECTOR_ARMOR_PER_ACT:= 3
 # 取り立ての強さ（HP は %、一撃は足し算）
 const COLLECTOR_BRUTAL_BOSS_HP:= 360
+# 取り立て人本人の HP（固定）。鎧は enemy_types の 460
+const COLLECTOR_BOSS_FIXED_HP:= 546
 const COLLECTOR_BRUTAL_GUARD_HP:= 100
 const COLLECTOR_BRUTAL_HIT:= 9
 const COLLECTOR_BRUTAL_HIT_PER_ACT:= 6
@@ -12701,8 +12703,10 @@ func _setup_collector() -> void:
 	for enemy in enemies:
 		if enemy.hostage:
 			continue
-		var hp_percent: int = COLLECTOR_BRUTAL_BOSS_HP if enemy == boss else COLLECTOR_BRUTAL_GUARD_HP
-		enemy.max_hp = (enemy.max_hp * hp_percent + 99) / 100
+		if enemy == boss:
+			enemy.max_hp = COLLECTOR_BOSS_FIXED_HP
+		else:
+			enemy.max_hp = (enemy.max_hp * COLLECTOR_BRUTAL_GUARD_HP + 99) / 100
 		enemy.hp = enemy.max_hp
 		# 一撃の上乗せは取り立て人本人だけ（取り巻きは普通の強さ）
 		if enemy == boss:
