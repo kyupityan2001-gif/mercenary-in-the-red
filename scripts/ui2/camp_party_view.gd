@@ -926,44 +926,65 @@ func _build_band(view: Vector2) -> void:
 		deck_box.add_child(face)
 	var count_label:= OptionsScreen._text(str(merc.card_count()), 15, DIM)
 	_put(count_label, 584, view.y - BAND_H + 112)
-	# ③ 昇進：勲章 ▶ 次の職の小さな絵＋名前。「与える」と余った戦功
+	# ③ 昇進：勲章の絵＋「今 / 要る数」（数が多くても収まる）と細い棒、次の職の小さな絵＋名前。「与える」と余った戦功
 	var next_id:= merc.next_type()
-	var promo:= HBoxContainer.new()
-	promo.add_theme_constant_override("separation", 6)
-	_put(promo, 622, view.y - BAND_H + 22)
+	var col_x:= 622.0
+	var col_w:= 128.0
 	var goal:= merc.merit_goal()
-	for k in clampi(goal, 0, 5):
-		var medal:= TextureRect.new()
-		medal.texture = Icons.texture("merit")
-		medal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		medal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		medal.custom_minimum_size = Vector2(18, 22)
-		medal.modulate = Color.WHITE if k < merc.merit else Color(0.35, 0.35, 0.35)
-		promo.add_child(medal)
+	var promo:= HBoxContainer.new()
+	promo.name = "BandMerit"
+	promo.add_theme_constant_override("separation", 6)
+	_put(promo, col_x, view.y - BAND_H + 16)
+	var medal:= TextureRect.new()
+	medal.texture = Icons.texture("merit")
+	medal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	medal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	medal.custom_minimum_size = Vector2(18, 22)
+	promo.add_child(medal)
+	var ready: bool = goal > 0 and merc.merit >= goal
+	promo.add_child(OptionsScreen._text("%d / %d" % [merc.merit, goal] if goal > 0 else str(merc.merit), 17, GOLD if ready else INK))
+	if goal > 0:
+		var bar:= Control.new()
+		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_put(bar, col_x, view.y - BAND_H + 44, col_w, 6)
+		var fill: float = clampf(float(merc.merit) / float(goal), 0.0, 1.0)
+		bar.draw.connect(func():
+			bar.draw_rect(Rect2(0, 0, col_w, 6), Color(1, 1, 1, 0.12))
+			bar.draw_rect(Rect2(0, 0, col_w * fill, 6), GOLD))
 	if next_id != "":
-		promo.add_child(OptionsScreen._text("▶", 13, GOLD))
+		var next_row:= HBoxContainer.new()
+		next_row.add_theme_constant_override("separation", 4)
+		next_row.mouse_filter = Control.MOUSE_FILTER_PASS
+		next_row.tooltip_text = MercTypes.job_name(next_id) + " " + "★".repeat(merc.tier + 1)
+		_put(next_row, col_x, view.y - BAND_H + 56)
+		next_row.add_child(OptionsScreen._text("▶", 12, GOLD))
 		var next_art:= TextureRect.new()
 		next_art.texture = load(MercTypes.image_path(next_id, merc.look))
 		next_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		next_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		next_art.custom_minimum_size = Vector2(34, 40)
-		promo.add_child(next_art)
-		var next_name:= OptionsScreen._text(MercTypes.job_name(next_id) + "★".repeat(merc.tier + 1), 13, INK)
-		_put(next_name, 622, view.y - BAND_H + 66)
-		if merc.can_promote():
-			pass
-	var give:= OptionsScreen._link(L.t("camp.band.give"), 18, GOLD if Run.can_give_merit(merc) else DIM, null)
+		next_art.custom_minimum_size = Vector2(26, 32)
+		next_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		next_row.add_child(next_art)
+		var next_name:= OptionsScreen._text(MercTypes.job_name(next_id), 13, INK)
+		next_name.clip_text = true
+		next_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		next_name.custom_minimum_size.x = col_w - 46
+		next_name.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		next_row.add_child(next_name)
+		var next_stars:= OptionsScreen._text("★".repeat(merc.tier + 1), 11, GOLD)
+		_put(next_stars, col_x + 46, view.y - BAND_H + 80)
+	var give:= OptionsScreen._link(L.t("camp.band.give"), 15, GOLD if Run.can_give_merit(merc) else DIM, null)
 	OptionsScreen._box(give)
 	give.name = "BandGive"
 	give.icon = Icons.texture("merit")
 	give.expand_icon = false
-	give.add_theme_constant_override("icon_max_width", 20)
+	give.add_theme_constant_override("icon_max_width", 16)
 	give.disabled = not Run.can_give_merit(merc)
 	give.pressed.connect(func(): camp.give_merit(merc))
-	_put(give, 622, view.y - BAND_H + 118)
+	_put(give, col_x, view.y - BAND_H + 102)
 	if Run.free_merit > 0:
 		var left:= _badge(Run.free_merit, Vector2.ZERO, GOLD, Color(0.15, 0.1, 0.02))
-		_put(left, 712, view.y - BAND_H + 122)
+		_put(left, col_x + 96, view.y - BAND_H + 104)
 	# ④ 装備：印＋名前（武器・鎧の2行）、その下に「装備」
 	var gear_y:= view.y - BAND_H + 22
 	for slot in [Equipment.WEAPON, Equipment.ARMOR]:
