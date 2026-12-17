@@ -568,7 +568,8 @@ static func enemy_tile(type_id: String, known: bool = true, is_front: bool = fal
 	picture.texture = load(type["image"])
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	picture.custom_minimum_size.y = width * 0.72
+	# 細いタイルでも絵が小さくなりすぎないよう、高さは最低 60
+	picture.custom_minimum_size.y = maxf(width * 0.72, 60.0)
 	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	picture.flip_h = not mirror_member.is_empty()
 	if not known:
@@ -580,21 +581,22 @@ static func enemy_tile(type_id: String, known: bool = true, is_front: bool = fal
 	badges.add_theme_constant_override("separation", 1)
 	badges.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	picture.add_child(badges)
+	var badge_size:= 14 if width < 72 else 18
 	if is_front:
-		badges.add_child(chip("front", L.t("icons.front"), "", 18))
+		badges.add_child(chip("front", L.t("icons.front"), "", badge_size))
 	if is_leader:
-		badges.add_child(chip("leader", L.t("icons.leader"), "", 20))
+		badges.add_child(chip("leader", L.t("icons.leader"), "", badge_size + 2))
 	if weapon != "":
 		var weapon_picture:= TextureRect.new()
 		weapon_picture.texture = Equipment.icon(weapon)
 		weapon_picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		weapon_picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		weapon_picture.custom_minimum_size = Vector2(22, 22)
+		weapon_picture.custom_minimum_size = Vector2(badge_size + 4, badge_size + 4)
 		weapon_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		badges.add_child(weapon_picture)
 	elif drop != "" and known:
 
-		badges.add_child(Fittings.drop_chip(drop, 20))
+		badges.add_child(Fittings.drop_chip(drop, badge_size + 2))
 	for badge in badges.get_children():
 		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var name_label:= Label.new()
