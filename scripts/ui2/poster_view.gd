@@ -8,7 +8,7 @@ const INK_SOFT:= Color(0.38, 0.27, 0.17)
 const RED_INK:= Color(0.62, 0.14, 0.1)
 const GOLD:= Color(1.0, 0.82, 0.36)
 
-static var style:= 2
+static var style:= 2  # 12/17：C（掲示板）に決まり
 
 
 static func _ink(text: String, size: int, color: Color = INK, title: bool = false) -> Label:
@@ -52,12 +52,13 @@ static func open(camp: Control, town: Dictionary, index: int) -> void:
 	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.mouse_filter = Control.MOUSE_FILTER_STOP
 	camp.store_overlay.add_child(layer)
-	var place_back: Node = camp.store_overlay.get_node_or_null("PlaceBack")
-	if place_back != null:
-		place_back.hide()
-		layer.tree_exiting.connect(func():
-			if is_instance_valid(place_back):
-				place_back.show())
+	for place_back in camp.store_overlay.get_children():
+		if place_back.has_meta("place_back"):
+			place_back.hide()
+			var back_node: Control = place_back
+			layer.tree_exiting.connect(func():
+				if is_instance_valid(back_node):
+					back_node.show())
 	var shade:= ColorRect.new()
 	shade.color = Color(0, 0, 0, 0.72)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -141,6 +142,15 @@ static func open(camp: Control, town: Dictionary, index: int) -> void:
 		layer.queue_free()
 		camp.accept_bounty(index))
 	buttons.add_child(take)
+	# 地図で見る（依頼の場所に印がある時だけ）
+	if not poster.get("taken", false) and not Quests.map_spots(poster).is_empty():
+		var look:= OptionsScreen._link(L.t("quest.map.button_short"), 22, Color(0.95, 0.91, 0.82), null)
+		look.name = "PosterMap"
+		OptionsScreen._box(look)
+		UI.use_title_font(look)
+		look.tooltip_text = L.t("quest.map.button_tip")
+		look.pressed.connect(func(): load("res://scripts/quest_map_peek.gd").open(camp, poster, null))
+		buttons.add_child(look)
 	var back:= OptionsScreen._link(L.t("ui.options.back"), 22, Color(0.95, 0.91, 0.82), null)
 	OptionsScreen._box(back)
 	UI.use_title_font(back)

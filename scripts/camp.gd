@@ -8859,11 +8859,13 @@ func _town_place_frame(old_tabs: Control, old_head: Control) -> void:
 	store_top.add_child(line)
 	store_top.move_child(line, 1)
 	# 右下「戻る」（金の線ではさむ）→ 通りへ
-	var old_back:= store_overlay.get_node_or_null("PlaceBack")
-	if old_back != null:
-		old_back.queue_free()
+	for old_back in store_overlay.get_children():
+		if old_back.has_meta("place_back"):
+			store_overlay.remove_child(old_back)
+			old_back.queue_free()
 	var back_box:= Control.new()
 	back_box.name = "PlaceBack"
+	back_box.set_meta("place_back", true)
 	back_box.z_index = 5
 	store_overlay.add_child(back_box)
 	var view:= get_viewport_rect().size
