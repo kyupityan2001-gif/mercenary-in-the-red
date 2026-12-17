@@ -2374,6 +2374,10 @@ func _draw_round_lines() -> void:
 				var color: Color = Color(1.0, 0.86, 0.42) if open or on_route else (Color(GOLD_COLOR, 0.7) if walked else faint)
 				var from: Vector2 = round_center(node) + Vector2(0, -ROUND_R - 4)
 				var to: Vector2 = node_center(target) + Vector2(0, NODE_SIZE.y / 2 + 2)
+				# 1点に集まらないように、端を少しずつ横へずらす（合流・分かれ道が自然に見える）
+				var dx: float = to.x - from.x
+				from.x += clampf(dx * 0.12, -14.0, 14.0)
+				to.x -= clampf(dx * 0.2, -26.0, 26.0)
 				# 黒い下地の上に、太い実線（行ける道は明るく太く）
 				var width: float = 5.0 if open or on_route else 3.5
 				area.draw_dashed_line(from, to, Color(0, 0, 0, 0.75), width + 4.0, 12.0, true)
