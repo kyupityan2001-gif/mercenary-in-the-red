@@ -15203,7 +15203,9 @@ func _loot_card(kind: String, id: String) -> VBoxContainer:
 			sort = L.t("battle.loot.trade")
 			picture = Trade.chip(id, 38)
 			tip = picture.tooltip_text
-	var made:= VictoryShow.card(picture, L.t("battle.loot.title", { "title": title, "grade_name": Grades.grade_name(grade) }), Grades.color(grade), sort,
+	# 名前が途中で折り返さないように：1行目に名前、2行目に（品質）
+	var shown_title: String = "%s\n（%s）" % [title, Grades.grade_name(grade)] if kind != "consumable" and kind != "trade" else title
+	var made:= VictoryShow.card(picture, shown_title, Grades.color(grade), sort,
 		Grades.color(grade), grade != Grades.COMMON, tip, 14)
 	Grades.paint(made.get_child(1), grade)
 	if sort.begins_with(L.t("battle.loot.skill_prefix")):

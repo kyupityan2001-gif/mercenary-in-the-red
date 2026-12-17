@@ -1438,7 +1438,7 @@ card.origin.background,"経歴「{name}」の持ち込み","Brought along by the
 card.origin.big,"条件がそろうと、すごく強い","Very strong once its condition is met"
 card.origin.big_line,"条件がそろうと、すごく強い（{line}の系統のカード）","Very strong once its condition is met ({line} Line card)"
 card.origin.every_line,"盾・槍・弓のどの系統でも出るカード","Shows up for every line: Shield, Spear and Bow"
-card.origin.line,"{line}の系統のカード（どの道でも出る）","{line} Line card (shows up on any Path)"
+card.origin.line,"{line}の共通カード","{line} shared card"
 # ---------- 追加要素 261.2: 不利な札 ----------
 card.heavy_load.name,"重い荷","Heavy Load"
 card.heavy_load.extra,"引いたら、このターン、エナジー−1","On draw: Energy -1 this turn"

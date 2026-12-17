@@ -22,8 +22,8 @@ camp.pack.note,"売るだけの品・積み荷・使い切りの品。仕込み�
 camp.pack.gear_line,"荷物の装備: {count}","Gear in the stash: {count}"
 camp.pack.gear_open,"装備の画面へ","To Gear"
 camp.pack.none,"（何も無い）","(No Loot, Cargo or Consumables)"
-fit.notice.one,"仕込み「{name}」を手に入れた。野営の仕込みの札から付けられる。","Got the Fitting ""{name}"". Fit it from the Fittings tab at camp."
-fit.notice.many,"仕込みを {n}つ手に入れた（{names}）。野営の仕込みの札から付けられる。","Got {n} Fittings ({names}). Fit them from the Fittings tab at camp."
+fit.notice.one,"仕込み「{name}」を手に入れた","Got the Fitting ""{name}"". Fit it from the Fittings tab at camp."
+fit.notice.many,"仕込みを {n}つ手に入れた（{names}）","Got {n} Fittings ({names}). Fit them from the Fittings tab at camp."
 # 追加要素 384番: 図鑑の道のページ
 codex.line_entry,"{line}の系統","{line} Line"
 codex.line_summary,"{line}の系統の共通のカード。道は、この下の 3つ。","Cards shared by the {line} Line. Its Paths are the 3 below."

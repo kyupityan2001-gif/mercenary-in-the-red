@@ -7266,6 +7266,15 @@ func _restyle_choice(step: String, row: HBoxContainer, purpose: Label, step_head
 		technique_overlay.move_child(tent, 0)
 	if tent != null:
 		tent.visible = step == Paths.PATH
+	if step == Paths.CARD:
+		# 「これを加える」を4つとも同じ高さに：ボタンの上に伸びるすき間を入れる
+		for panel in row.get_children():
+			var column: Node = panel.get_child(0) if panel.get_child_count() > 0 else null
+			if column is VBoxContainer and column.get_child_count() > 0:
+				var spacer:= Control.new()
+				spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+				column.add_child(spacer)
+				column.move_child(spacer, column.get_child_count() - 2)
 	if step != Paths.PATH:
 		return
 	var panels: Array = row.get_children()
@@ -12447,7 +12456,7 @@ func _add_combo_badge(column: Container, card: CardData) -> void:
 				marks.append(Icons.chip(MercTypes.LINE_ICONS[line], Remake.key_long_name(key), "", 16))
 
 
-	var said:= L.t("remake.combo_badge", { "who": Remake.keys_badge_text(keys) })
+	var said:= L.t("remake.combo_badge", { "who": Remake.keys_badge_text(keys).replace("の系統", "") })
 	var marks_row:= HBoxContainer.new()
 	marks_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	marks_row.add_theme_constant_override("separation", 3)
