@@ -111,7 +111,7 @@ const RARITY_COLORS:= {
 const RARITY_SHAPES:= { START: "grade_fine", NORMAL: "grade_common", RARE: "grade_fine", EPIC: "grade_rare", BOSS: "grade_master", GUILD: "grade_master", OLD: "grade_relic", DUEL: "grade_master", CURSE: "grade_relic", BARROW: "grade_rare", EVENT: "grade_fine", ORIGIN: "grade_rare" }
 
 
-const PLAIN_IDS:= ["company_banner", "cauldron", "ledger", "medicine_chest", "big_cart", "spare_tent", "haggle_scale", "loot_sack", "gambling_tiles", "key_ring"]
+const PLAIN_IDS:= ["company_banner", "cauldron", "ledger", "medicine_chest", "big_cart", "spare_tent", "haggle_scale", "gambling_tiles", "key_ring"]
 const _RARITY_MARKS:= { START: "supply.mark.start", BOSS: "supply.mark.boss", GUILD: "supply.mark.guild", OLD: "supply.mark.old", DUEL: "supply.mark.duel", BARROW: "supply.mark.barrow", EVENT: "supply.mark.event" }
 
 
@@ -271,7 +271,7 @@ const SUPPLIES:= {
 	"bandage_roll": { "name": "supply.bandage_roll.name", "rarity": NORMAL, "text": "supply.bandage_roll.text", "half_heal_percent": 10 },
 	"scout_dog": { "name": "supply.scout_dog.name", "rarity": NORMAL, "text": "supply.scout_dog.text", "see_jackpot": 1 },
 	"haggle_scale": { "name": "supply.haggle_scale.name", "rarity": NORMAL, "text": "supply.haggle_scale.text", "shop_discount": 15 },
-	"loot_sack": { "name": "supply.loot_sack.name", "rarity": NORMAL, "text": "supply.loot_sack.text", "loot_bonus": 15 },
+	"loot_sack": { "name": "supply.loot_sack.name", "rarity": RARE, "text": "supply.loot_sack.text", "loot_bonus": 15 },
 	"iron_wedge": { "name": "supply.iron_wedge.name", "rarity": NORMAL, "text": "supply.iron_wedge.text", "front_no_knockback": 1 },
 	"mail_scraps": { "name": "supply.mail_scraps.name", "rarity": NORMAL, "text": "supply.mail_scraps.text",
 		"bare_block_percent": 10 },
