@@ -39,9 +39,9 @@ const FINE_CHANCE:= 40
 const ITEMS:= {
 
 	"iron_sword": { "name": "item.iron_sword.name", "slot": WEAPON, "kind": "sword", "line": "盾", "quality": COMMON, "price": 25, "damage": 2, "gear_cond": "full_hp", "cond_damage": 2 },
-	"iron_shield": { "name": "item.iron_shield.name", "slot": WEAPON, "kind": "shield", "line": "盾", "quality": COMMON, "price": 25, "block": 2, "combo_block": 2, "perk_text": "item.iron_shield.perk_text" },
+	"iron_shield": { "name": "item.iron_shield.name", "slot": WEAPON, "kind": "shield", "line": "盾", "quality": COMMON, "price": 25, "block": 2, "combo_block": 2 },
 	"steel_sword": { "name": "item.steel_sword.name", "slot": WEAPON, "kind": "sword", "line": "盾", "quality": COMMON, "grade": "good", "price": 40, "damage": 3, "gear_cond": "wounded", "cond_damage": 3 },
-	"tower_shield": { "name": "item.tower_shield.name", "slot": WEAPON, "kind": "shield", "line": "盾", "quality": COMMON, "grade": "good", "price": 40, "block": 3, "block_card_armor": 2, "perk_text": "item.tower_shield.perk_text" },
+	"tower_shield": { "name": "item.tower_shield.name", "slot": WEAPON, "kind": "shield", "line": "盾", "quality": COMMON, "grade": "good", "price": 40, "block": 3, "block_card_armor": 2 },
 	"iron_spear": { "name": "item.iron_spear.name", "slot": WEAPON, "kind": "spear", "line": "槍", "quality": COMMON, "price": 25, "damage": 2, "gear_cond": "moved", "cond_damage": 2 },
 	"steel_spear": { "name": "item.steel_spear.name", "slot": WEAPON, "kind": "spear", "line": "槍", "quality": COMMON, "grade": "good", "price": 40, "damage": 3, "gear_cond": "armored", "cond_damage": 2 },
 	"guard_spear": { "name": "item.guard_spear.name", "slot": WEAPON, "kind": "spear", "line": "槍", "quality": FINE, "price": 60,
