@@ -341,7 +341,7 @@ static func _build_posters(camp: Control, canvas: Control, width: float, height:
 			paper.queue_redraw())
 		paper.gui_input.connect(func(event: InputEvent):
 			if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-				_open_poster(camp, town, index))
+				PosterView.open(camp, town, index))
 
 
 # 押した貼り紙を真ん中に大きく出し、後ろを暗く。右下に「受ける」「戻る」

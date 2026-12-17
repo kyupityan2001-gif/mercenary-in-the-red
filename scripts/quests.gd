@@ -142,8 +142,9 @@ static func reward_of(kind: String) -> int:
 	return REWARDS.get(kind, [0, 0, 0])[act_index()]
 
 
-static func deposit_of(kind: String, reward: int) -> int:
-	return reward * DEPOSIT_PERCENT / 100 if kind in DEPOSIT_KINDS else 0
+# 前金は無し（12/17）：報酬は依頼をやり遂げたときに全部もらう
+static func deposit_of(_kind: String, _reward: int) -> int:
+	return 0
 
 
 static func duel_prize(wins_after: int) -> int:

@@ -184,3 +184,6 @@ item.short2.armor,"装甲 {n}",Armor {n}
 item.short2.drawback,"悪い点: {text}",Drawback: {text}
 item.scaled_short,"（★で増減）"," (scales with ★)"
 fitting.each_time,"（1回ごと）"," (each hit)"
+poster.head,"依頼",Job
+poster.stamp,"受付中",Open
+camp.quests.reward_word,"報酬",Reward
