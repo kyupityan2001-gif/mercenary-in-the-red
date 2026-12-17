@@ -698,14 +698,14 @@ static func open_party(host: Control, hover: AudioStreamPlayer = null, top: int 
 		return null
 	var veil:= _veil(host, "PartyPanel", hover, top)
 	var view: Vector2 = host.get_viewport_rect().size
-	var outer:= _panel(veil, minf(view.x * 0.8, 900.0))
+	var outer:= _panel(veil, minf(view.x * 0.9, 1180.0))
 	var head:= UI.make_label(L.t("map.party.title", { "n": Battle.party.size(), "max": Run.max_party() }), 22)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	head.add_theme_color_override("font_color", GOLD_COLOR)
 	outer.add_child(head)
 	var scroll:= ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.custom_minimum_size.y = minf(view.y - top - UI.PRESS_MIN - 140.0, 470.0)
+	scroll.custom_minimum_size.y = maxf(view.y - top - UI.PRESS_MIN - 120.0, 240.0)
 	outer.add_child(scroll)
 	var box:= VBoxContainer.new()
 	box.name = "PartyBox"
@@ -724,7 +724,6 @@ static func open_party(host: Control, hover: AudioStreamPlayer = null, top: int 
 	var debt_line:= HFlowContainer.new()
 	debt_line.add_theme_constant_override("h_separation", 12)
 	box.add_child(debt_line)
-	debt_line.add_child(Ledger.limit_label(15))
 	var debt_row:= Ledger.debt_row(15)
 	if debt_row != null:
 		debt_line.add_child(debt_row)
@@ -737,15 +736,18 @@ static func open_party(host: Control, hover: AudioStreamPlayer = null, top: int 
 		repair_label.tooltip_text = L.t("map_screen.repair_tip", { "unit": Repair.unit_text(), "act": Run.act + 1 })
 		box.add_child(repair_label)
 
-	var members:= VBoxContainer.new()
+	# 傭兵は 2列に並べて、全員が一目で見えるように
+	var members:= GridContainer.new()
 	members.name = "PartyRows"
-	members.add_theme_constant_override("separation", 2)
+	members.columns = 2 if Battle.party.size() > 1 else 1
+	members.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	members.add_theme_constant_override("h_separation", 8)
+	members.add_theme_constant_override("v_separation", 6)
 	box.add_child(members)
-
-
-	members.add_theme_constant_override("separation", 6)
 	for merc in Battle.party:
-		members.add_child(_party_card(merc, host, hover, veil))
+		var one: Control = _party_card(merc, host, hover, veil)
+		one.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		members.add_child(one)
 
 	var can_cancel: bool = host.has_method("ask_cancel_quest") and host.has_method("open_party_panel")
 	for entry in Quests.held():
