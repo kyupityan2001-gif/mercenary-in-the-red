@@ -47,15 +47,15 @@ static func fill(camp: Control, selling: bool = false) -> void:
 	var shelves: Array = _section_rows(_sell_shelves(camp) if selling else _shelves(camp), selling)
 	var panel:= Control.new()
 	panel.name = "ShopInfo"
-	panel.position = Vector2(w - PANEL_W, 0)
+	panel.position = Vector2(w - PANEL_W - 14, 0)
 	panel.size = Vector2(PANEL_W, h - 70)
 	canvas.add_child(panel)
-	var keeper_h:= 64.0
+	var keeper_h:= 72.0
 	if selling:
 		_build_wants(canvas)
 	else:
-		_build_keeper(canvas)
-	var area_w: float = w - PANEL_W - 30.0
+		_build_keeper(canvas, w - PANEL_W - 44.0)
+	var area_w: float = w - PANEL_W - 44.0
 	var shelf_h: float = (h - keeper_h - 8.0) / 3.0
 	if shelves.size() < 3:
 		shelf_h = (h - keeper_h - 8.0) / 2.0
@@ -232,13 +232,15 @@ static func _list_row(entry: Dictionary, width: float, show: Callable) -> Contro
 
 
 # 左上（備品の下）：店の主人の小さな胸像と「店の主人」、ひとこと1行
-static func _build_keeper(canvas: Control) -> void:
+static func _build_keeper(canvas: Control, width: float = 860.0) -> void:
+	canvas.add_child(GameFrame.board(Rect2(-8, -6, width + 16, 66)))
 	var bust:= TextureRect.new()
 	bust.texture = load(KEEPER)
 	bust.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bust.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	bust.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bust.size = Vector2(56, 60)
+	bust.size = Vector2(52, 52)
+	bust.position = Vector2(4, 0)
 	canvas.add_child(bust)
 	var who:= OptionsScreen._text(L.t("camp.shop.keeper"), 13, DIM)
 	who.position = Vector2(66, 0)
@@ -389,8 +391,13 @@ static func _fill_info(camp: Control, panel: Control, entry: Dictionary) -> void
 	for child in panel.get_children():
 		panel.remove_child(child)
 		child.queue_free()
+	# 枠：買う/売る、品の説明、下の「買う」
+	panel.add_child(GameFrame.board(Rect2(-12, -8, PANEL_W + 24, 56)))
+	panel.add_child(GameFrame.board(Rect2(-12, 54, PANEL_W + 24, panel.size.y - 54 - 80)))
+	panel.add_child(GameFrame.board(Rect2(-12, panel.size.y - 74, PANEL_W + 24, 78)))
 	var toggle:= HBoxContainer.new()
 	toggle.add_theme_constant_override("separation", 36)
+	toggle.position = Vector2(6, 2)
 	panel.add_child(toggle)
 	for side in [["buy", "camp.store.buy"], ["sell", "camp.store.sell"]]:
 		var to: String = side[0]
@@ -405,8 +412,8 @@ static func _fill_info(camp: Control, panel: Control, entry: Dictionary) -> void
 		toggle.add_child(pick)
 	var column:= VBoxContainer.new()
 	column.add_theme_constant_override("separation", 6)
-	column.position = Vector2(0, 60)
-	column.size = Vector2(PANEL_W, panel.size.y - 140)
+	column.position = Vector2(4, 66)
+	column.size = Vector2(PANEL_W - 8, panel.size.y - 150)
 	panel.add_child(column)
 	var title:= OptionsScreen._text(String(entry["name"]), 26, entry["color"])
 	UI.use_title_font(title)

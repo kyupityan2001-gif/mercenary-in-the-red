@@ -9076,6 +9076,7 @@ func _town_place_frame(old_tabs: Control, old_head: Control) -> void:
 	row.add_theme_constant_override("separation", 40)
 	store_top.add_child(row)
 	store_top.move_child(row, 0)
+	row.custom_minimum_size.y = 52
 	# 店は「武具屋」（武器・鎧）と「よろず屋」（仕込み・備品・道具など）に分ける
 	var places: Array = [["tavern", "camp.store.tavern"], ["arms", "camp.street.arms"], ["goods", "camp.street.goods"], ["heal", "camp.store.heal"], ["dojo", "camp.store.dojo"], ["smith", "camp.store.smith"]]
 	for place in places:
@@ -9106,6 +9107,11 @@ func _town_place_frame(old_tabs: Control, old_head: Control) -> void:
 	var spacer:= Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(spacer)
+	# 場所のタブを木の枠で囲う（タブの並びの幅だけ）
+	row.draw.connect(func():
+		GameFrame.draw_board(row, Rect2(-10, -6, spacer.position.x + 6, row.size.y + 12)))
+	row.resized.connect(row.queue_redraw)
+	row.sort_children.connect(row.queue_redraw)
 	# 店の中だけ：右上で 買う／売る を切り替え
 	if store_tab in ["buy", "sell"] and false:
 		for side in [["buy", "camp.store.buy"], ["sell", "camp.store.sell"]]:
@@ -9121,7 +9127,7 @@ func _town_place_frame(old_tabs: Control, old_head: Control) -> void:
 	var line:= Control.new()
 	line.custom_minimum_size = Vector2(0, 4)
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	line.draw.connect(func(): line.draw_line(Vector2(0, 1), Vector2(minf(line.size.x, 900), 1), OptionsScreen.GOLD_LINE, 1.0))
+	# タブは木の枠で囲ったので、下の金の線は引かない（すき間だけ）
 	store_top.add_child(line)
 	store_top.move_child(line, 1)
 	# 右下「戻る」（金の線ではさむ）→ 通りへ
@@ -9138,8 +9144,7 @@ func _town_place_frame(old_tabs: Control, old_head: Control) -> void:
 	back_box.position = Vector2(view.x - 300, view.y - 74)
 	back_box.size = Vector2(260, 60)
 	back_box.draw.connect(func():
-		back_box.draw_line(Vector2(0, 2), Vector2(260, 2), OptionsScreen.GOLD_LINE, 1.5)
-		back_box.draw_line(Vector2(0, 58), Vector2(260, 58), OptionsScreen.GOLD_LINE, 1.5))
+		GameFrame.draw_board(back_box, Rect2(-14, -6, 288, 72)))
 	var back:= OptionsScreen._link(L.t("ui.options.back"), 26, OptionsScreen.INK, hover_sound)
 	back.name = "PlaceBackButton"
 	UI.use_title_font(back)

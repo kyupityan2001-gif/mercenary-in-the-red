@@ -54,3 +54,25 @@ static func button_style(state: String, accent: Color = Color(0, 0, 0, 0)) -> St
 	box.content_margin_top = 4
 	box.content_margin_bottom = 6
 	return box
+
+
+# 木の枠で囲った暗い板（団の画面の帯・タブと同じ）：板の縁、内側は暗い板、細い金の線、四隅の釘
+static func draw_board(ci: CanvasItem, rect: Rect2) -> void:
+	draw_plank(ci, rect, false, false, false)
+	var inner:= rect.grow(-8)
+	ci.draw_rect(inner, Color(0.09, 0.065, 0.045, 0.96))
+	ci.draw_rect(inner, Color(0.86, 0.68, 0.3, 0.55), false, 1.5)
+	for c in [rect.position + Vector2(5, 5), Vector2(rect.end.x - 5, rect.position.y + 5), Vector2(rect.position.x + 5, rect.end.y - 5), rect.end - Vector2(5, 5)]:
+		ci.draw_circle(c, 3.4, Color(0.12, 0.08, 0.05))
+		ci.draw_circle(c - Vector2(1, 1), 1.9, Color(0.72, 0.66, 0.55))
+
+
+# 後ろに敷く枠の部品（rect は親の中の位置）
+static func board(rect: Rect2) -> Control:
+	var back:= Control.new()
+	back.name = "BoardFrame"
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	back.position = rect.position
+	back.size = rect.size
+	back.draw.connect(func(): draw_board(back, Rect2(Vector2.ZERO, back.size)))
+	return back
