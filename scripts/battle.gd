@@ -12647,10 +12647,10 @@ const ALBRECHT_GLOW:= "res://images/albrecht_glow.png"
 
 const COLLECTOR_ARMOR_PER_ACT:= 3
 # 取り立ての強さ（HP は %、一撃は足し算）
-const COLLECTOR_BRUTAL_BOSS_HP:= 120
-const COLLECTOR_BRUTAL_GUARD_HP:= 170
-const COLLECTOR_BRUTAL_HIT:= 3
-const COLLECTOR_BRUTAL_HIT_PER_ACT:= 2
+const COLLECTOR_BRUTAL_BOSS_HP:= 360
+const COLLECTOR_BRUTAL_GUARD_HP:= 100
+const COLLECTOR_BRUTAL_HIT:= 9
+const COLLECTOR_BRUTAL_HIT_PER_ACT:= 6
 # 取り立て人本人の一撃にだけさらに足す
 const COLLECTOR_BRUTAL_BOSS_HIT:= 0
 const COLLECTOR_BRUTAL_ARMOR:= 0
@@ -12695,7 +12695,7 @@ func _setup_collector() -> void:
 	if boss == null:
 		return
 
-	boss.armor = int(EnemyTypes.TYPES[ALBRECHT].get("armor", 0)) + COLLECTOR_ARMOR_PER_ACT * clampi(Run.act, 0, 3) + COLLECTOR_BRUTAL_ARMOR
+	boss.armor = int(EnemyTypes.TYPES[ALBRECHT].get("armor", 0)) + 3 * COLLECTOR_ARMOR_PER_ACT * clampi(Run.act, 0, 3) + COLLECTOR_BRUTAL_ARMOR
 	boss.base_armor = boss.armor
 	# 鬼のように強い取り立て：全員の HP と一撃を大きく上げる（借金を限度まで溜めた報い）
 	for enemy in enemies:
@@ -12704,7 +12704,9 @@ func _setup_collector() -> void:
 		var hp_percent: int = COLLECTOR_BRUTAL_BOSS_HP if enemy == boss else COLLECTOR_BRUTAL_GUARD_HP
 		enemy.max_hp = (enemy.max_hp * hp_percent + 99) / 100
 		enemy.hp = enemy.max_hp
-		enemy.bonus_damage += COLLECTOR_BRUTAL_HIT + COLLECTOR_BRUTAL_HIT_PER_ACT * clampi(Run.act, 0, 3) + (COLLECTOR_BRUTAL_BOSS_HIT if enemy == boss else 0)
+		# 一撃の上乗せは取り立て人本人だけ（取り巻きは普通の強さ）
+		if enemy == boss:
+			enemy.bonus_damage += COLLECTOR_BRUTAL_HIT + COLLECTOR_BRUTAL_HIT_PER_ACT * clampi(Run.act, 0, 3) + COLLECTOR_BRUTAL_BOSS_HIT
 	var again:= collector_again()
 	if again > 0:
 		for enemy in enemies:
