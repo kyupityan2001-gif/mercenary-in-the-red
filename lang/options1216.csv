@@ -199,6 +199,3 @@ camp.promote.go,"進む",Go
 camp.promote.big,"昇進！",Promoted!
 camp.promote.base_change,"選んだ道のカードに、基本カード2枚が変わる",Two basic cards change into the chosen path's cards
 camp.promote.changing_tip,"道を選ぶと、攻撃の基本カードがこのカードに変わる",Choosing this path turns a basic attack into this card
-camp.debt_leave.head,"赤字の限度で出発した",Set off at the debt limit
-camp.debt_leave.title,"{name}が団を抜けた","{name} left the band"
-camp.debt_leave.text,"給金の見込みが無い団には、ついて行けない。装備は置いていった。","No pay in sight, so they walked. Their gear stays behind."
