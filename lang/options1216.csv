@@ -187,3 +187,5 @@ fitting.each_time,"（1回ごと）"," (each hit)"
 poster.head,"依頼",Job
 poster.stamp,"受付中",Open
 camp.quests.reward_word,"報酬",Reward
+map_screen.rest_here,"今ここ　6つから{n}つ選ぶ",You are here — pick {n} of 6
+map_screen.rest_ahead,"{n}マス先　6つから{picks}つ選ぶ",{n} ahead — pick {picks} of 6

@@ -1545,6 +1545,10 @@ func _show_node_inner(node: Dictionary) -> void:
 		_town_info(node)
 		_add_route_lines(node)
 		return
+	if kind == WorldMap.REST and Admin.new_ui():
+		_rest_info(node)
+		_add_route_lines(node)
+		return
 	if kind not in WorldMap.COMBAT:
 
 		var shown:= node_lines(node, near)
@@ -2473,3 +2477,59 @@ func _info_rule() -> Control:
 	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rule.draw.connect(func(): rule.draw_line(Vector2(0, 3), Vector2(rule.size.x, 3), Color(GOLD_COLOR, 0.35), 1.0))
 	return rule
+
+
+# 新しい画面：休息地を選んだときの右の欄。名前／今ここ か 何マス先／6つの札（印・名前・効果1行）
+func _rest_info(node: Dictionary) -> void:
+	var head:= HBoxContainer.new()
+	head.add_theme_constant_override("separation", 12)
+	info_box.add_child(head)
+	var icon:= TextureRect.new()
+	icon.texture = Icons.texture("map_rest")
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2(40, 40)
+	head.add_child(icon)
+	var title:= UI.make_label(WorldMap.kind_name(WorldMap.REST), 26)
+	UI.use_title_font(title)
+	head.add_child(title)
+	var here: bool = node == WorldMap.current()
+	var steps: int = int(node.get("row", 0)) - int(Run.map_pos[0]) if not Run.map_pos.is_empty() else 0
+	var sub_text: String = L.t("map_screen.rest_here", { "n": RestSite.picks() }) if here else L.t("map_screen.rest_ahead", { "n": maxi(steps, 1), "picks": RestSite.picks() })
+	var sub:= UI.make_label(sub_text, 16)
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	sub.add_theme_color_override("font_color", GOLD_COLOR)
+	info_box.add_child(sub)
+	info_box.add_child(_info_rule())
+	for id in RestSite.CHOICES:
+		var row:= HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		row.add_theme_constant_override("margin_top", 0)
+		info_box.add_child(row)
+		var mark:= TextureRect.new()
+		var path: String = RestSite.ICONS[id]
+		mark.texture = load("res://images/%s.png" % path) if path.contains("/") else Icons.texture(path)
+		mark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		mark.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		mark.custom_minimum_size = Vector2(30, 30)
+		mark.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(mark)
+		var words:= VBoxContainer.new()
+		words.add_theme_constant_override("separation", 0)
+		row.add_child(words)
+		var name_label:= UI.make_label(L.t(RestSite.NAMES[id]), 17)
+		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		words.add_child(name_label)
+		var line_text: String = RestSite.line(id)
+		if id == RestSite.FORAGE:
+			line_text = L.t("camp.rest.forage_icons", { "herb": "[img=18]%s[/img]" % Icons.texture("tr_herb").resource_path, "fur": "[img=18]%s[/img]" % Icons.texture("tr_fur").resource_path, "n": RestSite.FORAGE_COUNT })
+		var effect:= RichTextLabel.new()
+		effect.bbcode_enabled = true
+		effect.fit_content = true
+		effect.scroll_active = false
+		effect.autowrap_mode = TextServer.AUTOWRAP_OFF
+		effect.custom_minimum_size.x = 300
+		effect.add_theme_font_size_override("normal_font_size", 14)
+		effect.add_theme_color_override("default_color", Color(0.78, 0.74, 0.66))
+		effect.text = line_text
+		words.add_child(effect)
