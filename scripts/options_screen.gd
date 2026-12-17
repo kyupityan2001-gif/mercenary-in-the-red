@@ -300,15 +300,11 @@ static func _dropdown_row(box: VBoxContainer, label_key: String, names: Array, c
 	pick.add_theme_color_override("font_color", INK)
 	pick.add_theme_color_override("font_hover_color", GOLD)
 	for state in ["normal", "hover", "pressed", "focus"]:
-		var frame:= StyleBoxFlat.new()
-		frame.bg_color = Color(0.07, 0.06, 0.05, 0.9) if state != "hover" else Color(0.14, 0.11, 0.07, 0.95)
-		frame.border_color = GOLD if state == "hover" else GOLD_LINE
-		frame.set_border_width_all(1)
-		frame.set_corner_radius_all(4)
+		var frame: StyleBoxFlat = GameFrame.button_style(state if state != "focus" else "normal")
 		frame.content_margin_left = 12
 		frame.content_margin_right = 10
 		frame.content_margin_top = 3
-		frame.content_margin_bottom = 3
+		frame.content_margin_bottom = 5
 		pick.add_theme_stylebox_override(state, frame)
 	for name in names:
 		pick.add_item(String(name))
@@ -599,19 +595,16 @@ static func _link(text: String, size: int, color: Color, hover: AudioStreamPlaye
 
 # 選択肢のボタンに囲いを付ける（押せる所が一目で分かるように）
 static func _box(button: Button, margin_x: int = 14) -> Button:
+	# このゲームの絵と同じ作りの、小さな木の札（濃い茶の輪郭・下だけ厚い縁）
 	button.flat = false
 	var base: Color = button.get_meta("base_color", INK)
+	var accent: Color = Color(base.r, base.g, base.b, 0.9) if base == RED else Color(0, 0, 0, 0)
 	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
-		var box:= StyleBoxFlat.new()
-		var lit: bool = state == "hover" or state == "pressed"
-		box.bg_color = Color(1, 0.85, 0.5, 0.12) if lit else Color(0, 0, 0, 0.4)
-		box.border_color = GOLD if lit else Color(base.r, base.g, base.b, 0.65)
-		box.set_border_width_all(2 if lit else 1)
-		box.set_corner_radius_all(5)
+		var box: StyleBoxFlat = GameFrame.button_style(state if state != "focus" else "normal", accent)
 		box.content_margin_left = margin_x
 		box.content_margin_right = margin_x
-		box.content_margin_top = 4
-		box.content_margin_bottom = 6
+		if state == "disabled":
+			box.bg_color = box.bg_color.darkened(0.35)
 		button.add_theme_stylebox_override(state, box)
 	return button
 

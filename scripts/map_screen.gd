@@ -2416,12 +2416,7 @@ func _restyle_right(right: VBoxContainer, book_row: HBoxContainer, camp_button: 
 	camp_button.add_theme_font_size_override("font_size", 22)
 	UI.use_title_font(camp_button)
 	for state in ["normal", "hover", "pressed", "focus"]:
-		var box:= StyleBoxFlat.new()
-		box.bg_color = Color(0.2, 0.13, 0.08, 0.95) if state != "hover" else Color(0.28, 0.18, 0.1, 0.95)
-		box.border_color = Color(GOLD_COLOR, 0.85)
-		box.set_border_width_all(2)
-		box.set_corner_radius_all(8)
-		camp_button.add_theme_stylebox_override(state, box)
+		camp_button.add_theme_stylebox_override(state, GameFrame.button_style(state if state != "focus" else "normal"))
 	column.add_child(camp_button)
 	book_row.hide()
 

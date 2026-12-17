@@ -275,13 +275,15 @@ func _build_rest_board(view: Vector2) -> void:
 
 
 # 休息地の札の囲い：0 = 囲いなし（線で区切る）／1 = 細い金の枠／2 = 暗い板＋金の枠／3 = 二重の枠＋四隅の飾り
-static var rest_frame:= 2
+static var rest_frame:= 4
 
 
 func _draw_rest_frame(spot: Control, cell: Vector2, lit: bool, usable: bool) -> void:
 	var r:= Rect2(Vector2(10, 8), cell - Vector2(20, 16))
 	var gold: Color = GOLD if lit else Color(GOLD_LINE.r, GOLD_LINE.g, GOLD_LINE.b, 0.75 if usable else 0.35)
 	match rest_frame:
+		4:
+			GameFrame.draw_plank(spot, r, lit, not usable)
 		1:
 			var box:= StyleBoxFlat.new()
 			box.bg_color = Color(1, 0.8, 0.35, 0.08) if lit else Color(0, 0, 0, 0)
