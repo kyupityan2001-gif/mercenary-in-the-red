@@ -52,4 +52,4 @@ ledger.depart_room,"出発すると {gold}（{paid}）。取り立てまで、�
 ledger.depart_over_short,"出発後 {gold}。限度を {over} 越える",After setting out: {gold}. {over} over the limit
 ledger.depart_at_limit_short,"出発後 {gold}。限度に届く",After setting out: {gold}. Reaches the limit
 ledger.depart_room_short,"出発後 {gold}。取り立てまで、あと {left}",After setting out: {gold}. {left} until collection
-camp.hint.over_limit,"日当を払うと借金の限度を {over} 越える。このまま出ると、次の野営のあとで取り立てが来る（解雇して払える人数にしてもよい）。","Paying wages puts you {over} over the debt limit. If you set off like this, the collector comes after the next camp (or dismiss mercs until you can pay)."
+camp.hint.over_limit,"日当を払うと借金の限度を {over} 越える。このまま出ると、次に野営を出るときにランダムで 1人が団を抜ける（解雇して払える人数にしてもよい）。","Paying wages puts you {over} over the debt limit. If you set off like this, a random merc leaves the band when you next leave camp (or dismiss mercs until you can pay)."

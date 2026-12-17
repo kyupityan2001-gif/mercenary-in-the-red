@@ -2814,6 +2814,20 @@ func close_rest_pick(sound: bool = true) -> void:
 
 
 
+# 限度の赤字で出発したとき：要（かなめ）でない傭兵から1人を選び、団から外す。装備は置いていく
+func _debt_leaver() -> void:
+	var can_go: Array = Battle.party.filter(func(merc): return not merc.keystone)
+	if can_go.is_empty():
+		return
+	var merc: Merc = can_go.pick_random()
+	unequip(merc)
+	Tally.note_left(merc)
+	Battle.party.erase(merc)
+	Run.eligible.erase(merc)
+	MedalToast.queue({ "head": L.t("camp.debt_leave.head"), "title": L.t("camp.debt_leave.title", { "name": MercTypes.shown_name(merc.display_name) }),
+		"text": L.t("camp.debt_leave.text"), "icon": merc.image, "red": true })
+
+
 func dismiss(merc: Merc) -> void:
 	if Battle.party.size() <= 1 or merc.keystone:
 		return
@@ -3363,7 +3377,10 @@ func open_map() -> void:
 		if get_tree().current_scene == self:
 			SceneSwap.go(get_tree(), UI.EVENT_SCENE)
 		return
-	if Run.collector_due() and not Battle.party.is_empty():
+	# 赤字の限度でも出発はできる。ただし出発すると、ランダムで1人が団を抜ける（取り立ては来ない）
+	if Run.collector_due() and Battle.party.size() > 1:
+		_debt_leaver()
+	elif Run.collector_due() and not Battle.party.is_empty():
 		Run.collector_visits += 1
 		Run.pending_event = Events.make("collector", Battle.party, Battle.stage)
 		Run.place = "event"

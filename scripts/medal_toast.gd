@@ -12,7 +12,8 @@ static var waiting: Array = []
 static var showing:= false
 
 
-static func queue(id: String) -> void:
+# id は勲章の名前、または { "head", "title", "text", "icon"(Texture2D), "red" } の知らせ
+static func queue(id) -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	waiting.append(id)
@@ -31,7 +32,9 @@ static func _next() -> void:
 		showing = false
 		return
 	showing = true
-	var id: String = waiting.pop_front()
+	var id = waiting.pop_front()
+	var note: Dictionary = id if id is Dictionary else {}
+	var red: bool = note.get("red", false)
 	var layer:= CanvasLayer.new()
 	layer.name = "MedalToast"
 	layer.layer = 120
@@ -40,10 +43,10 @@ static func _next() -> void:
 	var panel:= PanelContainer.new()
 	var box:= StyleBoxFlat.new()
 	box.bg_color = Color(0.2, 0.14, 0.07, 0.96)
-	box.border_color = GOLD
+	box.border_color = Color(0.95, 0.4, 0.3) if red else GOLD
 	box.set_border_width_all(2)
 	box.set_corner_radius_all(8)
-	box.shadow_color = Color(1, 0.78, 0.3, 0.35)
+	box.shadow_color = Color(0.9, 0.3, 0.2, 0.35) if red else Color(1, 0.78, 0.3, 0.35)
 	box.shadow_size = 10
 	box.set_content_margin_all(12)
 	panel.add_theme_stylebox_override("panel", box)
@@ -55,7 +58,7 @@ static func _next() -> void:
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.add_child(row)
 	var icon:= TextureRect.new()
-	icon.texture = load("res://images/ui/medal.png")
+	icon.texture = note.get("icon", null) if note.has("icon") else load("res://images/ui/medal.png")
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.custom_minimum_size = Vector2(64, 80)
@@ -67,18 +70,18 @@ static func _next() -> void:
 	column.custom_minimum_size.x = SIZE.x - 110
 	row.add_child(column)
 	var head:= Label.new()
-	head.text = L.t("medal_toast.head")
+	head.text = String(note.get("head", "")) if not note.is_empty() else L.t("medal_toast.head")
 	head.add_theme_font_size_override("font_size", 15)
-	head.add_theme_color_override("font_color", GOLD)
+	head.add_theme_color_override("font_color", Color(1, 0.55, 0.45) if red else GOLD)
 	column.add_child(head)
 	var name_label:= Label.new()
-	name_label.text = Records.medal_name(id)
+	name_label.text = String(note.get("title", "")) if not note.is_empty() else Records.medal_name(id)
 	name_label.add_theme_font_size_override("font_size", 24)
 	name_label.add_theme_color_override("font_color", Color.WHITE)
 	UI.use_title_font(name_label)
 	column.add_child(name_label)
 	var how:= Label.new()
-	how.text = Records.medal_text(id)
+	how.text = String(note.get("text", "")) if not note.is_empty() else Records.medal_text(id)
 	how.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	how.max_lines_visible = 2
 	how.add_theme_font_size_override("font_size", 13)
@@ -87,7 +90,7 @@ static func _next() -> void:
 	panel.reset_size()
 	var rest:= Vector2(view.x - panel.size.x - 20, view.y - panel.size.y - 24)
 	panel.position = rest + Vector2(panel.size.x + 40, 0)
-	Sfx.play("honor_fanfare")
+	Sfx.play("dismiss" if red else "honor_fanfare")
 	var done:= func():
 		if is_instance_valid(layer):
 			layer.queue_free()
