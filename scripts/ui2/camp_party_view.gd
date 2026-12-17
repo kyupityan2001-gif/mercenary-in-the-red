@@ -973,14 +973,29 @@ func _build_band(view: Vector2) -> void:
 	if merc.max_armor() > 0:
 		stats.add_child(Icons.number("armor", L.t("camp.stat.armor"), "%d/%d" % [merc.armor, merc.max_armor()], "", 18, 18, INK))
 	_put(stats, 40, view.y - BAND_H + 56)
-	var traits: Array = []
+	# 生まれと素質：アイコン＋名前（カーソルで説明）
+	var marks: Array = []
 	if merc.background != "":
-		traits.append(Backgrounds.background_name(merc.background))
+		var about: String = Backgrounds.describe(merc.background, merc.tier)
+		marks.append([Icons.chip("bg_" + merc.background, L.t("icons.background_head") + Backgrounds.background_name(merc.background), about.get_slice(": ", 1), 20, Icons.SQUARE, Color(0.75, 0.8, 0.9)), Backgrounds.background_name(merc.background), INK])
 	for t in merc.traits:
-		traits.append(Traits.trait_name(String(t)))
+		var good: bool = Traits.TRAITS.get(String(t), {}).get("good", true)
+		marks.append([Traits.chips([t], 20)[0], Traits.trait_name(String(t)), Color(0.75, 0.95, 0.7) if good else Color(1, 0.6, 0.5)])
 	for row in 2:
-		var line:= OptionsScreen._text("　".join(PackedStringArray(traits.slice(row * 2, row * 2 + 2))), 14, INK)
-		_put(line, 40, view.y - BAND_H + 88 + row * 24)
+		var line:= HBoxContainer.new()
+		line.add_theme_constant_override("separation", 6)
+		for k in range(row * 2, mini(row * 2 + 2, marks.size())):
+			var one: Array = marks[k]
+			var chip: Control = one[0]
+			chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			line.add_child(chip)
+			var word:= OptionsScreen._text(String(one[1]), 14, one[2])
+			word.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			line.add_child(word)
+			var gap:= Control.new()
+			gap.custom_minimum_size.x = 8
+			line.add_child(gap)
+		_put(line, 40, view.y - BAND_H + 86 + row * 26)
 	# ② カード（手札のように左から重ねる）
 	var deck_box:= Control.new()
 	deck_box.name = "BandCards"
