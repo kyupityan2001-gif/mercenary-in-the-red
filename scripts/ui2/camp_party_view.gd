@@ -1248,6 +1248,10 @@ const GRADE_ORDER:= ["master", "rare", "fine", "good", "common"]
 
 
 # 傭兵を並べ、名前の下に丸い枠を2つ（武器・鎧）。選んだ装備が付けられる枠は金に光る
+const GEAR_PARTY_Y:= 160.0
+const GEAR_LIST_Y:= 316.0
+
+
 func _build_gear_party(view: Vector2) -> void:
 	var party: Array = Battle_party()
 	var count:= party.size()
@@ -1258,17 +1262,13 @@ func _build_gear_party(view: Vector2) -> void:
 	var scale_by:= 0.72 if count + egg >= 6 else 0.8
 	var body:= Vector2(220, 240) * scale_by
 	var step:= (view.x - 80.0) / (count + egg)
-	var art_y:= view.y - BAND_H + 6.0 - 76.0 - body.y
+	# 絵は出さない（荷物の一覧を広く見せる）。系統の札・名前・丸い枠を上に詰める
+	var art_y:= GEAR_PARTY_Y + 62.0
+	body.y = 0.0
 	var slot_kind:= String(Equipment.ITEMS[picked_item]["slot"]) if picked_item != "" else ""
 	for i in count:
 		var merc: Merc = party[i]
 		var cx:= 40.0 + step * (i + egg + 0.5)
-		var art:= TextureRect.new()
-		art.texture = load(MercTypes.image_path(merc.type_id, merc.look))
-		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_put(art, cx - body.x / 2, art_y, body.x, body.y)
 		var name_label:= OptionsScreen._text(MercTypes.shown_name(merc.display_name), 20 if count < 6 else 18, INK)
 		UI.use_title_font(name_label)
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1442,10 +1442,10 @@ func _build_stash(view: Vector2) -> void:
 	order.sort_custom(func(a, b): return _stash_less(a, b))
 	# 1品1行の横長（仕込みと同じ）。傭兵の丸い枠の下から並べる
 	var cols:= 1
-	var rows:= 3
 	var cell:= Vector2(view.x - 380, 34)
-	var start:= stash_scroll * cols
-	var y0:= view.y - rows * (cell.y + 5) - 8
+	var y0:= GEAR_LIST_Y
+	var rows: int = maxi(int((view.y - y0 - 12) / (cell.y + 5)), 3)
+	var start:= stash_scroll * rows
 	# 並べ替え（一覧のすぐ上）
 	if order.size() > 1:
 		var sorts:= HBoxContainer.new()
@@ -1540,7 +1540,7 @@ func _stash_bar(id: String, count: int, cell: Vector2) -> Control:
 	bar.add_child(tag)
 	tag.position = Vector2(232, 8)
 	var effect_text:= _gear_effect_text(id, tag_text)
-	var right_w:= 150.0 if nobody else 0.0
+	var right_w:= 190.0 if nobody else 0.0
 	var effect:= OptionsScreen._text(effect_text, 14, INK)
 	effect.clip_text = true
 	effect.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -1553,7 +1553,8 @@ func _stash_bar(id: String, count: int, cell: Vector2) -> Control:
 		var power:= OptionsScreen._text(L.t("camp.shop.nobody_short"), 14, Color(1.0, 0.45, 0.38))
 		power.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		bar.add_child(power)
-		power.position = Vector2(cell.x - right_w - 8, 8)
+		power.clip_text = true
+		power.position = Vector2(cell.x - right_w - 10, 8)
 		power.size = Vector2(right_w, 20)
 	bar.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
