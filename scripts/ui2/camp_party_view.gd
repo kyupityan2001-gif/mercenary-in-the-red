@@ -327,7 +327,8 @@ func _rest_card(id: String, at: Vector2, cell: Vector2) -> void:
 			spot.set_meta("lit", false)
 			spot.queue_redraw())
 	spot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if why == "" else Control.CURSOR_ARROW
-	spot.tooltip_text = "%s\n%s" % [L.t(RestSite.NAMES[id]), RestSite.detail(id)]
+	# ここでは吹き出しを出さない（札に書いてある）
+	spot.tooltip_text = ""
 	add_child(spot)
 	var pic_size: float = clampf(cell.y * 0.42, 60.0, 110.0)
 	var glow:= Control.new()
@@ -368,7 +369,13 @@ func _rest_card(id: String, at: Vector2, cell: Vector2) -> void:
 	effect.scroll_active = false
 	effect.autowrap_mode = TextServer.AUTOWRAP_OFF
 	effect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	effect.add_theme_font_size_override("normal_font_size", 17)
+	# 長い文は字を小さくして1行に収める
+	var plain_text:= RegEx.create_from_string("\\[[^\\]]*\\]").sub(effect_text, "", true)
+	var effect_size:= 17
+	var scale_by: float = Settings.text_scale.get("all", 100) / 100.0 * Settings.text_scale.get("ui", 100) / 100.0
+	while effect_size > 10 and maxf(_text_w(plain_text, effect_size), plain_text.length() * effect_size * 0.98) * scale_by > cell.x - 24:
+		effect_size -= 1
+	effect.add_theme_font_size_override("normal_font_size", effect_size)
 	effect.add_theme_color_override("default_color", INK)
 	effect.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.75))
 	effect.add_theme_constant_override("outline_size", 4)
@@ -376,6 +383,7 @@ func _rest_card(id: String, at: Vector2, cell: Vector2) -> void:
 	effect.position = Vector2(4, 68 + pic_size)
 	effect.size = Vector2(cell.x - 8, 28)
 	spot.add_child(effect)
+	_shrink_rich.call_deferred(effect, cell.x - 20)
 	if done:
 		pic.modulate = Color(1, 1, 1, 0.35)
 		name_label.modulate = Color(1, 1, 1, 0.45)
@@ -420,6 +428,20 @@ func _build_tabs(view: Vector2) -> void:
 		entries.push_front(["rest", L.t("camp.tab.rest"), 0])
 	var cell_w:= 210.0 if entries.size() <= 3 else 170.0
 	var left:= 60.0
+	# タブの列を木の枠でしっかり囲う（下の情報の帯と同じ作り）
+	var tab_frame:= Control.new()
+	tab_frame.name = "CampTabsFrame"
+	tab_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_put(tab_frame, left - 12, top - 6, cell_w * entries.size() + 24, 70)
+	tab_frame.draw.connect(func():
+		var frame:= Rect2(Vector2.ZERO, tab_frame.size)
+		GameFrame.draw_plank(tab_frame, frame, false, false, false)
+		var inner:= frame.grow(-8)
+		tab_frame.draw_rect(inner, Color(0.09, 0.065, 0.045, 0.96))
+		tab_frame.draw_rect(inner, Color(0.86, 0.68, 0.3, 0.55), false, 1.5)
+		for c in [Vector2(5, 5), Vector2(frame.end.x - 5, 5), Vector2(5, frame.end.y - 5), frame.end - Vector2(5, 5)]:
+			tab_frame.draw_circle(c, 3.4, Color(0.12, 0.08, 0.05))
+			tab_frame.draw_circle(c - Vector2(1, 1), 1.9, Color(0.72, 0.66, 0.55)))
 	var tabs:= Control.new()
 	tabs.name = "CampTabs"
 	_put(tabs, left, top + 2, cell_w * entries.size(), 54)
@@ -459,7 +481,7 @@ func _build_tabs(view: Vector2) -> void:
 	dividers.draw.connect(func():
 		for k in range(1, entries.size()):
 			dividers.draw_line(Vector2(k * cell_w, 8), Vector2(k * cell_w, 46), GOLD_LINE, 1.5)
-		dividers.draw_line(Vector2(0, 55), Vector2(cell_w * entries.size(), 55), GOLD_LINE, 1.0))
+		pass)
 	# 右上：道具袋（戦闘と同じ）
 	var pouch:= HBoxContainer.new()
 	pouch.name = "CampPouch"
@@ -1100,6 +1122,20 @@ func _put(node: Control, x: float, y: float, w: float = -1, h: float = -1) -> vo
 	node.position = Vector2(x, y)
 	if w > 0 or h > 0:
 		node.size = Vector2(w if w > 0 else node.size.x, h if h > 0 else node.size.y)
+
+
+# 1行の RichTextLabel が幅を越えるあいだ、字を1ずつ小さくする（描いた幅で見る）
+func _shrink_rich(label: RichTextLabel, room: float) -> void:
+	for step in 8:
+		if not is_instance_valid(label) or not label.is_inside_tree():
+			return
+		await get_tree().process_frame
+		if not is_instance_valid(label):
+			return
+		var now: int = label.get_theme_font_size("normal_font_size")
+		if label.get_content_width() <= room or now <= 10:
+			return
+		label.add_theme_font_size_override("normal_font_size", now - 1)
 
 
 func _text_w(text: String, size: int) -> float:

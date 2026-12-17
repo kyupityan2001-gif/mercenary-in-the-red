@@ -50,12 +50,13 @@ static func merc_tile(camp: Control, merc: Merc, line: String, reason: String, o
 	column.add_child(name_label)
 	var glow:= Control.new()
 	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	glow.custom_minimum_size = Vector2(width - 16, 170)
+	var big_extra: bool = extra != null and extra.has_meta("big_extra")
+	glow.custom_minimum_size = Vector2(width - 16, 110 if big_extra else 170)
 	var lit:= { "on": false }
 	glow.draw.connect(func():
 		if lit["on"]:
 			for k in 5:
-				glow.draw_circle(Vector2((width - 16) / 2, 160), (width - 16) * 0.42 - k * 6, Color(1, 0.8, 0.35, 0.06)))
+				glow.draw_circle(Vector2((width - 16) / 2, glow.size.y - 10), (width - 16) * 0.42 - k * 6, Color(1, 0.8, 0.35, 0.06)))
 	column.add_child(glow)
 	var face:= TextureRect.new()
 	face.texture = merc.image
@@ -176,16 +177,22 @@ static func extra_for(camp: Control, kind: String, merc: Merc) -> Control:
 				line.add_child(OptionsScreen._text(Traits.trait_name(id), 14, INK))
 				box.add_child(line)
 		RestSite.PRUNE:
+			# 持ち札を大きめに並べる（枚数が多いときだけ少し小さく）
+			box.set_meta("big_extra", true)
+			var count:= 0
+			for path in merc.cards:
+				count += int(merc.cards[path])
 			var grid:= GridContainer.new()
-			grid.columns = 3
-			grid.add_theme_constant_override("h_separation", 3)
-			grid.add_theme_constant_override("v_separation", 3)
+			grid.columns = 3 if count <= 6 else 4
+			grid.add_theme_constant_override("h_separation", 5)
+			grid.add_theme_constant_override("v_separation", 5)
 			var holder:= CenterContainer.new()
 			holder.add_child(grid)
 			box.add_child(holder)
+			var ratio: float = 0.42 if count <= 6 else (0.34 if count <= 8 else 0.28)
 			for path in merc.cards:
 				for k in int(merc.cards[path]):
-					grid.add_child(CardView.make_small(load(path) as CardData, merc.tier, 0.24))
+					grid.add_child(CardView.make_small(load(path) as CardData, merc.tier, ratio))
 		_:
 			return null
 	return box
