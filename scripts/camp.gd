@@ -9073,6 +9073,9 @@ func _town_place_frame(old_tabs: Control, old_head: Control) -> void:
 		store_overlay.get_child(0).add_theme_constant_override("margin_top", 56)
 	var row:= HBoxContainer.new()
 	row.name = "PlaceTabs"
+	var lead:= Control.new()
+	lead.custom_minimum_size.x = 0
+	row.add_child(lead)
 	row.add_theme_constant_override("separation", 40)
 	store_top.add_child(row)
 	store_top.move_child(row, 0)
@@ -9108,8 +9111,10 @@ func _town_place_frame(old_tabs: Control, old_head: Control) -> void:
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(spacer)
 	# 場所のタブを木の枠で囲う（タブの並びの幅だけ）
+	var tab_links: Array = row.get_children().filter(func(c): return c is Button)
 	row.draw.connect(func():
-		GameFrame.draw_board(row, Rect2(-10, -6, spacer.position.x + 6, row.size.y + 12)))
+		GameFrame.draw_board(row, Rect2(16, -6, spacer.position.x - 40, row.size.y + 12))
+		GameFrame.draw_dividers(row, tab_links, 4.0, 4.0))
 	row.resized.connect(row.queue_redraw)
 	row.sort_children.connect(row.queue_redraw)
 	# 店の中だけ：右上で 買う／売る を切り替え

@@ -76,3 +76,14 @@ static func board(rect: Rect2) -> Control:
 	back.size = rect.size
 	back.draw.connect(func(): draw_board(back, Rect2(Vector2.ZERO, back.size)))
 	return back
+
+
+# 横に並んだ選択肢のあいだに金の縦線（境目をはっきり）
+static func draw_dividers(box: Control, items: Array, top: float = 6.0, bottom_pad: float = 6.0) -> void:
+	for k in range(1, items.size()):
+		var a: Control = items[k - 1]
+		var b: Control = items[k]
+		if not (a.visible and b.visible):
+			continue
+		var x: float = (a.position.x + a.size.x + b.position.x) / 2.0
+		box.draw_line(Vector2(x, top), Vector2(x, box.size.y - bottom_pad), Color(0.86, 0.68, 0.3, 0.75), 1.5)

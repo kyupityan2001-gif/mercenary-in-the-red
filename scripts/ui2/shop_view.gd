@@ -405,8 +405,10 @@ static func _fill_info(camp: Control, panel: Control, entry: Dictionary) -> void
 	panel.add_child(GameFrame.board(Rect2(-12, panel.size.y - 74, PANEL_W + 24, 78)))
 	var toggle:= HBoxContainer.new()
 	toggle.add_theme_constant_override("separation", 36)
-	toggle.position = Vector2(6, 2)
+	toggle.position = Vector2(10, 2)
+	toggle.size.y = 40
 	panel.add_child(toggle)
+	toggle.draw.connect(func(): GameFrame.draw_dividers(toggle, toggle.get_children(), 6.0, 2.0))
 	for side in [["buy", "camp.store.buy"], ["sell", "camp.store.sell"]]:
 		var to: String = side[0]
 		var pick:= OptionsScreen._link(L.t(String(side[1])), 24, INK, null)
