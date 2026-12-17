@@ -9728,7 +9728,7 @@ func _kind_damage(attacker: Combatant, target: Combatant, _card: CardData, steps
 	var label:= _gear_label(attacker)
 	var kind: String = Equipment.kind(attacker.weapon)
 	var total:= _plus(steps, label, amount)
-	if Equipment.KIND_TEXTS.has(kind) and kind != "shield":
+	if Equipment.KIND_SPECIALTY and Equipment.KIND_TEXTS.has(kind) and kind != "shield":
 		total += _plus(steps, label + L.t("battle.calc.kind_suffix"), Equipment.KIND_BONUS, _kind_met(kind, attacker, target),
 			L.t(Equipment.KIND_TEXTS[kind], { "n": Equipment.KIND_BONUS }))
 	return total
@@ -12176,7 +12176,7 @@ func _block_amount_core(who: Combatant, base: int, card: CardData = null, steps 
 	if main_block and Equipment.stat((who as Merc).armor_item, "card_block_plus") > 0:
 		base += _plus(steps, Equipment.item_name((who as Merc).armor_item), Equipment.stat((who as Merc).armor_item, "card_block_plus"))
 
-	if main_block and Equipment.kind(who.weapon) == "shield":
+	if Equipment.KIND_SPECIALTY and main_block and Equipment.kind(who.weapon) == "shield":
 		var side: Array = _living_mercs() if who is Merc else _living_enemies()
 		base += _plus(steps, _gear_label(who) + L.t("battle.calc.at_front_suffix"), Equipment.KIND_BONUS, not side.is_empty() and side[0] == who, L.t("battle.calc.self_front"))
 

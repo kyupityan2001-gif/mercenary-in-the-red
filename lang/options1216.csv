@@ -221,3 +221,10 @@ camp.tavern.keeper,"酒場の主人",Innkeeper
 camp.smith.keeper,"鍛冶屋の親方",Master Smith
 camp.smith.keeper_line,"材料を三つ持ってこい。叩き直すか、溶かして打ち直すか、そっちで決めな。","Bring me three pieces. Reforge or melt and remake — your call."
 camp.shop.goods_lines,"仕込みは早いもん勝ちだよ。|薬草も道具も、旅の前にそろえておきな。|ほこりをかぶってるが、使える物ばかりさ。|値札どおり。まけたら商売にならないよ。","First come, first served on fittings.|Herbs and tools — stock up before the road.|Dusty, but every bit of it works.|Price is on the tag. Haggling ruins business."
+item.longbow.perk_text,"戦闘ごとに、最初の攻撃 ＋3","+3 to your first attack each battle"
+item.double_axe.perk_text,"何回も当たる攻撃なら、1発ごとに ＋1","On multi-hit attacks, +1 per hit"
+item.iron_maul.perk_text,"この傭兵の攻撃は、すべて【鎧砕き】","All this merc's attacks have [Armor Break]"
+item.carpenter_hammer.perk_text,"この傭兵が置く柵の HP ＋3",Fences this mercenary places get +3 HP
+item.wp_rusty_knife.perk_text,"当てた敵に出血 1",Bleed 1 to the enemy hit
+item.iron_shield.perk_text,"【連携】のたびに、自分にブロック 2","Each [Combo]: gain 2 Block"
+item.tower_shield.perk_text,"ブロックのカードを使うたび、装甲が 2 戻る（1ターンに 1回）","Each Block card you play restores 2 Armor (once per turn)"
