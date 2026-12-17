@@ -186,6 +186,8 @@ static func _list_row(entry: Dictionary, width: float, show: Callable) -> Contro
 	var nobody: bool = parts.has(nobody_line)
 	parts.erase(nobody_line)
 	var body: String = "　".join(PackedStringArray(parts))
+	if text.begins_with("［") and text.find("］") > 0 and text.find("］") < 8:
+		text = text.substr(text.find("］") + 1).strip_edges()
 	var tag_prefix: String = String(entry.get("tag", "")).strip_edges()
 	if tag_prefix != "" and body.begins_with(tag_prefix):
 		body = body.substr(tag_prefix.length()).strip_edges()
@@ -796,5 +798,29 @@ static func _rich(text: String, size: int, color: Color) -> RichTextLabel:
 
 # 「装甲 12」「装甲12」を装甲の印＋数字に
 static func _armor_icons(text: String) -> String:
-	var word: String = L.t("camp.stat.armor")
-	return text.replace(word + " ", "[img=18]%s[/img]" % Icons.texture("armor").resource_path).replace(word, "[img=18]%s[/img]" % Icons.texture("armor").resource_path)
+	return stat_icons(text)
+
+
+# 「ダメージ ＋2」「ブロック ＋1」「装甲 40」を、アイコン＋数字に（剣・盾・鎧の印）
+static func stat_icons(text: String, size: int = 18) -> String:
+	var pairs: Array = [
+		[L.t("item.short.damage", { "n": "" }).strip_edges(), "intent_attack"],
+		[L.t("camp.gear.damage_n", { "n": "" }).strip_edges(), "intent_attack"],
+		[L.t("item.short.block", { "n": "" }).strip_edges(), "block"],
+		[L.t("camp.gear.block_n", { "n": "" }).strip_edges(), "block"],
+	]
+	for pair in pairs:
+		var word: String = String(pair[0])
+		if word == "":
+			continue
+		# 「ダメージ ＋」→ 印＋「＋」（符号は残す）
+		var sign: String = word.right(1)
+		var head: String = word.left(word.length() - 1).strip_edges()
+		text = text.replace(head + " " + sign, "[img=%d]%s[/img]%s" % [size, Icons.texture(pair[1]).resource_path, sign])
+		text = text.replace(head + sign, "[img=%d]%s[/img]%s" % [size, Icons.texture(pair[1]).resource_path, sign])
+	var armor_word: String = L.t("camp.stat.armor")
+	text = text.replace(armor_word + " ", "[img=%d]%s[/img]" % [size, Icons.texture("armor").resource_path])
+	# 「金 ＋8」「金 10」→ 金貨の印＋数字（「金貨」「金色」などはそのまま）
+	var gold_re:= RegEx.create_from_string("金\\s?(?=[＋+−\\-]?[0-9０-９])")
+	text = gold_re.sub(text, "[img=%d]%s[/img]" % [size, Icons.texture("gold").resource_path], true)
+	return text

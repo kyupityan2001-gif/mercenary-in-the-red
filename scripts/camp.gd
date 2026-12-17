@@ -8061,8 +8061,11 @@ func _fill_path_choice_new(column: VBoxContainer, path_id: String, inner: float)
 	var text:= UI.make_label(Paths.path_text(path_id).trim_suffix("。"), 15)
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	text.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	text.add_theme_color_override("font_color", Color(0.85, 0.82, 0.74))
-	text.custom_minimum_size = Vector2(inner, 0)
+	# 説明は 2行ぶんの高さを取る（1行の道でも、下のカードと絵の高さが3列でそろう）
+	text.custom_minimum_size = Vector2(inner, 62)
+	text.max_lines_visible = 2
 	text.tooltip_text = Paths.base_note(path_id)
 	text.mouse_filter = Control.MOUSE_FILTER_PASS
 	column.add_child(text)

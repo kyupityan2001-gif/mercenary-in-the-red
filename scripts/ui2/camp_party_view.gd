@@ -1581,14 +1581,20 @@ func _stash_bar(id: String, count: int, cell: Vector2) -> Control:
 	tag.position = Vector2(232, 8)
 	var effect_text:= _gear_effect_text(id, tag_text)
 	var right_w:= 190.0 if nobody else 0.0
-	var effect:= OptionsScreen._text(effect_text, 14, INK)
-	effect.clip_text = true
-	effect.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	# 強さはアイコン＋数字（剣＝ダメージ、盾＝ブロック、鎧＝装甲）
+	var effect:= RichTextLabel.new()
+	effect.bbcode_enabled = true
+	effect.scroll_active = false
+	effect.autowrap_mode = TextServer.AUTOWRAP_OFF
+	effect.clip_contents = true
+	effect.add_theme_font_size_override("normal_font_size", 13)
+	effect.add_theme_color_override("default_color", INK)
+	effect.text = ShopView.stat_icons(effect_text, 16)
 	effect.tooltip_text = Equipment.describe(id)
 	effect.mouse_filter = Control.MOUSE_FILTER_PASS
 	bar.add_child(effect)
-	effect.position = Vector2(300, 8)
-	effect.size = Vector2(cell.x - 308 - right_w, 20)
+	effect.position = Vector2(300, 6)
+	effect.size = Vector2(cell.x - 308 - right_w, 24)
 	if nobody:
 		var power:= OptionsScreen._text(L.t("camp.shop.nobody_short"), 14, Color(1.0, 0.45, 0.38))
 		power.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
