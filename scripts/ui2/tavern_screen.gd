@@ -36,14 +36,15 @@ func _build() -> void:
 	# （酒場にいるのは、ふだんはロッテだけ。ときどき 2人、ときどきハンスだけ）
 	var greet:= LotteTalk.begin(String(Admin.cfg("tavern.cast", "")))
 	# スタートから来たときは、ロッテのあいさつと酒場の案内から
+	var arrived:= false
 	if LotteTalk.arrival:
 		LotteTalk.arrival = false
 		LotteTalk.expedition_intro = true
-		LotteTalk.arrival_lines = Array(L.t("ui2.tavern.arrival").split("／"))
 		LotteTalk.cast = LotteTalk.CAST_LOTTE
 		LotteTalk.speaker = "lotte"
-		LotteTalk.face = "laugh"
-		greet = String(LotteTalk.arrival_lines.pop_front())
+		LotteTalk.face = "smile"
+		greet = L.t("ui2.tavern.after_arrival")
+		arrived = true
 	line_label = UI2.dialog(stage, 32, 720 - 28 - 132, 1280 - 64, 132, L.t("ui2.speaker.receptionist"), greet, 20)
 	line_label.name = "TavernLine"
 	# ロッテと台詞の枠は、押すと次のひとことを話す
@@ -54,6 +55,13 @@ func _build() -> void:
 	_talk_spot(stage, "TalkLine", 32, 720 - 28 - 132, 1280 - 64, 132)
 	_show_speaker()
 	_build_admin_tools(stage)
+	# スタートから来たとき：ロッテが大きく出て案内し、最後に「遠征に出る」を光らせる
+	if arrived:
+		# 案内のあいだは、受付のロッテを隠す（2人並ばないように）
+		if lotte != null:
+			lotte.visible = false
+		LotteGuide.show(self, Array(L.t("ui2.tavern.arrival").split("／")), find_child("Expedition", true, false), L.t("ui2.guide.press_expedition"),
+			func(): _show_speaker())
 	# お金の知らせ（遠征の稼ぎ・金庫からあふれた）と、途中で閉じた勧誘の続き（あいさつから）
 	var paid:= int(RecruitData._d().get("expedition_paid", 0))
 	if paid > 0:

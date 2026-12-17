@@ -1,0 +1,93 @@
+class_name LotteGuide
+extends RefCounted
+# 酒場の中の案内。画面を少し暗くして、左にロッテを大きく出し、下の台詞の枠で話す（押すたびに次）。
+# 話し終えたら、押してほしいボタンを金の枠で光らせ、「ここを押してね」と示す。
+# 台詞の頭に「laugh|」のように書くと、その表情で話す（smile・laugh・normal など）。
+
+
+static func show(host: Control, lines: Array, target: Control = null, point_text: String = "", on_done: Callable = Callable()) -> Control:
+	var left: Array = lines.duplicate()
+	if left.is_empty():
+		return null
+	var layer:= Control.new()
+	layer.name = "LotteGuide"
+	layer.z_index = 60
+	host.add_child(layer)
+	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var dim:= ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.45)
+	layer.add_child(dim)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var face:= UI2.picture(UI2.ART + "lotte/lotte_smile.png")
+	UI2.add(layer, face, 40, 250, 260, 338)
+	var said:= UI2.dialog(layer, 32, 720 - 28 - 132, 1280 - 64, 132, L.t("ui2.speaker.receptionist"), "", 20)
+	var show_next:= func() -> void:
+		var line:= String(left.pop_front())
+		var mood:= "laugh" if left.is_empty() else "smile"
+		if line.contains("|") and line.find("|") < 10:
+			mood = line.get_slice("|", 0)
+			line = line.substr(line.find("|") + 1)
+		var path:= UI2.ART + "lotte/lotte_%s.png" % mood
+		face.texture = load(path) if ResourceLoader.exists(path) else load(UI2.ART + "lotte/lotte_smile.png")
+		said.text = UI2.lines(line)
+	show_next.call()
+	dim.gui_input.connect(func(event: InputEvent):
+		var tapped: bool = (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) \
+			or (event is InputEventScreenTouch and event.pressed)
+		if not tapped:
+			return
+		Sfx.play("tab")
+		if left.is_empty():
+			layer.queue_free()
+			if target != null and is_instance_valid(target):
+				point_at(host, target, point_text)
+			if on_done.is_valid():
+				on_done.call()
+			return
+		show_next.call())
+	return layer
+
+
+# ボタンを金の枠で囲んで、ゆっくり光らせる。横に「ここを押してね」。ボタンが押されるか、画面が変わると消える
+static func point_at(host: Control, target: Control, text: String = "") -> Control:
+	var mark:= Control.new()
+	mark.name = "LotteGuidePoint"
+	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mark.top_level = true
+	mark.z_index = 55
+	host.add_child(mark)
+	var label:= UI2.label(text if text != "" else L.t("ui2.guide.press_here"), 16, Color(1, 0.88, 0.45))
+	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	label.add_theme_constant_override("outline_size", 5)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	mark.add_child(label)
+	var follow:= func() -> void:
+		if not is_instance_valid(target) or not target.is_visible_in_tree():
+			return
+		var r: Rect2 = target.get_global_rect()
+		mark.global_position = r.position - Vector2(8, 8)
+		mark.size = r.size + Vector2(16, 16)
+		label.size = Vector2(300, 26)
+		label.position = Vector2(-310, mark.size.y / 2 - 13)
+		mark.queue_redraw()
+	follow.call()
+	mark.draw.connect(func():
+		var t:= Time.get_ticks_msec() / 1000.0
+		var glow:= 0.55 + 0.45 * sin(t * 4.0)
+		var r:= Rect2(Vector2.ZERO, mark.size)
+		for k in 3:
+			mark.draw_rect(r.grow(k * 3), Color(1, 0.8, 0.3, 0.22 * glow * (1.0 - k * 0.3)), false, 3.0)
+		mark.draw_rect(r, Color(1, 0.86, 0.4, 0.7 + 0.3 * glow), false, 3.0)
+		# 左から指す三角
+		var tip:= Vector2(-4 - 6 * glow, mark.size.y / 2)
+		mark.draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-16, -10), tip + Vector2(-16, 10)]), Color(1, 0.86, 0.4)))
+	var timer:= Timer.new()
+	timer.wait_time = 0.05
+	timer.autostart = true
+	timer.timeout.connect(follow)
+	mark.add_child(timer)
+	if target is BaseButton:
+		(target as BaseButton).pressed.connect(func():
+			if is_instance_valid(mark):
+				mark.queue_free(), CONNECT_ONE_SHOT)
+	return mark

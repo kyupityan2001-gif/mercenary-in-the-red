@@ -591,25 +591,4 @@ func _lotte_intro() -> void:
 		return
 	LotteTalk.expedition_intro = false
 	LotteTalk.elder_intro = true
-	var lines_left: Array = Array(L.t("ui2.origin.arrival").split("／"))
-	var layer:= Control.new()
-	layer.name = "LotteIntro"
-	layer.z_index = 60
-	add_child(layer)
-	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var dim:= ColorRect.new()
-	dim.color = Color(0, 0, 0, 0.45)
-	layer.add_child(dim)
-	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var face:= UI2.picture(UI2.ART + "lotte/lotte_smile.png")
-	UI2.add(layer, face, 40, 250, 260, 338)
-	var said:= UI2.dialog(layer, 32, 720 - 28 - 132, 1280 - 64, 132, L.t("ui2.speaker.receptionist"), String(lines_left.pop_front()), 20)
-	dim.gui_input.connect(func(event: InputEvent):
-		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			Sfx.play("tab")
-			if lines_left.is_empty():
-				layer.queue_free()
-				return
-			said.text = UI2.lines(String(lines_left.pop_front()))
-			if lines_left.is_empty():
-				face.texture = load(UI2.ART + "lotte/lotte_laugh.png"))
+	LotteGuide.show(self, Array(L.t("ui2.origin.arrival").split("／")), depart_button, L.t("ui2.guide.press_depart"))

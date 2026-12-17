@@ -252,3 +252,7 @@ camp.band.merit_tip,"戦功 {now} / {goal}（集まると昇進・鍛錬でき�
 camp.band.rename,"名前を変える",Rename
 map_screen.faction_sentence,"{faction}の敵は、{trait}","{faction} foes: {trait}"
 camp.band.drag_hint,"絵をドラッグすると、隊列を入れ替えられる（左が先頭）","Drag a portrait to change the formation (left is the front)"
+ui2.tavern.after_arrival,"いってらっしゃい、団長さん！","Off you go, Captain!"
+ui2.guide.press_here,"ここを押してね","Press here"
+ui2.guide.press_expedition,"ここを押して遠征へ ▶","Press here to head out ▶"
+ui2.guide.press_depart,"決まったら、ここを押してね ▶","When ready, press here ▶"
