@@ -782,7 +782,7 @@ camp.fit.pick_tip,"{name}（{grade}）\n{text}","{name} ({grade})\n{text}"
 camp.fit.sell,"売る  {price}{mark}{town}","Sell  {price}{mark}{town}"
 camp.sell.goods_note,"カードには付けられない。売るだけ（町なら満額）","Can't be fitted to cards. For selling only (full price in Town)"
 camp.sell,"売る  {price}","Sell  {price}"
-camp.sell.cargo_note,"野営で売ると {tenths}割。町の店の「売る」で売るほうが高い","Sold at camp, {tenths}0%. Selling in a Town's Shop (""Sell"") pays more"
+camp.sell.cargo_note,"野営で売ると {tenths}0%。町の店の「売る」で売るほうが高い","Sold at camp, {tenths}0%. Selling in a Town's Shop (""Sell"") pays more"
 camp.sell.items_note,"使うと無くなる。酒場・店・修練場・雇う札で「使う」のボタンが出る","Gone once used. A ""Use"" button shows at the Tavern, Shop, Training Yard and hiring board"
 camp.sell.items_note.brief,使うと無くなる。,Gone once used.
 camp.fit.fitting,"付ける物: {name}","Fitting: {name}"
