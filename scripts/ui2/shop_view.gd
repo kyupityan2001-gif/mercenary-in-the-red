@@ -105,6 +105,22 @@ static func fill(camp: Control, selling: bool = false) -> void:
 		show.call(chosen)
 
 
+# 効果の文が行の枠に収まるまで字を小さくし、上下の真ん中に置く（描いた高さで見る）
+static func _fit_effect(effect: RichTextLabel, row_h: float, x: float) -> void:
+	for step in 10:
+		if not is_instance_valid(effect) or not effect.is_inside_tree():
+			return
+		await effect.get_tree().process_frame
+		if not is_instance_valid(effect):
+			return
+		var size_now: int = effect.get_theme_font_size("normal_font_size")
+		var tall: float = effect.get_content_height()
+		if tall <= row_h - 6 or size_now <= 10:
+			effect.position = Vector2(x, maxf((row_h - tall) / 2.0, 2.0))
+			return
+		effect.add_theme_font_size_override("normal_font_size", size_now - 1)
+
+
 # 棚の見出し
 static func _section_heads(selling: bool) -> Array:
 	if section == "arms":
@@ -186,6 +202,7 @@ static func _list_row(entry: Dictionary, width: float, show: Callable) -> Contro
 	effect.size = Vector2(effect_w, row_h - 4)
 	effect.position = Vector2(x, 14 if font_size >= 15 else 5)
 	line.add_child(effect)
+	_fit_effect.call_deferred(effect, row_h, x)
 	# 値段
 	var price: int = entry["price"]
 	var wanted: bool = entry.get("wanted", false)
