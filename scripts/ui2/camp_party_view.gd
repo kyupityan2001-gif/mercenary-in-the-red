@@ -742,17 +742,18 @@ func _build_party(view: Vector2) -> void:
 		var y:= 330.0
 		# 下から：戦功の勲章 → HP・装甲の帯 → 絵 → 名前 → ★ → ▲
 		var goal:= merc.merit_goal()
-		var shown:= clampi(goal, 3, 5) if goal > 0 else 0
+		var shown:= clampi(goal, 3, 10) if goal > 0 else 0
 		var full: bool = goal > 0 and merc.merit >= goal
 		y -= 26
 		if shown > 0:
 			var medals:= Control.new()
-			medals.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			medals.mouse_filter = Control.MOUSE_FILTER_PASS
+			medals.tooltip_text = L.t("camp.band.merit_tip", { "now": merc.merit, "goal": goal })
 			medals.size = Vector2(w, 26)
 			medals.position = Vector2(0, y)
 			spot.add_child(medals)
 			var medal_tex:= Icons.texture("merit")
-			var size:= 24.0 if full else 20.0
+			var size:= minf(24.0 if full else 20.0, (w - 34.0) / shown - 4.0)
 			medals.draw.connect(func():
 				var total_w:= shown * (size + 4)
 				var x0:= (w - total_w) / 2
@@ -788,7 +789,7 @@ func _build_party(view: Vector2) -> void:
 				plus.custom_minimum_size = Vector2(26, 26)
 				plus.size = Vector2(26, 26)
 				plus.add_theme_font_size_override("font_size", 16)
-				var medal_size:= 24.0 if full else 20.0
+				var medal_size:= minf(24.0 if full else 20.0, (w - 34.0) / shown - 4.0)
 				plus.position = Vector2((w + shown * (medal_size + 4)) / 2 + 6, y - 3)
 				var who: Merc = merc
 				plus.pressed.connect(func(): camp.give_merit(who))
@@ -1002,9 +1003,10 @@ func _build_band(view: Vector2) -> void:
 	deck_box.mouse_filter = Control.MOUSE_FILTER_STOP
 	deck_box.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_put(deck_box, 384, view.y - BAND_H + 22, 214, 120)
+	var deck_owner: Merc = merc
 	deck_box.gui_input.connect(func(event: InputEvent):
-		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			camp.open_deck())
+		if (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or (event is InputEventScreenTouch and event.pressed):
+			DeckView.open(camp, camp.hover_sound, DeckView.BY_OWNER, deck_owner))
 	var paths: Array = merc.cards.keys()
 	var mini_scale:= 0.5
 	var shift:= minf(22.0, (190.0 - CardView.SIZE.x * mini_scale) / maxf(paths.size() - 1, 1))
@@ -1014,7 +1016,7 @@ func _build_band(view: Vector2) -> void:
 			continue
 		var face:= CardView.make(data, merc.card_tier())
 		face.scale = Vector2(mini_scale, mini_scale)
-		face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_ignore_mouse(face)
 		face.position = Vector2(i * shift, 0)
 		deck_box.add_child(face)
 	var count_label:= OptionsScreen._text(str(merc.card_count()), 15, DIM)
@@ -2109,3 +2111,12 @@ func _promote_button(merc: Merc) -> Button:
 	pulse.tween_property(go, "modulate", Color(1.15, 1.1, 0.9), 0.55).set_trans(Tween.TRANS_SINE)
 	pulse.tween_property(go, "modulate", Color.WHITE, 0.55).set_trans(Tween.TRANS_SINE)
 	return go
+
+
+
+# カードの絵の中の部品がクリックを奪わないように、まとめて素通しにする
+static func _ignore_mouse(node: Node) -> void:
+	if node is Control:
+		(node as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for child in node.get_children():
+		_ignore_mouse(child)
