@@ -127,6 +127,13 @@ func rebuild() -> void:
 		_:
 			_build_party(view)
 			_build_band(view)
+			if Battle_party().size() > 1:
+				# 小さな案内：絵をつかんで隊列を入れ替えられる
+				var hint:= OptionsScreen._text(L.t("camp.band.drag_hint"), 14, Color(0.85, 0.8, 0.68, 0.85))
+				hint.name = "DragHint"
+				hint.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+				hint.add_theme_constant_override("outline_size", 4)
+				_put(hint, view.x - 370, 108)
 
 
 func show_mode(next: String) -> void:
@@ -737,6 +744,7 @@ func _build_party(view: Vector2) -> void:
 		spot.position = Vector2(cx - w / 2, base_y - 360)
 		add_child(spot)
 		merc_spots.append(spot)
+		spot.set_meta("merc", merc)
 		spot.gui_input.connect(_on_merc_input.bind(merc, spot))
 		var sel:= merc == selected
 		var y:= 330.0
@@ -912,6 +920,7 @@ func _on_merc_input(event: InputEvent, merc: Merc, spot: Control) -> void:
 			drag_from = event.global_position
 			dragging = false
 		else:
+			_drop_lift()
 			if dragging and drag_merc != null:
 				_drop(event.global_position)
 			elif drag_merc == merc:
@@ -924,7 +933,58 @@ func _on_merc_input(event: InputEvent, merc: Merc, spot: Control) -> void:
 		if not dragging and event.global_position.distance_to(drag_from) > 16:
 			dragging = true
 		if dragging:
-			spot.modulate.a = 0.6
+			spot.modulate.a = 0.35
+			_lift(merc, event.global_position)
+
+
+# つかんでいる傭兵の絵を、カーソルに付いてくるように持ち上げて見せる。落とす先には金の印
+var lifted: Control = null
+
+func _lift(merc: Merc, at: Vector2) -> void:
+	if lifted == null or not is_instance_valid(lifted):
+		lifted = Control.new()
+		lifted.name = "LiftedMerc"
+		lifted.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		lifted.top_level = true
+		lifted.z_index = 50
+		lifted.size = Vector2(150, 150)
+		var art:= TextureRect.new()
+		art.texture = load(MercTypes.image_path(merc.type_id, merc.look))
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		art.size = Vector2(150, 150)
+		lifted.draw.connect(func():
+			# 足もとの影と、落とす先の印
+			lifted.draw_set_transform(Vector2(75, 160), 0, Vector2(1, 0.25))
+			lifted.draw_circle(Vector2.ZERO, 55, Color(0, 0, 0, 0.45))
+			lifted.draw_set_transform(Vector2.ZERO, 0, Vector2.ONE))
+		lifted.add_child(art)
+		lifted.rotation = -0.06
+		lifted.pivot_offset = Vector2(75, 75)
+		lifted.scale = Vector2(1.08, 1.08)
+		add_child(lifted)
+		Sfx.play("tab")
+	lifted.global_position = at - Vector2(75, 110)
+	# いちばん近い並びの場所を金の線で示す
+	var best:= -1
+	var dist:= INF
+	for i in merc_spots.size():
+		var d:= absf(merc_spots[i].get_global_rect().get_center().x - at.x)
+		if d < dist:
+			dist = d
+			best = i
+	for i in merc_spots.size():
+		var spot_i: Control = merc_spots[i]
+		if merc_spots[i].get_meta("merc", null) == merc:
+			continue
+		spot_i.modulate = Color(1.3, 1.15, 0.75) if i == best else Color.WHITE
+
+
+func _drop_lift() -> void:
+	if lifted != null and is_instance_valid(lifted):
+		lifted.queue_free()
+	lifted = null
 
 
 # 絵をつかんで動かすと、落とした所の並びに入れ替える（左が先頭）
