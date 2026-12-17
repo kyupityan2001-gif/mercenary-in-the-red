@@ -954,8 +954,9 @@ static func _remove_enemy(contract: Dictionary, at: int) -> void:
 
 
 
+# 「口約束を破った団」は無くした：依頼を自分からやめても罰は無い
 static func counts_as_broken(entry: Dictionary) -> bool:
-	return entry["kind"] in DEPOSIT_KINDS
+	return false
 
 
 
@@ -1788,7 +1789,7 @@ static func poster_detail(town: Dictionary, poster: Dictionary) -> String:
 		lines.append(L.t("quest.poster.duel_note"))
 	if is_dirty(kind):
 		lines.append(L.t("quest.poster.dirty", { "penalty": penalty_text(kind) }))
-	if kind in DEPOSIT_KINDS:
+	if false and kind in DEPOSIT_KINDS:
 		var next: int = Run.broken_deals + 1
 		lines.append(L.t("quest.poster.deposit_note", { "deposit": int(poster.get("deposit", 0)), "name": L.t(BROKEN_NAME), "count": next, "penalty": L.t(BROKEN_STEPS[mini(next, BROKEN_STEPS.size()) - 1]) }))
 	if kind not in [LEND, RAID, DUEL]:

@@ -1575,7 +1575,7 @@ static func restore(saved: Dictionary) -> void:
 
 	quests = saved.get("quests", [])
 	quest_seq = saved.get("quest_seq", 0)
-	broken_deals = saved.get("broken_deals", 0)
+	broken_deals = 0  # 「口約束を破った団」は無くしたので、前のセーブの分も消す
 	quest_ban_left = saved.get("quest_ban_left", 0)
 	guard_towns = saved.get("guard_towns", 0)
 	wanted_towns = int(saved.get("wanted_towns", 0))

@@ -238,7 +238,7 @@ lines.precise.camp.0,"矢の数を数え直しました","Recounted the arrows."
 lines.precise.camp.1,"手入れは、今夜のうちに","Gear gets cleaned tonight."
 # 金の亡者
 lines.greedy_soul.hired.0,"金さえ払えば、何でもやる","Pay me and I'll do anything."
-lines.greedy_soul.hired.1,"前金は？ 無い？……まあいい","Advance? None? ...Fine."
+lines.greedy_soul.hired.1,"支度金は？ 無い？……まあいい","Advance? None? ...Fine."
 lines.greedy_soul.start.0,"今日の稼ぎはいくらだ？","What's today's take?"
 lines.greedy_soul.start.1,"さっさと済ませて、取り分をもらう","Finish fast. Get my cut."
 lines.greedy_soul.attack.0,"金になれ！","Turn into coin!"
