@@ -974,7 +974,7 @@ func _build_band(view: Vector2) -> void:
 		cell.custom_minimum_size = Vector2(152, 28)
 		cell.mouse_filter = Control.MOUSE_FILTER_STOP
 		cell.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		cell.tooltip_text = (Equipment.item_name(id) + "\n" + Equipment.describe(id) + "\n" + L.t("camp.gear.right_detail") if id != "" else L.t("camp.band.slot_empty", { "slot": Equipment.slot_name(slot) }))
+		cell.tooltip_text = (Equipment.item_name(id) + "\n" + Equipment.describe(id) if id != "" else L.t("camp.band.slot_empty", { "slot": Equipment.slot_name(slot) }))
 		var frame:= StyleBoxFlat.new()
 		frame.bg_color = Color(0, 0, 0, 0.35)
 		frame.border_color = Color(INK.r, INK.g, INK.b, 0.5) if id != "" else Color(GOLD.r, GOLD.g, GOLD.b, 0.55)
@@ -1224,7 +1224,7 @@ func _slot_ring(id: String, slot: String, lit: bool, size: float) -> Control:
 	ring.custom_minimum_size = ring.size
 	ring.mouse_filter = Control.MOUSE_FILTER_STOP
 	ring.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	ring.tooltip_text = Equipment.item_name(id) + "\n" + Equipment.describe(id) + "\n" + L.t("camp.gear.right_detail") if id != "" else Equipment.slot_name(slot)
+	ring.tooltip_text = Equipment.item_name(id) + "\n" + Equipment.describe(id) if id != "" else Equipment.slot_name(slot)
 	var icon: Texture2D = Equipment.icon(id) if id != "" else Icons.texture("slot_armor" if slot == Equipment.ARMOR else "slot_weapon")
 	ring.draw.connect(func():
 		var c:= Vector2(size, size) / 2
@@ -1374,7 +1374,7 @@ func _stash_bar(id: String, count: int, cell: Vector2) -> Control:
 	var bar:= Control.new()
 	bar.mouse_filter = Control.MOUSE_FILTER_STOP
 	bar.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	bar.tooltip_text = Equipment.describe(id) + "\n" + L.t("camp.gear.right_detail")
+	bar.tooltip_text = Equipment.describe(id)
 	var picked:= id == picked_item
 	var grade_color:= Grades.color(Grades.of_item(id))
 	bar.draw.connect(func():
