@@ -251,6 +251,7 @@ func _build_rest_board(view: Vector2) -> void:
 	lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	lines.position = Vector2(area_x, area_y)
 	lines.size = Vector2(area_w, area_h)
+	lines.visible = rest_frame == 0
 	lines.draw.connect(func():
 		var faint:= Color(GOLD_LINE.r, GOLD_LINE.g, GOLD_LINE.b, 0.55)
 		for k in [1, 2]:
@@ -273,6 +274,39 @@ func _build_rest_board(view: Vector2) -> void:
 		add_child(note)
 
 
+# 休息地の札の囲い：0 = 囲いなし（線で区切る）／1 = 細い金の枠／2 = 暗い板＋金の枠／3 = 二重の枠＋四隅の飾り
+static var rest_frame:= 2
+
+
+func _draw_rest_frame(spot: Control, cell: Vector2, lit: bool, usable: bool) -> void:
+	var r:= Rect2(Vector2(10, 8), cell - Vector2(20, 16))
+	var gold: Color = GOLD if lit else Color(GOLD_LINE.r, GOLD_LINE.g, GOLD_LINE.b, 0.75 if usable else 0.35)
+	match rest_frame:
+		1:
+			var box:= StyleBoxFlat.new()
+			box.bg_color = Color(1, 0.8, 0.35, 0.08) if lit else Color(0, 0, 0, 0)
+			box.border_color = gold
+			box.set_border_width_all(2 if lit else 1)
+			box.set_corner_radius_all(6)
+			spot.draw_style_box(box, r)
+		2:
+			var box:= StyleBoxFlat.new()
+			box.bg_color = Color(0.1, 0.07, 0.05, 0.72) if not lit else Color(0.2, 0.14, 0.07, 0.8)
+			box.border_color = gold
+			box.set_border_width_all(2)
+			box.set_corner_radius_all(8)
+			box.shadow_color = Color(1, 0.78, 0.3, 0.3) if lit else Color(0, 0, 0, 0.35)
+			box.shadow_size = 10 if lit else 6
+			spot.draw_style_box(box, r)
+		3:
+			spot.draw_rect(r, Color(0.06, 0.05, 0.04, 0.55))
+			spot.draw_rect(r, gold, false, 2.0)
+			spot.draw_rect(r.grow(-6), Color(gold, gold.a * 0.6), false, 1.0)
+			for c in [r.position, Vector2(r.end.x, r.position.y), Vector2(r.position.x, r.end.y), r.end]:
+				var d: Vector2 = Vector2(-1 if c.x > r.get_center().x else 1, -1 if c.y > r.get_center().y else 1)
+				spot.draw_colored_polygon(PackedVector2Array([c, c + Vector2(16 * d.x, 0), c + Vector2(0, 16 * d.y)]), gold)
+
+
 func _rest_card(id: String, at: Vector2, cell: Vector2) -> void:
 	var why: String = RestSite.block(id)
 	var done: bool = why == L.t("rest.block.done")
@@ -281,6 +315,15 @@ func _rest_card(id: String, at: Vector2, cell: Vector2) -> void:
 	spot.position = at
 	spot.size = cell
 	spot.mouse_filter = Control.MOUSE_FILTER_STOP
+	if rest_frame > 0:
+		spot.set_meta("lit", false)
+		spot.draw.connect(func(): _draw_rest_frame(spot, cell, spot.get_meta("lit"), why == ""))
+		spot.mouse_entered.connect(func():
+			spot.set_meta("lit", why == "")
+			spot.queue_redraw())
+		spot.mouse_exited.connect(func():
+			spot.set_meta("lit", false)
+			spot.queue_redraw())
 	spot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if why == "" else Control.CURSOR_ARROW
 	spot.tooltip_text = "%s\n%s" % [L.t(RestSite.NAMES[id]), RestSite.detail(id)]
 	add_child(spot)
