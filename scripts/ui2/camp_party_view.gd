@@ -504,10 +504,23 @@ func _build_tabs(view: Vector2) -> void:
 		style.set_border_width_all(2)
 		style.set_corner_radius_all(4)
 		slot.add_theme_stylebox_override("panel", style)
+		# 絵は枠の中に収める（はみ出す飾りは切る）
+		slot.clip_contents = true
 		if has:
-			var chip:= Pouch.chip(Run.pouch[i], 30)
+			var made:= Pouch.chip(Run.pouch[i], 30)
+			var pic = made.get("picture")
+			var chip: Control = made
+			if pic is Texture2D:
+				made.queue_free()
+				var art:= TextureRect.new()
+				art.texture = pic
+				art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+				art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				chip = art
 			slot.add_child(chip)
-			chip.position = Vector2(5, 5)
+			chip.position = Vector2(6, 6)
+			chip.size = Vector2(28, 28)
 			slot.mouse_filter = Control.MOUSE_FILTER_STOP
 			slot.tooltip_text = Pouch.item_name(Run.pouch[i])
 			slot.gui_input.connect(_on_pouch_input.bind(i, slot))
