@@ -3035,7 +3035,7 @@ static func _more_rewards(effect: Dictionary, context: Dictionary) -> PackedStri
 
 			var fight: Dictionary = context[effect["key"]]
 			if fight.get("collector", false):
-				lines.append(L.t("event.fx.collector_win", { "from": Run.debt(), "to": Run.debt() / 2 }))
+				lines.append(L.t("event.fx.collector_win_all", { "gold": 300 }))
 				lines.append(L.t("event.fx.collector_strength"))
 
 			if fight.get("loot", "") != "":

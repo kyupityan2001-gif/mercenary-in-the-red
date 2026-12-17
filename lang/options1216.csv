@@ -199,3 +199,9 @@ camp.promote.go,"進む",Go
 camp.promote.big,"昇進！",Promoted!
 camp.promote.base_change,"選んだ道のカードに、基本カード2枚が変わる",Two basic cards change into the chosen path's cards
 camp.promote.changing_tip,"道を選ぶと、攻撃の基本カードがこのカードに変わる",Choosing this path turns a basic attack into this card
+run.wage_leave,"日当が払えず、{names}が団を抜けた（装備は置いていった）","Unable to pay wages, {names} left the band (gear left behind)"
+battle.card.debt_cleared,"借金は全部帳消しになった","All debt is wiped out"
+battle.card.debt_closed,"もう借金できない","No more borrowing"
+battle.card.debt_closed_text,"この挑戦では、もう借金できない。日当が払えないと、傭兵が1人ずつ抜けていく。","For the rest of this run you can't borrow. If wages can't be paid, mercs leave one by one."
+battle.after.collector_clear,"取り立て人を倒した。借金 {debt} が帳消しになり、金 {gold} を得た（今 {gold_text}）。この挑戦では、もう借金できない。","The collector is beaten. Debt of {debt} wiped out and {gold} gold gained (now {gold_text}). No more borrowing this run."
+event.fx.collector_win_all,"勝てば借金は全部帳消し＋金 {gold}（ただし、この挑戦ではもう借金できない）","Win: all debt wiped out + {gold} gold (but no more borrowing this run)"

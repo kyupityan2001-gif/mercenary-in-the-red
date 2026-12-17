@@ -999,7 +999,7 @@ const TYPES:= {
 
 	"albrecht": {
 		"name": "enemy.albrecht.name", "faction": "bandit", "tier": 0, "slot": "back", "max_hp": 60, "armor": 460, "reach": 2, "special": true, "plain_hp": true,
-		"traits": { "veteran": true, "sturdy": 12, "riposte": 18 },
+		"traits": { "veteran": true, "sturdy": 12, "riposte": 10 },
 		"image": "res://images/albrecht.png", "size": Vector2(190, 230),
 		# 戦えばまず負ける強さ（戦わずに済ます道がある）：帝国騎士並みの技を3倍に。全体攻撃・前2体攻撃・複数回攻撃
 		"pattern": [

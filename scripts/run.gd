@@ -316,6 +316,8 @@ static var ever_debt:= false
 
 static var collector_off:= -1
 static var collector_beaten:= false
+# 取り立て人を倒したあと：この挑戦ではもう借金できない。日当が払えなければ傭兵が1人ずつ抜ける
+static var debt_closed:= false
 static var collector_visits:= 0
 
 static var notable_scenes:= {}
@@ -621,6 +623,7 @@ static func reset() -> void:
 	ever_debt = false
 	collector_off = -1
 	collector_beaten = false
+	debt_closed = false
 	collector_visits = 0
 	notable_scenes = {}
 	narrate_act = -1
@@ -1027,7 +1030,7 @@ static func charge(kind: String, amount: int) -> int:
 
 
 static func debt_limit() -> int:
-	if not debt_enabled:
+	if not debt_enabled or debt_closed:
 		return 0
 
 	var limit: int = DEBT_LIMITS[clampi(act, 0, DEBT_LIMITS.size() - 1)]
@@ -1115,6 +1118,8 @@ static func credit_left() -> int:
 
 # 出発した瞬間に取り立て人が来るか：今の金、または日当・利子を払ったあとの金が限度に届く
 static func collector_on_depart() -> bool:
+	if debt_closed:
+		return false
 	var after: int = mini(gold, gold_after_depart())
 	return after <= -debt_limit() and after < 0 and collector_off != act and endless_wave <= 0
 
@@ -1331,6 +1336,31 @@ static func merit_heir() -> Merc:
 
 
 
+# 借金できない団で日当が払えないとき：払える人数になるまで、ランダムで1人ずつ抜ける
+static var wage_leave_names: PackedStringArray = []
+
+
+static func wage_leavers() -> void:
+	wage_leave_names = []
+	while gold - interest_due() < wages_due() and Battle.party.size() > 1:
+		var can_go: Array = Battle.party.filter(func(merc): return not merc.keystone)
+		if can_go.is_empty():
+			break
+		var merc: Merc = can_go.pick_random()
+		# 装備は置いていく
+		for slot in [Equipment.WEAPON, Equipment.ARMOR]:
+			var id: String = merc.unequip(slot)
+			if id != "":
+				Repair.stash_put(id, merc.last_wear if slot == Equipment.ARMOR else 0)
+		Tally.note_left(merc)
+		Battle.party.erase(merc)
+		eligible.erase(merc)
+		wage_leave_names.append(MercTypes.shown_name(merc.display_name))
+	if not wage_leave_names.is_empty():
+		var line: String = L.t("run.wage_leave", { "names": L.t("camp.sep").join(wage_leave_names) })
+		quest_note = line if quest_note == "" else quest_note + "\n" + line
+
+
 static func pay_wages() -> void:
 	settle_merit()
 
@@ -1338,6 +1368,8 @@ static func pay_wages() -> void:
 		spend("interest", interest_due())
 
 
+	if debt_closed:
+		wage_leavers()
 	spend("wage", wages_due())
 	wage_double_left = maxi(wage_double_left - 1, 0)
 	skip_wages_left = maxi(skip_wages_left - 1, 0)
@@ -1423,7 +1455,7 @@ static func snapshot() -> Dictionary:
 		"serpent": serpent, "endless_wave": endless_wave, "endless_rest": endless_rest, "endless_told": endless_told, "smith_master": smith_master, "gate_wins": gate_wins, "mirror": mirror,
 		"omens": omens, "omen_extra": omen_extra, "omen_lines": omen_lines, "omen_sources": omen_sources, "chest_omen": chest_omen, "pursuit_again": pursuit_again, "true_scenes": true_scenes,
 		"books": books, "lender_met": lender_met, "ever_debt": ever_debt,
-		"collector_off": collector_off, "collector_beaten": collector_beaten, "collector_visits": collector_visits, "notable_scenes": notable_scenes,
+		"collector_off": collector_off, "collector_beaten": collector_beaten, "debt_closed": debt_closed, "collector_visits": collector_visits, "notable_scenes": notable_scenes,
 		"loot_step": loot_step, "loot_cool": loot_cool, "loot_counts": loot_counts, "narrate_act": narrate_act,
 		"origin": origin, "difficulty": difficulty, "beat_mid": beat_mid,
 		"referral": referral, "advance_taken": advance_taken,
@@ -1466,6 +1498,7 @@ static func restore(saved: Dictionary) -> void:
 	ever_debt = saved.get("ever_debt", gold < 0)
 	collector_off = saved.get("collector_off", -1)
 	collector_beaten = saved.get("collector_beaten", false)
+	debt_closed = saved.get("debt_closed", false)
 	collector_visits = saved.get("collector_visits", 0)
 	notable_scenes = saved.get("notable_scenes", {})
 	narrate_act = saved.get("narrate_act", -1)

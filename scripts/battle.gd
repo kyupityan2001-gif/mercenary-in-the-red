@@ -12650,6 +12650,8 @@ const COLLECTOR_ARMOR_PER_ACT:= 3
 const COLLECTOR_BRUTAL_BOSS_HP:= 360
 # 取り立て人本人の HP（固定）。鎧は enemy_types の 460
 const COLLECTOR_BOSS_FIXED_HP:= 546
+# 倒したときにもらえる金（借金の帳消しとは別）
+const COLLECTOR_WIN_GOLD:= 300
 const COLLECTOR_BRUTAL_GUARD_HP:= 100
 const COLLECTOR_BRUTAL_HIT:= 9
 const COLLECTOR_BRUTAL_HIT_PER_ACT:= 6
@@ -14588,12 +14590,15 @@ func _finish_battle(won: bool) -> void:
 			details.append_array(quest_lines)
 
 		if contract.get("collector", false):
-			var forgiven: int = Run.debt() - Run.debt() / 2
-			Run.earn("other", forgiven)
+			# 倒せたら借金は全部帳消し＋300。ただし、この挑戦ではもう借金できない
+			var forgiven: int = Run.debt()
+			Run.earn("other", forgiven + COLLECTOR_WIN_GOLD)
 			Run.collector_off = Run.act
 			Run.collector_beaten = true
-			victory_cards.append({ "kind": "note", "icon": "gold", "title": L.t("battle.card.collector"), "text": L.t("battle.card.debt_halved") })
-			details.append(L.t("battle.after.collector", { "v1": Run.debt() + forgiven, "gold_text": Run.gold_text() }))
+			Run.debt_closed = true
+			victory_cards.append({ "kind": "gold", "title": L.t("battle.card.collector"), "value": COLLECTOR_WIN_GOLD, "tip": L.t("battle.card.debt_cleared") })
+			victory_cards.append({ "kind": "note", "icon": "gold", "title": L.t("battle.card.debt_closed"), "text": L.t("battle.card.debt_closed_text") })
+			details.append(L.t("battle.after.collector_clear", { "debt": forgiven, "gold": COLLECTOR_WIN_GOLD, "gold_text": Run.gold_text() }))
 
 			if collector_spared:
 				details.append(L.t("albrecht.after.spared"))
