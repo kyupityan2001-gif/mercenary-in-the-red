@@ -8180,6 +8180,9 @@ func _fill_path_detail(box: VBoxContainer, path_id: String) -> Array:
 	var base_cards:= _path_base_cards(path_id, 0.5)
 	base_cards.alignment = BoxContainer.ALIGNMENT_BEGIN
 	box.add_child(base_cards)
+	# 変わるカードは下のカードの候補の先頭に印つきで出すので、ここには出さない（スクロールせずに収める）
+	base_line.visible = false
+	base_cards.visible = false
 
 	var face_bar:= HBoxContainer.new()
 	face_bar.name = "PathFaceBar"
@@ -8252,19 +8255,63 @@ func _fill_path_cards_face(face: ScrollContainer, path_id: String) -> void:
 	column.add_child(heading)
 	var grid:= GridContainer.new()
 	grid.name = "PathCardsGrid"
-	grid.columns = PATH_CARDS_PER_ROW
+	# 2段に収める（スクロールさせない）
+	grid.columns = clampi(ceili(shown.size() / 2.0), PATH_CARDS_PER_ROW, 9)
+	var ratio: float = PATH_CARD_RATIO if shown.size() <= 18 else PATH_CARD_RATIO * 0.8
 	grid.add_theme_constant_override("h_separation", 8)
 	grid.add_theme_constant_override("v_separation", 8)
 	column.add_child(grid)
+	# 道を選ぶと基本カードから変わる2枚を先頭に、金の縁と「変わるカード」の札で示す
+	var base_ids: Array = Paths.base_ids(path_id)
+	var ordered: Array = []
+	for id in base_ids:
+		for one in shown:
+			if one[0] == id and one[1] and not ordered.has(one):
+				ordered.append(one)
 	for one in shown:
+		if not ordered.has(one):
+			ordered.append(one)
+	for one in ordered:
 		if one[1]:
-			var small:= _make_hover_card(load(Paths.card_path(one[0])) as CardData, 2, PATH_CARD_RATIO)
+			var small:= _make_hover_card(load(Paths.card_path(one[0])) as CardData, 2, ratio)
 			small.name = "PathCard"
 			grid.add_child(small)
+			if one[0] in base_ids:
+				_mark_changing_card(small)
 		else:
-			grid.add_child(make_locked_path_card(path_id, _open_locked_card_note))
+			grid.add_child(make_locked_path_card(path_id, _open_locked_card_note, ratio))
 
 
+
+
+# 「基本カードがこれに変わる」印：金の縁と、上に小さな札
+func _mark_changing_card(card: Control) -> void:
+	card.name = "PathBaseChange"
+	card.tooltip_text = L.t("camp.promote.changing_tip") + ("\n" + card.tooltip_text if card.tooltip_text != "" else "")
+	var mark:= Control.new()
+	mark.name = "ChangeMark"
+	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mark.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	card.add_child(mark)
+	mark.draw.connect(func():
+		var r:= Rect2(Vector2(-4, -4), card.size + Vector2(8, 8))
+		mark.draw_rect(r, Color(1, 0.8, 0.3, 0.95), false, 3.0)
+		mark.draw_rect(r.grow(3), Color(1, 0.8, 0.3, 0.3), false, 3.0))
+	var tag:= PanelContainer.new()
+	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style:= StyleBoxFlat.new()
+	style.bg_color = Color(0.86, 0.66, 0.22)
+	style.set_corner_radius_all(4)
+	style.content_margin_left = 6
+	style.content_margin_right = 6
+	tag.add_theme_stylebox_override("panel", style)
+	var word:= UI.make_label(L.t("camp.promote.changing_cards"), 13)
+	word.add_theme_color_override("font_color", Color(0.18, 0.1, 0.03))
+	word.add_theme_constant_override("outline_size", 0)
+	tag.add_child(word)
+	card.add_child(tag)
+	tag.position = Vector2(0, -14)
+	card.resized.connect(func(): tag.position = Vector2((card.size.x - tag.size.x) / 2.0, -14))
 
 
 static func make_locked_path_card(path_id: String, on_press: Callable, ratio: float = PATH_CARD_RATIO) -> Control:
@@ -8380,7 +8427,7 @@ func _open_locked_card_note(path_id: String) -> void:
 
 func _fill_path_more_face(face: ScrollContainer, path: Dictionary) -> void:
 	var column:= VBoxContainer.new()
-	column.add_theme_constant_override("separation", 10)
+	column.add_theme_constant_override("separation", 6)
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	face.add_child(column)
 
@@ -8398,20 +8445,20 @@ func _fill_path_more_face(face: ScrollContainer, path: Dictionary) -> void:
 		picture.texture = load(type["image"])
 		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		picture.custom_minimum_size = Vector2(130, 120)
+		picture.custom_minimum_size = Vector2(110, 72)
 		job_box.add_child(picture)
-		job_box.add_child(UI.make_job_line(MercTypes.job_name(job_id), type["tier"], 18, Color.WHITE))
+		job_box.add_child(UI.make_job_line(MercTypes.job_name(job_id), type["tier"], 16, Color.WHITE))
 		var numbers:= HBoxContainer.new()
 		numbers.alignment = BoxContainer.ALIGNMENT_CENTER
 		numbers.add_theme_constant_override("separation", 10)
-		numbers.add_child(Icons.number("hp", "HP", str(type["max_hp"]), "", 20, 18, SUB_COLOR))
-		numbers.add_child(Icons.number("armor", L.t("camp.stat.innate_armor"), str(type.get("armor", 0)), "", 20, 18, SUB_COLOR))
+		numbers.add_child(Icons.number("hp", "HP", str(type["max_hp"]), "", 17, 16, SUB_COLOR))
+		numbers.add_child(Icons.number("armor", L.t("camp.stat.innate_armor"), str(type.get("armor", 0)), "", 17, 16, SUB_COLOR))
 
-		numbers.add_child(Icons.number("wage", L.t("camp.stat.wage"), str(MercTypes.WAGES[type["tier"]]), "", 20, 18, GOLD_COLOR))
+		numbers.add_child(Icons.number("wage", L.t("camp.stat.wage"), str(MercTypes.WAGES[type["tier"]]), "", 17, 16, GOLD_COLOR))
 		job_box.add_child(numbers)
 
 	var tech_head:= _make_heading(L.t("camp.path.techniques_head"))
-	tech_head.add_theme_font_size_override("font_size", UI.fs(18))
+	tech_head.add_theme_font_size_override("font_size", UI.fs(16))
 	column.add_child(tech_head)
 	var techniques:= HFlowContainer.new()
 	techniques.name = "PathTechniques"
@@ -8420,18 +8467,18 @@ func _fill_path_more_face(face: ScrollContainer, path: Dictionary) -> void:
 	techniques.add_theme_constant_override("v_separation", 8)
 	column.add_child(techniques)
 	for technique_id in path["techniques"]:
-		var small:= _make_hover_card(load(Techniques.card_path(technique_id, Techniques.LAST_TIER)) as CardData, Techniques.LAST_TIER, PATH_CARD_RATIO)
+		var small:= _make_hover_card(load(Techniques.card_path(technique_id, Techniques.LAST_TIER)) as CardData, Techniques.LAST_TIER, PATH_CARD_RATIO * 0.68)
 		small.name = "PathTechCard"
 		techniques.add_child(small)
 
 	var perk_box:= VBoxContainer.new()
 	perk_box.name = "PathPerks"
-	perk_box.add_theme_constant_override("separation", 6)
+	perk_box.add_theme_constant_override("separation", 2)
 	column.add_child(perk_box)
 	if path["trait"] != "":
-		perk_box.add_child(Icons.line(Perks.chip(path["trait"], 28, true), L.t("camp.path.gain_at3_line") + Perks.describe(path["trait"]), 20, GOLD_COLOR))
+		perk_box.add_child(Icons.line(Perks.chip(path["trait"], 24, true), L.t("camp.path.gain_at3_line") + Perks.describe(path["trait"]), 16, GOLD_COLOR))
 	for perk_id in path["perks"]:
-		perk_box.add_child(Icons.line(Perks.chip(perk_id, 28), Perks.describe(perk_id), 20))
+		perk_box.add_child(Icons.line(Perks.chip(perk_id, 24), Perks.describe(perk_id), 16))
 	var text_width: float = get_viewport_rect().size.x - PATH_DETAIL_MARGIN * 2.0 - 32.0 - 4.0 - 28.0 - 10.0 - 24.0
 	for line in perk_box.get_children():
 		for label in line.find_children("*", "Label", true, false):
