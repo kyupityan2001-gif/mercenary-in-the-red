@@ -635,6 +635,33 @@ func _build_party(view: Vector2) -> void:
 					var draw_size:= tex_size * fit
 					var draw_rect:= Rect2(rect.get_center() - draw_size / 2.0, draw_size)
 					medals.draw_texture_rect(medal_tex, draw_rect, false, Color(1, 1, 1) if k < merc.merit else Color(0.35, 0.35, 0.35, 0.9)))
+			# 戦功が余っていれば、勲章の右に「＋」。押すと、その傭兵に 1つ渡す
+			if Run.can_give_merit(merc):
+				var plus:= Button.new()
+				plus.name = "GiveMerit_%d" % i
+				plus.text = "＋"
+				plus.set_meta(UI.SMALL_OK, "勲章の横の小さな「＋」")
+				plus.focus_mode = Control.FOCUS_NONE
+				plus.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+				plus.tooltip_text = L.t("camp.band.give_tip", { "n": Run.free_merit })
+				plus.add_theme_font_size_override("font_size", 18)
+				plus.add_theme_color_override("font_color", Color(0.15, 0.1, 0.02))
+				plus.add_theme_color_override("font_hover_color", Color(0.15, 0.1, 0.02))
+				for state in ["normal", "hover", "pressed", "focus"]:
+					var ball:= StyleBoxFlat.new()
+					ball.bg_color = GOLD if state != "hover" else GOLD.lightened(0.2)
+					ball.set_corner_radius_all(14)
+					ball.content_margin_top = 0
+					ball.content_margin_bottom = 2
+					plus.add_theme_stylebox_override(state, ball)
+				plus.custom_minimum_size = Vector2(26, 26)
+				plus.size = Vector2(26, 26)
+				plus.add_theme_font_size_override("font_size", 16)
+				var medal_size:= 24.0 if full else 20.0
+				plus.position = Vector2((w + shown * (medal_size + 4)) / 2 + 6, y - 3)
+				var who: Merc = merc
+				plus.pressed.connect(func(): camp.give_merit(who))
+				spot.add_child(plus)
 		y -= 16
 		var bars:= Control.new()
 		bars.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -937,11 +964,12 @@ func _build_depart(view: Vector2) -> void:
 		box.shadow_size = 6
 		depart.add_theme_stylebox_override(state, box)
 	_put(depart, view.x - 320, view.y - 96, 280, 70)
+	# 1回押せば、そのまま地図へ（確かめは出さない）
 	depart.pressed.connect(func():
 		if _site() == WorldMap.REST:
-			camp.depart_from_rest()
+			camp._leave_rest()
 		else:
-			camp._on_map_pressed())
+			camp.open_map())
 	var cost:= depart_cost()
 	var money:= Icons.number("gold", L.t("camp.band.depart_cost"), "−%d" % cost, "", 20, 20, Color(1, 0.55, 0.5) if Run.gold < cost else Color(1, 0.93, 0.75))
 	money.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -1274,7 +1302,11 @@ func _stash_bar(id: String, count: int, cell: Vector2) -> Control:
 	var name_label:= OptionsScreen._text(Equipment.item_name(id), 16, grade_color.lightened(0.2) if Grades.of_item(id) != "common" else INK)
 	bar.add_child(name_label)
 	name_label.position = Vector2(46, 8)
-	var power:= OptionsScreen._text(_power_text(id), 14, DIM)
+	var nobody: bool = not Equipment.party_can_wear(id)
+	var power:= OptionsScreen._text(L.t("camp.gear.nobody") if nobody else _power_text(id), 15 if nobody else 14, Color(1.0, 0.4, 0.35) if nobody else DIM)
+	if nobody:
+		power.tooltip_text = _power_text(id)
+		power.mouse_filter = Control.MOUSE_FILTER_PASS
 	power.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	bar.add_child(power)
 	power.position = Vector2(cell.x - 190, 10)

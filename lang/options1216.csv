@@ -177,3 +177,5 @@ item.short2.damage,"【{kind}】 ダメージ ＋{n}",[{kind}] Damage +{n}
 item.short2.block,"【{kind}】 ブロック ＋{n}",[{kind}] Block +{n}
 item.short2.curse,"【呪い】段{n}「{stage}」 とどめのたびに 最大HP −{drain}",[Curse] Stage {n} "{stage}": −{drain} Max HP per kill
 map_screen.drops_head,"落とす物",Drops
+camp.band.give_tip,"戦功を 1つ渡す（残り {n}）",Give 1 merit ({n} left)
+camp.gear.nobody,"持てる人がいない",No one can use this

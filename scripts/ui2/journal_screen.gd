@@ -305,21 +305,23 @@ func _fit_choices() -> void:
 
 # スクロールさせずに1ページに収める：はみ出すときは、本文・題の字を少しずつ小さくする
 func _fit_page() -> void:
-	for step in 4:
+	# 文字の大きさ（オプション）が変わっていても収まるように、今の大きさから少しずつ縮める
+	for step in 12:
+		await get_tree().process_frame
 		await get_tree().process_frame
 		if not is_instance_valid(main_box) or main_box.get_combined_minimum_size().y <= page_scroll.size.y:
 			return
-		match step:
-			0:
-				text_label.add_theme_font_size_override("font_size", 16)
-				text_label.add_theme_constant_override("line_spacing", 2)
-			1:
-				title_label.add_theme_font_size_override("font_size", 28)
-				main_box.add_theme_constant_override("separation", 2)
-			2:
-				text_label.add_theme_font_size_override("font_size", 14)
-			3:
-				page_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+		var text_size: int = text_label.get_theme_font_size("font_size")
+		var title_size: int = title_label.get_theme_font_size("font_size")
+		if text_size > 13:
+			text_label.add_theme_font_size_override("font_size", text_size - 2)
+			text_label.add_theme_constant_override("line_spacing", 2)
+		elif title_size > 20:
+			title_label.add_theme_font_size_override("font_size", title_size - 3)
+			main_box.add_theme_constant_override("separation", 2)
+		else:
+			page_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+			return
 
 
 func _fit_result() -> void:

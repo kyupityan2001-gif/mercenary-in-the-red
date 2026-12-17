@@ -255,35 +255,72 @@ static func _fill_sound(box: VBoxContainer, host: Control, hover: AudioStreamPla
 	_more_link(box, "ui.options.sound_bench_link", func(): HitSounds.open_bench(host, hover), hover)
 
 static func _fill_screen(box: VBoxContainer, host: Control, hover: AudioStreamPlayer) -> void:
+	# 画面のタブは全部プルダウン
 	var web:= OS.has_feature("web")
 	var sizes: Array = Settings.window_choices()
 	var size_names: Array = sizes.map(func(i): return L.t("ui.options.window_fit") if Settings.WINDOW_SIZES[i] == Vector2i.ZERO else Settings.WINDOW_SIZE_NAMES[i])
-	_cycle_row(box, "ui.options.web_size" if web else "ui.options.window_size", size_names, maxi(sizes.find(Settings.web_size if web else Settings.window_size), 0),
+	_dropdown_row(box, "ui.options.web_size" if web else "ui.options.window_size", size_names, maxi(sizes.find(Settings.web_size if web else Settings.window_size), 0),
 		func(i):
 			if web:
 				Settings.web_size = sizes[i]
 			else:
-				Settings.window_size = sizes[i], hover, "ui.options.web_size_tip" if web else "")
+				Settings.window_size = sizes[i], "ui.options.web_size_tip" if web else "")
 	var shapes: Array = Array(Settings.SCREEN_SHAPE_KEYS).map(func(key): return L.t("ui.options.shape." + key))
-	_cycle_row(box, "ui.options.screen_shape", shapes, Settings.screen_shape, func(i): Settings.screen_shape = i, hover, "ui.options.screen_shape_tip")
+	_dropdown_row(box, "ui.options.screen_shape", shapes, Settings.screen_shape, func(i): Settings.screen_shape = i, "ui.options.screen_shape_tip")
 	var scales: Array = Array(Settings.GAME_SCALES)
-	_cycle_row(box, "ui.options.row.scale", scales.map(func(p): return "%d%%" % p), maxi(scales.find(Settings.game_scale), 0),
-		func(i): Settings.game_scale = scales[i], hover, "ui.options.game_scale_tip")
+	_dropdown_row(box, "ui.options.row.scale", scales.map(func(p): return "%d%%" % p), maxi(scales.find(Settings.game_scale), 0),
+		func(i): Settings.game_scale = scales[i], "ui.options.game_scale_tip")
+	var do_dont: Array = [L.t("ui.options.word.do"), L.t("ui.options.word.dont")]
+	var show_hide: Array = [L.t("ui.options.word.show"), L.t("ui.options.word.hide")]
 	if not web:
-		_choice_row(box, "ui.options.row.fullscreen", ["ui.options.word.do", "ui.options.word.dont"], 0 if Settings.fullscreen else 1,
-			func(i): Settings.fullscreen = i == 0, hover)
+		_dropdown_row(box, "ui.options.row.fullscreen", do_dont, 0 if Settings.fullscreen else 1, func(i): Settings.fullscreen = i == 0)
 	_space(box)
-	_toggle_row(box, "ui.options.row.shake", "screen_shake", ["ui.options.word.do", "ui.options.word.dont"], hover)
-	_toggle_row(box, "ui.options.row.background_motion", "background_motion", ["ui.options.word.show", "ui.options.word.hide"], hover)
-	_toggle_row(box, "ui.options.row.card_fx", "card_fx", ["ui.options.word.show", "ui.options.word.hide"], hover)
-	_toggle_row(box, "ui.options.row.light_mode", "light_mode", ["ui.options.word.do", "ui.options.word.dont"], hover, "ui.options.light_mode")
+	for entry in [["ui.options.row.shake", "screen_shake", do_dont, ""], ["ui.options.row.background_motion", "background_motion", show_hide, ""],
+			["ui.options.row.card_fx", "card_fx", show_hide, ""], ["ui.options.row.light_mode", "light_mode", do_dont, "ui.options.light_mode"]]:
+		var key: String = entry[1]
+		_dropdown_row(box, String(entry[0]), entry[2], 0 if OptionsMenu._setting(key) else 1, func(i): OptionsMenu._set_setting(key, i == 0), String(entry[3]))
 	if L.lang == L.SOURCE:
 		var fonts: Array = UI.TITLE_FONTS.keys()
-		var row:= _choice_row(box, "ui.options.row.title_font", fonts.map(func(id): return "font." + id), maxi(fonts.find(UI.title_choice), 0),
-			func(i): UI.set_title_choice(fonts[i], box.get_tree()), hover)
-		var words: HBoxContainer = row.get_child(1)
-		for i in fonts.size():
-			(words.get_child(i) as Button).add_theme_font_override("font", UI.title_font(fonts[i]))
+		var picker: OptionButton = _dropdown_row(box, "ui.options.row.title_font", fonts.map(func(id): return L.t("font." + id)), maxi(fonts.find(UI.title_choice), 0),
+			func(i): UI.set_title_choice(fonts[i], box.get_tree()))
+		picker.add_theme_font_override("font", UI.title_font(UI.title_choice))
+		picker.item_selected.connect(func(i): picker.add_theme_font_override("font", UI.title_font(fonts[i])))
+
+
+# プルダウン（暗い地に金の細い枠）。選ぶとすぐ反映して保存
+static func _dropdown_row(box: VBoxContainer, label_key: String, names: Array, chosen: int, on_pick: Callable, tip_key: String = "") -> OptionButton:
+	var row:= _row(box, label_key, tip_key)
+	var pick:= OptionButton.new()
+	pick.name = "Dropdown"
+	pick.focus_mode = Control.FOCUS_NONE
+	pick.fit_to_longest_item = true
+	pick.custom_minimum_size = Vector2(220, 34)
+	pick.set_meta(UI.SMALL_OK, "オプションのプルダウン")
+	pick.add_theme_font_size_override("font_size", 16)
+	pick.add_theme_color_override("font_color", INK)
+	pick.add_theme_color_override("font_hover_color", GOLD)
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var frame:= StyleBoxFlat.new()
+		frame.bg_color = Color(0.07, 0.06, 0.05, 0.9) if state != "hover" else Color(0.14, 0.11, 0.07, 0.95)
+		frame.border_color = GOLD if state == "hover" else GOLD_LINE
+		frame.set_border_width_all(1)
+		frame.set_corner_radius_all(4)
+		frame.content_margin_left = 12
+		frame.content_margin_right = 10
+		frame.content_margin_top = 3
+		frame.content_margin_bottom = 3
+		pick.add_theme_stylebox_override(state, frame)
+	for name in names:
+		pick.add_item(String(name))
+	pick.select(clampi(chosen, 0, maxi(names.size() - 1, 0)))
+	var popup:= pick.get_popup()
+	popup.add_theme_font_size_override("font_size", 16)
+	pick.item_selected.connect(func(i: int):
+		on_pick.call(i)
+		Settings.apply()
+		Settings.save())
+	row.add_child(pick)
+	return pick
 
 static func _fill_speed(box: VBoxContainer, host: Control, hover: AudioStreamPlayer) -> void:
 	_choice_row(box, "ui.options.row.effects", ["ui.options.word.normal", "ui.options.word.fast", "ui.options.word.very_fast"],
