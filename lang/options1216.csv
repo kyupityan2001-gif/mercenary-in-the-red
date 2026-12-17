@@ -194,3 +194,7 @@ camp.shop.fit_block,"守りに",For defense
 camp.tavern.board,"依頼",Jobs
 camp.tavern.reward,"報酬",Reward
 camp.tavern.taken,"受注済",Taken
+camp.promote.changing_cards,"変わるカード",Cards that change
+camp.promote.go,"進む",Go
+camp.promote.big,"昇進！",Promoted!
+camp.promote.base_change,"選んだ道のカードに、基本カード2枚が変わる",Two basic cards change into the chosen path's cards

@@ -845,6 +845,16 @@ func _build_band(view: Vector2) -> void:
 		band.draw_polygon(PackedVector2Array([Vector2(0, 0), Vector2(view.x, 0), Vector2(view.x, 40), Vector2(0, 40)]),
 			PackedColorArray([Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 0.72), Color(0, 0, 0, 0.72)]))
 		band.draw_rect(Rect2(0, 40, view.x, BAND_H - 40), Color(0, 0, 0, 0.72))
+		# 木の枠で囲う（釘留めの板の縁、内側は暗い板、細い金の線）
+		var frame:= Rect2(14, 6, view.x - 348, BAND_H - 10)
+		GameFrame.draw_plank(band, frame, false, false, false)
+		var inner:= frame.grow(-9)
+		band.draw_rect(inner, Color(0.09, 0.065, 0.045, 0.96))
+		band.draw_rect(inner, Color(0.86, 0.68, 0.3, 0.55), false, 1.5)
+		band.draw_rect(inner.grow(-4), Color(0.86, 0.68, 0.3, 0.18), false, 1.0)
+		for c in [frame.position + Vector2(5, 5), Vector2(frame.end.x - 5, frame.position.y + 5), Vector2(frame.position.x + 5, frame.end.y - 5), frame.end - Vector2(5, 5)]:
+			band.draw_circle(c, 3.6, Color(0.12, 0.08, 0.05))
+			band.draw_circle(c - Vector2(1, 1), 2.0, Color(0.72, 0.66, 0.55))
 		for x in [372.0, 610.0, 760.0]:
 			for k in 10:
 				var a:= sin(PI * (k + 0.5) / 10.0) * 0.8
@@ -939,7 +949,7 @@ func _build_band(view: Vector2) -> void:
 		# 1枠ずつ囲い。空きは枠だけ（押すと装備の画面へ）。付いている物は右クリックで詳しく
 		var cell:= PanelContainer.new()
 		cell.name = "BandSlot_" + slot
-		cell.custom_minimum_size = Vector2(176, 28)
+		cell.custom_minimum_size = Vector2(152, 28)
 		cell.mouse_filter = Control.MOUSE_FILTER_STOP
 		cell.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		cell.tooltip_text = (Equipment.item_name(id) + "\n" + Equipment.describe(id) + "\n" + L.t("camp.gear.right_detail") if id != "" else L.t("camp.band.slot_empty", { "slot": Equipment.slot_name(slot) }))
@@ -966,6 +976,10 @@ func _build_band(view: Vector2) -> void:
 		line.add_child(icon)
 		var word:= OptionsScreen._text(Equipment.item_name(id) if id != "" else L.t("camp.band.slot_empty", { "slot": Equipment.slot_name(slot) }), 14, INK if id != "" else DIM)
 		word.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		word.clip_text = true
+		word.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		word.custom_minimum_size.x = 112
+		word.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		line.add_child(word)
 		var item_id:= id
 		cell.gui_input.connect(func(event: InputEvent):

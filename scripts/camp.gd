@@ -7277,19 +7277,24 @@ func _restyle_choice(step: String, row: HBoxContainer, purpose: Label, step_head
 				column.move_child(spacer, column.get_child_count() - 2)
 	if step != Paths.PATH:
 		return
+	_promo_header(purpose, step_head, note, current, total)
 	var panels: Array = row.get_children()
 	for k in panels.size():
 		var panel: PanelContainer = panels[k]
-		var empty:= StyleBoxEmpty.new()
-		empty.set_content_margin_all(12)
-		panel.add_theme_stylebox_override("panel", empty)
+		var box:= StyleBoxFlat.new()
+		box.bg_color = Color(0.2, 0.18, 0.1, 0.94)
+		box.border_color = Color(0.86, 0.68, 0.28)
+		box.set_border_width_all(3)
+		box.set_corner_radius_all(6)
+		box.set_content_margin_all(12)
+		box.shadow_color = Color(0, 0, 0, 0.5)
+		box.shadow_size = 6
+		panel.add_theme_stylebox_override("panel", box)
 		var lit:= { "on": false }
-		var first: bool = k == 0
 		panel.draw.connect(func():
 			if lit["on"]:
 				panel.draw_rect(Rect2(Vector2.ZERO, panel.size), Color(1, 0.8, 0.35, 0.08))
-			if not first:
-				panel.draw_line(Vector2(-CHOICE_GAP / 2.0, 10), Vector2(-CHOICE_GAP / 2.0, panel.size.y - 10), Color(GOLD_COLOR, 0.55), 1.0))
+				panel.draw_rect(Rect2(Vector2(-3, -3), panel.size + Vector2(6, 6)), Color(1, 0.85, 0.4, 0.8), false, 2.0))
 		panel.mouse_entered.connect(func():
 			lit["on"] = true
 			panel.queue_redraw())
@@ -7299,25 +7304,127 @@ func _restyle_choice(step: String, row: HBoxContainer, purpose: Label, step_head
 		var detail: Button = panel.find_child("ChoiceDetail", true, false)
 		var pick: Button = panel.find_child("ChoicePick", true, false)
 		if detail != null:
-			detail.flat = true
-			detail.text = L.t("camp.details_more")
+			detail.flat = false
+			detail.text = L.t("camp.details")
+			detail.custom_minimum_size = Vector2(84, 60)
+			detail.add_theme_font_size_override("font_size", 18)
 			for state in ["normal", "hover", "pressed", "focus"]:
-				detail.add_theme_stylebox_override(state, StyleBoxEmpty.new())
-			detail.add_theme_color_override("font_color", SUB_COLOR)
+				detail.add_theme_stylebox_override(state, _promo_button_style(state))
+			detail.add_theme_color_override("font_color", Color(0.9, 0.88, 0.82))
 			detail.add_theme_color_override("font_hover_color", GOLD_COLOR)
 		if pick != null and not pick.disabled:
 			pick.flat = false
-			pick.custom_minimum_size.y = 52
-			pick.add_theme_font_size_override("font_size", 24)
-			UI.use_title_font(pick)
+			pick.text = L.t("camp.promote.go")
+			pick.custom_minimum_size.y = 60
+			pick.add_theme_font_size_override("font_size", 30)
+			pick.add_theme_color_override("font_color", Color(0.96, 0.94, 0.88))
 			pick.add_theme_color_override("font_hover_color", GOLD_COLOR)
 			for state in ["normal", "hover", "pressed", "focus"]:
-				var line:= StyleBoxFlat.new()
-				line.bg_color = Color(0, 0, 0, 0)
-				line.border_color = Color(GOLD_COLOR, 0.8)
-				line.border_width_top = 1
-				line.border_width_bottom = 1
-				pick.add_theme_stylebox_override(state, line)
+				pick.add_theme_stylebox_override(state, _promo_button_style(state))
+
+
+func _promo_button_style(state: String) -> StyleBoxFlat:
+	var style:= StyleBoxFlat.new()
+	style.bg_color = Color(0.1, 0.1, 0.1, 0.88) if state != "hover" else Color(0.2, 0.17, 0.1, 0.95)
+	style.border_color = Color(1, 0.82, 0.4, 0.9) if state == "hover" else Color(0, 0, 0, 0)
+	style.set_border_width_all(2 if state == "hover" else 0)
+	style.set_corner_radius_all(4)
+	style.set_content_margin_all(6)
+	return style
+
+
+# 昇進の頭：金色に光る「昇進！」、その下に「名前　前の職★ → 新しい職★★　1/2」、もう1行の説明
+func _promo_header(purpose: Label, step_head: Label, note: Label, current: int, total: int) -> void:
+	var merc: Merc = choice_merc
+	if merc == null or promoting != merc:
+		return
+	var plan_row: Control = purpose.get_parent()
+	if plan_row == null or plan_row.get_parent() == null:
+		return
+	purpose.visible = false
+	step_head.visible = false
+	var box: Node = plan_row.get_parent()
+	var head:= VBoxContainer.new()
+	head.name = "PromoHead"
+	head.alignment = BoxContainer.ALIGNMENT_CENTER
+	head.add_theme_constant_override("separation", 0)
+	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(head)
+	box.move_child(head, plan_row.get_index())
+	var title_holder:= Control.new()
+	title_holder.custom_minimum_size = Vector2(0, 60)
+	title_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	head.add_child(title_holder)
+	var rays:= Control.new()
+	rays.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title_holder.add_child(rays)
+	rays.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	rays.draw.connect(func():
+		var c: Vector2 = Vector2(rays.size.x / 2.0, 34)
+		for k in 7:
+			rays.draw_circle(c, 150.0 - k * 18.0, Color(1, 0.78, 0.3, 0.035))
+		for k in 18:
+			var a: float = PI + PI * (k + 0.5) / 18.0
+			var p1: Vector2 = c + Vector2(cos(a), sin(a)) * 60.0
+			var p2: Vector2 = c + Vector2(cos(a - 0.05), sin(a - 0.05)) * 230.0
+			var p3: Vector2 = c + Vector2(cos(a + 0.05), sin(a + 0.05)) * 230.0
+			rays.draw_colored_polygon(PackedVector2Array([p1, p2, p3]), Color(1, 0.8, 0.35, 0.06))
+		for star in [[Vector2(-150, 0), 9.0], [Vector2(150, -2), 11.0], [Vector2(-200, 26), 6.0], [Vector2(196, 24), 7.0], [Vector2(-70, -22), 5.0], [Vector2(100, -24), 5.0]]:
+			var at: Vector2 = c + star[0]
+			var r: float = star[1]
+			rays.draw_colored_polygon(PackedVector2Array([at + Vector2(0, -r * 1.6), at + Vector2(r * 0.3, -r * 0.3), at + Vector2(r * 1.6, 0), at + Vector2(r * 0.3, r * 0.3), at + Vector2(0, r * 1.6), at + Vector2(-r * 0.3, r * 0.3), at + Vector2(-r * 1.6, 0), at + Vector2(-r * 0.3, -r * 0.3)]), Color(1, 0.92, 0.6, 0.9)))
+	var big:= UI.make_label(L.t("camp.promote.big"), 48)
+	UI.use_title_font(big)
+	big.add_theme_color_override("font_color", Color(1, 0.82, 0.3))
+	big.add_theme_color_override("font_outline_color", Color(0.35, 0.18, 0.05))
+	big.add_theme_constant_override("outline_size", 10)
+	big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	big.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title_holder.add_child(big)
+	big.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var shine:= big.create_tween().set_loops()
+	shine.tween_property(big, "modulate", Color(1.2, 1.15, 1.0), 0.9).set_trans(Tween.TRANS_SINE)
+	shine.tween_property(big, "modulate", Color.WHITE, 0.9).set_trans(Tween.TRANS_SINE)
+	var line:= HBoxContainer.new()
+	line.alignment = BoxContainer.ALIGNMENT_CENTER
+	line.add_theme_constant_override("separation", 14)
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	head.add_child(line)
+	var from_tier: int = merc.tier - 1
+	var before_job: String = MercTypes.job_name(promotion_backup.get("type_id", ""))
+	var parts: Array = [
+		[MercTypes.shown_name(merc.display_name), Color(0.96, 0.94, 0.88), 25],
+		[before_job, Color(0.96, 0.94, 0.88), 25], ["★".repeat(from_tier), GOLD_COLOR, 22],
+		["→", GOLD_COLOR, 25],
+		[merc.job_name, Color(0.96, 0.94, 0.88), 25], ["★".repeat(merc.tier), GOLD_COLOR, 22],
+		["%d / %d" % [current + 1, total], SUB_COLOR, 20]]
+	for k in parts.size():
+		var part: Array = parts[k]
+		var piece:= UI.make_label(String(part[0]), int(part[2]))
+		piece.add_theme_color_override("font_color", part[1])
+		if k in [0, 1, 4]:
+			UI.use_title_font(piece)
+		piece.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		if k == 1:
+			var gap:= Control.new()
+			gap.custom_minimum_size.x = 8
+			line.add_child(gap)
+		line.add_child(piece)
+	var sub:= UI.make_label(L.t("camp.promote.base_change"), 17)
+	sub.add_theme_color_override("font_color", Color(0.85, 0.72, 0.45))
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	head.add_child(sub)
+	# 「デッキを見る」は右上へ。空いた説明の行はしまう
+	var note_row: Node = note.get_parent()
+	if note_row is Control:
+		for child in note_row.get_children():
+			if child != note and child is Control:
+				child.reparent(title_holder, false)
+				(child as Control).set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+				(child as Control).position = Vector2(title_holder.size.x - 180, 4)
+				var deck: Control = child
+				title_holder.resized.connect(func(): deck.position = Vector2(title_holder.size.x - deck.size.x - 8, 6))
+		(note_row as Control).visible = false
 
 
 func choice_purpose(merc: Merc) -> String:
@@ -7588,6 +7695,9 @@ func _open_choice(merc: Merc, cancellable: bool) -> void:
 
 
 func _fill_path_choice(column: VBoxContainer, path_id: String, inner: float) -> void:
+	if Admin.new_ui():
+		_fill_path_choice_new(column, path_id, inner)
+		return
 	var path: Dictionary = Paths.PATHS[path_id]
 	var path_head:= HBoxContainer.new()
 	path_head.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -7931,6 +8041,87 @@ func _make_hover_card(card: CardData, tier: int, ratio: float) -> Control:
 	small.mouse_exited.connect(_hide_card_zoom)
 	return small
 
+
+
+# 新しい見た目の道の欄：題（大きく）／短い説明／「変わるカード」の線と2枚の札／職の並び（›でつなぐ）
+func _fill_path_choice_new(column: VBoxContainer, path_id: String, inner: float) -> void:
+	var path: Dictionary = Paths.PATHS[path_id]
+	column.add_theme_constant_override("separation", 3)
+	var path_head:= HBoxContainer.new()
+	path_head.alignment = BoxContainer.ALIGNMENT_CENTER
+	path_head.add_theme_constant_override("separation", 10)
+	column.add_child(path_head)
+	var chip:= Paths.chip(path_id, 34)
+	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	path_head.add_child(chip)
+	var path_title:= UI.make_label(Paths.path_name(path_id), 28)
+	UI.use_title_font(path_title)
+	path_title.add_theme_color_override("font_color", Color(0.98, 0.95, 0.88))
+	path_head.add_child(path_title)
+	var text:= UI.make_label(Paths.path_text(path_id).trim_suffix("。"), 15)
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	text.add_theme_color_override("font_color", Color(0.85, 0.82, 0.74))
+	text.custom_minimum_size = Vector2(inner, 0)
+	text.tooltip_text = Paths.base_note(path_id)
+	text.mouse_filter = Control.MOUSE_FILTER_PASS
+	column.add_child(text)
+	# ── 変わるカード ──
+	var rule:= Control.new()
+	rule.custom_minimum_size = Vector2(inner, 24)
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rule.name = "PathBaseNote"
+	var rule_text:= UI.make_label(L.t("camp.promote.changing_cards"), 15)
+	rule_text.add_theme_color_override("font_color", Color(0.85, 0.72, 0.45))
+	rule_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	rule_text.size = Vector2(inner, 24)
+	rule.add_child(rule_text)
+	rule.draw.connect(func():
+		var half: float = inner / 2.0
+		var gap_half: float = 70.0
+		rule.draw_line(Vector2(inner * 0.06, 12), Vector2(half - gap_half, 12), Color(0.85, 0.72, 0.45, 0.6), 1.0)
+		rule.draw_line(Vector2(half + gap_half, 12), Vector2(inner * 0.94, 12), Color(0.85, 0.72, 0.45, 0.6), 1.0))
+	column.add_child(rule)
+	column.add_child(_path_base_cards(path_id, 0.44))
+	var jobs:= HBoxContainer.new()
+	jobs.alignment = BoxContainer.ALIGNMENT_CENTER
+	jobs.add_theme_constant_override("separation", 2)
+	column.add_child(jobs)
+	var count: int = maxi(path["jobs"].size(), 1)
+	var picture_width: float = clampf((inner - 22.0 * (count - 1)) / count, 50.0, 110.0)
+	var k:= 0
+	for job_id in path["jobs"]:
+		if k > 0:
+			var arrow:= UI.make_label("›", 26)
+			arrow.add_theme_color_override("font_color", GOLD_COLOR)
+			arrow.size_flags_vertical = Control.SIZE_SHRINK_END
+			arrow.custom_minimum_size = Vector2(20, 0)
+			arrow.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			jobs.add_child(arrow)
+		k += 1
+		var type: Dictionary = MercTypes.TYPES[job_id]
+		var job_box:= VBoxContainer.new()
+		job_box.add_theme_constant_override("separation", 0)
+		job_box.custom_minimum_size.x = picture_width
+		jobs.add_child(job_box)
+		var picture:= TextureRect.new()
+		picture.texture = load(type["image"])
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		picture.custom_minimum_size = Vector2(picture_width, minf(picture_width, 76.0))
+		picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		job_box.add_child(picture)
+		var job_name:= UI.make_label(MercTypes.job_name(job_id), 15)
+		job_name.custom_minimum_size.x = picture_width
+		job_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		UI.fit_text(job_name, 15, 12)
+		job_name.tooltip_text = MercTypes.job_name(job_id)
+		job_box.add_child(job_name)
+		var job_stars:= UI.make_stars(type["tier"], 15)
+		job_stars.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		if float(job_stars.get_theme_font_size("font_size")) * float(type["tier"]) > picture_width + 10.0:
+			job_stars.add_theme_font_size_override("font_size", int((picture_width + 10.0) / float(type["tier"])))
+		job_box.add_child(job_stars)
 
 
 func _path_base_cards(path_id: String, ratio: float) -> HBoxContainer:
