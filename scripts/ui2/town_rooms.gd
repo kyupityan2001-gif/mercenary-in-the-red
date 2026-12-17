@@ -221,167 +221,283 @@ static func fill_dojo(camp: Control) -> void:
 
 
 # ---------------------------------------------------------------- 鍛冶屋
-# 左：荷物の装備を等級の段で（3つ以上ある段は金の枠）。まん中：金床と材料の丸3つ。右：「鍛え直す」「合わせる」
+# 左：溶かす（いらない装備を選んで地金にする）。右：打つ（格と打ち方を選ぶと候補が3つ。1つ選ぶ）。
+# 選んでいる物は camp のメタに持つ（smith_melt・smith_grade・smith_way・smith_family）
 
 static func fill_smith(camp: Control) -> void:
 	var canvas:= _canvas(camp, "SmithCanvas")
 	var w: float = canvas.custom_minimum_size.x
 	var h: float = canvas.custom_minimum_size.y
-	var keys: Array = SmithyView.picked_keys(camp)
-	var picked: Array = Smithy.entries(keys)
-	var all: Array = Smithy.materials()
+	var party: Array = load("res://scripts/battle.gd").party
+	var half: float = w * 0.5
+	# ── 左：溶かす
+	var melt_head:= OptionsScreen._text(L.t("smithy2.melt_head"), 24, GOLD)
+	UI.use_title_font(melt_head)
+	melt_head.position = Vector2(4, 0)
+	canvas.add_child(melt_head)
+	var melt_sub:= OptionsScreen._text(L.t("smithy2.melt_sub"), 14, DIM)
+	melt_sub.position = Vector2(4, 34)
+	canvas.add_child(melt_sub)
+	var all: Array = Smithy.melt_list(party)
+	var chosen_key: String = String(camp.get_meta("smith_melt", ""))
+	if not all.any(func(one): return one["key"] == chosen_key):
+		chosen_key = ""
 	if all.is_empty():
-		var none:= OptionsScreen._text(L.t("smithy.none"), 17, DIM)
-		none.position = Vector2(10, 10)
+		var none:= OptionsScreen._text(L.t("smithy2.melt_none"), 16, DIM)
+		none.position = Vector2(4, 70)
 		canvas.add_child(none)
-	var y:= 0.0
-	var tile:= 72.0
-	for grade in SmithyView.GRADE_ROWS:
-		var group: Array = all.filter(func(one): return one["grade"] == grade)
-		if group.is_empty():
-			continue
-		var ready: bool = group.size() >= Smithy.NEED
-		var head:= HBoxContainer.new()
-		head.add_theme_constant_override("separation", 20)
-		head.position = Vector2(4, y)
+	var scroll:= ScrollContainer.new()
+	scroll.position = Vector2(0, 62)
+	scroll.size = Vector2(half - 20, h - 62 - 190)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	canvas.add_child(scroll)
+	var flow:= HFlowContainer.new()
+	flow.custom_minimum_size.x = half - 34
+	flow.add_theme_constant_override("h_separation", 8)
+	flow.add_theme_constant_override("v_separation", 8)
+	scroll.add_child(flow)
+	for grade in [Grades.MASTER, Grades.RARE, Grades.FINE, Grades.GOOD, Grades.COMMON]:
+		for one in all.filter(func(x): return x["grade"] == grade):
+			flow.add_child(_melt_tile(camp, one, 64.0, one["key"] == chosen_key))
+	# 選んだ物と「溶かす」
+	var pick_y: float = h - 182
+	if chosen_key != "":
+		var one: Dictionary = all.filter(func(x): return x["key"] == chosen_key)[0]
+		var line:= OptionsScreen._text(L.t("smithy2.melt_pick", { "name": String(one["label"]), "n": Smithy.bullion_of(one["id"]) }), 16, INK)
+		line.position = Vector2(4, pick_y)
+		line.size = Vector2(half - 20, 24)
+		line.clip_text = true
+		canvas.add_child(line)
+		if one["where"] == "merc":
+			var worn:= OptionsScreen._text(L.t("smithy2.melt_worn", { "name": String(one.get("merc_name", "")) }), 14, Color(1, 0.65, 0.5))
+			worn.position = Vector2(4, pick_y + 24)
+			canvas.add_child(worn)
+	var melt_button:= _verb(canvas, L.t("smithy2.melt_button"), func():
+		var gain:= Smithy.melt(String(camp.get_meta("smith_melt", "")), party)
+		if gain > 0:
+			Sfx.play("forge" if ResourceLoader.exists("res://sounds/forge.ogg") else "buy")
+			camp.set_meta("smith_melt", "")
+			camp._refresh_store(), chosen_key != "", Vector2(4, pick_y + 50), 240.0)
+	melt_button.name = "SmithMelt"
+	# ── 右：地金と、打つ
+	var rx: float = half + 20
+	var rw: float = w - rx - 4
+	var bullion_row:= HBoxContainer.new()
+	bullion_row.add_theme_constant_override("separation", 14)
+	bullion_row.position = Vector2(rx, 0)
+	canvas.add_child(bullion_row)
+	var bullion_label:= OptionsScreen._text(L.t("smithy2.bullion", { "n": Run.bullion }), 24, GOLD)
+	UI.use_title_font(bullion_label)
+	bullion_label.name = "SmithBullion"
+	bullion_row.add_child(bullion_label)
+	if Market.in_town() and Run.bullion > 0:
+		var sell:= OptionsScreen._link(L.t("smithy2.sell_one", { "gold": Smithy.BULLION_SELL }), 15, INK, null)
+		OptionsScreen._box(sell, 8)
+		sell.name = "SmithSellBullion"
+		sell.pressed.connect(func():
+			if Smithy.sell_bullion(1) > 0:
+				Sfx.play("buy")
+				camp._refresh_store())
+		bullion_row.add_child(sell)
+	var forge_head:= OptionsScreen._text(L.t("smithy2.forge_head"), 24, GOLD)
+	UI.use_title_font(forge_head)
+	forge_head.position = Vector2(rx, 44)
+	canvas.add_child(forge_head)
+	if Smithy.forged_here():
+		var done:= OptionsScreen._text(L.t("smithy2.block.done_here"), 17, DIM)
+		done.position = Vector2(rx, 84)
+		canvas.add_child(done)
+	else:
+		_forge_panel(camp, canvas, party, rx, 84.0, rw, h)
+	# 鍛冶屋の主人（左下）
+	var bust:= TextureRect.new()
+	bust.texture = load(SMITH)
+	bust.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bust.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	bust.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bust.position = Vector2(half - 250, h - 112)
+	bust.size = Vector2(90, 110)
+	canvas.add_child(bust)
+	var said:= OptionsScreen._text(L.t("camp.quote", { "text": L.t("smithy2.keeper_line") }), 16, INK)
+	said.position = Vector2(half - 150, h - 90)
+	said.size = Vector2(300, 60)
+	said.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	canvas.add_child(said)
+
+
+static func _forge_panel(camp: Control, canvas: Control, party: Array, x: float, y: float, w: float, h: float) -> void:
+	var offers: Array = Smithy.pending.get("offers", [])
+	if not offers.is_empty():
+		# 候補3つ：押すと、それを打つ。「やめる」で地金は減らない
+		var grade: String = Smithy.pending["grade"]
+		var cost:= Smithy.forge_cost(grade, Smithy.pending["family"])
+		var head:= OptionsScreen._text(L.t("smithy2.offers_head", { "n": cost }), 16, INK)
+		head.position = Vector2(x, y)
 		canvas.add_child(head)
-		var grade_label:= OptionsScreen._text(Grades.grade_name(grade), 20, Grades.color(grade))
-		UI.use_title_font(grade_label)
-		head.add_child(grade_label)
-		head.add_child(OptionsScreen._text(L.t("camp.smith.ready") if ready else "%d / %d" % [group.size(), Smithy.NEED], 17, GOLD if ready else DIM))
-		y += 32
-		var x:= 4.0
-		for one in group:
-			if x + tile > w * 0.5:
-				x = 4.0
-				y += tile + 10
-			var chosen: bool = one["key"] in keys
-			var cell:= _smith_tile(camp, one, tile, ready, chosen)
-			cell.position = Vector2(x, y)
-			canvas.add_child(cell)
-			x += tile + 12
-		y += tile + 18
-	# まん中：金床と丸3つ
-	var mid: float = w * 0.62
-	var anvil:= TextureRect.new()
-	anvil.texture = load("res://images/icons/master_anvil.png")
-	anvil.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	anvil.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	anvil.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	anvil.position = Vector2(mid - 90, 40)
-	anvil.size = Vector2(180, 150)
-	canvas.add_child(anvil)
-	for k in Smithy.NEED:
-		var c:= Vector2(mid - 110 + k * 110, 250)
-		var ring:= Control.new()
-		ring.position = c - Vector2(42, 42)
-		ring.size = Vector2(84, 84)
-		var filled: bool = k < picked.size()
-		ring.draw.connect(func():
-			ring.draw_circle(Vector2(42, 42), 40, Color(0.08, 0.06, 0.05, 0.85))
-			ring.draw_arc(Vector2(42, 42), 40, 0, TAU, 40, GOLD if filled else Color(INK.r, INK.g, INK.b, 0.35), 2.5, true))
-		canvas.add_child(ring)
-		if filled:
-			var one: Dictionary = picked[k]
-			var icon:= TextureRect.new()
-			icon.texture = Equipment.icon(one["id"])
-			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			icon.position = Vector2(14, 14)
-			icon.size = Vector2(56, 56)
-			icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			ring.add_child(icon)
-			ring.mouse_filter = Control.MOUSE_FILTER_STOP
-			ring.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-			ring.tooltip_text = Equipment.item_name(one["id"])
-			var key: String = one["key"]
-			ring.gui_input.connect(func(event: InputEvent):
-				if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-					SmithyView.toggle(camp, key))
-	# 鍛冶屋の主人（金床の下）
-	var smith_bust:= TextureRect.new()
-	smith_bust.texture = load(SMITH)
-	smith_bust.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	smith_bust.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	smith_bust.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	smith_bust.position = Vector2(mid - 230, h - 120)
-	smith_bust.size = Vector2(100, 118)
-	canvas.add_child(smith_bust)
-	var smith_who:= OptionsScreen._text(L.t("camp.smith.keeper"), 15, DIM)
-	smith_who.position = Vector2(mid - 120, h - 108)
-	canvas.add_child(smith_who)
-	var smith_said:= OptionsScreen._text(L.t("camp.quote", { "text": L.t("camp.smith.keeper_line") }), 17, INK)
-	smith_said.position = Vector2(mid - 120, h - 84)
-	smith_said.size = Vector2(minf(w * 0.4, 520), 60)
-	smith_said.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	canvas.add_child(smith_said)
-	var count:= OptionsScreen._text("%d / %d" % [picked.size(), Smithy.NEED], 22, GOLD if picked.size() >= Smithy.NEED else INK)
-	count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	count.position = Vector2(mid - 60, 300)
-	count.size = Vector2(120, 30)
-	canvas.add_child(count)
-	# 右：2つの仕方
-	var family: String = SmithyView.chosen_family(camp, picked)
-	var bx: float = w - 300.0
-	var by:= 60.0
-	for mode in Smithy.MODES:
-		var reason: String = Smithy.block_reason(mode, keys, load("res://scripts/battle.gd").party, family if mode == Smithy.REFORGE else "")
-		var ok: bool = reason == ""
-		var button:= _verb(canvas, L.t("smithy.%s.button" % mode), SmithyView.ask.bind(camp, mode), ok, Vector2(bx, by))
-		button.name = "Smith_" + mode
-		if ok:
-			button.add_theme_color_override("font_color", GOLD)
-			var lit: Control = button.get_parent()
-			lit.draw.connect(func(): lit.draw_rect(Rect2(0, 4, 280, 54), Color(1, 0.78, 0.3, 0.16)))
-		button.tooltip_text = (Smithy.plan_line(mode, keys, load("res://scripts/battle.gd").party, family) + "\n" if picked.size() >= Smithy.NEED else "") + L.t("smithy.%s.sub" % mode) + ("\n" + reason if reason != "" and picked.size() >= Smithy.NEED else "")
-		var sub:= OptionsScreen._text(L.t("camp.smith.%s_line" % mode), 15, DIM)
-		sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		sub.position = Vector2(bx, by + 66)
-		sub.size = Vector2(280, 22)
-		canvas.add_child(sub)
-		by += 130
-	# 武器と防具がまざった時だけ：鍛え直す種類を選ぶ
-	var counts: Dictionary = Smithy.family_counts(picked)
-	if picked.size() >= Smithy.NEED and counts.size() > 1:
-		var row:= HBoxContainer.new()
-		row.add_theme_constant_override("separation", 10)
-		row.position = Vector2(bx, by)
-		canvas.add_child(row)
-		for one_family in counts:
-			var pick:= OptionsScreen._link(L.t("smithy.family_button", { "family": Smithy.family_name(one_family), "n": counts[one_family] }), 14, GOLD if one_family == family else INK, null)
-			OptionsScreen._box(pick, 8)
-			pick.pressed.connect(SmithyView.pick_family.bind(camp, one_family))
-			row.add_child(pick)
+		var cell_w: float = minf((w - 20) / 3.0, 200.0)
+		for i in offers.size():
+			var id: String = offers[i]
+			var card:= _offer_card(id, cell_w)
+			card.position = Vector2(x + i * (cell_w + 10), y + 30)
+			canvas.add_child(card)
+			var take:= OptionsScreen._link(L.t("smithy2.take"), 18, GOLD, null)
+			OptionsScreen._box(take, 8)
+			take.name = "SmithTake_%d" % i
+			take.custom_minimum_size = Vector2(cell_w, 40)
+			take.alignment = HORIZONTAL_ALIGNMENT_CENTER
+			take.position = Vector2(x + i * (cell_w + 10), y + 30 + 210)
+			take.pressed.connect(func():
+				if Smithy.take(id):
+					Sfx.play("forge" if ResourceLoader.exists("res://sounds/forge.ogg") else "buy")
+					camp._refresh_store())
+			canvas.add_child(take)
+		var stop:= OptionsScreen._link(L.t("smithy2.cancel"), 16, DIM, null)
+		OptionsScreen._box(stop, 8)
+		stop.name = "SmithCancel"
+		stop.position = Vector2(x, y + 30 + 260)
+		stop.pressed.connect(func():
+			Smithy.cancel()
+			camp._refresh_store())
+		canvas.add_child(stop)
+		return
+	# 1. 格を選ぶ
+	var grade_now: String = String(camp.get_meta("smith_grade", Grades.COMMON))
+	var step1:= OptionsScreen._text(L.t("smithy2.step_grade"), 15, DIM)
+	step1.position = Vector2(x, y)
+	canvas.add_child(step1)
+	var grades_row:= HBoxContainer.new()
+	grades_row.add_theme_constant_override("separation", 6)
+	grades_row.position = Vector2(x, y + 24)
+	canvas.add_child(grades_row)
+	for grade in Smithy.FORGE_GRADES:
+		var pick:= OptionsScreen._link(Grades.grade_name(grade), 16, Grades.color(grade) if grade == grade_now else DIM, null)
+		OptionsScreen._box(pick, 8)
+		pick.name = "SmithGrade_" + grade
+		if grade == grade_now:
+			pick.add_theme_color_override("font_color", Grades.color(grade).lightened(0.2))
+		pick.pressed.connect(func():
+			camp.set_meta("smith_grade", grade)
+			camp.set_meta("smith_family", "")
+			camp._refresh_store())
+		grades_row.add_child(pick)
+	# 2. 打ち方：ランダム／系統を選ぶ
+	var step2:= OptionsScreen._text(L.t("smithy2.step_way"), 15, DIM)
+	step2.position = Vector2(x, y + 76)
+	canvas.add_child(step2)
+	var random_reason:= Smithy.forge_block(grade_now, "", party)
+	var random_button:= _verb(canvas, L.t("smithy2.way_random", { "n": Smithy.forge_cost(grade_now, "") }), func():
+		Smithy.offer(grade_now, "", party)
+		Sfx.play("tab")
+		camp._refresh_store(), random_reason == "", Vector2(x, y + 98), minf(w, 420.0))
+	random_button.name = "SmithRandom"
+	random_button.add_theme_font_size_override("font_size", 20)
+	random_button.tooltip_text = random_reason if random_reason != "" else L.t("smithy2.way_random_tip")
+	var family_cost:= Smithy.forge_cost(grade_now, "weapon")
+	var fam_head:= OptionsScreen._text(L.t("smithy2.way_family", { "n": family_cost }), 17, INK if Run.bullion >= family_cost else DIM)
+	fam_head.position = Vector2(x, y + 172)
+	canvas.add_child(fam_head)
+	var fam_flow:= HFlowContainer.new()
+	fam_flow.add_theme_constant_override("h_separation", 6)
+	fam_flow.add_theme_constant_override("v_separation", 6)
+	fam_flow.position = Vector2(x, y + 200)
+	fam_flow.size = Vector2(w, 90)
+	canvas.add_child(fam_flow)
+	for family in Smithy.forge_families(grade_now, party):
+		var reason:= Smithy.forge_block(grade_now, family, party)
+		var pick:= OptionsScreen._link(Smithy.family_name(family), 15, INK if reason == "" else DIM, null)
+		OptionsScreen._box(pick, 8)
+		pick.name = "SmithFamily_" + family
+		pick.disabled = reason != ""
+		pick.tooltip_text = reason
+		pick.pressed.connect(func():
+			Smithy.offer(grade_now, family, party)
+			Sfx.play("tab")
+			camp._refresh_store())
+		fam_flow.add_child(pick)
 
 
-static func _smith_tile(camp: Control, one: Dictionary, size: float, ready: bool, chosen: bool) -> Control:
+static func _melt_tile(camp: Control, one: Dictionary, size: float, chosen: bool) -> Control:
 	var cell:= Control.new()
-	cell.size = Vector2(size, size)
+	cell.custom_minimum_size = Vector2(size, size)
 	cell.mouse_filter = Control.MOUSE_FILTER_STOP
 	cell.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	cell.tooltip_text = Equipment.item_name(one["id"]) + "\n" + Equipment.describe(one["id"]) + ("\n" + L.t("camp.shop.worn_by", { "name": String(one.get("merc_name", "")) }) if one.get("where", "") != "stash" and String(one.get("merc_name", "")) != "" else "")
+	cell.tooltip_text = "%s（%s）\n%s\n%s" % [String(one["label"]), Grades.grade_name(one["grade"]), Equipment.describe(one["id"]), L.t("smithy2.melt_gain", { "n": Smithy.bullion_of(one["id"]) })]
+	var color: Color = Grades.color(one["grade"])
 	cell.draw.connect(func():
 		var box:= StyleBoxFlat.new()
 		box.bg_color = Color(0.1, 0.09, 0.1, 0.9)
-		box.border_color = GOLD if ready else Color(0.5, 0.5, 0.55)
-		box.set_border_width_all(2)
+		box.border_color = GOLD if chosen else color.darkened(0.2)
+		box.set_border_width_all(3 if chosen else 2)
 		box.set_corner_radius_all(6)
-		if ready:
-			box.shadow_color = Color(1, 0.8, 0.3, 0.35)
+		if chosen:
+			box.shadow_color = Color(1, 0.8, 0.3, 0.45)
 			box.shadow_size = 6
 		cell.draw_style_box(box, Rect2(Vector2.ZERO, cell.size)))
 	var icon:= TextureRect.new()
 	icon.texture = Equipment.icon(one["id"])
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.position = Vector2(8, 8)
-	icon.size = Vector2(size - 16, size - 16)
+	icon.position = Vector2(8, 6)
+	icon.size = Vector2(size - 16, size - 20)
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if chosen:
-		icon.modulate = Color(0.4, 0.4, 0.4)
 	cell.add_child(icon)
+	var gain:= OptionsScreen._text("+%d" % Smithy.bullion_of(one["id"]), 12, GOLD)
+	gain.position = Vector2(size - 26, size - 18)
+	gain.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cell.add_child(gain)
+	if one["where"] == "merc":
+		var worn:= OptionsScreen._text("●", 11, Color(1, 0.6, 0.45))
+		worn.position = Vector2(4, size - 18)
+		worn.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cell.add_child(worn)
 	var key: String = one["key"]
 	cell.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			SmithyView.toggle(camp, key))
+			camp.set_meta("smith_melt", "" if chosen else key)
+			Sfx.play("toggle_on")
+			camp._refresh_store())
 	return cell
+
+
+# 打つ候補の札：絵・名前・格・効果
+static func _offer_card(id: String, width: float) -> Control:
+	var card:= PanelContainer.new()
+	card.custom_minimum_size = Vector2(width, 200)
+	card.size = Vector2(width, 200)
+	var box:= StyleBoxFlat.new()
+	box.bg_color = Color(0.1, 0.085, 0.07, 0.95)
+	box.border_color = Grades.color(Grades.of_item(id))
+	box.set_border_width_all(2)
+	box.set_corner_radius_all(6)
+	box.set_content_margin_all(6)
+	card.add_theme_stylebox_override("panel", box)
+	card.tooltip_text = Equipment.item_name(id) + "\n" + Equipment.describe(id)
+	var column:= VBoxContainer.new()
+	column.add_theme_constant_override("separation", 2)
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(column)
+	var icon:= TextureRect.new()
+	icon.texture = Equipment.icon(id)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2(0, 56)
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(icon)
+	var name_label:= OptionsScreen._text(Equipment.item_name(id), 16, Grades.color(Grades.of_item(id)).lightened(0.25))
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.clip_text = true
+	column.add_child(name_label)
+	var fam:= OptionsScreen._text("%s　%s" % [Grades.grade_name(Grades.of_item(id)), Smithy.family_name(Smithy.family_of(id))], 12, DIM)
+	fam.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	column.add_child(fam)
+	var effect:= RichTextLabel.new()
+	effect.bbcode_enabled = true
+	effect.fit_content = true
+	effect.scroll_active = false
+	effect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	effect.add_theme_font_size_override("normal_font_size", 12)
+	effect.custom_minimum_size = Vector2(width - 12, 0)
+	var lines: PackedStringArray = Equipment.describe(id).split("\n")
+	effect.text = ShopView.stat_icons("\n".join(lines.slice(0, 4)), 13)
+	column.add_child(effect)
+	return card

@@ -7,7 +7,7 @@ run.expense_kinds.smith,"鍛冶屋",Smithy
 heir.state.forged,"鍛冶屋で打ち直した",Reforged at the smithy
 smithy.preview,"鍛冶屋: 使える組 {n}",Smithy: {n} usable sets
 smithy.rest_notice,"鍛冶屋が開いている（いらない装備 3つを、別の装備 1つに）",The smithy is open (turn 3 unwanted pieces of gear into 1 other piece)
-smithy.intro,"同じ等級のいらない装備を 3つ選ぶ。鍛え直すと選んだ種類の同じ等級、合わせると 1つ上の等級の装備が 1つできる。中身はくじ。","Choose 3 unwanted pieces of gear of the same grade. Reforge for 1 piece of the chosen type at the same grade, or combine for 1 piece one grade higher. The result is random."
+smithy.intro,いらない装備を溶かすと地金になる。地金で、新しい装備を打てる（町に1度）。,"Choose 3 unwanted pieces of gear of the same grade. Reforge for 1 piece of the chosen type at the same grade, or combine for 1 piece one grade higher. The result is random."
 smithy.list_head,"材料にできる装備（荷物 {stash}・身に付けている {worn}）",Gear usable as material (stash {stash} · equipped {worn})
 smithy.none,"材料にできる装備が無い。逸品・遺物・専用の物は使えない。","No gear usable as material. Masterpieces, Relics and signature items can't be used."
 smithy.group,"{grade}の{slot}　{n}つ",{grade} {slot}  ×{n}

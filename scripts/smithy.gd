@@ -145,12 +145,9 @@ static func grade_counts(party: Array = Battle.party) -> Dictionary:
 
 
 
+# 鍛冶屋で何か打てるか（地金があり、この町ではまだ打っていない）。打てるなら 1
 static func sets(party: Array = Battle.party) -> int:
-	var total:= 0
-	var counts:= grade_counts(party)
-	for grade in counts:
-		total += int(counts[grade]) / NEED
-	return total
+	return 1 if Run.bullion >= 1 and not forged_here() else 0
 
 
 
@@ -359,4 +356,204 @@ static func forge(mode: String, keys: Array, party: Array = Battle.party, family
 
 static func preview_line(party: Array = Battle.party) -> String:
 	var count:= sets(party)
-	return L.t("smithy.preview", { "n": count }) if count > 0 else ""
+	return L.t("smithy2.preview", { "n": Run.bullion }) if count > 0 else ""
+
+
+
+# ================================================================ 溶かして打つ（新しい鍛冶屋）
+# 溶かす：いらない装備を 1つ溶かすと地金になる（無料・何回でも）。遺物と専用の物は溶かせない。
+# 打つ：格と打ち方（ランダム／系統を選ぶ）を選ぶと候補が 3つ出て、1つ選ぶ。町 1回につき 1度だけ。
+# 選ばずにやめれば、地金は減らず、打った回数にも数えない。
+
+const BULLION_FROM:= { Grades.COMMON: 1, Grades.GOOD: 2, Grades.FINE: 4, Grades.RARE: 8, Grades.MASTER: 16 }
+const COST_RANDOM:= { Grades.COMMON: 1, Grades.GOOD: 2, Grades.FINE: 4, Grades.RARE: 8, Grades.MASTER: 16 }
+const COST_FAMILY:= { Grades.COMMON: 2, Grades.GOOD: 4, Grades.FINE: 8, Grades.RARE: 12, Grades.MASTER: 20 }
+const FORGE_GRADES:= [Grades.COMMON, Grades.GOOD, Grades.FINE, Grades.RARE, Grades.MASTER]
+const BULLION_SELL:= 8
+const OFFERS:= 3
+
+# いま見せている候補（打つのを決めるまで地金は減らない）
+static var pending: Dictionary = {}
+
+
+static func meltable(id: String) -> bool:
+	if not Equipment.ITEMS.has(id) or Equipment.ITEMS[id].get("unique", false):
+		return false
+	return BULLION_FROM.has(Grades.of_item(id))
+
+
+static func bullion_of(id: String) -> int:
+	return int(BULLION_FROM.get(Grades.of_item(id), 0))
+
+
+# 溶かせる物の一覧（荷物と、傭兵が身に付けている物）
+static func melt_list(party: Array = Battle.party) -> Array:
+	var list: Array = []
+	for i in Run.stash.size():
+		var id: String = Run.stash[i]
+		if not meltable(id):
+			continue
+		var heir:= Heirlooms.stash_index(i)
+		list.append({ "key": "s%d" % i, "id": id, "grade": Grades.of_item(id), "slot": Equipment.ITEMS[id]["slot"], "where": "stash", "index": i, "merc": null,
+			"label": Heirlooms.name_of(heir) if heir >= 0 else Equipment.item_name(id), "heir": heir >= 0 })
+	for m in party.size():
+		var merc: Merc = party[m]
+		if merc == null or merc.escort or merc.is_dead():
+			continue
+		for slot in Equipment.SLOTS:
+			var id:= merc.slot_item(slot)
+			if id == "" or merc.gear_locked(slot) or not meltable(id):
+				continue
+			var heir:= Heirlooms.of_merc(merc, slot)
+			list.append({ "key": "m%d:%s" % [m, slot], "id": id, "grade": Grades.of_item(id), "slot": slot, "where": "merc", "index": -1, "merc": merc,
+				"merc_name": MercTypes.shown_name(merc.display_name), "label": Heirlooms.merc_label(merc, slot), "heir": heir >= 0 })
+	return list
+
+
+# 1つ溶かす。出た地金の数を返す（溶かせなければ 0）
+static func melt(key: String, party: Array = Battle.party) -> int:
+	if not open_here():
+		return 0
+	var one: Dictionary = {}
+	for entry_one in melt_list(party):
+		if entry_one["key"] == key:
+			one = entry_one
+			break
+	if one.is_empty():
+		return 0
+	var gain:= bullion_of(one["id"])
+	if one["where"] == "merc":
+		var merc: Merc = one["merc"]
+		var heir:= Heirlooms.of_merc(merc, one["slot"])
+		if heir >= 0:
+			Run.heirlooms[heir]["state"] = HEIR_FORGED
+		merc.set_heir(one["slot"], -1)
+		merc.unequip(one["slot"])
+	else:
+		var i: int = one["index"]
+		var heir:= Heirlooms.stash_index(i)
+		if heir >= 0:
+			Run.heirlooms[heir]["state"] = HEIR_FORGED
+		Repair.stash_take(i)
+		Run.stash.remove_at(i)
+	Run.bullion += gain
+	pending = {}
+	return gain
+
+
+# この町（休息地）の印。1度打ったら、ここではもう打てない
+static func place_key() -> String:
+	if rest_open():
+		return "rest:%d" % Run.endless_wave
+	return "%d:%s" % [Run.act, str(Run.map_pos)]
+
+
+static func forged_here() -> bool:
+	return Run.smith_forged != "" and Run.smith_forged == place_key()
+
+
+static func forge_cost(grade: String, family: String = "") -> int:
+	return int((COST_FAMILY if family != "" else COST_RANDOM).get(grade, 0))
+
+
+# その格・系統で打てる物（団のだれかが身に付けられる物だけ）
+static func forge_pool(grade: String, family: String = "", party: Array = Battle.party) -> Array:
+	if grade == Grades.MASTER:
+		var held: Array = Run.stash.duplicate()
+		for merc in party:
+			if merc != null:
+				held.append_array(merc.gear())
+		return Equipment.masterworks().filter(func(id): return id not in held and Equipment.party_can_wear(id, party) and (family == "" or family_of(id) == family))
+	var unlocked: Array = Records.unlocked_relics()
+	var found: Array = []
+	for id in Equipment.ITEMS:
+		var item: Dictionary = Equipment.ITEMS[id]
+		if item.get("unique", false) or item["quality"] == Equipment.MASTERWORK or Grades.of_item(id) != grade:
+			continue
+		if family != "" and family_of(id) != family:
+			continue
+		if not Equipment.circulates(id) or Equipment.line_closed(id):
+			continue
+		if item["quality"] == Equipment.RELIC and id not in unlocked:
+			continue
+		if not Equipment.party_can_wear(id, party):
+			continue
+		found.append(id)
+	return found
+
+
+# 系統を選ぶときに出す系統（その格で 1つでも打てる物がある系統）
+static func forge_families(grade: String, party: Array = Battle.party) -> Array:
+	var all:= forge_pool(grade, "", party)
+	var list: Array = []
+	for slot in [Equipment.WEAPON, Equipment.ARMOR]:
+		for family in FAMILIES[slot]:
+			if all.any(func(id): return family_of(id) == family):
+				list.append(family)
+	return list
+
+
+static func forge_block(grade: String, family: String = "", party: Array = Battle.party) -> String:
+	if not open_here():
+		return L.t("smithy.block.closed")
+	if forged_here():
+		return L.t("smithy2.block.done_here")
+	if Run.bullion < forge_cost(grade, family):
+		return L.t("smithy2.block.bullion", { "n": forge_cost(grade, family) })
+	if forge_pool(grade, family, party).is_empty():
+		return L.t("smithy2.block.no_pool")
+	return ""
+
+
+# 候補を 3つ出す（ランダムは、なるべく違う系統から）。地金はまだ減らない
+static func offer(grade: String, family: String = "", party: Array = Battle.party) -> Array:
+	if forge_block(grade, family, party) != "":
+		return []
+	var pool_list:= forge_pool(grade, family, party)
+	pool_list.shuffle()
+	var picks: Array = []
+	if family == "":
+		var used_families: Array = []
+		for id in pool_list:
+			if picks.size() >= OFFERS:
+				break
+			if family_of(id) in used_families:
+				continue
+			used_families.append(family_of(id))
+			picks.append(id)
+	for id in pool_list:
+		if picks.size() >= OFFERS:
+			break
+		if id not in picks:
+			picks.append(id)
+	pending = { "grade": grade, "family": family, "offers": picks }
+	return picks
+
+
+# 候補から 1つ選んで打つ。地金を払い、この町ではもう打てない
+static func take(id: String) -> bool:
+	if pending.is_empty() or id not in pending.get("offers", []):
+		return false
+	var cost:= forge_cost(pending["grade"], pending["family"])
+	if Run.bullion < cost or forged_here():
+		return false
+	Run.bullion -= cost
+	Run.smith_forged = place_key()
+	Run.stash.append(id)
+	Records.note_relic(id)
+	pending = {}
+	return true
+
+
+static func cancel() -> void:
+	pending = {}
+
+
+# 地金を店で売る（1つ 8）
+static func sell_bullion(n: int = 1) -> int:
+	n = mini(n, Run.bullion)
+	if n <= 0 or not Market.in_town():
+		return 0
+	Run.bullion -= n
+	Run.earn("goods", n * BULLION_SELL)
+	return n * BULLION_SELL
