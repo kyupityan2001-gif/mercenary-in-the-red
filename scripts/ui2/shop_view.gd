@@ -158,7 +158,9 @@ static func _list_row(entry: Dictionary, width: float, show: Callable) -> Contro
 	# 何の品かは、横の［工兵］［短剣］［軽］などの札で分かる（武器・鎧の札は出さない）
 	var x:= 52.0
 	var badge_text: String = ""
-	var name_label:= OptionsScreen._text(String(entry["name"]), 17, grade_color.lightened(0.15))
+	# 格の色を明るくして、暗い板の上でも読みやすく
+	var name_color: Color = grade_color.lightened(0.5) if grade_color.get_luminance() < 0.75 else grade_color
+	var name_label:= OptionsScreen._text(String(entry["name"]), 17, name_color)
 	name_label.clip_text = true
 	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	name_label.position = Vector2(x, 13)
@@ -179,6 +181,10 @@ static func _list_row(entry: Dictionary, width: float, show: Callable) -> Contro
 		var clean: String = piece.strip_edges()
 		if clean != "" and not parts.has(clean) and not parts.any(func(seen): return seen.contains(clean)):
 			parts.append(clean)
+	# 「団に、この武器を持てる人がいない」は、色を変えて短く
+	var nobody_line: String = L.t("item.wield.party_none")
+	var nobody: bool = parts.has(nobody_line)
+	parts.erase(nobody_line)
 	var body: String = "　".join(PackedStringArray(parts))
 	var tag_prefix: String = String(entry.get("tag", "")).strip_edges()
 	if tag_prefix != "" and body.begins_with(tag_prefix):
@@ -190,6 +196,8 @@ static func _list_row(entry: Dictionary, width: float, show: Callable) -> Contro
 	elif text == "":
 		text = body
 	var price_w:= 96.0
+	if nobody:
+		text += ("　" if text != "" else "") + "[color=#ff8a66]" + L.t("camp.shop.nobody_short") + "[/color]"
 	var effect_w: float = width - x - price_w - 8
 	# 1行に収まらなければ字を小さくして2行（それでも長ければ、さらに小さく）
 	var plain_len: int = RegEx.create_from_string("\\[[^\\]]*\\]").sub(text, "", true).length()
