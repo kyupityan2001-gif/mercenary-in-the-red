@@ -30,7 +30,7 @@ func _build_ui() -> void:
 	back.color = Color("#2a1a12")
 	add_child(back)
 	back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	UI2.full_picture(self, ART + "journal_book.png")
+	UI2.full_picture(self, ART + "journal_book_worn.png")
 
 	# 上の帯：ほかの画面と同じ、いつも出ている帯（所持金・日当・HP・地図・デッキ・団・歯車・備品）
 	top_header = TopHeader.attach(self, self, "event", hover_sound)

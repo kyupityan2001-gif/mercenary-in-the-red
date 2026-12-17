@@ -129,6 +129,29 @@ static func _tile(entry: Dictionary, step: float, shelf_h: float, show: Callable
 			glow.draw_circle(Vector2(step / 2, shelf_h * 0.46 - art_size / 2), art_size * 0.75 - k * 6, Color(1, 0.8, 0.35, 0.07)))
 	tile.add_child(glow)
 	tile.set_meta("glow", glow)
+	# 格の色で囲った四角いアイコン枠（背景の色でもレア度が分かる）
+	var grade_color: Color = entry["color"]
+	var box_size: float = art_size + 14.0
+	var box:= Panel.new()
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.position = Vector2(step / 2 - box_size / 2, shelf_h * 0.46 - art_size - 2 - 7)
+	box.size = Vector2(box_size, box_size)
+	var box_style:= StyleBoxFlat.new()
+	box_style.bg_color = Color(grade_color.darkened(0.55), 0.92)
+	box_style.border_color = grade_color.darkened(0.1)
+	box_style.set_border_width_all(3)
+	box_style.set_corner_radius_all(8)
+	box_style.shadow_color = Color(0, 0, 0, 0.45)
+	box_style.shadow_size = 4
+	box_style.shadow_offset = Vector2(0, 3)
+	box.add_theme_stylebox_override("panel", box_style)
+	tile.add_child(box)
+	var shine:= Control.new()
+	shine.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shine.size = box.size
+	shine.draw.connect(func():
+		shine.draw_rect(Rect2(5, 5, box_size - 10, box_size * 0.38), Color(1, 1, 1, 0.07)))
+	box.add_child(shine)
 	var art: Control = entry["art"].call(int(art_size))
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	art.position = Vector2(step / 2 - art_size / 2, shelf_h * 0.46 - art_size - 2)
@@ -166,7 +189,7 @@ static func _tile(entry: Dictionary, step: float, shelf_h: float, show: Callable
 	if String(entry.get("worn_by", "")) != "":
 		var by:= OptionsScreen._text(String(entry["worn_by"]), 12, DIM)
 		by.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		by.position = Vector2(0, shelf_h * 0.46 - art_size - 20)
+		by.position = Vector2(0, shelf_h * 0.46 - art_size - 28)
 		by.size = Vector2(step, 16)
 		tile.add_child(by)
 	if not entry["can"]:
