@@ -73,7 +73,11 @@ static func point_at(host: Control, target: Control, text: String = "") -> Contr
 		mark.global_position = r.position - Vector2(8, 8)
 		mark.size = r.size + Vector2(16, 16)
 		label.size = Vector2(300, 26)
-		label.position = Vector2(-310, mark.size.y / 2 - 13)
+		# 下の方のボタンは、上に書く（ほかの物に重ならないように）。それ以外は左に
+		if r.position.y > mark.get_viewport_rect().size.y * 0.7:
+			label.position = Vector2(mark.size.x - 300, -32)
+		else:
+			label.position = Vector2(-310, mark.size.y / 2 - 13)
 		mark.queue_redraw()
 	follow.call()
 	mark.draw.connect(func():
