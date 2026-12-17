@@ -119,7 +119,7 @@ static func _tile(entry: Dictionary, step: float, shelf_h: float, show: Callable
 	tile.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	tile.tooltip_text = String(entry["name"])
 	tile.set_meta("key", entry["key"])
-	var art_size: float = clampf(shelf_h * 0.36, 40.0, 72.0)
+	var art_size: float = clampf(shelf_h * 0.42, 40.0, 84.0)
 	var glow:= Control.new()
 	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	glow.visible = false
@@ -187,9 +187,24 @@ static func _fill_info(camp: Control, panel: Control, entry: Dictionary) -> void
 	for child in panel.get_children():
 		panel.remove_child(child)
 		child.queue_free()
+	var toggle:= HBoxContainer.new()
+	toggle.add_theme_constant_override("separation", 36)
+	panel.add_child(toggle)
+	for side in [["buy", "camp.store.buy"], ["sell", "camp.store.sell"]]:
+		var to: String = side[0]
+		var pick:= OptionsScreen._link(L.t(String(side[1])), 24, INK, null)
+		pick.name = "Shop_" + to
+		UI.use_title_font(pick)
+		OptionsScreen._mark(pick, camp.store_tab == to)
+		pick.pressed.connect(func():
+			Sfx.play("tab")
+			camp.store_tab = to
+			camp._refresh_store())
+		toggle.add_child(pick)
 	var column:= VBoxContainer.new()
 	column.add_theme_constant_override("separation", 6)
-	column.size = Vector2(PANEL_W, panel.size.y - 80)
+	column.position = Vector2(0, 60)
+	column.size = Vector2(PANEL_W, panel.size.y - 140)
 	panel.add_child(column)
 	var title:= OptionsScreen._text(String(entry["name"]), 26, entry["color"])
 	UI.use_title_font(title)
@@ -199,7 +214,7 @@ static func _fill_info(camp: Control, panel: Control, entry: Dictionary) -> void
 	if String(entry.get("kind_line", "")) != "":
 		column.add_child(OptionsScreen._text(String(entry["kind_line"]), 16, DIM))
 	if String(entry.get("power", "")) != "":
-		var power:= Icons.rich_label(String(entry["power"]), 20, INK, false)
+		var power:= _rich(String(entry["power"]), 22, INK)
 		power.custom_minimum_size = Vector2(PANEL_W, 28)
 		column.add_child(power)
 	var text:= Icons.rich_label(String(entry["text"]), 16, INK, false)
@@ -222,9 +237,18 @@ static func _fill_info(camp: Control, panel: Control, entry: Dictionary) -> void
 		line.draw.connect(func(): line.draw_line(Vector2(0, 4), Vector2(PANEL_W, 4), GOLD_LINE, 1.0))
 		column.add_child(line)
 		for row in who.slice(0, 5):
-			var label:= Icons.rich_label(String(row[0]), 15, row[1], false)
-			label.custom_minimum_size = Vector2(PANEL_W, 22)
-			column.add_child(label)
+			var row_text: String = String(row[0])
+			var who_row:= HBoxContainer.new()
+			who_row.custom_minimum_size = Vector2(PANEL_W, 24)
+			column.add_child(who_row)
+			var parts: PackedStringArray = row_text.split("　", false, 1)
+			var who_name:= OptionsScreen._text(parts[0], 17, INK if row[1] != DIM else DIM)
+			who_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			who_row.add_child(who_name)
+			if parts.size() > 1:
+				var value:= _rich("[right]%s[/right]" % _armor_icons(parts[1]), 17, row[1])
+				value.custom_minimum_size.x = 150
+				who_row.add_child(value)
 	# 下：「買う 値段」（金の線ではさむ）
 	var box:= Control.new()
 	box.position = Vector2(0, panel.size.y - 66)
@@ -260,6 +284,16 @@ static func _fill_info(camp: Control, panel: Control, entry: Dictionary) -> void
 static func _chip_art(maker: Callable) -> Callable:
 	return func(size: int) -> Control:
 		var made: Control = maker.call(size)
+		# 枠なしで絵だけ（見本どおり）
+		var pic = made.get("picture")
+		if pic is Texture2D:
+			made.queue_free()
+			var art:= TextureRect.new()
+			art.texture = pic
+			art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			art.size = Vector2(size, size)
+			return art
 		made.custom_minimum_size = Vector2(size, size)
 		made.size = Vector2(size, size)
 		return made
@@ -324,7 +358,8 @@ static func _shelves(camp: Control) -> Array:
 				gear.append(entry)
 			elif kind == Market.FITTING:
 				entry["art"] = _chip_art(func(size: int): return Fittings.chip(id, size))
-				entry["tag"] = L.t("camp.shop.tag_fitting")
+				var fit_kind: String = str(Fittings.FITTINGS.get(id, {}).get("kind", ""))
+				entry["tag"] = L.t("camp.shop.fit_attack") if fit_kind == Fittings.ATTACK else (L.t("camp.shop.fit_block") if fit_kind == Fittings.BLOCK else L.t("camp.shop.tag_fitting"))
 				entry["kind_line"] = Grades.grade_name(grade) + "　" + L.t("camp.shop.tag_fitting")
 				entry["buy"] = func(): camp._buy_in_store(kind_name, index)
 				fits.append(entry)
@@ -523,3 +558,22 @@ static func _sell_shelves(camp: Control) -> Array:
 					Pouch.sell(index)
 					after.call(), L.t("camp.shop.tag_pouch")))
 	return [gear, fits, misc]
+
+
+static func _rich(text: String, size: int, color: Color) -> RichTextLabel:
+	var label:= RichTextLabel.new()
+	label.bbcode_enabled = true
+	label.fit_content = true
+	label.scroll_active = false
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_font_size_override("normal_font_size", size)
+	label.add_theme_color_override("default_color", color)
+	label.text = text
+	return label
+
+
+# 「装甲 12」「装甲12」を装甲の印＋数字に
+static func _armor_icons(text: String) -> String:
+	var word: String = L.t("camp.stat.armor")
+	return text.replace(word + " ", "[img=18]%s[/img]" % Icons.texture("armor").resource_path).replace(word, "[img=18]%s[/img]" % Icons.texture("armor").resource_path)

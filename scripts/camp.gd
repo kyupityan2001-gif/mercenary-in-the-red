@@ -8850,7 +8850,7 @@ func _town_place_frame(old_tabs: Control, old_head: Control) -> void:
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(spacer)
 	# 店の中だけ：右上で 買う／売る を切り替え
-	if store_tab in ["buy", "sell"]:
+	if store_tab in ["buy", "sell"] and false:
 		for side in [["buy", "camp.store.buy"], ["sell", "camp.store.sell"]]:
 			var to: String = side[0]
 			var pick:= OptionsScreen._link(L.t(String(side[1])), 22, OptionsScreen.INK, hover_sound)
