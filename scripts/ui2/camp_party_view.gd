@@ -1194,31 +1194,38 @@ func _build_gear_party(view: Vector2) -> void:
 	var count:= party.size()
 	if count == 0:
 		return
-	var scale_by:= 0.62 if count >= 6 else 0.7
+	# 団のタブと同じ高さ・同じ並び：系統の札 → 名前 → 絵。絵の下（団のタブの勲章の所）に丸い枠を2つ
+	var egg:= 1 if DragonEgg.carrying() else 0
+	var scale_by:= 0.72 if count + egg >= 6 else 0.8
 	var body:= Vector2(220, 240) * scale_by
-	var step:= (view.x - 80.0) / count
+	var step:= (view.x - 80.0) / (count + egg)
+	var art_y:= view.y - BAND_H + 6.0 - 76.0 - body.y
 	var slot_kind:= String(Equipment.ITEMS[picked_item]["slot"]) if picked_item != "" else ""
 	for i in count:
 		var merc: Merc = party[i]
-		var cx:= 40.0 + step * (i + 0.5)
+		var cx:= 40.0 + step * (i + egg + 0.5)
 		var art:= TextureRect.new()
 		art.texture = load(MercTypes.image_path(merc.type_id, merc.look))
 		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_put(art, cx - body.x / 2, top + 130, body.x, body.y)
-		var name_label:= OptionsScreen._text(MercTypes.shown_name(merc.display_name), 20, INK)
+		_put(art, cx - body.x / 2, art_y, body.x, body.y)
+		var name_label:= OptionsScreen._text(MercTypes.shown_name(merc.display_name), 20 if count < 6 else 18, INK)
 		UI.use_title_font(name_label)
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_put(name_label, cx - 100, top + 134 + body.y, 200, 28)
-		_put_line_tag(merc, cx, top + 92)
+		_put(name_label, cx - 100, art_y - 30, 200, 28)
+		var tag:= _line_tag(merc, count + egg >= 5)
+		if tag != null:
+			add_child(tag)
+			tag.reset_size()
+			tag.position = Vector2(cx - tag.size.x / 2, art_y - 62)
 		var x:= cx - 40.0
 		for slot in [Equipment.WEAPON, Equipment.ARMOR]:
 			var id:= merc.slot_item(slot)
 			var lit: bool = slot_kind == slot and merc.can_equip(picked_item)
 			var ring:= _slot_ring(id, slot, lit, 40)
 			ring.name = "Slot_%d_%s" % [i, slot]
-			_put(ring, x - 20, top + 168 + body.y)
+			_put(ring, x - 20, art_y + body.y + 8)
 			ring.gui_input.connect(_on_slot_input.bind(merc, slot, lit))
 			x += 80.0
 
@@ -1378,16 +1385,17 @@ func _build_stash(view: Vector2) -> void:
 		var gb:= GRADE_ORDER.find(Grades.of_item(b))
 		return ga < gb if ga != gb else Equipment.item_name(a) < Equipment.item_name(b))
 	var cols:= 3
-	var rows:= 4
-	var cell:= Vector2(minf((view.x - 300) / cols, 330), 40)
+	var rows:= 3
+	var cell:= Vector2(minf((view.x - 300) / cols, 330), 36)
 	var start:= stash_scroll * cols
-	var y0:= view.y - rows * (cell.y + 8) - 14
+	# 傭兵の丸い枠（団のタブと同じ高さ）の下から並べる
+	var y0:= view.y - rows * (cell.y + 6) - 10
 	for k in mini(cols * rows, order.size() - start):
 		var id: String = order[start + k]
 		var col:= k % cols
 		var row:= k / cols
 		var bar:= _stash_bar(id, int(counts[id]), cell)
-		_put(bar, 40 + col * (cell.x + 10), y0 + row * (cell.y + 8), cell.x, cell.y)
+		_put(bar, 40 + col * (cell.x + 10), y0 + row * (cell.y + 6), cell.x, cell.y)
 	var left:= order.size() - (start + cols * rows)
 	if left > 0 or stash_scroll > 0:
 		var more:= OptionsScreen._link(L.t("camp.gear.more", { "n": maxi(left, 0) }) if left > 0 else L.t("camp.gear.back_up"), 15, DIM, null)
