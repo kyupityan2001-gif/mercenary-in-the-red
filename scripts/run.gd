@@ -1114,7 +1114,7 @@ static func credit_left() -> int:
 
 
 static func collector_due() -> bool:
-	return gold <= -debt_limit() and collector_off != act and endless_wave <= 0
+	return gold <= -debt_limit() and gold < 0 and collector_off != act and endless_wave <= 0
 
 
 
@@ -1222,9 +1222,8 @@ static func wages_due() -> int:
 
 
 static func can_pay_wages() -> bool:
-
-
-	return wages_due() == 0 or can_afford(wages_due()) or Battle.party.size() <= 1 or wages_may_overdraw()
+	# 赤字の限度でも出発はいつでもできる（払えない分は赤字になり、限度に届けば取り立て人が来る）
+	return true
 
 
 
@@ -1333,10 +1332,7 @@ static func pay_wages() -> void:
 		spend("interest", interest_due())
 
 
-	if wages_may_overdraw():
-		spend("wage", wages_due())
-	else:
-		charge("wage", wages_due())
+	spend("wage", wages_due())
 	wage_double_left = maxi(wage_double_left - 1, 0)
 	skip_wages_left = maxi(skip_wages_left - 1, 0)
 

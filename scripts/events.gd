@@ -75,7 +75,7 @@ const COLLECTOR_TYPE:= "albrecht"
 const COLLECTOR_HP:= 60
 const COLLECTOR_HP_PER_TIER:= 36
 const COLLECTOR_AGAIN_HP_PERCENT:= 20
-const COLLECTOR_GUARDS_MAX:= 4
+const COLLECTOR_GUARDS_MAX:= 5
 
 const EVENTS:= {
 
@@ -2824,8 +2824,10 @@ static func _make_more(event: Dictionary, context: Dictionary, party: Array, tie
 	if event.get("collector", false):
 		var heavies: Dictionary = Contracts.make_fight(tier, Contracts.DANGEROUS, depth, 3, false, true, "bandit", 0, true)
 		heavies["name"] = L.t("event.fight.collector")
-		if heavies["encounter"].size() < COLLECTOR_GUARDS_MAX:
-			heavies["encounter"].append(Contracts.build("bandit", [tier])[0])
+		# 用心棒を2人増やす（多くて COLLECTOR_GUARDS_MAX まで）
+		for k in 2:
+			if heavies["encounter"].size() < COLLECTOR_GUARDS_MAX:
+				heavies["encounter"].append(Contracts.build("bandit", [tier])[0])
 		heavies["encounter"].append(COLLECTOR_TYPE)
 		heavies["leader"] = heavies["encounter"].size() - 1
 		var visit: int = maxi(Run.collector_visits, 1)
