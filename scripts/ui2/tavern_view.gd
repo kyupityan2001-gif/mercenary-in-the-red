@@ -282,62 +282,214 @@ static func _fill_band(camp: Control, band: Control, index: int, width: float) -
 	box.add_child(hire)
 
 
-# 依頼の貼り紙：紙に赤いピン、少し傾ける。名前・場所・報酬。カーソルで浮いて光り、押すと大きく出す
+# 依頼の貼り紙：木の掲示板に、画鋲で留めた紙。左上に赤い「！」の印、右下に金色の報酬札。
+# 受けられる紙はゆっくり金色に光る。カーソルで浮き、押すと大きく出す
 static func _build_posters(camp: Control, canvas: Control, width: float, height: float) -> void:
 	var town: Dictionary = Market.shop_node()
 	Quests.post(town)
 	var list: Array = Quests.posters(town)
+	var count: int = mini(list.size(), 3)
 	var x: float = width - POSTER_W
-	var y:= 4.0
-	var gap: float = minf(132.0, (height - BAND_H - 10.0) / maxf(list.size(), 1))
-	for i in mini(list.size(), 3):
+	var top:= 34.0
+	var gap: float = minf(130.0, (height - BAND_H - top - 4.0) / maxf(count, 1))
+	var paper_h: float = minf(116.0, gap - 10.0)
+	# 掲示板
+	var board:= Control.new()
+	board.name = "PosterBoard"
+	board.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	board.position = Vector2(x - 14, 8)
+	board.size = Vector2(POSTER_W + 22, top - 8 + gap * maxi(count, 1) + 6)
+	board.draw.connect(func():
+		var bs: Vector2 = board.size
+		board.draw_rect(Rect2(6, 8, bs.x, bs.y), Color(0, 0, 0, 0.45))
+		board.draw_rect(Rect2(Vector2.ZERO, bs), Color(0.3, 0.19, 0.11))
+		var planks: int = 5
+		for k in planks:
+			var py: float = 8 + k * (bs.y - 16) / planks
+			var tone: float = 0.025 * (k % 2)
+			board.draw_rect(Rect2(8, py, bs.x - 16, (bs.y - 16) / planks - 2), Color(0.4 + tone, 0.26 + tone, 0.15))
+		board.draw_rect(Rect2(Vector2.ZERO, bs), Color(0.18, 0.11, 0.06), false, 8.0)
+		for c in [Vector2(10, 10), Vector2(bs.x - 10, 10), Vector2(10, bs.y - 10), Vector2(bs.x - 10, bs.y - 10)]:
+			board.draw_circle(c, 3.5, Color(0.65, 0.6, 0.5)))
+	canvas.add_child(board)
+	# 上の札「依頼」
+	var plate:= Control.new()
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plate.size = Vector2(150, 34)
+	plate.position = Vector2(x - 14 + (POSTER_W + 22) / 2 - 75, -6)
+	plate.draw.connect(func():
+		GameFrame.draw_plank(plate, Rect2(Vector2.ZERO, plate.size), true, false, true))
+	canvas.add_child(plate)
+	var plate_text:= _text(L.t("camp.tavern.board"), 20, GOLD)
+	UI.use_title_font(plate_text)
+	plate_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	plate_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	plate_text.size = plate.size
+	plate.add_child(plate_text)
+	for i in count:
 		var poster: Dictionary = list[i]
 		var reason: String = Quests.block_reason(town, i)
 		var taken: bool = poster.get("taken", false)
+		var open: bool = not taken and reason == ""
 		var paper:= Control.new()
 		paper.name = "Poster_%d" % i
-		paper.position = Vector2(x, y + i * gap)
-		paper.size = Vector2(POSTER_W, 118)
-		paper.pivot_offset = paper.size / 2
-		paper.rotation = deg_to_rad([-1.6, 1.2, -0.8][i % 3])
+		paper.position = Vector2(x, top + i * gap)
+		paper.size = Vector2(POSTER_W - 8, paper_h)
+		paper.pivot_offset = Vector2(paper.size.x / 2, 8)
+		paper.rotation = deg_to_rad([-1.8, 1.4, -1.0][i % 3])
 		paper.mouse_filter = Control.MOUSE_FILTER_STOP
 		paper.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		paper.tooltip_text = Quests.poster_detail(town, poster) + (("\n" + L.t("camp.quests.cant", { "reason": reason })) if reason != "" and not taken else "")
+		var pw: float = paper.size.x
 		var lit:= { "on": false }
+		var seed_no: int = i * 13 + 5
 		paper.draw.connect(func():
+			var rng:= RandomNumberGenerator.new()
+			rng.seed = seed_no
 			if lit["on"]:
-				paper.draw_rect(Rect2(-6, -6, POSTER_W + 12, 130), Color(1, 0.8, 0.35, 0.22))
-			paper.draw_rect(Rect2(4, 6, POSTER_W, 118), Color(0, 0, 0, 0.35))
-			paper.draw_rect(Rect2(0, 0, POSTER_W, 118), PAPER)
-			paper.draw_circle(Vector2(POSTER_W / 2, 10), 7, PIN)
-			paper.draw_arc(Vector2(POSTER_W / 2, 10), 7, 0, TAU, 16, Color(0.3, 0.05, 0.05), 1.5, true))
+				paper.draw_rect(Rect2(-7, -7, pw + 14, paper_h + 14), Color(1, 0.8, 0.35, 0.3))
+			# 下の縁を少しぎざぎざに
+			var pts:= PackedVector2Array([Vector2(0, 0), Vector2(pw, 0)])
+			var steps:= 12
+			for k in steps + 1:
+				pts.append(Vector2(pw - pw * k / steps, paper_h - rng.randf_range(0, 5)))
+			var shadow:= PackedVector2Array()
+			for pt in pts:
+				shadow.append(pt + Vector2(5, 7))
+			paper.draw_colored_polygon(shadow, Color(0, 0, 0, 0.45))
+			paper.draw_colored_polygon(pts, Color(0.9, 0.83, 0.66))
+			paper.draw_rect(Rect2(0, 0, pw, 22), Color(0.78, 0.66, 0.46, 0.35))
+			for k in 4:
+				paper.draw_rect(Rect2(k * 3, k * 3, pw - k * 6, paper_h - 4 - k * 6), Color(0.55, 0.38, 0.18, 0.06), false, 3.0)
+			paper.draw_circle(Vector2(pw * 0.3, paper_h * 0.6), 26, Color(0.6, 0.45, 0.25, 0.06))
+			for c in [Vector2(20, 12), Vector2(pw - 20, 12)]:
+				paper.draw_circle(c + Vector2(2, 3), 7, Color(0, 0, 0, 0.35))
+				paper.draw_circle(c, 7, PIN)
+				paper.draw_circle(c - Vector2(2, 2), 2.5, Color(1, 0.6, 0.55)))
 		canvas.add_child(paper)
+		# ゆっくり光る（受けられる紙だけ）
+		if open:
+			var aura:= Control.new()
+			aura.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			aura.show_behind_parent = true
+			aura.size = paper.size
+			aura.draw.connect(func():
+				for k in 4:
+					var grow: float = 4.0 + k * 4.0
+					aura.draw_rect(Rect2(-grow, -grow, pw + grow * 2, paper_h + grow * 2), Color(1, 0.78, 0.3, 0.09), false, 4.0))
+			paper.add_child(aura)
+			var pulse:= aura.create_tween().set_loops()
+			pulse.tween_property(aura, "modulate:a", 0.25, 1.1).set_trans(Tween.TRANS_SINE)
+			pulse.tween_property(aura, "modulate:a", 1.0, 1.1).set_trans(Tween.TRANS_SINE)
+			# 左上の赤い「！」印
+			var seal:= Control.new()
+			seal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			seal.size = Vector2(34, 34)
+			seal.position = Vector2(-12, -10)
+			seal.pivot_offset = seal.size / 2
+			seal.rotation = deg_to_rad(-12)
+			seal.draw.connect(func():
+				seal.draw_circle(Vector2(18, 19), 16, Color(0, 0, 0, 0.35))
+				seal.draw_circle(Vector2(17, 17), 16, Color(0.72, 0.12, 0.1))
+				seal.draw_arc(Vector2(17, 17), 12.5, 0, TAU, 24, Color(1, 0.75, 0.6, 0.6), 1.5, true))
+			paper.add_child(seal)
+			var mark:= _text("！", 20, Color(1, 0.95, 0.85))
+			mark.add_theme_constant_override("outline_size", 0)
+			mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			mark.size = seal.size
+			seal.add_child(mark)
+			var bob:= seal.create_tween().set_loops()
+			bob.tween_property(seal, "scale", Vector2(1.12, 1.12), 0.55).set_trans(Tween.TRANS_SINE)
+			bob.tween_property(seal, "scale", Vector2.ONE, 0.55).set_trans(Tween.TRANS_SINE)
 		var kind: String = poster["kind"]
 		var title: String = poster["name"] if kind in [Quests.BOUNTY, Quests.CAPTURE, Quests.HUNT] else Quests.kind_name(kind)
-		var head:= _text(title, 22, PAPER_INK)
+		var head:= _text(title, 23, Color(0.5, 0.1, 0.06))
 		head.add_theme_constant_override("outline_size", 0)
+		head.remove_theme_color_override("font_shadow_color")
+		head.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
 		UI.use_title_font(head)
-		head.position = Vector2(16, 20)
-		head.size = Vector2(POSTER_W - 32, 30)
+		head.position = Vector2(26, 20)
+		head.size = Vector2(pw - 40, 32)
 		head.clip_text = true
 		paper.add_child(head)
-		var where:= Icons.rich_label(Quests.poster_line(town, poster), 15, PAPER_INK, false)
-		where.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		where.position = Vector2(16, 54)
-		where.size = Vector2(POSTER_W - 32, 56)
-		if where is RichTextLabel:
-			(where as RichTextLabel).add_theme_constant_override("outline_size", 0)
+		var rule:= ColorRect.new()
+		rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		rule.color = Color(0.5, 0.1, 0.06, 0.45)
+		rule.position = Vector2(26, 53)
+		rule.size = Vector2(pw - 52, 2)
+		paper.add_child(rule)
+		var where_text: String = Quests.poster_where(town, poster)
+		var where:= _text(where_text, 14, PAPER_INK)
+		where.add_theme_constant_override("outline_size", 0)
+		where.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
+		where.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+		where.max_lines_visible = 2
+		where.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		where.position = Vector2(22, 58)
+		where.size = Vector2(pw * 0.5 - 6, paper_h - 62)
 		paper.add_child(where)
+		# 報酬札：右下に金色の帯
+		if kind != Quests.DUEL:
+			var tag:= Control.new()
+			tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			tag.size = Vector2(pw * 0.46, 40)
+			tag.position = Vector2(pw - tag.size.x - 10, paper_h - tag.size.y - 9)
+			tag.draw.connect(func():
+				var ts: Vector2 = tag.size
+				tag.draw_rect(Rect2(3, 4, ts.x, ts.y), Color(0, 0, 0, 0.3))
+				tag.draw_rect(Rect2(Vector2.ZERO, ts), Color(0.38, 0.22, 0.1))
+				tag.draw_rect(Rect2(2, 2, ts.x - 4, ts.y - 4), Color(0.95, 0.75, 0.3), false, 2.0)
+				tag.draw_rect(Rect2(4, 4, ts.x - 8, ts.y * 0.36), Color(1, 1, 1, 0.07)))
+			paper.add_child(tag)
+			var row:= HBoxContainer.new()
+			row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			row.alignment = BoxContainer.ALIGNMENT_CENTER
+			row.add_theme_constant_override("separation", 6)
+			row.size = tag.size
+			tag.add_child(row)
+			var small:= _text(L.t("camp.tavern.reward"), 13, Color(1, 0.88, 0.62))
+			small.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			row.add_child(small)
+			if int(poster["reward"]) > 0:
+				var money:= Icons.number("gold", L.t("camp.purse"), str(int(poster["reward"])), "", 22, 24, GOLD)
+				money.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				money.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+				row.add_child(money)
+			else:
+				var goods:= _text(L.t("quest.poster.half_shop"), 17, GOLD)
+				goods.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+				row.add_child(goods)
+			if kind in Quests.SHORTCUT_KINDS or int(poster.get("deposit", 0)) > 0:
+				var extra:= _text(Quests.poster_pay(poster).replace(L.t("quest.poster.reward", { "gold": int(poster["reward"]) }), "").replace(L.t("quest.poster.half_shop"), "").lstrip("・, "), 12, PAPER_INK)
+				extra.add_theme_constant_override("outline_size", 0)
+				extra.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
+				extra.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+				extra.position = Vector2(pw - 190, tag.position.y - 16)
+				extra.size = Vector2(180, 16)
+				paper.add_child(extra)
+		else:
+			where.size = Vector2(pw - 44, paper_h - 62)
 		if taken or reason != "":
 			paper.modulate = Color(0.55, 0.52, 0.48)
+		if taken:
+			var stamp:= _text(L.t("camp.tavern.taken"), 26, Color(0.7, 0.1, 0.08, 0.85))
+			stamp.add_theme_constant_override("outline_size", 0)
+			stamp.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
+			UI.use_title_font(stamp)
+			stamp.position = Vector2(pw * 0.5, 30)
+			stamp.rotation = deg_to_rad(-14)
+			paper.add_child(stamp)
 		var index: int = i
 		paper.mouse_entered.connect(func():
 			lit["on"] = true
 			paper.position.y -= 4
+			paper.scale = Vector2(1.02, 1.02)
 			paper.queue_redraw())
 		paper.mouse_exited.connect(func():
 			lit["on"] = false
 			paper.position.y += 4
+			paper.scale = Vector2.ONE
 			paper.queue_redraw())
 		paper.gui_input.connect(func(event: InputEvent):
 			if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:

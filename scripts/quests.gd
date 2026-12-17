@@ -1727,6 +1727,15 @@ static func rule_text(kind: String, info: Dictionary = {}) -> String:
 
 
 static func poster_line(town: Dictionary, poster: Dictionary) -> String:
+	if poster["kind"] == DUEL:
+		return poster_where(town, poster)
+	var where:= poster_where(town, poster)
+	var pay:= poster_pay(poster)
+	return L.t("quest.poster.line", { "where": where, "pay": pay }) if where != "" else pay
+
+
+# 貼り紙の「どこで・何を」だけ（報酬は poster_pay）
+static func poster_where(town: Dictionary, poster: Dictionary) -> String:
 	var kind: String = poster["kind"]
 	var where:= ""
 	var node:= node_of(poster)
@@ -1752,13 +1761,17 @@ static func poster_line(town: Dictionary, poster: Dictionary) -> String:
 
 	if where != "" and map_spots(poster).any(func(spot): return needs_way(spot)):
 		where += L.t("quest.poster.need_way")
-	var pay:= L.t("quest.poster.reward", { "gold": int(poster["reward"]) }) if int(poster["reward"]) > 0 else L.t("quest.poster.half_shop")
+	return where
 
-	if kind in SHORTCUT_KINDS:
+
+# 貼り紙の報酬の文
+static func poster_pay(poster: Dictionary) -> String:
+	var pay:= L.t("quest.poster.reward", { "gold": int(poster["reward"]) }) if int(poster["reward"]) > 0 else L.t("quest.poster.half_shop")
+	if poster["kind"] in SHORTCUT_KINDS:
 		pay += L.t("quest.poster.shortcut")
 	if int(poster.get("deposit", 0)) > 0:
 		pay += L.t("quest.poster.deposit", { "gold": int(poster["deposit"]) })
-	return L.t("quest.poster.line", { "where": where, "pay": pay }) if where != "" else pay
+	return pay
 
 
 

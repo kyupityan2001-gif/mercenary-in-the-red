@@ -16,7 +16,9 @@ const KANJI:= ["〇", "一", "二", "三", "四", "五", "六", "七", "八", "�
 
 var marked:= -1
 var decided:= false
-var rows_box: VBoxContainer
+var rows_box: Container
+var ledger_cols: Array = []
+var ledger_scroll: ScrollContainer
 var page_scroll: ScrollContainer
 var pick_layer: Control
 
@@ -97,6 +99,10 @@ func _fit_book_under_header() -> void:
 
 # ---------------------------------------------------------------- 左のページ
 
+const FRAME_H:= 250.0
+const LEDGER_Y:= 420.0
+const PAGE_H:= 300.0
+
 func _left_page() -> void:
 	var day:= WorldMap.story_day() if not Run.map.is_empty() else 1
 	var place:= WorldMap.place_text() if not Run.map.is_empty() else ""
@@ -106,25 +112,27 @@ func _left_page() -> void:
 	frame.name = "Sketch"
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frame.add_theme_stylebox_override("panel", UI2.box_style(Color(1, 1, 1, 0.0), PAPER_INK, 2, 0, 0))
-	UI2.add(self, frame, 112, 150, 470, 360)
+	UI2.add(self, frame, 112, 140, 470, FRAME_H)
 	var id: String = context["id"]
 	if SKETCHES.has(id):
 		var sketch:= UI2.picture(ART + SKETCHES[id], TextureRect.STRETCH_KEEP_ASPECT_COVERED)
 		frame.add_child(sketch)
 		sketch.clip_contents = true
-		UI2.place(sketch, 2, 2, 466, 356)
+		UI2.place(sketch, 2, 2, 466, FRAME_H - 4)
 		frame.clip_contents = true
 	else:
 		var foes:= context.has("ambush") or context.has("foe")
 		var art_path:= "" if foes else Events.picture_path(id)
 		var faint:= _ink(Events.event_name(id), 30, Color(PAPER_DIM, 0.35 if art_path == "" else 0.8), true)
 		faint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		UI2.add(frame, faint, 0, 14 if foes or art_path != "" else 0, 470, 48 if foes or art_path != "" else 360)
+		# 題は右のページにあるので、挿絵があるときは書かない
+		faint.visible = art_path == ""
+		UI2.add(frame, faint, 0, 8 if foes else 0, 470, 44 if foes else FRAME_H)
 		# 出来事の挿絵（元の出来事の画面と同じ絵）を枠に入れる
 		if art_path != "":
 			var art:= UI2.picture(art_path, TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
 			art.name = "EventArt"
-			UI2.add(frame, art, 8, 70, 454, 280)
+			UI2.add(frame, art, 6, 6, 458, FRAME_H - 12)
 		# 敵の顔ぶれ（待ち伏せ・一騎打ち）は、挿絵の枠の中に出す
 		if foes:
 			var view: Control = Icons.contract_view(context["ambush"], 76, true) if context.has("ambush") else Icons.enemy_tile(context["foe"], true, false, false, "", 120)
@@ -132,7 +140,7 @@ func _left_page() -> void:
 			var scroll:= ScrollContainer.new()
 			scroll.name = "FoeView"
 			scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-			UI2.add(frame, scroll, 6, 62, 458, 292)
+			UI2.add(frame, scroll, 6, 50, 458, FRAME_H - 56)
 			var holder:= CenterContainer.new()
 			holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -144,7 +152,7 @@ func _left_page() -> void:
 	if caption != caption_key and caption != "":
 		var caption_label:= _ink(caption, 15, PAPER_DIM, true)
 		caption_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		UI2.add(self, caption_label, 112, 524, 470, 28)
+		UI2.add(frame, caption_label, 0, FRAME_H - 26, 470, 24)
 	var page:= day * 2 + 8
 	UI2.add(self, _ink(_kanji(page), 14, PAPER_DIM, true), 112, 648, 80, 24)
 	var right_no:= _ink(_kanji(page + 1), 14, PAPER_DIM, true)
@@ -174,7 +182,7 @@ func _right_page() -> void:
 	page_scroll = ScrollContainer.new()
 	page_scroll.name = "RightPage"
 	page_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	UI2.add(self, page_scroll, 690, 108, 476, 496)
+	UI2.add(self, page_scroll, 690, 108, 476, PAGE_H)
 	var column:= VBoxContainer.new()
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_theme_constant_override("separation", 6)
@@ -199,17 +207,25 @@ func _right_page() -> void:
 	text_label.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	column.add_child(text_label)
 
-	var head:= Control.new()
-	head.custom_minimum_size = Vector2(470, 26)
-	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	head.set_meta("journal_head", true)
-	column.add_child(head)
-	UI2.add(head, _ink(L.t("ui2.journal.what"), 13, PAPER_DIM, true), 0, 6, 200, 20)
-
-	rows_box = VBoxContainer.new()
+	# 選択肢と報酬は、見開きの下の段に左右2列で書く（左のページ→右のページの順）
+	var head:= _ink(L.t("ui2.journal.what"), 14, PAPER_DIM, true)
+	head.name = "LedgerHead"
+	UI2.add(self, head, 112, LEDGER_Y - 24, 300, 22)
+	ledger_scroll = ScrollContainer.new()
+	ledger_scroll.name = "LedgerScroll"
+	ledger_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	UI2.add(self, ledger_scroll, 112, LEDGER_Y, 1060, 644 - LEDGER_Y)
+	rows_box = HBoxContainer.new()
 	rows_box.name = "Ledger"
-	rows_box.add_theme_constant_override("separation", 0)
-	column.add_child(rows_box)
+	rows_box.add_theme_constant_override("separation", 108)
+	ledger_scroll.add_child(rows_box)
+	for k in 2:
+		var col:= VBoxContainer.new()
+		col.name = "LedgerCol%d" % k
+		col.add_theme_constant_override("separation", 0)
+		col.custom_minimum_size.x = 470
+		rows_box.add_child(col)
+		ledger_cols.append(col)
 	# event.gd が並べ替え・隠しに使う。中身は _fill_choices で作る
 	choice_row = HFlowContainer.new()
 	choice_row.visible = false
@@ -282,21 +298,23 @@ func _fill_choices() -> void:
 	if rows_box == null:
 		super()
 		return
-	for child in rows_box.get_children():
-		rows_box.remove_child(child)
-		child.queue_free()
+	for col in ledger_cols:
+		for child in col.get_children():
+			col.remove_child(child)
+			child.queue_free()
 	var choices: Array = Events.EVENTS[context["id"]]["choices"]
 	var order:= shown_order()
 	var number:= 1
+	var left_count: int = ceili(order.size() / 2.0)
 	for i in order:
-		rows_box.add_child(_ledger_row(choices[i], i, number))
+		ledger_cols[0 if number <= left_count else 1].add_child(_ledger_row(choices[i], i, number))
 		number += 1
 	if order.all(func(i): return Events.blocked_reason(choices[i], context) != ""):
 		var away:= UI2.button(L.t("event.leave"), "parchment", 16)
 		away.name = "StuckLeave"
 		away.custom_minimum_size = Vector2(240, 44)
 		away.pressed.connect(walk_away)
-		rows_box.add_child(away)
+		ledger_cols[1].add_child(away)
 
 
 func _fit_choices() -> void:
@@ -355,8 +373,8 @@ func _ledger_row(choice: Dictionary, index: int, number: int) -> Control:
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("margin_left", 10)
 	row.add_theme_constant_override("margin_right", 10)
-	row.add_theme_constant_override("margin_top", 6)
-	row.add_theme_constant_override("margin_bottom", 8)
+	row.add_theme_constant_override("margin_top", 4)
+	row.add_theme_constant_override("margin_bottom", 5)
 	var lit:= index == marked
 	row.resized.connect(row.queue_redraw)
 	row.draw.connect(func():
@@ -579,6 +597,13 @@ func _turn_page() -> void:
 	# 前のページ（本文と選択肢）を消す。題・結果・得た物・進むボタンは残す
 	text_label.hide()
 	rows_box.hide()
+	ledger_scroll.hide()
+	var ledger_head:= get_node_or_null("LedgerHead")
+	if ledger_head == null:
+		ledger_head = find_child("LedgerHead", true, false)
+	if ledger_head != null:
+		ledger_head.hide()
+	page_scroll.size.y = 496
 	for child in main_box.get_children():
 		if child.has_meta("journal_head") or child.has_meta("journal_rule2"):
 			child.hide()

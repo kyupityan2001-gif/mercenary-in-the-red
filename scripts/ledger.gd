@@ -191,6 +191,12 @@ static func open(host: Control, hover_sound: AudioStreamPlayer, last_only: bool 
 	purse_row.add_child(Icons.chip("gold", L.t("ledger.purse_word"), "", 20))
 	purse_row.add_child(purse)
 	box.add_child(purse_row)
+	# 借金の限度（いくらまで赤字でいられるか）
+	var limit_row:= CenterContainer.new()
+	var limit:= limit_label(16)
+	limit.add_theme_color_override("default_color", Color(0.95, 0.75, 0.55))
+	limit_row.add_child(limit)
+	box.add_child(limit_row)
 	var close:= UI.make_button(L.t("ledger.close"), hover_sound)
 	close.custom_minimum_size = Vector2(200, 46)
 	close.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
