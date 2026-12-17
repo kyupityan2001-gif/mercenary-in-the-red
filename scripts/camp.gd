@@ -3363,7 +3363,7 @@ func open_map() -> void:
 		if get_tree().current_scene == self:
 			SceneSwap.go(get_tree(), UI.EVENT_SCENE)
 		return
-	if Run.collector_due() and not Battle.party.is_empty():
+	if Run.collector_on_depart() and not Battle.party.is_empty():
 		Run.collector_visits += 1
 		Run.pending_event = Events.make("collector", Battle.party, Battle.stage)
 		Run.place = "event"

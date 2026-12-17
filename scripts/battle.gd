@@ -12649,8 +12649,10 @@ const COLLECTOR_ARMOR_PER_ACT:= 3
 # 取り立ての強さ（HP は %、一撃は足し算）
 const COLLECTOR_BRUTAL_BOSS_HP:= 200
 const COLLECTOR_BRUTAL_GUARD_HP:= 170
-const COLLECTOR_BRUTAL_HIT:= 4
-const COLLECTOR_BRUTAL_HIT_PER_ACT:= 2
+const COLLECTOR_BRUTAL_HIT:= 8
+const COLLECTOR_BRUTAL_HIT_PER_ACT:= 3
+# 取り立て人本人の一撃にだけさらに足す
+const COLLECTOR_BRUTAL_BOSS_HIT:= 10
 const COLLECTOR_BRUTAL_ARMOR:= 10
 
 const COLLECTOR_RAGE_DAMAGE:= 6
@@ -12702,7 +12704,7 @@ func _setup_collector() -> void:
 		var hp_percent: int = COLLECTOR_BRUTAL_BOSS_HP if enemy == boss else COLLECTOR_BRUTAL_GUARD_HP
 		enemy.max_hp = (enemy.max_hp * hp_percent + 99) / 100
 		enemy.hp = enemy.max_hp
-		enemy.bonus_damage += COLLECTOR_BRUTAL_HIT + COLLECTOR_BRUTAL_HIT_PER_ACT * clampi(Run.act, 0, 3)
+		enemy.bonus_damage += COLLECTOR_BRUTAL_HIT + COLLECTOR_BRUTAL_HIT_PER_ACT * clampi(Run.act, 0, 3) + (COLLECTOR_BRUTAL_BOSS_HIT if enemy == boss else 0)
 	var again:= collector_again()
 	if again > 0:
 		for enemy in enemies:

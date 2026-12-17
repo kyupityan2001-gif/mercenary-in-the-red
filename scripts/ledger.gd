@@ -56,7 +56,7 @@ static func debt_lines() -> PackedStringArray:
 		lines.append(L.t("ledger.interest", { "amount": Run.interest_due() }))
 	if Run.collector_off == Run.act:
 		lines.append(L.t("ledger.no_collector_here"))
-	elif Run.collector_due():
+	elif Run.collector_on_depart():
 		lines.append(L.t("ledger.collector_coming"))
 	elif Run.wages_due() > 0 and Run.debt_limit() > 0:
 		lines.append(depart_line())

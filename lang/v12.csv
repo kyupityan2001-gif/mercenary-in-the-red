@@ -46,10 +46,10 @@ enemy.intent.crown_daze_text,"冠「頭打ちの」: この敵のダメージが
 # 追加要素 400 赤字の表示を、日当を払ったあとの数に
 ledger.depart_paid,"日当 {wage}","Wages {wage}"
 ledger.depart_paid_interest,"日当 {wage}・利子 {interest}","Wages {wage}, Interest {interest}"
-ledger.depart_over,"出発すると {gold}（{paid}）。限度を {over} 越える","Setting off: {gold} ({paid}). {over} over the limit"
-ledger.depart_at_limit,"出発すると {gold}（{paid}）。限度に届く","Setting off: {gold} ({paid}). Reaches the limit"
+ledger.depart_over,"出発すると {gold}（{paid}）。限度を {over} 越える。取り立て人が来る","Setting off: {gold} ({paid}). {over} over the limit"
+ledger.depart_at_limit,"出発すると {gold}（{paid}）。限度に届く。取り立て人が来る","Setting off: {gold} ({paid}). Reaches the limit"
 ledger.depart_room,"出発すると {gold}（{paid}）。取り立てまで、あと {left}","Setting off: {gold} ({paid}). {left} more until the collector"
-ledger.depart_over_short,"出発後 {gold}。限度を {over} 越える",After setting out: {gold}. {over} over the limit
-ledger.depart_at_limit_short,"出発後 {gold}。限度に届く",After setting out: {gold}. Reaches the limit
+ledger.depart_over_short,"出発後 {gold}。限度を {over} 越え、取り立て人が来る",After setting out: {gold}. {over} over the limit
+ledger.depart_at_limit_short,"出発後 {gold}。限度に届き、取り立て人が来る",After setting out: {gold}. Reaches the limit
 ledger.depart_room_short,"出発後 {gold}。取り立てまで、あと {left}",After setting out: {gold}. {left} until collection
-camp.hint.over_limit,"日当を払うと借金の限度を {over} 越える。このまま出ると、次の野営のあとで取り立てが来る（解雇して払える人数にしてもよい）。","Paying wages puts you {over} over the debt limit. If you set off like this, the collector comes after the next camp (or dismiss mercs until you can pay)."
+camp.hint.over_limit,"日当を払うと借金の限度を {over} 越える。出発はできるが、出発した瞬間に取り立て人が来る（解雇して払える人数にしてもよい）。","Paying wages puts you {over} over the debt limit. You can still set off, but the collector shows up the moment you do (or dismiss mercs until you can pay)."

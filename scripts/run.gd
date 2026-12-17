@@ -1113,6 +1113,12 @@ static func credit_left() -> int:
 
 
 
+# 出発した瞬間に取り立て人が来るか：今の金、または日当・利子を払ったあとの金が限度に届く
+static func collector_on_depart() -> bool:
+	var after: int = mini(gold, gold_after_depart())
+	return after <= -debt_limit() and after < 0 and collector_off != act and endless_wave <= 0
+
+
 static func collector_due() -> bool:
 	return gold <= -debt_limit() and gold < 0 and collector_off != act and endless_wave <= 0
 
