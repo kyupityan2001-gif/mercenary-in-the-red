@@ -1188,7 +1188,7 @@ static func _award(ids: Array) -> PackedStringArray:
 	for id in ids:
 		if id not in data["medals"]:
 			data["medals"].append(id)
-			notices.append(L.t("records.medal_notice", { "name": medal_name(id) }))
+			# 勲章は右下の知らせ（MedalToast）で出すので、画面の文には足さない
 			MedalToast.queue(id)
 			reveal("medal", id, medal_name(id), medal_text(id), L.t("records.head.medal"), L.t("records.head.medal"))
 
