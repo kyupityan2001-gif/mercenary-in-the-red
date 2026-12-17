@@ -688,7 +688,7 @@ camp.dojo.merc_tip,"教わる技 {count}／{max}。押すと、この傭兵が�
 camp.dojo.merc_count,"教わる技 {count}／{max}","Taught cards {count}/{max}"
 camp.dojo.learned,"{called}が「{card}」を覚えた。","{called} learned ""{card}""."
 camp.tavern.customer,"酒場の客","A Tavern customer"
-camp.tavern.rumor_tip,"色の付いた行が、この先の手がかり。地図の行き先に印が付く。ほかは世間話（図鑑の「噂」の欄にたまる）。","The colored lines are leads on what's ahead. That destination gets a mark on the Map. The rest is small talk (it piles up in the Codex's ""Rumors"")."
+camp.tavern.rumor_tip,"色の付いた行が、この先の手がかり。出来事で何が起こるか分かる。","The colored lines are leads on what's ahead. That destination gets a mark on the Map. The rest is small talk (it piles up in the Codex's ""Rumors"")."
 camp.dealer.say,"{dealer}「その石、見せてもらえるかね」","{dealer}: ""Mind if I take a look at that stone?"""
 camp.dealer.sell,"石を売る（金 {price}）","Sell the stone (Gold {price})"
 camp.dealer.sell_tip,"刻まれた石を、金 {price} で売る（ふつうに売るより、ずっと高い）。","Sell the Carved Stone for Gold {price} (far more than selling it normally)."

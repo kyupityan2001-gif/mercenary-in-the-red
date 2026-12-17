@@ -179,3 +179,8 @@ item.short2.curse,"【呪い】段{n}「{stage}」 とどめのたびに 最大H
 map_screen.drops_head,"落とす物",Drops
 camp.band.give_tip,"戦功を 1つ渡す（残り {n}）",Give 1 merit ({n} left)
 camp.gear.nobody,"持てる人がいない",No one can use this
+item.short2.skill,"技【{name}】",Tech [{name}]
+item.short2.armor,"装甲 {n}",Armor {n}
+item.short2.drawback,"悪い点: {text}",Drawback: {text}
+item.scaled_short,"（★で増減）"," (scales with ★)"
+fitting.each_time,"（1回ごと）"," (each hit)"

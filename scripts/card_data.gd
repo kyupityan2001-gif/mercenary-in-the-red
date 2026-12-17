@@ -2999,9 +2999,62 @@ func _cure_names() -> String:
 func get_description(shown_damage: int, shown_block: Callable = Callable(), tier: int = 0) -> String:
 	var text:= _description_base(shown_damage, shown_block, tier)
 	var extra:= fitting_lines()
-	if extra.is_empty():
+	if not extra.is_empty():
+		text = text + ("\n" if text != "" else "") + "\n".join(extra)
+	return shorten(text) if Admin.new_ui() and L.lang == L.SOURCE else text
+
+
+# カードの説明を短く（12/17 決まり）：鎧砕き・付与・どの敵でも/遠隔を先頭・同じ相手をまとめる・系統の人数
+static var _give_re: RegEx = null
+
+static func shorten(text: String) -> String:
+	if text == "":
 		return text
-	return text + ("\n" if text != "" else "") + "\n".join(extra)
+	if _give_re == null:
+		_give_re = RegEx.new()
+		_give_re.compile("([^\\s、・/（）]+?)を(\\d+)付与")
+	var lines: PackedStringArray = text.split("\n")
+	var out: PackedStringArray = []
+	var front: PackedStringArray = []
+	var powder: String = L.t("pr.line.powder")
+	var stack_note: String = "（ほかの倍と重なると、増える分を足し合わせる）"
+	for line in lines:
+		var one: String = line.replace(stack_note, "")
+		one = _give_re.sub(one, "$1$2", true)
+		one = one.replace("の系統の人数×", "の数×").replace("の系統の味方", "の味方").replace("の系統の人数", "の数")
+		if one == powder:
+			var at: int = -1
+			for k in out.size():
+				if out[k].ends_with("ダメージ") and at < 0:
+					at = k
+			if at < 0:
+				at = out.size() - 1
+			if at >= 0:
+				out[at] = out[at] + "【鎧砕き】"
+			else:
+				out.append("【鎧砕き】")
+			continue
+		if one in ["どの敵でも", "遠隔"]:
+			front.append(one)
+			continue
+		out.append(one)
+	# 同じ相手が続く行をまとめる
+	var merged: PackedStringArray = []
+	for line in out:
+		var joined:= false
+		for prefix in ["先頭より後ろの敵全員に", "敵全員に"]:
+			if line.begins_with(prefix) and not merged.is_empty() and merged[merged.size() - 1].begins_with(prefix):
+				var last: String = merged[merged.size() - 1]
+				if not last.begins_with(prefix + "："):
+					last = prefix + "：" + last.trim_prefix(prefix)
+				merged[merged.size() - 1] = last + "・" + line.trim_prefix(prefix)
+				joined = true
+				break
+		if not joined:
+			merged.append(line)
+	if not front.is_empty():
+		merged.insert(0, "・".join(front))
+	return "\n".join(merged)
 
 
 # 仕込みの効果のうち、札の文や数字にまだ出ていないもの（札の面と説明に、そのまま書き足す）

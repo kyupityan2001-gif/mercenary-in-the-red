@@ -215,22 +215,26 @@ static func _fill_band(camp: Control, band: Control, index: int, width: float) -
 		about.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		line.add_child(about)
 		trait_y += 30
-	# 山札：小さなカードを少しずつずらして重ね、横に枚数
-	var deck_x: float = width * 0.42
-	var shown: int = 0
-	var ratio:= 0.36
+	# 山札：全部のカードを重ねずに小さく並べる（2段まで）、横に枚数
+	var deck_x: float = width * 0.36
+	var list: Array = []
 	for path in merc.cards:
-		if shown >= 6:
-			break
-		var small:= CardView.make_small(load(path) as CardData, merc.tier, ratio)
-		small.position = Vector2(deck_x + shown * 22, 8)
+		for k in int(merc.cards[path]):
+			list.append(path)
+	var ratio: float = 0.3 if list.size() <= 12 else 0.24
+	var card_size: Vector2 = CardView.SIZE * ratio
+	var per_row: int = maxi(ceili(list.size() / 2.0), 1) if list.size() > 6 else list.size()
+	for k in list.size():
+		var small:= CardView.make_small(load(list[k]) as CardData, merc.tier, ratio)
+		small.mouse_filter = Control.MOUSE_FILTER_PASS
+		small.tooltip_text = (load(list[k]) as CardData).shown_name() + "\n" + (load(list[k]) as CardData).describe_for_tier(merc.tier)
+		small.position = Vector2(deck_x + (k % per_row) * (card_size.x + 3), 4 + (k / per_row) * (card_size.y + 3))
 		band.add_child(small)
-		shown += 1
 	var count:= _text(str(merc.card_count()), 20, INK)
-	count.position = Vector2(deck_x + (shown - 1) * 22 + CardView.SIZE.x * ratio + 10, 90)
+	count.position = Vector2(deck_x + per_row * (card_size.x + 3) + 6, 4)
 	band.add_child(count)
 	# 装備とひとこと
-	var gear_x: float = width * 0.62
+	var gear_x: float = width * 0.36 + 8 * (CardView.SIZE.x * 0.3 + 3) + 30
 	var gear_y:= 10.0
 	for slot_name in [Equipment.WEAPON, Equipment.ARMOR]:
 		var id: String = merc.slot_item(slot_name)

@@ -2336,7 +2336,7 @@ func _draw_round_lines() -> void:
 	var rows: Array = Run.map["rows"]
 	var options:= WorldMap.options()
 	var current:= WorldMap.current()
-	var faint:= Color(0.62, 0.58, 0.5, 0.45)
+	var faint:= Color(0.86, 0.8, 0.68, 0.62)
 	# 段と段の間に、ごくうすい金の横線（地図の幅だけ）
 	for row in rows.size():
 		if rows[row].is_empty():
@@ -2355,10 +2355,10 @@ func _draw_round_lines() -> void:
 				var walked: bool = [node["row"], node["col"]] in Run.map_path and [target["row"], target["col"]] in Run.map_path
 				var open: bool = node == current and target in options
 				var on_route: bool = not route.is_empty() and [route_key(node), route_key(target)] in route["edges"]
-				var color: Color = GOLD_COLOR if open or on_route else (Color(GOLD_COLOR, 0.55) if walked else faint)
+				var color: Color = Color(1.0, 0.86, 0.42) if open or on_route else (Color(GOLD_COLOR, 0.7) if walked else faint)
 				var from: Vector2 = round_center(node) + Vector2(0, -ROUND_R - 2)
 				var to: Vector2 = node_center(target) + Vector2(0, NODE_SIZE.y / 2 - 6)
-				area.draw_dashed_line(from, to, color, 3.0 if open or on_route else 2.0, 9.0, true)
+				area.draw_dashed_line(from, to, color, 5.0 if open or on_route else 4.0, 10.0, true)
 
 
 

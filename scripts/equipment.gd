@@ -1000,10 +1000,38 @@ static func describe_with_flavor(id: String) -> String:
 static func describe(id: String) -> String:
 	if Admin.new_ui() and ITEMS.get(id, {}).get("slot", "") == WEAPON:
 		return describe_weapon(id)
+	if Admin.new_ui() and ITEMS.get(id, {}).get("slot", "") == ARMOR:
+		return describe_armor(id)
 	var item: Dictionary = ITEMS[id]
 	var kind:= L.t("item.describe.kind", { "grade": Grades.grade_name(Grades.of_item(id)), "slot": slot_name(item["slot"]) })
 	return L.t("item.describe.line", { "kind": kind, "effects": L.t("item.sep.list").join(effects(id, false)) }) + ("\n" + drawback_text(id) if drawback_text(id) != "" else "")
 
+
+
+# 説明の1つ：技は名前だけ「技【身代わり】」、（★で伸びる）（★で増減）は消す
+static func _short_line(id: String, line: String) -> String:
+	var item: Dictionary = ITEMS[id]
+	if item.has("skill") and line == L.t("item.fx.skill", { "text": skill_text(id) }):
+		return L.t("item.short2.skill", { "name": L.t(item["skill"]["name"]) })
+	return line.replace(L.t("item.skill.scaled"), "").replace(L.t("item.scaled_short"), "")
+
+
+# 鎧の説明（短く）：格・「中の鎧は、〜の系統だけ」を消し、装甲を先頭に。悪い点は同じ行に
+static func describe_armor(id: String) -> String:
+	var parts: PackedStringArray = []
+	var drop: String = weight_block_text(id) if weight(id) != "" and weight(id) != LIGHT else "~"
+	for line in effects(id, false):
+		if line == L.t("item.fx.weight", { "w": weight_name(id), "who": weight_block_text(id) }) or line == drop:
+			continue
+		if line == L.t("item.fx.armor", { "n": ITEMS[id].get("armor", 0) }):
+			line = L.t("item.short2.armor", { "n": ITEMS[id].get("armor", 0) })
+		parts.append(_short_line(id, line))
+	var text: String = L.t("item.sep.list").join(parts)
+	if ITEMS[id].has("drawback"):
+		text += L.t("item.sep.list") + L.t("item.short2.drawback", { "text": L.t(ITEMS[id]["drawback"]) })
+	if weight(id) != "" and weight(id) != LIGHT and not party_can_wear(id):
+		text += "\n" + weight_block_text(id)
+	return text
 
 
 # 武器の説明（短く）：先頭に「【斧】 ダメージ ＋1」。格・得意・系統だけが持てる・（★で伸びる）は出さない
@@ -1031,7 +1059,7 @@ static func describe_weapon(id: String) -> String:
 	for line in effects(id, false):
 		if line in drop or line in blade_lines and not line.begins_with(L.t("blade.perk.demon").get_slice(":", 0)):
 			continue
-		rest.append(line.replace(L.t("item.skill.scaled"), ""))
+		rest.append(_short_line(id, line))
 	if head == "" and not rest.is_empty():
 		head = rest[0]
 		rest.remove_at(0)

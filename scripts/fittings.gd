@@ -581,6 +581,8 @@ static func fitting_text(id: String) -> String:
 
 
 static func describe(id: String) -> String:
+	if Admin.new_ui() and FITTINGS.has(id):
+		return fitting_text(id).replace(L.t("fitting.each_time"), "")
 	return L.t("fitting.describe", { "name": fitting_name(id), "text": fitting_text(id) }) if FITTINGS.has(id) else ""
 
 
