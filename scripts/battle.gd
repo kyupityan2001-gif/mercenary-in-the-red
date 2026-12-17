@@ -6237,12 +6237,12 @@ func play_card(index: int, target: Enemy = null, ally: Merc = null) -> void:
 				hit_sound = _stronger_hit_sound(hit_sound, _hit_sound(enemy, dealt, _card_sound(card)))
 
 
-				if user.weapon_stat("poison_on_hit") > 0 and _once_gear(user, "poison_on_hit"):
+				if user.weapon_stat("poison_on_hit") > 0 and (_every_hit(user) or _once_gear(user, "poison_on_hit")):
 					enemy.add_status("poison", user.weapon_stat("poison_on_hit"))
 
 				if card.arrow and user.weapon_stat("arrow_poison") > 0 and not enemy.is_dead() and _once_gear(user, "arrow_poison"):
 					enemy.add_status("poison", user.weapon_stat("arrow_poison"))
-				if user.weapon_stat("bleed_on_hit") > 0 and not enemy.is_dead() and _once_gear(user, "bleed_on_hit"):
+				if user.weapon_stat("bleed_on_hit") > 0 and not enemy.is_dead() and (_every_hit(user) or _once_gear(user, "bleed_on_hit")):
 					enemy.add_status("bleed", user.weapon_stat("bleed_on_hit"))
 
 				_gear_418_on_hit(user, enemy)
@@ -6264,7 +6264,7 @@ func play_card(index: int, target: Enemy = null, ally: Merc = null) -> void:
 				_path_on_hit(enemy)
 
 				_path_hit_339(card, user, enemy, debuffed)
-				if not user.is_dead() and user.weapon_stat("guard_on_hit") > 0 and _once_gear(user, "guard_on_hit"):
+				if not user.is_dead() and user.weapon_stat("guard_on_hit") > 0 and (_every_hit(user) or _once_gear(user, "guard_on_hit")):
 					user.block += user.weapon_stat("guard_on_hit")
 
 			if next_poison > 0 and not enemy.is_dead():
@@ -9770,12 +9770,24 @@ func _attack_damage(attacker: Combatant, target: Combatant, base: int, vulnerabl
 		card = _ghost_action_card(attacker, _action_of(attacker))
 	var dealt:= _attack_damage_core(attacker, target, base, vulnerable, extra_strength, card, steps)
 	dealt = _boon_damage(attacker, dealt, card, steps)
+	dealt = _single_hit_bonus(attacker, dealt, card, steps)
 	dealt = _hardship_bonus(attacker, dealt, steps)
 	if target != null and target is Enemy and card != null and target.get_status("scatter") > 0 and card.multi_target() and dealt > 0:
 		dealt = dealt / 2
 		if steps != null:
 			steps.append({ "label": Status.display_name("scatter"), "factor": 0.5, "active": true, "note": "", "icon": "" })
 	return dealt
+
+
+# 両刃の斧：単発攻撃ならダメージ ＋N%
+func _single_hit_bonus(attacker: Combatant, dealt: int, card: CardData, steps = null) -> int:
+	if not attacker is Merc or card == null or dealt <= 0 or card.hits > 1:
+		return dealt
+	var percent:= int(Equipment.ITEMS.get(attacker.weapon, {}).get("single_hit_percent", 0))
+	if percent <= 0:
+		return dealt
+	_times(steps, _gear_label(attacker) + L.t("battle.calc.single_suffix"), 1.0 + percent / 100.0, true)
+	return ceili(dealt * (100 + percent) / 100.0)
 
 
 # 賭け試合のごほうび：攻撃カードのダメージ ＋N・＋N%
@@ -19417,7 +19429,7 @@ func _gear_after_card(card: CardData, user: Merc) -> void:
 		return
 
 
-	if _is_block_card(card) and not user.is_dead() and user.gear_stat("block_card_armor") > 0 and _once_gear(user, "block_card_armor"):
+	if _is_block_card(card) and not user.is_dead() and user.gear_stat("block_card_armor") > 0 and _gear_uses(user, "block_card_armor", int(Equipment.ITEMS.get(user.weapon, {}).get("per_turn", 1))):
 		_mend_armor(user, user.gear_stat("block_card_armor"))
 
 	var linked: int = user.gear_stat("combo_block")
@@ -20255,6 +20267,19 @@ func once_spent(key: String) -> bool:
 
 func _once_gear(merc: Combatant, stat: String) -> bool:
 	return _once(_gear_key(merc, stat))
+
+
+# 1ターンに n回まで
+func _gear_uses(merc: Combatant, stat: String, n: int) -> bool:
+	for i in maxi(n, 1):
+		if _once(_gear_key(merc, stat) + ":" + str(i)):
+			return true
+	return false
+
+
+# 当てるたびに効く武器（1ターンの回数制限なし）
+func _every_hit(merc: Combatant) -> bool:
+	return merc is Merc and bool(Equipment.ITEMS.get(merc.weapon, {}).get("every_hit", false))
 
 
 func _gear_key(merc: Combatant, stat: String) -> String:

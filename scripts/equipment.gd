@@ -41,7 +41,7 @@ const ITEMS:= {
 	"iron_sword": { "name": "item.iron_sword.name", "slot": WEAPON, "kind": "sword", "line": "盾", "quality": COMMON, "price": 25, "damage": 3, "gear_cond": "full_hp", "cond_damage": 2 },
 	"iron_shield": { "name": "item.iron_shield.name", "slot": WEAPON, "kind": "shield", "line": "盾", "quality": COMMON, "price": 25, "block": 3, "combo_block": 2 },
 	"steel_sword": { "name": "item.steel_sword.name", "slot": WEAPON, "kind": "sword", "line": "盾", "quality": COMMON, "grade": "good", "price": 40, "damage": 4, "gear_cond": "wounded", "cond_damage": 3 },
-	"tower_shield": { "name": "item.tower_shield.name", "slot": WEAPON, "kind": "shield", "line": "盾", "quality": COMMON, "grade": "good", "price": 40, "block": 4, "block_card_armor": 2 },
+	"tower_shield": { "name": "item.tower_shield.name", "slot": WEAPON, "kind": "shield", "line": "盾", "quality": COMMON, "grade": "good", "price": 40, "block": 4, "block_card_armor": 2, "per_turn": 2 },
 	"iron_spear": { "name": "item.iron_spear.name", "slot": WEAPON, "kind": "spear", "line": "槍", "quality": COMMON, "price": 25, "damage": 3, "gear_cond": "moved", "cond_damage": 2 },
 	"steel_spear": { "name": "item.steel_spear.name", "slot": WEAPON, "kind": "spear", "line": "槍", "quality": COMMON, "grade": "good", "price": 40, "damage": 4, "gear_cond": "armored", "cond_damage": 2 },
 	"guard_spear": { "name": "item.guard_spear.name", "slot": WEAPON, "kind": "spear", "line": "槍", "quality": FINE, "price": 60,
@@ -52,7 +52,7 @@ const ITEMS:= {
 		"damage": 5, "arrow_poison": 1, "perk_text": "item.poison_quiver.perk_text" },
 
 	"hand_axe": { "name": "item.hand_axe.name", "slot": WEAPON, "kind": "axe", "line": "盾", "quality": COMMON, "price": 25, "damage": 3, "gear_cond": "own_moved", "cond_damage": 2 },
-	"double_axe": { "name": "item.double_axe.name", "slot": WEAPON, "kind": "axe", "line": "盾", "quality": COMMON, "grade": "good", "price": 40, "damage": 4, "multi_hit_bonus": 1, "perk_text": "item.double_axe.perk_text" },
+	"double_axe": { "name": "item.double_axe.name", "slot": WEAPON, "kind": "axe", "line": "盾", "quality": COMMON, "grade": "good", "price": 40, "damage": 4, "single_hit_percent": 25, "perk_text": "item.double_axe.perk_text" },
 	"war_hammer": { "name": "item.war_hammer.name", "slot": WEAPON, "kind": "mace", "line": "工兵", "quality": COMMON, "price": 25, "damage": 3, "gear_cond": "flinched", "cond_damage": 3 },
 	"iron_maul": { "name": "item.iron_maul.name", "slot": WEAPON, "kind": "mace", "line": "工兵", "quality": COMMON, "grade": "good", "price": 40, "damage": 4, "armor_break": 1, "perk_text": "item.iron_maul.perk_text" },
 	"dagger": { "name": "item.dagger.name", "slot": WEAPON, "kind": "dagger", "line": "ならず者", "quality": COMMON, "price": 25, "damage": 3, "gear_cond": "behind", "cond_damage": 2 },
@@ -250,7 +250,7 @@ const ITEMS:= {
 	"night_sword": { "name": "item.night_sword.name", "retired": 418, "slot": WEAPON, "kind": "sword", "line": "盾", "quality": COMMON, "price": 25, "damage": 3, "added": 185,
 		"flavor": "item.night_sword.flavor" },
 	"guard_knife": { "name": "item.guard_knife.name", "slot": WEAPON, "kind": "dagger", "line": "ならず者", "quality": COMMON, "price": 25, "damage": 3, "added": 185,
-		"flavor": "item.guard_knife.flavor", "guard_on_hit": 2 },
+		"flavor": "item.guard_knife.flavor", "guard_on_hit": 2, "every_hit": true },
 
 
 
@@ -427,7 +427,7 @@ const ITEMS:= {
 
 
 	"blunt_sword": { "name": "item.blunt_sword.name", "slot": WEAPON, "kind": "sword", "line": "盾", "quality": COMMON, "price": 25, "damage": 3, "added": 212,
-		"flavor": "item.blunt_sword.flavor", "guard_on_hit": 1 },
+		"flavor": "item.blunt_sword.flavor", "guard_on_hit": 1, "every_hit": true },
 	"cudgel": { "name": "item.cudgel.name", "slot": WEAPON, "kind": "mace", "line": "工兵", "quality": COMMON, "grade": "good", "price": 40, "damage": 4, "added": 212,
 		"flavor": "item.cudgel.flavor", "gear_cond": "winding", "cond_damage": 3 },
 
@@ -437,11 +437,11 @@ const ITEMS:= {
 	"bronze_sword": { "name": "item.bronze_sword.name", "slot": WEAPON, "kind": "sword", "line": "盾", "quality": COMMON, "price": 25, "damage": 3, "barrow": true, "added": 213,
 		"flavor": "item.bronze_sword.flavor", "gear_cond": "block", "cond_damage": 2 },
 	"grave_dagger": { "name": "item.grave_dagger.name", "slot": WEAPON, "kind": "dagger", "line": "ならず者", "quality": COMMON, "price": 25, "damage": 3, "barrow": true, "added": 213,
-		"flavor": "item.grave_dagger.flavor", "gear_cond": "fallen", "cond_damage": 3 },
+		"flavor": "item.grave_dagger.flavor", "gear_cond": "fallen", "cond_damage": 5 },
 	"rusted_axe": { "name": "item.rusted_axe.name", "slot": WEAPON, "kind": "axe", "line": "盾", "quality": COMMON, "price": 25, "damage": 3, "barrow": true, "added": 213,
 		"flavor": "item.rusted_axe.flavor", "gear_cond": "weak", "cond_damage": 2 },
 	"bone_bow": { "name": "item.bone_bow.name", "slot": WEAPON, "kind": "bow", "line": "弓", "quality": COMMON, "price": 25, "damage": 3, "barrow": true, "added": 213,
-		"flavor": "item.bone_bow.flavor", "poison_on_hit": 1 },
+		"flavor": "item.bone_bow.flavor", "poison_on_hit": 1, "every_hit": true },
 	"heavy_hauberk": { "name": "item.heavy_hauberk.name", "slot": ARMOR, "weight": "heavy", "quality": COMMON, "price": 25, "armor": 20, "swap_cost": 1, "no_enemy": true, "barrow": true, "added": 213,
 		"drawback": "item.heavy_hauberk.drawback",
 		"flavor": "item.heavy_hauberk.flavor" },
@@ -574,7 +574,7 @@ const ITEMS:= {
 	"wp_village_bow": { "name": "item.wp_village_bow.name", "slot": WEAPON, "kind": "bow", "line": "弓", "quality": COMMON, "price": 25, "damage": 3, "added": 418, "since": 418,
 		"flavor": "item.wp_village_bow.flavor", "gear_cond": "combo", "cond_damage": 2 },
 	"wp_rusty_knife": { "name": "item.wp_rusty_knife.name", "slot": WEAPON, "kind": "dagger", "line": "ならず者", "quality": COMMON, "price": 25, "damage": 3, "added": 418, "since": 418,
-		"flavor": "item.wp_rusty_knife.flavor", "bleed_on_hit": 1, "perk_text": "item.wp_rusty_knife.perk_text" },
+		"flavor": "item.wp_rusty_knife.flavor", "bleed_on_hit": 1, "every_hit": true, "perk_text": "item.wp_rusty_knife.perk_text" },
 	"wp_wolf_spear": { "name": "item.wp_wolf_spear.name", "slot": WEAPON, "kind": "spear", "line": "槍", "quality": COMMON, "grade": "good", "price": 40, "damage": 4, "bleed_on_hit": 1,
 		"perk_text": "item.wp_wolf_spear.perk_text", "added": 418, "since": 418, "flavor": "item.wp_wolf_spear.flavor" },
 	"wp_rider_spear": { "name": "item.wp_rider_spear.name", "slot": WEAPON, "kind": "spear", "line": "槍", "quality": COMMON, "grade": "good", "price": 40, "damage": 4, "gear_cond": "charged", "cond_damage": 2,
@@ -1095,10 +1095,11 @@ static func effects(id: String, with_drawback: bool = true) -> PackedStringArray
 		parts.append(L.t("item.fx.special"))
 	if item.has("bonus_damage"):
 		parts.append(L.t("item.fx.bonus_damage", { "n": item["bonus_damage"] }))
+	var every: bool = item.get("every_hit", false)
 	if item.has("poison_on_hit"):
-		parts.append(L.t("item.fx.poison_on_hit", { "n": item["poison_on_hit"] }) + L.t(ONCE_NOTE))
+		parts.append(L.t("item.fx.poison_each_hit", { "n": item["poison_on_hit"] }) if every else L.t("item.fx.poison_on_hit", { "n": item["poison_on_hit"] }) + L.t(ONCE_NOTE))
 	if item.has("guard_on_hit"):
-		parts.append(L.t("item.fx.guard_on_hit", { "n": item["guard_on_hit"] }) + L.t(ONCE_NOTE))
+		parts.append(L.t("item.fx.guard_each_hit", { "n": item["guard_on_hit"] }) if every else L.t("item.fx.guard_on_hit", { "n": item["guard_on_hit"] }) + L.t(ONCE_NOTE))
 	if item.has("armor"):
 		parts.append(L.t("item.fx.armor", { "n": item["armor"] }))
 
@@ -1176,7 +1177,7 @@ static func armor_effects(id: String) -> PackedStringArray:
 	if item.has("turn_armor_regen"):
 		parts.append(L.t("item.armor.turn_armor_regen", { "n": item["turn_armor_regen"] }))
 	if item.has("block_card_armor"):
-		parts.append(L.t("item.armor.block_card_armor", { "n": item["block_card_armor"] }))
+		parts.append(L.t("item.armor.block_card_armor_twice" if int(item.get("per_turn", 1)) == 2 else "item.armor.block_card_armor", { "n": item["block_card_armor"] }))
 	if item.has("kill_armor"):
 		parts.append(L.t("item.armor.kill_armor", { "n": item["kill_armor"] }))
 	if item.has("front_armor"):
@@ -1242,7 +1243,7 @@ const ONCE_STATS:= ["poison_on_hit", "guard_on_hit", "swap_block", "combo_block"
 
 
 static func once_mark(id: String, text: String) -> String:
-	if id == "" or text.contains(L.t("item.once_word")) or not ONCE_STATS.any(func(key): return ITEMS[id].has(key)):
+	if id == "" or text.contains(L.t("item.once_word")) or ITEMS[id].get("every_hit", false) or not ONCE_STATS.any(func(key): return ITEMS[id].has(key)):
 		return text
 	return text + L.t(ONCE_NOTE)
 
