@@ -15,13 +15,13 @@ supply.origin_lone_wolf.name,"狼の牙の首飾り",Wolf Fang Necklace
 supply.origin_lone_wolf.text,"最初の傭兵は専用の装備「孤狼の剣」と「孤狼の鎧」を持つ（外せる。持てるのは彼だけ）。彼が倒れたら、ほかの傭兵が生きていても敗北","The first mercenary has the signature gear ""Lone Wolf Sword"" and ""Lone Wolf Armor"" (removable; only he can hold them). If he falls, it's defeat even if other mercenaries live"
 supply.origin_lone_wolf.flavor,"群れを離れた狼は、自分の牙だけを信じる。",A wolf that leaves the pack trusts only its own fangs.
 supply.origin_thieves.name,"夜盗の袖袋",Night Thief's Sleeve Pouch
-supply.origin_thieves.text,"手癖: 町の店で、1つの町に 1回、品を 1つただで持ち出せる。持ち出せる格は、いちばん ★ の高いならず者で決まる。2つ目も持ち出せるが、指名手配され、次の 2つの町で衛兵に襲われる","Sticky Fingers: In town shops, once per town, take 1 item for free. The grade you can take depends on your highest-★ Rogue. You can take a 2nd as well, but you'll be Wanted and guards will attack you in the next 2 towns"
+supply.origin_thieves.text,"手癖: 町の店で、1つの町に 1回、品を 1つただで持ち出せる。持ち出せる格は、いちばん ★ の高い短剣で決まる。2つ目も持ち出せるが、指名手配され、次の 2つの町で衛兵に襲われる","Sticky Fingers: In town shops, once per town, take 1 item for free. The grade you can take depends on your highest-★ Rogue. You can take a 2nd as well, but you'll be Wanted and guards will attack you in the next 2 towns"
 supply.origin_thieves.flavor,"袖の内側に、もう一つ袋が縫ってある。",Another pouch is sewn inside the sleeve.
 supply.origin_miners.name,"坑夫のつるはし",Miner's Pickaxe
 supply.origin_miners.text,"段取り: 戦闘の始めに、いちばん ★ の高い工兵の柵が 1つ立っている（★ が高いほど丈夫）。鎧の修理代が半分","Groundwork: At the start of battle, 1 fence of your highest-★ Engineer is already standing (sturdier the higher the ★). Armor repair costs half"
 supply.origin_miners.flavor,"掘る前に、まず支えを立てる。坑道の教え。","Before you dig, put up the supports. The mine's teaching."
 supply.origin_hand_picked.name,"選り抜きの三枚札",Three Hand-Picked Cards
-supply.origin_hand_picked.text,"団は 3人まで。最初の 3人は、★1 から自由に選んだ。素質は系統ごとに決まっている（盾 骨太・槍 頑丈・弓 目が良い・ならず者 倹約家・工兵 物覚えが良い）","Company of up to 3. You chose the first 3 freely from ★1. Traits are set per Line (Shield Big-Boned, Spear Tough, Bow Keen-Eyed, Rogue Thrifty, Engineer Quick Learner)"
+supply.origin_hand_picked.text,"団は 3人まで。最初の 3人は、★1 から自由に選んだ。素質は系統ごとに決まっている（盾 骨太・槍 頑丈・弓 目が良い・短剣 倹約家・工兵 物覚えが良い）","Company of up to 3. You chose the first 3 freely from ★1. Traits are set per Line (Shield Big-Boned, Spear Tough, Bow Keen-Eyed, Rogue Thrifty, Engineer Quick Learner)"
 supply.origin_hand_picked.flavor,"選んだのは自分だ。文句は言えない。",You chose them. No complaining.
 supply.origin_lottery.name,"くじの竹筒",Bamboo Lot Tube
 supply.origin_lottery.text,"最初の 3人は、開いている系統の ★1 からくじで決まった（素質もくじ）。決戦を倒して挑戦を終えると、名声 ＋20％",The first 3 were drawn by lot from ★1 of the unlocked Lines (traits drawn too). Defeat the final battle to end the run: Renown +20%

@@ -28,7 +28,7 @@ remake.line.strip_all,"先に敵のブロックと装甲を全部消す","First 
 remake.line.per_crew_block,"団の{who}1人につき＋{n}","+{n} per {who} merc in the company"
 remake.line.per_fence_block,"柵1つにつき＋{n}","+{n} per Fence standing"
 remake.line.block_partners,"{who}の味方全員に{n}ブロック","{n} Block to every {who} ally"
-remake.line.hide_rogue,"その味方がならず者の系統なら、このターン、その味方の攻撃は【背後】扱い","If a Rogue: [Behind] this turn"
+remake.line.hide_rogue,"その味方が短剣の系統なら、このターン、その味方の攻撃は【背後】扱い","If a Rogue: [Behind] this turn"
 remake.line.share_move,"自分のブロックを全部、隣の味方に渡す","Give all your Block to a neighbor"
 remake.line.lines_hits,"団にいる系統の種類の数だけ当たる（最大{n}回）","Hits once per Line in the company (max {n})"
 remake.line.break_draw,"ブロックを割りきったら{n}枚引く","Break their Block: draw {n}"

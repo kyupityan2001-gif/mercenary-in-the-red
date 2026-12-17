@@ -9076,16 +9076,25 @@ func _town_place_frame(old_tabs: Control, old_head: Control) -> void:
 	row.add_theme_constant_override("separation", 40)
 	store_top.add_child(row)
 	store_top.move_child(row, 0)
-	var places: Array = [["tavern", "camp.store.tavern"], ["buy", "camp.street.shop"], ["heal", "camp.store.heal"], ["dojo", "camp.store.dojo"], ["smith", "camp.store.smith"]]
+	# 店は「武具屋」（武器・鎧）と「よろず屋」（仕込み・備品・道具など）に分ける
+	var places: Array = [["tavern", "camp.store.tavern"], ["arms", "camp.street.arms"], ["goods", "camp.street.goods"], ["heal", "camp.store.heal"], ["dojo", "camp.store.dojo"], ["smith", "camp.store.smith"]]
 	for place in places:
 		var tab: String = place[0]
 		var link:= OptionsScreen._link(L.t(String(place[1])), 26, OptionsScreen.INK, hover_sound)
 		link.name = "Place_" + tab
 		UI.use_title_font(link)
-		OptionsScreen._mark(link, store_tab == tab or (tab == "buy" and store_tab == "sell"))
+		var in_shop: bool = store_tab in ["buy", "sell"]
+		OptionsScreen._mark(link, store_tab == tab or (in_shop and tab == ShopView.section))
 		link.pressed.connect(func():
 			Sfx.play("tab")
-			store_tab = tab
+			if tab in ["arms", "goods"]:
+				if ShopView.section != tab:
+					ShopView.picked_key = ""
+					ShopView.pages = [0, 0, 0]
+				ShopView.section = tab
+				store_tab = "buy" if store_tab not in ["buy", "sell"] else store_tab
+			else:
+				store_tab = tab
 			_refresh_store())
 		if tab == "smith" and Smithy.open_here() and Smithy.sets() > 0:
 			var dot:= Control.new()

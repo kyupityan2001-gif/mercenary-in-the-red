@@ -19,6 +19,22 @@ static var picked_key:= ""
 static var pages:= [0, 0, 0]
 
 
+# どちらの店か："arms" 武具屋（武器・鎧）／"goods" よろず屋（仕込み・備品・道具・交易品）
+static var section:= "arms"
+
+
+# 武具屋は武器の棚と鎧の棚、よろず屋は仕込みの棚と、そのほかの棚
+static func _section_rows(rows: Array, selling: bool) -> Array:
+	var gear: Array = rows[0]
+	if section == "arms":
+		if selling:
+			return [gear]
+		var weapons: Array = gear.filter(func(entry): return String(entry.get("badge", "")) != Equipment.slot_name(Equipment.ARMOR))
+		var armors: Array = gear.filter(func(entry): return String(entry.get("badge", "")) == Equipment.slot_name(Equipment.ARMOR))
+		return [weapons, armors]
+	return [rows[1], rows[2]]
+
+
 static func fill(camp: Control, selling: bool = false) -> void:
 	var view: Vector2 = camp.get_viewport_rect().size
 	var w: float = view.x - 32.0
@@ -28,7 +44,7 @@ static func fill(camp: Control, selling: bool = false) -> void:
 	canvas.custom_minimum_size = Vector2(w, h)
 	canvas.mouse_filter = Control.MOUSE_FILTER_PASS
 	camp.store_box.add_child(canvas)
-	var shelves: Array = _sell_shelves(camp) if selling else _shelves(camp)
+	var shelves: Array = _section_rows(_sell_shelves(camp) if selling else _shelves(camp), selling)
 	var panel:= Control.new()
 	panel.name = "ShopInfo"
 	panel.position = Vector2(w - PANEL_W, 0)
@@ -41,6 +57,8 @@ static func fill(camp: Control, selling: bool = false) -> void:
 		_build_keeper(canvas)
 	var area_w: float = w - PANEL_W - 30.0
 	var shelf_h: float = (h - keeper_h - 8.0) / 3.0
+	if shelves.size() < 3:
+		shelf_h = (h - keeper_h - 8.0) / 2.0
 	var all: Array = []
 	for row in shelves.size():
 		for entry in shelves[row]:
@@ -55,41 +73,156 @@ static func fill(camp: Control, selling: bool = false) -> void:
 		for tile in tiles:
 			tile.get_meta("glow").visible = tile.get_meta("key") == picked_key
 		_fill_info(camp, panel, entry)
+	# 1品1行の横長（仕込みの一覧と同じ）：棚ごとに見出し、収まらなければ縦に送る
+	var scroll:= ScrollContainer.new()
+	scroll.name = "ShopList"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.position = Vector2(0, keeper_h + 4)
+	scroll.size = Vector2(area_w, h - keeper_h - 12)
+	canvas.add_child(scroll)
+	var column:= VBoxContainer.new()
+	column.add_theme_constant_override("separation", 6)
+	column.custom_minimum_size.x = area_w - 14
+	scroll.add_child(column)
+	var heads: Array = _section_heads(selling)
 	for row in shelves.size():
-		var y: float = keeper_h + row * shelf_h
-		var board:= Control.new()
-		board.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		board.position = Vector2(0, y + shelf_h * 0.46)
-		board.size = Vector2(area_w, 10)
-		board.draw.connect(func():
-			board.draw_rect(Rect2(0, 0, area_w, 8), WOOD)
-			board.draw_rect(Rect2(0, 8, area_w, 3), Color(0.18, 0.11, 0.06)))
-		canvas.add_child(board)
 		var list: Array = shelves[row]
-		var per: int = 5 if selling else PER_SHELF + (2 if row == 2 else 0)
-		var page_count: int = maxi(ceili(list.size() / float(per)), 1)
-		var page: int = clampi(int(pages[row]), 0, page_count - 1)
-		var shown: Array = list.slice(page * per, page * per + per)
-		var count: int = shown.size()
-		if page_count > 1:
-			_pager(camp, canvas, row, page, page_count, Vector2(area_w - 120, y + shelf_h * 0.46 + 58))
-		if count == 0:
-			if selling and row == 0 and list.is_empty():
-				var none:= OptionsScreen._text(L.t("sell458.pack_none"), 15, DIM)
-				none.position = Vector2(10, y + shelf_h * 0.46 - 26)
-				canvas.add_child(none)
+		if list.is_empty():
+			if selling and row == 0:
+				column.add_child(OptionsScreen._text(L.t("sell458.pack_none"), 15, DIM))
 			continue
-		var step: float = area_w / maxf(count, 5)
-		for k in count:
-			var entry: Dictionary = shown[k]
-			var tile:= _tile(entry, step, shelf_h, show)
-			tile.position = Vector2(step * k, y)
-			canvas.add_child(tile)
-			tiles.append(tile)
+		if row < heads.size():
+			var head:= OptionsScreen._text(String(heads[row]), 15, GOLD)
+			UI.use_title_font(head)
+			column.add_child(head)
+		for entry in list:
+			var line:= _list_row(entry, area_w - 14, show)
+			column.add_child(line)
+			tiles.append(line)
 	if chosen.is_empty() and not all.is_empty():
 		chosen = all[0]
 	if not chosen.is_empty():
 		show.call(chosen)
+
+
+# 棚の見出し
+static func _section_heads(selling: bool) -> Array:
+	if section == "arms":
+		return [L.t("camp.shop.head_gear")] if selling else [Equipment.slot_name(Equipment.WEAPON), Equipment.slot_name(Equipment.ARMOR)]
+	return [L.t("camp.shop.tag_fitting"), L.t("camp.shop.head_other")]
+
+
+# 1品の横長の行：格の色の枠のアイコン・何の品かの札・名前・効果の文（全部）・値段
+static func _list_row(entry: Dictionary, width: float, show: Callable) -> Control:
+	var row_h:= 50.0
+	var line:= Control.new()
+	line.name = "Shelf_" + String(entry["key"])
+	line.custom_minimum_size = Vector2(width, row_h)
+	line.mouse_filter = Control.MOUSE_FILTER_STOP
+	line.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	line.set_meta("key", entry["key"])
+	var grade_color: Color = entry["color"]
+	var lit:= { "hover": false }
+	var glow:= Control.new()
+	glow.visible = false
+	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.add_child(glow)
+	line.set_meta("glow", glow)
+	line.draw.connect(func():
+		var picked: bool = glow.visible
+		line.draw_rect(Rect2(0, 0, width, row_h), Color(0, 0, 0, 0.6) if not lit["hover"] else Color(0.12, 0.09, 0.05, 0.75))
+		line.draw_rect(Rect2(0, 0, width, row_h), GOLD if picked else Color(1, 1, 1, 0.12), false, 2.0 if picked else 1.0)
+		line.draw_rect(Rect2(5, 7, 36, 36), Color(grade_color.darkened(0.55), 0.95))
+		line.draw_rect(Rect2(5, 7, 36, 36), grade_color, false, 2.0))
+	glow.visibility_changed.connect(line.queue_redraw)
+	var art: Control = entry["art"].call(30)
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	art.position = Vector2(8, 10)
+	line.add_child(art)
+	var x:= 50.0
+	var badge_text: String = String(entry.get("badge", entry.get("tag", "")))
+	if badge_text != "":
+		var badge:= PanelContainer.new()
+		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var badge_style:= StyleBoxFlat.new()
+		badge_style.bg_color = Color(0.1, 0.07, 0.05, 0.95)
+		badge_style.border_color = grade_color
+		badge_style.set_border_width_all(1)
+		badge_style.set_corner_radius_all(4)
+		badge.add_theme_stylebox_override("panel", badge_style)
+		var badge_word:= OptionsScreen._text(badge_text, 12, INK)
+		badge_word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		badge.add_child(badge_word)
+		badge.custom_minimum_size = Vector2(54, 22)
+		line.add_child(badge)
+		badge.position = Vector2(x, 14)
+		badge.size = Vector2(54, 22)
+	x += 62.0
+	var name_label:= OptionsScreen._text(String(entry["name"]), 17, grade_color.lightened(0.15))
+	name_label.clip_text = true
+	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	name_label.position = Vector2(x, 13)
+	name_label.size = Vector2(190, 24)
+	line.add_child(name_label)
+	x += 198.0
+	var tag_text: String = String(entry.get("tag", ""))
+	if tag_text != "" and tag_text != badge_text:
+		var tag:= OptionsScreen._text(tag_text, 13, DIM)
+		tag.position = Vector2(x, 16)
+		line.add_child(tag)
+	x += 86.0
+	# 効果の文（全部。長ければ小さく2行）
+	var text: String = String(entry.get("power", ""))
+	# 同じ文が2度出ないように、まとまりごとに1度だけ
+	var parts: Array = []
+	for piece in String(entry.get("text", "")).replace("\n", "　").split("　", false):
+		var clean: String = piece.strip_edges()
+		if clean != "" and not parts.has(clean) and not parts.any(func(seen): return seen.contains(clean)):
+			parts.append(clean)
+	var body: String = "　".join(PackedStringArray(parts))
+	if text != "" and body != "":
+		text += "　" + body
+	elif text == "":
+		text = body
+	var price_w:= 96.0
+	var effect_w: float = width - x - price_w - 8
+	# 1行に収まらなければ字を小さくして2行（それでも長ければ、さらに小さく）
+	var plain_len: int = RegEx.create_from_string("\\[[^\\]]*\\]").sub(text, "", true).length()
+	var font_size:= 15
+	while font_size > 11 and plain_len * font_size * 1.0 > effect_w * (1.0 if font_size >= 15 else 2.0):
+		font_size -= 1
+	var effect:= _rich(_armor_icons(text), font_size, INK)
+	effect.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	effect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	effect.size = Vector2(effect_w, row_h - 4)
+	effect.position = Vector2(x, 14 if font_size >= 15 else 5)
+	line.add_child(effect)
+	# 値段
+	var price: int = entry["price"]
+	var wanted: bool = entry.get("wanted", false)
+	var price_color: Color = GOLD if wanted else (DEBT if price > Run.gold and not entry.has("verb") else (SALE if entry.get("sale", false) else INK))
+	var money:= Icons.number("gold", L.t("camp.purse"), str(price), "", 18, 18, price_color)
+	money.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	money.alignment = BoxContainer.ALIGNMENT_END
+	money.position = Vector2(width - price_w - 6, 12)
+	money.size = Vector2(price_w, 26)
+	line.add_child(money)
+	if not entry["can"]:
+		art.modulate = Color(0.6, 0.6, 0.6)
+		name_label.modulate = Color(1, 1, 1, 0.6)
+	line.mouse_entered.connect(func():
+		lit["hover"] = true
+		line.queue_redraw())
+	line.mouse_exited.connect(func():
+		lit["hover"] = false
+		line.queue_redraw())
+	line.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			Sfx.play("tab")
+			show.call(entry)
+			if event.double_click and entry["can"]:
+				(entry["buy"] as Callable).call())
+	return line
 
 
 # 左上（備品の下）：店の主人の小さな胸像と「店の主人」、ひとこと1行
@@ -156,6 +289,36 @@ static func _tile(entry: Dictionary, step: float, shelf_h: float, show: Callable
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	art.position = Vector2(step / 2 - art_size / 2, shelf_h * 0.46 - art_size - 2)
 	tile.add_child(art)
+	# 左上の札：何の品か（武器・鎧・仕込み・備品・道具など）
+	var badge_text: String = String(entry.get("badge", ""))
+	if badge_text == "" and String(entry.get("tag", "")) in [L.t("camp.shop.tag_supply"), L.t("camp.shop.tag_trade"), L.t("camp.shop.tag_item"), L.t("camp.shop.tag_pouch"), L.t("camp.shop.tag_fitting")]:
+		badge_text = String(entry["tag"])
+	if badge_text != "":
+		var badge:= PanelContainer.new()
+		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var badge_style:= StyleBoxFlat.new()
+		badge_style.bg_color = Color(0.1, 0.07, 0.05, 0.95)
+		badge_style.border_color = grade_color
+		badge_style.set_border_width_all(2)
+		badge_style.set_corner_radius_all(5)
+		badge_style.content_margin_left = 5
+		badge_style.content_margin_right = 5
+		badge.add_theme_stylebox_override("panel", badge_style)
+		var badge_label:= OptionsScreen._text(badge_text, 12, INK)
+		badge.add_child(badge_label)
+		tile.add_child(badge)
+		badge.position = box.position + Vector2(-10, -8)
+	# 名前の下：ひと目で分かる効果のひとこと
+	var brief: String = String(entry.get("power", ""))
+	if brief == "":
+		brief = String(entry.get("text", "")).get_slice("\n", 0)
+	# 絵や色の記号は外す（[弓] などの文字の札は残す）。先頭が札と同じなら省く
+	brief = RegEx.create_from_string("\\[img[^\\]]*\\][^\\[]*\\[/img\\]").sub(brief, "", true)
+	brief = RegEx.create_from_string("\\[/?(color|b|i|u|url|font_size)[^\\]]*\\]").sub(brief, "", true).strip_edges()
+	var tag_text: String = String(entry.get("tag", "")).strip_edges()
+	if tag_text != "" and brief.begins_with(tag_text):
+		brief = brief.substr(tag_text.length()).strip_edges()
+	tile.set_meta("brief", brief)
 	var name_label:= OptionsScreen._text(String(entry["name"]), 15, entry["color"])
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_label.clip_text = true
@@ -192,6 +355,16 @@ static func _tile(entry: Dictionary, step: float, shelf_h: float, show: Callable
 		by.position = Vector2(0, shelf_h * 0.46 - art_size - 28)
 		by.size = Vector2(step, 16)
 		tile.add_child(by)
+	if brief != "":
+		var brief_label:= OptionsScreen._text(brief, 12, Color(0.85, 0.82, 0.72))
+		brief_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		brief_label.clip_text = true
+		brief_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		brief_label.position = Vector2(2, shelf_h * 0.46 + 56)
+		brief_label.size = Vector2(step - 4, 16)
+		brief_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tile.add_child(brief_label)
+		tile.tooltip_text = String(entry["name"]) + "\n" + brief
 	if not entry["can"]:
 		art.modulate = Color(0.6, 0.6, 0.6)
 	tile.mouse_entered.connect(func(): art.modulate = Color(1.15, 1.1, 0.95) if entry["can"] else Color(0.7, 0.7, 0.7))
@@ -372,6 +545,7 @@ static func _shelves(camp: Control) -> Array:
 				entry["tag"] = _gear_tag(id)
 				entry["kind_line"] = "%s　%s" % [Grades.grade_name(grade), _gear_kind(id)]
 				var is_armor: bool = Equipment.ITEMS[id]["slot"] == Equipment.ARMOR
+				entry["badge"] = Equipment.slot_name(Equipment.ARMOR if is_armor else Equipment.WEAPON)
 				entry["power"] = _gear_power(id) if is_armor else ""
 				var extra: String = Equipment.describe(id).get_slice("\n", 1) if Equipment.describe(id).contains("\n") else ""
 				entry["text"] = extra if is_armor else (Equipment.short_effect(id).replace("　", " ") + ("\n" + extra if extra != "" else ""))
@@ -384,6 +558,7 @@ static func _shelves(camp: Control) -> Array:
 				var fit_kind: String = str(Fittings.FITTINGS.get(id, {}).get("kind", ""))
 				entry["tag"] = L.t("camp.shop.fit_attack") if fit_kind == Fittings.ATTACK else (L.t("camp.shop.fit_block") if fit_kind == Fittings.BLOCK else L.t("camp.shop.tag_fitting"))
 				entry["kind_line"] = Grades.grade_name(grade) + "　" + L.t("camp.shop.tag_fitting")
+				entry["badge"] = L.t("camp.shop.tag_fitting")
 				entry["buy"] = func(): camp._buy_in_store(kind_name, index)
 				fits.append(entry)
 			else:
@@ -429,7 +604,7 @@ static func _gear_tag(id: String) -> String:
 		var weight: String = Equipment.weight_name(id)
 		return "［%s］" % weight if weight != "" else ""
 	var line: String = Equipment.wield_line(id)
-	return "［%s］" % line if line != "" else ""
+	return "［%s］" % MercTypes.line_name(line) if line != "" else ""
 
 
 static func _gear_kind(id: String) -> String:

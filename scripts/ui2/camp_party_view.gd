@@ -143,11 +143,12 @@ func show_mode(next: String) -> void:
 const STREET_BACK:= "res://images/backgrounds/bg_town_street.png"
 # 場所：店のタブ・名前・看板の絵・建物の真ん中（画面の幅に対する割合）
 const STREET_PLACES:= [
-	["tavern", "camp.store.tavern", "res://images/ui/tavern.png", 0.11],
-	["heal", "camp.store.heal", "res://images/icons/pouch_bandage.png", 0.30],
-	["buy", "camp.street.shop", "res://images/icons/war_purse.png", 0.50],
-	["smith", "camp.store.smith", "res://images/icons/master_anvil.png", 0.70],
-	["dojo", "camp.store.dojo", "res://images/icons/wooden_sword.png", 0.905],
+	["tavern", "camp.store.tavern", "res://images/ui/tavern.png", 0.09],
+	["arms", "camp.street.arms", "res://images/icons/master_blade.png", 0.255],
+	["goods", "camp.street.goods", "res://images/icons/war_purse.png", 0.42],
+	["heal", "camp.store.heal", "res://images/icons/pouch_bandage.png", 0.585],
+	["smith", "camp.store.smith", "res://images/icons/master_anvil.png", 0.75],
+	["dojo", "camp.store.dojo", "res://images/icons/wooden_sword.png", 0.915],
 ]
 
 
@@ -227,7 +228,11 @@ func _build_street(view: Vector2) -> void:
 			name_label.add_theme_color_override("font_color", INK))
 		spot.gui_input.connect(func(event: InputEvent):
 			if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-				camp.open_store(tab))
+				if tab in ["arms", "goods"]:
+					ShopView.section = tab
+					camp.open_store("buy")
+				else:
+					camp.open_store(tab))
 
 
 # ---------------------------------------------------------------- 休息地の6つの札
@@ -1468,7 +1473,7 @@ static func _power_text(id: String) -> String:
 		var w:= Equipment.weight_name(id)
 		return ("［%s］" % w if w != "" else "") + L.t("camp.gear.armor_n", { "n": int(item.get("armor", 0)) })
 	var line:= Equipment.wield_line(id)
-	var tag:= "［%s］" % line if line != "" else ""
+	var tag:= "［%s］" % MercTypes.line_name(line) if line != "" else ""
 	if int(item.get("block", 0)) > 0:
 		return tag + L.t("camp.gear.block_n", { "n": int(item["block"]) })
 	return tag + L.t("camp.gear.damage_n", { "n": int(item.get("damage", 0)) })

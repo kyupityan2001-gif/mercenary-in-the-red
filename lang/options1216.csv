@@ -205,3 +205,7 @@ battle.card.debt_closed,"もう借金できない","No more borrowing"
 battle.card.debt_closed_text,"この挑戦では、もう借金できない。日当が払えないと、傭兵が1人ずつ抜けていく。","For the rest of this run you can't borrow. If wages can't be paid, mercs leave one by one."
 battle.after.collector_clear,"取り立て人を倒した。借金 {debt} が帳消しになり、金 {gold} を得た（今 {gold_text}）。この挑戦では、もう借金できない。","The collector is beaten. Debt of {debt} wiped out and {gold} gold gained (now {gold_text}). No more borrowing this run."
 event.fx.collector_win_all,"倒せば借金は全部帳消し＋金 {gold}。ただし、この挑戦ではもう借金できない（日当が払えないと、傭兵が1人ずつ抜ける）","Win: all debt wiped + {gold} gold. But no more borrowing this run (unpaid wages make mercs leave one by one)"
+camp.street.arms,"武具屋",Armory
+camp.street.goods,"よろず屋",General Store
+camp.shop.head_gear,"武器と鎧",Weapons and Armor
+camp.shop.head_other,"備品・道具・交易品","Supplies, Items and Trade Goods"

@@ -426,7 +426,7 @@ path.common_line,"{line}の系統（どの道でも出る共通カード）","{l
 line.shield.name,"盾","Shield"
 line.spear.name,"槍","Spear"
 line.bow.name,"弓","Bow"
-line.rogue.name,"ならず者","Rogue"
+line.rogue.name,"短剣","Rogue"
 line.engineer.name,"工兵","Engineer"
 card.dot,"・"," · "
 lesson.block.pick,"傭兵を選ぶこと","Choose a merc"

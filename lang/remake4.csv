@@ -19,7 +19,7 @@ remake.line.always_behind,"自分の攻撃は、いつも【背後】扱い","Yo
 remake.line.zero_draw,"自分がコスト0の攻撃を使うたびに{n}枚引く（1ターンに{max}回まで）","Each 0-cost attack you play: draw {n} (up to {max} per turn)"
 remake.line.poison_plus,"味方が敵に毒を付けるたびに、毒＋{n}","Whenever an ally poisons a foe: +{n} Poison"
 remake.line.discard_draw,"カードを捨てるたびに{n}枚引く（1ターンに{max}回まで）","Each card discarded: draw {n} (up to {max} per turn)"
-remake.line.rogue_ping,"ならず者の系統の味方がカードを捨てるか動くたびに、ランダムな敵に（ならず者の系統の人数×{n}）ダメージ（1ターンに{max}回まで）","Whenever a Rogue Line ally discards or moves: (Rogue Line mercs × {n}) damage to a random foe (up to {max} per turn)"
+remake.line.rogue_ping,"短剣の系統の味方がカードを捨てるか動くたびに、ランダムな敵に（短剣の系統の人数×{n}）ダメージ（1ターンに{max}回まで）","Whenever a Rogue Line ally discards or moves: (Rogue Line mercs × {n}) damage to a random foe (up to {max} per turn)"
 # 数字の内訳
 remake.calc.hp_percent,"{card}（今の HP の {n}%）","{card} ({n}% of current HP)"
 # 戦闘の記録
@@ -64,7 +64,7 @@ card.rgtc_lure_trap.name,"罠へ誘う","Lure into the Trap"
 card.rgtc_axe_front.name,"斧の前に転がす","Roll Before the Axe"
 card.rgtc_stand_target.name,"的を立たせる","Stand Up the Target"
 card.rgtc_shield_press.name,"盾に押し付ける","Pin to the Shield"
-card.rgtc_feast.name,"ならず者の宴","Rogues' Feast"
+card.rgtc_feast.name,"短剣使いの宴","Rogues' Feast"
 card.rgtc_crowd.name,"人混みに紛れる","Lost in the Crowd"
 card.rgtr_sense.name,"盗賊の勘","Thief's Hunch"
 card.rgtr_sweep.name,"総ざらい","Clean Sweep"
