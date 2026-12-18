@@ -92,6 +92,11 @@ static func _build_rumor(canvas: Control, width: float) -> void:
 	words.position = Vector2(104, 22)
 	words.size = Vector2(width - 104, 54)
 	words.text = L.t("camp.tavern.tip_%d" % tip_index) if tip_index >= 0 else Rumors.rich(Rumors.hear())
+	# 長い噂は、2行に収まるよう字を小さくする
+	var plain_len: int = RegEx.create_from_string("\\[[^\\]]*\\]").sub(words.text, "", true).length()
+	var rumor_size: int = clampi(int((width - 104) * 2 / maxf(plain_len + 2, 1)), 12, 17)
+	words.add_theme_font_size_override("normal_font_size", rumor_size)
+	words.add_theme_font_size_override("bold_font_size", rumor_size)
 	words.tooltip_text = L.t("camp.tavern.rumor_tip")
 	canvas.add_child(words)
 
@@ -150,11 +155,16 @@ static func _build_mercs(camp: Control, canvas: Control, width: float, height: f
 			var c:= Vector2(r.size.x / 2, r.size.y)
 			bubble.draw_colored_polygon(PackedVector2Array([c + Vector2(-8, -1), c + Vector2(8, -1), c + Vector2(0, 12)]), Color(0.93, 0.88, 0.76, 0.95)))
 		spot.add_child(bubble)
-		var said:= _text(intro, 13, PAPER_INK)
+		# 吹き出しに収まるよう、長い台詞は字を小さくする（2行に収まる大きさ）
+		# 1行に収まるなら 1行、だめなら 2行に均等に割れる大きさ
+		var room_w: float = sw - 28
+		var said_size: int = 13 if intro.length() * 13 <= room_w else clampi(int(room_w * 2 / maxf(intro.length() + 1, 1)), 10, 13)
+		var said:= _text(intro, said_size, PAPER_INK)
 		said.add_theme_constant_override("outline_size", 0)
-		said.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		said.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 		said.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		said.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		said.clip_text = true
 		said.max_lines_visible = 2
 		said.position = Vector2(8, 2)
 		said.size = Vector2(sw - 28, 46)
@@ -198,17 +208,21 @@ static func _build_mercs(camp: Control, canvas: Control, width: float, height: f
 			plate.draw_rect(r, Color(0.1, 0.07, 0.05, 0.9))
 			plate.draw_rect(r, GOLD if notable else Color(0.6, 0.48, 0.3), false, 1.5))
 		spot.add_child(plate)
-		var name_label:= _text(merc.called(), 20, GOLD if notable else INK)
+		# 名札の幅に収まる字の大きさ（長い名前ほど小さく）
+		var plate_w: float = sw - 28
+		var name_size: int = clampi(int(plate_w / maxf(merc.called().length(), 1)), 12, 20)
+		var name_label:= _text(merc.called(), name_size, GOLD if notable else INK)
 		UI.use_title_font(name_label)
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		name_label.clip_text = true
 		name_label.position = Vector2(4, 2)
-		name_label.size = Vector2(sw - 28, 26)
+		name_label.size = Vector2(plate_w, 24)
 		plate.add_child(name_label)
 		var job_text:= "%s %s" % [merc.job_name, "★".repeat(merc.tier)]
 		if merc.background != "":
 			job_text += "・" + Backgrounds.background_name(merc.background)
-		var job:= _text(job_text, 13, DIM)
+		var job:= _text(job_text, clampi(int(plate_w / maxf(job_text.length(), 1)), 10, 13), DIM)
 		job.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		job.clip_text = true
 		job.position = Vector2(4, 26)
@@ -675,8 +689,13 @@ static func _open_poster(camp: Control, town: Dictionary, index: int) -> void:
 
 # 雇い口を探す傭兵の名乗り（経歴ごと。無ければ職の系統で）
 static func _intro_of(merc: Merc) -> String:
-	var key:= "camp.tavern.intro.%s" % merc.background
+	# 経歴ごとに 3つ。名前で決める（同じ人はいつも同じ台詞）
+	var pick: int = abs(hash(merc.display_name)) % 3
+	var key:= "camp.tavern.intro.%s" % merc.background + ("" if pick == 0 else "_%d" % pick)
 	var text:= L.t(key)
+	if text == key:
+		key = "camp.tavern.intro.%s" % merc.background
+		text = L.t(key)
 	if merc.background == "" or text == key:
 		var seed: int = abs(hash(merc.display_name)) % 4
 		return L.t("camp.tavern.intro.any_%d" % seed)
