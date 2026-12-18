@@ -160,17 +160,17 @@ static func take_spilled() -> bool:
 # 途中で終わったときは、どこまで進んだか（歩いたマス・精鋭・中ボス・二番目のボス）の割合だけもらえる。
 # 内訳は expedition_detail に残し、酒場でロッテが伝える
 static func clear_pay(difficulty: int) -> int:
-	return _between("clear_min", 200, "clear_max", 600, difficulty)
+	return _between("clear_min", 1000, "clear_max", 3000, difficulty)
 
 
 static func final_pay(difficulty: int) -> int:
-	return _between("final_min", 150, "final_max", 500, difficulty)
+	return _between("final_min", 750, "final_max", 2500, difficulty)
 
 
 static func serpent_pay(difficulty: int, slain: bool) -> int:
 	if slain:
-		return _between("serpent_min", 100, "serpent_max", 200, difficulty)
-	return _between("serpent_lost_min", 50, "serpent_lost_max", 100, difficulty)
+		return _between("serpent_min", 500, "serpent_max", 1000, difficulty)
+	return _between("serpent_lost_min", 250, "serpent_lost_max", 500, difficulty)
 
 
 static func _between(lo_key: String, lo: int, hi_key: String, hi: int, difficulty: int) -> int:
