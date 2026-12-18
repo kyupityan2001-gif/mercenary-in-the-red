@@ -739,7 +739,8 @@ func _build_party(view: Vector2) -> void:
 		_build_egg_spot(area_left + step * 0.5, minf(step - 10, 200), base_y, body)
 	for i in count:
 		var merc: Merc = party[i]
-		var cx:= area_left + step * (i + egg + 0.5)
+		# 戦闘と同じく、右が先頭（party[0] がいちばん右）
+		var cx:= area_left + step * ((count - 1 - i) + egg + 0.5)
 		var spot:= Control.new()
 		spot.name = "Merc_%d" % i
 		spot.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -992,7 +993,7 @@ func _drop_lift() -> void:
 	lifted = null
 
 
-# 絵をつかんで動かすと、落とした所の並びに入れ替える（左が先頭）
+# 絵をつかんで動かすと、落とした所の並びに入れ替える（右が先頭）
 func _drop(at: Vector2) -> void:
 	var party: Array = Battle_party()
 	var from:= party.find(drag_merc)
@@ -1094,18 +1095,44 @@ func _build_band(view: Vector2) -> void:
 	deck_box.gui_input.connect(func(event: InputEvent):
 		if (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or (event is InputEventScreenTouch and event.pressed):
 			DeckView.open(camp, camp.hover_sound, DeckView.BY_OWNER, deck_owner))
+	# カードは重ねず、名前の札を 2列に並べる（コストと種類の色。カーソルで中身、押すとデッキ）
 	var paths: Array = merc.cards.keys()
-	var mini_scale:= 0.5
-	var shift:= minf(22.0, (190.0 - CardView.SIZE.x * mini_scale) / maxf(paths.size() - 1, 1))
+	var rows: int = maxi(ceili(paths.size() / 2.0), 1)
+	var tag_h: float = minf(24.0, 118.0 / rows - 2.0)
+	var tag_w:= 105.0
 	for i in paths.size():
 		var data:= merc.card_data(String(paths[i]))
 		if data == null:
 			continue
-		var face:= CardView.make(data, merc.card_tier())
-		face.scale = Vector2(mini_scale, mini_scale)
-		_ignore_mouse(face)
-		face.position = Vector2(i * shift, 0)
-		deck_box.add_child(face)
+		var tag:= PanelContainer.new()
+		var box:= StyleBoxFlat.new()
+		var kind_color: Color = CardView.BAND_COLORS.get(CardView.kind_of(data), Color(0.35, 0.36, 0.4))
+		box.bg_color = kind_color.darkened(0.35)
+		box.border_color = kind_color.lightened(0.2)
+		box.set_border_width_all(1)
+		box.set_corner_radius_all(3)
+		box.content_margin_left = 3
+		box.content_margin_right = 3
+		tag.add_theme_stylebox_override("panel", box)
+		tag.mouse_filter = Control.MOUSE_FILTER_PASS
+		tag.tooltip_text = "%s\n%s" % [data.shown_name(), data.describe_for_tier(merc.card_tier())]
+		var line:= HBoxContainer.new()
+		line.add_theme_constant_override("separation", 3)
+		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tag.add_child(line)
+		var cost:= OptionsScreen._text(str(data.cost), int(minf(13.0, tag_h - 8.0)), GOLD)
+		cost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		line.add_child(cost)
+		var copies: int = int(merc.cards[paths[i]])
+		var card_label:= OptionsScreen._text(data.shown_name() + (" ×%d" % copies if copies > 1 else ""), int(minf(13.0, tag_h - 8.0)), Color(1, 0.96, 0.9))
+		card_label.clip_text = true
+		card_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		card_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		line.add_child(card_label)
+		tag.position = Vector2((i % 2) * (tag_w + 4), (i / 2) * (tag_h + 2))
+		tag.size = Vector2(tag_w, tag_h)
+		tag.custom_minimum_size = Vector2(tag_w, tag_h)
+		deck_box.add_child(tag)
 	var count_label:= OptionsScreen._text(str(merc.card_count()), 15, DIM)
 	_put(count_label, 584, view.y - BAND_H + 112)
 	# ③ 昇進：勲章の絵＋「今 / 要る数」（数が多くても収まる）と細い棒、次の職の小さな絵＋名前。「与える」と余った戦功
