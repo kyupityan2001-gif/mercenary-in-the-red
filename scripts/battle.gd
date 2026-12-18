@@ -2561,6 +2561,13 @@ func _start_battle() -> void:
 
 	_necro_start_470()
 
+	# 道ごとの備品：戦闘の始めのブロックと状態
+	for merc in _living_mercs():
+		if Supplies.path_stat(merc, "pt_start_block") > 0:
+			merc.block += Supplies.path_stat(merc, "pt_start_block")
+		var path_start: Dictionary = Supplies.path_statuses(merc, "pt_start")
+		for status_id in path_start:
+			merc.add_status(status_id, int(path_start[status_id]))
 	for merc in _living_mercs():
 		if merc.line() == "弓" and Supplies.stat("bow_start_aim") > 0:
 			merc.add_status("aim", Supplies.stat("bow_start_aim"))
@@ -6264,6 +6271,13 @@ func play_card(index: int, target: Enemy = null, ally: Merc = null) -> void:
 				_path_on_hit(enemy)
 
 				_path_hit_339(card, user, enemy, debuffed)
+				# 道ごとの備品：当てた敵に状態（1ターンに 1回）
+				var path_hit: Dictionary = Supplies.path_statuses(user, "pt_hit")
+				if not path_hit.is_empty() and not enemy.is_dead() and _once("pathsup:%d" % user.get_instance_id()):
+					for status_id in path_hit:
+						enemy.add_status(status_id, int(path_hit[status_id]))
+					if _view_of(enemy) not in debuffed:
+						debuffed.append(_view_of(enemy))
 				if not user.is_dead() and user.weapon_stat("guard_on_hit") > 0 and (_every_hit(user) or _once_gear(user, "guard_on_hit")):
 					user.block += user.weapon_stat("guard_on_hit")
 
@@ -9771,6 +9785,8 @@ func _attack_damage(attacker: Combatant, target: Combatant, base: int, vulnerabl
 	var dealt:= _attack_damage_core(attacker, target, base, vulnerable, extra_strength, card, steps)
 	dealt = _boon_damage(attacker, dealt, card, steps)
 	dealt = _single_hit_bonus(attacker, dealt, card, steps)
+	if attacker is Merc and card != null and dealt > 0 and Supplies.path_stat(attacker, "pt_damage") > 0:
+		dealt += _plus(steps, L.t("battle.calc.path_supply"), Supplies.path_stat(attacker, "pt_damage"))
 	dealt = _hardship_bonus(attacker, dealt, steps)
 	if target != null and target is Enemy and card != null and target.get_status("scatter") > 0 and card.multi_target() and dealt > 0:
 		dealt = dealt / 2
@@ -12181,6 +12197,8 @@ func _block_amount_core(who: Combatant, base: int, card: CardData = null, steps 
 	if main_block and card.per_fence_block > 0:
 		base += _plus(steps, L.t("remake.calc.per_fence", { "card": card.shown_name(), "n": fences.size() }), (who as Merc).card_value(card, card.per_fence_block) * fences.size(), not fences.is_empty())
 	base += _plus(steps, _gear_label(who), who.weapon_stat("block"))
+	if main_block and who is Merc and Supplies.path_stat(who, "pt_block") > 0:
+		base += _plus(steps, L.t("battle.calc.path_supply"), Supplies.path_stat(who, "pt_block"))
 
 	if main_block and int((who as Merc).boon.get("boon_block", 0)) != 0:
 		base = maxi(base + _plus(steps, L.t("ui2.bet.boon_calc"), int((who as Merc).boon["boon_block"])), 0)

@@ -2614,7 +2614,7 @@ static func tradable_supplies(rarities: Array = [Supplies.NORMAL, Supplies.RARE,
 
 
 static func free_supplies(rarity: String, taken: Array = []) -> Array:
-	return Supplies.of_rarity(rarity).filter(func(id): return id not in Run.supplies and id not in taken and Records.supply_open(id))
+	return Supplies.of_rarity(rarity).filter(func(id): return id not in Run.supplies and id not in taken and Records.supply_open(id) and Supplies.path_ok(id))
 
 
 

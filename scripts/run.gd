@@ -1677,4 +1677,4 @@ static func _treasure_ok(id: String, grade: String) -> bool:
 	var rarity: String = Supplies.SUPPLIES[id]["rarity"]
 	if rarity not in [Supplies.NORMAL, Supplies.RARE, Supplies.EPIC, Supplies.BOSS]:
 		return false
-	return Grades.of_supply(id) == grade and id not in supplies and Records.supply_open(id)
+	return Grades.of_supply(id) == grade and id not in supplies and Records.supply_open(id) and Supplies.path_ok(id)

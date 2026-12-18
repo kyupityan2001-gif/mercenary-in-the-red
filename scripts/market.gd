@@ -193,7 +193,7 @@ static func candidates(kind: String, grade: String) -> Array:
 
 				if rarity in [Supplies.START, Supplies.BOSS, Supplies.GUILD, Supplies.OLD, Supplies.DUEL, Supplies.CURSE, Supplies.BARROW, Supplies.ORIGIN] or Grades.of_supply(id) != grade:
 					continue
-				if id in Run.supplies or not Records.supply_open(id) or id == Supplies.WRIT:
+				if id in Run.supplies or not Records.supply_open(id) or id == Supplies.WRIT or not Supplies.path_ok(id):
 					continue
 				pool.append(id)
 	return pool

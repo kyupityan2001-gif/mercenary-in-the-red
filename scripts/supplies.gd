@@ -173,6 +173,37 @@ static func relic_name(id: String) -> String:
 
 
 
+# 道ごとの備品は、団にその道の傭兵がいる時だけ出す
+static func path_ok(id: String) -> bool:
+	var path: String = SUPPLIES.get(id, {}).get("for_path", "")
+	return path == "" or Battle.party.any(func(merc): return merc != null and merc.path == path)
+
+
+# その傭兵の道に効く備品の数値を足し合わせる（pt_damage・pt_block・pt_start_block）
+static func path_stat(merc, key: String) -> int:
+	if not enabled or merc == null or String(merc.get("path")) == "":
+		return 0
+	var total:= 0
+	for id in Run.supplies:
+		var one: Dictionary = SUPPLIES.get(id, {})
+		if one.get("for_path", "") == merc.path:
+			total += int(one.get(key, 0))
+	return total
+
+
+# その傭兵の道に効く備品の状態（pt_start・pt_hit）。{ 状態: 数 }
+static func path_statuses(merc, key: String) -> Dictionary:
+	var found:= {}
+	if not enabled or merc == null or String(merc.get("path")) == "":
+		return found
+	for id in Run.supplies:
+		var one: Dictionary = SUPPLIES.get(id, {})
+		if one.get("for_path", "") == merc.path:
+			for status in one.get(key, {}):
+				found[status] = int(found.get(status, 0)) + int(one[key][status])
+	return found
+
+
 static func line_of(id: String) -> String:
 	return SUPPLIES.get(id, {}).get("for_line", "")
 
@@ -266,6 +297,23 @@ const SUPPLIES:= {
 
 	"shield_rack": { "name": "supply.shield_rack.name", "rarity": NORMAL, "text": "supply.shield_rack.text", "shield_armor_percent": 20 },
 	"spear_rack": { "name": "supply.spear_rack.name", "rarity": NORMAL, "text": "supply.spear_rack.text", "spear_damage_percent": 10 },
+
+	# 道ごとの備品：その道の傭兵だけに効く（団にその道の傭兵がいないと、出てこない）
+	"sup_path_shield": { "name": "supply.sup_path_shield.name", "rarity": RARE, "text": "supply.sup_path_shield.text", "for_path": "shield", "pt_block": 3 },
+	"sup_path_sword": { "name": "supply.sup_path_sword.name", "rarity": RARE, "text": "supply.sup_path_sword.text", "for_path": "sword", "pt_damage": 2 },
+	"sup_path_spear": { "name": "supply.sup_path_spear.name", "rarity": RARE, "text": "supply.sup_path_spear.text", "for_path": "spear", "pt_hit": { "vulnerable": 1 } },
+	"sup_path_banner": { "name": "supply.sup_path_banner.name", "rarity": RARE, "text": "supply.sup_path_banner.text", "for_path": "banner", "pt_block": 2, "pt_start_block": 4 },
+	"sup_path_bow": { "name": "supply.sup_path_bow.name", "rarity": RARE, "text": "supply.sup_path_bow.text", "for_path": "bow", "pt_hit": { "poison": 1 } },
+	"sup_path_shadow": { "name": "supply.sup_path_shadow.name", "rarity": RARE, "text": "supply.sup_path_shadow.text", "for_path": "shadow", "pt_start": { "hide": 1 } },
+	"sup_path_axe": { "name": "supply.sup_path_axe.name", "rarity": RARE, "text": "supply.sup_path_axe.text", "for_path": "axe", "pt_start": { "strength": 1 } },
+	"sup_path_lance": { "name": "supply.sup_path_lance.name", "rarity": RARE, "text": "supply.sup_path_lance.text", "for_path": "lance", "pt_damage": 3 },
+	"sup_path_sniper": { "name": "supply.sup_path_sniper.name", "rarity": RARE, "text": "supply.sup_path_sniper.text", "for_path": "sniper", "pt_start": { "concentration": 2 } },
+	"sup_path_rg_dagger": { "name": "supply.sup_path_rg_dagger.name", "rarity": RARE, "text": "supply.sup_path_rg_dagger.text", "for_path": "rg_dagger", "pt_start": { "dodge": 2 } },
+	"sup_path_rg_venom": { "name": "supply.sup_path_rg_venom.name", "rarity": RARE, "text": "supply.sup_path_rg_venom.text", "for_path": "rg_venom", "pt_hit": { "poison": 2 } },
+	"sup_path_rg_thief": { "name": "supply.sup_path_rg_thief.name", "rarity": RARE, "text": "supply.sup_path_rg_thief.text", "for_path": "rg_thief", "pt_damage": 2, "pt_start": { "dodge": 1 } },
+	"sup_path_en_fort": { "name": "supply.sup_path_en_fort.name", "rarity": RARE, "text": "supply.sup_path_en_fort.text", "for_path": "en_fort", "pt_start_block": 8 },
+	"sup_path_en_trap": { "name": "supply.sup_path_en_trap.name", "rarity": RARE, "text": "supply.sup_path_en_trap.text", "for_path": "en_trap", "pt_hit": { "weak": 1 } },
+	"sup_path_en_powder": { "name": "supply.sup_path_en_powder.name", "rarity": RARE, "text": "supply.sup_path_en_powder.text", "for_path": "en_powder", "pt_hit": { "burn": 2 } },
 	"quiver_bundle": { "name": "supply.quiver_bundle.name", "rarity": NORMAL, "text": "supply.quiver_bundle.text", "bow_start_aim": 2 },
 	"whetstone_box": { "name": "supply.whetstone_box.name", "rarity": NORMAL, "text": "supply.whetstone_box.text", "first_attack_break": 1 },
 	"bandage_roll": { "name": "supply.bandage_roll.name", "rarity": NORMAL, "text": "supply.bandage_roll.text", "half_heal_percent": 10 },
@@ -702,7 +750,7 @@ static func roll_chest(act: int) -> String:
 				continue
 
 			var pool: Array = SUPPLIES.keys().filter(func(id): return SUPPLIES[id]["rarity"] in [NORMAL, RARE, EPIC] and Grades.of_supply(id) == CHEST_GRADES[index] \
-		and id not in Run.supplies and Records.supply_open(id))
+		and id not in Run.supplies and Records.supply_open(id) and path_ok(id))
 			if not pool.is_empty():
 				return pool.pick_random()
 	return ""
