@@ -143,7 +143,7 @@ static func _build_mercs(camp: Control, canvas: Control, width: float, height: f
 		var bubble:= Control.new()
 		bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		bubble.position = Vector2(6, sway)
-		bubble.size = Vector2(sw - 12, 50)
+		bubble.size = Vector2(sw - 12, 54)
 		bubble.draw.connect(func():
 			var r:= Rect2(Vector2.ZERO, bubble.size)
 			var box:= StyleBoxFlat.new()
@@ -158,16 +158,19 @@ static func _build_mercs(camp: Control, canvas: Control, width: float, height: f
 		# 吹き出しに収まるよう、長い台詞は字を小さくする（2行に収まる大きさ）
 		# 1行に収まるなら 1行、だめなら 2行に均等に割れる大きさ
 		var room_w: float = sw - 28
-		var said_size: int = 13 if intro.length() * 13 <= room_w else clampi(int(room_w * 2 / maxf(intro.length() + 1, 1)), 10, 13)
+		var said_size: int = 15 if intro.length() * 15 <= room_w else clampi(int(room_w * 2 / maxf(intro.length() + 1, 1)), 12, 15)
 		var said:= _text(intro, said_size, PAPER_INK)
+		# 明るい吹き出しの上なので、黒い影と縁取りは付けない（にじんで読みにくい）
 		said.add_theme_constant_override("outline_size", 0)
+		said.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
+		said.add_theme_font_override("font", UI.body_font())
 		said.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 		said.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		said.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		said.clip_text = true
 		said.max_lines_visible = 2
 		said.position = Vector2(8, 2)
-		said.size = Vector2(sw - 28, 46)
+		said.size = Vector2(sw - 28, 50)
 		bubble.add_child(said)
 		var body_y: float = 62.0 + sway
 		var glow:= Control.new()
