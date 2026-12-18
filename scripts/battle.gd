@@ -27579,14 +27579,14 @@ func _pouch_apply(id: String, who: Combatant) -> void:
 			if one.line() == "弓":
 				archer = one
 				break
-		_make_arrows(archer, int(info["arrows_bow"]) if archer.line() == "弓" else int(info["arrows"]))
+		_make_arrows(archer, int(info["arrows"]))
 	if info.has("fence") and not living.is_empty():
 		var builder: Merc = living[0]
 		for one in living:
 			if one.line() == "工兵":
 				builder = one
 				break
-		var hp: int = int(info["fence_engineer"]) if builder.line() == "工兵" else int(info["fence"])
+		var hp: int = int(info["fence"])
 		_stand_fence({ "hp": hp, "max_hp": hp, "thorns": 0, "rebuild": 0, "sturdy": 0, "owner": builder, "name": Pouch.item_name(id) })
 	if info.has("draw"):
 		_draw_cards(int(info["draw"]))

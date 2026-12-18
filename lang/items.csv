@@ -1436,9 +1436,9 @@ item.loot.worn_tip,"装甲を割らずに倒すと、良い状態で手に入る
 item.loot.worn,"装甲 {now}／{max}","Armor {now}/{max}"
 # ---------- 追加要素 352番: 道具袋（pouch.gd）----------
 pouch.pc_bandage.name,"包帯","Bandage"
-pouch.pc_bandage.text,味方 1人の HP を 最大HPの10%（最低 8）戻し、出血を消す,Restore 8 HP to one ally and remove Bleed
+pouch.pc_bandage.text,味方 1人の HP を 最大HPの20%（最低 8）戻し、出血を消す,Restore 8 HP to one ally and remove Bleed
 pouch.pc_jerky.name,"干し肉","Jerky"
-pouch.pc_jerky.text,味方全員の HP を 最大HPの5%（最低 3）戻す,Restore 3 HP to all allies
+pouch.pc_jerky.text,味方全員の HP を 最大HPの10%（最低 3）戻す,Restore 3 HP to all allies
 pouch.pc_splint.name,"当て板","Splint Board"
 pouch.pc_splint.text,味方 1人に、その味方の最大HPの20%（最低 12）のブロック,Give one ally 12 Block
 pouch.pc_knife.name,"投げ短刀","Throwing Knife"
@@ -1450,11 +1450,11 @@ pouch.pc_sand.text,"敵 1体に弱体 2","Apply Weak 2 to one enemy"
 pouch.pc_liquor.name,"強い酒","Strong Spirits"
 pouch.pc_liquor.text,"このターン、味方 1人の攻撃のダメージ ＋5","This turn, one ally's attacks deal +5 damage"
 pouch.pc_arrows.name,"矢束","Arrow Bundle"
-pouch.pc_arrows.text,"手札に【矢】を 3枚（弓の系統の味方がいれば 4枚）。持ち主は弓の傭兵か先頭","Add 3 [Arrows] to your hand (4 if you have a Bow ally; owned by that archer, or the front merc)"
+pouch.pc_arrows.text,手札に【矢】を 3枚。持ち主は弓の傭兵か先頭,"Add 3 [Arrows] to your hand (4 if you have a Bow ally; owned by that archer, or the front merc)"
 pouch.pc_tourniquet.name,"止血帯","Tourniquet"
 pouch.pc_tourniquet.text,"味方 1人の出血を消し、気構え 1","Remove Bleed from one ally and give Resolve 1"
 pouch.pc_poultice.name,"薬草の湿布","Herb Poultice"
-pouch.pc_poultice.text,味方 1人の毒を消し、HP を 最大HPの6%（最低 4）戻す,Remove Poison from one ally and restore 4 HP
+pouch.pc_poultice.text,味方 1人の毒を消し、HP を 最大HPの25%（最低 4）戻す,Remove Poison from one ally and restore 4 HP
 pouch.pc_rivets.name,"鋲と革紐","Rivets and Straps"
 pouch.pc_rivets.text,味方 1人の装甲を、最大の装甲の40%（最低 10）直す,Mend 10 Armor on one ally (up to their max)
 pouch.pc_whet.name,"研ぎ粉","Whetting Powder"
@@ -1466,11 +1466,11 @@ pouch.pc_smoke.text,"味方全員に回避 1","Give all allies Dodge 1"
 pouch.pc_bomb.name,"火薬玉","Powder Ball"
 pouch.pc_bomb.text,敵 1体に その敵の最大HPの8%（最低 8）のダメージと炎上 2、両隣に 4%（最低 4）のダメージ（火薬樽を爆ぜさせる）,Deal 8 damage to one enemy and 4 to each neighbor (sets off powder kegs)
 pouch.pc_shield.name,"捨て盾","Throwaway Shield"
-pouch.pc_shield.text,味方 1人に 最大HPの10%（最低 6）のブロック（盾の系統なら16%・最低 10）。次の敵の番、その味方の両隣への攻撃を、その味方が引き受ける,"Give one ally 6 Block (10 for the Shield line). Next enemy turn, they take attacks aimed at their neighbors"
+pouch.pc_shield.text,味方 1人に 最大HPの10%（最低 6）のブロック。次の敵の番、その味方の両隣への攻撃を、その味方が引き受ける,"Give one ally 6 Block (10 for the Shield line). Next enemy turn, they take attacks aimed at their neighbors"
 pouch.pc_stakes.name,"杭の束","Bundle of Stakes"
-pouch.pc_stakes.text,"柵を置く（HP 10。工兵の系統の味方がいれば HP 14）","Build a fence (10 HP; 14 HP if you have an Engineer ally)"
+pouch.pc_stakes.text,柵を置く（HP 10）,Build a fence (10 HP; 14 HP if you have an Engineer ally)
 pouch.pc_soot.name,"煤の粉","Soot Powder"
-pouch.pc_soot.text,"味方 1人が隠れる（短剣の系統なら、さらに回避 1）","One ally Hides (a Rogue also gains Dodge 1)"
+pouch.pc_soot.text,味方 1人が隠れる,One ally Hides (a Rogue also gains Dodge 1)
 pouch.pc_salts.name,"気付け薬","Smelling Salts"
 pouch.pc_salts.text,"味方 1人の悪い状態を全部消す","Remove all bad statuses from one ally"
 pouch.pc_whistle.name,"合図の笛","Signal Whistle"
@@ -1601,9 +1601,9 @@ fitting.bear_fat.short,ブロック1.5倍,Block ×1.5
 fitting.orc_warpaint.short,ダメージ1.5倍,Damage ×1.5
 fitting.tallow_oil.short,コスト−1,Cost −1
 pouch.pc_antidote_herb.name,"毒消し草","Antidote Herb"
-pouch.pc_antidote_herb.text,味方 1人の毒を半分（切り上げ）消し、HP を 最大HPの8%（最低 6）戻す,Remove half (rounded up) of one ally's Poison and restore 6 HP
+pouch.pc_antidote_herb.text,味方 1人の毒を半分（切り上げ）消し、HP を 最大HPの15%（最低 6）戻す,Remove half (rounded up) of one ally's Poison and restore 6 HP
 pouch.pc_salve.name,"傷薬","Healing Salve"
-pouch.pc_salve.text,味方 1人の HP を 最大HPの25%（最低 16）戻す。戦闘の外でも使える,Restore 16 HP to one ally. Usable outside battle
+pouch.pc_salve.text,味方 1人の HP を 最大HPの40%（最低 16）戻す。戦闘の外でも使える,Restore 16 HP to one ally. Usable outside battle
 pouch.pc_antidote.name,"解毒薬","Antidote"
 pouch.pc_antidote.text,"味方全員の毒を全部消す","Remove all Poison from every ally"
 item.armor.poison_resist,"受ける毒 −{n}%","Poison taken −{n}%"

@@ -27,29 +27,29 @@ const NONE:= ""
 
 const ITEMS:= {
 
-	"pc_bandage": { "grade": Grades.COMMON, "target": ALLY, "icon": "pouch_bandage", "heal": 8, "heal_pct": 10, "cure": ["bleed"] },
-	"pc_jerky": { "grade": Grades.COMMON, "target": NONE, "icon": "pouch_jerky", "heal_all": 3, "heal_all_pct": 5 },
+	"pc_bandage": { "grade": Grades.COMMON, "target": ALLY, "icon": "pouch_bandage", "heal": 8, "heal_pct": 20, "cure": ["bleed"] },
+	"pc_jerky": { "grade": Grades.COMMON, "target": NONE, "icon": "pouch_jerky", "heal_all": 3, "heal_all_pct": 10 },
 	"pc_splint": { "grade": Grades.COMMON, "target": ALLY, "icon": "pouch_splint", "block": 12, "block_pct": 20 },
 	"pc_knife": { "grade": Grades.COMMON, "target": ENEMY, "icon": "pouch_knife", "damage": 10, "damage_pct": 10 },
 	"pc_stone": { "grade": Grades.COMMON, "target": ENEMY, "icon": "pouch_stone", "damage": 6, "damage_pct": 6, "knock": 2 },
 	"pc_sand": { "grade": Grades.COMMON, "target": ENEMY, "icon": "pouch_sand", "weak": 2 },
 	"pc_liquor": { "grade": Grades.COMMON, "target": ALLY, "icon": "pouch_liquor", "rally": 5 },
 	# 毒消し草：味方 1人の毒を半分（切り上げ）消す
-	"pc_antidote_herb": { "grade": Grades.COMMON, "target": ALLY, "icon": "pouch_antidote_herb", "cure_half": ["poison"], "heal": 6, "heal_pct": 8 },
+	"pc_antidote_herb": { "grade": Grades.COMMON, "target": ALLY, "icon": "pouch_antidote_herb", "cure_half": ["poison"], "heal": 6, "heal_pct": 15 },
 
-	"pc_arrows": { "grade": Grades.GOOD, "target": NONE, "icon": "pouch_arrows", "arrows": 3, "arrows_bow": 4 },
+	"pc_arrows": { "grade": Grades.GOOD, "target": NONE, "icon": "pouch_arrows", "arrows": 3 },
 	"pc_tourniquet": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_tourniquet", "cure": ["bleed"], "resolve": 1 },
-	"pc_poultice": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_poultice", "cure": ["poison"], "heal": 4, "heal_pct": 6 },
+	"pc_poultice": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_poultice", "cure": ["poison"], "heal": 4, "heal_pct": 25 },
 	# 傷薬：味方 1人の HP を大きく戻す（戦闘の外でも使える）
-	"pc_salve": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_salve", "heal": 16, "heal_pct": 25 },
+	"pc_salve": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_salve", "heal": 16, "heal_pct": 40 },
 	"pc_rivets": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_rivets", "armor_mend": 10, "armor_mend_pct": 40 },
 	"pc_whet": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_whet", "armor_break": 1 },
 	"pc_hook": { "grade": Grades.GOOD, "target": ENEMY, "icon": "pouch_hook", "pull": 1 },
 	"pc_smoke": { "grade": Grades.GOOD, "target": NONE, "icon": "pouch_smoke", "dodge_all": 1 },
 	"pc_bomb": { "grade": Grades.GOOD, "target": ENEMY, "icon": "pouch_bomb", "damage": 8, "damage_pct": 8, "side": 4, "side_pct": 4, "powder": true, "burn": 2 },
-	"pc_shield": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_shield", "block": 6, "block_pct": 10, "block_shield": 10, "block_shield_pct": 16, "cover": 1 },
-	"pc_stakes": { "grade": Grades.GOOD, "target": NONE, "icon": "pouch_stakes", "fence": 10, "fence_engineer": 14 },
-	"pc_soot": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_soot", "hide": 1, "rogue_dodge": 1 },
+	"pc_shield": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_shield", "block": 6, "block_pct": 10, "cover": 1 },
+	"pc_stakes": { "grade": Grades.GOOD, "target": NONE, "icon": "pouch_stakes", "fence": 10 },
+	"pc_soot": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_soot", "hide": 1 },
 
 	"pc_salts": { "grade": Grades.FINE, "target": ALLY, "icon": "pouch_salts", "cure_all": 1 },
 	# 解毒薬：味方全員の毒を全部消す
