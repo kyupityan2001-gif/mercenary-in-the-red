@@ -163,8 +163,14 @@ static func clear_pay(difficulty: int) -> int:
 	return _between("clear_min", 200, "clear_max", 600, difficulty)
 
 
-static func serpent_pay(difficulty: int) -> int:
-	return _between("serpent_min", 100, "serpent_max", 200, difficulty)
+static func final_pay(difficulty: int) -> int:
+	return _between("final_min", 150, "final_max", 500, difficulty)
+
+
+static func serpent_pay(difficulty: int, slain: bool) -> int:
+	if slain:
+		return _between("serpent_min", 100, "serpent_max", 200, difficulty)
+	return _between("serpent_lost_min", 50, "serpent_lost_max", 100, difficulty)
 
 
 static func _between(lo_key: String, lo: int, hi_key: String, hi: int, difficulty: int) -> int:
@@ -181,36 +187,40 @@ static func expedition_pay(summary: Dictionary) -> int:
 	var parts: Array = []
 	var percent:= 0
 	if summary.get("cleared", false):
-		percent = 100
-		parts.append(L.t("ui2.pay.cleared"))
-	else:
-		var squares:= int(summary.get("squares", 0))
-		if squares > 0:
-			percent += squares * int(c.get("percent_per_square", 1))
-			parts.append(L.t("ui2.pay.squares", { "n": squares }))
-		var elites:= int(summary.get("elites", 0))
-		if elites > 0:
-			percent += elites * int(c.get("percent_per_elite", 2))
-			parts.append(L.t("ui2.pay.elites", { "n": elites }))
-		if summary.get("beat_mid", false):
-			percent += int(c.get("percent_beat_mid", 15))
-			parts.append(L.t("ui2.pay.beat_mid"))
-		if summary.get("beat_second", false):
-			percent += int(c.get("percent_beat_second", 20))
-			parts.append(L.t("ui2.pay.beat_second"))
-		percent = mini(percent, int(c.get("percent_cap_unfinished", 90)))
-		parts.append(L.t("ui2.pay.progress", { "n": percent }))
-	var total:= clear_pay(difficulty) * percent / 100
+		var paid:= clear_pay(difficulty)
+		_give(paid, [L.t("ui2.pay.cleared")])
+		return paid
+	if summary.get("at_final", false):
+		var paid:= final_pay(difficulty)
+		_give(paid, [L.t("ui2.pay.at_final")])
+		return paid
+	var squares:= int(summary.get("squares", 0))
+	if squares > 0:
+		percent += squares * int(c.get("percent_per_square", 1))
+		parts.append(L.t("ui2.pay.squares", { "n": squares }))
+	var elites:= int(summary.get("elites", 0))
+	if elites > 0:
+		percent += elites * int(c.get("percent_per_elite", 2))
+		parts.append(L.t("ui2.pay.elites", { "n": elites }))
+	if summary.get("beat_mid", false):
+		percent += int(c.get("percent_beat_mid", 15))
+		parts.append(L.t("ui2.pay.beat_mid"))
+	if summary.get("beat_second", false):
+		percent += int(c.get("percent_beat_second", 20))
+		parts.append(L.t("ui2.pay.beat_second"))
+	percent = mini(percent, int(c.get("percent_cap_unfinished", 90)))
+	parts.append(L.t("ui2.pay.progress", { "n": percent }))
+	# 途中で終わったとき：最後のボスまで行けたときの額の、達成度の割合
+	var total:= final_pay(difficulty) * percent / 100
 	_give(total, parts)
 	return total
 
 
-# 大蛇を討ったとき（蛇の遠征の終わり）
+# 大蛇の遠征の終わり（踏破の稼ぎに上乗せ。討てなくても少し入る）
 static func serpent_reward(summary: Dictionary) -> int:
-	if not summary.get("serpent_slain", false):
-		return 0
-	var total:= serpent_pay(maxi(int(summary.get("difficulty", summary.get("level", 0))), 0))
-	_give(total, [L.t("ui2.pay.serpent")])
+	var slain: bool = summary.get("serpent_slain", false)
+	var total:= serpent_pay(maxi(int(summary.get("difficulty", summary.get("level", 0))), 0), slain)
+	_give(total, [L.t("ui2.pay.serpent" if slain else "ui2.pay.serpent_lost")])
 	return total
 
 

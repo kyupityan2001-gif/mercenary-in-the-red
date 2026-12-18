@@ -15043,6 +15043,8 @@ func _finish_battle(won: bool) -> void:
 	if run_over:
 
 		var summary:= _run_summary(won)
+		# 酒場の稼ぎ用：最後のボスの戦いで終わったか
+		summary["at_final"] = String(contract.get("boss", "")) == "final"
 		var notices: PackedStringArray
 		if contract.has("endless"):
 
