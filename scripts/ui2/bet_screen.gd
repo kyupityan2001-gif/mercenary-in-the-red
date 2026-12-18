@@ -126,7 +126,7 @@ func _build_lounge() -> void:
 		# 点線の下：試合での HP・装甲の倍率（賭け試合は両方の団 2倍、友人戦は相手の団だけ 3倍）
 		var rule:= ""
 		if String(one[0]) == "LoungeBet":
-			rule = L.t("ui2.lounge.bet_mult", { "hp": BetFight.hp_mult(), "armor": BetFight.armor_mult() })
+			rule = L.t("ui2.lounge.friend_mult", { "hp": BetFight.hp_mult(), "armor": BetFight.armor_mult(), "foe_hp": BetFight.foe_hp_mult(), "foe_armor": BetFight.foe_armor_mult() })
 		elif String(one[0]) == "LoungeFriend":
 			rule = L.t("ui2.lounge.friend_mult", { "hp": BetFight.hp_mult(), "armor": BetFight.armor_mult(), "foe_hp": BetFight.friend_hp_mult(), "foe_armor": BetFight.friend_armor_mult() })
 		if rule != "":

@@ -58,7 +58,7 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 		encounter.append(Mirror.TYPE_ID)
 	Run.contract = { "name": L.t("ui2.bet.title"), "faction": EnemyTypes.TYPES[Mirror.TYPE_ID].get("faction", ""), "encounter": encounter,
 		"skulls": Contracts.NORMAL, "reward": 0, "merit": 0, "weapons": {}, "drops": {}, "mirror": foes,
-		"bet2": { "pay": int(opp.get("pay", 0)), "hp_mult": mult, "armor_mult": armor_mult(), "wins": BetData.wins(), "fight": BetData.run().get("results", []).size() + 1,
+		"bet2": { "pay": int(opp.get("pay", 0)), "hp_mult": foe_hp_mult(), "armor_mult": foe_armor_mult(), "wins": BetData.wins(), "fight": BetData.run().get("results", []).size() + 1,
 			"team": String(opp.get("team", "")), "mock_id": String(theirs["id"]), "foe_supplies": Array(theirs.get("relics", [])).duplicate(),
 			"my_hardship": int(team_view["difficulty"]), "foe_hardship": int(theirs.get("difficulty", 0)) } }
 	Run.camp_state = {}
@@ -150,6 +150,15 @@ static func hp_mult() -> int:
 
 static func armor_mult() -> int:
 	return maxi(int(BetData.cfg("armor_multiplier", 2)), 1)
+
+
+# 賭け試合の相手の団の倍率（HP・装甲）。自分の団は hp_mult・armor_mult のまま
+static func foe_hp_mult() -> int:
+	return maxi(int(BetData.cfg("foe_hp_multiplier", 3)), 1)
+
+
+static func foe_armor_mult() -> int:
+	return maxi(int(BetData.cfg("foe_armor_multiplier", 3)), 1)
 
 
 # 友人戦の相手の団の倍率（HP・装甲）

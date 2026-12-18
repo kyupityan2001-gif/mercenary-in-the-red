@@ -103,12 +103,12 @@ test("bet runs and ranking", async () => {
   assert.equal((await call("POST", "/v1/bet/finish", { run_id: start.data.run_id, wins: 5, losses: 3, gold: 999999 }, a)).status, 400);
   assert.equal((await call("POST", "/v1/bet/finish", { run_id: start.data.run_id, wins: 5, losses: 1, gold: 300 }, a)).status, 400); // まだ終わっていない
   // ほかの人の挑戦は終えられない
-  assert.equal((await call("POST", "/v1/bet/finish", { run_id: start.data.run_id, wins: 5, losses: 3, gold: 300 }, b)).status, 404);
+  assert.equal((await call("POST", "/v1/bet/finish", { run_id: start.data.run_id, wins: 5, losses: 2, gold: 300 }, b)).status, 404);
   // すぐ終えた挑戦は受け取るが、ランキングには出ない
-  const fin = await call("POST", "/v1/bet/finish", { run_id: start.data.run_id, wins: 5, losses: 3, gold: 300, moves: [["play_card", [0]]] }, a);
+  const fin = await call("POST", "/v1/bet/finish", { run_id: start.data.run_id, wins: 5, losses: 2, gold: 300, moves: [["play_card", [0]]] }, a);
   assert.equal(fin.status, 200);
   assert.equal(fin.data.counted, false);
-  assert.equal((await call("POST", "/v1/bet/finish", { run_id: start.data.run_id, wins: 5, losses: 3, gold: 300 }, a)).status, 400);
+  assert.equal((await call("POST", "/v1/bet/finish", { run_id: start.data.run_id, wins: 5, losses: 2, gold: 300 }, a)).status, 400);
   const rank = await call("GET", "/v1/ranking?week=this");
   assert.equal(rank.status, 200);
   assert.ok(/^\d{4}-W\d{2}$/.test(rank.data.week));

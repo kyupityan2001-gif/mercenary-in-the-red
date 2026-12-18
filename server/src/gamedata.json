@@ -1561,7 +1561,7 @@
 	"limits": {
 		"difficulty_max": 20,
 		"hitokoto_max": 16,
-		"loss_cap": 3,
+		"loss_cap": 2,
 		"members_max": 6,
 		"owner_max": 10,
 		"relic_max": 3,
