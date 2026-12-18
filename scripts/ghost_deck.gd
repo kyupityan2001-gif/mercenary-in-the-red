@@ -139,6 +139,18 @@ func begin_turn(foes: Array) -> void:
 	_choose(foes)
 	# 使う札のエネルギーは、①で決めた時点で使ったことにする
 	planned_energy = piles.energy
+	_spend_plan()
+
+
+# 自分の番のあいだに相手の傭兵が倒れたら、残った者で使う札を決め直す
+# （倒れた者の札に使うはずだったエネルギーは、ほかの者の手札に回る）
+func replan(foes: Array) -> void:
+	piles.energy = planned_energy
+	_choose(foes)
+	_spend_plan()
+
+
+func _spend_plan() -> void:
 	var cut:= 0
 	var cut_owner: Object = null
 	for play in plan:

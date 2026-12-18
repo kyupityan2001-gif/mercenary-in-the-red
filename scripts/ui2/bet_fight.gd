@@ -219,6 +219,17 @@ static func setup_foes(enemies: Array, info: Dictionary, members: Array = []) ->
 		enemy.hp = enemy.max_hp
 		enemy.base_armor = enemy.armor
 		enemy.no_surrender = true
+	# 守る側の打たれ弱い者（弓など）がすぐ倒れないように、相手の団でいちばん HP の多い者の
+	# foe_hp_floor_share 倍までは HP を底上げする（ui_config の bet.foe_hp_floor_share）
+	var share:= float(BetData.cfg("foe_hp_floor_share", 0.7))
+	var top:= 0
+	for enemy in enemies:
+		top = maxi(top, int(enemy.max_hp))
+	var floor_hp:= ceili(top * share)
+	for enemy in enemies:
+		if enemy.max_hp < floor_hp:
+			enemy.max_hp = floor_hp
+			enemy.hp = floor_hp
 
 
 # 戦闘画面の背景を試合場にする（見出しは stage_text）
