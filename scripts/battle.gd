@@ -685,7 +685,7 @@ var final_spoils_line:= ""
 
 var end_screen: Control
 var end_heads: PackedStringArray = []
-var end_pay:= ""
+var end_pay: Dictionary = {}
 var end_notices: PackedStringArray = []
 var deck_button: Button
 var deck_overlay: ColorRect
@@ -15077,8 +15077,9 @@ func _finish_battle(won: bool) -> void:
 		for i in notices.size():
 			details.insert(i, notices[i])
 		# 酒場に入った稼ぎ（結果の頁の頭に出す）
-		if Records.last_pay_line != "":
-			end_pay = Records.last_pay_line
+		if not Records.last_pay.is_empty():
+			end_pay = Records.last_pay
+			Records.last_pay = {}
 			Records.last_pay_line = ""
 
 		end_notices = battle_notices + notices

@@ -499,6 +499,7 @@ static func old_relics_open() -> bool:
 
 # 遠征の終わりに酒場に入った金の一行（結果画面の頭に出す）
 static var last_pay_line:= ""
+static var last_pay: Dictionary = {}
 
 
 static func finish_serpent(summary: Dictionary) -> PackedStringArray:
@@ -507,6 +508,7 @@ static func finish_serpent(summary: Dictionary) -> PackedStringArray:
 	if Admin.new_ui():
 		var paid:= RecruitData.serpent_reward(summary)
 		pay_line = L.t("ui2.pay.result", { "n": paid, "list": RecruitData.last_pay_detail })
+		last_pay = { "n": paid, "marks": RecruitData.last_pay_marks.duplicate(true), "text": pay_line }
 
 	Ruins.finish_dig()
 
@@ -1413,6 +1415,7 @@ static func finish_run(summary: Dictionary) -> PackedStringArray:
 	if Admin.new_ui():
 		var paid:= RecruitData.expedition_pay(summary)
 		pay_line = L.t("ui2.pay.result", { "n": paid, "list": RecruitData.last_pay_detail })
+		last_pay = { "n": paid, "marks": RecruitData.last_pay_marks.duplicate(true), "text": pay_line }
 
 	Ruins.finish_dig()
 	var notices: PackedStringArray = []

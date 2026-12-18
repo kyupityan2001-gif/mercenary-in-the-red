@@ -186,11 +186,14 @@ static func expedition_pay(summary: Dictionary) -> int:
 	var difficulty:= maxi(int(summary.get("difficulty", summary.get("level", 0))), 0)
 	var parts: Array = []
 	var percent:= 0
+	last_pay_marks = []
 	if summary.get("cleared", false):
+		_mark("spoil_trophy", "", L.t("ui2.pay.cleared"))
 		var paid:= clear_pay(difficulty)
 		_give(paid, [L.t("ui2.pay.cleared")])
 		return paid
 	if summary.get("at_final", false):
+		_mark("map_boss", "", L.t("ui2.pay.at_final"))
 		var paid:= final_pay(difficulty)
 		_give(paid, [L.t("ui2.pay.at_final")])
 		return paid
@@ -198,18 +201,23 @@ static func expedition_pay(summary: Dictionary) -> int:
 	if squares > 0:
 		percent += squares * int(c.get("percent_per_square", 1))
 		parts.append(L.t("ui2.pay.squares", { "n": squares }))
+		_mark("map_fight", str(squares), parts[-1])
 	var elites:= int(summary.get("elites", 0))
 	if elites > 0:
 		percent += elites * int(c.get("percent_per_elite", 2))
 		parts.append(L.t("ui2.pay.elites", { "n": elites }))
+		_mark("map_elite", str(elites), parts[-1])
 	if summary.get("beat_mid", false):
 		percent += int(c.get("percent_beat_mid", 15))
 		parts.append(L.t("ui2.pay.beat_mid"))
+		_mark("map_boss", "1", parts[-1])
 	if summary.get("beat_second", false):
 		percent += int(c.get("percent_beat_second", 20))
 		parts.append(L.t("ui2.pay.beat_second"))
+		_mark("map_boss", "2", parts[-1])
 	percent = mini(percent, int(c.get("percent_cap_unfinished", 90)))
 	parts.append(L.t("ui2.pay.progress", { "n": percent }))
+	_mark("", "%d%%" % percent, parts[-1])
 	# 途中で終わったとき：最後のボスまで行けたときの額の、達成度の割合
 	var total:= final_pay(difficulty) * percent / 100
 	_give(total, parts)
@@ -219,13 +227,20 @@ static func expedition_pay(summary: Dictionary) -> int:
 # 大蛇の遠征の終わり（踏破の稼ぎに上乗せ。討てなくても少し入る）
 static func serpent_reward(summary: Dictionary) -> int:
 	var slain: bool = summary.get("serpent_slain", false)
+	last_pay_marks = []
+	_mark("skull" if slain else "map_boss", "", L.t("ui2.pay.serpent" if slain else "ui2.pay.serpent_lost"))
 	var total:= serpent_pay(maxi(int(summary.get("difficulty", summary.get("level", 0))), 0), slain)
 	_give(total, [L.t("ui2.pay.serpent" if slain else "ui2.pay.serpent_lost")])
 	return total
 
 
-# 直前に払った分の内訳（結果画面に出す）
+# 直前に払った分の内訳（結果画面に出す）。marks はアイコンと数の組
 static var last_pay_detail:= ""
+static var last_pay_marks: Array = []
+
+
+static func _mark(icon: String, short: String, title: String) -> void:
+	last_pay_marks.append({ "icon": icon, "n": short, "title": title })
 
 
 static func _give(total: int, parts: Array) -> void:

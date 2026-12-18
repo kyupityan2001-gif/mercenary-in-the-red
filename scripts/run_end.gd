@@ -263,7 +263,7 @@ static func capture(info: Dictionary) -> Dictionary:
 	var goals_text: String = (goals.text if goals.visible else "") if goals != null else String(info.get("goals_text", ""))
 	var run_book: Dictionary = Run.books.get("run", {})
 	return { "version": VIEW_VERSION, "kind": String(info.get("kind", "wipe")), "title": String(info.get("title", "")),
-		"heads": Array(info.get("heads", PackedStringArray())), "pay": String(info.get("pay", "")), "closing": Array(story_closing(info.get("story", PackedStringArray()))),
+		"heads": Array(info.get("heads", PackedStringArray())), "pay": info.get("pay", {}) if info.get("pay", {}) is Dictionary else {}, "closing": Array(story_closing(info.get("story", PackedStringArray()))),
 		"epithets": Array(info.get("epithets", PackedStringArray())), "survivors": survivors, "fallen": fallen,
 		"journey": entries.duplicate(true), "heir_lines": Array(Heirlooms.bearer_lines(info.get("survivors", []))),
 		"stats": Tally.capture(), "play_seconds": float(Run.play_seconds),
@@ -849,6 +849,135 @@ static func _wrapped(text: String, font_size: int, color: Color) -> Label:
 
 
 
+# 酒場に入った稼ぎ。金の帯の中で、数が 0 から増えていき、金貨が弾けて飛ぶ（見えたときに一度だけ）
+static func _pay_row(pay: Dictionary) -> Control:
+	var center:= CenterContainer.new()
+	center.name = "Pay"
+	var band:= PanelContainer.new()
+	var style:= StyleBoxFlat.new()
+	style.bg_color = Color(0.24, 0.17, 0.04, 0.85)
+	style.border_color = Color(1.0, 0.82, 0.3, 0.9)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(18)
+	style.content_margin_left = UI.px(18)
+	style.content_margin_right = UI.px(20)
+	style.content_margin_top = UI.px(2)
+	style.content_margin_bottom = UI.px(2)
+	band.add_theme_stylebox_override("panel", style)
+	band.tooltip_text = String(pay.get("text", ""))
+	center.add_child(band)
+	var row:= HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	row.mouse_filter = Control.MOUSE_FILTER_PASS
+	band.add_child(row)
+	var coin:= TextureRect.new()
+	coin.texture = Icons.texture("gold")
+	coin.custom_minimum_size = Vector2(UI.px(40), UI.px(40))
+	coin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	coin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	row.add_child(coin)
+	var total:= int(pay.get("n", 0))
+	var amount:= Label.new()
+	amount.text = "+%d" % total
+	amount.add_theme_font_size_override("font_size", UI.fs(30))
+	amount.add_theme_color_override("font_color", GOLD_COLOR)
+	amount.add_theme_color_override("font_outline_color", Color(0.35, 0.2, 0.0))
+	amount.add_theme_constant_override("outline_size", 6)
+	amount.custom_minimum_size.x = UI.px(24) * (str(total).length() + 1)
+	row.add_child(amount)
+	var gap:= Control.new()
+	gap.custom_minimum_size = Vector2(UI.px(10), 0)
+	row.add_child(gap)
+	for one in pay.get("marks", []):
+		if not one is Dictionary:
+			continue
+		var cell:= HBoxContainer.new()
+		cell.add_theme_constant_override("separation", 2)
+		cell.tooltip_text = String(one.get("title", ""))
+		cell.mouse_filter = Control.MOUSE_FILTER_STOP
+		if String(one.get("icon", "")) != "":
+			var pic:= TextureRect.new()
+			pic.texture = Icons.texture(String(one["icon"]))
+			pic.custom_minimum_size = Vector2(UI.px(26), UI.px(26))
+			pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			cell.add_child(pic)
+		if String(one.get("n", "")) != "":
+			var n:= Label.new()
+			n.text = String(one["n"])
+			n.add_theme_font_size_override("font_size", UI.fs(17))
+			n.add_theme_color_override("font_color", Color(1.0, 0.92, 0.7))
+			n.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			cell.add_child(n)
+		row.add_child(cell)
+	# 見えるようになるのを待って、一度だけ演出する
+	var waiter:= Timer.new()
+	waiter.wait_time = 0.1
+	waiter.autostart = true
+	waiter.timeout.connect(func():
+		# 結果の頁が見えていて、勲章や開放の知らせが閉じてから
+		if not band.is_visible_in_tree() or MedalToast.showing or band.get_tree().root.find_child("Reveals", true, false) != null:
+			return
+		waiter.queue_free()
+		_celebrate_pay(band, coin, amount, total))
+	center.add_child(waiter)
+	return center
+
+
+static func _celebrate_pay(band: Control, coin: Control, amount: Label, total: int) -> void:
+	if total <= 0:
+		return
+	Sfx.play("bet_coins")
+	amount.text = "+0"
+	coin.pivot_offset = coin.size / 2
+	amount.pivot_offset = amount.size / 2
+	var seconds:= clampf(0.6 + total / 400.0, 0.8, 1.8)
+	var count:= band.create_tween()
+	count.tween_method(func(v: float): amount.text = "+%d" % int(round(v)), 0.0, float(total), seconds).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	count.tween_callback(func():
+		Sfx.play("coin")
+		amount.add_theme_color_override("font_color", Color(1.0, 0.97, 0.6)))
+	count.tween_property(amount, "scale", Vector2(1.35, 1.35), 0.12)
+	count.tween_property(amount, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	count.tween_callback(func(): amount.add_theme_color_override("font_color", GOLD_COLOR))
+	# 金貨がぴょこぴょこ跳ねる
+	var hop:= band.create_tween().set_loops(int(seconds / 0.18) + 1)
+	hop.tween_property(coin, "scale", Vector2(1.25, 1.25), 0.09)
+	hop.tween_property(coin, "scale", Vector2.ONE, 0.09)
+	# 金貨が弾けて飛び散る（数が多いほどたくさん）
+	var pieces:= clampi(6 + total / 25, 8, 26)
+	for i in pieces:
+		var bit:= TextureRect.new()
+		bit.texture = coin.texture if coin is TextureRect else null
+		bit.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		bit.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		var size:= UI.px(randf_range(18, 30))
+		bit.size = Vector2(size, size)
+		bit.pivot_offset = bit.size / 2
+		bit.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bit.top_level = true
+		bit.z_index = 40
+		band.add_child(bit)
+		var start:= coin.global_position + coin.size / 2 - bit.size / 2
+		bit.global_position = start
+		var angle:= randf_range(-PI * 0.95, -PI * 0.05)
+		var reach:= randf_range(60, 150)
+		var peak:= start + Vector2(cos(angle), sin(angle)) * reach
+		var land:= peak + Vector2(randf_range(-20, 20), randf_range(50, 110))
+		var t:= band.create_tween()
+		t.tween_interval(i * seconds / pieces * 0.8)
+		t.tween_property(bit, "global_position", peak, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		t.parallel().tween_property(bit, "rotation", randf_range(-6, 6), 0.8)
+		t.tween_property(bit, "global_position", land, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		t.parallel().tween_property(bit, "modulate:a", 0.0, 0.45)
+		t.tween_callback(bit.queue_free)
+	# 帯がふわっと光る
+	var glow:= band.create_tween()
+	glow.tween_property(band, "modulate", Color(1.4, 1.3, 1.0), 0.2)
+	glow.tween_property(band, "modulate", Color.WHITE, 0.6)
+
+
 static func _make_result(view: Dictionary, info: Dictionary, accent: Color) -> Control:
 	var box:= VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)
@@ -857,11 +986,10 @@ static func _make_result(view: Dictionary, info: Dictionary, accent: Color) -> C
 		var head:= _wrapped("\n".join(PackedStringArray(heads)), 16, SUB_COLOR)
 		head.name = "Heads"
 		box.add_child(head)
-	# 酒場に入った稼ぎ（金色で目立たせる）
-	if String(view.get("pay", "")) != "":
-		var pay:= _wrapped(String(view["pay"]), 18, GOLD_COLOR)
-		pay.name = "Pay"
-		box.add_child(pay)
+	# 酒場に入った稼ぎ：金貨のアイコンと額、横に内訳のアイコン（触れると説明）
+	var pay = view.get("pay", {})
+	if pay is Dictionary and not pay.is_empty():
+		box.add_child(_pay_row(pay))
 	var closing: Array = view.get("closing", [])
 	if not closing.is_empty():
 		var story:= _wrapped("\n".join(PackedStringArray(closing)), 19, STORY_COLOR)
