@@ -116,17 +116,22 @@ func rebuild() -> void:
 			_build_stash(view)
 		"fit":
 			_build_fit_list(view)
+		"cargo":
+			_build_cargo(view)
 		"attach":
 			_build_attach(view)
 		"town":
 			_build_street(view)
 			_build_depart(view)
+			_build_repair(view)
 		"rest":
 			_build_rest_board(view)
 			_build_depart(view)
+			_build_repair(view)
 		_:
 			_build_party(view)
 			_build_band(view)
+			_build_repair(view)
 			if Battle_party().size() > 1:
 				# 小さな案内：絵をつかんで隊列を入れ替えられる
 				var hint:= OptionsScreen._text(L.t("camp.band.drag_hint"), 14, Color(0.85, 0.8, 0.68, 0.85))
@@ -435,12 +440,12 @@ func _rest_card(id: String, at: Vector2, cell: Vector2) -> void:
 
 func _build_tabs(view: Vector2) -> void:
 	# 団・装備・仕込みを同じ幅の区画に分け、あいだに金の縦線。区画のどこを押してもそのタブへ
-	var entries: Array = [["party", L.t("camp.tab.party"), 0], ["gear", L.t("camp.tab.gear"), Run.stash.size()], ["fit", L.t("camp.tab.fit"), Run.fittings.size()]]
+	var entries: Array = [["party", L.t("camp.tab.party"), 0], ["gear", L.t("camp.tab.gear"), Run.stash.size()], ["fit", L.t("camp.tab.fit"), Run.fittings.size()], ["cargo", L.t("camp.tab.cargo"), cargo_count()]]
 	if _town_street():
 		entries.push_front(["town", L.t("camp.tab.town"), 0])
 	elif _rest_site():
 		entries.push_front(["rest", L.t("camp.tab.rest"), 0])
-	var cell_w:= 210.0 if entries.size() <= 3 else 170.0
+	var cell_w:= 210.0 if entries.size() <= 3 else (170.0 if entries.size() == 4 else 150.0)
 	var left:= 60.0
 	# タブの列を木の枠でしっかり囲う（下の情報の帯と同じ作り）
 	var tab_frame:= Control.new()
@@ -2241,3 +2246,92 @@ func _band_small_button(text: String, tip: String) -> Button:
 		box.content_margin_bottom = 2
 		button.add_theme_stylebox_override(state, box)
 	return button
+
+
+
+# ---------------------------------------------------------------- 装甲を直す
+# 出発の上に「装甲を直す 金N」。減った装甲がある時だけ出す（出発のときの自動の直しとは別に、いつでも押せる）
+func _build_repair(view: Vector2) -> void:
+	var party: Array = Battle_party()
+	if not party.any(func(merc: Merc) -> bool: return merc.lost_armor() > 0):
+		return
+	var full:= Repair.full_here()
+	var whole:= Repair.needed(party, full)
+	var steps:= Repair.affordable(party, full)
+	var price:= Repair.total(steps)
+	var reason:= Repair.block_reason()
+	var text:= L.t("camp.repair.oath") if reason != "" else L.t("camp.repair.done") if whole <= 0 else (L.t("camp.repair.poor") if steps.is_empty() else (L.t("camp.repair.partial", { "price": price }) if price < whole else L.t("camp.repair.all", { "price": price })))
+	var button:= Button.new()
+	button.name = "BandRepair"
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.set_meta(UI.SMALL_OK, "装甲を直すボタン")
+	button.add_theme_font_size_override("font_size", 17)
+	button.disabled = reason != "" or steps.is_empty()
+	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
+		var box:= StyleBoxFlat.new()
+		box.bg_color = Color(0.12, 0.16, 0.24, 0.92) if state != "hover" else Color(0.18, 0.24, 0.36, 0.95)
+		box.border_color = Color(0.55, 0.7, 1.0) if state != "disabled" else Color(0.4, 0.42, 0.48)
+		box.set_border_width_all(2)
+		box.set_corner_radius_all(6)
+		button.add_theme_stylebox_override(state, box)
+	button.add_theme_color_override("font_color", Color(0.85, 0.92, 1.0))
+	button.add_theme_color_override("font_hover_color", Color(1, 1, 1))
+	button.add_theme_color_override("font_disabled_color", Color(0.6, 0.62, 0.66))
+	button.text = text
+	button.tooltip_text = L.t("camp.band.repair_tip") + ("" if full else "\n" + L.t("repair.tip.camp_cap", { "n": Repair.CAMP_PERCENT }))
+	button.pressed.connect(func(): camp.repair_all())
+	_put(button, view.x - 320, view.y - 142, 280, 40)
+
+
+# ---------------------------------------------------------------- 荷物（売るだけの素材など）
+static func cargo_count() -> int:
+	return Run.cargo.size() + Run.goods.size() + (1 if Run.bullion > 0 else 0)
+
+
+func _build_cargo(view: Vector2) -> void:
+	var y0:= 150.0
+	var board:= GameFrame.board(Rect2(48, y0 - 12, view.x - 96, view.y - y0 - 20))
+	add_child(board)
+	var note:= OptionsScreen._text(L.t("camp.cargo.note"), 16, DIM)
+	_put(note, 70, y0)
+	var scroll:= ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_put(scroll, 60, y0 + 34, view.x - 120, view.y - y0 - 34 - 24)
+	var list:= VBoxContainer.new()
+	list.custom_minimum_size.x = view.x - 140
+	list.add_theme_constant_override("separation", 6)
+	scroll.add_child(list)
+	var rows: Array = []
+	for stack in Trade.stacks():
+		var cargo: Dictionary = stack[0]
+		var good: String = cargo["id"]
+		rows.append([Trade.chip(good, 36, cargo), L.t("sell458.stack", { "name": Trade.good_name(good), "n": stack[1] }), Trade.COLOR, Trade.text(good) + "　" + Trade.origin_line(cargo), Trade.sell_price(cargo)])
+	for stack in Goods.stacks(Run.goods):
+		var id: String = stack[0]
+		rows.append([Goods.chip(id, 36), "%s ×%d" % [Goods.good_name(id), int(stack[1])], Grades.color(Goods.grade_of(id)), Goods.text(id), Goods.town_price(id)])
+	if Run.bullion > 0:
+		rows.append([Icons.chip("master_anvil", L.t("smithy2.bullion", { "n": Run.bullion }), "", 36), L.t("smithy2.bullion", { "n": Run.bullion }), GOLD, L.t("camp.cargo.bullion_text"), Smithy.BULLION_SELL])
+	if rows.is_empty():
+		list.add_child(OptionsScreen._text(L.t("camp.cargo.empty"), 18, DIM))
+		return
+	for row in rows:
+		var line:= HBoxContainer.new()
+		line.add_theme_constant_override("separation", 14)
+		line.custom_minimum_size.y = 52
+		var chip: Control = row[0]
+		chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		line.add_child(chip)
+		var name_label:= OptionsScreen._text(String(row[1]), 19, row[2])
+		name_label.custom_minimum_size.x = 260
+		name_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		line.add_child(name_label)
+		var about:= OptionsScreen._text(String(row[3]), 14, INK)
+		about.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		about.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		line.add_child(about)
+		var price:= Icons.number("gold", L.t("camp.cargo.price"), str(int(row[4])), "", 18, 18, GOLD)
+		price.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		line.add_child(price)
+		list.add_child(line)

@@ -286,3 +286,9 @@ smithy2.block.no_pool,"団のだれも身に付けられる物が無い","Nothin
 smithy2.preview,"鍛冶屋：地金 {n} で打てる","Smithy: you can forge with {n} bullion"
 card.line.moved_pierce,"相手が【動かされた】敵なら【貫通】","Pierces [Moved] foes"
 card.line.moved_pierce_tail,"、【貫通】",", [Pierce]"
+camp.tab.cargo,"荷物",Cargo
+camp.cargo.note,"売るだけの品と地金。町の「よろず屋」の「売る」で売れる（数字は目安の売値）","Goods to sell and bullion. Sell them at the general store's ""Sell"" tab in town (numbers are rough prices)"
+camp.cargo.empty,"荷物は空っぽ","Nothing in the cargo"
+camp.cargo.price,"売値の目安","Rough price"
+camp.cargo.bullion_text,"装備を溶かした鉄。鍛冶屋で新しい装備を打てる","Metal from melted gear. The smithy can forge new gear with it"
+camp.band.repair_tip,"減った装甲を、お金を払って直す","Pay to restore lost armor"
