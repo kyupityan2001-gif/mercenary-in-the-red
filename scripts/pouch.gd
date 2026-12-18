@@ -29,9 +29,9 @@ const ITEMS:= {
 
 	"pc_bandage": { "grade": Grades.COMMON, "target": ALLY, "icon": "pouch_bandage", "heal": 8, "heal_pct": 20, "cure": ["bleed"] },
 	"pc_jerky": { "grade": Grades.COMMON, "target": NONE, "icon": "pouch_jerky", "heal_all": 3, "heal_all_pct": 10 },
-	"pc_splint": { "grade": Grades.COMMON, "target": ALLY, "icon": "pouch_splint", "block": 12, "block_pct": 20 },
+	"pc_splint": { "grade": Grades.COMMON, "target": ALLY, "icon": "pouch_splint", "block": 12 },
 	"pc_knife": { "grade": Grades.COMMON, "target": ENEMY, "icon": "pouch_knife", "damage": 10, "damage_pct": 10 },
-	"pc_stone": { "grade": Grades.COMMON, "target": ENEMY, "icon": "pouch_stone", "damage": 6, "damage_pct": 6, "knock": 2 },
+	"pc_stone": { "grade": Grades.COMMON, "target": ENEMY, "icon": "pouch_stone", "damage": 6, "damage_pct": 10, "knock": 4 },
 	"pc_sand": { "grade": Grades.COMMON, "target": ENEMY, "icon": "pouch_sand", "weak": 2 },
 	"pc_liquor": { "grade": Grades.COMMON, "target": ALLY, "icon": "pouch_liquor", "rally": 5 },
 	# 毒消し草：味方 1人の毒を半分（切り上げ）消す
@@ -47,7 +47,7 @@ const ITEMS:= {
 	"pc_hook": { "grade": Grades.GOOD, "target": ENEMY, "icon": "pouch_hook", "pull": 1 },
 	"pc_smoke": { "grade": Grades.GOOD, "target": NONE, "icon": "pouch_smoke", "dodge_all": 1 },
 	"pc_bomb": { "grade": Grades.GOOD, "target": ENEMY, "icon": "pouch_bomb", "damage": 8, "damage_pct": 8, "side": 4, "side_pct": 4, "powder": true, "burn": 2 },
-	"pc_shield": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_shield", "block": 6, "block_pct": 10, "cover": 1 },
+	"pc_shield": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_shield", "block": 6, "cover": 1 },
 	"pc_stakes": { "grade": Grades.GOOD, "target": NONE, "icon": "pouch_stakes", "fence": 10 },
 	"pc_soot": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_soot", "hide": 1 },
 

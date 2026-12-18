@@ -2494,6 +2494,7 @@ func _ghost_start_statuses() -> void:
 
 
 func _start_battle() -> void:
+	pouch_break_battle.clear()
 
 	CardData.live_arrows = 0
 	CardData.live_clue_full = false
@@ -7429,7 +7430,7 @@ func _hit_plan(card: CardData, user: Merc, reach: int, lead: bool, target: Enemy
 			"pierce": card.piercing or (card.pierce_first and i == 0) or (met and card.cond_pierce) or (card.moved_pierce and target is Enemy and target in moved_enemies) or (card.bleed_pierce and target != null and target.get_status("bleed") > 0) or user.gear_stat("pierce_all") > 0,
 
 
-			"break": card.armor_break or user in pouch_break or user.gear_stat("armor_break") > 0 or (first and Supplies.stat("first_attack_break") > 0 and user not in first_attackers) or user.crown == "sundering" or (met and (card.cond_breaks or card.cond_armor_break)),
+			"break": card.armor_break or user in pouch_break or user in pouch_break_battle or user.gear_stat("armor_break") > 0 or (first and Supplies.stat("first_attack_break") > 0 and user not in first_attackers) or user.crown == "sundering" or (met and (card.cond_breaks or card.cond_armor_break)),
 			"shield": user.crown == "shield_split" or (met and (card.cond_breaks or card.cond_shield_break)) or remake_shield or _pain_break_492(card, user) })
 		if first and reach >= Reach.RANGED and Supplies.stat("ranged_echo") > 0 and not ranged_echo_used:
 			plan.append({ "factor": 0.5, "n": i, "pierce": card.piercing, "break": card.armor_break })
@@ -27325,6 +27326,8 @@ var pouch_buttons: Array = []
 var pouch_column: PanelContainer
 
 var pouch_break: Array = []
+# 研ぎ粉：この戦闘のあいだ【鎧砕き】になる傭兵
+var pouch_break_battle: Array = []
 
 var pouch_energy_debt:= 0
 
@@ -27521,7 +27524,8 @@ func _pouch_apply(id: String, who: Combatant) -> void:
 		if info.has("rally"):
 			merc.add_status("rally", int(info["rally"]))
 		if info.has("block"):
-			var amount: int = Pouch.amount(id, "block_shield", merc.max_hp) if merc.line() == "盾" and info.has("block_shield") else Pouch.amount(id, "block", merc.max_hp)
+			# ブロックは固定の数。本人のブロックの上乗せ（武器など）は効く
+			var amount: int = _block_amount(merc, int(info["block"]))
 			merc.block += amount
 			Tally.give_block(merc, merc, amount)
 		if info.has("cover"):
@@ -27532,8 +27536,8 @@ func _pouch_apply(id: String, who: Combatant) -> void:
 			if add > 0:
 				_note_armor_gain(merc, add)
 				merc.armor += add
-		if info.has("armor_break") and merc not in pouch_break:
-			pouch_break.append(merc)
+		if info.has("armor_break") and merc not in pouch_break_battle:
+			pouch_break_battle.append(merc)
 		if info.has("hide"):
 			merc.add_status("hide", int(info["hide"]))
 			if merc.line() == ROGUE_LINE and info.has("rogue_dodge"):

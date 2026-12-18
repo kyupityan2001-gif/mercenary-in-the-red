@@ -1440,11 +1440,11 @@ pouch.pc_bandage.text,味方 1人の HP を 最大HPの20%（最低 8）戻し�
 pouch.pc_jerky.name,"干し肉","Jerky"
 pouch.pc_jerky.text,味方全員の HP を 最大HPの10%（最低 3）戻す,Restore 3 HP to all allies
 pouch.pc_splint.name,"当て板","Splint Board"
-pouch.pc_splint.text,味方 1人に、その味方の最大HPの20%（最低 12）のブロック,Give one ally 12 Block
+pouch.pc_splint.text,味方 1人に 12ブロック（本人のブロックの上乗せが効く）,Give one ally 12 Block
 pouch.pc_knife.name,"投げ短刀","Throwing Knife"
 pouch.pc_knife.text,どの敵でも 1体に、その敵の最大HPの10%（最低 10）のダメージ,Deal 10 damage to one enemy (ignores Reach)
 pouch.pc_stone.name,"投げ石","Throwing Stone"
-pouch.pc_stone.text,敵 1体に、その敵の最大HPの6%（最低 6）のダメージと昏倒 2,Deal 6 damage and Groggy 2 to one enemy
+pouch.pc_stone.text,敵 1体に、その敵の最大HPの10%（最低 6）のダメージと昏倒 4,Deal 6 damage and Groggy 2 to one enemy
 pouch.pc_sand.name,"砂袋","Sand Pouch"
 pouch.pc_sand.text,"敵 1体に弱体 2","Apply Weak 2 to one enemy"
 pouch.pc_liquor.name,"強い酒","Strong Spirits"
@@ -1458,7 +1458,7 @@ pouch.pc_poultice.text,味方 1人の毒を消し、HP を 最大HPの25%（最�
 pouch.pc_rivets.name,"鋲と革紐","Rivets and Straps"
 pouch.pc_rivets.text,味方 1人の装甲を、最大の装甲の40%（最低 10）直す,Mend 10 Armor on one ally (up to their max)
 pouch.pc_whet.name,"研ぎ粉","Whetting Powder"
-pouch.pc_whet.text,"このターン、味方 1人の攻撃が【鎧砕き】になる","This turn, one ally's attacks become [Armor Break]"
+pouch.pc_whet.text,この戦闘のあいだ、味方 1人の攻撃が【鎧砕き】になる,"This turn, one ally's attacks become [Armor Break]"
 pouch.pc_hook.name,"鉤付きの縄","Grappling Rope"
 pouch.pc_hook.text,"敵 1体を先頭へ引き出す（【動かされた】になる）","Drag one enemy to the front (it becomes [Moved])"
 pouch.pc_smoke.name,"煙の袋","Smoke Pouch"
@@ -1466,7 +1466,7 @@ pouch.pc_smoke.text,"味方全員に回避 1","Give all allies Dodge 1"
 pouch.pc_bomb.name,"火薬玉","Powder Ball"
 pouch.pc_bomb.text,敵 1体に その敵の最大HPの8%（最低 8）のダメージと炎上 2、両隣に 4%（最低 4）のダメージ（火薬樽を爆ぜさせる）,Deal 8 damage to one enemy and 4 to each neighbor (sets off powder kegs)
 pouch.pc_shield.name,"捨て盾","Throwaway Shield"
-pouch.pc_shield.text,味方 1人に 最大HPの10%（最低 6）のブロック。次の敵の番、その味方の両隣への攻撃を、その味方が引き受ける,"Give one ally 6 Block (10 for the Shield line). Next enemy turn, they take attacks aimed at their neighbors"
+pouch.pc_shield.text,味方 1人に 6ブロック（本人のブロックの上乗せが効く）。次の敵の番、その味方の両隣への攻撃を、その味方が引き受ける,"Give one ally 6 Block (10 for the Shield line). Next enemy turn, they take attacks aimed at their neighbors"
 pouch.pc_stakes.name,"杭の束","Bundle of Stakes"
 pouch.pc_stakes.text,柵を置く（HP 10）,Build a fence (10 HP; 14 HP if you have an Engineer ally)
 pouch.pc_soot.name,"煤の粉","Soot Powder"
