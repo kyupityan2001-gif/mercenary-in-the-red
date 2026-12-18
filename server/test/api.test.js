@@ -132,4 +132,14 @@ test("bet runs and ranking", async () => {
   assert.equal((await call("POST", "/v1/bet/finish", { run_id: s2.data.run_id, wins: 0, losses: 1, gold: 0, retired: true }, b)).status, 200);
   // NG ワード
   assert.equal((await call("POST", "/v1/bet/start", { team_name: "死ね団", owner: "x", game: "B1.6" }, b)).status, 400);
+  // ベータ版の「傭兵団をサーバーに登録する」：高めの稼ぎで、ランキングに団ごとの行が増える
+  const before = (await call("GET", "/v1/ranking?week=this&game=B1.6")).data.rows.length;
+  const listed = await call("POST", "/v1/teams", { code: CODE, listed: true }, b);
+  assert.equal(listed.status, 200, JSON.stringify(listed.data));
+  if (listed.data.earned !== undefined) {
+    assert.ok(listed.data.earned >= 4000 && listed.data.earned <= 12000);
+    const after = (await call("GET", "/v1/ranking?week=this&game=B1.6")).data.rows;
+    assert.equal(after.length, before + 1);
+    assert.ok(after.some((row) => row.team_id === listed.data.id && row.gold === listed.data.earned));
+  }
 });

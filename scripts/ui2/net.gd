@@ -118,6 +118,16 @@ static func upload_team(code: String) -> Dictionary:
 	return { "ok": answer["ok"], "id": String(answer["data"].get("id", "")), "error": last_error }
 
 
+# ベータ版だけ：「傭兵団をサーバーに登録する」。団を上げ、高めのランダムな稼ぎでランキングにも載る。{ ok, id, earned, error }
+static func list_team(code: String, profile: Dictionary) -> Dictionary:
+	var answer:= await request(HTTPClient.METHOD_POST, "/v1/teams", { "code": code, "listed": true, "crest": crest_text(Crest.of_profile(profile)) })
+	return { "ok": answer["ok"], "id": String(answer["data"].get("id", "")), "earned": int(answer["data"].get("earned", 0)), "error": last_error }
+
+
+static func is_beta() -> bool:
+	return Transfer.game_version().begins_with("B")
+
+
 # 相手の候補を取り寄せて、手元の候補（pool）に入れる。my_power は自分の団の★の合計
 static func refresh_pool(my_power: int) -> bool:
 	var answer:= await request(HTTPClient.METHOD_GET, "/v1/opponents?n=%d&power=%d&game=%s" % [POOL_SIZE, my_power, Transfer.game_version().uri_encode()])

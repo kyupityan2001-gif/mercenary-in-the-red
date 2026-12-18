@@ -109,12 +109,28 @@ async function uploadTeam(request, env, player) {
   if (Number(count?.n ?? 0) >= TEAMS_PER_PLAYER) return json({ error: "too_many" }, 400);
   const info = checked.info;
   const id = crypto.randomUUID();
+  // ベータ版だけ：「傭兵団をサーバーに登録する」。稼いだ額を高めのランダムにして、ランキングにも1行載せる
+  const listed = body?.listed === true && channel(info.game) === "beta";
   // 賭け試合で稼いだ額（相手として出るときの格の目安）
-  const earned = clampInt(payload.team?.earned, 0, 100000, 0);
+  const earned = listed ? listedGold() : clampInt(payload.team?.earned, 0, 100000, 0);
   await env.DB.prepare(
     "INSERT INTO teams (id, player_id, name, owner, hitokoto, game, power, members, code, created, earned) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
   ).bind(id, player.id, info.name, info.owner, info.hitokoto, info.game, info.power, info.members, code, nowSec(), earned).run();
-  return json({ id, power: info.power });
+  if (listed) {
+    // ランキングは1人1行なので、登録した団ごとに別の行として載せる（player_id は団ごとの印）
+    const wins = 8 + Math.floor(Math.random() * 5);
+    const crest = String(body.crest ?? "").replace(/[^0-9,]/g, "").slice(0, 32);
+    await env.DB.prepare(
+      "INSERT INTO bet_runs (id, player_id, team_id, team_name, owner, origin, hitokoto, game, seed, started, finished, wins, losses, gold, week, crest) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    ).bind(crypto.randomUUID(), "listed:" + id, id, info.name, info.owner, String(payload.team?.origin ?? "").slice(0, 32), info.hitokoto, info.game, 1, nowSec(), nowSec(),
+      wins, wins >= LIMITS.win_cap ? Math.floor(Math.random() * LIMITS.loss_cap) : LIMITS.loss_cap, earned, weekKey(new Date()), crest).run();
+  }
+  return json({ id, power: info.power, earned: listed ? earned : undefined });
+}
+
+// 登録した団の稼いだ額：割と高め（4000〜12000、50 刻み）
+export function listedGold() {
+  return 4000 + Math.floor(Math.random() * 161) * 50;
 }
 
 async function publicTeamCode(env, id) {

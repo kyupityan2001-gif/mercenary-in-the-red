@@ -225,24 +225,31 @@ func _mine_column(team_view: Dictionary) -> void:
 	var shown:= UI2.label(L.t("ui2.lounge.code_short", { "code": code.left(18), "n": code.length() }), 12, UI2.INK)
 	shown.clip_text = true
 	UI2.add(code_button, shown, 8, 9, 264, 22)
-	var copy:= UI2.button(L.t("ui2.lounge.copy_code"), "red", 18)
+	var copy:= UI2.button(L.t("ui2.lounge.copy_code"), "red", 18 if not Net.enabled() else 14)
 	copy.name = "CopyShareCode"
 	UI2.add(face, copy, 10, 620, 280 if not Net.enabled() else 136, 50)
 	# サーバーを使うときは「掲示板に貼る」：ほかの人の賭け試合の相手に出るようになる
+	# ベータ版では「傭兵団をサーバーに登録する」：相手に出るうえ、高めの稼ぎでランキングにも載る
 	if Net.enabled():
-		var post:= UI2.button(L.t("ui2.lounge.post_team"), "dark", 15)
+		var beta:= Net.is_beta()
+		var post:= UI2.button(L.t("ui2.lounge.list_team" if beta else "ui2.lounge.post_team").replace("\\n", "\n"), "dark", 13 if beta else 15)
 		post.name = "PostTeam"
-		post.tooltip_text = L.t("ui2.lounge.post_tip")
+		post.tooltip_text = L.t("ui2.lounge.list_tip" if beta else "ui2.lounge.post_tip")
 		UI2.add(face, post, 154, 620, 136, 50)
 		post.pressed.connect(func():
 			post.disabled = true
 			Sfx.play("choice")
-			var answer:= await Net.upload_team(code)
+			var answer: Dictionary
+			if beta:
+				answer = await Net.list_team(code, BetData.profile())
+			else:
+				answer = await Net.upload_team(code)
 			post.disabled = false
 			var line:= stage.find_child("BetLine", true, false) as Label
 			if line != null:
 				var why:= String(answer["error"])
-				line.text = UI2.lines(L.t("ui2.lounge.posted") if answer["ok"] else L.t("ui2.lounge.post_failed", { "why": L.t("ui2.net.error." + why) if L.has("ui2.net.error." + why) else why })))
+				var done:= L.t("ui2.lounge.listed", { "n": int(answer.get("earned", 0)) }) if beta else L.t("ui2.lounge.posted")
+				line.text = UI2.lines(done if answer["ok"] else L.t("ui2.lounge.post_failed", { "why": L.t("ui2.net.error." + why) if L.has("ui2.net.error." + why) else why })))
 	var do_copy:= func():
 		Transfer.copy_text(code)
 		Sfx.play("choice")
