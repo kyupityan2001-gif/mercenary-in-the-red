@@ -254,7 +254,7 @@ map_screen.faction_sentence,"{faction}の敵は、{trait}","{faction} foes: {tra
 camp.band.drag_hint,絵をドラッグすると、隊列を入れ替えられる（右が先頭）,Drag a portrait to change the formation (left is the front)
 ui2.tavern.after_arrival,"いってらっしゃい、団長さん！","Off you go, Captain!"
 ui2.guide.press_here,"ここを押してね","Press here"
-ui2.guide.press_expedition,"ここを押して遠征へ ▶","Press here to head out ▶"
+ui2.guide.press_expedition,ここを押して依頼を受ける ▶,Press here to head out ▶
 ui2.guide.press_depart,"決まったら、ここを押してね ▶","When ready, press here ▶"
 ui2.guide.first_hire,"smile|仲間の増やし方は2つあるよ。／smile|「自分で声をかける」は、お客さんに一杯おごって誘うの。\n安いけど、腕はまちまち。名乗りがウソのこともあるから気をつけて。／laugh|「ロッテの口利き」は、わたしの知り合いを紹介するよ。\n高いけど、すごい人が来るかも！","smile|There are two ways to find people.／smile|""Ask around"" means buying a customer a drink.\nCheap, but skill varies. Some lie about who they are.／laugh|""Lotte's word"" means I introduce someone I know.\nPricey, but you might meet someone amazing!"
 ui2.guide.first_upgrade,"smile|酒場を直すと、金庫と待機所が広くなるの。／laugh|金庫が広いと、たくさんお金を置いておける。\n待機所が広いと、雇った人をたくさん待たせておけるよ。","smile|Fixing up the tavern makes the vault and waiting room bigger.／laugh|A bigger vault holds more gold.\nA bigger waiting room holds more hired hands."

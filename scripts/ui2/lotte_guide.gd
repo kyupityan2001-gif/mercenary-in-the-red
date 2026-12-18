@@ -66,9 +66,9 @@ static func point_at(host: Control, target: Control, text: String = "") -> Contr
 	mark.top_level = true
 	mark.z_index = 55
 	host.add_child(mark)
-	var label:= UI2.label(text if text != "" else L.t("ui2.guide.press_here"), 16, Color(1, 0.88, 0.45))
-	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
-	label.add_theme_constant_override("outline_size", 5)
+	var label:= UI2.label(text if text != "" else L.t("ui2.guide.press_here"), 20, Color(1, 0.9, 0.5))
+	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 1))
+	label.add_theme_constant_override("outline_size", 7)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	mark.add_child(label)
 	var follow:= func() -> void:
@@ -82,19 +82,26 @@ static func point_at(host: Control, target: Control, text: String = "") -> Contr
 		if r.position.y > mark.get_viewport_rect().size.y * 0.7:
 			label.position = Vector2(mark.size.x - 300, -32)
 		else:
-			label.position = Vector2(-310, mark.size.y / 2 - 13)
+			label.position = Vector2(-352, mark.size.y / 2 - 13)
 		mark.queue_redraw()
 	follow.call()
 	mark.draw.connect(func():
 		var t:= Time.get_ticks_msec() / 1000.0
-		var glow:= 0.55 + 0.45 * sin(t * 4.0)
+		var glow:= 0.5 + 0.5 * sin(t * 5.0)
 		var r:= Rect2(Vector2.ZERO, mark.size)
-		for k in 3:
-			mark.draw_rect(r.grow(k * 3), Color(1, 0.8, 0.3, 0.22 * glow * (1.0 - k * 0.3)), false, 3.0)
-		mark.draw_rect(r, Color(1, 0.86, 0.4, 0.7 + 0.3 * glow), false, 3.0)
-		# 左から指す三角
-		var tip:= Vector2(-4 - 6 * glow, mark.size.y / 2)
-		mark.draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-16, -10), tip + Vector2(-16, 10)]), Color(1, 0.86, 0.4)))
+		# 中を淡く金色で満たして、ボタンそのものを明るく見せる
+		mark.draw_rect(r, Color(1, 0.82, 0.3, 0.12 + 0.18 * glow))
+		# 外へ広がる光の輪（太く、何重にも）
+		for k in 6:
+			mark.draw_rect(r.grow(4 + k * 4 + glow * 4), Color(1, 0.78, 0.25, (0.38 - k * 0.06) * (0.5 + 0.5 * glow)), false, 4.0)
+		mark.draw_rect(r, Color(1, 0.92, 0.5, 0.85 + 0.15 * glow), false, 5.0)
+		# 外へ広がって消える波紋
+		var wave:= fmod(t, 1.2) / 1.2
+		mark.draw_rect(r.grow(6 + wave * 26), Color(1, 0.9, 0.5, 0.7 * (1.0 - wave)), false, 3.0)
+		# 左から指す大きな三角（前後に動く）
+		var tip:= Vector2(-10 - 12 * glow, mark.size.y / 2)
+		mark.draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-28, -17), tip + Vector2(-28, 17)]), Color(1, 0.86, 0.4))
+		mark.draw_polyline(PackedVector2Array([tip, tip + Vector2(-28, -17), tip + Vector2(-28, 17), tip]), Color(0.3, 0.18, 0.05), 2.0))
 	var timer:= Timer.new()
 	timer.wait_time = 0.05
 	timer.autostart = true
