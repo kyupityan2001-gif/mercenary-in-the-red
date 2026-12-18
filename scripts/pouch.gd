@@ -46,7 +46,7 @@ const ITEMS:= {
 	"pc_whet": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_whet", "armor_break": 1 },
 	"pc_hook": { "grade": Grades.GOOD, "target": ENEMY, "icon": "pouch_hook", "pull": 1 },
 	"pc_smoke": { "grade": Grades.GOOD, "target": NONE, "icon": "pouch_smoke", "dodge_all": 1 },
-	"pc_bomb": { "grade": Grades.GOOD, "target": ENEMY, "icon": "pouch_bomb", "damage": 8, "damage_pct": 8, "side": 4, "side_pct": 4, "powder": true, "burn": 2 },
+	"pc_bomb": { "grade": Grades.GOOD, "target": ENEMY, "icon": "pouch_bomb", "damage": 8, "side": 4, "powder": true, "burn": 4, "side_burn": 2 },
 	"pc_shield": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_shield", "block": 6, "cover": 1 },
 	"pc_stakes": { "grade": Grades.GOOD, "target": NONE, "icon": "pouch_stakes", "fence": 10 },
 	"pc_soot": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_soot", "hide": 1 },

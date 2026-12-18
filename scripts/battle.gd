@@ -27551,6 +27551,8 @@ func _pouch_apply(id: String, who: Combatant) -> void:
 			for near in keg_sides(enemy):
 				if near != null and not near.hostage:
 					_pouch_hit(near, Pouch.amount(id, "side", near.max_hp), pouch_mult)
+					if info.has("side_burn") and not near.is_dead():
+						near.add_status("burn", int(info["side_burn"]))
 		if info.has("knock") and not enemy.is_dead():
 			enemy.add_status("knock", int(info["knock"]))
 		if info.has("burn") and not enemy.is_dead():
