@@ -224,7 +224,12 @@ static func serpent_reward(summary: Dictionary) -> int:
 	return total
 
 
+# 直前に払った分の内訳（結果画面に出す）
+static var last_pay_detail:= ""
+
+
 static func _give(total: int, parts: Array) -> void:
+	last_pay_detail = L.t("ui2.pay.join").join(parts)
 	gain(total)
 	var d:= _d()
 	d["expedition_paid"] = int(d.get("expedition_paid", 0)) + total

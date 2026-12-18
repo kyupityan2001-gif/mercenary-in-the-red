@@ -685,6 +685,7 @@ var final_spoils_line:= ""
 
 var end_screen: Control
 var end_heads: PackedStringArray = []
+var end_pay:= ""
 var end_notices: PackedStringArray = []
 var deck_button: Button
 var deck_overlay: ColorRect
@@ -15075,6 +15076,10 @@ func _finish_battle(won: bool) -> void:
 				serpent_note = TrueCalamity.reveal_lines()
 		for i in notices.size():
 			details.insert(i, notices[i])
+		# 酒場に入った稼ぎ（結果の頁の頭に出す）
+		if Records.last_pay_line != "":
+			end_pay = Records.last_pay_line
+			Records.last_pay_line = ""
 
 		end_notices = battle_notices + notices
 		for boss_name in Run.new_bosses:
@@ -15183,7 +15188,7 @@ func _finish_battle(won: bool) -> void:
 
 		result_overlay.z_index = 30
 		end_screen = RunEnd.open(result_overlay, { "kind": "endless" if contract.has("endless") else ("true_clear" if slain else ("clear" if cleared else "wipe")), "title": result_label.text,
-			"heads": end_heads, "story": story, "epithets": epithet_lines, "survivors": _living_mercs(), "notices": end_notices,
+			"heads": end_heads, "story": story, "epithets": epithet_lines, "survivors": _living_mercs(), "notices": end_notices, "pay": end_pay,
 
 			"party": _kit_party(),
 			"journey": journey_box, "fame": fame_box, "goals": goals_label,

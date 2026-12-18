@@ -263,7 +263,7 @@ static func capture(info: Dictionary) -> Dictionary:
 	var goals_text: String = (goals.text if goals.visible else "") if goals != null else String(info.get("goals_text", ""))
 	var run_book: Dictionary = Run.books.get("run", {})
 	return { "version": VIEW_VERSION, "kind": String(info.get("kind", "wipe")), "title": String(info.get("title", "")),
-		"heads": Array(info.get("heads", PackedStringArray())), "closing": Array(story_closing(info.get("story", PackedStringArray()))),
+		"heads": Array(info.get("heads", PackedStringArray())), "pay": String(info.get("pay", "")), "closing": Array(story_closing(info.get("story", PackedStringArray()))),
 		"epithets": Array(info.get("epithets", PackedStringArray())), "survivors": survivors, "fallen": fallen,
 		"journey": entries.duplicate(true), "heir_lines": Array(Heirlooms.bearer_lines(info.get("survivors", []))),
 		"stats": Tally.capture(), "play_seconds": float(Run.play_seconds),
@@ -857,6 +857,11 @@ static func _make_result(view: Dictionary, info: Dictionary, accent: Color) -> C
 		var head:= _wrapped("\n".join(PackedStringArray(heads)), 16, SUB_COLOR)
 		head.name = "Heads"
 		box.add_child(head)
+	# 酒場に入った稼ぎ（金色で目立たせる）
+	if String(view.get("pay", "")) != "":
+		var pay:= _wrapped(String(view["pay"]), 18, GOLD_COLOR)
+		pay.name = "Pay"
+		box.add_child(pay)
 	var closing: Array = view.get("closing", [])
 	if not closing.is_empty():
 		var story:= _wrapped("\n".join(PackedStringArray(closing)), 19, STORY_COLOR)

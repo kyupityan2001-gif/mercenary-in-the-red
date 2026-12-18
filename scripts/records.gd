@@ -497,10 +497,16 @@ static func old_relics_open() -> bool:
 
 
 
+# 遠征の終わりに酒場に入った金の一行（結果画面の頭に出す）
+static var last_pay_line:= ""
+
+
 static func finish_serpent(summary: Dictionary) -> PackedStringArray:
 	_ensure_loaded()
+	var pay_line:= ""
 	if Admin.new_ui():
-		RecruitData.serpent_reward(summary)
+		var paid:= RecruitData.serpent_reward(summary)
+		pay_line = L.t("ui2.pay.result", { "n": paid, "list": RecruitData.last_pay_detail })
 
 	Ruins.finish_dig()
 
@@ -510,6 +516,7 @@ static func finish_serpent(summary: Dictionary) -> PackedStringArray:
 			alive_names.append(String(entry.get("pack", {}).get("name", entry.get("name", ""))) if entry.get("pack") is Dictionary else String(entry.get("name", "")))
 	resume_farewells(alive_names)
 	var notices: PackedStringArray = []
+	last_pay_line = pay_line
 	var base: Dictionary = data["history"][0] if not data["history"].is_empty() and data["history"][0] is Dictionary else {}
 	if base.get("origin", "") != summary["origin"] or base.get("calamity", "") != summary["calamity"] or base.has("serpent"):
 		base = {}
@@ -1402,11 +1409,14 @@ static func keep_end_view(view: Dictionary) -> void:
 static func finish_run(summary: Dictionary) -> PackedStringArray:
 	_ensure_loaded()
 	# 新しい酒場：遠征から戻ると、どこまで進んだかに応じて酒場の所持金に金が入る（難しさで上乗せ。金庫の上限まで）
+	var pay_line:= ""
 	if Admin.new_ui():
-		RecruitData.expedition_pay(summary)
+		var paid:= RecruitData.expedition_pay(summary)
+		pay_line = L.t("ui2.pay.result", { "n": paid, "list": RecruitData.last_pay_detail })
 
 	Ruins.finish_dig()
 	var notices: PackedStringArray = []
+	last_pay_line = pay_line
 
 	var origins_before: Array = Origins.ORIGINS.keys().filter(func(id): return origin_open(id))
 	var vows_before:= vows_open()
