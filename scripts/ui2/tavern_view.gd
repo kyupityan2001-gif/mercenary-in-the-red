@@ -105,6 +105,10 @@ static func _build_mercs(camp: Control, canvas: Control, width: float, height: f
 	var top_y:= 92.0
 	var room: float = height - BAND_H - top_y - 12.0
 	var bust_h: float = clampf(room - 90.0, 120.0, 220.0)
+	# 「腕を売りに来た者たち」：雇い口を探す傭兵が、卓について待っている
+	var heading:= _text(L.t("camp.tavern.seekers"), 15, DIM)
+	heading.position = Vector2(8, top_y - 14)
+	canvas.add_child(heading)
 	for i in slots.size():
 		var slot: Dictionary = slots[i]
 		var cx: float = step * (i + 0.5)
@@ -156,12 +160,49 @@ static func _build_mercs(camp: Control, canvas: Control, width: float, height: f
 		bust.position = Vector2(0, 56)
 		bust.size = Vector2(sw, bust_h)
 		spot.add_child(bust)
+		# 前に酒場の卓（上半身だけ見える＝座って待っている）と、ジョッキ
+		var table:= Control.new()
+		table.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		table.position = Vector2(0, 56 + bust_h - 34)
+		table.size = Vector2(sw, 40)
+		table.draw.connect(func():
+			table.draw_rect(Rect2(4, 0, sw - 8, 12), Color(0.42, 0.27, 0.15))
+			table.draw_rect(Rect2(4, 12, sw - 8, 22), Color(0.3, 0.19, 0.1))
+			table.draw_line(Vector2(4, 0), Vector2(sw - 4, 0), Color(0.62, 0.44, 0.26), 2.0)
+			for k in 3:
+				var px: float = 4 + (sw - 8) * (k + 1) / 4.0
+				table.draw_line(Vector2(px, 12), Vector2(px, 34), Color(0.2, 0.12, 0.06), 1.0))
+		spot.add_child(table)
+		var mug:= TextureRect.new()
+		mug.texture = load(MUG)
+		mug.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		mug.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		mug.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		mug.position = Vector2(sw - 54, 56 + bust_h - 58)
+		mug.size = Vector2(32, 32)
+		spot.add_child(mug)
+		# 契約金の札（卓から下がった紙）
 		var cost: int = Tavern.hire_cost(slot)
-		var price:= Icons.number("gold", L.t("camp.purse"), str(cost), "", 22, 20, Color(1, 0.55, 0.5) if cost > Run.gold else INK)
-		price.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		spot.add_child(price)
-		price.reset_size()
-		price.position = Vector2(sw / 2 - price.size.x / 2, 60 + bust_h)
+		var tag:= Control.new()
+		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tag.position = Vector2(sw / 2 - 62, 56 + bust_h + 4)
+		tag.size = Vector2(124, 40)
+		var short: bool = cost > Run.gold
+		tag.draw.connect(func():
+			tag.draw_line(Vector2(30, -6), Vector2(30, 4), Color(0.55, 0.45, 0.3), 1.5)
+			tag.draw_line(Vector2(94, -6), Vector2(94, 4), Color(0.55, 0.45, 0.3), 1.5)
+			tag.draw_rect(Rect2(0, 4, 124, 36), PAPER)
+			tag.draw_rect(Rect2(0, 4, 124, 36), Color(0.45, 0.32, 0.18), false, 1.5))
+		spot.add_child(tag)
+		var fee_word:= _text(L.t("camp.tavern.fee"), 12, PAPER_INK)
+		fee_word.position = Vector2(8, 13)
+		tag.add_child(fee_word)
+		var fee:= _text(str(cost), 22, Color(0.7, 0.15, 0.12) if short else PAPER_INK)
+		fee.add_theme_constant_override("outline_size", 0)
+		fee.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		fee.position = Vector2(48, 6)
+		fee.size = Vector2(68, 32)
+		tag.add_child(fee)
 		var index: int = i
 		spot.mouse_entered.connect(func(): show_band.call(index))
 		spot.mouse_exited.connect(func(): show_band.call(int(state["pick"])))
@@ -205,6 +246,23 @@ static func _fill_band(camp: Control, band: Control, index: int, width: float) -
 	stats.add_child(Icons.number("armor", L.t("camp.stat.armor"), str(merc.starting_armor()), "", 20, 18))
 	stats.add_child(_text(L.t("camp.tavern.wage_n", { "n": merc.wage() }), 17, INK))
 	var trait_y:= 72.0
+	# 名のある傭兵：その者だけの力（素質より先に、金色で）
+	if slot["kind"] == Tavern.NOTABLE and Notables.has(String(merc.notable)):
+		var power:= HBoxContainer.new()
+		power.add_theme_constant_override("separation", 8)
+		power.position = Vector2(0, trait_y)
+		band.add_child(power)
+		var power_chip: Control = Notables.chip(String(merc.notable), 20)
+		power_chip.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		power.add_child(power_chip)
+		var power_text:= _text(Notables.describe_power(String(merc.notable)), 15, GOLD)
+		power_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		power_text.custom_minimum_size.x = width * 0.36 - 40
+		power_text.mouse_filter = Control.MOUSE_FILTER_PASS
+		power_text.tooltip_text = Notables.describe_power(String(merc.notable))
+		power.add_child(power_text)
+		power.reset_size()
+		trait_y += maxf(power.get_combined_minimum_size().y, 26) + 6
 	for id in merc.traits.slice(0, 2):
 		var line:= HBoxContainer.new()
 		line.add_theme_constant_override("separation", 8)
@@ -274,6 +332,19 @@ static func _fill_band(camp: Control, band: Control, index: int, width: float) -
 		box.draw_line(Vector2(0, 2), Vector2(280, 2), GOLD_LINE, 1.5)
 		box.draw_line(Vector2(0, 60), Vector2(280, 60), GOLD_LINE, 1.5))
 	band.add_child(box)
+	# 契約の印（赤い封蝋）
+	var seal:= Control.new()
+	seal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	seal.position = Vector2(-44, 8)
+	seal.size = Vector2(44, 44)
+	seal.draw.connect(func():
+		var c:= Vector2(22, 22)
+		for k in 10:
+			var a:= TAU * k / 10.0
+			seal.draw_circle(c + Vector2(cos(a), sin(a)) * 15, 6, Color(0.62, 0.1, 0.1) if reason == "" else Color(0.35, 0.3, 0.3))
+		seal.draw_circle(c, 16, Color(0.72, 0.14, 0.12) if reason == "" else Color(0.42, 0.38, 0.38))
+		seal.draw_arc(c, 10, 0, TAU, 24, Color(0.95, 0.75, 0.6, 0.7), 1.5, true))
+	box.add_child(seal)
 	var hire:= OptionsScreen._link(L.t("camp.tavern.hire_n", { "n": cost }), 26, INK if reason == "" else DIM, null)
 	hire.name = "TavernHire"
 	UI.use_title_font(hire)

@@ -133,7 +133,7 @@ camp.tab.town,"町",Town
 camp.street.shop,"店",Shop
 camp.tavern.notable_tag,"名のある傭兵",Renowned Merc
 camp.tavern.wage_n,"日当 {n}",Wage {n}
-camp.tavern.hire_n,"雇う　{n}",Hire  {n}
+camp.tavern.hire_n,契約する　金 {n},Hire  {n}
 camp.shop.keeper,"店の主人",Shopkeeper
 camp.shop.keeper_lines,"今日は鎧が安いよ。継ぎ当てだがね、穴よりはましさ。|見ていきな。値切りは聞かないがね。|赤字の団にも売るさ。払えるうちはね。|仕込みは早いもん勝ちだよ。|いい刃が入ったよ。前の持ち主？　聞かないほうがいい。","Armor's cheap today. Patched, but better than holes.|Take a look. No haggling, mind.|I'll sell to a company in the red. While it can pay.|Fittings go fast. First come, first served.|Got a fine blade in. The last owner? Better not ask."
 camp.shop.buy_n,"買う　{n}",Buy  {n}
@@ -346,3 +346,5 @@ egg.panel.kind_progress,毒 {poison}／{need}　鋼 {steel}／{need}（★2の�
 egg.dragon_name.none,"子竜",Hatchling
 egg.kind.none,"種類は未定",Kind undecided
 egg.trait.none,"性質はまだ無い（★3になるとき、★2のあいだに食べた物で種類が決まる）","No trait yet (its kind is set at ★3 by what it ate at ★2)"
+camp.tavern.seekers,卓で雇い口を待つ傭兵たち,Sellswords waiting at the tables for work (click for details)
+camp.tavern.fee,"契約金","Fee"

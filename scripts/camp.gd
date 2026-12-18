@@ -9103,6 +9103,17 @@ func _town_place_frame(old_tabs: Control, old_head: Control) -> void:
 	var spacer:= Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(spacer)
+	# 品の入れ替え（行商人の手形・酒場の触れ書きなど）は、下の帯を隠すので、タブの右に出す
+	var swap_box:= HBoxContainer.new()
+	swap_box.name = "PlaceReroll"
+	swap_box.add_theme_constant_override("separation", 8)
+	swap_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_fill_reroll_box(swap_box)
+	if swap_box.get_child_count() > 0:
+		swap_box.visible = true
+		row.add_child(swap_box)
+	else:
+		swap_box.queue_free()
 	# 場所のタブを木の枠で囲う（タブの並びの幅だけ）
 	var tab_links: Array = row.get_children().filter(func(c): return c is Button)
 	row.draw.connect(func():
