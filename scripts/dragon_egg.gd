@@ -259,13 +259,25 @@ static func buy_stone() -> bool:
 
 
 
+# 毒か鋼を 3つ食べさせると、そちらの竜になる（両方 3つ以上なら多いほう。同じなら後から 3つに届いたほう＝毒を先に見る）。
+# どちらも足りなければ炎
+const KIND_NEED:= 3
+
 static func leaning() -> String:
 	var feeds: Dictionary = Run.egg.get("feeds", {})
 	var best:= "fire"
-	for kind in KINDS:
-		if int(feeds.get(kind, 0)) > int(feeds.get(best, 0)):
+	var best_n:= 0
+	for kind in ["poison", "steel"]:
+		var n:= int(feeds.get(kind, 0))
+		if n >= KIND_NEED and n > best_n:
 			best = kind
+			best_n = n
 	return best
+
+
+static func kind_progress() -> String:
+	var feeds: Dictionary = Run.egg.get("feeds", {})
+	return L.t("egg.panel.kind_progress", { "poison": mini(int(feeds.get("poison", 0)), KIND_NEED), "steel": mini(int(feeds.get("steel", 0)), KIND_NEED), "need": KIND_NEED })
 
 
 

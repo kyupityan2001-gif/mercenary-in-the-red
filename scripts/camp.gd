@@ -696,6 +696,7 @@ func _open_egg_panel() -> void:
 
 	var box:= _egg_box("EggPanel", L.t("egg.panel.title"), DragonEgg.egg_image(), tint)
 	_egg_line(box, L.t("egg.panel.warmth", { "n": DragonEgg.warmth(), "max": DragonEgg.FULL_WARMTH }))
+	_egg_line(box, DragonEgg.kind_progress(), 15, Color(0.8, 0.9, 0.75))
 
 	_egg_line(box, L.t("egg.panel.hp", { "n": DragonEgg.egg_hp(), "max": DragonEgg.EGG_HP, "heal": DragonEgg.WARM_HEAL }), 16,
 		Color(1.0, 0.6, 0.5) if DragonEgg.egg_hp() < DragonEgg.EGG_HP else Color(0.92, 0.9, 0.85))

@@ -342,3 +342,4 @@ camp.blade.button,"呪いの刃　段{stage}「{name}」　血 {blood}","Cursed 
 camp.blade.next,"（次の段まで {n}）"," ({n} to next stage)"
 camp.blade.tip,"押すと、呪いの刃のくわしい中身","Click for the cursed blade's details"
 camp.blade.holder,"持ち主：{name}　{blade}","Bearer: {name}  {blade}"
+egg.panel.kind_progress,"毒 {poison}／{need}　鋼 {steel}／{need}（どちらかが {need} で、その竜になる。どちらも足りなければ炎）","Poison {poison}/{need}  Steel {steel}/{need} (reach {need} for that dragon; otherwise fire)"
