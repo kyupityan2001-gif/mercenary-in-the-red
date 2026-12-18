@@ -430,3 +430,6 @@ ui2.lounge.listed,"登録したよ！ 稼ぎ {n}金でランキングに載っ�
 ui2.lounge.listed_done,"登録済み","Registered"
 ui2.net.error.already_listed,"この団は、もう登録してあります","This company is already registered"
 dev.mark_beta,"開発者モード（ベータ版：記録は保存される）","Developer Mode (beta: progress is saved)"
+ui2.bet.boon_pick_who,"「{title}」を誰に？","Who gets {title}?"
+ui2.bet.boon_pick_this,"この傭兵に","This one"
+ui2.bet.boon_pick_back,"やめる","Back"

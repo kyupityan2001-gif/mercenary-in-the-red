@@ -1598,15 +1598,68 @@ func _build_boon() -> void:
 	var take:= UI2.button(L.t("ui2.bet.choose"), "red", 19)
 	take.name = "TakeBoon"
 	take.pressed.connect(func():
-		if not offers.is_empty():
-			var boon: Dictionary = offers[chosen_offer].duplicate()
-			boon.erase("targets")
-			boon.erase("keys")
-			BetData.take_boon(boon)
-			Sfx.play("supply_rare")
-		chosen_offer = 1
-		show_page("opponent"))
+		if offers.is_empty():
+			chosen_offer = 1
+			show_page("opponent")
+			return
+		var boon: Dictionary = offers[chosen_offer].duplicate()
+		# 1人に効くごほうびは、受け取れる者が2人以上いれば、誰に効かせるかを選ぶ
+		var id:= String(boon.get("id", ""))
+		if BetData.in_run() and BetBoons.choosable(id):
+			var cands:= BetBoons.candidates(id, _current_team())
+			if cands.size() > 1:
+				_pick_boon_merc(boon, cands)
+				return
+		_take_boon_now(boon))
 	UI2.add(face, take, 10, 618, 280, 50)
+
+
+func _take_boon_now(boon: Dictionary) -> void:
+	# 画面用の顔・絵の鍵は残さない（誰に効くか targets は残す）
+	boon.erase("faces")
+	boon.erase("keys")
+	boon.erase("was")
+	BetData.take_boon(boon)
+	Sfx.play("supply_rare")
+	chosen_offer = 1
+	show_page("opponent")
+
+
+# ごほうびを誰に効かせるか選ぶ板
+func _pick_boon_merc(boon: Dictionary, cands: Array) -> void:
+	var team_view:= _current_team()
+	var members: Array = team_view.get("members", [])
+	var layer:= Control.new()
+	layer.name = "BoonPick"
+	layer.z_index = 50
+	UI2.add(stage, layer, 0, 0, 1280, 720)
+	var dim:= ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.6)
+	UI2.add(layer, dim, 0, 0, 1280, 720)
+	var w:= maxf(420.0, cands.size() * 150.0 + 40.0)
+	var x0:= 640.0 - w / 2.0
+	var board:= UI2.panel(UI2.PARCHMENT, UI2.GOLD, 2, 10)
+	UI2.add(layer, board, x0, 140, w, 420)
+	UI2.add(board, UI2.label(L.t("ui2.bet.boon_pick_who", { "title": String(boon.get("title", "")) }), 20, UI2.INK, HORIZONTAL_ALIGNMENT_CENTER), 10, 16, w - 20, 30)
+	var x:= 20.0 + (w - 40.0 - cands.size() * 150.0) / 2.0
+	for i in cands:
+		var merc:= BetBoons.run_merc(int(i), members[int(i)], int(team_view.get("difficulty", 0)))
+		var made:= BetBoons.remake_for(boon, team_view, int(i))
+		UI2.add(board, UI2.merc_face(merc, 84), x + 33, 62, 84, 84)
+		UI2.add(board, UI2.label(MercTypes.shown_name(merc.display_name), 16, UI2.INK, HORIZONTAL_ALIGNMENT_CENTER), x, 150, 150, 24)
+		var what:= UI2.wrap_label(String(made.get("text", "")), 12, UI2.INK_DIM, 140)
+		what.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		UI2.add(board, what, x + 5, 176, 140, 140)
+		var pick:= UI2.button(L.t("ui2.bet.boon_pick_this"), "red", 15)
+		pick.name = "BoonPick%d" % int(i)
+		UI2.add(board, pick, x + 15, 326, 120, 40)
+		pick.pressed.connect(func():
+			layer.queue_free()
+			_take_boon_now(made.duplicate()))
+		x += 150.0
+	var back:= UI2.button(L.t("ui2.bet.boon_pick_back"), "dark", 14)
+	UI2.add(board, back, w - 110, 380, 100, 30)
+	back.pressed.connect(layer.queue_free)
 
 
 # 仮のごほうびの「対象」を、自分の団の顔ぶれに当てはめる

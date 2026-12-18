@@ -218,7 +218,36 @@ static func offers(team_view: Dictionary) -> Array:
 	return made
 
 
-static func _make(id: String, mercs: Array, members: Array, rng: RandomNumberGenerator) -> Dictionary:
+# 1人に効くごほうびか（受け取るときに、誰に効かせるかを選べる）
+static func choosable(id: String) -> bool:
+	return String(BOONS.get(id, {}).get("target", "")) in ["one", "one_path", "one_rb", "one_rest"]
+
+
+# そのごほうびを受け取れる傭兵（団の顔ぶれの番号）
+static func candidates(id: String, team_view: Dictionary) -> Array:
+	var members: Array = team_view.get("members", [])
+	var difficulty:= int(team_view.get("difficulty", 0))
+	var list: Array = []
+	for i in members.size():
+		if _fits(id, run_merc(i, members[i], difficulty)):
+			list.append(i)
+	return list
+
+
+# 選んだ傭兵に合わせて、ごほうびの中身を作り直す（抜く札・覚える技なども、その傭兵のものになる）
+static func remake_for(boon: Dictionary, team_view: Dictionary, chosen: int) -> Dictionary:
+	var members: Array = team_view.get("members", [])
+	var difficulty:= int(team_view.get("difficulty", 0))
+	var mercs: Array = []
+	for i in members.size():
+		mercs.append(run_merc(i, members[i], difficulty))
+	var rng:= RandomNumberGenerator.new()
+	rng.seed = hash([int(BetData.run().get("offer_seed", 0)), BetData.wins(), String(boon.get("id", "")), chosen])
+	var made:= _make(String(boon.get("id", "")), mercs, members, rng, chosen)
+	return made if not made.is_empty() else boon
+
+
+static func _make(id: String, mercs: Array, members: Array, rng: RandomNumberGenerator, forced:= -1) -> Dictionary:
 	var info: Dictionary = BOONS[id]
 	var target:= String(info["target"])
 	var alive: Array = range(mercs.size())
@@ -239,7 +268,7 @@ static func _make(id: String, mercs: Array, members: Array, rng: RandomNumberGen
 			var cands: Array = alive.filter(func(i): return _fits(id, mercs[i]))
 			if target == "one_rest" and alive.size() < 2:
 				return {}
-			var i: int = pick.call(cands)
+			var i: int = forced if forced in cands else pick.call(cands)
 			if i < 0:
 				return {}
 			targets = [i]
