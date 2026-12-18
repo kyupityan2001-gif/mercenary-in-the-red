@@ -66,7 +66,8 @@ static func point_at(host: Control, target: Control, text: String = "") -> Contr
 	mark.top_level = true
 	mark.z_index = 55
 	host.add_child(mark)
-	var label:= UI2.label(text if text != "" else L.t("ui2.guide.press_here"), 20, Color(1, 0.9, 0.5))
+	# text が "-" なら、字は出さずに枠だけ光らせる（押す物でない所を指すとき）
+	var label:= UI2.label("" if text == "-" else (text if text != "" else L.t("ui2.guide.press_here")), 20, Color(1, 0.9, 0.5))
 	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 1))
 	label.add_theme_constant_override("outline_size", 7)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -98,6 +99,8 @@ static func point_at(host: Control, target: Control, text: String = "") -> Contr
 		# 外へ広がって消える波紋
 		var wave:= fmod(t, 1.2) / 1.2
 		mark.draw_rect(r.grow(6 + wave * 26), Color(1, 0.9, 0.5, 0.7 * (1.0 - wave)), false, 3.0)
+		if text == "-":
+			return
 		# 左から指す大きな三角（前後に動く）
 		var tip:= Vector2(-10 - 12 * glow, mark.size.y / 2)
 		mark.draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-28, -17), tip + Vector2(-28, 17)]), Color(1, 0.86, 0.4))

@@ -607,6 +607,17 @@ static func _show(host: Control, id: String, args: Dictionary, target: Control, 
 	panel.set_meta("shown_at", Time.get_ticks_msec())
 	panel.set_meta("target", target)
 	panel.z_index = FLOAT_Z
+	# 新しい画面：指す所を、酒場の案内と同じ金の枠で光らせる（案内を閉じると消える）
+	if Admin.new_ui() and target != null and is_instance_valid(target) and target is Control:
+		var glow_target: Control = target
+		var hook:= func():
+			if not is_instance_valid(panel) or not is_instance_valid(glow_target) or not glow_target.is_visible_in_tree():
+				return
+			var mark:= LotteGuide.point_at(host, glow_target, "" if glow_target is BaseButton else "-")
+			panel.tree_exiting.connect(func():
+				if is_instance_valid(mark):
+					mark.queue_free())
+		hook.call_deferred()
 
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	panel.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND

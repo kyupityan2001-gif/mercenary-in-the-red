@@ -256,10 +256,10 @@ ui2.tavern.after_arrival,"いってらっしゃい、団長さん！","Off you g
 ui2.guide.press_here,"ここを押してね","Press here"
 ui2.guide.press_expedition,ここを押して依頼を受ける ▶,Press here to head out ▶
 ui2.guide.press_depart,"決まったら、ここを押してね ▶","When ready, press here ▶"
-ui2.guide.first_hire,"smile|仲間の増やし方は2つあるよ。／smile|「自分で声をかける」は、お客さんに一杯おごって誘うの。\n安いけど、腕はまちまち。名乗りがウソのこともあるから気をつけて。／laugh|「ロッテの口利き」は、わたしの知り合いを紹介するよ。\n高いけど、すごい人が来るかも！","smile|There are two ways to find people.／smile|""Ask around"" means buying a customer a drink.\nCheap, but skill varies. Some lie about who they are.／laugh|""Lotte's word"" means I introduce someone I know.\nPricey, but you might meet someone amazing!"
-ui2.guide.first_upgrade,"smile|酒場を直すと、金庫と待機所が広くなるの。／laugh|金庫が広いと、たくさんお金を置いておける。\n待機所が広いと、雇った人をたくさん待たせておけるよ。","smile|Fixing up the tavern makes the vault and waiting room bigger.／laugh|A bigger vault holds more gold.\nA bigger waiting room holds more hired hands."
-ui2.guide.first_bet,"smile|ここでは、ほかの団と腕試しができるよ。／smile|賭け試合は、勝てばお金がもらえる。負けたら賭けた分はなくなるからね。／laugh|友人戦なら、お金はかからないよ。","smile|Here you can test yourself against other companies.／smile|Prize fights pay out if you win. Lose, and your stake is gone.／laugh|Friendly matches cost nothing."
-ui2.guide.first_fort,"smile|砦は、団の本拠地。／laugh|いつか大きな戦が来たら、ここで迎え撃つことになるの。\n建物を建てておくと、そのとき有利になるよ。","smile|The fort is the company's home base.／laugh|If a big war ever comes, this is where you'll make your stand.\nBuildings you put up now will help then."
+ui2.guide.first_hire,smile|仲間の増やし方は2つ。／smile|「自分で声をかける」は安いけど、腕はまちまち。\n「ロッテの口利き」は高いけど、すごい人が来るかも！,"smile|There are two ways to find people.／smile|""Ask around"" means buying a customer a drink.\nCheap, but skill varies. Some lie about who they are.／laugh|""Lotte's word"" means I introduce someone I know.\nPricey, but you might meet someone amazing!"
+ui2.guide.first_upgrade,smile|酒場を直すと、金庫と待機所が広くなるよ。,smile|Fixing up the tavern makes the vault and waiting room bigger.／laugh|A bigger vault holds more gold.\nA bigger waiting room holds more hired hands.
+ui2.guide.first_bet,smile|ここは、ほかの団との腕試し。勝てばお金がもらえるよ。,"smile|Here you can test yourself against other companies.／smile|Prize fights pay out if you win. Lose, and your stake is gone.／laugh|Friendly matches cost nothing."
+ui2.guide.first_fort,smile|砦は団の本拠地。建物を建てておくと、大きな戦で有利になるよ。,"smile|The fort is the company's home base.／laugh|If a big war ever comes, this is where you'll make your stand.\nBuildings you put up now will help then."
 smithy2.melt_head,"溶かす","Melt"
 smithy2.melt_sub,"いらない装備を地金にする（無料・何回でも）","Turn unwanted gear into bullion (free, any number of times)"
 smithy2.melt_none,"溶かせる装備が無い","Nothing to melt"
