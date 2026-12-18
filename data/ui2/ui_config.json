@@ -15,8 +15,8 @@
     "add_tavern_upgrades_per_buy": 1
   },
   "expedition_pay": {
-    "_note": "遠征から戻ったときに酒場の所持金に入る金。難しさで上がる（仮）",
-    "min": 200, "max": 600, "per_difficulty": 40
+    "_note": "遠征から戻ったときに酒場の所持金に入る金。進み具合で決まる: base + マス×per_square + 精鋭×per_elite + 中ボス/二番目のボス/踏破。難しさ1につき percent_per_difficulty% 上乗せ",
+    "base": 30, "per_square": 5, "per_elite": 15, "beat_mid": 80, "beat_second": 120, "cleared": 200, "percent_per_difficulty": 10
   },
 
   "beta": {

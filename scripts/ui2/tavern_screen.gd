@@ -66,8 +66,10 @@ func _build() -> void:
 	var paid:= int(RecruitData._d().get("expedition_paid", 0))
 	if paid > 0:
 		RecruitData._d().erase("expedition_paid")
+		var detail:= String(RecruitData._d().get("expedition_detail", ""))
+		RecruitData._d().erase("expedition_detail")
 		BetData.save()
-		say(L.t("ui2.recruit.expedition_paid", { "n": paid }))
+		say(L.t("ui2.recruit.expedition_paid", { "n": paid }) + ("\n" + L.t("ui2.pay.detail", { "list": detail }) if detail != "" else ""))
 	if RecruitData.take_spilled():
 		say(L.t("ui2.recruit.vault_full"))
 	if not RecruitData.pending().is_empty():

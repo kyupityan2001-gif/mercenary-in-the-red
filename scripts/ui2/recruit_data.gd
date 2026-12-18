@@ -156,13 +156,39 @@ static func take_spilled() -> bool:
 	return false
 
 
-# 遠征から戻ったときの金（難しさで上がる）
-static func expedition_pay(difficulty: int) -> int:
-	var n:= mini(int(cfg("expedition_pay.min", 200)) + maxi(difficulty, 0) * int(cfg("expedition_pay.per_difficulty", 40)), int(cfg("expedition_pay.max", 600)))
-	gain(n)
-	_d()["expedition_paid"] = n
+# 遠征から戻ったときの金。どこまで進んだか（歩いたマス・倒した精鋭・中ボス・二番目のボス・踏破）で決まり、
+# 難しさ 1 につき percent_per_difficulty% 上乗せ。内訳は expedition_detail に残し、酒場でロッテが伝える
+static func expedition_pay(summary: Dictionary) -> int:
+	var c: Dictionary = cfg("expedition_pay", {})
+	var parts: Array = []
+	var total:= int(c.get("base", 30))
+	var squares:= int(summary.get("squares", 0))
+	if squares > 0:
+		total += squares * int(c.get("per_square", 5))
+		parts.append(L.t("ui2.pay.squares", { "n": squares }))
+	var elites:= int(summary.get("elites", 0))
+	if elites > 0:
+		total += elites * int(c.get("per_elite", 15))
+		parts.append(L.t("ui2.pay.elites", { "n": elites }))
+	if summary.get("beat_mid", false):
+		total += int(c.get("beat_mid", 80))
+		parts.append(L.t("ui2.pay.beat_mid"))
+	if summary.get("beat_second", false):
+		total += int(c.get("beat_second", 120))
+		parts.append(L.t("ui2.pay.beat_second"))
+	if summary.get("cleared", false):
+		total += int(c.get("cleared", 200))
+		parts.append(L.t("ui2.pay.cleared"))
+	var difficulty:= maxi(int(summary.get("difficulty", summary.get("level", 0))), 0)
+	var bonus:= difficulty * int(c.get("percent_per_difficulty", 10))
+	if bonus > 0:
+		total = total * (100 + bonus) / 100
+		parts.append(L.t("ui2.pay.difficulty", { "n": bonus }))
+	gain(total)
+	_d()["expedition_paid"] = total
+	_d()["expedition_detail"] = L.t("ui2.pay.join").join(parts)
 	BetData.save()
-	return n
+	return total
 
 
 # ---------------------------------------------------------------- ロッテの口利き（1日 N 回）
