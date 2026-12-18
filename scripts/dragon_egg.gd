@@ -264,7 +264,7 @@ static func buy_stone() -> bool:
 const KIND_NEED:= 3
 
 static func leaning() -> String:
-	var feeds: Dictionary = Run.egg.get("feeds", {})
+	var feeds: Dictionary = Run.egg.get("feeds2", {})
 	var best:= "fire"
 	var best_n:= 0
 	for kind in ["poison", "steel"]:
@@ -276,7 +276,7 @@ static func leaning() -> String:
 
 
 static func kind_progress() -> String:
-	var feeds: Dictionary = Run.egg.get("feeds", {})
+	var feeds: Dictionary = Run.egg.get("feeds2", {})
 	return L.t("egg.panel.kind_progress", { "poison": mini(int(feeds.get("poison", 0)), KIND_NEED), "steel": mini(int(feeds.get("steel", 0)), KIND_NEED), "need": KIND_NEED })
 
 
@@ -391,12 +391,15 @@ static func hatch_due() -> bool:
 static func hatch(party: Array = Battle.party) -> Merc:
 	if not carrying():
 		return null
-	var kind:= leaning()
+	# 卵が★1。かえると★2の子竜で、まだ種類は無い。★2のあいだに食べた物で、★3になるときに種類が決まる
+	var kind:= ""
 	Run.egg["hatched"] = true
 	Run.egg["kind"] = kind
-	var merc:= Merc.new(STAGE_TYPES[0], name_of(kind, 1))
+	Run.egg["feeds2"] = {}
+	Run.egg["food"] = maxi(food(), int(STAGE_FOOD[1]))
+	var merc:= Merc.new(STAGE_TYPES[1], name_of(kind, 2))
 	Run.egg["dragon_name"] = merc.display_name
-	merc.set_kin(kin_of(kind, 1))
+	merc.set_kin(kin_of(kind, 2))
 	merc.history["joined"] = L.t("egg.joined")
 	merc.hp = merc.max_hp
 	party.append(merc)
@@ -405,7 +408,15 @@ static func hatch(party: Array = Battle.party) -> Merc:
 
 
 static func kin_of(kind: String, stage: int) -> String:
+	if kind == "":
+		return "dragon_young_star2"
 	return "dragon_%s_star%d" % [kind, clampi(stage, 1, STAGE_FOOD.size())]
+
+
+# ★3 になったのに種類が決まっていなければ、★2のあいだに食べた物で決める
+static func settle_kind() -> void:
+	if String(Run.egg.get("kind", "fire")) == "" and stage() >= 3:
+		Run.egg["kind"] = leaning()
 
 
 
@@ -418,6 +429,8 @@ static func form(at: int = -1) -> int:
 
 
 static func name_of(kind: String, at: int) -> String:
+	if kind == "":
+		return L.t("egg.dragon_name.none")
 	var shape:= form(at)
 	return L.t("egg.dragon_name." + kind) if shape <= 1 else L.t("egg.dragon_name.%s_%d" % [kind, shape])
 
@@ -448,6 +461,11 @@ static func feed_dragon(kind: String) -> String:
 	if merc == null:
 		return ""
 	Run.egg["food"] = food() + (2 if kind == "meat" else 1)
+	if String(Run.egg.get("kind", "fire")) == "" and kind in ["poison", "steel"]:
+		var feeds2: Dictionary = Run.egg.get("feeds2", {})
+		feeds2[kind] = int(feeds2.get(kind, 0)) + 1
+		Run.egg["feeds2"] = feeds2
+	settle_kind()
 	var learned: Array = Run.egg.get("learned", [])
 	var new_card:= ""
 	if kind in FOOD_KINDS and kind not in learned:
@@ -472,6 +490,7 @@ static func refit_loaded(party: Array = Battle.party) -> void:
 	var merc:= dragon(party)
 	if merc == null or not active() or not Run.egg.get("hatched", false):
 		return
+	settle_kind()
 	if needs_grow(merc):
 		grow(merc)
 		grew_note = ""
@@ -541,6 +560,8 @@ static func scale_armor(merc: Combatant) -> int:
 static func trait_line(kind: String = "") -> String:
 	if kind == "":
 		kind = String(Run.egg.get("kind", "fire"))
+	if kind == "":
+		return L.t("egg.trait.none")
 	return L.t("egg.trait." + kind, { "n": BLOOD_VULNERABLE, "poison": POISON_BLOOD, "armor": SCALE_ARMOR[form() - 1] })
 
 
@@ -655,9 +676,6 @@ static func feed(entry: Dictionary) -> String:
 static func auto_tend(stay: String) -> void:
 	if carrying():
 		warm(stay)
-		for i in Run.cargo.size():
-			if give_cargo_to_egg(i):
-				break
 	elif dragon() != null:
 		var list:= food_list()
 		if not list.is_empty():

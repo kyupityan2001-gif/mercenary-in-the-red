@@ -696,7 +696,6 @@ func _open_egg_panel() -> void:
 
 	var box:= _egg_box("EggPanel", L.t("egg.panel.title"), DragonEgg.egg_image(), tint)
 	_egg_line(box, L.t("egg.panel.warmth", { "n": DragonEgg.warmth(), "max": DragonEgg.FULL_WARMTH }))
-	_egg_line(box, DragonEgg.kind_progress(), 15, Color(0.8, 0.9, 0.75))
 
 	_egg_line(box, L.t("egg.panel.hp", { "n": DragonEgg.egg_hp(), "max": DragonEgg.EGG_HP, "heal": DragonEgg.WARM_HEAL }), 16,
 		Color(1.0, 0.6, 0.5) if DragonEgg.egg_hp() < DragonEgg.EGG_HP else Color(0.92, 0.9, 0.85))
@@ -716,31 +715,6 @@ func _open_egg_panel() -> void:
 			_open_egg_panel(), Run.gold >= DragonEgg.STONE_PRICE)
 		stone.name = "EggStone"
 		box.add_child(stone)
-	for i in Run.cargo.size():
-		var good_id:= DragonEgg._cargo_id(Run.cargo[i])
-		if DragonEgg.egg_food(good_id):
-			var index:= i
-			box.add_child(_make_action(L.t("egg.panel.give", { "name": Trade.good_name(good_id), "kind": L.t("egg.kind." + DragonEgg.good_kind(good_id)) }), func():
-				DragonEgg.give_cargo_to_egg(index)
-				_open_egg_panel(), true))
-	# 荷物の装備：毒の入った物は毒、鎧は鋼（種類ごとに 1つずつ出す）
-	var shown_kinds: Array = []
-	for i in Run.stash.size():
-		var gear_kind:= DragonEgg.gear_kind(Run.stash[i])
-		if gear_kind != "" and gear_kind not in shown_kinds:
-			shown_kinds.append(gear_kind)
-			var stash_index:= i
-			box.add_child(_make_action(L.t("egg.panel.give", { "name": Equipment.item_name(Run.stash[i]), "kind": L.t("egg.kind." + gear_kind) }), func():
-				DragonEgg.give_armor_to_egg(stash_index)
-				_open_egg_panel(), true))
-	# 毒の入った仕込み（1つ出す）
-	for i in Run.fittings.size():
-		if DragonEgg.poison_fitting(Run.fittings[i]):
-			var fit_index:= i
-			box.add_child(_make_action(L.t("egg.panel.give", { "name": Fittings.fitting_name(Run.fittings[i]), "kind": L.t("egg.kind.poison") }), func():
-				DragonEgg.give_fitting_to_egg(fit_index)
-				_open_egg_panel(), true))
-			break
 	box.add_child(_make_action(L.t("egg.panel.close"), func():
 		close_confirm()
 		_refresh(), true))
@@ -820,7 +794,7 @@ func _open_dragon_panel() -> void:
 	var name_row:= HBoxContainer.new()
 	name_row.add_theme_constant_override("separation", 8)
 	info.add_child(name_row)
-	var title:= UI.make_label(L.t("egg.dragon.title", { "name": MercTypes.shown_name(young.display_name), "kind": L.t("egg.kind." + kind) }), 22)
+	var title:= UI.make_label(L.t("egg.dragon.title", { "name": MercTypes.shown_name(young.display_name), "kind": L.t("egg.kind." + (kind if kind != "" else "none")) }), 22)
 	title.name = "DragonTitle"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	name_row.add_child(title)
@@ -832,6 +806,12 @@ func _open_dragon_panel() -> void:
 	trait_label.custom_minimum_size.x = 200
 	trait_label.add_theme_color_override("font_color", kind_color)
 	info.add_child(trait_label)
+	if kind == "":
+		var progress:= UI.make_label(DragonEgg.kind_progress(), 14)
+		progress.name = "DragonKindProgress"
+		progress.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		progress.add_theme_color_override("font_color", Color(0.8, 0.9, 0.75))
+		info.add_child(progress)
 
 	var bar_row:= HBoxContainer.new()
 	bar_row.add_theme_constant_override("separation", 8)
@@ -1308,7 +1288,7 @@ func _egg_hatch() -> void:
 	if young == null:
 		return
 	var box:= _egg_box("EggHatch", L.t("egg.hatch.title"), young.image.resource_path if young.image != null else "", Color.WHITE, Vector2(120, 144))
-	_egg_line(box, L.t("egg.hatch.text", { "name": MercTypes.shown_name(young.display_name), "kind": L.t("egg.kind." + String(Run.egg.get("kind", "fire"))) }))
+	_egg_line(box, L.t("egg.hatch.text", { "name": MercTypes.shown_name(young.display_name), "kind": L.t("egg.kind." + (String(Run.egg.get("kind", "fire")) if String(Run.egg.get("kind", "fire")) != "" else "none")) }))
 	box.add_child(_make_action(L.t("egg.panel.close"), func():
 		close_confirm()
 		_refresh(), true))
