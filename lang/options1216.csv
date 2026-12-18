@@ -433,3 +433,8 @@ dev.mark_beta,"開発者モード（ベータ版：記録は保存される）",
 ui2.bet.boon_pick_who,"「{title}」を誰に？","Who gets {title}?"
 ui2.bet.boon_pick_this,"この傭兵に","This one"
 ui2.bet.boon_pick_back,"やめる","Back"
+ui2.bet.result_more,"詳しい結果を見る","Full results"
+ui2.bet.full_title,"賭け試合　{w}勝{l}敗","Prize fights: {w}W {l}L"
+ui2.bet.full_head,"{team}の賭け試合（{w}勝{l}敗）","{team}'s prize fights ({w}W {l}L)"
+ui2.bet.full_fight,"{n}戦目　{team}に{result}（{turns}手番）　+{pay}金","Fight {n}: {result} vs {team} ({turns} turns) +{pay}"
+ui2.bet.full_close,"閉じて賭け試合の結果へ","Close"

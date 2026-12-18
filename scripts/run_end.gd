@@ -375,9 +375,12 @@ static func _make_record_bar(screen: Control, opts: Dictionary) -> Control:
 	buttons.offset_bottom = -8
 	bar.add_child(buttons)
 	for one in [["Newer", "run_end.record.newer", "on_newer", KEY_PAGEUP], ["BackToRecords", "run_end.record.back", "on_back", KEY_NONE], ["Older", "run_end.record.older", "on_older", KEY_PAGEDOWN]]:
+		# 1件だけ見せるとき（賭け試合の詳しい結果など）は、前後の記録へのボタンを出さず、戻るの文字も変える
+		if opts.get("single", false) and one[0] != "BackToRecords":
+			continue
 		var button:= Button.new()
 		button.name = one[0]
-		button.text = L.t(one[1])
+		button.text = String(opts.get("back_text", "")) if one[0] == "BackToRecords" and String(opts.get("back_text", "")) != "" else L.t(one[1])
 		button.custom_minimum_size = Vector2(240 if one[0] == "BackToRecords" else 210, 46)
 		UI.fit_button(button, 16, 12)
 		var action = opts.get(one[2])

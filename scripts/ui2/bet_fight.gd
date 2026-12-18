@@ -49,6 +49,10 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 		party.append(merc)
 	Battle.party = party
 	BetData.run()["fighting"] = fighting
+	# 挑戦の中の前の試合までの戦いの記録を引き継ぐ（最後の「詳しい結果」で、挑戦ぜんぶの成績を見せる）
+	if BetData.run().get("tally") is Dictionary:
+		Run.tally = Dictionary(BetData.run()["tally"]).duplicate(true)
+		Run.play_seconds = float(BetData.run().get("play_seconds", 0.0))
 	Tally.enroll(party, true)
 	# 自分の団の備品：選んだ3つを、この試合のあいだ持つ（いつもの備品の効果がそのまま効く）
 	Run.supplies = Array(BetData.run().get("relics", [])).filter(func(id): return Supplies.SUPPLIES.has(String(id)))
@@ -342,12 +346,17 @@ static func _log_fight(battle: Node, won: bool, info: Dictionary) -> void:
 		if not mine.is_empty() and key not in mine:
 			continue
 		var one: Dictionary = all[key]
-		mercs[String(one.get("called", key))] = { "dealt": int(one.get("dealt", 0)), "kills": int(one.get("kills", 0)),
-			"taken": int(one.get("taken", 0)), "guard": int(one.get("guard", 0)), "type_id": String(one.get("type_id", "")) }
+		# 戦いの記録は挑戦の試合をまたいで足していくので、この試合のぶんは「前の試合までの合計」を引いて出す
+		var was: Dictionary = Dictionary(BetData.run().get("tally", {}).get("mercs", {})).get(key, {})
+		mercs[String(one.get("called", key))] = { "dealt": int(one.get("dealt", 0)) - int(was.get("dealt", 0)), "kills": int(one.get("kills", 0)) - int(was.get("kills", 0)),
+			"taken": int(one.get("taken", 0)) - int(was.get("taken", 0)), "guard": int(one.get("guard", 0)) - int(was.get("guard", 0)), "type_id": String(one.get("type_id", "")) }
 	var log: Array = BetData.run().get("log", [])
 	log.append({ "n": log.size() + 1, "team": String(info.get("team", "")), "won": won, "turns": int(battle.get("turn_number")) if battle.get("turn_number") != null else 0,
 		"pay": int(info.get("pay", 0)) if won else 0, "forfeit": bool(battle.get("escaped")) if battle.get("escaped") != null else false, "mercs": mercs })
 	BetData.run()["log"] = log
+	# 挑戦の最後に「詳しい結果」（遠征の終わりと同じ画面）を出すため、戦いの記録と遊んだ時間を残しておく
+	BetData.run()["tally"] = Run.tally.duplicate(true)
+	BetData.run()["play_seconds"] = float(Run.play_seconds)
 
 
 # 結果を記録して、受付嬢の台詞を用意する

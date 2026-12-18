@@ -1846,12 +1846,59 @@ func _build_result() -> void:
 	_receptionist_and_line(line)
 	_record_band()
 	_own_column(L.t("ui2.bet.my_team"), [])
+	# 遠征の終わりと同じ「詳しい結果」（成績・デッキと装備など）
+	var more:= UI2.button(L.t("ui2.bet.result_more"), "dark", 17)
+	more.name = "ResultMore"
+	more.pressed.connect(_open_full_result)
+	UI2.add(stage, more, 948 + 18, 584, 280, 46)
 	var back:= UI2.button(L.t("ui2.bet.result_back"), "red", 19)
 	back.name = "ResultBack"
 	back.pressed.connect(func():
 		BetData.close_run()
 		show_page("lounge"))
 	UI2.add(stage, back, 948 + 18, 640, 280, 50)
+
+
+var full_result: Control = null
+
+
+func _open_full_result() -> void:
+	if full_result != null and is_instance_valid(full_result):
+		return
+	Sfx.play("open")
+	var state:= BetData.run()
+	var team_view:= _current_team()
+	var members: Array = team_view.get("members", [])
+	var mercs: Array = []
+	for i in members.size():
+		mercs.append(BetBoons.run_merc(i, members[i], int(team_view.get("difficulty", 0))))
+	var w:= BetData.wins()
+	var l:= BetData.losses()
+	var gold:= int(state.get("earned", 0))
+	var survivors: Array = mercs.map(func(merc): return { "name": merc.display_name, "epithet": merc.epithet, "notable": merc.notable, "type_id": merc.type_id,
+		"tier": merc.tier, "look": merc.look, "kin": merc.kin, "battles": 0 })
+	var notices: Array = []
+	for one in state.get("log", []):
+		notices.append(L.t("run_end.bullet") + L.t("ui2.bet.full_fight", { "n": int(one.get("n", 0)), "team": String(one.get("team", "")),
+			"result": L.t("ui2.bet.res_win") if one.get("won", false) else L.t("ui2.bet.res_lose"), "turns": int(one.get("turns", 0)), "pay": int(one.get("pay", 0)) }))
+	var tally: Dictionary = Dictionary(state.get("tally", {})).duplicate(true)
+	var view:= { "version": RunEnd.VIEW_VERSION, "kind": "clear" if w >= int(BetData.cfg("win_cap", 12)) else "wipe",
+		"title": L.t("ui2.bet.full_title", { "w": w, "l": l }),
+		"heads": [L.t("ui2.bet.full_head", { "team": String(team_view.get("name", "")), "w": w, "l": l })],
+		"pay": { "n": gold, "marks": [{ "icon": "spoil_trophy", "n": str(w), "title": L.t("ui2.bet.res_win") }, { "icon": "skull", "n": str(l), "title": L.t("ui2.bet.res_lose") }],
+			"text": L.t("ui2.bet.result_body", { "w": w, "l": l, "gold": gold }) },
+		"closing": [], "epithets": [], "survivors": survivors, "fallen": [], "journey": [], "heir_lines": [],
+		"stats": { "tally": tally, "fallen": 0, "squares": 0, "elites": 0, "loot": { "gear": 0, "material": 0 }, "ever_debt": false,
+			"books": { "in_gear": 0, "in_material": 0, "out_interest": 0 } },
+		"play_seconds": float(state.get("play_seconds", 0.0)),
+		"ledger": { "book": {}, "start": 0, "gold": gold, "debt": 0, "omen_extra": 0 },
+		"fame": {}, "notices": notices, "reveals": [], "goals_text": "", "goals_at": RunEnd.FAME,
+		"kit": RunEnd.capture_kit(mercs) }
+	full_result = RunEnd.open_view(self, view, { "single": true, "back_text": L.t("ui2.bet.full_close"), "on_back": func():
+		if full_result != null and is_instance_valid(full_result):
+			full_result.queue_free()
+		full_result = null })
+	full_result.z_index = 80
 
 
 # リザルトの中身：左に試合ごとの記録（相手・勝ち負け・手番・配当）、右に傭兵ごとの合計（与えた・受けた・倒した・防いだ）
