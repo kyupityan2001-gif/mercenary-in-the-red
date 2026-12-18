@@ -13522,8 +13522,7 @@ func _fittings_of_fallen(merc: Merc) -> PackedStringArray:
 		if Supplies.stat("keep_fittings") > 0 and (pair[1] != "keepsake_cord" or not KEEPSAKE_PASSES):
 			Run.fittings.append(pair[1])
 			lines.append(L.t("battle.after.keepsake_box", { "fitting_name": Fittings.fitting_name(pair[1]), "display_name": MercTypes.shown_name(merc.display_name), "pair": pair[0] }))
-		else:
-			lines.append(L.t("battle.after.fitting_lost", { "fitting_name": Fittings.fitting_name(pair[1]), "display_name": MercTypes.shown_name(merc.display_name), "pair": pair[0] }))
+		# 失った仕込みは、勝ったあとの画面には書かない（戦死の行で分かるので）
 	merc.fittings = {}
 	return lines
 

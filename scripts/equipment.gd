@@ -38,24 +38,24 @@ const FINE_CHANCE:= 40
 
 const ITEMS:= {
 
-	"iron_sword": { "name": "item.iron_sword.name", "slot": WEAPON, "kind": "sword", "line": "盾", "quality": COMMON, "price": 25, "damage": 3, "gear_cond": "full_hp", "cond_damage": 2 },
-	"iron_shield": { "name": "item.iron_shield.name", "slot": WEAPON, "kind": "shield", "line": "盾", "quality": COMMON, "price": 25, "block": 3, "combo_block": 2 },
+	"iron_sword": { "name": "item.iron_sword.name", "slot": WEAPON, "kind": "sword", "line": "盾", "quality": COMMON, "price": 25, "damage": 3},
+	"iron_shield": { "name": "item.iron_shield.name", "slot": WEAPON, "kind": "shield", "line": "盾", "quality": COMMON, "price": 25, "block": 3},
 	"steel_sword": { "name": "item.steel_sword.name", "slot": WEAPON, "kind": "sword", "line": "盾", "quality": COMMON, "grade": "good", "price": 40, "damage": 4, "gear_cond": "wounded", "cond_damage": 3 },
 	"tower_shield": { "name": "item.tower_shield.name", "slot": WEAPON, "kind": "shield", "line": "盾", "quality": COMMON, "grade": "good", "price": 40, "block": 4, "block_card_armor": 2, "per_turn": 2 },
-	"iron_spear": { "name": "item.iron_spear.name", "slot": WEAPON, "kind": "spear", "line": "槍", "quality": COMMON, "price": 25, "damage": 3, "gear_cond": "moved", "cond_damage": 2 },
+	"iron_spear": { "name": "item.iron_spear.name", "slot": WEAPON, "kind": "spear", "line": "槍", "quality": COMMON, "price": 25, "damage": 3},
 	"steel_spear": { "name": "item.steel_spear.name", "slot": WEAPON, "kind": "spear", "line": "槍", "quality": COMMON, "grade": "good", "price": 40, "damage": 4, "gear_cond": "armored", "cond_damage": 2 },
 	"guard_spear": { "name": "item.guard_spear.name", "slot": WEAPON, "kind": "spear", "line": "槍", "quality": FINE, "price": 60,
 		"damage": 5, "guard_on_hit": 2 },
-	"hunting_bow": { "name": "item.hunting_bow.name", "slot": WEAPON, "kind": "bow", "line": "弓", "quality": COMMON, "price": 25, "damage": 3, "gear_cond": "rearmost", "cond_damage": 2 },
+	"hunting_bow": { "name": "item.hunting_bow.name", "slot": WEAPON, "kind": "bow", "line": "弓", "quality": COMMON, "price": 25, "damage": 3},
 	"longbow": { "name": "item.longbow.name", "slot": WEAPON, "kind": "bow", "line": "弓", "quality": COMMON, "grade": "good", "price": 40, "damage": 4, "first_strike": 3, "perk_text": "item.longbow.perk_text" },
 	"poison_quiver": { "name": "item.poison_quiver.name", "slot": WEAPON, "kind": "bow", "line": "弓", "quality": FINE, "price": 60,
 		"damage": 5, "arrow_poison": 1, "perk_text": "item.poison_quiver.perk_text" },
 
-	"hand_axe": { "name": "item.hand_axe.name", "slot": WEAPON, "kind": "axe", "line": "盾", "quality": COMMON, "price": 25, "damage": 3, "gear_cond": "own_moved", "cond_damage": 2 },
+	"hand_axe": { "name": "item.hand_axe.name", "slot": WEAPON, "kind": "axe", "line": "盾", "quality": COMMON, "price": 25, "damage": 3},
 	"double_axe": { "name": "item.double_axe.name", "slot": WEAPON, "kind": "axe", "line": "盾", "quality": COMMON, "grade": "good", "price": 40, "damage": 4, "single_hit_percent": 25, "perk_text": "item.double_axe.perk_text" },
-	"war_hammer": { "name": "item.war_hammer.name", "slot": WEAPON, "kind": "mace", "line": "工兵", "quality": COMMON, "price": 25, "damage": 3, "gear_cond": "flinched", "cond_damage": 3 },
+	"war_hammer": { "name": "item.war_hammer.name", "slot": WEAPON, "kind": "mace", "line": "工兵", "quality": COMMON, "price": 25, "damage": 3},
 	"iron_maul": { "name": "item.iron_maul.name", "slot": WEAPON, "kind": "mace", "line": "工兵", "quality": COMMON, "grade": "good", "price": 40, "damage": 4, "armor_break": 1, "perk_text": "item.iron_maul.perk_text" },
-	"dagger": { "name": "item.dagger.name", "slot": WEAPON, "kind": "dagger", "line": "ならず者", "quality": COMMON, "price": 25, "damage": 3, "gear_cond": "behind", "cond_damage": 2 },
+	"dagger": { "name": "item.dagger.name", "slot": WEAPON, "kind": "dagger", "line": "ならず者", "quality": COMMON, "price": 25, "damage": 3},
 	"stiletto": { "name": "item.stiletto.name", "slot": WEAPON, "kind": "dagger", "line": "ならず者", "quality": COMMON, "grade": "good", "price": 40, "damage": 4, "gear_cond": "poison", "cond_damage": 3 },
 	"gate_breaker": { "name": "item.gate_breaker.name", "slot": WEAPON, "kind": "mace", "line": "工兵", "quality": RELIC, "price": 150, "damage": 6, "late": true,
 		"skill": { "name": "item.gate_breaker.skill.name", "target": "front", "damage": 14, "ignore_sturdy": true } },
@@ -222,7 +222,7 @@ const ITEMS:= {
 	"banner_spear": { "name": "item.banner_spear.name", "slot": WEAPON, "kind": "spear", "line": "槍", "quality": FINE, "price": 60, "damage": 5, "gear_cond": "five", "cond_damage": 3, "added": 181,
 		"flavor": "item.banner_spear.flavor" },
 	"hunter_shortbow": { "name": "item.hunter_shortbow.name", "slot": WEAPON, "kind": "bow", "line": "弓", "quality": COMMON, "price": 25, "damage": 3, "added": 181,
-		"flavor": "item.hunter_shortbow.flavor", "gear_cond": "hidden", "cond_damage": 2 },
+		"flavor": "item.hunter_shortbow.flavor"},
 	"ambush_bow": { "name": "item.ambush_bow.name", "slot": WEAPON, "kind": "bow", "line": "弓", "quality": FINE, "price": 60, "damage": 5, "gear_cond": "hidden", "cond_damage": 4, "added": 181,
 		"flavor": "item.ambush_bow.flavor" },
 	"chipped_axe": { "name": "item.chipped_axe.name", "retired": 418, "slot": WEAPON, "kind": "axe", "line": "盾", "quality": COMMON, "price": 25, "damage": 3, "added": 181,
@@ -237,7 +237,7 @@ const ITEMS:= {
 	"backstab_dagger": { "name": "item.backstab_dagger.name", "slot": WEAPON, "kind": "dagger", "line": "ならず者", "quality": FINE, "price": 60, "damage": 5, "behind_draw": 1, "perk_text": "item.backstab_dagger.perk_text", "opens_with": "ならず者", "added": 185,
 		"flavor": "item.backstab_dagger.flavor" },
 	"boar_spear": { "name": "item.boar_spear.name", "slot": WEAPON, "kind": "spear", "line": "槍", "quality": COMMON, "price": 25, "damage": 3, "added": 185,
-		"flavor": "item.boar_spear.flavor", "gear_cond": "beast", "cond_damage": 3 },
+		"flavor": "item.boar_spear.flavor"},
 	"knight_awl": { "name": "item.knight_awl.name", "slot": WEAPON, "kind": "dagger", "line": "ならず者", "quality": FINE, "price": 60, "damage": 5, "armor_break": 1, "perk_text": "item.knight_awl.perk_text", "added": 185,
 		"flavor": "item.knight_awl.flavor" },
 	"rope_maul": { "name": "item.rope_maul.name", "slot": WEAPON, "kind": "mace", "line": "工兵", "quality": FINE, "price": 60, "damage": 5, "gear_cond": "winding", "cond_damage": 4, "added": 185,
@@ -250,7 +250,7 @@ const ITEMS:= {
 	"night_sword": { "name": "item.night_sword.name", "retired": 418, "slot": WEAPON, "kind": "sword", "line": "盾", "quality": COMMON, "price": 25, "damage": 3, "added": 185,
 		"flavor": "item.night_sword.flavor" },
 	"guard_knife": { "name": "item.guard_knife.name", "slot": WEAPON, "kind": "dagger", "line": "ならず者", "quality": COMMON, "price": 25, "damage": 3, "added": 185,
-		"flavor": "item.guard_knife.flavor", "guard_on_hit": 2, "every_hit": true },
+		"flavor": "item.guard_knife.flavor"},
 
 
 
@@ -427,7 +427,7 @@ const ITEMS:= {
 
 
 	"blunt_sword": { "name": "item.blunt_sword.name", "slot": WEAPON, "kind": "sword", "line": "盾", "quality": COMMON, "price": 25, "damage": 3, "added": 212,
-		"flavor": "item.blunt_sword.flavor", "guard_on_hit": 1, "every_hit": true },
+		"flavor": "item.blunt_sword.flavor"},
 	"cudgel": { "name": "item.cudgel.name", "slot": WEAPON, "kind": "mace", "line": "工兵", "quality": COMMON, "grade": "good", "price": 40, "damage": 4, "added": 212,
 		"flavor": "item.cudgel.flavor", "gear_cond": "winding", "cond_damage": 3 },
 
@@ -435,13 +435,13 @@ const ITEMS:= {
 
 
 	"bronze_sword": { "name": "item.bronze_sword.name", "slot": WEAPON, "kind": "sword", "line": "盾", "quality": COMMON, "price": 25, "damage": 3, "barrow": true, "added": 213,
-		"flavor": "item.bronze_sword.flavor", "gear_cond": "block", "cond_damage": 2 },
+		"flavor": "item.bronze_sword.flavor"},
 	"grave_dagger": { "name": "item.grave_dagger.name", "slot": WEAPON, "kind": "dagger", "line": "ならず者", "quality": COMMON, "price": 25, "damage": 3, "barrow": true, "added": 213,
-		"flavor": "item.grave_dagger.flavor", "gear_cond": "fallen", "cond_damage": 5 },
+		"flavor": "item.grave_dagger.flavor"},
 	"rusted_axe": { "name": "item.rusted_axe.name", "slot": WEAPON, "kind": "axe", "line": "盾", "quality": COMMON, "price": 25, "damage": 3, "barrow": true, "added": 213,
-		"flavor": "item.rusted_axe.flavor", "gear_cond": "weak", "cond_damage": 2 },
+		"flavor": "item.rusted_axe.flavor"},
 	"bone_bow": { "name": "item.bone_bow.name", "slot": WEAPON, "kind": "bow", "line": "弓", "quality": COMMON, "price": 25, "damage": 3, "barrow": true, "added": 213,
-		"flavor": "item.bone_bow.flavor", "poison_on_hit": 1, "every_hit": true },
+		"flavor": "item.bone_bow.flavor"},
 	"heavy_hauberk": { "name": "item.heavy_hauberk.name", "slot": ARMOR, "weight": "heavy", "quality": COMMON, "price": 25, "armor": 20, "swap_cost": 1, "no_enemy": true, "barrow": true, "added": 213,
 		"drawback": "item.heavy_hauberk.drawback",
 		"flavor": "item.heavy_hauberk.flavor" },
@@ -534,7 +534,7 @@ const ITEMS:= {
 	"pole_spear": { "name": "item.pole_spear.name", "retired": 418, "slot": WEAPON, "kind": "spear", "line": "槍", "quality": COMMON, "price": 25, "damage": 3, "added": 370,
 		"flavor": "item.pole_spear.flavor" },
 	"bamboo_spear": { "name": "item.bamboo_spear.name", "slot": WEAPON, "kind": "spear", "line": "槍", "quality": COMMON, "price": 25, "damage": 3, "added": 370,
-		"flavor": "item.bamboo_spear.flavor", "gear_cond": "five", "cond_damage": 2 },
+		"flavor": "item.bamboo_spear.flavor"},
 	"hooked_pike": { "name": "item.hooked_pike.name", "retired": 418, "slot": WEAPON, "kind": "spear", "line": "槍", "quality": FINE, "price": 60, "damage": 5, "gear_cond": "own_moved", "cond_damage": 3, "added": 370,
 		"flavor": "item.hooked_pike.flavor" },
 	"split_axe": { "name": "item.split_axe.name", "slot": WEAPON, "kind": "axe", "line": "盾", "quality": FINE, "price": 60, "damage": 5, "break_draw": 1, "perk_text": "item.split_axe.perk_text", "added": 370,
@@ -557,9 +557,9 @@ const ITEMS:= {
 		"skill": { "name": "item.captain_sword.skill.name", "target": "any", "damage": 4, "hits": 4, "bare_plus": 3 },
 		"flavor": "item.captain_sword.flavor" },
 	"mallet": { "name": "item.mallet.name", "slot": WEAPON, "kind": "mace", "line": "工兵", "quality": COMMON, "price": 25, "damage": 3, "added": 370,
-		"flavor": "item.mallet.flavor", "gear_cond": "first_turn", "cond_damage": 2 },
+		"flavor": "item.mallet.flavor"},
 	"carpenter_hammer": { "name": "item.carpenter_hammer.name", "slot": WEAPON, "kind": "mace", "line": "工兵", "quality": COMMON, "price": 25, "damage": 3, "added": 370,
-		"flavor": "item.carpenter_hammer.flavor", "fence_plus": 3, "perk_text": "item.carpenter_hammer.perk_text" },
+		"flavor": "item.carpenter_hammer.flavor" },
 	"ram_head": { "name": "item.ram_head.name", "slot": WEAPON, "kind": "mace", "line": "工兵", "quality": MASTERWORK, "price": 90, "damage": 7, "opens_with": "工兵", "added": 370,
 		"skill": { "name": "item.ram_head.skill.name", "fence": 20, "siege_up": 1 },
 		"flavor": "item.ram_head.flavor" },
@@ -572,9 +572,9 @@ const ITEMS:= {
 
 
 	"wp_village_bow": { "name": "item.wp_village_bow.name", "slot": WEAPON, "kind": "bow", "line": "弓", "quality": COMMON, "price": 25, "damage": 3, "added": 418, "since": 418,
-		"flavor": "item.wp_village_bow.flavor", "gear_cond": "combo", "cond_damage": 2 },
+		"flavor": "item.wp_village_bow.flavor"},
 	"wp_rusty_knife": { "name": "item.wp_rusty_knife.name", "slot": WEAPON, "kind": "dagger", "line": "ならず者", "quality": COMMON, "price": 25, "damage": 3, "added": 418, "since": 418,
-		"flavor": "item.wp_rusty_knife.flavor", "bleed_on_hit": 1, "every_hit": true, "perk_text": "item.wp_rusty_knife.perk_text" },
+		"flavor": "item.wp_rusty_knife.flavor" },
 	"wp_wolf_spear": { "name": "item.wp_wolf_spear.name", "slot": WEAPON, "kind": "spear", "line": "槍", "quality": COMMON, "grade": "good", "price": 40, "damage": 4, "bleed_on_hit": 1,
 		"perk_text": "item.wp_wolf_spear.perk_text", "added": 418, "since": 418, "flavor": "item.wp_wolf_spear.flavor" },
 	"wp_rider_spear": { "name": "item.wp_rider_spear.name", "slot": WEAPON, "kind": "spear", "line": "槍", "quality": COMMON, "grade": "good", "price": 40, "damage": 4, "gear_cond": "charged", "cond_damage": 2,

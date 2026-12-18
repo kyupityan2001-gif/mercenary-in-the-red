@@ -1623,7 +1623,8 @@ func _build_stash(view: Vector2) -> void:
 	order.sort_custom(func(a, b): return _stash_less(a, b))
 	# 1品1行の横長（仕込みと同じ）。傭兵の丸い枠の下から並べる
 	var cols:= 1
-	var cell:= Vector2(view.x - 380, 34)
+	# 説明が入るよう、右の端まで伸ばす
+	var cell:= Vector2(view.x - 90, 34)
 	var y0:= GEAR_LIST_Y
 	# 全部を縦に並べ、収まらなければスクロール
 	var rows: int = order.size()
@@ -1752,13 +1753,29 @@ func _stash_bar(id: String, count: int, cell: Vector2) -> Control:
 		power.clip_text = true
 		power.position = Vector2(cell.x - right_w - 10, 8)
 		power.size = Vector2(right_w, 20)
+	# 押して離すと選ぶ。長押し（0.5秒）で詳しい画面。右クリックでも詳しい画面
+	var hold:= { "down": false, "fired": false }
 	bar.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 			_item_detail(id)
-		elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			picked_item = "" if picked_item == id else id
-			Sfx.play("tab")
-			rebuild())
+		elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed:
+				hold["down"] = true
+				hold["fired"] = false
+				get_tree().create_timer(0.5).timeout.connect(func():
+					if is_instance_valid(bar) and hold["down"] and not hold["fired"]:
+						hold["fired"] = true
+						_item_detail(id))
+			else:
+				var was_down: bool = hold["down"]
+				hold["down"] = false
+				if was_down and not hold["fired"]:
+					picked_item = "" if picked_item == id else id
+					Sfx.play("tab")
+					rebuild()
+		elif event is InputEventMouseMotion and hold["down"] and event.relative.length() > 6.0:
+			# 動かしたら（スクロールなど）長押しをやめる
+			hold["down"] = false)
 	return bar
 
 
@@ -1816,6 +1833,18 @@ static func _gear_effect_text(id: String, tag_text: String) -> String:
 		if more == "" or more == L.t("item.wield.party_none"):
 			continue
 		if parts.any(func(seen): return String(seen).contains(more) or more.contains(String(seen))):
+			continue
+		# 書き出しが同じ文（短い説明と詳しい説明で数字だけ違うなど）は、詳しい説明のほうを残す
+		var same_start:= -1
+		for i in parts.size():
+			var seen_text:= String(parts[i])
+			var cut:= seen_text.find("＋") if seen_text.begins_with("＋") == false and seen_text.find("＋") > 0 and seen_text.find("＋") < 4 else -1
+			if seen_text.length() >= 10 and more.length() >= 10 and seen_text.contains(more.left(10)):
+				same_start = i
+		if same_start >= 0:
+			var seen_part:= String(parts[same_start])
+			var at:= seen_part.find(more.left(10))
+			parts[same_start] = (seen_part.left(at) + more).strip_edges()
 			continue
 		parts.append(more)
 	return "　".join(PackedStringArray(parts))
