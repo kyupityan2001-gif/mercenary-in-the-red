@@ -1031,6 +1031,61 @@ const EVENTS:= {
 			{ "name": "event.leave", "safe": true, "effects": [] },
 		],
 	},
+	# 人が加わる出来事（各層に2つずつ）
+	"ev_lost_hunter": {
+		"name": "event.ev_lost_hunter.name", "v313": true, "layer": 1, "joins": true, "recruit": 1,
+		"text": "event.ev_lost_hunter.text",
+		"choices": [
+			{ "name": "event.ev_lost_hunter.choices.0.name", "effects": [{ "type": "recruit" }] },
+			{ "name": "event.ev_lost_hunter.choices.1.name", "effects": [{ "type": "gold", "amount": 30 }] },
+			{ "name": "event.leave", "safe": true, "effects": [] },
+		],
+	},
+	"ev_debtor": {
+		"name": "event.ev_debtor.name", "v313": true, "layer": 1, "joins": true, "recruit": "above",
+		"text": "event.ev_debtor.text",
+		"choices": [
+			{ "name": "event.ev_debtor.choices.0.name", "effects": [{ "type": "gold", "amount": -40 }, { "type": "recruit" }] },
+			{ "name": "event.ev_debtor.choices.1.name", "effects": [{ "type": "gold", "amount": 60 }] },
+			{ "name": "event.leave", "safe": true, "effects": [] },
+		],
+	},
+	"ev_disbanded": {
+		"name": "event.ev_disbanded.name", "v313": true, "layer": 2, "joins": true, "recruit": "above",
+		"text": "event.ev_disbanded.text",
+		"choices": [
+			{ "name": "event.ev_disbanded.choices.0.name", "effects": [{ "type": "recruit" }] },
+			{ "name": "event.ev_disbanded.choices.1.name", "effects": [{ "type": "gold", "amount": -20 }, { "type": "merit", "amount": 1, "who": "all" }] },
+			{ "name": "event.leave", "safe": true, "effects": [] },
+		],
+	},
+	"ev_village_guard": {
+		"name": "event.ev_village_guard.name", "v313": true, "layer": 2, "joins": true, "recruit": "above",
+		"text": "event.ev_village_guard.text",
+		"choices": [
+			{ "name": "event.ev_village_guard.choices.0.name", "effects": [{ "type": "recruit" }] },
+			{ "name": "event.ev_village_guard.choices.1.name", "effects": [{ "type": "gold", "amount": -30 }, { "type": "merit", "amount": 1, "who": "all" }] },
+			{ "name": "event.leave", "safe": true, "effects": [] },
+		],
+	},
+	"ev_old_veteran": {
+		"name": "event.ev_old_veteran.name", "v313": true, "layer": 3, "joins": true, "recruit": 4,
+		"text": "event.ev_old_veteran.text",
+		"choices": [
+			{ "name": "event.ev_old_veteran.choices.0.name", "effects": [{ "type": "recruit" }] },
+			{ "name": "event.ev_old_veteran.choices.1.name", "effects": [{ "type": "merit", "amount": 2, "who": "all" }] },
+			{ "name": "event.leave", "safe": true, "effects": [] },
+		],
+	},
+	"ev_captive_merc": {
+		"name": "event.ev_captive_merc.name", "v313": true, "layer": 3, "joins": true, "recruit": 4,
+		"text": "event.ev_captive_merc.text",
+		"choices": [
+			{ "name": "event.ev_captive_merc.choices.0.name", "effects": [{ "type": "recruit" }] },
+			{ "name": "event.ev_captive_merc.choices.1.name", "effects": [{ "type": "gold", "amount": 120 }] },
+			{ "name": "event.leave", "safe": true, "effects": [] },
+		],
+	},
 	"ev_forlorn_hope": {
 		"name": "event.ev_forlorn_hope.name", "v313": true, "layer": 3, "joins": true,
 		"text": "event.ev_forlorn_hope.text",
