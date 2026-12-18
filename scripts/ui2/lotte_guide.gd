@@ -4,6 +4,8 @@ extends RefCounted
 # 話し終えたら、押してほしいボタンを金の枠で光らせ、「ここを押してね」と示す。
 # 台詞の頭に「laugh|」のように書くと、その表情で話す（smile・laugh・normal など）。
 
+const DELAY_MS:= 400
+
 
 static func show(host: Control, lines: Array, target: Control = null, point_text: String = "", on_done: Callable = Callable()) -> Control:
 	var left: Array = lines.duplicate()
@@ -26,7 +28,10 @@ static func show(host: Control, lines: Array, target: Control = null, point_text
 	backing.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UI2.add(layer, backing, 34, 720 - 26 - 132, 1280 - 68, 128)
 	var said:= UI2.dialog(layer, 32, 720 - 28 - 132, 1280 - 64, 132, L.t("ui2.speaker.receptionist"), "", 20)
+	# 連打で読み飛ばさないよう、台詞が出てから少しのあいだは押しても進まない
+	var gate:= { "ready_at": 0 }
 	var show_next:= func() -> void:
+		gate["ready_at"] = Time.get_ticks_msec() + DELAY_MS
 		var line:= String(left.pop_front())
 		var mood:= "laugh" if left.is_empty() else "smile"
 		if line.contains("|") and line.find("|") < 10:
@@ -39,7 +44,7 @@ static func show(host: Control, lines: Array, target: Control = null, point_text
 	dim.gui_input.connect(func(event: InputEvent):
 		var tapped: bool = (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) \
 			or (event is InputEventScreenTouch and event.pressed)
-		if not tapped:
+		if not tapped or Time.get_ticks_msec() < int(gate["ready_at"]):
 			return
 		Sfx.play("tab")
 		if left.is_empty():
