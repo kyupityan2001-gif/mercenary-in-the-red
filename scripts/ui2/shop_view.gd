@@ -610,7 +610,11 @@ static func _shelves(camp: Control) -> Array:
 		misc.append({ "key": "item_" + item_id, "name": Consumables.item_name(item_id), "color": Consumables.COLOR, "price": item_price,
 			"can": item_block == "", "text": Consumables.text(item_id), "why": item_block, "tag": L.t("camp.shop.tag_item"),
 			"kind_line": L.t("camp.shop.tag_item"), "art": _chip_art(func(size: int): return Consumables.chip(item, size)),
-			"buy": _legacy_buy(camp, func(holder: Control): holder.add_child(camp._make_item_buy_row(item))) })
+			"buy": func():
+				if not Consumables.buy(item):
+					Sfx.play("deny")
+				camp._refresh_store()
+				camp._refresh() })
 	var pouch_shelf: Array = Pouch.town_shelf(town)
 	for k in pouch_shelf.size():
 		var pid: String = pouch_shelf[k]
@@ -620,7 +624,12 @@ static func _shelves(camp: Control) -> Array:
 		misc.append({ "key": "pouch_%d" % k, "name": Pouch.item_name(pid), "color": Pouch.color(pid), "price": pouch_price,
 			"can": pouch_block == "", "text": Pouch.text(pid), "why": pouch_block, "tag": L.t("camp.shop.tag_pouch"),
 			"kind_line": L.t("camp.shop.tag_pouch"), "art": _chip_art(func(size: int): return Pouch.chip(pid, size)),
-			"buy": _legacy_buy(camp, func(holder: Control): holder.add_child(camp._make_pouch_buy_row(town, pouch_index))) })
+			"buy": func():
+				# 隠したボタンを押す作り（_legacy_buy）は、指で触る遊び方では「1度目は構えるだけ」になって買えなかったので、直接買う
+				if not Pouch.buy(town, pouch_index):
+					Sfx.play("deny")
+				camp._refresh_store()
+				camp._refresh() })
 	return [gear, fits, misc]
 
 

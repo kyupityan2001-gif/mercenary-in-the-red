@@ -10503,6 +10503,18 @@ func _check_bare_armor() -> void:
 
 
 
+# 敵の番の始めの毒で、その敵が動く前に倒れるか。耐える（1ターンに失う HP の上限）や、HP 1 で踏みとどまる効果があれば倒れない
+func _poison_kills_first(enemy: Enemy) -> bool:
+	var poison:= enemy.get_status("poison")
+	if poison < enemy.hp:
+		return false
+	if enemy.hold_one:
+		return false
+	if enemy.turn_cap >= 0 and mini(enemy.turn_cap, enemy.hp) < enemy.hp:
+		return false
+	return true
+
+
 func _incoming_damage() -> Dictionary:
 	var incoming:= {}
 	forecast_blocked = {}
@@ -10566,7 +10578,7 @@ func _incoming_damage() -> Dictionary:
 				kept_index[enemy] = enemy.turn_index
 			enemy.turn_index = int(step[1])
 
-		if enemy.is_dead() or enemy.get_status("poison") >= enemy.hp:
+		if enemy.is_dead() or _poison_kills_first(enemy):
 			continue
 
 		living = _sim_line(sim)
