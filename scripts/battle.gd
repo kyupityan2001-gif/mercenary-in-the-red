@@ -18965,7 +18965,8 @@ func _enemy_intent_parts(enemy: Enemy) -> Array:
 
 		if watch_active():
 			return _watch_windup_parts(enemy, target, tip)
-		return [{ "icon": "intent_wait", "value": L.t("battle.intent.winding"), "title": L.t("battle.intent.winding"), "text": tip, "windup": true },
+		# 何ダメージで崩せるかを、溜めの印にそのまま出す
+		return [{ "icon": "intent_wait", "value": L.t("battle.intent.winding_n", { "n": enemy.flinch_at() }), "title": L.t("battle.intent.winding"), "text": tip, "windup": true },
 			{ "label": windup_word(enemy), "tip": tip }]
 	var shown_now:= _shown_action(enemy, target)
 	var parts:= EnemyTypes.intent_parts(shown_now)

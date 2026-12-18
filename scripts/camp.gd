@@ -2658,16 +2658,19 @@ func open_rest_mend(entry: Dictionary = {}) -> void:
 	var per_row:= 4
 	var width: int = (REST_PICK_WIDTH - 16 - REST_PICK_GAP * (per_row - 1)) / per_row
 	var rows: int = maxi((targets.size() + per_row - 1) / per_row, 1)
-	scroll.custom_minimum_size = Vector2(REST_PICK_WIDTH, mini(rows, 3) * (REST_MEND_HEIGHT + REST_PICK_GAP))
+	scroll.custom_minimum_size = Vector2(REST_PICK_WIDTH, mini(rows, 3) * (REST_MEND_HEIGHT + REST_PICK_GAP)) if not CampPartyView.wanted(self) else Vector2(REST_PICK_WIDTH, 340)
 	box.add_child(scroll)
 	if targets.is_empty():
 		box.add_child(UI.make_label(L.t("camp.mend.none"), 16))
 	for entry_here in targets:
 		var who: Merc = entry_here["merc"]
 		var tile:= _make_rest_option(Grades.item_chip(entry_here["id"], 36), Equipment.item_name(entry_here["id"]),
-			(entry_here["block"] if entry_here["block"] != "" else L.t("camp.mend.tile_line", { "who": MercTypes.shown_name(who.display_name) if who != null else L.t("camp.mend.stash"), "kind": RestSite.kind_name(entry_here["id"]) })),
+			(entry_here["block"] if entry_here["block"] != "" else L.t("camp.mend.tile_line", { "who": MercTypes.shown_name(who.display_name) if who != null else L.t("camp.mend.stash"), "kind": RestSite.kind_name(entry_here["id"]) })) \
+				+ "\n" + CampPartyView._gear_effect_text(String(entry_here["id"]), CampPartyView._gear_tag_text(String(entry_here["id"]))),
 			Grades.COLORS[Grades.of_item(entry_here["id"])], open_rest_mend.bind(entry_here), width, entry_here["block"])
-		tile.custom_minimum_size.y = REST_MEND_HEIGHT
+		# 新しい画面の札は高さ 330（説明まで入る）。縮めると説明が切れる
+		if not CampPartyView.wanted(self):
+			tile.custom_minimum_size.y = REST_MEND_HEIGHT
 		tile.name = "RestMendTarget_%d" % targets.find(entry_here)
 		tile.tooltip_text = "%s\n%s" % [Equipment.describe(entry_here["id"]), L.t("camp.mend.owner", { "name": MercTypes.shown_name(who.display_name) }) if who != null else L.t("camp.mend.in_stash")]
 		flow.add_child(tile)
@@ -2675,7 +2678,7 @@ func open_rest_mend(entry: Dictionary = {}) -> void:
 
 
 
-const REST_MEND_HEIGHT:= 110
+const REST_MEND_HEIGHT:= 150
 
 
 

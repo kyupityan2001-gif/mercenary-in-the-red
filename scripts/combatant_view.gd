@@ -456,8 +456,8 @@ func setup(p_combatant: Combatant, show_intent: bool, p_compact: bool = false) -
 
 		art_zone.add_child(leader_tag)
 
-	# 賭け試合・友人戦は落とし物が無いので、落とし物の印は出さない
-	if stacked:
+	# 賭け試合・友人戦は落とし物が無いので、落とし物の印は出さない（ふつうの戦闘は、見本の並びでも出す）
+	if Run.contract.has("bet2"):
 		pass
 	elif combatant is Enemy and combatant.weapon != "":
 
@@ -2675,7 +2675,8 @@ func _fill_intent(parts: Array) -> void:
 				icon_px[0] = float(UI.px(_font(17, 14)))
 				(group.get_child(0) as Control).custom_minimum_size = Vector2(icon_px[0], icon_px[0])
 
-			if measure.call(value_font) > room and part["value"] != "" and not String(part["value"]).is_valid_int():
+			# 溜め（何ダメージで崩れるか）は、狭くても消さない
+			if measure.call(value_font) > room and part["value"] != "" and not String(part["value"]).is_valid_int() and not part.get("windup", false):
 				value_label.visible = false
 
 		var width: float = measure.call(value_label.get_theme_font_size("font_size")) + 6.0

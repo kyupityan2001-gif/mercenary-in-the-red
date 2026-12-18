@@ -273,8 +273,9 @@ static func talk(merc: Merc, trait_id: String, node: Dictionary = {}) -> String:
 static func forage() -> String:
 	var names: PackedStringArray = []
 	var waiting_before: int = Run.cargo_waiting.size()
+	# 薬草と毛皮を1つずつ（運で偏らないように）
 	for i in FORAGE_COUNT:
-		var id: String = FORAGE_GOODS.pick_random()
+		var id: String = FORAGE_GOODS[i % FORAGE_GOODS.size()]
 		Trade.gain_drop(id)
 		names.append(Trade.good_name(id))
 	var text:= L.t("camp.report.forage", { "goods": L.t("rest.forage.join").join(names) })

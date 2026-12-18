@@ -163,7 +163,7 @@ camp.smith.combine_line,"1つ上の等級の装備になる",Becomes gear one gr
 camp.tab.rest,"休息地",Rest Site
 camp.rest.left_short,"あと {n}",{n} left
 camp.rest.chosen,"選んだ",Chosen
-camp.rest.forage_icons,"{herb} か {fur} を ×{n} 手に入れる",Get {herb} or {fur} ×{n}
+camp.rest.forage_icons,{herb} と {fur} を 1つずつ手に入れる,Get {herb} or {fur} ×{n}
 camp.rest.talk_drop,"を消す",— remove it
 camp.rest.talk_good,"良い素質",Good trait
 camp.rest.talk_add,"を1つ足す",— add one
@@ -442,3 +442,4 @@ camp.fit.note,"仕込み。押して選び、2回続けて押すと付ける画�
 camp.fit.attach_short,"付ける","Attach"
 camp.cargo.note_sell,"売るだけの品と地金。ここで売ると野営の値（町の60%）。町の「よろず屋」なら満額で売れる","Trade goods and bullion. Selling here gets the camp price (60%); the town General Store pays full"
 camp.cargo.camp_price,"野営の値（町の60%）で売る","Sell at the camp price (60% of town)"
+battle.intent.winding_n,"{n}で崩れる","Break: {n}"

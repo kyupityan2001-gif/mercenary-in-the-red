@@ -279,7 +279,7 @@ rest.line.rest,"全員 {percent}%／1人 {one}% 戻す","Heal all {percent}% / o
 rest.line.train,"1人に戦功 ＋{amount}","+{amount} Merit to 1 merc"
 rest.line.prune,"1人の持ち札を 1枚外す","Remove 1 card from 1 merc"
 rest.line.talk,"1人の悪い素質を消すか、良い素質をつける","Remove 1 merc's Bad Trait or add a Good one"
-rest.line.forage,"薬草か毛皮を 2つ","2 Herbs or Furs"
+rest.line.forage,薬草と毛皮を 1つずつ,2 Herbs or Furs
 rest.line.mend,"並か良品の装備 1つを上質に","Turn 1 Common/Good item Fine"
 rest.line.bones,"骸骨 1人の HP を 50% 戻す","Heal 1 skeleton 50% HP"
 rest.detail.rest,全員を休ませる: 全員が最大 HP の {percent}% 回復。\n1人を手厚く看る: 選んだ 1人が最大 HP の {one}% 回復。\nどちらも選択の 1つぶん。骸骨は治らない。不休の誓いでは選べない。,"Rest everyone: everyone heals {percent}% of max HP.\nTend one: the merc you choose heals {one}% of max HP.\nEither uses 1 pick. Skeletons don't heal. Supplies, Gear, Hardship and Aid change the rate. Not available under the Oath of No Rest."
@@ -287,7 +287,7 @@ rest.detail.train,"傭兵 1人に、戦功 {amount}（★5 は鍛錬に向けて
 rest.detail.train_bonus,"　備品で ＋{amount}。"," +{amount} from Supplies."
 rest.detail.prune,"傭兵 1人の持ち札から、カードを 1枚外す。ずっと戻らない。\n必殺技のカードは外せない。持ち札は {min}枚より少なくできない。付いていた仕込みも失う。","Remove 1 card from 1 merc's cards. It never comes back.\nTechnique cards can't be removed. A merc can't go below {min} cards. Any Fitting on it is lost too."
 rest.detail.talk,傭兵 1人と語らう。悪い素質があれば、選んだ 1つが消える。\n悪い素質が無ければ、良い素質を 1つ足す（候補 {offers} つから。良い素質は 1人 {max} つまで）。\n名のある傭兵は素質を持たないので、語らえない。,"Sit and talk with 1 merc. If they have Bad Traits, the one you pick goes away.\nIf not, add 1 Good Trait (from {offers} choices; up to {max} Good Traits each).\nWages don't change. Named Mercenaries have no Traits, so you can't talk with them."
-rest.detail.forage,"交易品の「薬草」か「毛皮」が、あわせて {count} つ手に入る（1つずつ運で決まる）。\n積み荷がいっぱいなら、売る物を選ぶ。清貧の誓いでも選べる。","Gain {count} Trade Goods, each Herbs or Furs by luck.\nIf the Cargo is full, choose what to sell. Allowed under the Oath of Poverty."
+rest.detail.forage,交易品の「薬草」と「毛皮」が、1つずつ手に入る。,"Gain {count} Trade Goods, each Herbs or Furs by luck.\nIf the Cargo is full, choose what to sell. Allowed under the Oath of Poverty."
 rest.detail.mend,並か良品の装備 1つを、同じ種類の上質の装備に替える（候補 {offers} つから）。身に付けた物も荷物の物も選べる。\n遺品は選べない。,"Turn 1 Common or Good item (worn or in the stash) into a Fine item of the same kind (from {offers} choices).\nNo smith's hand, just the company polishing late into the night. Never above Fine. Not for Heirlooms."
 rest.detail.bones,"死者の団だけ。いちばん HP の減った骸骨の傭兵 1人の HP を、最大 HP の 50% 戻す。","Company of the Dead only. The skeleton merc with the most HP lost heals 50% of max HP."
 rest.block.done,"済","Done"
@@ -448,7 +448,7 @@ map_screen.node.rest_rest,"・休む: 全員 HP {percent}% 回復","· Rest: eve
 map_screen.node.rest_train,"・鍛える: 1人に戦功 ＋{amount}","· Train: +{amount} Merit to 1 merc"
 map_screen.node.rest_prune,"・削る: カードを 1枚外す","· Prune: remove 1 card from 1 merc"
 map_screen.node.rest_talk,"・語らう: 悪い素質を消す（無ければ良い素質）","· Talk: remove 1 merc's Bad Trait (or add a Good one)"
-map_screen.node.rest_forage,"・野草と獲物: 薬草か毛皮を 2つ","· Forage: 2 Herbs or Furs (Trade Goods)"
+map_screen.node.rest_forage,・野草と獲物: 薬草と毛皮を 1つずつ,· Forage: 2 Herbs or Furs (Trade Goods)
 map_screen.node.rest_mend,"・手入れ: 並・良品の装備 1つを上質に","· Mend: turn 1 Common/Good item into a Fine one of the same kind"
 map_screen.to_title,"◀ タイトルへ","◀ Title"
 map_screen.options,"オプション","Options"
