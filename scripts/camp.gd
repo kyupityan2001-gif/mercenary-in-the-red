@@ -722,11 +722,22 @@ func _open_egg_panel() -> void:
 			box.add_child(_make_action(L.t("egg.panel.give", { "name": Trade.good_name(good_id), "kind": L.t("egg.kind." + DragonEgg.good_kind(good_id)) }), func():
 				DragonEgg.give_cargo_to_egg(index)
 				_open_egg_panel(), true))
+	# 荷物の装備：毒の入った物は毒、鎧は鋼（種類ごとに 1つずつ出す）
+	var shown_kinds: Array = []
 	for i in Run.stash.size():
-		if Equipment.ITEMS.get(Run.stash[i], {}).get("slot", "") == Equipment.ARMOR:
+		var gear_kind:= DragonEgg.gear_kind(Run.stash[i])
+		if gear_kind != "" and gear_kind not in shown_kinds:
+			shown_kinds.append(gear_kind)
 			var stash_index:= i
-			box.add_child(_make_action(L.t("egg.panel.give", { "name": Equipment.item_name(Run.stash[i]), "kind": L.t("egg.kind.steel") }), func():
+			box.add_child(_make_action(L.t("egg.panel.give", { "name": Equipment.item_name(Run.stash[i]), "kind": L.t("egg.kind." + gear_kind) }), func():
 				DragonEgg.give_armor_to_egg(stash_index)
+				_open_egg_panel(), true))
+	# 毒の入った仕込み（1つ出す）
+	for i in Run.fittings.size():
+		if DragonEgg.poison_fitting(Run.fittings[i]):
+			var fit_index:= i
+			box.add_child(_make_action(L.t("egg.panel.give", { "name": Fittings.fitting_name(Run.fittings[i]), "kind": L.t("egg.kind.poison") }), func():
+				DragonEgg.give_fitting_to_egg(fit_index)
 				_open_egg_panel(), true))
 			break
 	box.add_child(_make_action(L.t("egg.panel.close"), func():

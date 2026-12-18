@@ -95,7 +95,7 @@ egg.button.tip,"竜の卵（かえったあとは子竜）の様子を見る。�
 egg.panel.title,"竜の卵",Dragon Egg
 egg.panel.warmth,"温もり: {n}／{max}（たまりきると、次の野営でかえる）","Warmth: {n}/{max} (when full, it hatches at the next camp)"
 egg.panel.wounds,"傷: {n}／{max}",Damage: {n}/{max}
-egg.panel.note,"勝つと温もり ＋5。2枚目のボスを倒すと、足りなくてもかえる。かえる前に与えた物（火・毒の荷・鉄くずと鎧）で、生まれる竜が変わる。","Wins give warmth +5. Defeating the boss of the 2nd map hatches it even if warmth is short. What you give it before hatching (fire, poison cargo, scrap iron and armor) changes the dragon that's born."
+egg.panel.note,勝つと温もり ＋5。2枚目のボスを倒すと、足りなくてもかえる。かえる前に与えた物（火／薬草や毒の装備・仕込み／鉄くずと鎧）で、生まれる竜が変わる。,"Wins give warmth +5. Defeating the boss of the 2nd map hatches it even if warmth is short. What you give it before hatching (fire, poison cargo, scrap iron and armor) changes the dragon that's born."
 egg.panel.warm,"火を焚いて温める（温もり ＋{n}・HP ＋{heal}。野営ごとに 1回）","Build a fire to warm it (warmth +{n}, HP +{heal}. Once per camp)"
 egg.panel.stone,"火の石を買って与える（金 {gold}・温もり ＋{n}）","Buy a fire stone and give it (gold {gold}, warmth +{n})"
 egg.panel.give,"与える: {name}（{kind}）",Give: {name} ({kind})

@@ -306,11 +306,62 @@ static func give_cargo_to_egg(index: int) -> bool:
 
 
 static func give_armor_to_egg(stash_index: int) -> bool:
-	if not carrying() or stash_index < 0 or stash_index >= Run.stash.size() or Equipment.ITEMS.get(Run.stash[stash_index], {}).get("slot", "") != Equipment.ARMOR:
+	if not carrying() or stash_index < 0 or stash_index >= Run.stash.size():
+		return false
+	var kind:= gear_kind(Run.stash[stash_index])
+	if kind == "":
 		return false
 	Run.stash.remove_at(stash_index)
-	Run.egg["feeds"]["steel"] = int(Run.egg["feeds"].get("steel", 0)) + 1
+	Run.egg["feeds"][kind] = int(Run.egg["feeds"].get(kind, 0)) + 1
 	return true
+
+
+# 毒の含まれた仕込みを卵に与える（毒がたまる）
+static func give_fitting_to_egg(index: int) -> bool:
+	if not carrying() or index < 0 or index >= Run.fittings.size() or not poison_fitting(Run.fittings[index]):
+		return false
+	Run.fittings.remove_at(index)
+	Run.egg["feeds"]["poison"] = int(Run.egg["feeds"].get("poison", 0)) + 1
+	return true
+
+
+# 中身に「毒」が入っているか（キーや値に poison を含む）
+static func _has_poison(value) -> bool:
+	if value is Dictionary:
+		for key in value:
+			if String(key).contains("poison") or _has_poison(value[key]):
+				return true
+	elif value is Array:
+		for one in value:
+			if _has_poison(one):
+				return true
+	elif value is String:
+		return value == "poison" or value.contains("poison")
+	return false
+
+
+# 装備が竜の何になるか：毒の入った装備は毒、ほかの鎧は鋼。それ以外は食べない
+static func gear_kind(id: String) -> String:
+	var item: Dictionary = Equipment.ITEMS.get(id, {})
+	if item.is_empty() or Equipment.bound(id):
+		return ""
+	var data:= item.duplicate()
+	data.erase("name")
+	data.erase("flavor")
+	data.erase("perk_text")
+	if _has_poison(data):
+		return "poison"
+	return "steel" if item.get("slot", "") == Equipment.ARMOR else ""
+
+
+# 仕込みは効き目が中身に書いてあるので、効き目の文（元の言葉）に「毒」があるかで見る
+static func poison_fitting(id: String) -> bool:
+	var data: Dictionary = Fittings.FITTINGS.get(id, {})
+	if data.is_empty():
+		return false
+	var text:= L.text_in(L.SOURCE, String(data.get("text", "")))
+	var regex:= RegEx.create_from_string("毒\\s?[0-9０-９]|毒を")
+	return id.contains("poison") or regex.search(text) != null
 
 
 static func _cargo_id(entry) -> String:
@@ -493,7 +544,12 @@ static func food_list() -> Array:
 	for i in Run.stash.size():
 		var item_id: String = Run.stash[i]
 		if Equipment.ITEMS.has(item_id) and not Equipment.bound(item_id):
-			list.append({ "label": Equipment.item_name(item_id), "kind": "steel" if Equipment.ITEMS[item_id]["slot"] == Equipment.ARMOR else "goods", "from": "stash", "index": i, "id": item_id })
+			var kind:= gear_kind(item_id)
+			list.append({ "label": Equipment.item_name(item_id), "kind": kind if kind != "" else "goods", "from": "stash", "index": i, "id": item_id })
+	for i in Run.fittings.size():
+		var fit_id: String = Run.fittings[i]
+		if poison_fitting(fit_id):
+			list.append({ "label": Fittings.fitting_name(fit_id), "kind": "poison", "from": "fitting", "index": i, "id": fit_id })
 	return list
 
 
@@ -574,6 +630,10 @@ static func feed(entry: Dictionary) -> String:
 			if index < 0 or index >= Run.stash.size():
 				return ""
 			Run.stash.remove_at(index)
+		"fitting":
+			if index < 0 or index >= Run.fittings.size():
+				return ""
+			Run.fittings.remove_at(index)
 		_:
 			return ""
 	return feed_dragon(String(entry.get("kind", "goods")))
