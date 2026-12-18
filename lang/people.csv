@@ -2,7 +2,7 @@ key,ja,en
 # ---------- notables.gd ----------
 notable.siegbert.title,"落ちぶれ騎士","the Fallen Knight"
 notable.siegbert.power,"酒びたり","Drink-Sodden"
-notable.siegbert.power_text,"強み: 先頭にいるあいだ、団全員の受けるダメージ −4（1発ごと。堅牢と同じ）\n弱み: 日当が 2倍。戦闘の最初の 2ターンは、自分のカードのコストが 1 高い","Strength: While in front, damage the whole Company takes −4 (per hit, same as Sturdy)\nWeakness: Wage ×2. For the first 2 turns of a battle, his cards cost 1 more"
+notable.siegbert.power_text,強み: 先頭にいるあいだ、団全員に堅牢 4\n弱み: 日当が 2倍。戦闘の最初の 2ターンは、自分のカードのコストが 1 高い,"Strength: While in front, damage the whole Company takes −4 (per hit, same as Sturdy)\nWeakness: Wage ×2. For the first 2 turns of a battle, his cards cost 1 more"
 notable.siegbert.about,"へこんだ兜と、酒瓶。腕は、まだ錆びていない。","A dented helm and a bottle. The arm hasn't rusted yet."
 notable.siegbert.condition,"1枚目・2枚目の地図の町","Towns on the 1st and 2nd maps"
 notable.siegbert.hint,"戦の始まった町で、昼から飲んでいる","Drinking since noon in a town where the war just started"
