@@ -590,7 +590,25 @@ static func _link(text: String, size: int, color: Color, hover: AudioStreamPlaye
 	if hover != null:
 		button.mouse_entered.connect(hover.play)
 	button.set_meta("base_color", color)
+	# 決定・やめる・売るなどの操作は、どの画面でも囲いを付ける（字だけだと押せる所か分かりにくい）
+	if is_action_text(text):
+		_box(button)
 	return button
+
+
+const ACTION_WORDS:= ["決定", "やめる", "売る", "買う", "付ける", "外す", "使う", "直す", "閉じる", "出発", "選ぶ", "選び直す", "これにする", "雇う",
+	"戻す", "捨てる", "受け取る", "もらう", "はい", "いいえ", "進む", "続ける", "学ぶ", "覚える", "決める", "取る", "置く", "渡す", "預ける", "引き出す",
+	"Sell", "Buy", "Cancel", "Confirm", "Close", "Attach", "Equip", "Use", "Take", "Back"]
+
+
+static func is_action_text(text: String) -> bool:
+	var t:= text.strip_edges()
+	if t == "":
+		return false
+	for word in ACTION_WORDS:
+		if t.contains(word):
+			return true
+	return false
 
 
 # 選択肢のボタンに囲いを付ける（押せる所が一目で分かるように）
