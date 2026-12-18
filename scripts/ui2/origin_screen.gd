@@ -17,8 +17,15 @@ var list_top:= 0
 var shown_ids: Array = []
 
 
+# 横に長い画面（スマホなど）では、1280 より広い分を右の一覧と下の名簿に回す
+var extra_w:= 0.0
+var list_drag_from:= -1.0
+var list_drag_moved:= false
+
+
 func _build_ui() -> void:
 	theme = UI.make_theme()
+	extra_w = maxf(get_viewport_rect().size.x - 1280.0, 0.0)
 	var back_color:= ColorRect.new()
 	back_color.color = UI2.DARK
 	add_child(back_color)
@@ -29,7 +36,7 @@ func _build_ui() -> void:
 	# 左上の語り
 	narration_band = Control.new()
 	narration_band.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UI2.add(self, narration_band, 0, 70, 760, 160)
+	UI2.add(self, narration_band, 0, 70, 760 + extra_w * 0.5, 160)
 	narration_band.draw.connect(func():
 		var w:= narration_band.size.x
 		var h:= narration_band.size.y
@@ -41,15 +48,16 @@ func _build_ui() -> void:
 	narration_label.add_theme_constant_override("line_spacing", 8)
 	narration_label.add_theme_constant_override("outline_size", 6)
 	narration_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.7))
-	UI2.add(self, narration_label, 40, 84, 680, 140)
+	UI2.add(self, narration_label, 40, 84, 680 + extra_w * 0.5, 140)
 
 	# 上の帯
 	var top:= Control.new()
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UI2.add(self, top, 0, 0, 1280, 56)
+	var top_w:= 1280.0 + extra_w
+	UI2.add(self, top, 0, 0, top_w, 56)
 	top.draw.connect(func():
 		var colors:= PackedColorArray([Color(UI2.DARK, 0.95), Color(UI2.DARK, 0.95), Color(UI2.DARK, 0.6), Color(UI2.DARK, 0.6)])
-		top.draw_polygon(PackedVector2Array([Vector2(0, 0), Vector2(1280, 0), Vector2(1280, 56), Vector2(0, 56)]), colors))
+		top.draw_polygon(PackedVector2Array([Vector2(0, 0), Vector2(top_w, 0), Vector2(top_w, 56), Vector2(0, 56)]), colors))
 	# 左上は「戻る」ボタン（酒場の「◀ タイトルへ」と同じ場所）。見出しはその右に
 	var back:= UI2.top_back(self, L.t("ui2.bet.back"), func(): SceneSwap.go(get_tree(), UI2.TAVERN_SCENE))
 	back.name = "BackToTavern"
@@ -60,11 +68,11 @@ func _build_ui() -> void:
 	other_button = UI2.button(L.t("ui2.origin.other"), "ghost", 15)
 	other_button.name = "OtherSettings"
 	other_button.pressed.connect(open_other)
-	UI2.add(self, other_button, 1010, 12, 190, 36)
+	UI2.add(self, other_button, 1010 + extra_w, 12, 190, 36)
 
 	# 右の一覧
 	var rect: Dictionary = Admin.cfg("origin_screen.list_rect", { "x": 930, "y": 72, "w": 326 })
-	var list_x: float = float(rect.get("x", 930))
+	var list_x: float = float(rect.get("x", 930)) + extra_w
 	var list_w: float = float(rect.get("w", 326))
 	var column:= UI2.panel(Color(0.08, 0.06, 0.05, 0.82), Color(UI2.GOLD, 0.25), 1, 6)
 	UI2.add(self, column, list_x - 12, 64, list_w + 24, 646)
@@ -77,12 +85,12 @@ func _build_ui() -> void:
 	# （名簿の紙のすぐ上に、暗い帯で読みやすく）
 	var effect_band:= UI2.panel(Color(0.08, 0.06, 0.05, 0.85), Color(UI2.GOLD, 0.45), 1, 6)
 	effect_band.name = "DifficultyEffectBand"
-	UI2.add(self, effect_band, 32, 474, 868, 50)
+	UI2.add(self, effect_band, 32, 474, 868 + extra_w, 50)
 	level_effect = UI2.label("", 15, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT)
 	level_effect.name = "DifficultyEffect"
 	level_effect.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	level_effect.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	UI2.add(effect_band, level_effect, 14, 2, 840, 46)
+	UI2.add(effect_band, level_effect, 14, 2, 840 + extra_w, 46)
 	# 難しさ 0・1 は、誰向けかを札で（右端）
 	level_audience = PanelContainer.new()
 	level_audience.name = "DifficultyAudience"
@@ -94,7 +102,7 @@ func _build_ui() -> void:
 	level_audience.add_child(level_audience_label)
 	effect_band.add_child(level_audience)
 	# 難しさを変える所は、名簿の紙の上（団の名前の右上）に置く。選ぶと、すぐ上の帯に中身が出るので目を動かさずに済む
-	var lx:= 32.0 + 560.0
+	var lx:= 32.0 + 560.0 + extra_w
 	var ly:= 528.0 + 4.0
 	var level_box:= UI2.panel(Color(0.06, 0.05, 0.04, 0.9), Color(UI2.GOLD, 0.45), 1, 4)
 	level_box.name = "DifficultyBox"
@@ -136,7 +144,7 @@ func _build_ui() -> void:
 	roster_layer = Control.new()
 	roster_layer.name = "Roster"
 	var roster: Dictionary = Admin.cfg("origin_screen.roster_rect", { "x": 32, "y": 476, "w": 868, "h": 216 })
-	UI2.add(self, roster_layer, float(roster.get("x", 32)), float(roster.get("y", 476)), float(roster.get("w", 868)), float(roster.get("h", 216)))
+	UI2.add(self, roster_layer, float(roster.get("x", 32)), float(roster.get("y", 476)), float(roster.get("w", 868)) + extra_w, float(roster.get("h", 216)))
 
 
 # ---------------------------------------------------------------- 表示用のデータ
@@ -333,12 +341,39 @@ func _scroll_list(step: int) -> void:
 	_draw_list()
 
 
+# 一覧の上で指やマウスを上下に引っぱると 1行ずつ流れる（行ボタンの上からでも効くよう画面全体で拾う）
+func _input(event: InputEvent) -> void:
+	if list_layer == null or not is_instance_valid(list_layer):
+		return
+	var row_h: float = 50.0
+	if event is InputEventScreenTouch or (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT):
+		if event.pressed:
+			if not list_layer.get_global_rect().has_point(event.position):
+				return
+			list_drag_from = event.position.y
+			list_drag_moved = false
+		else:
+			list_drag_from = -1.0
+			if list_drag_moved:
+				list_drag_moved = false
+				get_viewport().set_input_as_handled()
+	elif (event is InputEventScreenDrag or (event is InputEventMouseMotion and (event.button_mask & MOUSE_BUTTON_MASK_LEFT) != 0)) and list_drag_from >= 0.0:
+		var moved: float = list_drag_from - event.position.y
+		if absf(moved) >= row_h:
+			var rows:= int(Admin.cfg("origin_screen.list_visible_rows", 9))
+			list_top = clampi(list_top + (1 if moved > 0 else -1), 0, maxi(shown_ids.size() - rows, 0))
+			list_drag_from = event.position.y
+			list_drag_moved = true
+			_draw_list()
+
+
 func _on_list_wheel(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			_scroll_list(-1)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			_scroll_list(1)
+
 
 
 # 下の名簿（名前・説明・決まり・所持金・上限と、最初の顔ぶれ）
@@ -515,7 +550,7 @@ func _refresh_level() -> void:
 		level_audience.visible = who != ""
 		level_audience_label.text = who
 		level_audience.reset_size()
-		level_audience.position = Vector2(868 - 12 - level_audience.size.x, (50 - level_audience.size.y) / 2.0)
+		level_audience.position = Vector2(868 + extra_w - 12 - level_audience.size.x, (50 - level_audience.size.y) / 2.0)
 		level_effect.size.x = 840 - (level_audience.size.x + 16 if who != "" else 0)
 	if level_effect != null:
 		if difficulty <= 0:
