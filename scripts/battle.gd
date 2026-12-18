@@ -27507,7 +27507,7 @@ func _pouch_apply(id: String, who: Combatant) -> void:
 	var enemy: Enemy = who as Enemy
 	if merc != null:
 		if info.has("heal"):
-			merc.hp = mini(merc.hp + merc.healed(int(info["heal"])), merc.max_hp)
+			merc.hp = mini(merc.hp + merc.healed(Pouch.amount(id, "heal", merc.max_hp)), merc.max_hp)
 		for status in info.get("cure", []):
 			merc.statuses.erase(status)
 		for status in info.get("cure_half", []):
@@ -27521,14 +27521,14 @@ func _pouch_apply(id: String, who: Combatant) -> void:
 		if info.has("rally"):
 			merc.add_status("rally", int(info["rally"]))
 		if info.has("block"):
-			var amount: int = int(info.get("block_shield", info["block"])) if merc.line() == "盾" else int(info["block"])
+			var amount: int = Pouch.amount(id, "block_shield", merc.max_hp) if merc.line() == "盾" and info.has("block_shield") else Pouch.amount(id, "block", merc.max_hp)
 			merc.block += amount
 			Tally.give_block(merc, merc, amount)
 		if info.has("cover"):
 			_start_taunt(merc)
 		if info.has("armor_mend"):
 			var top: int = int(full_armor.get(merc, 0)) + int(armor_missing.get(merc, 0))
-			var add: int = clampi(top - merc.armor, 0, int(info["armor_mend"]))
+			var add: int = clampi(top - merc.armor, 0, Pouch.amount(id, "armor_mend", top))
 			if add > 0:
 				_note_armor_gain(merc, add)
 				merc.armor += add
@@ -27542,11 +27542,11 @@ func _pouch_apply(id: String, who: Combatant) -> void:
 
 		var pouch_mult: float = POWDER_TIMES if info.get("powder", false) else 1.0
 		if info.has("damage"):
-			_pouch_hit(enemy, int(info["damage"]), pouch_mult)
+			_pouch_hit(enemy, Pouch.amount(id, "damage", enemy.max_hp), pouch_mult)
 		if info.has("side"):
 			for near in keg_sides(enemy):
 				if near != null and not near.hostage:
-					_pouch_hit(near, int(info["side"]), pouch_mult)
+					_pouch_hit(near, Pouch.amount(id, "side", near.max_hp), pouch_mult)
 		if info.has("knock") and not enemy.is_dead():
 			enemy.add_status("knock", int(info["knock"]))
 		if info.has("weak") and not enemy.is_dead():
@@ -27556,10 +27556,11 @@ func _pouch_apply(id: String, who: Combatant) -> void:
 		if info.has("pull") and not enemy.is_dead():
 			_move_enemy(enemy, true)
 		if info.has("keg") and not enemy.is_dead():
-			_put_keg(enemy, living[0] if not living.is_empty() else null, int(info["keg"]), int(info["keg"]), Pouch.item_name(id))
+			var keg_damage:= Pouch.amount(id, "keg", enemy.max_hp)
+			_put_keg(enemy, living[0] if not living.is_empty() else null, keg_damage, keg_damage, Pouch.item_name(id))
 	if info.has("heal_all"):
 		for one in living:
-			one.hp = mini(one.hp + one.healed(int(info["heal_all"])), one.max_hp)
+			one.hp = mini(one.hp + one.healed(Pouch.amount(id, "heal_all", one.max_hp)), one.max_hp)
 	if info.has("cure_poison_all"):
 		for one in living:
 			one.statuses.erase("poison")
@@ -27620,7 +27621,7 @@ func pouch_forecast(id: String) -> Dictionary:
 			continue
 		var foe:= _sim_foe(enemy)
 		var mult: float = POWDER_TIMES if info.get("powder", false) else 1.0
-		_sim_strike(foe, int(info["damage"]), false, mult, mult, -1, false, null, false)
+		_sim_strike(foe, Pouch.amount(id, "damage", enemy.max_hp), false, mult, mult, -1, false, null, false)
 		out["foes"][enemy] = _foe_result(foe)
 	return out
 

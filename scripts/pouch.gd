@@ -27,27 +27,27 @@ const NONE:= ""
 
 const ITEMS:= {
 
-	"pc_bandage": { "grade": Grades.COMMON, "target": ALLY, "icon": "pouch_bandage", "heal": 8, "cure": ["bleed"] },
-	"pc_jerky": { "grade": Grades.COMMON, "target": NONE, "icon": "pouch_jerky", "heal_all": 3 },
-	"pc_splint": { "grade": Grades.COMMON, "target": ALLY, "icon": "pouch_splint", "block": 12 },
-	"pc_knife": { "grade": Grades.COMMON, "target": ENEMY, "icon": "pouch_knife", "damage": 10 },
-	"pc_stone": { "grade": Grades.COMMON, "target": ENEMY, "icon": "pouch_stone", "damage": 6, "knock": 2 },
+	"pc_bandage": { "grade": Grades.COMMON, "target": ALLY, "icon": "pouch_bandage", "heal": 8, "heal_pct": 10, "cure": ["bleed"] },
+	"pc_jerky": { "grade": Grades.COMMON, "target": NONE, "icon": "pouch_jerky", "heal_all": 3, "heal_all_pct": 5 },
+	"pc_splint": { "grade": Grades.COMMON, "target": ALLY, "icon": "pouch_splint", "block": 12, "block_pct": 20 },
+	"pc_knife": { "grade": Grades.COMMON, "target": ENEMY, "icon": "pouch_knife", "damage": 10, "damage_pct": 10 },
+	"pc_stone": { "grade": Grades.COMMON, "target": ENEMY, "icon": "pouch_stone", "damage": 6, "damage_pct": 6, "knock": 2 },
 	"pc_sand": { "grade": Grades.COMMON, "target": ENEMY, "icon": "pouch_sand", "weak": 2 },
 	"pc_liquor": { "grade": Grades.COMMON, "target": ALLY, "icon": "pouch_liquor", "rally": 5 },
 	# 毒消し草：味方 1人の毒を半分（切り上げ）消す
-	"pc_antidote_herb": { "grade": Grades.COMMON, "target": ALLY, "icon": "pouch_antidote_herb", "cure_half": ["poison"], "heal": 6 },
+	"pc_antidote_herb": { "grade": Grades.COMMON, "target": ALLY, "icon": "pouch_antidote_herb", "cure_half": ["poison"], "heal": 6, "heal_pct": 8 },
 
 	"pc_arrows": { "grade": Grades.GOOD, "target": NONE, "icon": "pouch_arrows", "arrows": 3, "arrows_bow": 4 },
 	"pc_tourniquet": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_tourniquet", "cure": ["bleed"], "resolve": 1 },
-	"pc_poultice": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_poultice", "cure": ["poison"], "heal": 4 },
+	"pc_poultice": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_poultice", "cure": ["poison"], "heal": 4, "heal_pct": 6 },
 	# 傷薬：味方 1人の HP を大きく戻す（戦闘の外でも使える）
-	"pc_salve": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_salve", "heal": 16 },
-	"pc_rivets": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_rivets", "armor_mend": 10 },
+	"pc_salve": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_salve", "heal": 16, "heal_pct": 25 },
+	"pc_rivets": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_rivets", "armor_mend": 10, "armor_mend_pct": 40 },
 	"pc_whet": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_whet", "armor_break": 1 },
 	"pc_hook": { "grade": Grades.GOOD, "target": ENEMY, "icon": "pouch_hook", "pull": 1 },
 	"pc_smoke": { "grade": Grades.GOOD, "target": NONE, "icon": "pouch_smoke", "dodge_all": 1 },
-	"pc_bomb": { "grade": Grades.GOOD, "target": ENEMY, "icon": "pouch_bomb", "damage": 8, "side": 4, "powder": true },
-	"pc_shield": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_shield", "block": 6, "block_shield": 10, "cover": 1 },
+	"pc_bomb": { "grade": Grades.GOOD, "target": ENEMY, "icon": "pouch_bomb", "damage": 8, "damage_pct": 8, "side": 4, "side_pct": 4, "powder": true },
+	"pc_shield": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_shield", "block": 6, "block_pct": 10, "block_shield": 10, "block_shield_pct": 16, "cover": 1 },
 	"pc_stakes": { "grade": Grades.GOOD, "target": NONE, "icon": "pouch_stakes", "fence": 10, "fence_engineer": 14 },
 	"pc_soot": { "grade": Grades.GOOD, "target": ALLY, "icon": "pouch_soot", "hide": 1, "rogue_dodge": 1 },
 
@@ -55,12 +55,12 @@ const ITEMS:= {
 	# 解毒薬：味方全員の毒を全部消す
 	"pc_antidote": { "grade": Grades.FINE, "target": NONE, "icon": "pouch_antidote", "cure_poison_all": 1 },
 	"pc_whistle": { "grade": Grades.FINE, "target": NONE, "icon": "pouch_whistle", "draw": 2 },
-	"pc_keg": { "grade": Grades.FINE, "target": ENEMY, "icon": "pouch_keg", "keg": 12 },
+	"pc_keg": { "grade": Grades.FINE, "target": ENEMY, "icon": "pouch_keg", "keg": 12, "keg_pct": 10 },
 	"pc_net": { "grade": Grades.FINE, "target": ENEMY, "icon": "pouch_net", "bind": 1 },
 	"pc_venom_jar": { "grade": Grades.FINE, "target": NONE, "icon": "pouch_venom_jar", "poison_all": 3 },
 	"pc_mead": { "grade": Grades.FINE, "target": NONE, "icon": "pouch_mead", "energy": 2, "energy_debt": 1 },
 
-	"pc_holy": { "grade": Grades.RARE, "target": ALLY, "icon": "pouch_holy", "heal": 12, "resolve": 2 },
+	"pc_holy": { "grade": Grades.RARE, "target": ALLY, "icon": "pouch_holy", "heal": 12, "heal_pct": 15, "resolve": 2 },
 	"pc_prayer": { "grade": Grades.RARE, "target": NONE, "icon": "pouch_prayer", "rise": 1 },
 }
 
@@ -91,6 +91,14 @@ static func is_item(id: String) -> bool:
 
 static func item_name(id: String) -> String:
 	return L.t("pouch.%s.name" % id) if is_item(id) else ""
+
+
+# 数値は「最大の何%（最低いくつ）」。base は最大 HP・最大の装甲など
+static func amount(id: String, key: String, base: int) -> int:
+	var info: Dictionary = ITEMS.get(id, {})
+	var least: int = int(info.get(key, 0))
+	var pct: int = int(info.get(key + "_pct", 0))
+	return maxi(least, ceili(base * pct / 100.0)) if pct > 0 else least
 
 
 static func text(id: String) -> String:
@@ -465,9 +473,9 @@ static func use_outside(index: int) -> bool:
 	if info.has("heal_all"):
 		for merc: Merc in Battle.party:
 			if merc.hp > 0:
-				merc.hp = mini(merc.hp + int(info["heal_all"]), merc.max_hp)
+				merc.hp = mini(merc.hp + amount(id, "heal_all", merc.max_hp), merc.max_hp)
 	if info.has("heal"):
-		who.hp = mini(who.hp + int(info["heal"]), who.max_hp)
+		who.hp = mini(who.hp + amount(id, "heal", who.max_hp), who.max_hp)
 	return true
 
 

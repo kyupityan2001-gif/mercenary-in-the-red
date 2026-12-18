@@ -1436,15 +1436,15 @@ item.loot.worn_tip,"装甲を割らずに倒すと、良い状態で手に入る
 item.loot.worn,"装甲 {now}／{max}","Armor {now}/{max}"
 # ---------- 追加要素 352番: 道具袋（pouch.gd）----------
 pouch.pc_bandage.name,"包帯","Bandage"
-pouch.pc_bandage.text,"味方 1人の HP を 8 戻し、出血を消す","Restore 8 HP to one ally and remove Bleed"
+pouch.pc_bandage.text,味方 1人の HP を 最大HPの10%（最低 8）戻し、出血を消す,Restore 8 HP to one ally and remove Bleed
 pouch.pc_jerky.name,"干し肉","Jerky"
-pouch.pc_jerky.text,"味方全員の HP を 3 戻す","Restore 3 HP to all allies"
+pouch.pc_jerky.text,味方全員の HP を 最大HPの5%（最低 3）戻す,Restore 3 HP to all allies
 pouch.pc_splint.name,"当て板","Splint Board"
-pouch.pc_splint.text,"味方 1人に 12ブロック","Give one ally 12 Block"
+pouch.pc_splint.text,味方 1人に、その味方の最大HPの20%（最低 12）のブロック,Give one ally 12 Block
 pouch.pc_knife.name,"投げ短刀","Throwing Knife"
-pouch.pc_knife.text,"どの敵でも 1体に 10ダメージ","Deal 10 damage to one enemy (ignores Reach)"
+pouch.pc_knife.text,どの敵でも 1体に、その敵の最大HPの10%（最低 10）のダメージ,Deal 10 damage to one enemy (ignores Reach)
 pouch.pc_stone.name,"投げ石","Throwing Stone"
-pouch.pc_stone.text,"敵 1体に 6ダメージと昏倒 2","Deal 6 damage and Groggy 2 to one enemy"
+pouch.pc_stone.text,敵 1体に、その敵の最大HPの6%（最低 6）のダメージと昏倒 2,Deal 6 damage and Groggy 2 to one enemy
 pouch.pc_sand.name,"砂袋","Sand Pouch"
 pouch.pc_sand.text,"敵 1体に弱体 2","Apply Weak 2 to one enemy"
 pouch.pc_liquor.name,"強い酒","Strong Spirits"
@@ -1454,9 +1454,9 @@ pouch.pc_arrows.text,"手札に【矢】を 3枚（弓の系統の味方がい�
 pouch.pc_tourniquet.name,"止血帯","Tourniquet"
 pouch.pc_tourniquet.text,"味方 1人の出血を消し、気構え 1","Remove Bleed from one ally and give Resolve 1"
 pouch.pc_poultice.name,"薬草の湿布","Herb Poultice"
-pouch.pc_poultice.text,"味方 1人の毒を消し、HP を 4 戻す","Remove Poison from one ally and restore 4 HP"
+pouch.pc_poultice.text,味方 1人の毒を消し、HP を 最大HPの6%（最低 4）戻す,Remove Poison from one ally and restore 4 HP
 pouch.pc_rivets.name,"鋲と革紐","Rivets and Straps"
-pouch.pc_rivets.text,"味方 1人の装甲を 10 直す（最大の装甲まで）","Mend 10 Armor on one ally (up to their max)"
+pouch.pc_rivets.text,味方 1人の装甲を、最大の装甲の40%（最低 10）直す,Mend 10 Armor on one ally (up to their max)
 pouch.pc_whet.name,"研ぎ粉","Whetting Powder"
 pouch.pc_whet.text,"このターン、味方 1人の攻撃が【鎧砕き】になる","This turn, one ally's attacks become [Armor Break]"
 pouch.pc_hook.name,"鉤付きの縄","Grappling Rope"
@@ -1464,9 +1464,9 @@ pouch.pc_hook.text,"敵 1体を先頭へ引き出す（【動かされた】に�
 pouch.pc_smoke.name,"煙の袋","Smoke Pouch"
 pouch.pc_smoke.text,"味方全員に回避 1","Give all allies Dodge 1"
 pouch.pc_bomb.name,"火薬玉","Powder Ball"
-pouch.pc_bomb.text,"敵 1体に 8ダメージ、両隣に 4（火薬樽を爆ぜさせる）","Deal 8 damage to one enemy and 4 to each neighbor (sets off powder kegs)"
+pouch.pc_bomb.text,敵 1体に その敵の最大HPの8%（最低 8）、両隣に 4%（最低 4）のダメージ（火薬樽を爆ぜさせる）,Deal 8 damage to one enemy and 4 to each neighbor (sets off powder kegs)
 pouch.pc_shield.name,"捨て盾","Throwaway Shield"
-pouch.pc_shield.text,"味方 1人に 6ブロック（盾の系統なら 10）。次の敵の番、その味方の両隣への攻撃を、その味方が引き受ける","Give one ally 6 Block (10 for the Shield line). Next enemy turn, they take attacks aimed at their neighbors"
+pouch.pc_shield.text,味方 1人に 最大HPの10%（最低 6）のブロック（盾の系統なら16%・最低 10）。次の敵の番、その味方の両隣への攻撃を、その味方が引き受ける,"Give one ally 6 Block (10 for the Shield line). Next enemy turn, they take attacks aimed at their neighbors"
 pouch.pc_stakes.name,"杭の束","Bundle of Stakes"
 pouch.pc_stakes.text,"柵を置く（HP 10。工兵の系統の味方がいれば HP 14）","Build a fence (10 HP; 14 HP if you have an Engineer ally)"
 pouch.pc_soot.name,"煤の粉","Soot Powder"
@@ -1476,7 +1476,7 @@ pouch.pc_salts.text,"味方 1人の悪い状態を全部消す","Remove all bad 
 pouch.pc_whistle.name,"合図の笛","Signal Whistle"
 pouch.pc_whistle.text,"2枚引く","Draw 2 cards"
 pouch.pc_keg.name,"小さな火薬樽","Small Powder Keg"
-pouch.pc_keg.text,"どの敵でも 1体に火薬樽を付ける（爆ぜると、その敵と両隣に 12ダメージ）","Attach a powder keg to one enemy, ignoring Reach (blows for 12 to it and both neighbors)"
+pouch.pc_keg.text,どの敵でも 1体に火薬樽を付ける（爆ぜると、その敵と両隣に、付けた敵の最大HPの10%・最低 12のダメージ）,"Attach a powder keg to one enemy, ignoring Reach (blows for 12 to it and both neighbors)"
 pouch.pc_net.name,"鎖の網","Chain Net"
 pouch.pc_net.text,"敵 1体に縛り（ボスの頭目には効かない）","Apply Bind to one enemy (no effect on a boss leader)"
 pouch.pc_venom_jar.name,"毒煙の壺","Poison Smoke Jar"
@@ -1484,7 +1484,7 @@ pouch.pc_venom_jar.text,"敵全員に毒 3","Apply Poison 3 to all enemies"
 pouch.pc_mead.name,"黒い蜂蜜酒","Black Mead"
 pouch.pc_mead.text,"エナジー ＋2。次の自分のターン、エナジー −1","+2 Energy. Next turn, −1 Energy"
 pouch.pc_holy.name,"聖水","Holy Water"
-pouch.pc_holy.text,"味方 1人の HP を 12 戻し、気構え 2","Restore 12 HP to one ally and give Resolve 2"
+pouch.pc_holy.text,味方 1人の HP を 最大HPの15%（最低 12）戻し、気構え 2,Restore 12 HP to one ally and give Resolve 2
 pouch.pc_prayer.name,"祈りの札","Prayer Slip"
 pouch.pc_prayer.text,"この戦闘で 1度だけ、倒れる味方を HP 1 で踏みとどまらせる","Once this battle, an ally who would fall holds on at 1 HP"
 pouch.label,"道具袋","Pouch"
@@ -1601,9 +1601,9 @@ fitting.bear_fat.short,ブロック1.5倍,Block ×1.5
 fitting.orc_warpaint.short,ダメージ1.5倍,Damage ×1.5
 fitting.tallow_oil.short,コスト−1,Cost −1
 pouch.pc_antidote_herb.name,"毒消し草","Antidote Herb"
-pouch.pc_antidote_herb.text,"味方 1人の毒を半分（切り上げ）消し、HP を 6 戻す","Remove half (rounded up) of one ally's Poison and restore 6 HP"
+pouch.pc_antidote_herb.text,味方 1人の毒を半分（切り上げ）消し、HP を 最大HPの8%（最低 6）戻す,Remove half (rounded up) of one ally's Poison and restore 6 HP
 pouch.pc_salve.name,"傷薬","Healing Salve"
-pouch.pc_salve.text,"味方 1人の HP を 16 戻す。戦闘の外でも使える","Restore 16 HP to one ally. Usable outside battle"
+pouch.pc_salve.text,味方 1人の HP を 最大HPの25%（最低 16）戻す。戦闘の外でも使える,Restore 16 HP to one ally. Usable outside battle
 pouch.pc_antidote.name,"解毒薬","Antidote"
 pouch.pc_antidote.text,"味方全員の毒を全部消す","Remove all Poison from every ally"
 item.armor.poison_resist,"受ける毒 −{n}%","Poison taken −{n}%"
