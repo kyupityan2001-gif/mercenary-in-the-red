@@ -11,6 +11,8 @@ const PAPER:= Color(0.86, 0.78, 0.6)
 const PAPER_INK:= Color(0.24, 0.17, 0.1)
 const PIN:= Color(0.75, 0.16, 0.14)
 const CUSTOMER:= "res://images/town/keeper_tavern.png"
+# 酒場の客が話す tips の数（camp.tavern.tip_0 〜）
+const TIPS:= 12
 const MUG:= "res://images/ui/tavern.png"
 const POSTER_W:= 330.0
 const BAND_H:= 150.0
@@ -71,7 +73,9 @@ static func _build_rumor(canvas: Control, width: float) -> void:
 	mug.position = Vector2(56, 40)
 	mug.size = Vector2(34, 34)
 	canvas.add_child(mug)
-	var who:= _text(L.t("camp.tavern.keeper"), 14, DIM)
+	# 半分くらいは、噂のかわりに客が役に立つ話（tips）をする
+	var tip_index: int = randi() % TIPS if randi() % 2 == 0 else -1
+	var who:= _text(L.t("camp.tavern.guest") if tip_index >= 0 else L.t("camp.tavern.keeper"), 14, DIM)
 	who.position = Vector2(104, 0)
 	canvas.add_child(who)
 	var words:= RichTextLabel.new()
@@ -87,7 +91,7 @@ static func _build_rumor(canvas: Control, width: float) -> void:
 	words.add_theme_constant_override("outline_size", 4)
 	words.position = Vector2(104, 22)
 	words.size = Vector2(width - 104, 54)
-	words.text = Rumors.rich(Rumors.hear())
+	words.text = L.t("camp.tavern.tip_%d" % tip_index) if tip_index >= 0 else Rumors.rich(Rumors.hear())
 	words.tooltip_text = L.t("camp.tavern.rumor_tip")
 	canvas.add_child(words)
 
