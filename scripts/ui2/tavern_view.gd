@@ -104,7 +104,7 @@ static func _build_mercs(camp: Control, canvas: Control, width: float, height: f
 	var step: float = width / slots.size()
 	var top_y:= 92.0
 	var room: float = height - BAND_H - top_y - 12.0
-	var bust_h: float = clampf(room - 90.0, 120.0, 220.0)
+	var bust_h: float = clampf(room - 150.0, 110.0, 200.0)
 	# 「腕を売りに来た者たち」：雇い口を探す傭兵が、卓について待っている
 	var heading:= _text(L.t("camp.tavern.seekers"), 15, DIM)
 	heading.position = Vector2(8, top_y - 14)
@@ -130,79 +130,108 @@ static func _build_mercs(camp: Control, canvas: Control, width: float, height: f
 			continue
 		var merc: Merc = Tavern.merc_of(slot)
 		var notable: bool = slot["kind"] == Tavern.NOTABLE
-		var stars:= _text("★".repeat(merc.tier), 18, GOLD)
-		stars.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		stars.size = Vector2(sw, 22)
-		spot.add_child(stars)
-		var name_label:= _text(merc.called(), 24, GOLD if notable else INK)
-		UI.use_title_font(name_label)
-		name_label.add_theme_constant_override("outline_size", 5)
-		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		name_label.clip_text = true
-		name_label.position = Vector2(0, 20)
-		name_label.size = Vector2(sw, 32)
-		spot.add_child(name_label)
+		var sway: float = 14.0 if i % 2 == 1 else 0.0
+		# 名乗り：吹き出しで、自分を売り込む（経歴ごとのひとこと。名のある傭兵は、その者の台詞）
+		var intro: String = Notables.line_of(merc, "hire") if notable else ""
+		if intro.replace("…", "").replace("「", "").replace("」", "").strip_edges().length() < 3:
+			intro = _intro_of(merc)
+		var bubble:= Control.new()
+		bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bubble.position = Vector2(6, sway)
+		bubble.size = Vector2(sw - 12, 50)
+		bubble.draw.connect(func():
+			var r:= Rect2(Vector2.ZERO, bubble.size)
+			var box:= StyleBoxFlat.new()
+			box.bg_color = Color(0.93, 0.88, 0.76, 0.95)
+			box.border_color = Color(0.35, 0.25, 0.15)
+			box.set_border_width_all(1)
+			box.set_corner_radius_all(10)
+			bubble.draw_style_box(box, r)
+			var c:= Vector2(r.size.x / 2, r.size.y)
+			bubble.draw_colored_polygon(PackedVector2Array([c + Vector2(-8, -1), c + Vector2(8, -1), c + Vector2(0, 12)]), Color(0.93, 0.88, 0.76, 0.95)))
+		spot.add_child(bubble)
+		var said:= _text(intro, 13, PAPER_INK)
+		said.add_theme_constant_override("outline_size", 0)
+		said.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		said.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		said.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		said.max_lines_visible = 2
+		said.position = Vector2(8, 2)
+		said.size = Vector2(sw - 28, 46)
+		bubble.add_child(said)
+		var body_y: float = 62.0 + sway
 		var glow:= Control.new()
 		glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		glow.position = Vector2(0, 56)
+		glow.position = Vector2(0, body_y)
 		glow.size = Vector2(sw, bust_h)
 		glow.visible = state["pick"] == i
 		glow.draw.connect(func():
 			for k in 6:
-				glow.draw_circle(Vector2(sw / 2, bust_h - 6), sw * 0.42 - k * 6, Color(1, 0.8, 0.35, 0.05))
+				glow.draw_circle(Vector2(sw / 2, bust_h * 0.55), sw * 0.42 - k * 6, Color(1, 0.8, 0.35, 0.05))
 			glow.draw_line(Vector2(sw * 0.15, bust_h - 2), Vector2(sw * 0.85, bust_h - 2), Color(1, 0.8, 0.35, 0.5), 2.0))
 		spot.add_child(glow)
+		# 足もとの影（ろうそくの明かりの床）
+		var floor_shadow:= Control.new()
+		floor_shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		floor_shadow.position = Vector2(0, body_y + bust_h - 16)
+		floor_shadow.size = Vector2(sw, 24)
+		floor_shadow.draw.connect(func():
+			floor_shadow.draw_set_transform(Vector2(sw / 2, 12), 0, Vector2(1, 0.22))
+			floor_shadow.draw_circle(Vector2.ZERO, sw * 0.34, Color(0, 0, 0, 0.45))
+			floor_shadow.draw_set_transform(Vector2.ZERO, 0, Vector2.ONE))
+		spot.add_child(floor_shadow)
 		var bust:= TextureRect.new()
 		bust.texture = merc.image
 		bust.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		bust.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		bust.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		bust.position = Vector2(0, 56)
+		bust.position = Vector2(0, body_y)
 		bust.size = Vector2(sw, bust_h)
 		spot.add_child(bust)
-		# 前に酒場の卓（上半身だけ見える＝座って待っている）と、ジョッキ
-		var table:= Control.new()
-		table.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		table.position = Vector2(0, 56 + bust_h - 34)
-		table.size = Vector2(sw, 40)
-		table.draw.connect(func():
-			table.draw_rect(Rect2(4, 0, sw - 8, 12), Color(0.42, 0.27, 0.15))
-			table.draw_rect(Rect2(4, 12, sw - 8, 22), Color(0.3, 0.19, 0.1))
-			table.draw_line(Vector2(4, 0), Vector2(sw - 4, 0), Color(0.62, 0.44, 0.26), 2.0)
-			for k in 3:
-				var px: float = 4 + (sw - 8) * (k + 1) / 4.0
-				table.draw_line(Vector2(px, 12), Vector2(px, 34), Color(0.2, 0.12, 0.06), 1.0))
-		spot.add_child(table)
-		var mug:= TextureRect.new()
-		mug.texture = load(MUG)
-		mug.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		mug.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		mug.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		mug.position = Vector2(sw - 54, 56 + bust_h - 58)
-		mug.size = Vector2(32, 32)
-		spot.add_child(mug)
-		# 契約金の札（卓から下がった紙）
-		var cost: int = Tavern.hire_cost(slot)
-		var tag:= Control.new()
-		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		tag.position = Vector2(sw / 2 - 62, 56 + bust_h + 4)
-		tag.size = Vector2(124, 40)
-		var short: bool = cost > Run.gold
-		tag.draw.connect(func():
-			tag.draw_line(Vector2(30, -6), Vector2(30, 4), Color(0.55, 0.45, 0.3), 1.5)
-			tag.draw_line(Vector2(94, -6), Vector2(94, 4), Color(0.55, 0.45, 0.3), 1.5)
-			tag.draw_rect(Rect2(0, 4, 124, 36), PAPER)
-			tag.draw_rect(Rect2(0, 4, 124, 36), Color(0.45, 0.32, 0.18), false, 1.5))
-		spot.add_child(tag)
-		var fee_word:= _text(L.t("camp.tavern.fee"), 12, PAPER_INK)
-		fee_word.position = Vector2(8, 13)
-		tag.add_child(fee_word)
-		var fee:= _text(str(cost), 22, Color(0.7, 0.15, 0.12) if short else PAPER_INK)
-		fee.add_theme_constant_override("outline_size", 0)
-		fee.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		fee.position = Vector2(48, 6)
-		fee.size = Vector2(68, 32)
-		tag.add_child(fee)
+		# 名札：名前、職と★、経歴、日当（人として紹介する。値段は契約のときに）
+		var plate:= Control.new()
+		plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		plate.position = Vector2(10, body_y + bust_h + 2)
+		plate.size = Vector2(sw - 20, 66)
+		plate.draw.connect(func():
+			var r:= Rect2(Vector2.ZERO, plate.size)
+			plate.draw_rect(r, Color(0.1, 0.07, 0.05, 0.9))
+			plate.draw_rect(r, GOLD if notable else Color(0.6, 0.48, 0.3), false, 1.5))
+		spot.add_child(plate)
+		var name_label:= _text(merc.called(), 20, GOLD if notable else INK)
+		UI.use_title_font(name_label)
+		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		name_label.clip_text = true
+		name_label.position = Vector2(4, 2)
+		name_label.size = Vector2(sw - 28, 26)
+		plate.add_child(name_label)
+		var job_text:= "%s %s" % [merc.job_name, "★".repeat(merc.tier)]
+		if merc.background != "":
+			job_text += "・" + Backgrounds.background_name(merc.background)
+		var job:= _text(job_text, 13, DIM)
+		job.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		job.clip_text = true
+		job.position = Vector2(4, 26)
+		job.size = Vector2(sw - 28, 18)
+		plate.add_child(job)
+		var wage:= _text(L.t("camp.tavern.wage_n", { "n": merc.wage() }), 13, INK)
+		wage.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		wage.position = Vector2(4, 44)
+		wage.size = Vector2(sw - 28, 18)
+		plate.add_child(wage)
+		if notable:
+			var ribbon:= _text(L.t("camp.tavern.notable_tag"), 12, Color(0.15, 0.1, 0.02))
+			ribbon.add_theme_constant_override("outline_size", 0)
+			ribbon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			ribbon.position = Vector2((sw - 20) / 2 - 50, -12)
+			ribbon.size = Vector2(100, 16)
+			var ribbon_bg:= ColorRect.new()
+			ribbon_bg.color = GOLD
+			ribbon_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			ribbon_bg.position = ribbon.position
+			ribbon_bg.size = ribbon.size
+			plate.add_child(ribbon_bg)
+			plate.add_child(ribbon)
 		var index: int = i
 		spot.mouse_entered.connect(func(): show_band.call(index))
 		spot.mouse_exited.connect(func(): show_band.call(int(state["pick"])))
@@ -211,7 +240,7 @@ static func _build_mercs(camp: Control, canvas: Control, width: float, height: f
 				state["pick"] = index
 				for other in canvas.get_children():
 					if String(other.name).begins_with("TavernMerc_") and other.get_child_count() > 2:
-						other.get_child(2).visible = other == spot
+						other.get_child(1).visible = other == spot
 				Sfx.play("tab")
 				show_band.call(index))
 
@@ -642,3 +671,13 @@ static func _open_poster(camp: Control, town: Dictionary, index: int) -> void:
 	layer.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 			layer.queue_free())
+
+
+# 雇い口を探す傭兵の名乗り（経歴ごと。無ければ職の系統で）
+static func _intro_of(merc: Merc) -> String:
+	var key:= "camp.tavern.intro.%s" % merc.background
+	var text:= L.t(key)
+	if merc.background == "" or text == key:
+		var seed: int = abs(hash(merc.display_name)) % 4
+		return L.t("camp.tavern.intro.any_%d" % seed)
+	return text
