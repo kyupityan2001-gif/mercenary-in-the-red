@@ -32119,13 +32119,17 @@ func _draw_hand_heat() -> void:
 	var r: Rect2 = hand_box.get_global_rect()
 	hand_heat.global_position = r.position - Vector2(0, 60)
 	hand_heat.size = r.size + Vector2(0, 60)
+	# 上限では、カードそのものも少し赤みを帯びる
+	for child in hand_box.get_children():
+		if child is CanvasItem:
+			(child as CanvasItem).self_modulate = Color(1.0, 0.86, 0.82) if hand.size() >= MAX_HAND else Color.WHITE
 	var n:= hand.size()
 	hand_heat.visible = n >= MAX_HAND - 2
 	if n >= MAX_HAND:
 		if hand_heat_tween == null or not hand_heat_tween.is_valid():
 			hand_heat_tween = hand_heat.create_tween().set_loops()
-			hand_heat_tween.tween_property(hand_heat, "modulate:a", 0.45, 0.7).set_trans(Tween.TRANS_SINE)
-			hand_heat_tween.tween_property(hand_heat, "modulate:a", 1.0, 0.7).set_trans(Tween.TRANS_SINE)
+			hand_heat_tween.tween_property(hand_heat, "modulate:a", 0.35, 0.55).set_trans(Tween.TRANS_SINE)
+			hand_heat_tween.tween_property(hand_heat, "modulate:a", 1.0, 0.55).set_trans(Tween.TRANS_SINE)
 	elif hand_heat_tween != null and hand_heat_tween.is_valid():
 		hand_heat_tween.kill()
 		hand_heat.modulate.a = 1.0
@@ -32138,7 +32142,7 @@ func _paint_hand_heat() -> void:
 		return
 	var full: bool = n >= MAX_HAND
 	var color:= Color(1.0, 0.25, 0.15) if full else Color(1.0, 0.62, 0.22)
-	var strength: float = 0.9 if full else (0.6 if n == MAX_HAND - 1 else 0.4)
+	var strength: float = 1.0 if full else (0.8 if n == MAX_HAND - 1 else 0.6)
 	# 実際に並んでいるカードの幅だけ
 	var left:= INF
 	var right:= -INF
@@ -32152,7 +32156,12 @@ func _paint_hand_heat() -> void:
 	var x0:= left - hand_heat.global_position.x
 	var x1:= right - hand_heat.global_position.x
 	var top:= 60.0
-	for k in 12:
-		var t:= float(k) / 12.0
-		hand_heat.draw_rect(Rect2(x0, top - t * 46.0, x1 - x0, 4), Color(color, strength * 0.35 * (1.0 - t)))
-	hand_heat.draw_line(Vector2(x0, top + 1), Vector2(x1, top + 1), Color(color, strength), 3.0)
+	# 上へ立ちのぼる熱（高く、濃く）
+	for k in 16:
+		var t:= float(k) / 16.0
+		hand_heat.draw_rect(Rect2(x0 - 6, top - t * 58.0, x1 - x0 + 12, 4), Color(color, strength * 0.5 * (1.0 - t)))
+	# カードの並び全体を、光る枠で囲う
+	var frame:= Rect2(x0 - 4, top - 2, x1 - x0 + 8, hand_heat.size.y - top + 2)
+	for k in 3:
+		hand_heat.draw_rect(frame.grow(k * 3), Color(color, strength * (0.35 - k * 0.1)), false, 3.0)
+	hand_heat.draw_line(Vector2(x0 - 4, top), Vector2(x1 + 4, top), Color(color, strength), 5.0)
