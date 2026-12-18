@@ -132,6 +132,7 @@ func rebuild() -> void:
 			_build_party(view)
 			_build_band(view)
 			_build_repair(view)
+			_build_origin_tools(view)
 			if Battle_party().size() > 1:
 				# 小さな案内：絵をつかんで隊列を入れ替えられる
 				var hint:= OptionsScreen._text(L.t("camp.band.drag_hint"), 14, Color(0.85, 0.8, 0.68, 0.85))
@@ -685,6 +686,12 @@ func _build_egg_spot(cx: float, w: float, base_y: float, body: Vector2) -> void:
 	spot.size = Vector2(w, 360)
 	spot.position = Vector2(cx - w / 2, base_y - 360)
 	spot.tooltip_text = L.t("camp.egg.spot_tip", { "hp": DragonEgg.egg_hp(), "max": DragonEgg.EGG_HP, "warmth": DragonEgg.warmth(), "full": DragonEgg.FULL_WARMTH })
+	# 卵を押すと、卵の世話の窓
+	spot.mouse_filter = Control.MOUSE_FILTER_STOP
+	spot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	spot.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			camp._open_egg())
 	add_child(spot)
 	var art:= TextureRect.new()
 	art.texture = load(DragonEgg.egg_image())
@@ -2362,3 +2369,90 @@ func _build_cargo(view: Vector2) -> void:
 		price.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		line.add_child(price)
 		list.add_child(line)
+
+
+
+# ---------------------------------------------------------------- 特殊な出自の道具
+# 右上（道具袋の下）に、出自に合わせたボタンを並べる：死霊術の魂・竜の卵/子竜・呪いの刃
+static var blade_open:= false
+
+
+func _build_origin_tools(view: Vector2) -> void:
+	var row:= HBoxContainer.new()
+	row.name = "OriginTools"
+	row.add_theme_constant_override("separation", 10)
+	row.alignment = BoxContainer.ALIGNMENT_END
+	if DeadBand.active():
+		var souls:= _origin_button(L.t("dead470.camp.button", { "n": Run.souls }), "kin_necromancer", Color(0.6, 0.85, 0.75),
+			L.t("r489.camp.button_tip_bone" if DeadBand.bone_army() else "dead470.camp.button_tip"))
+		souls.name = "BandSouls"
+		souls.pressed.connect(func(): load("res://scripts/soul_menu.gd").open(camp))
+		row.add_child(souls)
+	if DragonEgg.carrying() or DragonEgg.dragon() != null:
+		var egg:= _origin_button(L.t("egg.button.egg") if DragonEgg.carrying() else L.t("egg.button.dragon"), "", DragonEgg.EGG_COLOR, L.t("egg.button.tip"))
+		egg.name = "BandEgg"
+		egg.pressed.connect(func(): camp._open_egg())
+		row.add_child(egg)
+	if CursedBlade.active():
+		var holder:= CursedBlade.owner()
+		var next:= CursedBlade.blood_to_next()
+		var text:= L.t("camp.blade.button", { "stage": CursedBlade.stage(), "name": CursedBlade.stage_name(CursedBlade.stage()), "blood": CursedBlade.blood() })
+		if next > 0:
+			text += L.t("camp.blade.next", { "n": next })
+		var blade:= _origin_button(text, "", CursedBlade.AURA_COLOR.lightened(0.45), L.t("camp.blade.tip"))
+		blade.name = "BandBlade"
+		blade.pressed.connect(func():
+			blade_open = not blade_open
+			rebuild())
+		row.add_child(blade)
+		if blade_open and holder != null:
+			var lines: PackedStringArray = CursedBlade.detail_lines(holder.weapon) if CursedBlade.is_blade(holder.weapon) else PackedStringArray()
+			var box:= VBoxContainer.new()
+			box.add_theme_constant_override("separation", 2)
+			var head:= OptionsScreen._text(L.t("camp.blade.holder", { "name": MercTypes.shown_name(holder.display_name), "blade": CursedBlade.blade_name(holder.weapon) if CursedBlade.is_blade(holder.weapon) else "" }), 16, GOLD)
+			box.add_child(head)
+			for line in lines:
+				var one:= OptionsScreen._text(line, 14, INK)
+				one.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				one.custom_minimum_size.x = 560
+				box.add_child(one)
+			var board_w:= 600.0
+			var board:= GameFrame.board(Rect2(view.x - 20 - board_w, 186, board_w, 40))
+			add_child(board)
+			_put(box, view.x - 20 - board_w + 18, 198)
+			box.reset_size()
+			board.size.y = box.get_combined_minimum_size().y + 28
+	if row.get_child_count() == 0:
+		row.queue_free()
+		return
+	add_child(row)
+	row.reset_size()
+	row.position = Vector2(view.x - 20 - row.get_combined_minimum_size().x, 140)
+
+
+func _origin_button(text: String, icon_id: String, color: Color, tip: String) -> Button:
+	var button:= Button.new()
+	button.text = text
+	button.tooltip_text = tip
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.set_meta(UI.SMALL_OK, "特殊な出自のボタン")
+	button.add_theme_font_size_override("font_size", 16)
+	button.add_theme_color_override("font_color", color.lightened(0.3))
+	button.add_theme_color_override("font_hover_color", Color.WHITE)
+	if icon_id != "":
+		button.icon = Icons.texture(icon_id)
+		button.expand_icon = false
+		button.add_theme_constant_override("icon_max_width", 22)
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var box:= StyleBoxFlat.new()
+		box.bg_color = Color(0.08, 0.06, 0.05, 0.9) if state != "hover" else Color(0.16, 0.12, 0.09, 0.95)
+		box.border_color = color
+		box.set_border_width_all(2)
+		box.set_corner_radius_all(6)
+		box.content_margin_left = 12
+		box.content_margin_right = 12
+		box.content_margin_top = 4
+		box.content_margin_bottom = 4
+		button.add_theme_stylebox_override(state, box)
+	return button

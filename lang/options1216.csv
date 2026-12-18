@@ -338,3 +338,7 @@ camp.tavern.tip_8,"「昇進すると、道を選べる。道で戦い方がま�
 camp.tavern.tip_9,"「道具袋の品は、強い相手ほどよく効くって話だ。取っておきすぎるなよ」","(tip)"
 camp.tavern.tip_10,"「依頼の張り紙は、この酒場の掲示板だ。報酬もいいぞ」","(tip)"
 camp.tavern.tip_11,"「傭兵には日当がかかる。人を増やす前に、懐と相談しな」","(tip)"
+camp.blade.button,"呪いの刃　段{stage}「{name}」　血 {blood}","Cursed Blade  Stage {stage} ""{name}""  Blood {blood}"
+camp.blade.next,"（次の段まで {n}）"," ({n} to next stage)"
+camp.blade.tip,"押すと、呪いの刃のくわしい中身","Click for the cursed blade's details"
+camp.blade.holder,"持ち主：{name}　{blade}","Bearer: {name}  {blade}"
