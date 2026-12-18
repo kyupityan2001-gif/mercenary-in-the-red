@@ -156,7 +156,7 @@ run.difficulty_rules.3,"職の昇進先（道）が 3つのうち 2つしか選�
 run.difficulty_rules.4,"精鋭の冠が 1つ多い","Elites have 1 more Crown"
 run.difficulty_rules.5,"ボスの手下も、冠を 1つ持つ精鋭になる。雇う金と、町の治療がさらに 50% 増える（合わせて ＋100%）","Boss minions also become Elites with 1 Crown. Hiring and town healing cost +50% more (+100% in total)"
 run.difficulty_rules.6,"戦闘の始めに、山札に疲労が 2枚入る","2 Fatigue are added to the draw pile at the start of battle"
-run.difficulty_rules.7,"休息地の「休む」の回復が半分","""Rest"" at Rest Sites heals half as much"
+run.difficulty_rules.7,"休息地の「休む」の回復が半分。カードを選ぶときの選択肢が 1つ減る（系統どうしで組むカードは減らない）","""Rest"" at Rest Sites heals half as much. One fewer card to choose from (cross-line combo cards are not reduced)"
 run.difficulty_rules.8,"ボスの頭目は HP が 25% 多く、HP が半分を切ると怒る（攻撃 ＋25%）","Boss Leaders have 25% more HP and get enraged below half HP (attack +25%)"
 run.difficulty_rules.9,"最初の所持金が 0","Starting gold is 0"
 run.difficulty_rules.10,"荒れた辺境: 敵の HP がさらに 10%、攻撃がさらに 5% 増える（合わせて HP ＋25%・攻撃 ＋20%）。どの地図の先鋒と中ボスにも、冠が 1つ付く","Wild Frontier: enemy HP +10% more, attack +5% more (HP +25%, attack +20% in total). Every map's Vanguard and mid-boss gets 1 Crown"

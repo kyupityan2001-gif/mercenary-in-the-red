@@ -732,6 +732,10 @@ static func shown_cards(path_id: String) -> Array:
 
 
 
+static func offer_count() -> int:
+	return maxi(OFFER_COUNT - (1 if Run.rule(7) else 0), 1)
+
+
 static func card_offer(merc: Merc, path_id: String) -> Array:
 	var key:= "%s:%d" % [path_id, merc.picked_cards.size()]
 
@@ -740,7 +744,7 @@ static func card_offer(merc: Merc, path_id: String) -> Array:
 		if not merc.offers.has(key):
 			var necro_pool: Array = open_cards(path_id).filter(func(id): return id not in merc.picked_cards and not is_base_card(path_id, id))
 			necro_pool.shuffle()
-			var necro_offer: Array = necro_pool.slice(0, OFFER_COUNT)
+			var necro_offer: Array = necro_pool.slice(0, offer_count())
 
 			if rare_rolls:
 				Remake.roll_rares(merc, path_id, necro_offer)
@@ -766,7 +770,8 @@ static func card_offer(merc: Merc, path_id: String) -> Array:
 
 		var deck:= Remake.party_cards()
 		var offer: Array = []
-		for i in OFFER_COUNT - combo.size():
+		# 難しさ7から、カードの選択肢が1つ減る（系統どうしで組むカードは減らさない）
+		for i in offer_count() - combo.size():
 			if not pool.is_empty():
 				offer.append(_weighted_pop(pool, deck))
 
