@@ -326,7 +326,7 @@ battle.calc.path_supply,"道の備品","Path supply"
 battle.ui.hand_count,"手札 {n} / {max}","Hand {n} / {max}"
 battle.ui.hand_count_tip,"今の手札の枚数。{max}枚を越えて引いた分は捨て札になる","Cards in hand. Cards drawn beyond {max} are discarded"
 camp.tavern.guest,"酒場の客","Patron"
-camp.tavern.tip_0,"「鎧は傷つけずに倒すと、手に入るらしいぞ」","(tip)"
+camp.tavern.tip_0,「鎧の敵は、装甲を削らずに倒すと、鎧がいい状態で手に入るらしいぞ」,(tip)
 camp.tavern.tip_1,"「野営で傭兵の絵をつかんで動かせば、隊列を入れ替えられるぞ。右が先頭だ」","(tip)"
 camp.tavern.tip_2,"「いらない装備は、鍛冶屋で溶かしゃ地金になる。地金で新しいのを打ってもらえるぜ」","(tip)"
 camp.tavern.tip_3,"「装甲は野営じゃ半分までしか直せん。町や休息地なら全部だ」","(tip)"
