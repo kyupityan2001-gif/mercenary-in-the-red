@@ -19,6 +19,8 @@ const BEAM:= 64
 const WEIGHTS:= {
 	"damage": 1.4, "kill": 16.0, "block": 0.9, "status": 2.0, "buff": 2.5,
 	"draw": 3.0, "energy": 4.0, "self_hp_floor": 0.3, "soft": 1.0,
+	# 同じ者が2枚目・3枚目の攻撃の札を使うときの減点（札の点数×spread×重なった枚数）。一人を倒されると攻撃がまとめて消えないよう、攻撃する者をばらけさせる
+	"spread": 0.35,
 }
 
 var battle: Node
@@ -225,9 +227,16 @@ func _choose(foes: Array) -> void:
 					if dearest > 0:
 						refund = mini(cut, dearest)
 						cut_done = true
+				var gain: float = float(values[index])
+				if card.damage > 0 and gain > 0.0:
+					var same:= 0
+					for i in state["picked"]:
+						if owner_of(hand[i]) == owner and hand[i].data.damage > 0:
+							same += 1
+					gain -= minf(gain * float(weights.get("spread", 0.35)) * same, gain * 0.9)
 				var picked: Array = state["picked"].duplicate()
 				picked.append(index)
-				grown.append({ "picked": picked, "left": int(state["left"]) - cost + refund, "score": float(state["score"]) + float(values[index]), "next": k + 1, "x": state["x"],
+				grown.append({ "picked": picked, "left": int(state["left"]) - cost + refund, "score": float(state["score"]) + gain, "next": k + 1, "x": state["x"],
 					"cut": cut, "cut_owner": cut_owner, "cut_done": cut_done })
 				tried += 1
 		if tried > SEARCH_LIMIT and grown.size() > BEAM:

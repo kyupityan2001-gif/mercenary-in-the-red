@@ -11467,6 +11467,9 @@ func _refresh_forecasts() -> void:
 	elif not battle_over and not input_locked:
 		incoming = _incoming_damage()
 	_incoming_cache = null
+	# 賭け試合・友人戦で伏せているときは、相手の札で自分の誰がどうなるかも見せない
+	if ghost_owner_hidden():
+		incoming = {}
 	for merc in mercs:
 		var view: CombatantView = merc_views[merc]
 		if incoming.has(merc):
@@ -12302,6 +12305,29 @@ func _apply_poison(who: Combatant) -> bool:
 
 
 
+# 賭け試合・友人戦の相手の団にも古参の意地（★3以上の者は、1戦に1度だけ倒れずに HP 1 で残る。HP 1 のときに受けたら働かない）
+var ghost_grit_used: Array = []
+
+
+func _ghost_grit() -> void:
+	if not contract.has("bet2") or not grit_enabled:
+		return
+	for enemy in enemies:
+		if enemy.hp > 0 or enemy.silenced or not _ghost_foe(enemy) or int(enemy.tier) < GRIT_TIER or enemy in ghost_grit_used:
+			continue
+		if enemy.hit_at_one:
+			ghost_grit_used.append(enemy)
+			_log(L.t("battle.log.grit_at_one", { "display_name": enemy.display_name }))
+			continue
+		enemy.hp = 1
+		ghost_grit_used.append(enemy)
+		message_label.text = (L.t("battle.msg.grit", { "text": message_label.text, "display_name": enemy.display_name })).strip_edges()
+		_log(L.t("battle.log.grit", { "display_name": enemy.display_name }), "", true)
+		if Effects.enabled and fx != null and _view_of(enemy) != null:
+			var at: Vector2 = _view_of(enemy).body.get_global_rect().position + Vector2(_view_of(enemy).body.size.x / 2.0 + 64.0, 4.0)
+			get_tree().create_timer(Effects.t(0.12)).timeout.connect(fx.float_text.bind(at, L.t("cv.grit"), Color(1.0, 0.8, 0.35), 24))
+
+
 func _resolve_deaths() -> void:
 
 	_egg_persuade_check()
@@ -12321,6 +12347,8 @@ func _resolve_deaths() -> void:
 			enemy.statuses.clear()
 			message_label.text = (L.t("battle.msg.silenced", { "text": message_label.text, "display_name": enemy.display_name })).strip_edges()
 			_log(L.t("battle.log.silenced", { "display_name": enemy.display_name }))
+
+	_ghost_grit()
 
 	_remake3_bursts()
 
@@ -18636,8 +18664,12 @@ func _draw_target_lines() -> void:
 		target_lines.draw_rect(drawn_band, Color(1.0, 0.6, 0.3, 0.85), false, 1.5)
 
 	var arrivals:= {}
+	# 伏せているときは、相手の札が誰を狙うかの線も引かない（使う札の列だけ見せる）
+	var hide_owner:= ghost_owner_hidden()
 	for i in enemies.size():
 		var enemy:= enemies[i]
+		if hide_owner and _ghost_foe(enemy):
+			continue
 		if not enemy.is_dead() and _ghost_multi(enemy) and i < enemy_views.size():
 			_draw_multi_lines(i, enemy, arrivals)
 			continue
@@ -19224,8 +19256,10 @@ func _refresh_ui() -> void:
 
 		enemy_views[i].moved_mark = MOVED_HIT_BONUS if enemies[i] in moved_enemies and not enemies[i].is_dead() else 0
 		enemy_views[i].behind_mark = picking != null and enemies[i] in reachable and _behind_marks(picking, hand[selected_card].owner, enemies[i])
+		# 賭け試合・友人戦：誰が使う札かは伏せる（予告の数字はその者の上に出さず、札の列と、札から狙いへの線で見せる）
+		var shown_parts: Array = [] if ghost_owner_hidden() and _ghost_foe(enemies[i]) else _enemy_intent_parts(enemies[i])
 		enemy_views[i].refresh(
-			_enemy_intent_parts(enemies[i]), enemies[i] in reachable, enemies[i] == front_enemy)
+			shown_parts, enemies[i] in reachable, enemies[i] == front_enemy)
 		# 相手の団（ゴースト）：装備の技の印（使えるか・もう使ったか）
 		if ghost_deck != null and ghost_deck.shadows.get(enemies[i]) != null:
 			var shadow: Merc = ghost_deck.shadows[enemies[i]]
@@ -31975,6 +32009,11 @@ func _ghost_multi_parts(enemy: Enemy) -> Array:
 		one["act"] = k
 		parts.append(one)
 	return parts
+
+
+# 賭け試合・友人戦で、相手の札を誰が使うか・誰を狙うか・自分の誰がどうなるかを伏せるか（ui_config の bet.hide_intent_owner）。使う札の列だけは見せる
+func ghost_owner_hidden() -> bool:
+	return contract.has("bet2") and ghost_deck != null and ghost_cards != null and bool(BetData.cfg("hide_intent_owner", true))
 
 
 func _draw_multi_lines(i: int, enemy: Enemy, arrivals: Dictionary) -> void:

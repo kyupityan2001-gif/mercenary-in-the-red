@@ -964,6 +964,9 @@ func _upper_content() -> Dictionary:
 		title = L.t("cv.zone.intents", { "name": shown })
 		var battle:= Paths.battle_of(self)
 		# 相手の団（ゴースト）：文は出さず、使う札をそのまま大きく並べる
+		# 誰が使うかを伏せているときは、その者の札は見せない
+		if battle != null and battle.has_method("ghost_owner_hidden") and battle.ghost_owner_hidden() and battle._ghost_foe(combatant):
+			return { "picture": null, "title": title, "sub": "", "text": L.t("ui2.ghost.owner_hidden"), "breakdown": PackedStringArray(), "terms": [] }
 		if battle != null and "ghost_cards" in battle and battle.ghost_cards != null and not Array(battle.ghost_cards.tags.get(combatant, [])).is_empty():
 			var ghost_cards = battle.ghost_cards
 			var who:= combatant

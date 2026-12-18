@@ -232,8 +232,10 @@ func deal(plays: Array, deck: GhostDeck = null) -> void:
 		var tag:= _make_tag(play, i + 1)
 		add_child(tag)
 		var stacked: Array = tags.get(play["enemy"], [])
-		var spot:= _tag_spot(play["enemy"], tag)
-		if _name_line(play["enemy"]) != null:
+		var spot:= _row_spot(tag) if _hidden() else _tag_spot(play["enemy"], tag)
+		if _hidden():
+			pass
+		elif _name_line(play["enemy"]) != null:
 			# 見本の並び：名札は名前のすぐ上に、下から積む。前の名札は1段ずつ上へ（①が上、②が下の順のまま）
 			for old in stacked:
 				if is_instance_valid(old):
@@ -252,7 +254,9 @@ func deal(plays: Array, deck: GhostDeck = null) -> void:
 		show.tween_property(tag, "modulate:a", 1.0, _time(TAG_TIME) * 0.4)
 		stacked.append(tag)
 		tags[play["enemy"]] = stacked
-		_make_room(play["enemy"])
+		row_order.append(tag)
+		if not _hidden():
+			_make_room(play["enemy"])
 	# 使わない札は、裏向きのまま「相手の手札」へ
 	for i in fan.size():
 		if i in used_slots:
@@ -307,6 +311,10 @@ func _make_tag(play: Dictionary, order: int) -> PanelContainer:
 					load("res://scripts/detail_popup.gd").open(tag)
 					tag.accept_event()
 					return
+			# 誰が使うかを伏せているときは、その札だけを大きく見せる
+			if _hidden():
+				_peek(tag)
+				return
 			_open_intents(play.get("enemy")))
 	# PC：カーソルを合わせると、その札をふつうの大きさで出す（離すと消える）
 	tag.mouse_entered.connect(_hover_on.bind(tag))
@@ -409,6 +417,47 @@ func _stripe(card: CardData) -> Color:
 
 
 # 名札を置く場所：その敵の予告のすぐ下
+# ------------------------------------------------------------ 誰が使うかを伏せる（賭け試合・友人戦）
+
+# 名札を置いた順（札の列の順）
+var row_order: Array = []
+const ROW_TOP:= 92.0
+const ROW_STEP:= 25.0
+
+
+func _hidden() -> bool:
+	return battle != null and battle.has_method("ghost_owner_hidden") and battle.ghost_owner_hidden()
+
+
+# 札の列：相手の団の上に、使う順に左から並べる（その者の頭の上には置かない）
+func _row_spot(tag: Control) -> Vector2:
+	var view:= get_viewport_rect().size
+	var left:= view.x
+	for enemy in tags.keys() + ([] if battle == null else Array(battle.enemies)):
+		var enemy_view: Control = battle._view_of(enemy) if battle != null and battle.has_method("_view_of") and is_instance_valid(enemy) else null
+		if enemy_view != null and enemy_view.is_visible_in_tree():
+			left = minf(left, enemy_view.get_global_rect().position.x)
+	if left >= view.x:
+		left = view.x * 0.5
+	var right:= view.x - 8.0
+	var x:= left + 4.0
+	var y:= ROW_TOP
+	for old in row_order:
+		if not is_instance_valid(old):
+			continue
+		var gp: Vector2 = old.position + get_global_rect().position
+		var end_x: float = gp.x + old.size.x + 6.0
+		if absf(gp.y - y) < 1.0:
+			x = maxf(x, end_x)
+		elif gp.y > y:
+			y = gp.y
+			x = end_x
+	if x + tag.size.x > right:
+		x = left + 4.0
+		y += ROW_STEP
+	return Vector2(x, y) - get_global_rect().position
+
+
 func _tag_spot(enemy: Object, tag: Control) -> Vector2:
 	var enemy_view: Control = battle._view_of(enemy) if battle.has_method("_view_of") else null
 	if enemy_view == null:
@@ -489,6 +538,7 @@ func _clear_tags() -> void:
 			if is_instance_valid(tag):
 				tag.queue_free()
 	tags = {}
+	row_order = []
 
 
 # ------------------------------------------------------------ ③ 予告が働く

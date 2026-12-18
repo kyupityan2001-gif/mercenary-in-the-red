@@ -83,6 +83,8 @@
   },
   "bet": {
     "entry_fee": 500,
+    "hide_intent_owner": true,
+    "_hide_intent_owner_note": "相手の団の予告は、使う札（中身）は全部見せるが、誰が使うか・誰を狙うか・自分の誰がどうなるかは伏せる",
     "win_cap": 12,
     "_rank_band_note": "相手の格は、相手の稼いだ額と自分の今回の稼ぎの差で決まる。幅＝自分の稼ぎの rank_band_percent%（少なくとも rank_band_min 金）。差が幅以上で格上／格下、幅の1/3を超えればやや格上／やや格下",
     "rank_band_min": 500,
@@ -93,10 +95,10 @@
     "friend_hp_multiplier": 3,
     "friend_armor_multiplier": 3,
     "_friend_mult_note": "友人戦の相手の団の HP・装甲の倍率（自分の団は hp_multiplier・armor_multiplier のまま）",
-    "heal_on_win": 0.2,
-    "heal_on_loss": 1.0,
+    "heal_on_win": 0.0,
+    "heal_on_loss": 0.0,
     "heal_on_forfeit": 0.0,
-    "_heal_note": "試合のあとの回復（最大値に対する割合）。勝ち 0.20、負け 1.0（全回復）、降参 0.0。状態異常はいつも全部消える。倒れた傭兵も勝ちの回復で戻る（仮）",
+    "_heal_note": "試合のあとの回復（最大値に対する割合）。今は勝ち・負け・降参とも 0（回復なし）。ごほうびの回復の上乗せ（長めの休みなど）だけは、降参以外で働く。状態異常はいつも全部消える",
     "multipliers": {
       "weak": 0.6,
       "slightly_weak": 0.8,
@@ -218,7 +220,8 @@
       "draw": 3.0,
       "energy": 4.0,
       "self_hp_floor": 0.3,
-      "soft": 1.0
+      "soft": 1.0,
+      "spread": 0.35
     },
     "_ghost_ai_note": "相手の団（ゴースト）のAIの重み。damage: 攻撃の重み（大きいほど攻撃を多く選ぶ）。block: 守りの重み。kill: 倒せそうなときの上乗せ。soft: 柔らかい相手（HP・装甲・ブロックが少ない）を狙う強さ（0で気にしない）"
   },

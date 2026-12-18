@@ -617,7 +617,7 @@ static func recover_between(result: String = "win") -> void:
 	var saved: Dictionary = state.get("hp", {})
 	var share:= float(cfg("heal_on_" + result, 0.0))
 	# ごほうび「長めの休み」「古株の助言」：回復の上乗せ（降参は回復なしのまま）
-	if share > 0.0:
+	if result != "forfeit":
 		share += int(state.get("recover_bonus", 0)) / 100.0
 	for i in saved:
 		var one: Dictionary = saved[i]
