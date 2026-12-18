@@ -16,6 +16,19 @@ const PANEL_W:= 330.0
 const PER_SHELF:= 6
 
 static var picked_key:= ""
+# 同じ品を素早く2回押したら買う（指で触るときは double_click が来ないことがあるので、自分で数える）
+static var tap_key:= ""
+static var tap_ms:= -10000
+const DOUBLE_TAP_MS:= 450
+
+
+static func _double_tap(key: String, event: InputEventMouseButton) -> bool:
+	var now:= Time.get_ticks_msec()
+	var hit: bool = event.double_click or (key == tap_key and now - tap_ms <= DOUBLE_TAP_MS)
+	# 買ったあとは数え直す（3回目の押しで、もう1つ買わないように）
+	tap_key = "" if hit else key
+	tap_ms = -10000 if hit else now
+	return hit
 static var pages:= [0, 0, 0]
 
 
@@ -236,7 +249,7 @@ static func _list_row(entry: Dictionary, width: float, show: Callable) -> Contro
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			Sfx.play("tab")
 			show.call(entry)
-			if event.double_click and entry["can"]:
+			if _double_tap(String(entry["key"]), event) and entry["can"]:
 				(entry["buy"] as Callable).call())
 	return line
 
@@ -391,7 +404,7 @@ static func _tile(entry: Dictionary, step: float, shelf_h: float, show: Callable
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			Sfx.play("tab")
 			show.call(entry)
-			if event.double_click and entry["can"]:
+			if _double_tap(String(entry["key"]), event) and entry["can"]:
 				(entry["buy"] as Callable).call())
 	return tile
 
