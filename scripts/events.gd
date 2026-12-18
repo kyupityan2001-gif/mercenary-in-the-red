@@ -1359,6 +1359,12 @@ static func pick(party: Array, stage: int) -> Dictionary:
 	var luck: int = forced_luck if forced_luck >= 0 else randi() % 100
 	forced_luck = -1
 
+	# 団に空きがあるときは、人が加わる出来事が起こりやすい（JOIN_CHANCE%）
+	var joiner:= _pick_joiner(_available(party), party)
+	if joiner != "":
+		_commit(joiner)
+		return make(joiner, party, stage)
+
 	if luck < JACKPOT_CHANCE and jackpot_open():
 		var lucky_shrine:= _take_shrine(party, true)
 		if lucky_shrine != "":
@@ -1376,6 +1382,30 @@ static func pick(party: Array, stage: int) -> Dictionary:
 	_commit(chosen)
 	return make(chosen, party, stage)
 
+
+
+# 団の人数が上限に達していないとき、人が加わる出来事を選ぶ割合（%）
+const JOIN_CHANCE:= 75
+
+
+# 人が加わる出来事か（加わる選択肢がある）
+static func gives_person(event_id: String) -> bool:
+	var event: Dictionary = EVENTS.get(event_id, {})
+	if event.get("joins", false) or event.has("recruit"):
+		return true
+	for choice in event.get("choices", []):
+		for effect in choice.get("effects", []):
+			if String(effect.get("type", "")) == "recruit":
+				return true
+	return false
+
+
+# 空きがあれば JOIN_CHANCE% で、人が加わる出来事の中から選ぶ（無ければ ""）
+static func _pick_joiner(available: Array, party: Array) -> String:
+	if room_left(party) <= 0 or randi() % 100 >= JOIN_CHANCE:
+		return ""
+	var joiners: Array = available.filter(func(event_id): return gives_person(event_id))
+	return joiners.pick_random() if not joiners.is_empty() else ""
 
 
 static func _available(party: Array) -> Array:
@@ -1439,6 +1469,9 @@ static func plan(party: Array, luck: int, exclude: Array = []) -> Dictionary:
 	var fresh: Array = available.filter(func(event_id): return event_id not in exclude)
 	if fresh.is_empty():
 		fresh = available
+	var joiner:= _pick_joiner(fresh, party)
+	if joiner != "":
+		return { "id": joiner, "jackpot": false, "chain": false }
 	if fresh.is_empty():
 		var shrines: Array = Ev313.shrine_pool(party)
 		return { "id": shrines.pick_random(), "jackpot": false, "chain": false } if not shrines.is_empty() else {}
