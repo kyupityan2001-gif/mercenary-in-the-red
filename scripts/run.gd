@@ -88,6 +88,8 @@ static var endless_told: Array = []
 static var smith_master:= false
 # 鍛冶屋：溶かした装備の地金の数と、打った町（その町では、もう打てない）
 static var bullion:= 0
+# 野営のタブ（装備・仕込み・荷物）を最後に開いたときの品の数（赤い印の「まだ見ていない数」）
+static var camp_seen:= {}
 static var smith_forged:= ""
 static var gate_wins: Array = []
 static var mirror: Dictionary = {}
@@ -676,6 +678,7 @@ static func reset() -> void:
 	endless_told = []
 	smith_master = false
 	bullion = 0
+	camp_seen = {}
 	smith_forged = ""
 	gate_wins = []
 	mirror = {}
@@ -1460,7 +1463,7 @@ static func snapshot() -> Dictionary:
 		"markup_pending": markup_pending, "final_vulnerable": final_vulnerable, "no_poison": no_poison, "crone_wager": crone_wager, "crone_sight": crone_sight, "shortcuts": shortcuts, "van_loot": van_loot, "beat_second": beat_second,
 		"loan": loan, "loan_paid": loan_paid, "loan_overdue": loan_overdue, "cult_kills": cult_kills, "van_with_grick": van_with_grick,
 		"limit_hit": limit_hit, "raisable": raisable, "raise_left": raise_left, "blade": blade, "egg": egg, "writ_offers": writ_offers, "crown_offers": crown_offers, "war_chest_wins": war_chest_wins, "head_bag_heads": head_bag_heads, "souls": souls, "soul_hp": soul_hp, "spent_supplies": spent_supplies, "helps": helps, "grave_used": grave_used,
-		"serpent": serpent, "endless_wave": endless_wave, "endless_rest": endless_rest, "endless_told": endless_told, "smith_master": smith_master, "bullion": bullion, "smith_forged": smith_forged, "gate_wins": gate_wins, "mirror": mirror,
+		"serpent": serpent, "endless_wave": endless_wave, "endless_rest": endless_rest, "endless_told": endless_told, "smith_master": smith_master, "bullion": bullion, "camp_seen": camp_seen.duplicate(), "smith_forged": smith_forged, "gate_wins": gate_wins, "mirror": mirror,
 		"omens": omens, "omen_extra": omen_extra, "omen_lines": omen_lines, "omen_sources": omen_sources, "chest_omen": chest_omen, "pursuit_again": pursuit_again, "true_scenes": true_scenes,
 		"books": books, "lender_met": lender_met, "ever_debt": ever_debt,
 		"collector_off": collector_off, "collector_beaten": collector_beaten, "debt_closed": debt_closed, "wages_prepaid": wages_prepaid, "collector_visits": collector_visits, "notable_scenes": notable_scenes,
@@ -1645,6 +1648,7 @@ static func restore(saved: Dictionary) -> void:
 
 	smith_master = bool(saved.get("smith_master", false))
 	bullion = int(saved.get("bullion", 0))
+	camp_seen = Dictionary(saved.get("camp_seen", {})).duplicate() if saved.get("camp_seen") is Dictionary else {}
 	smith_forged = String(saved.get("smith_forged", ""))
 	gate_wins = saved.get("gate_wins", [])
 	mirror = saved.get("mirror", {})

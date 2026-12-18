@@ -550,10 +550,16 @@ static func cancel() -> void:
 
 
 # 地金を店で売る（1つ 8）
+# 地金1つの売値（町の外、野営では Market.CAMP_SELL_PERCENT% になる）
+static func bullion_price() -> int:
+	return BULLION_SELL if Market.in_town() else maxi((BULLION_SELL * Market.CAMP_SELL_PERCENT + 50) / 100, 1)
+
+
 static func sell_bullion(n: int = 1) -> int:
 	n = mini(n, Run.bullion)
-	if n <= 0 or not Market.in_town():
+	if n <= 0:
 		return 0
+	var price:= bullion_price()
 	Run.bullion -= n
-	Run.earn("goods", n * BULLION_SELL)
-	return n * BULLION_SELL
+	Run.earn("goods", n * price)
+	return n * price

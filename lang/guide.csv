@@ -330,7 +330,7 @@ guide.tip.daze.text,"{name}が頭を殴られて、ふらついてる。**この
 guide.tip.boss_cap.title,"耐えるボス","Bosses That Endure"
 guide.tip.boss_cap.text,"でかいのは、一度には崩れん。**何度も叩け。**","The big ones don't fall in one go. **Keep hitting.**"
 guide.tip.repair.title,"装甲の修理","Repairing Armor"
-guide.tip.repair.text,"鎧の傷は、放っておくと次で響く。**町と休息地なら満タンまで、野営でも半分までは繕える。** 出発するときに、払える分は勝手に繕っておく。","Leave armor damaged and you'll feel it next fight. **Towns and Rest Sites patch it all the way. Even camp gets it back to half.** When you set out, whatever you can afford gets patched on its own."
+guide.tip.repair.text,鎧の傷は、放っておくと次で響く。**町と休息地なら満タンまで、野営でも半分までは繕える。**,"Leave armor damaged and you'll feel it next fight. **Towns and Rest Sites patch it all the way. Even camp gets it back to half.** When you set out, whatever you can afford gets patched on its own."
 guide.tip.quests.title,"依頼","Jobs"
 guide.tip.quests.text,"酒場の貼り紙は、頼みごとだ。**迷ったら、とりあえず受けておけ。しくじっても、やめても罰は無い。** 持てるのは 2つまで、期限は町に 2回着くまでだ。汚れ仕事は、金はいいが、あとが怖い。","The Notices at the Tavern are jobs. **When in doubt, just take it. There's no penalty for failing or quitting.** You can hold 2, and the deadline is 2 more Towns. Dirty work pays well, but watch what comes after."
 guide.tip.setup_origin.title,"出自","Origin"

@@ -118,7 +118,7 @@ func _offer(i: int) -> void:
 	var offer: Dictionary = offers[i]
 	var cx: float = CENTERS[i]
 	var bottom:= 470.0 if spoils else 376.0
-	var scale:= 1.2 if spoils else 1.35
+	var scale:= 1.2 if spoils else 0.9
 	var tex:= _picture(offer)
 	var size:= Vector2(240, 170) * scale
 	if tex != null and not (tex.resource_path.begins_with(ART)):

@@ -871,6 +871,7 @@ static func apply(effect: Dictionary, context: Dictionary, notes: PackedStringAr
 		"armor_full":
 			for merc in Events._targets(effect, context):
 				merc.change_lost(-merc.lost_armor())
+				merc.armor = merc.armor_now()
 		"no_rest_heal":
 			Run.no_rest_heal = true
 		"half_gold":
@@ -1069,6 +1070,7 @@ static func apply(effect: Dictionary, context: Dictionary, notes: PackedStringAr
 				Run.charge("event", price)
 			for merc in party:
 				merc.change_lost(-merc.lost_armor())
+				merc.armor = merc.armor_now()
 		"cleanse_junk":
 			for merc in party:
 				for path in merc.cards.keys():

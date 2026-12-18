@@ -3192,6 +3192,17 @@ func _fill_reroll_box(box: HBoxContainer) -> void:
 	var id:= Consumables.item_for(place)
 	if Consumables.count(id) > 0:
 		box.add_child(_make_item_button(id, use_store_reroll.bind(place, false), block))
+	# 新しい画面：募兵の触れ書きは町の酒場で使う（良い素質の候補に入れ替え）
+	var bill:= Consumables.item_for(Consumables.RECRUIT)
+	if place == Consumables.TAVERN and Admin.new_ui() and Consumables.count(bill) > 0:
+		box.add_child(_make_item_button(bill, func():
+			if not Consumables.use_muster_at_tavern():
+				Sfx.play("deny")
+				return
+			_refresh_store()
+			if store_info != null:
+				store_info.text = L.t("camp.swapped.tavern")
+			_refresh(), block))
 	box.visible = box.get_child_count() > 0
 
 

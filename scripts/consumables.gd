@@ -100,6 +100,9 @@ static func flavor(id: String) -> String:
 
 
 static func place_name(place: String) -> String:
+	# 新しい画面では野営で人を雇えないので、募兵の触れ書きは町の酒場で使う
+	if place == RECRUIT and Admin.new_ui():
+		return L.t(PLACE_NAMES[TAVERN])
 	return L.t(PLACE_NAMES.get(place, ""))
 
 
@@ -475,6 +478,26 @@ static func reroll_dojo(node: Dictionary) -> void:
 		cards = Lessons.roll(Lessons.DOJO_SIZE)
 	state["cards"] = cards
 
+
+
+# 新しい画面：町の酒場で募兵の触れ書きを使う。候補を入れ替え、新しい候補にはみな良い素質を付ける
+static func use_muster_at_tavern() -> bool:
+	var id:= item_for(RECRUIT)
+	var node:= Market.town()
+	if count(id) <= 0 or node.is_empty():
+		return false
+	spend(id)
+	reroll_tavern(node)
+	for slot in node.get("tavern", []):
+		if slot is Dictionary and not slot.is_empty() and slot.get("kind", "") == Tavern.ACE and slot.has("pack"):
+			var merc:= SaveGame.unpack_merc(slot["pack"])
+			if Traits.enabled and not merc.traits.any(func(t): return Traits.TRAITS.has(t) and Traits.TRAITS[t]["good"]):
+				var pool: Array = Traits.TRAITS.keys().filter(func(t): return Traits.TRAITS[t]["good"] and Traits.fits(t, merc.traits))
+				if not pool.is_empty():
+					merc.set_traits(merc.traits + [pool.pick_random()])
+					slot["pack"] = SaveGame.pack_merc(merc)
+	Sfx.play("reroll")
+	return true
 
 
 static func good_recruit(taken: Array) -> Merc:

@@ -182,6 +182,8 @@ static func repair(mercs: Array, full: bool = full_here(), no_debt: bool = false
 	for step in steps:
 		var merc: Merc = step["merc"]
 		merc.change_lost(-int(step["amount"]))
+		# 戦闘の外では、今の装甲の数（ゲージ・表示に使う）も直したぶん戻す
+		merc.armor = merc.armor_now()
 		if not full:
 			merc.armor_mended += int(step["amount"])
 			use_pool(int(step["amount"]))

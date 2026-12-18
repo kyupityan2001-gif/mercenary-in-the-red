@@ -142,7 +142,33 @@ func rebuild() -> void:
 				_put(hint, view.x - 370, 108)
 
 
+# タブを開いたときの品の数（これより増えたぶんが赤い印）。遠征ごとに Run.camp_seen に残す
+func _tab_count(tab: String) -> int:
+	match tab:
+		"gear":
+			return Run.stash.size()
+		"fit":
+			return Run.fittings.size()
+		"cargo":
+			return cargo_count()
+	return 0
+
+
+func _unseen(tab: String, now: int) -> int:
+	var seen: Dictionary = Run.camp_seen
+	if not seen.has(tab) or int(seen[tab]) > now:
+		# 売ったり使ったりして減ったら、今の数を見たことにする（初めては全部を新しいものとして出す）
+		if seen.has(tab):
+			seen[tab] = now
+		return now if not seen.has(tab) else 0
+	return now - int(seen[tab])
+
+
 func show_mode(next: String) -> void:
+	if next in ["gear", "fit", "cargo"]:
+		Run.camp_seen[next] = _tab_count(next)
+	elif mode in ["gear", "fit", "cargo"]:
+		Run.camp_seen[mode] = _tab_count(mode)
 	mode = next
 	picked_item = ""
 	stash_scroll = 0
@@ -441,7 +467,8 @@ func _rest_card(id: String, at: Vector2, cell: Vector2) -> void:
 
 func _build_tabs(view: Vector2) -> void:
 	# 団・装備・仕込みを同じ幅の区画に分け、あいだに金の縦線。区画のどこを押してもそのタブへ
-	var entries: Array = [["party", L.t("camp.tab.party"), 0], ["gear", L.t("camp.tab.gear"), Run.stash.size()], ["fit", L.t("camp.tab.fit"), Run.fittings.size()], ["cargo", L.t("camp.tab.cargo"), cargo_count()]]
+	# 赤い印は「まだ見ていない数」：そのタブを開いたときの数から増えたぶんだけ出す
+	var entries: Array = [["party", L.t("camp.tab.party"), 0], ["gear", L.t("camp.tab.gear"), _unseen("gear", Run.stash.size())], ["fit", L.t("camp.tab.fit"), _unseen("fit", Run.fittings.size())], ["cargo", L.t("camp.tab.cargo"), _unseen("cargo", cargo_count())]]
 	if _town_street():
 		entries.push_front(["town", L.t("camp.tab.town"), 0])
 	elif _rest_site():
@@ -1825,59 +1852,134 @@ func _build_fit_list(view: Vector2) -> void:
 		var ga:= Fittings.GRADE_ORDER.find(Fittings.grade_of(a))
 		var gb:= Fittings.GRADE_ORDER.find(Fittings.grade_of(b))
 		return ga < gb if ga != gb else Fittings.fitting_name(a) < Fittings.fitting_name(b))
-	# 1列の横長：効果の文が途中で切れないように
-	var cols:= 1
-	var rows:= 10
-	var cell:= Vector2(view.x - 100, 34)
-	var start:= fit_scroll * cols
-	var y0:= top + 108
-	for k in mini(cols * rows, order.size() - start):
-		var id: String = order[start + k]
-		var col:= k % cols
-		var row:= k / cols
-		var bar:= _fit_bar(id, int(counts[id]), fresh.has(id), cell)
-		_put(bar, 40 + col * (cell.x + 20), y0 + row * (cell.y + 6), cell.x, cell.y)
-	var left:= order.size() - (start + cols * rows)
-	if left > 0 or fit_scroll > 0:
-		var more:= OptionsScreen._link(L.t("camp.gear.more", { "n": maxi(left, 0) }) if left > 0 else L.t("camp.gear.back_up"), 15, DIM, null)
-		more.pressed.connect(func():
-			fit_scroll = fit_scroll + 1 if left > 0 else 0
-			rebuild())
-		_put(more, 40, y0 + rows * (cell.y + 6) + 4)
+	# 荷物のタブと同じ作り：板の上に、品ごとの区切った枠。押すと選ぶ・2回続けて押すと付ける画面へ。その場で売れる（野営の値）
+	var list:= _item_board(view, L.t("camp.fit.note"))
 	if order.is_empty():
-		_put(OptionsScreen._text(L.t("camp.fit.none"), 16, DIM), 40, y0)
-	# 右下：付ける（金の線ではさむ）と売る
-	if picked_fit != "":
-		var index:= Run.fittings.find(picked_fit)
-		if index >= 0:
-			var box:= Control.new()
-			box.name = "FitActions"
-			_put(box, view.x - 300, view.y - 130, 260, 64)
-			box.draw.connect(func():
-				box.draw_line(Vector2(0, 2), Vector2(260, 2), GOLD_LINE, 1.5)
-				box.draw_line(Vector2(0, 62), Vector2(260, 62), GOLD_LINE, 1.5))
-			var attach:= OptionsScreen._link(L.t("camp.fit.attach"), 28, GOLD, null)
-			OptionsScreen._box(attach)
-			attach.name = "FitAttach"
-			UI.use_title_font(attach)
-			attach.custom_minimum_size = Vector2(260, 58)
-			attach.alignment = HORIZONTAL_ALIGNMENT_CENTER
-			attach.pressed.connect(func(): show_mode("attach"))
-			box.add_child(attach)
-			attach.position = Vector2(0, 3)
-			var sell:= OptionsScreen._link(L.t("camp.gear.sell", { "n": Fittings.sell_price(picked_fit) }), 20, INK, null)
-			OptionsScreen._box(sell)
-			sell.name = "FitSell"
-			sell.icon = Icons.texture("gold")
-			sell.add_theme_constant_override("icon_max_width", 20)
-			sell.pressed.connect(func():
-				var at:= Run.fittings.find(picked_fit)
+		list.add_child(OptionsScreen._text(L.t("camp.fit.none"), 18, DIM))
+		return
+	for id in order:
+		var fit_id: String = id
+		var grade_color:= Grades.color(Fittings.grade_of(fit_id))
+		var chip:= Fittings.chip(fit_id, 40)
+		var name_text:= Fittings.fitting_name(fit_id) + (" ×%d" % int(counts[fit_id]) if int(counts[fit_id]) > 1 else "")
+		var extra:= Fittings.fit_row(fit_id, 20)
+		var block:= _item_block({ "key": "fit_" + fit_id, "chip": chip, "name": name_text, "color": grade_color.lightened(0.2) if Fittings.grade_of(fit_id) != "common" else INK,
+			"about": Fittings.fitting_text(fit_id), "extra": extra, "price": Fittings.sell_price(fit_id), "fresh": fresh.has(fit_id), "picked": fit_id == picked_fit,
+			"sell": func():
+				var at:= Run.fittings.find(fit_id)
 				if at >= 0:
 					camp.sell_fitting(at)
 				if not Run.fittings.has(picked_fit):
 					picked_fit = ""
-				camp._refresh())
-			_put(sell, view.x - 230, view.y - 56)
+				camp._refresh(),
+			"action": L.t("camp.fit.attach_short"),
+			"act": func():
+				picked_fit = fit_id
+				show_mode("attach"),
+			"tap": func():
+				picked_fit = "" if picked_fit == fit_id else fit_id
+				Sfx.play("tab")
+				rebuild(),
+			"double": func():
+				picked_fit = fit_id
+				show_mode("attach") })
+		list.add_child(block)
+
+
+# 荷物・仕込みの板：説明の一行と、縦に送れる一覧（区切った枠を並べる）を返す
+func _item_board(view: Vector2, note_text: String) -> VBoxContainer:
+	var y0:= 150.0
+	var board:= GameFrame.board(Rect2(48, y0 - 12, view.x - 96, view.y - y0 - 20))
+	add_child(board)
+	var note:= OptionsScreen._text(note_text, 16, DIM)
+	_put(note, 70, y0)
+	var scroll:= ScrollContainer.new()
+	scroll.name = "ItemList"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_put(scroll, 60, y0 + 34, view.x - 120, view.y - y0 - 34 - 24)
+	var list:= VBoxContainer.new()
+	list.custom_minimum_size.x = view.x - 140
+	list.add_theme_constant_override("separation", 8)
+	scroll.add_child(list)
+	return list
+
+
+# 同じ品を素早く2回押したか（指で触るときは double_click が来ないことがあるので、自分で数える）
+var item_tap_key:= ""
+var item_tap_ms:= -10000
+
+
+# 品1つの枠：絵・名前・説明・（印）・売値と「売る」・（付ける）
+func _item_block(row: Dictionary) -> Control:
+	var panel:= PanelContainer.new()
+	var style:= StyleBoxFlat.new()
+	style.bg_color = Color(0, 0, 0, 0.5)
+	var picked: bool = row.get("picked", false)
+	style.border_color = GOLD if picked else Color(1, 1, 1, 0.14)
+	style.set_border_width_all(2 if picked else 1)
+	style.set_corner_radius_all(6)
+	style.content_margin_left = 12
+	style.content_margin_right = 12
+	style.content_margin_top = 8
+	style.content_margin_bottom = 8
+	panel.add_theme_stylebox_override("panel", style)
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	var line:= HBoxContainer.new()
+	line.add_theme_constant_override("separation", 14)
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(line)
+	var chip: Control = row["chip"]
+	chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(chip)
+	var name_box:= VBoxContainer.new()
+	name_box.custom_minimum_size.x = 250
+	name_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	name_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var name_label:= OptionsScreen._text(String(row["name"]), 19, row.get("color", INK))
+	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	name_box.add_child(name_label)
+	if row.get("extra") is Control:
+		(row["extra"] as Control).mouse_filter = Control.MOUSE_FILTER_PASS
+		name_box.add_child(row["extra"])
+	line.add_child(name_box)
+	var about:= OptionsScreen._text(String(row.get("about", "")), 14, INK)
+	about.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	about.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(about)
+	if row.get("fresh", false):
+		var dot:= OptionsScreen._text("●", 14, RED)
+		dot.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		line.add_child(dot)
+	if row.get("act") is Callable:
+		var act:= OptionsScreen._link(String(row.get("action", "")), 20, GOLD, null)
+		OptionsScreen._box(act)
+		UI.use_title_font(act)
+		act.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		act.pressed.connect(row["act"])
+		line.add_child(act)
+	if row.get("sell") is Callable:
+		var sell:= OptionsScreen._link(L.t("camp.gear.sell", { "n": int(row.get("price", 0)) }), 18, INK, null)
+		OptionsScreen._box(sell)
+		sell.icon = Icons.texture("gold")
+		sell.add_theme_constant_override("icon_max_width", 20)
+		sell.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		sell.tooltip_text = L.t("camp.cargo.camp_price")
+		sell.pressed.connect(row["sell"])
+		line.add_child(sell)
+	var key:= String(row.get("key", ""))
+	panel.gui_input.connect(func(event: InputEvent):
+		if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
+			return
+		var now:= Time.get_ticks_msec()
+		var twice: bool = event.double_click or (key == item_tap_key and now - item_tap_ms <= 450)
+		item_tap_key = "" if twice else key
+		item_tap_ms = -10000 if twice else now
+		if twice and row.get("double") is Callable:
+			(row["double"] as Callable).call()
+		elif row.get("tap") is Callable:
+			(row["tap"] as Callable).call())
+	return panel
 
 
 func _fit_bar(id: String, count: int, fresh: bool, cell: Vector2) -> Control:
@@ -2069,6 +2171,16 @@ func _attach_card(merc: Merc, path: String, id: String, index: int, ratio: float
 	return tile
 
 
+func _quiet_card(node: Node) -> void:
+	if node is Control:
+		(node as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		(node as Control).tooltip_text = ""
+	if node.has_meta("detail"):
+		node.remove_meta("detail")
+	for child in node.get_children():
+		_quiet_card(child)
+
+
 # 付ける前の確認：今 → 仕込むと の2枚を大きく並べ、変わる所を出す。「付ける」で装着
 func _confirm_fit(merc: Merc, path: String, id: String) -> void:
 	var old_layer:= get_node_or_null("FitConfirm")
@@ -2107,6 +2219,8 @@ func _confirm_fit(merc: Merc, path: String, id: String) -> void:
 		var face: Array = camp._fit_face(merc, card)
 		var big:= CardView.make(card, merc.card_tier(), "", face[0], face[1])
 		big.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		# 付ける前の確認では、カードを押しても詳しい画面を出さない（中の部品も押せないようにする）
+		_quiet_card(big)
 		big.size = CardView.SIZE
 		big.scale = Vector2(zoom, zoom)
 		var x:= left + k * (card_size.x + gap)
@@ -2324,51 +2438,39 @@ static func cargo_count() -> int:
 
 
 func _build_cargo(view: Vector2) -> void:
-	var y0:= 150.0
-	var board:= GameFrame.board(Rect2(48, y0 - 12, view.x - 96, view.y - y0 - 20))
-	add_child(board)
-	var note:= OptionsScreen._text(L.t("camp.cargo.note"), 16, DIM)
-	_put(note, 70, y0)
-	var scroll:= ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_put(scroll, 60, y0 + 34, view.x - 120, view.y - y0 - 34 - 24)
-	var list:= VBoxContainer.new()
-	list.custom_minimum_size.x = view.x - 140
-	list.add_theme_constant_override("separation", 6)
-	scroll.add_child(list)
-	var rows: Array = []
+	var list:= _item_board(view, L.t("camp.cargo.note_sell"))
+	var blocks: Array = []
 	for stack in Trade.stacks():
 		var cargo: Dictionary = stack[0]
 		var good: String = cargo["id"]
-		rows.append([Trade.chip(good, 36, cargo), L.t("sell458.stack", { "name": Trade.good_name(good), "n": stack[1] }), Trade.COLOR, Trade.text(good) + "　" + Trade.origin_line(cargo), Trade.sell_price(cargo)])
+		blocks.append({ "key": "cargo_%s_%d" % [good, int(cargo.get("act", 0))], "chip": Trade.chip(good, 40, cargo), "name": L.t("sell458.stack", { "name": Trade.good_name(good), "n": stack[1] }),
+			"color": Trade.COLOR, "about": Trade.text(good) + "　" + Trade.origin_line(cargo), "price": Trade.sell_price(cargo),
+			"sell": func():
+				var at:= Run.cargo.find(cargo)
+				if at >= 0:
+					Trade.sell(at)
+				camp._refresh() })
 	for stack in Goods.stacks(Run.goods):
 		var id: String = stack[0]
-		rows.append([Goods.chip(id, 36), "%s ×%d" % [Goods.good_name(id), int(stack[1])], Grades.color(Goods.grade_of(id)), Goods.text(id), Goods.town_price(id)])
+		blocks.append({ "key": "goods_" + id, "chip": Goods.chip(id, 40), "name": "%s ×%d" % [Goods.good_name(id), int(stack[1])], "color": Grades.color(Goods.grade_of(id)),
+			"about": Goods.text(id), "price": Market.sell_price(Market.GOODS, id),
+			"sell": func():
+				var at:= Run.goods.find(id)
+				if at >= 0:
+					Goods.sell(at)
+				camp._refresh() })
 	if Run.bullion > 0:
-		rows.append([Icons.chip("master_anvil", L.t("smithy2.bullion", { "n": Run.bullion }), "", 36), L.t("smithy2.bullion", { "n": Run.bullion }), GOLD, L.t("camp.cargo.bullion_text"), Smithy.BULLION_SELL])
-	if rows.is_empty():
+		blocks.append({ "key": "bullion", "chip": Icons.chip("master_anvil", L.t("smithy2.bullion", { "n": Run.bullion }), "", 40), "name": L.t("smithy2.bullion", { "n": Run.bullion }),
+			"color": GOLD, "about": L.t("camp.cargo.bullion_text"), "price": Smithy.bullion_price(),
+			"sell": func():
+				Smithy.sell_bullion(1)
+				Sfx.play("sell")
+				camp._refresh() })
+	if blocks.is_empty():
 		list.add_child(OptionsScreen._text(L.t("camp.cargo.empty"), 18, DIM))
 		return
-	for row in rows:
-		var line:= HBoxContainer.new()
-		line.add_theme_constant_override("separation", 14)
-		line.custom_minimum_size.y = 52
-		var chip: Control = row[0]
-		chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		line.add_child(chip)
-		var name_label:= OptionsScreen._text(String(row[1]), 19, row[2])
-		name_label.custom_minimum_size.x = 260
-		name_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		line.add_child(name_label)
-		var about:= OptionsScreen._text(String(row[3]), 14, INK)
-		about.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		about.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		line.add_child(about)
-		var price:= Icons.number("gold", L.t("camp.cargo.price"), str(int(row[4])), "", 18, 18, GOLD)
-		price.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		line.add_child(price)
-		list.add_child(line)
+	for row in blocks:
+		list.add_child(_item_block(row))
 
 
 
