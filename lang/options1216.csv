@@ -323,3 +323,5 @@ supply.sup_path_en_trap.text,"罠師の道の傭兵の攻撃が当たると、�
 supply.sup_path_en_powder.name,"火縄の束","Bundle of Slow Match"
 supply.sup_path_en_powder.text,"火薬の道の傭兵の攻撃が当たると、その敵に炎上 2（1ターンに 1回）","Powder Path mercs only: see the Japanese text"
 battle.calc.path_supply,"道の備品","Path supply"
+battle.ui.hand_count,"手札 {n} / {max}","Hand {n} / {max}"
+battle.ui.hand_count_tip,"今の手札の枚数。{max}枚を越えて引いた分は捨て札になる","Cards in hand. Cards drawn beyond {max} are discarded"

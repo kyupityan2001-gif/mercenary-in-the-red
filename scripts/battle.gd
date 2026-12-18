@@ -601,6 +601,8 @@ var pile_popup: PanelContainer
 const PILE_RATIO:= 0.5
 const PILE_COLUMNS:= 8
 var hand_box: HBoxContainer
+# 手札の枚数（「手札 7 / 10」）。手札の左に大きめに出す
+var hand_count_label: Label
 
 var hand_left: Control
 var hand_right: Control
@@ -16369,6 +16371,14 @@ func _build_ui() -> void:
 	exhaust_label.mouse_filter = Control.MOUSE_FILTER_STOP
 	exhaust_label.visible = false
 	left.add_child(exhaust_label)
+	hand_count_label = UI.make_label("", 20)
+	hand_count_label.name = "HandCount"
+	hand_count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hand_count_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	hand_count_label.add_theme_constant_override("outline_size", 5)
+	hand_count_label.mouse_filter = Control.MOUSE_FILTER_STOP
+	hand_count_label.tooltip_text = L.t("battle.ui.hand_count_tip", { "max": MAX_HAND })
+	left.add_child(hand_count_label)
 
 	hand_box = HBoxContainer.new()
 	hand_box.name = "HandBox"
@@ -19232,6 +19242,10 @@ func _refresh_ui() -> void:
 	_refresh_formation_table()
 	Icons.set_number(draw_label, str(draw_pile.size()))
 	Icons.set_number(discard_label, str(discard_pile.size()))
+	if hand_count_label != null:
+		hand_count_label.text = L.t("battle.ui.hand_count", { "n": hand.size(), "max": MAX_HAND })
+		# 上限に近いと橙、上限なら赤（引いても捨てられる）
+		hand_count_label.add_theme_color_override("font_color", Color(1, 0.4, 0.35) if hand.size() >= MAX_HAND else (Color(1, 0.7, 0.35) if hand.size() >= MAX_HAND - 2 else Color(1, 0.92, 0.75)))
 
 	deck_button.text = L.t("battle.ui.company_deck", { "_deck_size": _deck_size() })
 	end_turn_button.disabled = battle_over or input_locked
