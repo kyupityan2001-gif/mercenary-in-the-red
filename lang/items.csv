@@ -1484,7 +1484,7 @@ pouch.pc_venom_jar.text,"敵全員に毒 3","Apply Poison 3 to all enemies"
 pouch.pc_mead.name,"黒い蜂蜜酒","Black Mead"
 pouch.pc_mead.text,"エナジー ＋2。次の自分のターン、エナジー −1","+2 Energy. Next turn, −1 Energy"
 pouch.pc_holy.name,"聖水","Holy Water"
-pouch.pc_holy.text,味方 1人の HP を 最大HPの15%（最低 12）戻し、気構え 2,Restore 12 HP to one ally and give Resolve 2
+pouch.pc_holy.text,味方 1人の HP を 最大HPの50%（最低 12）戻し、気構え 2,Restore 12 HP to one ally and give Resolve 2
 pouch.pc_prayer.name,"祈りの札","Prayer Slip"
 pouch.pc_prayer.text,"この戦闘で 1度だけ、倒れる味方を HP 1 で踏みとどまらせる","Once this battle, an ally who would fall holds on at 1 HP"
 pouch.label,"道具袋","Pouch"

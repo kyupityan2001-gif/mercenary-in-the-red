@@ -60,7 +60,7 @@ const ITEMS:= {
 	"pc_venom_jar": { "grade": Grades.FINE, "target": NONE, "icon": "pouch_venom_jar", "poison_all": 3 },
 	"pc_mead": { "grade": Grades.FINE, "target": NONE, "icon": "pouch_mead", "energy": 2, "energy_debt": 1 },
 
-	"pc_holy": { "grade": Grades.RARE, "target": ALLY, "icon": "pouch_holy", "heal": 12, "heal_pct": 15, "resolve": 2 },
+	"pc_holy": { "grade": Grades.RARE, "target": ALLY, "icon": "pouch_holy", "heal": 12, "heal_pct": 50, "resolve": 2 },
 	"pc_prayer": { "grade": Grades.RARE, "target": NONE, "icon": "pouch_prayer", "rise": 1 },
 }
 
