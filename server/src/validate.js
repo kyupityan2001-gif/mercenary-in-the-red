@@ -102,6 +102,6 @@ function fail(error) {
 // 賭け試合の1回の挑戦で、ありえる稼ぎの上限（配当の最大と12勝のごほうび。少し余裕を持たせる）
 export function maxRunGold() {
   let total = 0;
-  for (let n = 1; n <= LIMITS.win_cap; n++) total += (30 + 10 * n) * 1.5;
-  return Math.ceil((total + 200) * 1.3);
+  for (let n = 1; n <= LIMITS.win_cap; n++) total += (150 + 50 * n) * 1.5;
+  return Math.ceil((total + 1000) * 1.3);
 }

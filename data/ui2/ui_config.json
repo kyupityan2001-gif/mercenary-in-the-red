@@ -2,16 +2,16 @@
   "_note": "数値はすべて仮。ここだけ変えれば調整できるようにする",
   "recruit": {
     "_note": "傭兵の勧誘。数字は 12/16 に決めたもの。★1〜3 の確率だけ仮",
-    "lotte": { "price": 400, "per_day": 3, "day_reset": "date", "odds": { "4": 70.0, "5": 29.5, "6": 0.5 } },
-    "drink": { "price": 50, "odds": { "1": 42.0, "2": 33.0, "3": 16.0, "4": 7.0, "5": 2.0 } },
+    "lotte": { "price": 2000, "per_day": 3, "day_reset": "date", "odds": { "4": 70.0, "5": 29.5, "6": 0.5 } },
+    "drink": { "price": 250, "odds": { "1": 42.0, "2": 33.0, "3": 16.0, "4": 7.0, "5": 2.0 } },
     "hint_upgrade_chance": 0.25,
     "no_duplicates": true
   },
   "tavern_upgrade": {
     "_note": "施設 → 酒場の改修。beta_max_lv までしか上げられない",
     "beta_max_lv": 3,
-    "vault": [ { "lv": 1, "cap": 1000, "price": 0 }, { "lv": 2, "cap": 2500, "price": 300 }, { "lv": 3, "cap": 6000, "price": 1000 }, { "lv": 4, "cap": 15000, "price": 5000 } ],
-    "room": [ { "lv": 1, "slots": 5, "price": 0 }, { "lv": 2, "slots": 10, "price": 50 }, { "lv": 3, "slots": 15, "price": 1000 }, { "lv": 4, "slots": 20, "price": 5000 } ],
+    "vault": [ { "lv": 1, "cap": 5000, "price": 0 }, { "lv": 2, "cap": 12500, "price": 1500 }, { "lv": 3, "cap": 30000, "price": 5000 }, { "lv": 4, "cap": 75000, "price": 25000 } ],
+    "room": [ { "lv": 1, "slots": 5, "price": 0 }, { "lv": 2, "slots": 10, "price": 250 }, { "lv": 3, "slots": 15, "price": 5000 }, { "lv": 4, "slots": 20, "price": 25000 } ],
     "add_tavern_upgrades_per_buy": 1
   },
   "expedition_pay": {
@@ -82,10 +82,10 @@
     }
   },
   "bet": {
-    "entry_fee": 100,
+    "entry_fee": 500,
     "win_cap": 12,
     "_rank_band_note": "相手の格は、相手の稼いだ額と自分の今回の稼ぎの差で決まる。幅＝自分の稼ぎの rank_band_percent%（少なくとも rank_band_min 金）。差が幅以上で格上／格下、幅の1/3を超えればやや格上／やや格下",
-    "rank_band_min": 100,
+    "rank_band_min": 500,
     "rank_band_percent": 30,
     "loss_cap": 3,
     "hp_multiplier": 2,
@@ -178,8 +178,8 @@
     "_arena_note": "試合場は戦闘画面の背景。何戦目かで背景を切り替える（観客が増える）",
     "payout": {
       "_note": "n勝目の配当 = (base + step×n) × 相手の強さの倍率。5金単位で丸める",
-      "base": 30,
-      "step": 10,
+      "base": 150,
+      "step": 50,
       "strength_mult": {
         "weak": 0.6,
         "slightly_weak": 0.8,
@@ -187,9 +187,9 @@
         "slightly_strong": 1.25,
         "strong": 1.5
       },
-      "twelve_win_bonus": 200,
+      "twelve_win_bonus": 1000,
       "round_to": 5,
-      "_check": "ふつうの相手に3勝で 40+50+60=150。12勝（全部ふつう）で 1,140＋200"
+      "_check": "ふつうの相手に3勝で 200+250+300=750。12勝（全部ふつう）で 5,700＋1,000"
     },
     "between_matches": {
       "carry_hp": true,
@@ -207,7 +207,7 @@
       "fallen_merc_returns": true,
       "ghost_uses_snapshot_hp": true
     },
-    "start_gold": 420,
+    "start_gold": 2100,
     "_start_gold_note": "管理者モードの賭け試合で最初に持っている金（仮）",
     "ghost_ai": {
       "damage": 1.4,
@@ -224,13 +224,13 @@
   },
   "economy_reference": {
     "expedition_gold_by_difficulty": {
-      "0": 200,
-      "5": 300,
-      "10": 400,
-      "15": 500,
-      "20": 600
+      "0": 1000,
+      "5": 1500,
+      "10": 2000,
+      "15": 2500,
+      "20": 3000
     },
-    "_note": "遠征1回で手に入る金の目安（200＋難しさ×20）。賭け試合の稼ぎはこれと比べて決めた"
+    "_note": "遠征1回（踏破）で手に入る金の目安（1000＋難しさ×100）。賭け試合の稼ぎはこれと比べて決めた"
   },
   "net": {
     "url": "https://mercenary-server.kyupityan2001.workers.dev",

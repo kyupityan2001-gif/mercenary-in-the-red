@@ -110,7 +110,7 @@ async function uploadTeam(request, env, player) {
   const info = checked.info;
   const id = crypto.randomUUID();
   // 賭け試合で稼いだ額（相手として出るときの格の目安）
-  const earned = clampInt(payload.team?.earned, 0, 20000, 0);
+  const earned = clampInt(payload.team?.earned, 0, 100000, 0);
   await env.DB.prepare(
     "INSERT INTO teams (id, player_id, name, owner, hitokoto, game, power, members, code, created, earned) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
   ).bind(id, player.id, info.name, info.owner, info.hitokoto, info.game, info.power, info.members, code, nowSec(), earned).run();

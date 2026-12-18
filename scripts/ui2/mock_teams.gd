@@ -88,7 +88,7 @@ static func _load(path: String) -> Dictionary:
 		"origin": origin, "difficulty": int(raw.get("difficulty", 0)) if raw.get("difficulty") != null else 0,
 		"strength": strength, "champion": strength_text.contains("とてもつよい"),
 		# 稼いだ額（賭け試合の相手の格は、これと自分の稼ぎで決まる）。書いてなければ、強さから決まった額
-		"earned": int(raw.get("earned", { "weak": 60, "slightly_weak": 150, "even": 300, "slightly_strong": 520, "strong": 800 }.get(strength, 300) + absi(hash(id)) % 90)),
+		"earned": int(raw.get("earned", { "weak": 300, "slightly_weak": 750, "even": 1500, "slightly_strong": 2600, "strong": 4000 }.get(strength, 1500) + absi(hash(id)) % 450)),
 		"members": members, "relics": BetData.pick_relics(id, supplies) if not supplies.is_empty() else _relics(id, lines, rng),
 		"supplies": supplies, "emblem": 0, "stats": {}, "game": String(raw.get("game_version", "")),
 		"mock": true,
