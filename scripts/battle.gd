@@ -2665,48 +2665,6 @@ func _start_battle() -> void:
 
 
 # ① 相手が札を引き、この番に使う札を名札にする（予告の順）
-# 決めた札の並びを、各自の予告（pattern）と名札の一覧にする
-func _ghost_apply_plan() -> Array:
-	var plays: Array = []
-	for enemy in ghost_deck.owners:
-		if enemy.is_dead():
-			continue
-		var acts:= ghost_deck.actions_for(enemy)
-		enemy.pattern = acts if not acts.is_empty() else [{ "label": L.t("ui2.ghost.idle"), "ghost_idle": true }]
-		enemy.turn_index = 0
-	for play in ghost_deck.plan:
-		var card: CardData = play["card"].data
-		plays.append({ "enemy": play["card"].foe, "card": card.resource_path if card.resource_path != "" else card.source_path, "label": L.t("ui2.ghost.gear_tag", { "name": card.shown_name() }) if play["card"].has_meta("gear_slot") else card.shown_name(), "slot": int(play["slot"]),
-			"data": card, "gear": play["card"].has_meta("gear_slot") })
-	return plays
-
-
-# 自分の番のあいだに相手の傭兵が倒れたら、相手の団は残った者で使う札を決め直す
-var ghost_alive_seen:= 0
-var ghost_replan_waiting:= false
-
-
-func _ghost_check_replan() -> void:
-	if ghost_deck == null or ghost_cards == null or enemy_phase or battle_over or ghost_replan_waiting:
-		return
-	var alive:= ghost_deck.owners.filter(func(one): return not one.is_dead()).size()
-	if alive >= ghost_alive_seen or alive == 0:
-		ghost_alive_seen = alive
-		return
-	ghost_replan_waiting = true
-	# 配っている途中なら、配り終わるのを待つ
-	while is_instance_valid(ghost_cards) and ghost_cards.dealing:
-		await get_tree().create_timer(0.1).timeout
-	ghost_replan_waiting = false
-	if ghost_deck == null or enemy_phase or battle_over:
-		return
-	ghost_alive_seen = ghost_deck.owners.filter(func(one): return not one.is_dead()).size()
-	ghost_deck.replan(_living_mercs())
-	ghost_cards.replace_tags(_ghost_apply_plan())
-	_log(L.t("ui2.ghost.replan"), "", true)
-	_refresh_ui()
-
-
 func _ghost_deal() -> void:
 	if ghost_cards == null or battle_over:
 		return
@@ -2719,8 +2677,16 @@ func _ghost_deal() -> void:
 		_ghost_supply_turn()
 		# 本当の手札から、この番に使う札を決める
 		ghost_deck.begin_turn(_living_mercs())
-		plays = _ghost_apply_plan()
-		ghost_alive_seen = ghost_deck.owners.filter(func(one): return not one.is_dead()).size()
+		for enemy in ghost_deck.owners:
+			if enemy.is_dead():
+				continue
+			var acts:= ghost_deck.actions_for(enemy)
+			enemy.pattern = acts if not acts.is_empty() else [{ "label": L.t("ui2.ghost.idle"), "ghost_idle": true }]
+			enemy.turn_index = 0
+		for play in ghost_deck.plan:
+			var card: CardData = play["card"].data
+			plays.append({ "enemy": play["card"].foe, "card": card.resource_path if card.resource_path != "" else card.source_path, "label": L.t("ui2.ghost.gear_tag", { "name": card.shown_name() }) if play["card"].has_meta("gear_slot") else card.shown_name(), "slot": int(play["slot"]),
+				"data": card, "gear": play["card"].has_meta("gear_slot") })
 		_refresh_ui()
 		ghost_cards.deal(plays, ghost_deck)
 		return
@@ -19129,8 +19095,6 @@ func _refresh_ui() -> void:
 	_ui_round += 1
 	if ghost_cards != null:
 		ghost_cards.sync()
-		if ghost_deck != null and not enemy_phase and not ghost_replan_waiting:
-			_ghost_check_replan.call_deferred()
 
 	_hide_tooltip(true)
 

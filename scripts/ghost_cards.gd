@@ -187,11 +187,7 @@ func _back_card(card_size: Vector2) -> Control:
 # ------------------------------------------------------------ ① 札を引いて、使う札を名札にする
 
 # plays: [{ "enemy": Enemy, "card": 札のパス（無ければ ""）, "label": 名前 }, ...]（予告の順）
-var dealing:= false
-
-
 func deal(plays: Array, deck: GhostDeck = null) -> void:
-	dealing = true
 	hurried = false
 	deck_ref = deck
 	_clear_tags()
@@ -268,32 +264,6 @@ func deal(plays: Array, deck: GhostDeck = null) -> void:
 		tween.tween_property(card, "position", goal, _time(TAG_TIME)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 		tween.tween_property(card, "rotation", 0.0, _time(TAG_TIME))
 		tween.tween_property(card, "scale", Vector2(0.7, 0.7), _time(TAG_TIME))
-	_update_counts()
-	sync()
-	dealing = false
-
-
-# 決め直した予告の名札を、配る動きなしで付け直す（新しい名札は金色に光って知らせる）
-func replace_tags(plays: Array) -> void:
-	_clear_tags()
-	for i in plays.size():
-		var play: Dictionary = plays[i]
-		var tag:= _make_tag(play, i + 1)
-		add_child(tag)
-		var stacked: Array = tags.get(play["enemy"], [])
-		var spot:= _tag_spot(play["enemy"], tag)
-		if _name_line(play["enemy"]) != null:
-			for old in stacked:
-				if is_instance_valid(old):
-					old.position.y -= tag.size.y + 2.0
-		else:
-			spot += Vector2(0, stacked.reduce(func(total, one): return total + one.size.y + 2.0, 0.0))
-		tag.position = spot
-		tag.modulate = Color(1.8, 1.5, 0.6)
-		create_tween().tween_property(tag, "modulate", Color.WHITE, _time(TAG_TIME) * 2.0)
-		stacked.append(tag)
-		tags[play["enemy"]] = stacked
-		_make_room(play["enemy"])
 	_update_counts()
 	sync()
 

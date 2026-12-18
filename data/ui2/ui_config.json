@@ -92,8 +92,6 @@
     "armor_multiplier": 2,
     "friend_hp_multiplier": 3,
     "friend_armor_multiplier": 3,
-    "foe_hp_floor_share": 0.7,
-    "_foe_hp_floor_note": "相手の団（守る側）の傭兵の HP は、その団でいちばん HP の多い者の この割合 までは底上げする（弓など打たれ弱い者がすぐ倒れないように）",
     "_friend_mult_note": "友人戦の相手の団の HP・装甲の倍率（自分の団は hp_multiplier・armor_multiplier のまま）",
     "heal_on_win": 0.2,
     "heal_on_loss": 1.0,
