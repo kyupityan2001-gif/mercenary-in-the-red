@@ -499,6 +499,8 @@ static func old_relics_open() -> bool:
 
 static func finish_serpent(summary: Dictionary) -> PackedStringArray:
 	_ensure_loaded()
+	if Admin.new_ui():
+		RecruitData.serpent_reward(summary)
 
 	Ruins.finish_dig()
 
