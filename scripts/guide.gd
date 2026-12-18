@@ -1458,6 +1458,10 @@ static func watch_camp(camp) -> void:
 	if not active():
 		watch_common(camp)
 		return
+	# 遠征のいちばん最初の案内は「どくろが多いほど強い」（地図の案内）。それまでは野営のほかの案内を出さない
+	if wanted("map") and Run.squares == 0:
+		notice(camp, "map", {}, null)
+		return
 	match camp.site_kind():
 		WorldMap.TOWN:
 

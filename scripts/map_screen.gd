@@ -172,7 +172,27 @@ func press(node: Dictionary) -> void:
 		else:
 			unpin()
 		return
+	# 次に行けない奥のマス：1回押すと、そこまでの道順を光らせて中身を見せる。2回続けて押すとピン留め
+	var reachable: bool = dev_free or WorldMap.can_go(node)
+	if not reachable and not quick:
+		_peek_far(node)
+		return
 	pin(node)
+	if not reachable:
+		show_route(node)
+
+
+func _peek_far(node: Dictionary) -> void:
+	if not pinned.is_empty():
+		pinned = []
+		picked = []
+		if map_go != null:
+			map_go.hide()
+		_mark_picked()
+	Sfx.play("select")
+	_show_node(node)
+	if show_route(node):
+		message_label.text = L.t("map_pin.msg.route_peek")
 
 
 
