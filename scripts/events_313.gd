@@ -182,6 +182,11 @@ static func offer_for(merc: Merc, n: int, context: Dictionary) -> Array:
 	if merc == null:
 		return []
 	var key:= "offer_%d_%s" % [n, merc.display_name]
+	# n が 0 以下：その傭兵の道と系統のカード全部（持っている物と必殺技は除く）から選ばせる
+	if n <= 0:
+		if not context.has(key):
+			context[key] = path_pool(merc).filter(func(id): return not merc.cards.has(Paths.card_path(id)) and not is_technique(Paths.card_path(id)))
+		return context[key]
 	if not context.has(key):
 		var pool: Array = path_pool(merc).filter(func(id): return not merc.cards.has(Paths.card_path(id)))
 
@@ -775,7 +780,7 @@ static func rewards(effect: Dictionary, context: Dictionary) -> PackedStringArra
 			else:
 				lines.append(L.t("e313.fx.offer_any"))
 		"card_learn":
-			lines.append(L.t("e313.fx.learn" + any, { "who": _who({ "who": "p" }, context), "card": chosen }))
+			lines.append(L.t(("e313.fx.learn_all" if effect.get("all", false) and any != "" else "e313.fx.learn" + any), { "who": _who({ "who": "p" }, context), "card": chosen }))
 		"learn_n":
 			var card:= load(Paths.card_path(effect["id"])) as CardData if ResourceLoader.exists(Paths.card_path(effect["id"])) else null
 			if card != null:

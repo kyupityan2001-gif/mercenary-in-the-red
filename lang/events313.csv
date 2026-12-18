@@ -296,7 +296,7 @@ e313.fx.innate_any,"カードを 1枚選んで【天賦】にする（戦闘の�
 e313.fx.fit_card_any,"選んだカード 1枚に、{grade}の仕込み","A {grade} Fitting on 1 card you choose"
 e313.fx.lose_card_any,"落ちていく 3枚から、1枚を選んで失う","Choose 1 of the 3 falling cards to lose"
 e313.fx.letter_leave_any,"かわりに、その者のカードを 1枚置いていく（次の挑戦の誰かへ）","In return, leave 1 of their cards behind (for someone in a later run)"
-e313.fx.learn_any,"{who}が、示される道のカードから 1枚覚える","{who} learns 1 of the Path cards offered"
+e313.fx.learn_any,{who}が、示される道のカードから 1枚覚える,{who} learns 1 of the Path cards offered
 e313.word.chosen_card,"選んだカード","the chosen card"
 e313.fx.parasite,"「寄生」を消すと、持ち主の最大 HP −{n}%","Removing ""Parasite"" costs its owner {n}% max HP"
 e313.note.scav_safe,"見回りは、まだ戻らない。","No sign of the patrol yet."

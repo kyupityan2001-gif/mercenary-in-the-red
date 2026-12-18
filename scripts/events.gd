@@ -938,8 +938,8 @@ const EVENTS:= {
 		"name": "event.ev_lord_library.name", "v313": true, "layer": 2,
 		"text": "event.ev_lord_library.text",
 		"choices": [
-			{ "name": "event.ev_lord_library.choices.0.name", "pick": { "living": true, "e313": "path" }, "card_pick": { "from": "offer", "offer": 10 },
-				"effects": [{ "type": "gold", "amount": -60 }, { "type": "card_learn" }] },
+			{ "name": "event.ev_lord_library.choices.0.name", "pick": { "living": true, "e313": "path" }, "card_pick": { "from": "offer", "offer": 0 },
+				"effects": [{ "type": "gold", "amount": -60 }, { "type": "card_learn", "all": true }] },
 			{ "name": "event.ev_lord_library.choices.1.name", "effects": [{ "type": "hp_percent", "amount": 33, "who": "all" }] },
 
 			{ "name": "event.ev_lord_library.choices.2.name", "card_pick": { "from": "party", "rule": "copy" }, "effects": [{ "type": "gold", "amount": -60 }, { "type": "card_copy" }] },
