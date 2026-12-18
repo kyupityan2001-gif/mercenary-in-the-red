@@ -27549,6 +27549,8 @@ func _pouch_apply(id: String, who: Combatant) -> void:
 					_pouch_hit(near, Pouch.amount(id, "side", near.max_hp), pouch_mult)
 		if info.has("knock") and not enemy.is_dead():
 			enemy.add_status("knock", int(info["knock"]))
+		if info.has("burn") and not enemy.is_dead():
+			enemy.add_status("burn", int(info["burn"]))
 		if info.has("weak") and not enemy.is_dead():
 			enemy.add_status("weak", int(info["weak"]))
 		if info.has("bind") and not enemy.is_dead() and not _boss_head(enemy):

@@ -1464,7 +1464,7 @@ pouch.pc_hook.text,"敵 1体を先頭へ引き出す（【動かされた】に�
 pouch.pc_smoke.name,"煙の袋","Smoke Pouch"
 pouch.pc_smoke.text,"味方全員に回避 1","Give all allies Dodge 1"
 pouch.pc_bomb.name,"火薬玉","Powder Ball"
-pouch.pc_bomb.text,敵 1体に その敵の最大HPの8%（最低 8）、両隣に 4%（最低 4）のダメージ（火薬樽を爆ぜさせる）,Deal 8 damage to one enemy and 4 to each neighbor (sets off powder kegs)
+pouch.pc_bomb.text,敵 1体に その敵の最大HPの8%（最低 8）のダメージと炎上 2、両隣に 4%（最低 4）のダメージ（火薬樽を爆ぜさせる）,Deal 8 damage to one enemy and 4 to each neighbor (sets off powder kegs)
 pouch.pc_shield.name,"捨て盾","Throwaway Shield"
 pouch.pc_shield.text,味方 1人に 最大HPの10%（最低 6）のブロック（盾の系統なら16%・最低 10）。次の敵の番、その味方の両隣への攻撃を、その味方が引き受ける,"Give one ally 6 Block (10 for the Shield line). Next enemy turn, they take attacks aimed at their neighbors"
 pouch.pc_stakes.name,"杭の束","Bundle of Stakes"
