@@ -427,3 +427,6 @@ ui2.ghost.owner_hidden,"相手の団は、誰がどの札を使い、誰を狙�
 ui2.lounge.list_team,"傭兵団を\nサーバーに登録する","Register\nto server"
 ui2.lounge.list_tip,"この団をサーバーに登録します。ランキングに載り、ほかの団長の賭け試合の相手として出るようになります（ベータ版だけ）","Registers this company on the server. It appears in the ranking and as an opponent for other captains (beta only)."
 ui2.lounge.listed,"登録したよ！ 稼ぎ {n}金でランキングに載って、\nほかの団長さんの賭け試合にも出てくるようになるね。","Registered! It's on the ranking with {n} gold,\nand will show up in other captains' matches."
+ui2.lounge.listed_done,"登録済み","Registered"
+ui2.net.error.already_listed,"この団は、もう登録してあります","This company is already registered"
+dev.mark_beta,"開発者モード（ベータ版：記録は保存される）","Developer Mode (beta: progress is saved)"

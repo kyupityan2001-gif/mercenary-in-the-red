@@ -111,6 +111,11 @@ async function uploadTeam(request, env, player) {
   const id = crypto.randomUUID();
   // ベータ版だけ：「傭兵団をサーバーに登録する」。稼いだ額を高めのランダムにして、ランキングにも1行載せる
   const listed = body?.listed === true && channel(info.game) === "beta";
+  // 1つの団は一度だけ登録できる（同じ人が同じ団の写しをもう一度登録しようとしたら断る）
+  if (listed) {
+    const same = await env.DB.prepare("SELECT 1 AS hit FROM teams t JOIN bet_runs r ON r.team_id = t.id AND r.player_id = 'listed:' || t.id WHERE t.player_id = ? AND t.code = ? AND t.deleted = 0 LIMIT 1").bind(player.id, code).first();
+    if (same) return json({ error: "already_listed" }, 409);
+  }
   // 賭け試合で稼いだ額（相手として出るときの格の目安）
   const earned = listed ? listedGold() : clampInt(payload.team?.earned, 0, 100000, 0);
   await env.DB.prepare(

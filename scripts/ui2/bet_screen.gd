@@ -236,6 +236,11 @@ func _mine_column(team_view: Dictionary) -> void:
 		post.name = "PostTeam"
 		post.tooltip_text = L.t("ui2.lounge.list_tip" if beta else "ui2.lounge.post_tip")
 		UI2.add(face, post, 154, 620, 136, 50)
+		# 1つの団は一度だけ登録できる
+		var team_key:= String(team_view.get("id", ""))
+		if beta and team_key in Array(BetData.data.get("listed_teams", [])):
+			post.text = L.t("ui2.lounge.listed_done").replace("\\n", "\n")
+			post.disabled = true
 		post.pressed.connect(func():
 			post.disabled = true
 			Sfx.play("choice")
@@ -245,6 +250,14 @@ func _mine_column(team_view: Dictionary) -> void:
 			else:
 				answer = await Net.upload_team(code)
 			post.disabled = false
+			if beta and (answer["ok"] or String(answer["error"]) == "already_listed"):
+				var done_list: Array = BetData.data.get("listed_teams", [])
+				if team_key not in done_list:
+					done_list.append(team_key)
+				BetData.data["listed_teams"] = done_list
+				BetData.save()
+				post.text = L.t("ui2.lounge.listed_done").replace("\\n", "\n")
+				post.disabled = true
 			var line:= stage.find_child("BetLine", true, false) as Label
 			if line != null:
 				var why:= String(answer["error"])

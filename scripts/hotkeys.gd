@@ -89,7 +89,7 @@ func _place_dev_mark() -> void:
 	_dev_label.visible = Dev.active()
 	if not _dev_label.visible:
 		return
-	_dev_label.text = L.t("dev.mark")
+	_dev_label.text = L.t("dev.mark_beta" if Transfer.game_version().begins_with("B") else "dev.mark")
 	var size: Vector2 = _dev_label.get_combined_minimum_size()
 	var view: Vector2 = get_viewport().get_visible_rect().size
 	var x:= 4.0

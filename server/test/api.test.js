@@ -141,5 +141,9 @@ test("bet runs and ranking", async () => {
     const after = (await call("GET", "/v1/ranking?week=this&game=B1.6")).data.rows;
     assert.equal(after.length, before + 1);
     assert.ok(after.some((row) => row.team_id === listed.data.id && row.gold === listed.data.earned));
+    // 同じ団は二度目の登録を断る
+    const again = await call("POST", "/v1/teams", { code: CODE, listed: true }, b);
+    assert.equal(again.status, 409);
+    assert.equal(again.data.error, "already_listed");
   }
 });

@@ -375,10 +375,15 @@ static func _adopt_old_records() -> void:
 
 static func save_records() -> void:
 
-	if Dev.active():
+	# 開発者モードの記録は残さない。ただしベータ版（版の名前が B）は残す（開発者モードの記録は別の置き場所 admin_records.dat なので、通常の記録には触らない）
+	if Dev.active() and not beta_keeps_dev():
 		dev_dirty = true
 		return
 	Vault.write(path, data, 3)
+
+
+static func beta_keeps_dev() -> bool:
+	return Transfer.game_version().begins_with("B") and Admin.on
 
 
 
@@ -387,7 +392,7 @@ static var dev_dirty:= false
 
 
 static func drop_dev_changes() -> void:
-	if Dev.active() or not dev_dirty:
+	if Dev.active() or not dev_dirty or beta_keeps_dev():
 		return
 	dev_dirty = false
 	load_records()
