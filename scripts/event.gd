@@ -672,17 +672,20 @@ func _pick_lines(choice: Dictionary, font_size: int) -> Control:
 
 func _pick_line(text: String, font_size: int, color: Color) -> Control:
 	var line:= _make_line(text, font_size, color)
+	# 枠の内側の幅まで（画面の幅で取ると、枠より広くなって、全体が右へずれる）
+	var room: float = get_viewport_rect().size.x - 64.0
+	if pick_box != null and is_instance_valid(pick_box) and pick_box.get_parent() is Control and (pick_box.get_parent() as Control).size.x > 100.0:
+		room = minf(room, (pick_box.get_parent() as Control).size.x - 24.0)
 
 	if line is Label:
 		line.autowrap_mode = TextServer.AUTOWRAP_OFF
 		var width: float = line.get_theme_font("font").get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, line.get_theme_font_size("font_size")).x
-		var room: float = get_viewport_rect().size.x - 64.0
 		if width > room:
 			line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			line.custom_minimum_size.x = room
 	elif line is Control:
 
-		line.custom_minimum_size.x = get_viewport_rect().size.x - 64.0
+		line.custom_minimum_size.x = room
 	return line
 
 
@@ -696,8 +699,13 @@ func _refit_cards() -> void:
 	var flow: Control = pick_box.find_child("CardPickFlow", true, false)
 	if scroll == null or flow == null or scroll.size.y <= 0.0:
 		return
-	card_pick_room = scroll.size
-	if absf(fit_card_ratio(flow.get_child_count(), card_pick_room) - card_pick_ratio) > 0.001:
+	# 広さは画面の大きさまで（中身で広がった大きさを測ると、カードが大きくなり続ける）
+	var view:= get_viewport_rect().size
+	var room:= Vector2(minf(scroll.size.x, view.x - 48.0), minf(scroll.size.y, view.y - 200.0))
+	# 小さくするときだけ作り直す（選ぶたびにカードが大きくなって、はみ出さないように）
+	var fitted:= fit_card_ratio(flow.get_child_count(), room)
+	if fitted < card_pick_ratio - 0.001:
+		card_pick_room = room
 		_fill_card_pick()
 
 
