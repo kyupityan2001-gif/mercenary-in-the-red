@@ -414,7 +414,8 @@ static func in_run() -> bool:
 static func can_enter(team_view: Dictionary) -> String:
 	if team_view.is_empty():
 		return "none"
-	if team_view.get("entered", false) and cfg("one_entry_per_team", true):
+	# ベータ版は、一度挑んだ団でも何度でも挑める
+	if team_view.get("entered", false) and cfg("one_entry_per_team", true) and not Net.is_beta():
 		return "used"
 	if wallet() < int(cfg("entry_fee", 100)):
 		return "gold"

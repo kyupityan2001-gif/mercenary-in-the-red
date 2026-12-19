@@ -25,6 +25,8 @@ var said:= ""
 
 
 func _ready() -> void:
+	# 闘技場の試合から戻ったら、遠征のセーブの置き場所に戻す
+	BetFight.use_expedition_paths()
 	Music.play(self, "title")
 	theme = UI.make_theme()
 	hover_sound = UI.make_hover_sound()
@@ -435,7 +437,7 @@ func _build_party() -> void:
 	_wood_backdrop()
 	team_list = BetData.teams()
 	if chosen_team == "" or not team_list.any(func(t): return t["id"] == chosen_team):
-		var open:= team_list.filter(func(t): return not t["entered"])
+		var open:= team_list.filter(func(t): return not t["entered"] or Net.is_beta())
 		chosen_team = open[0]["id"] if not open.is_empty() else (team_list[0]["id"] if not team_list.is_empty() else "")
 		chosen_relics = []
 	var board:= _board(Color("#e9dcc0"))
@@ -596,7 +598,7 @@ func _team_list(board: Panel, list: Array, top: float, for_page: String) -> void
 func _team_row(team_view: Dictionary, picked: bool, for_page: String, scroll: ScrollContainer) -> Control:
 	var w:= 866.0
 	var h:= 54.0
-	var used: bool = team_view["entered"] and for_page == "party"
+	var used: bool = team_view["entered"] and for_page == "party" and not Net.is_beta()
 	var row:= Button.new()
 	row.name = "TeamRow_%s" % team_view["id"]
 	row.flat = true
@@ -701,7 +703,7 @@ func _team_row(team_view: Dictionary, picked: bool, for_page: String, scroll: Sc
 func _banner(board: Panel, team_view: Dictionary, x: float, y: float, for_page: String = "party") -> void:
 	var picked: bool = team_view["id"] == (mine_team if for_page == "mine" else chosen_team)
 	# 自分の団のページでは、賭け試合に出た団も選べる（共有コードはいつでも作れる）
-	var used: bool = team_view["entered"] and for_page == "party"
+	var used: bool = team_view["entered"] and for_page == "party" and not Net.is_beta()
 	var w:= 236.0
 	var h:= 340.0
 	var color:= _team_color(team_view["origin"])

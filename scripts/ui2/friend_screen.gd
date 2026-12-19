@@ -22,6 +22,8 @@ var replaced:= false
 
 
 func _ready() -> void:
+	# 闘技場の試合から戻ったら、遠征のセーブの置き場所に戻す
+	BetFight.use_expedition_paths()
 	Music.play(self, "title")
 	theme = UI.make_theme()
 	hover_sound = UI.make_hover_sound()

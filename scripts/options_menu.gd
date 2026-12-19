@@ -445,6 +445,20 @@ static func open_classic(host: Control, hover_sound: AudioStreamPlayer, on_close
 		Settings.save()
 		SceneSwap.go(host.get_tree(), UI.TITLE_SCENE))
 	box.add_child(title_button)
+	# 新しい画面：遠征の途中でも酒場（闘技場）へ行ける。遠征はここでセーブして、酒場の「遠征の続きへ」で戻る
+	var scene_file: String = String(host.get_tree().current_scene.scene_file_path) if host.get_tree().current_scene != null else ""
+	var phase:= "camp" if scene_file == UI.CAMP_SCENE else ("map" if scene_file == UI.MAP_SCENE else "")
+	if Admin.new_ui() and in_run and phase != "":
+		var tavern_button:= UI.make_button(L.t("ui.options.to_tavern"), hover_sound)
+		tavern_button.name = "ToTavern"
+		tavern_button.add_theme_font_size_override("font_size", UI.fs(16))
+		tavern_button.tooltip_text = L.t("ui.options.to_tavern_tip")
+		tavern_button.pressed.connect(func():
+			Settings.save()
+			SaveGame.save(phase)
+			SceneSwap.go(host.get_tree(), UI2.TAVERN_SCENE))
+		box.add_child(tavern_button)
+		box.move_child(tavern_button, title_button.get_index())
 	title_button.visible = in_run
 	title_gap.visible = in_run
 	title_line.visible = in_run

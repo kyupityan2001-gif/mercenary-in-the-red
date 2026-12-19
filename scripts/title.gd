@@ -179,7 +179,8 @@ func _on_intro_pressed() -> Control:
 
 
 func _on_start_pressed() -> void:
-	if SaveGame.exists() and not start_confirmed:
+	# 新しい画面では、遠征の途中でも酒場に入れる（遠征のセーブは消さない。酒場の「遠征の続きへ」で戻れる）
+	if SaveGame.exists() and not start_confirmed and not Admin.new_ui():
 		start_confirmed = true
 		start_button.text = L.t("ui.title.start_confirm")
 		return

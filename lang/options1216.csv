@@ -445,3 +445,6 @@ camp.cargo.camp_price,"野営の値（町の60%）で売る","Sell at the camp p
 battle.intent.winding_n,"{n}で崩れる","Break: {n}"
 map_pin.msg.route_peek,"そこまでの道順を光らせた。2回続けて押すとピン留め","Route highlighted. Double-tap to pin"
 card.rg_hamstring.name,"足を刺す","Hamstring"
+ui2.tavern.continue_expedition,"遠征の続きへ","Resume expedition"
+ui.options.to_tavern,"酒場へ（遠征はあとで続きから）","To the tavern (resume the expedition later)"
+ui.options.to_tavern_tip,"遠征をここでセーブして酒場へ行く。闘技場で戦っても遠征は消えない。酒場の「遠征の続きへ」で戻れる","Saves the expedition here and goes to the tavern. The arena won't erase it; use Resume expedition to come back"

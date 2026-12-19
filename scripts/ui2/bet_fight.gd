@@ -12,7 +12,34 @@ const Battle:= preload("res://scripts/battle.gd")
 static var wake_guard:= {}
 
 
+# ---------------------------------------------------------------- 遠征と闘技場のデータを分ける
+# 闘技場の試合のあいだだけ、途中セーブと戦闘の手の記録を闘技場用のファイルに切り替える。
+# こうしておけば、遠征の途中で闘技場に入っても、遠征のセーブは消えない（あとで「遠征の続きへ」で戻れる）
+static var arena_paths:= false
+static var _kept_paths:= {}
+
+
+static func use_arena_paths() -> void:
+	if arena_paths:
+		return
+	_kept_paths = { "save": SaveGame.path, "seed": BattleSeed.path, "moves": BattleSeed.moves_path }
+	SaveGame.path = String(_kept_paths["save"]).get_basename() + "_arena.dat"
+	BattleSeed.path = String(_kept_paths["seed"]).get_basename() + "_arena.dat"
+	BattleSeed.moves_path = String(_kept_paths["moves"]).get_basename() + "_arena.dat"
+	arena_paths = true
+
+
+static func use_expedition_paths() -> void:
+	if not arena_paths:
+		return
+	SaveGame.path = String(_kept_paths.get("save", SaveGame.path))
+	BattleSeed.path = String(_kept_paths.get("seed", BattleSeed.path))
+	BattleSeed.moves_path = String(_kept_paths.get("moves", BattleSeed.moves_path))
+	arena_paths = false
+
+
 static func start(opp: Dictionary, tree: SceneTree) -> bool:
+	use_arena_paths()
 	var team_view:= BetData.team(String(BetData.run().get("team", "")))
 	# 相手は、仮の対戦相手の団（山札・手札を持つゴースト）。前の「遠征の敵の型」の相手は使わない
 	var theirs:= BetData.offer_team(String(opp.get("mock_id", "")))
@@ -110,6 +137,7 @@ static func end_live() -> void:
 # 友人戦：友人の団（団の写しコードから読んだもの）と戦う。相手は山札・手札を持つゴースト（GhostDeck）。
 # HP は両方とも満タンから。金も名声も動かない。
 static func start_friend(mine: Dictionary, theirs: Dictionary, tree: SceneTree) -> bool:
+	use_arena_paths()
 	var foes:= FriendData.mirror_members(theirs)
 	if mine.get("members", []).is_empty() or foes.is_empty():
 		return false

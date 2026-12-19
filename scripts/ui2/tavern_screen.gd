@@ -11,7 +11,25 @@ var lotte: TextureRect
 var admin_note: Label
 
 
+func _continue_expedition() -> void:
+	Sfx.play("choice")
+	match SaveGame.load_game():
+		"camp":
+			SceneSwap.go(get_tree(), UI.CAMP_SCENE)
+		"map":
+			SceneSwap.go(get_tree(), UI.MAP_SCENE)
+		"event":
+			Run.preview_event = false
+			SceneSwap.go(get_tree(), UI.EVENT_SCENE)
+		"battle":
+			SceneSwap.go(get_tree(), UI.BATTLE_SCENE)
+		_:
+			SceneSwap.go(get_tree(), UI2.ORIGIN_SCENE)
+
+
 func _ready() -> void:
+	# 闘技場の試合から戻ったら、遠征のセーブの置き場所に戻す
+	BetFight.use_expedition_paths()
 	Music.play(self, "title")
 	theme = UI.make_theme()
 	hover_sound = UI.make_hover_sound()
@@ -198,7 +216,11 @@ func _build_menu(stage: Control) -> void:
 	var head1:= UI2.label(L.t("ui2.tavern.group_desk"), 14, UI2.GOLD_TEXT)
 	head1.text = "◆ " + head1.text
 	UI2.add(stage, head1, x, y + 2, w, 24)
-	_menu_button(stage, "Expedition", L.t("ui2.tavern.expedition"), x, y + 38, w, 52, false, _go.bind(UI2.ORIGIN_SCENE))
+	# 遠征の途中なら「遠征の続きへ」（途中のセーブから戻る）。闘技場に寄っても遠征は消えない
+	if SaveGame.exists():
+		_menu_button(stage, "Expedition", L.t("ui2.tavern.continue_expedition"), x, y + 38, w, 52, false, _continue_expedition)
+	else:
+		_menu_button(stage, "Expedition", L.t("ui2.tavern.expedition"), x, y + 38, w, 52, false, _go.bind(UI2.ORIGIN_SCENE))
 	_menu_button(stage, "Hire", L.t("ui2.tavern.recruit"), x, y + 96, w, 48, false, func(): _first_time("hire", func(): RecruitUI.open(self, "menu")))
 	var head2:= UI2.label("◆ " + L.t("ui2.tavern.group_rooms"), 14, UI2.GOLD_TEXT)
 	UI2.add(stage, head2, x, y + 156, w, 24)
