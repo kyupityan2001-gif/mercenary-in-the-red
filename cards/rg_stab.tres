@@ -6,4 +6,4 @@
 script = ExtResource("1")
 card_name = "刺す"
 cost = 1
-damage = 5
+damage = 6
