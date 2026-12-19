@@ -573,9 +573,12 @@ static func finish_serpent(summary: Dictionary) -> PackedStringArray:
 	if not base.is_empty():
 		base["serpent"] = { "gates": summary.get("gates", []), "slain": slain, "place": summary.get("place", ""), "place_at": WorldMap.place_at(),
 			"mirror": summary.get("mirror", ""), "fallen": new_fallen }
-		# 4枚目の地図を終えたときの団（闘技場に出す団は、この顔ぶれ・仕込み・備品になる）
-		if not Array(summary.get("survivors", [])).is_empty():
-			base["serpent"]["survivors"] = summary["survivors"]
+		# 闘技場に出す団：蛇に挑んだ時点の顔ぶれ（勝っても負けても）。蛇まで行かずに終わったら、4枚目を終えたときの生き残り
+		var late_team: Array = Array(summary.get("serpent_party", []))
+		if late_team.is_empty():
+			late_team = Array(summary.get("survivors", []))
+		if not late_team.is_empty():
+			base["serpent"]["survivors"] = late_team
 			base["serpent"]["supplies"] = Array(summary.get("supplies", [])).duplicate()
 
 		if summary.get("deeds") is Array:

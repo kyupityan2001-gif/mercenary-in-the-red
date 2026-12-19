@@ -1120,6 +1120,11 @@ func _ready() -> void:
 	var serpent_seen: bool = Records.boss_intro_seen("gate_serpent")
 	if contract.get("gate", "") == "serpent" and not contract.get("belly", false):
 		_add_serpent_stage()
+		# 蛇に挑んだ時点の団（勝っても負けても、闘技場に出す団はこの顔ぶれ）
+		serpent_party = []
+		for merc in party:
+			if not merc.escort:
+				serpent_party.append(_member_entry(merc))
 
 	if contract.get("belly", false):
 		_enter_belly.call_deferred(true)
@@ -15749,14 +15754,20 @@ func _show_fame() -> void:
 
 
 
+var serpent_party: Array = []
+
+
+func _member_entry(merc: Merc) -> Dictionary:
+	return {
+		"name": merc.called(), "job": merc.job_name, "tier": merc.tier, "path": Paths.path_name(merc.path),
+		"survived": merc.battles_survived, "line": merc.line(), "about": merc.about(), "epithet": merc.epithet,
+		"path_id": merc.path, "type_id": merc.type_id, "pack": SaveGame.pack_merc(merc) }
+
+
 func _run_summary(cleared: bool) -> Dictionary:
 	var survivors:= []
 	for merc in _crew():
-		survivors.append({
-			"name": merc.called(), "job": merc.job_name, "tier": merc.tier, "path": Paths.path_name(merc.path),
-			"survived": merc.battles_survived, "line": merc.line(), "about": merc.about(), "epithet": merc.epithet,
-
-			"path_id": merc.path, "type_id": merc.type_id, "pack": SaveGame.pack_merc(merc) })
+		survivors.append(_member_entry(merc))
 
 	var fallen_list:= []
 	for entry in Run.fallen_log:
@@ -15773,7 +15784,7 @@ func _run_summary(cleared: bool) -> Dictionary:
 		"ever_debt": Run.ever_debt,
 
 		"place": WorldMap.place_text() if not Run.map.is_empty() else "",
-		"survivors": survivors, "fallen": fallen_list,
+		"survivors": survivors, "fallen": fallen_list, "serpent_party": serpent_party.duplicate(true),
 		"vows": Run.vows.duplicate(), "broken_vows": Run.broken_vows.duplicate(), "helps": Run.helps.duplicate(), "hidden": Run.hidden_facts(),
 		"journey": journey_entries(),
 
