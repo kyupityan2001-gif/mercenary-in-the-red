@@ -6972,6 +6972,7 @@ func _echo_card(card: CardData, user: Merc, target: Enemy, ally: Merc, factor: f
 	echoing = true
 	damage_factor = factor
 	block_factor = factor
+	var choke_before:= remake_choke.size()
 
 	present_delay = _second_action_delay()
 	play_card(hand.size() - 1, target, ally)
@@ -6979,6 +6980,9 @@ func _echo_card(card: CardData, user: Merc, target: Enemy, ally: Merc, factor: f
 	echoing = false
 	damage_factor = 1.0
 	block_factor = 1.0
+	# 2度目で付いた絞め上げる毒も、1度目と同じく次のカードから効く（2度目のあとは「使ったあと」の処理が無いので、ここで印を外す）
+	for i in range(choke_before, remake_choke.size()):
+		remake_choke[i]["fresh"] = false
 
 	hand.erase(copy)
 	discard_pile.erase(copy)
