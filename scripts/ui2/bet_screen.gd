@@ -343,7 +343,7 @@ func _open_rules() -> void:
 	sheet.mouse_filter = Control.MOUSE_FILTER_STOP
 	UI2.plaque(sheet, L.t("ui2.bet.rules_title"), 440, 16, 300, 36, 18)
 	var args:= { "fee": BetData.cfg("entry_fee", 100), "loss": BetData.cfg("loss_cap", 3), "win": BetData.cfg("win_cap", 12),
-		"hp": BetFight.hp_mult(), "foe": BetFight.foe_hp_mult(), "relics": BetData.cfg("relic_max", 3), "turns": BetFight.turn_limit() }
+		"hp": BetFight.hp_mult(), "foe": BetFight.foe_hp_mult(), "foe_armor": BetFight.foe_armor_mult(), "relics": BetData.cfg("relic_max", 3), "turns": BetFight.turn_limit() }
 	var list:= VBoxContainer.new()
 	list.add_theme_constant_override("separation", 8)
 	for i in RULE_COUNT:

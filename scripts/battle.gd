@@ -232,7 +232,7 @@ var rest_lines: PackedStringArray = []
 
 var enemies: Array[Enemy] = []
 # 1つの番に増やせるエナジーは MAX_EXTRA_ENERGY まで（番の始めの基本のエナジーと、人数の編成のぶんは数えない）
-const MAX_EXTRA_ENERGY:= 5
+const MAX_EXTRA_ENERGY:= 3
 var extra_energy_turn:= 0
 var energy_capped:= false
 var energy: int = MAX_ENERGY:
@@ -3031,7 +3031,7 @@ func _start_player_turn() -> void:
 
 
 # 1つの番の追加ドローは MAX_EXTRA_DRAW 枚まで（基本の手札と人数の編成の1枚は数えない。作られて手札に加わる札も数えない）
-const MAX_EXTRA_DRAW:= 8
+const MAX_EXTRA_DRAW:= 5
 var extra_draws_turn:= 0
 var extra_draw_capped:= false
 
