@@ -68,11 +68,27 @@ static func _load(path: String) -> Dictionary:
 			continue
 		# 画像の写しがある団は、札の並びと仕込みを画像の通りに
 		ImageTeams.apply(id, merc)
+		# 仮の対戦相手は、全員★5・装備も仕込みもそろえた本気の団にする（bet.mock_full_power）
+		if bool(BetData.cfg("mock_full_power", true)):
+			empower(merc, rng)
 		lines.append(merc.line())
 		var member:= { "name": merc.called(), "type_id": merc.type_id, "tier": merc.tier, "pack": SaveGame.pack_merc(merc) }
 		if ImageTeams.has_team(id) or _fixed(one):
 			member["fit_fixed"] = true
 		members.append(member)
+	# 本気の団は5人そろえる（足りない分は、団にいる系統から★5の傭兵を足す）
+	if bool(BetData.cfg("mock_full_power", true)) and not members.is_empty():
+		var taken: Array = members.map(func(m): return String(m.get("name", "")))
+		var tries:= 0
+		while members.size() < 5 and tries < 20:
+			tries += 1
+			var extra:= MercTypes.make_recruit(taken)
+			if extra == null:
+				continue
+			taken.append(extra.display_name)
+			empower(extra, rng)
+			lines.append(extra.line())
+			members.append({ "name": extra.called(), "type_id": extra.type_id, "tier": extra.tier, "pack": SaveGame.pack_merc(extra) })
 	var strength_text:= String(raw.get("strength", "ふつう"))
 	var strength:= "even"
 	for key in STRENGTH:
@@ -86,7 +102,7 @@ static func _load(path: String) -> Dictionary:
 	return {
 		"id": id, "name": String(raw.get("team_name", id)), "owner": String(raw.get("owner", "")), "hitokoto": String(raw.get("line", "")),
 		"origin": origin, "difficulty": int(raw.get("difficulty", 0)) if raw.get("difficulty") != null else 0,
-		"strength": strength, "champion": strength_text.contains("とてもつよい"),
+		"strength": "strong" if bool(BetData.cfg("mock_full_power", true)) else strength, "champion": strength_text.contains("とてもつよい"),
 		# 稼いだ額（賭け試合の相手の格は、これと自分の稼ぎで決まる）。書いてなければ、強さから決まった額
 		"earned": int(raw.get("earned", { "weak": 300, "slightly_weak": 750, "even": 1500, "slightly_strong": 2600, "strong": 4000 }.get(strength, 1500) + absi(hash(id)) % 450)),
 		"members": members, "relics": BetData.pick_relics(id, supplies) if not supplies.is_empty() else _relics(id, lines, rng),
@@ -208,6 +224,59 @@ static func _random_cards(merc: Merc, rng: RandomNumberGenerator) -> void:
 	merc.refresh_cards()
 	merc.max_hp = merc.type_max_hp() + merc.bonus_max_hp
 	merc.hp = merc.max_hp
+
+
+# 仮の対戦相手を、遠征を最後まで戦い抜いた団と同じくらいにする：
+# ★5まで上げ、★に見合う札・効果・技をそろえ、空いた装備を名品で埋め、全部の札に上質以上の仕込みを付ける
+static func empower(merc: Merc, rng: RandomNumberGenerator) -> void:
+	if merc.path == "":
+		merc.path = merc.effective_path()
+	var guard:= 0
+	while merc.next_type() != "" and guard < 6:
+		merc._apply_type(merc.next_type())
+		guard += 1
+	merc.refresh_cards()
+	var path_id:= merc.effective_path()
+	if Paths.PATHS.has(path_id):
+		# ★に見合う数の札（足りない分だけ足す）
+		var offer: Array = Paths.ordered_cards(path_id).filter(func(one): return ResourceLoader.exists(Paths.card_path(one)) and one not in merc.picked_cards)
+		var due:= Paths.cards_due(merc.tier)
+		while merc.picked_cards.size() < due and not offer.is_empty():
+			merc.picked_cards.append(offer.pop_at(rng.randi_range(0, offer.size() - 1)))
+		# ★に見合う数の道の効果
+		var perk_offer: Array = Array(Paths.info(path_id).get("perks", [])).filter(func(one): return one not in merc.perks)
+		while merc.perks.size() < Paths.perks_due(merc.tier) and not perk_offer.is_empty():
+			merc.perks.append(perk_offer.pop_at(rng.randi_range(0, perk_offer.size() - 1)))
+	if merc.technique == "" and merc.tier >= Techniques.FIRST_TIER:
+		var techs: Array = Techniques.for_line(merc.line())
+		if not techs.is_empty():
+			merc.technique = techs[rng.randi_range(0, techs.size() - 1)]
+	# 空いた装備は名品で埋める（持てる物だけ）
+	for slot in [Equipment.WEAPON, Equipment.ARMOR]:
+		if merc.slot_item(slot) != "":
+			continue
+		for attempt in 12:
+			seed(rng.randi())
+			var gear_id:= Equipment.roll_graded(Grades.RARE, slot, merc.line() if slot == Equipment.WEAPON else "")
+			if gear_id != "" and Equipment.ITEMS.has(gear_id) and merc.can_wear(gear_id):
+				merc.equip(gear_id)
+				break
+	merc.refresh_cards()
+	# 全部の札に、上質以上の仕込み（付けられる物から乱数で）
+	var pool: Array = Fittings.FITTINGS.keys().filter(func(one): return Fittings.grade_of(one) in [Fittings.FINE, Fittings.RARE, Fittings.MASTER] and not Fittings.is_junk(one))
+	for card_path in merc.cards:
+		var key:= Fittings.key_of(card_path)
+		if merc.fittings.has(key):
+			continue
+		var card: CardData = load(card_path) as CardData
+		if card == null:
+			continue
+		var fits: Array = pool.filter(func(one): return Fittings.blocked_reason(one, card, []) == "" and Fittings.merc_blocked_reason(one, merc) == "")
+		if not fits.is_empty():
+			merc.fittings[key] = fits[rng.randi_range(0, fits.size() - 1)]
+	merc.max_hp = merc.type_max_hp() + merc.bonus_max_hp
+	merc.hp = merc.max_hp
+	merc.armor = merc.max_armor()
 
 
 # 仕込みがデータで決まっている傭兵（自動の仕込みを付けない）

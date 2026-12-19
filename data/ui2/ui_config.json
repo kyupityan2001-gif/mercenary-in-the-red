@@ -84,6 +84,8 @@
   "bet": {
     "entry_fee": 500,
     "hide_intent_owner": true,
+    "mock_full_power": true,
+    "_mock_full_power_note": "仮の対戦相手（mock_teams）を、全員★5・装備と仕込みをそろえた団にする",
     "_hide_intent_owner_note": "相手の団の予告は、使う札（中身）は全部見せるが、誰が使うか・誰を狙うか・自分の誰がどうなるかは伏せる",
     "win_cap": 12,
     "_rank_band_note": "相手の格は、相手の稼いだ額と自分の今回の稼ぎの差で決まる。幅＝自分の稼ぎの rank_band_percent%（少なくとも rank_band_min 金）。差が幅以上で格上／格下、幅の1/3を超えればやや格上／やや格下",
