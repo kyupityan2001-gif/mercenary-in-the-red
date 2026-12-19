@@ -211,6 +211,12 @@ static func _random_cards(merc: Merc, rng: RandomNumberGenerator) -> void:
 		var offer: Array = Paths.ordered_cards(path_id).filter(func(id): return ResourceLoader.exists(Paths.card_path(id)))
 		var due:= mini(Paths.cards_due(merc.tier), offer.size())
 		merc.picked_cards = []
+		# 全体攻撃の札があれば先に取る
+		for one in offer.duplicate():
+			var aoe: CardData = load(Paths.card_path(one)) as CardData
+			if merc.picked_cards.size() < due and aoe != null and aoe.damage > 0 and aoe.target_all:
+				merc.picked_cards.append(one)
+				offer.erase(one)
 		while merc.picked_cards.size() < due and not offer.is_empty():
 			merc.picked_cards.append(offer.pop_at(rng.randi_range(0, offer.size() - 1)))
 		if merc.perks.is_empty():
@@ -241,6 +247,12 @@ static func empower(merc: Merc, rng: RandomNumberGenerator) -> void:
 		# ★に見合う数の札（足りない分だけ足す）
 		var offer: Array = Paths.ordered_cards(path_id).filter(func(one): return ResourceLoader.exists(Paths.card_path(one)) and one not in merc.picked_cards)
 		var due:= Paths.cards_due(merc.tier)
+		# 全体攻撃の札があれば先に取る
+		for one in offer.duplicate():
+			var aoe: CardData = load(Paths.card_path(one)) as CardData
+			if merc.picked_cards.size() < due and aoe != null and aoe.damage > 0 and aoe.target_all:
+				merc.picked_cards.append(one)
+				offer.erase(one)
 		while merc.picked_cards.size() < due and not offer.is_empty():
 			merc.picked_cards.append(offer.pop_at(rng.randi_range(0, offer.size() - 1)))
 		# ★に見合う数の道の効果
@@ -262,7 +274,26 @@ static func empower(merc: Merc, rng: RandomNumberGenerator) -> void:
 				merc.equip(gear_id)
 				break
 	merc.refresh_cards()
-	# 全部の札に、上質以上の仕込み（付けられる物から乱数で）
+	# 攻撃の札：いちばん大きい攻撃 2枚は火薬袋で全体攻撃に。ほかの攻撃（もとから全体攻撃の札も）は、攻撃を強くする仕込み
+	var attacks: Array = []
+	for card_path in merc.cards:
+		var card: CardData = load(card_path) as CardData
+		if card != null and card.damage > 0 and not merc.fittings.has(Fittings.key_of(card_path)):
+			attacks.append(card_path)
+	attacks.sort_custom(func(a, b): return _hit_size(load(a)) > _hit_size(load(b)))
+	var wide_left:= 2
+	for card_path in attacks:
+		var card: CardData = load(card_path) as CardData
+		var key:= Fittings.key_of(card_path)
+		if wide_left > 0 and Fittings.blocked_reason("powder_pouch", card, []) == "" and Fittings.merc_blocked_reason("powder_pouch", merc) == "":
+			merc.fittings[key] = "powder_pouch"
+			wide_left -= 1
+			continue
+		for one in ATTACK_FITS:
+			if Fittings.blocked_reason(one, card, []) == "" and Fittings.merc_blocked_reason(one, merc) == "":
+				merc.fittings[key] = one
+				break
+	# のこりの札に、上質以上の仕込み（付けられる物から乱数で）
 	var pool: Array = Fittings.FITTINGS.keys().filter(func(one): return Fittings.grade_of(one) in [Fittings.FINE, Fittings.RARE, Fittings.MASTER] and not Fittings.is_junk(one))
 	for card_path in merc.cards:
 		var key:= Fittings.key_of(card_path)
@@ -277,6 +308,14 @@ static func empower(merc: Merc, rng: RandomNumberGenerator) -> void:
 	merc.max_hp = merc.type_max_hp() + merc.bonus_max_hp
 	merc.hp = merc.max_hp
 	merc.armor = merc.max_armor()
+
+
+# 攻撃の札に付ける仕込み（先にあるほど優先）：1.5倍・回数＋1・ダメージ＋4・回数＋1・ダメージ＋3・もう1発
+const ATTACK_FITS:= ["orc_warpaint", "eagle_feather", "iron_core", "fang", "rough_grit", "twin_head"]
+
+
+static func _hit_size(card: CardData) -> int:
+	return 0 if card == null else card.damage * maxi(card.hits, 1) * (2 if card.target_all else 1)
 
 
 # 仕込みがデータで決まっている傭兵（自動の仕込みを付けない）
