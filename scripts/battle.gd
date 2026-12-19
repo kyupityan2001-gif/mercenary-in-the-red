@@ -8524,6 +8524,8 @@ func end_turn() -> void:
 				enemy.block = 0
 				ghost_block_reset.append(enemy)
 	var ghost_turns_done:= {}
+	# 賭け試合・友人戦：気絶した相手の者は、この番の札を1枚も使わない
+	var ghost_stunned:= {}
 
 	for enemy in acting_order:
 
@@ -8549,6 +8551,26 @@ func end_turn() -> void:
 			round_base = int(ghost_turns_done.get(enemy, 0))
 			ghost_turns_done[enemy] = round_base + 1
 			if round_base >= maxi(enemy.pattern.size(), 1):
+				continue
+			if ghost_stunned.has(enemy):
+				if ghost_cards != null:
+					await ghost_cards.reveal(enemy)
+				continue
+			if round_base == 0 and (enemy.pinned or enemy.asleep):
+				ghost_stunned[enemy] = true
+				if ghost_cards != null:
+					ghost_cards.sync()
+					await ghost_cards.reveal(enemy)
+				var skip_before:= _snap()
+				await _enemy_turn(enemy, false)
+				var skip_text: String = enemy_skip_notes.get(enemy, L.t("battle.skip.pinned"))
+				enemy_skip_notes.erase(enemy)
+				_log_changes("%s: %s" % [enemy.display_name, skip_text], skip_before)
+				_resolve_deaths()
+				_refresh_ui()
+				if battle_over:
+					return
+				await _pause(enemies.size() >= QUICK_TURN_ENEMIES)
 				continue
 		elif contract.has("bet2"):
 			# 賭け試合・友人戦で、山札を持たない敵が動いた（前の「1人1つの行動」のAI。起きてはいけない）

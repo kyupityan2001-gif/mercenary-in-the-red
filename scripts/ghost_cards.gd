@@ -493,7 +493,7 @@ func _name_line(enemy: Object) -> Control:
 # 予告が消えた（怯み・倒れたなど）札は、名札に線を引いて暗くする
 func sync() -> void:
 	for enemy in tags.keys():
-		var gone: bool = enemy.is_dead() or enemy.flinched or ("asleep" in enemy and enemy.asleep)
+		var gone: bool = enemy.is_dead() or enemy.flinched or ("asleep" in enemy and enemy.asleep) or ("pinned" in enemy and enemy.pinned)
 		for tag in tags[enemy]:
 			# 消えた名札（配り直しの途中など）は飛ばす
 			if is_instance_valid(tag):
