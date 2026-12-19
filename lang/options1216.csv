@@ -444,3 +444,4 @@ camp.cargo.note_sell,"売るだけの品と地金。ここで売ると野営の�
 camp.cargo.camp_price,"野営の値（町の60%）で売る","Sell at the camp price (60% of town)"
 battle.intent.winding_n,"{n}で崩れる","Break: {n}"
 map_pin.msg.route_peek,"そこまでの道順を光らせた。2回続けて押すとピン留め","Route highlighted. Double-tap to pin"
+card.rg_hamstring.name,"足を刺す","Hamstring"
