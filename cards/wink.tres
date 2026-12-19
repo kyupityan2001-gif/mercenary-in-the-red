@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("1")
 card_name = "目配せ"
-cost = 0
+cost = 1
 draw = 2
