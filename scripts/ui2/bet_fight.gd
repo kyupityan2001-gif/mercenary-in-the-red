@@ -76,6 +76,14 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 		party.append(merc)
 	Battle.party = party
 	BetData.run()["fighting"] = fighting
+	# 前の試合で装備の技を使った傭兵は、この試合ではその技を使えない（bet.skill_cooldown）
+	var skill_cd: Array = []
+	var cd: Dictionary = BetData.run().get("skill_cd", {})
+	if BetData.cfg("skill_cooldown", true) and int(cd.get("fight", -1)) == BetData.run().get("results", []).size():
+		for one in cd.get("used", []):
+			var at:= fighting.find(int(one[0]))
+			if at >= 0:
+				skill_cd.append([at, String(one[1])])
 	# 挑戦の中の前の試合までの戦いの記録を引き継ぐ（最後の「詳しい結果」で、挑戦ぜんぶの成績を見せる）
 	if BetData.run().get("tally") is Dictionary:
 		Run.tally = Dictionary(BetData.run()["tally"]).duplicate(true)
@@ -91,7 +99,7 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 		"skulls": Contracts.NORMAL, "reward": 0, "merit": 0, "weapons": {}, "drops": {}, "mirror": foes,
 		"bet2": { "pay": int(opp.get("pay", 0)), "hp_mult": foe_hp_mult(), "armor_mult": foe_armor_mult(), "wins": BetData.wins(), "fight": BetData.run().get("results", []).size() + 1,
 			"team": String(opp.get("team", "")), "mock_id": String(theirs["id"]), "foe_supplies": Array(theirs.get("relics", [])).duplicate(),
-			"my_hardship": int(team_view["difficulty"]), "foe_hardship": int(theirs.get("difficulty", 0)) } }
+			"my_hardship": int(team_view["difficulty"]), "foe_hardship": int(theirs.get("difficulty", 0)), "skill_cd": skill_cd } }
 	Run.camp_state = {}
 	Run.place = "battle"
 	BetData.run()["phase"] = "arena"
@@ -318,6 +326,7 @@ static func finish(battle: Node, won: bool, info: Dictionary) -> void:
 		_log_fight(battle, won, info)
 		# 休んだ傭兵がいたときは、団の顔ぶれの順に戻す（休んだ傭兵は前のまま）
 		var fighting: Array = BetData.run().get("fighting", [])
+		_note_skills_used(battle, fighting)
 		if not fighting.is_empty() and fighting.size() == states.size():
 			var full: Array = []
 			var old: Dictionary = BetData.run().get("hp", {})
@@ -385,6 +394,22 @@ static func _log_fight(battle: Node, won: bool, info: Dictionary) -> void:
 	# 挑戦の最後に「詳しい結果」（遠征の終わりと同じ画面）を出すため、戦いの記録と遊んだ時間を残しておく
 	BetData.run()["tally"] = Run.tally.duplicate(true)
 	BetData.run()["play_seconds"] = float(Run.play_seconds)
+
+
+# この試合で装備の技を使った傭兵（団の顔ぶれの番号と、技の場所）を残す。次の試合では使えない
+static func _note_skills_used(battle: Node, fighting: Array) -> void:
+	var used: Array = []
+	# 試合の始めから使えなかった技（前の試合で使ったもの）は、使ったうちに数えない
+	var blocked: Array = Dictionary(Run.contract.get("bet2", {})).get("skill_cd", []).map(func(one): return "%d:%s" % [int(one[0]), String(one[1])])
+	for k in battle.start_order.size():
+		var member: int = int(fighting[k]) if k < fighting.size() else k
+		var merc: Merc = battle.start_order[k]
+		if merc in battle.used_skills and not blocked.has("%d:%s" % [k, Equipment.WEAPON]):
+			used.append([member, Equipment.WEAPON])
+		if merc in battle.used_armor_skills and not blocked.has("%d:%s" % [k, Equipment.ARMOR]):
+			used.append([member, Equipment.ARMOR])
+	# 「fight」は、この試合の番号（結果を記録する前の試合数 ＋ 1）
+	BetData.run()["skill_cd"] = { "fight": BetData.run().get("results", []).size() + 1, "used": used }
 
 
 # 結果を記録して、受付嬢の台詞を用意する

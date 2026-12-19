@@ -772,6 +772,11 @@ func _ready() -> void:
 	for merc in party:
 		merc.barrel = {}
 		merc.traps = []
+	# 闘技場：前の試合で使った装備の技は、この試合では使えない（次の次の試合からまた使える）
+	for one in Dictionary(Run.contract.get("bet2", {})).get("skill_cd", []):
+		var at:= int(one[0])
+		if at >= 0 and at < party.size():
+			_mark_skill_used(party[at], String(one[1]))
 
 	if Run.contract.get("duel", false) and encounter.is_empty() and not party.is_empty():
 		mercs = [party[clampi(Run.duelist, 0, party.size() - 1)]]
