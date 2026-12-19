@@ -1444,7 +1444,8 @@ func _build_opponent() -> void:
 		var poster_data:= { "team": opp.get("team", ""), "owner": opp.get("owner", ""), "hitokoto": opp.get("hitokoto", ""),
 			"difficulty": opp.get("difficulty", 0), "strength": opp.get("strength", "even"), "keys": keys, "pay": opp.get("pay", 0), "rank": opp.get("rank_badge", ""),
 			"earned": opp.get("earned", 0) }
-		var poster:= _poster(board, poster_data, 30 + i * 296, 58, 262, 370, [-3.0, 1.5, -1.5][i % 3], i == chosen_offer, false)
+		var left:= 30.0 + maxf(888.0 - 296.0 * opps.size(), 0.0) / 2.0
+		var poster:= _poster(board, poster_data, left + i * 296, 58, 262, 370, [-2.5, 2.0, -1.5][i % 3], i == chosen_offer, false)
 		UI2.hit_area(poster, 0, 0, 262, 370, func():
 			if chosen_offer != i:
 				Sfx.play("flip")
@@ -1453,6 +1454,8 @@ func _build_opponent() -> void:
 	var opp_now: Dictionary = opps[chosen_offer]
 	var word:= L.t("ui2.bet.word_" + String(opp_now.get("strength", "even")))
 	var line:= said if said != "" else L.t("ui2.bet.line_opp", { "team": opp_now.get("team", ""), "word": word, "pay": opp_now.get("pay", 0) })
+	if said == "" and BetData.run().get("results", []).is_empty():
+		line = L.t("ui2.bet.line_cheer_first") + "\n" + line
 	said = ""
 	_receptionist_and_line(line)
 	_record_band()

@@ -500,23 +500,25 @@ static func finished() -> bool:
 	return wins() >= int(cfg("win_cap", 12)) or losses() >= int(cfg("loss_cap", 3))
 
 
-# 次の相手の候補（仮の相手から3つ）。節目の試合では「ふつう」より弱い相手を出さない。
-# 張り紙の配当は、この試合に勝ったときの額（payout）。
-const WEAKER:= ["weak", "slightly_weak"]
+# 次の相手の候補（自分に近い2団）。張り紙の配当は、この試合に勝ったときの額（payout）で、相手によらず同じ。
 
 
 static func opponents() -> Array:
 	var all: Array = mock_offers()
-	var next_fight: int = run().get("results", []).size() + 1
-	var milestone: bool = next_fight in cfg("milestone_only_even_or_stronger", [])
 	var shown: Array = []
+	var top:= -1
+	var low:= -1
+	for one in all:
+		var e:= int((one as Dictionary).get("earned", 0))
+		top = e if top < 0 else maxi(top, e)
+		low = e if low < 0 else mini(low, e)
 	for one in all:
 		var opp: Dictionary = (one as Dictionary).duplicate(true)
-		if milestone and String(opp.get("strength", "")) in WEAKER:
-			opp["strength"] = "even"
-		if run().get("strong_only", false):
-			opp["strength"] = "strong"
-		opp["pay"] = BetBoons.pay_with_boons(payout(String(opp.get("strength", "even")), wins() + 1))
+		var pay:= payout("even", wins() + 1)
+		# 順位が上の団（稼いだ額が多いほう）は、配当を少しだけ高く（bet.payout.higher_rank_mult）
+		if top > low and int(opp.get("earned", 0)) == top:
+			pay = _rounded(pay * float(cfg("payout.higher_rank_mult", 1.2)))
+		opp["pay"] = BetBoons.pay_with_boons(pay)
 		shown.append(opp)
 	return shown
 
@@ -542,8 +544,8 @@ static func earned_now() -> int:
 	return int(run().get("earned", 0))
 
 
-# 三択の相手：仮の対戦相手（MockTeams、指示文 5-4）から、弱め・五分・強めを1つずつ。勝ち数と試合の数を種にする。
-# 数が足りないうちは、同じ団が何度出てもよい。王者の盾は三択には出さない（ランキング1位の仮想の相手）。
+# 相手の候補：仮の対戦相手（MockTeams）から、自分の稼ぎに近い2団。勝ち数と試合の数を種にする。
+# 王者の盾は候補に出さない（ランキング1位の仮想の相手）。
 static func mock_offers() -> Array:
 	var online:= _net_offers()
 	if not online.is_empty():
@@ -551,51 +553,49 @@ static func mock_offers() -> Array:
 	var teams: Array = MockTeams.all().filter(func(view): return not view.get("champion", false))
 	if teams.is_empty():
 		return mock().get("opponents", [])
-	var rng:= RandomNumberGenerator.new()
-	rng.seed = hash([wins(), run().get("results", []).size(), String(run().get("team", ""))])
-	var groups:= _rank_groups()
 	var offers: Array = []
-	for group in groups:
-		var pool: Array = teams.filter(func(view): return rank_against(earned_now(), int(view.get("earned", 0))) in group)
-		if pool.is_empty():
-			pool = teams
-		var view: Dictionary = pool[rng.randi_range(0, pool.size() - 1)]
-		offers.append({ "team": view["name"], "owner": view["owner"], "hitokoto": view["hitokoto"], "strength": rank_against(earned_now(), int(view.get("earned", 0))),
-			"earned": int(view.get("earned", 0)), "difficulty": view["difficulty"], "members": view["members"].map(func(m): return String(m["type_id"])), "mock_id": view["id"] })
+	for view in _nearest(teams, "mock"):
+		offers.append(_offer_of(view, false))
 	return offers
 
 
-# サーバーから取り寄せた相手の候補から、弱め・五分・強めを1つずつ（3団そろわなければ空：仮の相手に戻る）
+# サーバーから取り寄せた相手の候補から、自分の稼ぎに近い2団（2団そろわなければ空：仮の相手に戻る）
 static func _net_offers() -> Array:
 	if not Net.enabled():
 		return []
 	var teams:= Net.pool_teams()
-	if teams.size() < 3:
+	if teams.size() < 2:
 		return []
-	var mine:= earned_now()
-	var rng:= RandomNumberGenerator.new()
-	rng.seed = hash([wins(), run().get("results", []).size(), String(run().get("team", "")), "net"])
-	var groups:= _rank_groups()
 	var offers: Array = []
-	var used: Array = []
-	for group in groups:
-		var pool: Array = teams.filter(func(view): return rank_against(mine, int(view.get("earned", 0))) in group and view["id"] not in used)
-		if pool.is_empty():
-			pool = teams.filter(func(view): return view["id"] not in used)
-		if pool.is_empty():
-			pool = teams
-		var view: Dictionary = pool[rng.randi_range(0, pool.size() - 1)]
-		used.append(view["id"])
-		offers.append({ "team": view["name"], "owner": view["owner"], "hitokoto": view["hitokoto"], "strength": rank_against(mine, int(view.get("earned", 0))),
-			"earned": int(view.get("earned", 0)), "difficulty": view["difficulty"], "members": view["members"].map(func(m): return String(m["type_id"])), "mock_id": view["id"], "net": true })
+	for view in _nearest(teams, "net"):
+		offers.append(_offer_of(view, true))
 	return offers
 
 
-# 三択の格の組（ごほうび「積み増し」のあとは、3つとも格上）
-static func _rank_groups() -> Array:
-	if run().get("strong_only", false):
-		return [["strong", "slightly_strong"], ["strong", "slightly_strong"], ["strong", "slightly_strong"]]
-	return [["weak", "slightly_weak"], ["even"], ["slightly_strong", "strong"]]
+# 稼いだ額が自分に近い順に2団（同じくらいの近さなら種で並べ替える）。数が足りなければ同じ団を重ねない。
+const OFFER_COUNT:= 2
+
+
+static func _nearest(teams: Array, salt: String) -> Array:
+	var mine:= earned_now()
+	var rng:= RandomNumberGenerator.new()
+	rng.seed = hash([wins(), run().get("results", []).size(), String(run().get("team", "")), salt])
+	var keyed: Array = []
+	for view in teams:
+		keyed.append({ "view": view, "gap": absi(int(view.get("earned", 0)) - mine), "tie": rng.randi() })
+	keyed.sort_custom(func(x, y): return x["gap"] < y["gap"] or (x["gap"] == y["gap"] and x["tie"] < y["tie"]))
+	var picked: Array = []
+	for one in keyed.slice(0, OFFER_COUNT):
+		picked.append(one["view"])
+	return picked
+
+
+static func _offer_of(view: Dictionary, net: bool) -> Dictionary:
+	var offer:= { "team": view["name"], "owner": view["owner"], "hitokoto": view["hitokoto"], "strength": rank_against(earned_now(), int(view.get("earned", 0))),
+		"earned": int(view.get("earned", 0)), "difficulty": view["difficulty"], "members": view["members"].map(func(m): return String(m["type_id"])), "mock_id": view["id"] }
+	if net:
+		offer["net"] = true
+	return offer
 
 
 # 相手の団（仮の相手か、サーバーから取り寄せた団）
@@ -611,6 +611,11 @@ static func payout(strength: String, win_number: int) -> int:
 	var mult:= float(cfg("multipliers." + strength, cfg("payout.strength_mult." + strength, 1.0)))
 	var unit:= maxi(int(cfg("payout.round_to", 5)), 1)
 	var raw:= (base + step * win_number) * mult
+	return int(roundf(raw / unit)) * unit
+
+
+static func _rounded(raw: float) -> int:
+	var unit:= maxi(int(cfg("payout.round_to", 5)), 1)
 	return int(roundf(raw / unit)) * unit
 
 

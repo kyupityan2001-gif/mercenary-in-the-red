@@ -51,7 +51,7 @@ const BOONS:= {
 	"c_blood": { "kind": "change", "title": "血で払う", "target": "one_rest", "text": "{name}のHPが半分になる。残り全員 毎試合の始めに 筋力3", "half_hp": true, "rest_start": { "strength": 3 } },
 	"c_bench": { "kind": "change", "title": "控えに回す", "target": "one_rest", "text": "{name}が次の1試合に出ない。残り全員の最大HP ＋15%", "bench": true, "rest_stats": { "max_hp_percent": 15 } },
 	"c_relic": { "kind": "change", "title": "備品の取り替え", "target": "team", "text": "持っていく備品「{from}」を「{to}」に替える", "relic_swap": true },
-	"c_double": { "kind": "change", "title": "積み増し", "target": "team", "text": "次の1勝の配当が2倍。次の相手は「格上」に限る", "next_pay": 100, "strong_only": true },
+	"c_double": { "kind": "change", "title": "積み増し", "target": "team", "text": "次の1勝の配当が2倍", "next_pay": 100 },
 }
 
 const BAD_CARDS:= ["wounds", "nightmares", "burdens", "dreads"]

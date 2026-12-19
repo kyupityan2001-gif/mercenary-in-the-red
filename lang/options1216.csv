@@ -453,3 +453,6 @@ status.grit_guard.name,"踏みとどまり","Holding Fast"
 status.grit_guard.text,"古参の意地で踏みとどまった。次の自分の番が始まるまで、ダメージを受けない（闘技場・友人戦）","Held on with Veteran's Grit. Takes no damage until your next turn starts (arena and friend battles)"
 battle.log.grit_guard,"{display_name}は踏みとどまった。次の自分の番まで、ダメージを受けない","{display_name} holds fast: no damage until your next turn"
 ui2.bet.relic_forced,"この備品は必ず持っていく（外せない）","This supply must be brought (cannot be removed)"
+ui2.bet.line_cheer_first,3勝ですごい！ 7勝でめちゃくちゃすごい！ 12勝は見たことないよー！,Three wins is amazing! Seven wins is super amazing!
+ui2.bet.line_cheer_3,3勝！ すごいすごい！ ここまで来られる団、そう多くないんだよー！,"Three wins! Amazing! Not many companies get this far!"
+ui2.bet.line_cheer_7,な、7勝！？ めちゃくちゃすごいよ！ わたし、どきどきしてきた…！,"S-seven wins?! That is super amazing! My heart is pounding...!"

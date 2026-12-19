@@ -105,13 +105,13 @@
     "heal_on_forfeit": 0.0,
     "_heal_note": "試合のあとの回復（最大値に対する割合）。勝ち・降参は 0（回復なし）、負け（1敗目。2敗で終わり）は 1.0（全回復）。ごほうびの回復の上乗せ（長めの休みなど）だけは、降参以外で働く。状態異常はいつも全部消える",
     "multipliers": {
-      "weak": 0.6,
-      "slightly_weak": 0.8,
+      "weak": 1.0,
+      "slightly_weak": 1.0,
       "even": 1.0,
-      "slightly_strong": 1.25,
-      "strong": 1.5
+      "slightly_strong": 1.0,
+      "strong": 1.0
     },
-    "_multipliers_note": "相手の強さごとの配当の倍率。0.5 / 1.0 / 1.8 に変えるかもしれない",
+    "_multipliers_note": "相手の強さごとの配当の倍率。今は相手によらず同じ（すべて 1.0）",
     "turn_limit": 30,
     "_turn_limit_note": "このターン数の終わりまでに決着しなければ、挑んだ側の負け（賭け試合・友人戦）",
     "open_at_tavern_lv": 2,
@@ -188,13 +188,15 @@
       "base": 150,
       "step": 50,
       "strength_mult": {
-        "weak": 0.6,
-        "slightly_weak": 0.8,
+        "weak": 1.0,
+        "slightly_weak": 1.0,
         "even": 1.0,
-        "slightly_strong": 1.25,
-        "strong": 1.5
+        "slightly_strong": 1.0,
+        "strong": 1.0
       },
       "twelve_win_bonus": 1000,
+      "higher_rank_mult": 1.2,
+      "_higher_rank_mult_note": "相手の候補2団のうち、順位が上（稼いだ額が多い）ほうの配当の倍率",
       "round_to": 5,
       "_check": "ふつうの相手に3勝で 200+250+300=750。12勝（全部ふつう）で 5,700＋1,000"
     },

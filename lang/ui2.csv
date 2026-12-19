@@ -138,7 +138,7 @@ ui2.bet.fight_now,試合を始める,Start the fight
 ui2.bet.result_head,賭け試合の結果,Prize fight result
 ui2.bet.result_body,{w}勝{l}敗。稼ぎは {gold}金。,"{w} wins, {l} losses. Earnings: {gold} gold."
 ui2.bet.result_back,酒場へ戻る,Back to the tavern
-ui2.bet.line_result_win,お見事！ 12勝で満願よ。今夜は団長さんのおごりね。,"Splendid! Twelve wins, a full card. Drinks are on you tonight."
+ui2.bet.line_result_win,じゅ、12勝…！ 12勝する人たちなんて、わたし見たことないよ！ 今夜は団長さんのおごりね！,"Splendid! Twelve wins, a full card. Drinks are on you tonight."
 ui2.bet.line_result_end,おつかれさま。{w}勝{l}敗で、稼ぎは {gold}金 ね。,"Well fought. {w} wins, {l} losses, and {gold} gold earned."
 ui2.bet.line_won,勝ったね！ 配当の {pay}金 よ。,You won! Here is your {pay} gold payout.
 ui2.bet.line_lost,あら、負けちゃった。負けられるのは、あと {n}回 よ。,"Oh, a loss. You can lose only {n} more."

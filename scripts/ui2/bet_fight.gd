@@ -395,6 +395,8 @@ static func after_fight(won: bool, pay: int, forfeit: bool = false) -> void:
 	BetData.recover_between("win" if won else ("forfeit" if forfeit else "loss"))
 	var left:= int(BetData.cfg("loss_cap", 3)) - BetData.losses()
 	BetData.last_line = L.t("ui2.bet.line_won", { "pay": pay }) if won else L.t("ui2.bet.line_lost", { "n": maxi(left, 0) })
+	if won and BetData.wins() in [3, 7]:
+		BetData.last_line += "\n" + L.t("ui2.bet.line_cheer_%d" % BetData.wins())
 	if BetData.run().has("bonus"):
 		BetData.last_line += "\n" + L.t("ui2.bet.line_bonus", { "gold": BetData.run()["bonus"] })
 
