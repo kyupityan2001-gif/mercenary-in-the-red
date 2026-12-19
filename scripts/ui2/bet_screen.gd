@@ -108,8 +108,9 @@ func _build_lounge() -> void:
 	# サーバーとつながっているか（右上）
 	var net_mark:= UI2.label(L.t("ui2.net.checking"), 13, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT)
 	net_mark.name = "NetStatus"
-	UI2.add(stage, net_mark, 760, 30, 440, 24)
+	UI2.add(stage, net_mark, 760, 30, 270, 24)
 	_show_net_status.call_deferred(net_mark)
+	_rules_button(1046, 24, 196)
 	var choices:= [
 		["LoungeMine", L.t("ui2.lounge.mine"), L.t("ui2.lounge.mine_about"), func():
 			mine_relics = []
@@ -310,6 +311,51 @@ func _receptionist_and_line(text: String, width: float = 680.0) -> Label:
 	var line:= UI2.dialog(stage, box_x, 494, width, 100, L.t("ui2.speaker.bookie"), text, 19)
 	line.name = "BetLine"
 	return line
+
+
+# ================================================================ 闘技場のきまり（闘技場だけのルールの一覧）
+
+const RULE_COUNT:= 11
+
+
+func _rules_button(x: float, y: float, w: float) -> Button:
+	var open:= UI2.button(L.t("ui2.bet.rules_button"), "dark", 15)
+	open.name = "RulesButton"
+	open.pressed.connect(func():
+		Sfx.play("tab")
+		_open_rules())
+	UI2.add(stage, open, x, y, w, 34)
+	return open
+
+
+func _open_rules() -> void:
+	var cover:= ColorRect.new()
+	cover.name = "RulesCover"
+	cover.color = Color(0, 0, 0, 0.6)
+	cover.mouse_filter = Control.MOUSE_FILTER_STOP
+	stage.add_child(cover)
+	cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	cover.z_index = 20
+	cover.gui_input.connect(func(event):
+		if event is InputEventMouseButton and event.pressed:
+			cover.queue_free())
+	var sheet:= UI2.gold_double(cover, 200, 40, 880, 640, Color(0.1, 0.07, 0.05, 1.0))
+	sheet.mouse_filter = Control.MOUSE_FILTER_STOP
+	UI2.plaque(sheet, L.t("ui2.bet.rules_title"), 440, 16, 300, 36, 18)
+	var args:= { "fee": BetData.cfg("entry_fee", 100), "loss": BetData.cfg("loss_cap", 3), "win": BetData.cfg("win_cap", 12),
+		"hp": BetFight.hp_mult(), "foe": BetFight.foe_hp_mult(), "relics": BetData.cfg("relic_max", 3), "turns": BetFight.turn_limit() }
+	var list:= VBoxContainer.new()
+	list.add_theme_constant_override("separation", 8)
+	for i in RULE_COUNT:
+		var line:= UI2.wrap_label("・" + L.t("ui2.bet.rules.%d" % (i + 1), args), 17, UI2.CREAM, 800)
+		list.add_child(line)
+	UI2.add(sheet, list, 40, 70, 800, 500)
+	var close:= UI2.button(L.t("ui2.bet.rules_close"), "red", 17)
+	close.name = "RulesClose"
+	close.pressed.connect(func():
+		Sfx.play("tab")
+		cover.queue_free())
+	UI2.add(sheet, close, 340, 576, 200, 46)
 
 
 # 戻るボタン：どのページでも同じ場所（左下、受付嬢の絵の下の方）・同じ形。決めるボタンは右下の赤
@@ -1436,6 +1482,7 @@ func _build_opponent() -> void:
 	var board:= _board(Color("#c9a06a"))
 	_cork(board)
 	UI2.plaque(stage, L.t("ui2.bet.pick_opp"), 16 + 461, 28, 280, 34, 17)
+	_rules_button(724, 26, 196)
 	var opps:= BetData.opponents()
 	chosen_offer = clampi(chosen_offer, 0, opps.size() - 1)
 	for i in opps.size():

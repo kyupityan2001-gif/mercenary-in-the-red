@@ -2987,7 +2987,9 @@ func _start_player_turn() -> void:
 
 		draws = maxi(draws - shackle_next, 0)
 		shackle_next = 0
-		_draw_cards(mini(draws, draw_pile.size() + discard_pile.size()) if is_duel() else draws)
+		extra_draws_turn = 0
+		extra_draw_capped = false
+		_draw_cards(mini(draws, draw_pile.size() + discard_pile.size()) if is_duel() else draws, false)
 
 		if turn_number == 1:
 			_draw_innate_rest()
@@ -3004,9 +3006,24 @@ func _start_player_turn() -> void:
 	_refresh_ui()
 
 
-func _draw_cards(count: int) -> void:
+# 1つの番に、番の始めの手札のあとで引ける札は MAX_EXTRA_DRAW 枚まで（作られて手札に加わる札は数えない）
+const MAX_EXTRA_DRAW:= 10
+var extra_draws_turn:= 0
+var extra_draw_capped:= false
+
+
+func _draw_cards(count: int, extra: bool = true) -> void:
 
 	var outer: bool = hand_full_depth == 0
+	if extra and outer and count > 0:
+		var room:= maxi(MAX_EXTRA_DRAW - extra_draws_turn, 0)
+		if count > room and not extra_draw_capped:
+			extra_draw_capped = true
+			_log(L.t("battle.log.extra_draw_cap", { "n": MAX_EXTRA_DRAW }))
+		count = mini(count, room)
+		extra_draws_turn += count
+		if count <= 0:
+			return
 	if outer:
 		last_burned.clear()
 	hand_full_depth += 1
