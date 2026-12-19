@@ -202,14 +202,18 @@ static func _team_view(id: String, summary: Dictionary, index: int) -> Dictionar
 	var state: Dictionary = data["teams"].get(id, {})
 	var name: String = state.get("name", TEAM_NAMES[absi(hash(id)) % TEAM_NAMES.size()])
 	# 試合に持っていけるのは備品だけ（遺物は強すぎるので持っていけない）。"relics" という名前のまま、中身は備品
+	# 4枚目の地図まで行った団は、4枚目を終えたときの顔ぶれ・備品（記録が無い古い団は3枚目の終わりのまま）
+	var late: Dictionary = summary.get("serpent") if summary.get("serpent") is Dictionary else {}
+	var members: Array = late.get("survivors", summary.get("survivors", []))
+	var supplies: Array = late.get("supplies", summary.get("supplies", []))
 	var relics: Array = []
-	for id_supply in summary.get("supplies", []):
+	for id_supply in supplies:
 		if is_match_supply(String(id_supply)) and id_supply not in relics:
 			relics.append(id_supply)
 	var date: Dictionary = summary.get("date", summary.get("ended", {}))
 	return {
 		"id": id, "name": name, "origin": String(summary.get("origin", "survivors")), "difficulty": int(summary.get("difficulty", 0)),
-		"members": summary.get("survivors", []), "relics": relics, "supplies": summary.get("supplies", []).duplicate(), "cleared": summary.get("cleared", false),
+		"members": members, "relics": relics, "supplies": supplies.duplicate(), "cleared": summary.get("cleared", false),
 		"stats": { "kills": _kills(summary), "gold": int(summary.get("gold", 0)), "fallen": summary.get("fallen", []).size(), "date": date },
 		"entered": state.get("entered", false), "result": state.get("result", {}),
 		"owner": state.get("owner", ""), "hitokoto": state.get("hitokoto", ""), "emblem": int(state.get("emblem", -1)),
