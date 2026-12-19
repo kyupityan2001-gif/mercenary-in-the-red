@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1")
-card_name = "足を刺す"
+card_name = "手を刺す"
 cost = 1
 damage = 4
 enemy_statuses = {"weak": 1}

@@ -59,7 +59,7 @@ const BASE_CARDS:= {
 	"en_fort": "enf_raise", "en_trap": "ent_jaws", "en_powder": "enp_keg",
 }
 
-# 短剣（ならず者）の★1の札：「足を刺す」（弱体1）と「刺す」。道を選ぶと、それぞれ道の札に変わる
+# 短剣（ならず者）の★1の札：「手を刺す」（弱体1）と「刺す」。道を選ぶと、それぞれ道の札に変わる
 const LINE_ATTACK:= { "盾": "slash", "槍": "thrust", "弓": "poison_arrow", "ならず者": "rg_hamstring", "工兵": "en_hammer" }
 
 
