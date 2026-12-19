@@ -315,7 +315,7 @@ func _receptionist_and_line(text: String, width: float = 680.0) -> Label:
 
 # ================================================================ 闘技場のきまり（闘技場だけのルールの一覧）
 
-const RULE_COUNT:= 7
+const RULE_COUNT:= 9
 
 
 func _rules_button(x: float, y: float, w: float) -> Button:

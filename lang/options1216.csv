@@ -460,10 +460,12 @@ battle.log.extra_draw_cap,この番の追加ドローは {n}枚まで。,"You ca
 ui2.bet.rules_button,闘技場のきまり,Arena Rules
 ui2.bet.rules_title,闘技場のきまり,Arena Rules
 ui2.bet.rules_close,閉じる,Close
-ui2.bet.rules.1,参加料は {fee}金。{win}勝するか、{loss}回負けると挑戦が終わる。,"Entry fee: {fee} gold. The run ends at {win} wins or {loss} losses."
-ui2.bet.rules.2,自分の団の HP・装甲は {hp}倍、相手の団は {foe}倍。,"Your company has {hp}x HP and Armor. The opposing company has {foe}x."
-ui2.bet.rules.3,負けると全回復。勝っても回復しない。,"A loss fully heals your company. A win does not heal."
-ui2.bet.rules.4,装備の技は、使った次の試合では使えない。,"A gear skill used in one match cannot be used in the next."
-ui2.bet.rules.5,古参の意地で踏みとどまった者は、次の自分の番まで無敵（両方の団）。,"Anyone who holds on with Veteran's Grit is invulnerable until their next turn (both sides)."
-ui2.bet.rules.6,{turns}ターンで決着がつかないか、相打ちなら、挑んだ側の負け。,"If there is no result in {turns} turns, or both sides fall, the challenger loses."
-ui2.bet.rules.7,相手の札は、だれが使い、だれを狙うかが分からない（使う札の並びだけ見える）。,"You see only the order of the opposing cards, not who plays them or whom they target."
+ui2.bet.rules.1,{win}勝か {loss}敗で挑戦が終わる。参加料は {fee}金。,"The run ends at {win} wins or {loss} losses. Entry fee: {fee} gold."
+ui2.bet.rules.2,HP・装甲は、自分の団 {hp}倍、相手の団 {foe}倍。,"HP and Armor: your company {hp}x, the opponent {foe}x."
+ui2.bet.rules.3,順位が上の相手は、配当が少し高い。,"A higher-ranked opponent pays a little more."
+ui2.bet.rules.4,負けると全回復。勝っても回復しない。,"A loss fully heals. A win does not heal."
+ui2.bet.rules.5,仕込みを2つ付けられる備品は、必ず持っていく。,"A Supply that allows 2 fittings must always come."
+ui2.bet.rules.6,装備の技は、使った次の試合では使えない。,"A gear skill used in one match cannot be used in the next."
+ui2.bet.rules.7,古参の意地が出た者は、次の自分の番まで無敵。,"Anyone saved by Veteran's Grit is invulnerable until their next turn."
+ui2.bet.rules.8,{turns}ターンで決着しないか、相打ちなら、挑んだ側の負け。,"No result in {turns} turns, or both sides fall: the challenger loses."
+ui2.bet.rules.9,相手の札は、使い手も狙いも分からない。,"You cannot see who plays each opposing card or whom it targets."
