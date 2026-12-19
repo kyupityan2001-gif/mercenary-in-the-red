@@ -6,5 +6,5 @@
 script = ExtResource("1")
 card_name = "血の匂い"
 cost = 0
-hp_cost = 3
+hp_cost = 8
 draw = 2
