@@ -231,7 +231,17 @@ var best_turn_kills:= 0
 var rest_lines: PackedStringArray = []
 
 var enemies: Array[Enemy] = []
-var energy:= MAX_ENERGY
+# 1つの番に増やせるエナジーは MAX_EXTRA_ENERGY まで（番の始めの基本のエナジーと、人数の編成のぶんは数えない）
+const MAX_EXTRA_ENERGY:= 5
+var extra_energy_turn:= 0
+var energy_capped:= false
+var energy: int = MAX_ENERGY:
+	set(value):
+		if energy_capped and value > energy:
+			var gain: int = mini(value - energy, maxi(MAX_EXTRA_ENERGY - extra_energy_turn, 0))
+			extra_energy_turn += gain
+			value = energy + gain
+		energy = value
 
 var draw_pile: Array[CardInstance] = []
 var hand: Array[CardInstance] = []
@@ -2197,7 +2207,7 @@ func swap_mercs(index: int) -> bool:
 		message_label.text = L.t("battle.msg.no_energy")
 		return false
 
-	swap_undo.append({ "mercs": mercs.duplicate(), "energy": energy, "supply_swaps_left": supply_swaps_left,
+	swap_undo.append({ "mercs": mercs.duplicate(), "energy": energy, "extra_energy_turn": extra_energy_turn, "supply_swaps_left": supply_swaps_left,
 		"free_swap_used": free_swap_used, "rogue_swap": rogue_swap_used.duplicate(), "nimble_swap": nimble_swap_used.duplicate(), "trait_swap": trait_swap_used.duplicate(), "supply_free": supply_free_used, "origin_free": origin_free_used, "moved": moved_this_turn.duplicate(), "discount": swap_discount_ready, "charged": charged_mercs.duplicate(),
 
 		"guards": _guard_snapshot(), "gear_armor_on": gear_armor_on.duplicate(),
@@ -2254,7 +2264,11 @@ func undo_swap() -> bool:
 			moved.append(merc_views[mercs[i]])
 			old_x.append(merc_views[mercs[i]].global_position.x)
 	mercs.assign(snap["mercs"])
+	var was_capped:= energy_capped
+	energy_capped = false
 	energy = snap["energy"]
+	extra_energy_turn = int(snap.get("extra_energy_turn", extra_energy_turn))
+	energy_capped = was_capped
 	supply_swaps_left = snap["supply_swaps_left"]
 	free_swap_used = snap["free_swap_used"]
 	if snap.has("rogue_swap"):
@@ -2774,6 +2788,7 @@ func _start_player_turn() -> void:
 
 		formation_note = L.t("battle.formation.now", { "formation_count": formation_count, "formation_text": formation_text(formation_count) })
 
+	energy_capped = false
 	energy = MAX_ENERGY + Supplies.stat("turn_energy") + (Supplies.stat("first_turn_energy") if turn_number == 1 else 0) + formation["energy"]
 	if Supplies.stat("drum_turns") > 0 and turn_number % Supplies.stat("drum_turns") == 0:
 		energy += 1
@@ -2793,6 +2808,12 @@ func _start_player_turn() -> void:
 
 		next_draw_bonus += 1
 	saved_energy = 0
+	# 番の始めに増えたエナジー（基本と編成のぶんを除く）も、1つの番の上限に数える
+	var base_energy: int = MAX_ENERGY + formation["energy"]
+	extra_energy_turn = clampi(energy - base_energy, 0, MAX_EXTRA_ENERGY)
+	if energy > base_energy + MAX_EXTRA_ENERGY:
+		energy = base_energy + MAX_EXTRA_ENERGY
+	energy_capped = true
 
 	baton_card = null
 	baton_used = false
@@ -2985,10 +3006,13 @@ func _start_player_turn() -> void:
 		next_draw_bonus = 0
 		draws += formation["draw"]
 
+		# 番の始めに増えた枚数（基本の手札と、人数の編成の1枚を除く）も、1つの番の追加ドローの上限に数える
+		var base_draws: int = HAND_SIZE + int(formation["draw"])
+		extra_draws_turn = clampi(draws - base_draws, 0, MAX_EXTRA_DRAW)
+		draws = mini(draws, base_draws + MAX_EXTRA_DRAW)
+		extra_draw_capped = false
 		draws = maxi(draws - shackle_next, 0)
 		shackle_next = 0
-		extra_draws_turn = 0
-		extra_draw_capped = false
 		_draw_cards(mini(draws, draw_pile.size() + discard_pile.size()) if is_duel() else draws, false)
 
 		if turn_number == 1:
@@ -3006,8 +3030,8 @@ func _start_player_turn() -> void:
 	_refresh_ui()
 
 
-# 1つの番に、番の始めの手札のあとで引ける札は MAX_EXTRA_DRAW 枚まで（作られて手札に加わる札は数えない）
-const MAX_EXTRA_DRAW:= 10
+# 1つの番の追加ドローは MAX_EXTRA_DRAW 枚まで（基本の手札と人数の編成の1枚は数えない。作られて手札に加わる札も数えない）
+const MAX_EXTRA_DRAW:= 8
 var extra_draws_turn:= 0
 var extra_draw_capped:= false
 
