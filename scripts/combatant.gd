@@ -115,6 +115,9 @@ func add_status(id: String, amount: int) -> void:
 
 func take_damage(amount: int, ignore_block: bool = false, usable_block: int = -1, armor_multiplier: float = 1.0, block_multiplier: float = 1.0) -> int:
 	last_shell = ""
+	# 古参の意地で踏みとどまった直後（闘技場）：何も受けない
+	if get_status("grit_guard") > 0:
+		return 0
 	var shell:= get_status("shell")
 	if shell > 0 and amount > 0:
 		if amount < shell:
@@ -193,6 +196,8 @@ static func soak(layer: int, amount: int, multiplier: float = 1.0) -> Array:
 
 
 func lose_hp(amount: int) -> int:
+	if get_status("grit_guard") > 0:
+		return 0
 
 	if hp_floor > 0 and amount > 0 and hp - amount < hp_floor:
 		var allowed:= maxi(hp - hp_floor, 0)

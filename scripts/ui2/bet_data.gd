@@ -227,6 +227,30 @@ static func is_match_supply(id: String) -> bool:
 
 # 相手の団が持ってくる備品を、適当に3つ選ぶ（同じ団ならいつも同じ3つ）。
 # 団の持っていた備品から選び、足りなければ備品全体から足す。遺物は選ばない。
+# 必ず持っていく備品（仕込みを2枚付けられる備品など）。持っているなら、試合に出す3つに必ず入れる
+static func forced_relic(id: String) -> bool:
+	return int(Supplies.SUPPLIES.get(id, {}).get("double_fit", 0)) > 0
+
+
+# 選んだ備品に、必ず持っていく物を入れる（足りなければ、最後の1つと入れ替える）
+static func with_forced(picked: Array, own: Array, count: int = 3) -> Array:
+	var result: Array = picked.duplicate()
+	for id in own:
+		var text:= String(id)
+		if forced_relic(text) and is_match_supply(text) and text not in result:
+			if result.size() >= count:
+				var drop_at:= -1
+				for i in range(result.size() - 1, -1, -1):
+					if not forced_relic(String(result[i])):
+						drop_at = i
+						break
+				if drop_at < 0:
+					continue
+				result.remove_at(drop_at)
+			result.insert(0, text)
+	return result
+
+
 static func pick_relics(key: String, own: Array, count: int = 3) -> Array:
 	var pool: Array = []
 	for id in own:
@@ -235,7 +259,9 @@ static func pick_relics(key: String, own: Array, count: int = 3) -> Array:
 			pool.append(text)
 	var rng:= RandomNumberGenerator.new()
 	rng.seed = hash(key)
-	var picked: Array = []
+	# 必ず持っていく物を先に入れる
+	var picked: Array = pool.filter(func(one): return forced_relic(String(one))).slice(0, count)
+	pool = pool.filter(func(one): return one not in picked)
 	while picked.size() < count and not pool.is_empty():
 		picked.append(pool.pop_at(rng.randi_range(0, pool.size() - 1)))
 	if picked.size() < count:
@@ -431,6 +457,7 @@ static func enter(team_view: Dictionary, relics: Array) -> bool:
 	var net_id:= String(data["teams"].get(team_view["id"], {}).get("net_id", ""))
 	data["teams"][team_view["id"]] = { "net_id": net_id, "entered": true, "name": team_view["name"], "owner": prof["owner"], "hitokoto": prof["hitokoto"],
 		"emblem": prof["emblem"], "result": {} }
+	relics = with_forced(relics, Array(team_view.get("relics", [])) + Array(team_view.get("supplies", [])), int(cfg("relic_max", 3)))
 	data["run"] = { "team": team_view["id"], "relics": relics.slice(0, int(cfg("relic_max", 3))), "results": [], "earned": 0,
 		"boons": [], "phase": "opponent", "offer_seed": randi(), "chosen": 1, "hp": {} }
 	save()

@@ -2708,6 +2708,10 @@ func _start_player_turn() -> void:
 		return
 	keg_line_mark()
 	turn_number += 1
+	for merc_now in mercs:
+		merc_now.statuses.erase("grit_guard")
+	for enemy_now in enemies:
+		enemy_now.statuses.erase("grit_guard")
 	if ghost_cards != null:
 		_ghost_deal.call_deferred()
 
@@ -12326,6 +12330,14 @@ func _apply_poison(who: Combatant) -> bool:
 var ghost_grit_used: Array = []
 
 
+# 闘技場・友人戦：古参の意地で踏みとどまったら、次の自分の番の始めまで無敵（相手も自分も）
+func _arena_grit_guard(who: Combatant) -> void:
+	if not contract.has("bet2") or not bool(BetData.cfg("grit_guard", true)):
+		return
+	who.statuses["grit_guard"] = 1
+	_log(L.t("battle.log.grit_guard", { "display_name": who.display_name if who is Enemy else MercTypes.shown_name(who.display_name) }), "", true)
+
+
 func _ghost_grit() -> void:
 	if not contract.has("bet2") or not grit_enabled:
 		return
@@ -12338,6 +12350,7 @@ func _ghost_grit() -> void:
 			continue
 		enemy.hp = 1
 		ghost_grit_used.append(enemy)
+		_arena_grit_guard(enemy)
 		message_label.text = (L.t("battle.msg.grit", { "text": message_label.text, "display_name": enemy.display_name })).strip_edges()
 		_log(L.t("battle.log.grit", { "display_name": enemy.display_name }), "", true)
 		if Effects.enabled and fx != null and _view_of(enemy) != null:
@@ -12414,6 +12427,7 @@ func _resolve_deaths() -> void:
 			_log(L.t("battle.log.grit_at_one", { "display_name": MercTypes.shown_name(merc.display_name) }))
 		if merc.is_dead() and merc not in fallen and _grit_ready(merc) and not merc.hit_at_one:
 			merc.hp = 1
+			_arena_grit_guard(merc)
 			EpithetDeeds.on_revive(merc)
 
 			if merc.tier >= Run.grit_tier() and merc not in grit_used:

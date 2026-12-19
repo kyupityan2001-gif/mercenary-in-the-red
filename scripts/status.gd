@@ -267,6 +267,13 @@ const INFO:= {
 		"text": "status.necro_avatar.text",
 	},
 
+	# 闘技場・友人戦：古参の意地で踏みとどまった者は、次の自分（プレイヤー）の番の始めまで、ダメージを受けない
+	"grit_guard": {
+		"name": "status.grit_guard.name",
+		"color": Color(1.0, 0.82, 0.35),
+		"decays": false,
+		"text": "status.grit_guard.text",
+	},
 	"shell": {
 		"name": "status.shell.name",
 		"color": Color(0.7, 0.62, 0.45),

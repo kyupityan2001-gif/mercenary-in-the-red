@@ -212,6 +212,9 @@ func _mine_column(team_view: Dictionary) -> void:
 	var relic_max:= int(BetData.cfg("relic_max", 3))
 	var relics: Array = Array(team_view.get("relics", [])).filter(func(id): return BetData.is_match_supply(String(id)))
 	mine_relics = mine_relics.filter(func(id): return id in relics)
+	var forced_mine:= BetData.with_forced(mine_relics, relics, int(BetData.cfg("relic_max", 3)))
+	mine_relics.clear()
+	mine_relics.append_array(forced_mine)
 	UI2.add(face, UI2.label(L.t("ui2.bet.relics_head", { "n": mine_relics.size(), "max": relic_max }), 15, UI2.GOLD_TEXT), 10, y + 2, 280, 22)
 	y += 28
 	y = _relic_slots(face, mine_relics, y)
@@ -796,6 +799,10 @@ func _party_column() -> void:
 		relics_filled_for = chosen_team
 		if chosen_relics.is_empty():
 			chosen_relics = relics.slice(0, relic_max)
+		# 仕込みを2枚付けられる備品などは、必ず持っていく
+		var forced:= BetData.with_forced(chosen_relics, relics, relic_max)
+		chosen_relics.clear()
+		chosen_relics.append_array(forced)
 	UI2.add(face, UI2.label(L.t("ui2.bet.relics_head", { "n": chosen_relics.size(), "max": relic_max }), 15, UI2.GOLD_TEXT), 10, y + 2, 280, 22)
 	y += 28
 	y = _relic_slots(face, chosen_relics, y)
@@ -890,7 +897,13 @@ func _relic_picker(face: Panel, relics: Array, picked: Array, top: float, bottom
 		_relic_dot(row, id, 34, 6)
 		UI2.add(row, UI2.label(_relic_name(id), 14, UI2.CREAM if on else UI2.CREAM_DIM), 58, 3, 200, 22)
 		row.tooltip_text = Relics.text_of(id)
+		if BetData.forced_relic(id):
+			row.tooltip_text = Relics.text_of(id) + "\n" + L.t("ui2.bet.relic_forced")
 		row.pressed.connect(func():
+			if id in picked and BetData.forced_relic(id):
+				# 必ず持っていく備品は外せない
+				Sfx.play("deny")
+				return
 			if id in picked:
 				picked.erase(id)
 				Sfx.play("toggle_off")
