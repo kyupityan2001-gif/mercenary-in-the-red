@@ -831,6 +831,8 @@ var x_times:= -1
 @export var lasting_arrow_ping: int = 0
 @export var lasting_poison_keep: bool = false
 @export var lasting_poison_weak: int = 0
+# 蝕む影：毒を付けるたびに、その敵に脆弱も付ける
+@export var lasting_poison_vuln: int = 0
 @export var lasting_hit_mark: int = 0
 @export var lasting_true_sight: bool = false
 @export var lasting_bow_ping: int = 0
@@ -2187,7 +2189,9 @@ func remake3_lines(tier: int = 0) -> PackedStringArray:
 		lines.append(L.t("remake.line.arrow_ping", { "n": lasting_arrow_ping }))
 	if lasting_poison_keep:
 		lines.append(L.t("remake.line.poison_keep"))
-	if lasting_poison_weak > 0:
+	if lasting_poison_weak > 0 and lasting_poison_vuln > 0:
+		lines.append(L.t("remake.line.poison_weak_vuln", { "n": lasting_poison_weak, "v": lasting_poison_vuln }))
+	elif lasting_poison_weak > 0:
 		lines.append(L.t("remake.line.poison_weak", { "n": lasting_poison_weak }))
 	if lasting_hit_mark > 0:
 		lines.append(L.t("remake.line.hit_mark", { "n": lasting_hit_mark }))

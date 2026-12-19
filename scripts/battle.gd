@@ -3865,10 +3865,15 @@ func _ghost_lasting_after(enemy: Enemy, card: CardData) -> void:
 	var weak:= 0
 	for entry in _ghost_lasting_with("lasting_poison_weak"):
 		weak += entry["card"].lasting_poison_weak
+	var vuln:= 0
+	for entry in _ghost_lasting_with("lasting_poison_weak"):
+		vuln += entry["card"].lasting_poison_vuln
 	if weak > 0:
 		for merc in _living_mercs():
 			if merc.get_status("poison") > int(ghost_poison_before.get(merc, 0)):
 				merc.add_status("weak", weak)
+				if vuln > 0:
+					merc.add_status("vulnerable", vuln)
 	var shadow:= _ghost_shadow(enemy)
 	if card.damage > 0 and shadow != null and Remake.is_of(shadow, "弓"):
 		for entry in _ghost_lasting_with("lasting_bow_ping"):
@@ -24283,10 +24288,15 @@ func _remake3_after_play(card: CardData, user: Merc) -> void:
 	var weak:= 0
 	for entry in _lasting_with("lasting_poison_weak"):
 		weak += entry["card"].lasting_poison_weak
+	var vuln:= 0
+	for entry in _lasting_with("lasting_poison_weak"):
+		vuln += entry["card"].lasting_poison_vuln
 	if weak > 0:
 		for enemy in _living_enemies():
 			if enemy.get_status("poison") > int(remake_poison_before.get(enemy, 0)):
 				enemy.add_status("weak", weak)
+				if vuln > 0:
+					enemy.add_status("vulnerable", vuln)
 		for entry in _lasting_with("lasting_poison_weak"):
 			_lfx(entry["card"], entry["owner"], _living_enemies().filter(func(one): return one.get_status("poison") > int(remake_poison_before.get(one, 0))))
 	for entry in remake_choke:
