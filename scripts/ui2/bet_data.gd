@@ -429,6 +429,8 @@ static func _type_of_portrait(portrait: String) -> String:
 
 static func wallet() -> int:
 	ensure()
+	if Dev.active():
+		return Run.DEV_GOLD
 	return int(data.get("wallet", 0))
 
 

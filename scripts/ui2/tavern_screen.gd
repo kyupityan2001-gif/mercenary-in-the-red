@@ -229,7 +229,7 @@ func _build_menu(stage: Control) -> void:
 	# 酒場の賭け試合（控え室で、賭け試合か友人戦を選ぶ）は、酒場が Lv2（bet.open_at_tavern_lv）になってから開く
 	# ベータ版では、新しい要素を試せるように最初から開く（ui_config の beta.bet_open_from_start）
 	var open:= int(BetData.tavern_level().get("lv", 1)) >= int(BetData.cfg("open_at_tavern_lv", 2)) or (not Admin.on and Admin.new_ui() and bool(Admin.cfg("beta.bet_open_from_start", true)))
-	var bet:= _menu_button(stage, "Bet", L.t("ui2.bet.title"), x, y + 236, w, 44, false, func(): _first_time("bet", _go.bind(UI2.BET_SCENE)) if open else _locked)
+	var bet:= _menu_button(stage, "Bet", L.t("ui2.bet.title"), x, y + 236, w, 44, false, func(): _first_time("arena", _go.bind(UI2.BET_SCENE)) if open else _locked)
 	if not open:
 		bet.modulate = Color(1, 1, 1, 0.5)
 	var upgrade:= _menu_button(stage, "Upgrade", L.t("ui2.tavern.upgrade"), x, y + 286, w, 44, false, func(): _first_time("upgrade", func(): RecruitUI.open(self, "upgrade")))

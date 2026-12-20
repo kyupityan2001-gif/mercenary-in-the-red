@@ -23,7 +23,11 @@ const MAX_PARTY:= 5
 const NATURAL_HEAL_PERCENT:= 0
 
 
+# 開発者モードでは、いつも 999999 金を持っていることにする（開発者モードのセーブは別の置き場所）
+const DEV_GOLD:= 999999
 static var gold: int = START_GOLD:
+	get:
+		return DEV_GOLD if Dev.active() else gold
 	set(value):
 		var delta: int = value - gold
 		gold = value
