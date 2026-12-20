@@ -2406,7 +2406,7 @@ const POISON_GUARD:= {
 
 # 単体攻撃が生きる敵：殻（弱い一撃は 25% しか通らない。強い一撃で割れる）と散り身（範囲・巻き込みは半分）
 const SINGLE_GIMMICKS:= {
-	"badger": { "shell": 8 }, "rotting_corpse": { "shell": 8 },
+	"badger": { "shell": 7 }, "rotting_corpse": { "shell": 8 },
 	"giant_toad": { "shell": 12 }, "young_bear": { "shell": 12 }, "skeleton": { "shell": 12 },
 	"bison": { "shell": 16 }, "toad_lord": { "shell": 16 }, "sow": { "shell": 16 }, "great_stag": { "shell": 16 },
 	"bone_heap": { "shell": 20 }, "bear": { "shell": 20 }, "maul_orc": { "shell": 20 },
