@@ -418,8 +418,8 @@ const STEP_POWER_FIRST:= [1.4, 1.3]
 
 const STEP_POWER_LAST:= [1.85, 1.5]
 # 2枚目の地図（act 1）の敵の強さ [HP, 攻撃]：始め → 終わり（ほどほどに上げる）
-const STEP_POWER_ACT1_FIRST:= [1.0, 1.0]
-const STEP_POWER_ACT1_LAST:= [1.35, 1.08]
+const STEP_POWER_ACT1_FIRST:= [1.05, 1.05]
+const STEP_POWER_ACT1_LAST:= [1.25, 1.15]
 const STEP_POWER_STEPS:= 15
 
 const HIT_KEYS:= ["damage", "damage_all"]

@@ -4108,7 +4108,14 @@ func _ghost_pick(enemy: Enemy, action: Dictionary, card: CardData) -> Merc:
 		# 柔らかい相手（守りが薄く、HP が少ない相手）を先に狙う：残りの HP をどれだけ削れるかで上乗せし、
 		# 守り（ブロック＋装甲）が厚い相手は下げる
 		var soft: float = float(ghost_deck.weights.get("soft", 1.0)) if ghost_deck != null else 1.0
-		score += (minf(through / maxf(float(merc.hp), 1.0), 1.0) * 20.0 - float(merc.block + merc.armor) * 0.3) * soft
+		score += (minf(through / maxf(float(merc.hp), 1.0), 1.0) * 30.0 - float(merc.block + merc.armor) * 0.3) * soft
+		# 弱っている相手（HP が減っている）と、倒しやすい相手（HP＋ブロック＋装甲が少ない）を優先する
+		var hurt: float = 1.0 - clampf(float(merc.hp) / maxf(float(merc.max_hp), 1.0), 0.0, 1.0)
+		var sturdy_total: float = float(merc.hp + merc.block + merc.armor)
+		score += (hurt * 25.0 + 600.0 / (sturdy_total + 20.0)) * soft
+		# あと1〜2発で倒せる相手
+		if through * 2.0 >= merc.hp:
+			score += 40.0 * soft
 		if through >= merc.hp:
 			score += 1000.0
 		if score > best_score:
