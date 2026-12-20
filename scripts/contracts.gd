@@ -380,15 +380,20 @@ static func make_fight(tier: int, skulls: int, depth: int, max_enemies: int = SW
 
 
 	var crown_count: int = (crowns if crowns > 0 else (2 if late else 1)) + Run.extra_crowns()
+	# 3枚目の地図（いちばん上の段）は格上の敵がいないので、格上の代わりに王冠の精鋭を入れる。☠3は精鋭2体（難しさに関係なく）
+	var no_above: bool = tier >= MAX_TIER and not legacy
 	if skulls == DANGEROUS:
 		add_elite(contract, crown_count)
-		if Run.rule(16):
+		if Run.rule(16) or no_above:
 			add_elite(contract, crown_count)
 
 		if not contract["encounter"].any(func(id): return EnemyTypes.breaks_guard(id)):
 			give_shield_split(contract)
 
 		contract["fitting"] = Fittings.roll_drop(faction)
+	elif skulls == NORMAL and no_above and not contract.get("swarm", false):
+		# ☠2：格上の1体の代わりに、王冠1個の精鋭
+		add_elite(contract, 1 + Run.extra_crowns())
 	elif skulls == NORMAL and Run.rule(12) and not grace and not contract.get("swarm", false) and randi() % 100 < Run.NORMAL_ELITE_CHANCE:
 		add_elite(contract, crown_count)
 	return contract
