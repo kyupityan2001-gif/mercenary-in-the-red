@@ -9883,6 +9883,13 @@ func _attack_damage(attacker: Combatant, target: Combatant, base: int, vulnerabl
 		dealt = dealt / 2
 		if steps != null:
 			steps.append({ "label": Status.display_name("scatter"), "factor": 0.5, "active": true, "note": "", "icon": "" })
+	# 闘技場・友人戦の相手の団：攻撃の数字を、いちばん最後に倍にする（bet.foe_damage_multiplier・friend_damage_multiplier）
+	if dealt > 0 and contract.has("bet2") and _ghost_foe(attacker):
+		var friend: bool = bool(Dictionary(contract["bet2"]).get("friend", false))
+		var times:= float(BetData.cfg("friend_damage_multiplier" if friend else "foe_damage_multiplier", 2.0))
+		if times != 1.0:
+			_times(steps, L.t("ui2.bet.foe_damage_mult"), times, true)
+			dealt = ceili(dealt * times)
 	return dealt
 
 

@@ -129,9 +129,9 @@ func _build_lounge() -> void:
 		# 点線の下：試合での HP・装甲の倍率（賭け試合は両方の団 2倍、友人戦は相手の団だけ 3倍）
 		var rule:= ""
 		if String(one[0]) == "LoungeBet":
-			rule = L.t("ui2.lounge.friend_mult", { "hp": BetFight.hp_mult(), "armor": BetFight.armor_mult(), "foe_hp": BetFight.foe_hp_mult(), "foe_armor": BetFight.foe_armor_mult() })
+			rule = L.t("ui2.lounge.friend_mult", { "hp": BetFight.hp_mult(), "armor": BetFight.armor_mult(), "foe_hp": BetFight.foe_hp_mult(), "foe_armor": BetFight.foe_armor_mult(), "foe_dmg": BetData.cfg("foe_damage_multiplier", 2) })
 		elif String(one[0]) == "LoungeFriend":
-			rule = L.t("ui2.lounge.friend_mult", { "hp": BetFight.hp_mult(), "armor": BetFight.armor_mult(), "foe_hp": BetFight.friend_hp_mult(), "foe_armor": BetFight.friend_armor_mult() })
+			rule = L.t("ui2.lounge.friend_mult", { "hp": BetFight.hp_mult(), "armor": BetFight.armor_mult(), "foe_hp": BetFight.friend_hp_mult(), "foe_armor": BetFight.friend_armor_mult(), "foe_dmg": BetData.cfg("friend_damage_multiplier", 2) })
 		if rule != "":
 			var note:= UI2.wrap_label(rule, 14, Color(UI2.INK, 0.85), 290)
 			note.name = String(one[0]) + "Rule"
@@ -343,7 +343,7 @@ func _open_rules() -> void:
 	sheet.mouse_filter = Control.MOUSE_FILTER_STOP
 	UI2.plaque(sheet, L.t("ui2.bet.rules_title"), 440, 16, 300, 36, 18)
 	var args:= { "fee": BetData.cfg("entry_fee", 100), "loss": BetData.cfg("loss_cap", 3), "win": BetData.cfg("win_cap", 12),
-		"hp": BetFight.hp_mult(), "foe": BetFight.foe_hp_mult(), "foe_armor": BetFight.foe_armor_mult(), "relics": BetData.cfg("relic_max", 3), "turns": BetFight.turn_limit() }
+		"hp": BetFight.hp_mult(), "foe": BetFight.foe_hp_mult(), "foe_armor": BetFight.foe_armor_mult(), "dmg": BetData.cfg("foe_damage_multiplier", 2), "relics": BetData.cfg("relic_max", 3), "turns": BetFight.turn_limit() }
 	var list:= VBoxContainer.new()
 	list.add_theme_constant_override("separation", 8)
 	for i in RULE_COUNT:
