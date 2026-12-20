@@ -211,7 +211,8 @@ static func _build_mercs(camp: Control, canvas: Control, width: float, height: f
 		plate.draw.connect(func():
 			var r:= Rect2(Vector2.ZERO, plate.size)
 			plate.draw_rect(r, Color(0.1, 0.07, 0.05, 0.9))
-			plate.draw_rect(r, GOLD if notable else Color(0.6, 0.48, 0.3), false, 1.5))
+			var heir_line: bool = slot["kind"] == Tavern.HEIR
+			plate.draw_rect(r, GOLD if notable else (Tavern.KIND_COLORS[Tavern.HEIR] if heir_line else Color(0.6, 0.48, 0.3)), false, 3.0 if heir_line else 1.5))
 		spot.add_child(plate)
 		# 名札の幅に収まる字の大きさ（長い名前ほど小さく）
 		var plate_w: float = sw - 28
@@ -239,14 +240,16 @@ static func _build_mercs(camp: Control, canvas: Control, width: float, height: f
 		wage.position = Vector2(4, 44)
 		wage.size = Vector2(sw - 28, 18)
 		plate.add_child(wage)
-		if notable:
-			var ribbon:= _text(L.t("camp.tavern.notable_tag"), 12, Color(0.15, 0.1, 0.02))
+		var heir_slot: bool = slot["kind"] == Tavern.HEIR
+		if notable or heir_slot:
+			var ribbon:= _text(L.t("camp.tavern.notable_tag") if notable else L.t("heir.ribbon", { "name": MercTypes.shown_name(merc.will_of) }), 12, Color(0.15, 0.1, 0.02))
 			ribbon.add_theme_constant_override("outline_size", 0)
 			ribbon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			ribbon.position = Vector2((sw - 20) / 2 - 50, -12)
-			ribbon.size = Vector2(100, 16)
+			var ribbon_w: float = 100.0 if notable else minf(sw - 30, 180.0)
+			ribbon.position = Vector2((sw - 20) / 2 - ribbon_w / 2, -12)
+			ribbon.size = Vector2(ribbon_w, 16)
 			var ribbon_bg:= ColorRect.new()
-			ribbon_bg.color = GOLD
+			ribbon_bg.color = GOLD if notable else Tavern.KIND_COLORS[Tavern.HEIR]
 			ribbon_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			ribbon_bg.position = ribbon.position
 			ribbon_bg.size = ribbon.size

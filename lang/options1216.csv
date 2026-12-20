@@ -482,3 +482,8 @@ heir.will_line,{name}の遺志を継ぐ,I carry on {name}'s will.
 heir.intro,{name}の弟子です。師の遺志を継ぎに来ました。,"I was {name}'s apprentice. I came to carry on the will."
 heir.offer,{name}の弟子。雇うと戦功 {n} を受け取る。,"{name}'s apprentice. Gains {n} Merit when hired."
 heir.mark_tip,† {name}の遺志を継ぐ者,† Carries on {name}'s will
+heir.ribbon,† {name}の弟子,† {name}'s apprentice
+heir.greet_1,「{name}の弟子です。師の最期は聞きました。」,"""I was {name}'s apprentice. I heard how it ended."""
+heir.greet_2,「師の遺志を、継がせてください。」,"""Let me carry on that will."""
+heir.greet_3,「酒場で待ってます。」,"""I'll be waiting at the tavern."""
+heir.greet_ok,分かった,Got it

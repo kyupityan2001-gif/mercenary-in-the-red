@@ -396,6 +396,9 @@ func _ready() -> void:
 			_camp_talks.call_deferred(talks)
 		else:
 			_camp_mutter.call_deferred()
+	# 倒れた傭兵の弟子が来ている町：着いたらすぐ、弟子が話しかけてくる
+	if Market.in_town():
+		_heir_greet.call_deferred()
 	# 記録が残らない開き方なら、引き継ぎコードをコピーする案内（1遠征に1回まで）
 	StorageCheck.at_camp.call_deferred(self)
 
@@ -12979,3 +12982,71 @@ func _dress_store_header(overlay: Node) -> void:
 			(child as MarginContainer).add_theme_constant_override("margin_top", TopHeader.room(store_header) + 4)
 			break
 	_refresh_store()
+
+
+
+# 弟子のあいさつ（町に着いたとき、1人に1回）。「酒場で待ってます」と言い残す
+func _heir_greet() -> void:
+	for slot in Tavern.slots():
+		if slot.get("kind", "") != Tavern.HEIR or slot.get("gone", false) or slot.get("greeted", false):
+			continue
+		slot["greeted"] = true
+		var merc:= Tavern.merc_of(slot)
+		if merc == null:
+			return
+		var teacher:= MercTypes.shown_name(merc.will_of)
+		var cover:= ColorRect.new()
+		cover.name = "HeirGreet"
+		cover.color = Color(0, 0, 0, 0.6)
+		cover.mouse_filter = Control.MOUSE_FILTER_STOP
+		cover.z_index = 90
+		add_child(cover)
+		cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		var panel:= PanelContainer.new()
+		var style:= StyleBoxFlat.new()
+		style.bg_color = Color(0.1, 0.08, 0.07, 0.97)
+		style.border_color = Tavern.KIND_COLORS[Tavern.HEIR]
+		style.set_border_width_all(3)
+		style.set_corner_radius_all(8)
+		style.set_content_margin_all(18)
+		panel.add_theme_stylebox_override("panel", style)
+		cover.add_child(panel)
+		var row:= HBoxContainer.new()
+		row.add_theme_constant_override("separation", 18)
+		panel.add_child(row)
+		var picture:= TextureRect.new()
+		picture.texture = merc.image
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		picture.custom_minimum_size = Vector2(170, 200)
+		row.add_child(picture)
+		var column:= VBoxContainer.new()
+		column.add_theme_constant_override("separation", 8)
+		column.custom_minimum_size = Vector2(460, 0)
+		row.add_child(column)
+		var tag:= UI.make_label(L.t("heir.ribbon", { "name": teacher }), 16)
+		tag.add_theme_color_override("font_color", Tavern.KIND_COLORS[Tavern.HEIR])
+		column.add_child(tag)
+		column.add_child(UI.make_title(merc.called() + Merc.WILL_MARK, 24))
+		for key in ["heir.greet_1", "heir.greet_2", "heir.greet_3"]:
+			var line:= UI.make_label(L.t(key, { "name": teacher }), 19)
+			line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			column.add_child(line)
+		var ok:= Button.new()
+		ok.name = "HeirGreetOk"
+		ok.text = L.t("heir.greet_ok")
+		ok.custom_minimum_size = Vector2(200, 48)
+		ok.size_flags_horizontal = Control.SIZE_SHRINK_END
+		ok.pressed.connect(func():
+			Sfx.play("tab")
+			cover.queue_free())
+		column.add_child(ok)
+		await get_tree().process_frame
+		panel.position = (cover.size - panel.size) / 2.0
+		await get_tree().process_frame
+		if is_instance_valid(ok):
+			var glow:= LotteGuide.point_at(cover, ok, "-")
+			glow.z_as_relative = false
+			glow.z_index = 200
+		Sfx.play("hire")
+		return
