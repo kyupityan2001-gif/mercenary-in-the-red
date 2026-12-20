@@ -7264,6 +7264,12 @@ func _restyle_choice(step: String, row: HBoxContainer, purpose: Label, step_head
 	step_head.add_theme_color_override("font_color", SUB_COLOR)
 	note.text = ""
 	note.custom_minimum_size.x = 10
+	# 道を選ぶ画面はスクロールさせない（1画面に収める）
+	var scroller: ScrollContainer = technique_overlay.find_child("TechniqueScroll", true, false)
+	if scroller != null:
+		scroller.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED if step == Paths.PATH else ScrollContainer.SCROLL_MODE_AUTO
+		if step == Paths.PATH:
+			scroller.scroll_vertical = 0
 	var tent: TextureRect = technique_overlay.get_node_or_null("TentBack")
 	if tent == null and ResourceLoader.exists("res://images/backgrounds/bg_interior.png"):
 		tent = TextureRect.new()
