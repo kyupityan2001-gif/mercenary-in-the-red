@@ -10,4 +10,5 @@ reach = 99
 any_target = true
 damage = 24
 piercing = true
+bonus_twice = true
 technique = true

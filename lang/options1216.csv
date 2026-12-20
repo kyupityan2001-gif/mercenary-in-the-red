@@ -472,3 +472,5 @@ technique.sp_throw.flavor,手放した槍は戻らない。だから外さない
 card.tech_sp_throw_3.name,槍を投げる,Spear Throw
 card.tech_sp_throw_4.name,槍を投げる,Spear Throw
 card.tech_sp_throw_5.name,槍を投げる,Spear Throw
+card.rule.bonus_twice,ダメージの上乗せが2倍乗る,Damage bonuses count twice
+battle.calc.bonus_twice,{shown_name}（上乗せを2倍）,{shown_name} (bonuses ×2)

@@ -10146,6 +10146,10 @@ func _attack_damage_core(attacker: Combatant, target: Combatant, base: int, vuln
 	if attacker is Merc:
 		amount += _trait(steps, attacker, "front_damage", not _living_mercs().is_empty() and _living_mercs()[0] == attacker, L.t("battle.calc.while_front"))
 
+	# ダメージの上乗せを2倍で数える札（槍を投げる）：カードの数字より上の分を、もう1度足す
+	if card != null and card.bonus_twice and amount > base:
+		amount += _plus(steps, L.t("battle.calc.bonus_twice", { "shown_name": card.shown_name() }), int(amount - base), true)
+
 	var mul_factors: Array = []
 	var mul_from: int = steps.size() if steps != null else 0
 

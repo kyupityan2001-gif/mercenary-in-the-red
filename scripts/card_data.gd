@@ -227,6 +227,8 @@ static var scaling_enabled:= true
 @export var cond_burst: int = 0
 
 @export var strength_times: int = 0
+# ダメージの上乗せ（筋力・武器・特性・仕込みなど、カードの数字に足される分）を2倍で数える
+@export var bonus_twice: bool = false
 
 @export var hit_moved: bool = false
 
@@ -1876,6 +1878,8 @@ func rule_lines(tier: int = 0) -> PackedStringArray:
 		lines.append(L.t("card.rule.per_weak", { "n": scaled(per_weak_block, tier) }))
 	if strength_times > 1:
 		lines.append(L.t("card.rule.strength_times", { "n": strength_times }))
+	if bonus_twice:
+		lines.append(L.t("card.rule.bonus_twice"))
 	if hit_moved:
 		lines.append(L.t("card.rule.hit_moved") + (L.t("card.line.moved_pierce_tail") if moved_pierce else ""))
 	if poison_burst > 0 and burst_cap > 0:
