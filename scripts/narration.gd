@@ -77,6 +77,15 @@ static func act_lines(act: int, fallen_name: String = "") -> PackedStringArray:
 
 
 
+# 3枚目の地図の決戦（災いの頭目）の前の語り。災いごとに 1つ
+static func before_final_lines() -> PackedStringArray:
+	var key:= "narration.before_final." + Run.calamity
+	if L.t(key) == key:
+		return PackedStringArray()
+	return split(L.t(key))
+
+
+
 static func last_fallen_in(act: int) -> String:
 	var found:= ""
 	for entry in Run.fallen_log:
