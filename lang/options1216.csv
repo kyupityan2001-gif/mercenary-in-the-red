@@ -464,7 +464,7 @@ ui2.bet.rules.1,{win}勝か {loss}敗で挑戦が終わる。参加料は {fee}�
 ui2.bet.rules.2,自分の団は HP・装甲 {hp}倍。相手の団は HP {foe}倍、装甲 {foe_armor}倍。,"Your company: {hp}x HP and Armor. The opponent: {foe}x HP, {foe_armor}x Armor."
 ui2.bet.rules.3,負けると全回復。勝っても回復しない。,"A loss fully heals. A win does not heal."
 ui2.bet.rules.4,装備の技は、使った次の試合では使えない。,"A gear skill used in one match cannot be used in the next."
-ui2.bet.rules.5,古参の意地が出た者は、次の自分の番まで無敵。,"Anyone saved by Veteran's Grit is invulnerable until their next turn."
+ui2.bet.rules.5,古参の意地は自分の団で1度だけ。出た者は次の自分の番まで無敵。,"Veteran's Grit saves only one of your company per match. That one is invulnerable until their next turn."
 ui2.bet.rules.6,{turns}ターンで決着しないか、相打ちなら、挑んだ側の負け。,"No result in {turns} turns, or both sides fall: the challenger loses."
 technique.sp_throw.name,槍を投げる,Spear Throw
 technique.sp_throw.summary,遠くの敵に槍を投げ、貫く,Hurl the spear at a far foe and pierce it

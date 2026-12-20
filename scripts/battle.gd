@@ -11955,8 +11955,14 @@ func _attack(attacker: Combatant, target: Combatant, base: int, reach: int, igno
 var grit_blocked: Array = []
 
 
+# 闘技場・友人戦：自分の団の古参の意地は、1戦に1度だけ（誰か1人に出たら、ほかの者には出ない）
+var team_grit_done:= false
+
+
 func _grit_ready(merc: Merc) -> bool:
 	if merc in grit_blocked:
+		return false
+	if team_grit_done and contract.has("bet2"):
 		return false
 	return grit_enabled and ((merc.tier >= Run.grit_tier() and merc not in grit_used) or int(grit_extra.get(merc, 0)) > 0)
 
@@ -12516,6 +12522,7 @@ func _resolve_deaths() -> void:
 		if merc.is_dead() and merc not in fallen and _grit_ready(merc) and not merc.hit_at_one:
 			merc.hp = 1
 			_arena_grit_guard(merc)
+			team_grit_done = true
 			EpithetDeeds.on_revive(merc)
 
 			if merc.tier >= Run.grit_tier() and merc not in grit_used:
