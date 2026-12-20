@@ -2098,17 +2098,21 @@ func cancel_quest(id: int) -> void:
 
 # いちばん下（今いる所から近い）の、ドクロ1つの戦いのマス
 func _easiest_node_button() -> Control:
+	# 今すぐ進めるマスの中から、ドクロのいちばん少ないマスを選ぶ（台詞の枠に隠れないマスを先に）
 	var best: Control = null
+	var best_score:= 1 << 30
 	for node in node_buttons:
 		var button: Control = node_buttons[node]
-		if not is_instance_valid(button) or not button.is_visible_in_tree():
+		if not is_instance_valid(button) or not button.is_visible_in_tree() or not WorldMap.can_go(node):
 			continue
-		if int(node.get("contract", {}).get("skulls", 0)) != 1:
+		var skulls: int = int(node.get("contract", {}).get("skulls", 0))
+		if skulls <= 0:
 			continue
-		# 下の台詞の枠に隠れるマスは選ばない
+		var score: int = skulls * 10
 		if button.get_global_rect().end.y > get_viewport_rect().size.y - 170.0:
-			continue
-		if best == null or button.get_global_rect().position.y > best.get_global_rect().position.y:
+			score += 5
+		if score < best_score:
+			best_score = score
 			best = button
 	return best
 
