@@ -231,7 +231,7 @@ var best_turn_kills:= 0
 var rest_lines: PackedStringArray = []
 
 var enemies: Array[Enemy] = []
-# 1つの番に増やせるエナジーは MAX_EXTRA_ENERGY まで（番の始めの基本のエナジーと、人数の編成のぶんは数えない）
+# 1つの番の途中で増やせるエナジーは MAX_EXTRA_ENERGY まで（番の始めに増える分は数えない）
 const MAX_EXTRA_ENERGY:= 3
 var extra_energy_turn:= 0
 var energy_capped:= false
@@ -2813,11 +2813,8 @@ func _start_player_turn() -> void:
 
 		next_draw_bonus += 1
 	saved_energy = 0
-	# 番の始めに増えたエナジー（基本と編成のぶんを除く）も、1つの番の上限に数える
-	var base_energy: int = MAX_ENERGY + formation["energy"]
-	extra_energy_turn = clampi(energy - base_energy, 0, MAX_EXTRA_ENERGY)
-	if energy > base_energy + MAX_EXTRA_ENERGY:
-		energy = base_energy + MAX_EXTRA_ENERGY
+	# 番の始めに増えたエナジーは、上限に数えない（上限は番の途中で増える分だけ）
+	extra_energy_turn = 0
 	energy_capped = true
 
 	baton_card = null
