@@ -22,8 +22,10 @@ const Battle:= preload("res://scripts/battle.gd")
 const ACE:= "ace"
 const FRIEND:= "friend"
 const NOTABLE:= "notable"
-const KIND_NAMES:= { ACE: "tavern.kind_names.ace", FRIEND: "tavern.kind_names.friend", NOTABLE: "tavern.kind_names.notable" }
-const KIND_COLORS:= { ACE: Color(0.75, 0.8, 0.9), FRIEND: Color(0.8, 0.7, 0.95), NOTABLE: Color(1.0, 0.82, 0.35) }
+# 倒れた★3以上の傭兵の弟子（遺志を継ぐ者）
+const HEIR:= "heir"
+const KIND_NAMES:= { ACE: "tavern.kind_names.ace", FRIEND: "tavern.kind_names.friend", NOTABLE: "tavern.kind_names.notable", HEIR: "tavern.kind_names.heir" }
+const KIND_COLORS:= { ACE: Color(0.75, 0.8, 0.9), FRIEND: Color(0.8, 0.7, 0.95), NOTABLE: Color(1.0, 0.82, 0.35), HEIR: Color(0.95, 0.6, 0.45) }
 const SLOTS:= 3
 
 const FRIEND_CHANCE:= 30
@@ -31,7 +33,7 @@ const FRIEND_CHANCE:= 30
 
 
 
-const HIRE_PERCENT:= { ACE: 180, FRIEND: 85 }
+const HIRE_PERCENT:= { ACE: 180, FRIEND: 85, HEIR: 100 }
 
 const BASE_TIERS:= [1, 2, 3, 4]
 
@@ -141,6 +143,16 @@ static func roll(node: Dictionary, act: int) -> Array:
 			friend_at = slots.size()
 			slots.append({})
 
+
+	# 倒れた★3以上の傭兵の弟子：どの系統・職でも出る★2（雇うと、師の戦功の 75% を一度に受け取る）
+	if not Run.heir_pending.is_empty():
+		var will: Dictionary = Run.heir_pending.pop_front()
+		var pupil:= MercTypes.make_recruit(taken, 2, MercTypes.LINES.keys().pick_random(), false)
+		if pupil != null:
+			pupil.will_of = String(will.get("name", ""))
+			pupil.will_merit = int(will.get("merit", 0))
+			taken.append(pupil.display_name)
+			slots.push_front({ "kind": HEIR, "pack": SaveGame.pack_merc(pupil), "gone": false })
 
 	var lines: Array = MercTypes.recruit_line_order()
 
@@ -310,6 +322,9 @@ static func hire(index: int) -> Merc:
 	var slot: Dictionary = all[index]
 	var merc:= SaveGame.unpack_merc(slot["pack"])
 	Run.spend("hire", hire_cost(slot))
+	if slot["kind"] == HEIR:
+		merc.merit += merc.will_merit
+		merc.will_merit = 0
 	Battle.party.append(merc)
 	merc.history["joined"] = WorldMap.story_where()
 	slot["gone"] = true

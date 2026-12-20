@@ -36,6 +36,9 @@ static var contract:= {}
 
 static var free_merit:= 0
 
+# ★3以上で倒れた傭兵（次の町に弟子が来る）：{ name, merit }
+static var heir_pending: Array = []
+
 static var eligible: Array[Merc] = []
 
 static var stash: Array = []
@@ -747,6 +750,7 @@ static func reset() -> void:
 	loot_fulls = 0
 	loot_sales = 0
 	fallen_log = []
+	heir_pending = []
 	duelist = -1
 	big_acts = []
 	wage_double_left = 0
@@ -1455,7 +1459,7 @@ static func snapshot() -> Dictionary:
 		"first_camp": first_camp, "stash": stash, "stash_wear": stash_wear, "seen_events": seen_events,
 		"next_statuses": next_statuses, "next_fatigue": next_fatigue, "night_watch": night_watch,
 		"reward_percent": reward_percent, "win_gold": win_gold, "skip_wages": skip_wages,
-		"calamity": calamity, "edict_shown": edict_shown, "mid_loot": mid_loot, "fallen_log": fallen_log,
+		"calamity": calamity, "edict_shown": edict_shown, "mid_loot": mid_loot, "fallen_log": fallen_log, "heir_pending": heir_pending,
 		"fittings": fittings, "fittings_seen": fittings_seen, "goods": goods, "cargo": cargo, "cargo_waiting": cargo_waiting, "consumables": consumables, "chest_consumable": chest_consumable, "pouch": pouch, "chest_pouch": chest_pouch, "map_surrenders": map_surrenders, "map_surrenders_act": map_surrenders_act, "flees": flees, "captive": captive, "captives_more": captives_more, "trophies": trophies, "captures": captures, "mercy": mercy, "mercy_act": mercy_act, "mercy_fame": mercy_fame, "spared": spared, "quests": quests, "quest_seq": quest_seq, "broken_deals": broken_deals, "quest_ban_left": quest_ban_left, "guard_towns": guard_towns, "wanted_towns": wanted_towns, "pursuer_towns": pursuer_towns, "duel_wins": duel_wins, "duel_next": duel_next, "duel_best": duel_best, "dirty_done": dirty_done, "quest_fame": quest_fame, "quest_prizes": quest_prizes, "quest_prize_title": quest_prize_title, "grave_taken": grave_taken, "ancient_state": ancient_state, "ruin_next": ruin_next, "ruin_done": ruin_done, "forged": forged, "gottfried_now": gottfried_now, "quest_note": quest_note, "ransom_note": ransom_note, "mid_fitting": mid_fitting, "jackpots": jackpots, "jackpot_acts": jackpot_acts, "shrine_seen": shrine_seen, "masked_met": masked_met, "no_rest_heal": no_rest_heal, "dagger_bonus": dagger_bonus, "rare_pity": rare_pity, "rare_offers": rare_offers, "treasure_clues": treasure_clues, "treasure_finds": treasure_finds, "loot": loot, "loot_fulls": loot_fulls, "loot_sales": loot_sales,
 		"duelist": duelist, "big_acts": big_acts, "wage_double_left": wage_double_left, "once_events": once_events,
 		"supplies": supplies, "saw_used": saw_used, "chest_found": chest_found, "squares": squares, "elites_slain": elites_slain, "gear_fame": gear_fame, "heirlooms": heirlooms, "named": named,
@@ -1667,6 +1671,7 @@ static func restore(saved: Dictionary) -> void:
 	named = saved.get("named", [])
 	chest_found = saved.get("chest_found", "")
 	fallen_log = saved.get("fallen_log", [])
+	heir_pending = Array(saved.get("heir_pending", []))
 	origin = saved.get("origin", Origins.DEFAULT)
 	difficulty = saved.get("difficulty", 0)
 	beat_mid = saved.get("beat_mid", false)
@@ -1682,3 +1687,14 @@ static func _treasure_ok(id: String, grade: String) -> bool:
 	if rarity not in [Supplies.NORMAL, Supplies.RARE, Supplies.EPIC, Supplies.BOSS]:
 		return false
 	return Grades.of_supply(id) == grade and id not in supplies and Records.supply_open(id) and Supplies.path_ok(id)
+
+
+# ★3以上で育った傭兵が倒れたら、次の町に弟子が来る（倒れた者の戦功の合計の 75%）
+const HEIR_TIER:= 3
+const HEIR_PERCENT:= 75
+
+
+static func note_heir(merc: Merc) -> void:
+	if merc == null or merc.tier < HEIR_TIER or merc.escort or merc.undead or merc.notable != "":
+		return
+	heir_pending.append({ "name": merc.called(), "merit": merc.lifetime_merit() * HEIR_PERCENT / 100 })

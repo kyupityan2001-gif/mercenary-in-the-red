@@ -3610,6 +3610,7 @@ static func lose_in_mine(merc: Merc, context: Dictionary) -> PackedStringArray:
 	var notes: PackedStringArray = []
 	var where_text: String = WorldMap.place_text() if not Run.map.is_empty() else ""
 	Tally.entry(merc)
+	Run.note_heir(merc)
 	if Notables.has(merc.notable) and merc.notable not in Run.notables_fallen:
 		Run.notables_fallen.append(merc.notable)
 		Records.note_notable(merc.notable, "fallen")

@@ -107,6 +107,10 @@ var merit:= 0
 
 var merit_taken:= 0
 
+# 遺志を継ぐ者：倒れた★3以上の傭兵の名前（名前の横に印が付く）と、雇ったときに受け取る戦功
+var will_of:= ""
+var will_merit:= 0
+
 var slain_by:= ""
 
 var started_tier:= 0
@@ -265,6 +269,25 @@ func about() -> String:
 		parts.append(L.t("merc.about.undead"))
 	return L.t("merc.about.sep").join(parts)
 
+
+
+# 名前の横の印（遺志を継いだ者は †）
+const WILL_MARK:= " †"
+
+
+func shown_mark_name() -> String:
+	return MercTypes.shown_name(display_name) + (WILL_MARK if will_of != "" else "")
+
+
+# これまでに得た戦功の合計（いまの戦功＋昇進と鍛錬に使った分）
+func lifetime_merit() -> int:
+	var total:= maxi(merit, 0)
+	var promotions: Dictionary = MercTypes.OLD_PROMOTION_MERIT if MercTypes.old_merit else MercTypes.PROMOTION_MERIT
+	for t in range(maxi(started_tier, 1), tier):
+		total += int(promotions.get(t, 0))
+	for i in drills.size():
+		total += drill_merit(i)
+	return total
 
 
 func called() -> String:

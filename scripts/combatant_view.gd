@@ -1013,7 +1013,7 @@ func _stack_name_line() -> HBoxContainer:
 	line.alignment = BoxContainer.ALIGNMENT_CENTER
 	line.add_theme_constant_override("separation", 3)
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var shown:= MercTypes.shown_name(combatant.display_name) if combatant is Merc else combatant.display_name
+	var shown:= (combatant as Merc).shown_mark_name() if combatant is Merc else combatant.display_name
 	var name_label:= UI.make_label(shown, _font(15, 12))
 	name_label.name = "StackNameLabel"
 	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE

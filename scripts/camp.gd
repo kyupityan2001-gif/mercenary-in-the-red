@@ -10583,7 +10583,7 @@ func _make_tavern_panel(slot: Dictionary, index: int) -> Control:
 	column.add_theme_constant_override("separation", 2)
 	panel.add_child(column)
 
-	var kind_label:= UI.make_title("%s%s" % [{ Tavern.NOTABLE: "◆ ", Tavern.FRIEND: "● ", Tavern.ACE: "" }[kind], L.t(Tavern.KIND_NAMES[kind])], 15)
+	var kind_label:= UI.make_title("%s%s" % [{ Tavern.NOTABLE: "◆ ", Tavern.FRIEND: "● ", Tavern.ACE: "", Tavern.HEIR: "† " }[kind], L.t(Tavern.KIND_NAMES[kind])], 15)
 	kind_label.add_theme_color_override("font_color", tint)
 
 	if kind == Tavern.ACE:
@@ -10614,8 +10614,11 @@ func _make_tavern_panel(slot: Dictionary, index: int) -> Control:
 	about.alignment = BoxContainer.ALIGNMENT_CENTER
 	about.add_theme_constant_override("separation", 1)
 	top.add_child(about)
-	var name_label:= UI.make_title(merc.called(), 19)
+	var name_label:= UI.make_title(merc.called() + (Merc.WILL_MARK if merc.will_of != "" else ""), 19)
 	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if merc.will_of != "":
+		name_label.tooltip_text = L.t("heir.mark_tip", { "name": MercTypes.shown_name(merc.will_of) })
+		column.add_child(UI.make_label(L.t("heir.offer", { "name": MercTypes.shown_name(merc.will_of), "n": merc.will_merit }), 14))
 	if kind != Tavern.ACE:
 		name_label.add_theme_color_override("font_color", tint)
 	about.add_child(name_label)
@@ -11617,6 +11620,8 @@ func hire_tavern(index: int) -> void:
 		Notables.speak(self, merc, "hire")
 	elif slot["kind"] == Tavern.FRIEND:
 		Notables.say(self, merc.image, merc.called(), slot.get("say", ""))
+	elif slot["kind"] == Tavern.HEIR:
+		Notables.say(self, merc.image, merc.called(), L.t("heir.will_line", { "name": MercTypes.shown_name(merc.will_of) }))
 	else:
 
 		Chatter.say_out(self, merc, "hired")

@@ -140,6 +140,8 @@ static func _build_mercs(camp: Control, canvas: Control, width: float, height: f
 		var intro: String = Notables.line_of(merc, "hire") if notable else ""
 		if intro.replace("…", "").replace("「", "").replace("」", "").strip_edges().length() < 3:
 			intro = _intro_of(merc)
+		if slot["kind"] == Tavern.HEIR:
+			intro = L.t("heir.intro", { "name": MercTypes.shown_name(merc.will_of) })
 		var bubble:= Control.new()
 		bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		bubble.position = Vector2(6, sway)
@@ -276,9 +278,13 @@ static func _fill_band(camp: Control, band: Control, index: int, width: float) -
 	name_row.add_theme_constant_override("separation", 14)
 	name_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	band.add_child(name_row)
-	var name_label:= _text(merc.called(), 28, INK)
+	var name_label:= _text(merc.called() + (Merc.WILL_MARK if merc.will_of != "" else ""), 28, INK)
 	UI.use_title_font(name_label)
 	name_row.add_child(name_label)
+	if slot["kind"] == Tavern.HEIR:
+		var heir_tag:= _text(L.t("tavern.kind_names.heir"), 18, Tavern.KIND_COLORS[Tavern.HEIR])
+		heir_tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		name_row.add_child(heir_tag)
 	if slot["kind"] == Tavern.NOTABLE:
 		var tag:= _text(L.t("camp.tavern.notable_tag"), 18, GOLD)
 		tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -361,6 +367,8 @@ static func _fill_band(camp: Control, band: Control, index: int, width: float) -
 		row.add_child(_text(Equipment.item_name(id), 17, INK))
 		gear_y += 34
 	var quote: String = Notables.line_of(merc, "hire") if slot["kind"] == Tavern.NOTABLE else ""
+	if slot["kind"] == Tavern.HEIR:
+		quote = L.t("heir.offer", { "name": MercTypes.shown_name(merc.will_of), "n": merc.will_merit })
 	if quote != "":
 		var said:= _text(L.t("camp.quote", { "text": quote }), 15, DIM)
 		said.position = Vector2(gear_x, gear_y + 6)

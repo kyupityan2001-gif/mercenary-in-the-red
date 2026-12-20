@@ -34,6 +34,8 @@ const MERC_KEYS:= ["kin",
 
 	"merit_taken",
 
+	"will_of", "will_merit",
+
 	"nightmares",
 
 	"burdens", "dreads", "bonds", "oath_mate", "oath_strength",

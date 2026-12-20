@@ -908,7 +908,7 @@ func _build_party(view: Vector2) -> void:
 			spot.add_child(ring)
 			gear_x -= 32
 		y -= 30
-		var name_label:= OptionsScreen._text(MercTypes.shown_name(merc.display_name), 20 if count < 6 else 18, GOLD if sel else INK)
+		var name_label:= OptionsScreen._text(merc.shown_mark_name(), 20 if count < 6 else 18, GOLD if sel else INK)
 		UI.use_title_font(name_label)
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		name_label.size = Vector2(w, 28)
@@ -1078,7 +1078,7 @@ func _build_band(view: Vector2) -> void:
 		return
 	var merc:= selected
 	# ① 名前・職★・HP・装甲・生まれと素質
-	var name_label:= OptionsScreen._text(MercTypes.shown_name(merc.display_name), 30, INK)
+	var name_label:= OptionsScreen._text(merc.shown_mark_name(), 30, INK)
 	UI.use_title_font(name_label)
 	# 名前の横に「名前を変える」「解雇」
 	var name_row:= HBoxContainer.new()
@@ -1454,7 +1454,7 @@ func _build_gear_party(view: Vector2) -> void:
 			tag.position = Vector2(rx, GEAR_PARTY_Y)
 			if tag.size.x > room:
 				tag.scale = Vector2.ONE * (room / tag.size.x)
-		var name_label:= OptionsScreen._text(MercTypes.shown_name(merc.display_name), 17 if small else 19, INK)
+		var name_label:= OptionsScreen._text(merc.shown_mark_name(), 17 if small else 19, INK)
 		UI.use_title_font(name_label)
 		name_label.clip_text = true
 		name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -2129,7 +2129,7 @@ func _build_attach(view: Vector2) -> void:
 		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_put(art, 60, y, 90, row_h - 28)
-		var name_label:= OptionsScreen._text(MercTypes.shown_name(merc.display_name), 16, INK)
+		var name_label:= OptionsScreen._text(merc.shown_mark_name(), 16, INK)
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_put(name_label, 40, y + row_h - 30, 130, 22)
 		var scroll:= ScrollContainer.new()

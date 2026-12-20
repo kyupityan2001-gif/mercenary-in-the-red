@@ -14549,6 +14549,7 @@ func _finish_battle(won: bool) -> void:
 			names.append(merc.full_name())
 
 			var keepsake_note:= _pass_keepsakes(merc, party)
+			Run.note_heir(merc)
 			if keepsake_note != "":
 				details.append("%s: %s" % [MercTypes.shown_name(merc.display_name), keepsake_note])
 
