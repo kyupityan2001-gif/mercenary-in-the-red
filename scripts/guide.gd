@@ -571,12 +571,14 @@ static func face_texture(host: Node = null) -> Texture2D:
 # 酒場の中から出発まで（新しい酒場の画面：scripts/ui2/）は、ロッテが案内する。戦闘・遠征の中は古株
 const LOTTE_PICTURE:= "res://images/ui2/lotte/lotte_smile.png"
 const LOTTE_FACE_REGION:= Rect2(240, 90, 320, 320)
+const TAVERN_SCRIPTS:= ["tavern_screen.gd", "origin_screen.gd", "bet_screen.gd", "bet_fight.gd", "friend_screen.gd", "recruit_ui.gd", "poster_view.gd"]
 
 
 static func lotte_guides(host: Node) -> bool:
 	if host == null or host.get_script() == null or not Admin.new_ui():
 		return false
-	return String(host.get_script().resource_path).contains("/ui2/")
+	# ロッテが案内するのは酒場の中だけ。遠征の中（出来事・領主・町・野営など）は古株
+	return String(host.get_script().resource_path).get_file() in TAVERN_SCRIPTS
 
 
 static func speaker_name(host: Node = null) -> String:
