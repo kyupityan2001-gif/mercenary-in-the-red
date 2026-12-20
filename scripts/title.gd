@@ -80,10 +80,9 @@ func _ready() -> void:
 	if not Settings.intro_seen:
 		Settings.intro_seen = true
 		Settings.save()
-		# 初めての人：語りのあと、「スタート」を金の枠で光らせる
-		Narration.show(self, Narration.opening(), func():
-			if is_instance_valid(start_button) and Admin.new_ui():
-				LotteGuide.point_at(self, start_button))
+		# 初めての人：「スタート」を金の枠で光らせる（はじまりの語りは、スタートを押したときに出す）
+		if is_instance_valid(start_button) and Admin.new_ui():
+			LotteGuide.point_at(self, start_button)
 	# スマホで記録が消える問題への対策（ブラウザ版だけ）: 注意の帯と、遠征の終わりの案内
 	StorageCheck.banner(self)
 	StorageCheck.at_title(self)
@@ -187,11 +186,11 @@ func _on_start_pressed() -> void:
 		start_confirmed = true
 		start_button.text = L.t("ui.title.start_confirm")
 		return
-	# 新しい画面では、酒場の扉をくぐる語りを出してから、酒場に入る
+	# 新しい画面では、はじまりの語りを出してから、酒場に入る
 	if Admin.new_ui():
 		start_button.disabled = true
 		LotteTalk.arrival = true
-		Narration.show(self, Narration.split(L.t("narration.enter_tavern")), func(): SceneSwap.go(get_tree(), UI2.TAVERN_SCENE), true)
+		Narration.show(self, Narration.opening(), func(): SceneSwap.go(get_tree(), UI2.TAVERN_SCENE), true)
 		return
 	SceneSwap.go(get_tree(), UI.SETUP_SCENE)
 
