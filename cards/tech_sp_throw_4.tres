@@ -8,6 +8,6 @@ card_name = "槍を投げる"
 cost = 1
 reach = 99
 any_target = true
-damage = 15
+damage = 30
 piercing = true
 technique = true
