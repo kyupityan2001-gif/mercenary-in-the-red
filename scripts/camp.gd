@@ -13044,6 +13044,8 @@ func _heir_greet() -> void:
 		await get_tree().process_frame
 		panel.position = (cover.size - panel.size) / 2.0
 		await get_tree().process_frame
+		# 手ほどき（TIPS）にも、弟子の話を残す
+		cover.tree_exited.connect(func(): if is_inside_tree(): Guide.notice(self, "heir"))
 		if is_instance_valid(ok):
 			var glow:= LotteGuide.point_at(cover, ok, "-")
 			glow.z_as_relative = false

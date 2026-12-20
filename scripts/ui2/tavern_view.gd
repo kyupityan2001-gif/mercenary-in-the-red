@@ -12,7 +12,7 @@ const PAPER_INK:= Color(0.24, 0.17, 0.1)
 const PIN:= Color(0.75, 0.16, 0.14)
 const CUSTOMER:= "res://images/town/keeper_tavern.png"
 # 酒場の客が話す tips の数（camp.tavern.tip_0 〜）
-const TIPS:= 12
+const TIPS:= 13
 const MUG:= "res://images/ui/tavern.png"
 const POSTER_W:= 330.0
 const BAND_H:= 150.0

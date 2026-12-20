@@ -285,6 +285,9 @@ const TIPS:= [
 
 	{ "id": "fit_got", "no": 82, "group": "out", "title": "guide.tip.fit_got.title", "until": [],
 		"text": "guide.tip.fit_got.text" },
+
+	{ "id": "heir", "no": 83, "group": "out", "title": "guide.tip.heir.title", "until": [],
+		"text": "guide.tip.heir.text" },
 ]
 
 
