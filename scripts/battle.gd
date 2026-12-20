@@ -974,6 +974,8 @@ func _ready() -> void:
 				Records.note_crowns(gained)
 
 
+	_map_tactics()
+
 	var danger_fight: bool = not boss_fight and contract.get("skulls", 0) == Contracts.DANGEROUS and contract.get("encounter", []) == encounter and not contract.has("endless")
 
 	var step_power:= Enemy.step_power_here()
@@ -32373,3 +32375,52 @@ func _paint_hand_heat() -> void:
 	for k in 3:
 		hand_heat.draw_rect(frame.grow(k * 3), Color(color, strength * (0.35 - k * 0.1)), false, 3.0)
 	hand_heat.draw_line(Vector2(x0 - 4, top), Vector2(x1 + 4, top), Color(color, strength), 5.0)
+
+
+
+# 2枚目の地図からは、ふつうの敵の攻撃の一部が「連続攻撃・後衛狙い」に、3枚目からは「全体攻撃」も混ざる
+# （その敵の素の攻撃を1つ〜2つ置き換える。もとから連続・全体・後衛狙いを持つ敵は、2枚目では変えない）
+const TACTIC_PLAIN_BLOCKERS:= ["hits", "damage_all", "target_back", "front_n", "back_n", "target_front", "windup", "sweep", "target_tough", "all_hits", "scatter", "push_front", "knockback", "call", "phase"]
+
+
+func _map_tactics() -> void:
+	if Run.act < 1 or contract.has("bet2") or contract.has("endless") or contract.has("duel") or Run.map.is_empty():
+		return
+	for enemy in enemies:
+		if enemy.hostage or enemy.mirrored or enemy.is_leader or enemy.faction == "serpent" or enemy.pattern.is_empty():
+			continue
+		var plain: Array = []
+		var special:= false
+		for i in enemy.pattern.size():
+			var action = enemy.pattern[i]
+			if not action is Dictionary:
+				continue
+			if int(action.get("hits", 1)) > 1 or action.has("damage_all") or action.get("target_back", false) or action.has("front_n") or action.has("back_n"):
+				special = true
+			if int(action.get("damage", 0)) > 0 and not TACTIC_PLAIN_BLOCKERS.any(func(key): return action.has(key)):
+				plain.append(i)
+		if plain.is_empty():
+			continue
+		var count:= 0
+		if Run.act == 1:
+			count = 0 if special else 1
+		else:
+			count = 1 + (1 if not special and randi() % 2 == 0 else 0)
+		var kinds: Array = ["multi", "back"] if Run.act == 1 else ["all", "multi", "back"]
+		enemy.pattern = enemy.pattern.duplicate()
+		plain.shuffle()
+		for n in mini(count, plain.size()):
+			var at: int = plain[n]
+			var action: Dictionary = Dictionary(enemy.pattern[at]).duplicate()
+			var dmg: int = int(action["damage"])
+			match kinds.pick_random():
+				"multi":
+					action["hits"] = 2
+					action["damage"] = maxi(ceili(dmg * 0.6), 1)
+				"back":
+					action["target_back"] = true
+				"all":
+					action.erase("damage")
+					action["damage_all"] = maxi(ceili(dmg * 0.5), 1)
+			action.erase("label")
+			enemy.pattern[at] = action
