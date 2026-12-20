@@ -497,3 +497,7 @@ e313.ui.pick_transform,「{card}」を何に変える？,"Change ""{card}"" into
 e313.fx.transform_to,「{card}」を「{new}」に変える,"Change ""{card}"" into ""{new}"""
 map_screen.elder_skull_word,ドクロ,skull
 chest.pouch,"＋ 道具袋の品「{name}」","+ Pouch item ""{name}"""
+camp.dojo.merit_now,"（今 {n}）"," (has {n})"
+camp.dojo.merc_merit,"戦功 {n}","Merit {n}"
+guide.tip.smith_room.title,"鍛冶場","The Smithy"
+guide.tip.smith_room.text,"**いらない装備を溶かして地金にする。**地金がたまれば、新しい装備を打てる。","**Melt gear you don't need into bullion.** With enough bullion, you can forge new gear."

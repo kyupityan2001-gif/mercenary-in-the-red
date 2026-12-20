@@ -268,6 +268,9 @@ const TIPS:= [
 		"text": "guide.tip.cursed_blade.text" },
 
 
+	{ "id": "smith_room", "no": 84, "group": "out", "title": "guide.tip.smith_room.title", "until": [],
+		"text": "guide.tip.smith_room.text" },
+
 	{ "id": "smithy", "no": 77, "group": "out", "title": "guide.tip.smithy.title", "until": [],
 		"text": "guide.tip.smithy.text" },
 

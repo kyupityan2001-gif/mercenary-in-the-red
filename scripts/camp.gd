@@ -8742,6 +8742,16 @@ func buy_fitting(index: int) -> void:
 
 
 
+# 新しい町の画面：修練場・鍛冶場を初めて開いたとき、押すボタンを光らせて案内する
+func _room_guide(id: String, target_name: String) -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	var target: Control = find_child(target_name, true, false)
+	Guide.notice(self, id, {}, target if target != null and target.is_visible_in_tree() else null)
+
+
 func open_store(tab: String = "buy") -> void:
 
 	if not shop_here() and not Smithy.rest_open():
@@ -9010,11 +9020,13 @@ func _refresh_store() -> void:
 	elif store_tab == "dojo":
 		if town_place_ui():
 			TownRooms.fill_dojo(self)
+			_room_guide("dojo", "Dojo_0")
 		else:
 			_fill_store_dojo()
 	elif store_tab == "smith":
 		if town_place_ui():
 			TownRooms.fill_smith(self)
+			_room_guide("smith_room", "SmithMelt")
 		else:
 			SmithyView.fill(self)
 	elif town_place_ui():
@@ -10136,6 +10148,8 @@ func open_dojo(index: int) -> void:
 	for kind in Lessons.PAY_KINDS:
 		var why:= Lessons.pay_block(kind, dojo_merc, id)
 		var text:= Lessons.pay_text(kind, id) + (L.t("camp.dojo.pay_why", { "why": why }) if why != "" else "")
+		if kind == Lessons.PAY_MERIT and dojo_merc != null and why == "":
+			text += L.t("camp.dojo.merit_now", { "n": dojo_merc.merit })
 		var pay:= _make_action(text, learn_in_dojo.bind(index, kind), why == "" and dojo_merc != null)
 		pay.name = "DojoPay_%s" % kind
 		pay.custom_minimum_size = Vector2(316, 40)
@@ -10161,7 +10175,7 @@ const DOJO_CARD_GAP:= 8
 func _make_dojo_merc(merc: Merc, id: String, index: int) -> Button:
 	var reason:= Lessons.learn_block(merc, id)
 	var tip:= L.t("camp.rest_merc.tip", { "called": merc.called(), "job": merc.job_name, "tier": merc.tier, "line": MercTypes.line_name(merc.line()), "text": reason if reason != "" else L.t("camp.dojo.merc_tip", { "count": Lessons.held_count(merc), "max": Lessons.MAX_PER_MERC }) })
-	var card:= _make_merc_tile(merc, reason, L.t("camp.dojo.merc_count", { "count": Lessons.held_count(merc), "max": Lessons.MAX_PER_MERC }), merc == dojo_merc, func():
+	var card:= _make_merc_tile(merc, reason, L.t("camp.dojo.merc_count", { "count": Lessons.held_count(merc), "max": Lessons.MAX_PER_MERC }) + "\n" + L.t("camp.dojo.merc_merit", { "n": merc.merit }), merc == dojo_merc, func():
 		Sfx.play("tab")
 		dojo_merc = merc
 		open_dojo(index), tip)

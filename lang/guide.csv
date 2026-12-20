@@ -526,7 +526,7 @@ guide.tip.innate.text,{name}には、道の生まれつきの決まりがある�
 guide.tip.advance.title,"前へ・後ろへ","Forward and Back"
 guide.tip.advance.text,書いた数だけ動けりゃ、おまけが付く。,"That card says ""Advance N"" or ""Fall back N"". **Move the full distance and you get a bonus.** You can't advance far if you're already near the front. Hover over it to see how far you can move from here, and the damage."
 guide.tip.dojo.title,"修練場と転職","The Training Yard"
-guide.tip.dojo.text,修練場では、金を払えば誰でも技を教われる。,"The Training Yard. **Pay, and anyone can learn a technique.** The ""Change Path"" button at the top swaps a ★2-or-higher merc to another path in the same line. You can't switch lines, and the picks get made over."
+guide.tip.dojo.text,**技を選んで「教わる」。**金・素材・装備・その傭兵の戦功のどれかで払える。,"The Training Yard. **Pay, and anyone can learn a technique.** The ""Change Path"" button at the top swaps a ★2-or-higher merc to another path in the same line. You can't switch lines, and the picks get made over."
 guide.tip.lasting.title,"持続",Lasting
 guide.tip.lasting.text,【持続】の札は、場に残ってずっと効く。,"That card's [Lasting]. **Play it and it stays on the field, working for the rest of the battle.** This mark at its owner's feet is the one. If the owner falls, it's gone."
 guide.tip.egg_thief.title,"卵狙い",Egg Thief
