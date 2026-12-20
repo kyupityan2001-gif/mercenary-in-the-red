@@ -199,61 +199,94 @@ def outlined_rect(x0, y0, x1, y1, fill, w=OW):
 def outlined_ell(cx, cy, rx, ry, fill, w=OW):
     dr.ellipse(P([(cx-rx, cy-ry), (cx+rx, cy+ry)]), fill=fill, outline=INK, width=w)
 
-# ---------- tavern (left) ----------
-TX, TB = 10, 1120   # left x, ground y
-wall, wall_s, beam, roof, roof_s, win = c('#d8c39a'), c('#b59f7c'), c('#5b3e2c'), c('#8a3a2c'), c('#6e2c22'), c('#ffcd6a')
-# chimney
-outlined_rect(TX+210, 640, TX+256, 760, c('#7a6a62'))
-outlined_rect(TX+204, 628, TX+262, 650, c('#8c7c72'))
-# body
-outlined_rect(TX, 860, TX+330, TB, wall)
-dr.rectangle(P([(TX+250, 860), (TX+330, TB)]), fill=wall_s)
-dr.line(P([(TX+330, 860), (TX+330, TB)]), fill=INK, width=OW)
-# timber
-for bx in [TX+4, TX+110, TX+220, TX+326]:
-    dr.line(P([(bx, 862), (bx, TB-2)]), fill=beam, width=int(9*S))
-dr.line(P([(TX, 960), (TX+330, 960)]), fill=beam, width=int(9*S))
-dr.line(P([(TX+110, 960), (TX+220, 862)]), fill=beam, width=int(7*S))
-# upper floor overhang + roof
-outlined_rect(TX-10, 760, TX+345, 866, wall)
-dr.rectangle(P([(TX+262, 764), (TX+343, 862)]), fill=wall_s)
-for bx in [TX-6, TX+80, TX+170, TX+262, TX+340]:
-    dr.line(P([(bx, 764), (bx, 862)]), fill=beam, width=int(8*S))
-outlined_rect(TX-10, 760, TX+345, 866, None) if False else dr.rectangle(P([(TX-10, 760), (TX+345, 866)]), outline=INK, width=OW)
-outlined_poly([(TX-40, 772), (TX+40, 640), (TX+290, 640), (TX+380, 772)], roof)
-dr.polygon(P([(TX+290, 640), (TX+380, 772), (TX+300, 772)]), fill=roof_s)
-dr.line(P([(TX-40, 772), (TX+40, 640), (TX+290, 640), (TX+380, 772), (TX-40, 772)]), fill=INK, width=OW, joint='curve')
+# ---------- tavern (left): matches the in-game tavern (brick, stone arch, dark wood, mug sign) ----------
+TX, TB = 10, 1120
+brick, brick_s, mortar = c('#8e5a3c'), c('#74472f'), c('#5e3a26')
+stone, stone_s = c('#a29484'), c('#857565')
+wood, wood_d = c('#5e3d28'), c('#3f2819')
+roof, roof_s = c('#4e3424'), c('#3a2418')
+win = c('#ffcd6a')
+def bricks(x0, y0, x1, y1, base, shade_from=None):
+    dr.rectangle(P([(x0, y0), (x1, y1)]), fill=base)
+    if shade_from: dr.rectangle(P([(shade_from, y0), (x1, y1)]), fill=brick_s)
+    row = 0; y = y0 + 22
+    while y < y1:
+        dr.line(P([(x0, y), (x1, y)]), fill=mortar, width=int(2.5*S))
+        off = 0 if row % 2 else 24
+        for bx in np.arange(x0 + off, x1, 48):
+            dr.line(P([(bx, y-22), (bx, y)]), fill=mortar, width=int(2.5*S))
+        y += 22; row += 1
+# chimney (brick)
+bricks(TX+220, 600, TX+266, 720, brick)
+dr.rectangle(P([(TX+220, 600), (TX+266, 720)]), outline=INK, width=OW)
+outlined_rect(TX+212, 588, TX+274, 606, stone)
+# walls
+bricks(TX-10, 740, TX+340, TB, brick, shade_from=TX+268)
+dr.rectangle(P([(TX-10, 740), (TX+340, TB)]), outline=INK, width=OW)
+# timber band between floors
+outlined_rect(TX-16, 900, TX+346, 918, wood)
+# roof: dark wooden shingles, one lighter patch (still in the red)
+outlined_poly([(TX-46, 752), (TX+44, 618), (TX+300, 618), (TX+388, 752)], roof)
+dr.polygon(P([(TX+300, 618), (TX+388, 752), (TX+310, 752)]), fill=roof_s)
+dr.line(P([(TX-46, 752), (TX+44, 618), (TX+300, 618), (TX+388, 752), (TX-46, 752)]), fill=INK, width=OW, joint='curve')
 for k in range(1, 4):
-    yy_ = 640 + k*33
-    dr.line(P([(TX+40-k*20, yy_), (TX+290+k*22, yy_)]), fill=roof_s, width=int(3*S))
-# windows (lit)
-def window(x, y, w, h):
+    yy_ = 618 + k*34
+    dr.line(P([(TX+44-k*23, yy_), (TX+300+k*22, yy_)]), fill=roof_s, width=int(3*S))
+outlined_rect(TX+120, 660, TX+172, 690, c('#7a5a3c'), int(3*S))
+dr.line(P([(TX+146, 660), (TX+146, 690)]), fill=INK, width=int(2*S))
+def glow(x, y, rx, ry, a=80):
     gl = Image.new('RGBA', img.size, (0,0,0,0)); gd = ImageDraw.Draw(gl)
-    gd.ellipse(P([(x-w*1.2, y-h*0.8), (x+w*2.2, y+h*1.8)]), fill=(255, 190, 90, 70))
-    img.alpha_composite(gl.filter(ImageFilter.GaussianBlur(14*S)))
+    gd.ellipse(P([(x-rx, y-ry), (x+rx, y+ry)]), fill=(255, 190, 90, a))
+    img.alpha_composite(gl.filter(ImageFilter.GaussianBlur(16*S)))
+def window(x, y, w, h):
+    glow(x+w/2, y+h/2, w*1.3, h*1.2)
+    outlined_rect(x-6, y-6, x+w+6, y+h+6, stone)
     outlined_rect(x, y, x+w, y+h, win)
-    dr.line(P([(x+w/2, y), (x+w/2, y+h)]), fill=beam, width=int(4*S))
-    dr.line(P([(x, y+h/2), (x+w, y+h/2)]), fill=beam, width=int(4*S))
-window(TX+20, 790, 50, 46)
-window(TX+190, 790, 50, 46)
-window(TX+130, 990, 64, 60)
-# door
-outlined_poly([(TX+30, TB), (TX+30, 1010), (TX+52, 988), (TX+78, 988), (TX+100, 1010), (TX+100, TB)], c('#6a4630'))
-dr.ellipse(P([(TX+84, 1058), (TX+92, 1066)]), fill=c('#e0b060'))
-# sign on the wall above the lower window
-dr.line(P([(TX+140, 866), (TX+140, 880)]), fill=INK, width=int(3*S))
-dr.line(P([(TX+190, 866), (TX+190, 880)]), fill=INK, width=int(3*S))
-outlined_rect(TX+128, 880, TX+202, 940, c('#7a5236'))
-outlined_rect(TX+150, 893, TX+176, 928, c('#e7b54a'), int(3.5*S))
-dr.ellipse(P([(TX+170, 899), (TX+188, 921)]), outline=INK, width=int(3.5*S))
-dr.rectangle(P([(TX+148, 887), (TX+178, 896)]), fill=c('#f4ecd8'), outline=INK, width=int(2.5*S))
-# barrels
-for bx in [TX+150, TX+200]:
-    outlined_rect(bx, 1070, bx+42, TB+2, c('#8a5e3a'))
-    dr.line(P([(bx, 1084), (bx+42, 1084)]), fill=INK, width=int(3*S))
-    dr.line(P([(bx, 1106), (bx+42, 1106)]), fill=INK, width=int(3*S))
+    dr.line(P([(x+w/2, y), (x+w/2, y+h)]), fill=wood_d, width=int(4*S))
+    dr.line(P([(x, y+h/2), (x+w, y+h/2)]), fill=wood_d, width=int(4*S))
+glow(TX+180, 990, 200, 140, 50)
+window(TX+28, 790, 50, 50)
+# boarded-up upstairs window (like the hole in the Lv1 tavern wall)
+outlined_rect(TX+188, 786, TX+250, 846, c('#241f1c'))
+for k, (y0, y1) in enumerate([(790, 800), (812, 806), (828, 834)]):
+    outlined_poly([(TX+180, y0), (TX+258, y1), (TX+258, y1+14), (TX+180, y0+14)], c('#8a6a48'), int(3*S))
+window(TX+232, 960, 62, 60)
+# stone arched door, as the arch behind the counter
+def arch(cx, top, half, base, col, w=OW):
+    pts = [(cx-half, base), (cx-half, top+half)]
+    for t in np.linspace(math.pi, 2*math.pi, 20):
+        pts.append((cx + half*math.cos(t), top+half + half*math.sin(t)))
+    pts.append((cx+half, base))
+    outlined_poly(pts, col, w)
+arch(TX+70, 980, 52, TB, stone)
+for t in np.linspace(math.pi*1.1, math.pi*1.9, 5):
+    x1_, y1_ = TX+70 + 52*math.cos(t), 980+52 + 52*math.sin(t)
+    x2_, y2_ = TX+70 + 36*math.cos(t), 980+52 + 36*math.sin(t)
+    dr.line(P([(x1_, y1_), (x2_, y2_)]), fill=INK, width=int(3*S))
+arch(TX+70, 996, 36, TB, c('#6a4630'))
+for dx in (-14, 14):
+    dr.line(P([(TX+70+dx*0.85, 1010), (TX+70+dx*0.85, TB)]), fill=wood_d, width=int(3*S))
+dr.ellipse(P([(TX+84, 1062), (TX+92, 1070)]), fill=c('#e0b060'))
+# lantern by the door
+glow(TX+170, 1035, 40, 40, 120)
+dr.line(P([(TX+158, 1018), (TX+170, 1018), (TX+170, 1026)]), fill=INK, width=int(3*S))
+outlined_rect(TX+160, 1026, TX+180, 1052, win, int(3*S))
+# sign with the game's tavern mug, hanging from the timber band (kept clear of the left bust)
+dr.line(P([(TX+136, 918), (TX+138, 934)]), fill=INK, width=int(3*S))
+dr.line(P([(TX+186, 918), (TX+190, 930)]), fill=INK, width=int(3*S))
+outlined_poly([(TX+124, 934), (TX+200, 928), (TX+204, 990), (TX+128, 996)], c('#7a5236'))
+mug = Image.open('/home/user/repo/images/ui/tavern.png').convert('RGBA').resize((int(52*S), int(52*S)), Image.LANCZOS).rotate(4, resample=Image.BICUBIC, expand=True)
+img.alpha_composite(mug, (int((TX+136)*S), int(934*S)))
+dr = ImageDraw.Draw(img)
+# barrels and a crate
+for bx in [TX+200, TX+246]:
+    outlined_rect(bx, 1066, bx+42, TB+2, c('#8a5e3a'))
+    dr.line(P([(bx, 1080), (bx+42, 1080)]), fill=INK, width=int(3*S))
+    dr.line(P([(bx, 1104), (bx+42, 1104)]), fill=INK, width=int(3*S))
+outlined_rect(TX+292, 1080, TX+336, TB+2, c('#a07a4e'))
+dr.line(P([(TX+292, 1080), (TX+336, TB+2)]), fill=INK, width=int(3*S))
 # smoke
-for i, (sx, sy, r) in enumerate([(240, 600, 22), (258, 560, 28), (282, 512, 34), (316, 458, 40), (360, 402, 44), (412, 350, 46)]):
+for i, (sx, sy, r) in enumerate([(252, 562, 22), (270, 522, 28), (294, 474, 34), (328, 420, 40), (372, 364, 44), (424, 312, 46)]):
     sm = Image.new('RGBA', img.size, (0,0,0,0))
     ImageDraw.Draw(sm).ellipse(P([(sx-r, sy-r), (sx+r, sy+r)]), fill=(150, 130, 150, max(40, 150-i*20)))
     img.alpha_composite(sm)
