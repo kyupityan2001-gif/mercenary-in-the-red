@@ -628,6 +628,15 @@ static func _shelves(camp: Control) -> Array:
 					Sfx.play("deny")
 				camp._refresh_store()
 				camp._refresh() })
+	# 兆しの品（がらくた）：町に1つだけ。買うと兆しが重なる
+	if Omens.has_junk(town):
+		var junk_price: int = Market.junk_price(town)
+		var junk_block: String = L.t("trade.block.vow") if Vows.active("no_buy") else ("" if Run.can_afford(junk_price) else L.t("trade.block.gold"))
+		misc.append({ "key": "omen_junk", "name": Omens.junk_name(town), "color": Omens.COLOR, "price": junk_price,
+			"can": junk_block == "", "text": L.t("camp.store.junk_info", { "name": Omens.junk_name(town), "stir": Omens.stir() }), "why": junk_block,
+			"tag": L.t("camp.shop.tag_omen"), "kind_line": L.t("camp.shop.tag_omen"),
+			"art": _chip_art(func(size: int): return Icons.chip(Omens.JUNK_ICON, Omens.junk_name(town), "", size)),
+			"buy": func(): camp._buy_junk() })
 	var pouch_shelf: Array = Pouch.town_shelf(town)
 	for k in pouch_shelf.size():
 		var pid: String = pouch_shelf[k]
