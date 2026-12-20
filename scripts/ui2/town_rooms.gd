@@ -46,13 +46,32 @@ static func _speaker(canvas: Control, picture: String, who: String, lines: Strin
 
 
 # 金の線2本ではさんだ大きな押す所（右下・「戻る」の上）
+# 選べる札：木の札に、はっきりした枠を付ける（選んでいる物は金の太い枠）
+static func _chip(button: Button, margin_x: int = 14, on: bool = false) -> Button:
+	OptionsScreen._box(button, margin_x)
+	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
+		var style = button.get_theme_stylebox(state)
+		if style is StyleBoxFlat:
+			var framed: StyleBoxFlat = (style as StyleBoxFlat).duplicate()
+			framed.border_color = GOLD if on else (Color(0.85, 0.68, 0.38, 0.9) if state != "disabled" else Color(0.5, 0.42, 0.3, 0.6))
+			framed.set_border_width_all(3 if on else 2)
+			framed.set_corner_radius_all(4)
+			button.add_theme_stylebox_override(state, framed)
+	return button
+
+
 static func _verb(canvas: Control, text: String, on_press: Callable, enabled: bool, at: Vector2, width: float = 280.0) -> Button:
 	var box:= Control.new()
 	box.position = at
 	box.size = Vector2(width, 62)
+	# 押せる行は、上下の線だけでなく四方を枠で囲む
 	box.draw.connect(func():
-		box.draw_line(Vector2(0, 2), Vector2(width, 2), GOLD_LINE, 1.5)
-		box.draw_line(Vector2(0, 60), Vector2(width, 60), GOLD_LINE, 1.5))
+		var frame:= StyleBoxFlat.new()
+		frame.bg_color = Color(0.12, 0.09, 0.06, 0.75)
+		frame.border_color = GOLD_LINE if enabled else Color(GOLD_LINE, 0.4)
+		frame.set_border_width_all(2)
+		frame.set_corner_radius_all(6)
+		box.draw_style_box(frame, Rect2(Vector2(0, 1), Vector2(width, 60))))
 	canvas.add_child(box)
 	var button:= OptionsScreen._link(text, 26, INK if enabled else DIM, null)
 	UI.use_title_font(button)
@@ -115,7 +134,7 @@ static func fill_heal(camp: Control) -> void:
 		var heal:= OptionsScreen._link(L.t("camp.heal.verb"), 22, INK if Run.can_afford(price) and not vowed else DIM, null)
 		heal.name = "Heal_%d" % i
 		UI.use_title_font(heal)
-		OptionsScreen._box(heal)
+		_chip(heal)
 		heal.disabled = vowed or not Run.can_afford(price)
 		heal.tooltip_text = L.t("camp.heal.oath") if vowed else ("" if Run.can_afford(price) else L.t("camp.heal.poor"))
 		heal.pressed.connect(func():
@@ -136,7 +155,7 @@ static func fill_heal(camp: Control) -> void:
 	for merc: Merc in bonded:
 		var who: Merc = merc
 		var pay:= OptionsScreen._link(L.t("camp.bond.pay", { "called": merc.called(), "count": merc.bonds, "n": Run.BOND_PRICE }), 15, INK, null)
-		OptionsScreen._box(pay, 10)
+		_chip(pay, 10)
 		pay.disabled = not Run.can_afford(Run.BOND_PRICE)
 		pay.pressed.connect(func():
 			if who.bonds > 0 and Run.can_afford(Run.BOND_PRICE):
@@ -182,7 +201,7 @@ static func fill_dojo(camp: Control) -> void:
 	var change_left: int = Lessons.changes_left(state)
 	if change_left > 0:
 		var change:= OptionsScreen._link(L.t("camp.change.button"), 15, INK, null)
-		OptionsScreen._box(change, 10)
+		_chip(change, 10)
 		change.tooltip_text = L.t("camp.change.button_tip", { "path": Lessons.CHANGE_PATH_PRICE, "n": Lessons.CHANGE_PER_TOWN })
 		change.pressed.connect(func(): camp.open_job_change(null))
 		canvas.add_child(change)
@@ -207,7 +226,7 @@ static func fill_dojo(camp: Control) -> void:
 		canvas.add_child(face)
 		var learn:= OptionsScreen._link(L.t("camp.dojo.learn"), 24, INK if left > 0 else DIM, null)
 		learn.name = "Dojo_%d" % i
-		OptionsScreen._box(learn)
+		_chip(learn)
 		learn.custom_minimum_size = Vector2(150, 50)
 		learn.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		UI.use_title_font(learn)
@@ -292,7 +311,7 @@ static func fill_smith(camp: Control) -> void:
 	bullion_row.add_child(bullion_label)
 	if Market.in_town() and Run.bullion > 0:
 		var sell:= OptionsScreen._link(L.t("smithy2.sell_one", { "gold": Smithy.BULLION_SELL }), 15, INK, null)
-		OptionsScreen._box(sell, 8)
+		_chip(sell, 8)
 		sell.name = "SmithSellBullion"
 		sell.pressed.connect(func():
 			if Smithy.sell_bullion(1) > 0:
@@ -341,7 +360,7 @@ static func _forge_panel(camp: Control, canvas: Control, party: Array, x: float,
 			card.position = Vector2(x + i * (cell_w + 10), y + 30)
 			canvas.add_child(card)
 			var take:= OptionsScreen._link(L.t("smithy2.take"), 18, GOLD, null)
-			OptionsScreen._box(take, 8)
+			_chip(take, 8)
 			take.name = "SmithTake_%d" % i
 			take.custom_minimum_size = Vector2(cell_w, 40)
 			take.alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -352,7 +371,7 @@ static func _forge_panel(camp: Control, canvas: Control, party: Array, x: float,
 					camp._refresh_store())
 			canvas.add_child(take)
 		var stop:= OptionsScreen._link(L.t("smithy2.cancel"), 16, DIM, null)
-		OptionsScreen._box(stop, 8)
+		_chip(stop, 8)
 		stop.name = "SmithCancel"
 		stop.position = Vector2(x, y + 30 + 260)
 		stop.pressed.connect(func():
@@ -371,7 +390,7 @@ static func _forge_panel(camp: Control, canvas: Control, party: Array, x: float,
 	canvas.add_child(grades_row)
 	for grade in Smithy.FORGE_GRADES:
 		var pick:= OptionsScreen._link(Grades.grade_name(grade), 16, Grades.color(grade) if grade == grade_now else DIM, null)
-		OptionsScreen._box(pick, 8)
+		_chip(pick, 8, grade == grade_now)
 		pick.name = "SmithGrade_" + grade
 		if grade == grade_now:
 			pick.add_theme_color_override("font_color", Grades.color(grade).lightened(0.2))
@@ -405,7 +424,7 @@ static func _forge_panel(camp: Control, canvas: Control, party: Array, x: float,
 	for family in Smithy.forge_families(grade_now, party):
 		var reason:= Smithy.forge_block(grade_now, family, party)
 		var pick:= OptionsScreen._link(Smithy.family_name(family), 15, INK if reason == "" else DIM, null)
-		OptionsScreen._box(pick, 8)
+		_chip(pick, 8)
 		pick.name = "SmithFamily_" + family
 		pick.disabled = reason != ""
 		pick.tooltip_text = reason
