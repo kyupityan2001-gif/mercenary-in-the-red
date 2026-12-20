@@ -808,7 +808,7 @@ static func _fill(map: Dictionary) -> void:
 					faction = _roll_faction(tier)
 				used_factions.append(faction)
 				node["contract"] = Contracts.make_fight(tier, KIND_SKULLS[node["kind"]], depth_at(act, row),
-					max_enemies_at(act, row), is_late(act), is_late(act), faction, act + 1, false, 0, Contracts.early_grace(act, row))
+					max_enemies_at(act, row), is_late(act), is_late(act), faction, act + (2 if KIND_SKULLS[node["kind"]] == Contracts.DANGEROUS else 1), false, 0, Contracts.early_grace(act, row))
 
 				node["contract"]["step"] = row + 1
 			elif node["kind"] == TOWN:

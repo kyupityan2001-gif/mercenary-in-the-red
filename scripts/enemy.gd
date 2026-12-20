@@ -409,7 +409,7 @@ const MINION_POWER:= [1.5, 1.5]
 
 const MINION_MAP_POWER:= { "van": [1.4, 1.15], "mid": [1.9, 1.2], "final": [2.2, 1.2], "gate": [2.2, 1.2] }
 
-const DANGER_POWER:= [1.25, 1.2]
+const DANGER_POWER:= [1.35, 1.35]
 
 
 const STEP_POWER_ACT:= 2
