@@ -95,7 +95,7 @@ static func fill_heal(camp: Control) -> void:
 	var count: int = maxi(party.size(), 1)
 	var step: float = w / maxf(count, 4)
 	var left: float = (w - step * count) / 2.0
-	var body_h: float = clampf(h - 300.0, 120.0, 220.0)
+	var body_h: float = clampf(h - 320.0, 110.0, 210.0)
 	for i in party.size():
 		var merc: Merc = party[i]
 		var cx: float = left + step * (i + 0.5)
@@ -127,6 +127,13 @@ static func fill_heal(camp: Control) -> void:
 				bar.draw_rect(Rect2(bar_w * ratio, 0, bar_w * (1.0 - ratio), 8), GREEN, false, 1.5))
 		canvas.add_child(bar)
 		bar.tooltip_text = "HP %d / %d" % [merc.hp, merc.max_hp]
+		# 今のHP／最大HPを数字でも出す
+		var hp_label:= OptionsScreen._text(L.t("camp.heal.hp_now", { "hp": merc.hp, "max": merc.max_hp }), 17, INK if merc.hp >= merc.max_hp else Color(1, 0.7, 0.6))
+		hp_label.name = "HealHp_%d" % i
+		hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		hp_label.position = Vector2(cx - step / 2, 64 + body_h)
+		hp_label.size = Vector2(step, 24)
+		canvas.add_child(hp_label)
 		var price: int = Run.heal_price(merc)
 		if price <= 0 or merc.undead:
 			continue
@@ -143,15 +150,15 @@ static func fill_heal(camp: Control) -> void:
 			camp._refresh_store())
 		canvas.add_child(heal)
 		heal.reset_size()
-		heal.position = Vector2(cx - heal.size.x / 2, 74 + body_h)
+		heal.position = Vector2(cx - heal.size.x / 2, 94 + body_h)
 		var money:= Icons.number("gold", L.t("camp.purse"), str(price), "", 18, 17, GOLD)
 		money.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		canvas.add_child(money)
 		money.reset_size()
-		money.position = Vector2(cx - money.size.x / 2, 118 + body_h)
+		money.position = Vector2(cx - money.size.x / 2, 138 + body_h)
 	# 借りの印（ある時だけ、小さく）
 	var bonded: Array = party.filter(func(merc): return merc.bonds > 0)
-	var bond_y: float = 150.0 + body_h
+	var bond_y: float = 170.0 + body_h
 	for merc: Merc in bonded:
 		var who: Merc = merc
 		var pay:= OptionsScreen._link(L.t("camp.bond.pay", { "called": merc.called(), "count": merc.bonds, "n": Run.BOND_PRICE }), 15, INK, null)
