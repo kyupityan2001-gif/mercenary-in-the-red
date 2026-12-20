@@ -2096,6 +2096,23 @@ func cancel_quest(id: int) -> void:
 	get_tree().reload_current_scene()
 
 
+# いちばん下（今いる所から近い）の、ドクロ1つの戦いのマス
+func _easiest_node_button() -> Control:
+	var best: Control = null
+	for node in node_buttons:
+		var button: Control = node_buttons[node]
+		if not is_instance_valid(button) or not button.is_visible_in_tree():
+			continue
+		if int(node.get("contract", {}).get("skulls", 0)) != 1:
+			continue
+		# 下の台詞の枠に隠れるマスは選ばない
+		if button.get_global_rect().end.y > get_viewport_rect().size.y - 170.0:
+			continue
+		if best == null or button.get_global_rect().position.y > best.get_global_rect().position.y:
+			best = button
+	return best
+
+
 # 最初の地図で、古株がロッテから案内を引き継ぐ
 func _elder_intro() -> void:
 	var lines_left: Array = Array(L.t("map_screen.elder_intro").split("／"))
@@ -2123,6 +2140,7 @@ func _elder_intro() -> void:
 	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UI2.add(layer, face, 40, 270, 270, 324)
 	var said:= UI2.dialog(layer, 32, 720 - 28 - 132, 1280 - 64, 132, L.t(Guide.SPEAKER), String(lines_left.pop_front()), 20)
+	var skull_hold:= {}
 	dim.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			Sfx.play("tab")
@@ -2133,7 +2151,18 @@ func _elder_intro() -> void:
 						node.show()
 				layer.queue_free()
 				return
-			said.text = UI2.lines(String(lines_left.pop_front())))
+			if is_instance_valid(skull_hold.get("mark")):
+				skull_hold["mark"].queue_free()
+			var next_line:= String(lines_left.pop_front())
+			said.text = UI2.lines(next_line)
+			# ドクロの話のときは、ドクロ1つのマスを金の枠で光らせる
+			if next_line.contains(L.t("map_screen.elder_skull_word")):
+				var easy:= _easiest_node_button()
+				if easy != null:
+					var mark:= LotteGuide.point_at(layer, easy, "-")
+					mark.z_as_relative = false
+					mark.z_index = 120
+					skull_hold["mark"] = mark)
 
 
 # 町・村の説明（12/16）：名物（ここで安く買える物）と、欲しいもの（ここが高く買う物）

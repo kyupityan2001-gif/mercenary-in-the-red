@@ -495,3 +495,4 @@ guide.tip.heir.text,**★3以上の傭兵が倒れると、次の町に弟子が
 camp.tavern.tip_12,「育った傭兵が倒れても、終わりじゃない。次の町に、そいつの弟子が来ることがある」,(tip)
 e313.ui.pick_transform,「{card}」を何に変える？,"Change ""{card}"" into?"
 e313.fx.transform_to,「{card}」を「{new}」に変える,"Change ""{card}"" into ""{new}"""
+map_screen.elder_skull_word,ドクロ,skull
