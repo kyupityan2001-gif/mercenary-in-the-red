@@ -461,7 +461,7 @@ ui2.bet.rules_button,闘技場のきまり,Arena Rules
 ui2.bet.rules_title,闘技場のきまり,Arena Rules
 ui2.bet.rules_close,閉じる,Close
 ui2.bet.rules.1,{win}勝か {loss}敗で挑戦が終わる。参加料は {fee}金。,"The run ends at {win} wins or {loss} losses. Entry fee: {fee} gold."
-ui2.bet.rules.2,相手の団は HP {foe}倍、装甲 {foe_armor}倍、攻撃 {dmg}倍。,"The opponent: {foe}x HP, {foe_armor}x Armor, {dmg}x attack."
+ui2.bet.rules.2,相手の団は HP {foe}倍、装甲 {foe_armor}倍。,"The opponent: {foe}x HP, {foe_armor}x Armor."
 ui2.bet.rules.3,負けると全回復。勝っても回復しない。,"A loss fully heals. A win does not heal."
 ui2.bet.rules.4,装備の技は、使った次の試合では使えない。,"A gear skill used in one match cannot be used in the next."
 ui2.bet.rules.5,古参の意地は自分の団で1度だけ。出た者は次の自分の番まで無敵。,"Veteran's Grit saves only one of your company per match. That one is invulnerable until their next turn."
