@@ -2520,6 +2520,13 @@ func _ghost_start_statuses() -> void:
 
 func _start_battle() -> void:
 	pouch_break_battle.clear()
+	# 開幕で HP 1 の者は、古参の意地が出ない（自分の団も、相手の団も）
+	for merc in mercs:
+		if merc.hp == 1 and merc not in grit_blocked:
+			grit_blocked.append(merc)
+	for enemy in enemies:
+		if enemy.hp == 1 and enemy not in ghost_grit_used:
+			ghost_grit_used.append(enemy)
 
 	CardData.live_arrows = 0
 	CardData.live_clue_full = false
@@ -11944,8 +11951,13 @@ func _attack(attacker: Combatant, target: Combatant, base: int, reach: int, igno
 
 
 
-func _grit_ready(merc: Merc) -> bool:
+# 戦闘の始めに HP 1 だった者（古参の意地は、この戦闘では出ない）
+var grit_blocked: Array = []
 
+
+func _grit_ready(merc: Merc) -> bool:
+	if merc in grit_blocked:
+		return false
 	return grit_enabled and ((merc.tier >= Run.grit_tier() and merc not in grit_used) or int(grit_extra.get(merc, 0)) > 0)
 
 
