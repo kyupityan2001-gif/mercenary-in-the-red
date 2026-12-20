@@ -11,6 +11,6 @@ damage = 8
 front_count = 2
 cond = "moved"
 cond_pierce = true
-cond_damage = 9
+cond_damage = 14
 axis = "move"
 role = "finish"

@@ -466,3 +466,9 @@ ui2.bet.rules.3,負けると全回復。勝っても回復しない。,"A loss f
 ui2.bet.rules.4,装備の技は、使った次の試合では使えない。,"A gear skill used in one match cannot be used in the next."
 ui2.bet.rules.5,古参の意地が出た者は、次の自分の番まで無敵。,"Anyone saved by Veteran's Grit is invulnerable until their next turn."
 ui2.bet.rules.6,{turns}ターンで決着しないか、相打ちなら、挑んだ側の負け。,"No result in {turns} turns, or both sides fall: the challenger loses."
+technique.sp_throw.name,槍を投げる,Spear Throw
+technique.sp_throw.summary,遠くの敵に槍を投げ、貫く,Hurl the spear at a far foe and pierce it
+technique.sp_throw.flavor,手放した槍は戻らない。だから外さない。,A thrown spear does not come back. So it does not miss.
+card.tech_sp_throw_3.name,槍を投げる,Spear Throw
+card.tech_sp_throw_4.name,槍を投げる,Spear Throw
+card.tech_sp_throw_5.name,槍を投げる,Spear Throw

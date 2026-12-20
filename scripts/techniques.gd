@@ -80,6 +80,7 @@ const TECHNIQUES:= {
 	"sp_break_thrust": { "line": "槍", "path": "spear", "name": "technique.sp_break_thrust.name", "summary": "technique.sp_break_thrust.summary", "flavor": "technique.sp_break_thrust.flavor" },
 	"sp_chain_thrust": { "line": "槍", "path": "spear", "name": "technique.sp_chain_thrust.name", "summary": "technique.sp_chain_thrust.summary", "flavor": "technique.sp_chain_thrust.flavor" },
 	"sp_ready_thrust": { "line": "槍", "path": "spear", "name": "technique.sp_ready_thrust.name", "summary": "technique.sp_ready_thrust.summary", "flavor": "technique.sp_ready_thrust.flavor" },
+	"sp_throw": { "line": "槍", "path": "spear", "name": "technique.sp_throw.name", "summary": "technique.sp_throw.summary", "flavor": "technique.sp_throw.flavor" },
 
 	"bn_under_flag": { "line": "槍", "path": "banner", "name": "technique.bn_under_flag.name", "summary": "technique.bn_under_flag.summary", "flavor": "technique.bn_under_flag.flavor" },
 	"bn_rouse": { "line": "槍", "path": "banner", "name": "technique.bn_rouse.name", "summary": "technique.bn_rouse.summary", "flavor": "technique.bn_rouse.flavor" },

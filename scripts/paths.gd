@@ -167,7 +167,7 @@ const PATHS:= {
 
 		"cards": ["leg_sweep", "sp_hook_pull", "break_guard", "sp_skewer", "sp_disorder", "sp_long_sweep", "sp_thrust_away", "sp_chase", "sp_seam", "sp_meet_tip"],
 
-		"techniques": ["sp_stir", "sp_hook_spear", "sp_break_thrust", "sp_chain_thrust", "pike_wall", "sp_ready_thrust"],
+		"techniques": ["sp_stir", "sp_hook_spear", "sp_break_thrust", "sp_chain_thrust", "pike_wall", "sp_throw"],
 		"perks": ["long_shaft", "pierce", "sp_breaker"],
 		"trait": "sp_break_lore",
 	},

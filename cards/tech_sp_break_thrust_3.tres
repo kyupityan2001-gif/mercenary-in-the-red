@@ -10,5 +10,5 @@ reach = 2
 damage = 8
 cond = "moved"
 cond_pierce = true
-cond_percent = 200
+cond_percent = 250
 technique = true

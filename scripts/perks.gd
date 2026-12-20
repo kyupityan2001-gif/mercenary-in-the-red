@@ -51,7 +51,7 @@ const PERKS:= {
 	"sw_bare_edge": { "name": "perk.sw_bare_edge.name", "text": "perk.sw_bare_edge.text", "bare_damage": 2 },
 	"sw_read": { "name": "perk.sw_read.name", "text": "perk.sw_read.text", "turn_parry": 3 },
 	"cv_gallop": { "name": "perk.cv_gallop.name", "text": "perk.cv_gallop.text", "charge_plus": 1 },
-	"sp_breaker": { "name": "perk.sp_breaker.name", "text": "perk.sp_breaker.text", "moved_enemy_damage": 6 },
+	"sp_breaker": { "name": "perk.sp_breaker.name", "text": "perk.sp_breaker.text", "moved_enemy_damage": 9 },
 	"bn_under": { "name": "perk.bn_under.name", "text": "perk.bn_under.text", "lasting_ally_damage": 1 },
 	"sd_weak_spot": { "name": "perk.sd_weak_spot.name", "text": "perk.sd_weak_spot.text", "weak_damage": 4 },
 	"lb_quiver": { "name": "perk.lb_quiver.name", "text": "perk.lb_quiver.text", "start_arrows": 3 },

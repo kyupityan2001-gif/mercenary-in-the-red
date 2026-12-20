@@ -1046,7 +1046,7 @@ const TRICKS:= {
 	"c_lc_split_line": 0.5, "c_lc_trample": 0.6, "c_lc_three_steps": 0.6, "c_lc_long_charge": 0.6, "c_lc_hoof_wave": 0.6, "c_lc_runup": 0.6,
 	"c_lc_circle": 0.5, "c_lc_scatter": 0.5, "c_lc_hoof_strike": 0.5, "c_lcr_first_glory": 0.55, "c_lcr_maneuver": 0.4, "c_lcr_rut": 0.6,
 	"c_sp_skewer": 0.3, "c_sp_disorder": 0.5, "c_sp_long_sweep": 0.35, "c_sp_stir": 0.55, "c_sp_hook_spear": 0.5, "c_sp_break_thrust": 0.35,
-	"c_pike_wall": 0.6, "c_sp_chain_thrust": 0.55, "c_sp_ready_thrust": 0.55, "c_spr_disarray": 0.45, "c_spr_breach": 0.6, "c_spr_forest": 0.6,
+	"c_pike_wall": 0.6, "c_sp_chain_thrust": 0.55, "c_sp_ready_thrust": 0.55, "c_sp_throw": 0.55, "c_spr_disarray": 0.45, "c_spr_breach": 0.6, "c_spr_forest": 0.6,
 	"c_spr_disarray_ping": 0.3,
 
 	"c_bn_all_out": 0.55, "c_bn_hold": 0.5, "c_bn_x_forward": 0.55, "c_bn_under_flag": 0.6, "c_aegis": 0.5, "c_war_cry": 0.5,
