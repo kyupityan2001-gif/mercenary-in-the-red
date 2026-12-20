@@ -532,7 +532,7 @@ ui2.upgrade.short,お金が足りないよ〜,Not enough gold~
 ui2.upgrade.done_vault,金庫が大きくなった！ これで安心だね,The vault got bigger! What a relief.
 ui2.upgrade.done_room,待機所に寝床が増えたよ！,More beds in the waiting room!
 ui2.admin.recruit_sim,勧誘1万回,Recruit ×10000
-ui2.tavern.arrival,laugh|団長さん、ひさしぶりー！ 会えてうれしいよー！／surprised|え？ だれだって？ わすれちゃったのー？／pout|まあ、会ったのずっとむかしだもんね。しょうがないかー。／normal|それはさておき。いま、あちこちで変なことが続いてて、\n依頼がたくさん来てるんだよ。／wink|うけるよね？ うけるよね？\n依頼を受けてね！,"Captain! It's been forever! I'm so glad to see you!／Perfect timing. Strange things have been happening everywhere lately.\nBeasts and orcs coming down from the mountains, more bandits...／So we've got tons of requests coming in.\nYou'd make good money, Captain!／Go on, press ""Head out""."
+ui2.tavern.arrival,laugh|団長さん、ひさしぶりー！ 会えてうれしいよー！／surprised|え？ だれだって？ わすれちゃったのー？／pout|まあ、会ったのずっと昔だもんね〜。しょうがないかー。／wink|酒場のアイドル、ロッテだよ〜！ 思い出した？／normal|それはさておき。いま、あちこちで変なことが続いてて、\n依頼がたくさん来てるんだよ。／wink|うけるよね？ うけるよね？\n依頼を受けてね！,"Captain! It's been forever! I'm so glad to see you!／Perfect timing. Strange things have been happening everywhere lately.\nBeasts and orcs coming down from the mountains, more bandits...／So we've got tons of requests coming in.\nYou'd make good money, Captain!／Go on, press ""Head out""."
 ui2.origin.arrival,smile|一緒に行きたいって人たち、ちゃんといるよ。／smile|最初は、いちばん上の「生き残り」で、難しさ0がおすすめ。,"There are people who want to go with you, you know.／They're all regulars here.\nNot very skilled yet, but they're good folks.／Pick the comrades you like, and off you go! Make sure you come back."
 ui2.lord.armor_weight,"{w}鎧・","{w} armor · "
 ui2.friend.sample.gido,"ギードの毒矢隊",Gido's Venom Archers
