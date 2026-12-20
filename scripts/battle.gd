@@ -3011,10 +3011,8 @@ func _start_player_turn() -> void:
 		next_draw_bonus = 0
 		draws += formation["draw"]
 
-		# 番の始めに増えた枚数（基本の手札と、人数の編成の1枚を除く）も、1つの番の追加ドローの上限に数える
-		var base_draws: int = HAND_SIZE + int(formation["draw"])
-		extra_draws_turn = clampi(draws - base_draws, 0, MAX_EXTRA_DRAW)
-		draws = mini(draws, base_draws + MAX_EXTRA_DRAW)
+		# 番の始めに引く枚数は、追加ドローの上限に数えない（上限は番の途中で引く分だけ）
+		extra_draws_turn = 0
 		extra_draw_capped = false
 		draws = maxi(draws - shackle_next, 0)
 		shackle_next = 0
@@ -3035,7 +3033,7 @@ func _start_player_turn() -> void:
 	_refresh_ui()
 
 
-# 1つの番の追加ドローは MAX_EXTRA_DRAW 枚まで（基本の手札と人数の編成の1枚は数えない。作られて手札に加わる札も数えない）
+# 1つの番の途中で引ける札は MAX_EXTRA_DRAW 枚まで（番の始めに引く分と、作られて手札に加わる札は数えない）
 const MAX_EXTRA_DRAW:= 5
 var extra_draws_turn:= 0
 var extra_draw_capped:= false
