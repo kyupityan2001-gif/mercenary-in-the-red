@@ -215,8 +215,9 @@ static func _build_mercs(camp: Control, canvas: Control, width: float, height: f
 		spot.add_child(plate)
 		# 名札の幅に収まる字の大きさ（長い名前ほど小さく）
 		var plate_w: float = sw - 28
-		var name_size: int = clampi(int(plate_w / maxf(merc.called().length(), 1)), 12, 20)
-		var name_label:= _text(merc.called(), name_size, GOLD if notable else INK)
+		var plate_name: String = merc.called() + (Merc.WILL_MARK if merc.will_of != "" else "")
+		var name_size: int = clampi(int(plate_w / maxf(plate_name.length(), 1)), 12, 20)
+		var name_label:= _text(plate_name, name_size, GOLD if notable else (Tavern.KIND_COLORS[Tavern.HEIR] if slot["kind"] == Tavern.HEIR else INK))
 		UI.use_title_font(name_label)
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
