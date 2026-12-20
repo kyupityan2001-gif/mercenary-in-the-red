@@ -169,7 +169,7 @@ map_screen.early_grace,"序盤の猶予: 精鋭・増えた敵は出ない",Earl
 run.difficulty_rules.16,"危険度 3 の戦闘に、精鋭が 2体出る","Danger-3 battles have 2 Elites"
 run.difficulty_rules.17,"町の品が 15% 高い","Town goods cost 15% more"
 run.difficulty_rules.18,"休息地で選べる物が 2つではなく 1つ","Only 1 choice instead of 2 at Rest Sites"
-run.difficulty_rules.19,"戦闘の始めの疲労が 4枚","4 Fatigue at the start of battle"
+run.difficulty_rules.19,戦闘の始めの疲労が 4枚。町には鍛冶屋と修練場のどちらか一方しか無い,"4 Fatigue at the start of battle. Towns have only a Smithy or a Training Yard, not both"
 run.difficulty_rules.20,"神々の試し: 敵の HP がさらに 10%、攻撃がさらに 10% 増える（合わせて HP ＋35%・攻撃 ＋30%）。ボスは HP が 10% 多く、決戦の頭目には冠が 1つ付く","Gods' Trial: enemy HP +10% more, attack +10% more (HP +35%, attack +30% in total). Bosses have 10% more HP, and the final battle's Leader gets 1 Crown"
 run.difficulty_milestone,"ここから、はっきり難しくなる","From here, it gets noticeably harder"
 run.party_grows,"（あとで増やせる）"," (can be raised later)"

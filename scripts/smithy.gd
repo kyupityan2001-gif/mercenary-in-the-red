@@ -74,7 +74,7 @@ static func family_counts(picked: Array, party: Array = Battle.party) -> Diction
 
 
 static func open_here() -> bool:
-	return Market.in_town() or rest_open()
+	return (Market.in_town() and Market.town_has("smith")) or rest_open()
 
 
 

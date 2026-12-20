@@ -2175,6 +2175,12 @@ static func town_brief(node: Dictionary) -> PackedStringArray:
 	var local:= Trade.local_good(node)
 	if local != "":
 		lines.append(L.t("map_screen.town.specialty_line", { "name": Trade.good_name(local), "price": Trade.base_price(local) }))
+	# 町にある施設（難しさ 19 では鍛冶屋か修練場のどちらかが無い）
+	var places: PackedStringArray = []
+	for one in [["tavern", "camp.store.tavern"], ["arms", "camp.street.arms"], ["goods", "camp.street.goods"], ["heal", "camp.store.heal"], ["dojo", "camp.store.dojo"], ["smith", "camp.store.smith"]]:
+		if Market.town_lacks(node) != one[0]:
+			places.append(L.t(one[1]))
+	lines.append(L.t("map_screen.town.places_line", { "names": L.t("fitting.sep.dot").join(places) }))
 	var wanted:= town_wants(node)
 	if not wanted.is_empty():
 		lines.append(L.t("map_screen.town.wants_line", { "names": L.t("fitting.sep.dot").join(wanted) }))

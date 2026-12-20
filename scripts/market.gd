@@ -426,6 +426,19 @@ static func in_town() -> bool:
 
 
 
+# 難しさ 19：町には鍛冶屋か修練場のどちらか一方しか無い。無い方を町ごとに決めて持つ（"dojo"・"smith"・""）
+static func town_lacks(node: Dictionary) -> String:
+	if node.get("kind", "") != WorldMap.TOWN or not Run.rule(19):
+		return ""
+	if not node.has("lacks"):
+		node["lacks"] = ["dojo", "smith"].pick_random()
+	return String(node["lacks"])
+
+
+static func town_has(place: String, node: Dictionary = town()) -> bool:
+	return town_lacks(node) != place
+
+
 static func town() -> Dictionary:
 	return WorldMap.current() if in_town() else {}
 

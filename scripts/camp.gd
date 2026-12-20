@@ -8761,6 +8761,8 @@ func open_store(tab: String = "buy") -> void:
 
 	elif not merchant_here() and tab not in ["buy", "sell", "smith"]:
 		tab = "buy"
+	if Market.in_town() and not Market.town_has(tab):
+		tab = "buy"
 	Guide.did(self, "store")
 	new_guide_mark("store")
 	# 新しい画面：町の酒場を初めて開いたら、雇う案内（雇い口の先頭の傭兵を光らせる）
@@ -8916,6 +8918,7 @@ func _refresh_store() -> void:
 
 		if Market.merchant_open():
 			store_tabs = [["buy", L.t("camp.store.buy")], ["sell", L.t("camp.store.sell")]] + (store_tabs if Smithy.rest_open() else [])
+	store_tabs = store_tabs.filter(func(one): return not Market.in_town() or Market.town_has(String(one[0])))
 	for tab in store_tabs:
 		var tab_button:= _make_action(tab[1], func():
 			Sfx.play("tab")
@@ -9118,6 +9121,7 @@ func _town_place_frame(old_tabs: Control, old_head: Control) -> void:
 	row.custom_minimum_size.y = 52
 	# 店は「武具屋」（武器・鎧）と「よろず屋」（仕込み・備品・道具など）に分ける
 	var places: Array = [["tavern", "camp.store.tavern"], ["arms", "camp.street.arms"], ["goods", "camp.street.goods"], ["heal", "camp.store.heal"], ["dojo", "camp.store.dojo"], ["smith", "camp.store.smith"]]
+	places = places.filter(func(one): return Market.town_has(String(one[0])))
 	for place in places:
 		var tab: String = place[0]
 		var link:= OptionsScreen._link(L.t(String(place[1])), 26, OptionsScreen.INK, hover_sound)
