@@ -99,7 +99,7 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 		"skulls": Contracts.NORMAL, "reward": 0, "merit": 0, "weapons": {}, "drops": {}, "mirror": foes,
 		"bet2": { "pay": int(opp.get("pay", 0)), "hp_mult": foe_hp_mult(), "armor_mult": foe_armor_mult(), "wins": BetData.wins(), "fight": BetData.run().get("results", []).size() + 1,
 			"team": String(opp.get("team", "")), "mock_id": String(theirs["id"]), "foe_supplies": Array(theirs.get("relics", [])).duplicate(),
-			"my_hardship": int(team_view["difficulty"]), "foe_hardship": int(theirs.get("difficulty", 0)), "skill_cd": skill_cd } }
+			"my_hardship": int(team_view["difficulty"]), "foe_hardship": maxi(int(theirs.get("difficulty", 0)), int(theirs.get("veteran", 0))), "foe_veteran": int(theirs.get("veteran", 0)), "skill_cd": skill_cd } }
 	Run.camp_state = {}
 	Run.place = "battle"
 	BetData.run()["phase"] = "arena"
@@ -176,7 +176,7 @@ static func start_friend(mine: Dictionary, theirs: Dictionary, tree: SceneTree) 
 		"skulls": Contracts.NORMAL, "reward": 0, "merit": 0, "weapons": {}, "drops": {}, "mirror": foes,
 		# 友人戦は、相手の団の HP・装甲だけを friend_*_multiplier 倍（ふつうは 3。自分の団は賭け試合と同じ倍率）
 		"bet2": { "pay": 0, "hp_mult": friend_hp_mult(), "armor_mult": friend_armor_mult(), "wins": 0, "fight": 1, "team": String(theirs.get("name", "")), "friend": true,
-			"my_hardship": int(mine.get("difficulty", 0)), "foe_hardship": int(theirs.get("difficulty", 0)),
+			"my_hardship": int(mine.get("difficulty", 0)), "foe_hardship": maxi(int(theirs.get("difficulty", 0)), int(theirs.get("veteran", 0))), "foe_veteran": int(theirs.get("veteran", 0)),
 			"foe_supplies": Array(theirs.get("relics", [])).duplicate() } }
 	Run.camp_state = {}
 	Run.place = "battle"
@@ -268,6 +268,9 @@ static func setup_foes(enemies: Array, info: Dictionary, members: Array = []) ->
 		enemy.hp = enemy.max_hp
 		enemy.base_armor = enemy.armor
 		enemy.no_surrender = true
+		# 仮の対戦相手：歴戦の猛者（バフ欄に上乗せの%を出す。上乗せそのものは団の難しさの上乗せで入る）
+		if int(info.get("foe_veteran", 0)) > 0:
+			enemy.statuses["veteran_foe"] = hardship_bonus(int(info["foe_veteran"]))
 
 
 # 戦闘画面の背景を試合場にする（見出しは stage_text）

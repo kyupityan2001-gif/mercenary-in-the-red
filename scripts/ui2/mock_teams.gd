@@ -108,7 +108,15 @@ static func _load(path: String) -> Dictionary:
 		"members": members, "relics": BetData.pick_relics(id, supplies) if not supplies.is_empty() else _relics(id, lines, rng),
 		"supplies": supplies, "emblem": 0, "stats": {}, "game": String(raw.get("game_version", "")),
 		"mock": true,
+		# 歴戦の猛者：むずかしさ 10〜20 を越えた団と同じ上乗せ（団ごとに決まった乱数）
+		"veteran": veteran_level(id),
 	}
+
+
+static func veteran_level(id: String) -> int:
+	var low:= int(BetData.cfg("veteran_min", 10))
+	var high:= int(BetData.cfg("veteran_max", 20))
+	return low + absi(hash(["veteran", id])) % maxi(high - low + 1, 1)
 
 
 static func _merc(one: Dictionary, rng: RandomNumberGenerator, team: String) -> Merc:

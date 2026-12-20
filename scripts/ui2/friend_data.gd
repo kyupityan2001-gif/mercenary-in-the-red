@@ -138,6 +138,7 @@ static func team_code(team_view: Dictionary, relics: Array) -> String:
 			"emblem": int(prof.get("emblem", 0)), "crest": Crest.of_profile(prof),
 			# 賭け試合で稼いだ額（相手として出るときの格の目安）
 			"earned": int(team_view.get("earned", Dictionary(team_view.get("result", {})).get("gold", 0))),
+			"veteran": int(team_view.get("veteran", 0)),
 			"members": members, # 備品：渡す人が選んだ3つ（空なら、その団の備品から決まった選び方で）
 			"relics": relics.slice(0, int(BetData.cfg("relic_max", 3))) if not relics.is_empty() else BetData.pick_relics(String(team_view.get("id", team_view.get("name", ""))), Array(team_view.get("relics", [])) + Array(team_view.get("supplies", [])), int(BetData.cfg("relic_max", 3))),
 		},
@@ -169,6 +170,7 @@ static func read_team(text: String) -> Dictionary:
 		"owner": clean(String(team.get("owner", "")), int(BetData.cfg("profile.owner_name_max", 10))),
 		"hitokoto": clean(String(team.get("hitokoto", "")), int(BetData.cfg("profile.hitokoto_max", 16))),
 		"emblem": int(team.get("emblem", 0)), "crest": Crest.normalized(team["crest"]) if team.get("crest") is Dictionary else {}, "stats": {}, "game": String(payload.get("game", "")),
+		"veteran": clampi(int(team.get("veteran", 0)), 0, int(BetData.cfg("veteran_max", 20))),
 	}
 	return { "ok": true, "team": view, "replaced": replaced }
 

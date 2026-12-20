@@ -274,6 +274,13 @@ const INFO:= {
 		"decays": false,
 		"text": "status.grit_guard.text",
 	},
+	# 闘技場・友人戦の仮の対戦相手：歴戦の猛者（数字は、攻撃・ブロック・HP・装甲の上乗せ%）
+	"veteran_foe": {
+		"name": "status.veteran_foe.name",
+		"color": Color(0.95, 0.7, 0.35),
+		"decays": false,
+		"text": "status.veteran_foe.text",
+	},
 	"shell": {
 		"name": "status.shell.name",
 		"color": Color(0.7, 0.62, 0.45),

@@ -475,3 +475,5 @@ card.tech_sp_throw_5.name,槍を投げる,Spear Throw
 card.rule.bonus_twice,ダメージの上乗せが2倍乗る,Damage bonuses count twice
 battle.calc.bonus_twice,{shown_name}（上乗せを2倍）,{shown_name} (bonuses ×2)
 ui2.bet.foe_damage_mult,闘技場の相手,Arena opponent
+status.veteran_foe.name,歴戦の猛者,Seasoned Veterans
+status.veteran_foe.text,攻撃・ブロック・HP・装甲が、数字の%だけ上乗せされている。,"Attack, Block, HP and Armor are raised by this many percent."
