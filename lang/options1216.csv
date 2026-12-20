@@ -493,3 +493,5 @@ heir.band_gain,雇うと 戦功 ＋{n},On hire: Merit +{n}
 guide.tip.heir.title,弟子,Apprentices
 guide.tip.heir.text,**★3以上の傭兵が倒れると、次の町に弟子が来る。**雇うと、師の戦功の75%を受け取る。名前の横の † が、師の遺志の印だ。,"**When a ★3+ mercenary falls, an apprentice comes to the next town.** Hire them to inherit 75% of the master's Merit. The † by their name marks the master's will."
 camp.tavern.tip_12,「育った傭兵が倒れても、終わりじゃない。次の町に、そいつの弟子が来ることがある」,(tip)
+e313.ui.pick_transform,「{card}」を何に変える？,"Change ""{card}"" into?"
+e313.fx.transform_to,「{card}」を「{new}」に変える,"Change ""{card}"" into ""{new}"""

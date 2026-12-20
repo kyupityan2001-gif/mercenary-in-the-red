@@ -482,6 +482,8 @@ func cancel_pick() -> void:
 	context.erase("q")
 	context.erase("f")
 	context.erase("card")
+	context.erase("transform_from")
+	context.erase("transform_offer")
 	picking = -1
 	pick_box.hide()
 	choice_row.show()
@@ -522,6 +524,8 @@ static func fit_card_ratio(n: int, room: Vector2) -> float:
 func _open_card_pick(index: int) -> void:
 	picking = index
 	context.erase("card")
+	context.erase("transform_from")
+	context.erase("transform_offer")
 	choice_row.hide()
 	if head_row != null:
 		head_row.hide()
@@ -539,7 +543,7 @@ func _fill_card_pick() -> void:
 	pick_head.name = "CardPickHead"
 	pick_head.add_theme_constant_override("separation", 12)
 	pick_box.add_child(pick_head)
-	var pick_title:= _make_line(L.t("e313.ui.pick_card", { "name": Events.choice_name(choice, context) }), 22, Color.WHITE)
+	var pick_title:= _make_line(L.t("e313.ui.pick_card", { "name": Events.choice_name(choice, context) }) if not context.has("transform_offer") else L.t("e313.ui.pick_transform", { "card": Ev313.entry_name(context["transform_from"]) }), 22, Color.WHITE)
 	pick_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	pick_title.custom_minimum_size.x = 300
 	pick_head.add_child(pick_title)
@@ -626,6 +630,16 @@ func _fill_card_pick() -> void:
 	confirm.custom_minimum_size = Vector2(200, 46)
 	confirm.disabled = chosen == null
 	confirm.pressed.connect(func():
+		# 荷を改められる（カードを変える）：変えるカードを選んだら、同じ道のカード3枚から変える先を選ぶ
+		if String(choice.get("card_pick", {}).get("rule", "")) == "transform" and not context.has("transform_offer") and context.get("card") != null:
+			var from: Dictionary = context["card"]
+			var offer:= Ev313.transform_offer(from["merc"], 3)
+			if not offer.is_empty():
+				context["transform_from"] = from
+				context["transform_offer"] = offer
+				context.erase("card")
+				_fill_card_pick()
+				return
 		pick_box.hide()
 		if head_row != null:
 			_show_head()

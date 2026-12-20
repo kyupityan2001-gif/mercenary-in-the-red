@@ -201,6 +201,12 @@ static func offer_for(merc: Merc, n: int, context: Dictionary) -> Array:
 
 
 
+# カードを変える先の候補（同じ道・系統のカードから n 枚。持っている物は除く）
+static func transform_offer(merc: Merc, n: int) -> Array:
+	var pool: Array = path_pool(merc).filter(func(id): return not merc.cards.has(Paths.card_path(id)))
+	return learn_order(pool).slice(0, n)
+
+
 static func learn_order(pool: Array) -> Array:
 	var left: Array = pool.duplicate()
 	var ordered: Array = []
@@ -248,6 +254,10 @@ static func card_entries(choice: Dictionary, context: Dictionary) -> Array:
 	var spec: Dictionary = choice.get("card_pick", {})
 	var rule: String = spec.get("rule", "remove")
 	var entries: Array = []
+	if rule == "transform" and context.has("transform_offer"):
+		for id in context["transform_offer"]:
+			entries.append({ "merc": context["transform_from"]["merc"], "id": id })
+		return entries
 	match String(spec.get("from", "party")):
 		"offer":
 			var merc = context.get("p")
@@ -767,7 +777,10 @@ static func rewards(effect: Dictionary, context: Dictionary) -> PackedStringArra
 			if not effect.get("lose", false):
 				lines.append(L.t("e313.fx.remove" + any, { "card": chosen }))
 		"card_transform":
-			lines.append(L.t("e313.fx.transform" + any, { "card": chosen }))
+			if context.has("transform_from"):
+				lines.append(L.t("e313.fx.transform_to", { "card": entry_name(context["transform_from"]), "new": chosen }))
+			else:
+				lines.append(L.t("e313.fx.transform" + any, { "card": chosen }))
 		"card_copy":
 			lines.append(L.t("e313.fx.copy" + any, { "card": chosen }))
 		"card_innate":
@@ -953,13 +966,16 @@ static func apply(effect: Dictionary, context: Dictionary, notes: PackedStringAr
 					if int(effect.get("hp_percent", 0)) > 0:
 						merc.hp = maxi(merc.hp - maxi((merc.max_hp * int(effect["hp_percent"]) + 99) / 100, 1), 1)
 		"card_transform":
-			var entry = context.get("card")
+			var entry = context.get("transform_from", context.get("card"))
 			if entry != null and entry.has("path"):
 				var merc: Merc = entry["merc"]
 				var name:= entry_name(entry)
 				var pool: Array = path_pool(merc).filter(func(id): return not merc.cards.has(Paths.card_path(id)))
+				# 3枚から選んだ変える先（選んでいなければ、前と同じく乱数で）
+				var picked = context.get("card")
+				var wanted: String = String(picked["id"]) if context.has("transform_from") and picked is Dictionary and picked.has("id") else ""
 				if not pool.is_empty() and merc.prune(entry["path"]):
-					var new_id: String = pool.pick_random()
+					var new_id: String = wanted if wanted != "" and wanted in pool else pool.pick_random()
 					merc.learned.append(new_id)
 					merc.refresh_cards()
 					notes.append(L.t("e313.note.transformed", { "name": MercTypes.shown_name(merc.display_name), "card": name, "new": (load(Paths.card_path(new_id)) as CardData).shown_name() }))
