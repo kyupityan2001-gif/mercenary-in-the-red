@@ -617,9 +617,11 @@ static func _show(host: Control, id: String, args: Dictionary, target: Control, 
 			if not is_instance_valid(panel) or not is_instance_valid(glow_target) or not glow_target.is_visible_in_tree():
 				return
 			var mark:= LotteGuide.point_at(host, glow_target, "" if glow_target is BaseButton else "-")
-			panel.tree_exiting.connect(func():
-				if is_instance_valid(mark):
-					mark.queue_free())
+			# 押してほしいボタンは、案内を閉じても押されるまで光らせておく（ボタンでない所は案内と一緒に消す）
+			if not glow_target is BaseButton:
+				panel.tree_exiting.connect(func():
+					if is_instance_valid(mark):
+						mark.queue_free())
 		hook.call_deferred()
 
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -1396,13 +1398,33 @@ static func _part(host: Control, part: String) -> Control:
 	var store = host.get("store_overlay")
 	if store != null and is_instance_valid(store) and (store as Control).visible:
 		return null
+	# 新しい画面の野営は、ボタンの代わりにタブ（装備・仕込み）がある
+	if Admin.new_ui() and NEW_UI_PARTS.has(part):
+		var tab:= host.find_child(NEW_UI_PARTS[part], true, false) as Control
+		if tab != null and tab.is_visible_in_tree():
+			return tab
 	return host.get(part) as Control
+
+
+const NEW_UI_PARTS:= { "fit_button": "Tab_fit", "gear_button": "Tab_gear" }
+
+
+# 新しい画面：昇進できる傭兵の「昇進」ボタン（無ければ null）
+static func _promote_button(host: Control) -> Control:
+	for node in host.find_children("PromoteButton_*", "BaseButton", true, false):
+		if (node as Control).is_visible_in_tree() and not (node as BaseButton).disabled:
+			return node
+	return null
 
 
 
 static func watch_common(host: Control) -> void:
 	watch_money(host)
 	if not active():
+		return
+	# 町の店（酒場・鍛冶屋など）を開いているあいだは、その店と関係のない案内を出さない
+	var store = host.get("store_overlay")
+	if store != null and is_instance_valid(store) and (store as Control).visible:
 		return
 
 	if not Run.supplies.is_empty():
@@ -1496,7 +1518,8 @@ static func watch_camp(camp) -> void:
 			if Battle.stage >= 1 and not Run.first_camp:
 				notice(camp, "merit", {}, camp.party_row)
 
-	if not Run.first_camp and camp.recruits.any(func(merc): return merc != null):
+	# 新しい画面では、野営で雇えない（雇うのは町の酒場）。雇う案内は酒場を開いたときに出す
+	if not Admin.new_ui() and not Run.first_camp and camp.recruits.any(func(merc): return merc != null):
 		var hire_target: Control = camp.recruit_row
 		if camp.get("recruit_tab") != null and not camp.recruit_row.is_visible_in_tree():
 			hire_target = camp.recruit_tab
@@ -1504,7 +1527,7 @@ static func watch_camp(camp) -> void:
 
 	var ready: PackedStringArray = camp.promotable_names()
 	if not ready.is_empty():
-		notice(camp, "promote", { "name": ready[0] })
+		notice(camp, "promote", { "name": ready[0] }, _promote_button(camp) if Admin.new_ui() else null)
 
 	if wanted("drill"):
 		for button in camp.find_children("DrillButton", "Button", true, false):
@@ -1533,6 +1556,9 @@ static func watch_camp(camp) -> void:
 static func watch_map(map) -> void:
 
 	notice(map, "map", {}, first_skirmish_button(map))
+	# 最初のマスを選ぶまでは、ほかの案内を出さない（光っているマスから目をそらさないように）
+	if first_skirmish_button(map) != null:
+		return
 
 	if seen("map") and wanted("rumor"):
 		for mark in map.rumor_marks:

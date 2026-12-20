@@ -80,7 +80,10 @@ func _ready() -> void:
 	if not Settings.intro_seen:
 		Settings.intro_seen = true
 		Settings.save()
-		Narration.show(self, Narration.opening())
+		# 初めての人：語りのあと、「スタート」を金の枠で光らせる
+		Narration.show(self, Narration.opening(), func():
+			if is_instance_valid(start_button) and Admin.new_ui():
+				LotteGuide.point_at(self, start_button))
 	# スマホで記録が消える問題への対策（ブラウザ版だけ）: 注意の帯と、遠征の終わりの案内
 	StorageCheck.banner(self)
 	StorageCheck.at_title(self)

@@ -2499,6 +2499,14 @@ func _show_go(node: Dictionary) -> void:
 	for connection in map_go.pressed.get_connections():
 		map_go.pressed.disconnect(connection["callable"])
 	map_go.pressed.connect(decide.bind(node))
+	# 初めての遠征の最初の一歩：「ここへ向かう」を金の枠で光らせる
+	if is_instance_valid(go_glow):
+		go_glow.queue_free()
+	if map_go.visible and Guide.active() and not Run.map.is_empty() and int(Run.map_pos[0]) < 0 and not Records.data.get("history", []).size() > 0:
+		go_glow = LotteGuide.point_at(self, map_go)
+
+
+var go_glow: Control = null
 
 
 # 新しい画面：勢力の性質を1行、その下に「落とす物」と印（1つずつ小さな四角で囲む）。上下にうすい金の線

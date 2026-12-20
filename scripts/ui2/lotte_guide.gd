@@ -73,7 +73,10 @@ static func point_at(host: Control, target: Control, text: String = "") -> Contr
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	mark.add_child(label)
 	var follow:= func() -> void:
-		if not is_instance_valid(target) or not target.is_visible_in_tree():
+		# 指すボタンが隠れた・押せなくなった（戦闘が終わったなど）ときは、光も隠す
+		var usable: bool = is_instance_valid(target) and target.is_visible_in_tree() and not (target is BaseButton and (target as BaseButton).disabled)
+		mark.visible = usable
+		if not usable:
 			return
 		var r: Rect2 = target.get_global_rect()
 		mark.global_position = r.position - Vector2(8, 8)

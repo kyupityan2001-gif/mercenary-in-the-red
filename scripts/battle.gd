@@ -761,7 +761,7 @@ func _ready() -> void:
 	replay_queue = []
 	# 二つ名の数え（友人戦では数えない）
 	EpithetDeeds.begin(not bool(Dictionary(Run.contract.get("bet2", {})).get("friend", false)))
-	EpithetDeeds.live = func(who): return who in mercs or who in enemies
+	EpithetDeeds.live = func(who): return (who is Merc and who in mercs) or (who is Enemy and who in enemies)
 	if BattleSeed.begin(_battle_key()):
 		if not BattleSeed.records_at_start.is_empty():
 			Records.data = BattleSeed.records_at_start.duplicate(true)

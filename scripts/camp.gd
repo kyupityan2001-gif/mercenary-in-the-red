@@ -8753,6 +8753,14 @@ func open_store(tab: String = "buy") -> void:
 		tab = "buy"
 	Guide.did(self, "store")
 	new_guide_mark("store")
+	# 新しい画面：町の酒場を初めて開いたら、雇う案内（雇い口の先頭の傭兵を光らせる）
+	if Admin.new_ui() and tab == "tavern":
+		(func():
+			await get_tree().process_frame
+			await get_tree().process_frame
+			var first: Control = find_child("TavernMerc_0", true, false)
+			if first != null and first.is_visible_in_tree():
+				Guide.notice(self, "hire", {}, first)).call()
 	Sfx.play("tab" if store_overlay != null and store_overlay.visible else "open")
 
 	store_tab = "buy" if tab == "trade" else tab
