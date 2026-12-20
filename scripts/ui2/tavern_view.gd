@@ -242,12 +242,18 @@ static func _build_mercs(camp: Control, canvas: Control, width: float, height: f
 		plate.add_child(wage)
 		var heir_slot: bool = slot["kind"] == Tavern.HEIR
 		if notable or heir_slot:
-			var ribbon:= _text(L.t("camp.tavern.notable_tag") if notable else L.t("heir.ribbon", { "name": MercTypes.shown_name(merc.will_of) }), 12, Color(0.15, 0.1, 0.02))
+			var ribbon:= _text(L.t("camp.tavern.notable_tag"), 12, Color(0.15, 0.1, 0.02))
+			if heir_slot:
+				# 弟子の帯は、読みやすい本文の字で
+				ribbon = UI.make_label(L.t("heir.ribbon", { "name": MercTypes.shown_name(merc.will_of) }), 13)
+				ribbon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				ribbon.add_theme_color_override("font_color", Color(0.12, 0.06, 0.02))
+				ribbon.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			ribbon.add_theme_constant_override("outline_size", 0)
 			ribbon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			var ribbon_w: float = 100.0 if notable else minf(sw - 30, 180.0)
-			ribbon.position = Vector2((sw - 20) / 2 - ribbon_w / 2, -12)
-			ribbon.size = Vector2(ribbon_w, 16)
+			var ribbon_w: float = 100.0 if notable else sw - 24
+			ribbon.position = Vector2((sw - 20) / 2 - ribbon_w / 2, -12 if notable else -16)
+			ribbon.size = Vector2(ribbon_w, 16 if notable else 22)
 			var ribbon_bg:= ColorRect.new()
 			ribbon_bg.color = GOLD if notable else Tavern.KIND_COLORS[Tavern.HEIR]
 			ribbon_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -285,10 +291,6 @@ static func _fill_band(camp: Control, band: Control, index: int, width: float) -
 	var name_label:= _text(merc.called() + (Merc.WILL_MARK if merc.will_of != "" else ""), 28, INK)
 	UI.use_title_font(name_label)
 	name_row.add_child(name_label)
-	if slot["kind"] == Tavern.HEIR:
-		var heir_tag:= _text(L.t("tavern.kind_names.heir"), 18, Tavern.KIND_COLORS[Tavern.HEIR])
-		heir_tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		name_row.add_child(heir_tag)
 	if slot["kind"] == Tavern.NOTABLE:
 		var tag:= _text(L.t("camp.tavern.notable_tag"), 18, GOLD)
 		tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -372,7 +374,26 @@ static func _fill_band(camp: Control, band: Control, index: int, width: float) -
 		gear_y += 34
 	var quote: String = Notables.line_of(merc, "hire") if slot["kind"] == Tavern.NOTABLE else ""
 	if slot["kind"] == Tavern.HEIR:
-		quote = L.t("heir.offer", { "name": MercTypes.shown_name(merc.will_of), "n": merc.will_merit })
+		# 弟子：師の戦功を受け取ることを、目立つ橙の札ではっきり出す
+		var gift:= PanelContainer.new()
+		var gift_style:= StyleBoxFlat.new()
+		gift_style.bg_color = Tavern.KIND_COLORS[Tavern.HEIR]
+		gift_style.set_corner_radius_all(6)
+		gift_style.set_content_margin_all(8)
+		gift.add_theme_stylebox_override("panel", gift_style)
+		gift.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		gift.position = Vector2(gear_x, maxf(gear_y - 34, 0))
+		var gift_box:= VBoxContainer.new()
+		gift_box.add_theme_constant_override("separation", 0)
+		gift_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		gift.add_child(gift_box)
+		var gift_who:= UI.make_label(L.t("heir.band_who", { "name": MercTypes.shown_name(merc.will_of) }), 16)
+		var gift_gain:= UI.make_label(L.t("heir.band_gain", { "n": merc.will_merit }), 22)
+		for one in [gift_who, gift_gain]:
+			one.add_theme_color_override("font_color", Color(0.12, 0.06, 0.02))
+			one.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			gift_box.add_child(one)
+		band.add_child(gift)
 	if quote != "":
 		var said:= _text(L.t("camp.quote", { "text": quote }), 15, DIM)
 		said.position = Vector2(gear_x, gear_y + 6)

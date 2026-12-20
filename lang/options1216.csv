@@ -487,3 +487,6 @@ heir.greet_1,「{name}の弟子です。師の最期は聞きました。」,"""
 heir.greet_2,「師の遺志を、継がせてください。」,"""Let me carry on that will."""
 heir.greet_3,「酒場で待ってます。」,"""I'll be waiting at the tavern."""
 heir.greet_ok,分かった,Got it
+heir.band,† 師{name}の遺志を継ぐ。雇うと、師の戦功 {n} を受け取る,† When hired, inherits {n} Merit from {name}
+heir.band_who,† 師{name}の遺志を継ぐ,† Carries on {name}'s will
+heir.band_gain,雇うと 戦功 ＋{n},On hire: Merit +{n}
