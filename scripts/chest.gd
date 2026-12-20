@@ -91,6 +91,7 @@ func leave() -> void:
 	Run.chest_omen = ""
 	Run.chest_consumable = ""
 	Run.chest_pouch = ""
+	Run.chest_way = ""
 	Run.place = "map"
 	SceneSwap.go(get_tree(), UI.MAP_SCENE)
 
@@ -171,6 +172,18 @@ func _build_ui() -> void:
 		item_line.name = "ChestItem"
 		item_line.alignment = BoxContainer.ALIGNMENT_CENTER
 		found_box.add_child(item_line)
+
+	if Pouch.is_item(Run.chest_pouch) and Supplies.SUPPLIES.has(id):
+		var pouch_line:= Icons.line(Pouch.chip(Run.chest_pouch, 28), L.t("chest.pouch", { "name": Pouch.item_name(Run.chest_pouch) }), 18, Pouch.color(Run.chest_pouch))
+		pouch_line.name = "ChestPouch"
+		pouch_line.alignment = BoxContainer.ALIGNMENT_CENTER
+		found_box.add_child(pouch_line)
+
+	if Run.chest_way != "":
+		var way_line:= UI.make_label(Run.chest_way, 18)
+		way_line.name = "ChestWay"
+		way_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		found_box.add_child(way_line)
 
 	continue_button = UI.make_button(L.t("chest.continue"), hover_sound)
 	continue_button.custom_minimum_size = Vector2(240, 56)

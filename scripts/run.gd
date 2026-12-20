@@ -124,6 +124,7 @@ static var chest_pouch:= ""
 static var map_surrenders:= 0
 static var map_surrenders_act:= 0
 static var chest_consumable:= ""
+static var chest_way:= ""
 
 static var flees:= 0
 
@@ -703,6 +704,7 @@ static func reset() -> void:
 	map_surrenders = 0
 	map_surrenders_act = 0
 	chest_consumable = ""
+	chest_way = ""
 	flees = 0
 	captive = {}
 	captives_more = []
@@ -1460,7 +1462,7 @@ static func snapshot() -> Dictionary:
 		"next_statuses": next_statuses, "next_fatigue": next_fatigue, "night_watch": night_watch,
 		"reward_percent": reward_percent, "win_gold": win_gold, "skip_wages": skip_wages,
 		"calamity": calamity, "edict_shown": edict_shown, "mid_loot": mid_loot, "fallen_log": fallen_log, "heir_pending": heir_pending,
-		"fittings": fittings, "fittings_seen": fittings_seen, "goods": goods, "cargo": cargo, "cargo_waiting": cargo_waiting, "consumables": consumables, "chest_consumable": chest_consumable, "pouch": pouch, "chest_pouch": chest_pouch, "map_surrenders": map_surrenders, "map_surrenders_act": map_surrenders_act, "flees": flees, "captive": captive, "captives_more": captives_more, "trophies": trophies, "captures": captures, "mercy": mercy, "mercy_act": mercy_act, "mercy_fame": mercy_fame, "spared": spared, "quests": quests, "quest_seq": quest_seq, "broken_deals": broken_deals, "quest_ban_left": quest_ban_left, "guard_towns": guard_towns, "wanted_towns": wanted_towns, "pursuer_towns": pursuer_towns, "duel_wins": duel_wins, "duel_next": duel_next, "duel_best": duel_best, "dirty_done": dirty_done, "quest_fame": quest_fame, "quest_prizes": quest_prizes, "quest_prize_title": quest_prize_title, "grave_taken": grave_taken, "ancient_state": ancient_state, "ruin_next": ruin_next, "ruin_done": ruin_done, "forged": forged, "gottfried_now": gottfried_now, "quest_note": quest_note, "ransom_note": ransom_note, "mid_fitting": mid_fitting, "jackpots": jackpots, "jackpot_acts": jackpot_acts, "shrine_seen": shrine_seen, "masked_met": masked_met, "no_rest_heal": no_rest_heal, "dagger_bonus": dagger_bonus, "rare_pity": rare_pity, "rare_offers": rare_offers, "treasure_clues": treasure_clues, "treasure_finds": treasure_finds, "loot": loot, "loot_fulls": loot_fulls, "loot_sales": loot_sales,
+		"fittings": fittings, "fittings_seen": fittings_seen, "goods": goods, "cargo": cargo, "cargo_waiting": cargo_waiting, "consumables": consumables, "chest_consumable": chest_consumable, "chest_way": chest_way, "pouch": pouch, "chest_pouch": chest_pouch, "map_surrenders": map_surrenders, "map_surrenders_act": map_surrenders_act, "flees": flees, "captive": captive, "captives_more": captives_more, "trophies": trophies, "captures": captures, "mercy": mercy, "mercy_act": mercy_act, "mercy_fame": mercy_fame, "spared": spared, "quests": quests, "quest_seq": quest_seq, "broken_deals": broken_deals, "quest_ban_left": quest_ban_left, "guard_towns": guard_towns, "wanted_towns": wanted_towns, "pursuer_towns": pursuer_towns, "duel_wins": duel_wins, "duel_next": duel_next, "duel_best": duel_best, "dirty_done": dirty_done, "quest_fame": quest_fame, "quest_prizes": quest_prizes, "quest_prize_title": quest_prize_title, "grave_taken": grave_taken, "ancient_state": ancient_state, "ruin_next": ruin_next, "ruin_done": ruin_done, "forged": forged, "gottfried_now": gottfried_now, "quest_note": quest_note, "ransom_note": ransom_note, "mid_fitting": mid_fitting, "jackpots": jackpots, "jackpot_acts": jackpot_acts, "shrine_seen": shrine_seen, "masked_met": masked_met, "no_rest_heal": no_rest_heal, "dagger_bonus": dagger_bonus, "rare_pity": rare_pity, "rare_offers": rare_offers, "treasure_clues": treasure_clues, "treasure_finds": treasure_finds, "loot": loot, "loot_fulls": loot_fulls, "loot_sales": loot_sales,
 		"duelist": duelist, "big_acts": big_acts, "wage_double_left": wage_double_left, "once_events": once_events,
 		"supplies": supplies, "saw_used": saw_used, "chest_found": chest_found, "squares": squares, "elites_slain": elites_slain, "gear_fame": gear_fame, "heirlooms": heirlooms, "named": named,
 		"chain": chain, "chains_done": chains_done, "orphan": orphan, "skip_wages_left": skip_wages_left,
@@ -1579,6 +1581,7 @@ static func restore(saved: Dictionary) -> void:
 	map_surrenders = int(saved.get("map_surrenders", 0))
 	map_surrenders_act = int(saved.get("map_surrenders_act", 0))
 	chest_consumable = saved.get("chest_consumable", "")
+	chest_way = String(saved.get("chest_way", ""))
 	flees = saved.get("flees", 0)
 	captive = saved.get("captive", {})
 	captives_more = saved.get("captives_more", [])

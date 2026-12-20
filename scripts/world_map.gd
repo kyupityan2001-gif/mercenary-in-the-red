@@ -1357,7 +1357,17 @@ static func arrive(node: Dictionary, force: bool = false, shortcut: bool = false
 
 		Run.chest_omen = Omens.gain("chest") if node.get("omen", false) and not node.get("used", false) else ""
 
-		Run.chest_consumable = Consumables.roll_chest() if not node.get("used", false) else ""
+		Run.chest_consumable = ""
+		Run.chest_way = ""
+		if not node.get("used", false):
+			# 宝箱からは、使い切りの品か道具袋の品のどちらか1つと、抜け道1つが必ず出る
+			if randi() % 2 == 0:
+				Run.chest_pouch = Pouch.roll(Run.act)
+			else:
+				Run.chest_consumable = Consumables.roll()
+				Consumables.gain(Run.chest_consumable)
+			Run.chest_way = L.t("event.fx.shortcut") if Run.shortcuts < SHORTCUT_MAX else L.t("event.fx.shortcut_full", { "max": SHORTCUT_MAX })
+			gain_shortcut()
 		node["used"] = true
 		Run.place = "map"
 		return "chest"
