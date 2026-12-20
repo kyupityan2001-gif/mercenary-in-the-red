@@ -157,11 +157,18 @@ const MAP_TEXT:= "true.map_text"
 
 const SCENE_BARRIER:= "kings_barrier"
 const SCENE_END:= "worlds_end"
-const SCENE_KEYS:= { SCENE_BARRIER: "true.scene.barrier", SCENE_END: "true.scene.end" }
+# 3枚目の地図の決戦の前の場面（災いごとに 1つ。「大地の果て」と同じ形）
+const SCENE_FINAL:= "final_"
+const SCENE_KEYS:= { SCENE_BARRIER: "true.scene.barrier", SCENE_END: "true.scene.end",
+	"final_black_banner": "true.scene.final_black_banner", "final_green_tide": "true.scene.final_green_tide",
+	"final_dead_march": "true.scene.final_dead_march", "final_dragon": "true.scene.final_dragon" }
 
 
 
 static func scene_before(contract: Dictionary) -> String:
+	if Run.act == 2 and not contract.is_empty() and contract.get("boss", "") == "final" and not is_gate(contract):
+		var final_scene: String = SCENE_FINAL + Run.calamity
+		return final_scene if SCENE_KEYS.has(final_scene) and final_scene not in Run.true_scenes else ""
 	if Run.act != ACT or contract.is_empty():
 		return ""
 	if contract.get("gate", "") == "serpent":
@@ -212,6 +219,10 @@ static func scene_lines(scene: String) -> PackedStringArray:
 			if deserters and i in [2, 3]:
 				key = "%s.deserters.%d" % [head, i]
 			lines.append(L.t(key))
+		return lines
+	if scene.begins_with(SCENE_FINAL):
+		for i in 7:
+			lines.append(L.t("%s.%d" % [head, i]))
 		return lines
 	for i in 7:
 

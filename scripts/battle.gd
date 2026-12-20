@@ -1158,13 +1158,7 @@ func _ready() -> void:
 
 	if not replay_queue.is_empty():
 		_replay_moves.call_deferred()
-	# 3枚目の地図の決戦の前に、蛇の前と同じような語りを出す（語りを閉じてから、ボスの登場）
-	var before_lines: PackedStringArray = Narration.before_final_lines() if contract.get("boss", "") == "final" and Run.act == 2 and replay_queue.is_empty() and not contract.get("belly", false) else PackedStringArray()
-	if not before_lines.is_empty():
-		Narration.show(self, before_lines, func():
-			if not intro_info.is_empty() and is_inside_tree():
-				_play_boss_intro(intro_info))
-	elif not intro_info.is_empty():
+	if not intro_info.is_empty():
 		_play_boss_intro(intro_info)
 
 	if serpent_stage != null:

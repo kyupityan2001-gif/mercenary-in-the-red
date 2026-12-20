@@ -770,7 +770,9 @@ func _leave() -> void:
 
 func _build_ui() -> void:
 	theme = UI.make_theme()
-	add_child(UI.make_background(Scenery.for_screen("event")))
+	# 場面（大地の果て・3枚目の決戦の前）に専用の背景があれば、それを使う
+	var scene_bg: String = "bg_scene_" + String(context.get("id", "")) if is_scene() else ""
+	add_child(UI.make_background(scene_bg if Scenery.exists(scene_bg) else Scenery.for_screen("event")))
 
 	top_header = TopHeader.attach(self, self, "event", hover_sound)
 
