@@ -1,7 +1,7 @@
 extends CanvasLayer
 ## Puts the options cog in the top-right corner of every screen that has none of its own.
 
-const SKIP_SCENES:= ["title"]
+const SKIP_SCENES:= []
 const OWN_BUTTONS:= ["OptionsButton", "HeaderOptions"]
 
 var button: Button
@@ -58,6 +58,8 @@ func _open() -> void:
 	if scene is Control:
 		if scene.has_method("open_options"):
 			scene.open_options()
+		elif scene.has_method("_on_options_pressed"):
+			scene.call("_on_options_pressed")
 		else:
 			OptionsMenu.open(scene, null)
 		button.hide()

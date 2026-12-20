@@ -397,23 +397,13 @@ func _build_ui() -> void:
 	continue_button = _make_menu_button(L.t("ui.title.continue"), _on_continue_pressed)
 	continue_button.disabled = not SaveGame.exists()
 	menu_grid.add_child(continue_button)
-	menu_grid.add_child(_make_menu_button(L.t("ui.title.how_to_play"), open_guide))
+	# 遊び方はタイトルから外した（手ほどきは遊びながら出る）
 
 	var records_button:= _make_menu_button(Renown.heading(), _on_records_pressed)
 	records_button.name = "RecordsButton"
 	menu_grid.add_child(records_button)
 
-	var codex_button:= _make_menu_button(L.t("ui.title.base"), _on_base_pressed)
-	codex_button.name = "BaseButton"
-	menu_grid.add_child(codex_button)
-
-	if Records.unseen_opened() > 0:
-		var new_mark:= UI.make_label(L.t("ui.title.codex_new", { "n": Records.unseen_opened() }), 13)
-		new_mark.name = "CodexNewMark"
-		new_mark.add_theme_color_override("font_color", Color(1.0, 0.55, 0.3))
-		new_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		new_mark.position = Vector2(MENU_BUTTON_SIZE.x - 74, 12)
-		codex_button.add_child(new_mark)
+	# 傭兵団の拠点はタイトルから外した
 	# オプションは右上の歯車から（メニューの欄からは外した）
 	menu_grid.add_child(_make_menu_button(L.t("ui.title.intro"), _on_intro_pressed))
 
