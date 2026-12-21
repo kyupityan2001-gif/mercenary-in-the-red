@@ -522,6 +522,10 @@ func _make_menu_button(text: String, on_pressed: Callable) -> Button:
 # 画面 1280×720 での場所（左：酒場と道の間の草地／右：行列の上の丘）
 const LEFT_GUARD_RECT:= Rect2(178, 318, 210, 270)
 const RIGHT_GUARD_RECT:= Rect2(960, 150, 230, 285)
+# 置き方の見本：field（草地と丘）／beside（題字の左右）／none（出さない）
+static var guard_style:= "field"
+const BESIDE_LEFT:= Rect2(300, 96, 170, 230)
+const BESIDE_RIGHT:= Rect2(808, 90, 180, 240)
 
 
 func _decoration_gap() -> Control:
@@ -532,6 +536,11 @@ func _decoration_gap() -> Control:
 
 
 func _place_decoration(node: Control, rect: Rect2) -> void:
+	if guard_style == "none":
+		node.free()
+		return
+	if guard_style == "beside":
+		rect = BESIDE_LEFT if rect == LEFT_GUARD_RECT else BESIDE_RIGHT
 	node.custom_minimum_size = Vector2.ZERO
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(node)
