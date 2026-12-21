@@ -471,9 +471,10 @@ func setup(p_combatant: Combatant, show_intent: bool, p_compact: bool = false) -
 		weapon_tag.mouse_filter = Control.MOUSE_FILTER_PASS
 		var weapon_text:= L.t("cv.weapon_text", { "grade_name": Grades.grade_name(Grades.of_item(combatant.weapon)), "item_name": Equipment.item_name(combatant.weapon), "slot_name": Equipment.slot_name(Equipment.ITEMS[combatant.weapon]["slot"]), "join": L.t("battle.sep.comma").join(Equipment.effects(combatant.weapon)) })
 
+		weapon_tag.set_meta("no_terms", true)
 		weapon_tag.set_meta("brief", L.t("cv.weapon_brief", { "item_name": Equipment.item_name(combatant.weapon), "grade_name": Grades.grade_name(Grades.of_item(combatant.weapon)) }))
 
-		weapon_tag.mouse_entered.connect(func(): tooltip_requested.emit(weapon_tag, weapon_text + loot_rate_line()))
+		weapon_tag.mouse_entered.connect(func(): tooltip_requested.emit(weapon_tag, weapon_text))
 		weapon_tag.mouse_exited.connect(func(): tooltip_hidden.emit())
 
 		art_zone.add_child(weapon_tag)
@@ -487,8 +488,9 @@ func setup(p_combatant: Combatant, show_intent: bool, p_compact: bool = false) -
 		drop_tag.mouse_filter = Control.MOUSE_FILTER_PASS
 
 		var drop_text:= Fittings.drop_line(combatant.drop)
+		drop_tag.set_meta("no_terms", true)
 		drop_tag.set_meta("brief", drop_text)
-		drop_tag.mouse_entered.connect(func(): tooltip_requested.emit(drop_tag, drop_text + loot_rate_line()))
+		drop_tag.mouse_entered.connect(func(): tooltip_requested.emit(drop_tag, drop_text))
 		drop_tag.mouse_exited.connect(func(): tooltip_hidden.emit())
 
 		art_zone.add_child(drop_tag)

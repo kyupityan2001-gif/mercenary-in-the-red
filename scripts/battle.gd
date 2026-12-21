@@ -18363,7 +18363,8 @@ func _show_tooltip_now(target: Control, text: String, below: bool = false, name_
 	var parts:= UI.split_flavor(text)
 	var flavor_lines: PackedStringArray = parts[1]
 	var main: String = parts[0]
-	var skill_tip: bool = is_instance_valid(target) and target.has_meta("skill_of")
+	# 落とし物の札には用語の説明を付けない
+	var skill_tip: bool = is_instance_valid(target) and (target.has_meta("skill_of") or target.has_meta("no_terms"))
 	var terms:= Glossary.notes(main) if Settings.card_detail and not name_only and not skill_tip else ""
 	tooltip_label.text = main if terms == "" else "%s\n\n%s" % [main, terms]
 	tooltip_main = main
