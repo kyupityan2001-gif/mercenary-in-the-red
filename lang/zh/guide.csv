@@ -224,7 +224,7 @@ glossary.close,关闭（F1）
 glossary.list_line,[color=#ffd87a]{word}[/color]　{text}
 glossary.cond_word,【{word}】
 guide.tip.play.title,卡牌的用法
-guide.tip.play.text,点卡牌，再点目标就能使用。左下的数字是这回合能用的量。
+guide.tip.play.text,**从这里使用卡牌。**点卡牌，再点目标。
 guide.tip.intent.title,敌人的预告
 guide.tip.intent.text,敌人头上的标记，就是它下一次的攻击。
 guide.tip.end_turn.title,结束回合

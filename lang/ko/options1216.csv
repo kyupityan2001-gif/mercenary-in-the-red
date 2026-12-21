@@ -561,3 +561,5 @@ ui2.tavern.campaign,전역
 ui2.tavern.campaign_soon,준비 중
 ui2.bet.line_first_bonus,"그리고 단장님은 {n}번째 도전자야! 첫 도전자 보너스, {gold}골드 받아!"
 ui2.bet.same_team,완전히 같은 구성과 비품의 용병단은 이미 투기장에 나갔다
+guide.tip.energy_orb.title,에너지
+guide.tip.energy_orb.text,"**이것이 에너지.** 카드 왼쪽 위의 숫자만큼 줄고, 턴마다 돌아온다."

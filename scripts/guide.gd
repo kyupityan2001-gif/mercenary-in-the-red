@@ -77,6 +77,8 @@ const SUB_COLOR:= Color(0.75, 0.8, 0.9)
 
 
 const TIPS:= [
+	{ "id": "energy_orb", "no": 85, "group": "battle", "title": "guide.tip.energy_orb.title", "until": ["card"],
+		"text": "guide.tip.energy_orb.text" },
 	{ "id": "play", "no": 1, "group": "battle", "title": "guide.tip.play.title", "until": ["card"], "tags": ["guide.tag.play_hand", "guide.tag.play_energy"],
 		"text": "guide.tip.play.text" },
 	{ "id": "intent", "no": 2, "group": "battle", "title": "guide.tip.intent.title", "until": [],
@@ -1157,7 +1159,11 @@ static func watch_battle(b) -> void:
 	if not b.input_locked:
 
 
-		notice(b, "play", {}, b.hand_box, [b.energy_orb] if b.energy_orb != null else [])
+		# 初めての戦闘：先に「エナジーはここ」、読み終えたら「ここからカードを使う」
+		if wanted("energy_orb") and b.energy_orb != null:
+			notice(b, "energy_orb", {}, b.energy_orb)
+		else:
+			notice(b, "play", {}, b.hand_box)
 
 		if b.contract.get("boss", "") == "van":
 			var heads: Array = foes.filter(func(enemy): return enemy.is_leader)
@@ -1411,7 +1417,7 @@ static func _part(host: Control, part: String) -> Control:
 	return host.get(part) as Control
 
 
-const NEW_UI_PARTS:= { "fit_button": "Tab_fit", "gear_button": "Tab_gear" }
+const NEW_UI_PARTS:= { "fit_button": "Tab_fit", "gear_button": "Tab_gear", "cargo_tab": "Tab_cargo" }
 
 
 # 新しい画面：昇進できる傭兵の「昇進」ボタン（無ければ null）
@@ -1442,7 +1448,9 @@ static func watch_common(host: Control) -> void:
 		notice(host, "loot", {}, _part(host, "gear_button"))
 
 	if not Run.goods.is_empty():
-		notice(host, "goods", {}, _part(host, "fit_button"))
+		# 売るだけの品は「荷物」に入る（新しい画面は荷物のタブ、古い画面は荷物のある仕込みのボタン）
+		var cargo: Control = _part(host, "cargo_tab") if Admin.new_ui() else null
+		notice(host, "goods", {}, cargo if cargo != null else _part(host, "fit_button"))
 
 
 	if Run.consumables.any(func(id): return Consumables.circulates(id)):
@@ -1582,6 +1590,11 @@ static func watch_map(map) -> void:
 static func first_skirmish_button(map) -> Control:
 	if Run.map.is_empty() or int(Run.map_pos[0]) >= 0:
 		return null
+	# 古株の話（ドクロの少ない戦いから）と同じマス：今すぐ進めるマスのうち、ドクロのいちばん少ないマス
+	if map.has_method("_easiest_node_button"):
+		var easy: Control = map._easiest_node_button()
+		if easy != null:
+			return easy
 	var buttons: Dictionary = map.get("node_buttons") if map.get("node_buttons") != null else {}
 	for node in buttons:
 		if int(node.get("row", -1)) == 0 and node.get("kind", "") == WorldMap.SKIRMISH and is_instance_valid(buttons[node]):

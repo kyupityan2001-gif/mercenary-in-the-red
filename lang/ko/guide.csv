@@ -224,7 +224,7 @@ glossary.close,닫기(F1)
 glossary.list_line,[color=#ffd87a]{word}[/color]　{text}
 glossary.cond_word,【{word}】
 guide.tip.play.title,카드 쓰는 법
-guide.tip.play.text,카드를 누르고 상대를 누르면 쓸 수 있다. 왼쪽 아래 숫자가 이번 턴에 쓸 수 있는 양이다.
+guide.tip.play.text,"**여기서 카드를 쓴다.** 카드를 누르고, 상대를 누른다."
 guide.tip.intent.title,적의 예고
 guide.tip.intent.text,적 머리 위의 표시가 다음에 올 공격이다.
 guide.tip.end_turn.title,턴 종료

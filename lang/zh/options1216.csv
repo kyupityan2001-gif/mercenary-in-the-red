@@ -561,3 +561,5 @@ ui2.tavern.campaign,战役
 ui2.tavern.campaign_soon,准备中
 ui2.bet.line_first_bonus,还有啊，团长是第{n}位挑战者！首批挑战者奖励，{gold}金币请收下！
 ui2.bet.same_team,成员与备品完全相同的佣兵团已经参加过竞技场
+guide.tip.energy_orb.title,能量
+guide.tip.energy_orb.text,**这是能量。**按卡牌左上的数字消耗，每回合恢复。

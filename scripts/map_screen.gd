@@ -2159,14 +2159,8 @@ func _elder_intro() -> void:
 				skull_hold["mark"].queue_free()
 			var next_line:= String(lines_left.pop_front())
 			said.text = UI2.lines(next_line)
-			# ドクロの話のときは、ドクロ1つのマスを金の枠で光らせる
-			if next_line.contains(L.t("map_screen.elder_skull_word")):
-				var easy:= _easiest_node_button()
-				if easy != null:
-					var mark:= LotteGuide.point_at(layer, easy, "-")
-					mark.z_as_relative = false
-					mark.z_index = 120
-					skull_hold["mark"] = mark)
+			# 説明の途中では光らせない（マスを光らせるのは、古株の話が終わってからの案内）
+			pass)
 
 
 # 町・村の説明（12/16）：名物（ここで安く買える物）と、欲しいもの（ここが高く買う物）

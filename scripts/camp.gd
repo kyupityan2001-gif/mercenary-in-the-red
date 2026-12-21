@@ -7463,6 +7463,10 @@ func choice_purpose(merc: Merc) -> String:
 
 func _open_choice(merc: Merc, cancellable: bool) -> void:
 	close_choice_detail()
+	var corner_left:= technique_overlay.get_node_or_null("PromotionCorner") if technique_overlay != null else null
+	if corner_left != null:
+		technique_overlay.remove_child(corner_left)
+		corner_left.queue_free()
 
 	for said in get_children():
 		if String(said.name).begins_with(Notables.PANEL_NAME):
@@ -7702,6 +7706,23 @@ func _open_choice(merc: Merc, cancellable: bool) -> void:
 			cancel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 			cancel.pressed.connect(cancel_promotion)
 			bottom.add_child(cancel)
+		# 新しい画面の道選び：下の段は道の札に押し出されて見えないので、左上の空きに「戻る」と上がる日当を置く
+		if Admin.new_ui() and step == Paths.PATH:
+			var old_corner:= technique_overlay.get_node_or_null("PromotionCorner")
+			if old_corner != null:
+				technique_overlay.remove_child(old_corner)
+				old_corner.queue_free()
+			var corner:= VBoxContainer.new()
+			corner.name = "PromotionCorner"
+			corner.add_theme_constant_override("separation", 10)
+			corner.position = Vector2(28, 26)
+			corner.z_index = 5
+			technique_overlay.add_child(corner)
+			for child in bottom.get_children():
+				child.reparent(corner, false)
+				if child is Control:
+					(child as Control).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			bottom.visible = false
 	Sfx.play("open")
 	technique_overlay.show()
 

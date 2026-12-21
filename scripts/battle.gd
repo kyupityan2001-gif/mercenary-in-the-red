@@ -2825,7 +2825,7 @@ func _start_player_turn() -> void:
 	saved_energy = 0
 	# 番の始めに増えたエナジーは、上限に数えない（上限は番の途中で増える分だけ）
 	extra_energy_turn = 0
-	energy_capped = true
+	energy_capped = contract.has("bet2")
 
 	baton_card = null
 	baton_used = false
@@ -3049,7 +3049,8 @@ var extra_draw_capped:= false
 func _draw_cards(count: int, extra: bool = true) -> void:
 
 	var outer: bool = hand_full_depth == 0
-	if extra and outer and count > 0:
+	# 1つの番の途中で引ける札の上限は、闘技場・友人戦だけ
+	if extra and outer and count > 0 and contract.has("bet2"):
 		var room:= maxi(MAX_EXTRA_DRAW - extra_draws_turn, 0)
 		if count > room and not extra_draw_capped:
 			extra_draw_capped = true
@@ -19451,6 +19452,7 @@ func _refresh_ui() -> void:
 
 	energy_label.text = "%d / %d" % [energy, MAX_ENERGY + formation_bonus(formation_count)["energy"]]
 	if turn_caps_label != null:
+		turn_caps_label.visible = contract.has("bet2")
 		turn_caps_label.text = L.t("battle.ui.turn_caps", { "e": extra_energy_turn, "emax": MAX_EXTRA_ENERGY, "d": extra_draws_turn, "dmax": MAX_EXTRA_DRAW, "hand": MAX_HAND })
 
 	_refresh_formation_table()

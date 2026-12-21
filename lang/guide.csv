@@ -226,7 +226,7 @@ glossary.list_line,"[color=#ffd87a]{word}[/color]　{text}","[color=#ffd87a]{wor
 glossary.cond_word,"【{word}】","[{word}]"
 # ---------- guide.gd ----------
 guide.tip.play.title,"札の使い方","Playing Cards"
-guide.tip.play.text,札を押して、相手を押せば使える。左下の数が、このターンに使える分だ。,"Click a card, then a target, to use it. The number at lower left is what you can spend this turn."
+guide.tip.play.text,**ここからカードを使う。**カードを押して、相手を押す。,"**Play cards from here.** Click a card, then a target."
 guide.tip.intent.title,"敵の予告","Enemy Intents"
 guide.tip.intent.text,敵の頭の上の印が、次に来る攻撃だ。,The mark over an enemy's head is its next attack.
 guide.tip.end_turn.title,"ターン終了","End Turn"
