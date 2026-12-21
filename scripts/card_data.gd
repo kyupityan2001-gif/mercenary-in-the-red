@@ -3367,6 +3367,10 @@ func face_shorts(tier: int = 0) -> Dictionary:
 		add.call(L.t("pr.line.ignite", { "n": scaled(ignite_boost, tier) }), L.t("pr.line.ignite_short", { "n": scaled(ignite_boost, tier) }))
 	if side_damage > 0 and not cost_x:
 		add.call(L.t("pr.line.side", { "n": scaled(side_damage, tier) }), L.t("pr.line.side_short", { "n": scaled(side_damage, tier) }))
+	if moved_pierce:
+		add.call(L.t("card.line.moved_pierce"), L.t("card.line.moved_pierce_short"))
+	if moved_vuln_damage > 0:
+		add.call(L.t("pr.line.moved_vuln", { "n": scaled(moved_vuln_damage, tier) }), L.t("pr.line.moved_vuln_short", { "n": scaled(moved_vuln_damage, tier) }))
 	if self_blast > 0:
 		add.call(L.t("pr.line.self_blast", { "n": self_blast }), L.t("pr.line.self_blast_short", { "n": self_blast }))
 

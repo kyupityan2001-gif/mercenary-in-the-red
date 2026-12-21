@@ -567,3 +567,4 @@ ui2.bet.line_first_bonus,"それとね、団長さんは{n}番目の挑戦者！
 ui2.bet.same_team,"全く同じ顔ぶれと備品の団は、もう闘技場に出ている","A company with exactly the same roster and supplies has already entered the arena"
 guide.tip.energy_orb.title,"エナジー","Energy"
 guide.tip.energy_orb.text,"**これがエナジー。**カードの左上の数だけ減り、ターンごとに戻る。","**This is your Energy.** Cards cost the number on their top left; it refills each turn."
+card.line.moved_pierce_short,"【動かされた】なら【貫通】","[Moved]: Pierce"

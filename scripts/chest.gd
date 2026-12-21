@@ -180,9 +180,10 @@ func _build_ui() -> void:
 		found_box.add_child(pouch_line)
 
 	if Run.chest_way != "":
-		var way_line:= UI.make_label(Run.chest_way, 18)
+		# アイコン＋「＋ 抜け道 ＋1」（ほかの行と同じ形）
+		var way_line:= Icons.line(Icons.chip("shortcut", L.t("glossary.shortcut.name"), "", 28), L.t("chest.plus", { "text": Run.chest_way }), 18, Color(0.55, 0.9, 0.85))
 		way_line.name = "ChestWay"
-		way_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		way_line.alignment = BoxContainer.ALIGNMENT_CENTER
 		found_box.add_child(way_line)
 
 	continue_button = UI.make_button(L.t("chest.continue"), hover_sound)

@@ -586,3 +586,4 @@ card.tech_rg_shadow_hide_4.name,影隐
 card.tech_rg_shadow_hide_5.name,影隐
 pr.line.kill_hide,若此攻击打倒敌人，自己隐藏
 pr.line.kill_hide_lasting,此佣兵每打倒一个敌人，就隐藏并获得闪避{n}
+pr.line.moved_vuln_short,若带易伤再＋{n}

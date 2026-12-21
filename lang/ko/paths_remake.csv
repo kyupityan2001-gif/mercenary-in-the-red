@@ -586,3 +586,4 @@ card.rgdr_shadow_lord.name,그림자의 주인
 pr.line.behind_times,【배후】면 {n}배 (다른 배율과 겹치면 늘어나는 몫을 합산한다)
 pr.line.kill_hide,이 공격으로 처치하면 자신이 숨는다
 pr.line.kill_hide_lasting,이 용병이 적을 처치할 때마다 숨어서 회피 {n}을(를) 얻는다
+pr.line.moved_vuln_short,취약이면 추가 ＋{n}
