@@ -6367,6 +6367,10 @@ func play_card(index: int, target: Enemy = null, ally: Merc = null) -> void:
 				if _view_of(enemy) not in debuffed:
 					debuffed.append(_view_of(enemy))
 
+		# 闘技場：古参の意地で踏みとどまる相手は、ここで HP 1 に戻す（踏みとどまっても、気絶などの効き目は通す）
+		if enemy.hp <= 0 and contract.has("bet2"):
+			_ghost_grit()
+
 		if card.damage > 0 and not executed:
 			_crown_after_hit(card, user, enemy, debuffed)
 
