@@ -523,7 +523,7 @@ func _make_menu_button(text: String, on_pressed: Callable) -> Button:
 const LEFT_GUARD_RECT:= Rect2(178, 318, 210, 270)
 const RIGHT_GUARD_RECT:= Rect2(960, 150, 230, 285)
 # 置き方の見本：field（草地と丘）／beside（題字の左右）／none（出さない）
-static var guard_style:= "field"
+static var guard_style:= "sym_high"
 const BESIDE_LEFT:= Rect2(300, 96, 170, 230)
 # 左右対称の見本（左の場所。右は折り返し）
 const GUARD_LAYOUTS:= {
