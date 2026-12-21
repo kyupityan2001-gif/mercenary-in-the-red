@@ -18615,7 +18615,8 @@ func _show_card_detail(button: Control, card: CardData, user: Merc, by_hand: boo
 		keywords = L.t("glossary.note_line", { "word": Glossary.shown_word("保留"), "text": Glossary.text_of("保留") }) + ("\n\n" + keywords if keywords != "" else "")
 
 	var keyword_parts:= UI.split_flavor(keywords)
-	keywords = str(keyword_parts[0]).strip_edges()
+	# 手札の札の詳しい表示は、計算の内訳だけにする（ブロック・廃棄などの言葉の説明は出さない）
+	keywords = ""
 
 	if keywords != "":
 
