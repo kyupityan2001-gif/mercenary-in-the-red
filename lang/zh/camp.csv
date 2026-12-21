@@ -478,7 +478,7 @@ camp.history.duels,赢得单挑 ×{count}
 camp.history.joined,加入: {text}
 camp.fitted_line,{card}上的 改装「{fitting}」: {text}
 camp.cards_title,卡牌 {count}／{limit} 张（悬停可放大）
-camp.promotion_wage,日薪 {wage} → {wage2}（{diff}）　团的日薪 {team_before} → {team_after}
+camp.promotion_wage,日薪 {wage} → {wage2}
 camp.promote.if,晋升后: 
 camp.promote.max,[color=#{color}]无法再晋升（最高阶级）。[/color]
 camp.promote.preview,[color=#{color}]▲ 晋升后: {job} {stars}[/color]（战功 {amount} / {needed}）

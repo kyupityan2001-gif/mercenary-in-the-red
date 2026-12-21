@@ -18262,6 +18262,8 @@ func _make_swap_button(index: int) -> Button:
 	for state in ["normal", "hover", "pressed", "disabled", "focus", "hover_pressed"]:
 		button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
 	button.set_meta(UI.SMALL_OK, "入れ替えの札は見た目だけ小さい（押せる所は 52×46）")
+	# 説明は「両隣の傭兵の位置を入れ替える」だけ（用語の説明は付けない）
+	button.set_meta("no_terms", true)
 	button.focus_mode = Control.FOCUS_NONE
 	button.disabled = energy < cost or battle_over or input_locked
 	var face:= PanelContainer.new()
@@ -24218,6 +24220,8 @@ var remake_choke: Array = []
 var remake_trap_poison:= 0
 
 var remake_bursts: Array = []
+# 骸の破裂の敵が倒れる直前に付いていた毒（倒れると毒が消えることがあるので覚えておく）
+var remake_burst_poison:= {}
 
 
 
@@ -24348,6 +24352,8 @@ func _remake3_mid(card: CardData, user: Merc, target: Enemy, cond_hit: bool, res
 
 	if card.corpse_burst and foe != null and foe not in remake_bursts:
 		remake_bursts.append(foe)
+	if card.corpse_burst and foe != null:
+		remake_burst_poison[foe] = foe.get_status("poison")
 
 	if card.marks_per_crew > 0 and foe != null:
 		foe.add_status("vital_mark", card.marks_per_crew * _crew().size())
@@ -24496,13 +24502,19 @@ func _remake3_bursts() -> void:
 				remake_bursts.erase(enemy)
 				continue
 			if not enemy.is_dead():
+				remake_burst_poison[enemy] = enemy.get_status("poison")
 				continue
+			if enemy.get_status("poison") > 0:
+				remake_burst_poison[enemy] = enemy.get_status("poison")
 			remake_bursts.erase(enemy)
-			var blast: int = enemy.max_hp / 2
-			for other in _living_enemies():
-				if other != enemy:
-					other.take_damage(blast)
-			_log(L.t("remake.log.burst", { "enemy": enemy.display_name, "n": blast }), "", true)
+			# 骸の破裂：倒れた敵に付いていた毒の半分を、ほかの敵全員にばらまく
+			var spread: int = int(remake_burst_poison.get(enemy, enemy.get_status("poison"))) / 2
+			remake_burst_poison.erase(enemy)
+			if spread > 0:
+				for other in _living_enemies():
+					if other != enemy:
+						other.add_status("poison", spread)
+			_log(L.t("remake.log.burst", { "enemy": enemy.display_name, "n": spread }), "", true)
 			changed = true
 
 

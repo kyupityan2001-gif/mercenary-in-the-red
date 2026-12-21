@@ -17,7 +17,7 @@ remake.line.random_poison,对随机敌人施加{n}毒，共{times}次
 remake.line.pass_status,对命中的敌人施加{n}{status}
 remake.line.pass_hit_status,每次命中施加{n}{status}
 remake.line.trap_poison,对下一个被陷阱伤到的敌人施加{n}毒（保留到使用为止）
-remake.line.corpse_burst,若本场战斗中这个敌人倒下，对其他敌人全员造成其最大HP一半的伤害
+remake.line.corpse_burst,若此敌在本场战斗中倒下，将其身上一半的毒散布给其他所有敌人
 remake.line.marks_crew,打上（团的人数×{n}）个要害印记
 remake.line.marks_times,乘以要害印记数（印记消失）
 remake.line.arrow_ping,每使用一支【箭】，对随机敌人造成{n}伤害
@@ -32,7 +32,7 @@ remake.log.bundle,{name}一并射出了 {n}支【箭】
 remake.log.ping,{card}: 对{enemy} {n}
 remake.log.choke,{card}: {enemy}失去了 {n} HP
 remake.log.trap_poison,毒陷阱: {enemy} 毒 {n}
-remake.log.burst,{enemy}的尸骸爆裂了（其他敌人全员 {n}）
+remake.log.burst,{enemy}的尸骸爆裂了（其他所有敌人中毒 {n}）
 card.bw_open_quiver.name,打开箭筒
 card.bw_rain.name,倾泻之箭
 card.bw_hurry.name,急射

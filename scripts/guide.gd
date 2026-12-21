@@ -276,7 +276,7 @@ const TIPS:= [
 	{ "id": "heal_room", "no": 88, "group": "out", "title": "guide.tip.heal.title", "until": [],
 		"text": "guide.tip.heal_room.text" },
 
-	{ "id": "arms_room", "no": 85, "group": "out", "title": "guide.tip.arms_room.title", "until": [],
+	{ "id": "arms_room", "no": 89, "group": "out", "title": "guide.tip.arms_room.title", "until": [],
 		"text": "guide.tip.arms_room.text" },
 
 	{ "id": "goods_room", "no": 86, "group": "out", "title": "guide.tip.goods_room.title", "until": [],
@@ -1172,10 +1172,10 @@ static func watch_battle(b) -> void:
 
 
 		# 初めての戦闘：先に「エナジーはここ」、読み終えたら「ここからカードを使う」
+		# 2つは続けて出す（「エナジー」を閉じたら、すぐ「ここからカードを使う」）
 		if wanted("energy_orb") and b.energy_orb != null:
 			notice(b, "energy_orb", {}, b.energy_orb)
-		else:
-			notice(b, "play", {}, b.hand_box)
+		notice(b, "play", {}, b.hand_box)
 
 		if b.contract.get("boss", "") == "van":
 			var heads: Array = foes.filter(func(enemy): return enemy.is_leader)
@@ -1429,7 +1429,7 @@ static func _part(host: Control, part: String) -> Control:
 	return host.get(part) as Control
 
 
-const NEW_UI_PARTS:= { "fit_button": "Tab_fit", "gear_button": "Tab_gear", "cargo_tab": "Tab_cargo" }
+const NEW_UI_PARTS:= { "fit_button": "Tab_fit", "gear_button": "Tab_gear", "cargo_tab": "Tab_cargo", "party_row": "BandMerit", "supply_row": "CampSupplies", "repair_button": "BandRepair" }
 
 
 # 新しい画面：昇進できる傭兵の「昇進」ボタン（無ければ null）
@@ -1512,6 +1512,16 @@ static func short_of_gold(host: Control, price: int, place: String = "camp") -> 
 
 
 
+# 新しい画面：よろず屋に入ったら、この町の交易品の案内（交易品の棚を光らせる）
+static func trade_in_shop(camp: Control) -> void:
+	var here: Dictionary = Market.town()
+	if Trade.local_good(here) == "" or not wanted("trade"):
+		return
+	var buyers:= Trade.buyer_towns(Trade.local_good(here))
+	var shelf: Control = camp.find_child("Shelf_trade", true, false)
+	notice(camp, "trade", { "goods": Trade.good_name(Trade.local_good(here)), "town": buyers[0] if not buyers.is_empty() else L.t("guide.other_town"), "count": str(Trade.capacity()) }, shelf if shelf != null and shelf.is_visible_in_tree() else null)
+
+
 static func watch_camp(camp) -> void:
 
 	if not is_instance_valid(camp) or not camp.is_inside_tree() or camp.left_for_map:
@@ -1531,12 +1541,15 @@ static func watch_camp(camp) -> void:
 				return spot if spot != null and spot.is_visible_in_tree() else camp.merchant_button
 
 			notice(camp, "town_street" if Admin.new_ui() else "town", {}, street.call("tavern"))
+			# 新しい画面：初めての町では「ここは町だ」だけ。ほかの案内は、次に野営を見たとき（店から戻ったときなど）に回す
+			if Admin.new_ui() and (wanted("town_street") or (current(camp) != null and String(current(camp).get_meta("tip", "")) == "town_street")):
+				return
 
 			if Battle.party.any(func(merc): return not merc.undead and merc.hp < merc.max_hp):
 				notice(camp, "heal", {}, street.call("heal"))
 
 			var here: Dictionary = Market.town()
-			if Trade.local_good(here) != "":
+			if Trade.local_good(here) != "" and not Admin.new_ui():
 				var buyers:= Trade.buyer_towns(Trade.local_good(here))
 				notice(camp, "trade", { "goods": Trade.good_name(Trade.local_good(here)), "town": buyers[0] if not buyers.is_empty() else L.t("guide.other_town"), "count": str(Trade.capacity()) }, street.call("goods"))
 		WorldMap.REST:
@@ -1545,7 +1558,7 @@ static func watch_camp(camp) -> void:
 		_:
 
 			if Battle.stage >= 1 and not Run.first_camp:
-				notice(camp, "merit", {}, camp.party_row)
+				notice(camp, "merit", {}, _part(camp, "party_row"))
 
 	# 新しい画面では、野営で雇えない（雇うのは町の酒場）。雇う案内は酒場を開いたときに出す
 	if not Admin.new_ui() and not Run.first_camp and camp.recruits.any(func(merc): return merc != null):
@@ -1567,7 +1580,7 @@ static func watch_camp(camp) -> void:
 
 	if camp.site_kind() != WorldMap.TOWN and camp.site_kind() != WorldMap.REST:
 		if Battle.party.any(func(merc): return merc.lost_armor() > 0) or int(Run.camp_state.get(Repair.AUTO_KEY, 0)) > 0:
-			notice(camp, "repair", {}, camp.repair_button)
+			notice(camp, "repair", {}, _part(camp, "repair_button"))
 
 	if wanted("card_cap"):
 		for merc in Battle.party:

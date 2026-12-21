@@ -577,7 +577,7 @@ battle.ui.pile_empty,지금은 한 장도 없다.
 battle.msg.dazed_block,기절해 있어서 쓸 수 없다.
 battle.ui.kept_mark,보류
 battle.ui.swap_rogue_free,{name}: 무뢰배의 이번 턴 무료 자리 바꾸기를 쓴다
-battle.ui.swap_tip,자리 바꾸기(에너지 {cost})\n이웃한 두 용병의 위치를 맞바꾼다. 용병 패를 드래그해서 다른 용병 패 위에 놓아도 바꿀 수 있다.
+battle.ui.swap_tip,자리 바꾸기(에너지 {cost})\n이웃한 두 용병의 위치를 맞바꾼다
 battle.ui.detail_button,카드 상세: {v1}
 battle.ui.on,켬
 battle.ui.off,끔

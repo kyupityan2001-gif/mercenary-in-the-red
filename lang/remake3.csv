@@ -21,7 +21,7 @@ remake.line.random_poison,"ランダムな敵に、毒を{n}ずつ{times}回付�
 remake.line.pass_status,"当てた敵に{status}を{n}付与","{status} {n} on the foe hit"
 remake.line.pass_hit_status,"当たるたびに{status}を{n}付与","{status} {n} on every hit"
 remake.line.trap_poison,"次に罠で傷ついた敵に毒を{n}付与（使うまで残る）","Next foe hurt by a trap gets Poison {n} (until used)"
-remake.line.corpse_burst,"この戦闘でこの敵が倒れたら、その敵の最大HPの半分のダメージを、ほかの敵全員に","If this foe falls this fight: half its max HP to every other foe"
+remake.line.corpse_burst,"この戦闘でこの敵が倒れたら、付いていた毒の半分を、ほかの敵全員にばらまく","If this foe falls this fight: half its Poison spreads to every other foe"
 remake.line.marks_crew,"急所の印を（団の人数×{n}）付ける","Weak Spot {n} per merc in the company"
 remake.line.marks_times,"急所の印の数を掛ける（印は消える）","× the foe's Weak Spots (removes them)"
 remake.line.arrow_ping,"【矢】を使うたびに、ランダムな敵に{n}ダメージ","Each [Arrow] used: {n} damage to a random foe"
@@ -38,7 +38,7 @@ remake.log.bundle,"{name}は【矢】を {n}本まとめて放った","{name} lo
 remake.log.ping,"{card}: {enemy}に {n}","{card}: {n} to {enemy}"
 remake.log.choke,"{card}: {enemy}は HP を {n} 失った","{card}: {enemy} loses {n} HP"
 remake.log.trap_poison,"毒の罠: {enemy}に毒 {n}","Poison Snare: Poison {n} on {enemy}"
-remake.log.burst,"{enemy}の骸が破裂した（ほかの敵全員に {n}）","{enemy}'s corpse bursts ({n} to every other foe)"
+remake.log.burst,"{enemy}の骸が破裂した（ほかの敵全員に毒 {n}）","{enemy}'s corpse bursts (Poison {n} to every other foe)"
 # カードの名前（新しいカード）
 card.bw_open_quiver.name,"矢筒を開ける","Open the Quiver"
 card.bw_rain.name,"降り注ぐ矢","Falling Arrows"

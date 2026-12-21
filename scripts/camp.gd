@@ -1925,6 +1925,7 @@ func deck_total() -> int:
 
 func open_prune(merc: Merc) -> void:
 	for child in technique_box.get_children():
+		technique_box.remove_child(child)
 		child.queue_free()
 	technique_box.add_child(UI.make_label(L.t("camp.prune.title", { "name": MercTypes.shown_name(merc.display_name), "job": merc.job_name }), 26))
 	var note:= UI.make_label(L.t("camp.prune.note", { "min": Merc.MIN_CARDS, "count": merc.card_count(), "after": merc.card_count() - 1, "deck": deck_total(), "deck_after": deck_total() - 1 }), 16)
@@ -6456,6 +6457,7 @@ func _card_change(card: CardData, path: String, before: Dictionary, tier: int, o
 
 func _open_promotion(merc: Merc, before: Dictionary) -> void:
 	for child in technique_box.get_children():
+		technique_box.remove_child(child)
 		child.queue_free()
 	Sfx.play("promote")
 	var heading:= UI.make_label(L.t("camp.promoted.title"), 24)
@@ -7121,6 +7123,7 @@ func open_drill(merc: Merc) -> void:
 	if not merc.can_drill() or promoting != null:
 		return
 	for child in technique_box.get_children():
+		technique_box.remove_child(child)
 		child.queue_free()
 
 	var head:= HFlowContainer.new()
@@ -7473,6 +7476,7 @@ func _open_choice(merc: Merc, cancellable: bool) -> void:
 		if String(said.name).begins_with(Notables.PANEL_NAME):
 			said.queue_free()
 	for child in technique_box.get_children():
+		technique_box.remove_child(child)
 		child.queue_free()
 	var step:= Paths.next_step(merc)
 	var options: Array = Paths.choices(merc, step) if choice_test_options.is_empty() else choice_test_options
@@ -7719,7 +7723,10 @@ func _open_choice(merc: Merc, cancellable: bool) -> void:
 			corner.position = Vector2(28, 26)
 			corner.z_index = 5
 			technique_overlay.add_child(corner)
-			for child in bottom.get_children():
+			# 上に「やめる」、その下に上がる日当（題の「昇進」に重ならない）
+			var kids: Array = bottom.get_children()
+			kids.reverse()
+			for child in kids:
 				child.reparent(corner, false)
 				if child is Control:
 					(child as Control).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
@@ -8571,6 +8578,7 @@ func remove_item(merc: Merc, slot: String = "") -> void:
 
 func _open_item_picker(merc: Merc, slot: String = Equipment.WEAPON) -> void:
 	for child in technique_box.get_children():
+		technique_box.remove_child(child)
 		child.queue_free()
 	var slot_name: String = Equipment.slot_name(slot)
 	technique_box.add_child(UI.make_label(L.t("camp.gear_pick.title", { "name": MercTypes.shown_name(merc.display_name), "job": merc.job_name, "slot": slot_name }), 28))
@@ -9034,6 +9042,11 @@ func _refresh_store() -> void:
 				_room_guide("arms_room", "Shelf_*")
 			else:
 				_room_guide("goods_room", "Shop_sell")
+				(func():
+					for k in 3:
+						await get_tree().process_frame
+					if is_inside_tree():
+						Guide.trade_in_shop(self)).call()
 		else:
 			_fill_store_buy(town)
 	elif store_tab == "tavern":

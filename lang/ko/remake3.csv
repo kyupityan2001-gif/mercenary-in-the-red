@@ -17,7 +17,7 @@ remake.line.random_poison,무작위 적에게 독 {n}을(를) {times}회 부여
 remake.line.pass_status,맞힌 적에게 {status}을(를) {n} 부여
 remake.line.pass_hit_status,맞을 때마다 {status}을(를) {n} 부여
 remake.line.trap_poison,다음에 함정에 다친 적에게 독 {n} 부여(쓸 때까지 남는다)
-remake.line.corpse_burst,이번 전투에서 이 적이 쓰러지면 그 적 최대 HP 절반의 피해를 다른 적 전원에게
+remake.line.corpse_burst,이 전투에서 이 적이 쓰러지면, 걸려 있던 독의 절반을 다른 적 모두에게 퍼뜨린다
 remake.line.marks_crew,급소 표식을 (용병단 인원수×{n}) 단다
 remake.line.marks_times,급소 표식의 수를 곱한다(표식은 사라진다)
 remake.line.arrow_ping,【화살】을 쓸 때마다 무작위 적에게 {n} 피해
@@ -32,7 +32,7 @@ remake.log.bundle,{name}은(는) 【화살】을 {n}발 한꺼번에 쏘았다
 remake.log.ping,{card}: {enemy}에게 {n}
 remake.log.choke,{card}: {enemy}은(는) HP를 {n} 잃었다
 remake.log.trap_poison,독 함정: {enemy}에게 독 {n}
-remake.log.burst,{enemy}의 시체가 파열했다(다른 적 전원에게 {n})
+remake.log.burst,{enemy}의 시체가 터졌다 (다른 적 모두에게 독 {n})
 card.bw_open_quiver.name,화살통을 연다
 card.bw_rain.name,쏟아지는 화살
 card.bw_hurry.name,화살을 서두른다

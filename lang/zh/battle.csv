@@ -573,7 +573,7 @@ battle.ui.pile_empty,现在 1张也没有。
 battle.msg.dazed_block,昏迷中，无法使用。
 battle.ui.kept_mark,保留
 battle.ui.swap_rogue_free,{name}: 使用无赖本回合的免费调整站位
-battle.ui.swap_tip,调整站位（能量 {cost}）\n交换相邻两名佣兵的位置。也可以拖动佣兵牌，放到另一名佣兵牌上来调整。
+battle.ui.swap_tip,调整站位（能量 {cost}）\n交换相邻两名佣兵的位置
 battle.ui.detail_button,卡牌详情: {v1}
 battle.ui.on,开
 battle.ui.off,关

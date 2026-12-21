@@ -459,7 +459,7 @@ camp.history.duels,일대일 대결 승리 ×{count}
 camp.history.joined,합류: {text}
 camp.fitted_line,{card}에 개조 「{fitting}」: {text}
 camp.cards_title,카드 {count}／{limit}장 (올리면 커진다)
-camp.promotion_wage,일당 {wage} → {wage2} ({diff})　용병단 일당 {team_before} → {team_after}
+camp.promotion_wage,일당 {wage} → {wage2}
 camp.promote.max,[color=#{color}]더 이상 승진하지 않는다 (최고 단계).[/color]
 camp.promote.preview,[color=#{color}]▲ 승진하면: {job} {stars}[/color] (전공 {amount} / {needed})
 camp.stat.innate_armor,타고난 장갑
