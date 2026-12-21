@@ -222,7 +222,10 @@ static func scene_lines(scene: String) -> PackedStringArray:
 		return lines
 	if scene.begins_with(SCENE_FINAL):
 		for i in 7:
-			lines.append(L.t("%s.%d" % [head, i]))
+			var key:= "%s.%d" % [head, i]
+			if L.t(key) == key:
+				break
+			lines.append(L.t(key))
 		return lines
 	for i in 7:
 

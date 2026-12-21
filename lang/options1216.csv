@@ -505,38 +505,30 @@ camp.heal.hp_now,"HP {hp} ／ 最大 {max}","HP {hp} / {max}"
 map_screen.town.places_line,"施設: {names}","Facilities: {names}"
 camp.shop.tag_omen,"兆し","Omen"
 true.scene.final_black_banner.title,"黒旗の野営地","The Black Banner Camp"
-true.scene.final_black_banner.0,"北の丘を越えると、野営地の灯りが谷を埋めていた。黒い旗が、数えきれないほど立っている。","Over the northern hill, the lights of a camp filled the valley. Black banners stood beyond counting."
-true.scene.final_black_banner.1,"先鋒も本隊も、ここへ集まっていたらしい。焚き火のまわりで、聞き慣れた訛りの笑い声がする。","The vanguard and the main host had all gathered here. Around the fires came laughter in accents we knew well."
-true.scene.final_black_banner.2,"連中も、元は俺たちと同じだ。食えなくなった兵と、雇い主を失くした傭兵。","They were once the same as us. Soldiers who couldn't eat, and sellswords who lost their employers."
-true.scene.final_black_banner.3,"野営地の真ん中に、ひときわ大きな天幕がある。旗竿の先に、誰かの兜が掛けてあった。","In the middle of the camp stood one tent bigger than the rest. Someone's helmet hung from the top of its pole."
-true.scene.final_black_banner.4,"見張りは、俺たちに気づいても槍を構えなかった。同業の顔は、見れば分かるのだろう。","The sentries saw us and didn't lower their spears. They know the face of their own trade."
-true.scene.final_black_banner.5,"雇い主のいない傭兵団が、どこまで行けるのか。","How far can a company with no employer go?"
-true.scene.final_black_banner.6,"俺は剣帯を締め直して、天幕のほうへ歩き出した。","I tightened my sword belt and walked toward the tent."
 true.scene.final_black_banner.choice,"天幕へ向かう","Head for the Tent"
 true.scene.final_green_tide.title,"山の砦","The Mountain Fort"
-true.scene.final_green_tide.0,"山を下りたところに、丸太を組んだ砦があった。人の砦を、緑肌が奪って住みついたらしい。","At the foot of the mountain stood a fort of logs. The greenskins had taken it from men and settled in."
-true.scene.final_green_tide.1,"塀の上に、骨と羽根で飾った旗が何本も立っている。先触れも本隊も、ここへ戻ってきていた。","Banners hung with bone and feathers lined the wall. The first wave and the main host had all come back here."
-true.scene.final_green_tide.2,"砦の奥で、太鼓が鳴りはじめた。低く、ゆっくりと。頭が、群れを呼んでいる。","Deep in the fort, drums began to beat. Low and slow. The head was calling the horde."
-true.scene.final_green_tide.3,"太鼓に合わせて、塀の上に緑肌が並ぶ。ゴブリンが叫び、オークが斧で盾を叩いた。","To the drums, greenskins lined the wall. Goblins shrieked, and orcs beat their shields with axes."
-true.scene.final_green_tide.4,"連中は攻めてきたんじゃない。山の奥の何かから、逃げてきたんだ。もう、後ろには下がれない。","They didn't come to attack. They came running from something deep in the mountains. They can't fall back any further."
-true.scene.final_green_tide.5,"追い詰められた獣ほど、厄介なものは無い。","Nothing is worse than a cornered beast."
-true.scene.final_green_tide.6,"俺は盾を構えて、砦の門へ向かった。","I raised my shield and headed for the gate."
 true.scene.final_green_tide.choice,"砦の門へ","To the Gate"
 true.scene.final_dead_march.title,"眠りの塚","The Sleeping Barrow"
-true.scene.final_dead_march.0,"行進の列は、古い塚の前で止まった。何百もの死者が、身じろぎもせずに並んでいる。","The march stopped before an old barrow. Hundreds of the dead stood in rows, not moving at all."
-true.scene.final_dead_march.1,"塚の口は、内側から押し破られていた。石の扉が、谷の下まで転がっている。","The barrow's mouth had been broken open from inside. Its stone door had rolled down into the valley."
-true.scene.final_dead_march.2,"奥から、冷たい風が吹いてくる。土と、古い香の匂いがした。","A cold wind blew from within. It smelled of earth and old incense."
-true.scene.final_dead_march.3,"塚の壁には、王の名が彫ってあった。削られて、もう読めない。","A king's name was carved on the barrow wall. Scraped away, no longer readable."
-true.scene.final_dead_march.4,"死者たちは、王が出てくるのを待っているのか。それとも、王に呼ばれるのを待っているのか。","Were the dead waiting for the king to come out? Or waiting for the king to call them?"
-true.scene.final_dead_march.5,"眠らせるには、起きている王の前に立つしかない。","To put him to sleep, someone has to stand before him while he's awake."
-true.scene.final_dead_march.6,"俺は松明に火を入れて、塚の中へ足を踏み入れた。","I lit a torch and stepped into the barrow."
 true.scene.final_dead_march.choice,"塚の奥へ","Into the Barrow"
 true.scene.final_dragon.title,"雲の上の頂","The Summit Above the Clouds"
-true.scene.final_dragon.0,"頂は、雲より上にあった。息を吸うたびに、胸が痛む。","The summit was above the clouds. Every breath hurt."
-true.scene.final_dragon.1,"岩だと思っていた物が、ゆっくりと上下している。息だ。","What I took for rock was slowly rising and falling. Breathing."
-true.scene.final_dragon.2,"祭司も、飛竜も、ここへ来るための前座にすぎなかった。","The priests and the wyvern were only the opening act."
-true.scene.final_dragon.3,"足元に、焼けた鎧がいくつも転がっていた。どれも、俺たちより先に来た連中だ。","Burnt armor lay all around our feet. All from those who came before us."
-true.scene.final_dragon.4,"言い伝えの竜は、本当にいた。そして、片方の目だけを開けて、こっちを見ている。","The dragon of the old tales was real. And it had opened one eye to look at us."
-true.scene.final_dragon.5,"誰も、逃げようとは言わなかった。もう、引き返すには高く登りすぎた。","No one said to run. We had climbed too high to turn back."
-true.scene.final_dragon.6,"俺は剣を抜いて、竜の影の中へ踏み出した。","I drew my sword and stepped into the dragon's shadow."
 true.scene.final_dragon.choice,"頂へ進む","To the Summit"
+true.scene.final_black_banner.0,丘を越えると、野営地の灯りが谷を埋めていた。,"Over the hill, the lights of a camp filled the valley."
+true.scene.final_black_banner.1,黒い旗が、数えきれないほど立っている。,Black banners stood beyond counting.
+true.scene.final_black_banner.2,連中も、元は俺たちと同じ、食えなくなった兵と傭兵だ。,They were once like us: soldiers and sellswords who couldn't eat.
+true.scene.final_black_banner.3,真ん中の大きな天幕に、頭がいる。,Their head is in the big tent in the middle.
+true.scene.final_black_banner.4,俺は剣帯を締め直して、天幕へ歩き出した。,I tightened my sword belt and walked toward the tent.
+true.scene.final_green_tide.0,山のふもとに、緑肌が奪った丸太の砦があった。,At the foot of the mountain stood a log fort the greenskins had taken.
+true.scene.final_green_tide.1,砦の奥で、太鼓が低く鳴っている。頭が、群れを呼んでいる。,Drums beat low inside. The head was calling the horde.
+true.scene.final_green_tide.2,連中は攻めてきたんじゃない。山の奥の何かから、逃げてきたんだ。,They didn't come to attack. They came running from something deep in the mountains.
+true.scene.final_green_tide.3,追い詰められた獣ほど、厄介なものは無い。,Nothing is worse than a cornered beast.
+true.scene.final_green_tide.4,俺は盾を構えて、砦の門へ向かった。,I raised my shield and headed for the gate.
+true.scene.final_dead_march.0,行進の列は、古い塚の前で止まった。,The march stopped before an old barrow.
+true.scene.final_dead_march.1,何百もの死者が、身じろぎもせずに並んでいる。,"Hundreds of the dead stood in rows, not moving."
+true.scene.final_dead_march.2,塚の口は、内側から押し破られていた。奥から、冷たい風が吹いてくる。,The barrow had been broken open from inside. A cold wind blew out.
+true.scene.final_dead_march.3,眠らせるには、起きている王の前に立つしかない。,"To put the king to sleep, someone has to face him awake."
+true.scene.final_dead_march.4,俺は松明に火を入れて、塚の中へ入った。,I lit a torch and went into the barrow.
+true.scene.final_dragon.0,頂は、雲より上にあった。,The summit was above the clouds.
+true.scene.final_dragon.1,岩だと思っていた物が、ゆっくりと上下している。息だ。,What I took for rock was slowly rising and falling. Breathing.
+true.scene.final_dragon.2,足元には、先に来た連中の焼けた鎧が転がっていた。,The burnt armor of those who came before lay at our feet.
+true.scene.final_dragon.3,竜は片目だけを開けて、こっちを見ている。,The dragon had opened one eye and was looking at us.
+true.scene.final_dragon.4,俺は剣を抜いて、竜の影の中へ踏み出した。,I drew my sword and stepped into the dragon's shadow.

@@ -991,12 +991,6 @@ func _build_scene(root: VBoxContainer, info: VBoxContainer) -> void:
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(label)
-	var note:= UI.make_label(L.t("true.scene.to_battle"), 13)
-	note.name = "SceneNote"
-	note.add_theme_color_override("font_color", SUB_COLOR)
-	note.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	column.add_child(note)
 	choice_row.add_child(button)
 
 	pick_box = VBoxContainer.new()
