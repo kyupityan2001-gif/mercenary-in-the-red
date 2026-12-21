@@ -548,6 +548,10 @@ var _gain_lines: PackedStringArray = []
 
 
 func choose(index: int) -> void:
+	# 物語の場面（最後のボスの前など）は選択肢が無い：そのまま先へ（もとの出来事の画面と同じ）
+	if is_scene() or not Events.EVENTS.has(context.get("id", "")):
+		super(index)
+		return
 	var choices: Array = Events.EVENTS[context["id"]]["choices"]
 	if index >= 0 and index < choices.size():
 		_cost_lines = Events.costs(choices[index], context)
