@@ -564,3 +564,9 @@ ui2.bet.same_team,완전히 같은 구성과 비품의 용병단은 이미 투�
 guide.tip.energy_orb.title,에너지
 guide.tip.energy_orb.text,"**이것이 에너지.** 카드 왼쪽 위의 숫자만큼 줄고, 턴마다 돌아온다."
 card.line.moved_pierce_short,【움직여진】 적이면 【관통】
+guide.tip.town_street.text,여기는 마을이다. 건물을 누르면 가게에 들어갈 수 있다.
+guide.tip.arms_room.title,무구점
+guide.tip.arms_room.text,무기와 갑옷을 판다. 물건을 골라 「산다」.
+guide.tip.goods_room.title,잡화점
+guide.tip.goods_room.text,비품·도구·개조를 판다. 필요 없는 물건은 「판다」로 돈이 된다.
+guide.tip.heal_room.text,돈을 내면 상처를 치료받을 수 있다.

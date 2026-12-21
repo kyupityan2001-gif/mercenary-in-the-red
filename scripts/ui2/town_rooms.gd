@@ -315,6 +315,16 @@ static func fill_smith(camp: Control) -> void:
 	var bullion_label:= OptionsScreen._text(L.t("smithy2.bullion", { "n": Run.bullion }), 24, GOLD)
 	UI.use_title_font(bullion_label)
 	bullion_label.name = "SmithBullion"
+	# 地金のアイコン＋「地金 N」
+	var bullion_icon:= TextureRect.new()
+	bullion_icon.name = "SmithBullionIcon"
+	bullion_icon.texture = Icons.texture("bullion")
+	bullion_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bullion_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	bullion_icon.custom_minimum_size = Vector2(40, 40)
+	bullion_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bullion_row.add_child(bullion_icon)
+	bullion_row.add_theme_constant_override("separation", 8)
 	bullion_row.add_child(bullion_label)
 	if Market.in_town() and Run.bullion > 0:
 		var sell:= OptionsScreen._link(L.t("smithy2.sell_one", { "gold": Smithy.BULLION_SELL }), 15, INK, null)

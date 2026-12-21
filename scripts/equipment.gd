@@ -328,7 +328,7 @@ const ITEMS:= {
 	"appraiser_dagger": { "name": "item.appraiser_dagger.name", "slot": WEAPON, "kind": "special", "line": "", "quality": FINE, "price": 60, "appraise_percent": 30, "no_enemy": true, "added": 184,
 		"perk_text": "item.appraiser_dagger.perk_text",
 		"flavor": "item.appraiser_dagger.flavor" },
-	"bard_bow": { "name": "item.bard_bow.name", "slot": WEAPON, "kind": "special", "line": "", "quality": FINE, "price": 60, "elite_fame": 3, "no_enemy": true, "added": 184,
+	"bard_bow": { "name": "item.bard_bow.name", "slot": WEAPON, "kind": "special", "line": "", "quality": FINE, "price": 60, "damage": 3, "elite_fame": 3, "no_enemy": true, "added": 184,
 		"perk_text": "item.bard_bow.perk_text",
 		"flavor": "item.bard_bow.flavor" },
 	"gambler_dagger": { "name": "item.gambler_dagger.name", "slot": WEAPON, "kind": "special", "line": "", "quality": COMMON, "price": 25, "gamble_gold": [15, 5], "no_enemy": true, "added": 184,

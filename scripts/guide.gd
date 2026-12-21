@@ -65,7 +65,8 @@ static var out_limit:= OUT_LIMIT
 static var battle_limit_later:= BATTLE_LIMIT_LATER
 static var setup_per_visit:= 2
 const OUT_FREE:= ["setup_hello", "setup_origin", "setup_band", "setup_level", "setup_help", "setup_go", "wager",
-	"fit_once", "gear_slots", "grades", "dojo", "tavern", "quests", "event", "debt", "collector"]
+	"fit_once", "gear_slots", "grades", "dojo", "tavern", "quests", "event", "debt", "collector",
+	"town_street", "arms_room", "goods_room", "heal_room", "smith_room", "hire"]
 
 
 const FLOAT_Z:= 25
@@ -113,6 +114,8 @@ const TIPS:= [
 		"text": "guide.tip.hire.text" },
 	{ "id": "loot", "no": 17, "group": "out", "title": "guide.tip.loot.title", "until": ["gear"],
 		"text": "guide.tip.loot.text" },
+	{ "id": "town_street", "no": 87, "group": "out", "title": "guide.tip.town.title", "until": ["store"],
+		"text": "guide.tip.town_street.text" },
 	{ "id": "town", "no": 18, "group": "out", "title": "guide.tip.town.title", "until": ["store"],
 		"text": "guide.tip.town.text" },
 	{ "id": "rest", "no": 19, "group": "out", "title": "guide.tip.rest.title", "until": ["rest"],
@@ -269,6 +272,15 @@ const TIPS:= [
 	{ "id": "cursed_blade", "no": 76, "group": "battle", "title": "guide.tip.cursed_blade.title", "until": [], "secret": true,
 		"text": "guide.tip.cursed_blade.text" },
 
+
+	{ "id": "heal_room", "no": 88, "group": "out", "title": "guide.tip.heal.title", "until": [],
+		"text": "guide.tip.heal_room.text" },
+
+	{ "id": "arms_room", "no": 85, "group": "out", "title": "guide.tip.arms_room.title", "until": [],
+		"text": "guide.tip.arms_room.text" },
+
+	{ "id": "goods_room", "no": 86, "group": "out", "title": "guide.tip.goods_room.title", "until": [],
+		"text": "guide.tip.goods_room.text" },
 
 	{ "id": "smith_room", "no": 84, "group": "out", "title": "guide.tip.smith_room.title", "until": [],
 		"text": "guide.tip.smith_room.text" },
@@ -1513,16 +1525,20 @@ static func watch_camp(camp) -> void:
 		return
 	match camp.site_kind():
 		WorldMap.TOWN:
+			# 新しい画面（町の通り）では、それぞれの建物を光らせる
+			var street:= func(place: String) -> Control:
+				var spot: Control = camp.find_child("Place_" + place, true, false) if Admin.new_ui() else null
+				return spot if spot != null and spot.is_visible_in_tree() else camp.merchant_button
 
-			notice(camp, "town", {}, camp.merchant_button)
+			notice(camp, "town_street" if Admin.new_ui() else "town", {}, street.call("tavern"))
 
 			if Battle.party.any(func(merc): return not merc.undead and merc.hp < merc.max_hp):
-				notice(camp, "heal", {}, camp.merchant_button)
+				notice(camp, "heal", {}, street.call("heal"))
 
 			var here: Dictionary = Market.town()
 			if Trade.local_good(here) != "":
 				var buyers:= Trade.buyer_towns(Trade.local_good(here))
-				notice(camp, "trade", { "goods": Trade.good_name(Trade.local_good(here)), "town": buyers[0] if not buyers.is_empty() else L.t("guide.other_town"), "count": str(Trade.capacity()) }, camp.merchant_button)
+				notice(camp, "trade", { "goods": Trade.good_name(Trade.local_good(here)), "town": buyers[0] if not buyers.is_empty() else L.t("guide.other_town"), "count": str(Trade.capacity()) }, street.call("goods"))
 		WorldMap.REST:
 
 			notice(camp, "rest")

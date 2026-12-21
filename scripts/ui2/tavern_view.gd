@@ -107,13 +107,14 @@ static func _build_mercs(camp: Control, canvas: Control, width: float, height: f
 	if slots.is_empty():
 		return
 	var step: float = width / slots.size()
-	var top_y:= 92.0
+	var top_y:= 104.0
 	var room: float = height - BAND_H - top_y - 12.0
 	var bust_h: float = clampf(room - 150.0, 110.0, 200.0)
 	# 「腕を売りに来た者たち」：雇い口を探す傭兵が、卓について待っている
 	var heading:= _text(L.t("camp.tavern.seekers"), 15, DIM)
-	heading.position = Vector2(8, top_y - 14)
+	heading.position = Vector2(8, top_y - 24)
 	canvas.add_child(heading)
+	var said_lines: Array = []
 	for i in slots.size():
 		var slot: Dictionary = slots[i]
 		var cx: float = step * (i + 0.5)
@@ -140,8 +141,13 @@ static func _build_mercs(camp: Control, canvas: Control, width: float, height: f
 		var intro: String = Notables.line_of(merc, "hire") if notable else ""
 		if intro.replace("…", "").replace("「", "").replace("」", "").strip_edges().length() < 3:
 			intro = _intro_of(merc)
+			for shift in range(1, 3):
+				if intro not in said_lines:
+					break
+				intro = _intro_of(merc, shift)
 		if slot["kind"] == Tavern.HEIR:
 			intro = L.t("heir.intro", { "name": MercTypes.shown_name(merc.will_of) })
+		said_lines.append(intro)
 		var bubble:= Control.new()
 		bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		bubble.position = Vector2(6, sway)
@@ -724,9 +730,9 @@ static func _open_poster(camp: Control, town: Dictionary, index: int) -> void:
 
 
 # 雇い口を探す傭兵の名乗り（経歴ごと。無ければ職の系統で）
-static func _intro_of(merc: Merc) -> String:
-	# 経歴ごとに 3つ。名前で決める（同じ人はいつも同じ台詞）
-	var pick: int = abs(hash(merc.display_name)) % 3
+static func _intro_of(merc: Merc, shift: int = 0) -> String:
+	# 経歴ごとに 3つ。名前で決める（同じ人はいつも同じ台詞。並んだ人とかぶるときは次の台詞）
+	var pick: int = (abs(hash(merc.display_name)) + shift) % 3
 	var key:= "camp.tavern.intro.%s" % merc.background + ("" if pick == 0 else "_%d" % pick)
 	var text:= L.t(key)
 	if text == key:

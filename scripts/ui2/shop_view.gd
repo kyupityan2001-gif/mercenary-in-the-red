@@ -45,7 +45,8 @@ static func _section_rows(rows: Array, selling: bool) -> Array:
 		var weapons: Array = gear.filter(func(entry): return String(entry.get("badge", "")) != Equipment.slot_name(Equipment.ARMOR))
 		var armors: Array = gear.filter(func(entry): return String(entry.get("badge", "")) == Equipment.slot_name(Equipment.ARMOR))
 		return [weapons, armors]
-	return [rows[1], rows[2]]
+	# よろず屋は、備品（と道具・交易品）の棚を上、仕込みの棚を下
+	return [rows[2], rows[1]]
 
 
 static func fill(camp: Control, selling: bool = false) -> void:
@@ -138,7 +139,7 @@ static func _fit_effect(effect: RichTextLabel, row_h: float, x: float) -> void:
 static func _section_heads(selling: bool) -> Array:
 	if section == "arms":
 		return [L.t("camp.shop.head_gear")] if selling else [Equipment.slot_name(Equipment.WEAPON), Equipment.slot_name(Equipment.ARMOR)]
-	return [L.t("camp.shop.tag_fitting"), L.t("camp.shop.head_other")]
+	return [L.t("camp.shop.head_other"), L.t("camp.shop.tag_fitting")]
 
 
 # 1品の横長の行：格の色の枠のアイコン・何の品かの札・名前・効果の文（全部）・値段
@@ -604,7 +605,11 @@ static func _shelves(camp: Control) -> Array:
 				entry["tag"] = L.t("camp.shop.tag_supply")
 				entry["kind_line"] = L.t("camp.shop.tag_supply")
 				entry["buy"] = func(): camp._buy_in_store(kind_name, index)
-				misc.append(entry)
+				# 傭兵組合の許し状は、よろず屋のいちばん上に置く
+				if id == "guild_license":
+					misc.push_front(entry)
+				else:
+					misc.append(entry)
 			if Market.can_pilfer(kind, i):
 				entry["pilfer"] = func(): camp._pilfer_in_store(kind_name, index)
 	var good: String = Trade.local_good(town)

@@ -570,14 +570,32 @@ func _build_tabs(view: Vector2) -> void:
 	_put(pouch, view.x - 36 - (limit * 48 + 70), top + 8)
 
 
+# 道具袋：押して離すと売る・捨てるの小さな品書き。右クリックか長押し（0.5秒）で詳しい画面
+var pouch_hold:= { "down": false, "fired": false }
+
+
 func _on_pouch_input(event: InputEvent, index: int, slot: Control) -> void:
-	if not (event is InputEventMouseButton and event.pressed):
-		return
-	if event.button_index != MOUSE_BUTTON_LEFT and event.button_index != MOUSE_BUTTON_RIGHT:
-		return
-	if index >= Run.pouch.size():
+	if not (event is InputEventMouseButton) or index >= Run.pouch.size():
 		return
 	var id: String = Run.pouch[index]
+	if event.button_index == MOUSE_BUTTON_RIGHT:
+		if event.pressed:
+			_item_detail("", id)
+		return
+	if event.button_index != MOUSE_BUTTON_LEFT:
+		return
+	if event.pressed:
+		pouch_hold["down"] = true
+		pouch_hold["fired"] = false
+		get_tree().create_timer(0.5).timeout.connect(func():
+			if is_instance_valid(slot) and pouch_hold["down"] and not pouch_hold["fired"] and index < Run.pouch.size():
+				pouch_hold["fired"] = true
+				_item_detail("", Run.pouch[index]))
+		return
+	var was_down: bool = pouch_hold["down"]
+	pouch_hold["down"] = false
+	if not was_down or pouch_hold["fired"]:
+		return
 	var menu:= _menu_at(slot.get_global_rect().position + Vector2(0, 46))
 	var sell:= OptionsScreen._link(L.t("camp.pouch_sell", { "n": Pouch.sell_price(id) }), 16, INK, null)
 	OptionsScreen._box(sell)
@@ -1554,7 +1572,7 @@ func _on_slot_input(event: InputEvent, merc: Merc, slot: String, lit: bool) -> v
 
 
 # 右クリックで装備の詳しい説明（もう一度押すか、どこかを押すと閉じる）
-func _item_detail(id: String) -> void:
+func _item_detail(id: String, pouch_id: String = "") -> void:
 	var old_layer:= get_node_or_null("ItemDetail")
 	if old_layer != null:
 		old_layer.queue_free()
@@ -1589,21 +1607,29 @@ func _item_detail(id: String) -> void:
 	head.add_theme_constant_override("separation", 12)
 	column.add_child(head)
 	var icon:= TextureRect.new()
-	icon.texture = Equipment.icon(id)
+	# 道具袋の品も同じ形で詳しく見せる
+	if pouch_id != "":
+		var made:= Pouch.chip(pouch_id, 56)
+		var pic = made.get("picture")
+		made.queue_free()
+		icon.texture = pic if pic is Texture2D else null
+	else:
+		icon.texture = Equipment.icon(id)
 	icon.custom_minimum_size = Vector2(56, 56)
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	head.add_child(icon)
-	var title:= OptionsScreen._text(Equipment.item_name(id), 26, GOLD)
+	var title:= OptionsScreen._text(Pouch.item_name(pouch_id) if pouch_id != "" else Equipment.item_name(id), 26, GOLD)
 	UI.use_title_font(title)
 	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(title)
-	var text:= OptionsScreen._text(Equipment.describe_with_flavor(id), 18, INK)
+	var text:= OptionsScreen._text(Pouch.text(pouch_id) if pouch_id != "" else Equipment.describe_with_flavor(id), 18, INK)
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text.custom_minimum_size.x = 560
 	column.add_child(text)
-	var power:= OptionsScreen._text(_power_text(id), 16, DIM)
-	column.add_child(power)
+	if pouch_id == "":
+		var power:= OptionsScreen._text(_power_text(id), 16, DIM)
+		column.add_child(power)
 	var hint:= OptionsScreen._text(L.t("camp.gear.detail_close"), 13, DIM)
 	column.add_child(hint)
 	panel.reset_size()
@@ -2489,7 +2515,7 @@ func _build_cargo(view: Vector2) -> void:
 					Goods.sell(at)
 				camp._refresh() })
 	if Run.bullion > 0:
-		blocks.append({ "key": "bullion", "chip": Icons.chip("master_anvil", L.t("smithy2.bullion", { "n": Run.bullion }), "", 40), "name": L.t("smithy2.bullion", { "n": Run.bullion }),
+		blocks.append({ "key": "bullion", "chip": Icons.chip("bullion", L.t("smithy2.bullion", { "n": Run.bullion }), "", 40), "name": L.t("smithy2.bullion", { "n": Run.bullion }),
 			"color": GOLD, "about": L.t("camp.cargo.bullion_text"), "price": Smithy.bullion_price(),
 			"sell": func():
 				Smithy.sell_bullion(1)

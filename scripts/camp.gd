@@ -9029,6 +9029,10 @@ func _refresh_store() -> void:
 	if store_tab == "buy":
 		if town_place_ui():
 			ShopView.fill(self)
+			if ShopView.section == "arms":
+				_room_guide("arms_room", "Shelf_*")
+			else:
+				_room_guide("goods_room", "Shop_sell")
 		else:
 			_fill_store_buy(town)
 	elif store_tab == "tavern":
@@ -9039,6 +9043,7 @@ func _refresh_store() -> void:
 	elif store_tab == "heal":
 		if town_place_ui():
 			TownRooms.fill_heal(self)
+			_room_guide("heal_room", "Heal_*")
 		else:
 			_fill_store_heal()
 	elif store_tab == "dojo":

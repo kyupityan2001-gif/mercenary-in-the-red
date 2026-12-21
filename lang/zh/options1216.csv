@@ -564,3 +564,9 @@ ui2.bet.same_team,成员与备品完全相同的佣兵团已经参加过竞技�
 guide.tip.energy_orb.title,能量
 guide.tip.energy_orb.text,**这是能量。**按卡牌左上的数字消耗，每回合恢复。
 card.line.moved_pierce_short,【被移动】则【贯穿】
+guide.tip.town_street.text,这里是城镇。点击建筑就能进店。
+guide.tip.arms_room.title,武具店
+guide.tip.arms_room.text,出售武器和铠甲。选好后点「购买」。
+guide.tip.goods_room.title,杂货店
+guide.tip.goods_room.text,出售备品、道具和改装。用不上的东西可以「出售」换钱。
+guide.tip.heal_room.text,付钱就能治疗伤势。
