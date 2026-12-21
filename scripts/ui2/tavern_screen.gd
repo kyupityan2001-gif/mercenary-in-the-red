@@ -221,6 +221,15 @@ func _build_menu(stage: Control) -> void:
 		_menu_button(stage, "Expedition", L.t("ui2.tavern.continue_expedition"), x, y + 38, w, 52, false, _continue_expedition)
 	else:
 		_menu_button(stage, "Expedition", L.t("ui2.tavern.expedition"), x, y + 38, w, 52, false, _go.bind(UI2.ORIGIN_SCENE))
+	# 戦役（まだ遊べない。押せない札だけ出す）
+	var campaign:= _menu_button(stage, "Campaign", L.t("ui2.tavern.campaign"), x, y + 96, w, 44, false, func(): pass)
+	campaign.disabled = true
+	campaign.mouse_default_cursor_shape = Control.CURSOR_ARROW
+	campaign.modulate = Color(1, 1, 1, 0.45)
+	var soon_mark:= UI2.label(L.t("ui2.tavern.campaign_soon"), 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT, true)
+	soon_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI2.add(campaign, soon_mark, w - 90, 12, 76, 20)
+	y += 50
 	_menu_button(stage, "Hire", L.t("ui2.tavern.recruit"), x, y + 96, w, 48, false, func(): _first_time_inside("hire", func(): RecruitUI.open(self, "menu")))
 	var head2:= UI2.label("◆ " + L.t("ui2.tavern.group_rooms"), 14, UI2.GOLD_TEXT)
 	UI2.add(stage, head2, x, y + 156, w, 24)
