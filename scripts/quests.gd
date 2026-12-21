@@ -78,6 +78,9 @@ const HOSTAGE_JOIN:= 30
 const DUEL_PRIZES:= [30, 50, 80, 120, 200]
 const DUEL_ACT_PERCENT:= [100, 150, 200]
 const DUEL_WINS:= 5
+# 町の一騎打ち 1〜5戦目の相手：HP・装甲・連撃の1発・通常・大技
+const DUEL_STATS:= [[50, 40, 5, 10, 18], [100, 90, 10, 20, 38], [170, 160, 17, 34, 64], [270, 250, 27, 54, 100], [400, 380, 40, 80, 150]]
+const DUEL_COMBO_HITS:= 2
 # 出来事の一騎打ちの相手の強さ（HP・攻撃）
 const EVENT_DUEL_SCALE:= 1.5
 const DUEL_FAME:= 10
@@ -703,6 +706,12 @@ static func start_duel(town: Dictionary, index: int, merc: Merc) -> bool:
 	var scale: float = float(row[2]) * (float(row[3]) if merc.tier >= Contracts.MAX_TIER and int(row[0]) > 0 else 1.0)
 	var type_id:= duel_type(poster, merc.tier)
 	var crowns: Array = Crowns.roll(type_id, int(row[1])) if int(row[1]) > 0 else []
+	# 一騎打ちに「賞金首」の冠は合わないので、出たら引き直す
+	for k in 8:
+		if not crowns.has("bounty"):
+			break
+		crowns = Crowns.roll(type_id, int(row[1]))
+	crowns.erase("bounty")
 	var called: String = MercTypes.shown_name(poster.get("foe_name", "")) if poster.get("foe_epithet", "") == "" else "%s%s" % [L.shown(poster["foe_epithet"]), MercTypes.shown_name(poster["foe_name"])]
 	poster["taken"] = true
 	town["duel_done"] = true
@@ -720,19 +729,24 @@ static func start_duel(town: Dictionary, index: int, merc: Merc) -> bool:
 
 static func setup_duel_foe(enemy: Enemy, info: Dictionary) -> void:
 	var tier: int = int(info.get("tier", enemy.tier))
-	var hp_scale: float = float(info.get("scale", 1.0))
-	var hit_scale: float = hp_scale
-
-	if enemy.type_id in [GOTTFRIED, RODERICH]:
-		hp_scale *= DUEL_REF_HP[tier - 1] / float(DUEL_REF_HP[4])
-		hit_scale *= DUEL_REF_HIT[tier - 1] / float(DUEL_REF_HIT[4])
 	enemy.tier = tier
 	enemy.display_name = str(info.get("name", enemy.display_name))
+	# 町の一騎打ち：何戦目かで決まった強さ（HP・装甲）と、連撃→通常→溜め→大技 の決まった動き
+	var round_no: int = clampi(int(info.get("round", 1)), 1, DUEL_STATS.size())
+	var stats: Array = DUEL_STATS[round_no - 1]
+	enemy.max_hp = int(stats[0])
+	enemy.hp = enemy.max_hp
+	enemy.armor = int(stats[1])
+	enemy.base_armor = enemy.armor
+	enemy.pattern = [
+		{ "damage": int(stats[2]), "hits": DUEL_COMBO_HITS, "label": "quest.duel.act.combo" },
+		{ "damage": int(stats[3]) },
+		{ "windup": true, "label": "enemy.act.gather_label" },
+		{ "damage": int(stats[4]), "label": "quest.duel.act.big" },
+	]
 	if not info.get("crowns", []).is_empty():
 		enemy.give_crowns(info["crowns"])
 	enemy.no_surrender = true
-	if not is_equal_approx(hp_scale, 1.0) or not is_equal_approx(hit_scale, 1.0):
-		enemy.apply_power(hp_scale, hit_scale)
 	if info.get("wrath", false):
 		enemy.counter = "wrath"
 		enemy.counter_light = true

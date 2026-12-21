@@ -574,3 +574,5 @@ ui.options.to_old_ui,切换到旧版界面
 ui.options.to_new_ui,切换到新版界面
 ui.options.ui_switch_tip,在新版和旧版的画面之间切换。
 ui.options.ui_switch_next,从下一个画面开始切换
+quest.duel.act.combo,连击
+quest.duel.act.big,大招

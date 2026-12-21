@@ -991,6 +991,9 @@ func _ready() -> void:
 		# 賭け試合・友人戦の相手の団（団の写し）は、遠征の敵の強さの補正を受けない（自分の団と同じ数え方。BetFight.setup_foes）
 		if contract.has("bet2") and enemy.mirrored:
 			continue
+		# 町の一騎打ちの相手は、何戦目かで決めた強さのまま（遠征の強さの補正を受けない）
+		if contract.has("town_duel"):
+			continue
 
 		# 賞金首の冠: あらゆる強さ（HP・攻撃・ブロック・装甲など）が BOUNTY_POWER 倍。
 		if enemy.has_crown("bounty"):

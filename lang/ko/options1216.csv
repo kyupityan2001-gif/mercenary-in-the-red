@@ -574,3 +574,5 @@ ui.options.to_old_ui,구 UI로 전환
 ui.options.to_new_ui,새 UI로 전환
 ui.options.ui_switch_tip,화면 모양을 새 형태와 이전 형태로 바꾼다.
 ui.options.ui_switch_next,다음 화면부터 바뀐다
+quest.duel.act.combo,연격
+quest.duel.act.big,큰 기술
