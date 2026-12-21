@@ -44,6 +44,21 @@ func _ready() -> void:
 		_resume_fight.call_deferred()
 	else:
 		_arrival_sound()
+		_first_arena_guide.call_deferred()
+
+
+# 闘技場に初めて入ったとき：ロッテが決まりの違いと備品の数を案内する（「闘技場のきまり」を光らせる）
+func _first_arena_guide() -> void:
+	if page != "lounge":
+		return
+	var seen: Dictionary = RecruitData._d().get("guides_seen", {})
+	if bool(seen.get("arena", false)):
+		return
+	seen["arena"] = true
+	RecruitData._d()["guides_seen"] = seen
+	BetData.save()
+	var rules: Control = find_child("RulesButton", true, false)
+	LotteGuide.show(self, Array(L.t("ui2.guide.first_arena").split("／")), rules, "")
 
 
 # 試合から戻ったとき：勝ちは賞金の金貨の音（ボーナスがあれば重ねて）、負けは沈んだ音。旅の終わりは拍手
