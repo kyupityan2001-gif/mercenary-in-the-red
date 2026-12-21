@@ -430,10 +430,50 @@ func _build_ui() -> void:
 	fame_corner.offset_top = 14
 	add_child(fame_corner)
 
+	_add_discord_button()
 	_keep_menu_above_credit.call_deferred(row, menu_grid, credit, title_label)
 	if Admin.on:
 		UI2.dress_admin_title(self, title_label, version_label)
 	_build_options()
+
+
+const DISCORD_URL:= "https://discord.gg/EJnq5eGzhb"
+
+# 左上：公式 Discord へのボタンと、そのすぐ下に「感想、バグ報告大歓迎」
+func _add_discord_button() -> void:
+	var box:= VBoxContainer.new()
+	box.name = "DiscordBox"
+	box.add_theme_constant_override("separation", 4)
+	box.position = Vector2(20, 18)
+	box.z_index = 50
+	add_child(box)
+	var button:= UI.make_button(L.t("ui.title.discord"), hover_sound)
+	button.name = "DiscordButton"
+	button.custom_minimum_size = Vector2(220, 48)
+	button.add_theme_font_size_override("font_size", 20)
+	var style:= StyleBoxFlat.new()
+	style.bg_color = Color(0.35, 0.4, 0.85, 0.92)
+	style.border_color = Color(0.8, 0.84, 1.0)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(8)
+	button.add_theme_stylebox_override("normal", style)
+	var lit:= style.duplicate() as StyleBoxFlat
+	lit.bg_color = Color(0.45, 0.5, 0.95, 0.96)
+	button.add_theme_stylebox_override("hover", lit)
+	button.add_theme_stylebox_override("pressed", lit)
+	button.add_theme_color_override("font_color", Color.WHITE)
+	button.add_theme_color_override("font_hover_color", Color.WHITE)
+	button.tooltip_text = DISCORD_URL
+	button.pressed.connect(func(): OS.shell_open(DISCORD_URL))
+	box.add_child(button)
+	var note:= UI.make_label(L.t("ui.title.discord_note"), 16)
+	note.name = "DiscordNote"
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	note.add_theme_color_override("font_color", Color.WHITE)
+	note.add_theme_color_override("font_outline_color", Color(0.1, 0.1, 0.16))
+	note.add_theme_constant_override("outline_size", 6)
+	note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(note)
 
 
 # フォントの表記が長い言語では、表記がボタンに重ならないようメニュー全体を上へずらす

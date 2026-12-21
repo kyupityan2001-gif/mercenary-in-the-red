@@ -91,7 +91,7 @@
     "_rank_band_note": "相手の格は、相手の稼いだ額と自分の今回の稼ぎの差で決まる。幅＝自分の稼ぎの rank_band_percent%（少なくとも rank_band_min 金）。差が幅以上で格上／格下、幅の1/3を超えればやや格上／やや格下",
     "rank_band_min": 500,
     "rank_band_percent": 30,
-    "loss_cap": 2,
+    "loss_cap": 1,
     "hp_multiplier": 1,
     "armor_multiplier": 1,
     "foe_hp_multiplier": 4,

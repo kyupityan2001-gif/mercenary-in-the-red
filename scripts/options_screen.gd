@@ -170,6 +170,19 @@ static func open(host: Control, hover_sound: AudioStreamPlayer, on_close: Callab
 	gap.custom_minimum_size.x = 8
 	foot.add_child(gap)
 	_add_exits(foot, overlay, host, hover_sound)
+	# 下の左の列が「戻る」にかかるときは、間を詰めて小さくする
+	var room: float = view.x - 290 - 16 - LEFT
+	(func():
+		await (Engine.get_main_loop() as SceneTree).process_frame
+		if not is_instance_valid(foot):
+			return
+		var need: float = foot.get_combined_minimum_size().x
+		if need > room:
+			foot.add_theme_constant_override("separation", 8)
+			need = foot.get_combined_minimum_size().x
+			if need > room:
+				foot.pivot_offset = Vector2(0, foot.size.y)
+				foot.scale = Vector2.ONE * (room / need)).call()
 
 	# 下の右：戻る（野営の「出発」と同じ形。上下に金の線）
 	var close_box:= Control.new()
@@ -412,7 +425,9 @@ static func _add_exits(foot: HBoxContainer, overlay: Control, host: Control, hov
 		unlock.pressed.connect(func():
 			Records.unlock_everything()
 			unlock.text = L.t("ui.options.dev_unlocked"))
-		foot.add_child(unlock)
+		# 開発者の「すべて解放」は、下の列ではなく右の列に置く（下の列のボタンと重ならないように）
+		var side: Node = overlay.find_child("Box", true, false)
+		(side if side != null else foot).add_child(unlock)
 
 
 static func _twice(button: Button, ask: String, then: Callable) -> void:
