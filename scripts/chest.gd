@@ -69,6 +69,9 @@ func open() -> void:
 
 func _fit() -> void:
 	for n in 2:
+		# すぐに次の画面へ移ったときは何もしない
+		if not is_inside_tree():
+			return
 		await get_tree().process_frame
 	if not is_inside_tree():
 		return
