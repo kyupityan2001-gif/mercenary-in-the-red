@@ -1429,7 +1429,7 @@ static func _part(host: Control, part: String) -> Control:
 	return host.get(part) as Control
 
 
-const NEW_UI_PARTS:= { "fit_button": "Tab_fit", "gear_button": "Tab_gear", "cargo_tab": "Tab_cargo", "party_row": "BandMerit", "supply_row": "CampSupplies", "repair_button": "BandRepair" }
+const NEW_UI_PARTS:= { "fit_button": "Tab_fit", "gear_button": "Tab_gear", "cargo_tab": "Tab_cargo", "party_row": "BandMerit", "supply_row": "CampSupplies", "repair_button": "BandRepair", "item_row": "Tab_cargo" }
 
 
 # 新しい画面：昇進できる傭兵の「昇進」ボタン（無ければ null）

@@ -330,7 +330,9 @@ func _ready() -> void:
 
 	if merchant_here() and WorldMap.current().get("tavern_first", false):
 		WorldMap.current().erase("tavern_first")
-		open_store.call_deferred("tavern")
+		# 新しい画面では、町に着いたら必ず通り（町の画面）から。酒場はそこから入る
+		if not Admin.new_ui():
+			open_store.call_deferred("tavern")
 
 	if Run.ransom_note != "":
 		UI.when_free(self, func(): if Run.ransom_note != "": show_ransom_note())
