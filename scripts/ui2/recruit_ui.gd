@@ -97,40 +97,89 @@ func _build_upgrade() -> void:
 	var gold:= UI2.label(L.t("ui2.upgrade.gold", { "n": BetData.wallet() }), 22, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT, true)
 	gold.name = "UpgradeGold"
 	UI2.add(win, gold, 640, 22, 380, 36)
-	_upgrade_card(win, "vault", 30, 84)
-	_upgrade_card(win, "room", 540, 84)
+	_tavern_card(win, 24, 84)
+	_upgrade_card(win, "vault", 360, 84)
+	_upgrade_card(win, "room", 696, 84)
 	_back(win, 1060 - 160, 560 - 56)
+
+
+# 酒場の格：上げると、金庫と待機所をその格まで広げられる
+func _tavern_card(win: Control, x: float, y: float) -> void:
+	var card:= UI2.panel(Color(0.24, 0.16, 0.08, 0.95), UI2.GOLD, 2, 6)
+	card.name = "Upgrade_tavern"
+	UI2.add(win, card, x, y, 324, 400)
+	UI2.add(card, UI2.label(L.t("ui2.upgrade.tavern"), 26, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_LEFT, true), 18, 14, 290, 36)
+	var sub:= UI2.wrap_label(L.t("ui2.upgrade.tavern_sub"), 14, UI2.CREAM_DIM, 290)
+	UI2.add(card, sub, 18, 50, 290, 40)
+	var now:= BetData.tavern_lv()
+	var top:= BetData.tavern_max_lv()
+	var ry:= 96.0
+	for level in Admin.cfg("tavern.levels", []):
+		var lv:= int(level.get("lv", 1))
+		var here:= lv == now
+		var shut:= lv > top
+		var row:= UI2.panel(Color(0.5, 0.36, 0.12, 0.55) if here else Color(1, 1, 1, 0.05), UI2.GOLD if here else Color(UI2.GOLD, 0.35), 2 if here else 1, 4)
+		UI2.add(card, row, 18, ry, 288, 40)
+		UI2.add(row, UI2.label(L.t("ui2.upgrade.tavern_lv", { "lv": lv, "name": String(level.get("name", "")) }), 18, UI2.CREAM if not shut and lv <= now + 1 else UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_LEFT, true), 12, 4, 180, 32)
+		var mark:= L.t("ui2.upgrade.now") if here else (L.t("ui2.upgrade.soon") if shut else (L.t("ui2.upgrade.next") if lv == now + 1 else ""))
+		if mark != "":
+			UI2.add(row, UI2.label(mark, 14, UI2.GOLD_TEXT if not shut else UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT, true), 150, 8, 126, 24)
+		ry += 50.0
+	var next:= BetData.tavern_level_info(now + 1)
+	var can_go:= not next.is_empty() and now + 1 <= top
+	var buy:= UI2.button(L.t("ui2.upgrade.buy_tavern", { "n": int(next.get("price", 0)) }) if can_go else L.t("ui2.upgrade.max_tavern"), "red", 18)
+	buy.name = "UpgradeBuy_tavern"
+	UI2.add(card, buy, 18, 400 - 64, 288, 48)
+	if not can_go:
+		buy.disabled = true
+	elif not RecruitData.can_pay(int(next.get("price", 0))):
+		buy.modulate = Color(1, 1, 1, 0.5)
+	buy.pressed.connect(func():
+		if not can_go:
+			return
+		if not RecruitData.upgrade_tavern():
+			Sfx.play("deny")
+			_say(L.t("ui2.upgrade.short"))
+			return
+		Sfx.play("buy")
+		_say(L.t("ui2.upgrade.done_tavern", { "name": String(BetData.tavern_level().get("name", "")) }))
+		if tavern != null and tavern.has_method("_build"):
+			tavern.call("_build")
+		_build())
 
 
 func _upgrade_card(win: Control, kind: String, x: float, y: float) -> void:
 	var card:= UI2.panel(Color(0.2, 0.15, 0.1, 0.9), Color(UI2.GOLD, 0.6), 1, 6)
 	card.name = "Upgrade_" + kind
-	UI2.add(win, card, x, y, 490, 400)
-	UI2.add(card, UI2.label(L.t("ui2.upgrade." + kind), 26, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT, true), 22, 14, 300, 36)
-	UI2.add(card, UI2.label(L.t("ui2.upgrade.%s_sub" % kind), 15, UI2.CREAM_DIM), 22, 52, 440, 22)
+	UI2.add(win, card, x, y, 324, 400)
+	UI2.add(card, UI2.label(L.t("ui2.upgrade." + kind), 26, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT, true), 18, 14, 290, 36)
+	UI2.add(card, UI2.wrap_label(L.t("ui2.upgrade.%s_sub" % kind), 14, UI2.CREAM_DIM, 290), 18, 50, 290, 40)
 	var now:= RecruitData.lv(kind)
-	var ry:= 90.0
+	var cap_lv:= BetData.tavern_lv()
+	var ry:= 96.0
 	for one in RecruitData.levels(kind):
 		var lv:= int(one.get("lv", 1))
 		var here:= lv == now
 		var row:= UI2.panel(Color(0.5, 0.36, 0.12, 0.55) if here else Color(1, 1, 1, 0.05), UI2.GOLD if here else Color(UI2.GOLD, 0.35), 2 if here else 1, 4)
-		UI2.add(card, row, 22, ry, 446, 40)
+		UI2.add(card, row, 18, ry, 288, 40)
 		var text:= L.t("ui2.upgrade.vault_lv", { "lv": lv, "n": _commas(int(one.get("cap", 0))) }) if kind == "vault" else L.t("ui2.upgrade.room_lv", { "lv": lv, "n": int(one.get("slots", 0)) })
-		UI2.add(row, UI2.label(text, 18, UI2.CREAM if lv <= now + 1 else UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_LEFT, true), 14, 4, 300, 32)
-		var mark:= L.t("ui2.upgrade.now") if here else (L.t("ui2.upgrade.next") if lv == now + 1 else "")
+		UI2.add(row, UI2.label(text, 17, UI2.CREAM if lv <= mini(now + 1, cap_lv) else UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_LEFT, true), 12, 4, 190, 32)
+		var mark:= L.t("ui2.upgrade.now") if here else (L.t("ui2.upgrade.next") if lv == now + 1 and lv <= cap_lv else "")
 		if mark != "":
-			UI2.add(row, UI2.label(mark, 14, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT, true), 300, 8, 130, 24)
+			UI2.add(row, UI2.label(mark, 14, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT, true), 150, 8, 126, 24)
 		ry += 50.0
 	var next:= RecruitData.next_info(kind)
-	var buy:= UI2.button(L.t("ui2.upgrade.buy", { "n": int(next.get("price", 0)) }) if not next.is_empty() else L.t("ui2.upgrade.max"), "gold", 19)
+	var over:= RecruitData.over_tavern(kind)
+	var label:= L.t("ui2.upgrade.max") if next.is_empty() else (L.t("ui2.upgrade.need_tavern", { "lv": int(next.get("lv", 0)) }) if over else L.t("ui2.upgrade.buy", { "n": int(next.get("price", 0)) }))
+	var buy:= UI2.button(label, "gold", 17 if not over else 14)
 	buy.name = "UpgradeBuy_" + kind
-	UI2.add(card, buy, 22, 400 - 64, 446, 48)
-	if next.is_empty():
+	UI2.add(card, buy, 18, 400 - 64, 288, 48)
+	if next.is_empty() or over:
 		buy.disabled = true
 	elif not RecruitData.can_pay(int(next.get("price", 0))):
 		buy.modulate = Color(1, 1, 1, 0.5)
 	buy.pressed.connect(func():
-		if next.is_empty():
+		if next.is_empty() or over:
 			return
 		if not RecruitData.upgrade(kind):
 			Sfx.play("deny")

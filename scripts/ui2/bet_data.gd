@@ -102,12 +102,42 @@ static func add_tavern_upgrades(n: int) -> void:
 	save()
 
 
-static func tavern_level() -> Dictionary:
-	var best: Dictionary = { "lv": 1, "name": "", "need_upgrades": 0 }
+# 酒場の格（Lv）。酒場の改修の画面で、お金を払って上げる（前のセーブは、改修の回数から決めた格を引き継ぐ）
+static func tavern_lv() -> int:
+	ensure()
+	if not data.has("tavern_lv"):
+		var from_count:= 1
+		for level in Admin.cfg("tavern.levels", []):
+			if tavern_upgrades() >= int(level.get("need_upgrades", 0)):
+				from_count = int(level.get("lv", 1))
+		data["tavern_lv"] = from_count
+	return int(data["tavern_lv"])
+
+
+static func set_tavern_lv(n: int) -> void:
+	ensure()
+	data["tavern_lv"] = clampi(n, 1, tavern_max_lv())
+	save()
+
+
+# 今上げられるいちばん上の格（ベータ版は tavern_upgrade.beta_max_lv まで）
+static func tavern_max_lv() -> int:
+	var top:= 1
 	for level in Admin.cfg("tavern.levels", []):
-		if tavern_upgrades() >= int(level.get("need_upgrades", 0)):
-			best = level
-	return best
+		top = maxi(top, int(level.get("lv", 1)))
+	return mini(top, int(Admin.cfg("tavern_upgrade.beta_max_lv", 3)))
+
+
+static func tavern_level_info(at: int) -> Dictionary:
+	for level in Admin.cfg("tavern.levels", []):
+		if int(level.get("lv", 0)) == at:
+			return level
+	return {}
+
+
+static func tavern_level() -> Dictionary:
+	var info:= tavern_level_info(tavern_lv())
+	return info if not info.is_empty() else { "lv": 1, "name": "", "need_upgrades": 0 }
 
 
 # ---------------------------------------------------------------- 団長のプロフィール

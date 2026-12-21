@@ -108,10 +108,27 @@ static func room_free() -> int:
 	return maxi(room_slots() - room().size(), 0)
 
 
+# 金庫・待機所は、酒場の格より上には広げられない
+static func over_tavern(kind: String) -> bool:
+	var next:= next_info(kind)
+	return not next.is_empty() and int(next.get("lv", 0)) > BetData.tavern_lv()
+
+
+# 酒場の格を上げる（足りなければ false）
+static func upgrade_tavern() -> bool:
+	var at:= BetData.tavern_lv()
+	var next:= BetData.tavern_level_info(at + 1)
+	if next.is_empty() or at + 1 > BetData.tavern_max_lv() or not can_pay(int(next.get("price", 0))):
+		return false
+	pay(int(next.get("price", 0)))
+	BetData.set_tavern_lv(at + 1)
+	return true
+
+
 # 広げる（足りなければ false）
 static func upgrade(kind: String) -> bool:
 	var next:= next_info(kind)
-	if next.is_empty() or not can_pay(int(next.get("price", 0))):
+	if next.is_empty() or over_tavern(kind) or not can_pay(int(next.get("price", 0))):
 		return false
 	pay(int(next.get("price", 0)))
 	_d()["vault_lv" if kind == "vault" else "room_lv"] = int(next["lv"])

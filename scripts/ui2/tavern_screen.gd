@@ -335,7 +335,7 @@ func _build_admin_tools(stage: Control) -> void:
 		step.custom_minimum_size = Vector2(34, 34)
 		step.tooltip_text = L.t("ui2.admin.upgrade_plus" if pair[1] > 0 else "ui2.admin.upgrade_minus")
 		step.pressed.connect(func():
-			BetData.add_tavern_upgrades(pair[1])
+			BetData.set_tavern_lv(BetData.tavern_lv() + int(pair[1]))
 			_build())
 		box.add_child(step)
 	# 勧誘の確かめ：好きな★の演出を出す／1万回まわす
