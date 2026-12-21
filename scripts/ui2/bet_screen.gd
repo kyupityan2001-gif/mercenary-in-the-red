@@ -1097,6 +1097,15 @@ func open_profile() -> void:
 	owner_edit.max_length = owner_max
 	_style_edit(owner_edit)
 	UI2.add(win, owner_edit, 30, 312, 440, 42)
+	# おまかせ：団長名・ひとことを、用意した中から選んで入れる
+	var owner_dice:= UI2.button(L.t("crest.random"), "ghost", 13)
+	owner_dice.name = "OwnerRandom"
+	owner_dice.pressed.connect(func():
+		var pool:= L.t("ui2.bet.random_owners").split("|")
+		owner_edit.text = pool[randi() % pool.size()].left(owner_max)
+		Sfx.play("flip")
+		refresh_preview.call())
+	UI2.add(win, owner_dice, 160, 286, 90, 26)
 	UI2.add(win, UI2.label(L.t("ui2.bet.hitokoto"), 16, UI2.GOLD_TEXT), 30, 366, 200, 24)
 	var word_count:= UI2.label("", 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT)
 	UI2.add(win, word_count, 280, 368, 190, 20)
@@ -1105,6 +1114,17 @@ func open_profile() -> void:
 	word_edit.max_length = word_max
 	_style_edit(word_edit)
 	UI2.add(win, word_edit, 30, 390, 440, 42)
+	var word_dice:= UI2.button(L.t("crest.random"), "ghost", 13)
+	word_dice.name = "HitokotoRandom"
+	word_dice.pressed.connect(func():
+		var pool:= L.t("ui2.bet.random_words").split("|")
+		var pick: String = pool[randi() % pool.size()]
+		while pool.size() > 1 and pick == word_edit.text:
+			pick = pool[randi() % pool.size()]
+		word_edit.text = pick.left(word_max)
+		Sfx.play("flip")
+		refresh_preview.call())
+	UI2.add(win, word_dice, 160, 364, 90, 26)
 	UI2.add(win, UI2.label(L.t("ui2.bet.examples"), 13, UI2.CREAM_DIM), 30, 442, 300, 20)
 	var examples:= L.t("ui2.bet.examples_list").split("|")
 	for i in examples.size():
