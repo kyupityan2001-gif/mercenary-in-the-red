@@ -1263,7 +1263,8 @@ static func watch_battle(b) -> void:
 	if band.size() >= 2 and band[0].hp * 2 < band[0].max_hp:
 		notice(b, "swap", {}, b.swap_row)
 
-	if wanted("hover"):
+	# 「右クリックで詳しく」は、戦闘の基本（ターン終了まで）を見たあとに出す
+	if wanted("hover") and seen("end_turn"):
 		for who in band + foes:
 			if not who.statuses.is_empty():
 				notice(b, "hover", {}, _view(b, who))
