@@ -55,7 +55,8 @@ const BIG_SPOT_BATTLE:= [600.0, 21, 66]
 const NOTE_SIZE:= 15
 const NOTE_FAINT:= 0.3
 
-const BATTLE_LIMIT:= 3
+# 最初の戦闘は「エナジー」「カードを使う」「敵の印」「ターン終了」の4つまで
+const BATTLE_LIMIT:= 4
 const BATTLE_LIMIT_LATER:= 2
 
 
