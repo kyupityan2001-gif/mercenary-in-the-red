@@ -576,3 +576,5 @@ ui.options.ui_switch_tip,화면 모양을 새 형태와 이전 형태로 바꾼�
 ui.options.ui_switch_next,다음 화면부터 바뀐다
 quest.duel.act.combo,연격
 quest.duel.act.big,큰 기술
+quest.duel.act.guard,자세를 잡는다
+quest.duel.act.guard_up,자세를 고쳐 잡는다

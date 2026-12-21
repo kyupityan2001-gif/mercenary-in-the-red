@@ -78,8 +78,16 @@ const HOSTAGE_JOIN:= 30
 const DUEL_PRIZES:= [30, 50, 80, 120, 200]
 const DUEL_ACT_PERCENT:= [100, 150, 200]
 const DUEL_WINS:= 5
-# 町の一騎打ち 1〜5戦目の相手：HP・装甲・連撃の1発・通常・大技
-const DUEL_STATS:= [[50, 40, 5, 10, 18], [100, 90, 10, 20, 38], [170, 160, 17, 34, 64], [270, 250, 27, 54, 100], [400, 380, 40, 80, 150]]
+# 町の一騎打ち 1〜5戦目の相手：HP・装甲・連撃の1発・通常・大技・守り（ブロック）
+const DUEL_STATS:= [[38, 28, 4, 8, 14, 6], [75, 65, 8, 15, 28, 12], [170, 160, 17, 34, 64, 25], [270, 250, 27, 54, 100, 40], [400, 380, 40, 80, 150, 60]]
+# 何戦目かの動きの並び
+const DUEL_PATTERNS:= [
+	["normal", "combo", "guard"],
+	["normal", "guard", "windup", "big"],
+	["combo", "guard", "windup", "big"],
+	["normal", "combo", "guard_up", "windup", "big"],
+	["combo", "normal", "windup", "big"],
+]
 const DUEL_COMBO_HITS:= 2
 # 出来事の一騎打ちの相手の強さ（HP・攻撃）
 const EVENT_DUEL_SCALE:= 1.5
@@ -738,12 +746,18 @@ static func setup_duel_foe(enemy: Enemy, info: Dictionary) -> void:
 	enemy.hp = enemy.max_hp
 	enemy.armor = int(stats[1])
 	enemy.base_armor = enemy.armor
-	enemy.pattern = [
-		{ "damage": int(stats[2]), "hits": DUEL_COMBO_HITS, "label": "quest.duel.act.combo" },
-		{ "damage": int(stats[3]) },
-		{ "windup": true, "label": "enemy.act.gather_label" },
-		{ "damage": int(stats[4]), "label": "quest.duel.act.big" },
-	]
+	# 何戦目かで動きの並びを少しずつ変える（5戦目は 連撃→通常→溜め→大技）
+	var acts:= {
+		"combo": { "damage": int(stats[2]), "hits": DUEL_COMBO_HITS, "label": "quest.duel.act.combo" },
+		"normal": { "damage": int(stats[3]) },
+		"windup": { "windup": true, "label": "enemy.act.gather_label" },
+		"big": { "damage": int(stats[4]), "label": "quest.duel.act.big" },
+		"guard": { "block": int(stats[5]), "label": "quest.duel.act.guard" },
+		"guard_up": { "block": int(stats[5]), "self_statuses": { "strength": 2 }, "label": "quest.duel.act.guard_up" },
+	}
+	enemy.pattern = []
+	for key in DUEL_PATTERNS[round_no - 1]:
+		enemy.pattern.append(Dictionary(acts[key]).duplicate(true))
 	if not info.get("crowns", []).is_empty():
 		enemy.give_crowns(info["crowns"])
 	enemy.no_surrender = true

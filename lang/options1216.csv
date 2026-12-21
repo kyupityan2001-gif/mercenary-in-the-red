@@ -580,3 +580,5 @@ ui.options.ui_switch_tip,"画面の見た目を、新しい形と前の形で切
 ui.options.ui_switch_next,"次の画面から切り替わる","Takes effect from the next screen"
 quest.duel.act.combo,"連撃","Flurry"
 quest.duel.act.big,"大技","Great Blow"
+quest.duel.act.guard,"構える","Guard"
+quest.duel.act.guard_up,"構え直す","Reset Stance"

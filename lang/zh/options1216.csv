@@ -576,3 +576,5 @@ ui.options.ui_switch_tip,在新版和旧版的画面之间切换。
 ui.options.ui_switch_next,从下一个画面开始切换
 quest.duel.act.combo,连击
 quest.duel.act.big,大招
+quest.duel.act.guard,架势
+quest.duel.act.guard_up,重整架势
