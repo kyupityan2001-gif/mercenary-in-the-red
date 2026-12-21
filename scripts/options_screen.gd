@@ -80,6 +80,25 @@ static func open(host: Control, hover_sound: AudioStreamPlayer, on_close: Callab
 	var state:= { "tab": clampi(last_tab, 0, TABS.size() - 1) }
 	var from_title: bool = _script_path(host).ends_with("title.gd")
 
+	# 題の右：新UI と 旧UI の切り替え（目立つ金の枠）。切り替えは次の画面から効く（タイトルではすぐ）
+	var ui_switch:= _link(L.t("ui.options.to_old_ui") if not Settings.old_ui else L.t("ui.options.to_new_ui"), 20, GOLD, hover_sound)
+	_box(ui_switch, 18)
+	ui_switch.name = "UiSwitch"
+	ui_switch.tooltip_text = L.t("ui.options.ui_switch_tip")
+	title.reset_size()
+	_place(overlay, ui_switch, LEFT + title.size.x + 28, 12)
+	var ui_note:= _text(L.t("ui.options.ui_switch_next"), 14, DIM)
+	ui_note.visible = false
+	_place(overlay, ui_note, LEFT + title.size.x + 28, 58)
+	ui_switch.pressed.connect(func():
+		Settings.old_ui = not Settings.old_ui
+		Settings.save()
+		ui_switch.text = L.t("ui.options.to_old_ui") if not Settings.old_ui else L.t("ui.options.to_new_ui")
+		if from_title:
+			host.get_tree().change_scene_to_file("res://title.tscn")
+		else:
+			ui_note.visible = true)
+
 	# 右上：言語。上に小さく「言語 / Language」、下に大きく言語の名前を並べ、選んでいる方を金字＋金の下線
 	if not from_title and L.english_enabled():
 		var lang_row:= HBoxContainer.new()

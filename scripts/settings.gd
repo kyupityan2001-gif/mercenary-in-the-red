@@ -94,6 +94,8 @@ static var unfocused:= false
 static var applied_window:= ""
 
 static var skip_narration:= false
+# 旧UI（新しい画面を使わない）で遊ぶ
+static var old_ui:= false
 static var intro_seen:= false
 
 static var skip_merc_lines:= false
@@ -170,6 +172,7 @@ static func load_and_apply() -> void:
 		master_volume = clampi(file.get_value("audio", "master_volume", master_volume), 0, 100)
 		mute_unfocused = file.get_value("audio", "mute_unfocused", mute_unfocused)
 		skip_narration = file.get_value("play", "skip_narration", skip_narration)
+		old_ui = file.get_value("play", "old_ui", old_ui)
 		intro_seen = file.get_value("play", "intro_seen", intro_seen)
 		skip_merc_lines = file.get_value("play", "skip_merc_lines", skip_merc_lines)
 		shouts = file.get_value("play", "shouts", shouts)
@@ -368,6 +371,7 @@ static func save() -> void:
 	file.set_value("audio", "master_volume", master_volume)
 	file.set_value("audio", "mute_unfocused", mute_unfocused)
 	file.set_value("play", "skip_narration", skip_narration)
+	file.set_value("play", "old_ui", old_ui)
 	file.set_value("play", "intro_seen", intro_seen)
 	file.set_value("play", "skip_merc_lines", skip_merc_lines)
 	file.set_value("play", "shouts", shouts)

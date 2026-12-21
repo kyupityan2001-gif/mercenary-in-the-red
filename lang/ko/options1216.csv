@@ -570,3 +570,7 @@ guide.tip.arms_room.text,무기와 갑옷을 판다. 물건을 골라 「산다�
 guide.tip.goods_room.title,잡화점
 guide.tip.goods_room.text,비품·도구·개조를 판다. 필요 없는 물건은 「판다」로 돈이 된다.
 guide.tip.heal_room.text,돈을 내면 상처를 치료받을 수 있다.
+ui.options.to_old_ui,구 UI로 전환
+ui.options.to_new_ui,새 UI로 전환
+ui.options.ui_switch_tip,화면 모양을 새 형태와 이전 형태로 바꾼다.
+ui.options.ui_switch_next,다음 화면부터 바뀐다

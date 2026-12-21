@@ -1554,7 +1554,9 @@ static func watch_camp(camp) -> void:
 				notice(camp, "trade", { "goods": Trade.good_name(Trade.local_good(here)), "town": buyers[0] if not buyers.is_empty() else L.t("guide.other_town"), "count": str(Trade.capacity()) }, street.call("goods"))
 		WorldMap.REST:
 
-			notice(camp, "rest")
+			# 新しい画面：休息地の札（いちばん左の「休む」）を光らせる
+			var rest_card: Control = camp.find_child("Rest_*", true, false) if Admin.new_ui() else null
+			notice(camp, "rest", {}, rest_card if rest_card != null and rest_card.is_visible_in_tree() else null)
 		_:
 
 			if Battle.stage >= 1 and not Run.first_camp:

@@ -570,3 +570,7 @@ guide.tip.arms_room.text,出售武器和铠甲。选好后点「购买」。
 guide.tip.goods_room.title,杂货店
 guide.tip.goods_room.text,出售备品、道具和改装。用不上的东西可以「出售」换钱。
 guide.tip.heal_room.text,付钱就能治疗伤势。
+ui.options.to_old_ui,切换到旧版界面
+ui.options.to_new_ui,切换到新版界面
+ui.options.ui_switch_tip,在新版和旧版的画面之间切换。
+ui.options.ui_switch_next,从下一个画面开始切换

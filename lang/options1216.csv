@@ -574,3 +574,7 @@ guide.tip.arms_room.text,"武器と鎧を売っている。品を選んで「買
 guide.tip.goods_room.title,"よろず屋","The General Store"
 guide.tip.goods_room.text,"備品・道具・仕込みを売っている。いらない物は「売る」で金にできる。","Supplies, tools and fittings. Sell what you don't need under Sell."
 guide.tip.heal_room.text,"金を払えば傷を治してもらえる。","Pay gold to have wounds treated."
+ui.options.to_old_ui,"旧UIに切り替える","Switch to Classic UI"
+ui.options.to_new_ui,"新UIに切り替える","Switch to New UI"
+ui.options.ui_switch_tip,"画面の見た目を、新しい形と前の形で切り替える。","Switch between the new and the classic screen layouts."
+ui.options.ui_switch_next,"次の画面から切り替わる","Takes effect from the next screen"
