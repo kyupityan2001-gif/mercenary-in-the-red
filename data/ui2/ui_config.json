@@ -216,7 +216,7 @@
       "fallen_merc": "comes back with the 25% recovery (仮)",
       "ghost_starts_with": "snapshot HP/armor at that point (仮)",
       "_note": "最大値は賭け試合のHP倍率をかけたあとの値。回復は最大値の25%を足し、最大値は超えない",
-      "fallen_merc_returns": true,
+      "fallen_merc_returns": false,
       "ghost_uses_snapshot_hp": true
     },
     "start_gold": 2100,

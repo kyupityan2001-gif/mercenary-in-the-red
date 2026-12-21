@@ -70,6 +70,10 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 		var merc:= BetBoons.run_merc(i, members[i], int(team_view["difficulty"]))
 		# 減った HP と装甲は前の試合から持ち越す（状態は、作り直した傭兵なので毎試合消えている）
 		var now:= BetData.member_state(i, merc.max_hp, merc.max_armor())
+		# 前の試合で倒れた傭兵は、もう戻らない（試合に出さない）
+		if int(now["hp"]) <= 0 and not bool(BetData.cfg("between_matches.fallen_merc_returns", false)):
+			fighting.erase(i)
+			continue
 		merc.hp = int(now["hp"])
 		merc.set_lost(merc.max_armor() - int(now["armor"]))
 		merc.armor = int(now["armor"])
