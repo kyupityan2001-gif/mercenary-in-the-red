@@ -82,7 +82,7 @@
     }
   },
   "bet": {
-    "entry_fee": 500,
+    "entry_fee": 300,
     "hide_intent_owner": true,
     "mock_full_power": true,
     "_mock_full_power_note": "仮の対戦相手（mock_teams）を、全員★5・装備と仕込みをそろえた団にする",
