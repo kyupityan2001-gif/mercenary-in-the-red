@@ -12449,6 +12449,11 @@ func _arena_grit_guard(who: Combatant) -> void:
 	_log(L.t("battle.log.grit_guard", { "display_name": who.display_name if who is Enemy else MercTypes.shown_name(who.display_name) }), "", true)
 
 
+func _ghost_grit_ready(enemy: Enemy) -> bool:
+	return contract.has("bet2") and grit_enabled and not enemy.is_dead() and not enemy.silenced and _ghost_foe(enemy) \
+		and int(enemy.tier) >= GRIT_TIER and enemy not in ghost_grit_used
+
+
 func _ghost_grit() -> void:
 	if not contract.has("bet2") or not grit_enabled:
 		return
@@ -19324,6 +19329,8 @@ func _refresh_ui() -> void:
 		view.sturdy = _sturdy_of(mercs[i]) if not mercs[i].is_dead() else 0
 
 		view.grit_ready = _grit_ready(mercs[i])
+		# 闘技場の傭兵は、もとからある「起き上がり」の印で見せる（同じ物を2つ出さない）
+		view.stun_guard = EnemyTypes.daze_enabled and mercs[i] in daze_rest and not BetFight.guarded(mercs[i]) and mercs[i].get_status(DAZE) <= 0
 		view.sturdy_text = sturdy_sources(mercs[i])
 
 		view.shoulder = _shoulder_cut(mercs[i]) if not mercs[i].is_dead() else 0
@@ -19412,6 +19419,9 @@ func _refresh_ui() -> void:
 			enemy_views[i].sturdy_text = ghost_sturdy_sources(enemies[i])
 
 		enemy_views[i].turn_now = turn_number
+		# 相手の団：古参の意地がまだ残っているか（味方と同じ印で見せる）
+		enemy_views[i].grit_ready = _ghost_grit_ready(enemies[i])
+		enemy_views[i].stun_guard = enemies[i].stun_rest and not _boss_head(enemies[i])
 		enemy_views[i].snipe_name = MercTypes.shown_name(_snipe_target(enemies[i]).display_name) if _snipe_target(enemies[i]) != null else ""
 
 

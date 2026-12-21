@@ -724,6 +724,14 @@ static func take_boon(boon: Dictionary) -> void:
 	save()
 
 
+# ごほうびを取らずに飛ばす：次の試合の配当が bet.skip_boon_pay_percent%（ふつう10%）増える
+static func skip_boon() -> void:
+	var state:= run()
+	state["next_pay"] = int(state.get("next_pay", 0)) + int(cfg("skip_boon_pay_percent", 10))
+	state["phase"] = "opponent"
+	save()
+
+
 # 挑戦を終える。結果を団に残し、自分の最高を更新する。
 static func close_run() -> Dictionary:
 	var state:= run()

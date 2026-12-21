@@ -165,6 +165,9 @@ var front_tag: Control
 
 var grit_tag: Control
 var grit_ready:= false
+# 気絶から覚めたばかりで、次の番は気絶しない（気絶耐性）
+var stun_guard:= false
+var stun_guard_tag: Control
 var block_tag: PanelContainer
 
 var sturdy:= 0
@@ -782,12 +785,16 @@ func setup(p_combatant: Combatant, show_intent: bool, p_compact: bool = false) -
 		status_row.offset_top = -_font(STATUS_HEIGHT.x, STATUS_HEIGHT.y)
 		status_row.offset_bottom = -2
 		status_zone = status_row
-	if combatant is Merc:
+	if combatant is Merc or combatant is Enemy:
 		grit_tag = _make_number_tag("grit", L.t("cv.grit"), L.t(GRIT_TEXT), GRIT_COLOR, _font(18, 15), _font(14, 12))
 		grit_tag.name = "GritMark"
 		Glossary.link(grit_tag, "古参の意地", true)
 		grit_tag.visible = false
 		status_box.add_child(grit_tag)
+		stun_guard_tag = _make_number_tag("daze", L.t("cv.stun_guard"), L.t("cv.stun_guard_text"), Color(0.25, 0.45, 0.62, 0.9), _font(18, 15), _font(14, 12))
+		stun_guard_tag.name = "StunGuardMark"
+		stun_guard_tag.visible = false
+		status_box.add_child(stun_guard_tag)
 
 
 
@@ -1401,7 +1408,7 @@ func _grit_rim(ready: bool, faded: bool) -> void:
 func _cap_status_rows() -> void:
 	if side_status:
 		return
-	var chips: Array = status_box.get_children().filter(func(child): return not child.is_queued_for_deletion() and (child != grit_tag or grit_tag.visible) and (child != block_tag or block_tag.visible))
+	var chips: Array = status_box.get_children().filter(func(child): return not child.is_queued_for_deletion() and (child != grit_tag or grit_tag.visible) and (child != stun_guard_tag or stun_guard_tag.visible) and (child != block_tag or block_tag.visible))
 	var room: float = status_room if status_room > 0.0 else my_width() - 12.0
 	var gap: float = status_box.get_theme_constant("h_separation")
 	var more_width: float = 44.0
@@ -1781,7 +1788,7 @@ func _foot_mark(icon_id: String, rim: Color, badge: Color, number: String, icon_
 
 
 func _status_signature(dead: bool) -> String:
-	var parts: Array = [dead, combatant.statuses, combatant.hp, combatant.max_hp, combatant.block, lasting.map(func(card): return str(card)), moved_mark, behind_mark, sturdy, sturdy_text, shoulder, my_width(), TranslationServer.get_locale(), grit_tag.visible if grit_tag != null else false, block_tag.visible, status_room, status_rows_max]
+	var parts: Array = [dead, combatant.statuses, combatant.hp, combatant.max_hp, combatant.block, lasting.map(func(card): return str(card)), moved_mark, behind_mark, sturdy, sturdy_text, shoulder, my_width(), TranslationServer.get_locale(), grit_tag.visible if grit_tag != null else false, stun_guard, block_tag.visible, status_room, status_rows_max]
 	if combatant is Merc:
 		parts.append(BetFight.guarded(combatant))
 	if combatant is Enemy:
@@ -1811,6 +1818,8 @@ func refresh(intent: Array, p_targetable: bool, is_front: bool) -> void:
 			cap_label.text = L.t("trick.cap_label_short", { "n": maxi(combatant.turn_cap, 0) })
 		cap_label.modulate.a = 0.0 if dead else 1.0
 	front_tag.visible = is_front and not dead
+	if stun_guard_tag != null:
+		stun_guard_tag.visible = stun_guard and not dead
 	if grit_tag != null:
 		grit_tag.visible = grit_ready and not dead and not side_status
 		if side_status:
@@ -1864,7 +1873,7 @@ func refresh(intent: Array, p_targetable: bool, is_front: bool) -> void:
 	_status_key = status_key
 	if not status_same:
 		for child in status_box.get_children():
-			if child != grit_tag and child != block_tag:
+			if child != grit_tag and child != stun_guard_tag and child != block_tag:
 				child.queue_free()
 	if not dead and not status_same:
 

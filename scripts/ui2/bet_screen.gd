@@ -1714,6 +1714,15 @@ func _build_boon() -> void:
 				return
 		_take_boon_now(boon))
 	UI2.add(face, take, 10, 618, 280, 50)
+	# 飛ばす：次の試合の配当を上乗せ
+	var skip:= UI2.button(L.t("ui2.bet.skip_boon", { "n": int(BetData.cfg("skip_boon_pay_percent", 10)) }), "dark", 15)
+	skip.name = "SkipBoon"
+	skip.pressed.connect(func():
+		Sfx.play("coin" if ResourceLoader.exists("res://sounds/coin.ogg") else "tab")
+		BetData.skip_boon()
+		chosen_offer = 1
+		show_page("opponent"))
+	UI2.add(face, skip, 10, 574, 280, 38)
 
 
 func _take_boon_now(boon: Dictionary) -> void:
