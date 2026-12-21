@@ -101,8 +101,8 @@ status.parrying.name,"受け流し","Parry"
 status.parrying.text,"次に受ける攻撃のダメージを数字ぶん減らし、殴ってきた敵に数字ぶんのダメージを返す。\n1回働くか、自分のターンが来ると消える。","The next attack you take deals that much less damage, and the attacker takes that much damage.\nGone after it works once, or at the start of your next turn. Stacks."
 status.short.parrying,"受け流し: 次の攻撃 −N、N 返す","Parry: next hit −N, return N"
 status.knock.name,"昏倒","Groggy"
-status.knock.text,"4 溜まると、敵を【気絶】させて 0 に戻る。戦闘のあいだ続く。\nボスの頭目は気絶しない。代わりに、4 溜まるたびに最大 HP の 10% のダメージを受ける（装甲を素通り）。","Builds up on enemies. At 4 the enemy is Stunned (does nothing next turn) and it resets to 0.\nGroggy does nothing by itself (Stunned is what stops them). Lasts the battle.\nBoss leaders aren't Stunned; instead they take 10% of max HP (ignores Armor) each time it hits 6."
-status.short.knock,"昏倒: 4 溜まると気絶","Groggy: Stunned at 4"
+status.knock.text,4 溜まると、敵が【縛り】（次の番、攻撃しない）になって 0 に戻る。戦闘のあいだ続く。\nボスの頭目は止まらない。代わりに、4 溜まるたびに最大 HP の 10% のダメージを受ける（装甲を素通り）。,Builds up on enemies. At 4 the enemy is Bound (no attack next turn) and it resets to 0. Lasts the battle.\nBoss leaders are not stopped; instead they take 10% of max HP (ignores Armor) each time it reaches 4.
+status.short.knock,昏倒: 4 溜まると縛り（攻撃不可）,Groggy: Bound at 4
 status.resolve.name,"気構え","Resolve"
 status.resolve.text,"悪い状態（毒・弱体・脆弱・脆化・気絶・魅了・縛り・出血・刃こぼれ）を、数字ぶんの回数防ぐ。\n防ぐたびに 1 減る。戦闘のあいだ続く。","Blocks the next bad statuses (Poison, Weak, Vulnerable, Frail, Stunned, Charm, Bound, Bleed, Dulled) that many times.\nDrops by 1 each block. Lasts the battle. Stacks."
 status.short.resolve,"気構え: 悪い状態を N回防ぐ","Resolve: block N bad statuses"
@@ -143,7 +143,7 @@ pr.calc.challenge,"挑発（受けるダメージ半分）","Challenge (half dam
 pr.calc.berserk,"狂化","Berserk"
 pr.log.parry,"{name}の受け流し: {enemy}に {n}","{name}'s Parry: {n} to {enemy}"
 pr.log.knock_boss,"{enemy}は昏倒が溜まり、HP {n} を失った","{enemy} is Groggy to the limit and loses {n} HP"
-pr.log.knock_stun,"{enemy}は昏倒が溜まり、気絶した","{enemy} is Groggy to the limit and is Stunned"
+pr.log.knock_stun,{enemy}は昏倒が溜まり、次の番は攻撃できない,{enemy} is Groggy to the limit and won't attack next turn
 pr.fx.knock_stun,"気絶","Stunned"
 pr.log.break_stun,"{card}: {enemy}は守りを割られて気絶した","{card}: {enemy}'s guard breaks and it is Stunned"
 pr.log.kill_heal,"{name}の{card}: HP ＋{n}","{name}'s {card}: HP +{n}"

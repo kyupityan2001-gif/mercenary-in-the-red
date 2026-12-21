@@ -774,7 +774,7 @@ func _ready() -> void:
 	Supplies.turn_cards = 0
 
 	Enemy.status_watch = _on_enemy_status
-	Enemy.bind_proof = _boss_head
+	Enemy.bind_proof = _bind_proof
 	Merc.status_watch = _on_merc_status
 	if party.is_empty():
 		party = Origins.make_party(Run.origin)
@@ -7084,7 +7084,8 @@ func _boss_head(enemy: Enemy) -> bool:
 
 
 func _stun_enemy(enemy: Enemy) -> bool:
-	if enemy == null or enemy.is_dead() or _boss_head(enemy) or enemy.stun_rest:
+	# 攻撃不可（縛り）の付いた敵も、続けて気絶はしない
+	if enemy == null or enemy.is_dead() or _boss_head(enemy) or enemy.stun_rest or enemy.get_status("bind") > 0:
 		return false
 	enemy.pinned = true
 	return true
@@ -8828,7 +8829,8 @@ func _enemy_turn_start(enemy: Enemy) -> bool:
 		enemy_skip_notes[enemy] = L.t("battle.skip.rammed" if enemy.rammed else "battle.skip.pinned")
 		enemy.rammed = false
 		return false
-	enemy.stun_rest = false
+	# 攻撃不可（縛り）で過ごした番のあとも、次の番は気絶・攻撃不可にならない
+	enemy.stun_rest = enemy.get_status("bind") > 0 and not _boss_head(enemy)
 
 	if enemy.flinched:
 		enemy.flinched = false
@@ -25354,8 +25356,10 @@ func _path_knock_check(enemy: Enemy) -> void:
 		_log(L.t("pr.log.knock_boss", { "enemy": enemy.display_name, "n": lost }))
 		if Effects.enabled and fx != null and enemies.has(enemy):
 			fx.float_text(_view_of(enemy).body.get_global_rect().get_center() - Vector2(0, 46), "-%d" % lost, Status.INFO["knock"]["color"].lightened(0.3), 26)
-	elif _stun_enemy(enemy):
+	elif not _bind_proof(enemy) and enemy.get_status("bind") <= 0:
+		# 昏倒が溜まると、気絶ではなく攻撃不可（縛り）になる
 		enemy.statuses.erase("knock")
+		enemy.add_status("bind", 1)
 		_log(L.t("pr.log.knock_stun", { "enemy": enemy.display_name }))
 		if Effects.enabled and fx != null and enemies.has(enemy):
 			fx.float_text(_view_of(enemy).body.get_global_rect().get_center() - Vector2(0, 46), L.t("pr.fx.knock_stun"), Status.INFO["knock"]["color"].lightened(0.3), 26)
@@ -30220,6 +30224,11 @@ var necro_mad:= {}
 
 const STRANGLE_PATH:= "res://cards/tech_necro_strangle_%d.tres"
 
+
+
+# 縛り（攻撃不可）が付かない敵：ボスの頭目と、気絶・攻撃不可が明けたばかりの敵（2ターン続けてはかからない）
+func _bind_proof(enemy: Enemy) -> bool:
+	return _boss_head(enemy) or enemy.stun_rest or enemy.pinned
 
 
 func _bound_now(enemy: Enemy) -> bool:

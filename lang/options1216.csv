@@ -551,5 +551,5 @@ ui2.recruit.swap_mark,"帰す","Leave"
 ui2.recruit.swap_ok,"選んだ {n}人と入れ替える","Swap out the {n} chosen"
 ui2.recruit.swap_cancel,"やめる","Cancel"
 cv.stun_guard,"気絶耐性","Stun Guard"
-cv.stun_guard_text,"気絶から覚めたばかり。次の番は気絶しない。","Just woke from a Stun. Can't be Stunned next turn."
+cv.stun_guard_text,気絶か攻撃不可が明けたばかり。次の番は、気絶も攻撃不可もしない。,Just recovered from a Stun or Bind. Can't be Stunned or Bound next turn.
 ui2.bet.skip_boon,"取らずに飛ばす（次の配当 ＋{n}%）","Skip (next payout +{n}%)"
