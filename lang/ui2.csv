@@ -44,7 +44,7 @@ ui2.bet.examples,ひとことの例（押すと入る）,Motto examples (tap to 
 ui2.bet.preview,◆ 相手からはこう見える,◆ How rivals see you
 ui2.bet.profile_note,試合に出たときの団長名とひとことが、その団に残る,The name and motto at entry stay with that company
 ui2.bet.profile_note2,あとで変えても、出場済みの団のひとことは変わらない,Later changes do not alter companies that already entered
-ui2.bet.mask_note,ふさわしくない言葉は、自動で伏せ字になる,Unsuitable words are masked automatically
+ui2.bet.mask_note,ふさわしくない言葉を書いた人は、闘技場から永久追放されることがある,"Those who write unsuitable words may be banned from the arena for good"
 ui2.bet.cancel,やめる,Cancel
 ui2.bet.save,保存する,Save
 ui2.bet.team_detail,団の詳細,Company details
