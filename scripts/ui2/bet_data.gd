@@ -599,13 +599,35 @@ static func mock_offers() -> Array:
 static func _net_offers() -> Array:
 	if not Net.enabled():
 		return []
-	var teams:= Net.pool_teams()
+	var teams:= _thin_dummies(Net.pool_teams())
 	if teams.size() < 2:
 		return []
 	var offers: Array = []
 	for view in _nearest(teams, "net"):
 		offers.append(_offer_of(view, true))
 	return offers
+
+
+# 仮の対戦相手（サーバーに種まきした仮のAIの団。名前で見分ける）は、遊ぶ人の団が増えるほど減らす。
+# 取り寄せた候補のうち、遊ぶ人の団の数だけ仮の団を外す（遊ぶ人が仮の団より多くなれば、仮の団は出ない）
+static func _thin_dummies(teams: Array) -> Array:
+	var dummy_names: Dictionary = {}
+	for view in MockTeams.all() + SampleTeams.list():
+		dummy_names[String(view.get("name", ""))] = true
+	var humans: Array = teams.filter(func(view): return not dummy_names.has(String(view.get("name", ""))))
+	var dummies: Array = teams.filter(func(view): return dummy_names.has(String(view.get("name", ""))))
+	var keep:= maxi(dummies.size() - humans.size(), 0)
+	# 2団そろわないときだけ、足りない分を仮の団で埋める
+	keep = maxi(keep, OFFER_COUNT - humans.size())
+	var rng:= RandomNumberGenerator.new()
+	rng.seed = hash([String(run().get("team", "")), "thin"])
+	var order: Array = dummies.duplicate()
+	for i in range(order.size() - 1, 0, -1):
+		var j:= rng.randi_range(0, i)
+		var tmp = order[i]
+		order[i] = order[j]
+		order[j] = tmp
+	return humans + order.slice(0, clampi(keep, 0, order.size()))
 
 
 # 稼いだ額が自分に近い順に2団（同じくらいの近さなら種で並べ替える）。数が足りなければ同じ団を重ねない。
