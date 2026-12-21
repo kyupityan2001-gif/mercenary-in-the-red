@@ -806,8 +806,8 @@ const EVENTS:= {
 		"name": "event.ev_village_priest.name", "v313": true, "layer": 1,
 		"text": "event.ev_village_priest.text",
 		"choices": [
-			{ "name": "event.ev_village_priest.choices.0.name", "effects": [{ "type": "gold", "amount": -35 }, { "type": "hp_percent", "amount": 25, "who": "all" }] },
-			{ "name": "event.ev_village_priest.choices.1.name", "card_pick": { "from": "party", "rule": "remove" }, "effects": [{ "type": "gold", "amount": -50 }, { "type": "card_remove" }] },
+			{ "name": "event.ev_village_priest.choices.0.name", "effects": [{ "type": "gold", "amount": -20 }, { "type": "hp_percent", "amount": 25, "who": "all" }] },
+			{ "name": "event.ev_village_priest.choices.1.name", "card_pick": { "from": "party", "rule": "remove" }, "effects": [{ "type": "gold", "amount": -20 }, { "type": "card_remove" }] },
 			{ "name": "event.leave", "safe": true, "effects": [] },
 		],
 	},
