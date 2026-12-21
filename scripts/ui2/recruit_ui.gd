@@ -296,7 +296,7 @@ func _build_ten() -> void:
 			if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 				if id in ten_chosen:
 					ten_chosen.erase(id)
-				elif ten_chosen.size() < RecruitData.room_free():
+				elif ten_chosen.size() < RecruitData.room_slots():
 					ten_chosen.append(id)
 				else:
 					Sfx.play("deny")
@@ -308,12 +308,18 @@ func _build_ten() -> void:
 	done.name = "TenDone"
 	UI2.add(self, done, 440, 650, 400, 52)
 	done.pressed.connect(func():
-		RecruitData.finish_ten(ten_chosen.duplicate())
-		Sfx.play("buy" if not ten_chosen.is_empty() else "tab")
-		_say(L.t("ui2.recruit.ten_said", { "n": ten_chosen.size() }))
-		ten_chosen = []
-		mode = "drink"
-		_build())
+		var finish:= func():
+			RecruitData.finish_ten(ten_chosen.duplicate())
+			Sfx.play("buy" if not ten_chosen.is_empty() else "tab")
+			_say(L.t("ui2.recruit.ten_said", { "n": ten_chosen.size() }))
+			ten_chosen = []
+			mode = "drink"
+			_build()
+		var short:= ten_chosen.size() - RecruitData.room_free()
+		if short > 0:
+			_open_swap(short, finish)
+		else:
+			finish.call())
 
 
 # ================================================================ 勧誘の演出
@@ -709,10 +715,15 @@ func _step_greet(p: Dictionary, who: Dictionary) -> void:
 	accept.name = "RecruitAccept"
 	UI2.add(_stage(), accept, 760, 440, 260, 52)
 	accept.pressed.connect(func():
-		RecruitData.accept()
-		Sfx.play("hire")
-		mode = "room"
-		_build())
+		var done:= func():
+			RecruitData.accept()
+			Sfx.play("hire")
+			mode = "room"
+			_build()
+		if RecruitData.room_free() <= 0:
+			_open_swap(1, done)
+		else:
+			done.call())
 	if String(p.get("kind", "")) == "drink":
 		var decline:= UI2.button(L.t("ui2.recruit.decline"), "ghost", 16)
 		decline.name = "RecruitDecline"
@@ -720,6 +731,87 @@ func _step_greet(p: Dictionary, who: Dictionary) -> void:
 		decline.pressed.connect(func():
 			RecruitData.decline()
 			close())
+
+
+# ================================================================ 待機所がいっぱいのとき：帰ってもらう人を選んで入れ替える
+
+func _open_swap(need: int, then: Callable) -> void:
+	var old:= get_node_or_null("SwapSheet")
+	if old != null:
+		remove_child(old)
+		old.queue_free()
+	var sheet:= ColorRect.new()
+	sheet.name = "SwapSheet"
+	sheet.color = Color(0.06, 0.04, 0.03, 0.97)
+	sheet.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(sheet)
+	sheet.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var marked: Array = []
+	var redraw: Dictionary = {}
+	redraw["go"] = func():
+		for child in sheet.get_children():
+			sheet.remove_child(child)
+			child.queue_free()
+		UI2.add(sheet, UI2.label(L.t("ui2.recruit.swap_head"), 24, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 16, 1280, 36)
+		UI2.add(sheet, UI2.label(L.t("ui2.recruit.swap_pick", { "need": need, "n": marked.size() }), 17, UI2.CREAM, HORIZONTAL_ALIGNMENT_CENTER), 0, 54, 1280, 26)
+		var scroll:= ScrollContainer.new()
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		UI2.add(sheet, scroll, 60, 90, 1160, 540)
+		var grid:= GridContainer.new()
+		grid.columns = 7
+		grid.add_theme_constant_override("h_separation", 12)
+		grid.add_theme_constant_override("v_separation", 12)
+		scroll.add_child(grid)
+		var list: Array = RecruitData.room().duplicate()
+		list.sort_custom(func(a, b): return int(RecruitData.person(String(a["id"])).get("star", 0)) < int(RecruitData.person(String(b["id"])).get("star", 0)))
+		for one in list:
+			var who:= RecruitData.person(String(one["id"]))
+			if who.is_empty():
+				continue
+			var n:= int(one["n"])
+			var card:= card_for(who, 0.5)
+			card.name = "SwapCard%d" % n
+			card.mouse_filter = Control.MOUSE_FILTER_STOP
+			card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			if n in marked:
+				card.modulate = Color(1, 0.6, 0.6)
+				var tag:= UI2.panel(Color("#c0392b"), Color("#c0392b"), 1, 4)
+				tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				UI2.add(card, tag, 8, 8, 80, 24)
+				UI2.add(tag, UI2.label(L.t("ui2.recruit.swap_mark"), 14, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER), 0, 1, 80, 22)
+			card.gui_input.connect(func(event: InputEvent):
+				if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+					if n in marked:
+						marked.erase(n)
+					elif marked.size() < need:
+						marked.append(n)
+					else:
+						Sfx.play("deny")
+						return
+					Sfx.play("tab")
+					redraw["go"].call())
+			grid.add_child(card)
+		var ok:= UI2.button(L.t("ui2.recruit.swap_ok", { "n": marked.size() }), "red", 17)
+		ok.name = "SwapOk"
+		ok.disabled = marked.size() < need
+		if ok.disabled:
+			ok.modulate = Color(1, 1, 1, 0.5)
+		UI2.add(sheet, ok, 420, 650, 340, 52)
+		ok.pressed.connect(func():
+			if marked.size() < need:
+				return
+			for n in marked:
+				RecruitData.dismiss(n)
+			remove_child(sheet)
+			sheet.queue_free()
+			then.call())
+		var cancel:= UI2.button(L.t("ui2.recruit.swap_cancel"), "ghost", 16)
+		cancel.name = "SwapCancel"
+		UI2.add(sheet, cancel, 780, 656, 180, 42)
+		cancel.pressed.connect(func():
+			remove_child(sheet)
+			sheet.queue_free())
+	redraw["go"].call()
 
 
 # ================================================================ 待機所

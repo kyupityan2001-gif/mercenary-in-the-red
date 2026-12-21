@@ -310,8 +310,6 @@ static func begin(kind: String, force_star: int = 0, force_id: String = "") -> D
 	var price:= int(cfg("recruit.%s.price" % kind, 400 if kind == "lotte" else 50))
 	if kind == "lotte" and lotte_left() <= 0 and force_star == 0:
 		return { "error": "day" }
-	if room_free() <= 0:
-		return { "error": "room" }
 	if not can_pay(price) and force_star == 0:
 		return { "error": "gold" }
 	if force_star == 0:
@@ -334,8 +332,6 @@ const TEN:= 10
 
 static func begin_ten() -> Dictionary:
 	var price:= int(cfg("recruit.drink.price", 50)) * TEN
-	if room_free() <= 0:
-		return { "error": "room" }
 	if not can_pay(price):
 		return { "error": "gold" }
 	pay(price)
