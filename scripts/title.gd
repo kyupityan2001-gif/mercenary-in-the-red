@@ -525,6 +525,13 @@ const RIGHT_GUARD_RECT:= Rect2(960, 150, 230, 285)
 # 置き方の見本：field（草地と丘）／beside（題字の左右）／none（出さない）
 static var guard_style:= "field"
 const BESIDE_LEFT:= Rect2(300, 96, 170, 230)
+# 左右対称の見本（左の場所。右は折り返し）
+const GUARD_LAYOUTS:= {
+	"sym_title": Rect2(305, 100, 170, 230),
+	"sym_high": Rect2(205, 215, 180, 235),
+	"sym_menu": Rect2(250, 330, 140, 190),
+	"sym_wide": Rect2(215, 110, 200, 260),
+}
 const BESIDE_RIGHT:= Rect2(808, 90, 180, 240)
 
 
@@ -541,6 +548,10 @@ func _place_decoration(node: Control, rect: Rect2) -> void:
 		return
 	if guard_style == "beside":
 		rect = BESIDE_LEFT if rect == LEFT_GUARD_RECT else BESIDE_RIGHT
+	elif GUARD_LAYOUTS.has(guard_style):
+		# 左右対称：右は左を画面の真ん中で折り返した場所
+		var left_rect: Rect2 = GUARD_LAYOUTS[guard_style]
+		rect = left_rect if rect == LEFT_GUARD_RECT else Rect2(1280.0 - left_rect.end.x, left_rect.position.y, left_rect.size.x, left_rect.size.y)
 	node.custom_minimum_size = Vector2.ZERO
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(node)
