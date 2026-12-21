@@ -329,6 +329,52 @@ static func begin(kind: String, force_star: int = 0, force_id: String = "") -> D
 	return pending
 
 
+# 全員に酒をふるまう（10連）：10人分の値段を払って、10人を一度に引く。すぐ保存（選ぶ前に閉じても残る）
+const TEN:= 10
+
+static func begin_ten() -> Dictionary:
+	var price:= int(cfg("recruit.drink.price", 50)) * TEN
+	if room_free() <= 0:
+		return { "error": "room" }
+	if not can_pay(price):
+		return { "error": "gold" }
+	pay(price)
+	var odds: Dictionary = Dictionary(cfg("recruit.drink.odds", {}))
+	var got: Array = []
+	var taken: Array = []
+	for i in TEN:
+		var who:= {}
+		for tries in 8:
+			who = roll_person(roll_star(odds))
+			if not who.is_empty() and String(who["id"]) not in taken:
+				break
+		if who.is_empty():
+			continue
+		taken.append(String(who["id"]))
+		got.append(String(who["id"]))
+		_seen(String(who["id"]))
+	_d()["recruit_ten"] = got
+	BetData.save()
+	return { "ids": got }
+
+
+static func ten_pending() -> Array:
+	var t: Variant = _d().get("recruit_ten")
+	return t if t is Array else []
+
+
+# 選んだ人を待機所に入れて、10連を終える（選ばなかった人は帰る）
+static func finish_ten(chosen: Array) -> void:
+	var d:= _d()
+	for id in chosen:
+		if room_free() <= 0:
+			break
+		d["recruit_count"] = int(d.get("recruit_count", 0)) + 1
+		d["recruits"].append({ "id": String(id), "n": int(d["recruit_count"]) })
+	d.erase("recruit_ten")
+	BetData.save()
+
+
 static func pending() -> Dictionary:
 	var p: Variant = _d().get("recruit_pending")
 	return p if p is Dictionary else {}

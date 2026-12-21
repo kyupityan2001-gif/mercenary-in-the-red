@@ -113,7 +113,7 @@ func _alive(owner: Object) -> bool:
 func begin_turn(foes: Array) -> void:
 	turns += 1
 	# 倒れた傭兵の札は、使う者がいないので山から抜く（疲労は残す）
-	for list in [piles.draw_pile, piles.discard_pile]:
+	for list in [piles.draw_pile, piles.discard_pile, piles.hand]:
 		for instance in list.duplicate():
 			if instance.foe != null and not _alive(instance.foe):
 				list.erase(instance)
@@ -558,9 +558,19 @@ func played(action: Dictionary) -> void:
 func end_turn() -> void:
 	if battle != null and battle.has_method("foe_end_turn"):
 		battle.foe_end_turn(piles.energy)
+	# 相手の備品「物見の塔」など（手札を1枚保留）：使わなかった札のうち、いちばん重い札を手札に残す
+	var keep_n: int = int(battle.call("_foe_stat", "keep_card")) if battle != null and battle.has_method("_foe_stat") else 0
+	var kept: Array = []
+	if keep_n > 0:
+		var left: Array = piles.hand.filter(func(one): return not one.data.unplayable)
+		left.sort_custom(func(a, b): return a.data.cost > b.data.cost)
+		kept = left.slice(0, keep_n)
 	for instance in piles.hand:
+		if instance in kept:
+			continue
 		piles.discard_pile.append(instance)
 	piles.hand.clear()
+	piles.hand.append_array(kept)
 	plan = []
 
 

@@ -221,7 +221,7 @@ func _build_menu(stage: Control) -> void:
 		_menu_button(stage, "Expedition", L.t("ui2.tavern.continue_expedition"), x, y + 38, w, 52, false, _continue_expedition)
 	else:
 		_menu_button(stage, "Expedition", L.t("ui2.tavern.expedition"), x, y + 38, w, 52, false, _go.bind(UI2.ORIGIN_SCENE))
-	_menu_button(stage, "Hire", L.t("ui2.tavern.recruit"), x, y + 96, w, 48, false, func(): _first_time("hire", func(): RecruitUI.open(self, "menu")))
+	_menu_button(stage, "Hire", L.t("ui2.tavern.recruit"), x, y + 96, w, 48, false, func(): _first_time_inside("hire", func(): RecruitUI.open(self, "menu")))
 	var head2:= UI2.label("◆ " + L.t("ui2.tavern.group_rooms"), 14, UI2.GOLD_TEXT)
 	UI2.add(stage, head2, x, y + 156, w, 24)
 	# 施設：掲示板・酒場の賭け試合・酒場の改修・砦へ（4つ入るよう、間隔を少し詰める）
@@ -232,7 +232,7 @@ func _build_menu(stage: Control) -> void:
 	var bet:= _menu_button(stage, "Bet", L.t("ui2.bet.title"), x, y + 236, w, 44, false, func(): _go(UI2.BET_SCENE) if open else _locked)
 	if not open:
 		bet.modulate = Color(1, 1, 1, 0.5)
-	var upgrade:= _menu_button(stage, "Upgrade", L.t("ui2.tavern.upgrade"), x, y + 286, w, 44, false, func(): _first_time("upgrade", func(): RecruitUI.open(self, "upgrade")))
+	var upgrade:= _menu_button(stage, "Upgrade", L.t("ui2.tavern.upgrade"), x, y + 286, w, 44, false, func(): _first_time_inside("upgrade", func(): RecruitUI.open(self, "upgrade")))
 	if not bool(RecruitData._d().get("upgrade_seen", false)):
 		var new_mark:= UI2.label(L.t("ui2.tavern.new_mark"), 12, Color(1.0, 0.55, 0.3), HORIZONTAL_ALIGNMENT_RIGHT, true)
 		new_mark.name = "UpgradeNew"
@@ -287,6 +287,20 @@ func _first_time(key: String, then: Callable) -> void:
 	LotteGuide.show(self, Array(L.t("ui2.guide.first_" + key).split("／")), null, "", func():
 		_show_speaker()
 		then.call())
+
+
+# 先に画面を開いてから、はじめての時だけロッテが短く案内する（勧誘・改修）
+func _first_time_inside(key: String, then: Callable) -> void:
+	then.call()
+	var seen: Dictionary = RecruitData._d().get("guides_seen", {})
+	if bool(seen.get(key, false)):
+		return
+	seen[key] = true
+	RecruitData._d()["guides_seen"] = seen
+	BetData.save()
+	await get_tree().process_frame
+	if is_inside_tree():
+		LotteGuide.show(self, Array(L.t("ui2.guide.first_" + key).split("／")), null, "")
 
 
 func _go(scene: String) -> void:

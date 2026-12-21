@@ -1518,6 +1518,8 @@ func _build_opponent() -> void:
 	_cork(board)
 	UI2.plaque(stage, L.t("ui2.bet.pick_opp"), 16 + 461, 28, 280, 34, 17)
 	_rules_button(724, 26, 196)
+	# 酒場へ戻れる（挑戦はそのまま。次に闘技場へ入ると、この続きから）
+	_back_button(L.t("ui2.bet.back"), func(): SceneSwap.go(get_tree(), UI2.TAVERN_SCENE)).name = "OpponentBack"
 	var opps:= BetData.opponents()
 	chosen_offer = clampi(chosen_offer, 0, opps.size() - 1)
 	for i in opps.size():

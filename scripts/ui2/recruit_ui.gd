@@ -52,6 +52,8 @@ func close() -> void:
 
 func _build() -> void:
 	for child in get_children():
+		# 名前がぶつからないよう、すぐ外してから消す
+		remove_child(child)
 		child.queue_free()
 	match mode:
 		"upgrade":
@@ -64,6 +66,8 @@ func _build() -> void:
 			_build_room()
 		"show":
 			_build_show()
+		"ten":
+			_build_ten()
 
 
 func _dim(alpha: float = 0.55) -> ColorRect:
@@ -225,7 +229,91 @@ func _build_drink() -> void:
 		buy.pressed.connect(func():
 			shown["seat"] = at
 			_start("drink"))
+	# 全員に酒をふるまう（10連）
+	var ten_price:= int(RecruitData.cfg("recruit.drink.price", 50)) * RecruitData.TEN
+	var ten:= UI2.button(L.t("ui2.recruit.treat_all", { "n": ten_price }), "red", 15)
+	ten.name = "TreatAll"
+	UI2.add(self, ten, 470, 620, 280, 40)
+	if not RecruitData.can_pay(ten_price):
+		ten.modulate = Color(1, 1, 1, 0.5)
+	ten.pressed.connect(func():
+		var got:= RecruitData.begin_ten()
+		if got.has("error"):
+			Sfx.play("deny")
+			_say(L.t("ui2.recruit.err_room") if String(got["error"]) == "room" else L.t("ui2.recruit.err_gold", { "n": ten_price }))
+			return
+		Sfx.play("buy")
+		ten_chosen = []
+		mode = "ten"
+		_build())
 	_back(self, 760, 620)
+	if not RecruitData.ten_pending().is_empty():
+		mode = "ten"
+		_build.call_deferred()
+
+
+# ================================================================ 全員に酒をふるまう（10連）の結果：入れる人を選ぶ
+
+var ten_chosen: Array = []
+
+func _build_ten() -> void:
+	var ids:= RecruitData.ten_pending()
+	if ids.is_empty():
+		mode = "drink"
+		_build()
+		return
+	_dim(0.8)
+	var free:= RecruitData.room_free()
+	ten_chosen = ten_chosen.filter(func(id): return id in ids)
+	UI2.add(self, UI2.label(L.t("ui2.recruit.ten_head"), 26, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 16, 1280, 38)
+	UI2.add(self, UI2.label(L.t("ui2.recruit.ten_pick", { "n": ten_chosen.size(), "free": free }), 17, UI2.CREAM, HORIZONTAL_ALIGNMENT_CENTER), 0, 56, 1280, 26)
+	var card_w:= 300.0 * 0.5
+	var gap:= 16.0
+	var left:= (1280.0 - (card_w * 5 + gap * 4)) / 2.0
+	for i in ids.size():
+		var id: String = ids[i]
+		var who:= RecruitData.person(id)
+		if who.is_empty():
+			continue
+		var card:= card_for(who, 0.5)
+		card.name = "TenCard%d" % i
+		card.mouse_filter = Control.MOUSE_FILTER_STOP
+		card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		var picked: bool = id in ten_chosen
+		if picked:
+			var glow:= UI2.panel(Color(0, 0, 0, 0), UI2.GOLD, 4, 8)
+			glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			card.add_child(glow)
+			glow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			var mark:= UI2.label(L.t("ui2.recruit.ten_mark"), 15, Color.BLACK, HORIZONTAL_ALIGNMENT_CENTER)
+			var tag:= UI2.panel(UI2.GOLD, UI2.GOLD, 1, 4)
+			tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			UI2.add(card, tag, 8, 8, 70, 24)
+			UI2.add(tag, mark, 0, 1, 70, 22)
+		else:
+			card.modulate = Color(0.75, 0.75, 0.75)
+		card.gui_input.connect(func(event: InputEvent):
+			if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+				if id in ten_chosen:
+					ten_chosen.erase(id)
+				elif ten_chosen.size() < RecruitData.room_free():
+					ten_chosen.append(id)
+				else:
+					Sfx.play("deny")
+					return
+				Sfx.play("tab")
+				_build())
+		UI2.add(self, card, left + (i % 5) * (card_w + gap), 90 + (i / 5) * 264, card_w, 250)
+	var done:= UI2.button(L.t("ui2.recruit.ten_done", { "n": ten_chosen.size() }), "red", 17)
+	done.name = "TenDone"
+	UI2.add(self, done, 440, 650, 400, 52)
+	done.pressed.connect(func():
+		RecruitData.finish_ten(ten_chosen.duplicate())
+		Sfx.play("buy" if not ten_chosen.is_empty() else "tab")
+		_say(L.t("ui2.recruit.ten_said", { "n": ten_chosen.size() }))
+		ten_chosen = []
+		mode = "drink"
+		_build())
 
 
 # ================================================================ 勧誘の演出
@@ -646,6 +734,7 @@ func _build_room() -> void:
 	var win:= UI2.wood_frame(self, 40, 24, 1200, 640)
 	UI2.add(win, UI2.label(L.t("ui2.room.title"), 32, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_LEFT, true), 30, 14, 200, 46)
 	UI2.add(win, UI2.label(L.t("ui2.room.count", { "n": RecruitData.room().size(), "cap": RecruitData.room_slots() }), 22, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT, true), 200, 22, 160, 34)
+	UI2.add(win, UI2.label(L.t("ui2.room.wip"), 15, UI2.CREAM_DIM), 360, 30, 300, 24)
 	UI2.add(win, UI2.label(L.t("ui2.room.sort"), 16, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT), 650, 26, 80, 26)
 	var sx:= 740.0
 	for key in ["star", "job", "order"]:
