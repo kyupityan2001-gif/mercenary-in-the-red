@@ -1244,7 +1244,10 @@ static func watch_battle(b) -> void:
 					break
 
 		if seen("play") and battle_cards >= 1:
-			notice(b, "intent", {}, _view(b, foes[0]) if not foes.is_empty() else null)
+			# 敵の頭の上の印（次の攻撃）を光らせる
+			var foe_view: Control = _view(b, foes[0]) if not foes.is_empty() else null
+			var intent_mark: Control = foe_view.get("intent_box") if foe_view != null else null
+			notice(b, "intent", {}, intent_mark if intent_mark != null and intent_mark.is_visible_in_tree() else foe_view)
 
 		if seen("play") and b.moves_left()[0] == 0:
 			notice(b, "end_turn", {}, b.end_turn_button)
@@ -1456,16 +1459,19 @@ static func watch_common(host: Control) -> void:
 	if not Run.fittings.is_empty() and wanted("fit_got") and _part(host, "fit_button") != null:
 		notice(host, "fit_got", {}, _part(host, "fit_button"))
 
-	if not Run.stash.is_empty():
+	# 光らせる先が無い画面（地図など）では出さない。次に野営を見たときに出す
+	if not Run.stash.is_empty() and _part(host, "gear_button") != null:
 		notice(host, "loot", {}, _part(host, "gear_button"))
 
 	if not Run.goods.is_empty():
 		# 売るだけの品は「荷物」に入る（新しい画面は荷物のタブ、古い画面は荷物のある仕込みのボタン）
 		var cargo: Control = _part(host, "cargo_tab") if Admin.new_ui() else null
-		notice(host, "goods", {}, cargo if cargo != null else _part(host, "fit_button"))
+		var goods_at: Control = cargo if cargo != null else _part(host, "fit_button")
+		if goods_at != null:
+			notice(host, "goods", {}, goods_at)
 
 
-	if Run.consumables.any(func(id): return Consumables.circulates(id)):
+	if Run.consumables.any(func(id): return Consumables.circulates(id)) and _part(host, "item_row") != null:
 		notice(host, "items", {}, _part(host, "item_row"))
 
 	if wanted("relic"):
