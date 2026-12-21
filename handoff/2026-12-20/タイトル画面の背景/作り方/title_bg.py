@@ -13,7 +13,7 @@ def c(h, a=255):
 def P(pts): return [(x*S, y*S) for x, y in pts]
 
 # ---------- sky ----------
-stops = [(0, '#26305a'), (0.22, '#3b4068'), (0.40, '#68537a'), (0.52, '#8e5a6c'), (0.58, '#c4746a'), (0.62, '#e8955e'), (0.68, '#f3b56c')]
+stops = [(0, '#3c4c80'), (0.22, '#5a6094'), (0.40, '#8a72a0'), (0.52, '#b47888'), (0.58, '#d88a78'), (0.62, '#e8955e'), (0.68, '#f3b56c')]
 ys = np.linspace(0, 1, H*S)
 sky = np.zeros((H*S, 3))
 for ch in range(3):
@@ -67,11 +67,11 @@ def cloud(cx, cy, w, h, top, lit, alpha=255, seed=0):
     t = Image.new('RGBA', img.size, top[:3]+(0,)); t.putalpha(topm.point(lambda v: v*alpha//255))
     img.alpha_composite(t)
 
-cloud(330, 170, 620, 70, c('#3c3d5e'), c('#7d5a78'), seed=1)
-cloud(2150, 300, 700, 64, c('#4a4566'), c('#a86678'), seed=2)
-cloud(560, 470, 520, 46, c('#7a5872'), c('#e48d74'), seed=3)
-cloud(1980, 540, 460, 40, c('#8c5e72'), c('#f0a072'), seed=4)
-cloud(1290, 120, 380, 40, c('#2c3152'), c('#5a4c6c'), 220, seed=5)
+cloud(330, 170, 620, 70, c('#5c5e86'), c('#a07890'), seed=1)
+cloud(2150, 300, 700, 64, c('#6c6690'), c('#c48290'), seed=2)
+cloud(560, 470, 520, 46, c('#9a7890'), c('#f0a088'), seed=3)
+cloud(1980, 540, 460, 40, c('#a87a8c'), c('#f6b086'), seed=4)
+cloud(1290, 120, 380, 40, c('#4c5682'), c('#7a6a90'), 220, seed=5)
 
 # birds
 for bx, by, s in [(760, 300, 1.0), (812, 330, 0.8), (700, 340, 0.7)]:
@@ -85,11 +85,11 @@ def mountain(px, py, base, wl, wr, col, shade, snow, snowk=0.22):
     l = px - wl*snowk; r = px + wr*snowk
     dr.polygon(P([(l, py+sh), (px, py), (r, py+sh), (px+wr*snowk*0.45, py+sh*0.72), (px+wr*0.05, py+sh*1.05), (px-wl*snowk*0.4, py+sh*0.75)]), fill=snow)
 
-M1, M1s = c('#6a5f82'), c('#584f72')
+M1, M1s = c('#80749a'), c('#6c6288')
 mountain(150, 470, 900, 520, 480, M1, M1s, c('#e6c3c8'))
-mountain(600, 600, 900, 330, 360, c('#77678a'), c('#65577a'), c('#efc9c4'))
+mountain(600, 600, 900, 330, 360, c('#8c7ca0'), c('#786a8e'), c('#efc9c4'))
 mountain(2380, 440, 900, 520, 560, M1, M1s, c('#e6c3c8'))
-mountain(1960, 590, 900, 360, 330, c('#77678a'), c('#65577a'), c('#efc9c4'))
+mountain(1960, 590, 900, 360, 330, c('#8c7ca0'), c('#786a8e'), c('#efc9c4'))
 # haze band over mountain feet
 haze = Image.new('RGBA', img.size, (0,0,0,0)); hz = np.zeros((H*S, W*S, 4), np.uint8)
 yy = np.arange(H*S)/S
@@ -111,7 +111,7 @@ def pine(x, y, h, col):
     dr.rectangle(P([(x-3, y), (x+3, y+8)]), fill=col)
 
 far = lambda x: 805 - 40*math.sin(x/420+0.6) - 22*math.sin(x/170) + 60*math.exp(-((x-1280)/300)**2)
-hill(far, c('#7a6a72'))
+hill(far, c('#927e86'))
 # castle town on right hill
 def castle(x0, base, sc=0.62):
     global P
@@ -147,13 +147,13 @@ def castle(x0, base, sc=0.62):
 castle(1660, far(1760)+22)
 
 mid = lambda x: 905 - 50*math.sin(x/380+2.0) - 18*math.sin(x/130+1) + 20*math.exp(-((x-1280)/400)**2)
-hill(mid, c('#6a6852'))
+hill(mid, c('#807c5e'))
 for x in list(np.arange(10, 760, 23)) + list(np.arange(1880, 2560, 25)):
     h = random.uniform(48, 80)
-    pine(x+random.uniform(-6, 6), mid(x)+6, h, c('#3f4436'))
+    pine(x+random.uniform(-6, 6), mid(x)+6, h, c('#4c5640'))
 
 near = lambda x: 1010 - 70*math.sin(x/520+0.2) - 25*math.sin(x/210+2) + (90 if x < 0 else 0)
-hill(near, c('#626d40'))
+hill(near, c('#748448'))
 
 # ---------- road ----------
 def road_pts():
@@ -181,12 +181,12 @@ dr.line(P(up), fill=c('#d8ab72'), width=int(5*S))
 
 # foreground grass band
 fg = lambda x: 1300 - 40*math.sin(x/300) - 20*math.sin(x/90+1)
-hill(fg, c('#4c5634'))
+hill(fg, c('#5c6a3c'))
 # grass tufts
 for _ in range(260):
     x = random.uniform(0, W); y = random.uniform(1030, 1430)
-    if y < fg(x): col = c('#4b5532')
-    else: col = c('#38402a')
+    if y < fg(x): col = c('#5a683a')
+    else: col = c('#4a5832')
     s = random.uniform(5, 10)
     dr.line(P([(x-s, y), (x-s*0.3, y-s*1.6)]), fill=col, width=int(2.5*S))
     dr.line(P([(x+s*0.2, y), (x+s*0.6, y-s*1.9)]), fill=col, width=int(2.5*S))
@@ -342,13 +342,13 @@ for i, (px, body, sp, bn) in enumerate(people):
 # ---------- vignette ----------
 vy, vx = np.mgrid[0:H*S//q, 0:W*S//q].astype(np.float32)
 vd = np.sqrt(((vx*q/S-1280)/1500)**2 + ((vy*q/S-700)/950)**2)
-va = (np.clip(vd-0.6, 0, 1)**1.5*110).astype(np.uint8)
+va = (np.clip(vd-0.7, 0, 1)**1.5*60).astype(np.uint8)
 v = Image.new('RGBA', img.size, (20, 14, 26, 0)); v.putalpha(Image.fromarray(va).resize(img.size, Image.BILINEAR))
 img.alpha_composite(v)
 # darker bottom for credits text
 bot = np.zeros((H*S//q, W*S//q), np.uint8)
 yyq = np.arange(H*S//q)*q/S
-bot[:] = (np.clip((yyq-1200)/240, 0, 1)*80).astype(np.uint8)[:, None]
+bot[:] = (np.clip((yyq-1240)/200, 0, 1)*60).astype(np.uint8)[:, None]
 b = Image.new('RGBA', img.size, (16, 14, 18, 0)); b.putalpha(Image.fromarray(bot).resize(img.size, Image.BILINEAR))
 img.alpha_composite(b)
 
