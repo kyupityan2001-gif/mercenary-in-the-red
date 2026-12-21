@@ -109,6 +109,12 @@ func _build() -> void:
 	count_label.name = "FarewellCount"
 	count_label.add_theme_color_override("font_color", SUB_COLOR)
 	box.add_child(count_label)
+	# 押せば次へ進むことを、小さく書いておく
+	var click_hint:= UI.make_label(L.t("narration.click"), 13)
+	click_hint.name = "FarewellClickHint"
+	click_hint.add_theme_color_override("font_color", SUB_COLOR)
+	click_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(click_hint)
 
 	card = PanelContainer.new()
 	card.name = "FarewellCard"
