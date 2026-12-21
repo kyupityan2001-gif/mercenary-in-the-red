@@ -13,7 +13,7 @@ def c(h, a=255):
 def P(pts): return [(x*S, y*S) for x, y in pts]
 
 # ---------- sky ----------
-stops = [(0, '#1b2440'), (0.22, '#2f3456'), (0.40, '#5a4868'), (0.52, '#8e5a6c'), (0.58, '#c4746a'), (0.62, '#e8955e'), (0.68, '#f3b56c')]
+stops = [(0, '#26305a'), (0.22, '#3b4068'), (0.40, '#68537a'), (0.52, '#8e5a6c'), (0.58, '#c4746a'), (0.62, '#e8955e'), (0.68, '#f3b56c')]
 ys = np.linspace(0, 1, H*S)
 sky = np.zeros((H*S, 3))
 for ch in range(3):
@@ -147,13 +147,13 @@ def castle(x0, base, sc=0.62):
 castle(1660, far(1760)+22)
 
 mid = lambda x: 905 - 50*math.sin(x/380+2.0) - 18*math.sin(x/130+1) + 20*math.exp(-((x-1280)/400)**2)
-hill(mid, c('#5e5c48'))
+hill(mid, c('#6a6852'))
 for x in list(np.arange(10, 760, 23)) + list(np.arange(1880, 2560, 25)):
     h = random.uniform(48, 80)
     pine(x+random.uniform(-6, 6), mid(x)+6, h, c('#3f4436'))
 
 near = lambda x: 1010 - 70*math.sin(x/520+0.2) - 25*math.sin(x/210+2) + (90 if x < 0 else 0)
-hill(near, c('#566038'))
+hill(near, c('#626d40'))
 
 # ---------- road ----------
 def road_pts():
@@ -181,7 +181,7 @@ dr.line(P(up), fill=c('#d8ab72'), width=int(5*S))
 
 # foreground grass band
 fg = lambda x: 1300 - 40*math.sin(x/300) - 20*math.sin(x/90+1)
-hill(fg, c('#414a2c'))
+hill(fg, c('#4c5634'))
 # grass tufts
 for _ in range(260):
     x = random.uniform(0, W); y = random.uniform(1030, 1430)
@@ -342,13 +342,13 @@ for i, (px, body, sp, bn) in enumerate(people):
 # ---------- vignette ----------
 vy, vx = np.mgrid[0:H*S//q, 0:W*S//q].astype(np.float32)
 vd = np.sqrt(((vx*q/S-1280)/1500)**2 + ((vy*q/S-700)/950)**2)
-va = (np.clip(vd-0.55, 0, 1)**1.5*200).astype(np.uint8)
+va = (np.clip(vd-0.6, 0, 1)**1.5*110).astype(np.uint8)
 v = Image.new('RGBA', img.size, (20, 14, 26, 0)); v.putalpha(Image.fromarray(va).resize(img.size, Image.BILINEAR))
 img.alpha_composite(v)
 # darker bottom for credits text
 bot = np.zeros((H*S//q, W*S//q), np.uint8)
 yyq = np.arange(H*S//q)*q/S
-bot[:] = (np.clip((yyq-1180)/260, 0, 1)*120).astype(np.uint8)[:, None]
+bot[:] = (np.clip((yyq-1200)/240, 0, 1)*80).astype(np.uint8)[:, None]
 b = Image.new('RGBA', img.size, (16, 14, 18, 0)); b.putalpha(Image.fromarray(bot).resize(img.size, Image.BILINEAR))
 img.alpha_composite(b)
 
