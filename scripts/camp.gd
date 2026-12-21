@@ -2639,7 +2639,8 @@ func open_rest_mend(entry: Dictionary = {}) -> void:
 		box.add_child(row)
 		var width: int = (REST_PICK_WIDTH - 12 * 2) / 3
 		for id in offers:
-			var tile:= _make_rest_option(Grades.item_chip(id, 40), Equipment.item_name(id), Equipment.short_effect(id), Grades.COLORS[Grades.of_item(id)],
+			# 候補の効果（特別な効果まで）を札に書く
+			var tile:= _make_rest_option(Grades.item_chip(id, 40), Equipment.item_name(id), (CampPartyView._gear_tag_text(String(id)) + " " + CampPartyView._gear_effect_text(String(id), CampPartyView._gear_tag_text(String(id)))).strip_edges(), Grades.COLORS[Grades.of_item(id)],
 				mend_gear.bind(entry, id), width)
 			tile.name = "RestMend_" + id
 			tile.tooltip_text = Equipment.describe_with_flavor(id)
