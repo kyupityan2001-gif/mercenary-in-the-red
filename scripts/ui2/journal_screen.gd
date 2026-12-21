@@ -400,7 +400,14 @@ func _ledger_row(choice: Dictionary, index: int, number: int) -> Control:
 	box.add_child(name_label)
 	for line in lines:
 		var rich:= IconText.label(String(line[0]), 14, line[1], 430, true)
-		rich.mouse_filter = Control.MOUSE_FILTER_PASS
+		# 文の上では、アイコンにカーソルを合わせると説明が出る（押せば、この選択肢を選ぶ）
+		rich.mouse_filter = Control.MOUSE_FILTER_STOP
+		rich.tooltip_text = ""
+		rich.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		if reason == "" and not decided:
+			rich.gui_input.connect(func(event: InputEvent):
+				if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+					_press_entry(index))
 		var holder:= MarginContainer.new()
 		holder.add_theme_constant_override("margin_left", 20)
 		holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -433,6 +440,8 @@ func _ledger_row(choice: Dictionary, index: int, number: int) -> Control:
 			hit.add_theme_stylebox_override(state, StyleBoxEmpty.new())
 		hit.pressed.connect(_press_entry.bind(index))
 		row.add_child(hit)
+		# 押すボタンは文の後ろに置く（文のアイコンにカーソルが届くように）
+		row.move_child(hit, 0)
 	return row
 
 

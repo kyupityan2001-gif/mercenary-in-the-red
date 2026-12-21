@@ -19,15 +19,15 @@ static func _build() -> void:
 	_ready = true
 	for id in Equipment.ITEMS:
 		var icon:= Equipment.icon(id)
-		_add(Equipment.item_name(id), { "kind": "item", "icon": icon.resource_path if icon != null else "" })
+		_add(Equipment.item_name(id), { "kind": "item", "from": "gear", "id": id, "icon": icon.resource_path if icon != null else "" })
 	for id in Supplies.SUPPLIES:
-		_add(Supplies.supply_name(id), { "kind": "supply", "icon": _icon_path(id) })
+		_add(Supplies.supply_name(id), { "kind": "supply", "from": "supply", "id": id, "icon": _icon_path(id) })
 	for id in Fittings.FITTINGS:
-		_add(Fittings.fitting_name(id), { "kind": "fitting", "icon": _icon_path(id) })
+		_add(Fittings.fitting_name(id), { "kind": "fitting", "from": "fitting", "id": id, "icon": _icon_path(id) })
 	for id in Consumables.ITEMS:
-		_add(Consumables.item_name(id), { "kind": "item", "icon": _icon_path(id) })
+		_add(Consumables.item_name(id), { "kind": "item", "from": "consumable", "id": id, "icon": _icon_path(id) })
 	for id in Pouch.ITEMS:
-		_add(Pouch.item_name(id), { "kind": "item", "icon": _icon_path(String(Pouch.ITEMS[id].get("icon", id))) })
+		_add(Pouch.item_name(id), { "kind": "item", "from": "pouch", "id": id, "icon": _icon_path(String(Pouch.ITEMS[id].get("icon", id))) })
 	for path in [Merc.WOUND_CARD, Merc.NIGHTMARE_CARD, Merc.BURDEN_CARD, Merc.DREAD_CARD, Merc.BOND_CARD]:
 		add_card(load(path) as CardData)
 	for id in Ev313.JUNK_IDS:
@@ -50,7 +50,7 @@ static func add_card(card: CardData) -> void:
 		return
 	_build()
 	var curse: bool = card.unplayable if "unplayable" in card else false
-	_names[card.shown_name()] = { "kind": "card", "curse": curse, "icon": CardView.art_path(card) }
+	_names[card.shown_name()] = { "kind": "card", "curse": curse, "icon": CardView.art_path(card), "card": card }
 
 
 # 出来事の中身（context）にあるカードを覚える
@@ -95,7 +95,7 @@ static func _with_mercs(text: String, size: int) -> String:
 		var info: Dictionary = _mercs[name]
 		var icon:= String(info["icon"])
 		var img:= "[img height=%d]%s[/img]" % [size + 16, icon] if ResourceLoader.exists(icon) else ""
-		marks[mark] = "[hint=%s]%s[u]%s[/u][/hint]" % [String(info["hint"]).replace("]", ""), img, name]
+		marks[mark] = "[hint=\"%s\"]%s[u]%s[/u][/hint]" % [String(info["hint"]).replace("]", "").replace("\"", ""), img, name]
 	for mark in marks:
 		text = text.replace(mark, marks[mark])
 	return text
@@ -157,12 +157,40 @@ static func _piece(name: String, size: int) -> String:
 	var px:= size + 9
 	var icon:= String(info.get("icon", ""))
 	var img:= "[img=%dx%d]%s[/img]" % [px, px, icon] if icon != "" and ResourceLoader.exists(icon) else ""
+	var about:= _hint_of(name, info)
 	if info["kind"] == "card":
 		# カードは［名前］の色文字（呪い・使えない札は赤茶、ふつうの札は紫）。帯にすると上下の行に掛かる
 		var ink: Color = Color("#8a2b22") if info.get("curse", false) else Color("#4a3470")
 		var small:= "[img height=%d]%s[/img]" % [size + 2, icon] if img != "" else ""
-		return "%s[b][color=#%s]［%s］[/color][/b]" % [small, ink.to_html(false), name]
-	return "%s[b]%s[/b]" % [img, name]
+		return _with_hint(about, "%s[b][color=#%s]［%s］[/color][/b]" % [small, ink.to_html(false), name])
+	return _with_hint(about, "%s[b]%s[/b]" % [img, name])
+
+
+# カーソルを合わせたときに出す、その品・カードの説明
+static func _hint_of(name: String, info: Dictionary) -> String:
+	var id:= String(info.get("id", ""))
+	var text:= ""
+	match String(info.get("from", "")):
+		"gear":
+			text = Equipment.describe_with_flavor(id)
+		"supply":
+			text = Supplies.text_with_flavor(id)
+		"fitting":
+			text = Fittings.fitting_text(id)
+		"consumable":
+			text = Consumables.text(id)
+		"pouch":
+			text = Pouch.text(id)
+	if info.get("card") is CardData:
+		text = (info["card"] as CardData).describe_for_tier(1)
+	return "%s\n%s" % [name, text] if text != "" else ""
+
+
+static func _with_hint(about: String, body: String) -> String:
+	if about == "":
+		return body
+	var safe:= about.replace("[", "［").replace("]", "］").replace("\"", "”")
+	return "[hint=\"%s\"]%s[/hint]" % [safe, body]
 
 
 static func label(text: String, size: int, color: Color, width: float, short: bool = false) -> RichTextLabel:
