@@ -378,9 +378,9 @@ func _dialog() -> void:
 	if spoils:
 		var talker:= _top_merc()
 		var speaker:= L.t("ui2.lord.merc_tag", { "name": MercTypes.shown_name(talker.display_name), "job": talker.job_name }) if talker != null else L.t("ui2.lord.band")
-		UI2.dialog(self, 32, 614, 1216, 90, speaker, L.t("ui2.lord.spoils_line"), 18)
+		UI2.dialog(self, 32, 584, 1216, 122, speaker, L.t("ui2.lord.spoils_line"), 23)
 	else:
-		UI2.dialog(self, 32, 604, 1216, 98, L.t("ui2.lord.speaker"), L.t("ui2.lord.line"), 18, Color("#2f5a3a"), Color("#f0d890"))
+		UI2.dialog(self, 32, 580, 1216, 126, L.t("ui2.lord.speaker"), L.t("ui2.lord.line"), 23, Color("#2f5a3a"), Color("#f0d890"))
 
 
 static func _top_merc() -> Merc:
