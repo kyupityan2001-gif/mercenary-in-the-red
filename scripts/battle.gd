@@ -17446,7 +17446,10 @@ func _swap_lift() -> float:
 func _stacked_bar_lift() -> float:
 	if not bet_look() or compact:
 		return 0.0
-	# 足もと（装甲のバーのすぐ上）の、傭兵と傭兵のあいだ
+	# バーのあいだに空きがあれば HP のバーと同じ高さ、狭ければバーのすぐ上
+	var bar_gap: int = cell_width + view_gap - mini(CombatantView.STACK_BAR_W, cell_width - 16)
+	if bar_gap >= int(SWAP_FACE.x) + 6:
+		return float(CombatantView.stacked_info_height() - 42)
 	return float(CombatantView.stacked_info_height() + 16)
 
 
@@ -19377,8 +19380,8 @@ func _refresh_ui() -> void:
 		swap_row.add_child(cell)
 
 		var front_index:= mercs.size() - 2 - slot
-		# 賭け試合・友人戦は、傭兵をつかんで隣に重ねて入れ替える（ボタンは出さない）
-		if front_index + 1 < living_mercs.size() and not bet_look():
+		# 新しい見た目でも、つかんで動かすほかに、傭兵のあいだに入れ替えのボタンを出す
+		if front_index + 1 < living_mercs.size():
 			cell.add_child(_make_swap_button(front_index))
 
 	_refresh_fences()
