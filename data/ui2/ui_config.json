@@ -188,8 +188,8 @@
     "_arena_note": "試合場は戦闘画面の背景。何戦目かで背景を切り替える（観客が増える）",
     "payout": {
       "_note": "n勝目の配当 = (base + step×n) × 相手の強さの倍率。5金単位で丸める",
-      "base": 150,
-      "step": 50,
+      "base": 75,
+      "step": 25,
       "strength_mult": {
         "weak": 1.0,
         "slightly_weak": 1.0,
@@ -197,11 +197,11 @@
         "slightly_strong": 1.0,
         "strong": 1.0
       },
-      "twelve_win_bonus": 1000,
+      "twelve_win_bonus": 500,
       "higher_rank_mult": 1.2,
       "_higher_rank_mult_note": "相手の候補2団のうち、順位が上（稼いだ額が多い）ほうの配当の倍率",
       "round_to": 5,
-      "_check": "ふつうの相手に3勝で 200+250+300=750。12勝（全部ふつう）で 5,700＋1,000"
+      "_check": "ふつうの相手に3勝で 100+125+150=375。12勝（全部ふつう）で 2,850＋500"
     },
     "between_matches": {
       "carry_hp": true,
