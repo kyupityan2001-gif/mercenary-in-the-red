@@ -601,6 +601,7 @@ var ally_row: HBoxContainer
 var enemy_row: HBoxContainer
 var swap_row: HBoxContainer
 var energy_label: Label
+var turn_caps_label: Label
 
 var energy_orb: Panel
 var message_label: Label
@@ -16549,6 +16550,16 @@ func _build_ui() -> void:
 	bottom.add_child(left)
 
 	left.add_child(_make_formation_table())
+	# この番の上限（途中で増やせるエナジー・引ける札と、手札の上限）を小さく出す
+	turn_caps_label = UI.make_label("", 12)
+	turn_caps_label.name = "TurnCaps"
+	turn_caps_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	turn_caps_label.add_theme_color_override("font_color", Color(0.85, 0.88, 0.95))
+	turn_caps_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	turn_caps_label.add_theme_constant_override("outline_size", 4)
+	turn_caps_label.tooltip_text = L.t("battle.ui.turn_caps_tip", { "e": MAX_EXTRA_ENERGY, "d": MAX_EXTRA_DRAW, "hand": MAX_HAND })
+	turn_caps_label.mouse_filter = Control.MOUSE_FILTER_STOP
+	left.add_child(turn_caps_label)
 	exhaust_label = UI.make_label(L.t("battle.exhausted.label"), 14)
 	exhaust_label.name = "ExhaustedMark"
 	exhaust_label.add_theme_color_override("font_color", Color(0.85, 0.6, 1.0))
@@ -19422,6 +19433,8 @@ func _refresh_ui() -> void:
 				enemy_views[i].refresh_skill(ready, false, used, slot)
 
 	energy_label.text = "%d / %d" % [energy, MAX_ENERGY + formation_bonus(formation_count)["energy"]]
+	if turn_caps_label != null:
+		turn_caps_label.text = L.t("battle.ui.turn_caps", { "e": extra_energy_turn, "emax": MAX_EXTRA_ENERGY, "d": extra_draws_turn, "dmax": MAX_EXTRA_DRAW, "hand": MAX_HAND })
 
 	_refresh_formation_table()
 	Icons.set_number(draw_label, str(draw_pile.size()))
