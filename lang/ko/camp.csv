@@ -494,7 +494,7 @@ camp.gear.stash_item,{name} ({grade})　{effect}
 camp.gear.stash_name,{name} ({grade})
 camp.gear.repair,수리 {price} ({now}/{max})
 camp.gear.repair_tip,누르면 가득 찰 때까지 고친다.
-camp.gear.sell,팔기 {price}{mark}
+camp.gear.sell,팔기 {n}
 camp.gear.premium_tip,고가 매입 (이 마을은 {premium}을(를) 1.5배로 산다).
 camp.gear.camp_price_tip,야영에서는 마을의 60% 가격. 마을에서 팔면 골드 {price} (고가 매입 마을이라면 더 비싸다).
 camp.gear.worn_tip,줄어든 갑옷은 싸진다 ({text}. 하한은 30%).
@@ -681,13 +681,13 @@ camp.wage.short_suffix, 부족
 merc.drill_sep,", "
 icons.sep,", "
 camp.sep,", "
-deck.kind_sep,　
-camp.report.sep,　
-camp.hint.sep,　
-camp.store.effect_sep,　
-camp.store.bought_sep,　
-camp.gear_pick.worn_sep,　
-camp.contract.indent_mark,　
+deck.kind_sep,  
+camp.report.sep,  
+camp.hint.sep,  
+camp.store.effect_sep,  
+camp.store.bought_sep,  
+camp.gear_pick.worn_sep,  
+camp.contract.indent_mark,  
 camp.stat.armor_short_tip,방어도 다음에 깎인다. 전투 후에도 줄어든 채로 넘어간다 (수리로 회복).
 camp.stat.sturdy_short_tip,받는 공격 피해를 한 발마다 {hard} 줄인다.
 camp.notable.power,【{power}】{text}
@@ -700,7 +700,7 @@ camp.hire.free_fee,고용 (비용 없음)
 camp.hire.full_inline,　용병단 만원
 camp.hire.wage_short_inline,　일당이 {short} 부족
 camp.quests.head,의뢰\n게시물
-camp.quests.head_tip,"의뢰 게시물\n가질 수 있는 것은 {hold}개까지 (현상범도 센다). 한 마을에서 받을 수 있는 것도 {town}장까지.\n기한은 이 마을을 떠난 뒤 마을에 {towns}번 도착할 때까지. 조건을 채우면 그 자리에서 보수가 온다.\n선금이 있는 의뢰를 스스로 그만두면 「{broken}」이(가) 된다.\n더러운 일은 선금이 없고, 손을 댄 시점에 벌이 붙는다."
+camp.quests.head_tip,의뢰 게시물\n가질 수 있는 것은 {hold}개까지 (현상범도 센다). 한 마을에서 받을 수 있는 것도 {town}장까지.\n기한은 이 마을을 떠난 뒤 마을에 {towns}번 도착할 때까지. 조건을 채우면 그 자리에서 보수가 온다. 스스로 그만둬도 벌은 없다.\n더러운 일은 손을 댄 시점에 벌이 붙는다.
 camp.quests.none,게시물이 없다
 camp.quests.held,의뢰 {count}／{max}
 camp.quests.held_none,아직 받지 않았다.
@@ -767,14 +767,14 @@ camp.fit.note,"짐 속 개조를 고르고, 붙일 카드를 고른다. 카드 1
 camp.fit.note.brief,카드 1장에 1개까지. 한 번 개조하면 뺄 수 없다 (덮어쓰면 이전 것은 잃는다). 용병이 쓰러지거나 해고되면 개조도 잃는다.
 camp.fit.stash_head,짐 속 개조・소재 ({count})　카드에 개조하거나 판다
 camp.fit.stash_none,짐에 개조가 없다
-camp.fit.sell_grade,{grade}을(를) 한꺼번에 팔기 ({count}개)  {worth}
+camp.fit.sell_grade,{grade} 한꺼번에 팔기
 camp.fit.pick,[{grade}] {name}　{text}
 camp.fit.pick_two,[{grade}] {name}\n{text}
 camp.fit.pick_tip,{name} ({grade})\n{text}
 camp.fit.sell,팔기  {price}{mark}{town}
 camp.sell.goods_note,카드에는 붙일 수 없다. 팔기만 한다 (마을이라면 전액)
 camp.sell,팔기  {price}
-camp.sell.cargo_note,야영에서 팔면 {tenths}할. 마을 상점의 「팔기」에서 파는 것이 더 비싸다
+camp.sell.cargo_note,"야영에서 팔면 {tenths}0%. 마을 상점의 ""팔기""로 팔면 더 비싸다"
 camp.sell.items_note,쓰면 사라진다. 주점・상점・수련장・고용 패에서 「사용」 버튼이 나온다
 camp.sell.items_note.brief,쓰면 사라진다.
 camp.fit.fitting,붙일 것: {name}
@@ -906,6 +906,77 @@ deck.choice_tip,현재 덱 목록을 연다 (닫으면 이 화면으로 돌아�
 camp.sell.pouch_head,도구 주머니 ({count}／{limit})
 camp.more_on_hover,　… (나머지는 커서로)
 camp.pick.final,반드시 1개를 고른다 (후보를 본 뒤에는 되돌릴 수 없다).
-camp.hint.join,　
+camp.hint.join, 
 camp.note.wanted_prefix,고가 
 camp.note.later_prefix,이전 
+camp.report.mended_unequipped, 하지만 {name}은(는) 장착할 수 없어서({why}) 벗겨서 짐에 넣었다.
+camp.change.confirm_fittings.plural,개조 {n}개를 잃는다: {list}
+transfer.export,기록 내보내기
+transfer.import,기록 가져오기
+transfer.copy,코드 복사
+transfer.save_file,파일로 저장
+transfer.pick_file,파일 선택
+transfer.paste,붙여 넣기
+transfer.replace,덮어쓰기
+transfer.replace_confirm,정말 덮어쓸까? 한 번 더 누르면 덮어쓴다
+transfer.cancel,취소
+transfer.copied,"복사했다. 옮길 기기의 ""기록 가져오기""에 붙여 넣어 주세요."
+transfer.saved,파일로 저장했다.
+transfer.save_failed,파일로 저장하지 못했다.
+transfer.export.title,기록 내보내기
+transfer.export.about,이 코드를 옮길 기기의 『기록 가져오기』에 붙여 넣어 주세요. 메신저나 메일로 자신에게 보내면 편합니다.\n옮기는 것: 용병단 기록(훈장·도감·명성·해금·지난 도전)과 진행 중인 원정. 음량이나 화면 설정은 옮기지 않습니다.
+transfer.export.length,코드 길이: {n}자
+transfer.import.title,기록 가져오기
+transfer.import.about,"다른 기기의 ""데이터 이전""에서 복사한 인계 코드를 이 기기에서 복사한 뒤 ""붙여 넣기""를 눌러 주세요. 파일에서 읽을 수도 있습니다."
+transfer.import.placeholder,여기에 인계 코드를 붙여 넣기 (MITR1: 로 시작하는 문자)
+transfer.import.incoming,가져올 기록
+transfer.import.current,현재 기록
+transfer.import.replace_note,현재 기록은 백업으로 남긴 뒤 이것으로 덮어씁니다. 덮어쓰면 타이틀 화면에서 다시 불러옵니다.
+transfer.sum.records,훈장 {medals}  명성 {fame}  도전 {runs}회
+transfer.sum.no_records,용병단 기록 없음
+transfer.sum.run,진행 중인 원정 있음
+transfer.sum.no_run,진행 중인 원정 없음
+transfer.sum.made,({date} 작성)
+transfer.error.empty,코드가 비어 있습니다.
+transfer.error.broken,코드가 중간에 끊겼거나 잘못된 문자가 들어 있습니다. 다시 복사해 주세요
+transfer.error.newer,새 버전에서 만든 기록입니다. 게임을 최신으로 업데이트한 뒤 가져와 주세요
+transfer.error.admin,관리자 모드에서 만든 코드입니다. 일반 모드에서는 가져올 수 없습니다 (일반 기록은 바뀌지 않았습니다)
+transfer.error.tampered,코드가 손상되었거나 변조되었습니다. 원래 기기에서 다시 복사해 주세요
+transfer.error.old_format,옛 형식의 코드입니다 (변조를 막을 수 없는 형식이라 가져올 수 없습니다). 원래 기기를 최신 버전으로 업데이트하고 코드를 다시 만들어 주세요
+transfer.copy_code,인계 코드 복사
+transfer.paste_restore,인계 코드를 붙여 넣어 복원
+transfer.export_file,파일로 내보내기
+transfer.box_note,스마트폰에서는 브라우저 기록이 통째로 지워질 수 있습니다 (아래 백업도 함께 지워집니다). 인계 코드를 복사해 메모 등 브라우저 밖에 남겨 두면 안심입니다.
+transfer.import.current_ahead,주의: 현재 기록이 더 진행되어 있습니다 (명성 또는 원정 횟수가 많음).
+storage.banner,이렇게 열면 플레이 기록이 사라질 수 있습니다. Safari나 Chrome으로 직접 열어서 플레이해 주세요.
+storage.copy_url,URL 복사
+storage.copied_url,복사했습니다
+storage.nudge,스마트폰에서는 기록이 사라질 수 있습니다. 인계 코드를 복사해 메모 등에 남겨 두면 안심입니다.
+storage.nudge_copy,복사하기
+storage.nudge_later,나중에
+storage.copied_code,복사했습니다 ({n}자)
+transfer.hub.title,데이터 이전
+transfer.hub.about,"다른 기기(스마트폰⇔PC, 다른 브라우저)로 기록을 옮긴다.\n옮기는 쪽: 「인계 코드 복사」→ 메신저나 메모에 붙여 넣어 보낸다.\n받는 쪽: 코드를 복사한 뒤 「붙여 넣어 복원」."
+transfer.import.press_paste,인계 코드를 복사한 뒤 「붙여 넣기」를 눌러 주세요.
+transfer.copied_short,복사했습니다
+transfer.web.copy_manual,자동으로 복사하지 못해 코드를 표시했습니다. 길게 눌러 「전체 선택」→「복사」해 주세요.
+transfer.web.show_title,인계 코드
+transfer.web.show_hint,"자동으로 복사하지 못했습니다. 「다시 복사」를 누르거나, 흰 칸을 길게 눌러 「전체 선택」→「복사」해 주세요. 「공유하기」로 메신저나 메모에 보낼 수도 있습니다."
+transfer.web.paste_title,인계 코드 붙여 넣기
+transfer.web.paste_hint,아래 흰 칸을 길게 눌러 「붙여 넣기」를 선택해 주세요. 붙여 넣으면 바로 읽습니다. 붙여 넣을 수 없으면 「다른 입력 칸에 붙여 넣기」를 눌러 주세요.
+transfer.web.read,읽기
+transfer.web.box_opened,화면 위쪽에 흰 붙여 넣기 칸을 띄웠습니다. 칸이 보이지 않으면 페이지를 다시 열거나 「파일 선택」을 사용해 주세요.
+transfer.web.copied_auto,복사했습니다 ({n}자). 붙여 넣을 수 없으면 「다시 복사」를 누르거나 「공유하기」로 메신저나 메모에 보내 주세요.
+transfer.web.copy_again,다시 복사
+transfer.web.share,공유하기
+transfer.web.share_failed,잘 되지 않았습니다. 흰 칸을 길게 눌러 「전체 선택」→「복사」해 주세요.
+transfer.web.not_code,붙여 넣은 문자는 인계 코드가 아닙니다 ({n}자: 「{head}」). 코드를 다시 복사한 뒤 한 번 더 붙여 넣어 주세요.
+transfer.web.empty,칸이 비어 있습니다. 흰 칸을 길게 눌러 「붙여 넣기」를 선택해 주세요.
+transfer.web.paste_btn,여기에 붙여 넣기
+transfer.web.prompt_btn,다른 입력 칸에 붙여 넣기
+transfer.web.prompt_text,인계 코드를 길게 눌러 붙여 넣고 OK를 눌러 주세요.
+camp.pick.locked,선택 불가
+camp.pick.locked_tip,"이 난이도에서는 이 길을 고를 수 없다 (난이도 3에서는 3개 중 2개, 난이도 13에서는 1개만 고를 수 있다. 고를 수 있는 길은 무작위)"
+transfer.error.beta_to_test,베타판(B) 기록은 테스트판(T)으로 옮길 수 없습니다 (테스트판에서 베타판으로는 옮길 수 있습니다)
+icons.carries_plain,소지품: {item_name}
+icons.drops_plain,떨어뜨리는 것: {text}

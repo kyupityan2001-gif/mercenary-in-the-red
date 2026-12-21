@@ -747,7 +747,7 @@ calamity.gate,关卡
 calamity.appears_in.van,{name}的先锋之战
 calamity.appears_in.mid,{name}的中首领战
 calamity.appears_in.final,{name}的决战
-crown.sep,・
+crown.sep,·
 crown.elite_name,{crowns} {name}
 crown.venomous.tier_text,攻击带毒 {n}
 crown.thorny.tier_text,拥有尖刺 {n}。对近战攻击者返还伤害
@@ -917,3 +917,11 @@ enemy.act.watching,正在观望
 enemy.intent.watching_text,刚被召唤出来。下一轮什么也不做。
 enemy.act.breath,正在调整呼吸
 enemy.intent.breath_text,连续攻击了 2回合。这一轮不攻击。
+enemy.intent.call_type_text.plural,召唤{n}名新的{name}（1次）。敌人过多时改为防御。尽快击倒就不会有人来。
+trick.chip.hits_left.plural,还剩{n}击
+trick.chip.turns_left.plural,还剩{n}回合
+enemy.trait.poison_resist,抗毒：受到的毒减少{n}%（舍去小数）
+enemy.trait.guard_cleanse,防守疗伤：防守时清除自身{n}%的毒
+enemy.trait.guard_cleanse_all,防守疗伤：防守时清除自身所有的毒
+enemy.trait_name.poison_resist,抗毒
+enemy.trait_name.guard_cleanse,防守疗伤

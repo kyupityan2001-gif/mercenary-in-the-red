@@ -354,7 +354,10 @@ func _build_ui() -> void:
 
 
 	var statue:= Renown.make_statue() if Renown.reached("gods") else null
-	row.add_child(statue if statue != null else _make_decoration(MercTypes.TYPES["footman"]["image"]))
+	# 左右の傭兵は、背景の酒場や行列に重ならないよう、場所を決めて置く（並びには同じ幅の空きだけ入れる）
+	row.add_child(_decoration_gap())
+	var left_guard: Control = statue if statue != null else _make_decoration(MercTypes.TYPES["footman"]["image"])
+	_place_decoration(left_guard, LEFT_GUARD_RECT)
 
 	var menu:= VBoxContainer.new()
 	menu.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -418,7 +421,8 @@ func _build_ui() -> void:
 	if not OS.has_feature("web"):
 		menu_grid.add_child(_make_menu_button(L.t("ui.title.quit"), get_tree().quit))
 
-	row.add_child(_make_decoration(EnemyTypes.TYPES["knight"]["image"]))
+	row.add_child(_decoration_gap())
+	_place_decoration(_make_decoration(EnemyTypes.TYPES["knight"]["image"]), RIGHT_GUARD_RECT)
 
 	# タイトルの右上は歯車（オプション）だけ（「？」は置かない。歯車は少し大きく：hotkeys.gd）
 
@@ -513,6 +517,33 @@ func _make_menu_button(text: String, on_pressed: Callable) -> Button:
 	UI.fit_button(button, 20, 18, true)
 	button.pressed.connect(on_pressed)
 	return button
+
+
+# 画面 1280×720 での場所（左：酒場と道の間の草地／右：行列の上の丘）
+const LEFT_GUARD_RECT:= Rect2(178, 318, 210, 270)
+const RIGHT_GUARD_RECT:= Rect2(960, 150, 230, 285)
+
+
+func _decoration_gap() -> Control:
+	var gap:= Control.new()
+	gap.custom_minimum_size = Vector2(250, 300)
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return gap
+
+
+func _place_decoration(node: Control, rect: Rect2) -> void:
+	node.custom_minimum_size = Vector2.ZERO
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(node)
+	# 画面の大きさに合わせて、1280×720 の比で置く
+	node.anchor_left = rect.position.x / 1280.0
+	node.anchor_top = rect.position.y / 720.0
+	node.anchor_right = rect.end.x / 1280.0
+	node.anchor_bottom = rect.end.y / 720.0
+	node.offset_left = 0
+	node.offset_top = 0
+	node.offset_right = 0
+	node.offset_bottom = 0
 
 
 func _make_decoration(image_path: String) -> TextureRect:

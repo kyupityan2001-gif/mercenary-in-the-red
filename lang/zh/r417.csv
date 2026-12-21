@@ -7,7 +7,7 @@ run.expense_kinds.smith,铁匠铺
 heir.state.forged,在铁匠铺重新打造了
 smithy.preview,铁匠铺: 可用组 {n}
 smithy.rest_notice,铁匠铺开着（把 3件不要的装备，换成另 1件装备）
-smithy.intro,选择 3件同品阶的不要装备。重锻得到所选种类的同品阶，合成得到高 1级品阶的装备 1件。内容随机。
+smithy.intro,熔掉不要的装备可得到金属锭。用金属锭可以打造新装备（每个城镇1次）。
 smithy.list_head,可作材料的装备（行李 {stash}・穿戴中 {worn}）
 smithy.none,没有可作材料的装备。逸品・遗物・专用之物不能用。
 smithy.group,{grade}的{slot}　{n}件

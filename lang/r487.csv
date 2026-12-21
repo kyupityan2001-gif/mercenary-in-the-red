@@ -72,7 +72,7 @@ r487.camp.next,"次へ（札を選ぶ）",Next (choose cards)
 r487.camp.pick_cards,"巨人の札を、材料の札から {n}枚選ぶ（{done}/{n}）",Choose {n} cards for the Giant from the materials' cards ({done}/{n})
 r487.camp.card_row,"{card}（コスト {cost}）",{card} (cost {cost})
 r487.camp.stitch_go,"縫い合わせる（魂 {n}）",Stitch ({n} Souls)
-r487.camp.preview,"できあがり: 大きさ {size}・★{tier}・最大 HP {hp}・飛び散り {splash}0%・札 {cards}枚","Result: size {size}, ★{tier}, max HP {hp}, splash {splash}0%, {cards} cards"
+r487.camp.preview,できあがり: 大きさ {size}・★{tier}・最大 HP {hp}・飛び散り {splash}0%・札 {cards}枚,"Result: size {size}, ★{tier}, max HP {hp}, splash {splash}0%, {cards} cards"
 r487.camp.done_stitch,"骨の巨人（大きさ {size}・★{tier}・最大 HP {hp}）","Bone Giant (size {size}, ★{tier}, max HP {hp})"
 r487.codex.swapped,"★2 で道を選ぶと替わる札",Cards that change when choosing a path at ★2
 r487.codex.knight,"黒骨の騎士の札",Black Bone Knight's cards

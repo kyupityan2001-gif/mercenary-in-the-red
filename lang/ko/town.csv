@@ -148,16 +148,16 @@ run.expense_kinds.gear_gamble,노름꾼의 단검
 run.expense_kinds.other,그 밖
 run.difficulty_rules.0,표준
 run.difficulty_rules.1,일당이 15% 늘어난다. 적의 HP·공격·장갑·방어도가 10% 늘어난다
-run.difficulty_rules.2,적 HP가 5% 늘어난다. 야영과 마을의 고용 후보가 2명
+run.difficulty_rules.2,출발할 때 2명까지만 데려갈 수 있다(남겨 둘 1명을 고른다). 마을의 고용 후보가 1명 줄어든다(2명)
 run.difficulty_rules.3,고용 비용과 마을 치료비가 25% 늘어난다
 run.difficulty_rules.4,정예의 왕관이 1개 많다
 run.difficulty_rules.5,적의 공격이 5% 늘어난다. 보스의 졸개도 왕관을 1개 가진 정예가 된다
 run.difficulty_rules.6,휴식처 「쉬기」 회복이 절반
-run.difficulty_rules.7,전투 시작에 뽑을 더미에 피로가 1장 들어간다
+run.difficulty_rules.7,휴식지 「쉬기」의 회복이 절반. 카드 선택지가 1개 줄어든다(계통끼리 조합하는 카드는 줄지 않는다)
 run.difficulty_rules.8,"보스 두목은 HP가 25% 많고, HP가 절반 아래로 떨어지면 분노한다 (공격 ＋20%)"
 run.difficulty_rules.9,처음 소지금이 0
 run.difficulty_rules.10,"거친 변경: 적 HP가 추가로 10%, 공격이 추가로 5% 늘어난다 (합쳐서 HP ＋25%・공격 ＋20%). 모든 지도의 선봉과 중간 보스에게 왕관이 1개 붙는다"
-run.difficulty_rules.11,야영과 마을의 고용 후보가 1명
+run.difficulty_rules.11,마을의 고용 후보가 1명
 run.difficulty_rules.12,위험도 2 전투에도 5번에 1번 정도 정예가 나온다 (1번째 지도 4단째까지는 없음)
 run.difficulty_rules.13,일당이 추가로 10% 늘어난다 (합쳐서 ＋25%). 빚 한도가 4분의 3
 run.difficulty_rules.14,적이 물건을 잘 떨어뜨리지 않는다 (물건을 떨어뜨리는 확률의 시작이 15% 내려간다)
@@ -166,7 +166,7 @@ map_screen.early_grace,초반 유예: 정예・늘어난 적은 나오지 않는
 run.difficulty_rules.16,위험도 3 전투에 정예가 2체 나온다
 run.difficulty_rules.17,마을 물건이 10% 비싸다
 run.difficulty_rules.18,휴식처에서 고를 수 있는 것이 1개 줄어든다 (「쉬기」 외의 1개가 무작위로 나오지 않는다)
-run.difficulty_rules.19,전투 시작의 피로가 2장
+run.difficulty_rules.19,전투 시작 시 피로 4장. 마을에는 대장간과 수련장 중 한쪽만 있다
 run.difficulty_rules.20,"신들의 시험: 적 HP가 추가로 10%, 공격이 추가로 10% 늘어난다 (합쳐서 HP ＋35%・공격 ＋30%). 보스는 HP가 10% 많고, 결전의 두목에게는 왕관이 1개 붙는다"
 run.difficulty_milestone,여기서부터 확실히 어려워진다
 run.party_grows,(나중에 늘릴 수 있다)
@@ -269,7 +269,7 @@ rest.line.rest,전원 {percent}%／1명 {one}% 회복
 rest.line.train,1명에게 전공 ＋{amount}
 rest.line.prune,1명의 카드를 1장 뺀다
 rest.line.talk,1명의 나쁜 소질을 없앤다
-rest.line.forage,약초나 모피를 2개
+rest.line.forage,약초와 모피를 1개씩
 rest.line.mend,보통이나 양품 장비 1개를 상질로
 rest.line.bones,해골 1명의 HP를 50% 회복
 rest.detail.rest,전원을 쉬게 한다: 전원이 최대 HP의 {percent}% 회복.\n1명을 정성껏 돌본다: 고른 1명이 최대 HP의 {one}% 회복.\n어느 쪽이든 선택 1개분. 해골은 치료되지 않는다. 휴식 금지의 맹세에서는 고를 수 없다.
@@ -277,7 +277,7 @@ rest.detail.train,용병 1명에게 전공 {amount} (★5는 단련을 향해 {a
 rest.detail.train_bonus,　비품으로 ＋{amount}.
 rest.detail.prune,용병 1명의 카드에서 카드를 1장 뺀다. 영영 돌아오지 않는다.\n기술 카드는 뺄 수 없다. 카드는 {min}장보다 적게 할 수 없다. 붙어 있던 개조도 잃는다.
 rest.detail.talk,용병 1명과 이야기를 나눈다. 나쁜 소질이 있으면 고른 1개가 사라진다.\n나쁜 소질이 없으면 좋은 소질을 1개 더한다 (후보 {offers}개 중에서. 좋은 소질은 1명 {max}개까지).\n이름 있는 용병은 소질을 갖지 않으므로 이야기를 나눌 수 없다.
-rest.detail.forage,교역품 「약초」나 「모피」를 합쳐서 {count}개 얻는다 (하나씩 운으로 정해진다).\n짐칸이 가득 차 있으면 팔 물건을 고른다. 청빈의 맹세에서도 고를 수 있다.
+rest.detail.forage,교역품 「약초」와 「모피」를 1개씩 얻는다.
 rest.detail.mend,보통이나 양품 장비 1개를 같은 종류의 상질 장비로 바꾼다 (후보 {offers}개 중에서). 착용한 것도 짐 속 것도 고를 수 있다.\n유품은 고를 수 없다.
 rest.detail.bones,죽은 자의 용병단만. HP가 가장 많이 줄어든 해골 용병 1명의 HP를 최대 HP의 50% 회복.
 rest.block.done,완료
@@ -435,7 +435,7 @@ map_screen.node.rest_rest,・쉬기: 전원 HP {percent}% 회복
 map_screen.node.rest_train,・단련: 1명에게 전공 ＋{amount}
 map_screen.node.rest_prune,・덜어내기: 카드를 1장 뺀다
 map_screen.node.rest_talk,・이야기 나누기: 나쁜 소질을 없앤다 (없으면 좋은 소질)
-map_screen.node.rest_forage,・들풀과 사냥감: 약초나 모피를 2개
+map_screen.node.rest_forage,・들풀과 사냥감: 약초와 모피를 1개씩
 map_screen.node.rest_mend,・손질: 보통・양품 장비 1개를 상질로
 map_screen.to_title,◀ 타이틀로
 map_screen.options,옵션
@@ -583,7 +583,7 @@ quest.line.dest,배달처 {town}
 quest.line.stolen,짐을 도둑맞았다
 quest.line.captive,포로를 데리고 있다
 quest.line.towns,앞으로 마을 {count}
-quest.detail.deposit,선금 {deposit}은(는) 받았다. 완수하면 나머지 {rest}.
+quest.detail.deposit,완수하면 보수 {rest}.
 quest.detail.reward,보수 {reward}.
 quest.detail.deadline,기한: 마을에 앞으로 {count}번 도착할 때까지.
 quest.flavor,"""{text}"""
@@ -629,11 +629,11 @@ quest.poster.next_town,다음에 도착한 마을
 quest.poster.duel,{line} (연승 {wins}／{need})
 quest.poster.reward,보수 골드 {gold}
 quest.poster.half_shop,상점 물건의 절반
-quest.poster.deposit,(선금 {gold})
+quest.poster.deposit,
 quest.poster.line,{where}　{pay}
 quest.poster.duel_note,상대의 직종은 고르는 용병의 ★로 정해진다.
 quest.poster.dirty,더러운 일 (선금 없음). 손을 댄 시점에 벌: {penalty}
-quest.poster.deposit_note,선금 {deposit}. 스스로 그만두면 {name} ({count}회째): {penalty}
+quest.poster.deposit_note,스스로 그만두면 {name} ({count}회째): {penalty}
 quest.poster.deadline,기한: 이 마을을 떠난 뒤 마을에 {count}번 도착할 때까지.
 quest.bullet,・
 quest.badge.ban_left,(앞으로 마을 {count})
@@ -706,11 +706,32 @@ map_screen.win_part,\n이기면
 map_screen.win_prefix,이기면　
 quest.detail.penalty,벌: 
 quest.badge.next,다음에 깨면: 
-ledger.sep.wide,　
-map_screen.wide_space,　
-quest.sep.wide,　
+ledger.sep.wide,  
+map_screen.wide_space,  
+quest.sep.wide,  
 options.sep.list,", "
 ledger.sep.list,", "
 setup.sep.list,", "
 tally.sep.list,", "
 quest.sep.list,", "
+tally.unit.uses.plural,회
+tally.row.longest_value.plural,{turns}턴({foe})
+tally.word.longest.plural,가장 긴 싸움은 {turns}턴. 끝났을 때 아무도 말이 없었다
+tally.word.debt.plural,적자로 싸운 날이 {count}일. 대부업자가 우리보다 더 우리 무사를 빌었다
+tally.word.fights.plural,싸운 횟수는 {count}번. 세어 보니 생각보다 적다. 더 길게 느껴졌는데
+quest.lend.line.plural,"{name}(대여 중, 앞으로 전투 {count}번)"
+quest.line.battles.plural,앞으로 전투 {count}번
+quest.line.towns.plural,앞으로 마을 {count}곳
+quest.detail.deadline.plural,기한: 앞으로 마을 {count}곳에 도착하기 전까지.
+quest.badge.ban_left.plural, (앞으로 마을 {count}곳)
+quest.badge.guards.plural,경비대 추격: 앞으로 마을 {count}곳
+quest.badge.guards_tip.plural,"마을을 약탈했다. 다음 마을 {count}곳에서는 들어갈 때 경비대가 습격한다(이겨도 전공 +1뿐, 그곳 가격 ×1.8)."
+quest.badge.pursuers.plural,추격자: 앞으로 마을 {count}곳
+quest.badge.pursuers_tip.plural,목격자의 입을 막았다. 앞으로 마을 {count}곳에 도착할 때까지 추격하는 정예 1명이 전투에 끼어든다.
+quest.badge.wanted.plural,수배: 앞으로 마을 {count}곳
+quest.badge.wanted_tip.plural,"가게에서 2번째 물건을 슬쩍했다(손버릇). 다음 마을 {count}곳에서는 들어갈 때 경비대가 습격한다(이기면 들어갈 수 있고, 가격은 오르지 않는다)."
+setup.rules_none,추가되는 규칙은 없다
+setup.leave.title,남겨 둘 1명을 고른다
+setup.leave.note,이 난이도에서는 출발할 때 {n}명까지만 데려갈 수 있다. 남겨 둘 1명을 골라 주세요.
+setup.leave.pick,남겨 둔다
+map_screen.elder_intro,"어이, 난 고참이다.／해골이 많을수록 적이 강하다. 우선 해골 1개짜리 싸움부터 시작해.／모르는 게 있으면 내가 뭐든 가르쳐 주지."

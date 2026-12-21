@@ -2,7 +2,7 @@ key,ja,en
 # ---------- notables.gd ----------
 notable.siegbert.title,"落ちぶれ騎士","the Fallen Knight"
 notable.siegbert.power,"酒びたり","Drink-Sodden"
-notable.siegbert.power_text,強み: 先頭にいるあいだ、団全員に堅牢 4\n弱み: 日当が 2倍。戦闘の最初の 2ターンは、自分のカードのコストが 1 高い,"Strength: While in front, damage the whole Company takes −4 (per hit, same as Sturdy)\nWeakness: Wage ×2. For the first 2 turns of a battle, his cards cost 1 more"
+notable.siegbert.power_text,強み: 先頭にいるあいだ、団全員に堅牢 4\n弱み: 日当が 2倍。戦闘の最初の 2ターンは、自分のカードのコストが 1 高い,"Strength: while in front, the whole company gets Sturdy 4\nWeakness: wages ×2. His cards cost 1 more for the first 2 turns of a battle"
 notable.siegbert.about,"へこんだ兜と、酒瓶。腕は、まだ錆びていない。","A dented helm and a bottle. The arm hasn't rusted yet."
 notable.siegbert.condition,"1枚目・2枚目の地図の町","Towns on the 1st and 2nd maps"
 notable.siegbert.hint,"戦の始まった町で、昼から飲んでいる","Drinking since noon in a town where the war just started"
@@ -499,7 +499,7 @@ perk.sw_read.text,"自分のターンの最初に、受け流し 3","At the star
 perk.cv_gallop.name,"駆け足","At the Gallop"
 perk.cv_gallop.text,"「先頭へ駆ける」で進んだマスを ＋1 として数える","Charge to the Front counts as 1 more space moved"
 perk.sp_breaker.name,"崩し手","Line Breaker"
-perk.sp_breaker.text,【動かされた】敵への攻撃のダメージ ＋9,+9 attack damage to [Moved] enemies
+perk.sp_breaker.text,【動かされた】敵への攻撃のダメージ ＋9,+9 attack damage to 【Moved】 enemies
 perk.bn_under.name,"旗のもとで","Beneath the Flag"
 perk.bn_under.text,"場にある自分の【持続】1つにつき、味方全員の攻撃 ＋1（最大 ＋3）","+1 attack damage for all allies per [Lasting] of theirs in play (max +3)"
 perk.sd_weak_spot.name,"弱り目","Weak Moment"

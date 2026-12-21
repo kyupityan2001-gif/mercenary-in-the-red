@@ -827,7 +827,7 @@ popup.kin,종족
 popup.statuses,상태(수치는 남은 횟수 또는 세기)
 popup.quote_open,""""
 popup.breakdown,수치 내역(현재 전투)
-battle.sep.wide,　
+battle.sep.wide,  
 popup.terms,용어
 popup.term_row,[color=#{to_html}]{replace}[/color]　{replace3}
 popup.per_tier,★별 수치
@@ -1160,3 +1160,42 @@ popup.merc_cards,카드({n}장)
 log.line_icons.16.0,공격 
 battle.fc.sep, ／ 
 battle.replay.restoring,지난번에 이어서 준비하는 중……
+battle.formation.need_hand.plural,진형: {v1}명 더 모이면 손패 +1
+battle.formation.line_next.plural,진형 {count}: {formation_text} ({v3}명 더 모이면 에너지 +1)
+battle.log.fence_rebuilt.plural,"울타리가 무너질 뻔했지만 다시 세웠다 (HP {fence}, 앞으로 {fence2}회)."
+battle.ui.end_turn_ask.plural,"아직 행동할 수 있다 (에너지 {energy}, 낼 수 있는 카드 {playable}장).\n턴을 끝낼까?"
+battle.calc.cracked.plural,균열 (이번 전투에서 {gear_stat}회 공격받음)
+battle.calc.status_kinds.plural,{shown_name} (상태 {sorts}종)
+battle.calc.empty_slots.plural,빈 칸 {empty_slots}개
+battle.calc.per_weak.plural,{shown_name} ([약화] 상태 적 {weak_count}명)
+battle.trick.times_left.plural,앞으로 {trick_count}회
+battle.result.more_in_log.plural,\n(전투 기록에 {v1}줄 더 있음)
+battle.ui.deck_title.plural,덱 ({_deck_size}장)
+battle.ui.pile_head.plural,{title}  {size}장
+battle.fence.rebuild_text.plural,부서지면 HP 절반으로 {fence}회 더 다시 세워진다
+battle.calc.per_attack.plural,{shown_name} (공격 {n}회 사용)
+battle.log.traps_reset.plural,{display_name}이(가) 함정 {n}개를 다시 설치했다
+battle.after.teacher.plural,{item_name}: ★1/★2 용병 {size}명에게 전공 +{gear_stat}
+popup.upgrades,영구 강화
+battle.msg.siege_empty.plural,{engine}의 탄이 떨어졌다. {n}턴 남았다.
+battle.siege.wait.plural,{n}턴 후
+battle.siege.wait_line.plural,"탄 없음. {n}턴 후 자동 장전 (""한 발 더 장전""이나 ""빠른 장전""이면 즉시)"
+cv.zone.intents,{name}의 예고 (사용할 카드)
+cv.zone.incoming,{name}이(가) 받을 공격
+battle.ui.foe_supplies,상대의 비품
+popup.fitting_head,개조 「{name}」
+battle.msg.target_hidden_hover,상대가 숨어 있어 대상으로 지정할 수 없다.
+battle.fc.why_head,이 공격의 내역
+battle.fc.why_total,＝ {n} 대미지
+battle.fc.why_hits,＝ {list} ({count}회)
+battle.fc.why_block_mult,방패 깨기: 블록에는 ×{x}
+battle.fc.why_armor_mult,갑옷 깨기: 장갑에는 ×{x}
+battle.fc.why_split,들어간 곳: 
+battle.fc.why_block,블록 {from} → −{n}
+battle.fc.why_armor,장갑 {from} → −{n}
+battle.fc.why_hp,HP {from} → −{n}
+battle.msg.guard_cleanse,{display_name}은(는) 방어하며 독을 {n} 뺐다
+battle.log.gear_poison_cut,{name}의 독이 {n} 줄었다 ({item})
+battle.intent.cut_by_target,노려진 용병의 방어로 {was} → {now} (버티기·중장갑·장비 등으로 감소)
+battle.ui.tap_close,아무 곳이나 누르면 닫힌다
+battle.log.keg_ignite,{name}의 화약통에 불이 붙었다!

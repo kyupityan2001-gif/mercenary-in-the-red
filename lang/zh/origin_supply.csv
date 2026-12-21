@@ -14,7 +14,7 @@ supply.origin_lone_wolf.name,狼牙项链
 supply.origin_lone_wolf.text,最初的佣兵持有专用装备「孤狼之剑」和「孤狼之铠」（可卸下。只有他能持有）。他倒下的话，即使其他佣兵还活着也失败
 supply.origin_lone_wolf.flavor,离群的狼，只相信自己的牙。
 supply.origin_thieves.name,夜盗的袖袋
-supply.origin_thieves.text,手癖: 在城镇的店里，每个城镇 1次，可以免费带走 1件商品。可带走的品阶，由 ★ 最高的无赖决定。第 2件也能带走，但会被通缉，在接下来的 2个城镇遭卫兵袭击
+supply.origin_thieves.text,手脚不干净：在城镇商店，每个城镇可免费拿走1件物品1次（品级取决于★最高的短剑使用者）。拿第2件会被通缉
 supply.origin_thieves.flavor,袖子内侧，还缝着一个袋子。
 supply.origin_miners.name,矿工的鹤嘴锄
 supply.origin_miners.text,布置: 战斗开始时，★ 最高的工兵的栅栏已立好 1个（★ 越高越坚固）。铠甲修理费减半
@@ -29,23 +29,23 @@ supply.origin_named_band.name,老伙伴的酒杯
 supply.origin_named_band.text,从遇到的知名佣兵中选 3人开始。全员从 ★1 起（专用的力量和卡牌保持不变）
 supply.origin_named_band.flavor,所谓从零开始，就是这么回事。
 supply.origin_greenskin.name,兽群的骨饰
-supply.origin_greenskin.text,团最多 6人。哥布林到 ★4，兽人到 ★5（没有锻炼）。兽群: 团中每有 1人，全员攻击 ＋1。日薪减半。只能雇用绿皮（知名佣兵只有格里克）。在城镇购买的东西 1.5倍
+supply.origin_greenskin.text,佣兵团最多6人。成群：团里每有1人，全员攻击＋1。日薪减半。只能雇用绿皮（哥布林至★4・兽人至★5）。城镇购物价格×1.5
 supply.origin_greenskin.flavor,骨头有多少，兽群就有多强。
 supply.origin_deserters.name,撕下的王国徽章
-supply.origin_deserters.text,军纪: 换位的能量为 0。追兵: 每张地图，有 2场王国军追兵的战斗（获胜必定掉落上等以上的装备）。日薪 1.5倍\n重甲容易积累疲劳。牌库一半以上是疲劳时会精疲力竭，每抽到疲劳，最前者失去 HP
+supply.origin_deserters.text,军纪：每回合1次调整站位的能量为0。追兵：每张地图与王国军追兵交战2次（获胜得上等以上装备）。日薪×1.5。重甲容易积累疲劳。
 supply.origin_deserters.flavor,即使从胸前撕下，缝线的痕迹也不会消失。
 supply.origin_dead_band.name,死灵术的头骨
-supply.origin_dead_band.text,死灵法师倒下的话，挑战当场结束。获胜后，可以把打倒的人类敌人唤起为骷髅佣兵（到 ★5。可唤起的数量随死灵法师的★为 1〜3个）。骷髅日薪 0・HP 不恢复・不成长・卡牌不能强化・护甲为 3分之1。雇用活着的佣兵费用 2倍。战斗中每有人倒下就会聚集灵魂，每 15 死灵法师就变强（灵魂 30・60・90 时牌变为 ★3・★4・★5 的强度。使用会减少）
+supply.origin_dead_band.text,死灵法师倒下则挑战结束。获胜后，可将击败的人类敌人唤起为骷髅佣兵（至★5，每场战斗1〜3只）。骷髅日薪为0・HP不恢复・不会成长。雇用活人佣兵的费用×2。每当战斗中有人倒下就会积累灵魂，死灵法师随之变强。
 supply.origin_dead_band.flavor,眼底的火一熄灭，大家都会变回普通的骨头。
 supply.origin_debtors.name,一捆借据
 supply.origin_debtors.text,从欠款 300 开始。每张地图结束时还款（100・150・200）。还不上就会发生讨债的战斗，即使获胜，★最高的佣兵也会被带走
 supply.origin_debtors.flavor,签名的，确实是自己的字。
 supply.origin_heretics.name,摇篮曲的乐谱
-supply.origin_heretics.text,团最多 3人。摇篮曲: 每当我方回合结束积累 1首歌，积累 3首时敌人全员在下一轮沉睡（每场战斗 1次。歌手倒下的话，就不会积累）。城镇商品少 2件，酒馆 2人。异端信徒的战斗，可以不战而通过（没有契约金・战功）
+supply.origin_heretics.text,佣兵团最多3人。摇篮曲：我方回合每结束1次积累1首歌，满3首时全体敌人下回合沉睡（每场战斗1次）。城镇商品少2件，酒馆仅2人。异端信徒的战斗可不战而过。
 supply.origin_heretics.flavor,被禁止的曲调。只有歌手女儿，记到了最后。
 supply.origin_egg_bearers.name,龙蛋的货签
-supply.origin_egg_bearers.text,运送龙蛋（占货物 1格。不能卖・不能丢）。每张地图会混入 2〜3次觊觎龙蛋者。龙蛋在战斗中站在团的后面，HP 30。觊觎者每回合对龙蛋造成 6 伤害。碎了的话，该地图期间全员攻击 −2。积累温暖后孵化，加入幼龙（种类由喂的东西决定，喂食成长）
+supply.origin_egg_bearers.text,运送龙蛋（占1格货物。不能出售）。每张地图会混入2〜3次觊觎龙蛋的敌人。战斗中龙蛋站在佣兵团后方（HP 30）。若破裂，该地图期间全员攻击−2。温度积累够了会孵出★2幼龙，喂食即可成长。
 supply.origin_egg_bearers.flavor,内容物: 蛋 1个。易碎品，小心轻放。
 supply.origin_cursed_blade.name,诅咒之剑的剑鞘
-supply.origin_cursed_blade.text,诅咒之刃: 无法从主人的武器栏卸下。主人每次用自己的攻击给予最后一击，就会积累血，最大 HP 减少（不会恢复。精英・首领的血 2倍）。靠血成长 5段，第 5段为魔剑。主人倒下后，选择下一个主人
+supply.origin_cursed_blade.text,诅咒之刃无法卸下。持有者每亲手完成一次最后一击就会积累鲜血，最大HP减少（不会恢复）。以鲜血成长至5阶，第5阶为魔剑。持有者倒下后，选择下一位持有者。
 supply.origin_cursed_blade.flavor,只有剑鞘，还没吞噬过任何人。

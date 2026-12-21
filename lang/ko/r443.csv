@@ -25,7 +25,7 @@ albrecht.fx.rage,빚 독촉의 진심
 albrecht.fx.interest,이자 ＋{n}
 albrecht.fx.spared,봐주고 떠났다
 albrecht.after.spared,알브레히트는 봐주고 떠났다.
-event.collector.text_again,"또 빚이 한도를 넘었다.\n야영을 나서자 길 앞에 검은 긴 외투의 남자가 기다리고 있었다.\n철장부의 알브레히트. 뒤의 호위는 전보다 수가 많다.\n""또 만났군. 빌려준 액수는 장부가 기억하고 있다."""
+event.collector.text_again,또 빚이 한도를 넘었다.\n길 앞에서 철장부의 알브레히트가 기다리고 있었다. 호위는 전보다 많다.\n「빌려준 액수는 장부가 기억하고 있지」
 event.fx.collector_strength,빚 독촉인은 만만치 않다
 met.tab,만난 자
 met.heading.foes,적으로 만난 자

@@ -2,7 +2,7 @@ key,ja,en
 ui2.tavern.title,酒場,Tavern
 ui2.tavern.group_desk,受付,Front desk
 ui2.tavern.group_rooms,施設,Facilities
-ui2.tavern.expedition,依頼を受ける（遠征）,Set out on an expedition
+ui2.tavern.expedition,依頼を受ける（遠征）,Take a job (Expedition)
 ui2.tavern.hire,傭兵を雇う,Hire mercenaries
 ui2.tavern.board,掲示板,Notice board
 ui2.tavern.bet,闘技場,Arena
@@ -35,7 +35,7 @@ ui2.bet.fee,参加料,Entry fee
 ui2.bet.my_best,自分の最高,Your best
 ui2.bet.ranking,ランキング ▶,Ranking ▶
 ui2.bet.top_week,今週の1位 {gold}金,This week's #1: {gold} gold
-ui2.bet.line_party,闘技場へようこそ！ 参加料は {fee}金。どの団を出す？\n出られるのは、どの団も一度きり。勝っても負けてもね。,"Prize fights! The entry fee is {fee} gold. Which company?\nEach company can enter only once, win or lose."
+ui2.bet.line_party,闘技場へようこそ！ 参加料は {fee}金。どの団を出す？\n出られるのは、どの団も一度きり。勝っても負けてもね。,"Welcome to the Arena! The entry fee is {fee} gold. Which company?\nEach company can enter just once, win or lose."
 ui2.bet.profile_head,団長のプロフィール,Captain profile
 ui2.bet.emblem,◆ 紋章,◆ Emblem
 ui2.bet.owner_name,◆ 団長名,◆ Captain name
@@ -44,14 +44,14 @@ ui2.bet.examples,ひとことの例（押すと入る）,Motto examples (tap to 
 ui2.bet.preview,◆ 相手からはこう見える,◆ How rivals see you
 ui2.bet.profile_note,試合に出たときの団長名とひとことが、その団に残る,The name and motto at entry stay with that company
 ui2.bet.profile_note2,あとで変えても、出場済みの団のひとことは変わらない,Later changes do not alter companies that already entered
-ui2.bet.mask_note,ふさわしくない言葉を書いた人は、闘技場から永久追放されることがある,"Those who write unsuitable words may be banned from the arena for good"
+ui2.bet.mask_note,ふさわしくない言葉を書いた人は、闘技場から永久追放されることがある,Anyone who writes unsuitable words may be banned from the Arena for good
 ui2.bet.cancel,やめる,Cancel
 ui2.bet.save,保存する,Save
 ui2.bet.team_detail,団の詳細,Company details
 ui2.bet.relics_had,◆ 持っていた備品,◆ Supplies carried
 ui2.bet.exp_record,◆ 遠征の記録,◆ Expedition record
 ui2.bet.fitting_note,金の縁のカードには仕込みが付いている（押すと仕込みの中身が出る）,Gold-edged cards have fittings (tap to see them)
-ui2.bet.rank_head,闘技場ランキング,Prize fight ranking
+ui2.bet.rank_head,闘技場ランキング,Arena ranking
 ui2.bet.this_week,今週,This week
 ui2.bet.last_week,先週,Last week
 ui2.bet.rank_note,1回の挑戦で稼いだ額の、いちばん良い記録で並ぶ。毎日 24時に更新,Ranked by the best earnings in a single challenge. Updated daily at 24:00
@@ -72,7 +72,7 @@ ui2.bet.pick_boon,ごほうびを1つ選べ,Choose one reward
 ui2.bet.boon_small,小強化,Minor boost
 ui2.bet.boon_medium,中強化,Major boost
 ui2.bet.boon_change,変化,Change
-ui2.bet.boon_only_this,この闘技場の挑戦のあいだだけ,Only during this prize fight
+ui2.bet.boon_only_this,この闘技場の挑戦のあいだだけ,Only during this Arena challenge
 ui2.bet.target,対象,Target
 ui2.bet.choose,これにする,Take this
 ui2.bet.stun_guard,起き上がり：次の自分のターンが終わるまで、気絶しない,Back on their feet: cannot be stunned until the end of their next turn
@@ -85,7 +85,7 @@ ui2.admin.upgrades,酒場の強化 {n}（Lv{lv}・{name}）,Tavern upgrades {n} 
 ui2.admin.win,勝ったことにする,Count as a win
 ui2.admin.lose,負けたことにする,Count as a loss
 ui2.admin.make_team,試し用の団を作る,Make a test company
-ui2.admin.reset_bet,闘技場の記録を消す,Clear prize fight data
+ui2.admin.reset_bet,闘技場の記録を消す,Clear Arena records
 ui2.tavern.gold,所持金 {n},Gold {n}
 ui2.tavern.fame,名声 {n},Renown {n}
 ui2.tavern.soon,準備中です。もう少し待っててね。,Not ready yet. Give us a little longer.
@@ -103,14 +103,14 @@ ui2.bet.owner_head,団長：{name},Captain: {name}
 ui2.bet.origin_of,出自：{name},Origin: {name}
 ui2.bet.finished_at,難しさ {n} で遠征を終えた,Finished an expedition at hardship {n}
 ui2.bet.finished_short,遠征を終えた難しさ　{n},Finished at hardship　{n}
-ui2.bet.result_none,闘技場：まだ出ていない,Prize fights: not entered yet
-ui2.bet.result_line,闘技場：{w}勝{l}敗・{gold}金,"Prize fights: {w}-{l}, {gold} gold"
-ui2.bet.detail_result_none,闘技場：まだ出ていない（出ると、そのときのひとことが残る）,Prize fights: not entered yet (the motto at entry will be kept)
+ui2.bet.result_none,闘技場：まだ出ていない,Arena: not entered yet
+ui2.bet.result_line,闘技場：{w}勝{l}敗・{gold}金,"Arena: {w}-{l}, {gold} gold"
+ui2.bet.detail_result_none,闘技場：まだ出ていない（出ると、そのときのひとことが残る）,Arena: not entered yet (the motto at entry will be kept)
 ui2.bet.no_team,遠征を終えた団がまだありません。遠征を終えると、ここに旗が並びます。,No company has finished an expedition yet. Finished companies appear here as banners.
 ui2.bet.gold_n,{n} 金,{n} gold
 ui2.bet.wins_losses,{w}勝{l}敗,{w}-{l}
 ui2.bet.count_chars,{n} / {max}文字,{n} / {max} chars
-ui2.bet.examples_list,負けたら一杯おごる。|初めての闘技場です。|盾は飾りじゃない。,Loser buys the next round.|My first prize fight.|Shields are not for show.
+ui2.bet.examples_list,負けたら一杯おごる。|初めての闘技場です。|盾は飾りじゃない。,Loser buys the next round.|My first time in the Arena.|Shields are not for show.
 ui2.bet.my_team,自分の団,Your company
 ui2.bet.relics,◆ 備品,◆ Supplies
 ui2.bet.boons_got,◆ この試合で得た強化,◆ Boosts gained here
@@ -130,15 +130,15 @@ ui2.bet.line_opp,帳簿をめくって…「{team}」なら{word}。配当は {p
 ui2.bet.word_weak,分がいい,in your favor
 ui2.bet.word_even,互角,an even match
 ui2.bet.word_strong,分が悪い,against you
-ui2.bet.line_boon_medium,{n}勝目、おめでとう！ ごほうびは「中強化」か「変化」から1つ。\n効くのはこの挑戦のあいだだけ。よく考えてね。,"Win number {n}, congratulations! Pick one Major boost or Change.\nIt lasts only for this prize fight, so choose well."
+ui2.bet.line_boon_medium,{n}勝目、おめでとう！ ごほうびは「中強化」か「変化」から1つ。\n効くのはこの挑戦のあいだだけ。よく考えてね。,"Win number {n}, congrats! Pick one reward: a Major boost or a Change.\nIt only lasts for this challenge, so think it over."
 ui2.bet.line_boon_small,{n}勝目！ ごほうびは「小強化」か「変化」から1つ選んでね。,Win number {n}! Pick one Minor boost or Change.
 ui2.bet.arena_head,試合場,Arena
 ui2.bet.arena_note,戦闘は、今の戦闘画面で仮の相手の団と戦います。,The fight uses the current battle screen against the mock company.
 ui2.bet.fight_now,試合を始める,Start the fight
-ui2.bet.result_head,闘技場の結果,Prize fight result
+ui2.bet.result_head,闘技場の結果,Arena results
 ui2.bet.result_body,{w}勝{l}敗。稼ぎは {gold}金。,"{w} wins, {l} losses. Earnings: {gold} gold."
 ui2.bet.result_back,酒場へ戻る,Back to the tavern
-ui2.bet.line_result_win,じゅ、12勝…！ 12勝する人たちなんて、わたし見たことないよ！ 今夜は団長さんのおごりね！,"Splendid! Twelve wins, a full card. Drinks are on you tonight."
+ui2.bet.line_result_win,じゅ、12勝…！ 12勝する人たちなんて、わたし見たことないよ！ 今夜は団長さんのおごりね！,"T-twelve wins...! I've never seen anyone win twelve! Drinks are on you tonight, Captain!"
 ui2.bet.line_result_end,おつかれさま。{w}勝{l}敗で、稼ぎは {gold}金 ね。,"Well fought. {w} wins, {l} losses, and {gold} gold earned."
 ui2.bet.line_won,勝ったね！ 配当の {pay}金 よ。,You won! Here is your {pay} gold payout.
 ui2.bet.line_lost,あら、負けちゃった。負けられるのは、あと {n}回 よ。,"Oh, a loss. You can lose only {n} more."
@@ -150,7 +150,7 @@ ui2.bet.default_hitokoto,よろしく。,Nice to meet you.
 ui2.bet.boon_none,（まだ無い）,(none yet)
 ui2.bet.left_n,あと {n}つ,{n} left
 ui2.bet.wake_guard,起き上がり,Recovering
-ui2.bet.wake_guard_tip,朦朧が解けたばかり。次の自分のターンが終わるまで、朦朧にならない（闘技場だけ）。,Just recovered from daze. Can't be dazed again until the end of its next turn (prize fights only).
+ui2.bet.wake_guard_tip,朦朧が解けたばかり。次の自分のターンが終わるまで、朦朧にならない（闘技場だけ）。,Just shook off the daze. Can't be dazed again until the end of its next turn (Arena only).
 ui2.bet.slightly_weak,やや格下,Slightly below
 ui2.bet.slightly_strong,やや格上,Slightly above
 ui2.bet.word_slightly_weak,やや分がいい,slightly in your favor
@@ -215,7 +215,7 @@ ui2.friend.foe_head,{owner}の団「{name}」,{owner}'s company “{name}”
 ui2.friend.replaced,この写しは古い版で作られたため、一部のカードが置き換わっています。,"This copy was made in an older version, so some cards have been replaced."
 ui2.friend.pick_mine,戦わせる自分の団,Your company for this match
 ui2.friend.fight,この団で戦う,Fight with this company
-ui2.friend.rules,決まりは闘技場と同じ（道具袋なし、{turns}ターンで決着しなければ挑んだ側の負け）。,"Same rules as prize fights (no pouch, challenger loses if undecided after {turns} turns)."
+ui2.friend.rules,決まりは闘技場と同じ（道具袋なし、{turns}ターンで決着しなければ挑んだ側の負け）。,Same rules as the Arena (no Pouch; challenger loses if undecided after {turns} turns).
 ui2.friend.close_hint,（どこかを押すと閉じる）,(tap anywhere to close)
 ui2.friend.line_won,友人の団に勝った！,You beat your friend's company!
 ui2.friend.line_lost,友人の団に負けた……,You lost to your friend's company...
@@ -227,7 +227,7 @@ ui2.friend.error.broken,コードが壊れているか、書き換えられて�
 ui2.friend.error.newer,新しい版で作られたコードです。ゲームを最新にしてから読み込んでください。,This code was made in a newer version. Update the game first.
 ui2.ghost.deck,山札,Deck
 ui2.ghost.discard,捨て札,Discard
-ui2.ghost.speed,相手の札の演出（闘技場・友人戦）,Opponent card animation (prize/friend matches)
+ui2.ghost.speed,相手の札の演出（闘技場・友人戦）,Opponent card animation (Arena / friend matches)
 ui2.ghost.speed.0,ふつう,Normal
 ui2.ghost.speed.1,速い,Fast
 ui2.ghost.speed.2,とても速い,Very fast
@@ -284,7 +284,7 @@ ui2.lounge.bet,闘技場で戦う,Fight in the Arena
 ui2.lounge.bet_about,参加料 {fee}金で団を出して、ほかの団と勝ち抜き戦。勝つほど配当が増える。どの団も出られるのは一度きり。,"Pay {fee} gold to enter a company and fight other companies in a row. The more you win, the bigger the payout. Each company may enter only once."
 ui2.lounge.friend_about,友人と団の写しを渡しあって戦う。同じ相手と何度でも。金も名声も動かない。,"Trade company codes with friends and fight them, as often as you like. No gold or renown."
 ui2.lounge.go,これにする,Choose
-ui2.lounge.line,ようこそ、闘技場の控え室へ！\n今日は闘技場で戦う？ それとも友人と腕試し？,Welcome to the back room!\nPrize fights today? Or a friendly bout?
+ui2.lounge.line,ようこそ、闘技場の控え室へ！\n今日は闘技場で戦う？ それとも友人と腕試し？,Welcome to the Arena back room!\nFighting in the Arena today? Or testing yourself against a friend?
 ui2.lounge.mine,自分の団,My companies
 ui2.lounge.mine_about,遠征を生きのびた団を見る。備品を3つ選んで共有コードを作り、友人に渡せる。,"See the companies that survived your expeditions. Pick 3 supplies to make a share code; give it to a friend and they can fight that company in a friend match."
 ui2.lounge.mine_line,団を選んで、持たせる備品を3つ選んでね。\n共有コードを押すとコピーされるから、友人に貼って渡して。,"Pick a company and 3 supplies to bring.\nPress the share code to copy it, then paste it to your friend."
@@ -297,10 +297,10 @@ ui2.lounge.copied,共有コードをコピーしたよ（{n}文字）。\n友人
 ui2.lounge.back,◀ 控え室へ,◀ Back room
 ui2.teams.sort_new,新しい順,Newest
 ui2.teams.sort_level,難しさ順,By hardship
-ui2.teams.sort_wins,闘技場の勝ち順,By prize-fight wins
+ui2.teams.sort_wins,闘技場の勝ち順,By Arena wins
 ui2.teams.count,成功した遠征 {n}件,Successful expeditions: {n}
 ui2.teams.level,難しさ {n},Hardship {n}
-ui2.teams.bet_head,闘技場,Prize fights
+ui2.teams.bet_head,闘技場,Arena
 ui2.teams.not_yet,まだ出ていない,Not entered yet
 ui2.teams.result,{w}勝{l}敗・{gold}金,{w}-{l} · {gold} gold
 ui2.teams.result_champion,{w}勝{l}敗・王者,{w}-{l} · Champion
@@ -344,9 +344,9 @@ crest.symbol.axe,斧,Axe
 crest.symbol.arrow,矢,Arrow
 ui2.bet.vs_team,対 {team},vs {team}
 ui2.teams.rename_tip,団の名前を変える,Rename this company
-ui2.teams.rename_locked,闘技場に出た団は、名前を変えられない,Companies that entered prize fights can't be renamed
+ui2.teams.rename_locked,闘技場に出た団は、名前を変えられない,Companies that fought in the Arena can't be renamed
 ui2.teams.rename_head,団の名前を変える,Rename company
-ui2.teams.rename_note,闘技場に出ると、もう変えられない,Can't be changed after entering prize fights
+ui2.teams.rename_note,闘技場に出ると、もう変えられない,Can't be changed once it fights in the Arena
 ui2.ghost.fit_draw,{name}の仕込み：次の番に{n}枚多く引く,"{name}'s fitting: draws {n} more next turn"
 ui2.ghost.fit_heal,{name}の仕込み：HP {n} 回復,"{name}'s fitting: heals {n} HP"
 ui2.ghost.supply,相手の備品「{supply_name}」,Their supply: {supply_name}
@@ -358,7 +358,7 @@ lotte.greet.lv1.0,"ひさしぶり、団長さん！\nまた、遠征に出る�
 lotte.greet.lv1.1,"……雨漏り、直してくれる気はある？\nないよね。知ってる。","...Any plans to fix the leaky roof?\nNo? Figured."
 lotte.greet.lv1.2,"いらっしゃい。お客は団長さんだけ。\n今日も、明日もたぶんね。","Welcome. You're my only customer.\nToday, and probably tomorrow too."
 lotte.greet.lv2.0,"おかえり、団長さん。\n椅子、ちゃんと4本脚になったでしょ？","Welcome back, Captain.\nThe chairs all have four legs now, see?"
-lotte.greet.lv2.1,町外れの闘技場、近ごろ人が増えたんだって。\n腕に覚えのある人たちが、勝手に賭けを始めちゃって。,I cleaned up the back yard.\nNow the tough types have started betting on fights out there.
+lotte.greet.lv2.1,町外れの闘技場、近ごろ人が増えたんだって。\n腕に覚えのある人たちが、勝手に賭けを始めちゃって。,I hear the Arena outside town has been getting crowded.\nThe tough types went and started betting on their own.
 lotte.greet.lv2.2,"今月も赤字ね。\n……顔に書いてあるよ。","In the red again this month.\n...It's written all over your face."
 lotte.greet.lv3.0,"おかえり！ 今日は満席だよ。\n団長さんの席は、取っといた。","Welcome back! We're full tonight.\nI saved your seat, Captain."
 lotte.greet.lv3.1,"掲示板に、変わった依頼が来てるの。\n……団長さんなら、って思って。","There's an odd request on the board.\n...I thought of you, Captain."
@@ -382,9 +382,9 @@ lotte.run.named,"「{called}」って呼ばれてるんだって？\nもう町�
 lotte.run.blow,"{who}の一撃、{amount}も出たんだって？\n{foe}も気の毒にね。","{who} hit for {amount} in one blow?\nPoor {foe}."
 lotte.run.veteran,"{name}は{n}戦もくぐり抜けたんだってね。\n頼もしい仲間だね。","{name} made it through {n} battles.\nThat's someone you can count on."
 lotte.run.long,"{h}時間も戦ってたの？\n帳簿をつけてたら、夜が明けちゃったよ。","You were out there for {h} hours?\nI was doing the books until dawn."
-lotte.news.bet,闘技場で、「{team}」は{wins}勝{losses}敗だったね。\n稼ぎの{gold}金、ちゃんと帳簿につけたよ。,"In the yard bouts, {team} went {wins}–{losses}.\nI logged the {gold} gold in the ledger."
+lotte.news.bet,闘技場で、「{team}」は{wins}勝{losses}敗だったね。\n稼ぎの{gold}金、ちゃんと帳簿につけたよ。,"In the Arena, {team} went {wins}–{losses}.\nI logged the {gold} gold you earned in the ledger."
 lotte.news.bet_zero,"「{team}」、今回は1つも勝てなかったね。\n……次は、きっと大丈夫。","{team} didn't win a single bout this time.\n...Next time will go better."
-lotte.news.bet_max,「{team}」、12勝！ 闘技場がひっくり返るかと思った。\n稼ぎは{gold}金。今夜は団長さんが主役だよ。,"{team} won 12! I thought the yard would collapse.\nYou earned {gold} gold. You're the star tonight, Captain."
+lotte.news.bet_max,「{team}」、12勝！ 闘技場がひっくり返るかと思った。\n稼ぎは{gold}金。今夜は団長さんが主役だよ。,"{team} won 12! I thought the Arena would flip over.\nYou earned {gold} gold. You're the star tonight, Captain."
 lotte.news.friend_won,"「{foe}」との友人戦、勝ったんだって？\n{turns}ターンで決めるなんて、やるね。","You beat {foe} in a friendly match?\nWrapping it up in {turns} turns, nice."
 lotte.news.friend_lost,"「{foe}」との友人戦、負けちゃったの？\n……次は勝てるよ。たぶんね。","You lost the friendly match to {foe}?\n...You'll win next time. Probably."
 lotte.talk.no_run,"最初の遠征、楽しみだね。\n準備ができたら、右のメニューからどうぞ。","Your first expedition... I'm excited.\nWhen you're ready, pick it from the menu on the right."
@@ -394,8 +394,8 @@ lotte.talk.clears,"決戦を越えたのは{n}回。\n酒場の柱に、印を�
 lotte.talk.best_difficulty,"決戦を越えたいちばん上の難しさは{level}だよね。\n……次は、もっと上？","The highest hardship you've beaten the final battle on is {level}, right?\n...Going higher next?"
 lotte.talk.fallen_total,"これまでに倒れた仲間は{n}人。\n……忘れないでいようね。","{n} companions have fallen so far.\n...Let's not forget them."
 lotte.talk.epithets,"二つ名、もう{n}個も見たよ。全部で{all}個あるんだって。\n残りも見てみたいな。","I've seen {n} epithets now. There are {all} in all.\nI'd love to see the rest."
-lotte.talk.bet_running,闘技場、いま{wins}勝{losses}敗。\nお客さん、次を待ってるよ。,The yard bouts stand at {wins}–{losses}.\nThe crowd's waiting for the next one.
-lotte.talk.bet_best,闘技場のいちばんの稼ぎは{gold}金。\nあれは盛り上がったなあ。,Your best haul from the yard bouts was {gold} gold.\nWhat a night that was.
+lotte.talk.bet_running,闘技場、いま{wins}勝{losses}敗。\nお客さん、次を待ってるよ。,Arena record: {wins}W {losses}L.\nThe crowd's waiting for the next one.
+lotte.talk.bet_best,闘技場のいちばんの稼ぎは{gold}金。\nあれは盛り上がったなあ。,Your best haul at the Arena was {gold} gold.\nWhat a night that was.
 lotte.talk.wallet,"金庫には{gold}金あるよ。\n使い道、考えといてね。","There's {gold} gold in the safe.\nThink about how to spend it."
 ui2.speaker.hans,ハンス,Hans
 hans.talk.drink,"おう、団長。ロッテが帳簿とにらめっこしてる間に、\n一杯どうだ。……ツケでいいぞ。","Hey, Captain. While Lotte's glaring at the ledger,\nhow about a drink? ...Put it on the tab."
@@ -405,15 +405,15 @@ hans.talk.fallen,"{name}のことは聞いた。\n……あいつの席、しば
 hans.talk.cleared,"{calamity}を退けたって？\n今夜の酒は、わしのおごりだ！","You drove off {calamity}?\nTonight's drinks are on me!"
 hans.talk.failed,"引き返すのも、腕のうちだ。\n生きてりゃ、また出られる。","Knowing when to turn back is a skill too.\nAs long as you're alive, you can go again."
 hans.talk.runs,"{n}回出ていって、{n}回ともこの店に帰ってきた。\n……それだけで、わしはうれしいよ。","You've headed out {n} times, and come back here every time.\n...That alone makes me glad."
-hans.talk.bet,町外れの闘技場か。ほどほどにな……と言いたいが、\n{gold}金も稼がれちゃ、何も言えんな。,"The yard bouts, eh? I'd tell you to go easy...\nbut with {gold} gold earned, what can I say."
+hans.talk.bet,町外れの闘技場か。ほどほどにな……と言いたいが、\n{gold}金も稼がれちゃ、何も言えんな。,"The Arena outside town, eh? I'd tell you to go easy...\nbut with {gold} gold earned, what can I say."
 hans.off.0,"おう、団長。ロッテなら今日は休みだ。\n帳簿は……まあ、明日でいいだろう。","Hey, Captain. Lotte's got the day off.\nThe ledger can... well, it can wait till tomorrow."
 hans.off.1,"今日はわしが店番だ。ロッテは買い出しでな。\n……注文を間違えても、怒らんでくれよ。","I'm minding the shop today. Lotte's out buying supplies.\n...Don't get mad if I mix up your order."
 hans.solo.ledger,"この帳簿、どこに何が書いてあるのか……。\nロッテがいないと、さっぱりだ。","This ledger... I can't tell what's written where.\nWithout Lotte, I'm lost."
 hans.solo.lotte,"ロッテは小さい頃から、この店の帳簿をつけててな。\nあの子がいなきゃ、とっくに潰れとるよ。","Lotte's been keeping this place's books since she was little.\nWithout her, we'd have gone under long ago."
 hans.solo.drink,"ロッテがいない間に、一杯どうだ。\n……ツケのことは、あの子には内緒だぞ。","How about a drink while Lotte's away?\n...Keep the tab a secret from her."
 ui2.lounge.post_team,掲示板に貼る,Post to Board
-ui2.lounge.post_tip,この団の写しをサーバーに上げます。ほかの団長の闘技場の相手として出るようになります,Uploads a copy of this company to the server. It will appear as an opponent in other captains' prize fights.
-ui2.lounge.posted,掲示板に貼ったよ！\nほかの団長さんの闘技場に、この団が出てくるようになるね。,Posted it on the board!\nNow this company can show up in other captains' prize fights.
+ui2.lounge.post_tip,この団の写しをサーバーに上げます。ほかの団長の闘技場の相手として出るようになります,Uploads a copy of this company to the server. It will appear as an opponent in other captains' Arenas.
+ui2.lounge.posted,掲示板に貼ったよ！\nほかの団長さんの闘技場に、この団が出てくるようになるね。,Posted it on the board!\nNow this company can show up in other captains' Arenas.
 ui2.lounge.post_failed,ごめん、貼れなかった……（{why}）,"Sorry, I couldn't post it... ({why})"
 ui2.net.error.off,サーバーを使わない設定です,The server is turned off
 ui2.net.error.network,サーバーにつながりません,Can't reach the server
@@ -427,14 +427,14 @@ ui2.friend.sample.alpha_ghost,"αテストの亡霊",Ghost of the Alpha Test
 ui2.friend.sample.alpha_ghost_owner,"αテストの亡霊",Ghost of the Alpha Test
 ui2.friend.sample.alpha_ghost_hitokoto,"めちゃ無理して踏破しました",Cleared it by pushing way too hard
 ui2.lounge.bet_mult,"試合では、どちらの団も HP {hp}倍・装甲 {armor}倍で計算します","In matches, both companies fight with HP ×{hp} and Armor ×{armor}"
-ui2.lounge.friend_mult,相手の団は HP {foe_hp}倍・装甲 {foe_armor}倍で計算します,"The opponent fights with HP ×{foe_hp} and Armor ×{foe_armor}"
+ui2.lounge.friend_mult,相手の団は HP {foe_hp}倍・装甲 {foe_armor}倍で計算します,The opponent's company fights with HP ×{foe_hp} and Armor ×{foe_armor}
 ui2.origin.hardship_rules,内容を見る,See rules
 ui2.origin.hardship_rules_tip,この難しさで足される決まりと、それまでに足された決まり（すべて効く）を見る,See the rule added at this hardship and all earlier rules (they all apply)
 ui2.net.checking,サーバー：確かめています…,Server: checking…
 ui2.net.status_ok,● サーバー：つながっています,● Server: connected
 ui2.net.status_ng,● サーバー：つながっていません,● Server: not connected
 ui2.net.status_off,サーバー：使わない設定,Server: off
-ui2.net.status_tip,ランキングと、闘技場の相手（ほかの人の団）はこのサーバーから取り寄せる：{url},Rankings and prize-fight opponents (other players' companies) come from this server: {url}
+ui2.net.status_tip,ランキングと、闘技場の相手（ほかの人の団）はこのサーバーから取り寄せる：{url},Rankings and Arena opponents (other players' companies) come from this server: {url}
 ui2.bonus.all,全能力 +{n}%,All stats +{n}%
 ui2.bonus.some,能力 +{n}%,Stats up to +{n}%
 ui2.bonus.level,難しさ {n},Hardship {n}
@@ -532,8 +532,8 @@ ui2.upgrade.short,お金が足りないよ〜,Not enough gold~
 ui2.upgrade.done_vault,金庫が大きくなった！ これで安心だね,The vault got bigger! What a relief.
 ui2.upgrade.done_room,待機所に寝床が増えたよ！,More beds in the waiting room!
 ui2.admin.recruit_sim,勧誘1万回,Recruit ×10000
-ui2.tavern.arrival,laugh|団長さん、ひさしぶりー！ 会えてうれしいよー！／surprised|え？ だれだって？ わすれちゃったのー？／pout|まあ、会ったのずっと昔だもんね〜。しょうがないかー。／wink|酒場のアイドル、ロッテだよ〜！ 思い出した？／normal|それはさておき。いま、あちこちで変なことが続いてて、\n依頼がたくさん来てるんだよ。／wink|うけるよね？ うけるよね？\n依頼を受けてね！,"Captain! It's been forever! I'm so glad to see you!／Perfect timing. Strange things have been happening everywhere lately.\nBeasts and orcs coming down from the mountains, more bandits...／So we've got tons of requests coming in.\nYou'd make good money, Captain!／Go on, press ""Head out""."
-ui2.origin.arrival,smile|団長さんと、一緒に行きたいって人たち、ちゃんといるよ。／smile|最初は、いちばん上の「生き残り」で、難しさ0がおすすめ。,"There are people who want to go with you, you know.／They're all regulars here.\nNot very skilled yet, but they're good folks.／Pick the comrades you like, and off you go! Make sure you come back."
+ui2.tavern.arrival,laugh|団長さん、ひさしぶりー！ 会えてうれしいよー！／surprised|え？ だれだって？ わすれちゃったのー？／pout|まあ、会ったのずっと昔だもんね〜。しょうがないかー。／wink|酒場のアイドル、ロッテだよ〜！ 思い出した？／normal|それはさておき。いま、あちこちで変なことが続いてて、\n依頼がたくさん来てるんだよ。／wink|うけるよね？ うけるよね？\n依頼を受けてね！,"laugh|Captain, long time no see! I'm so glad to see you!／surprised|Huh? Who am I? You forgot?／pout|Well, it was ages ago~. Can't be helped.／wink|It's Lotte, the tavern's idol~! Remember now?／normal|Anyway. Weird things keep happening all over,\nso tons of requests are coming in.／wink|Get it? Get it?\nGo take a request!"
+ui2.origin.arrival,smile|団長さんと、一緒に行きたいって人たち、ちゃんといるよ。／smile|最初は、いちばん上の「生き残り」で、難しさ0がおすすめ。,"smile|There are people who want to go with you, Captain. Really.／smile|For your first time, I'd pick ""Survivors"" at the top, on Hardship 0."
 ui2.lord.armor_weight,"{w}鎧・","{w} armor · "
 ui2.friend.sample.gido,"ギードの毒矢隊",Gido's Venom Archers
 ui2.friend.sample.gido_owner,"ギード",Gido

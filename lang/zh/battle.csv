@@ -1160,3 +1160,42 @@ popup.merc_traits,素质
 popup.merc_perks,特性
 popup.merc_cards,卡牌（{n}张）
 battle.replay.restoring,正在恢复上次的进度……
+battle.formation.need_hand.plural,阵形：再{v1}人，手牌+1
+battle.formation.line_next.plural,阵形{count}：{formation_text}（再{v3}人，能量+1）
+battle.log.fence_rebuilt.plural,栅栏险些倒塌，但又撑住了（HP {fence}，还剩{fence2}次）。
+battle.ui.end_turn_ask.plural,还能行动（能量{energy}，可出的牌{playable}张）。\n结束回合吗？
+battle.calc.cracked.plural,开裂（本场战斗被攻击{gear_stat}次）
+battle.calc.status_kinds.plural,{shown_name}（{sorts}种状态）
+battle.calc.empty_slots.plural,{empty_slots}个空位
+battle.calc.per_weak.plural,{shown_name}（[虚弱]敌人{weak_count}名）
+battle.trick.times_left.plural,还剩{trick_count}次
+battle.result.more_in_log.plural,\n（战斗记录中还有{v1}行）
+battle.ui.deck_title.plural,牌组（{_deck_size}张）
+battle.ui.pile_head.plural,{title}  {size}张
+battle.fence.rebuild_text.plural,被破坏时以一半HP重建，还可{fence}次
+battle.calc.per_attack.plural,{shown_name}（已打出{n}次攻击）
+battle.log.traps_reset.plural,{display_name}重新布置了{n}个陷阱
+battle.after.teacher.plural,{item_name}：{size}名★1/★2佣兵战功+{gear_stat}
+popup.upgrades,永久强化
+battle.msg.siege_empty.plural,{engine}弹药耗尽。还需{n}回合。
+battle.siege.wait.plural,{n}回合后
+battle.siege.wait_line.plural,弹药耗尽。{n}回合后自动装填（“再装一发”或“快速装填”可立即装填）
+cv.zone.intents,{name}的预告（将用的牌）
+cv.zone.incoming,{name}将受到的攻击
+battle.ui.foe_supplies,对方的备品
+popup.fitting_head,改装「{name}」
+battle.msg.target_hidden_hover,对方藏起来了，无法指定为目标。
+battle.fc.why_head,此次攻击的明细
+battle.fc.why_total,＝ {n} 伤害
+battle.fc.why_hits,＝ {list}（{count}次）
+battle.fc.why_block_mult,破盾：对格挡 ×{x}
+battle.fc.why_armor_mult,破甲：对护甲 ×{x}
+battle.fc.why_split,命中情况：
+battle.fc.why_block,格挡 {from} → −{n}
+battle.fc.why_armor,护甲 {from} → −{n}
+battle.fc.why_hp,HP {from} → −{n}
+battle.msg.guard_cleanse,{display_name}一边防守一边排出了{n}层毒
+battle.log.gear_poison_cut,{name}的毒减少了{n}（{item}）
+battle.intent.cut_by_target,被瞄准佣兵的防御使其 {was} → {now}（坚守、重装、装备等可减少）
+battle.ui.tap_close,点击任意处关闭
+battle.log.keg_ignite,{name}的火药桶着火了！

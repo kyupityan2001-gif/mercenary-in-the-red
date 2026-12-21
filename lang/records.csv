@@ -312,7 +312,7 @@ records.notables_back,"傷の癒えた者が、また酒場に顔を出すよう
 records_screen.none_yet,"まだ無い","None yet"
 records_screen.fastest,"　　最速のクリア: {time}","    Fastest clear: {time}"
 records_screen.stats,"挑戦 {runs} 回　　クリア {clears} 回　　クリアした難しさの最高: {best}\n災いごとのクリア: {per_calamity}\n{world}","Ventures {runs}    Clears {clears}    Highest Hardship cleared: {best}\nClears by Calamity: {per_calamity}\n{world}"
-records_screen.sep.wide,"　","  "
+records_screen.sep.wide,　,  
 records_screen.unknown,"？？？","???"
 records_screen.world_full,"すべての勢力と災いが現れている。","Every faction and Calamity has appeared."
 records_screen.world_next,"最初の中ボスを倒した挑戦を終えると、世界が広がる。","Finish a venture that beat the Vanguard to widen the world."
@@ -389,7 +389,7 @@ run_end.no_fallen,"戦死者はいない","No one fell"
 run_end.fell_where,"{land}・旅に出て {day}日目・","{land} · day {day} · "
 run_end.sep.dot,"・"," · "
 run_end.fell_line,"{where}{battle}戦目{slayer}","{where}battle {battle}{slayer}"
-run_end.sep.wide,"　","  "
+run_end.sep.wide,　,  
 run_end.end_land,"{land}で戦死（旅に出て {day}日目、{battle}戦目）","Fell at {land} (day {day} of the journey, battle {battle})"
 run_end.end_place,"{place}（{battle}戦目）で戦死","Fell at {place} (battle {battle})"
 run_end.journey,"団の歩み","The Company's Journey"

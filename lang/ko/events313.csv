@@ -16,19 +16,19 @@ event.ev_farm_welcome.choices.0.name,죽을 얻어먹는다
 event.ev_farm_welcome.choices.1.name,닭을 잡는다
 event.ev_farm_welcome.choices.2.name,헛간의 낡은 상자를 연다
 event.ev_golden_idol.name,제단의 황금상
-event.ev_golden_idol.text,무너져 가는 사당 안쪽에 손바닥만 한 황금상이 앉아 있었다.\n받침대 주변의 돌만 묘하게 새것이다. 천장에서 모래가 흘러내리고 있다.
+event.ev_golden_idol.text,무너져 가는 사당 안쪽에 손바닥만 한 황금상이 앉아 있었다.\n천장에서 모래가 흘러내린다.
 event.ev_golden_idol.choices.0.name,집어 들고 달린다
 event.ev_golden_idol.choices.1.name,집어 들고 받아낸다
 event.ev_golden_idol.choices.2.name,집어 들고 방패로 버틴다
 event.ev_too_good.name,너무 달콤한 이야기
-event.ev_too_good.text,"차림새 좋은 남자가 길가에서 돈주머니를 흔들어 보였다.\n""아무것도 묻지 말고 받아 주기만 하면 된다. 간단한 얘기다.""\n나무 그늘에서 누군가 웃은 것 같다."
+event.ev_too_good.text,"옷차림 좋은 사내가 돈주머니를 흔들어 보였다.\n""아무것도 묻지 말고 받아 주면 돼.""\n나무 그늘에서 누군가 웃은 것 같다."
 event.ev_too_good.choices.0.name,제안에 응한다
 event.ev_mushrooms.name,버섯 군락
-event.ev_mushrooms.text,숲의 움푹한 땅에 본 적 없는 색의 버섯이 무리 지어 있다. 배는 고프다.\n덤불 속에서 무언가가 이쪽을 보고 있다. 버섯을 지키는 건 저놈들인 모양이다.
+event.ev_mushrooms.text,숲속 움푹한 곳에 처음 보는 색의 버섯이 무리 지어 있다.\n덤불 안쪽에서 버섯을 지키는 무언가가 이쪽을 보고 있다.
 event.ev_mushrooms.choices.0.name,먹는다
 event.ev_mushrooms.choices.1.name,지키는 짐승과 싸운다
 event.ev_volunteers.name,신병 지원
-event.ev_volunteers.text,"마을 젊은이 셋이 광장에 나란히 서서 기다리고 있었다. 괭이와 몽둥이와 근거 없는 자신감을 갖고 있다.\n""데려가 줘. 여기 있어도 겨울을 못 넘긴다."""
+event.ev_volunteers.text,"마을 젊은이 셋이 괭이와 몽둥이를 들고 기다리고 있었다.\n""데려가 줘. 여기 있어 봤자 겨울을 못 넘겨."""
 event.ev_volunteers.choices.0.name,{vol1}을(를) 맞이한다
 event.ev_volunteers.choices.1.name,{vol2}을(를) 맞이한다
 event.ev_volunteers.choices.2.name,{vol3}을(를) 맞이한다
@@ -46,10 +46,10 @@ event.ev_blood_changer.choices.0.name,골드로 바꾼다
 event.ev_blood_changer.choices.1.name,물건으로 바꾼다
 event.ev_blood_changer.choices.2.name,기술로 바꾼다
 event.ev_old_beggar.name,구걸하는 노병
-event.ev_old_beggar.text,"눈이 남은 길가에서 외다리 노병이 투구를 거꾸로 내밀고 있었다.\n""옛날엔 당신들과 같은 일을 했다. 푼돈을 주면 필요 없는 걸 거둬 주지. 짐은 가벼운 게 좋다."""
+event.ev_old_beggar.text,"눈 덮인 길가에서 외다리 노병이 투구를 거꾸로 내밀고 있었다.\n""푼돈이라도 주면 필요 없는 걸 맡아 주지."""
 event.ev_old_beggar.choices.0.name,골드를 건넨다
 event.ev_fallen_merchant.name,쓰러진 상인
-event.ev_fallen_merchant.text,"눈길에 상인이 쓰러져 있었다. 당나귀 쪽이 아직 기운이 있다.\n""살려 주면 짐 중에서 하나 넘기지……""\n짐은 하나라고 할 것 없이 무거워 보인다."
+event.ev_fallen_merchant.text,"눈길에 상인이 쓰러져 있었다.\n""도와주면 짐 중에서 하나 넘기지……"""
 event.ev_fallen_merchant.choices.0.name,골드를 건네고 돕는다
 event.ev_fallen_merchant.choices.1.name,짐을 빼앗는다
 event.ev_masked_bandits.name,복면 도적
@@ -57,7 +57,7 @@ event.ev_masked_bandits.text,"붉은 복면을 쓴 녀석들이 길을 막았다
 event.ev_masked_bandits.choices.0.name,절반을 낸다
 event.ev_masked_bandits.choices.1.name,싸운다
 event.ev_arena.name,투기장 연승전
-event.ev_arena.text,"겨울 마을 변두리에서 내기 시합 투기장이 손님을 모으고 있었다.\n""한 명 내보내라. 이기면 골드, 계속 이기면 물건. 져도 죽지는 않는다. 대개는."""
+event.ev_arena.text,"마을 외곽의 투기장이 내기 시합 손님을 모으고 있었다.\n""한 명 내보내라. 이기면 돈, 계속 이기면 물건이다."""
 event.ev_arena.choices.0.name,1전만 나간다
 event.ev_arena.choices.1.name,연승전 2전째에 도전한다
 event.ev_lord_library.name,영주의 서고
@@ -91,7 +91,7 @@ event.ev_curse_tattoo.name,주술사의 문신
 event.ev_curse_tattoo.text,"모피 천막에서 늙은 주술사가 뼈바늘을 불에 쬐고 있었다.\n""팔을 내밀어. 강하게 해 주지. 대신 살갗 아래에 한 마리 살게 하는 거지만."""
 event.ev_curse_tattoo.choices.0.name,팔을 내민다
 event.ev_dead_sword.name,죽은 자의 검
-event.ev_dead_sword.text,눈에 묻힌 유해의 가슴에 검 한 자루가 꽂혀 있었다. 아무도 뽑지 않은 이유는 가까이 가면 안다.\n칼날 위에서 서리가 사람 목소리처럼 울리고 있다.
+event.ev_dead_sword.text,눈에 묻힌 시신의 가슴에 검 한 자루가 꽂혀 있었다.\n칼날 위에서 서리가 사람 목소리처럼 울고 있다.
 event.ev_dead_sword.choices.0.name,검을 뽑는다
 event.ev_fort_forge.name,버려진 요새의 대장간
 event.ev_fort_forge.text,버려진 요새 안쪽에 아직 쓸 수 있는 화로가 있었다. 장작도 쇠도 남아 있다.\n무거운 갑옷을 두드리려면 시간이 걸린다. 그동안 아무도 잠들 수 없다.
@@ -105,7 +105,7 @@ event.ev_snow_march.name,설중 행군
 event.ev_snow_march.text,고개 너머에 사냥꾼의 숨겨진 오두막이 있다. 좋은 물건이 남아 있다고 한다.\n눈보라는 사흘째 그치지 않는다. 모두 밧줄로 이어서 가는 수밖에 없다.
 event.ev_snow_march.choices.0.name,고개를 넘는다
 event.ev_frozen_corpse.name,얼어붙은 시체의 장비
-event.ev_frozen_corpse.text,눈 더미에서 기사의 팔이 삐져나와 있었다. 갑옷은 이름난 공방의 물건이다.\n고정쇠는 얼어붙어 있다. 벗기려면 맨손으로 하는 수밖에 없다.
+event.ev_frozen_corpse.text,눈더미에서 이름난 공방의 갑옷을 입은 기사의 팔이 삐져나와 있었다.\n고정쇠는 얼어붙어 있다. 벗기려면 맨손으로 하는 수밖에 없다.
 event.ev_frozen_corpse.choices.0.name,맨손으로 벗긴다(손가락이 언다)
 event.ev_frozen_corpse.choices.1.name,맨손으로 벗긴다(마음이 가라앉는다)
 event.ev_fall.name,벼랑에서 떨어진다
@@ -120,13 +120,13 @@ event.ev_blood_drinkers.name,피를 마시는 자들
 event.ev_blood_drinkers.text,"불빛 없는 저택 앞에 창백한 자들이 잔을 들고 늘어서 있었다.\n""동료로 받아 주지. 검을 휘두를 때마다 갈증이 가신다. 조금 마르긴 하지만."""
 event.ev_blood_drinkers.choices.0.name,잔을 받는다
 event.ev_ghost_council.name,망령의 회합
-event.ev_ghost_council.text,"안개 속 돌 고리에 옅은 사람 그림자가 앉아 있다. 옛날 이 근방에서 생을 마친 용병들이라고 한다.\n""절반을 내놔. 대신 우리의 도망치는 법을 가르쳐 주지."""
+event.ev_ghost_council.text,"안개 속 돌 고리에, 옛날 이곳에서 죽은 용병들의 그림자가 앉아 있다.\n“절반을 내놔. 대신, 우리가 도망치던 법을 가르쳐 주지.”"
 event.ev_ghost_council.choices.0.name,절반을 내놓는다
 event.ev_stone_face.name,눈에 묻힌 돌 얼굴
-event.ev_stone_face.text,"눈에서 거대한 돌 얼굴이 솟아 있었다. 입 안쪽은 어둡고, 따뜻한 바람이 불어온다.\n저 안에서 하룻밤 잔 자는 상처가 사라지고 조금 줄어들어서 나온다고 한다."
+event.ev_stone_face.text,"눈 속에서 거대한 돌 얼굴이 솟아 있었다. 입 안쪽에서 따뜻한 바람이 불어온다.\n안에서 잠든 자는 상처가 사라지고, 조금 줄어든 채 나온다고 한다."
 event.ev_stone_face.choices.0.name,입속에서 잔다
 event.ev_red_mask_tomb.name,붉은 복면의 무덤
-event.ev_red_mask_tomb.text,"돌 묘소의 관 위에 붉은 복면이 하나 놓여 있었다. 본 적 있는 색이다.\n묘지기가 말한다. ""복면 두목이 잠들어 있다. 복면을 가진 자에게는 몫을 돌려준다더군."""
+event.ev_red_mask_tomb.text,"돌 묘소의 관 위에, 붉은 복면이 하나 놓여 있었다.\n묘지기가 말한다. “복면을 가진 자에게는, 두목이 몫을 돌려준다더군.”"
 event.ev_red_mask_tomb.choices.0.name,복면을 보여 준다
 event.ev_red_mask_tomb.choices.1.name,골드를 두고 복면을 가져간다
 event.ev_idol_priest.name,상을 원하는 사제
@@ -158,7 +158,7 @@ event.shrine_letter.name,전우에게 남긴 편지
 event.shrine_letter.text,갈림길의 작은 사당에 접은 편지가 끼워져 있었다. 돌이 눌러 놓여 있다.\n전에 이 길을 지나간 어느 용병단 누군가의 글씨다.
 event.shrine_letter.choices.0.name,편지를 받는다
 event.shrine_gold.name,길가의 황금 사당
-event.shrine_gold.text,길가 작은 사당의 상에 금박이 붙어 있었다.\n지나가던 사람들이 조금씩 붙이고 간 모양이다. 떼는 사람이 없는 이유는 모른다.
+event.shrine_gold.text,"길가 작은 사당의 상에, 지나가던 이들이 붙인 금박이 빛나고 있다."
 event.shrine_gold.choices.0.name,기도한다
 event.shrine_gold.choices.1.name,부순다
 e313.fx.junk,"{who}의 카드에 ""{card}""({text})이(가) 계속 들어간다"
@@ -183,7 +183,7 @@ e313.fx.armor_full,{who}의 장갑이 최대치
 e313.fx.fit_random,용병단의 무작위 카드 {n}장에 {grade} 개조
 e313.fx.fit_card,"""{card}""에 {grade} 개조"
 e313.fx.remove,"""{card}""을(를) 깎는다"
-e313.fx.transform,"""{card}""을(를) 같은 길의 무작위 카드로 바꾼다"
+e313.fx.transform,“{card}”을(를) 같은 길의 카드 3장 중 하나로 바꾼다
 e313.fx.copy,"""{card}""을(를) 복제한다(개조는 붙지 않는다)"
 e313.fx.innate,"""{card}""을(를) 【천부】로 만든다(전투 첫 손패에 반드시 온다)"
 e313.fx.offer_junk,"""{card}""을(를) 바친다(사라질 뿐)"
@@ -289,7 +289,7 @@ item.wp_rust_dagger.name,피녹 단도
 item.wp_rust_dagger.line_text,"주인이 적의 숨통을 끊을 때마다 이 무기의 피해 ＋1(도전 동안, 상한 없음)"
 item.wp_rust_dagger.flavor,갈아도 녹은 떨어지지 않는다. 피를 마실 때마다 날카로워진다.
 e313.fx.remove_any,카드를 1장 골라 깎는다
-e313.fx.transform_any,카드를 1장 골라 같은 길의 무작위 카드로 바꾼다
+e313.fx.transform_any,"카드 1장을 골라, 같은 길의 3장 중 고른 카드로 바꾼다"
 e313.fx.copy_any,카드를 1장 골라 복제한다(개조는 붙지 않는다)
 e313.fx.innate_any,카드를 1장 골라 【천부】로 만든다(전투 첫 손패에 반드시 온다)
 e313.fx.fit_card_any,고른 카드 1장에 {grade} 개조
@@ -299,3 +299,27 @@ e313.fx.learn_any,{who}이(가) 제시되는 길의 카드 중 1장을 익힌다
 e313.word.chosen_card,고른 카드
 e313.fx.parasite,"""기생""을 없애면 주인의 최대 HP −{n}%"
 e313.note.scav_safe,순찰은 아직 돌아오지 않는다.
+event.ev_lost_hunter.name,길 잃은 사냥꾼
+event.ev_lost_hunter.text,"숲 가장자리에서, 활을 멘 남자가 모닥불을 끄고 있었다.\n“사냥감을 쫓다가 돌아갈 길을 잃었어. 이름은 {recruit}. 솜씨라면 빌려줄 수 있지.”"
+event.ev_lost_hunter.choices.0.name,{recruit} 영입
+event.ev_lost_hunter.choices.1.name,길을 알려 준다
+event.ev_debtor.name,쫓기는 남자
+event.ev_debtor.text,숨이 찬 남자가 짐수레 뒤로 굴러 들어왔다.\n“빚쟁이들이야. 숨겨 주면 어디든 따라가겠어. 이름은 {recruit}.”
+event.ev_debtor.choices.0.name,빚을 대신 갚고 동료로 삼는다
+event.ev_debtor.choices.1.name,빚쟁이에게 넘긴다
+event.ev_disbanded.name,해산한 용병단
+event.ev_disbanded.text,"주점 구석에서, 깃발을 접어 둔 남자가 혼자 마시고 있었다.\n“단장이 죽고, 용병단은 흩어졌지. 이름은 {recruit}. 다음 깃발을 찾고 있어.”"
+event.ev_disbanded.choices.0.name,{recruit} 영입
+event.ev_disbanded.choices.1.name,술을 사 주고 이야기를 듣는다
+event.ev_village_guard.name,불탄 마을의 파수꾼
+event.ev_village_guard.text,"불타 무너진 마을 울타리 옆에, 젊은 파수꾼이 창을 쥐고 서 있었다.\n“지킬 것은 이제 없어. {recruit}을(를) 데려가 줘.”"
+event.ev_village_guard.choices.0.name,{recruit} 영입
+event.ev_village_guard.choices.1.name,먹을 것을 나눠 준다
+event.ev_old_veteran.name,은퇴한 노병
+event.ev_old_veteran.text,"가도변 오두막에서 백발의 남자가 나왔다.\n“한 번만 더, 전장의 냄새를 맡고 싶군. 이름은 {recruit}. 짐은 되지 않겠다.”"
+event.ev_old_veteran.choices.0.name,{recruit} 영입
+event.ev_old_veteran.choices.1.name,옛 전쟁 이야기를 듣는다
+event.ev_captive_merc.name,묶인 용병
+event.ev_captive_merc.text,"산적이 버린 짐수레에, 밧줄에 묶인 용병이 굴러다니고 있었다.\n“풀어 주면, 은혜는 칼로 갚지. 이름은 {recruit}.”"
+event.ev_captive_merc.choices.0.name,밧줄을 풀어 준다
+event.ev_captive_merc.choices.1.name,현상범으로 마을에 넘긴다

@@ -92,3 +92,5 @@ remake.codex.combo_cards,搭配卡牌（与其他职系・道路搭配）
 remake.codex.rare_cards,稀有（偶尔出现）
 card.shc_back.name,托付后背
 card.shc_knock.name,击溃
+remake.line.break_draw.plural,打破格挡：抽{n}张
+remake.line.combo2_draw.plural,[{who}连携]：抽{n}张

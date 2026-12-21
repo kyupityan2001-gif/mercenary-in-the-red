@@ -479,9 +479,26 @@ static func can_enter(team_view: Dictionary) -> String:
 	# ベータ版は、一度挑んだ団でも何度でも挑める
 	if team_view.get("entered", false) and cfg("one_entry_per_team", true) and not Net.is_beta():
 		return "used"
+	# 全く同じ顔ぶれ（傭兵・カード・装備・仕込み）と備品の団は、2回は挑めない（写しや引き継ぎで増やしても同じ）
+	if fingerprint(team_view) in Array(data.get("used_prints", [])):
+		return "same"
 	if wallet() < int(cfg("entry_fee", 100)):
 		return "gold"
 	return ""
+
+
+# 団の中身の指紋：名前や順番ではなく、傭兵ごとの中身（職・★・カード・装備・仕込み）と備品で決める
+static func fingerprint(team_view: Dictionary) -> String:
+	var members: Array = []
+	for member in team_view.get("members", []):
+		var one: Dictionary = (member as Dictionary).duplicate(true) if member is Dictionary else {}
+		for skip in ["name", "hp", "lost", "armor", "id", "n", "merit", "epithet", "epithets", "kills", "deeds"]:
+			one.erase(skip)
+		members.append(var_to_str(one))
+	members.sort()
+	var supplies: Array = (Array(team_view.get("relics", [])) + Array(team_view.get("supplies", []))).map(func(id): return str(id))
+	supplies.sort()
+	return str(hash(var_to_str([members, supplies])))
 
 
 # 参加する。参加料を払い、団長名とひとことをその団に残す。
@@ -489,6 +506,9 @@ static func enter(team_view: Dictionary, relics: Array) -> bool:
 	if can_enter(team_view) != "":
 		return false
 	data["wallet"] = wallet() - int(cfg("entry_fee", 100))
+	var prints: Array = Array(data.get("used_prints", []))
+	prints.append(fingerprint(team_view))
+	data["used_prints"] = prints
 	var prof:= profile()
 	var net_id:= String(data["teams"].get(team_view["id"], {}).get("net_id", ""))
 	data["teams"][team_view["id"]] = { "net_id": net_id, "entered": true, "name": team_view["name"], "owner": prof["owner"], "hitokoto": prof["hitokoto"],
@@ -519,6 +539,9 @@ static func _net_enter(team_view: Dictionary) -> void:
 	if String(state.get("net_id", "")) != "":
 		sent["id"] = state["net_id"]
 	var started:= await Net.bet_start(sent, profile())
+	if started["ok"] and int(started.get("challenger_no", 0)) > 0 and not data.has("challenger_no"):
+		data["challenger_no"] = int(started["challenger_no"])
+		save()
 	if started["ok"] and in_run() and String(run().get("team", "")) == local_id:
 		run()["net"] = { "run_id": started["run_id"], "seed": started["seed"] }
 		save()

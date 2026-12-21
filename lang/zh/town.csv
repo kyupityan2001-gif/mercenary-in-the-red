@@ -148,16 +148,16 @@ run.expense_kinds.gear_gamble,赌徒的短剑
 run.expense_kinds.other,其他
 run.difficulty_rules.0,标准
 run.difficulty_rules.1,日薪增加 15%。敌人的 HP・攻击・护甲・格挡增加 10%
-run.difficulty_rules.2,敌人的 HP 增加 5%。野营和城镇的雇用候选为 2人
+run.difficulty_rules.2,出发时最多只能带2人（选择留下的1人）。城镇的雇佣候选减少1人（2人）
 run.difficulty_rules.3,雇用费和城镇的治疗费增加 25%
 run.difficulty_rules.4,精英的冠多 1个
 run.difficulty_rules.5,敌人的攻击增加 5%。首领的手下，也会成为带 1个冠的精英
 run.difficulty_rules.6,休息地「休息」的回复减半
-run.difficulty_rules.7,战斗开始时，牌库加入 1张疲劳
+run.difficulty_rules.7,休息地「休息」的回复减半。选卡时的选项减少1个（系统之间组合的卡牌不减少）
 run.difficulty_rules.8,首领头目的 HP 多 25%，HP 低于一半时会发怒（攻击 ＋20%）
 run.difficulty_rules.9,最初持有金币为 0
 run.difficulty_rules.10,荒芜边境: 敌人的 HP 再增加 10%，攻击再增加 5%（合计 HP ＋25%・攻击 ＋20%）。所有地图的先锋和中首领，都带 1个冠
-run.difficulty_rules.11,野营和城镇的雇用候选为 1人
+run.difficulty_rules.11,城镇的雇佣候选仅1人
 run.difficulty_rules.12,危险度 2 的战斗中，大约每 5次也会出现 1次精英（第1张地图的第 4层之前没有）
 run.difficulty_rules.13,日薪再增加 10%（合计 ＋25%）。欠债上限为 4分之3
 run.difficulty_rules.14,敌人不容易掉落物品（掉落率的起始值降低 1成5）
@@ -166,7 +166,7 @@ map_screen.early_grace,前期宽限: 不会出现精英・增加的敌人
 run.difficulty_rules.16,危险度 3 的战斗中，出现 2个精英
 run.difficulty_rules.17,城镇的物品贵 10%
 run.difficulty_rules.18,休息地可选的项目少 1个（「休息」以外的 1个，随机不出现）
-run.difficulty_rules.19,战斗开始时的疲劳为 2张
+run.difficulty_rules.19,战斗开始时疲劳4张。城镇里只有铁匠铺或修炼场其中之一
 run.difficulty_rules.20,众神的试炼: 敌人的 HP 再增加 10%，攻击再增加 10%（合计 HP ＋35%・攻击 ＋30%）。首领 HP 多 10%，决战的头目带 1个冠
 run.difficulty_milestone,从这里开始，明显变难
 run.party_grows,（之后可以增加）
@@ -272,7 +272,7 @@ rest.line.rest,全员回复 {percent}%／1人回复 {one}%
 rest.line.train,1人战功 ＋{amount}
 rest.line.prune,移除 1人持有牌中的 1张
 rest.line.talk,消除 1人的坏素质
-rest.line.forage,2个药草或毛皮
+rest.line.forage,草药和毛皮各1个
 rest.line.mend,把 1件普通或良品装备变为上等
 rest.line.bones,1个骷髅回复 50% HP
 rest.detail.rest,全员休息: 全员回复最大 HP 的 {percent}%。\n精心照料 1人: 选中的 1人回复最大 HP 的 {one}%。\n都占选择的 1个名额。骷髅不会治愈。不休之誓下不能选。
@@ -280,7 +280,7 @@ rest.detail.train,给 1名佣兵战功 {amount}（★5 则用于锻炼 {amount5}
 rest.detail.train_bonus,　备品 ＋{amount}。
 rest.detail.prune,从 1名佣兵的持有牌中，移除 1张卡牌。永远不会回来。\n技巧卡牌不能移除。持有牌不能少于 {min}张。装着的改装也会失去。
 rest.detail.talk,与 1名佣兵交谈。若有坏素质，选中的 1个会消失。\n没有坏素质的话，加 1个好素质（从 {offers} 个候选中。好素质每人最多 {max} 个）。\n有名的佣兵没有素质，不能交谈。
-rest.detail.forage,获得交易品「药草」或「毛皮」，合计 {count} 个（每个靠运气决定）。\n货物满了的话，选择要卖的东西。清贫之誓下也能选。
+rest.detail.forage,获得交易品「草药」和「毛皮」各1个。
 rest.detail.mend,把 1件普通或良品装备，换成同种类的上等装备（从 {offers} 个候选中）。穿戴的和行李中的都能选。\n遗物不能选。
 rest.detail.bones,仅限死者之团。让 HP 减少最多的 1名骷髅佣兵，回复最大 HP 的 50%。
 rest.block.done,已
@@ -440,7 +440,7 @@ map_screen.node.rest_rest,・休息: 全员 HP 回复 {percent}%
 map_screen.node.rest_train,・锻炼: 1人战功 ＋{amount}
 map_screen.node.rest_prune,・削减: 移除 1张卡牌
 map_screen.node.rest_talk,・交谈: 消除坏素质（没有则加好素质）
-map_screen.node.rest_forage,・野草与猎物: 2个药草或毛皮
+map_screen.node.rest_forage,・野草与猎物：草药和毛皮各1个
 map_screen.node.rest_mend,・保养: 把 1件普通・良品装备变为上等
 map_screen.to_title,◀ 返回标题
 map_screen.options,选项
@@ -596,7 +596,7 @@ quest.line.stolen,货物被偷了
 quest.line.captive,带着俘虏
 quest.line.towns,还剩城镇 {count}
 quest.sep.wide,　
-quest.detail.deposit,已收到定金 {deposit}。完成后，剩下的 {rest}。
+quest.detail.deposit,完成后，报酬 {rest}。
 quest.detail.reward,报酬 {reward}。
 quest.detail.penalty,惩罚: 
 quest.detail.deadline,期限: 再到达城镇 {count}次为止。
@@ -643,11 +643,11 @@ quest.poster.next_town,下一个到达的城镇
 quest.poster.duel,{line}（连胜 {wins}／{need}）
 quest.poster.reward,报酬 金币 {gold}
 quest.poster.half_shop,商店物品的一半
-quest.poster.deposit,（定金 {gold}）
+quest.poster.deposit,
 quest.poster.line,{where}　{pay}
 quest.poster.duel_note,对手的职业，由所选佣兵的 ★ 决定。
 quest.poster.dirty,脏活（无定金）。一出手就有惩罚: {penalty}
-quest.poster.deposit_note,定金 {deposit}。主动放弃的话，{name}（第{count}次）: {penalty}
+quest.poster.deposit_note,主动放弃的话，{name}（第{count}次）: {penalty}
 quest.poster.deadline,期限: 离开这个城镇后，到达城镇 {count}次为止。
 quest.bullet,・
 quest.badge.ban_left,（还剩城镇 {count}）
@@ -714,3 +714,24 @@ setup.pick.change,更换
 setup.pick.empty,第{n}人\n（未选）
 setup.pick.need,选满 3人才能出发
 setup.pick.closed,尚未开放的职系: {list}
+tally.unit.uses.plural,次
+tally.row.longest_value.plural,{turns}回合（{foe}）
+tally.word.longest.plural,最长的一仗打了{turns}回合。结束时，谁都没说话
+tally.word.debt.plural,赤字作战{count}天。放贷的比我们自己还盼我们平安
+tally.word.fights.plural,打了{count}仗。数下来比想的少。感觉更久
+quest.lend.line.plural,{name}（借出中，还剩{count}场战斗）
+quest.line.battles.plural,还剩{count}场战斗
+quest.line.towns.plural,还剩{count}个城镇
+quest.detail.deadline.plural,期限：再抵达{count}个城镇之前。
+quest.badge.ban_left.plural,（还剩{count}个城镇）
+quest.badge.guards.plural,卫兵追捕：还剩{count}个城镇
+quest.badge.guards_tip.plural,你劫掠了城镇。接下来的{count}个城镇，进城时卫兵会袭击（获胜仅得战功 +1；当地价格 ×1.8）。
+quest.badge.pursuers.plural,追兵：还剩{count}个城镇
+quest.badge.pursuers_tip.plural,你封了目击者的口。再抵达{count}个城镇之前，会有1名追击的精锐加入战斗。
+quest.badge.wanted.plural,通缉：还剩{count}个城镇
+quest.badge.wanted_tip.plural,你从店里顺走了第2件物品（手脚不干净）。接下来的{count}个城镇，进城时卫兵会袭击（获胜即可进城，价格不上涨）。
+setup.rules_none,没有追加的规则
+setup.leave.title,选择留下的1人
+setup.leave.note,在此难度下，出发时最多只能带{n}人。请选择留下的1人。
+setup.leave.pick,留下
+map_screen.elder_intro,喂，我是老手。／骷髅越多，敌人越强。先从一个骷髅的仗打起。／有不懂的，我什么都教你。

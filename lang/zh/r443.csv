@@ -25,7 +25,7 @@ albrecht.fx.rage,讨债的认真
 albrecht.fx.interest,利息 ＋{n}
 albrecht.fx.spared,放过后离开了
 albrecht.after.spared,阿尔布雷希特放过你们离开了。
-event.collector.text_again,欠债又超过了上限。\n一出野营，路的前方，一个穿黑色长外套的男人在等着。\n铁账的阿尔布雷希特。身后的保镖，比以前更多。\n「又见面了。借出的金额，账本记着呢」
+event.collector.text_again,债务又超出了限度。\n路的前方，铁账簿阿尔布雷希特正等着。保镖比上次更多。\n「借出去的数，账本都记着。」
 event.fx.collector_strength,讨债人很难对付
 met.tab,遇到的人
 met.heading.foes,作为敌人遇到的人

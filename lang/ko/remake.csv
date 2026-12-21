@@ -113,3 +113,5 @@ remake.cond.focus_double,집중의 추가분을 2배로 센다
 remake.cond.bare,무방비면 1발마다 ＋{n}
 remake.line.focus_crew,집중을 (용병단 인원수×{n}) 얻는다
 remake.cond_phrase.or_moved,{word}이거나 【움직여진】 적이면
+remake.hire_combo.plural,덱의 카드 {n}장과 연계
+remake.log.arrows.plural,{name}이(가) [화살] {n}장을 손에 넣는다

@@ -1,0 +1,541 @@
+key,zh
+ui2.tavern.title,酒馆
+ui2.tavern.group_desk,前台
+ui2.tavern.group_rooms,设施
+ui2.tavern.expedition,接受委托（远征）
+ui2.tavern.hire,雇佣佣兵
+ui2.tavern.board,告示板
+ui2.tavern.bet,竞技场
+ui2.tavern.fort,前往要塞
+ui2.speaker.receptionist,洛特
+ui2.speaker.bookie,洛特（庄家）
+ui2.line.tavern_greet,好久不见，团长！\n想去冒险了吗？
+ui2.origin.title,远征准备
+ui2.origin.sub,选择出身
+ui2.origin.back,◀ 返回酒馆
+ui2.origin.list_head,◆ 出身
+ui2.origin.more_up,▲
+ui2.origin.more_down,▼
+ui2.origin.roster,佣兵团名册
+ui2.origin.gold,持有金
+ui2.origin.cap,佣兵团上限
+ui2.origin.hardship,难度
+ui2.origin.depart,率此佣兵团出发
+ui2.origin.pick_free,从★1起
+ui2.bet.title,镇外竞技场
+ui2.bet.pick_team,选择出赛的佣兵团
+ui2.bet.picked_team,已选佣兵团
+ui2.bet.used,已出赛
+ui2.bet.not_yet,尚未出赛
+ui2.bet.detail,查看详情 ▶
+ui2.bet.relics_head,◆ 携带的备品（{n} / {max}）
+ui2.bet.relics_note,所选备品在12场中无法更换
+ui2.bet.enter,率此佣兵团参加　{fee}
+ui2.bet.fee,报名费
+ui2.bet.my_best,个人最佳
+ui2.bet.ranking,排行榜 ▶
+ui2.bet.top_week,本周第1名 {gold}金
+ui2.bet.line_party,欢迎来到竞技场！报名费是{fee}金。派哪个佣兵团？\n每个团都只能出赛一次，不论输赢哦。
+ui2.bet.profile_head,团长档案
+ui2.bet.emblem,◆ 纹章
+ui2.bet.owner_name,◆ 团长名
+ui2.bet.hitokoto,◆ 一句话
+ui2.bet.examples,一句话示例（点击填入）
+ui2.bet.preview,◆ 对手看到的样子
+ui2.bet.profile_note,出赛时的团长名和一句话会留在该佣兵团上
+ui2.bet.profile_note2,之后修改，已出赛佣兵团的一句话也不会改变
+ui2.bet.mask_note,写下不当言辞者，可能被竞技场永久驱逐
+ui2.bet.cancel,取消
+ui2.bet.save,保存
+ui2.bet.team_detail,佣兵团详情
+ui2.bet.relics_had,◆ 携带过的备品
+ui2.bet.exp_record,◆ 远征记录
+ui2.bet.fitting_note,金边卡牌带有改装（点击显示改装内容）
+ui2.bet.rank_head,竞技场排行榜
+ui2.bet.this_week,本周
+ui2.bet.last_week,上周
+ui2.bet.rank_note,按单次挑战赚得金额的最佳记录排序。每天24点更新
+ui2.bet.rank_cols,名次|佣兵团名　／　团长|出身|胜负|收入
+ui2.bet.rank_click,点击一行可查看该佣兵团详情（成员·卡牌·改装·备品）
+ui2.bet.prep,候命所
+ui2.bet.pick_opp,选择下一个对手
+ui2.bet.owner,团长：{name}
+ui2.bet.team_hardship,佣兵团难度
+ui2.bet.payout,奖金
+ui2.bet.weak,较弱
+ui2.bet.even,同级
+ui2.bet.strong,较强
+ui2.bet.fight,与此对手交战
+ui2.bet.record,战绩
+ui2.bet.lives,剩余
+ui2.bet.pick_boon,选择一项奖励
+ui2.bet.boon_small,小强化
+ui2.bet.boon_medium,中强化
+ui2.bet.boon_change,变化
+ui2.bet.boon_only_this,仅限本次竞技场挑战期间
+ui2.bet.target,对象
+ui2.bet.choose,就选这个
+ui2.bet.stun_guard,起身：直到自己的下个回合结束前，不会昏迷
+ui2.admin.banner,管理员模式（试作）
+ui2.admin.short,[管理员]
+ui2.admin.tools,管理员用
+ui2.admin.upgrade_plus,酒馆强化 +1
+ui2.admin.upgrade_minus,酒馆强化 −1
+ui2.admin.upgrades,酒馆强化 {n}（Lv{lv}・{name}）
+ui2.admin.win,判为胜利
+ui2.admin.lose,判为失败
+ui2.admin.make_team,创建测试用佣兵团
+ui2.admin.reset_bet,清除竞技场记录
+ui2.tavern.gold,持有金 {n}
+ui2.tavern.fame,名声 {n}
+ui2.tavern.soon,还在准备中。再稍等一下哦。
+ui2.tavern.title_back,◀ 返回标题
+ui2.origin.other,其他设置
+ui2.origin.other_head,其他设置
+ui2.origin.close,关闭
+ui2.origin.locked,？？？
+ui2.origin.count,{n} / {all}
+ui2.origin.member_line,{line}・★{tier}・HP {hp}
+ui2.origin.member_short,★{tier}・HP {hp}
+ui2.origin.choose,点击选择
+ui2.origin.lottery,抽签决定
+ui2.bet.owner_head,团长：{name}
+ui2.bet.origin_of,出身：{name}
+ui2.bet.finished_at,以难度{n}完成了远征
+ui2.bet.finished_short,完成远征的难度　{n}
+ui2.bet.result_none,竞技场：尚未出赛
+ui2.bet.result_line,竞技场：{w}胜{l}负・{gold}金
+ui2.bet.detail_result_none,竞技场：尚未出赛（出赛后会留下当时的一句话）
+ui2.bet.no_team,还没有完成远征的佣兵团。完成远征后，旗帜会排列在这里。
+ui2.bet.gold_n,{n} 金
+ui2.bet.wins_losses,{w}胜{l}负
+ui2.bet.count_chars,{n} / {max}字
+ui2.bet.examples_list,输了请喝一杯。|第一次来竞技场。|盾牌可不是摆设。
+ui2.bet.my_team,我的佣兵团
+ui2.bet.relics,◆ 备品
+ui2.bet.boons_got,◆ 本次比赛获得的强化
+ui2.bet.nth,第{n}战
+ui2.bet.rank_mark,★ {text}
+ui2.bet.stat_kills,击倒的敌人
+ui2.bet.stat_gold,赚得的金钱
+ui2.bet.stat_fallen,倒下的同伴
+ui2.bet.stat_date,完成远征之日
+ui2.bet.date,{m}月{d}日
+ui2.bet.people,{n}人
+ui2.bet.hp_armor,HP {hp}・护甲 {armor}
+ui2.bet.you,你
+ui2.bet.no_relics,没有备品
+ui2.bet.short_gold,持有金不足
+ui2.bet.line_opp,翻翻账本…对上“{team}”的话{word}。奖金是{pay}金哦。
+ui2.bet.word_weak,胜算较大
+ui2.bet.word_even,势均力敌
+ui2.bet.word_strong,胜算较小
+ui2.bet.line_boon_medium,第{n}胜，恭喜！奖励从“中强化”或“变化”中选一个。\n只在本次挑战期间有效，好好想想哦。
+ui2.bet.line_boon_small,第{n}胜！奖励从“小强化”或“变化”中选一个吧。
+ui2.bet.arena_head,赛场
+ui2.bet.arena_note,战斗将在当前战斗画面中与临时对手佣兵团交战。
+ui2.bet.fight_now,开始比赛
+ui2.bet.result_head,竞技场结果
+ui2.bet.result_body,{w}胜{l}负。收入{gold}金。
+ui2.bet.result_back,返回酒馆
+ui2.bet.line_result_win,十、十二胜…！我从没见过能拿十二胜的人！今晚团长请客哦！
+ui2.bet.line_result_end,辛苦啦。{w}胜{l}负，收入{gold}金哦。
+ui2.bet.line_won,赢了！这是{pay}金的奖金。
+ui2.bet.line_lost,哎呀，输了。还能再输{n}次哦。
+ui2.bet.back,◀ 酒馆
+ui2.bet.close,✕
+ui2.bet.masked,＊
+ui2.bet.default_owner,团长
+ui2.bet.default_hitokoto,请多指教。
+ui2.bet.boon_none,（尚无）
+ui2.bet.left_n,还剩{n}个
+ui2.bet.wake_guard,起身
+ui2.bet.wake_guard_tip,刚从朦胧中恢复。直到自己的下个回合结束前，不会陷入朦胧（仅限竞技场）。
+ui2.bet.slightly_weak,稍弱
+ui2.bet.slightly_strong,稍强
+ui2.bet.word_slightly_weak,胜算稍大
+ui2.bet.word_slightly_strong,胜算稍小
+ui2.bet.line_bonus,恭喜十二胜！另外送你{gold}金。
+ui2.bet.armor_n,护甲 {a}/{max}
+ui2.bet.recovered,+{n}%
+ui2.lord.title,领主的备物
+ui2.lord.sub,从桌上只拿一样
+ui2.lord.gold,持有金 {n}
+ui2.lord.spoils_title,中头目的战利品
+ui2.lord.spoils_sub,从被讨伐的头目营地带回一样东西
+ui2.lord.again,再按一次确定
+ui2.lord.gold_line,金 {n}
+ui2.lord.recruit,{name}（{job} ★{tier}）
+ui2.lord.joins,加入佣兵团
+ui2.lord.traits,素质：{traits}
+ui2.lord.item,获得{name}
+ui2.lord.speaker,领主
+ui2.lord.line,来得好，佣兵。备物在桌上，只许拿一样。／……名字？佣兵的名字，我可懒得一一记住。
+ui2.lord.merc_tag,{name}（{job}）
+ui2.lord.band,团里的人
+ui2.lord.spoils_line,团长，板车只装得下一样。／剩下的……嗯，只能扔下了。
+ui2.journal.title,团长日志
+ui2.journal.day,远征第{n}天
+ui2.journal.place,　・ {place}
+ui2.journal.what,怎么办
+ui2.journal.money,收支
+ui2.journal.battle,战斗
+ui2.journal.percent,持有金 {sign}{n}%
+ui2.journal.gold,{sign}{n} 金
+ui2.journal.needs_background,经历：{name}
+ui2.journal.hint,点击记录会画上红圈。再点一次即确定
+ui2.journal.caption.tax,—— 在关卡前被拦了下来
+ui2.tavern.friend,好友对战
+ui2.tavern.locked,等酒馆到 Lv{lv} 再说。先把店再修一修吧。
+ui2.bet.sheet_note,比赛中 HP 变为 {n} 倍，装甲变为 {a} 倍。触碰卡牌可放大查看。
+ui2.bet.turn_limit,{n}回合内未分胜负。挑战方判负。
+ui2.friend.title,友谊赛
+ui2.friend.stage,友谊赛　对阵{team}
+ui2.friend.owner_line,团长 {owner}「{hitokoto}」
+ui2.friend.to_tavern,◀ 返回候场室
+ui2.friend.to_home,◀ 返回友谊赛首页
+ui2.friend.give_head,交出自家佣兵团的副本
+ui2.friend.give_about,选择佣兵团并按下「复制副本」，就会生成佣兵团代码。发给好友，好友就能与该团交战。
+ui2.friend.copy_team,复制此团的副本
+ui2.friend.see_mine,查看此团详情
+ui2.friend.fight_head,与好友的佣兵团交战
+ui2.friend.fight_about,粘贴好友给的佣兵团代码，即可先查看对方阵容再交战。同一对手可反复挑战。不获得金币与名声。
+ui2.friend.paste_team,粘贴佣兵团副本
+ui2.friend.paste_result,粘贴结果代码
+ui2.friend.records_head,各团长战绩
+ui2.friend.results_head,收到的结果
+ui2.friend.no_records,尚未交战。
+ui2.friend.no_results,尚未收到。
+ui2.friend.no_teams,没有可派出的佣兵团。只有远征中坚持到最后的团才能派出。
+ui2.friend.team_row,{name}　{origin}・难度{level}・{count}人
+ui2.friend.copied,已复制副本（{n}字）。发给好友吧。
+ui2.friend.record,对{owner}的团 {w}胜{l}负
+ui2.friend.result_line,{a}（{a_owner}）{a_mark} － {b_mark} {b}（{b_owner}）　{turns}回合　剩余HP {a_hp}／{b_hp}
+ui2.friend.foe_head,{owner}的佣兵团「{name}」
+ui2.friend.replaced,此副本由旧版本生成，部分卡牌已被替换。
+ui2.friend.pick_mine,出战的自家佣兵团
+ui2.friend.fight,用此团出战
+ui2.friend.rules,规则与竞技场相同（无道具袋，{turns}回合内未分胜负则挑战方判负）。
+ui2.friend.close_hint,（点击任意处关闭）
+ui2.friend.line_won,战胜了好友的佣兵团！
+ui2.friend.line_lost,输给了好友的佣兵团……
+ui2.friend.result_about,把结果代码发给好友，就会出现在对方的「收到的结果」里。
+ui2.friend.copy_result,复制结果代码
+ui2.friend.again,再战同一对手
+ui2.friend.error.not_code,这不是友谊赛代码。
+ui2.friend.error.broken,代码已损坏或被篡改。
+ui2.friend.error.newer,此代码由新版本生成。请将游戏更新至最新后再读取。
+ui2.ghost.deck,牌库
+ui2.ghost.discard,弃牌堆
+ui2.ghost.speed,对手出牌演出（竞技场・友谊赛）
+ui2.ghost.speed.0,普通
+ui2.ghost.speed.1,快
+ui2.ghost.speed.2,很快
+ui2.friend.sample.fight,与示范对手交战：{name}
+ui2.friend.sample.cursed_blade,拜托了龙
+ui2.friend.sample.owner,拜托了龙
+ui2.friend.sample.hitokoto,靠韧性取胜
+ui2.friend.sample.goswin,高斯文队
+ui2.friend.sample.goswin_owner,高斯文队
+ui2.friend.sample.goswin_hitokoto,力量就是力气
+ui2.friend.sample.takaya,狂战士孝也
+ui2.friend.sample.takaya_owner,狂战士孝也
+ui2.friend.sample.takaya_hitokoto,练足力气大闹一场
+ui2.friend.sample.helge,不死弓兵队
+ui2.friend.sample.helge_owner,不死弓兵队
+ui2.friend.sample.helge_hitokoto,用毒慢慢磨死你
+ui2.ghost.hand,手牌
+ui2.ghost.hand_hidden,对手手牌 {n} 张（看不到内容）
+ui2.ghost.admin_head,【管理员】对手第{turn}回合：抽了{drawn}张（基础{base}张）\n能量 {energy}　牌库 {deck}　弃牌 {discard}　废弃 {exhaust}\n重洗 {reshuffles} 次　疲劳 {fatigue} 张\n手牌（▶ 为本回合打出的牌）
+ui2.ghost.admin_top,AI尝试的出牌顺序（前3名及分数）
+ui2.ghost.admin_discard,弃牌：{list}
+ui2.ghost.idle,静观其变
+ui2.ghost.admin_draw,牌库（无序）：{list}
+ui2.ghost.reshuffle,对方佣兵团重洗了牌库（第{reshuffles}次・疲劳+1张）
+ui2.ghost.block_strike,{name}的盾击：对{target}造成 {n}
+ui2.ghost.lasting_on,{name}的持续效果：{card}
+ui2.ghost.lasting_hit,{card}：对全体造成 {n}
+ui2.ghost.pike,{card}：反击{target} {n}
+ui2.ghost.admin_lasting,持续效果：{list}
+ui2.ghost.keg_set,{name}在{target}脚下放了火药桶（{n}）
+ui2.ghost.keg_blew,{target}脚下的火药桶炸了：{join}
+ui2.ghost.trap_set,{name}在{target}脚下布置了{trap}（一动就会触发）
+ui2.ghost.fence_up,{name}立起了栅栏（{n}）
+ui2.ghost.fence_thorns,栅栏尖刺：对{target}造成 {n}
+ui2.ghost.fence_down,对方的栅栏被毁了
+ui2.ghost.fence_tag,栅栏 {list}
+ui2.ghost.rise,{name}凭借再起之旗重新站了起来
+ui2.ghost.exhausted_first,对方佣兵团精疲力竭
+ui2.drag.short,不够
+ui2.drag.hint,抓住佣兵叠到旁边的人身上即可换位（消耗能量）
+ui2.drag.part_block,格挡−{n}
+ui2.drag.part_armor,装甲−{n}
+ui2.drag.part_hp,HP−{n}
+ui2.ghost.gear_tag,技・{name}
+ui2.bet.exhausted_all,精疲力竭：全团每人失去 {n} HP
+ui2.ghost.exhausted_all,对方佣兵团精疲力竭：对方全员失去 {n} HP
+ui2.bet.exhausted_tip,精疲力竭\n牌库中疲劳 {fatigue}／{total}张（{percent}%以上）。\n每抽到一张疲劳，全团每人失去 {n} HP。每次重洗增加 {grow}。\n疲劳低于一半即恢复。对方佣兵团同理。
+ui2.bet.spare_pick,从临时佣兵团中选择
+ui2.bet.spare_head,临时佣兵团
+ui2.bet.spare_note,选中的团会加入「出战团」列表。
+ui2.bet.spare_take,就用这个团
+ui2.bet.spare_taken,已选择
+ui2.lounge.bet,在竞技场战斗
+ui2.lounge.bet_about,支付{fee}金报名费派出佣兵团，与其他团进行连胜赛。赢得越多奖金越高。每个团只能参赛一次。
+ui2.lounge.friend_about,与好友交换佣兵团副本对战。同一对手可反复挑战。不涉及金币与名声。
+ui2.lounge.go,就这个
+ui2.lounge.line,欢迎来到竞技场候场室！\n今天要在竞技场打？还是跟朋友切磋一下？
+ui2.lounge.mine,自家佣兵团
+ui2.lounge.mine_about,查看远征中幸存的佣兵团。选择3件备品生成分享代码，可交给好友。
+ui2.lounge.mine_line,选好佣兵团，再挑3件要带的备品吧。\n点分享代码就会复制，粘贴发给好友就行。
+ui2.lounge.share_head,分享代码
+ui2.lounge.empty_slot,空位
+ui2.lounge.code_short,{code}…（{n}字）
+ui2.lounge.code_tip,点击复制。好友在友谊赛的「粘贴佣兵团副本」中粘贴，即可与此团交战。
+ui2.lounge.copy_code,复制分享代码
+ui2.lounge.copied,分享代码复制好了（{n}字）。\n粘贴发给好友吧。在友谊赛的「粘贴佣兵团副本」里就能用。
+ui2.lounge.back,◀ 返回候场室
+ui2.teams.sort_new,最新
+ui2.teams.sort_level,按难度
+ui2.teams.sort_wins,按竞技场胜场
+ui2.teams.count,成功远征 {n} 次
+ui2.teams.level,难度 {n}
+ui2.teams.bet_head,竞技场
+ui2.teams.not_yet,尚未参赛
+ui2.teams.result,{w}胜{l}负・{gold}金
+ui2.teams.result_champion,{w}胜{l}负・冠军
+ui2.teams.ended,{m}/{d} 远征结束
+ui2.teams.picked,已选中
+ui2.teams.row_tip,点击选择。右键查看详情。
+ui2.bet.hardship_bonus,佣兵团难度（＋{n}%）
+crest.row.shape,形状
+crest.row.pattern,纹样
+crest.row.color,底色
+crest.row.color2,纹样颜色
+crest.row.symbol,徽记
+crest.row.symbol_color,徽记颜色
+crest.random,随机
+crest.shape.round,圆形
+crest.shape.heater,盾形
+crest.shape.spade,圆底盾
+crest.shape.banner,旗帜
+crest.shape.lozenge,菱形
+crest.shape.square,方形
+crest.pattern.plain,纯色
+crest.pattern.pale,纵分
+crest.pattern.fess,横分
+crest.pattern.bend,斜分
+crest.pattern.quarterly,四分
+crest.pattern.chevron,山形
+crest.pattern.cross,十字
+crest.pattern.saltire,斜十字
+crest.pattern.chief,上带
+crest.symbol.none,无
+crest.symbol.triangle,三角
+crest.symbol.star,星
+crest.symbol.cross,十字
+crest.symbol.crown,王冠
+crest.symbol.sword,剑
+crest.symbol.moon,新月
+crest.symbol.lozenge,菱
+crest.symbol.tower,塔
+crest.symbol.sun,太阳
+crest.symbol.axe,斧
+crest.symbol.arrow,箭
+ui2.bet.vs_team,对阵 {team}
+ui2.teams.rename_tip,更改团名
+ui2.teams.rename_locked,参加过竞技场的团无法改名
+ui2.teams.rename_head,更改团名
+ui2.teams.rename_note,参加竞技场后便无法再改
+ui2.ghost.fit_draw,{name}的改装：下回合多抽{n}张
+ui2.ghost.fit_heal,{name}的改装：恢复 {n} HP
+ui2.ghost.supply,对方的备品「{supply_name}」
+ui2.ghost.supplies_start,对方佣兵团的备品生效了。
+ui2.ghost.per_hit,（每次。命中{n}次）
+ui2.ghost.breakdown_title,{name}的数值计算
+ui2.ghost.breakdown_note,各目标的坚固・格挡・装甲在命中时扣除。
+lotte.greet.lv1.0,好久不见，团长！\n又想出去远征了？
+lotte.greet.lv1.1,……漏雨的地方，你打算修吗？\n不打算吧。我就知道。
+lotte.greet.lv1.2,欢迎光临。客人就团长你一个。\n今天是，明天大概也是。
+lotte.greet.lv2.0,欢迎回来，团长。\n椅子都有四条腿了吧？
+lotte.greet.lv2.1,镇外竞技场，听说最近人多起来了。\n一帮自认身手不错的家伙，擅自开起了赌局。
+lotte.greet.lv2.2,这个月又亏了吧。\n……都写在脸上了。
+lotte.greet.lv3.0,欢迎回来！今天满座哦。\n团长的位子我留着呢。
+lotte.greet.lv3.1,告示板上来了个怪委托。\n……我想着团长你应该行。
+lotte.greet.lv3.2,最近啊，常常\n听到团长你的名字呢。
+lotte.greet.lv4.0,欢迎回来，团长。\n这家店，已经很像样了呢。
+lotte.greet.lv4.1,♪……啊。你听到了？\n没事，今天就是莫名想唱歌。
+lotte.greet.lv4.2,能走到今天，\n都是多亏了团长。……真的。
+lotte.return.cleared,欢迎回来！……不是所有人都在啊。\n不过，你能回来就好。
+lotte.return.cleared_all,欢迎回来！大家都平安？\n……太厉害了。今天这杯我请。
+lotte.return.failed,……欢迎回来。\n坐吧。我给你端点热的。
+lotte.hint.stars,（账本边上画了好多星星记号）
+lotte.run.cleared,听说你击退了{calamity}，真的吗？\n……团长，果然厉害。
+lotte.run.cleared_hard,在难度{level}下击退了{calamity}呢。\n常客们都看傻眼了。
+lotte.run.failed_after_mid,中头目已经过了吧？听说打到了第{n}战。\n下次一定能走得更远。
+lotte.run.failed_at,听说你在{place}折返了。是第{n}战来着？\n……能活着回来，就够了。
+lotte.run.failed_battle,听说你在第{n}战折返了。\n……能活着回来，就够了。
+lotte.run.fallen_one,{name}的事，我听说了。\n……账本上的名字，我不会划掉的。
+lotte.run.fallen_one_at,{name}，听说倒在了{place}。\n……账本上的名字，我不会划掉的。
+lotte.run.fallen_many,{name}，还有另外{n}个人……\n我会把名字刻在后院的树上。
+lotte.run.named,听说有人被叫作「{called}」了？\n全镇都在传呢。
+lotte.run.blow,听说{who}一击打出了{amount}？\n{foe}也真是倒霉。
+lotte.run.veteran,听说{name}闯过了{n}场战斗。\n真是靠得住的伙伴。
+lotte.run.long,打了{h}个小时？\n我记着账，天都亮了。
+lotte.news.bet,在竞技场，「{team}」打出了{wins}胜{losses}负呢。\n赚来的{gold}金，我好好记进账本了。
+lotte.news.bet_zero,「{team}」这次一场都没赢呢。\n……下次一定没问题。
+lotte.news.bet_max,「{team}」12连胜！竞技场差点被掀翻了。\n赚了{gold}金。今晚的主角是团长哦。
+lotte.news.friend_won,听说你在和「{foe}」的友谊赛里赢了？\n{turns}回合就拿下，有两下子嘛。
+lotte.news.friend_lost,和「{foe}」的友谊赛，输了吗？\n……下次会赢的。大概吧。
+lotte.talk.no_run,第一次远征，好期待呀。\n准备好了，就从右边的菜单出发吧。
+lotte.talk.runs,团长的远征，已经是第{n}次了。\n账本都写满一整本了。
+lotte.talk.no_clear,还没走到决战呢。\n……不用着急哦。
+lotte.talk.clears,跨过决战{n}次了。\n我在酒馆的柱子上刻了记号哦。
+lotte.talk.best_difficulty,跨过决战的最高难度是{level}对吧？\n……下次要更高吗？
+lotte.talk.fallen_total,至今倒下的同伴有{n}人。\n……别忘了他们哦。
+lotte.talk.epithets,称号已经见过{n}个了。听说一共有{all}个。\n剩下的也好想看看。
+lotte.talk.bet_running,竞技场现在{wins}胜{losses}负。\n观众们在等下一场哦。
+lotte.talk.bet_best,竞技场最多赚了{gold}金。\n那次可真热闹啊。
+lotte.talk.wallet,金库里有{gold}金哦。\n想想怎么用吧。
+ui2.speaker.hans,汉斯
+hans.talk.drink,哟，团长。趁洛特跟账本大眼瞪小眼，\n来一杯怎么样？……记账就行。
+hans.talk.wanderer,我年轻时也是个流浪汉。\n没有可回的地方，是很难熬的。
+hans.talk.red,店里赤字？……哈哈，\n说好了不提这个的吧。
+hans.talk.fallen,{name}的事我听说了。\n……那家伙的座位，我会空一阵子。
+hans.talk.cleared,你击退了{calamity}？\n今晚的酒我请！
+hans.talk.failed,懂得回头也是本事。\n只要活着，就能再出发。
+hans.talk.runs,出去了{n}次，{n}次都回到了这家店。\n……光是这样，我就很高兴了。
+hans.talk.bet,镇外竞技场啊。我是想劝你适可而止……\n可你都赚了{gold}金，我还能说什么。
+hans.off.0,哟，团长。洛特今天休息。\n账本嘛……明天再说吧。
+hans.off.1,今天我看店。洛特去采购了。\n……要是点单弄错了，可别生气啊。
+hans.solo.ledger,这账本，哪里写着什么……\n洛特不在，我完全看不懂。
+hans.solo.lotte,洛特从小就给这家店记账。\n要不是她，店早就倒了。
+hans.solo.drink,趁洛特不在，来一杯怎么样？\n……记账的事，可要对她保密。
+ui2.lounge.post_team,贴到告示板
+ui2.lounge.post_tip,将本佣兵团的副本上传到服务器。它会作为对手出现在其他团长的竞技场中
+ui2.lounge.posted,贴到告示板上啦！\n其他团长的竞技场里，会出现这个佣兵团哦。
+ui2.lounge.post_failed,抱歉，没贴上……（{why}）
+ui2.net.error.off,已设置为不使用服务器
+ui2.net.error.network,无法连接服务器
+ui2.net.error.rate,请稍后再试
+ui2.net.error.broken,佣兵团副本已损坏
+ui2.net.error.ng_word,名称或留言中含有无法使用的词语
+ui2.net.error.too_many,可张贴的佣兵团数量已满
+ui2.net.error.auth,服务器未予受理
+ui2.ghost.supply_short,对手的备品
+ui2.friend.sample.alpha_ghost,α测试的亡灵
+ui2.friend.sample.alpha_ghost_owner,α测试的亡灵
+ui2.friend.sample.alpha_ghost_hitokoto,拼了老命才通关的
+ui2.lounge.bet_mult,比赛中，双方佣兵团均按HP {hp}倍·装甲 {armor}倍计算
+ui2.lounge.friend_mult,对手佣兵团按HP {foe_hp}倍·装甲 {foe_armor}倍计算
+ui2.origin.hardship_rules,查看内容
+ui2.origin.hardship_rules_tip,查看此难度追加的规则及之前追加的规则（全部生效）
+ui2.net.checking,服务器：确认中…
+ui2.net.status_ok,● 服务器：已连接
+ui2.net.status_ng,● 服务器：未连接
+ui2.net.status_off,服务器：不使用
+ui2.net.status_tip,排行榜与竞技场对手（其他人的佣兵团）从此服务器获取：{url}
+ui2.bonus.all,全能力 +{n}%
+ui2.bonus.some,能力 +{n}%
+ui2.bonus.level,难度 {n}
+ui2.bonus.stat_attack,攻击
+ui2.bonus.stat_block,格挡
+ui2.bonus.stat_hp,HP
+ui2.bonus.stat_armor,装甲
+ui2.bet.relic_sort_got,获得顺序
+ui2.bet.relic_sort_grade,品级从高到低
+ui2.bet.relic_sort_name,按名称
+ui2.bet.boon_was,（{stat} {a} → {b}）
+ui2.bet.their_earned,赚取金额
+ui2.bet.my_earned,收入 {n}金
+ui2.bet.boon_calc,奖励
+ui2.bet.line_quit,挑战就到这里啦。{w}胜{l}负，收入{gold}金。下次再来哦。
+ui2.bet.rank_player,玩家：{name}
+ui2.bet.res_fights,每场比赛记录
+ui2.bet.res_mercs,每名佣兵合计
+ui2.bet.res_cols,造成|承受|击倒|挡下
+ui2.bet.res_win,胜
+ui2.bet.res_lose,负
+ui2.bet.res_turns,{n}回合
+ui2.bet.res_none,（无记录）
+ui2.teams.week_rank,本周第{n}名
+ui2.origin.level_effect_0,难度 0：标准（无追加规则）
+ui2.origin.level_effect,难度 {n}：{rule}
+ui2.origin.level_effect_more,（1～{n}的规则也生效）
+ui2.lord.pouch_line,放入道具袋：{list}
+ui2.origin.depart_locked,尚不可选
+ui2.origin.audience_0,适合初次接触此类游戏的玩家
+ui2.origin.audience_1,适合有此类游戏经验的玩家
+ui2.tavern.recruit,招募佣兵
+ui2.tavern.upgrade,酒馆改建
+ui2.tavern.new_mark,NEW
+ui2.recruit.head,招募佣兵
+ui2.recruit.lotte,洛特的引荐
+ui2.recruit.lotte_price,{n}金
+ui2.recruit.lotte_left,今天还剩{n}次
+ui2.recruit.drink,自己去搭话
+ui2.recruit.buy_drink,请一杯　{n}金
+ui2.recruit.room,查看候命所
+ui2.recruit.to_room,送进候命所
+ui2.recruit.decline,算了
+ui2.recruit.back,返回
+ui2.recruit.letter,打开介绍信
+ui2.recruit.pick_seat,选择搭话的客人
+ui2.recruit.patron,客人
+ui2.recruit.legend,传说佣兵
+ui2.recruit.race_job,{race}·{job}
+ui2.recruit.err_day,今天已经没有门路了。明天再来吧！
+ui2.recruit.err_gold,要{n}金呢……抱歉啦
+ui2.recruit.err_room,候命所满了。扩建一下，或者请谁回去吧
+ui2.recruit.lotte_go,交给我！我认识好人选！
+ui2.recruit.lotte_low,那个……
+ui2.recruit.lotte_shake,哇，介绍信……在发抖！？
+ui2.recruit.say_1,嗯……就这个人！
+ui2.recruit.say_3,哦，感觉不错吧？
+ui2.recruit.say_4,看吧！！\n我的眼光可不会错！
+ui2.recruit.say_5,不、不会吧……是真的……！\n老爹！老爹——！！
+ui2.recruit.say_6,……咦？\n我介绍过……这样的人吗……？
+ui2.recruit.hint_drink_1,一口气喝干，打了个大嗝。
+ui2.recruit.hint_drink_3,慢慢喝完，静静放下了酒杯。
+ui2.recruit.hint_drink_4,酒杯落桌的声音，让周围的客人回过头来。
+ui2.recruit.hint_drink_5,酒馆突然安静下来，烛火摇曳。
+ui2.recruit.hint_change,……不，情况变了。
+ui2.recruit.hush,嘈杂声忽然停了。客人们都望向门口。
+ui2.recruit.six_vil,酒馆里所有酒杯同时叮地一响。……回过神来，墙上的靶子已插着一支箭。
+ui2.recruit.six_ilsa,烛火全都化作绿色重新燃起。地面上鳞纹般的光芒扩散开来。
+ui2.recruit.six_wurm,酒馆骤然变热，杯中酒冒起泡来。窗外，一道巨龙的影子掠过。
+ui2.recruit.vault_full,金库满了！\n装不下的部分……都拿去还老爹的赊账了
+ui2.recruit.expedition_paid,欢迎回来！远征赚的{n}金，我放进金库啦
+ui2.room.title,候命所
+ui2.room.count,{n} / {cap}人
+ui2.room.sort,排序
+ui2.room.sort_star,★从高到低
+ui2.room.sort_job,按职业
+ui2.room.sort_order,按到来顺序
+ui2.room.all,全部
+ui2.room.dismiss,请其离开
+ui2.room.dismiss_confirm,真的要请其离开吗？再按一次即离开
+ui2.room.empty,还没有人
+ui2.upgrade.title,酒馆改建
+ui2.upgrade.vault,金库
+ui2.upgrade.vault_sub,持有金钱上限
+ui2.upgrade.room,候命所
+ui2.upgrade.room_sub,可安置招募佣兵的数量
+ui2.upgrade.vault_lv,Lv{lv}　{n}金
+ui2.upgrade.room_lv,Lv{lv}　{n}人
+ui2.upgrade.now,当前
+ui2.upgrade.next,下一级
+ui2.upgrade.buy,扩建　{n}金
+ui2.upgrade.max,无法再扩建
+ui2.upgrade.gold,持有金 {n}
+ui2.upgrade.short,钱不够啦～
+ui2.upgrade.done_vault,金库变大了！这下放心了
+ui2.upgrade.done_room,候命所多了床位！
+ui2.admin.recruit_sim,招募1万次
+ui2.tavern.arrival,laugh|团长，好久不见——！见到你好开心呀——！／surprised|咦？问我是谁？你忘了吗——？／pout|嘛，毕竟是很久以前见的面了～。没办法啦。／wink|我是酒馆的偶像，洛特哟～！想起来了吗？／normal|先不说这个。最近到处怪事不断，\n委托多得不得了。／wink|好笑吧？好笑吧？\n快来接委托吧！
+ui2.origin.arrival,smile|想和团长一起出发的人，可是有的哦。／smile|第一次的话，推荐最上面的「幸存者」，难度0。
+ui2.lord.armor_weight,{w}甲·
+ui2.friend.sample.gido,吉德毒箭队
+ui2.friend.sample.gido_owner,吉德
+ui2.friend.sample.gido_hitokoto,连亡者行进都击退了的毒与影
+ui2.journal.got,到手了。

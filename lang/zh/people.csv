@@ -1,7 +1,7 @@
 key,zh
 notable.siegbert.title,落魄骑士
 notable.siegbert.power,酒鬼
-notable.siegbert.power_text,优点: 在最前期间，团全员受到的伤害 −4（每一发。与坚固相同）\n缺点: 日薪 2倍。战斗最初 2回合，自己卡牌的费用高 1
+notable.siegbert.power_text,优势：位于最前方时，佣兵团全员获得坚固4\n弱点：日薪×2。战斗的前2回合，自己卡牌的费用+1
 notable.siegbert.about,凹陷的头盔，和酒瓶。身手，还没生锈。
 notable.siegbert.condition,第 1・2张地图的城镇
 notable.siegbert.hint,在开战的城镇里，大白天就在喝酒
@@ -467,7 +467,7 @@ perk.sw_read.text,自己回合开始时，招架 3
 perk.cv_gallop.name,疾驰
 perk.cv_gallop.text,「冲到最前」前进的格数按 ＋1 计算
 perk.sp_breaker.name,破阵手
-perk.sp_breaker.text,对【被移动】敌人的攻击伤害 ＋6
+perk.sp_breaker.text,对【被移动】敌人的攻击伤害 ＋9
 perk.bn_under.name,旗帜之下
 perk.bn_under.text,场上自己的【持续】每有 1个，我方全员攻击 ＋1（最多 ＋3）
 perk.sd_weak_spot.name,趁虚
@@ -1412,3 +1412,31 @@ person.elmar,埃尔马
 person.kaspar,卡斯帕
 person.gotthard,戈特哈德
 person.eckhard,埃克哈特
+epithet.powder.name,火药
+epithet.powder.how,用自己放置的1个火药桶的爆炸击倒2个以上敌人
+epithet.trapper.name,陷阱师
+epithet.trapper.how,用自己放置的陷阱给敌人最后一击。累计5次
+epithet.poisoner.name,下毒的
+epithet.poisoner.how,敌人因中毒伤害倒下。累计3次
+epithet.light_fingers.name,手脚不干净的
+epithet.light_fingers.how,用顺手牵羊类卡牌偷窃。累计10次
+epithet.binder.name,绊足者
+epithet.binder.how,使敌人昏迷，累计10次
+epithet.shield.name,盾卫
+epithet.shield.how,一场战斗中，为友军（自己除外）施加的格挡合计40以上
+epithet.scarred.name,伤痕累累者
+epithet.scarred.how,受到的HP伤害累计达到200（且活着结束战斗）
+epithet.seven_falls.name,百折不挠者
+epithet.seven_falls.how,倒下后重新站起，累计3次
+epithet.founder.name,元老
+epithet.founder.how,以建团元老的身份，越过2张地图
+epithet.patient.name,坚忍者
+epithet.patient.how,赢下一场出现过疲劳伤害的战斗
+epithet.cheap.name,廉价货
+epithet.cheap.how,从未被强化，越过1张地图
+epithet.rallier.name,鼓舞者
+epithet.rallier.how,为友军（自己除外）施加增益，累计10次
+epithet.strong_arm.name,铁臂
+epithet.strong_arm.how,单次攻击造成30以上伤害
+perk.tier_table_note,道路特性在★3获得，★4・★5时变强
+perk.stat.front_guard,受到伤害 −

@@ -664,6 +664,10 @@ records_screen.chapter_locked,{chapter}　명성 {fame}
 records.sep.list,", "
 records_screen.sep.list,", "
 codex.sep.list,", "
-records_screen.sep.wide,　
-run_end.sep.wide,　
-records_screen.row.sep,　
+records_screen.sep.wide,  
+run_end.sep.wide,  
+records_screen.row.sep,  |  
+tally.merc_units.kills.plural,킬
+tally.merc_units.fights.plural,전
+run_end.unit.uses.plural,회
+records_screen.admin_sample,(관리자 모드 견본) {name}

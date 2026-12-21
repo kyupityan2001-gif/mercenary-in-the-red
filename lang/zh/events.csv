@@ -1,9 +1,9 @@
 key,zh
 event.collector.name,催债
-event.collector.text,欠债超过了限度，催债的人来了。\n离开野营地，路的前方，一个穿黑色长外套的男人在等着。\n铁账簿阿尔布雷希特。包揽边境所有债务的催债人，原本是王国的骑士。身后排着保镖。\n「是借你的钱的事。账上写的数，一枚也不会少」
+event.collector.text,债务超过了限度。\n刚离开营地，一个穿黑色长外套的男人就拦住了去路。讨债人，铁账簿的阿尔布雷希特。身后站着一排打手。\n“账簿上写的数，一枚也不会少。”
 event.collector.choices.0.name,接受查封
 event.collector.choices.1.name,交出佣兵
-event.collector.choices.2.name,赶走他们
+event.collector.choices.2.name,战斗
 event.loan_due.name,还款之日
 event.loan_due.text,离开野营地，放贷人的手下堵住了道路。\n「还款日已经过了。还不起，就拿能还的东西来抵」
 event.loan_due.choices.0.name,战斗赶走他们（即使获胜，★最高的佣兵也会被带走）
@@ -33,7 +33,7 @@ event.feast.choices.0.name,通宵畅饮
 event.feast.choices.1.name,承担酒钱
 event.feast.choices.2.name,赶路
 event.armorer.name,游历的武具商
-event.armorer.text,周游列国的武具商，正在解开货物。\n「每一件都是世上独一无二的。不过能让给你的，只有一件」\n从哪里弄来的，他不说。指甲缝里塞着古冢的土。
+event.armorer.text,周游列国的武具商正在解开行囊。他的指甲缝里塞满了古冢的泥土。\n“每件都是世上独一无二的。只能让给你一件。”
 event.armorer.choices.0.name,购买{ware1}
 event.armorer.choices.1.name,购买{ware2}
 event.armorer.choices.2.name,购买{ware3}
@@ -55,16 +55,16 @@ event.duel.text,敌方的猛将{foe}提出了单挑。\n双方的士兵围成了
 event.duel.choices.0.name,接受
 event.duel.choices.1.name,拒绝
 event.necromancer_deal.name,死灵术师的交易
-event.necromancer_deal.text,墓地的边上，一个黑衣人在等着。看上去像个男人，但不是人。是真正的死灵术师。\n「我把倒下的同伴还给你。作为交换，从活着的人身上取一点」
+event.necromancer_deal.text,墓地边缘，一名黑衣死灵法师正等着。\n“我把倒下的同伴还给你。作为交换，我要从活人身上取一点。”
 event.necromancer_deal.choices.0.name,接受交易
 event.necromancer_deal.choices.1.name,砍过去
 event.necromancer_deal.choices.2.name,离开
 event.rumor.name,别处灾厄的传闻
-event.rumor.text,旅人带来了与领主告示不同的灾厄传闻。\n「{rumor}」。说是讨伐了那边，领主会出准备金。
+event.rumor.text,旅人带来了另一场灾厄的传闻。\n“{rumor}”。据说讨伐那边，领主会出筹备金。
 event.rumor.choices.0.name,前往传闻之地
 event.rumor.choices.1.name,当耳旁风
 event.witch_potion.name,魔女的药
-event.witch_potion.text,森林深处的小屋里，魔女在搅着锅。\n是真货。看上去像个女人，据说比森林里的树还要古老。药若是起效，会改变一个人。
+event.witch_potion.text,森林深处的小屋里，魔女在搅着锅。\n她的药一旦见效，人就会变。
 event.witch_potion.choices.0.name,让人喝下
 event.witch_potion.choices.1.name,拒绝
 event.drifters.name,流浪者一伙
@@ -114,7 +114,7 @@ event.heavy_loot.text,被丢弃的货车上，有看起来值钱的货物。
 event.heavy_loot.choices.0.name,运走
 event.heavy_loot.choices.1.name,留下
 event.dice.name,赌博
-event.dice.text,野营地里，别家的佣兵在掷骰子。\n邀你押上一半的钱。
+event.dice.text,营地里，别家的佣兵在掷骰子。\n“来一局？”
 event.dice.choices.0.name,下注
 event.dice.choices.1.name,拒绝
 event.wounded_knight.name,负伤的骑士
@@ -191,7 +191,7 @@ event.old_armory.text,被遗弃的堡垒里，残留着上锁的武器库。\n�
 event.old_armory.choices.0.name,破门
 event.old_armory.choices.1.name,折返
 event.arm_wrestle.name,比力气
-event.arm_wrestle.text,酒馆的大个子，挽起袖子等着。\n「赢了的话，金币 80」
+event.arm_wrestle.text,酒馆里的大汉卷起袖子等着。\n“赢了我，钱就归你。”
 event.arm_wrestle.choices.0.name,挑战
 event.arm_wrestle.choices.1.name,围观
 event.confessor.name,听人忏悔的修士
@@ -224,7 +224,7 @@ event.clue.text,遇到了从{calamity}那里逃出来的人。\n「出钱的话�
 event.clue.choices.0.name,买下情报
 event.clue.choices.1.name,当耳旁风
 event.last_muster.name,最后的征募
-event.last_muster.text,从灾厄之地逃来的士兵，请求加入。「地面就像活的一样在动」\n{muster}。有本事，但脾气也怪。
+event.last_muster.text,从灾厄之地逃来的士兵请求加入。\n{muster}。有本事，但脾气也怪。
 event.last_muster.choices.0.name,收下
 event.last_muster.choices.1.name,赶走
 event.graves.name,同伴之墓
@@ -269,7 +269,7 @@ event.barrow.text,因地裂而开口的古冢深处，安放着「{e1}」。\n�
 event.barrow.choices.0.name,拿出来
 event.barrow.choices.1.name,保持原样
 event.guild_head.name,行会会长
-event.guild_head.text,大路旁的茶馆里，佣兵行会的会长在等着。指上的行会印章戒指闪着光。\n「想把团做大的话，我可以帮你疏通。不过，行会可不会白白办事」
+event.guild_head.text,街道旁的茶馆里，佣兵公会的头目正等着。\n“想把佣兵团做大，我可以替你疏通。不过，我不白干。”
 event.guild_head.choices.0.name,支付金币 {guild_fee}
 event.guild_head.choices.1.name,交出{pledge1}
 event.guild_head.choices.2.name,交出{pledge2}
@@ -361,7 +361,7 @@ event.fx.stay,{who}留下
 event.fx.change_calamity,最后的敌人变为「{name}」。先锋・中首领也变为那个灾厄的
 event.fx.revive_any,倒下的同伴 1人
 event.fx.revive,{who}变成骷髅回到团里。最大 HP 7成，日薪 0。不会中毒，但无法治疗，也不会成长
-event.fx.tier_gold,金币 ＋{n}（饯别的回礼）
+event.fx.tier_gold,金币 ＋{n}
 event.fx.drifter,{name} {stars} {about}加入（日薪 {wage}）
 event.note.max_hp_cut,{name}的最大 HP 减少了 4。
 event.note.bad_trait,{name}获得了不良素质「{trait}」{swap}。
@@ -399,7 +399,7 @@ event.fx.brawl_lose,{n}% 几率{name}的 HP 减少最大 HP 的 {hp}%
 event.fx.brawl_lose_any,输了的话，打架的佣兵 HP 减少最大 HP 的 {hp}%
 event.fx.pledge,把{item}交给行会
 event.fx.afflict,{who}在接下来 {n}场战斗中以{status} {amount} 开始
-event.fx.bet_lose,{n}% 几率金币 −{gold}（失去下注的一半）
+event.fx.bet_lose,{n}%概率 金币 −{gold}
 event.fx.orphan,孩子跟着走（不战斗）。日薪合计 ＋1
 event.fx.town_markup,下一个进入的城镇，商品贵 {n}%，卖价低 {n}%
 event.fx.contest_lose,{n}% 几率{name}的 HP 减少最大 HP 的 {hp}%
@@ -413,25 +413,25 @@ event.fx.seize_item,{name}（{price}）
 event.fx.hand_over,{name}离开团（装备留下。改装失去）
 event.fx.lose_items,交出 {n} 件装备{list}
 event.fx.lose_items_list,（{list}）
-event.fx.quest_well_gold,金币 {n}（脏活）
+event.fx.quest_well_gold,金币 {n}
 event.fx.brawl_win,{n}% 几率学会「{card}」，金币 ＋{gold}
-event.fx.brawl_win_any,获胜则学会「{card}」，金币 ＋{gold}（★越高胜率越高。★1 为 {n}%）
+event.fx.brawl_win_any,获胜则习得「{card}」，金币 ＋{gold}（★1时{n}%。★越高越容易赢）
 event.fx.party_room,团上限 ＋1（{from}人 → {to}人）
 event.fx.consumable,消耗品「{name}」（在{place}使用）
 event.fx.fever,撑过 {n}场战斗，就会获得良好素质「{trait}」
-event.fx.bet_win,{n}% 几率金币 ＋{gold}（下注的一半以 3倍返还）
+event.fx.bet_win,{n}%概率 金币 ＋{gold}
 event.fx.chain,后续在{map}地图的第一个事件中
 event.fx.epithet,{who}获得绰号「{name}」
 event.fx.merit_per_fallen,全员战功 ＋{n}（每个倒下的同伴 ＋1。最多 ＋{max}）
 event.fx.contest_win,{n}% 几率金币 ＋{gold}
-event.fx.contest_win_any,获胜则金币 ＋{gold}（最大 HP 越多胜率越高）
+event.fx.contest_win_any,获胜则金币 ＋{gold}（最大HP越高越容易赢）
 event.fx.remove_bad_trait,{name}的不良素质「{trait}」消失
 event.fx.remove_bad_trait_any,选中佣兵的 1个不良素质消失
 event.fx.unfit,从{name}的「{card}」上拆下改装「{fitting}」，放回行李
 event.fx.unfit_any,从选中佣兵的卡牌上拆下 1个改装，放回行李
-event.fx.seize_debt,赤字 {from} → {to}（直到降到限度 {limit} 的一半以下）
+event.fx.seize_debt,赤字 {from} → {to}（直到低于限度{limit}）
 event.fx.hand_over_debt,赤字 −{n}（{from} → {to}）
-event.fx.hand_over_any,阶级 × {n} 用于还款
+event.fx.hand_over_any,以★ × {n}抵偿债务
 event.fx.final_vulnerable,决战的第一个回合，敌人全员易伤 {n}
 event.fx.night_watch,下场战斗的第一个回合，全员获得格挡（最大 HP 的 {n}%）。也能看到蓄力敌人的目标和数字
 event.fx.give_trait,{who}获得良好素质「{trait}」（{text}）
@@ -455,7 +455,7 @@ event.block.lose_items,没有 {n} 件可交出的装备
 event.block.no_stake,没有可押的普通或良品备品
 event.note.pledged,把{item}交给了行会。
 event.note.consumable,收下了消耗品「{name}」。
-event.note.night_watch,轮班守到了天亮。敌阵灯火的动向，全都记住了。
+event.note.night_watch,我们轮流守夜，看清了敌营的一举一动。
 event.note.party_room,收到了行会的许可状。团上限变为 {n}人。
 event.note.bet_won,骰子站在了我们这边。金币 ＋{n}
 event.note.bet_lost,骰子翻了脸。金币 −{n}
@@ -463,8 +463,8 @@ event.note.brawl_won,{name}赢了！学会了「{card}」。金币 ＋{gold}
 event.note.lost_fight,{name}输了。HP 减少了最大 HP 的 {n}%。
 event.note.contest_won,{name}赢了！金币 ＋{gold}
 event.note.bad_trait_gone,{name}的不良素质「{trait}」消失了。
-event.note.seized,被查封了: {list}。赤字变为 {n}。
-event.note.handed_over,{name}要在放贷人手下干活了。金币 {gold} 用于还款，赤字变为 {n}。
+event.note.seized,被扣押：{list}（赤字剩余{n}）
+event.note.handed_over,交出了{name}。赤字 −{gold}（剩余{n}）
 event.note.unfit,从{name}的卡牌上拆下了改装「{fitting}」。
 event.ui.chose,选择了「{name}」。
 event.ui.to_battle,进入战斗
@@ -494,7 +494,7 @@ event.ui.give,放弃
 event.ui.card_tip,{name}（{grade}）\n{text}
 event.ui.supply_tip,备品「{name}」（{grade}）\n{text}
 event.smith_all_in.name,倾囊打造的铁匠
-event.smith_all_in.text,村外的铁匠铺里，独眼的铁匠正敲着铁砧。\n「用金币打造。不到 100 是良品，250 是上等，500 是名品。超过 500，偶尔会出奇物」
+event.smith_all_in.text,村边的铁匠铺里，独眼铁匠正敲着铁砧。\n“出多少钱，就打多好的东西。”
 event.smith_all_in.choices.0.name,交出全部金币（武器）
 event.smith_all_in.choices.1.name,交出全部金币（铠甲）
 event.smith_all_in.choices.2.name,只交一半（武器）
@@ -514,24 +514,24 @@ event.night_whisper.choices.1.name,倾听低语
 event.night_whisper.choices.2.name,倾听低语
 event.night_whisper.choices.3.name,捂住耳朵
 event.high_stakes.name,豪赌
-event.high_stakes.text,驿站深处的赌场里，庄家招着手。桌上堆着从没见过的数额。\n「下注从持有金币的一半起」
+event.high_stakes.text,驿站深处的赌场里，庄家招了招手。桌上堆着从未见过的巨款。
 event.high_stakes.choices.0.name,押上持有金币的一半
 event.high_stakes.choices.1.name,识破老千再下注
 event.high_stakes.choices.2.name,只看看就离开
 event.high_stakes.choices.3.name,押上全部金币
 event.debt_bond.name,借据
-event.debt_bond.text,大路上，一个衣着讲究的男人叫住了佣兵团。从怀里掏出一袋金币和一张纸。\n「借你们 300。签名的，那边 2个人就行。在城镇随时都能还」
+event.debt_bond.text,一个衣着体面的男人拿出一袋金币和一张借据。\n“借给你。随时在镇上还就行。”
 event.debt_bond.choices.0.name,借金币 300
 event.debt_bond.choices.1.name,拒绝
 event.old_mine.name,快要塌的坑道
-event.old_mine.text,山坡上，有一条张着口的古老坑道。深处能看到没有生锈的武具。\n顶上簌簌地掉着土。最多只能进去 1个人。
+event.old_mine.text,山坡上，一条旧坑道张着口。深处能看到没生锈的武具。\n顶上簌簌地往下掉土。
 event.old_mine.choices.0.name,让 1人进去
 event.old_mine.choices.1.name,让 1人进去
 event.old_mine.choices.2.name,让 1人进去
 event.old_mine.choices.3.name,不进去
 event.old_mine.choices.4.name,扔石头确认后再进去
 event.cursed_armor.name,被诅咒的甲胄
-event.cursed_armor.text,荒野的祠堂里，放着一领精美的铠甲。据说它的主人没有一个长寿的。\n扛起来，沉甸甸的。即使脱下铠甲，那份重量也留在肩上。
+event.cursed_armor.text,风吹雨打的祠堂里，摆着一副精美的铠甲。据说它的主人没有一个活得长。
 event.cursed_armor.choices.0.name,收下铠甲（选择背负诅咒的人）
 event.cursed_armor.choices.1.name,放回祠堂
 event.comrades_oath.name,战友之誓
@@ -573,15 +573,15 @@ event.fx.forge_master,（{n}% 几率为{grade}）
 event.fx.forge_haggle,砍价，交出的金额按 {n} 计算
 event.fx.rise,{who}当场 ★ ＋1（★5 则获得 1次锻炼分量的战功）
 event.fx.nightmare_more,{name}（{trait}）为 2张
-event.fx.wager_lose,{n}% 几率金币 −{gold}（失去下注的部分）
-event.fx.wager_lose_all,{n}% 几率金币 −{gold}（失去全部金币）
-event.fx.wager_win,{n}% 几率金币 ＋{gold}（下注部分以 2倍返还）
+event.fx.wager_lose,{n}%概率 金币 −{gold}
+event.fx.wager_lose_all,{n}%概率 金币 −{gold}（全部家当）
+event.fx.wager_win,{n}%概率 金币 ＋{gold}
 event.fx.bonds,{who}的持有牌中加入「借据」（无法使用的卡牌。在城镇支付金币 {n} 可消除 1张）
 event.fx.mine_lose,{n}% 几率{name}回不来（死亡。遗物也不会留下）
 event.fx.mine_lose_any,有时会回不来（死亡。★1 70%・★2 55%・★3 40%・★4 25%・★5 10%）
 event.fx.mine_win,若活着回来，会带回{item}（{grade}）
 event.fx.mine_sure,必定回来，带回{item}（{grade}）
-event.fx.burden,{who}的持有牌中永久加入 1张「沉重行李」。无法使用的卡牌，抽到时该回合能量 −1
+event.fx.burden,{who}的牌组永久加入1张「沉重行囊」（无法使用。抽到时该回合能量 −1）
 event.fx.burden_none,{who}不在乎重量（不会加入「沉重行李」）
 event.fx.oath,{a}与{b}立誓。一方倒下时，另一方 ★ ＋1（★5 则永久力量 ＋{n}）并获得绰号「{epithet}」
 event.fx.oath_any,选中的 2人立誓。一方倒下时，另一方 ★ ＋1（★5 则永久力量 ＋{n}）并获得绰号「{epithet}」
@@ -592,7 +592,7 @@ event.fx.draught_frail,{name}（{trait}）为 {n}%
 event.fx.no_poison,本次挑战期间，团中无人会中毒
 event.fx.crone_harder,下场战斗的敌人强 1阶（★ ＋1）
 event.fx.crone_double,下场战斗的报酬（金币・战功）2倍
-event.fx.crone_sight,可以看到前方 {n}段去处的内容（事件会发生什么，宝箱的内容）
+event.fx.crone_sight,可看见之后{n}层目的地的内容
 event.fx.dread,{name}（{trait}）的持有牌中永久加入 1张「胆怯」（无法使用的卡牌）
 event.block.hidden,无法选择
 event.block.no_one,没有可选的佣兵
@@ -628,3 +628,6 @@ event.ui.card_before,之前
 event.ui.card_after,之后
 event.ui.card_none,无
 event.ui.fit_added,加上的改装「{name}」: {text}
+event.fx.wage_double.plural,接下来{n}场战斗日薪翻倍
+event.fx.afflict.plural,{who}在接下来{n}场战斗开始时带有{status} {amount}
+event.fx.fever.plural,撑过{n}场战斗即获得良性特性「{trait}」

@@ -14,7 +14,7 @@ supply.origin_lone_wolf.name,늑대 이빨 목걸이
 supply.origin_lone_wolf.text,"첫 용병은 전용 장비 ""고독한 늑대의 검""과 ""고독한 늑대의 갑옷""을 가진다(뺄 수 있다. 장비할 수 있는 건 그뿐). 그가 쓰러지면 다른 용병이 살아 있어도 패배"
 supply.origin_lone_wolf.flavor,무리를 떠난 늑대는 자기 이빨만 믿는다.
 supply.origin_thieves.name,밤도둑의 소매 주머니
-supply.origin_thieves.text,"손버릇: 마을 가게에서 마을 1곳에 1회, 물건을 1개 공짜로 가지고 나올 수 있다. 가지고 나올 수 있는 등급은 ★가 가장 높은 무뢰배로 정해진다. 2개째도 가지고 나올 수 있지만, 수배되어 다음 마을 2곳에서 경비병에게 습격당한다"
+supply.origin_thieves.text,"손버릇: 마을 상점에서 한 마을에 1번, 물건 1개를 공짜로 가져갈 수 있다(등급은 ★이 가장 높은 단검 사용자로 정해진다). 2개째는 수배된다"
 supply.origin_thieves.flavor,소매 안쪽에 주머니가 하나 더 꿰매져 있다.
 supply.origin_miners.name,광부의 곡괭이
 supply.origin_miners.text,준비: 전투 시작 시 ★가 가장 높은 공병의 울타리가 1개 서 있다(★가 높을수록 튼튼). 갑옷 수리비 절반
@@ -29,23 +29,23 @@ supply.origin_named_band.name,옛 동료의 잔
 supply.origin_named_band.text,만난 이름 있는 용병 중 3명으로 시작했다. 전원 ★1부터(전용 힘과 카드는 그대로)
 supply.origin_named_band.flavor,처음부터라는 건 이런 거다.
 supply.origin_greenskin.name,무리의 뼈 장식
-supply.origin_greenskin.text,"용병단은 6명까지. 고블린은 ★4, 오크는 ★5까지(단련은 없음). 무리: 용병단 1명당 전원의 공격 ＋1. 일당 절반. 고용할 수 있는 건 녹색 피부뿐(이름 있는 용병은 그릭뿐). 마을에서 사는 물건은 1.5배"
+supply.origin_greenskin.text,용병단은 6명까지. 무리: 단원 1명당 전원의 공격 ＋1. 일당이 절반. 고용할 수 있는 건 녹색 피부뿐(고블린 ★4·오크 ★5까지). 마을에서 사는 물건은 1.5배
 supply.origin_greenskin.flavor,뼈의 수만큼 무리는 강하다.
 supply.origin_deserters.name,떼어 낸 왕국의 휘장
-supply.origin_deserters.text,"군율: 자리 바꾸기 에너지 0. 추격자: 지도 1장마다 왕국군 추격자와의 전투가 2개(이기면 상질 이상의 장비를 반드시 떨어뜨린다). 일당 1.5배\n무거운 갑옷으로 피로가 쌓이기 쉽다. 덱의 절반 이상이 피로면 녹초가 되어, 피로를 뽑을 때마다 선두가 HP를 잃는다"
+supply.origin_deserters.text,군율: 위치 변경 에너지가 1턴에 1번 0. 추격자: 지도마다 왕국군 추격자와 2번 싸운다(이기면 상급 이상 장비). 일당이 1.5배. 무거운 갑옷 탓에 피로가 쌓이기 쉽다.
 supply.origin_deserters.flavor,가슴에서 떼어 내도 바느질 자국은 사라지지 않는다.
 supply.origin_dead_band.name,사령술의 두개골
-supply.origin_dead_band.text,"네크로맨서가 쓰러지면 도전은 그 자리에서 끝난다. 이기면 쓰러뜨린 인간 적을 해골 용병으로 일으킬 수 있다(★5까지. 일으킬 수 있는 수는 네크로맨서의 ★에 따라 1~3체). 해골은 일당 0·HP가 회복되지 않음·성장하지 않음·카드 강화 불가·장갑은 3분의 1. 산 용병의 고용비 2배. 전투에서 누군가 쓰러질 때마다 영혼이 모이며, 15마다 네크로맨서가 강해진다(영혼 30·60·90에서 카드가 ★3·★4·★5의 강함으로. 쓰면 줄어든다)"
+supply.origin_dead_band.text,"네크로맨서가 쓰러지면 도전은 끝난다. 이기면 쓰러뜨린 인간 적을 해골 용병으로 일으킬 수 있다(★5까지, 1전투에 1~3체). 해골은 일당 0·HP가 회복되지 않음·성장하지 않음. 산 용병을 고용하는 돈은 2배. 전투에서 누군가 쓰러질 때마다 영혼이 쌓여 네크로맨서가 강해진다."
 supply.origin_dead_band.flavor,눈 속의 불이 꺼지면 모두 그냥 뼈로 돌아간다.
 supply.origin_debtors.name,차용증 다발
 supply.origin_debtors.text,"빚 300에서 시작한다. 지도 1장이 끝날 때마다 상환(100·150·200). 못 갚으면 빚 독촉 전투가 되고, 이겨도 ★가 가장 높은 용병을 데려간다"
 supply.origin_debtors.flavor,서명한 건 분명히 자기 글씨다.
 supply.origin_heretics.name,자장가의 악보
-supply.origin_heretics.text,"용병단은 3명까지. 자장가: 아군 턴이 끝날 때마다 노래가 1개 쌓이고, 3개가 되면 적 전원이 다음 차례에 잠든다(1전투에 1회. 노래하는 이가 쓰러지면 쌓이지 않는다). 마을 물건이 2개 적고, 주점은 2명. 이단의 무리와의 전투는 싸우지 않고 지나갈 수 있다(계약금·전공 없음)"
+supply.origin_heretics.text,"용병단은 3명까지. 자장가: 아군 턴이 끝날 때마다 노래가 1개 쌓이고, 3개면 적 전원이 다음 차례를 잔다(1전투에 1번). 마을 물건이 2개 적고, 주점은 2명. 이단 무리와의 전투는 싸우지 않고 지나갈 수 있다."
 supply.origin_heretics.flavor,금지된 가락. 노래하는 딸만이 끝까지 기억하고 있다.
 supply.origin_egg_bearers.name,용의 알 꼬리표
-supply.origin_egg_bearers.text,"용의 알(짐 1칸. 팔 수 없다·버릴 수 없다)을 나른다. 지도마다 2~3회 알 도둑이 섞인다. 알은 전투에서 용병단 뒤에 서며 HP 30. 알 도둑은 알에 매 턴 6 피해. 깨지면 그 지도 동안 전원의 공격 −2. 온기가 쌓이면 부화해 새끼 용이 합류한다(준 물건으로 종류가 정해지고, 먹여서 키운다)"
+supply.origin_egg_bearers.text,"용의 알(짐 1칸. 팔 수 없음)을 운반한다. 지도마다 2~3번 알을 노리는 적이 섞인다. 알은 전투에서 용병단 뒤에 선다(HP 30). 깨지면 그 지도 동안 전원의 공격 −2. 온기가 쌓이면 ★2 새끼 용이 부화하고, 먹이를 주면 자란다."
 supply.origin_egg_bearers.flavor,내용물: 알 1개. 깨지기 쉬우니 취급 주의.
 supply.origin_cursed_blade.name,저주받은 검의 칼집
-supply.origin_cursed_blade.text,"저주의 칼날: 주인의 무기 칸에서 뺄 수 없다. 주인이 자신의 공격으로 숨통을 끊을 때마다 피가 쌓이고 최대 HP가 줄어든다(되돌아오지 않는다. 정예·보스는 피 2배). 피로 5단계까지 자라며, 5단계는 마검. 주인이 쓰러지면 다음 주인을 고른다"
+supply.origin_cursed_blade.text,"저주받은 칼날은 뺄 수 없다. 소지자가 직접 마무리할 때마다 피가 쌓이고 최대 HP가 줄어든다(돌아오지 않음). 피로 5단계까지 자라며, 5단계는 마검. 소지자가 쓰러지면 다음 소지자를 고른다."
 supply.origin_cursed_blade.flavor,칼집만은 아직 아무도 먹지 않았다.

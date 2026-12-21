@@ -92,3 +92,5 @@ remake.codex.combo_cards,조합 카드(다른 계통·길과 조합)
 remake.codex.rare_cards,레어(드물게 나온다)
 card.shc_back.name,등을 맡기다
 card.shc_knock.name,쳐서 무너뜨리기
+remake.line.break_draw.plural,방어를 깨면: {n}장 뽑기
+remake.line.combo2_draw.plural,[{who} 연계]: {n}장 뽑기

@@ -745,7 +745,7 @@ calamity.gate,관문
 calamity.appears_in.van,{name}의 선봉전
 calamity.appears_in.mid,{name}의 중간 보스전
 calamity.appears_in.final,{name}의 결전
-crown.sep,・
+crown.sep,·
 crown.elite_name,{crowns} {name}
 crown.venomous.tier_text,공격에 독 {n}이(가) 붙는다
 crown.thorny.tier_text,가시 {n}을(를) 가진다. 근접으로 공격한 자에게 피해를 돌려준다
@@ -917,3 +917,11 @@ spoils.head,{name}:
 spoils.plus_one, ＋1
 enemy.sep.list,", "
 true.sep,", "
+enemy.intent.call_type_text.plural,새 {name}을(를) {n}명 부른다 (1회). 적이 너무 많으면 방어한다. 빨리 쓰러뜨리면 아무도 오지 않는다.
+trick.chip.hits_left.plural,앞으로 {n}타
+trick.chip.turns_left.plural,앞으로 {n}턴
+enemy.trait.poison_resist,독에 강함: 받는 독이 {n}% 감소 (버림)
+enemy.trait.guard_cleanse,방어 중 치료: 방어 행동 시 자신의 독을 {n}% 제거
+enemy.trait.guard_cleanse_all,방어 중 치료: 방어 행동 시 자신의 독을 모두 제거
+enemy.trait_name.poison_resist,독에 강함
+enemy.trait_name.guard_cleanse,방어 중 치료

@@ -498,7 +498,7 @@ card.word.ranged,"遠隔","Ranged"
 card.word.reach,"射程{n}","Reach {n}"
 card.word.and,"と"," & "
 card.cond.status,"{status}{n}","{status} {n}"
-card.cond.pierce_plus,＋{n}と【貫通】,Pierce +{n}
+card.cond.pierce_plus,＋{n}と【貫通】,+{n} and [Pierce]
 card.cond.plus,"＋{n}","+{n}"
 card.cond.dmg,"{n}ダメージ","{n} dmg"
 card.cond.dmg_short,"{n}","{n}"
@@ -1600,7 +1600,7 @@ card.work.barrel_count_same,"敵{n}体に火薬樽を付ける（爆ぜると、
 card.cond_phrase.combo,"直前が別の傭兵のカードなら、","If the previous card was another mercenary's,"
 card.rule.poison_add_times,"相手の毒の{x}倍を足す",Add {x}× the target's Poison
 card.word.half,"半分",half
-card.word.tenths,"{n}0%",{n}0%
+card.word.tenths,{n}0%,{n}0%
 pr.line.charge_dodge_short,"1マスにつき回避1",1 Dodge per space
 pr.line.charge_swap_short,"{n}マスで敵の前後を逆に",{n} spaces: swap enemy front and back
 pr.line.turn_block_strike_short,"得たブロックの半分を敵に",Half the Block gained hits an enemy

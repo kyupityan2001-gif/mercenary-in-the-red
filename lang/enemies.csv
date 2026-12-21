@@ -761,7 +761,7 @@ calamity.gate,"関門","Gate"
 calamity.appears_in.van,"{name}の先鋒の戦い","{name}: the Vanguard battle"
 calamity.appears_in.mid,"{name}の中ボス戦","{name}: the Warlord battle"
 calamity.appears_in.final,"{name}の決戦","{name}: the Final Battle"
-crown.sep,"・"," "
+crown.sep,・, 
 crown.elite_name,"{crowns} {name}","{crowns} {name}"
 crown.venomous.tier_text,"攻撃に毒 {n} が付く","Attacks apply Poison {n}"
 crown.thorny.tier_text,"トゲ {n} を持つ。近接で攻撃した者に、ダメージを返す","Has Thorns {n}. Deals damage back to melee attackers"

@@ -518,7 +518,7 @@ camp.gear.stash_item,{name}（{grade}）　{effect}
 camp.gear.stash_name,{name}（{grade}）
 camp.gear.repair,修理 {price}（{now}/{max}）
 camp.gear.repair_tip,点击修满。
-camp.gear.sell,出售 {price}{mark}
+camp.gear.sell,出售 {n}
 camp.gear.premium_tip,高价收购（本城镇以 1.5倍收购{premium}）。
 camp.gear.camp_price_tip,野营时为城镇价格的 6成。在城镇出售可得 金币 {price}（高价收购的城镇更高）。
 camp.gear.worn_tip,磨损的铠甲会更便宜（{text}。下限 3成）。
@@ -700,7 +700,7 @@ camp.hire.free_fee,雇用（不需要金币）
 camp.hire.full_inline,　团已满员
 camp.hire.wage_short_inline,　日薪不足 {short}
 camp.quests.head,委托\n告示
-camp.quests.head_tip,委托告示\n最多持有 {hold}份（悬赏也计入）。每个城镇最多接 {town}份。\n期限为离开本城镇后，抵达城镇 {towns}次为止。满足条件即当场送达报酬。\n主动放弃有预付金的委托会变成「{broken}」。\n脏活没有预付金，一出手就会受罚。
+camp.quests.head_tip,委托告示\n最多持有 {hold}份（悬赏也计入）。每个城镇最多接 {town}份。\n期限为离开本城镇后，抵达城镇 {towns}次为止。满足条件即当场送达报酬。主动放弃不受惩罚。\n脏活一出手就会受罚。
 camp.quests.none,没有告示
 camp.quests.held,委托 {count}／{max}
 camp.quests.held_none,尚未接受。
@@ -769,14 +769,14 @@ camp.fit.note,选择行李中的改装，再选择要装上的卡牌。每张卡
 camp.fit.note.brief,每张卡最多 1个。改装后无法卸下（覆盖会失去之前的）。佣兵倒下或被解雇，改装也会失去。
 camp.fit.stash_head,行李中的改装・素材（{count}）　装到卡牌上，或出售
 camp.fit.stash_none,行李中没有改装
-camp.fit.sell_grade,一并出售{grade}（{count}个）  {worth}
+camp.fit.sell_grade,一并出售{grade}
 camp.fit.pick,［{grade}］{name}　{text}
 camp.fit.pick_two,［{grade}］{name}\n{text}
 camp.fit.pick_tip,{name}（{grade}）\n{text}
 camp.fit.sell,出售  {price}{mark}{town}
 camp.sell.goods_note,无法装到卡牌上。只能出售（在城镇可得全额）
 camp.sell,出售  {price}
-camp.sell.cargo_note,野营出售为 {tenths}成。在城镇商店的「出售」卖更贵
+camp.sell.cargo_note,在野营出售为{tenths}0%。在城镇商店“出售”价格更高
 camp.sell.items_note,使用后消失。在酒馆・商店・修炼场・雇用牌上会出现「使用」按钮
 camp.sell.items_note.brief,使用后消失。
 camp.fit.fitting,要装的东西: {name}
@@ -909,3 +909,74 @@ deck.choice_tip,打开当前牌组一览（关闭后回到此画面）
 camp.sell.pouch_head,道具袋（{count}／{limit}）
 camp.more_on_hover,　…（后续请悬停查看）
 camp.pick.final,必须选择其中 1个（看过候选后无法返回）。
+camp.report.mended_unequipped,但{name}无法装备（{why}），于是卸下放进了行李。
+camp.change.confirm_fittings.plural,将失去{n}个改装：{list}
+transfer.export,导出记录
+transfer.import,导入记录
+transfer.copy,复制代码
+transfer.save_file,保存为文件
+transfer.pick_file,选择文件
+transfer.paste,粘贴
+transfer.replace,替换
+transfer.replace_confirm,确定替换吗？再按一次即替换
+transfer.cancel,取消
+transfer.copied,已复制。请粘贴到目标设备的“导入记录”中。
+transfer.saved,已保存为文件。
+transfer.save_failed,无法保存为文件。
+transfer.export.title,导出记录
+transfer.export.about,请把这串代码粘贴到目标设备的『导入记录』中。用聊天软件或邮件发给自己最方便。\n转移内容：佣兵团记录（勋章、图鉴、名声、解锁、过往挑战）和进行中的远征。音量和画面设置不转移。
+transfer.export.length,代码长度：{n}个字符
+transfer.import.title,导入记录
+transfer.import.about,请在本设备上复制从其他设备“数据转移”中得到的引继码，然后按“粘贴”。也可以从文件读取。
+transfer.import.placeholder,在此粘贴引继码（以 MITR1: 开头）
+transfer.import.incoming,要导入的记录
+transfer.import.current,当前记录
+transfer.import.replace_note,当前记录会先留作备份，再替换为这份。替换后将从标题画面重新读取。
+transfer.sum.records,勋章 {medals}　名声 {fame}　挑战 {runs}次
+transfer.sum.no_records,无佣兵团记录
+transfer.sum.run,有进行中的远征
+transfer.sum.no_run,无进行中的远征
+transfer.sum.made,（{date} 创建）
+transfer.error.empty,代码为空。
+transfer.error.broken,代码不完整或含有错误字符。请重新复制
+transfer.error.newer,这是用更新版本创建的记录。请将游戏更新到最新后再导入
+transfer.error.admin,这是在管理员模式下创建的代码，普通模式无法导入（普通记录未作更改）
+transfer.error.tampered,代码已损坏或被改写。请在原设备上重新复制
+transfer.error.old_format,这是旧格式的代码（该格式无法防止改写，因此不能导入）。请将原设备更新到最新版后重新生成代码
+transfer.copy_code,复制引继码
+transfer.paste_restore,粘贴引继码以恢复
+transfer.export_file,导出为文件
+transfer.box_note,在手机上，浏览器数据可能会被整个清除（下方的备份也会一起消失）。复制引继码并保存在备忘录等浏览器以外的地方会更安心。
+transfer.import.current_ahead,注意：当前记录进度更快（名声或远征次数更多）。
+storage.banner,以这种方式打开，游玩记录可能会丢失。请直接用 Safari 或 Chrome 打开游玩。
+storage.copy_url,复制URL
+storage.copied_url,已复制
+storage.nudge,在手机上记录可能会丢失。复制引继码并保存到备忘录等处会更安心。
+storage.nudge_copy,复制
+storage.nudge_later,稍后
+storage.copied_code,已复制（{n}个字符）
+transfer.hub.title,数据转移
+transfer.hub.about,把记录转移到其他设备（手机⇔电脑、其他浏览器）。\n转出方：「复制引继码」→ 粘贴到聊天软件或备忘录发送。\n转入方：复制代码后按「粘贴以恢复」。
+transfer.import.press_paste,请先复制引继码，再按「粘贴」。
+transfer.copied_short,已复制
+transfer.web.copy_manual,无法自动复制，已显示代码。请长按后「全选」→「复制」。
+transfer.web.show_title,引继码
+transfer.web.show_hint,无法自动复制。请按「再次复制」，或长按白色框「全选」→「复制」。也可以用「分享」发送到聊天软件或备忘录。
+transfer.web.paste_title,粘贴引继码
+transfer.web.paste_hint,请长按下方白色框并选择「粘贴」。粘贴后会立即读取。无法粘贴时请按「在其他输入框粘贴」。
+transfer.web.read,读取
+transfer.web.box_opened,已在画面上方显示白色粘贴框。看不到时，请重新打开页面或使用「选择文件」。
+transfer.web.copied_auto,已复制（{n}个字符）。无法粘贴时，请按「再次复制」，或用「分享」发送到聊天软件或备忘录。
+transfer.web.copy_again,再次复制
+transfer.web.share,分享
+transfer.web.share_failed,操作失败。请长按白色框「全选」→「复制」。
+transfer.web.not_code,粘贴的内容不是引继码（{n}个字符：「{head}」）。请重新复制代码后再粘贴。
+transfer.web.empty,输入框为空。请长按白色框并选择「粘贴」。
+transfer.web.paste_btn,在此粘贴
+transfer.web.prompt_btn,在其他输入框粘贴
+transfer.web.prompt_text,长按粘贴引继码，然后按 OK。
+camp.pick.locked,无法选择
+camp.pick.locked_tip,此难度下无法选择这条路（难度3时三条中只能选两条，难度13时只能选一条。可选的路随机）
+transfer.error.beta_to_test,测试版（B）的记录无法转移到试验版（T）（从试验版转到测试版可以）
+icons.carries_plain,携带物品：{item_name}
+icons.drops_plain,掉落物：{text}

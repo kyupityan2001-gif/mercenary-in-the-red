@@ -489,7 +489,7 @@ card.word.ranged,원거리
 card.word.reach,사거리{n}
 card.word.and,·
 card.cond.status,{status} {n}
-card.cond.pierce_plus,관통 +{n}
+card.cond.pierce_plus,＋{n}과 【관통】
 card.cond.plus,+{n}
 card.cond.dmg,{n} 피해
 card.cond.dmg_short,{n}
@@ -1304,7 +1304,7 @@ card.work.barrel_count_same,적 {n}체에 화약통을 붙인다(폭발하면 �
 card.cond_phrase.combo,직전이 다른 용병의 카드라면
 card.rule.poison_add_times,상대 독의 {x}배를 더한다
 card.word.half,절반
-card.word.tenths,{n}할
+card.word.tenths,{n}0%
 pr.line.charge_dodge_short,1칸당 회피 1
 pr.line.charge_swap_short,{n}칸이면 적의 앞뒤를 거꾸로
 pr.line.turn_block_strike_short,얻은 방어도의 절반을 적에게
@@ -1589,3 +1589,25 @@ card.tech_whirl_3.name,선회
 card.tech_whirl_4.name,선회
 card.tech_whirl_5.name,선회
 card.tech_rg_snatch_5.extra,마지막 1체로 쓰러뜨리면 떨어뜨리는 물건 +1
+lesson.block.full.plural,이미 카드 {n}장을 익혔다
+lesson.pay_block.fittings.plural,재료 {n}개 필요
+card.cond.hits.plural,{n}회 타격
+card.cond.burst.plural,독 {n}회 발동
+card.rule.burst_times.plural,즉시 독 {n}회 발동
+card.rule.burst_times_all.plural,모든 적의 독 즉시 {n}회 발동
+card.work.fence_rebuild.plural,울타리 {n}회 재건
+card.work.trap_count.plural,{n}칸에 함정: 발동 시 {effects}
+card.work.barrel_count.plural,"적 {n}명에게 화약통 ({damage}, 양옆 {side})"
+card.work.detonate.plural,화약통 {n}개를 즉시 터뜨린다
+card.line.draw.plural,카드 {n}장 뽑기
+card.tip.draw.plural,카드 {n}장 뽑기\n뽑을 더미에서 뽑는다. 손패는 최대 10장. 더미가 떨어지면 다시 섞는다 (피로 +1).
+card.siege.tighten.plural,병기 1대를 {n}단계 강화
+card.line.guard_cure,블록을 받은 아군의 {statuses} 제거
+card.line.self_cure,자신의 {statuses} 제거
+card.word.bad_statuses,모든 나쁜 상태
+card.kw.guard_cure.name,{statuses} 제거
+card.kw.guard_cure.text,블록을 받은 아군의 해당 상태를 없앤다.
+card.kw.self_cure.name,자신의 {statuses} 제거
+card.kw.self_cure.text,이 카드를 쓴 용병의 해당 상태를 없앤다.
+card.burn.behind,바로 뒤의 적에게도 연소 {n} 부여
+card.burn.side,양옆의 적에게도 연소 {n} 부여

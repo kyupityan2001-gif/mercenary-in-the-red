@@ -206,7 +206,12 @@ async function betStart(request, env, player) {
   await env.DB.prepare(
     "INSERT INTO bet_runs (id, player_id, team_id, team_name, owner, origin, hitokoto, game, seed, started, week, crest) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
   ).bind(id, player.id, String(body.team_id ?? "").slice(0, 64), teamName, owner, origin, hitokoto, game, seed, nowSec(), weekKey(new Date()), crest).run();
-  return json({ run_id: id, seed });
+  // 何人目の挑戦者か（はじめて挑戦した順。最初の挑戦者ボーナスに使う）
+  const order = await env.DB.prepare(
+    `SELECT COUNT(*) AS n FROM (SELECT player_id, MIN(started) AS s FROM bet_runs GROUP BY player_id)
+     WHERE s <= (SELECT MIN(started) FROM bet_runs WHERE player_id = ?)`
+  ).bind(player.id).first();
+  return json({ run_id: id, seed, challenger_no: Number(order?.n ?? 0) });
 }
 
 async function betFinish(request, env, player) {

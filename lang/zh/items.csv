@@ -620,7 +620,7 @@ supply.standing_orders.text,全员的护甲在战斗开始时多 5成。自己�
 supply.second_arrow.name,第二支箭
 supply.second_arrow.text,每个自己的回合，团中第一张使用的卡牌（谁的都行）再生效 1次。第 2次伤害和格挡减半，其他效果相同
 supply.muster_writ.name,领主的募兵状
-supply.muster_writ.text,团上限增加 1人（最多 5人。可获得 2次）。获得时，可从 3人中免费雇用 1人（第 1张地图为 ★2，第 2张起为 ★3）。在该野营中，可免费更换 1次雇用候选
+supply.muster_writ.text,佣兵团上限+1（最多5人，可获得2次）。获得时可从3人中免费雇佣1人，并可免费刷新1次该野营的雇佣候选
 supply.captured_banner.name,夺来的军旗
 supply.captured_banner.text,每回合能量 ＋1
 supply.strategist_map.name,军师的地图
@@ -805,7 +805,7 @@ fitting.toad_fat.text,让命中敌人的毒立即生效 1次（造成毒数值�
 fitting.trap_spring.name,陷阱弹簧
 fitting.trap_spring.text,变为【碎盾】（对对方格挡 1.5倍伤害）
 fitting.cloth_grip.name,缠布柄
-fitting.cloth_grip.text,这张卡的伤害会让可投降的最后 1个停在 HP 1。放置的陷阱・火药桶・栅栏、【持续】、立即打倒的效果也一样。对头目・野兽・不死者等无效（每张地图最多 2次）。不阻止毒的伤害
+fitting.cloth_grip.text,此卡会让可投降的最后1名敌人停在HP 1（对头目・野兽・不死者无效。每张地图最多2次）
 fitting.weighted_head.name,配重箭头
 fitting.weighted_head.text,对从前数第 2位或更靠后的敌人，伤害 ＋3
 fitting.styptic_moss.name,止血苔
@@ -1044,7 +1044,7 @@ item.armor.four_armor,若【4人以上】，护甲 ＋{n}
 item.armor.half_armor_block,护甲低于一半时，自身格挡 {n}（每场战斗 1次）
 item.armor.heal_percent,主人恢复 HP 时，{times}倍（向上取整）
 item.once_word,每回合
-item.tenths,{n}成
+item.tenths,{p}%
 item.percent,{p}%
 item.drawback,不利之处: {text}
 item.skill.whom.front,对最前的敌人
@@ -1078,7 +1078,7 @@ supply.curse,作祟
 supply.party_cap,（最多 {n}人）
 supply.describe,{name}（{grade}）: {text}
 supply.writ_offer,立即可免费雇用 1名 ★{n}（从 3人中选）
-supply.pct.tenths_half,{n}成{m}
+supply.pct.tenths_half,{p}%
 supply.pct.half,{m}%
 supply.now.death_roll,当前: ＋{part}（倒下的同伴 {n}人）{cap}
 supply.now.cap,。已达上限
@@ -1243,7 +1243,7 @@ provision.gold,金币 ＋{n}
 provision.traits,　{traits}
 provision.recruit,{name}（{job} ★{tier}{traits}）加入
 provision.item,获得{name}（{effects}）
-provision.merit,{name}（{job}）战功 ＋{n}
+provision.merit,给任意1人战功{n}
 provision.max_hp,全员最大 HP ＋{n}
 provision.referral,第一场战斗后的野营，雇用候选全员为 ★2 以上
 provision.kept,永久: {text}
@@ -1409,47 +1409,47 @@ item.fx.weight,{who}
 item.loot.worn_tip,不打碎护甲就打倒，可得到状态良好的装备
 item.loot.worn,护甲 {now}／{max}
 pouch.pc_bandage.name,绷带
-pouch.pc_bandage.text,恢复 1名同伴 8 HP，并消除流血
+pouch.pc_bandage.text,为1名队友回复最大HP的20%（至少8），并清除流血
 pouch.pc_jerky.name,肉干
-pouch.pc_jerky.text,恢复我方全员 3 HP
+pouch.pc_jerky.text,为全体队友回复最大HP的10%（至少3）
 pouch.pc_splint.name,夹板
-pouch.pc_splint.text,给 1名同伴 12格挡
+pouch.pc_splint.text,给予1名队友12格挡（适用其自身格挡加成）
 pouch.pc_knife.name,飞刀
-pouch.pc_knife.text,对任意 1个敌人造成 10伤害
+pouch.pc_knife.text,对任意1名敌人造成其最大HP 10%（至少10）的伤害
 pouch.pc_stone.name,投石
-pouch.pc_stone.text,对 1个敌人造成 6伤害和昏倒 2
+pouch.pc_stone.text,对1名敌人造成其最大HP 10%（至少6）的伤害并施加昏倒4
 pouch.pc_sand.name,沙袋
 pouch.pc_sand.text,对 1个敌人施加虚弱 2
 pouch.pc_liquor.name,烈酒
 pouch.pc_liquor.text,本回合，1名同伴的攻击伤害 ＋5
 pouch.pc_arrows.name,一束箭
-pouch.pc_arrows.text,手牌中加入 3张【箭】（有弓职系同伴时为 4张）。主人为弓佣兵或最前者
+pouch.pc_arrows.text,手牌中加入3张【箭】。持有者为弓系佣兵或最前方者
 pouch.pc_tourniquet.name,止血带
 pouch.pc_tourniquet.text,消除 1名同伴的流血，斗志 1
 pouch.pc_poultice.name,草药膏
-pouch.pc_poultice.text,消除 1名同伴的毒，恢复 4 HP
+pouch.pc_poultice.text,清除1名队友的毒，并回复最大HP的25%（至少4）
 pouch.pc_rivets.name,铆钉与皮绳
-pouch.pc_rivets.text,修复 1名同伴 10 护甲（至最大护甲）
+pouch.pc_rivets.text,为1名队友修复最大装甲的40%（至少10）
 pouch.pc_whet.name,磨粉
-pouch.pc_whet.text,本回合，1名同伴的攻击变为【碎甲】
+pouch.pc_whet.text,本场战斗中，1名队友的攻击变为【碎甲】
 pouch.pc_hook.name,带钩绳索
 pouch.pc_hook.text,把 1个敌人拉到最前（变为【被移动】）
 pouch.pc_smoke.name,烟雾袋
 pouch.pc_smoke.text,我方全员闪避 1
 pouch.pc_bomb.name,火药弹
-pouch.pc_bomb.text,对 1个敌人造成 8伤害，两侧 4（引爆火药桶）
+pouch.pc_bomb.text,对中间造成8伤害和燃烧4，两侧效果减半
 pouch.pc_shield.name,弃盾
-pouch.pc_shield.text,给 1名同伴 6格挡（盾职系为 10）。下次敌人的回合，对该同伴两侧的攻击由该同伴承担
+pouch.pc_shield.text,给予1名队友6格挡（适用其自身格挡加成）。下个敌方回合，该队友代替两侧承受攻击
 pouch.pc_stakes.name,一捆木桩
-pouch.pc_stakes.text,放置栅栏（HP 10。有工兵职系同伴时 HP 14）
+pouch.pc_stakes.text,设置栅栏（HP 10）
 pouch.pc_soot.name,煤粉
-pouch.pc_soot.text,1名同伴隐藏（无赖职系的话，再加闪避 1）
+pouch.pc_soot.text,1名队友隐藏
 pouch.pc_salts.name,提神药
 pouch.pc_salts.text,消除 1名同伴的全部负面状态
 pouch.pc_whistle.name,信号哨
 pouch.pc_whistle.text,抽 2张
 pouch.pc_keg.name,小火药桶
-pouch.pc_keg.text,给任意 1个敌人附着火药桶（爆炸时对该敌人和两侧造成 12伤害）
+pouch.pc_keg.text,对任意1名敌人附着火药桶（爆炸时对该敌人及两侧造成其最大HP 10%、至少12的伤害）
 pouch.pc_net.name,铁链网
 pouch.pc_net.text,对 1个敌人施加束缚（对首领头目无效）
 pouch.pc_venom_jar.name,毒烟壶
@@ -1457,7 +1457,7 @@ pouch.pc_venom_jar.text,敌人全员毒 3
 pouch.pc_mead.name,黑蜂蜜酒
 pouch.pc_mead.text,能量 ＋2。下个自己的回合，能量 −1
 pouch.pc_holy.name,圣水
-pouch.pc_holy.text,恢复 1名同伴 12 HP，斗志 2
+pouch.pc_holy.text,为1名队友回复最大HP的50%（至少12），并给予觉悟2
 pouch.pc_prayer.name,祈祷符
 pouch.pc_prayer.text,本场战斗仅 1次，让倒下的同伴以 HP 1 撑住
 pouch.label,道具袋
@@ -1549,3 +1549,47 @@ item.skill.bare_plus,对【无防护】的敌人每一发 ＋{n}
 item.skill.break_double,对格挡和护甲 2倍
 item.skill.halve_guard,使 1个敌人的护甲和格挡减半
 item.skill.siege_up,有兵器的话，提升其中 1个 1层
+fitting.block.deck_full,持有卡已达上限（{limit}张），无法装上信物绳
+fitting.banner_scrap.short,连携时抽1张
+fitting.strong_drink.short,使用时回复5% HP
+fitting.lynx_whisker.short,回合首张时伤害1.5倍
+fitting.signal_ember.short,下一张卡费用−1
+fitting.headhunter_cord.short,击倒时抽2张
+fitting.golden_clasp.short,击倒时抽1张
+fitting.ancestor_shard.short,击倒时全员格挡5
+fitting.master_mark.short,伤害与格挡2倍・消耗
+fitting.dragonbone_pin.short,使用后返回手牌1次
+fitting.blood_oath.short,回复造成伤害的一半・消耗
+fitting.veteran_sash.short,格挡在战斗中保留
+fitting.powder_pouch.short,对全体敌人造成一半伤害
+fitting.lord_seal.short,全员下一张卡费用−1
+fitting.cloth_grip.short,让最后1名敌人停在HP 1
+fitting.horn_shard.short,使用时抽2张（每战1次）
+fitting.weighted_head.short,对第2位之后的敌人伤害+3
+fitting.toad_fat.short,立即触发命中敌人的毒1次
+fitting.clasp.short,保留（留在手牌）
+fitting.lead_weight.short,蓄力中的敌人必定硬直
+fitting.burial_cloth.short,清除自身所有不良状态
+fitting.styptic_moss.short,清除自身的毒与虚弱
+fitting.bear_fat.short,格挡1.5倍
+fitting.orc_warpaint.short,伤害1.5倍
+fitting.tallow_oil.short,费用−1
+pouch.pc_antidote_herb.name,解毒草
+pouch.pc_antidote_herb.text,使1名友方的中毒减半（向上取整），并恢复最大HP的15%（至少6）的HP
+pouch.pc_salve.name,伤药
+pouch.pc_salve.text,为1名友方恢复最大HP的40%（至少16）的HP。战斗外也可使用
+pouch.pc_antidote.name,解毒剂
+pouch.pc_antidote.text,清除所有友方的全部中毒
+item.armor.poison_resist,受到的中毒 −{n}%
+item.ar_herb_leather.name,药草染皮甲
+item.ar_herb_leather.flavor,用解毒草反复浸染的皮革。闻起来有点苦。
+item.ar_plague_mail.name,辟疫锁子甲
+item.ar_plague_mail.flavor,内侧缝入香草的锁子甲。为行走于毒雾之中的人而制。
+item.armor.turn_poison_cut,回合结束时中毒 −{n}
+item.ar_antidote_vest.name,解毒背心
+item.ar_antidote_vest.flavor,塞满解毒草的背心。汗出得越多，药性渗得越深。
+item.ar_physician_robe.name,药师长袍
+item.ar_physician_robe.flavor,每个袖口都缝着药包的长袍。是游方药师转手的东西。
+item.skill.flinch_foe,使目标佣兵下回合昏迷（对昏迷无效的佣兵、刚醒来的佣兵无效）
+supply.abatis.text_short,最前方的佣兵在战斗开始时获得荆棘（数量随该佣兵的★变化）
+supply.tier_table_note,由该佣兵的★（阶级）决定的数值

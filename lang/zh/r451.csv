@@ -95,7 +95,7 @@ egg.button.tip,查看龙蛋（孵化后为幼龙）的情况。温暖・给予�
 egg.panel.title,龙蛋
 egg.panel.warmth,温暖: {n}／{max}（积满后，在下次野营孵化）
 egg.panel.wounds,伤: {n}／{max}
-egg.panel.note,获胜温暖 ＋5。打倒第 2张地图的首领，即使不足也会孵化。孵化前给予的东西（火・毒货物・废铁和铠甲），会改变诞生的龙。
+egg.panel.note,胜利时温度 ＋5。击败第2个首领后，即使温度不足也会孵化。孵化后为★2幼龙。★2期间喂3个毒则成为毒龙，喂3个钢则成为钢龙，都不足则成为炎龙（升到★3时）。
 egg.panel.warm,生火温暖（温暖 ＋{n}・HP ＋{heal}。每次野营 1次）
 egg.panel.stone,买火石给予（金币 {gold}・温暖 ＋{n}）
 egg.panel.give,给予: {name}（{kind}）

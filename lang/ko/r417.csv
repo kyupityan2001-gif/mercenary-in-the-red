@@ -7,7 +7,7 @@ run.expense_kinds.smith,대장간
 heir.state.forged,대장간에서 다시 벼렸다
 smithy.preview,대장간: 가능한 조합 {n}
 smithy.rest_notice,대장간이 열려 있다(필요 없는 장비 3개를 다른 장비 1개로)
-smithy.intro,"같은 등급의 필요 없는 장비를 3개 고른다. 다시 벼리면 고른 종류의 같은 등급, 합치면 1단계 위 등급의 장비가 1개 생긴다. 내용은 무작위."
+smithy.intro,필요 없는 장비를 녹이면 지금이 된다. 지금으로 새 장비를 벼릴 수 있다(마을당 1번).
 smithy.list_head,재료로 쓸 수 있는 장비(짐 {stash}·착용 중 {worn})
 smithy.none,재료로 쓸 수 있는 장비가 없다. 일품·유물·전용 물건은 쓸 수 없다.
 smithy.group,{grade} {slot}　{n}개

@@ -13,3 +13,30 @@ run_end.kit.fallen_mark,（倒下）
 run_end.kit.technique,技巧: {name}
 run_end.kit.no_technique,技巧: 无
 run_end.kit.relics,补给（{count}）
+run_end.kit.data,佣兵团数据
+run_end.kit.data_tip,查看・复制可重建此佣兵团的数据（佣兵・HP・装甲・永久强化・卡牌・改装）
+run_end.kit.data_title,佣兵团数据
+run_end.kit.data_note,上方为易读格式，下方为可重建佣兵团的数据（与临时佣兵团的 JSON 格式相同，pack 中包含佣兵的全部内容）。
+run_end.kit.data_copy,复制数据
+run_end.kit.data_copied,已复制
+run_end.kit.data_save,保存为文件
+run_end.kit.data_saved_web,已下载（team_data.json）
+run_end.kit.data_saved,已保存：{path}
+run_end.kit.data_save_failed,保存失败
+run_end.kit.up.bonus_max_hp,最大HP
+run_end.kit.up.bonus_damage,攻击
+run_end.kit.up.bonus_armor,装甲
+run_end.kit.up.armor_boost,装甲加固
+run_end.kit.up.drills,锻炼
+run_end.kit.up.traits,特性
+run_end.kit.up.background,出身
+run_end.kit.up.oath_mate,誓约对象
+run_end.kit.up.oath_strength,誓约之力
+run_end.kit.up.keystone,要石
+run_end.kit.up.proven,已证实
+run_end.kit.up.kin,种族
+run_end.kit.up.crown,王冠
+run_end.kit.stats,HP {hp}/{max}　装甲 {armor}
+run_end.kit.stats_up,　强化：{list}
+run_end.kit.upgrades,永久强化：{list}
+run_end.kit.no_upgrades,无

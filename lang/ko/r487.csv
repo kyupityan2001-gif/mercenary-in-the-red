@@ -72,7 +72,7 @@ r487.camp.next,다음(카드 선택)
 r487.camp.pick_cards,거인의 카드를 재료의 카드에서 {n}장 고른다({done}/{n})
 r487.camp.card_row,{card}(비용 {cost})
 r487.camp.stitch_go,꿰매 붙인다(영혼 {n})
-r487.camp.preview,완성: 크기 {size}·★{tier}·최대 HP {hp}·튐 {splash}할·카드 {cards}장
+r487.camp.preview,완성: 크기 {size}·★{tier}·최대 HP {hp}·튀김 {splash}0%·카드 {cards}장
 r487.camp.done_stitch,뼈 거인(크기 {size}·★{tier}·최대 HP {hp})
 r487.codex.swapped,★2에서 길을 고르면 바뀌는 카드
 r487.codex.knight,흑골 기사의 카드

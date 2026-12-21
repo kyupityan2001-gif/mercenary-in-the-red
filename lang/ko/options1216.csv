@@ -1,0 +1,563 @@
+key,ko
+battle.calc.single_suffix, (단발)
+camp.fit.note,"개조. 눌러서 고르고, 두 번 연속 누르면 장착 화면으로. 여기서 팔면 야영 가격(마을의 60%)"
+ui.options.tab.sound,소리
+ui.options.tab.screen,화면
+ui.options.tab.speed,속도
+ui.options.tab.guide,안내
+ui.options.tab.lines,대사
+ui.options.language_link,한국어 / Language
+ui.options.back,돌아가기
+ui.options.glossary_short,용어
+ui.options.codex_short,도감
+ui.options.keys_short,조작
+ui.options.to_title_confirm,한 번 더 누르면 타이틀로
+ui.options.give_up_short,포기하기
+ui.options.give_up_short_bet,이 시합 포기하기
+ui.options.sound_bench_link,비교해 듣기 ›
+ui.options.reset_guide_link,안내를 처음부터 다시 보기 ›
+ui.options.row.master,전체
+ui.options.row.sfx,효과음
+ui.options.row.music,음악
+ui.options.row.hit_sound,공격 소리
+ui.options.row.unfocused,백그라운드 소리
+ui.options.row.scale,크기
+ui.options.row.fullscreen,전체 화면
+ui.options.row.shake,흔들림
+ui.options.row.background_motion,배경 움직임
+ui.options.row.card_fx,카드 연출
+ui.options.row.light_mode,경량 모드
+ui.options.row.title_font,제목 글꼴
+ui.options.row.effects,연출
+ui.options.row.ghost_speed,상대의 패
+ui.options.row.boss_intro,보스 등장
+ui.options.row.confirm_end_turn,턴 종료 확인
+ui.options.row.auto_repair,출발 시 수리
+ui.options.row.guide,고참의 안내
+ui.options.row.guide_text,조작 안내문
+ui.options.row.tip_mode,설명
+ui.options.row.card_detail,카드 상세
+ui.options.row.card_terms,카드에 용어
+ui.options.row.narration,내레이션
+ui.options.row.merc_lines,용병 대사
+ui.options.row.shouts,기합 소리
+ui.options.row.battle_lines,전투 중 한마디
+ui.options.word.show,표시
+ui.options.word.hide,숨김
+ui.options.word.do,켬
+ui.options.word.dont,끔
+ui.options.word.normal,보통
+ui.options.word.fast,빠름
+ui.options.word.very_fast,매우 빠름
+ui.options.word.first_only,처음만
+ui.options.word.every_time,매번
+ui.options.word.always,항상
+ui.options.word.wait,조금 기다림
+ui.options.word.now,즉시
+ui.options.word.right_click,우클릭
+ui.options.word.more,많음
+ui.options.word.less,적음
+ui.options.word.none,없음
+ui.options.to_title_short,타이틀로
+ui.options.dev_unlock_short,잠금 해제 (개발)
+camp.tab.gear,장비
+camp.tab.fit,개조
+camp.pouch_word,도구 주머니
+camp.pouch_sell,팔기 ({n})
+camp.pouch_drop,버리기
+camp.supplies_all,비품 목록
+camp.band.promote,승진
+camp.band.give,주기
+camp.band.gear,장비
+camp.band.depart,출발
+camp.band.depart_cost,출발 시 지불
+camp.band.depart_cost_tip,일당 {wage}·수리 {repair}
+header.ledger,장부
+camp.gear.more,▼ {n}개 더
+camp.gear.back_up,▲ 맨 위로
+camp.gear.none,짐에 장비가 없다
+camp.gear.armor_n,장갑 {n}
+camp.gear.block_n,방어 +{n}
+camp.gear.damage_n,피해 +{n}
+camp.fit.none,짐에 개조품이 없다
+camp.fit.attach,장착
+camp.fit.repick,다시 고르기
+camp.fit.here,여기에 장착
+camp.fit.no_undo,장착하면 뗄 수 없다
+map_screen.town.specialty,특산품
+map_screen.town.wants,원하는 것
+map_screen.town.sells_high,비싸게 팔린다
+map_screen.town.specialty_line,특산품: {name} {price}
+map_screen.town.wants_line,원하는 것: {names}
+camp.site.shop,상점·주점
+camp.site.rest,휴식 (남은 {n})
+camp.site.rest_done,휴식 (완료)
+camp.band.promote_mark,▲ 승진
+ui.options.row.card_formula,카드 계산식
+ui.options.card_formula_tip,카드 숫자 옆에 원래 수와 늘어난(줄어든) 만큼을 작게 표시(예: 8 옆에 5+3)
+camp.fit.confirm_head,「{card}」에 {fit}을(를) 장착할까?
+camp.fit.cancel,그만두기
+card.risky.mark,난
+card.risky.line,【난】조건 2개가 갖춰지면 크게 강해진다(어렵지만 강함)
+status.shell.name,껍질
+status.shell.text,수치보다 약한 일격은 25%만 통한다. 수치 이상의 일격에 깨져서 사라진다.
+status.short.shell,껍질: 수치보다 약한 일격은 25%만. 강한 일격에 깨진다
+status.scatter.name,흩어진 몸
+status.scatter.text,2명 이상에게 맞는 공격(전체·양옆·뒤·연쇄 등)으로 받는 피해가 절반. 단일 공격은 그대로.
+status.short.scatter,흩어진 몸: 범위·휩쓸기 공격은 절반
+battle.fx.shell_bounced,껍질에 약해졌다
+battle.fx.shell_broke,껍질이 깨졌다!
+ui.options.tab.text,글자
+ui.options.text.all,전체
+ui.options.text.all_tip,모든 글자를 크게 한다(아래 설정과 곱해짐)
+ui.options.text.ui,UI
+ui.options.text.ui_tip,카드 이외의 글자(버튼·설명·이름 등)
+ui.options.text.cards,카드
+ui.options.text.cards_tip,카드 위의 글자
+ui.options.text.top,상단 줄
+ui.options.text.top_tip,화면 상단 줄(금·일당·HP·덱 등)
+ui.options.text.bottom,하단
+ui.options.text.bottom_tip,화면 하단(전투의 손패 줄·야영의 용병 띠 등)
+ui.options.text.options,옵션
+ui.options.text.options_tip,이 옵션 화면
+ui.options.text.reset,글자 크기를 원래대로
+camp.egg.spot_line,HP {hp}　온기 {warmth}/{full}
+camp.egg.spot_tip,용의 알　HP {hp}/{max}\n온기 {warmth}/{full} (가득 차면 부화)\n전투에서는 용병단 뒤에 선다. 알을 노리는 자를 조심할 것
+camp.gear.detail_close,아무 곳이나 누르면 닫힌다
+camp.band.slot_empty,{slot} (빈칸)
+camp.gear.right_detail,(우클릭으로 상세)
+ui.options.language_head,언어 / Language
+camp.tab.town,마을
+camp.street.shop,상점
+camp.tavern.notable_tag,이름난 용병
+camp.tavern.wage_n,일당 {n}
+camp.tavern.hire_n,계약하기　금 {n}
+camp.shop.keeper,상점 주인
+camp.shop.keeper_lines,오늘은 갑옷이 싸. 덧댄 거지만 구멍보단 낫지.|구경하고 가. 값은 안 깎아 주지만.|적자 용병단한테도 팔지. 낼 수 있는 동안은.|개조품은 먼저 오는 사람이 임자야.|좋은 칼이 들어왔어. 전 주인? 안 묻는 게 좋아.
+camp.shop.buy_n,사기　{n}
+camp.shop.tag_fitting,개조
+camp.shop.tag_supply,비품
+camp.shop.tag_trade,교역품
+camp.shop.tag_item,도구
+camp.shop.tag_pouch,도구 주머니
+camp.shop.armor_kind,{weight} 갑옷
+camp.shop.sell_n,팔기　{n}
+camp.shop.wants,원하는 것　{what}
+camp.shop.wanted_line,원하는 것　비싸게 팔린다
+camp.shop.in_stash,짐 속
+camp.shop.worn_by,{name}이(가) 착용 중
+camp.shop.tag_goods,판매품
+camp.heal.verb,치료
+camp.heal.all_n,전원 치료　{n}
+camp.heal.doctor,요양소의 수녀
+camp.heal.doctor_line,잃은 피는 1당 금화 {unit}닢. 뼈가 돼 버린 자는 나도 못 고쳐.
+camp.heal.doctor_debt,적자 용병단한테선 20% 더 받을게.
+camp.dojo.left,남은 {n}
+camp.dojo.teacher,수련장의 교관
+camp.dojo.teacher_line,한 번에 익힐 수 있는 건 두 개까지다. 욕심부리는 놈부터 검을 떨어뜨린다.
+camp.smith.ready,3개 모였다
+camp.smith.reforge_line,같은 등급의 장비가 된다
+camp.smith.combine_line,한 단계 위 등급의 장비가 된다
+camp.tab.rest,휴식지
+camp.rest.left_short,남은 {n}
+camp.rest.chosen,선택함
+camp.rest.forage_icons,{herb}와(과) {fur}를(을) 1개씩 얻는다
+camp.rest.talk_drop,을(를) 지운다
+camp.rest.talk_good,좋은 자질
+camp.rest.talk_add,을(를) 1개 추가
+camp.rest.train_ready,승진 가능
+camp.rest.train_left,승진까지 {n}
+map_screen.here_word,현재 위치
+camp.step_short,{title}　{current}／{total}
+camp.details_more,자세히 ›
+medal_toast.head,훈장을 얻었다!
+item.short2.damage,【{kind}】 피해 ＋{n}
+item.short2.block,【{kind}】 방어 ＋{n}
+item.short2.curse,【저주】{n}단계 「{stage}」 처치할 때마다 최대 HP −{drain}
+map_screen.drops_head,떨어뜨리는 것
+camp.band.give_tip,전공을 1개 건넨다 (남은 {n})
+camp.gear.nobody,쓸 수 있는 사람이 없다
+item.short2.skill,기술【{name}】
+item.short2.armor,장갑 {n}
+item.short2.drawback,단점: {text}
+item.scaled_short,(★에 따라 증감)
+fitting.each_time,(1회마다)
+poster.head,의뢰
+poster.stamp,접수 중
+camp.quests.reward_word,보수
+map_screen.rest_here,현재 위치　6개 중 {n}개 선택
+map_screen.rest_ahead,{n}칸 앞　6개 중 {picks}개 선택
+camp.shop.fit_attack,공격용
+camp.shop.fit_block,방어용
+camp.tavern.board,의뢰
+camp.tavern.reward,보수
+camp.tavern.taken,수주 완료
+camp.promote.changing_cards,바뀌는 카드
+camp.promote.go,진행
+camp.promote.big,승 진
+camp.promote.base_change,고른 길의 카드로 기본 카드 2장이 바뀐다
+camp.promote.changing_tip,길을 고르면 공격 기본 카드가 이 카드로 바뀐다
+run.wage_leave,일당을 못 줘서 {names}이(가) 용병단을 떠났다 (장비는 두고 갔다)
+battle.card.debt_cleared,빚이 전부 탕감됐다
+battle.card.debt_closed,더는 빚을 질 수 없다
+battle.card.debt_closed_text,이번 도전에서는 더 이상 빚을 질 수 없다. 일당을 못 주면 용병이 한 명씩 떠난다.
+battle.after.collector_clear,추심꾼을 쓰러뜨렸다. 빚 {debt}이(가) 탕감되고 금 {gold}을(를) 얻었다 (현재 {gold_text}). 이번 도전에서는 더 이상 빚을 질 수 없다.
+event.fx.collector_win_all,"이기면 빚 전액 탕감 + 금 {gold}. 단, 이번 도전에선 더는 빚을 질 수 없다"
+camp.street.arms,무구점
+camp.street.goods,잡화점
+camp.shop.head_gear,무기와 갑옷
+camp.shop.head_other,비품·도구·교역품
+camp.shop.nobody_short,무기를 들 사람이 없다
+camp.gear.sort,정렬
+camp.gear.sort_grade,등급
+camp.gear.sort_slot,무기·갑옷
+camp.gear.sort_line,계통
+camp.gear.sort_name,이름
+camp.shop.keeper_arms,무구점 주인
+camp.shop.keeper_goods,잡화점 주인
+camp.tavern.keeper,주점 주인
+camp.smith.keeper,대장간 우두머리
+camp.smith.keeper_line,"재료를 세 개 가져와. 다시 두드릴지, 녹여서 새로 벼릴지는 그쪽이 정해."
+camp.shop.goods_lines,"개조는 먼저 온 사람 몫이야.|약초도 도구도 길 떠나기 전에 챙겨 둬.|먼지는 좀 앉았지만, 다 쓸 만한 물건이야.|가격표대로야. 깎아 주면 장사가 안 돼."
+item.longbow.perk_text,전투마다 첫 공격 +3
+item.double_axe.perk_text,단발 공격이면 25% 증가
+item.iron_maul.perk_text,이 용병의 공격은 모두 【갑옷 파괴】
+item.carpenter_hammer.perk_text,이 용병이 세우는 울타리 HP +3
+item.wp_rusty_knife.perk_text,맞힌 적에게 출혈 1
+item.iron_shield.perk_text,【연계】할 때마다 자신에게 방어 2
+item.tower_shield.perk_text,방어 카드를 쓸 때마다 장갑 2 회복 (턴당 1회)
+item.fx.guard_each_hit,맞힐 때마다 자신에게 방어 {n}
+item.fx.poison_each_hit,맞힌 적에게 독 {n}
+item.armor.block_card_armor_twice,방어 카드를 쓸 때마다 장갑 {n} 회복 (최대치까지. 턴당 2회)
+event.block.hand_over_short,넘겨줘도 한도 안으로 돌아오지 않는다
+path.shield.short,방어. 선두에서 받아낸다
+path.sword.short,공격. 대검을 든 전위
+path.spear.short,"적을 움직이고, 움직인 적을 찌른다"
+path.banner.short,깃발을 세워 용병단 전원을 강하게
+path.bow.short,연사로 무리와 날랜 적을 사냥
+path.shadow.short,독과 약화로 서서히 깎는다
+path.axe.short,방어와 장갑을 깬다. 수비는 버린다
+path.lance.short,"뒤에서 돌진, 나아간 만큼 강하게 찌른다"
+path.sniper.short,집중을 모아 묵직한 한 발로 끝낸다
+path.rg_dagger.short,숨었다가 2배의 일격으로 끝낸다
+path.rg_venom.short,앞에 나서 독과 약화로 깎는다
+path.rg_thief.short,적의 수와 보물을 훔쳐 쓴다
+path.en_fort.short,울타리를 세워 지키고 단단히 한다
+path.en_trap.short,덫을 놓고 적을 덫 칸으로 몰아넣는다
+path.en_powder.short,화약통을 붙여 때리고 터뜨린다
+camp.band.merit_tip,전공 {now} / {goal} (모이면 승진·단련 가능)
+camp.band.rename,이름 변경
+map_screen.faction_sentence,{faction}의 적은 {trait}
+camp.band.drag_hint,그림을 드래그하면 대열을 바꿀 수 있다 (오른쪽이 선두)
+ui2.tavern.after_arrival,"다녀와요, 단장님!"
+ui2.guide.press_here,여기를 눌러 줘
+ui2.guide.press_expedition,여기를 눌러 의뢰를 받자 ▶
+ui2.guide.press_depart,정했으면 여기를 눌러 줘 ▶
+ui2.guide.first_hire,"smile|동료를 늘리는 방법은 두 가지야.／smile|'직접 말 걸기'는 싸지만, 실력은 제각각.\n'로테의 소개'는 비싸지만, 대단한 사람이 올지도!"
+ui2.guide.first_upgrade,smile|주점을 고치면 금고랑 대기소가 넓어져.
+ui2.guide.first_arena,smile|투기장은 마을 외곽에 있어. 다른 용병단과 싸워서 이기면 돈을 받아.／wink|투기장에선 규칙이 조금 달라~. 자세한 건 '투기장 규칙'을 봐 줘.／smile|가져갈 수 있는 비품은 3개까지야~. 잘 골라!
+ui2.guide.first_fort,smile|요새는 용병단의 본거지야. 건물을 지어 두면 큰 전쟁에서 유리해.
+smithy2.melt_head,녹이기
+smithy2.melt_sub,필요 없는 장비를 지금으로 (무료·몇 번이든)
+smithy2.melt_none,녹일 장비가 없다
+smithy2.melt_pick,{name} → 지금 {n}
+smithy2.melt_worn,{name}이(가) 착용 중
+smithy2.melt_button,녹이기
+smithy2.melt_gain,녹이면 지금 {n}
+smithy2.bullion,지금 {n}
+smithy2.sell_one,1개 판매 (금 {gold})
+smithy2.forge_head,벼리기 (이 마을에서 한 번만)
+smithy2.step_grade,1. 등급 선택
+smithy2.step_way,2. 벼리는 방식 선택 (후보 3개)
+smithy2.way_random,무작위로 벼리기 (지금 {n})
+smithy2.way_random_tip,여러 계통에서 3개
+smithy2.way_family,계통을 골라 벼리기 (지금 {n})
+smithy2.offers_head,하나 골라 벼리기 (지금 {n}). 그만두면 지금은 줄지 않는다
+smithy2.take,이걸 벼린다
+smithy2.cancel,그만두기
+smithy2.made_head,완성됐다
+smithy2.keeper_line,녹인 쇠는 허투루 안 쓴다. 벼리는 건 마을마다 한 번뿐이다.
+smithy2.block.done_here,이 마을에선 이미 벼렸다
+smithy2.block.bullion,지금 {n} 필요
+smithy2.block.no_pool,용병단 누구도 착용할 수 있는 게 없다
+smithy2.preview,대장간: 지금 {n}으로 벼릴 수 있다
+card.line.moved_pierce,【움직여진】 적이면 【관통】
+card.line.moved_pierce_tail,", 【관통】"
+camp.tab.cargo,짐
+camp.cargo.note,팔기만 하는 물건과 지금. 마을 '잡화점'의 '팔기'에서 판다 (숫자는 대략의 판매가)
+camp.cargo.empty,짐이 텅 비었다
+camp.cargo.price,판매가 기준
+camp.cargo.bullion_text,장비를 녹인 쇠. 대장간에서 새 장비를 벼릴 수 있다
+camp.band.repair_tip,줄어든 장갑을 돈을 내고 고친다
+supply.sup_path_shield.name,징 박힌 방패끈
+supply.sup_path_shield.text,방패의 길 용병은 방어 카드로 방어 +3
+supply.sup_path_sword.name,검사의 숫돌
+supply.sup_path_sword.text,검의 길 용병의 공격은 피해 +2
+supply.sup_path_spear.name,창의 물미
+supply.sup_path_spear.text,창의 길 용병의 공격이 맞으면 그 적에게 취약 1 (턴당 1회)
+supply.sup_path_banner.name,깃대 가죽띠
+supply.sup_path_banner.text,깃발의 길 용병은 전투 시작 시 방어 4. 방어 카드로 방어 +2
+supply.sup_path_bow.name,독화살 항아리
+supply.sup_path_bow.text,강궁의 길 용병의 공격이 맞으면 그 적에게 독 1 (턴당 1회)
+supply.sup_path_shadow.name,그림자 외투
+supply.sup_path_shadow.text,그림자의 길 용병은 전투 시작 시 은신 1
+supply.sup_path_axe.name,도끼 가죽 숫돌
+supply.sup_path_axe.text,도끼의 길 용병은 전투 시작 시 근력 1
+supply.sup_path_lance.name,기창 날 주머니
+supply.sup_path_lance.text,기병의 길 용병의 공격은 피해 +3
+supply.sup_path_sniper.name,저격수의 망원통
+supply.sup_path_sniper.text,저격의 길 용병은 전투 시작 시 집중 2
+supply.sup_path_rg_dagger.name,검게 칠한 칼집
+supply.sup_path_rg_dagger.text,단검의 길 용병은 전투 시작 시 회피 2
+supply.sup_path_rg_venom.name,독사 독 작은 병
+supply.sup_path_rg_venom.text,독수의 길 용병의 공격이 맞으면 그 적에게 독 2 (턴당 1회)
+supply.sup_path_rg_thief.name,소매치기의 장갑
+supply.sup_path_rg_thief.text,도적의 길 용병은 전투 시작 시 회피 1. 공격은 피해 +2
+supply.sup_path_en_fort.name,요새의 모래주머니
+supply.sup_path_en_fort.text,축성의 길 용병은 전투 시작 시 방어 8
+supply.sup_path_en_trap.name,덫꾼의 갈고리 밧줄
+supply.sup_path_en_trap.text,덫꾼의 길 용병의 공격이 맞으면 그 적에게 약화 1 (턴당 1회)
+supply.sup_path_en_powder.name,화승 다발
+supply.sup_path_en_powder.text,화약의 길 용병의 공격이 맞으면 그 적에게 화상 2 (턴당 1회)
+battle.calc.path_supply,길의 비품
+battle.ui.hand_count,손패 {n} / {max}
+battle.ui.hand_count_tip,현재 손패 장수. {max}장을 넘겨 뽑은 만큼은 버린 카드가 된다
+camp.tavern.guest,주점 손님
+camp.tavern.tip_0,「갑옷 입은 적은 장갑을 안 깎고 쓰러뜨리면 갑옷을 좋은 상태로 얻는다더군」
+camp.tavern.tip_1,「야영지에서 용병 그림을 잡아 끌면 대열을 바꿀 수 있어. 오른쪽이 선두다」
+camp.tavern.tip_2,「필요 없는 장비는 대장간에서 녹이면 지금이 돼. 지금으로 새 걸 벼려 주지」
+camp.tavern.tip_3,「장갑은 야영지에선 절반까지밖에 못 고쳐. 마을이나 휴식처라면 전부다」
+camp.tavern.tip_4,「모피 같은 건 원하는 마을에서 팔면 비싸게 쳐준다더군」
+camp.tavern.tip_5,"「정예는 만만찮지만, 그만큼 좋은 걸 떨군다」"
+camp.tavern.tip_6,「빚이 한도를 넘은 채로 나가면 추심꾼한테 잡힌다. 조심해」
+camp.tavern.tip_7,「적 머리 위를 봐. 다음에 뭘 할지 다 나와 있어」
+camp.tavern.tip_8,「승진하면 길을 고를 수 있어. 길에 따라 싸우는 법이 완전히 달라지지」
+camp.tavern.tip_9,「도구 주머니 물건은 강한 상대일수록 잘 듣는다더군. 너무 아껴 두지 마」
+camp.tavern.tip_10,「의뢰 벽보는 이 주점 게시판에 있어. 보수도 괜찮아」
+camp.tavern.tip_11,「용병은 일당이 든다. 사람 늘리기 전에 주머니 사정부터 봐」
+camp.blade.button,저주받은 칼날　단계 {stage} 「{name}」　피 {blood}
+camp.blade.next,(다음 단계까지 {n})
+camp.blade.tip,누르면 저주받은 칼날의 자세한 내용
+camp.blade.holder,소유자: {name}　{blade}
+egg.panel.kind_progress,독 {poison}／{need}　강철 {steel}／{need} (★2 동안 어느 쪽이든 {need}이면 그 용. 모자라면 불)
+egg.dragon_name.none,새끼 용
+egg.kind.none,종류 미정
+egg.trait.none,"아직 성질이 없다 (★3이 될 때, ★2 동안 먹은 것으로 종류가 정해진다)"
+camp.tavern.seekers,일자리를 찾는 용병들 (누르면 아래에 상세)
+camp.tavern.fee,계약금
+camp.tavern.intro.farmer,밭일보다 돈이 된다더군. 힘쓰는 일이라면 맡겨
+camp.tavern.intro.hunter,짐승 발자국이라면 눈 감고도 쫓는다
+camp.tavern.intro.woodcutter,도끼 다루는 건 나무든 사람이든 매한가지지
+camp.tavern.intro.smith,아버지가 벼린 칼이다. 무딘 날이 아니라고
+camp.tavern.intro.fisher,그물을 버리고 왔다. 이제 물러설 데가 없어
+camp.tavern.intro.gravedigger,"시체엔 익숙해. 늘리는 것도, 묻는 것도"
+camp.tavern.intro.deserter,예전 깃발은 버렸다. 이번 깃발은 돈 나름이다
+camp.tavern.intro.noble,"가문은 기울었으나, 검의 예법은 잊지 않았노라"
+camp.tavern.intro.performer,노래로 버는 것보다 베어서 버는 게 빠르거든
+camp.tavern.intro.monk,기도로는 배가 차지 않소. 신께서도 용서하시리다
+camp.tavern.intro.convict,감옥에서 막 나왔다. 뭘 했는지는 묻지 마
+camp.tavern.intro.merc_child,나고 자란 데가 용병 천막이다. 다른 건 몰라
+camp.tavern.intro.miner,구덩이 바닥보단 하늘 아래서 죽고 싶다
+camp.tavern.intro.guardsman,성문 지키는 건 질렸다. 이번엔 쳐들어가는 쪽이다
+camp.tavern.intro.peddler,손해 보는 거래는 안 하는 주의라서. 당신은 득 본 거야
+camp.tavern.intro.shepherd,양을 늑대에게서 지켜 왔다. 사람도 마찬가지겠지
+camp.tavern.intro.sailor,땅 위의 전쟁도 나쁘지 않아. 흔들리지 않아서 좋지
+camp.tavern.intro.cook,배가 고프면 싸움도 못 해. 둘 다 맡겨
+camp.tavern.intro.courier,어디든 달려가지. 도망치는 발도 빠르다고
+camp.tavern.intro.any_0,실력은 확실해. 싸게 해 주지
+camp.tavern.intro.any_1,다음 일거리를 찾고 있어. 당신네 용병단은 어때
+camp.tavern.intro.any_2,죽을 생각은 없어. 그래서 실력은 갈고닦았지
+camp.tavern.intro.any_3,일당만 나오면 어디든 가지
+camp.tavern.intro.farmer_1,괭이나 창이나 비슷하지. 내리치면 돼
+camp.tavern.intro.farmer_2,작년 흉작으로 땅을 넘겼다. 되찾을 생각이야
+camp.tavern.intro.hunter_1,활 솜씨는 배를 곯으며 익혔다
+camp.tavern.intro.hunter_2,사슴보다 사람이 더 잘 움직이긴 하지만
+camp.tavern.intro.woodcutter_1,하루 종일 도끼를 휘둘러 왔다. 지칠 줄 몰라
+camp.tavern.intro.woodcutter_2,숲이 불탔다. 이제 벨 나무가 없어
+camp.tavern.intro.smith_1,내 칼 정도는 내가 간다
+camp.tavern.intro.smith_2,쇠 보는 눈이라면 맡겨. 좋은 걸 골라 주지
+camp.tavern.intro.fisher_1,거친 바다에 비하면 전쟁 따윈 잔잔한 거야
+camp.tavern.intro.fisher_2,그물 깁는 거랑 상처 치료는 닮았어
+camp.tavern.intro.gravedigger_1,흙 아래 녀석들은 조용해서 좋아. 위는 너무 시끄럽지
+camp.tavern.intro.gravedigger_2,삽 한 자루면 어떻게든 된다
+camp.tavern.intro.deserter_1,군대 밥은 맛없었지. 여긴 어때
+camp.tavern.intro.deserter_2,도망친 게 아니야. 정리한 거지
+camp.tavern.intro.noble_1,이름은 밝히지 않겠다. 실력은 보여주지
+camp.tavern.intro.noble_2,몰락했어도 자존심까지 팔진 않았다
+camp.tavern.intro.performer_1,박수보다 금화 소리가 좋거든
+camp.tavern.intro.performer_2,배짱이라면 누구한테도 안 져
+camp.tavern.intro.monk_1,살생은 싫다. 허나 몸 지키는 법은 안다
+camp.tavern.intro.monk_2,수행의 장이 좀 거칠어졌을 뿐이다
+camp.tavern.intro.convict_1,족쇄보단 검이 가볍지
+camp.tavern.intro.convict_2,다시는 안 잡혀. 그래서 강해졌다
+camp.tavern.intro.merc_child_1,아버지도 어머니도 용병이었어. 나도 그렇게 될 뿐이야
+camp.tavern.intro.merc_child_2,검보다 행군가를 먼저 배웠지
+camp.tavern.intro.miner_1,어둡고 좁은 데는 익숙해
+camp.tavern.intro.miner_2,바위를 깨는 팔이다. 방패쯤이야 깨 주지
+camp.tavern.intro.guardsman_1,야간 경비는 맡겨. 졸음엔 강하거든
+camp.tavern.intro.guardsman_2,규율은 지킨다. 급료만 준다면
+camp.tavern.intro.peddler_1,전리품 값 매기는 건 내가 제일 빠르지
+camp.tavern.intro.peddler_2,팔 물건이 떨어져서 이번엔 솜씨를 팔러 왔다
+camp.tavern.intro.shepherd_1,무리를 모으는 건 자신 있어. 사람도
+camp.tavern.intro.shepherd_2,늑대 눈빛엔 익숙해. 무섭지 않아
+camp.tavern.intro.sailor_1,돛 올리기보다 깃발 드는 게 재밌어 보여서
+camp.tavern.intro.sailor_2,폭풍을 세 번 넘겼지. 운은 좋아
+camp.tavern.intro.cook_1,내 냄비 요리 먹으면 내일도 싸울 수 있어
+camp.tavern.intro.cook_2,칼솜씨 한번 볼 만할걸. 고기든 적이든
+camp.tavern.intro.courier_1,길은 머릿속에 다 있어. 지름길도
+camp.tavern.intro.courier_2,소식 나르기보다 직접 벌고 싶어졌어
+e313.fx.learn_all,{who}이(가) 길과 계통의 카드 전부(필살기 제외)에서 1장 골라 익힌다
+ui2.pay.squares,{n}칸 전진
+ui2.pay.elites,정예 {n}체
+ui2.pay.beat_mid,중간 보스 격파
+ui2.pay.beat_second,두 번째 보스 격파
+ui2.pay.cleared,의뢰 달성
+ui2.pay.difficulty,난이도 +{n}%
+ui2.pay.join,", "
+ui2.pay.detail,({list})
+ui2.pay.progress,달성도 {n}%
+ui2.pay.serpent,큰 뱀 토벌
+ui2.pay.at_final,마지막 보스까지 도달
+ui2.pay.serpent_lost,큰 뱀에 도전함
+ui2.pay.result,주점 수입 +{n}금 ({list})
+ui2.ghost.owner_hidden,상대 용병단은 누가 어떤 패를 쓰고 누구를 노리는지 숨긴다. 쓰는 패의 줄을 읽고 막자
+ui2.lounge.list_team,용병단을\n서버에 등록
+ui2.lounge.list_tip,"이 용병단을 서버에 등록합니다. 랭킹에 오르고, 다른 단장의 투기장 상대로 나오게 됩니다(베타 버전 한정)"
+ui2.lounge.listed,"등록했어! 수입 {n}금으로 랭킹에 오르고,\n다른 단장님들 투기장에도 나오게 될 거야."
+ui2.lounge.listed_done,등록 완료
+ui2.net.error.already_listed,이 용병단은 이미 등록되어 있습니다
+dev.mark_beta,개발자 모드(베타 버전: 기록이 저장됨)
+ui2.bet.boon_pick_who,「{title}」을(를) 누구에게?
+ui2.bet.boon_pick_this,이 용병에게
+ui2.bet.boon_pick_back,그만두기
+ui2.bet.result_more,자세한 결과 보기
+ui2.bet.full_title,투기장　{w}승 {l}패
+ui2.bet.full_head,{team}의 투기장 ({w}승 {l}패)
+ui2.bet.full_fight,{n}전째　{team}에게 {result} ({turns}턴)　+{pay}금
+ui2.bet.full_close,닫고 투기장 결과로
+camp.fit.attach_short,달기
+camp.cargo.note_sell,팔기만 하는 물건과 지금. 여기서 팔면 야영 가격(마을의 60%). 마을 '잡화점'에선 제값에 팔린다
+camp.cargo.camp_price,야영 가격(마을의 60%)으로 팔기
+battle.intent.winding_n,{n}에서 무너짐
+map_pin.msg.route_peek,거기까지 가는 길을 표시했다. 두 번 연속 누르면 고정
+card.rg_hamstring.name,손을 찌르다
+ui2.tavern.continue_expedition,원정 이어 하기
+ui.options.to_tavern,주점으로 (원정은 나중에 이어서)
+ui.options.to_tavern_tip,원정을 여기서 저장하고 주점으로 간다. 투기장에서 싸워도 원정은 사라지지 않는다. 주점의 '원정 이어 하기'로 돌아올 수 있다
+remake.line.poison_weak_vuln,아군이 적에게 독을 걸 때마다 그 적에게 약화 {n}와 취약 {v} 부여
+status.grit_guard.name,버티기
+status.grit_guard.text,고참의 오기로 버텼다. 다음 자기 차례가 시작될 때까지 피해를 받지 않는다(투기장·친구 대전)
+battle.log.grit_guard,{display_name}은(는) 버텼다. 다음 자기 차례까지 피해를 받지 않는다
+ui2.bet.relic_forced,이 비품은 반드시 가져간다(뺄 수 없음)
+ui2.bet.line_cheer_first,3승이면 대단해! 7승이면 엄청 대단해! 12승은 본 적도 없어~!
+ui2.bet.line_cheer_3,"3승! 대단해 대단해! 여기까지 오는 용병단, 별로 없거든~!"
+ui2.bet.line_cheer_7,"7, 7승!? 엄청 대단해! 나 막 두근거려…!"
+battle.log.extra_draw_cap,이번 차례의 추가 드로우는 {n}장까지.
+ui2.bet.rules_button,투기장 규칙
+ui2.bet.rules_title,투기장 규칙
+ui2.bet.rules_close,닫기
+ui2.bet.rules.1,{win}승 또는 {loss}패로 도전이 끝난다. 참가비는 {fee}금.
+ui2.bet.rules.2,"상대 용병단은 HP {foe}배, 장갑 {foe_armor}배."
+ui2.bet.rules.3,지면 완전 회복. 이겨도 회복하지 않는다.
+ui2.bet.rules.4,장비 기술은 사용한 다음 시합에서는 쓸 수 없다.
+ui2.bet.rules.5,고참의 오기는 자기 용병단에서 1번만. 발동한 자는 다음 자기 차례까지 무적.
+ui2.bet.rules.6,{turns}턴 안에 결판이 나지 않거나 동시에 쓰러지면 도전한 쪽의 패배.
+technique.sp_throw.name,창 던지기
+technique.sp_throw.summary,먼 적에게 창을 던져 꿰뚫는다
+technique.sp_throw.flavor,손을 떠난 창은 돌아오지 않는다. 그러니 빗나가지 않는다.
+card.tech_sp_throw_3.name,창 던지기
+card.tech_sp_throw_4.name,창 던지기
+card.tech_sp_throw_5.name,창 던지기
+card.rule.bonus_twice,피해 추가분이 2배로 적용된다
+battle.calc.bonus_twice,{shown_name} (추가분 2배)
+ui2.bet.foe_damage_mult,투기장 상대
+status.veteran_foe.name,역전의 용사
+status.veteran_foe.text,공격·블록·HP·장갑이 수치의 %만큼 올라가 있다.
+tavern.kind_names.heir,제자
+heir.will_line,{name}의 유지를 잇는다
+heir.intro,{name}의 제자입니다. 스승의 유지를 이으러 왔습니다.
+heir.offer,{name}의 제자. 고용하면 전공 {n}을 받는다.
+heir.mark_tip,† {name}의 유지를 잇는 자
+heir.ribbon,† {name}의 제자
+heir.greet_1,"""{name}의 제자입니다. 스승의 최후는 들었습니다."""
+heir.greet_2,"""스승의 유지를 잇게 해 주십시오."""
+heir.greet_3,"""주점에서 기다리겠습니다."""
+heir.greet_ok,알겠다
+heir.band,† 스승 {name}의 유지를 잇는다. 고용하면 스승의 전공 {n}을 받는다
+heir.band_who,† 스승 {name}의 유지를 잇는다
+heir.band_gain,고용하면 전공 ＋{n}
+guide.tip.heir.title,제자
+guide.tip.heir.text,**★3 이상의 용병이 쓰러지면 다음 마을에 제자가 온다.** 고용하면 스승의 전공 75%를 받는다. 이름 옆의 †가 스승의 유지의 표시다.
+camp.tavern.tip_12,"""키운 용병이 쓰러져도 끝이 아니야. 다음 마을에 그 녀석의 제자가 올 때가 있거든"""
+e313.ui.pick_transform,「{card}」을(를) 무엇으로 바꿀까?
+e313.fx.transform_to,「{card}」을(를) 「{new}」(으)로 바꾼다
+map_screen.elder_skull_word,해골
+chest.pouch,＋ 도구 주머니 물품 「{name}」
+camp.dojo.merit_now,(현재 {n})
+camp.dojo.merc_merit,전공 {n}
+guide.tip.smith_room.title,대장간
+guide.tip.smith_room.text,**필요 없는 장비를 녹여 지금으로 만든다.** 지금이 모이면 새 장비를 벼릴 수 있다.
+camp.heal.hp_now,HP {hp} ／ 최대 {max}
+map_screen.town.places_line,시설: {names}
+camp.shop.tag_omen,징조
+true.scene.final_black_banner.title,흑기의 야영지
+true.scene.final_black_banner.choice,천막으로 향한다
+true.scene.final_green_tide.title,산의 요새
+true.scene.final_green_tide.choice,요새 문으로
+true.scene.final_dead_march.title,잠의 무덤
+true.scene.final_dead_march.choice,무덤 안쪽으로
+true.scene.final_dragon.title,구름 위의 정상
+true.scene.final_dragon.choice,정상으로 나아간다
+true.scene.final_black_banner.0,"언덕을 넘자, 야영지의 불빛이 골짜기를 메우고 있었다."
+true.scene.final_black_banner.1,검은 깃발이 셀 수 없이 서 있다.
+true.scene.final_black_banner.2,"저놈들도 원래는 우리와 같은, 먹고살 길이 끊긴 병사와 용병이다."
+true.scene.final_black_banner.3,한가운데 큰 천막에 우두머리가 있다.
+true.scene.final_black_banner.4,나는 검대를 다시 조이고 천막으로 걸어갔다.
+true.scene.final_green_tide.0,산기슭에 녹색 피부들이 빼앗은 통나무 요새가 있었다.
+true.scene.final_green_tide.1,요새 안쪽에서 북이 낮게 울린다. 우두머리가 무리를 부르고 있다.
+true.scene.final_green_tide.2,놈들은 쳐들어온 게 아니다. 산속 깊은 곳의 무언가로부터 도망쳐 온 거다.
+true.scene.final_green_tide.3,궁지에 몰린 짐승만큼 성가신 것도 없다.
+true.scene.final_green_tide.4,나는 방패를 들고 요새 문으로 향했다.
+true.scene.final_dead_march.0,행진의 줄은 오래된 무덤 앞에서 멈췄다.
+true.scene.final_dead_march.1,수백의 망자가 꼼짝도 않고 늘어서 있다.
+true.scene.final_dead_march.2,무덤 입구는 안쪽에서 밀려 부서져 있었다. 안에서 차가운 바람이 불어온다.
+true.scene.final_dead_march.3,잠재우려면 깨어 있는 왕 앞에 서는 수밖에 없다.
+true.scene.final_dead_march.4,나는 횃불에 불을 붙이고 무덤 안으로 들어갔다.
+true.scene.final_dragon.0,정상은 구름보다 위에 있었다.
+true.scene.final_dragon.1,바위인 줄 알았던 것이 천천히 오르내린다. 숨이다.
+true.scene.final_dragon.2,발밑에는 먼저 온 놈들의 그을린 갑옷이 굴러다녔다.
+true.scene.final_dragon.3,용은 한쪽 눈만 뜨고 이쪽을 보고 있다.
+true.scene.final_dragon.4,나는 검을 뽑아 용의 그림자 속으로 발을 내디뎠다.
+ui2.bet.random_owners,강철의 하인츠|붉은 수염 오토|외눈의 그레타|검은 늑대 루츠|은화의 엘마|옛 상처 마그다|울부짖는 야코프|비의 클라라|돌머리 베른트|새벽의 일제|녹슨 후고|웃는 안나|백발의 게르트|꼬마 테오|폭풍의 베르너
+ui2.bet.random_words,"지면 한 잔 산다.|투기장은 처음입니다.|방패는 장식이 아니다.|일당만큼은 일한다.|오늘도 적자다.|앞에 서는 놈이 장땡이다.|이기면 주점에서 건배다.|돌아가길 기다리는 사람이 있다.|도망치는 발만큼은 자신 있다.|검보다 입이 더 잘 돈다.|빚 갚으러 왔다.|화살은 안 빗나간다, 아마도.|단기에 흙은 안 묻힌다.|봐주는 건 서툴다.|살아 돌아가는 게 일이다.|이름 기억해 둬라.|로테 보러 왔다.|배가 고프면 못 싸운다.|어제 상처가 아직 아프다.|다 같이 돌아간다."
+battle.ui.turn_caps,이번 차례 에너지＋{e}/{emax}・드로우＋{d}/{dmax}
+battle.ui.turn_caps_tip,"한 차례 도중에 늘릴 수 있는 에너지는 {e}까지, 뽑을 수 있는 패는 {d}장까지(차례 시작분과 만들어진 패는 세지 않음)."
+ui.title.discord,공식 Discord로
+ui.title.discord_note,"감상, 버그 제보 대환영!"
+ui2.room.wip,언젠가 올 전역을 위한 용병들
+ui2.recruit.treat_all,모두에게 술 한턱 (10명)　{n}금
+ui2.recruit.ten_head,10명이 나섰다!
+ui2.recruit.ten_pick,대기소에 넣을 사람을 눌러 고른다 ({n}명 선택／빈자리 {free}명. 빈자리보다 많으면 교체할 사람을 고른다)
+ui2.recruit.ten_mark,넣기
+ui2.recruit.ten_done,고른 {n}명을 대기소에 넣는다 (나머지는 돌아감)
+ui2.recruit.ten_said,"{n}명, 대기소에 들어갔어!"
+ui2.recruit.swap_head,대기소가 꽉 찼어! 교체할 사람을 골라 줘
+ui2.recruit.swap_pick,돌려보낼 사람을 {need}명 고른다 ({n}명 선택)
+ui2.recruit.swap_mark,돌려보내기
+ui2.recruit.swap_ok,고른 {n}명과 교체
+ui2.recruit.swap_cancel,그만두기
+cv.stun_guard,기절 내성
+cv.stun_guard_text,기절이나 공격 불가가 막 풀렸다. 다음 차례에는 기절도 공격 불가도 되지 않는다.
+ui2.bet.skip_boon,받지 않고 넘기기 (다음 배당 ＋{n}%)
+ui2.upgrade.tavern,주점
+ui2.upgrade.tavern_sub,주점의 격. 금고와 대기소는 이 격까지만 넓힐 수 있다
+ui2.upgrade.tavern_lv,Lv{lv}　{name}
+ui2.upgrade.soon,준비 중
+ui2.upgrade.buy_tavern,격 올리기　{n}금
+ui2.upgrade.max_tavern,지금은 여기까지
+ui2.upgrade.need_tavern,주점을 Lv{lv}로 올리면 넓힐 수 있다
+ui2.upgrade.done_tavern,주점이 「{name}」이(가) 됐어! 금고랑 대기소도 더 넓힐 수 있겠다
+ui2.tavern.campaign,전역
+ui2.tavern.campaign_soon,준비 중
+ui2.bet.line_first_bonus,"그리고 단장님은 {n}번째 도전자야! 첫 도전자 보너스, {gold}골드 받아!"
+ui2.bet.same_team,완전히 같은 구성과 비품의 용병단은 이미 투기장에 나갔다

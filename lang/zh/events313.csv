@@ -16,19 +16,19 @@ event.ev_farm_welcome.choices.0.name,喝粥
 event.ev_farm_welcome.choices.1.name,杀鸡
 event.ev_farm_welcome.choices.2.name,打开仓房的旧箱子
 event.ev_golden_idol.name,祭坛的金像
-event.ev_golden_idol.text,快要倒塌的祠堂深处，坐着一尊巴掌大的金像。\n只有台座周围的石头新得出奇。顶上正在漏沙。
+event.ev_golden_idol.text,摇摇欲坠的祠堂深处，坐着一尊巴掌大的金像。\n顶上有沙子簌簌落下。
 event.ev_golden_idol.choices.0.name,拿了就跑
 event.ev_golden_idol.choices.1.name,拿了硬扛
 event.ev_golden_idol.choices.2.name,拿了用盾挡
 event.ev_too_good.name,好得过分的事
-event.ev_too_good.text,衣着体面的男人，在路边晃着钱袋。\n「什么都别问，收下就行。很简单的事」\n树荫里，似乎有人在笑。
+event.ev_too_good.text,一个衣着体面的男人晃了晃钱袋。\n“什么都别问，收下就行。”\n树后似乎有人笑了一声。
 event.ev_too_good.choices.0.name,答应
 event.ev_mushrooms.name,蘑菇丛生地
-event.ev_mushrooms.text,森林的洼地里，长着一片从没见过颜色的蘑菇。肚子饿了。\n灌木深处，有什么在盯着这边。看守蘑菇的，似乎就是那些家伙。
+event.ev_mushrooms.text,林间洼地里长着一片从没见过颜色的蘑菇。\n灌木深处，守着蘑菇的某种东西正盯着我们。
 event.ev_mushrooms.choices.0.name,吃
 event.ev_mushrooms.choices.1.name,与看守的野兽战斗
 event.ev_volunteers.name,新兵志愿
-event.ev_volunteers.text,村里的三个年轻人在广场上排着队等着。拿着锄头和棍子，还有毫无根据的自信。\n「带上我们吧。待在这里，熬不过冬天」
+event.ev_volunteers.text,村里三个年轻人拿着锄头和木棍等着。\n“带上我们吧。留在这儿也熬不过冬天。”
 event.ev_volunteers.choices.0.name,收下{vol1}
 event.ev_volunteers.choices.1.name,收下{vol2}
 event.ev_volunteers.choices.2.name,收下{vol3}
@@ -46,10 +46,10 @@ event.ev_blood_changer.choices.0.name,换成金币
 event.ev_blood_changer.choices.1.name,换成物品
 event.ev_blood_changer.choices.2.name,换成技巧
 event.ev_old_beggar.name,乞讨的老兵
-event.ev_old_beggar.text,积雪未消的路边，独腿的老兵倒举着头盔伸过来。\n「以前，我也干过和你们一样的活。给点零钱，就帮你们收走不要的东西。行李越轻越好」
+event.ev_old_beggar.text,雪道旁，一个独腿老兵倒举着头盔伸过来。\n“给几个零钱，我就替你收走不要的东西。”
 event.ev_old_beggar.choices.0.name,给钱
 event.ev_fallen_merchant.name,倒在路边的商人
-event.ev_fallen_merchant.text,雪路上倒着一个商人。驴子反倒还精神。\n「要是救了我，就从货物里让给你一件……」\n货物看起来可不止一件那么重。
+event.ev_fallen_merchant.text,雪道上倒着一个商人。\n“救救我，货里分你一件……”
 event.ev_fallen_merchant.choices.0.name,给钱救他
 event.ev_fallen_merchant.choices.1.name,抢走货物
 event.ev_masked_bandits.name,蒙面盗贼
@@ -57,7 +57,7 @@ event.ev_masked_bandits.text,戴红色面罩的一伙人堵住了路。弓已经
 event.ev_masked_bandits.choices.0.name,付一半
 event.ev_masked_bandits.choices.1.name,战斗
 event.ev_arena.name,斗技场连胜赛
-event.ev_arena.text,冬日城镇的郊外，赌斗的斗技场正在招揽客人。\n「出一个人。赢了给钱，连胜给东西。输了也死不了。大多数情况下」
+event.ev_arena.text,镇外竞技场正招揽赌赛的看客。\n“出一个人。赢了给钱，连胜给货。”
 event.ev_arena.choices.0.name,只打 1场
 event.ev_arena.choices.1.name,挑战连胜赛的第 2场
 event.ev_lord_library.name,领主的书库
@@ -91,7 +91,7 @@ event.ev_curse_tattoo.name,咒师的刺青
 event.ev_curse_tattoo.text,毛皮帐篷里，年老的咒师在烤着骨针。\n「伸出手臂。让你变强。不过作为代价，皮肤下要住进一只东西」
 event.ev_curse_tattoo.choices.0.name,伸出手臂
 event.ev_dead_sword.name,死者之剑
-event.ev_dead_sword.text,埋在雪里的尸骸胸口，插着一把剑。为什么没人拔，走近就明白了。\n刃上的霜，像人声一样鸣响。
+event.ev_dead_sword.text,埋在雪里的尸骸胸口，插着一把剑。\n剑刃上的霜，像人声一样鸣响。
 event.ev_dead_sword.choices.0.name,拔剑
 event.ev_fort_forge.name,废弃堡垒的铁匠铺
 event.ev_fort_forge.text,废弃堡垒的深处，有一座还能用的炉子。柴和铁也都还在。\n打重甲很费时间。这段时间里，谁也睡不了。
@@ -105,7 +105,7 @@ event.ev_snow_march.name,雪中行军
 event.ev_snow_march.text,山口那边，有猎人的隐蔽小屋。据说留着好东西。\n暴风雪三天都没停。只能全员系上绳子前进。
 event.ev_snow_march.choices.0.name,翻越山口
 event.ev_frozen_corpse.name,冻尸的装备
-event.ev_frozen_corpse.text,雪堆里伸出一只骑士的手臂。铠甲是有名工坊的出品。\n扣件冻住了。要剥下来，只能徒手。
+event.ev_frozen_corpse.text,雪堆里伸出一条骑士的手臂，穿着名匠工坊的铠甲。\n扣具冻住了。要剥下来，只能徒手。
 event.ev_frozen_corpse.choices.0.name,徒手剥下（手指冻僵）
 event.ev_frozen_corpse.choices.1.name,徒手剥下（心情低落）
 event.ev_fall.name,坠崖
@@ -120,13 +120,13 @@ event.ev_blood_drinkers.name,啜血者们
 event.ev_blood_drinkers.text,没有灯火的宅邸前，苍白的人们手持酒杯排成一列。\n「让你加入我们吧。每挥一次剑，渴就会止住。会瘦一点就是了」
 event.ev_blood_drinkers.choices.0.name,接过酒杯
 event.ev_ghost_council.name,亡灵的集会
-event.ev_ghost_council.text,雾中的石环里，坐着淡淡的人影。据说是从前死在这一带的佣兵们。\n「给一半。作为交换，教你们我们的逃法」
+event.ev_ghost_council.text,雾中的石圈里，坐着很久以前死在这里的佣兵们的影子。\n“分一半给我们。作为交换，教你们我们的逃跑之道。”
 event.ev_ghost_council.choices.0.name,献出一半
 event.ev_stone_face.name,埋在雪中的石脸
-event.ev_stone_face.text,雪里伸出一张巨大的石脸。口中深处很暗，吹出温暖的风。\n据说在里面睡一晚的人，伤会消失，出来时会稍微缩小一些。
+event.ev_stone_face.text,雪中突出一张巨大的石脸。嘴的深处吹出温暖的风。\n据说在里面睡过的人，伤会消失，出来时还会缩小一点。
 event.ev_stone_face.choices.0.name,在口中睡觉
 event.ev_red_mask_tomb.name,红面罩之墓
-event.ev_red_mask_tomb.text,石墓的棺材上，放着一个红色面罩。是见过的颜色。\n守墓人说。「蒙面头目长眠于此。据说会把份额还给持有面罩的人」
+event.ev_red_mask_tomb.text,石墓的棺材上，放着一张红色面罩。\n守墓人说：“听说持有面罩的人，头目会把分成还给他。”
 event.ev_red_mask_tomb.choices.0.name,出示面罩
 event.ev_red_mask_tomb.choices.1.name,留下金币拿走面罩
 event.ev_idol_priest.name,想要神像的祭司
@@ -158,7 +158,7 @@ event.shrine_letter.name,留给战友的信
 event.shrine_letter.text,岔路口的小祠堂里，夹着一封折好的信。上面压着石头。\n是以前走过这条路的某个佣兵团里某个人的字。
 event.shrine_letter.choices.0.name,收下信
 event.shrine_gold.name,路旁的金祠
-event.shrine_gold.text,路边小祠堂的神像上贴着金箔。\n似乎是过路的人一点点贴上去的。为什么没有人揭下来，不得而知。
+event.shrine_gold.text,路边小祠的神像上，过路人贴的金箔闪闪发光。
 event.shrine_gold.choices.0.name,祈祷
 event.shrine_gold.choices.1.name,破坏
 e313.fx.junk,{who}的持有牌中永久加入「{card}」（{text}）
@@ -183,7 +183,7 @@ e313.fx.armor_full,{who}的护甲回满
 e313.fx.fit_random,团中随机 {n}张卡牌加上{grade}的改装
 e313.fx.fit_card,给「{card}」加上{grade}的改装
 e313.fx.remove,删除「{card}」
-e313.fx.transform,把「{card}」变为同一道路的随机卡牌
+e313.fx.transform,将“{card}”替换为同一道的3张卡中的1张
 e313.fx.copy,复制「{card}」（不带改装）
 e313.fx.innate,把「{card}」变为【天赋】（必定出现在战斗的初始手牌中）
 e313.fx.offer_junk,献上「{card}」（只是消失）
@@ -289,7 +289,7 @@ item.wp_rust_dagger.name,血锈短刀
 item.wp_rust_dagger.line_text,主人每给敌人最后一击，此武器伤害 ＋1（挑战期间，无上限）
 item.wp_rust_dagger.flavor,怎么磨锈也去不掉。每吸一次血，就更锋利一分。
 e313.fx.remove_any,选择 1张卡牌删除
-e313.fx.transform_any,选择 1张卡牌，变为同一道路的随机卡牌
+e313.fx.transform_any,选择1张卡，替换为从同一道的3张卡中选出的卡
 e313.fx.copy_any,选择 1张卡牌复制（不带改装）
 e313.fx.innate_any,选择 1张卡牌变为【天赋】（必定出现在战斗的初始手牌中）
 e313.fx.fit_card_any,给选中的 1张卡牌加上{grade}的改装
@@ -299,3 +299,27 @@ e313.fx.learn_any,{who}从展示的道路卡牌中学会 1张
 e313.word.chosen_card,选中的卡牌
 e313.fx.parasite,消除「寄生」时，主人最大 HP −{n}%
 e313.note.scav_safe,巡逻的人还没回来。
+event.ev_lost_hunter.name,迷路的猎人
+event.ev_lost_hunter.text,森林边缘，一个背着弓的男人正在熄灭篝火。\n“追猎物追得迷了回去的路。我叫{recruit}。要帮手的话我可以出力。”
+event.ev_lost_hunter.choices.0.name,接纳{recruit}
+event.ev_lost_hunter.choices.1.name,给他指路
+event.ev_debtor.name,被追赶的男人
+event.ev_debtor.text,一个气喘吁吁的男人滚进了货车的阴影里。\n“是讨债的。要是你肯藏我，去哪儿我都跟着。我叫{recruit}。”
+event.ev_debtor.choices.0.name,替他还债，收为同伴
+event.ev_debtor.choices.1.name,把他交给讨债人
+event.ev_disbanded.name,解散的佣兵团
+event.ev_disbanded.text,酒馆角落里，一个收起旗帜的男人独自喝酒。\n“团长死了，佣兵团也散了。我叫{recruit}。正在找下一面旗。”
+event.ev_disbanded.choices.0.name,接纳{recruit}
+event.ev_disbanded.choices.1.name,请他喝酒，听他说
+event.ev_village_guard.name,焦土上的哨兵
+event.ev_village_guard.text,在烧毁的村庄栅栏旁，一个年轻的哨兵握着长枪站着。\n“已经没有要守护的东西了。带上{recruit}吧。”
+event.ev_village_guard.choices.0.name,接纳{recruit}
+event.ev_village_guard.choices.1.name,分他些食物
+event.ev_old_veteran.name,退役的老兵
+event.ev_old_veteran.text,路边小屋里走出一个白发男人。\n“想再闻一次战场的味道。我是{recruit}。不会拖后腿的。”
+event.ev_old_veteran.choices.0.name,接纳{recruit}
+event.ev_old_veteran.choices.1.name,听他讲过去的战事
+event.ev_captive_merc.name,被绑的佣兵
+event.ev_captive_merc.text,强盗丢下的货车上，躺着一个被绳子捆住的佣兵。\n“给我松绑，我用剑来报恩。我叫{recruit}。”
+event.ev_captive_merc.choices.0.name,解开绳子
+event.ev_captive_merc.choices.1.name,当作悬赏犯送去镇上

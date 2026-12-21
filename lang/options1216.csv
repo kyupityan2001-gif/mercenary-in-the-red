@@ -133,7 +133,7 @@ camp.tab.town,"町",Town
 camp.street.shop,"店",Shop
 camp.tavern.notable_tag,"名のある傭兵",Renowned Merc
 camp.tavern.wage_n,"日当 {n}",Wage {n}
-camp.tavern.hire_n,契約する　金 {n},Hire  {n}
+camp.tavern.hire_n,契約する　金 {n},Hire  {n} gold
 camp.shop.keeper,"店の主人",Shopkeeper
 camp.shop.keeper_lines,"今日は鎧が安いよ。継ぎ当てだがね、穴よりはましさ。|見ていきな。値切りは聞かないがね。|赤字の団にも売るさ。払えるうちはね。|仕込みは早いもん勝ちだよ。|いい刃が入ったよ。前の持ち主？　聞かないほうがいい。","Armor's cheap today. Patched, but better than holes.|Take a look. No haggling, mind.|I'll sell to a company in the red. While it can pay.|Fittings go fast. First come, first served.|Got a fine blade in. The last owner? Better not ask."
 camp.shop.buy_n,"買う　{n}",Buy  {n}
@@ -151,9 +151,9 @@ camp.shop.worn_by,"{name}が付けている",Worn by {name}
 camp.shop.tag_goods,"売り物",Goods
 camp.heal.verb,"治す",Heal
 camp.heal.all_n,"全員 治す　{n}",Heal All  {n}
-camp.heal.doctor,"療養所の修道女",Infirmary Sister
+camp.heal.doctor,療養所の修道女,Infirmary Sister
 camp.heal.doctor_line,"失った血は 1 につき金 {unit} 枚。骨になっちまった者は、わたしにも治せないよ。",One drop of lost blood costs {unit} gold. Those already bones are beyond even me.
-camp.heal.doctor_debt,"赤字の団からは、20%増しでもらうよ。",For a company in the red, I charge two tenths more.
+camp.heal.doctor_debt,赤字の団からは、20%増しでもらうよ。,A company in the red pays 20% extra., I charge two tenths more.
 camp.dojo.left,"残り {n}",Left {n}
 camp.dojo.teacher,"修練場の教官",Drill Master
 camp.dojo.teacher_line,"一度に覚えられるのは、二つまでだ。欲張るやつから、剣を落とす。",Two at a time. The greedy ones drop their swords first.
@@ -163,7 +163,7 @@ camp.smith.combine_line,"1つ上の等級の装備になる",Becomes gear one gr
 camp.tab.rest,"休息地",Rest Site
 camp.rest.left_short,"あと {n}",{n} left
 camp.rest.chosen,"選んだ",Chosen
-camp.rest.forage_icons,{herb} と {fur} を 1つずつ手に入れる,Get {herb} or {fur} ×{n}
+camp.rest.forage_icons,{herb} と {fur} を 1つずつ手に入れる,Get one {herb} and one {fur}
 camp.rest.talk_drop,"を消す",— remove it
 camp.rest.talk_good,"良い素質",Good trait
 camp.rest.talk_add,"を1つ足す",— add one
@@ -196,7 +196,7 @@ camp.tavern.reward,"報酬",Reward
 camp.tavern.taken,"受注済",Taken
 camp.promote.changing_cards,"変わるカード",Cards that change
 camp.promote.go,"進む",Go
-camp.promote.big,"昇 進",Promotion
+camp.promote.big,昇 進,PROMOTION
 camp.promote.base_change,"選んだ道のカードに、基本カード2枚が変わる",Two basic cards change into the chosen path's cards
 camp.promote.changing_tip,"道を選ぶと、攻撃の基本カードがこのカードに変わる",Choosing this path turns a basic attack into this card
 run.wage_leave,"日当が払えず、{names}が団を抜けた（装備は置いていった）","Unable to pay wages, {names} left the band (gear left behind)"
@@ -204,7 +204,7 @@ battle.card.debt_cleared,"借金は全部帳消しになった","All debt is wip
 battle.card.debt_closed,"もう借金できない","No more borrowing"
 battle.card.debt_closed_text,"この挑戦では、もう借金できない。日当が払えないと、傭兵が1人ずつ抜けていく。","For the rest of this run you can't borrow. If wages can't be paid, mercs leave one by one."
 battle.after.collector_clear,"取り立て人を倒した。借金 {debt} が帳消しになり、金 {gold} を得た（今 {gold_text}）。この挑戦では、もう借金できない。","The collector is beaten. Debt of {debt} wiped out and {gold} gold gained (now {gold_text}). No more borrowing this run."
-event.fx.collector_win_all,"倒せば借金は全部帳消し＋金 {gold}。ただし、この挑戦ではもう借金できない","Win and all debt is wiped, plus {gold} gold. But you can't borrow again this run"
+event.fx.collector_win_all,倒せば借金は全部帳消し＋金 {gold}。ただし、この挑戦ではもう借金できない,"Win and all debt is wiped, plus {gold} gold. But no more borrowing this run"
 camp.street.arms,"武具屋",Armory
 camp.street.goods,"よろず屋",General Store
 camp.shop.head_gear,"武器と鎧",Weapons and Armor
@@ -231,7 +231,7 @@ item.tower_shield.perk_text,"ブロックのカードを使うたび、装甲が
 item.fx.guard_each_hit,"当てるたびに、自分にブロック {n}","Each hit: gain {n} Block"
 item.fx.poison_each_hit,"当てた敵に毒 {n}","Poison {n} to the enemy hit"
 item.armor.block_card_armor_twice,"ブロックのカードを使うたび、装甲が {n} 戻る（最大まで。1ターンに 2回）","Each Block card you play restores {n} Armor (up to max; twice per turn)"
-battle.calc.single_suffix,"（単発）"," (single hit)"
+battle.calc.single_suffix,（単発）, (single hit)
 event.block.hand_over_short,"引き渡しても限度の内に戻らない","Handing over a merc won't bring the debt under the limit"
 path.shield.short,"守り。先頭で受け止める","Defense. Takes the hits up front"
 path.sword.short,"攻め。大剣を持ち、殴れる前衛","Offense. A big sword on the front line"
@@ -438,7 +438,7 @@ ui2.bet.full_title,闘技場　{w}勝{l}敗,Prize fights: {w}W {l}L
 ui2.bet.full_head,{team}の闘技場（{w}勝{l}敗）,{team}'s prize fights ({w}W {l}L)
 ui2.bet.full_fight,"{n}戦目　{team}に{result}（{turns}手番）　+{pay}金","Fight {n}: {result} vs {team} ({turns} turns) +{pay}"
 ui2.bet.full_close,閉じて闘技場の結果へ,Close
-camp.fit.note,"仕込み。押して選び、2回続けて押すと付ける画面へ。ここで売ると野営の値（町の60%）","Fittings. Tap to select, double-tap to attach. Selling here gets the camp price (60% of town)"
+camp.fit.note,仕込み。押して選び、2回続けて押すと付ける画面へ。ここで売ると野営の値（町の60%）,"Fittings. Tap to select, tap twice to open the attach screen. Selling here gets the camp price (60% of town)"
 camp.fit.attach_short,"付ける","Attach"
 camp.cargo.note_sell,"売るだけの品と地金。ここで売ると野営の値（町の60%）。町の「よろず屋」なら満額で売れる","Trade goods and bullion. Selling here gets the camp price (60%); the town General Store pays full"
 camp.cargo.camp_price,"野営の値（町の60%）で売る","Sell at the camp price (60% of town)"
@@ -487,7 +487,7 @@ heir.greet_1,「{name}の弟子です。師の最期は聞きました。」,"""
 heir.greet_2,「師の遺志を、継がせてください。」,"""Let me carry on that will."""
 heir.greet_3,「酒場で待ってます。」,"""I'll be waiting at the tavern."""
 heir.greet_ok,分かった,Got it
-heir.band,† 師{name}の遺志を継ぐ。雇うと、師の戦功 {n} を受け取る,† When hired, inherits {n} Merit from {name}
+heir.band,† 師{name}の遺志を継ぐ。雇うと、師の戦功 {n} を受け取る,† Carries on the will of master {name}. Hire to receive the master's {n} Merit, inherits {n} Merit from {name}
 heir.band_who,† 師{name}の遺志を継ぐ,† Carries on {name}'s will
 heir.band_gain,雇うと 戦功 ＋{n},On hire: Merit +{n}
 guide.tip.heir.title,弟子,Apprentices
@@ -538,7 +538,7 @@ battle.ui.turn_caps,"この番 エナジー＋{e}/{emax}・ドロー＋{d}/{dmax
 battle.ui.turn_caps_tip,"1つの番の途中で増やせるエナジーは {e}まで、引ける札は {d}枚まで（番の始めの分と、作られた札は数えない）。","Mid-turn, you can gain up to {e} Energy and draw up to {d} cards (start-of-turn amounts and created cards don't count)."
 ui.title.discord,"公式Discordへ","Official Discord"
 ui.title.discord_note,"感想、バグ報告大歓迎！","Feedback and bug reports welcome!"
-ui2.room.wip,"現在開発中。傭兵だけ集めて置ける。","Under development. You can only gather mercenaries here for now."
+ui2.room.wip,いつか来たる戦役のための傭兵達,"Mercenaries for the campaign that will come someday"
 ui2.recruit.treat_all,"全員に酒をふるまう（10人）　{n}金","Drinks for everyone (10)  {n} gold"
 ui2.recruit.ten_head,"10人が名乗り出た！","Ten stepped forward!"
 ui2.recruit.ten_pick,"待機所に入れる人を押して選ぶ（{n}人選んだ／空き {free}人。空きより多いときは、入れ替える人を選ぶ）","Click to choose who goes to the waiting room ({n} chosen / {free} free; choose more and you'll swap some out)"
@@ -563,3 +563,5 @@ ui2.upgrade.need_tavern,"酒場を Lv{lv} にすると広げられる","Raise th
 ui2.upgrade.done_tavern,"酒場が「{name}」になったよ！ 金庫と待機所も、もっと広げられるね","The tavern is now {name}! The vault and waiting room can grow more"
 ui2.tavern.campaign,"戦役","Campaign"
 ui2.tavern.campaign_soon,"準備中","Coming soon"
+ui2.bet.line_first_bonus,"それとね、団長さんは{n}番目の挑戦者！ 最初の挑戦者ボーナス、{gold}金どうぞ！","And Captain, you were challenger no. {n}! Here is your first-challenger bonus: {gold} gold!"
+ui2.bet.same_team,"全く同じ顔ぶれと備品の団は、もう闘技場に出ている","A company with exactly the same roster and supplies has already entered the arena"

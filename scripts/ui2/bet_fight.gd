@@ -427,6 +427,13 @@ static func after_fight(won: bool, pay: int, forfeit: bool = false) -> void:
 	BetData.recover_between("win" if won else ("forfeit" if forfeit else "loss"))
 	var left:= int(BetData.cfg("loss_cap", 3)) - BetData.losses()
 	BetData.last_line = L.t("ui2.bet.line_won", { "pay": pay }) if won else L.t("ui2.bet.line_lost", { "n": maxi(left, 0) })
+	# 最初の挑戦者ボーナス：サーバーで先着 bet.first_challengers（100）人までの人に、最初の試合のあとで一度だけ
+	var no:= int(BetData.data.get("challenger_no", 0))
+	if no > 0 and no <= int(BetData.cfg("first_challengers", 100)) and not bool(BetData.data.get("first_bonus_paid", false)):
+		BetData.data["first_bonus_paid"] = true
+		var bonus:= int(BetData.cfg("first_challenger_bonus", 1000))
+		RecruitData.gain(bonus)
+		BetData.last_line += "\n" + L.t("ui2.bet.line_first_bonus", { "n": no, "gold": bonus })
 	if won and BetData.wins() in [3, 7]:
 		BetData.last_line += "\n" + L.t("ui2.bet.line_cheer_%d" % BetData.wins())
 	if BetData.run().has("bonus"):

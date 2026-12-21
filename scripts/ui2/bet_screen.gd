@@ -1003,6 +1003,8 @@ func _enter_button(parent: Node, team_view: Dictionary, x: float, y: float, w: f
 	enter.disabled = block != ""
 	if block == "gold":
 		enter.tooltip_text = L.t("ui2.bet.short_gold")
+	elif block == "same":
+		enter.tooltip_text = L.t("ui2.bet.same_team")
 	enter.pressed.connect(func():
 		if BetData.enter(team_view, chosen_relics):
 			Sfx.play("buy")

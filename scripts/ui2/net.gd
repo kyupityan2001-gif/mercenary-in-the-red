@@ -221,7 +221,7 @@ static func bet_start(team_view: Dictionary, profile: Dictionary) -> Dictionary:
 		"team_id": String(team_view.get("id", "")), "team_name": String(team_view.get("name", "")),
 		"owner": String(profile.get("owner", "")), "hitokoto": String(profile.get("hitokoto", "")),
 		"origin": String(team_view.get("origin", "")), "game": Transfer.game_version(), "crest": crest_text(Crest.of_profile(profile)) })
-	return { "ok": answer["ok"], "run_id": String(answer["data"].get("run_id", "")), "seed": int(answer["data"].get("seed", 0)) }
+	return { "ok": answer["ok"], "run_id": String(answer["data"].get("run_id", "")), "seed": int(answer["data"].get("seed", 0)), "challenger_no": int(answer["data"].get("challenger_no", 0)) }
 
 
 static func bet_finish(run_id: String, wins: int, losses: int, gold: int, retired: bool, moves: Array) -> Dictionary:

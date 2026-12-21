@@ -13,3 +13,30 @@ run_end.kit.fallen_mark,(쓰러졌다)
 run_end.kit.technique,기술: {name}
 run_end.kit.no_technique,기술: 없음
 run_end.kit.relics,비품({count})
+run_end.kit.data,용병단 데이터
+run_end.kit.data_tip,이 용병단을 만들 수 있는 데이터(용병·HP·장갑·영구 강화·카드·개조)를 보기·복사
+run_end.kit.data_title,용병단 데이터
+run_end.kit.data_note,"위는 읽기 쉬운 형태, 아래는 용병단을 만들 수 있는 데이터(임시 용병단 JSON과 같은 형태. pack에 용병 정보가 모두 들어 있다)."
+run_end.kit.data_copy,데이터 복사
+run_end.kit.data_copied,복사했다
+run_end.kit.data_save,파일로 저장
+run_end.kit.data_saved_web,다운로드했다(team_data.json)
+run_end.kit.data_saved,저장했다: {path}
+run_end.kit.data_save_failed,저장하지 못했다
+run_end.kit.up.bonus_max_hp,최대 HP
+run_end.kit.up.bonus_damage,공격
+run_end.kit.up.bonus_armor,장갑
+run_end.kit.up.armor_boost,장갑 보강
+run_end.kit.up.drills,단련
+run_end.kit.up.traits,특성
+run_end.kit.up.background,출신
+run_end.kit.up.oath_mate,맹세의 상대
+run_end.kit.up.oath_strength,맹세의 근력
+run_end.kit.up.keystone,핵심
+run_end.kit.up.proven,검증됨
+run_end.kit.up.kin,종족
+run_end.kit.up.crown,왕관
+run_end.kit.stats,HP {hp}/{max}  장갑 {armor}
+run_end.kit.stats_up,  강화: {list}
+run_end.kit.upgrades,영구 강화: {list}
+run_end.kit.no_upgrades,없음

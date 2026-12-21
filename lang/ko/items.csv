@@ -620,7 +620,7 @@ supply.standing_orders.text,전원의 장갑이 전투 시작 시 50% 많다. �
 supply.second_arrow.name,두 번째 화살
 supply.second_arrow.text,자신의 턴마다 용병단이 처음 쓴 카드(누구 것이든)가 한 번 더 발동한다. 두 번째는 피해와 방어도가 절반이고 다른 효과는 같다
 supply.muster_writ.name,영주의 모병장
-supply.muster_writ.text,"용병단 상한이 1명 늘어난다(5명까지. 2번 얻을 수 있다). 얻었을 때 3명 중 1명을 무료로 고용할 수 있다(1번째 지도에서 ★2, 2번째부터 ★3). 그 야영에서는 고용 후보를 1번 무료로 교체할 수 있다"
+supply.muster_writ.text,"용병단 상한 +1(5명까지. 2번 얻을 수 있다). 얻었을 때, 3명 중 1명을 공짜로 고용하고, 그 야영의 고용 후보를 1번 공짜로 교체할 수 있다"
 supply.captured_banner.name,빼앗은 군기
 supply.captured_banner.text,매 턴 에너지 +1
 supply.strategist_map.name,군사의 지도
@@ -805,7 +805,7 @@ fitting.toad_fat.text,맞힌 적의 독을 즉시 1번 발동시킨다(독 수�
 fitting.trap_spring.name,함정 용수철
 fitting.trap_spring.text,【방패 분쇄】가 된다(상대의 방어도에 1.5배 피해)
 fitting.cloth_grip.name,천 감은 자루
-fitting.cloth_grip.text,"이 카드의 피해는 항복할 수 있는 마지막 1체를 HP 1에서 멈춘다. 설치한 함정·화약통·울타리, 【지속】, 즉시 처치 효과도 마찬가지. 두목·짐승·불사 등에게는 듣지 않는다(지도 하나에 2번까지). 독 피해는 멈추지 않는다"
+fitting.cloth_grip.text,이 카드로 항복할 수 있는 마지막 1명을 HP 1에서 멈춘다(두목·짐승·망자에게는 효과 없음. 지도 1장에 2번까지)
 fitting.weighted_head.name,추 달린 화살촉
 fitting.weighted_head.text,앞에서 2번째이거나 그보다 뒤의 적에게 피해 +3
 fitting.styptic_moss.name,지혈 이끼
@@ -1042,7 +1042,7 @@ item.armor.four_armor,【4명 이상】이면 장갑 +{n}
 item.armor.half_armor_block,장갑이 절반 아래로 떨어지면 자신에게 방어도 {n}(1전투에 1번)
 item.armor.heal_percent,주인이 HP를 회복할 때 {times}배(올림)
 item.once_word,1턴에
-item.tenths,{n}할
+item.tenths,{p}%
 item.percent,{p}%
 item.drawback,불리한 점: {text}
 item.skill.whom.front,선두의 적에게
@@ -1076,7 +1076,7 @@ supply.curse,재앙
 supply.party_cap,({n}명까지)
 supply.describe,{name}({grade}): {text}
 supply.writ_offer,즉시 ★{n} 1명을 무료로 고용할 수 있다(3명 중에서 고른다)
-supply.pct.tenths_half,{n}{m}%
+supply.pct.tenths_half,{p}%
 supply.pct.half,{m}%
 supply.now.death_roll,현재: +{part}(쓰러진 동료 {n}명){cap}
 supply.now.cap,. 상한
@@ -1241,7 +1241,7 @@ provision.gold,골드 +{n}
 provision.traits,　{traits}
 provision.recruit,{name}({job} ★{tier}{traits})이(가) 들어온다
 provision.item,{name}({effects})을(를) 얻는다
-provision.merit,{name}({job})에게 전공 +{n}
+provision.merit,누군가 1명에게 전공 {n} 부여
 provision.max_hp,전원의 최대 HP +{n}
 provision.referral,첫 전투 뒤의 야영에서 고용 후보가 전원 ★2 이상이 된다
 provision.kept,계속: {text}
@@ -1406,47 +1406,47 @@ item.fx.weight,{who}
 item.loot.worn_tip,장갑을 깨지 않고 쓰러뜨리면 좋은 상태로 손에 들어온다
 item.loot.worn,장갑 {now}／{max}
 pouch.pc_bandage.name,붕대
-pouch.pc_bandage.text,아군 1명의 HP를 8 회복하고 출혈을 지운다
+pouch.pc_bandage.text,"아군 1명의 HP를 최대 HP의 20%(최소 8) 회복하고, 출혈을 없앤다"
 pouch.pc_jerky.name,육포
-pouch.pc_jerky.text,아군 전원의 HP를 3 회복
+pouch.pc_jerky.text,아군 전원의 HP를 최대 HP의 10%(최소 3) 회복한다
 pouch.pc_splint.name,부목
-pouch.pc_splint.text,아군 1명에게 방어도 12
+pouch.pc_splint.text,아군 1명에게 블록 12(본인의 블록 추가치가 적용된다)
 pouch.pc_knife.name,투척용 단도
-pouch.pc_knife.text,어느 적이든 1체에 10 피해
+pouch.pc_knife.text,어느 적이든 1체에게 그 적의 최대 HP의 10%(최소 10) 피해
 pouch.pc_stone.name,투석
-pouch.pc_stone.text,적 1체에 6 피해와 혼절 2
+pouch.pc_stone.text,적 1체에게 그 적의 최대 HP의 10%(최소 6) 피해와 혼절 4
 pouch.pc_sand.name,모래주머니
 pouch.pc_sand.text,적 1체에 약화 2
 pouch.pc_liquor.name,독한 술
 pouch.pc_liquor.text,"이번 턴, 아군 1명의 공격 피해 +5"
 pouch.pc_arrows.name,화살 다발
-pouch.pc_arrows.text,손패에 【화살】 3장(활 계통 아군이 있으면 4장). 주인은 활 용병이나 선두
+pouch.pc_arrows.text,손패에 【화살】 3장. 주인은 활 용병 또는 선두
 pouch.pc_tourniquet.name,지혈대
 pouch.pc_tourniquet.text,아군 1명의 출혈을 지우고 각오 1
 pouch.pc_poultice.name,약초 찜질
-pouch.pc_poultice.text,아군 1명의 독을 지우고 HP를 4 회복
+pouch.pc_poultice.text,"아군 1명의 독을 없애고, HP를 최대 HP의 25%(최소 4) 회복한다"
 pouch.pc_rivets.name,징과 가죽끈
-pouch.pc_rivets.text,아군 1명의 장갑을 10 고친다(최대 장갑까지)
+pouch.pc_rivets.text,아군 1명의 장갑을 최대 장갑의 40%(최소 10) 수리한다
 pouch.pc_whet.name,연마 가루
-pouch.pc_whet.text,"이번 턴, 아군 1명의 공격이 【갑옷 분쇄】가 된다"
+pouch.pc_whet.text,"이 전투 동안, 아군 1명의 공격이 【갑옷 깨기】가 된다"
 pouch.pc_hook.name,갈고리 밧줄
 pouch.pc_hook.text,적 1체를 선두로 끌어낸다(【움직여짐】이 된다)
 pouch.pc_smoke.name,연기 주머니
 pouch.pc_smoke.text,아군 전원에게 회피 1
 pouch.pc_bomb.name,화약 구슬
-pouch.pc_bomb.text,"적 1체에 8 피해, 양옆에 4(화약통을 폭발시킨다)"
+pouch.pc_bomb.text,"가운데에 피해 8과 화상 4, 양옆에 절반의 효과"
 pouch.pc_shield.name,일회용 방패
-pouch.pc_shield.text,"아군 1명에게 방어도 6(방패 계통이면 10). 다음 적 차례, 그 아군 양옆으로의 공격을 그 아군이 도맡는다"
+pouch.pc_shield.text,"아군 1명에게 블록 6(본인의 블록 추가치가 적용된다). 다음 적 차례에, 그 아군이 양옆을 노린 공격을 대신 받는다"
 pouch.pc_stakes.name,말뚝 다발
-pouch.pc_stakes.text,울타리를 놓는다(HP 10. 공병 계통 아군이 있으면 HP 14)
+pouch.pc_stakes.text,울타리를 세운다(HP 10)
 pouch.pc_soot.name,그을음 가루
-pouch.pc_soot.text,아군 1명이 은신한다(무뢰배 계통이면 추가로 회피 1)
+pouch.pc_soot.text,아군 1명이 숨는다
 pouch.pc_salts.name,기절약
 pouch.pc_salts.text,아군 1명의 나쁜 상태를 전부 지운다
 pouch.pc_whistle.name,신호 호루라기
 pouch.pc_whistle.text,2장 뽑는다
 pouch.pc_keg.name,작은 화약통
-pouch.pc_keg.text,어느 적이든 1체에 화약통을 붙인다(폭발하면 그 적과 양옆에 12 피해)
+pouch.pc_keg.text,"어느 적이든 1체에 화약통을 붙인다(터지면 그 적과 양옆에, 붙인 적의 최대 HP의 10%·최소 12의 피해)"
 pouch.pc_net.name,사슬 그물
 pouch.pc_net.text,적 1체에 속박(보스 두목에게는 듣지 않는다)
 pouch.pc_venom_jar.name,독연기 단지
@@ -1454,7 +1454,7 @@ pouch.pc_venom_jar.text,적 전원에게 독 3
 pouch.pc_mead.name,검은 벌꿀술
 pouch.pc_mead.text,"에너지 +2. 다음 자신의 턴, 에너지 −1"
 pouch.pc_holy.name,성수
-pouch.pc_holy.text,아군 1명의 HP를 12 회복하고 각오 2
+pouch.pc_holy.text,"아군 1명의 HP를 최대 HP의 50%(최소 12) 회복하고, 각오 2"
 pouch.pc_prayer.name,기도패
 pouch.pc_prayer.text,"이 전투에서 1번만, 쓰러질 아군을 HP 1로 버티게 한다"
 pouch.label,도구 주머니
@@ -1548,4 +1548,48 @@ item.skill.halve_guard,적 1체의 장갑과 방어도를 절반으로 만든다
 item.skill.siege_up,병기가 있으면 하나를 1단계 올린다
 item.sep.list,", "
 heir.story.then,", 그 뒤 "
-item.sep.wide,　
+item.sep.wide,  
+fitting.block.deck_full,"카드가 상한({limit}장)이라, 유품 끈은 붙일 수 없다"
+fitting.banner_scrap.short,연계면 1장 뽑기
+fitting.strong_drink.short,사용 시 HP 5% 회복
+fitting.lynx_whisker.short,턴 첫 카드면 피해 1.5배
+fitting.signal_ember.short,다음 카드 비용 −1
+fitting.headhunter_cord.short,처치 시 2장 뽑기
+fitting.golden_clasp.short,처치 시 1장 뽑기
+fitting.ancestor_shard.short,처치 시 전원 블록 5
+fitting.master_mark.short,피해와 블록 2배·소멸
+fitting.dragonbone_pin.short,사용 후 1번 손패로 돌아온다
+fitting.blood_oath.short,가한 피해의 절반 회복·소멸
+fitting.veteran_sash.short,블록이 전투 내내 유지
+fitting.powder_pouch.short,적 전원에게 절반 피해
+fitting.lord_seal.short,전원의 다음 카드 비용 −1
+fitting.cloth_grip.short,마지막 1체를 HP 1에서 멈춘다
+fitting.horn_shard.short,사용 시 2장 뽑기(1전투 1번)
+fitting.weighted_head.short,2번째보다 뒤의 적에게 피해 +3
+fitting.toad_fat.short,맞힌 적의 독을 즉시 1번 발동
+fitting.clasp.short,보류(손패에 남는다)
+fitting.lead_weight.short,힘을 모으는 적을 반드시 경직시킨다
+fitting.burial_cloth.short,자신의 나쁜 상태를 모두 제거
+fitting.styptic_moss.short,자신의 독과 약화를 제거
+fitting.bear_fat.short,블록 1.5배
+fitting.orc_warpaint.short,피해 1.5배
+fitting.tallow_oil.short,비용 −1
+pouch.pc_antidote_herb.name,해독초
+pouch.pc_antidote_herb.text,"아군 1명의 독을 절반(올림) 제거하고, HP를 최대 HP의 15%(최소 6) 회복"
+pouch.pc_salve.name,상처약
+pouch.pc_salve.text,아군 1명의 HP를 최대 HP의 40%(최소 16) 회복. 전투 밖에서도 사용 가능
+pouch.pc_antidote.name,해독제
+pouch.pc_antidote.text,아군 전원의 독을 모두 제거
+item.armor.poison_resist,받는 독 −{n}%
+item.ar_herb_leather.name,약초 염색 가죽 갑옷
+item.ar_herb_leather.flavor,해독초로 몇 번이고 물들인 가죽. 냄새를 맡으면 조금 쓰다.
+item.ar_plague_mail.name,역병막이 사슬 갑옷
+item.ar_plague_mail.flavor,안쪽에 향초를 꿰매 넣은 갑옷. 독안개 속을 걷는 자를 위한 것.
+item.armor.turn_poison_cut,턴 종료 시 독 −{n}
+item.ar_antidote_vest.name,해독 조끼
+item.ar_antidote_vest.flavor,해독초를 채워 넣은 조끼. 땀을 흘릴수록 약이 스며든다.
+item.ar_physician_robe.name,약사의 장의
+item.ar_physician_robe.flavor,소맷부리마다 약봉지를 꿰매 넣은 장의. 떠돌이 약사가 내놓은 것.
+item.skill.flinch_foe,노린 용병을 다음 턴에 기절시킨다(기절이 통하지 않는 용병·막 깨어난 용병에게는 통하지 않음)
+supply.abatis.text_short,선두의 용병은 전투 시작 시 가시를 얻는다(그 용병의 ★에 따라 수가 바뀜)
+supply.tier_table_note,그 용병의 ★(단계)로 정해지는 수치

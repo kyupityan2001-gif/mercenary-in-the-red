@@ -113,3 +113,5 @@ remake.cond.focus_double,集中的加成按2倍计算
 remake.cond.bare,若无防护，每次命中＋{n}
 remake.line.focus_crew,获得（团的人数×{n}）集中
 remake.cond_phrase.or_moved,若是{word}或【被移动】的敌人
+remake.hire_combo.plural,与牌组中{n}张卡牌连携
+remake.log.arrows.plural,{name}将{n}张[箭]加入手牌

@@ -91,8 +91,8 @@ status.parrying.name,흘려내기
 status.parrying.text,"다음에 받는 공격의 피해를 수치만큼 줄이고, 때린 적에게 수치만큼 피해를 돌려준다.\n1회 발동하면 사라진다. 발동하지 않아도 자신의 턴이 오면 사라진다."
 status.short.parrying,"흘려내기: 다음 공격 −N, N 반격"
 status.knock.name,혼절
-status.knock.text,6 쌓이면 적을 【기절】시키고 0으로 돌아간다. 전투 동안 지속.\n보스 두목은 기절하지 않는다. 대신 6 쌓일 때마다 최대 HP의 10% 피해를 받는다 (장갑 무시).
-status.short.knock,혼절: 6 쌓이면 기절
+status.knock.text,4가 쌓이면 적이 【속박】(다음 차례에 공격하지 않음) 상태가 되고 0으로 돌아간다. 전투 동안 지속.\n보스 우두머리는 멈추지 않는다. 대신 4가 쌓일 때마다 최대 HP의 10% 피해를 받는다(장갑 무시).
+status.short.knock,혼절: 4가 쌓이면 속박(공격 불가)
 status.resolve.name,각오
 status.resolve.text,나쁜 상태(독·약화·취약·취화·기절·매혹·속박·출혈·이 빠짐)를 수치만큼의 횟수 막는다.\n막을 때마다 1 줄어든다. 전투 동안 지속.
 status.short.resolve,각오: 나쁜 상태를 N회 방지
@@ -131,7 +131,7 @@ pr.calc.challenge,도발 (받는 피해 절반)
 pr.calc.berserk,광폭화
 pr.log.parry,{name}의 흘려내기: {enemy}에게 {n}
 pr.log.knock_boss,{enemy}은(는) 혼절이 쌓여 HP {n}을(를) 잃었다
-pr.log.knock_stun,{enemy}은(는) 혼절이 쌓여 기절했다
+pr.log.knock_stun,{enemy}은(는) 혼절이 쌓여 다음 차례에 공격할 수 없다
 pr.fx.knock_stun,기절
 pr.log.break_stun,{card}: {enemy}은(는) 방어가 깨져 기절했다
 pr.log.kill_heal,{name}의 {card}: HP ＋{n}

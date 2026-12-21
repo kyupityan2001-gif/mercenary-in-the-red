@@ -1,0 +1,541 @@
+key,ko
+ui2.tavern.title,주점
+ui2.tavern.group_desk,접수
+ui2.tavern.group_rooms,시설
+ui2.tavern.expedition,의뢰를 받는다 (원정)
+ui2.tavern.hire,용병 고용
+ui2.tavern.board,게시판
+ui2.tavern.bet,투기장
+ui2.tavern.fort,요새로
+ui2.speaker.receptionist,로테
+ui2.speaker.bookie,로테 (물주)
+ui2.line.tavern_greet,"오랜만이야, 단장님!\n모험할 마음이 생겼어?"
+ui2.origin.title,원정 준비
+ui2.origin.sub,출신을 고른다
+ui2.origin.back,◀ 주점으로 돌아가기
+ui2.origin.list_head,◆ 출신
+ui2.origin.more_up,▲
+ui2.origin.more_down,▼
+ui2.origin.roster,용병단 명부
+ui2.origin.gold,소지금
+ui2.origin.cap,용병단 상한
+ui2.origin.hardship,난이도
+ui2.origin.depart,이 용병단으로 출발
+ui2.origin.pick_free,★1 부터
+ui2.bet.title,마을 외곽의 투기장
+ui2.bet.pick_team,시합에 내보낼 용병단을 골라라
+ui2.bet.picked_team,고른 용병단
+ui2.bet.used,출전 완료
+ui2.bet.not_yet,아직 출전 안 함
+ui2.bet.detail,자세히 보기 ▶
+ui2.bet.relics_head,◆ 가져갈 비품 ({n} / {max})
+ui2.bet.relics_note,고른 비품은 12전 동안 바꿀 수 없다
+ui2.bet.enter,이 용병단으로 참가　{fee}
+ui2.bet.fee,참가비
+ui2.bet.my_best,내 최고 기록
+ui2.bet.ranking,랭킹 ▶
+ui2.bet.top_week,이번 주 1위 {gold}금
+ui2.bet.line_party,투기장에 온 걸 환영해! 참가비는 {fee}금. 어느 용병단을 낼래?\n어느 용병단이든 출전은 한 번뿐이야. 이기든 지든.
+ui2.bet.profile_head,단장 프로필
+ui2.bet.emblem,◆ 문장
+ui2.bet.owner_name,◆ 단장 이름
+ui2.bet.hitokoto,◆ 한마디
+ui2.bet.examples,한마디 예시 (누르면 입력)
+ui2.bet.preview,◆ 상대에게는 이렇게 보인다
+ui2.bet.profile_note,시합에 나갈 때의 단장 이름과 한마디가 그 용병단에 남는다
+ui2.bet.profile_note2,나중에 바꿔도 출전 완료된 용병단의 한마디는 바뀌지 않는다
+ui2.bet.mask_note,부적절한 말을 쓴 사람은 투기장에서 영구 추방될 수 있다
+ui2.bet.cancel,취소
+ui2.bet.save,저장
+ui2.bet.team_detail,용병단 상세
+ui2.bet.relics_had,◆ 가지고 있던 비품
+ui2.bet.exp_record,◆ 원정 기록
+ui2.bet.fitting_note,금테 카드에는 개조가 붙어 있다 (누르면 개조 내용이 나온다)
+ui2.bet.rank_head,투기장 랭킹
+ui2.bet.this_week,이번 주
+ui2.bet.last_week,지난주
+ui2.bet.rank_note,한 번의 도전에서 번 금액의 최고 기록 순. 매일 24시에 갱신
+ui2.bet.rank_cols,순위|용병단 이름　／　단장|출신|승패|수입
+ui2.bet.rank_click,행을 누르면 그 용병단의 상세(멤버·카드·개조·비품)를 볼 수 있다
+ui2.bet.prep,대기소
+ui2.bet.pick_opp,다음 상대를 골라라
+ui2.bet.owner,단장: {name}
+ui2.bet.team_hardship,용병단 난이도
+ui2.bet.payout,배당
+ui2.bet.weak,한 수 아래
+ui2.bet.even,동급
+ui2.bet.strong,한 수 위
+ui2.bet.fight,이 상대와 싸운다
+ui2.bet.record,전적
+ui2.bet.lives,남은 기회
+ui2.bet.pick_boon,보상을 1개 골라라
+ui2.bet.boon_small,소강화
+ui2.bet.boon_medium,중강화
+ui2.bet.boon_change,변화
+ui2.bet.boon_only_this,이 투기장 도전 동안만
+ui2.bet.target,대상
+ui2.bet.choose,이걸로 한다
+ui2.bet.stun_guard,일어서기: 자신의 다음 턴이 끝날 때까지 기절하지 않는다
+ui2.admin.banner,관리자 모드 (시제품)
+ui2.admin.short,[관리자]
+ui2.admin.tools,관리자용
+ui2.admin.upgrade_plus,주점 강화 +1
+ui2.admin.upgrade_minus,주점 강화 −1
+ui2.admin.upgrades,주점 강화 {n} (Lv{lv}・{name})
+ui2.admin.win,이긴 걸로 한다
+ui2.admin.lose,진 걸로 한다
+ui2.admin.make_team,테스트용 용병단 만들기
+ui2.admin.reset_bet,투기장 기록 삭제
+ui2.tavern.gold,소지금 {n}
+ui2.tavern.fame,명성 {n}
+ui2.tavern.soon,준비 중이에요. 조금만 더 기다려 줘.
+ui2.tavern.title_back,◀ 타이틀로
+ui2.origin.other,그 밖의 설정
+ui2.origin.other_head,그 밖의 설정
+ui2.origin.close,닫기
+ui2.origin.locked,???
+ui2.origin.count,{n} / {all}
+ui2.origin.member_line,{line}・★{tier}・HP {hp}
+ui2.origin.member_short,★{tier}・HP {hp}
+ui2.origin.choose,눌러서 선택
+ui2.origin.lottery,제비뽑기로 정해진다
+ui2.bet.owner_head,단장: {name}
+ui2.bet.origin_of,출신: {name}
+ui2.bet.finished_at,난이도 {n}(으)로 원정을 마쳤다
+ui2.bet.finished_short,원정을 마친 난이도　{n}
+ui2.bet.result_none,투기장: 아직 출전 안 함
+ui2.bet.result_line,투기장: {w}승 {l}패・{gold}금
+ui2.bet.detail_result_none,투기장: 아직 출전 안 함 (출전하면 그때의 한마디가 남는다)
+ui2.bet.no_team,원정을 마친 용병단이 아직 없습니다. 원정을 마치면 여기에 깃발이 늘어섭니다.
+ui2.bet.gold_n,{n} 금
+ui2.bet.wins_losses,{w}승 {l}패
+ui2.bet.count_chars,{n} / {max}자
+ui2.bet.examples_list,지면 한잔 사지.|투기장은 처음입니다.|방패는 장식이 아니다.
+ui2.bet.my_team,내 용병단
+ui2.bet.relics,◆ 비품
+ui2.bet.boons_got,◆ 이번 시합에서 얻은 강화
+ui2.bet.nth,{n}전째
+ui2.bet.rank_mark,★ {text}
+ui2.bet.stat_kills,쓰러뜨린 적
+ui2.bet.stat_gold,번 돈
+ui2.bet.stat_fallen,쓰러진 동료
+ui2.bet.stat_date,원정을 마친 날
+ui2.bet.date,{m}월 {d}일
+ui2.bet.people,{n}명
+ui2.bet.hp_armor,HP {hp}・장갑 {armor}
+ui2.bet.you,당신
+ui2.bet.no_relics,비품이 없다
+ui2.bet.short_gold,소지금이 부족하다
+ui2.bet.line_opp,장부를 넘겨 보면… '{team}' 상대라면 {word}. 배당은 {pay}금이야.
+ui2.bet.word_weak,승산이 있어
+ui2.bet.word_even,호각이야
+ui2.bet.word_strong,승산이 낮아
+ui2.bet.line_boon_medium,"{n}승째, 축하해! 보상은 '중강화'나 '변화' 중에서 하나.\n효과는 이번 도전 동안만이야. 잘 생각해."
+ui2.bet.line_boon_small,{n}승째! 보상은 '소강화'나 '변화' 중에서 하나 골라 줘.
+ui2.bet.arena_head,시합장
+ui2.bet.arena_note,전투는 현재 전투 화면에서 임시 상대 용병단과 싸웁니다.
+ui2.bet.fight_now,시합 시작
+ui2.bet.result_head,투기장 결과
+ui2.bet.result_body,{w}승 {l}패. 수입은 {gold}금.
+ui2.bet.result_back,주점으로 돌아가기
+ui2.bet.line_result_win,"시, 12승…! 12승 하는 사람들은 나 처음 봐! 오늘 밤은 단장님이 쏘는 거야!"
+ui2.bet.line_result_end,"수고했어. {w}승 {l}패로, 수입은 {gold}금이야."
+ui2.bet.line_won,이겼네! 배당 {pay}금이야.
+ui2.bet.line_lost,"어머, 져 버렸네. 질 수 있는 건 앞으로 {n}번이야."
+ui2.bet.back,◀ 주점으로
+ui2.bet.close,✕
+ui2.bet.masked,*
+ui2.bet.default_owner,단장
+ui2.bet.default_hitokoto,잘 부탁해.
+ui2.bet.boon_none,(아직 없음)
+ui2.bet.left_n,앞으로 {n}개
+ui2.bet.wake_guard,일어서기
+ui2.bet.wake_guard_tip,막 몽롱에서 풀렸다. 자신의 다음 턴이 끝날 때까지 몽롱해지지 않는다 (투기장 한정).
+ui2.bet.slightly_weak,약간 아래
+ui2.bet.slightly_strong,약간 위
+ui2.bet.word_slightly_weak,조금 승산이 있어
+ui2.bet.word_slightly_strong,조금 승산이 낮아
+ui2.bet.line_bonus,12승 축하해! 따로 {gold}금 받아.
+ui2.bet.armor_n,장갑 {a}/{max}
+ui2.bet.recovered,+{n}%
+ui2.lord.title,영주의 준비물
+ui2.lord.sub,책상 위에서 하나만
+ui2.lord.gold,소지금 {n}
+ui2.lord.spoils_title,중간 보스의 전리품
+ui2.lord.spoils_sub,쓰러뜨린 두목의 진영에서 하나를 가져간다
+ui2.lord.again,한 번 더 눌러 결정
+ui2.lord.gold_line,금 {n}
+ui2.lord.recruit,{name} ({job} ★{tier}) 이(가)
+ui2.lord.joins,용병단에 합류한다
+ui2.lord.traits,소질: {traits}
+ui2.lord.item,{name} 획득
+ui2.lord.speaker,영주
+ui2.lord.line,"잘 왔다, 용병. 준비물은 책상 위에 있다. 하나만 가져가라.／……이름? 용병 이름 따위 일일이 기억하지 않는다."
+ui2.lord.merc_tag,{name} ({job})
+ui2.lord.band,용병단원
+ui2.lord.spoils_line,"단장, 짐수레엔 하나밖에 못 실어.／나머진…… 뭐, 두고 갈 수밖에 없지."
+ui2.journal.title,단장의 일지
+ui2.journal.day,원정 {n}일째
+ui2.journal.place,　・ {place}
+ui2.journal.what,어떻게 할까
+ui2.journal.money,수입·지출
+ui2.journal.battle,전투
+ui2.journal.percent,소지금 {sign}{n}%
+ui2.journal.gold,{sign}{n} 금
+ui2.journal.needs_background,경력: {name}
+ui2.journal.hint,기록을 누르면 빨간 동그라미가 쳐진다. 한 번 더 누르면 결정
+ui2.journal.caption.tax,—— 관문 앞에서 발이 묶였다
+ui2.tavern.friend,친구전
+ui2.tavern.locked,그건 주점이 Lv{lv}가 되고 나서야. 가게를 조금만 더 고치고 와.
+ui2.bet.sheet_note,"시합에서는 HP가 {n}배, 장갑이 {a}배가 된다. 카드를 터치하면 크게 보인다."
+ui2.bet.turn_limit,{n}턴 안에 승부가 나지 않았다. 도전한 쪽의 패배.
+ui2.friend.title,친선전
+ui2.friend.stage,친선전　{team}와(과)
+ui2.friend.owner_line,단장 {owner} 「{hitokoto}」
+ui2.friend.to_tavern,◀ 대기실로
+ui2.friend.to_home,◀ 친선전 처음으로
+ui2.friend.give_head,내 용병단의 사본 건네기
+ui2.friend.give_about,용병단을 고르고 「사본 복사」를 누르면 용병단 코드가 나온다. 친구에게 보내면 친구가 그 용병단과 싸울 수 있다.
+ui2.friend.copy_team,이 용병단의 사본 복사
+ui2.friend.see_mine,이 용병단 살펴보기
+ui2.friend.fight_head,친구의 용병단과 싸우기
+ui2.friend.fight_about,친구에게 받은 용병단 코드를 붙여 넣으면 상대 용병단을 살펴본 뒤 싸울 수 있다. 같은 상대와 몇 번이든 싸울 수 있다. 돈도 명성도 없다.
+ui2.friend.paste_team,용병단 사본 붙여 넣기
+ui2.friend.paste_result,결과 코드 붙여 넣기
+ui2.friend.records_head,단장별 전적
+ui2.friend.results_head,받은 결과
+ui2.friend.no_records,아직 싸운 적 없다.
+ui2.friend.no_results,아직 받은 것이 없다.
+ui2.friend.no_teams,내보낼 용병단이 없다. 원정에서 끝까지 살아남은 용병단만 내보낼 수 있다.
+ui2.friend.team_row,{name}　{origin}・난이도{level}・{count}명
+ui2.friend.copied,사본을 복사했다({n}자). 친구에게 보내 줘.
+ui2.friend.record,{owner}의 용병단에게 {w}승 {l}패
+ui2.friend.result_line,{a}({a_owner}) {a_mark} － {b_mark} {b}({b_owner})　{turns}턴　남은 HP {a_hp}／{b_hp}
+ui2.friend.foe_head,{owner}의 용병단 「{name}」
+ui2.friend.replaced,이 사본은 이전 버전에서 만들어져 일부 카드가 대체되었습니다.
+ui2.friend.pick_mine,싸우게 할 내 용병단
+ui2.friend.fight,이 용병단으로 싸운다
+ui2.friend.rules,"규칙은 투기장과 같다(도구 주머니 없음, {turns}턴 안에 승부가 나지 않으면 도전한 쪽의 패배)."
+ui2.friend.close_hint,(아무 데나 누르면 닫힘)
+ui2.friend.line_won,친구의 용병단을 이겼다!
+ui2.friend.line_lost,친구의 용병단에게 졌다……
+ui2.friend.result_about,결과 코드를 친구에게 보내면 친구의 「받은 결과」에 표시된다.
+ui2.friend.copy_result,결과 코드 복사
+ui2.friend.again,같은 상대와 한 번 더
+ui2.friend.error.not_code,친선전 코드가 아닙니다.
+ui2.friend.error.broken,코드가 손상되었거나 변조되었습니다.
+ui2.friend.error.newer,새 버전에서 만들어진 코드입니다. 게임을 최신으로 업데이트한 뒤 불러와 주세요.
+ui2.ghost.deck,덱
+ui2.ghost.discard,버린 카드
+ui2.ghost.speed,상대 카드 연출(투기장・친선전)
+ui2.ghost.speed.0,보통
+ui2.ghost.speed.1,빠름
+ui2.ghost.speed.2,매우 빠름
+ui2.friend.sample.fight,견본 상대와 싸우기: {name}
+ui2.friend.sample.cursed_blade,부탁해 드래곤
+ui2.friend.sample.owner,부탁해 드래곤
+ui2.friend.sample.hitokoto,끈기로 이깁니다
+ui2.friend.sample.goswin,팀 고스빈
+ui2.friend.sample.goswin_owner,팀 고스빈
+ui2.friend.sample.goswin_hitokoto,힘이야말로 파워
+ui2.friend.sample.takaya,광전사 타카야
+ui2.friend.sample.takaya_owner,광전사 타카야
+ui2.friend.sample.takaya_hitokoto,근력 올려서 날뛰어 주마
+ui2.friend.sample.helge,불사의 궁병대
+ui2.friend.sample.helge_owner,불사의 궁병대
+ui2.friend.sample.helge_hitokoto,독으로 야금야금 깎아 냅니다
+ui2.ghost.hand,손패
+ui2.ghost.hand_hidden,상대의 손패는 {n}장(내용은 보이지 않는다)
+ui2.ghost.admin_head,【관리자】상대의 {turn}번째 턴: {drawn}장 뽑음(기본 {base}장)\n에너지 {energy}　덱 {deck}　버린 카드 {discard}　폐기 {exhaust}\n다시 섞기 {reshuffles}회　피로 {fatigue}장\n손패(▶는 이번 턴에 쓰는 카드)
+ui2.ghost.admin_top,AI가 시험한 순서(상위 3개와 점수)
+ui2.ghost.admin_discard,버린 카드: {list}
+ui2.ghost.idle,상황을 지켜본다
+ui2.ghost.admin_draw,덱(순서 무관): {list}
+ui2.ghost.reshuffle,상대 용병단이 덱을 다시 섞었다({reshuffles}회째・피로 1장 추가)
+ui2.ghost.block_strike,{name}의 방패 치기: {target}에게 {n}
+ui2.ghost.lasting_on,{name}의 지속 효과: {card}
+ui2.ghost.lasting_hit,{card}: 전원에게 {n}
+ui2.ghost.pike,{card}: {target}에게 {n} 반격
+ui2.ghost.admin_lasting,지속 효과: {list}
+ui2.ghost.keg_set,{name}이(가) {target}의 발밑에 화약통({n})
+ui2.ghost.keg_blew,{target}의 발밑 화약통이 터졌다: {join}
+ui2.ghost.trap_set,{name}이(가) {target}의 발밑에 {trap}을(를) 설치했다(움직이면 터진다)
+ui2.ghost.fence_up,{name}이(가) 울타리를 세웠다({n})
+ui2.ghost.fence_thorns,울타리 가시: {target}에게 {n}
+ui2.ghost.fence_down,상대의 울타리가 부서졌다
+ui2.ghost.fence_tag,울타리 {list}
+ui2.ghost.rise,{name}이(가) 재기의 깃발로 다시 일어섰다
+ui2.ghost.exhausted_first,상대 용병단이 완전히 지쳤다
+ui2.drag.short,부족하다
+ui2.drag.hint,용병을 잡아서 옆에 겹치면 자리를 바꿀 수 있다(에너지 소모)
+ui2.drag.part_block,블록−{n}
+ui2.drag.part_armor,장갑−{n}
+ui2.drag.part_hp,HP−{n}
+ui2.ghost.gear_tag,기술・{name}
+ui2.bet.exhausted_all,완전히 지쳤다: 용병단 전원이 HP를 {n} 잃었다
+ui2.ghost.exhausted_all,상대 용병단이 완전히 지쳤다: 상대 전원이 HP를 {n} 잃었다
+ui2.bet.exhausted_tip,완전히 지쳤다\n덱의 피로가 {fatigue}／{total}장({percent}% 이상).\n피로를 뽑을 때마다 용병단 전원이 HP를 {n} 잃는다. 다시 섞을 때마다 {grow}씩 늘어난다.\n피로가 절반 아래로 내려가면 회복된다. 상대 용병단도 마찬가지.
+ui2.bet.spare_pick,임시 용병단에서 고르기
+ui2.bet.spare_head,임시 용병단
+ui2.bet.spare_note,고른 용병단은 「출전 용병단」 목록에 추가된다.
+ui2.bet.spare_take,이 용병단으로
+ui2.bet.spare_taken,선택됨
+ui2.lounge.bet,투기장에서 싸우기
+ui2.lounge.bet_about,참가비 {fee}금을 내고 용병단을 내보내 다른 용병단과 연승전. 이길수록 배당이 늘어난다. 각 용병단은 한 번만 출전할 수 있다.
+ui2.lounge.friend_about,친구와 용병단 사본을 주고받으며 싸운다. 같은 상대와 몇 번이든. 돈도 명성도 오가지 않는다.
+ui2.lounge.go,이걸로 할게
+ui2.lounge.line,"어서 와, 투기장 대기실이야!\n오늘은 투기장에서 싸울래? 아니면 친구랑 실력 겨루기?"
+ui2.lounge.mine,내 용병단
+ui2.lounge.mine_about,원정에서 살아남은 용병단을 본다. 비품 3개를 골라 공유 코드를 만들어 친구에게 줄 수 있다.
+ui2.lounge.mine_line,"용병단을 고르고, 들려 보낼 비품을 3개 골라 줘.\n공유 코드를 누르면 복사되니까, 친구한테 붙여 넣어서 보내."
+ui2.lounge.share_head,공유 코드
+ui2.lounge.empty_slot,빈칸
+ui2.lounge.code_short,{code}…({n}자)
+ui2.lounge.code_tip,누르면 복사. 친구가 친선전의 「용병단 사본 붙여 넣기」에 붙이면 이 용병단과 싸울 수 있다.
+ui2.lounge.copy_code,공유 코드 복사
+ui2.lounge.copied,공유 코드를 복사했어({n}자).\n친구한테 붙여 넣어서 보내 줘. 친선전의 「용병단 사본 붙여 넣기」에서 쓸 수 있어.
+ui2.lounge.back,◀ 대기실로
+ui2.teams.sort_new,최신순
+ui2.teams.sort_level,난이도순
+ui2.teams.sort_wins,투기장 승리순
+ui2.teams.count,성공한 원정 {n}건
+ui2.teams.level,난이도 {n}
+ui2.teams.bet_head,투기장
+ui2.teams.not_yet,아직 출전하지 않음
+ui2.teams.result,{w}승 {l}패・{gold}금
+ui2.teams.result_champion,{w}승 {l}패・챔피언
+ui2.teams.ended,{m}/{d} 원정 종료
+ui2.teams.picked,선택 중
+ui2.teams.row_tip,눌러서 선택. 우클릭으로 자세히 보기.
+ui2.bet.hardship_bonus,용병단 난이도(＋{n}%)
+crest.row.shape,모양
+crest.row.pattern,무늬
+crest.row.color,바탕색
+crest.row.color2,무늬 색
+crest.row.symbol,문장
+crest.row.symbol_color,문장 색
+crest.random,랜덤
+crest.shape.round,원
+crest.shape.heater,방패
+crest.shape.spade,둥근 방패
+crest.shape.banner,깃발
+crest.shape.lozenge,마름모
+crest.shape.square,사각
+crest.pattern.plain,민무늬
+crest.pattern.pale,세로 분할
+crest.pattern.fess,가로 분할
+crest.pattern.bend,사선 분할
+crest.pattern.quarterly,사분할
+crest.pattern.chevron,산형
+crest.pattern.cross,십자
+crest.pattern.saltire,사선 십자
+crest.pattern.chief,윗띠
+crest.symbol.none,없음
+crest.symbol.triangle,삼각
+crest.symbol.star,별
+crest.symbol.cross,십자
+crest.symbol.crown,왕관
+crest.symbol.sword,검
+crest.symbol.moon,초승달
+crest.symbol.lozenge,마름모
+crest.symbol.tower,탑
+crest.symbol.sun,태양
+crest.symbol.axe,도끼
+crest.symbol.arrow,화살
+ui2.bet.vs_team,대 {team}
+ui2.teams.rename_tip,용병단 이름 바꾸기
+ui2.teams.rename_locked,투기장에 나간 용병단은 이름을 바꿀 수 없다
+ui2.teams.rename_head,용병단 이름 바꾸기
+ui2.teams.rename_note,투기장에 나가면 더는 바꿀 수 없다
+ui2.ghost.fit_draw,{name}의 개조: 다음 턴에 {n}장 더 뽑는다
+ui2.ghost.fit_heal,{name}의 개조: HP {n} 회복
+ui2.ghost.supply,상대의 비품 「{supply_name}」
+ui2.ghost.supplies_start,상대 용병단의 비품이 효과를 발휘했다.
+ui2.ghost.per_hit,(1회마다. {n}회 적중)
+ui2.ghost.breakdown_title,{name}의 수치 계산
+ui2.ghost.breakdown_note,상대별 견고・블록・장갑은 맞을 때 뺀다.
+lotte.greet.lv1.0,"오랜만이야, 단장님!\n또 원정 나갈 마음이 든 거야?"
+lotte.greet.lv1.1,"……비 새는 거, 고쳐 줄 생각은 있어?\n없지? 알아."
+lotte.greet.lv1.2,"어서 와. 손님은 단장님뿐이야.\n오늘도, 아마 내일도."
+lotte.greet.lv2.0,"어서 와, 단장님.\n의자, 이제 다 다리가 4개지?"
+lotte.greet.lv2.1,"마을 외곽의 투기장, 요즘 사람이 늘었대.\n힘깨나 쓰는 사람들이 멋대로 내기를 시작했지 뭐야."
+lotte.greet.lv2.2,이번 달도 적자네.\n……얼굴에 다 쓰여 있어.
+lotte.greet.lv3.0,어서 와! 오늘은 만석이야.\n단장님 자리는 맡아 놨어.
+lotte.greet.lv3.1,"게시판에 특이한 의뢰가 들어왔어.\n……단장님이라면, 싶어서."
+lotte.greet.lv3.2,"요즘 말이야, 단장님 이름이\n자주 들려."
+lotte.greet.lv4.0,"어서 와, 단장님.\n이 가게, 완전히 번듯해졌네."
+lotte.greet.lv4.1,"♪……앗. 들었어?\n괜찮아, 오늘은 왠지 노래하고 싶은 기분이야."
+lotte.greet.lv4.2,여기까지 올 수 있었던 건\n단장님 덕분이야. ……진짜로.
+lotte.return.cleared,어서 와! ……전원은 아니구나.\n그래도 돌아와 줘서 다행이야.
+lotte.return.cleared_all,어서 와! 다들 무사해?\n……대단해. 오늘은 한 잔 쏠게.
+lotte.return.failed,……어서 와.\n앉아. 따뜻한 거 내올게.
+lotte.hint.stars,(장부 가장자리에 별 표시가 잔뜩 그려져 있다)
+lotte.run.cleared,"{calamity}을(를) 물리쳤다는 게 정말이야?\n……단장님, 역시 대단해."
+lotte.run.cleared_hard,난이도 {level}에서 {calamity}을(를) 물리쳤대.\n단골들이 눈이 휘둥그레졌어.
+lotte.run.failed_after_mid,중간 보스는 넘었지? {n}번째 전투까지 갔다며.\n다음엔 더 멀리 갈 수 있을 거야.
+lotte.run.failed_at,"{place}에서 돌아왔다며. {n}번째 전투였던가.\n……살아서 돌아와 주면, 그걸로 됐어."
+lotte.run.failed_battle,"{n}번째 전투에서 돌아왔다며.\n……살아서 돌아와 주면, 그걸로 됐어."
+lotte.run.fallen_one,"{name} 얘기, 들었어.\n……장부의 이름은 지우지 않을게."
+lotte.run.fallen_one_at,"{name}, {place}에서 쓰러졌대.\n……장부의 이름은 지우지 않을게."
+lotte.run.fallen_many,"{name}, 그리고 다른 {n}명……\n뒤뜰 나무에 이름을 새겨 둘게."
+lotte.run.named,「{called}」라고 불린다며?\n벌써 온 마을에 소문이 다 났어.
+lotte.run.blow,{who}의 일격이 {amount}이나 나왔다며?\n{foe}도 딱하게 됐네.
+lotte.run.veteran,{name}은(는) {n}번이나 싸움을 헤쳐 나왔대.\n든든한 동료네.
+lotte.run.long,{h}시간이나 싸웠던 거야?\n장부 정리하다 보니 날이 밝아 버렸어.
+lotte.news.bet,"투기장에서 「{team}」은(는) {wins}승 {losses}패였지.\n번 돈 {gold}금, 장부에 제대로 적어 놨어."
+lotte.news.bet_zero,"「{team}」, 이번엔 한 번도 못 이겼네.\n……다음엔 분명 괜찮을 거야."
+lotte.news.bet_max,"「{team}」, 12승! 투기장이 뒤집어지는 줄 알았어.\n번 돈은 {gold}금. 오늘 밤 주인공은 단장님이야."
+lotte.news.friend_won,"「{foe}」와의 친선전, 이겼다며?\n{turns}턴 만에 끝내다니, 제법인데."
+lotte.news.friend_lost,"「{foe}」와의 친선전, 졌어?\n……다음엔 이길 거야. 아마도."
+lotte.talk.no_run,"첫 원정, 기대된다.\n준비되면 오른쪽 메뉴에서 골라 줘."
+lotte.talk.runs,"단장님 원정, 벌써 {n}번째야.\n장부 한 권이 꽉 찼어."
+lotte.talk.no_clear,아직 결전까지는 못 갔네.\n……서두르지 않아도 돼.
+lotte.talk.clears,결전을 넘은 건 {n}번.\n주점 기둥에 표시를 새겨 뒀어.
+lotte.talk.best_difficulty,결전을 넘은 가장 높은 난이도는 {level}이지?\n……다음엔 더 위로?
+lotte.talk.fallen_total,지금까지 쓰러진 동료는 {n}명.\n……잊지 말자.
+lotte.talk.epithets,"별명, 벌써 {n}개나 봤어. 전부 {all}개 있대.\n나머지도 보고 싶다."
+lotte.talk.bet_running,"투기장, 지금 {wins}승 {losses}패.\n손님들이 다음 경기를 기다리고 있어."
+lotte.talk.bet_best,투기장 최고 벌이는 {gold}금.\n그때 정말 뜨거웠지.
+lotte.talk.wallet,"금고에 {gold}금 있어.\n쓸 곳, 생각해 둬."
+ui2.speaker.hans,한스
+hans.talk.drink,"어이, 단장. 로테가 장부랑 씨름하는 동안,\n한잔 어때. ……외상이면 돼."
+hans.talk.wanderer,"나도 젊을 땐 떠돌이였지.\n돌아갈 곳이 없다는 건, 사무치는 법이야."
+hans.talk.red,"가게 적자? ……하하,\n그건 말 안 하기로 했잖나."
+hans.talk.fallen,"{name} 일은 들었네.\n……그 녀석 자리, 당분간 비워 두지."
+hans.talk.cleared,{calamity}를 물리쳤다고?\n오늘 밤 술은 내가 쏘지!
+hans.talk.failed,돌아서는 것도 실력이야.\n살아만 있으면 또 나갈 수 있어.
+hans.talk.runs,"{n}번 나가서, {n}번 다 이 가게로 돌아왔지.\n……그것만으로 난 기쁘다네."
+hans.talk.bet,"마을 외곽의 투기장 말인가. 적당히 하라고 하고 싶지만……\n{gold}금이나 벌었으니, 할 말이 없군."
+hans.off.0,"어이, 단장. 로테는 오늘 쉬는 날이야.\n장부는…… 뭐, 내일 해도 되겠지."
+hans.off.1,오늘은 내가 가게를 보네. 로테는 장 보러 갔어.\n……주문 틀려도 화내지 말게.
+hans.solo.ledger,"이 장부, 어디에 뭐가 적혀 있는 건지……\n로테가 없으니 영 모르겠군."
+hans.solo.lotte,로테는 어릴 때부터 이 가게 장부를 써 왔지.\n그 애가 없었으면 진작 망했을 거야.
+hans.solo.drink,로테 없는 동안 한잔 어때.\n……외상 얘긴 그 애한텐 비밀이다.
+ui2.lounge.post_team,게시판에 붙이기
+ui2.lounge.post_tip,이 용병단의 사본을 서버에 올립니다. 다른 단장의 투기장 상대로 나오게 됩니다
+ui2.lounge.posted,게시판에 붙였어!\n다른 단장님의 투기장에 이 용병단이 나오게 될 거야.
+ui2.lounge.post_failed,"미안, 못 붙였어……({why})"
+ui2.net.error.off,서버를 사용하지 않는 설정입니다
+ui2.net.error.network,서버에 연결할 수 없습니다
+ui2.net.error.rate,잠시 후 다시 시도해 주세요
+ui2.net.error.broken,용병단 사본이 손상되었습니다
+ui2.net.error.ng_word,이름이나 한마디에 사용할 수 없는 말이 있습니다
+ui2.net.error.too_many,붙일 수 있는 용병단 수가 가득 찼습니다
+ui2.net.error.auth,서버가 받아 주지 않았습니다
+ui2.ghost.supply_short,상대의 비품
+ui2.friend.sample.alpha_ghost,α테스트의 망령
+ui2.friend.sample.alpha_ghost_owner,α테스트의 망령
+ui2.friend.sample.alpha_ghost_hitokoto,엄청 무리해서 답파했습니다
+ui2.lounge.bet_mult,시합에서는 양쪽 용병단 모두 HP {hp}배·장갑 {armor}배로 계산합니다
+ui2.lounge.friend_mult,상대 용병단은 HP {foe_hp}배·장갑 {foe_armor}배로 계산합니다
+ui2.origin.hardship_rules,내용 보기
+ui2.origin.hardship_rules_tip,이 난이도에서 추가되는 규칙과 그 전까지 추가된 규칙(모두 적용)을 본다
+ui2.net.checking,서버: 확인 중…
+ui2.net.status_ok,● 서버: 연결됨
+ui2.net.status_ng,● 서버: 연결 안 됨
+ui2.net.status_off,서버: 사용 안 함
+ui2.net.status_tip,랭킹과 투기장 상대(다른 사람의 용병단)는 이 서버에서 가져옴: {url}
+ui2.bonus.all,전 능력 +{n}%
+ui2.bonus.some,능력 +{n}%
+ui2.bonus.level,난이도 {n}
+ui2.bonus.stat_attack,공격
+ui2.bonus.stat_block,블록
+ui2.bonus.stat_hp,HP
+ui2.bonus.stat_armor,장갑
+ui2.bet.relic_sort_got,얻은 순
+ui2.bet.relic_sort_grade,등급 높은 순
+ui2.bet.relic_sort_name,이름 순
+ui2.bet.boon_was,({stat} {a} → {b})
+ui2.bet.their_earned,번 금액
+ui2.bet.my_earned,벌이 {n}금
+ui2.bet.boon_calc,보상
+ui2.bet.line_quit,"도전은 여기까지네. {w}승 {l}패, 벌이는 {gold}금. 또 와."
+ui2.bet.rank_player,플레이어: {name}
+ui2.bet.res_fights,시합별 기록
+ui2.bet.res_mercs,용병별 합계
+ui2.bet.res_cols,가한 피해|받은 피해|처치|막음
+ui2.bet.res_win,승리
+ui2.bet.res_lose,패배
+ui2.bet.res_turns,{n}턴
+ui2.bet.res_none,(기록 없음)
+ui2.teams.week_rank,이번 주 {n}위
+ui2.origin.level_effect_0,난이도 0: 표준 (추가 규칙 없음)
+ui2.origin.level_effect,난이도 {n}: {rule}
+ui2.origin.level_effect_more, (1~{n}의 규칙도 적용)
+ui2.lord.pouch_line,도구 주머니에 {list}
+ui2.origin.depart_locked,아직 선택할 수 없음
+ui2.origin.audience_0,이런 게임이 처음인 분께
+ui2.origin.audience_1,이런 게임 경험자용
+ui2.tavern.recruit,용병 모집
+ui2.tavern.upgrade,주점 개축
+ui2.tavern.new_mark,NEW
+ui2.recruit.head,용병 모집
+ui2.recruit.lotte,로테의 소개
+ui2.recruit.lotte_price,{n}금
+ui2.recruit.lotte_left,오늘은 앞으로 {n}번
+ui2.recruit.drink,직접 말을 건다
+ui2.recruit.buy_drink,한잔 산다　{n}금
+ui2.recruit.room,대기소 보기
+ui2.recruit.to_room,대기소에 넣는다
+ui2.recruit.decline,그만둔다
+ui2.recruit.back,돌아가기
+ui2.recruit.letter,소개장 열기
+ui2.recruit.pick_seat,말을 걸 손님 고르기
+ui2.recruit.patron,손님
+ui2.recruit.legend,전설의 용병
+ui2.recruit.race_job,{race}·{job}
+ui2.recruit.err_day,오늘은 더 이상 짚이는 데가 없어. 내일 또 와!
+ui2.recruit.err_gold,{n}금 드는데…… 미안해
+ui2.recruit.err_room,"대기소가 꽉 찼어. 넓히거나, 누군가 돌려보내 줘"
+ui2.recruit.lotte_go,맡겨 줘! 좋은 사람 알고 있거든!
+ui2.recruit.lotte_low,음……
+ui2.recruit.lotte_shake,"앗, 소개장이…… 떨리고 있어!?"
+ui2.recruit.say_1,음…… 이 사람!
+ui2.recruit.say_3,"오, 느낌 좋지 않아?"
+ui2.recruit.say_4,봤지!!\n내 눈은 틀림없다니까!
+ui2.recruit.say_5,"마, 말도 안 돼…… 진짜다……!\n사장님! 사장니임!!"
+ui2.recruit.say_6,……어?\n내가 이런 사람을…… 소개했었나……?
+ui2.recruit.hint_drink_1,"단숨에 들이켜고, 크게 트림을 했다."
+ui2.recruit.hint_drink_3,"천천히 마시고, 잔을 조용히 내려놓았다."
+ui2.recruit.hint_drink_4,잔을 내려놓는 소리에 주변 손님들이 돌아보았다.
+ui2.recruit.hint_drink_5,"주점이 갑자기 조용해지고, 촛불이 흔들렸다."
+ui2.recruit.hint_change,"……아니, 분위기가 바뀌었다."
+ui2.recruit.hush,웅성거림이 문득 멎었다. 손님들이 모두 문 쪽을 보고 있다.
+ui2.recruit.six_vil,"주점 안의 잔들이 동시에 쨍 하고 울렸다. ……정신을 차리니, 벽의 과녁에 화살이 꽂혀 있다."
+ui2.recruit.six_ilsa,촛불이 모두 초록빛으로 바뀌어 다시 타오른다. 바닥에 비늘 무늬의 빛이 퍼져 간다.
+ui2.recruit.six_wurm,"주점이 갑자기 더워지고, 잔 속 술이 끓어오른다. 창밖으로 거대한 용의 그림자가 지나갔다."
+ui2.recruit.vault_full,금고가 꽉 찼어!\n못 들어간 만큼은…… 사장님 외상으로 사라졌습니다
+ui2.recruit.expedition_paid,"어서 와! 원정 벌이 {n}금, 금고에 넣어 뒀어"
+ui2.room.title,대기소
+ui2.room.count,{n} / {cap}명
+ui2.room.sort,정렬
+ui2.room.sort_star,★ 높은 순
+ui2.room.sort_job,직업별
+ui2.room.sort_order,온 순서
+ui2.room.all,전체
+ui2.room.dismiss,돌려보내기
+ui2.room.dismiss_confirm,정말 돌려보낼까? 한 번 더 누르면 돌아가
+ui2.room.empty,아직 아무도 없어
+ui2.upgrade.title,주점 개축
+ui2.upgrade.vault,금고
+ui2.upgrade.vault_sub,가질 수 있는 돈의 상한
+ui2.upgrade.room,대기소
+ui2.upgrade.room_sub,모집한 용병을 둘 수 있는 수
+ui2.upgrade.vault_lv,Lv{lv}　{n}금
+ui2.upgrade.room_lv,Lv{lv}　{n}명
+ui2.upgrade.now,현재
+ui2.upgrade.next,다음
+ui2.upgrade.buy,넓히기　{n}금
+ui2.upgrade.max,더 이상 넓힐 수 없음
+ui2.upgrade.gold,소지금 {n}
+ui2.upgrade.short,돈이 부족해~
+ui2.upgrade.done_vault,금고가 커졌어! 이제 안심이네
+ui2.upgrade.done_room,대기소에 잠자리가 늘었어!
+ui2.admin.recruit_sim,모집 1만 회
+ui2.tavern.arrival,"laugh|단장님, 오랜만이야~! 만나서 반가워~!／surprised|어? 누구냐고? 잊어버린 거야~?／pout|뭐, 만난 게 아주 옛날이니까~. 어쩔 수 없나~.／wink|주점의 아이돌, 로테야~! 기억났어?／normal|그건 그렇고. 요즘 여기저기서 이상한 일이 계속돼서,\n의뢰가 잔뜩 들어오고 있어.／wink|웃기지? 웃기지?\n의뢰를 받아 줘!"
+ui2.origin.arrival,"smile|단장님이랑 같이 가고 싶다는 사람들, 제대로 있어.／smile|처음엔 맨 위의 「생존자」로, 난이도 0을 추천해."
+ui2.lord.armor_weight,{w} 갑옷·
+ui2.friend.sample.gido,기드의 독화살대
+ui2.friend.sample.gido_owner,기드
+ui2.friend.sample.gido_hitokoto,죽은 자의 행진도 물리친 독과 그림자
+ui2.journal.got,을(를) 손에 넣었다.

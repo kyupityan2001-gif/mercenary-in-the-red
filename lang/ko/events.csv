@@ -1,9 +1,9 @@
 key,ko
 event.collector.name,빚 독촉
-event.collector.text,"빚이 한도를 넘어 빚쟁이가 왔다.\n야영을 나서자 길 앞에 검은 긴 외투의 남자가 기다리고 있었다.\n철장부의 알브레히트. 변경의 빚을 도맡아 받아 내는, 원래는 왕국의 기사다. 뒤에 경호꾼들이 늘어서 있다.\n""빌려준 돈 이야기다. 장부에 적은 액수는 한 푼도 깎아 주지 않는다"""
+event.collector.text,"빚이 한도를 넘었다.\n야영지를 나서자 검은 긴 외투의 사내가 길을 막고 있었다. 수금인, 철장부의 알브레히트. 뒤에는 경호꾼들이 늘어서 있다.\n""장부에 적힌 액수에서 한 닢도 못 깎아 준다."""
 event.collector.choices.0.name,압류에 응한다
 event.collector.choices.1.name,용병을 넘긴다
-event.collector.choices.2.name,쫓아낸다
+event.collector.choices.2.name,싸운다
 event.loan_due.name,상환일
 event.loan_due.text,"야영을 나서자 대금업자의 졸개가 길을 막고 있었다.\n""상환일이 지났다. 낼 수 없다면 낼 수 있는 걸 받아 가겠다"""
 event.loan_due.choices.0.name,싸워서 쫓아낸다 (이겨도 ★가 가장 높은 용병을 데려간다)
@@ -33,7 +33,7 @@ event.feast.choices.0.name,밤새 마신다
 event.feast.choices.1.name,술값을 낸다
 event.feast.choices.2.name,서둘러 간다
 event.armorer.name,편력하는 무구상
-event.armorer.text,"여러 나라를 도는 무구상이 짐을 풀고 있다.\n""어느 것이든 세상에 하나뿐인 물건이지. 넘길 수 있는 건 한 점뿐이지만""\n어디서 손에 넣었는지는 말하지 않는다. 손톱 사이에 무덤 흙이 끼어 있다."
+event.armorer.text,"여러 나라를 떠도는 무구 상인이 짐을 풀고 있다. 손톱 사이에 무덤 흙이 끼어 있다.\n""전부 세상에 하나뿐인 물건이다. 넘길 수 있는 건 하나뿐이야."""
 event.armorer.choices.0.name,{ware1}을(를) 산다
 event.armorer.choices.1.name,{ware2}을(를) 산다
 event.armorer.choices.2.name,{ware3}을(를) 산다
@@ -55,16 +55,16 @@ event.duel.text,적측의 맹자 {foe}이(가) 일대일 대결을 신청해 왔
 event.duel.choices.0.name,받는다
 event.duel.choices.1.name,거절한다
 event.necromancer_deal.name,사령술사의 거래
-event.necromancer_deal.text,"묘지 끝에서 검은 옷의 자가 기다리고 있었다. 사람 남자로 보이지만 사람이 아니다. 진짜 사령술사다.\n""쓰러진 동료를 돌려주지. 대신 살아 있는 자에게서 조금 받아 가겠다"""
+event.necromancer_deal.text,"묘지 끝에서 검은 옷의 사령술사가 기다리고 있었다.\n""쓰러진 동료를 돌려주지. 대신 살아 있는 자에게서 조금 받아 가겠다."""
 event.necromancer_deal.choices.0.name,거래에 응한다
 event.necromancer_deal.choices.1.name,베어 든다
 event.necromancer_deal.choices.2.name,떠난다
 event.rumor.name,다른 재앙의 소문
-event.rumor.text,"나그네가 영주의 포고와는 다른 재앙의 소문을 가져왔다.\n""{rumor}"". 그쪽을 토벌하면 영주가 준비금을 내준다고 한다."
+event.rumor.text,"나그네가 다른 재앙의 소문을 가져왔다.\n""{rumor}"". 그쪽을 토벌하면 영주가 준비금을 내준다고 한다."
 event.rumor.choices.0.name,소문의 땅으로 간다
 event.rumor.choices.1.name,흘려듣는다
 event.witch_potion.name,마녀의 약
-event.witch_potion.text,숲 깊은 곳 오두막에서 마녀가 솥을 휘젓고 있다.\n진짜다. 사람 여자로 보이지만 숲의 나무보다 오래되었다고 한다. 약은 들으면 사람을 바꾼다.
+event.witch_potion.text,숲 깊은 오두막에서 마녀가 솥을 젓고 있다.\n약은 들으면 사람을 바꾼다.
 event.witch_potion.choices.0.name,마시게 한다
 event.witch_potion.choices.1.name,거절한다
 event.drifters.name,떠돌이 일당
@@ -114,7 +114,7 @@ event.heavy_loot.text,버려진 짐수레에 값이 나갈 듯한 짐이 있다.
 event.heavy_loot.choices.0.name,나른다
 event.heavy_loot.choices.1.name,두고 간다
 event.dice.name,내기
-event.dice.text,야영지에서 다른 용병이 주사위를 굴리고 있다.\n가진 돈의 절반을 걸라고 꼬드긴다.
+event.dice.text,"야영지에서 다른 용병들이 주사위를 굴리고 있다.\n""한 판 어때?"""
 event.dice.choices.0.name,건다
 event.dice.choices.1.name,거절한다
 event.wounded_knight.name,부상당한 기사
@@ -191,7 +191,7 @@ event.old_armory.text,버려진 요새에 자물쇠가 걸린 무기고가 남�
 event.old_armory.choices.0.name,문을 부순다
 event.old_armory.choices.1.name,되돌아간다
 event.arm_wrestle.name,힘겨루기
-event.arm_wrestle.text,"주점의 거한이 팔을 걷어붙이고 기다리고 있다.\n""이기면 골드 80이다"""
+event.arm_wrestle.text,"주점의 덩치 큰 사내가 소매를 걷고 기다리고 있다.\n""날 이기면 돈을 주지."""
 event.arm_wrestle.choices.0.name,도전한다
 event.arm_wrestle.choices.1.name,구경한다
 event.confessor.name,고해를 듣는 수도사
@@ -224,7 +224,7 @@ event.clue.text,"{calamity}에서 도망쳐 온 자를 만났다.\n""돈을 낸�
 event.clue.choices.0.name,이야기를 산다
 event.clue.choices.1.name,흘려듣는다
 event.last_muster.name,마지막 징모
-event.last_muster.text,"재앙의 땅에서 도망쳐 온 병사가 끼워 달라고 한다. ""땅이 살아 있는 것처럼 움직여""\n{muster}. 솜씨는 있지만 버릇도 세다."
+event.last_muster.text,재앙의 땅에서 도망쳐 온 병사가 받아 달라고 한다.\n{muster}. 솜씨는 있지만 성질도 고약하다.
 event.last_muster.choices.0.name,맞이한다
 event.last_muster.choices.1.name,쫓아낸다
 event.graves.name,동료의 무덤
@@ -269,7 +269,7 @@ event.barrow.text,땅이 갈라져 입을 벌린 옛 무덤 깊은 곳에 「{e1
 event.barrow.choices.0.name,가지고 나온다
 event.barrow.choices.1.name,그대로 둔다
 event.guild_head.name,조합의 우두머리
-event.guild_head.text,"가도의 찻집에서 용병 조합의 우두머리가 기다리고 있었다. 손가락에 조합 인장 반지가 빛난다.\n""용병단을 키우고 싶다면 말을 넣어 주지. 다만 조합은 공짜로는 움직이지 않는다"""
+event.guild_head.text,"가도의 찻집에서 용병 조합의 우두머리가 기다리고 있었다.\n""용병단을 키우고 싶다면 말을 넣어 주지. 단, 공짜로는 안 움직여."""
 event.guild_head.choices.0.name,골드 {guild_fee}를 낸다
 event.guild_head.choices.1.name,{pledge1}을(를) 건넨다
 event.guild_head.choices.2.name,{pledge2}을(를) 건넨다
@@ -360,7 +360,7 @@ event.fx.stay,{who}은(는) 남는다
 event.fx.change_calamity,마지막 적이 「{name}」(으)로 바뀐다. 선봉・중간 보스도 그 재앙의 것이 된다
 event.fx.revive_any,쓰러진 동료 1명
 event.fx.revive,"{who}이(가) 해골이 되어 용병단에 돌아온다. 최대 HP는 70%, 일당 0. 독을 받지 않지만 치료할 수 없고 성장하지 않는다"
-event.fx.tier_gold,골드 ＋{n} (작별 선물의 답례)
+event.fx.tier_gold,골드 ＋{n}
 event.fx.drifter,{name} {stars} {about}이(가) 합류한다 (일당 {wage})
 event.note.max_hp_cut,{name}의 최대 HP가 4 줄었다.
 event.note.bad_trait,{name}에게 나쁜 소질 「{trait}」이(가) 붙었다{swap}.
@@ -398,7 +398,7 @@ event.fx.brawl_lose,{n}%로 {name}의 HP가 최대 HP의 {hp}% 줄어든다
 event.fx.brawl_lose_any,지면 싸운 용병의 HP가 최대 HP의 {hp}% 줄어든다
 event.fx.pledge,{item}을(를) 조합에 건넨다
 event.fx.afflict,{who}은(는) 다음 {n}전을 {status} {amount}(으)로 시작한다
-event.fx.bet_lose,{n}%로 골드 −{gold} (건 돈의 절반을 잃는다)
+event.fx.bet_lose,{n}% 확률로 골드 −{gold}
 event.fx.orphan,아이가 따라온다 (싸우지 않는다). 일당 합계 ＋1
 event.fx.town_markup,다음에 들어가는 마을은 물건이 {n}% 비싸고 판매가가 {n}% 싸다
 event.fx.contest_lose,{n}%로 {name}의 HP가 최대 HP의 {hp}% 줄어든다
@@ -412,25 +412,25 @@ event.fx.seize_item,{name} ({price})
 event.fx.hand_over,{name}이(가) 용병단을 떠난다 (장비는 두고 간다. 개조는 잃는다)
 event.fx.lose_items,장비를 {n}개 내놓는다{list}
 event.fx.lose_items_list,({list})
-event.fx.quest_well_gold,골드 {n} (더러운 일)
+event.fx.quest_well_gold,골드 {n}
 event.fx.brawl_win,{n}%로 「{card}」을(를) 익히고 골드 ＋{gold}
-event.fx.brawl_win_any,이기면 「{card}」을(를) 익히고 골드 ＋{gold} (이길 확률은 ★가 높을수록 오른다. ★1에서 {n}%)
+event.fx.brawl_win_any,이기면 「{card}」를 익히고 골드 ＋{gold} (★1에서 {n}%. ★이 높을수록 이기기 쉽다)
 event.fx.party_room,용병단 상한 ＋1 ({from}명 → {to}명)
 event.fx.consumable,일회용 물품 「{name}」 ({place}에서 사용)
 event.fx.fever,{n}전을 살아남으면 좋은 소질 「{trait}」이(가) 붙는다
-event.fx.bet_win,{n}%로 골드 ＋{gold} (건 돈의 절반이 3배로 돌아온다)
+event.fx.bet_win,{n}% 확률로 골드 ＋{gold}
 event.fx.chain,이어지는 이야기는 {map} 지도의 첫 사건에서
 event.fx.epithet,{who}에게 별명 「{name}」이(가) 붙는다
 event.fx.merit_per_fallen,전원에게 전공 ＋{n} (쓰러진 동료 1명당 ＋1. ＋{max}까지)
 event.fx.contest_win,{n}%로 골드 ＋{gold}
-event.fx.contest_win_any,이기면 골드 ＋{gold} (이길 확률은 최대 HP가 많을수록 높다)
+event.fx.contest_win_any,이기면 골드 ＋{gold} (최대 HP가 높을수록 이기기 쉽다)
 event.fx.remove_bad_trait,{name}의 나쁜 소질 「{trait}」이(가) 사라진다
 event.fx.remove_bad_trait_any,고른 용병의 나쁜 소질이 1개 사라진다
 event.fx.unfit,{name}의 「{card}」에서 개조 「{fitting}」을(를) 떼어 짐으로 돌린다
 event.fx.unfit_any,고른 용병의 카드에서 개조를 1개 떼어 짐으로 돌린다
-event.fx.seize_debt,적자 {from} → {to} (한도 {limit}의 절반 이하가 될 때까지)
+event.fx.seize_debt,적자 {from} → {to} (한도 {limit} 미만이 될 때까지)
 event.fx.hand_over_debt,적자 −{n} ({from} → {to})
-event.fx.hand_over_any,단계 × {n}이(가) 상환에 충당된다
+event.fx.hand_over_any,★ × {n}을(를) 상환에 충당
 event.fx.final_vulnerable,"결전의 첫 턴, 적 전원이 취약 {n}"
 event.fx.night_watch,"다음 전투의 첫 턴, 전원에게 방어도 (최대 HP의 {n}%). 모으는 중인 적의 목표와 수치도 보인다"
 event.fx.give_trait,{who}에게 좋은 소질 「{trait}」이(가) 붙는다 ({text})
@@ -454,7 +454,7 @@ event.block.lose_items,내놓을 장비가 {n}개 없다
 event.block.no_stake,걸 수 있는 보통이나 양품 비품을 갖고 있지 않다
 event.note.pledged,{item}을(를) 조합에 건넸다.
 event.note.consumable,일회용 물품 「{name}」을(를) 받았다.
-event.note.night_watch,교대로 밤을 새웠다. 적 진영 불빛의 움직임은 전부 기억했다.
+event.note.night_watch,교대로 밤을 지새우며 적진의 움직임을 끝까지 지켜보았다.
 event.note.party_room,조합의 허가증을 받았다. 용병단 상한이 {n}명이 되었다.
 event.note.bet_won,주사위 눈이 편을 들어 주었다. 골드 ＋{n}
 event.note.bet_lost,주사위는 고개를 돌렸다. 골드 −{n}
@@ -462,8 +462,8 @@ event.note.brawl_won,{name}이(가) 이겼다! 「{card}」을(를) 익혔다. �
 event.note.lost_fight,{name}은(는) 졌다. HP가 최대 HP의 {n}% 줄었다.
 event.note.contest_won,{name}이(가) 이겼다! 골드 ＋{gold}
 event.note.bad_trait_gone,{name}의 나쁜 소질 「{trait}」이(가) 사라졌다.
-event.note.seized,압류당했다: {list}. 적자는 {n}이(가) 되었다.
-event.note.handed_over,{name}은(는) 대금업자 밑에서 일하게 되었다. 상환에 골드 {gold}이(가) 충당되어 적자는 {n}이(가) 되었다.
+event.note.seized,압류당했다: {list} (적자 잔액 {n})
+event.note.handed_over,{name}을(를) 넘겼다. 적자 −{gold} (잔액 {n})
 event.note.unfit,{name}의 카드에서 개조 「{fitting}」을(를) 뗐다.
 event.ui.chose,「{name}」을(를) 골랐다.
 event.ui.to_battle,전투로
@@ -493,7 +493,7 @@ event.ui.give,내놓는다
 event.ui.card_tip,{name} ({grade})\n{text}
 event.ui.supply_tip,비품 「{name}」 ({grade})\n{text}
 event.smith_all_in.name,가진 돈으로 두드리는 대장장이
-event.smith_all_in.text,"마을 변두리 대장간에서 외눈의 대장장이가 모루를 두드리고 있었다.\n""돈으로 두드린다. 100에 못 미치면 양품, 250이면 상질, 500이면 명품이다. 500을 넘으면 가끔 대박이 나지"""
+event.smith_all_in.text,"마을 변두리 대장간에서 외눈 대장장이가 모루를 두드리고 있었다.\n""낸 돈만큼 좋은 물건을 벼려 주지."""
 event.smith_all_in.choices.0.name,가진 돈을 전부 건넨다 (무기)
 event.smith_all_in.choices.1.name,가진 돈을 전부 건넨다 (갑옷)
 event.smith_all_in.choices.2.name,절반만 건넨다 (무기)
@@ -513,24 +513,24 @@ event.night_whisper.choices.1.name,속삭임에 귀를 기울인다
 event.night_whisper.choices.2.name,속삭임에 귀를 기울인다
 event.night_whisper.choices.3.name,귀를 막는다
 event.high_stakes.name,큰 도박
-event.high_stakes.text,"역참 안쪽 도박장에서 물주가 손짓했다. 탁자에는 본 적도 없는 액수가 쌓여 있다.\n""거는 건 가진 돈의 절반부터다"""
+event.high_stakes.text,역참 안쪽 도박장에서 물주가 손짓했다. 탁자에는 본 적도 없는 액수가 쌓여 있다.
 event.high_stakes.choices.0.name,소지금의 절반을 건다
 event.high_stakes.choices.1.name,속임수를 간파하고 건다
 event.high_stakes.choices.2.name,보기만 하고 떠난다
 event.high_stakes.choices.3.name,가진 돈을 전부 건다
 event.debt_bond.name,빚 증서
-event.debt_bond.text,"가도에서 차림새 좋은 남자가 용병단을 불러 세웠다. 품에서 금화 자루와 종이를 꺼낸다.\n""300 빌려주지. 이름을 쓰는 건 거기 2명이면 된다. 갚는 건 마을에서 언제든"""
+event.debt_bond.text,"옷차림 좋은 사내가 금화 주머니와 차용증을 내밀었다.\n""빌려주지. 갚는 건 마을에서 언제든 좋아."""
 event.debt_bond.choices.0.name,골드 300을 빌린다
 event.debt_bond.choices.1.name,거절한다
 event.old_mine.name,무너져 가는 갱도
-event.old_mine.text,산비탈에 입을 벌린 오래된 갱도가 있었다. 안쪽에 녹슬지 않은 무구가 보인다.\n천장에서 흙이 후두둑 떨어진다. 들어갈 수 있는 건 1명이 한계다.
+event.old_mine.text,산비탈에 낡은 갱도가 입을 벌리고 있었다. 안쪽에 녹슬지 않은 무구가 보인다.\n천장에서 흙이 부슬부슬 떨어진다.
 event.old_mine.choices.0.name,1명을 안으로 보낸다
 event.old_mine.choices.1.name,1명을 안으로 보낸다
 event.old_mine.choices.2.name,1명을 안으로 보낸다
 event.old_mine.choices.3.name,들어가지 않는다
 event.old_mine.choices.4.name,돌을 던져 확인하고 들어간다
 event.cursed_armor.name,저주받은 갑주
-event.cursed_armor.text,비바람에 노출된 사당에 훌륭한 갑옷이 한 벌 놓여 있었다. 주인은 아무도 오래 살지 못했다고 한다.\n짊어지면 묵직하다. 갑옷을 벗어도 그 무게는 어깨에 남는다.
+event.cursed_armor.text,비바람에 드러난 사당에 훌륭한 갑옷 한 벌이 놓여 있었다. 주인은 아무도 오래 살지 못했다고 한다.
 event.cursed_armor.choices.0.name,갑옷을 받는다 (저주를 짊어질 자를 고른다)
 event.cursed_armor.choices.1.name,사당에 돌려놓는다
 event.comrades_oath.name,전우의 맹세
@@ -572,15 +572,15 @@ event.fx.forge_master,({n}%로 {grade})
 event.fx.forge_haggle,값을 깎아 건넨 금액을 {n}(으)로 센다
 event.fx.rise,{who}이(가) 그 자리에서 ★ ＋1 (★5라면 단련 1회분의 전공)
 event.fx.nightmare_more,{name} ({trait})에게는 2장
-event.fx.wager_lose,{n}%로 골드 −{gold} (건 만큼 잃는다)
-event.fx.wager_lose_all,{n}%로 골드 −{gold} (소지금을 전부 잃는다)
-event.fx.wager_win,{n}%로 골드 ＋{gold} (건 만큼이 2배로 돌아온다)
+event.fx.wager_lose,{n}% 확률로 골드 −{gold}
+event.fx.wager_lose_all,{n}% 확률로 골드 −{gold} (가진 돈 전부)
+event.fx.wager_win,{n}% 확률로 골드 ＋{gold}
 event.fx.bonds,{who}의 카드에 「빚 증서」 (쓸 수 없는 카드. 마을에서 골드 {n}을(를) 내면 1장 지울 수 있다)
 event.fx.mine_lose,{n}%로 {name}이(가) 돌아오지 않는다 (죽는다. 유품도 남지 않는다)
 event.fx.mine_lose_any,돌아오지 않을 수도 있다 (죽는다. ★1 70%・★2 55%・★3 40%・★4 25%・★5 10%)
 event.fx.mine_win,살아 돌아오면 {item} ({grade})을(를) 가져온다
 event.fx.mine_sure,반드시 돌아와서 {item} ({grade})을(를) 가져온다
-event.fx.burden,"{who}의 카드에 「무거운 짐」이 1장 영구히 더해진다. 쓸 수 없는 카드로, 뽑으면 그 턴의 에너지 −1"
+event.fx.burden,{who}의 덱에 「무거운 짐」(사용 불가. 뽑으면 그 턴 에너지 −1) 1장이 영구히 추가된다
 event.fx.burden_none,{who}은(는) 무게를 개의치 않는다 (「무거운 짐」은 들어가지 않는다)
 event.fx.oath,{a}와(과) {b}이(가) 맹세한다. 한쪽이 쓰러지면 다른 쪽이 ★ ＋1 (★5라면 힘 ＋{n} 영구)과 별명 「{epithet}」
 event.fx.oath_any,고른 2명이 맹세한다. 한쪽이 쓰러지면 다른 쪽이 ★ ＋1 (★5라면 힘 ＋{n} 영구)과 별명 「{epithet}」
@@ -591,7 +591,7 @@ event.fx.draught_frail,{name} ({trait})은(는) {n}%
 event.fx.no_poison,이번 도전 동안 용병단 누구도 독을 받지 않는다
 event.fx.crone_harder,다음 전투의 적이 한 단계 강하다 (★ ＋1)
 event.fx.crone_double,다음 전투의 보수 (골드・전공)가 2배
-event.fx.crone_sight,"앞으로 {n}단의 행선지 내용이 보인다 (사건은 무엇이 일어나는지, 보물 상자는 내용물)"
+event.fx.crone_sight,앞으로 {n}단의 행선지 내용이 보인다
 event.fx.dread,{name} ({trait})의 카드에 「두려움」 (쓸 수 없는 카드)이 1장 영구히 더해진다
 event.block.hidden,낼 수 없다
 event.block.no_one,고를 수 있는 용병이 없다
@@ -628,3 +628,6 @@ event.ui.card_after,후
 event.ui.card_none,없음
 event.ui.fit_added,붙은 개조 「{name}」: {text}
 event.sep.list,", "
+event.fx.wage_double.plural,다음 전투 {n}회 동안 일당 2배
+event.fx.afflict.plural,{who}은(는) 다음 전투 {n}회를 {status} {amount} 상태로 시작한다
+event.fx.fever.plural,전투 {n}회를 살아남으면 좋은 특성 「{trait}」 획득

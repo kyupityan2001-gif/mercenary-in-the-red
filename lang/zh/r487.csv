@@ -72,7 +72,7 @@ r487.camp.next,下一步（选牌）
 r487.camp.pick_cards,从材料的牌中选择 {n}张作为巨人的牌（{done}/{n}）
 r487.camp.card_row,{card}（费用 {cost}）
 r487.camp.stitch_go,缝合（灵魂 {n}）
-r487.camp.preview,成品: 大小 {size}・★{tier}・最大 HP {hp}・溅射 {splash}成・牌 {cards}张
+r487.camp.preview,成品：大小 {size}・★{tier}・最大HP {hp}・溅射 {splash}0%・卡牌 {cards}张
 r487.camp.done_stitch,骨巨人（大小 {size}・★{tier}・最大 HP {hp}）
 r487.codex.swapped,★2 选择道路后替换的牌
 r487.codex.knight,黑骨骑士的牌

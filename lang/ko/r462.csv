@@ -10,9 +10,9 @@ item.thief_cloak.skill.name,사라진다
 item.ar_night_wind.skill.name,밤바람
 item.ar_old_warrior.skill.name,묵은 상처의 오기
 item.skill.aim_double,현재 조준을 2배로 더한다
-item.skill.max_hp_percent,그 적 최대 HP의 {n}0%를 더한다
+item.skill.max_hp_percent,그 적의 최대 HP의 {n}0%를 더한다
 item.skill.execute,HP가 {n}0% 이하인 적이면 그대로 쓰러뜨린다
-item.skill.execute_no_boss,HP가 {n}0% 이하인 적이면 그대로 쓰러뜨린다(보스에게는 통하지 않는다)
+item.skill.execute_no_boss,HP가 {n}0% 이하인 적이면 그대로 쓰러뜨린다(보스에게는 무효)
 item.skill.armor_lock,이번 턴 자신의 장갑은 줄지 않는다
 item.skill.fallen_block_all,쓰러진 동료 1명당 아군 전원에게 방어도 {n}(★에 따라 증감)
 item.skill.next_double,다음 자신의 공격은 피해 2배

@@ -67,8 +67,8 @@ status.parrying.name,招架
 status.parrying.text,下次受到的攻击伤害减少数值，并对打来的敌人返还数值的伤害。\n生效 1次后消失。即使未生效，轮到自己回合时也会消失。
 status.short.parrying,招架: 下次攻击 −N，返还 N
 status.knock.name,昏倒
-status.knock.text,积累到 6 时，使敌人【昏迷】并归 0。战斗期间持续。\n首领头目不会昏迷。代之以每积累 6，受到最大 HP 10% 的伤害（无视护甲）。
-status.short.knock,昏倒: 积累 6 则昏迷
+status.knock.text,积累到4时，敌人陷入【束缚】（下回合不攻击）并归0。持续整场战斗。\n头目首领不会被阻止。改为每积累到4，受到最大HP 10%的伤害（无视护甲）。
+status.short.knock,昏倒：积累到4时束缚（无法攻击）
 status.resolve.name,斗志
 status.resolve.text,防止负面状态（毒・虚弱・易伤・脆化・昏迷・魅惑・束缚・流血・卷刃），次数为数值。\n每防止一次减 1。战斗期间持续。
 status.short.resolve,斗志: 防止负面状态 N次
@@ -107,7 +107,7 @@ pr.calc.challenge,挑衅（受到伤害减半）
 pr.calc.berserk,狂化
 pr.log.parry,{name}的招架: 对{enemy} {n}
 pr.log.knock_boss,{enemy}昏倒积满，失去 HP {n}
-pr.log.knock_stun,{enemy}昏倒积满，昏迷了
+pr.log.knock_stun,{enemy}昏倒已满，下回合无法攻击
 pr.fx.knock_stun,昏迷
 pr.log.break_stun,{card}: {enemy}防守被破而昏迷
 pr.log.kill_heal,{name}的{card}: HP ＋{n}

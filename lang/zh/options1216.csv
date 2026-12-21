@@ -1,0 +1,563 @@
+key,zh
+battle.calc.single_suffix,（单发）
+camp.fit.note,改装。点击选择，连按两次进入安装界面。在此出售为野营价（城镇的60%）
+ui.options.tab.sound,声音
+ui.options.tab.screen,画面
+ui.options.tab.speed,速度
+ui.options.tab.guide,引导
+ui.options.tab.lines,台词
+ui.options.language_link,中文 / Language
+ui.options.back,返回
+ui.options.glossary_short,术语
+ui.options.codex_short,图鉴
+ui.options.keys_short,操作
+ui.options.to_title_confirm,再按一次返回标题
+ui.options.give_up_short,放弃
+ui.options.give_up_short_bet,放弃本场比赛
+ui.options.sound_bench_link,试听对比 ›
+ui.options.reset_guide_link,从头重新显示引导 ›
+ui.options.row.master,总音量
+ui.options.row.sfx,音效
+ui.options.row.music,音乐
+ui.options.row.hit_sound,攻击音效
+ui.options.row.unfocused,后台时的声音
+ui.options.row.scale,大小
+ui.options.row.fullscreen,全屏
+ui.options.row.shake,震动
+ui.options.row.background_motion,背景动态
+ui.options.row.card_fx,卡牌演出
+ui.options.row.light_mode,轻量模式
+ui.options.row.title_font,标题字体
+ui.options.row.effects,演出
+ui.options.row.ghost_speed,对手的牌
+ui.options.row.boss_intro,首领登场
+ui.options.row.confirm_end_turn,结束回合确认
+ui.options.row.auto_repair,出发时修理
+ui.options.row.guide,老手的引导
+ui.options.row.guide_text,操作提示
+ui.options.row.tip_mode,说明
+ui.options.row.card_detail,卡牌详情
+ui.options.row.card_terms,卡牌显示术语
+ui.options.row.narration,旁白
+ui.options.row.merc_lines,佣兵台词
+ui.options.row.shouts,呐喊
+ui.options.row.battle_lines,战斗中的只言片语
+ui.options.word.show,显示
+ui.options.word.hide,隐藏
+ui.options.word.do,开
+ui.options.word.dont,关
+ui.options.word.normal,普通
+ui.options.word.fast,快
+ui.options.word.very_fast,非常快
+ui.options.word.first_only,仅首次
+ui.options.word.every_time,每次
+ui.options.word.always,总是
+ui.options.word.wait,稍等
+ui.options.word.now,立即
+ui.options.word.right_click,右键
+ui.options.word.more,多
+ui.options.word.less,少
+ui.options.word.none,无
+ui.options.to_title_short,返回标题
+ui.options.dev_unlock_short,全部解锁（开发）
+camp.tab.gear,装备
+camp.tab.fit,改装
+camp.pouch_word,道具袋
+camp.pouch_sell,出售（{n}）
+camp.pouch_drop,丢弃
+camp.supplies_all,备品一览
+camp.band.promote,晋升
+camp.band.give,给予
+camp.band.gear,装备
+camp.band.depart,出发
+camp.band.depart_cost,出发时支付
+camp.band.depart_cost_tip,日薪 {wage}・修理 {repair}
+header.ledger,账簿
+camp.gear.more,▼ 还有{n}件
+camp.gear.back_up,▲ 回到顶部
+camp.gear.none,行囊中没有装备
+camp.gear.armor_n,护甲 {n}
+camp.gear.block_n,格挡 +{n}
+camp.gear.damage_n,伤害 +{n}
+camp.fit.none,行囊中没有改装件
+camp.fit.attach,装上
+camp.fit.repick,重新选择
+camp.fit.here,装在这里
+camp.fit.no_undo,装上后无法拆下
+map_screen.town.specialty,特产
+map_screen.town.wants,需求品
+map_screen.town.sells_high,高价收购
+map_screen.town.specialty_line,特产：{name} {price}
+map_screen.town.wants_line,需求品：{names}
+camp.site.shop,商店・酒馆
+camp.site.rest,休息（剩余{n}）
+camp.site.rest_done,休息（已完成）
+camp.band.promote_mark,▲ 晋升
+ui.options.row.card_formula,卡牌计算式
+ui.options.card_formula_tip,在卡牌数字旁以小字显示原数值和增（减）量（例：8旁显示5+3）
+camp.fit.confirm_head,要把{fit}装到「{card}」上吗？
+camp.fit.cancel,取消
+card.risky.mark,难
+card.risky.line,【难】两个条件同时满足时大幅提升（难但强）
+status.shell.name,甲壳
+status.shell.text,弱于数值的攻击只能造成25%。达到数值以上的攻击会将其击碎消失。
+status.short.shell,甲壳：弱于数值的攻击只造成25%，强力一击可击碎
+status.scatter.name,散身
+status.scatter.text,受到命中2个以上目标的攻击（全体、两侧、后方、连锁等）伤害减半。单体攻击不变。
+status.short.scatter,散身：范围、波及攻击伤害减半
+battle.fx.shell_bounced,被甲壳削弱
+battle.fx.shell_broke,甲壳碎了！
+ui.options.tab.text,文字
+ui.options.text.all,全部
+ui.options.text.all_tip,放大所有文字（与下方设置相乘）
+ui.options.text.ui,UI
+ui.options.text.ui_tip,卡牌以外的文字（按钮、说明、名称等）
+ui.options.text.cards,卡牌
+ui.options.text.cards_tip,卡牌上的文字
+ui.options.text.top,顶栏
+ui.options.text.top_tip,画面顶部的一栏（金币・日薪・HP・牌组等）
+ui.options.text.bottom,底部
+ui.options.text.bottom_tip,画面底部（战斗手牌栏、营地佣兵栏等）
+ui.options.text.options,选项
+ui.options.text.options_tip,本选项画面
+ui.options.text.reset,恢复文字大小
+camp.egg.spot_line,HP {hp}　温度 {warmth}/{full}
+camp.egg.spot_tip,龙蛋　HP {hp}/{max}\n温度 {warmth}/{full}（攒满即孵化）\n战斗中站在佣兵团后方。小心盯上蛋的敌人
+camp.gear.detail_close,点击任意处关闭
+camp.band.slot_empty,{slot}（空）
+camp.gear.right_detail,（右键查看详情）
+ui.options.language_head,语言 / Language
+camp.tab.town,城镇
+camp.street.shop,商店
+camp.tavern.notable_tag,知名佣兵
+camp.tavern.wage_n,日薪 {n}
+camp.tavern.hire_n,签约　金币 {n}
+camp.shop.keeper,店主
+camp.shop.keeper_lines,今天铠甲便宜。打了补丁，总比破洞强。|随便看看。不过不讲价。|赤字的佣兵团我也卖。只要付得起。|改装件先到先得。|进了把好刀。前主人？最好别问。
+camp.shop.buy_n,购买　{n}
+camp.shop.tag_fitting,改装
+camp.shop.tag_supply,备品
+camp.shop.tag_trade,交易品
+camp.shop.tag_item,道具
+camp.shop.tag_pouch,道具袋
+camp.shop.armor_kind,{weight}铠甲
+camp.shop.sell_n,出售　{n}
+camp.shop.wants,需求品　{what}
+camp.shop.wanted_line,需求品　高价收购
+camp.shop.in_stash,行囊中
+camp.shop.worn_by,{name}装备中
+camp.shop.tag_goods,商品
+camp.heal.verb,治疗
+camp.heal.all_n,全员治疗　{n}
+camp.heal.doctor,疗养所的修女
+camp.heal.doctor_line,失去的血每1点收{unit}枚金币。已经化成白骨的，我也治不了。
+camp.heal.doctor_debt,赤字的佣兵团，要多收两成。
+camp.dojo.left,剩余 {n}
+camp.dojo.teacher,修炼场教官
+camp.dojo.teacher_line,一次最多学两样。贪多的家伙，最先掉剑。
+camp.smith.ready,凑齐3件
+camp.smith.reforge_line,变为同等级的装备
+camp.smith.combine_line,变为高一级的装备
+camp.tab.rest,休息地
+camp.rest.left_short,剩余 {n}
+camp.rest.chosen,已选择
+camp.rest.forage_icons,{herb}和{fur}各获得1个
+camp.rest.talk_drop,将其移除
+camp.rest.talk_good,良好素质
+camp.rest.talk_add,增加1个
+camp.rest.train_ready,可以晋升
+camp.rest.train_left,距晋升还差 {n}
+map_screen.here_word,当前位置
+camp.step_short,{title}　{current}／{total}
+camp.details_more,详情 ›
+medal_toast.head,获得勋章！
+item.short2.damage,【{kind}】 伤害 ＋{n}
+item.short2.block,【{kind}】 格挡 ＋{n}
+item.short2.curse,【诅咒】第{n}阶「{stage}」 每次击杀 最大HP −{drain}
+map_screen.drops_head,掉落物
+camp.band.give_tip,交给1个战功（剩余 {n}）
+camp.gear.nobody,没有人能装备
+item.short2.skill,技能【{name}】
+item.short2.armor,护甲 {n}
+item.short2.drawback,缺点：{text}
+item.scaled_short,（随★增减）
+fitting.each_time,（每次）
+poster.head,委托
+poster.stamp,受理中
+camp.quests.reward_word,报酬
+map_screen.rest_here,当前位置　6选{n}
+map_screen.rest_ahead,前方{n}格　6选{picks}
+camp.shop.fit_attack,用于攻击
+camp.shop.fit_block,用于防御
+camp.tavern.board,委托
+camp.tavern.reward,报酬
+camp.tavern.taken,已接受
+camp.promote.changing_cards,变化的卡牌
+camp.promote.go,前进
+camp.promote.big,晋 升
+camp.promote.base_change,2张基本卡会变为所选之道的卡牌
+camp.promote.changing_tip,选择此道后，攻击基本卡会变为这张卡
+run.wage_leave,付不出日薪，{names}离开了佣兵团（装备留下了）
+battle.card.debt_cleared,债务全部一笔勾销
+battle.card.debt_closed,无法再借钱
+battle.card.debt_closed_text,本次挑战中无法再借钱。付不出日薪，佣兵会一个个离开。
+battle.after.collector_clear,打倒了讨债人。债务{debt}一笔勾销，获得金币{gold}（现有{gold_text}）。本次挑战中无法再借钱。
+event.fx.collector_win_all,获胜则债务全免＋金币{gold}。但本次挑战中无法再借钱
+camp.street.arms,武具店
+camp.street.goods,杂货铺
+camp.shop.head_gear,武器与铠甲
+camp.shop.head_other,备品·道具·交易品
+camp.shop.nobody_short,没人能拿这武器
+camp.gear.sort,排序
+camp.gear.sort_grade,等级
+camp.gear.sort_slot,武器·铠甲
+camp.gear.sort_line,系统
+camp.gear.sort_name,名称
+camp.shop.keeper_arms,武具店老板
+camp.shop.keeper_goods,杂货铺老板
+camp.tavern.keeper,酒馆老板
+camp.smith.keeper,铁匠铺师傅
+camp.smith.keeper_line,拿三件材料来。是重新锻打，还是熔了重铸，你自己定。
+camp.shop.goods_lines,改装先到先得哦。|草药和道具，出发前备齐吧。|落了点灰，但都是能用的好东西。|照价签卖。讲价的话生意就没法做了。
+item.longbow.perk_text,每场战斗首次攻击＋3
+item.double_axe.perk_text,单发攻击提升25%
+item.iron_maul.perk_text,此佣兵的攻击全部带有【碎甲】
+item.carpenter_hammer.perk_text,此佣兵设置的栅栏HP＋3
+item.wp_rusty_knife.perk_text,对命中的敌人施加流血1
+item.iron_shield.perk_text,每次【连携】，自身获得格挡2
+item.tower_shield.perk_text,每使用一张格挡卡，恢复装甲2（每回合1次）
+item.fx.guard_each_hit,每次命中，自身获得格挡{n}
+item.fx.poison_each_hit,对命中的敌人施加中毒{n}
+item.armor.block_card_armor_twice,每使用一张格挡卡，恢复装甲{n}（至上限。每回合2次）
+event.block.hand_over_short,交出人也回不到额度之内
+path.shield.short,防守。在最前方硬扛
+path.sword.short,进攻。手持大剑的前卫
+path.spear.short,移动敌人，刺击被移动的敌人
+path.banner.short,竖起旗帜，强化全团
+path.bow.short,连射箭矢，猎杀成群与敏捷之敌
+path.shadow.short,以毒与虚弱慢慢消磨
+path.axe.short,击碎格挡与装甲。放弃防守
+path.lance.short,从后方冲锋，冲得越远刺得越狠
+path.sniper.short,积蓄专注，一记重击了结
+path.rg_dagger.short,隐身后以双倍一击了结
+path.rg_venom.short,挺身向前，以毒与虚弱消磨
+path.rg_thief.short,偷取敌人的招式与财宝来用
+path.en_fort.short,建起栅栏防守并加固
+path.en_trap.short,布置陷阱，把敌人逼进陷阱格
+path.en_powder.short,绑上火药桶痛击，再引爆
+camp.band.merit_tip,战功 {now} / {goal}（攒够可晋升·锻炼）
+camp.band.rename,改名
+map_screen.faction_sentence,{faction}的敌人：{trait}
+camp.band.drag_hint,拖动头像可调整队列（右边是最前）
+ui2.tavern.after_arrival,路上小心，团长！
+ui2.guide.press_here,点这里哦
+ui2.guide.press_expedition,点这里接委托 ▶
+ui2.guide.press_depart,决定好了就点这里 ▶
+ui2.guide.first_hire,smile|增加同伴有两种方法。／smile|「自己去搭话」便宜，但本事参差不齐。\n「洛特引荐」贵一些，说不定会来个厉害人物！
+ui2.guide.first_upgrade,smile|修缮酒馆的话，金库和候命所都会变大哦。
+ui2.guide.first_arena,smile|竞技场在镇外。和其他佣兵团打，赢了就有钱拿。／wink|竞技场的规则有点不一样哦～。详情请看「竞技场规则」。／smile|最多只能带3件备品哦～。好好挑吧！
+ui2.guide.first_fort,smile|要塞是佣兵团的大本营。先盖好建筑，大战时就会占优势。
+smithy2.melt_head,熔炼
+smithy2.melt_sub,把不要的装备熔成金属锭（免费·不限次数）
+smithy2.melt_none,没有可熔炼的装备
+smithy2.melt_pick,{name} → 金属锭 {n}
+smithy2.melt_worn,{name}正在装备
+smithy2.melt_button,熔炼
+smithy2.melt_gain,熔炼可得金属锭 {n}
+smithy2.bullion,金属锭 {n}
+smithy2.sell_one,卖出1个（金币{gold}）
+smithy2.forge_head,锻造（每镇仅1次）
+smithy2.step_grade,1. 选择等级
+smithy2.step_way,2. 选择锻法（出现3个候选）
+smithy2.way_random,随机锻造（金属锭{n}）
+smithy2.way_random_tip,从各系统中出3个
+smithy2.way_family,选定系统锻造（金属锭{n}）
+smithy2.offers_head,选一件锻造（金属锭{n}）。放弃则不消耗金属锭
+smithy2.take,锻这个
+smithy2.cancel,算了
+smithy2.made_head,锻成了
+smithy2.keeper_line,熔掉的铁不会浪费。锻造每个镇只有一次。
+smithy2.block.done_here,本镇已锻造过
+smithy2.block.bullion,需要金属锭{n}
+smithy2.block.no_pool,团里没人能装备
+smithy2.preview,铁匠铺：可用金属锭{n}锻造
+card.line.moved_pierce,若目标是【被移动】的敌人则【贯穿】
+card.line.moved_pierce_tail,、【贯穿】
+camp.tab.cargo,行李
+camp.cargo.note,仅供出售的货物与金属锭。可在镇上「杂货铺」的「出售」卖掉（数字为大致售价）
+camp.cargo.empty,行李空空如也
+camp.cargo.price,参考售价
+camp.cargo.bullion_text,熔化装备得到的铁。可在铁匠铺锻造新装备
+camp.band.repair_tip,花钱修复减少的装甲
+supply.sup_path_shield.name,铆钉盾带
+supply.sup_path_shield.text,盾之道的佣兵使用格挡卡时格挡＋3
+supply.sup_path_sword.name,剑士磨刀石
+supply.sup_path_sword.text,剑之道的佣兵攻击伤害＋2
+supply.sup_path_spear.name,枪尾铁箍
+supply.sup_path_spear.text,枪之道的佣兵攻击命中时，该敌人易伤1（每回合1次）
+supply.sup_path_banner.name,旗杆皮带
+supply.sup_path_banner.text,旗之道的佣兵战斗开始时格挡4。使用格挡卡时格挡＋2
+supply.sup_path_bow.name,毒箭壶
+supply.sup_path_bow.text,强弓之道的佣兵攻击命中时，该敌人中毒1（每回合1次）
+supply.sup_path_shadow.name,影之斗篷
+supply.sup_path_shadow.text,影之道的佣兵战斗开始时隐身1
+supply.sup_path_axe.name,磨斧皮带
+supply.sup_path_axe.text,斧之道的佣兵战斗开始时力量1
+supply.sup_path_lance.name,骑枪枪头袋
+supply.sup_path_lance.text,骑兵之道的佣兵攻击伤害＋3
+supply.sup_path_sniper.name,狙击手窥筒
+supply.sup_path_sniper.text,狙击之道的佣兵战斗开始时专注2
+supply.sup_path_rg_dagger.name,涂黑的刀鞘
+supply.sup_path_rg_dagger.text,短剑之道的佣兵战斗开始时闪避2
+supply.sup_path_rg_venom.name,蛇毒小瓶
+supply.sup_path_rg_venom.text,毒手之道的佣兵攻击命中时，该敌人中毒2（每回合1次）
+supply.sup_path_rg_thief.name,扒手手套
+supply.sup_path_rg_thief.text,盗贼之道的佣兵战斗开始时闪避1。攻击伤害＋2
+supply.sup_path_en_fort.name,要塞沙袋
+supply.sup_path_en_fort.text,筑城之道的佣兵战斗开始时格挡8
+supply.sup_path_en_trap.name,陷阱师钩绳
+supply.sup_path_en_trap.text,陷阱师之道的佣兵攻击命中时，该敌人虚弱1（每回合1次）
+supply.sup_path_en_powder.name,火绳束
+supply.sup_path_en_powder.text,火药之道的佣兵攻击命中时，该敌人燃烧2（每回合1次）
+battle.calc.path_supply,道之备品
+battle.ui.hand_count,手牌 {n} / {max}
+battle.ui.hand_count_tip,当前手牌数。超过{max}张抽到的牌会进入弃牌堆
+camp.tavern.guest,酒馆客人
+camp.tavern.tip_0,「听说穿甲的敌人，不削装甲就打倒，能拿到完好的铠甲」
+camp.tavern.tip_1,「在营地抓住佣兵头像拖动，就能调整队列。右边是最前」
+camp.tavern.tip_2,「不要的装备拿去铁匠铺熔了就是金属锭。用锭能打新家伙」
+camp.tavern.tip_3,「装甲在营地只能修到一半。在城镇或休息地能修满」
+camp.tavern.tip_4,「听说毛皮之类的，卖到想要的镇上能卖高价」
+camp.tavern.tip_5,「精锐很难缠，但掉的东西也好」
+camp.tavern.tip_6,「欠债超了额度还出门，会被讨债人逮住。当心点」
+camp.tavern.tip_7,「看敌人头顶。下一步要干什么，都写着呢」
+camp.tavern.tip_8,「晋升后能选道。道不同，打法完全不一样」
+camp.tavern.tip_9,「听说道具袋里的东西，对手越强越管用。别攒太久」
+camp.tavern.tip_10,「委托告示就贴在这酒馆的告示板上。报酬也不错」
+camp.tavern.tip_11,「佣兵要付日薪。加人之前，先掂掂钱袋」
+camp.blade.button,诅咒之刃　阶段{stage}「{name}」　血 {blood}
+camp.blade.next,（距下一阶段 {n}）
+camp.blade.tip,点击查看诅咒之刃详情
+camp.blade.holder,持有者：{name}　{blade}
+egg.panel.kind_progress,毒 {poison}／{need}　钢 {steel}／{need}（★2期间任一项达{need}即成为该龙。不足则为火）
+egg.dragon_name.none,幼龙
+egg.kind.none,种类未定
+egg.trait.none,尚无性质（升至★3时，由★2期间吃的东西决定种类）
+camp.tavern.seekers,寻找雇主的佣兵们（点击在下方查看详情）
+camp.tavern.fee,签约金
+camp.tavern.intro.farmer,听说比种地来钱。力气活交给我
+camp.tavern.intro.hunter,野兽的足迹，我闭着眼都能追
+camp.tavern.intro.woodcutter,使斧子嘛，砍树砍人都一样
+camp.tavern.intro.smith,这是我爹打的刀。可不是钝货
+camp.tavern.intro.fisher,把渔网扔了来的。已经没有退路了
+camp.tavern.intro.gravedigger,死人我见惯了。不管是多添几个，还是埋掉
+camp.tavern.intro.deserter,旧旗我扔了。这回扛谁的旗，看钱
+camp.tavern.intro.noble,家道虽已中落，剑之礼法未曾忘却
+camp.tavern.intro.performer,唱歌挣钱，不如砍人来得快
+camp.tavern.intro.monk,祈祷填不饱肚子。神佛也会宽恕的
+camp.tavern.intro.convict,刚出牢房。别问我干了什么
+camp.tavern.intro.merc_child,生在佣兵帐篷，长在佣兵帐篷。别的不懂
+camp.tavern.intro.miner,与其死在矿坑底，不如死在天底下
+camp.tavern.intro.guardsman,守门守腻了。这回换我去攻
+camp.tavern.intro.peddler,我从不做亏本买卖。你可赚到了
+camp.tavern.intro.shepherd,我一直护着羊不让狼叼。人也一样吧
+camp.tavern.intro.sailor,陆上打仗也不赖。至少不晃
+camp.tavern.intro.cook,饿着肚子打不了仗。两样都交给我
+camp.tavern.intro.courier,哪儿都能跑。逃得也快
+camp.tavern.intro.any_0,本事没得说。算你便宜点
+camp.tavern.intro.any_1,在找下一份活。你们团怎么样
+camp.tavern.intro.any_2,我可不想死。所以本事练着呢
+camp.tavern.intro.any_3,只要给日薪，去哪都行
+camp.tavern.intro.farmer_1,锄头跟长枪差不多。往下抡就行
+camp.tavern.intro.farmer_2,去年歉收，把地卖了。我要夺回来
+camp.tavern.intro.hunter_1,箭术是饿着肚子练出来的
+camp.tavern.intro.hunter_2,不过人比鹿还能蹦跶
+camp.tavern.intro.woodcutter_1,整天抡斧头过来的。不知道累
+camp.tavern.intro.woodcutter_2,林子烧光了。没树可砍了
+camp.tavern.intro.smith_1,自己的剑，自己能磨
+camp.tavern.intro.smith_2,看铁的眼力交给我。给你挑好货
+camp.tavern.intro.fisher_1,跟风浪大的海比，打仗跟风平浪静似的
+camp.tavern.intro.fisher_2,补渔网和治伤口挺像的
+camp.tavern.intro.gravedigger_1,土底下那帮人安静多了。上面太吵
+camp.tavern.intro.gravedigger_2,一把铲子就能搞定一切
+camp.tavern.intro.deserter_1,军队的饭难吃死了。你们这儿怎么样
+camp.tavern.intro.deserter_2,我不是逃跑，是看透了
+camp.tavern.intro.noble_1,名字就不提了。本事让你瞧瞧
+camp.tavern.intro.noble_2,家道中落，但尊严我从未出卖
+camp.tavern.intro.performer_1,比起掌声，我更爱金币的响声
+camp.tavern.intro.performer_2,论上台的胆量，我谁也不输
+camp.tavern.intro.monk_1,我不喜杀生。但护身之术还是懂的
+camp.tavern.intro.monk_2,不过是修行之地粗暴了些
+camp.tavern.intro.convict_1,剑比镣铐轻多了
+camp.tavern.intro.convict_2,我绝不会再被抓。所以我变强了
+camp.tavern.intro.merc_child_1,爹娘都是佣兵。我也不过如此
+camp.tavern.intro.merc_child_2,我先学会了行军歌，才学会用剑
+camp.tavern.intro.miner_1,黑暗狭窄的地方我早习惯了
+camp.tavern.intro.miner_2,这双手能碎岩石。盾牌不在话下
+camp.tavern.intro.guardsman_1,守夜交给我。我不怕困
+camp.tavern.intro.guardsman_2,我守规矩。只要按时发饷
+camp.tavern.intro.peddler_1,估战利品的价，没人比我快
+camp.tavern.intro.peddler_2,货卖光了，这回来卖身手
+camp.tavern.intro.shepherd_1,我擅长管羊群。人也一样
+camp.tavern.intro.shepherd_2,狼的眼神我见惯了。不怕
+camp.tavern.intro.sailor_1,比起扬帆，举旗好像更有意思
+camp.tavern.intro.sailor_2,熬过三次风暴。我运气好得很
+camp.tavern.intro.cook_1,吃了我煮的，明天照样能打
+camp.tavern.intro.cook_2,看看我的刀工。切肉还是砍敌都行
+camp.tavern.intro.courier_1,路都在我脑子里。近道也是
+camp.tavern.intro.courier_2,比起送信，我更想自己挣钱
+e313.fx.learn_all,{who}从所有道路与系统卡牌（必杀技除外）中选1张学会
+ui2.pay.squares,前进了{n}格
+ui2.pay.elites,精锐 {n}只
+ui2.pay.beat_mid,击败中头目
+ui2.pay.beat_second,击败第二个头目
+ui2.pay.cleared,完成委托
+ui2.pay.difficulty,难度 +{n}%
+ui2.pay.join,、
+ui2.pay.detail,（{list}）
+ui2.pay.progress,完成度 {n}%
+ui2.pay.serpent,讨伐大蛇
+ui2.pay.at_final,抵达最终头目
+ui2.pay.serpent_lost,挑战了大蛇
+ui2.pay.result,酒馆收入 +{n}金（{list}）
+ui2.ghost.owner_hidden,对方佣兵团隐藏了谁出哪张牌、瞄准谁。看出牌顺序来防守吧
+ui2.lounge.list_team,将佣兵团\n登记到服务器
+ui2.lounge.list_tip,将此佣兵团登记到服务器。会登上排行榜，并成为其他团长竞技场的对手（仅限测试版）
+ui2.lounge.listed,登记好啦！以收入{n}金登上排行榜，\n也会出现在其他团长的竞技场里哦。
+ui2.lounge.listed_done,已登记
+ui2.net.error.already_listed,此佣兵团已经登记过了
+dev.mark_beta,开发者模式（测试版：记录会保存）
+ui2.bet.boon_pick_who,「{title}」给谁？
+ui2.bet.boon_pick_this,给这名佣兵
+ui2.bet.boon_pick_back,算了
+ui2.bet.result_more,查看详细结果
+ui2.bet.full_title,竞技场　{w}胜{l}负
+ui2.bet.full_head,{team}的竞技场（{w}胜{l}负）
+ui2.bet.full_fight,第{n}战　对{team}{result}（{turns}回合）　+{pay}金
+ui2.bet.full_close,关闭并查看竞技场结果
+camp.fit.attach_short,装上
+camp.cargo.note_sell,只能卖的货物和金属锭。在这里卖是野营价（城镇的60%）。在城镇「杂货铺」能卖全价
+camp.cargo.camp_price,以野营价（城镇的60%）出售
+battle.intent.winding_n,{n}时崩溃
+map_pin.msg.route_peek,已点亮前往该处的路线。连按两次可钉选
+card.rg_hamstring.name,刺手
+ui2.tavern.continue_expedition,继续远征
+ui.options.to_tavern,前往酒馆（远征稍后继续）
+ui.options.to_tavern_tip,在此保存远征并前往酒馆。在竞技场战斗也不会让远征消失。可从酒馆的「继续远征」返回
+remake.line.poison_weak_vuln,每当友方给敌人施加中毒，对该敌人施加虚弱{n}与易伤{v}
+status.grit_guard.name,坚守
+status.grit_guard.text,凭老兵的骨气撑住了。直到自己的下个回合开始前，不受伤害（竞技场・好友对战）
+battle.log.grit_guard,{display_name}撑住了。直到自己的下个回合前不受伤害
+ui2.bet.relic_forced,此备品必须携带（无法卸下）
+ui2.bet.line_cheer_first,3胜就很厉害！7胜超级厉害！12胜我还从没见过呢～！
+ui2.bet.line_cheer_3,3胜！好厉害好厉害！能走到这一步的佣兵团可不多哦～！
+ui2.bet.line_cheer_7,7、7胜！？超级厉害！我心跳都加速了……！
+battle.log.extra_draw_cap,本回合额外抽牌最多{n}张。
+ui2.bet.rules_button,竞技场规则
+ui2.bet.rules_title,竞技场规则
+ui2.bet.rules_close,关闭
+ui2.bet.rules.1,{win}胜或{loss}负时挑战结束。报名费{fee}金。
+ui2.bet.rules.2,对方佣兵团HP为{foe}倍，护甲为{foe_armor}倍。
+ui2.bet.rules.3,输了会完全恢复。赢了不恢复。
+ui2.bet.rules.4,装备技能使用后，下一场比赛无法使用。
+ui2.bet.rules.5,老兵的骨气每个佣兵团仅限1次。触发者直到自己下个回合前无敌。
+ui2.bet.rules.6,{turns}回合内未分胜负或同归于尽时，挑战方判负。
+technique.sp_throw.name,掷枪
+technique.sp_throw.summary,向远处的敌人掷枪并贯穿
+technique.sp_throw.flavor,脱手的枪不会回来。所以不会落空。
+card.tech_sp_throw_3.name,掷枪
+card.tech_sp_throw_4.name,掷枪
+card.tech_sp_throw_5.name,掷枪
+card.rule.bonus_twice,伤害加成计算2次
+battle.calc.bonus_twice,{shown_name}（加成×2）
+ui2.bet.foe_damage_mult,竞技场对手
+status.veteran_foe.name,身经百战
+status.veteran_foe.text,攻击、格挡、HP、护甲按数值的%提高。
+tavern.kind_names.heir,弟子
+heir.will_line,继承{name}的遗志
+heir.intro,我是{name}的弟子。前来继承师父的遗志。
+heir.offer,{name}的弟子。雇用后获得战功{n}。
+heir.mark_tip,† 继承{name}遗志之人
+heir.ribbon,† {name}的弟子
+heir.greet_1,「我是{name}的弟子。师父的最后我已听说了。」
+heir.greet_2,「请让我继承师父的遗志。」
+heir.greet_3,「我在酒馆等您。」
+heir.greet_ok,知道了
+heir.band,† 继承师父{name}的遗志。雇用后获得师父的战功{n}
+heir.band_who,† 继承师父{name}的遗志
+heir.band_gain,雇用后 战功＋{n}
+guide.tip.heir.title,弟子
+guide.tip.heir.text,**★3以上的佣兵倒下后，下一个城镇会来一名弟子。**雇用后可获得师父战功的75%。名字旁的†是师父遗志的标记。
+camp.tavern.tip_12,「培养起来的佣兵倒下了也不算完。下个城镇有时会来他的弟子」
+e313.ui.pick_transform,把「{card}」变成什么？
+e313.fx.transform_to,把「{card}」变为「{new}」
+map_screen.elder_skull_word,骷髅
+chest.pouch,＋ 道具袋物品「{name}」
+camp.dojo.merit_now,（当前 {n}）
+camp.dojo.merc_merit,战功 {n}
+guide.tip.smith_room.title,铁匠铺
+guide.tip.smith_room.text,**把不要的装备熔成金属锭。**金属锭攒够了就能打造新装备。
+camp.heal.hp_now,HP {hp} ／ 最大 {max}
+map_screen.town.places_line,设施：{names}
+camp.shop.tag_omen,征兆
+true.scene.final_black_banner.title,黑旗营地
+true.scene.final_black_banner.choice,前往营帐
+true.scene.final_green_tide.title,山中要塞
+true.scene.final_green_tide.choice,前往要塞大门
+true.scene.final_dead_march.title,长眠之冢
+true.scene.final_dead_march.choice,深入古冢
+true.scene.final_dragon.title,云上之巅
+true.scene.final_dragon.choice,登上山巅
+true.scene.final_black_banner.0,翻过山丘，营地的灯火填满了山谷。
+true.scene.final_black_banner.1,黑旗林立，数也数不清。
+true.scene.final_black_banner.2,那帮人原本也和我们一样，是吃不上饭的士兵和佣兵。
+true.scene.final_black_banner.3,头目就在正中的大营帐里。
+true.scene.final_black_banner.4,我重新系紧剑带，朝营帐走去。
+true.scene.final_green_tide.0,山脚下，有座被绿皮抢占的木头要塞。
+true.scene.final_green_tide.1,要塞深处，鼓声低沉。头目正在召集族群。
+true.scene.final_green_tide.2,他们不是来进攻的。是从山里深处的什么东西那儿逃出来的。
+true.scene.final_green_tide.3,没有什么比走投无路的野兽更难缠。
+true.scene.final_green_tide.4,我举起盾牌，走向要塞大门。
+true.scene.final_dead_march.0,行进的队列停在一座古冢前。
+true.scene.final_dead_march.1,数百名死者一动不动地排列着。
+true.scene.final_dead_march.2,古冢的入口是从里面被撞破的。深处吹来冷风。
+true.scene.final_dead_march.3,要让它安眠，只能站到醒着的王面前。
+true.scene.final_dead_march.4,我点燃火把，走进了古冢。
+true.scene.final_dragon.0,山巅在云层之上。
+true.scene.final_dragon.1,我以为是岩石的东西，正缓缓起伏。是呼吸。
+true.scene.final_dragon.2,脚下散落着先来者被烧焦的铠甲。
+true.scene.final_dragon.3,巨龙只睁开一只眼，盯着我们。
+true.scene.final_dragon.4,我拔出剑，踏进了龙的阴影。
+ui2.bet.random_owners,钢铁海因茨|红胡子奥托|独眼格蕾塔|黑狼卢茨|银币埃尔马|旧伤玛格达|咆哮的雅各布|雨之克拉拉|石头脑袋贝恩特|黎明伊尔泽|生锈的胡戈|爱笑的安娜|白发格尔德|小特奥|风暴维尔纳
+ui2.bet.random_words,输了请喝一杯。|第一次来竞技场。|盾牌不是摆设。|拿多少日薪干多少活。|今天也是赤字。|站在前面的才厉害。|赢了就去酒馆干杯。|有人在等我们回去。|只有逃跑的腿脚值得夸。|嘴比剑利索。|来还债的。|箭不会射偏，大概。|团旗绝不沾泥。|不擅长手下留情。|活着回去就是工作。|记住我们的名字。|来见洛特的。|饿着肚子打不了仗。|昨天的伤还在疼。|大家一起回去。
+battle.ui.turn_caps,本回合 能量＋{e}/{emax}・抽牌＋{d}/{dmax}
+battle.ui.turn_caps_tip,一个回合中途可增加的能量最多{e}，可抽的牌最多{d}张（回合开始的部分和生成的牌不计）。
+ui.title.discord,前往官方Discord
+ui.title.discord_note,欢迎反馈与报告Bug！
+ui2.room.wip,为终将到来的战役而备的佣兵们
+ui2.recruit.treat_all,请所有人喝酒（10人）　{n}金
+ui2.recruit.ten_head,有10人报上名来！
+ui2.recruit.ten_pick,点击选择进入候命所的人（已选{n}人／空位{free}人。超过空位时，选择要替换的人）
+ui2.recruit.ten_mark,入所
+ui2.recruit.ten_done,让选中的{n}人进入候命所（其他人离开）
+ui2.recruit.ten_said,{n}个人进候命所啦！
+ui2.recruit.swap_head,候命所满啦！选一下要替换的人吧
+ui2.recruit.swap_pick,选择{need}名要送走的人（已选{n}人）
+ui2.recruit.swap_mark,送走
+ui2.recruit.swap_ok,与选中的{n}人替换
+ui2.recruit.swap_cancel,算了
+cv.stun_guard,昏迷抗性
+cv.stun_guard_text,刚从昏迷或无法攻击中恢复。下回合不会昏迷，也不会无法攻击。
+ui2.bet.skip_boon,不拿，跳过（下次奖金＋{n}%）
+ui2.upgrade.tavern,酒馆
+ui2.upgrade.tavern_sub,酒馆的档次。金库和候命所最多只能扩建到这个档次
+ui2.upgrade.tavern_lv,Lv{lv}　{name}
+ui2.upgrade.soon,准备中
+ui2.upgrade.buy_tavern,提升档次　{n}金
+ui2.upgrade.max_tavern,目前就到这里
+ui2.upgrade.need_tavern,酒馆升到Lv{lv}后可扩建
+ui2.upgrade.done_tavern,酒馆变成「{name}」啦！金库和候命所也能再扩建了呢
+ui2.tavern.campaign,战役
+ui2.tavern.campaign_soon,准备中
+ui2.bet.line_first_bonus,还有啊，团长是第{n}位挑战者！首批挑战者奖励，{gold}金币请收下！
+ui2.bet.same_team,成员与备品完全相同的佣兵团已经参加过竞技场
