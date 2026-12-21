@@ -1019,7 +1019,7 @@ const PATH_MIASMA_MAX:= 8
 const PATH_DULL_MAX:= 5
 const PATH_KNOCK_MAX:= 5
 
-const KNOCK_LIMIT:= 6
+const KNOCK_LIMIT:= 4
 const KNOCK_BOSS_PERCENT:= 10
 
 

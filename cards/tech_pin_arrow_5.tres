@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 card_name = "縫い止め"
-cost = 1
+cost = 2
 reach = 99
 damage = 12
 pin = true
