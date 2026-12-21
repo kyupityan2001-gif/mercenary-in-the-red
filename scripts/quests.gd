@@ -78,9 +78,11 @@ const HOSTAGE_JOIN:= 30
 const DUEL_PRIZES:= [30, 50, 80, 120, 200]
 const DUEL_ACT_PERCENT:= [100, 150, 200]
 const DUEL_WINS:= 5
+# 出来事の一騎打ちの相手の強さ（HP・攻撃）
+const EVENT_DUEL_SCALE:= 1.5
 const DUEL_FAME:= 10
 
-const DUEL_TABLE:= [[-1, 0, 1.0, 1.0], [0, 0, 1.0, 1.0], [0, 1, 1.1, 1.0], [1, 1, 1.3, 1.3], [1, 2, 1.6, 1.5]]
+const DUEL_TABLE:= [[-1, 1, 1.4, 1.0], [0, 1, 1.5, 1.0], [0, 1, 1.6, 1.0], [1, 2, 1.8, 1.3], [1, 2, 2.0, 1.5]]
 
 const GOTTFRIED:= "duel_gottfried"
 

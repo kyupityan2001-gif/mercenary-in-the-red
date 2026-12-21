@@ -20994,6 +20994,9 @@ func _setup_quest_enemies() -> void:
 			leader.display_name = L.t("battle.word.guard_captain", { "prefix": Crowns.prefix(leader.crowns) })
 	if contract.has("town_duel") and not enemies.is_empty():
 		Quests.setup_duel_foe(enemies[0], contract["town_duel"])
+	# 出来事の一騎打ち：相手の HP と攻撃を 1.5倍
+	elif contract.get("duel", false) and not contract.has("bet2") and not enemies.is_empty():
+		enemies[0].apply_power(Quests.EVENT_DUEL_SCALE, Quests.EVENT_DUEL_SCALE)
 	if contract.has("bet2"):
 		BetFight.setup_foes(enemies, contract["bet2"], contract.get("mirror", []))
 
