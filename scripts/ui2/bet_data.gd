@@ -629,7 +629,16 @@ static func mock_offers() -> Array:
 static func _net_offers() -> Array:
 	if not Net.enabled():
 		return []
-	var teams:= _thin_dummies(Net.pool_teams())
+	# 手元の NPC も候補に入れる（正式版のサーバーには NPC がいないので、遊ぶ人が少ないうちは NPC と当たる。
+	# 遊ぶ人が 1人増えるごとに、NPC を 1つずつ減らす）
+	var pool: Array = Net.pool_teams()
+	var have: Dictionary = {}
+	for view in pool:
+		have[String(view.get("name", ""))] = true
+	for view in MockTeams.all():
+		if not view.get("champion", false) and not have.has(String(view.get("name", ""))):
+			pool.append(view)
+	var teams:= _thin_dummies(pool)
 	if teams.size() < 2:
 		return []
 	var offers: Array = []
