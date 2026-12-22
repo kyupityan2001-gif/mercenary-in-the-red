@@ -98,6 +98,13 @@ test("bet runs and ranking", async () => {
   const start = await call("POST", "/v1/bet/start", { team_name: "おねがいドラゴン", owner: "団長A", game: "B1.6" }, a);
   assert.equal(start.status, 200);
   assert.ok(start.data.seed > 0);
+  // 何人目の挑戦者か（最初の挑戦者ボーナス）：はじめて挑んだ順。同じ人は何度挑んでも同じ番号
+  const firstNo = start.data.challenger_no;
+  assert.ok(firstNo >= 1);
+  const again = await call("POST", "/v1/bet/start", { team_name: "おねがいドラゴン", owner: "団長A", game: "B1.6" }, a);
+  assert.equal(again.data.challenger_no, firstNo);
+  const other = await call("POST", "/v1/bet/start", { team_name: "べつの団", owner: "団長B", game: "B1.6" }, b);
+  assert.equal(other.data.challenger_no, firstNo + 1);
   // ありえない結果ははじく
   assert.equal((await call("POST", "/v1/bet/finish", { run_id: start.data.run_id, wins: 13, losses: 0, gold: 10 }, a)).status, 400);
   assert.equal((await call("POST", "/v1/bet/finish", { run_id: start.data.run_id, wins: 5, losses: 3, gold: 999999 }, a)).status, 400);

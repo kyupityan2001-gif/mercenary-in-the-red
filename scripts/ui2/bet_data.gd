@@ -582,7 +582,7 @@ static func opponents() -> Array:
 			pay = _rounded(pay * float(cfg("payout.higher_rank_mult", 1.2)))
 		opp["pay"] = BetBoons.pay_with_boons(pay)
 		# NPC の団は印を付け、難易度ボーナスを何試合目かで決める
-		if is_npc_name(String(opp.get("team", ""))):
+		if is_npc_name(String(opp.get("team", "")), String(opp.get("owner", ""))):
 			opp["npc"] = true
 			opp["difficulty"] = npc_difficulty(run().get("results", []).size() + 1, String(opp.get("mock_id", "")))
 		shown.append(opp)
@@ -642,11 +642,14 @@ static func _net_offers() -> Array:
 static var _npc_names:= {}
 
 
-static func is_npc_name(team_name: String) -> bool:
+# 見本の団は、遊ぶ人も自分の団として選べる（名前は同じ）。団長の名前まで同じときだけ NPC とみなす
+static func is_npc_name(team_name: String, owner: String = "") -> bool:
 	if _npc_names.is_empty():
 		for view in MockTeams.all() + SampleTeams.list():
-			_npc_names[String(view.get("name", ""))] = true
-	return _npc_names.has(team_name)
+			_npc_names[String(view.get("name", ""))] = String(view.get("owner", ""))
+	if not _npc_names.has(team_name):
+		return false
+	return owner == "" or String(_npc_names[team_name]) == owner
 
 
 # NPC の難易度ボーナス：何試合目かで決める（1〜3: 0、4〜6: 5〜10、7〜9: 10〜15、10〜12: 15〜20）
@@ -663,11 +666,9 @@ static func npc_difficulty(fight_no: int, team_id: String) -> int:
 # 仮の対戦相手（サーバーに種まきした仮のAIの団。名前で見分ける）は、遊ぶ人の団が増えるほど減らす。
 # 取り寄せた候補のうち、遊ぶ人の団の数だけ仮の団を外す（遊ぶ人が仮の団より多くなれば、仮の団は出ない）
 static func _thin_dummies(teams: Array) -> Array:
-	var dummy_names: Dictionary = {}
-	for view in MockTeams.all() + SampleTeams.list():
-		dummy_names[String(view.get("name", ""))] = true
-	var humans: Array = teams.filter(func(view): return not dummy_names.has(String(view.get("name", ""))))
-	var dummies: Array = teams.filter(func(view): return dummy_names.has(String(view.get("name", ""))))
+	var is_dummy:= func(view) -> bool: return is_npc_name(String(view.get("name", "")), String(view.get("owner", "")))
+	var humans: Array = teams.filter(func(view): return not is_dummy.call(view))
+	var dummies: Array = teams.filter(func(view): return is_dummy.call(view))
 	# 遊ぶ人 1人（同じ団長の団はまとめて 1人と数える）につき、仮の団を 1つ減らす
 	var players: Dictionary = {}
 	for view in humans:

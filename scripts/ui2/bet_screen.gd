@@ -1402,7 +1402,7 @@ func _rank_row(win: Control, row: Array, y: float, mine: bool) -> void:
 	Crest.make(panel, crest, 80, 24, 18)
 	# NPC の団は、名前の前に灰色の「NPC」の札（遊ぶ人の団とすぐ見分けられるように）
 	var name_x:= 106.0
-	if BetData.is_npc_name(String(row[1])):
+	if BetData.is_npc_name(String(row[1]), String(row[2])):
 		var npc_tag:= UI2.panel(Color("#5a6b7a"), Color("#2a3540"), 1, 6)
 		npc_tag.name = "NpcTag"
 		UI2.add(panel, npc_tag, 106, 4, 44, 20)
