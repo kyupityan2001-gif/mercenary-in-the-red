@@ -1790,7 +1790,8 @@ func _foot_mark(icon_id: String, rim: Color, badge: Color, number: String, icon_
 
 
 func _status_signature(dead: bool) -> String:
-	var parts: Array = [dead, combatant.statuses, combatant.hp, combatant.max_hp, combatant.block, lasting.map(func(card): return str(card)), moved_mark, behind_mark, sturdy, sturdy_text, shoulder, my_width(), TranslationServer.get_locale(), grit_tag.visible if grit_tag != null else false, stun_guard, block_tag.visible, status_room, status_rows_max]
+	# 状態の印は HP やブロックの数を使わないので、作り直すかどうかの判定に入れない（殴られるたびに全部作り直すと重い）
+	var parts: Array = [dead, combatant.statuses, lasting.map(func(card): return str(card)), moved_mark, behind_mark, sturdy, sturdy_text, shoulder, my_width(), TranslationServer.get_locale(), grit_tag.visible if grit_tag != null else false, stun_guard, block_tag.visible, status_room, status_rows_max]
 	if combatant is Merc:
 		parts.append(BetFight.guarded(combatant))
 	if combatant is Enemy:

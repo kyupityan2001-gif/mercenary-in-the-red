@@ -600,6 +600,7 @@ var enemy_views: Array[CombatantView] = []
 var ally_row: HBoxContainer
 var enemy_row: HBoxContainer
 var swap_row: HBoxContainer
+var _swap_row_key:= ""
 var energy_label: Label
 var turn_caps_label: Label
 
@@ -19371,23 +19372,13 @@ func _refresh_ui() -> void:
 	_refresh_spent_supplies()
 
 
-	for child in swap_row.get_children():
-		child.queue_free()
-	var swap_cell: int = cell_width + view_gap
+	# 入れ替えのボタンは、中身（並び・生きている数・エナジー・押せるか）が変わったときだけ作り直す（毎回作ると重い）
+	var swap_key:= var_to_str([mercs.map(func(m): return m.get_instance_id()), living_mercs.size(), energy, battle_over, input_locked, bet_look(), cell_width, view_gap,
+		range(maxi(mercs.size() - 1, 0)).map(func(k): return [swap_cost(k), _rogue_free_merc(k) != null])])
+	if swap_key != _swap_row_key or swap_row.get_child_count() == 0:
+		_swap_row_key = swap_key
+		_rebuild_swap_row(living_mercs)
 
-	var lead:= _make_spacer(swap_cell / 2.0)
-	lead.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	swap_row.add_child(lead)
-	for slot in range(mercs.size() - 1):
-		var cell:= CenterContainer.new()
-		cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		cell.custom_minimum_size.x = swap_cell
-		swap_row.add_child(cell)
-
-		var front_index:= mercs.size() - 2 - slot
-		# 新しい見た目でも、つかんで動かすほかに、傭兵のあいだに入れ替えのボタンを出す
-		if front_index + 1 < living_mercs.size():
-			cell.add_child(_make_swap_button(front_index))
 
 	_refresh_fences()
 	_refresh_siege()
@@ -32485,3 +32476,25 @@ func _map_tactics() -> void:
 					action["damage_all"] = maxi(ceili(dmg * 0.5), 1)
 			action.erase("label")
 			enemy.pattern[at] = action
+
+
+func _rebuild_swap_row(living_mercs: Array) -> void:
+	for child in swap_row.get_children():
+		swap_row.remove_child(child)
+		child.queue_free()
+	var swap_cell: int = cell_width + view_gap
+
+	var lead:= _make_spacer(swap_cell / 2.0)
+	lead.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	swap_row.add_child(lead)
+	for slot in range(mercs.size() - 1):
+		var cell:= CenterContainer.new()
+		cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cell.custom_minimum_size.x = swap_cell
+		swap_row.add_child(cell)
+
+		var front_index:= mercs.size() - 2 - slot
+		# 新しい見た目でも、つかんで動かすほかに、傭兵のあいだに入れ替えのボタンを出す
+		if front_index + 1 < living_mercs.size():
+			cell.add_child(_make_swap_button(front_index))
+
