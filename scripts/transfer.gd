@@ -35,6 +35,12 @@ static func game_version() -> String:
 	return String(ProjectSettings.get_setting("application/config/version", ""))
 
 
+# T2.0 から：ベータ版（B）で決めた遊び方（新しい画面・改修の上限）をそのまま使い、ベータ版の記録も受け取る
+static func is_v2() -> bool:
+	var v:= game_version()
+	return v.begins_with("T") and v.substr(1).to_float() >= 2.0
+
+
 # 今の記録（ファイルに書いてあるもの）をまとめる。開発者モードで一時的に開けたものは入れない。
 static func gather() -> Dictionary:
 	var payload:= {
@@ -167,7 +173,7 @@ static func decode(text: String) -> Dictionary:
 		return _fail("transfer.error.broken")
 	payload = _upgrade(payload)
 	# テスト版（T）→ベータ版（B）へは移せるが、ベータ版のデータをテスト版には戻せない
-	if String(payload.get("game", "")).begins_with("B") and game_version().begins_with("T"):
+	if String(payload.get("game", "")).begins_with("B") and game_version().begins_with("T") and not is_v2():
 		return _fail("transfer.error.beta_to_test")
 	if bool(payload.get("admin", false)) and not Admin.on:
 		return _fail("transfer.error.admin")

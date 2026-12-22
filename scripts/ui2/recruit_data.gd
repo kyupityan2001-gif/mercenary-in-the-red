@@ -76,7 +76,7 @@ static func beta_max_lv() -> int:
 
 static func levels(kind: String) -> Array:
 	var list: Array = Array(cfg("tavern_upgrade." + kind, []))
-	if Transfer.game_version().begins_with("B"):
+	if Transfer.game_version().begins_with("B") or Transfer.is_v2():
 		list = list.filter(func(one): return int(one.get("lv", 1)) <= beta_max_lv())
 	return list
 

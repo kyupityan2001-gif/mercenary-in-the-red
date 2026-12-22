@@ -83,7 +83,7 @@ static func new_ui() -> bool:
 	# オプションで「旧UI」にしたときは、新しい画面を使わない
 	if Settings.old_ui:
 		return false
-	return on or (String(ProjectSettings.get_setting("application/config/version", "")).begins_with("B") and bool(cfg("beta.new_ui_for_all", true)))
+	return on or ((String(ProjectSettings.get_setting("application/config/version", "")).begins_with("B") or Transfer.is_v2()) and bool(cfg("beta.new_ui_for_all", true)))
 
 
 static func toggle() -> void:
