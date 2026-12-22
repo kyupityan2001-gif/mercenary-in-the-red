@@ -11,3 +11,4 @@ any_target = true
 damage = 28
 throw_lock = true
 technique = true
+bonus_twice = true
