@@ -373,6 +373,8 @@ static func reset() -> void:
 	notes["seen"] = []
 	notes["hints"] = []
 	Records.save_records()
+	# ロッテの案内・酒場へ入る語りも、もう一度出す
+	RecruitData.reset_guides()
 	queue = []
 	quiet_spots = {}
 

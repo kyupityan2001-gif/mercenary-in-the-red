@@ -425,6 +425,26 @@ static func seen(id: String) -> bool:
 	return id in _d()["recruit_seen"]
 
 
+# ロッテの案内・酒場へ入る語りなど、1回見たら出さないもの（オプションの「案内を最初から」で出し直す）
+static func guide_seen(key: String) -> bool:
+	var seen_map = _d().get("guides_seen", {})
+	return seen_map is Dictionary and bool(seen_map.get(key, false))
+
+
+static func see_guide(key: String) -> void:
+	var seen_map = _d().get("guides_seen", {})
+	if not seen_map is Dictionary:
+		seen_map = {}
+	seen_map[key] = true
+	_d()["guides_seen"] = seen_map
+	BetData.save()
+
+
+static func reset_guides() -> void:
+	_d()["guides_seen"] = {}
+	BetData.save()
+
+
 static func dismiss(n: int) -> void:
 	var list: Array = room()
 	for i in list.size():

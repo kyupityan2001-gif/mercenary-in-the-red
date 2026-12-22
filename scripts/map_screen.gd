@@ -131,7 +131,10 @@ func _ready() -> void:
 		message_label.text = L.t("map_view.note")
 	if LotteTalk.elder_intro and not view_only:
 		LotteTalk.elder_intro = false
-		_elder_intro.call_deferred()
+		# 古株の自己紹介も、1回見たら出さない
+		if not RecruitData.guide_seen("elder_intro"):
+			RecruitData.see_guide("elder_intro")
+			_elder_intro.call_deferred()
 
 	if Run.shortcut_note != "" and not view_only:
 		message_label.text = Run.shortcut_note.replace("\n", L.t("map_screen.wide_space"))

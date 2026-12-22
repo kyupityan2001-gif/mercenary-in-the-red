@@ -191,6 +191,11 @@ func _on_start_pressed() -> void:
 	if Admin.new_ui():
 		start_button.disabled = true
 		LotteTalk.arrival = true
+		# 酒場の扉をくぐる語りは、1回見たら出さない
+		if RecruitData.guide_seen("enter_tavern"):
+			SceneSwap.go(get_tree(), UI2.TAVERN_SCENE)
+			return
+		RecruitData.see_guide("enter_tavern")
 		Narration.show(self, Narration.split(L.t("narration.enter_tavern")), func(): SceneSwap.go(get_tree(), UI2.TAVERN_SCENE), true)
 		return
 	SceneSwap.go(get_tree(), UI.SETUP_SCENE)

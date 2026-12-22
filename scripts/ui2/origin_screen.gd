@@ -626,4 +626,8 @@ func _lotte_intro() -> void:
 		return
 	LotteTalk.expedition_intro = false
 	LotteTalk.elder_intro = true
+	# 団選びのロッテの案内も、1回見たら出さない
+	if RecruitData.guide_seen("origin_arrival"):
+		return
+	RecruitData.see_guide("origin_arrival")
 	LotteGuide.show(self, Array(L.t("ui2.origin.arrival").split("／")), depart_button, L.t("ui2.guide.press_depart"))

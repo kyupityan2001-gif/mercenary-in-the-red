@@ -74,7 +74,11 @@ func _build() -> void:
 	_show_speaker()
 	_build_admin_tools(stage)
 	# スタートから来たとき：ロッテが大きく出て案内し、最後に「遠征に出る」を光らせる
+	# スタートからのロッテの案内は、1回見たら出さない
+	if arrived and RecruitData.guide_seen("tavern_arrival"):
+		arrived = false
 	if arrived:
+		RecruitData.see_guide("tavern_arrival")
 		# 案内のあいだは、受付のロッテを隠す（2人並ばないように）
 		if lotte != null:
 			lotte.visible = false
