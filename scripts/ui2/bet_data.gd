@@ -47,6 +47,7 @@ static func ensure() -> void:
 		if loaded is Dictionary:
 			for key in loaded:
 				data[key] = loaded[key]
+	_clear_beta_entries()
 	# 消した仮の団（data/ui2/mock_teams から外した団）を取り込んでいたら、自分の団からも外す
 	var made_all: Dictionary = data.get("made_teams", {})
 	for id in made_all.keys():
@@ -86,6 +87,20 @@ static func save() -> void:
 
 static func reset() -> void:
 	data = fresh()
+	save()
+
+
+# T2.0（正式版）から：ベータ版で闘技場に出た団も、正式版ではまた出られる（1回だけ、最初の読み込みで出場の印を消す）
+static func _clear_beta_entries() -> void:
+	if not Transfer.is_v2() or bool(data.get("v2_entries_cleared", false)):
+		return
+	for id in data.get("teams", {}):
+		var state = data["teams"][id]
+		if state is Dictionary and state.get("entered", false):
+			state["entered"] = false
+			state["entered_beta"] = true
+	data["used_prints"] = []
+	data["v2_entries_cleared"] = true
 	save()
 
 
