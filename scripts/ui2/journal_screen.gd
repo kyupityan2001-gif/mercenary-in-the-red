@@ -68,7 +68,7 @@ func _plain_bar() -> void:
 	if not Run.preview_event:
 		var options_button:= OptionsMenu.make_open_button(hover_sound)
 		options_button.pressed.connect(func(): OptionsMenu.open(self, hover_sound))
-		UI2.add(self, options_button, 1280 - 8 - UI.PRESS_MIN, 4, UI.PRESS_MIN, UI.PRESS_MIN)
+		UI2.add(self, options_button, 1280 - 8 - OptionsMenu.OPEN_SIZE, 4, OptionsMenu.OPEN_SIZE, OptionsMenu.OPEN_SIZE)
 
 
 # 本（見開き）を、帯の下に収まるよう少し縮めて下げる

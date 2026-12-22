@@ -249,8 +249,12 @@ func _build() -> void:
 	right_box.add_child(map_button)
 	options_button = _make_button("HeaderOptions", "", "res://images/ui/settings_cog.png", _open_options)
 	options_button.tooltip_text = L.t("ui.options.open_button_tip")
-	options_button.custom_minimum_size.x = height() + 4
+	# スマホでも押しやすいよう、歯車は大きく・金色の枠で（帯の高さいっぱい、幅は広め）
+	options_button.custom_minimum_size = Vector2(UI.px(64), UI.px(HEIGHT) + 6)
+	options_button.size_flags_vertical = Control.SIZE_FILL
+	options_button.add_theme_constant_override("icon_max_width", UI.px(30))
 	options_button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	OptionsMenu.paint_open_button(options_button, 2)
 	right_box.add_child(options_button)
 
 	if here in PARTY_HERE:

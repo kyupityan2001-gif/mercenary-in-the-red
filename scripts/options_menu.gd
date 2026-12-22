@@ -105,6 +105,8 @@ static func fame_lines() -> PackedStringArray:
 
 const OPEN_BUTTON_COLOR:= Color(0.52, 0.34, 0.11)
 const OPEN_BUTTON_BORDER:= Color(0.96, 0.78, 0.36)
+# 歯車（オプション）のボタンの大きさ。スマホでも押しやすいよう、ほかのボタンより大きめ
+const OPEN_SIZE:= 80
 
 static func make_open_button(hover_sound: AudioStreamPlayer) -> Button:
 	var button:= Button.new()
@@ -116,10 +118,16 @@ static func make_open_button(hover_sound: AudioStreamPlayer) -> Button:
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.focus_mode = Control.FOCUS_NONE
 	button.add_theme_font_size_override("font_size", UI.fs(16))
-	button.custom_minimum_size = Vector2(UI.PRESS_MIN, UI.PRESS_MIN)
+	button.custom_minimum_size = Vector2(OPEN_SIZE, OPEN_SIZE)
 	button.tooltip_text = L.t("ui.options.open_button_tip")
 	if hover_sound != null:
 		button.mouse_entered.connect(hover_sound.play)
+	paint_open_button(button)
+	return button
+
+
+# 歯車のボタンの色と枠（金色の枠）
+static func paint_open_button(button: Button, margin:= 8) -> void:
 	for state in [["normal", 1.0], ["hover", 1.25], ["pressed", 0.8], ["focus", 1.0]]:
 		var style:= StyleBoxFlat.new()
 		style.bg_color = OPEN_BUTTON_COLOR * state[1] if state[0] != "focus" else Color(0, 0, 0, 0)
@@ -127,11 +135,10 @@ static func make_open_button(hover_sound: AudioStreamPlayer) -> Button:
 		style.border_color = OPEN_BUTTON_BORDER
 		style.set_border_width_all(2 if state[0] != "focus" else 0)
 		style.set_corner_radius_all(6)
-		style.set_content_margin_all(8)
+		style.set_content_margin_all(margin)
 		button.add_theme_stylebox_override(state[0], style)
 	for state in ["font_color", "font_hover_color", "font_pressed_color"]:
 		button.add_theme_color_override(state, Color(1.0, 0.95, 0.82))
-	return button
 
 
 

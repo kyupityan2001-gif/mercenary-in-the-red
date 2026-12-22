@@ -109,7 +109,7 @@ func _top_bar() -> void:
 	var cog:= OptionsMenu.make_open_button(null)
 	cog.name = "OptionsButton"
 	cog.pressed.connect(func(): OptionsMenu.open(self, null))
-	UI2.add(self, cog, 1280 - 8 - UI.PRESS_MIN, 4, UI.PRESS_MIN, UI.PRESS_MIN)
+	UI2.add(self, cog, 1280 - 8 - OptionsMenu.OPEN_SIZE, 4, OptionsMenu.OPEN_SIZE, OptionsMenu.OPEN_SIZE)
 
 
 # ---------------------------------------------------------------- 品と札

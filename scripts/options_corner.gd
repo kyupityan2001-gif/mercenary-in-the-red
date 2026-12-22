@@ -15,10 +15,10 @@ func _ready() -> void:
 	button.name = "CornerOptions"
 	button.anchor_left = 1.0
 	button.anchor_right = 1.0
-	button.offset_left = -UI.PRESS_MIN - 8
+	button.offset_left = -OptionsMenu.OPEN_SIZE - 8
 	button.offset_right = -8
 	button.offset_top = 8
-	button.offset_bottom = 8 + UI.PRESS_MIN
+	button.offset_bottom = 8 + OptionsMenu.OPEN_SIZE
 	button.pressed.connect(_open)
 	button.hide()
 	add_child(button)
@@ -68,16 +68,16 @@ func _open() -> void:
 # 右上にほかのボタン（「戻る」など）があれば、その左へずらす
 func _dodge() -> void:
 	var width:= get_viewport().get_visible_rect().size.x
-	var spot:= Rect2(width - UI.PRESS_MIN - 8, 8, UI.PRESS_MIN, UI.PRESS_MIN)
+	var spot:= Rect2(width - OptionsMenu.OPEN_SIZE - 8, 8, OptionsMenu.OPEN_SIZE, OptionsMenu.OPEN_SIZE)
 	var right_edge:= width - 8
 	for _i in 4:
 		var hit:= _button_at(get_tree().current_scene, spot)
 		if hit == null:
 			break
 		right_edge = hit.get_global_rect().position.x - 6
-		spot.position.x = right_edge - UI.PRESS_MIN
+		spot.position.x = right_edge - OptionsMenu.OPEN_SIZE
 	button.offset_right = right_edge - width
-	button.offset_left = button.offset_right - UI.PRESS_MIN
+	button.offset_left = button.offset_right - OptionsMenu.OPEN_SIZE
 
 
 func _button_at(node: Node, spot: Rect2) -> Control:
