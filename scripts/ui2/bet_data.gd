@@ -482,6 +482,9 @@ static func can_enter(team_view: Dictionary) -> String:
 	# 全く同じ顔ぶれ（傭兵・カード・装備・仕込み）と備品の団は、2回は挑めない（写しや引き継ぎで増やしても同じ）
 	if fingerprint(team_view) in Array(data.get("used_prints", [])):
 		return "same"
+	# 一度 12勝した日は、その日はもう挑めない
+	if String(data.get("twelve_day", "")) == Time.get_date_string_from_system():
+		return "today_done"
 	if wallet() < int(cfg("entry_fee", 100)):
 		return "gold"
 	return ""
@@ -578,6 +581,10 @@ static func opponents() -> Array:
 		if top > low and int(opp.get("earned", 0)) == top:
 			pay = _rounded(pay * float(cfg("payout.higher_rank_mult", 1.2)))
 		opp["pay"] = BetBoons.pay_with_boons(pay)
+		# NPC の団は印を付け、難易度ボーナスを何試合目かで決める
+		if is_npc_name(String(opp.get("team", ""))):
+			opp["npc"] = true
+			opp["difficulty"] = npc_difficulty(run().get("results", []).size() + 1, String(opp.get("mock_id", "")))
 		shown.append(opp)
 	return shown
 
@@ -631,6 +638,28 @@ static func _net_offers() -> Array:
 	return offers
 
 
+# 仮の対戦相手（NPC）か：サーバーに種まきした仮のAIの団と、手元の見本の団（名前で見分ける）
+static var _npc_names:= {}
+
+
+static func is_npc_name(team_name: String) -> bool:
+	if _npc_names.is_empty():
+		for view in MockTeams.all() + SampleTeams.list():
+			_npc_names[String(view.get("name", ""))] = true
+	return _npc_names.has(team_name)
+
+
+# NPC の難易度ボーナス：何試合目かで決める（1〜3: 0、4〜6: 5〜10、7〜9: 10〜15、10〜12: 15〜20）
+const NPC_HARDSHIP:= [[0, 0], [5, 10], [10, 15], [15, 20]]
+
+
+static func npc_difficulty(fight_no: int, team_id: String) -> int:
+	var band: Array = NPC_HARDSHIP[clampi((fight_no - 1) / 3, 0, NPC_HARDSHIP.size() - 1)]
+	var rng:= RandomNumberGenerator.new()
+	rng.seed = hash([String(run().get("team", "")), team_id, fight_no, "npc"])
+	return rng.randi_range(int(band[0]), int(band[1]))
+
+
 # 仮の対戦相手（サーバーに種まきした仮のAIの団。名前で見分ける）は、遊ぶ人の団が増えるほど減らす。
 # 取り寄せた候補のうち、遊ぶ人の団の数だけ仮の団を外す（遊ぶ人が仮の団より多くなれば、仮の団は出ない）
 static func _thin_dummies(teams: Array) -> Array:
@@ -639,9 +668,15 @@ static func _thin_dummies(teams: Array) -> Array:
 		dummy_names[String(view.get("name", ""))] = true
 	var humans: Array = teams.filter(func(view): return not dummy_names.has(String(view.get("name", ""))))
 	var dummies: Array = teams.filter(func(view): return dummy_names.has(String(view.get("name", ""))))
-	var keep:= maxi(dummies.size() - humans.size(), 0)
+	# 遊ぶ人 1人（同じ団長の団はまとめて 1人と数える）につき、仮の団を 1つ減らす
+	var players: Dictionary = {}
+	for view in humans:
+		var who:= String(view.get("owner", ""))
+		players[who if who != "" else String(view.get("name", ""))] = true
+	var keep:= maxi(dummies.size() - players.size(), 0)
 	# 2団そろわないときだけ、足りない分を仮の団で埋める
 	keep = maxi(keep, OFFER_COUNT - humans.size())
+	keep = mini(keep, dummies.size())
 	var rng:= RandomNumberGenerator.new()
 	rng.seed = hash([String(run().get("team", "")), "thin"])
 	var order: Array = dummies.duplicate()
@@ -779,6 +814,7 @@ static func note_result(won: bool, pay: int) -> void:
 	if won:
 		# 12勝したら、別に twelve_win_bonus 金
 		if wins() >= int(cfg("win_cap", 12)):
+			data["twelve_day"] = Time.get_date_string_from_system()
 			var bonus:= int(cfg("payout.twelve_win_bonus", 200))
 			state["bonus"] = bonus
 			pay += bonus

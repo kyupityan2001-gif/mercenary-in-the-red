@@ -103,7 +103,7 @@ static func start(opp: Dictionary, tree: SceneTree) -> bool:
 		"skulls": Contracts.NORMAL, "reward": 0, "merit": 0, "weapons": {}, "drops": {}, "mirror": foes,
 		"bet2": { "pay": int(opp.get("pay", 0)), "hp_mult": foe_hp_mult(), "armor_mult": foe_armor_mult(), "wins": BetData.wins(), "fight": BetData.run().get("results", []).size() + 1,
 			"team": String(opp.get("team", "")), "mock_id": String(theirs["id"]), "foe_supplies": Array(theirs.get("relics", [])).duplicate(),
-			"my_hardship": int(team_view["difficulty"]), "foe_hardship": maxi(int(theirs.get("difficulty", 0)), int(theirs.get("veteran", 0))), "foe_veteran": int(theirs.get("veteran", 0)), "skill_cd": skill_cd } }
+			"my_hardship": int(team_view["difficulty"]), "foe_hardship": int(opp.get("difficulty", 0)) if opp.get("npc", false) else maxi(int(theirs.get("difficulty", 0)), int(theirs.get("veteran", 0))), "foe_veteran": int(theirs.get("veteran", 0)), "skill_cd": skill_cd } }
 	Run.camp_state = {}
 	Run.place = "battle"
 	BetData.run()["phase"] = "arena"

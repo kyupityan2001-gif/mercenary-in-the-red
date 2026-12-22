@@ -578,3 +578,5 @@ quest.duel.act.combo,连击
 quest.duel.act.big,大招
 quest.duel.act.guard,架势
 quest.duel.act.guard_up,重整架势
+ui2.bet.today_done,今天已经拿下12胜了。明天再来挑战吧。
+ui2.bet.today_done_short,今日已12胜（明天再来）

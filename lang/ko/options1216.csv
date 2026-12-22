@@ -578,3 +578,5 @@ quest.duel.act.combo,연격
 quest.duel.act.big,큰 기술
 quest.duel.act.guard,자세를 잡는다
 quest.duel.act.guard_up,자세를 고쳐 잡는다
+ui2.bet.today_done,오늘은 이미 12승을 했다. 내일 다시 도전해라.
+ui2.bet.today_done_short,오늘 12승 달성 (내일 다시)

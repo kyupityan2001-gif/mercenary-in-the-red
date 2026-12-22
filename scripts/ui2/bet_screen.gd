@@ -1005,6 +1005,11 @@ func _enter_button(parent: Node, team_view: Dictionary, x: float, y: float, w: f
 		enter.tooltip_text = L.t("ui2.bet.short_gold")
 	elif block == "same":
 		enter.tooltip_text = L.t("ui2.bet.same_team")
+	elif block == "today_done":
+		enter.tooltip_text = L.t("ui2.bet.today_done")
+		# 押せない理由をボタンの上に書く（指で遊ぶ人にも分かるように）
+		word_label.text = L.t("ui2.bet.today_done_short")
+		coin.visible = false
 	enter.pressed.connect(func():
 		if BetData.enter(team_view, chosen_relics):
 			Sfx.play("buy")
@@ -1395,7 +1400,15 @@ func _rank_row(win: Control, row: Array, y: float, mine: bool) -> void:
 	# 団の紋章（サーバーの記録に無ければ、団の名前から決まった紋章）
 	var crest: Dictionary = row[9] if row.size() > 9 and row[9] is Dictionary and not (row[9] as Dictionary).is_empty() else _name_crest(String(row[1]))
 	Crest.make(panel, crest, 80, 24, 18)
-	UI2.add(panel, UI2.label(String(row[1]), 17, UI2.CREAM), 106, 2, 350, 24)
+	# NPC の団は、名前の前に灰色の「NPC」の札（遊ぶ人の団とすぐ見分けられるように）
+	var name_x:= 106.0
+	if BetData.is_npc_name(String(row[1])):
+		var npc_tag:= UI2.panel(Color("#5a6b7a"), Color("#2a3540"), 1, 6)
+		npc_tag.name = "NpcTag"
+		UI2.add(panel, npc_tag, 106, 4, 44, 20)
+		UI2.add(npc_tag, UI2.label("NPC", 12, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 0, 44, 20)
+		name_x = 156.0
+	UI2.add(panel, UI2.label(String(row[1]), 17, UI2.CREAM), name_x, 2, 456 - name_x, 24)
 	var who:= L.t("ui2.bet.rank_player", { "name": row[2] }) + ("　「%s」" % row[6] if String(row[6]) != "" else "")
 	UI2.add(panel, UI2.label(who, 12, UI2.CREAM_DIM), 106, 24, 360, 20)
 	UI2.add(panel, UI2.label(Origins.origin_name(String(row[3])), 14, UI2.CREAM), 466, 12, 170, 24)
@@ -1529,7 +1542,7 @@ func _build_opponent() -> void:
 		var keys: Array = opp.get("members", []).map(func(m): return UI2.portrait_key(String(m)))
 		var poster_data:= { "team": opp.get("team", ""), "owner": opp.get("owner", ""), "hitokoto": opp.get("hitokoto", ""),
 			"difficulty": opp.get("difficulty", 0), "strength": opp.get("strength", "even"), "keys": keys, "pay": opp.get("pay", 0), "rank": opp.get("rank_badge", ""),
-			"earned": opp.get("earned", 0) }
+			"earned": opp.get("earned", 0), "npc": opp.get("npc", false) }
 		var left:= 30.0 + maxf(888.0 - 296.0 * opps.size(), 0.0) / 2.0
 		var poster:= _poster(board, poster_data, left + i * 296, 58, 262, 370, [-2.5, 2.0, -1.5][i % 3], i == chosen_offer, false)
 		UI2.hit_area(poster, 0, 0, 262, 370, func():
@@ -1588,6 +1601,11 @@ func _poster(parent: Node, info: Dictionary, x: float, y: float, w: float, h: fl
 			node.draw_line(Vector2(dx, dash_y), Vector2(dx + 6, dash_y), Color(UI2.INK_DIM, 0.6), 1.0)
 			dx += 11.0)
 	UI2.add(node, UI2.label(String(info.get("team", "")), 22, UI2.INK, HORIZONTAL_ALIGNMENT_CENTER, true), 8, 26, w - 16, 34)
+	# NPC の団は、右上に「NPC」の札
+	if info.get("npc", false):
+		var npc_tag:= UI2.panel(Color("#5a6b7a"), Color("#2a3540"), 1, 8)
+		UI2.add(node, npc_tag, w - 62, 8, 52, 22)
+		UI2.add(npc_tag, UI2.label("NPC", 13, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 0, 52, 22)
 	UI2.add(node, UI2.label(L.t("ui2.bet.owner", { "name": info.get("owner", "") }), 14, UI2.INK_DIM.darkened(0.2), HORIZONTAL_ALIGNMENT_CENTER), 8, 60, w - 16, 22)
 	var word:= UI2.label("「%s」" % info.get("hitokoto", ""), 13, UI2.INK, HORIZONTAL_ALIGNMENT_CENTER)
 	word.clip_text = true
