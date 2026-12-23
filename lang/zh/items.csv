@@ -1245,7 +1245,7 @@ provision.recruit,{name}（{job} ★{tier}{traits}）加入
 provision.item,获得{name}（{effects}）
 provision.merit,给任意1人战功{n}
 provision.max_hp,全员最大 HP ＋{n}
-provision.referral,第一场战斗后的野营，雇用候选全员为 ★2 以上
+provision.referral,本次远征期间，城镇商店的商品打九折
 provision.kept,永久: {text}
 provision.lose_gold,持有金币变为 0
 provision.advance,赢得第一个中首领时的报酬金币没有了

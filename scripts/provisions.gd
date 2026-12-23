@@ -21,14 +21,16 @@ extends RefCounted
 
 const COUNT:= 3
 
-const REFERRAL_TIERS:= [2, 2, 2, 3]
+# 口利きの手紙：この遠征のあいだ、町の店の品が REFERRAL_DISCOUNT% 引き
+const REFERRAL_DISCOUNT:= 10
 
 # 領主の支度（T2.0で1.5倍ほどに：金・功績・最大HP・前借り・鋲と革紐。道具袋は3つまでなので救急箱はそのまま）
+# 弱かった3つも強く：募兵は★2、武具庫は良い装備（効果つき）、口利きの手紙は「この遠征のあいだ町の店が1割引き」
 const PROVISIONS:= {
 	"gold": { "name": "provision.gold.name", "gold": 70, "supply": "lord_purse" },
-	"recruit": { "name": "provision.recruit.name", "recruit": 1, "supply": "muster_call" },
+	"recruit": { "name": "provision.recruit.name", "recruit": 2, "supply": "muster_call" },
 
-	"gear": { "name": "provision.gear.name", "item": Equipment.COMMON, "supply": "armory_key" },
+	"gear": { "name": "provision.gear.name", "item": Equipment.FINE, "supply": "armory_key" },
 	"training": { "name": "provision.training.name", "merit": 3, "supply": "drill_whistle" },
 	"rations": { "name": "provision.rations.name", "max_hp": 5, "supply": "ration_cart" },
 	"referral": { "name": "provision.referral.name", "referral": true, "supply": "referral_letter" },

@@ -1243,7 +1243,7 @@ provision.recruit,{name}({job} ★{tier}{traits})이(가) 들어온다
 provision.item,{name}({effects})을(를) 얻는다
 provision.merit,누군가 1명에게 전공 {n} 부여
 provision.max_hp,전원의 최대 HP +{n}
-provision.referral,첫 전투 뒤의 야영에서 고용 후보가 전원 ★2 이상이 된다
+provision.referral,이번 원정 동안 마을 상점의 물건이 10% 할인된다
 provision.kept,계속: {text}
 provision.lose_gold,소지금이 0이 된다
 provision.advance,첫 중간 보스를 이겼을 때의 보수 골드가 없어진다

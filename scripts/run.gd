@@ -544,7 +544,11 @@ static func grit_tier() -> int:
 
 
 static func shop_markup(price: int) -> int:
-	return (price * 115 + 99) / 100 if rule(17) else price
+	price = (price * 115 + 99) / 100 if rule(17) else price
+	# 口利きの手紙：町の店の品が1割引き
+	if referral:
+		price = maxi(price * (100 - Provisions.REFERRAL_DISCOUNT) / 100, 1)
+	return price
 
 
 
@@ -1395,8 +1399,7 @@ static func pay_wages() -> void:
 	wage_double_left = maxi(wage_double_left - 1, 0)
 	skip_wages_left = maxi(skip_wages_left - 1, 0)
 
-	if not first_camp:
-		referral = false
+	# 口利きの手紙（町の店が1割引き）は、遠征のあいだずっと続く
 	first_camp = false
 
 	skip_wages = skip_wages_left > 0

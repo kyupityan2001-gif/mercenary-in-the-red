@@ -773,7 +773,7 @@ static var regulars_enabled:= true
 
 static func make_recruit(taken_names: Array, fixed_tier: int = 0, fixed_line: String = "", allow_regular: bool = true) -> Merc:
 
-	var tiers: Array = Provisions.REFERRAL_TIERS if Run.referral else RECRUIT_TIERS
+	var tiers: Array = RECRUIT_TIERS
 	var tier: int = fixed_tier if fixed_tier > 0 else tiers.pick_random()
 	var line: Array = LINES[fixed_line] if fixed_line != "" else LINES[recruit_line_order()[0]]
 	var names:= []
