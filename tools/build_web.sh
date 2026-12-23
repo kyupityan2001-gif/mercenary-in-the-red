@@ -17,7 +17,7 @@ if ! grep -qF "$FILTER" export_presets.cfg; then
 fi
 # 書き出した日時を、タイトル画面の版の横に出す（日本時間）
 # タイトル画面の「更新のお知らせ」に、いちばん新しいパッチノートを入れる
-cp "$(ls パッチノート_*.txt | sort | tail -1)" data/patch_notes.txt
+python3 tools/patch_notes.py
 TZ=Asia/Tokyo date +%m%d-%H%M > build_stamp.txt
 godot --headless --path . --import >/dev/null 2>&1 || true
 godot --headless --path . -s tools/build_lang_packs.gd -- "$OUT"

@@ -79,6 +79,8 @@ func _ready() -> void:
 
 	if not Settings.intro_seen:
 		Settings.intro_seen = true
+		# 初めての人には、更新のお知らせは出さない（読んだことにする）
+		RecruitData.see_guide(_patch_notes_key())
 		Settings.save()
 		# 初めての人：語りのあと、「スタート」を金の枠で光らせる
 		Narration.show(self, Narration.opening(), func():
@@ -486,7 +488,7 @@ func _add_discord_button() -> void:
 	note.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(note)
 	# 更新のお知らせ（パッチノート）
-	if FileAccess.file_exists(PATCH_NOTES):
+	if not _note_versions().is_empty():
 		var notes:= UI.make_button(L.t("ui.title.patch_notes"), hover_sound)
 		notes.name = "PatchNotesButton"
 		notes.custom_minimum_size = Vector2(220, 44)
@@ -495,21 +497,31 @@ func _add_discord_button() -> void:
 		box.add_child(notes)
 
 
-const PATCH_NOTES:= "res://data/patch_notes.txt"
+const PATCH_NOTES_DIR:= "res://data/patch_notes/"
+
+
+# 読めるパッチノートの版（新しい順）
+static func _note_versions() -> Array:
+	var order = JSON.parse_string(FileAccess.get_file_as_string(PATCH_NOTES_DIR + "index.json"))
+	return Array(order).filter(func(v): return FileAccess.file_exists(PATCH_NOTES_DIR + String(v) + ".txt")) if order is Array else []
+
+
+static func _note_text(version: String) -> String:
+	return FileAccess.get_file_as_string(PATCH_NOTES_DIR + version + ".txt")
 var _notes_glow: Control = null
 
 
-# 更新のお知らせを、まだ開いたことのない人には、ボタンを金の枠で光らせる。
-# 中身で見分けるので、パッチノートが書き足されるたび（更新のたび）にまた光る
+# 更新のお知らせを、まだ読んでいない人には、起動したときに開いて見せる。
+# 中身で見分けるので、パッチノートが書き足されるたび（更新のたび）にまた開く
 func _patch_notes_key() -> String:
-	return "patch_notes_" + FileAccess.get_file_as_string(PATCH_NOTES).md5_text().left(12)
+	var versions:= _note_versions()
+	return "patch_notes_" + (_note_text(String(versions[0])).md5_text().left(12) if not versions.is_empty() else "")
 
 
 func _point_patch_notes() -> void:
-	var button:= find_child("PatchNotesButton", true, false) as Control
-	if button == null or RecruitData.guide_seen(_patch_notes_key()):
+	if _note_versions().is_empty() or RecruitData.guide_seen(_patch_notes_key()) or not is_inside_tree():
 		return
-	_notes_glow = LotteGuide.point_at(self, button, L.t("ui2.guide.patch_notes"))
+	_open_patch_notes()
 
 
 # 更新のお知らせを、画面の真ん中の板に出す（読むだけ。外か「閉じる」で閉じる）
@@ -543,16 +555,41 @@ func _open_patch_notes() -> void:
 	var column:= VBoxContainer.new()
 	column.add_theme_constant_override("separation", 10)
 	panel.add_child(column)
+	# 版を選ぶ札（新しい順。いちばん新しい版を開いておく）
+	var tabs:= HFlowContainer.new()
+	tabs.add_theme_constant_override("h_separation", 8)
+	column.add_child(tabs)
 	var scroll:= ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	column.add_child(scroll)
-	var text:= UI.make_label(FileAccess.get_file_as_string(PATCH_NOTES), 18)
+	var versions:= _note_versions()
+	var text:= UI.make_label(_note_text(String(versions[0])), 18)
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	text.add_theme_color_override("font_color", Color(0.95, 0.9, 0.78))
 	scroll.add_child(text)
+	var group:= ButtonGroup.new()
+	for version in versions:
+		var tab:= UI.make_button(String(version), hover_sound)
+		tab.name = "Notes_" + String(version).replace(".", "_")
+		tab.toggle_mode = true
+		tab.button_group = group
+		tab.button_pressed = version == versions[0]
+		tab.custom_minimum_size = Vector2(110, 44)
+		tab.add_theme_font_size_override("font_size", 18)
+		var gold:= StyleBoxFlat.new()
+		gold.bg_color = Color(0.52, 0.34, 0.11)
+		gold.border_color = Color(0.96, 0.78, 0.36)
+		gold.set_border_width_all(2)
+		gold.set_corner_radius_all(6)
+		tab.add_theme_stylebox_override("pressed", gold)
+		tab.toggled.connect(func(on: bool):
+			if on:
+				text.text = _note_text(String(version))
+				scroll.scroll_vertical = 0)
+		tabs.add_child(tab)
 	var close:= UI.make_button(L.t("ui.title.patch_notes_close"), hover_sound)
 	close.name = "PatchNotesClose"
 	close.custom_minimum_size = Vector2(220, 56)
