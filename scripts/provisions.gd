@@ -23,18 +23,19 @@ const COUNT:= 3
 
 const REFERRAL_TIERS:= [2, 2, 2, 3]
 
+# 領主の支度（T2.0で1.5倍ほどに：金・功績・最大HP・前借り・鋲と革紐。道具袋は3つまでなので救急箱はそのまま）
 const PROVISIONS:= {
-	"gold": { "name": "provision.gold.name", "gold": 40, "supply": "lord_purse" },
+	"gold": { "name": "provision.gold.name", "gold": 60, "supply": "lord_purse" },
 	"recruit": { "name": "provision.recruit.name", "recruit": 1, "supply": "muster_call" },
 
 	"gear": { "name": "provision.gear.name", "item": Equipment.COMMON, "supply": "armory_key" },
-	"training": { "name": "provision.training.name", "merit": 2, "supply": "drill_whistle" },
-	"rations": { "name": "provision.rations.name", "max_hp": 3, "supply": "ration_cart" },
+	"training": { "name": "provision.training.name", "merit": 3, "supply": "drill_whistle" },
+	"rations": { "name": "provision.rations.name", "max_hp": 5, "supply": "ration_cart" },
 	"referral": { "name": "provision.referral.name", "referral": true, "supply": "referral_letter" },
 	"fine_gear": { "name": "provision.fine_gear.name", "item": Equipment.FINE, "lose_gold": true, "supply": "master_blade", "retired": true },
 
-	"advance": { "name": "provision.advance.name", "gold": 100, "advance": true, "supply": "advance_note" },
-	"mender": { "name": "provision.mender.name", "pouch": ["pc_rivets", "pc_rivets"], "supply": "mender_box" },
+	"advance": { "name": "provision.advance.name", "gold": 150, "advance": true, "supply": "advance_note" },
+	"mender": { "name": "provision.mender.name", "pouch": ["pc_rivets", "pc_rivets", "pc_rivets"], "supply": "mender_box" },
 	"medkit": { "name": "provision.medkit.name", "pouch": ["pc_bandage", "pc_bandage", "pc_tourniquet"], "supply": "lord_medkit" },
 }
 
