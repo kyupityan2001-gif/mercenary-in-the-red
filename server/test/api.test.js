@@ -108,7 +108,7 @@ test("bet runs and ranking", async () => {
   // ありえない結果ははじく
   assert.equal((await call("POST", "/v1/bet/finish", { run_id: start.data.run_id, wins: 13, losses: 0, gold: 10 }, a)).status, 400);
   assert.equal((await call("POST", "/v1/bet/finish", { run_id: start.data.run_id, wins: 5, losses: 3, gold: 999999 }, a)).status, 400);
-  assert.equal((await call("POST", "/v1/bet/finish", { run_id: start.data.run_id, wins: 5, losses: 1, gold: 300 }, a)).status, 400); // まだ終わっていない
+  assert.equal((await call("POST", "/v1/bet/finish", { run_id: start.data.run_id, wins: 5, losses: 0, gold: 300 }, a)).status, 400); // まだ終わっていない
   // ほかの人の挑戦は終えられない
   assert.equal((await call("POST", "/v1/bet/finish", { run_id: start.data.run_id, wins: 5, losses: 2, gold: 300 }, b)).status, 404);
   // すぐ終えた挑戦は受け取るが、ランキングには出ない
@@ -137,6 +137,10 @@ test("bet runs and ranking", async () => {
   const s2 = await call("POST", "/v1/bet/start", { team_name: "テスト団", owner: "団長B", game: "B1.6" }, b);
   assert.equal((await call("POST", "/v1/bet/finish", { run_id: s2.data.run_id, wins: 0, losses: 1, gold: 50, retired: true }, b)).status, 400);
   assert.equal((await call("POST", "/v1/bet/finish", { run_id: s2.data.run_id, wins: 0, losses: 1, gold: 0, retired: true }, b)).status, 200);
+  // 1敗で終わる版（T2.0）：retired なしの「5勝1敗」も受け取る
+  const s4 = await call("POST", "/v1/bet/start", { team_name: "灰色の狼", owner: "団長", game: "T2.0" }, a);
+  assert.equal(s4.status, 200);
+  assert.equal((await call("POST", "/v1/bet/finish", { run_id: s4.data.run_id, wins: 5, losses: 1, gold: 300 }, a)).status, 200);
   // NG ワード
   assert.equal((await call("POST", "/v1/bet/start", { team_name: "死ね団", owner: "x", game: "B1.6" }, b)).status, 400);
   // ベータ版の「傭兵団をサーバーに登録する」：高めの稼ぎで、ランキングに団ごとの行が増える

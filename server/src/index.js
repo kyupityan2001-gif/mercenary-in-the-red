@@ -225,7 +225,8 @@ async function betFinish(request, env, player) {
   const gold = Number(body.gold);
   if (!Number.isInteger(wins) || wins < 0 || wins > LIMITS.win_cap) return json({ error: "wins" }, 400);
   if (!Number.isInteger(losses) || losses < 0 || losses > LIMITS.loss_cap) return json({ error: "losses" }, 400);
-  if (wins < LIMITS.win_cap && losses < LIMITS.loss_cap && !body.retired) return json({ error: "not_over" }, 400);
+  // 1敗で終わる版（T2.0）も、2敗まで続く版（B1.6 の古いもの）もあるので、1敗以上なら終わったものとして受け取る
+  if (wins < LIMITS.win_cap && losses < 1 && !body.retired) return json({ error: "not_over" }, 400);
   if (!Number.isInteger(gold) || gold < 0 || gold > maxRunGold()) return json({ error: "gold" }, 400);
   if (wins === 0 && gold > 0) return json({ error: "gold" }, 400);
   const moves = body.moves === undefined ? null : JSON.stringify(body.moves).slice(0, 512 * 1024);
