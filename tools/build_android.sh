@@ -14,6 +14,8 @@ JAR=build/android_sign/apksig-2.3.0.jar
 [ -s "$JAR" ] && unzip -tq "$JAR" >/dev/null 2>&1 || curl -sf -o "$JAR" https://repo1.maven.org/maven2/com/android/tools/build/apksig/2.3.0/apksig-2.3.0.jar
 javac -cp "$JAR" -d build/android_sign tools/android_sign/Sign.java tools/android_sign/Verify.java
 mv -f lang_packs.cfg /tmp/lang_packs.cfg.keep 2>/dev/null || true
+# タイトル画面の「更新のお知らせ」に、いちばん新しいパッチノートを入れる
+cp "$(ls パッチノート_*.txt | sort | tail -1)" data/patch_notes.txt
 godot --headless --path . --export-release "Android" "$OUT/unsigned.apk" || true
 mv -f /tmp/lang_packs.cfg.keep lang_packs.cfg 2>/dev/null || true
 JOPT="--add-exports java.base/sun.security.x509=ALL-UNNAMED --add-exports java.base/sun.security.pkcs=ALL-UNNAMED --add-exports java.base/sun.security.util=ALL-UNNAMED"

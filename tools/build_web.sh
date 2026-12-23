@@ -16,6 +16,8 @@ if ! grep -qF "$FILTER" export_presets.cfg; then
 	sed -i "0,/^exclude_filter=.*/s##${FILTER//\//\\/}#" export_presets.cfg
 fi
 # 書き出した日時を、タイトル画面の版の横に出す（日本時間）
+# タイトル画面の「更新のお知らせ」に、いちばん新しいパッチノートを入れる
+cp "$(ls パッチノート_*.txt | sort | tail -1)" data/patch_notes.txt
 TZ=Asia/Tokyo date +%m%d-%H%M > build_stamp.txt
 godot --headless --path . --import >/dev/null 2>&1 || true
 godot --headless --path . -s tools/build_lang_packs.gd -- "$OUT"

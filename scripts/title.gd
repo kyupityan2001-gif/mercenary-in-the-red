@@ -84,6 +84,8 @@ func _ready() -> void:
 		Narration.show(self, Narration.opening(), func():
 			if is_instance_valid(start_button) and Admin.new_ui():
 				LotteGuide.point_at(self, start_button))
+	else:
+		_point_patch_notes.call_deferred()
 	# スマホで記録が消える問題への対策（ブラウザ版だけ）: 注意の帯と、遠征の終わりの案内
 	StorageCheck.banner(self)
 	StorageCheck.at_title(self)
@@ -483,6 +485,80 @@ func _add_discord_button() -> void:
 	note.add_theme_constant_override("outline_size", 6)
 	note.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(note)
+	# 更新のお知らせ（パッチノート）
+	if FileAccess.file_exists(PATCH_NOTES):
+		var notes:= UI.make_button(L.t("ui.title.patch_notes"), hover_sound)
+		notes.name = "PatchNotesButton"
+		notes.custom_minimum_size = Vector2(220, 44)
+		notes.add_theme_font_size_override("font_size", 18)
+		notes.pressed.connect(_open_patch_notes)
+		box.add_child(notes)
+
+
+const PATCH_NOTES:= "res://data/patch_notes.txt"
+var _notes_glow: Control = null
+
+
+# 更新のお知らせを、まだ開いたことのない人には、ボタンを金の枠で光らせる。
+# 中身で見分けるので、パッチノートが書き足されるたび（更新のたび）にまた光る
+func _patch_notes_key() -> String:
+	return "patch_notes_" + FileAccess.get_file_as_string(PATCH_NOTES).md5_text().left(12)
+
+
+func _point_patch_notes() -> void:
+	var button:= find_child("PatchNotesButton", true, false) as Control
+	if button == null or RecruitData.guide_seen(_patch_notes_key()):
+		return
+	_notes_glow = LotteGuide.point_at(self, button, L.t("ui2.guide.patch_notes"))
+
+
+# 更新のお知らせを、画面の真ん中の板に出す（読むだけ。外か「閉じる」で閉じる）
+func _open_patch_notes() -> void:
+	RecruitData.see_guide(_patch_notes_key())
+	if is_instance_valid(_notes_glow):
+		_notes_glow.queue_free()
+	var layer:= CanvasLayer.new()
+	layer.name = "PatchNotesLayer"
+	layer.layer = 60
+	add_child(layer)
+	var shade:= ColorRect.new()
+	shade.color = Color(0, 0, 0, 0.6)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed:
+			layer.queue_free())
+	layer.add_child(shade)
+	var panel:= PanelContainer.new()
+	var style:= StyleBoxFlat.new()
+	style.bg_color = Color(0.16, 0.12, 0.09, 0.98)
+	style.border_color = Color(0.79, 0.64, 0.29)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(10)
+	style.set_content_margin_all(18)
+	panel.add_theme_stylebox_override("panel", style)
+	var view:= get_viewport().get_visible_rect().size
+	panel.size = Vector2(minf(980, view.x - 40), view.y - 60)
+	panel.position = (view - panel.size) / 2
+	layer.add_child(panel)
+	var column:= VBoxContainer.new()
+	column.add_theme_constant_override("separation", 10)
+	panel.add_child(column)
+	var scroll:= ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	column.add_child(scroll)
+	var text:= UI.make_label(FileAccess.get_file_as_string(PATCH_NOTES), 18)
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text.add_theme_color_override("font_color", Color(0.95, 0.9, 0.78))
+	scroll.add_child(text)
+	var close:= UI.make_button(L.t("ui.title.patch_notes_close"), hover_sound)
+	close.name = "PatchNotesClose"
+	close.custom_minimum_size = Vector2(220, 56)
+	close.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	close.pressed.connect(layer.queue_free)
+	column.add_child(close)
 
 
 # フォントの表記が長い言語では、表記がボタンに重ならないようメニュー全体を上へずらす

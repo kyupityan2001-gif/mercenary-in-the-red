@@ -580,3 +580,6 @@ quest.duel.act.guard,架势
 quest.duel.act.guard_up,重整架势
 ui2.bet.today_done,今天已经拿下12胜了。明天再来挑战吧。
 ui2.bet.today_done_short,今日已12胜（明天再来）
+ui.title.patch_notes,更新公告
+ui.title.patch_notes_close,关闭
+ui2.guide.patch_notes,新的变更可以在这里查看

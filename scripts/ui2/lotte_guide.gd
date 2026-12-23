@@ -83,8 +83,13 @@ static func point_at(host: Control, target: Control, text: String = "") -> Contr
 		mark.size = r.size + Vector2(16, 16)
 		label.size = Vector2(300, 26)
 		# 下の方のボタンは、上に書く（ほかの物に重ならないように）。それ以外は左に
+		# 左に場所が無い（画面の左端の）ボタンは、右から指す
+		mark.set_meta("right", r.position.x < 360)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if mark.get_meta("right") else HORIZONTAL_ALIGNMENT_RIGHT
 		if r.position.y > mark.get_viewport_rect().size.y * 0.7:
 			label.position = Vector2(mark.size.x - 300, -32)
+		elif mark.get_meta("right"):
+			label.position = Vector2(mark.size.x + 52, mark.size.y / 2 - 13)
 		else:
 			label.position = Vector2(-352, mark.size.y / 2 - 13)
 		mark.queue_redraw()
@@ -104,10 +109,12 @@ static func point_at(host: Control, target: Control, text: String = "") -> Contr
 		mark.draw_rect(r.grow(6 + wave * 26), Color(1, 0.9, 0.5, 0.7 * (1.0 - wave)), false, 3.0)
 		if text == "-":
 			return
-		# 左から指す大きな三角（前後に動く）
-		var tip:= Vector2(-10 - 12 * glow, mark.size.y / 2)
-		mark.draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-28, -17), tip + Vector2(-28, 17)]), Color(1, 0.86, 0.4))
-		mark.draw_polyline(PackedVector2Array([tip, tip + Vector2(-28, -17), tip + Vector2(-28, 17), tip]), Color(0.3, 0.18, 0.05), 2.0))
+		# 左から指す大きな三角（前後に動く）。左端のボタンは右から
+		var side:= -1.0 if bool(mark.get_meta("right", false)) else 1.0
+		var tip:= Vector2(-10 - 12 * glow, mark.size.y / 2) if side > 0 else Vector2(mark.size.x + 10 + 12 * glow, mark.size.y / 2)
+		var back:= Vector2(-28 * side, 0)
+		mark.draw_colored_polygon(PackedVector2Array([tip, tip + back + Vector2(0, -17), tip + back + Vector2(0, 17)]), Color(1, 0.86, 0.4))
+		mark.draw_polyline(PackedVector2Array([tip, tip + back + Vector2(0, -17), tip + back + Vector2(0, 17), tip]), Color(0.3, 0.18, 0.05), 2.0))
 	var timer:= Timer.new()
 	timer.wait_time = 0.05
 	timer.autostart = true
