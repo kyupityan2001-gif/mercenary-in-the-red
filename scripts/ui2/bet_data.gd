@@ -600,6 +600,10 @@ static func opponents() -> Array:
 		if is_npc_name(String(opp.get("team", "")), String(opp.get("owner", ""))):
 			opp["npc"] = true
 			opp["difficulty"] = npc_difficulty(run().get("results", []).size() + 1, String(opp.get("mock_id", "")))
+			if run().get("results", []).size() < NPC_EARLY_FIGHTS:
+				var weak:= offer_team(String(opp.get("mock_id", "")))
+				if not weak.is_empty():
+					opp["members"] = weak.get("members", []).map(func(m): return String(m.get("type_id", "")))
 		shown.append(opp)
 	return shown
 
@@ -677,7 +681,55 @@ static func is_npc_name(team_name: String, owner: String = "") -> bool:
 
 
 # NPC の難易度ボーナス：何試合目かで決める（1〜3: 0、4〜6: 5〜10、7〜9: 10〜15、10〜12: 15〜20）
-const NPC_HARDSHIP:= [[0, 0], [5, 10], [10, 15], [15, 20]]
+# NPCの難易度ボーナス（3試合ずつ）：1〜3戦目は0、4〜6戦目は0〜5、7〜9戦目は10〜15、10〜12戦目は15〜20
+const NPC_HARDSHIP:= [[0, 0], [0, 5], [10, 15], [15, 20]]
+# 1〜3戦目のNPCは★4の団にする
+const NPC_EARLY_TIER:= 4
+const NPC_EARLY_FIGHTS:= 3
+
+
+# NPCの団を★tier までに下げた写し（札・道の効果・仕込みも★に見合う数まで減らす。持てない装備は外す）
+static func weakened_team(view: Dictionary, tier: int) -> Dictionary:
+	var copy:= view.duplicate(true)
+	var members: Array = []
+	for member in copy.get("members", []):
+		var merc:= merc_of(member)
+		if merc.tier > tier:
+			_lower_tier(merc, tier)
+			member["pack"] = SaveGame.pack_merc(merc)
+			member["tier"] = merc.tier
+			member["type_id"] = merc.type_id
+			member["fit_fixed"] = true
+		members.append(member)
+	copy["members"] = members
+	return copy
+
+
+static func _lower_tier(merc: Merc, tier: int) -> void:
+	var path_id:= merc.effective_path()
+	var job:= Paths.job(path_id, merc.line(), tier)
+	if job == "" or not MercTypes.TYPES.has(job):
+		return
+	merc._apply_type(job)
+	merc.hp = merc.max_hp
+	if merc.picked_cards.size() > Paths.cards_due(tier):
+		merc.picked_cards = merc.picked_cards.slice(0, Paths.cards_due(tier))
+	if merc.perks.size() > Paths.perks_due(tier):
+		merc.perks = merc.perks.slice(0, Paths.perks_due(tier))
+	if merc.technique != "" and tier < Techniques.FIRST_TIER:
+		merc.technique = ""
+	for slot in [Equipment.WEAPON, Equipment.ARMOR]:
+		var gear:= merc.slot_item(slot)
+		if gear != "" and not merc.can_wear(gear):
+			merc.unequip(slot)
+	merc.refresh_cards()
+	# 仕込みは、外れた札に付いていた分だけ外す（残った札の仕込みはそのまま）
+	var alive:= {}
+	for card_path in merc.cards:
+		alive[Fittings.key_of(String(card_path))] = true
+	for key in merc.fittings.keys():
+		if not alive.has(String(key).trim_suffix(Merc.SECOND_FITTING)):
+			merc.fittings.erase(key)
 
 
 static func npc_difficulty(fight_no: int, team_id: String) -> int:
@@ -742,7 +794,19 @@ static func _offer_of(view: Dictionary, net: bool) -> Dictionary:
 # 相手の団（仮の相手か、サーバーから取り寄せた団）
 static func offer_team(id: String) -> Dictionary:
 	var view:= MockTeams.find(id)
-	return view if not view.is_empty() else Net.find(id)
+	if view.is_empty():
+		view = Net.find(id)
+	# 挑戦の1〜3戦目に当たるNPCは★4の団（張り紙・団の詳細・試合のどれでも同じ）
+	if not view.is_empty() and not run().is_empty() and run().get("results", []).size() < NPC_EARLY_FIGHTS \
+			and is_npc_name(String(view.get("name", "")), String(view.get("owner", ""))):
+		var key:= "%s:%d" % [id, NPC_EARLY_TIER]
+		if not _weak_cache.has(key):
+			_weak_cache[key] = weakened_team(view, NPC_EARLY_TIER)
+		return _weak_cache[key]
+	return view
+
+
+static var _weak_cache:= {}
 
 
 # n勝目に勝ったときの配当 ＝（base ＋ step×n）× 相手の強さの倍率。round_to 金単位で丸める。
