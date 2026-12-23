@@ -25,7 +25,7 @@ const REFERRAL_TIERS:= [2, 2, 2, 3]
 
 # 領主の支度（T2.0で1.5倍ほどに：金・功績・最大HP・前借り・鋲と革紐。道具袋は3つまでなので救急箱はそのまま）
 const PROVISIONS:= {
-	"gold": { "name": "provision.gold.name", "gold": 60, "supply": "lord_purse" },
+	"gold": { "name": "provision.gold.name", "gold": 70, "supply": "lord_purse" },
 	"recruit": { "name": "provision.recruit.name", "recruit": 1, "supply": "muster_call" },
 
 	"gear": { "name": "provision.gear.name", "item": Equipment.COMMON, "supply": "armory_key" },
