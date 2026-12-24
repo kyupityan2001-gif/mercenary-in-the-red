@@ -47,7 +47,7 @@ merc.drills.body.text,最大 HP ＋10%（当前 HP 也增加相应的量）
 merc.drills.arm.name,臂
 merc.drills.arm.text,卡牌攻击伤害 ＋10%
 merc.drills.armor.name,甲
-merc.drills.armor.text,天生护甲 ＋10%（至少 ＋3）
+merc.drills.armor.text,自身护甲（含装备）＋15%（至少 ＋3）
 merc.drill_count,{name} ×{count}
 merc.drill_sep,、
 merc.drill_next,第 {nth}次锻炼（战功 {amount}）
@@ -546,7 +546,7 @@ camp.drill.note,用战功 {amount}，从以下 3项中提升 1项。无法重选
 camp.drill.taken,至今 {count}次
 camp.drill.pick,锻炼{name}
 camp.drill.gain_hp,最大 HP {now} → {after}
-camp.drill.gain_armor,天生护甲 {now} → {after}
+camp.drill.gain_armor,护甲 {now} → {after}
 camp.drill.gain_arm,攻击伤害 ＋{now}% → ＋{after}%
 camp.promote.head,{name}: ★{from} → ★{to} 的晋升（{before_job} → {job}）
 camp.promote.head_pending,{name}以 ★{tier} 入团，因此 {tiers} 要选择的东西在这里一并选择

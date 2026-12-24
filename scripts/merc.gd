@@ -542,6 +542,7 @@ const DRILL_STEP:= 2
 const DRILL_PERCENT:= 10
 
 const DRILL_MIN_ARMOR:= 3
+const DRILL_ARMOR_PERCENT:= 15
 const DRILLS:= {
 	"body": { "name": "merc.drills.body.name", "text": "merc.drills.body.text" },
 	"arm": { "name": "merc.drills.arm.name", "text": "merc.drills.arm.text" },
@@ -609,8 +610,9 @@ func drill_gain(kind: String) -> int:
 	match kind:
 		"body":
 			return maxi((MercTypes.TYPES[type_id]["max_hp"] * DRILL_PERCENT + 50) / 100, 1)
+		# 鎧の鍛錬：生まれつきだけでなく、装備も合わせた今の装甲の DRILL_ARMOR_PERCENT%（最低 DRILL_MIN_ARMOR）
 		"armor":
-			return maxi((MercTypes.TYPES[type_id].get("armor", 0) * DRILL_PERCENT + 50) / 100, DRILL_MIN_ARMOR)
+			return maxi((max_armor() * DRILL_ARMOR_PERCENT + 50) / 100, DRILL_MIN_ARMOR)
 	return DRILL_PERCENT
 
 

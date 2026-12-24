@@ -47,7 +47,7 @@ merc.drills.body.text,최대 HP ＋10% (현재 HP도 늘어난 만큼 늘어난�
 merc.drills.arm.name,팔
 merc.drills.arm.text,카드 공격 피해 ＋10%
 merc.drills.armor.name,갑옷
-merc.drills.armor.text,타고난 장갑 ＋10% (최소 ＋3)
+merc.drills.armor.text,자신의 장갑(장비 포함) ＋15% (최소 ＋3)
 merc.drill_count,{name} ×{count}
 merc.drill_next,단련 {nth}회째 (전공 {amount})
 merc.fall_mark,★로 증감
@@ -522,7 +522,7 @@ camp.drill.note,전공 {amount}을(를) 써서 다음 3개 중 1개를 키운다
 camp.drill.taken,지금까지 {count}회
 camp.drill.pick,{name} 단련
 camp.drill.gain_hp,최대 HP {now} → {after}
-camp.drill.gain_armor,타고난 장갑 {now} → {after}
+camp.drill.gain_armor,장갑 {now} → {after}
 camp.drill.gain_arm,공격 피해 ＋{now}% → ＋{after}%
 camp.promote.head,{name}: ★{from} → ★{to} 승진 ({before_job} → {job})
 camp.promote.head_pending,{name}은(는) ★{tier}로 용병단에 들어왔으므로 {tiers}에서 고를 것을 여기서 한꺼번에 고른다

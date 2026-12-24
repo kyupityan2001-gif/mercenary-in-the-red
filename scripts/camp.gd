@@ -7202,7 +7202,7 @@ func drill_preview(merc: Merc, kind: String) -> String:
 		"body":
 			return L.t("camp.drill.gain_hp", { "now": merc.max_hp, "after": merc.max_hp + merc.drill_gain(kind) })
 		"armor":
-			return L.t("camp.drill.gain_armor", { "now": merc.innate_armor(), "after": merc.innate_armor() + merc.drill_gain(kind) })
+			return L.t("camp.drill.gain_armor", { "now": merc.max_armor(), "after": merc.max_armor() + merc.drill_gain(kind) })
 	var arms: int = merc.drills.count("arm")
 	return L.t("camp.drill.gain_arm", { "now": int(arms * Merc.DRILL_PERCENT), "after": int((arms + 1) * Merc.DRILL_PERCENT) })
 
