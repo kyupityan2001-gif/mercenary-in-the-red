@@ -95,6 +95,7 @@ camp.site.shop,"店・酒場",Shop & Tavern
 camp.site.rest,"休息（あと{n}）",Rest ({n} left)
 camp.site.rest_done,"休息（済み）",Rest (done)
 camp.band.promote_mark,"▲ 昇進",▲ Promote
+camp.band.drill_mark,"◆ 鍛錬",◆ Drill
 ui.options.row.card_formula,"カードの計算式",Card Math
 ui.options.card_formula_tip,"カードの数字の横に、もとの数と、ふえた（へった）分を小さく出す（例: 8 の横に 5+3）",Show the base number and the change beside card numbers (e.g. 5+3 next to 8)
 camp.fit.confirm_head,"「{card}」に {fit} を付ける？",Fit {fit} to {card}?

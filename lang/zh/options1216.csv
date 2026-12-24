@@ -93,6 +93,7 @@ camp.site.shop,商店・酒馆
 camp.site.rest,休息（剩余{n}）
 camp.site.rest_done,休息（已完成）
 camp.band.promote_mark,▲ 晋升
+camp.band.drill_mark,◆ 锻炼
 ui.options.row.card_formula,卡牌计算式
 ui.options.card_formula_tip,在卡牌数字旁以小字显示原数值和增（减）量（例：8旁显示5+3）
 camp.fit.confirm_head,要把{fit}装到「{card}」上吗？

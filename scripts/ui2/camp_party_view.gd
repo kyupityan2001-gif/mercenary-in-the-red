@@ -954,6 +954,12 @@ func _build_party(view: Vector2) -> void:
 			go.name = "PromoteButton_%d" % i
 			go.position = Vector2((w - 120) / 2, 330)
 			spot.add_child(go)
+		elif merc.can_drill():
+			# ★5 は戦功がたまると「鍛錬」（体・腕・鎧のどれかを伸ばす）。昇進と同じ金のボタン
+			var drill_go:= _promote_button(merc, true)
+			drill_go.name = "DrillButton_%d" % i
+			drill_go.position = Vector2((w - 120) / 2, 330)
+			spot.add_child(drill_go)
 
 
 func _gear_ring(id: String, size: float) -> Control:
@@ -2371,9 +2377,9 @@ func _build_site_links(view: Vector2) -> void:
 	_put(links, 760, top + 10)
 
 
-func _promote_button(merc: Merc) -> Button:
+func _promote_button(merc: Merc, drill:= false) -> Button:
 	var go:= Button.new()
-	go.text = L.t("camp.band.promote_mark")
+	go.text = L.t("camp.band.drill_mark" if drill else "camp.band.promote_mark")
 	go.focus_mode = Control.FOCUS_NONE
 	go.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	go.set_meta(UI.SMALL_OK, "野営の傭兵の下の「昇進」（メダルの下に収める）")
@@ -2396,7 +2402,7 @@ func _promote_button(merc: Merc) -> Button:
 		box.shadow_color = Color(1, 0.75, 0.2, 0.6)
 		box.shadow_size = 8
 		go.add_theme_stylebox_override(state, box)
-	go.pressed.connect(func(): camp.promote(merc))
+	go.pressed.connect(func(): camp.open_drill(merc) if drill else camp.promote(merc))
 	var pulse:= go.create_tween().set_loops()
 	pulse.tween_property(go, "modulate", Color(1.15, 1.1, 0.9), 0.55).set_trans(Tween.TRANS_SINE)
 	pulse.tween_property(go, "modulate", Color.WHITE, 0.55).set_trans(Tween.TRANS_SINE)
