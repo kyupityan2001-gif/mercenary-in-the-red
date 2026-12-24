@@ -11,7 +11,7 @@ const GOLD_LINE:= Color(0.86, 0.68, 0.3, 0.85)
 const INK:= Color(0.93, 0.89, 0.8)
 const DIM:= Color(0.62, 0.58, 0.52)
 const RED:= Color(0.95, 0.45, 0.38)
-const TABS:= ["sound", "screen", "text", "speed", "guide", "lines"]
+const TABS:= ["sound", "screen", "text", "speed", "guide", "lines", "code"]
 const LEFT:= 48.0
 const LABEL_W:= 200.0
 
@@ -252,6 +252,34 @@ static func _fill(tab: String, box: VBoxContainer, host: Control, hover: AudioSt
 			_fill_lines(box, host, hover)
 		"text":
 			_fill_text(box, host, hover)
+		"code":
+			_fill_code(box, host, hover)
+
+
+# コード：パスコードを入れると、条件をまとめて開放する（PassCodes）
+static func _fill_code(box: VBoxContainer, _host: Control, hover: AudioStreamPlayer) -> void:
+	var row:= _row(box, "code.label")
+	var field:= LineEdit.new()
+	field.name = "CodeField"
+	field.custom_minimum_size = Vector2(240, 36)
+	field.add_theme_font_size_override("font_size", 18)
+	row.add_child(field)
+	var enter:= _link(L.t("code.enter"), 17, INK, hover)
+	enter.name = "CodeEnter"
+	_box(enter)
+	row.add_child(enter)
+	var result:= _text("", 16, GOLD)
+	result.name = "CodeResult"
+	box.add_child(result)
+	var send:= func(_t = ""):
+		var key:= PassCodes.enter(field.text)
+		result.text = L.t(key)
+		result.add_theme_color_override("font_color", GOLD if key != "code.wrong" else Color(1.0, 0.5, 0.45))
+		if key != "code.wrong":
+			field.text = ""
+			Sfx.play("open")
+	enter.pressed.connect(send)
+	field.text_submitted.connect(send)
 
 
 # 文字の大きさ：全体・UI・カード・上の列・下側・オプション（いまの大きさが 100%、大きくだけできる）

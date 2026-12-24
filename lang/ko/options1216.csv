@@ -594,3 +594,9 @@ soul2.forge,뼈 단련
 soul2.stitch,뼈 거인
 soul2.stitch_grow,거인 키우기
 soul2.mend_giant,거인 잇기
+ui.options.tab.code,코드
+code.label,패스코드
+code.enter,입력
+code.wrong,그런 코드는 없습니다.
+code.done,개방했습니다. 출신 선택 화면에서 시작할 수 있습니다.
+code.again,이미 사용한 코드입니다.

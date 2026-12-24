@@ -594,3 +594,9 @@ soul2.forge,锻骨
 soul2.stitch,骨之巨人
 soul2.stitch_grow,巨人变大
 soul2.mend_giant,修补巨人
+ui.options.tab.code,代码
+code.label,密码
+code.enter,输入
+code.wrong,没有这个代码。
+code.done,已开放。可在出身选择画面开始。
+code.again,这个代码已经用过了。

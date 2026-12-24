@@ -598,3 +598,9 @@ soul2.forge,"骨を鍛える","Temper Bones"
 soul2.stitch,"骨の巨人","Bone Giant"
 soul2.stitch_grow,"巨人を大きく","Grow Giant"
 soul2.mend_giant,"巨人を継ぐ","Mend Giant"
+ui.options.tab.code,"コード",Code
+code.label,"パスコード",Passcode
+code.enter,"入れる",Enter
+code.wrong,"そのコードはありません。","That code doesn't exist."
+code.done,"開放しました。出自を選ぶ画面で始められます。","Unlocked. Start from the Origin screen."
+code.again,"このコードは、もう使っています。","This code has already been used."

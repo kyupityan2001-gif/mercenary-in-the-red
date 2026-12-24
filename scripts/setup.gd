@@ -95,7 +95,8 @@ func _ready() -> void:
 	for i in mini(last_named.size(), named.size()):
 		named[i] = String(last_named[i]) if String(last_named[i]) in Origins.named_choices() else ""
 
-	if Guide.first_time():
+	# パスコードを入れた人は、コードの出自から始める（はじめてでも、最初の団に戻さない）
+	if Guide.first_time() and Records.data.get("codes_used", []).is_empty():
 		origin = "survivors"
 	hover_sound = UI.make_hover_sound()
 	add_child(hover_sound)
