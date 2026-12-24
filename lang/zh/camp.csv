@@ -980,3 +980,6 @@ camp.pick.locked_tip,此难度下无法选择这条路（难度3时三条中只�
 transfer.error.beta_to_test,测试版（B）的记录无法转移到试验版（T）（从试验版转到测试版可以）
 icons.carries_plain,携带物品：{item_name}
 icons.drops_plain,掉落物：{text}
+camp.mend.wearers,可使用: {names}
+camp.mend.wearers_none,团里没有人能使用
+camp.mend.party,团: {list}

@@ -2635,6 +2635,7 @@ func open_rest_mend(entry: Dictionary = {}) -> void:
 		var who: Merc = entry.get("merc")
 		var box:= _open_rest_pick_panel(L.t("camp.mend.title", { "item": Equipment.item_name(entry["id"]), "who": MercTypes.shown_name(who.display_name) if who != null else L.t("camp.mend.stash") }),
 			L.t("camp.mend.note", { "kind": RestSite.kind_name(entry["id"]), "v2": L.t("camp.mend.worn") if who != null else "" }) + L.t("camp.pick.final"))
+		box.add_child(_mend_party_line())
 		var row:= HBoxContainer.new()
 		row.name = "RestMendOffers"
 		row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -2643,7 +2644,7 @@ func open_rest_mend(entry: Dictionary = {}) -> void:
 		var width: int = (REST_PICK_WIDTH - 12 * 2) / 3
 		for id in offers:
 			# 候補の効果（特別な効果まで）を札に書く
-			var tile:= _make_rest_option(Grades.item_chip(id, 40), Equipment.item_name(id), (CampPartyView._gear_tag_text(String(id)) + " " + CampPartyView._gear_effect_text(String(id), CampPartyView._gear_tag_text(String(id)))).strip_edges(), Grades.COLORS[Grades.of_item(id)],
+			var tile:= _make_rest_option(Grades.item_chip(id, 40), Equipment.item_name(id), (CampPartyView._gear_tag_text(String(id)) + " " + CampPartyView._gear_effect_text(String(id), CampPartyView._gear_tag_text(String(id)))).strip_edges() + "\n" + mend_wearers(String(id)), Grades.COLORS[Grades.of_item(id)],
 				mend_gear.bind(entry, id), width)
 			tile.name = "RestMend_" + id
 			tile.tooltip_text = Equipment.describe_with_flavor(id)
@@ -2653,6 +2654,7 @@ func open_rest_mend(entry: Dictionary = {}) -> void:
 		return
 	var box:= _open_rest_pick_panel(L.t("camp.mend.pick_title"), L.t("camp.mend.pick_note"))
 	var targets:= RestSite.mend_targets()
+	box.add_child(_mend_party_line())
 	var scroll:= ScrollContainer.new()
 	scroll.name = "RestMendScroll"
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -2686,6 +2688,30 @@ func open_rest_mend(entry: Dictionary = {}) -> void:
 
 
 const REST_MEND_HEIGHT:= 150
+
+
+# 手入れ：この装備を、団の誰が持てる（着られる）か
+func mend_wearers(id: String) -> String:
+	var names: PackedStringArray = []
+	for merc in Battle.party:
+		if merc.can_wear(id):
+			names.append(MercTypes.shown_name(merc.display_name))
+	if names.is_empty():
+		return L.t("camp.mend.wearers_none")
+	return L.t("camp.mend.wearers", { "names": L.t("fitting.sep.dot").join(names) })
+
+
+# 手入れ：今の団の顔ぶれ（名前と系統）。系統しだいで持てない装備があるので
+func _mend_party_line() -> Label:
+	var parts: PackedStringArray = []
+	for merc in Battle.party:
+		parts.append("%s（%s）" % [MercTypes.shown_name(merc.display_name), Paths.path_name(merc.effective_path()) if Paths.PATHS.has(merc.effective_path()) else merc.job_name])
+	var label:= UI.make_label(L.t("camp.mend.party", { "list": "　".join(parts) }), 15)
+	label.name = "RestMendParty"
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_color_override("font_color", Color(0.85, 0.82, 0.72))
+	return label
 
 
 

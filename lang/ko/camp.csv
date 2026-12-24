@@ -980,3 +980,6 @@ camp.pick.locked_tip,"이 난이도에서는 이 길을 고를 수 없다 (난�
 transfer.error.beta_to_test,베타판(B) 기록은 테스트판(T)으로 옮길 수 없습니다 (테스트판에서 베타판으로는 옮길 수 있습니다)
 icons.carries_plain,소지품: {item_name}
 icons.drops_plain,떨어뜨리는 것: {text}
+camp.mend.wearers,사용 가능: {names}
+camp.mend.wearers_none,단에 사용할 수 있는 사람이 없다
+camp.mend.party,단: {list}

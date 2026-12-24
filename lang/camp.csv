@@ -988,3 +988,6 @@ camp.pick.locked_tip,この難しさでは、この道は選べない（難し�
 transfer.error.beta_to_test,"ベータ版（B）の記録は、テスト版（T）には移せません（テスト版からベータ版へは移せます）","Beta (B) records cannot be moved to a test (T) version (test to beta works)."
 icons.carries_plain,"持ち物: {item_name}","Carrying: {item_name}"
 icons.drops_plain,"落とす物: {text}","Drops: {text}"
+camp.mend.wearers,"持てる人: {names}","Can use: {names}"
+camp.mend.wearers_none,"団に、持てる人がいない","No one in the company can use it"
+camp.mend.party,"団: {list}","Company: {list}"
