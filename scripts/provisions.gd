@@ -34,7 +34,7 @@ const PROVISIONS:= {
 	"referral": { "name": "provision.referral.name", "referral": true, "supply": "referral_letter", "retired": true },
 	"fine_gear": { "name": "provision.fine_gear.name", "item": Equipment.FINE, "lose_gold": true, "supply": "master_blade", "retired": true },
 
-	"advance": { "name": "provision.advance.name", "gold": 150, "advance": true, "supply": "advance_note" },
+	"advance": { "name": "provision.advance.name", "gold": 120, "advance": true, "supply": "advance_note" },
 	"mender": { "name": "provision.mender.name", "pouch": ["pc_rivets", "pc_rivets", "pc_rivets"], "supply": "mender_box" },
 	"medkit": { "name": "provision.medkit.name", "pouch": ["pc_bandage", "pc_bandage", "pc_tourniquet"], "supply": "lord_medkit" },
 }
