@@ -5940,6 +5940,7 @@ func _on_enemy_clicked(view: CombatantView) -> void:
 
 
 func play_card(index: int, target: Enemy = null, ally: Merc = null) -> void:
+	dodged_now = []
 	if battle_over or input_locked:
 		return
 
@@ -6391,7 +6392,9 @@ func play_card(index: int, target: Enemy = null, ally: Merc = null) -> void:
 			enemy.flinched = true
 			if Effects.enabled and fx != null:
 				fx.float_text(_view_of(enemy).body.get_global_rect().get_center() - Vector2(0, 46), L.t("battle.fx.staggered"), Color(1.0, 0.85, 0.3), 28)
-		for id in card.enemy_statuses:
+		# 回避された攻撃は、効果ごと無効（盾当てのように、あとで当てる札も、当てる前に回避を見て止める）
+		var evaded: bool = enemy in dodged_now or (card.damage <= 0 and card.block_strike > 0 and user.block > 0 and _would_dodge(user, enemy, card))
+		for id in (card.enemy_statuses if not evaded else {}):
 
 			enemy.add_status(id, card.st("enemy_statuses", id, user.card_tier()) + (_poison_bonus(user) + path_behind_poison(card, user, enemy) if id == "poison" else 0) + (card.knock_more if id == "knock" and knock_before > 0 else 0) + (user.perk_stat("knock_bonus") if id == "knock" else 0))
 		if card.enemy_statuses.has("burn"):
@@ -7945,6 +7948,15 @@ func _reverse_enemy_line() -> bool:
 	if Effects.enabled:
 		_animate_swap.call_deferred(moved_views, old_x)
 	return true
+
+
+# この攻撃を、相手が回避するか（回避の数が残っていて、回避を無視しない攻撃）
+func _would_dodge(attacker, target, card) -> bool:
+	return target is Enemy and target.get_status("dodge") > 0 and not (card != null and card.ignore_dodge) and not (attacker is Merc and Supplies.stat("all_ranged") > 0) and not remake_sees(attacker, card)
+
+
+# このカードの攻撃を回避した敵（カードを使い始めるたびに空にする）
+var dodged_now: Array = []
 
 
 func _swap_enemy_forward(enemy: Enemy) -> bool:
@@ -11841,7 +11853,8 @@ func _attack(attacker: Combatant, target: Combatant, base: int, reach: int, igno
 	last_armor_break = false
 	last_flinched = false
 
-	if target is Enemy and target.get_status("dodge") > 0 and not (card != null and card.ignore_dodge) and not (attacker is Merc and Supplies.stat("all_ranged") > 0) and not remake_sees(attacker, card):
+	if _would_dodge(attacker, target, card):
+		dodged_now.append(target)
 		target.add_status("dodge", -1)
 		if target.get_status("dodge") <= 0:
 			target.statuses.erase("dodge")
