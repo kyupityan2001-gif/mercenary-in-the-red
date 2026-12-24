@@ -292,7 +292,8 @@ static var fallen_log: Array = []
 
 
 
-const DEBT_LIMITS:= [75, 125, 175, 225]
+# 借金の上限（T2.2）：1枚目 100・2枚目 150・3枚目から 200
+const DEBT_LIMITS:= [100, 150, 200, 200]
 
 const INTEREST_PERCENT:= 15
 const INTEREST_MIN:= 2
