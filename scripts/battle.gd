@@ -16074,6 +16074,12 @@ func _on_result_button_pressed() -> void:
 	if run_over:
 
 		FarewellView.then(self, func():
+			# 新しい画面：もう一度は、難しさ（前の難しさが選ばれている）と出自を選ぶ所から
+			if Admin.new_ui():
+				Records.data["last_difficulty"] = Run.difficulty
+				Records.save_records()
+				SceneSwap.go(get_tree(), UI2.ORIGIN_SCENE)
+				return
 			new_run(Run.origin, Run.difficulty, Run.vows)
 			SceneSwap.go(get_tree(), UI.CAMP_SCENE))
 		return

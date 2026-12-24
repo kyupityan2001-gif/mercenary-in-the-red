@@ -784,6 +784,11 @@ static func _make_bar(screen: Control) -> Control:
 	retry.custom_minimum_size = Vector2(200, 46)
 
 	retry.pressed.connect(func(): FarewellView.then(screen, func():
+		if Admin.new_ui():
+			Records.data["last_difficulty"] = Run.difficulty
+			Records.save_records()
+			SceneSwap.go(screen.get_tree(), UI2.ORIGIN_SCENE)
+			return
 		Battle.new_run(Run.origin, Run.difficulty, Run.vows, Run.helps)
 		SceneSwap.go(screen.get_tree(), UI.CAMP_SCENE)))
 	buttons.add_child(retry)
