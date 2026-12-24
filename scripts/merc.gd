@@ -217,6 +217,9 @@ func type_max_hp(p_type_id: String = "") -> int:
 
 
 	base = base * kin_hp_percent(kin) / 100
+	# 死者の団：序盤の骸骨（★1・★2）は HP 1.5倍（序盤が越えにくかったので）
+	if kin == "skeleton" and int(MercTypes.TYPES[p_type_id if p_type_id != "" else type_id]["tier"]) <= EARLY_BONE_TIER:
+		base = base * EARLY_BONE_HP_PERCENT / 100
 
 	base = base * crown_hp_percent() / 100
 
@@ -470,6 +473,8 @@ func set_crown(value: String) -> void:
 
 
 const KIN_HP_PERCENT:= { "orc": 130, "goblin": 90, "necromancer": 70 }
+const EARLY_BONE_TIER:= 2
+const EARLY_BONE_HP_PERCENT:= 150
 const KIN_DAMAGE:= { "orc": 2 }
 const KIN_WAGE_PERCENT:= { "orc": 150, "goblin": 80 }
 
