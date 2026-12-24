@@ -165,3 +165,4 @@ card.dr_poison_spread.extra,"毒のある敵には、さらに毒を1付与",App
 card.dr_steel_stand.extra,"次の自分のターンまで、トゲ4",Thorns 4 until your next turn
 card.dr_crush.extra,"これで倒すと、子竜の食べた量＋1","If this kills, the hatchling's amount eaten +1"
 card.dr_steel_scales.extra,"この戦闘のあいだ、自分の装甲＋10、受けるダメージ−2","For this battle, own Armor +10 and damage taken −2"
+blade.detail.sated,"魔剣はもう血を吸わない（最大 HP は減らない）","The Demon Sword drinks no more blood (max HP no longer drops)"

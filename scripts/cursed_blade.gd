@@ -159,11 +159,14 @@ static func on_kill(merc: Merc, enemy: Enemy) -> PackedStringArray:
 	var before:= stage()
 	var gained: int = BIG_TIMES if big else 1
 
-	var drain: int = int(STAGES[before - 1]["drain"])
+	# 最後の段（魔剣）まで育ったら、もう血を吸わない（最大 HP は減らない）
+	var drain: int = 0 if before >= STAGES.size() else int(STAGES[before - 1]["drain"])
 	Run.blade["blood"] = blood() + gained
 	var owners: Array = Run.blade.get("owners", [])
 	if not owners.is_empty():
 		owners[-1]["kills"] = int(owners[-1].get("kills", 0)) + 1
+	if drain <= 0:
+		return lines
 	merc.history["blade_drain"] = int(merc.history.get("blade_drain", 0)) + drain
 	lines.append(L.t("blade.log.drink", { "name": MercTypes.shown_name(merc.display_name), "n": drain, "blood": blood() }))
 	if merc.max_hp <= drain:
@@ -314,7 +317,10 @@ static func detail_lines(id: String) -> PackedStringArray:
 	if active():
 		var next:= blood_to_next() if stage() == at else 0
 		lines.append(L.t("blade.detail.blood", { "n": blood() }) + (L.t("blade.detail.next", { "n": next }) if next > 0 else ""))
-	lines.append(L.t("blade.detail.drain", { "n": row["drain"], "big": int(row["drain"]) * BIG_TIMES }))
+	if at >= STAGES.size():
+		lines.append(L.t("blade.detail.sated"))
+	else:
+		lines.append(L.t("blade.detail.drain", { "n": row["drain"], "big": int(row["drain"]) * BIG_TIMES }))
 
 	if at >= STAGES.size():
 		lines.append(L.t("blade.perk.demon"))

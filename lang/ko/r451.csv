@@ -165,3 +165,4 @@ card.dr_poison_spread.extra,독이 있는 적에게는 독을 1 더 부여
 card.dr_steel_stand.extra,다음 자신의 턴까지 가시 4
 card.dr_crush.extra,이것으로 쓰러뜨리면 새끼 용의 먹은 양 ＋1
 card.dr_steel_scales.extra,"이번 전투 동안 자신의 장갑 ＋10, 받는 피해 −2"
+blade.detail.sated,마검은 더 이상 피를 빨지 않는다(최대 HP가 줄지 않는다)

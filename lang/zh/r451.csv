@@ -165,3 +165,4 @@ card.dr_poison_spread.extra,对有毒的敌人，再施加毒1
 card.dr_steel_stand.extra,到下个自己的回合为止，尖刺4
 card.dr_crush.extra,以此打倒的话，幼龙食量＋1
 card.dr_steel_scales.extra,本场战斗期间，自己护甲＋10，受到伤害−2
+blade.detail.sated,魔剑不再吸血（最大 HP 不再减少）
