@@ -588,3 +588,9 @@ smithy2.skill_line,기술 {text}
 smithy2.skill_mark,기술
 ui2.guide.arena_profile,smile|먼저 단장 이름과 문장을 정해 줘. 랭킹에 나와.
 ui2.guide.arena_profile_point,여기서 정하기
+soul2.mend,뼈 잇기
+soul2.infuse,영혼 주입
+soul2.forge,뼈 단련
+soul2.stitch,뼈 거인
+soul2.stitch_grow,거인 키우기
+soul2.mend_giant,거인 잇기

@@ -10,11 +10,11 @@ dead452.tip.bones,"骸骨\nネクロマンサーが起こした傭兵。屍兵�
 dead452.skeleton_rule,"骸骨: HP が戻らない・育たない（カードも強くできない）・装甲は 3分の1","Skeleton: HP doesn't recover, doesn't grow (cards can't be improved), Armor is 1/3"
 dead452.icons.undead_tip,"ネクロマンサーや死霊術師の手で起き上がった者。日当 0。装甲（防具と生まれつき）は 3分の1。毒を受けない。HP が戻らない。育たない（戦功・昇進・カードの強化・仕込みは無し）。","Raised by a Necromancer or necromancer's hand. Wage 0. Armor (gear and natural) is 1/3. Immune to Poison. HP doesn't recover. Doesn't grow (no Merit, promotion, card upgrades or Fittings)."
 dead452.block.fit,"骸骨のカードは強くできない",Skeleton cards can't be improved
-dead452.raise.note,"ネクロマンサーが、倒した者を起こせると言う（あと {n}体）。骸骨の★はその敵の強さ（精鋭は ＋1）。起こすと、下の HP とカードになる。",The Necromancer says the fallen can be raised ({n} left). A Skeleton's ★ is that enemy's strength (+1 for Elites). Raising gives the HP and cards below.
+dead452.raise.note,"起こせるのは、あと {n}体。","Raise up to {n} more."
 dead452.raise.cards,"カード: {cards}",Cards: {cards}
-dead452.raise.full,"団が満員。起こすなら、今いる骸骨 1体と入れ替える（入れ替えた骸骨は崩れる）。","The Company is full. To raise, swap with a current Skeleton (the swapped Skeleton crumbles)."
-dead452.raise.button,"起こす: {name} → 骸骨（{line} ★{tier}）",Raise: {name} → Skeleton ({line} ★{tier})
-dead452.raise.button_swap,"入れ替えて起こす: {name} → 骸骨（{line} ★{tier}）",Swap and raise: {name} → Skeleton ({line} ★{tier})
+dead452.raise.full,"団が満員：起こすなら、骸骨 1体と入れ替え。","The Company is full: swap with a Skeleton to raise."
+dead452.raise.button,"起こす（{line} ★{tier}）","Raise ({line} ★{tier})"
+dead452.raise.button_swap,"入れ替えて起こす（{line} ★{tier}）","Swap and raise ({line} ★{tier})"
 dead452.raise.pick_title,"どの骸骨と入れ替える？",Swap with which Skeleton?
 dead452.raise.swap_one,"{name}（{line} ★{tier}、HP {hp}／{max}）を崩す","Crumble {name} ({line} ★{tier}, HP {hp}/{max})"
 dead452.raise.back,"戻る",Back

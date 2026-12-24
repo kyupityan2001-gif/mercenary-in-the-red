@@ -55,6 +55,197 @@ static func refresh_button(camp: Node) -> void:
 
 
 static func open(camp: Node, done: String = "") -> void:
+	# 新しい画面：絵とアイコンで見せる（文字は少なく、詳しくはカーソルを合わせると出る）
+	if CampPartyView.wanted(camp):
+		_open_visual(camp, done)
+		return
+	_open_text(camp, done)
+
+
+const VISUAL_WIDTH:= 900.0
+const SOUL_COLOR:= Color(0.62, 0.9, 1.0)
+# 魂の段階（10・20…80）ごとのアイコン
+const TIER_ICONS:= ["hp", "deck", "skull", "deck", "kin_necromancer", "deck", "block", "bone_dust"]
+
+
+static func _open_visual(camp: Node, done: String) -> void:
+	if giant_hint_shown():
+		DeadBand.necromancer().history["giant_hint_seen"] = true
+		var hint:= camp.find_child("GiantHint", true, false)
+		if hint != null:
+			hint.queue_free()
+	var box:= _overlay(camp, "SoulMenu")
+	box.custom_minimum_size.x = VISUAL_WIDTH
+	box.add_theme_constant_override("separation", 14)
+	var necro:= DeadBand.necromancer()
+	# 上：ネクロマンサーの絵 ＋ 魂の数と、次の段階までの棒 ＋ 段階のアイコン
+	var top:= HBoxContainer.new()
+	top.add_theme_constant_override("separation", 22)
+	box.add_child(top)
+	var face:= TextureRect.new()
+	face.name = "SoulNecro"
+	face.texture = necro.image if necro != null else Icons.texture("kin_necromancer")
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	face.custom_minimum_size = Vector2(150, 170)
+	top.add_child(face)
+	var right:= VBoxContainer.new()
+	right.add_theme_constant_override("separation", 10)
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.alignment = BoxContainer.ALIGNMENT_CENTER
+	top.add_child(right)
+	var count_row:= HBoxContainer.new()
+	count_row.add_theme_constant_override("separation", 10)
+	right.add_child(count_row)
+	count_row.add_child(_icon("path_necro_soul", 46))
+	var count:= UI.make_label(str(Run.souls), 44)
+	count.name = "SoulLine"
+	count.add_theme_color_override("font_color", SOUL_COLOR)
+	count.tooltip_text = DeadBand.soul_line()
+	count.mouse_filter = Control.MOUSE_FILTER_PASS
+	count_row.add_child(count)
+	# 次の段階までの棒
+	var bar:= Control.new()
+	bar.custom_minimum_size = Vector2(0, 14)
+	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var into: float = 1.0 if Run.souls >= DeadBand.SOUL_TOP else float(Run.souls % DeadBand.SOUL_STEP) / DeadBand.SOUL_STEP
+	bar.draw.connect(func():
+		bar.draw_rect(Rect2(Vector2.ZERO, bar.size), Color(1, 1, 1, 0.12))
+		bar.draw_rect(Rect2(Vector2.ZERO, Vector2(bar.size.x * into, bar.size.y)), SOUL_COLOR))
+	bar.tooltip_text = DeadBand.soul_line()
+	right.add_child(bar)
+	# 段階のアイコン（届いた段階は明るく。カーソルで中身）
+	var track:= HBoxContainer.new()
+	track.name = "SoulTiers"
+	track.add_theme_constant_override("separation", 8)
+	right.add_child(track)
+	for i in DeadBand.SOUL_TIERS.size():
+		var step: int = DeadBand.SOUL_TIERS[i]
+		track.add_child(_tier_chip(step, TIER_ICONS[i] if i < TIER_ICONS.size() else "skull", Run.souls >= step))
+	var tech:= DeadBand.tech_line(necro) if necro != null else ""
+	if tech != "":
+		face.tooltip_text = tech
+	if done != "":
+		var result:= UI.make_label(done, 16)
+		result.name = "SoulDone"
+		result.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		result.custom_minimum_size.x = VISUAL_WIDTH
+		result.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		result.add_theme_color_override("font_color", BORDER)
+		box.add_child(result)
+	# 下：できること（絵の札。魂の数つき）
+	var row:= HFlowContainer.new()
+	row.name = "SoulActions"
+	row.alignment = FlowContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("h_separation", 12)
+	row.add_theme_constant_override("v_separation", 12)
+	box.add_child(row)
+	var mend:= _tile("SoulMend", "hp", L.t("soul2.mend"), DeadBand.CAMP_COSTS["mend"], L.t("dead470.camp.mend", { "n": DeadBand.CAMP_COSTS["mend"] }), DeadBand.camp_ready("mend"), func(): _mend(camp))
+	row.add_child(mend)
+	var infuse:= _tile("SoulInfuse", "fitting", L.t("soul2.infuse"), DeadBand.CAMP_COSTS["infuse"], L.t("dead470.camp.infuse", { "n": DeadBand.CAMP_COSTS["infuse"] }), DeadBand.camp_ready("infuse"), func(): _pick(camp, "infuse"))
+	row.add_child(infuse)
+	var forge:= _tile("SoulForge", "master_anvil", L.t("soul2.forge"), DeadBand.CAMP_COSTS["forge"], L.t("dead470.camp.forge", { "n": DeadBand.CAMP_COSTS["forge"] }), DeadBand.camp_ready("forge"), func(): _pick(camp, "forge"))
+	row.add_child(forge)
+	if DeadBand.stitch_shown():
+		var giant:= DeadBand.giant_of()
+		var cost:= DeadBand.stitch_cost()
+		var tip: String = L.t("r487.camp.stitch_max", { "max": DeadBand.GIANT_MAX }) if cost < 0 else (L.t("r487.camp.stitch", { "n": cost }) if giant == null else L.t("r487.camp.stitch_grow", { "n": cost, "size": DeadBand.giant_size(giant) + 1 }))
+		var stitch:= _tile("SoulStitch", DeadBand.GIANT_IMAGE, L.t("soul2.stitch") if giant == null else L.t("soul2.stitch_grow", { "size": DeadBand.giant_size(giant) + 1 }), maxi(cost, 0), tip + "\n" + L.t("r487.camp.stitch_tip"), DeadBand.stitch_ready(), func(): _stitch_pick(camp, []))
+		row.add_child(stitch)
+		if giant != null:
+			var mend_giant:= _tile("SoulMendGiant", DeadBand.GIANT_IMAGE, L.t("soul2.mend_giant"), DeadBand.giant_mend_cost(), L.t("r487.camp.mend_giant", { "n": DeadBand.giant_mend_cost() }), DeadBand.giant_mend_ready(), func(): _mend_giant(camp))
+			row.add_child(mend_giant)
+	var close: Button = camp._make_action(L.t("dead470.camp.close"), func(): _close(camp), true)
+	close.name = "SoulClose"
+	close.custom_minimum_size = Vector2(220, 52)
+	close.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	box.add_child(close)
+
+
+static func _icon(id: String, size: float) -> TextureRect:
+	var icon:= TextureRect.new()
+	icon.texture = load(id) if id.begins_with("res://") else Icons.texture(id)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2(size, size)
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return icon
+
+
+# 段階のアイコン：丸い枠に絵、下に魂の数。届いていなければ暗く
+static func _tier_chip(step: int, icon_id: String, on: bool) -> Control:
+	var chip:= PanelContainer.new()
+	chip.name = "SoulTier_%d" % step
+	chip.tooltip_text = "%d: %s" % [step, DeadBand.tier_text(step)]
+	chip.mouse_filter = Control.MOUSE_FILTER_PASS
+	var style:= StyleBoxFlat.new()
+	style.bg_color = Color(0.16, 0.24, 0.28) if on else Color(0.12, 0.12, 0.14)
+	style.border_color = SOUL_COLOR if on else Color(0.35, 0.38, 0.42)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(8)
+	style.set_content_margin_all(4)
+	chip.add_theme_stylebox_override("panel", style)
+	var column:= VBoxContainer.new()
+	column.add_theme_constant_override("separation", 0)
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	chip.add_child(column)
+	var icon:= _icon(icon_id, 34)
+	icon.modulate = Color.WHITE if on else Color(1, 1, 1, 0.3)
+	column.add_child(icon)
+	var number:= UI.make_label(str(step), 13)
+	number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	number.add_theme_color_override("font_color", SOUL_COLOR if on else Color(0.55, 0.55, 0.58))
+	number.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(number)
+	return chip
+
+
+# できることの札：絵・短い名前・要る魂。押せないときは暗く。詳しくはカーソルで
+static func _tile(node_name: String, icon_id: String, title: String, cost: int, tip: String, ready: bool, on_press: Callable) -> Button:
+	var tile:= Button.new()
+	tile.name = node_name
+	tile.custom_minimum_size = Vector2(160, 170)
+	tile.focus_mode = Control.FOCUS_NONE
+	tile.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	tile.tooltip_text = tip
+	tile.disabled = not ready
+	for state in ["normal", "hover", "pressed", "disabled"]:
+		var style:= StyleBoxFlat.new()
+		style.bg_color = Color(0.13, 0.17, 0.2) if state != "hover" else Color(0.18, 0.26, 0.3)
+		style.border_color = SOUL_COLOR if state != "disabled" else Color(0.3, 0.32, 0.36)
+		style.set_border_width_all(2)
+		style.set_corner_radius_all(10)
+		tile.add_theme_stylebox_override(state, style)
+	tile.pressed.connect(on_press)
+	var column:= VBoxContainer.new()
+	column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	column.alignment = BoxContainer.ALIGNMENT_CENTER
+	column.add_theme_constant_override("separation", 6)
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tile.add_child(column)
+	var icon:= _icon(icon_id, 72)
+	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	column.add_child(icon)
+	var name_label:= UI.make_label(title, 18)
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(name_label)
+	var cost_row:= HBoxContainer.new()
+	cost_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	cost_row.add_theme_constant_override("separation", 4)
+	cost_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(cost_row)
+	cost_row.add_child(_icon("path_necro_soul", 20))
+	var cost_label:= UI.make_label(str(cost), 18)
+	cost_label.add_theme_color_override("font_color", SOUL_COLOR)
+	cost_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cost_row.add_child(cost_label)
+	if not ready:
+		column.modulate = Color(1, 1, 1, 0.4)
+	return tile
+
+
+static func _open_text(camp: Node, done: String = "") -> void:
 
 	if giant_hint_shown():
 		DeadBand.necromancer().history["giant_hint_seen"] = true

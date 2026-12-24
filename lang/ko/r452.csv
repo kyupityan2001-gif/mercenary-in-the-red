@@ -10,11 +10,11 @@ dead452.tip.bones,"해골\n네크로맨서가 일으킨 용병. 시체병이 있
 dead452.skeleton_rule,해골: HP가 회복되지 않음·성장하지 않음(카드도 강화 불가)·장갑은 3분의 1
 dead452.icons.undead_tip,네크로맨서나 사령술사의 손으로 일어난 자. 일당 0. 장갑(방어구와 타고난 것)은 3분의 1. 독을 받지 않는다. HP가 회복되지 않는다. 성장하지 않는다(전공·승진·카드 강화·개조 없음).
 dead452.block.fit,해골의 카드는 강화할 수 없다
-dead452.raise.note,네크로맨서가 쓰러뜨린 자를 일으킬 수 있다고 한다(앞으로 {n}체). 해골의 ★는 그 적의 강함(정예는 ＋1). 일으키면 아래의 HP와 카드가 된다.
+dead452.raise.note,앞으로 {n}구 일으킬 수 있다.
 dead452.raise.cards,카드: {cards}
 dead452.raise.full,용병단이 가득 찼다. 일으키려면 지금 있는 해골 1체와 교체한다(교체된 해골은 무너진다).
-dead452.raise.button,일으킨다: {name} → 해골({line} ★{tier})
-dead452.raise.button_swap,교체해 일으킨다: {name} → 해골({line} ★{tier})
+dead452.raise.button,일으킨다（{line} ★{tier}）
+dead452.raise.button_swap,교체해 일으킨다（{line} ★{tier}）
 dead452.raise.pick_title,어느 해골과 교체할까?
 dead452.raise.swap_one,"{name}({line} ★{tier}, HP {hp}／{max})을(를) 무너뜨린다"
 dead452.raise.back,돌아가기

@@ -588,3 +588,9 @@ smithy2.skill_line,技 {text}
 smithy2.skill_mark,技
 ui2.guide.arena_profile,smile|先决定团长的名字和纹章吧。会显示在排行榜上哦。
 ui2.guide.arena_profile_point,在这里决定
+soul2.mend,接骨
+soul2.infuse,注入灵魂
+soul2.forge,锻骨
+soul2.stitch,骨之巨人
+soul2.stitch_grow,巨人变大
+soul2.mend_giant,修补巨人

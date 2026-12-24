@@ -10,11 +10,11 @@ dead452.tip.bones,骷髅\n死灵法师唤起的佣兵。若有尸兵，也可让
 dead452.skeleton_rule,骷髅: HP 不恢复・不成长（卡牌也不能强化）・护甲为 3分之1
 dead452.icons.undead_tip,由死灵法师或死灵术士之手站起来的人。日薪 0。护甲（防具和天生的）为 3分之1。不会中毒。HP 不恢复。不成长（没有战功・晋升・卡牌强化・改装）。
 dead452.block.fit,骷髅的卡牌不能强化
-dead452.raise.note,死灵法师说，可以唤起被打倒的人（还剩 {n}个）。骷髅的★为该敌人的强度（精英 ＋1）。唤起后，会变成下方的 HP 和卡牌。
+dead452.raise.note,还能唤起 {n} 具。
 dead452.raise.cards,卡牌: {cards}
 dead452.raise.full,团已满员。要唤起的话，需与现有的 1个骷髅交换（被替换的骷髅会崩塌）。
-dead452.raise.button,唤起: {name} → 骷髅（{line} ★{tier}）
-dead452.raise.button_swap,交换唤起: {name} → 骷髅（{line} ★{tier}）
+dead452.raise.button,唤起（{line} ★{tier}）
+dead452.raise.button_swap,交换唤起（{line} ★{tier}）
 dead452.raise.pick_title,与哪个骷髅交换？
 dead452.raise.swap_one,让{name}（{line} ★{tier}、HP {hp}／{max}）崩塌
 dead452.raise.back,返回
