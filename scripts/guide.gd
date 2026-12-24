@@ -930,7 +930,8 @@ class GuideShade extends ColorRect:
 	func _ready() -> void:
 
 		color = Color(0, 0, 0, 0)
-		mouse_filter = Control.MOUSE_FILTER_STOP
+		# クリックを止めるのは _input で行う（膜そのものは受け取らない。手前に開いた窓や、光らせたボタンへ届くように）
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		set_anchors_preset(Control.PRESET_FULL_RECT)
 		offset_left = 0
 		offset_top = 0
@@ -1056,6 +1057,12 @@ class GuideShade extends ColorRect:
 			if i < get_index() and (child as CanvasItem).z_index <= z_index:
 				continue
 			if (child as Control).mouse_filter != Control.MOUSE_FILTER_IGNORE and (child as Control).get_global_rect().has_point(at):
+				return true
+		# 案内より手前に開いた窓（報奨金の知らせなど。別の所に置かれていても）を押したときは、その窓へ
+		for node in get_tree().get_nodes_in_group(UI.MODAL_GROUP):
+			if node is Control and node != self and (node as Control).is_visible_in_tree() and not node.is_ancestor_of(self) \
+					and (node as CanvasItem).z_index > z_index and (node as Control).mouse_filter != Control.MOUSE_FILTER_IGNORE \
+					and (node as Control).get_global_rect().has_point(at):
 				return true
 		return false
 
