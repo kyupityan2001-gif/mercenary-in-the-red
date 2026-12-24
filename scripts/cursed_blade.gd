@@ -227,8 +227,17 @@ static func auto_pick() -> void:
 
 
 
+# 剣をどうするかを聞く：2枚目の地図で1度。それとは別に、魔剣（最後の段）まで育ったときにも1度（壊すか受け入れるか）
 static func fate_due() -> bool:
-	return active() and Run.act == 2 and not Run.blade.get("asked", false) and owner() != null
+	if not active() or owner() == null or Run.blade.get("fate", "") in [FATE_BREAK, FATE_SEAL]:
+		return false
+	if at_top() and not Run.blade.get("asked_top", false):
+		return true
+	return Run.act == 2 and not Run.blade.get("asked", false)
+
+
+static func at_top() -> bool:
+	return stage() >= STAGES.size()
 
 
 
@@ -251,6 +260,8 @@ static func fate_tip(fate: String) -> String:
 static func choose_fate(fate: String) -> String:
 	var n:= fate_numbers()
 	Run.blade["asked"] = true
+	if at_top():
+		Run.blade["asked_top"] = true
 	Run.blade["fate"] = fate
 	var merc:= owner()
 	match fate:
