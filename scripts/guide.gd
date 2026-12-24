@@ -1027,6 +1027,11 @@ class GuideShade extends ColorRect:
 				return
 			if _over_upper_window(event.position):
 				return
+			# 光らせた所（押してほしいボタン）を押したときは、案内を閉じて、そのクリックをボタンにも届ける
+			var local: Vector2 = event.position - get_global_rect().position
+			if Guide.ready_to_close(host) and holes.any(func(rect): return (rect as Rect2).has_point(local)):
+				Guide.try_close(host)
+				return
 			get_viewport().set_input_as_handled()
 			Guide.try_close(host)
 		elif event is InputEventMouseButton and not event.pressed and not _over_upper_window(event.position):
