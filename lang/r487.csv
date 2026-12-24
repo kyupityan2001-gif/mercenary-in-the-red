@@ -157,7 +157,7 @@ r4877.log.hunger,"魂の飢え: とどめを刺した",Soul Hunger: landed the f
 r4877.log.rush,"贄の昂ぶり: {name}にブロック {n}",Thrill of the Offering: {n} Block to {name}
 r4877.log.bond,"骨の絆: {name}が崩れ、ほかの骸骨全員にブロック {n}",Bond of Bone: {name} crumbled; {n} Block to all other Skeletons
 card.necro_soul_torrent.name,"魂の奔流",Soul Torrent
-card.necro_soul_torrent.extra,"魂を5使い、エナジー＋2、2枚引く（1戦闘に1回まで）。魂30で2回、60で使う魂4、90で＋3","Spend 5 Souls: Energy +2, draw 2 (once per battle). 30 Souls: twice; 60: costs 4 Souls; 90: +3"
+card.necro_soul_torrent.extra,"魂を5使い、エナジー＋2、2枚引く（1戦闘に1回まで）。魂20で2回、40で使う魂4、60で＋3","Spend 5 Souls: Energy +2, draw 2 (once per battle). 20 Souls: twice; 40: costs 4 Souls; 60: +3"
 r488.block.torrent,"この戦闘では、もう使えない（{n}回まで）",Can't be used again this battle (up to {n} times)
 r488.log.torrent,"{card}: エナジー ＋{n}、2枚引いた","{card}: Energy +{n}, drew 2"
 r488.cant_forge,"この骸骨は、これ以上鍛えられない（★5・黒骨の騎士・骨の巨人）","This Skeleton can't be tempered further (★5, Black Bone Knight, Bone Giant)"

@@ -8,7 +8,7 @@ special.block.change,特殊职系的人，不能更换道路
 codex.special.line_note,只有出身决定的人才会成为的职系（死者之团的死灵法师＝死灵术之道，运送龙蛋之团的幼龙＝龙之道）。不能雇用，不出现在酒馆，也不能转职。
 codex.special.path_about,{summary}\n\n职业\n{jobs}
 codex.special.necro_rules,规则
-codex.special.necro_note,脆弱: 最大 HP 7成・天生护甲 0。倒下则挑战结束。\n★2 时总是成为死灵术之道。没有弓的卡牌・弓的技巧。\n战斗中每有人倒下就会聚集灵魂，每 15 变强一次（灵魂 30・60・90 时卡牌变为 ★3・★4・★5 的强度。使用会减少）。
+codex.special.necro_note,脆弱: 最大 HP 7成・天生护甲 0。倒下则挑战结束。\n★2 时总是成为死灵术之道。没有弓的卡牌・弓的技巧。\n战斗中每有人倒下就会聚集灵魂，每 10 变强一次（灵魂 20・40・60 时卡牌变为 ★3・★4・★5 的强度。使用会减少）。
 codex.special.own_cards,最初持有的卡牌
 codex.special.dragon_rules,规则
 codex.special.dragon_note,不晋升，靠吃成长（从 ★1 到 ★5 逐级。★3 成为年轻龙，★5 成为龙）。日薪 0。孵化前喂的东西，决定龙的种类。
@@ -77,4 +77,4 @@ merc_flavor.texts.drj_wyvern.1,越来越像母龙的脸了。
 merc_flavor.texts.drj_wyvern.2,也许还记得运蛋那天的事。只在团里的人面前，低下头。
 egg.grew_star,{name}成为了 ★{tier}。
 codex.special.line_summary,只属于出身决定之人的职系。不能雇用。
-codex.special.technique_detail,{summary}\n成为 ★3 时从 3种中选 1种学会，在灵魂 30・60・90 时变强。
+codex.special.technique_detail,{summary}\n成为 ★3 时从 3种中选 1种学会，在灵魂 20・40・60 时变强。

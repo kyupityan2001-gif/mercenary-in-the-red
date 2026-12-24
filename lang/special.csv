@@ -8,7 +8,7 @@ special.block.change,"特殊の系統の者は、道を替えられない",Speci
 codex.special.line_note,"出自が決めた者だけがなる系統（死者の団のネクロマンサー＝死霊術の道、竜の卵を運ぶ団の子竜＝竜の道）。雇えず、酒場には出ず、転職もできない。","A Line only for those decided by the Origin (the Company of the Dead's Necromancer = Path of Necromancy; the Egg-Bearers' hatchling = Dragon's Path). Can't be hired, don't appear in taverns, and can't change jobs."
 codex.special.path_about,"{summary}\n\n職種\n{jobs}",{summary}\n\nJobs\n{jobs}
 codex.special.necro_rules,"決まり",Rules
-codex.special.necro_note,"脆い: 最大 HP 70%・生まれつきの装甲 0。倒れると挑戦が終わる。\n★2 でいつも死霊術の道になる。弓の札・弓の必殺技は持たない。\n戦闘で誰かが倒れるたびに魂が集まり、15 ごとに強くなる（魂 30・60・90 で札が ★3・★4・★5 の強さに。使うと減る）。","Fragile: max HP 70%, natural Armor 0. If they fall, the run ends.\nAlways becomes the Path of Necromancy at ★2. Has no Bow cards or Bow Techniques.\nEach time someone falls in battle, Souls gather; every 15 makes them stronger (at 30, 60, 90 Souls, cards reach ★3, ★4, ★5 strength. Spending lowers the count)."
+codex.special.necro_note,"脆い: 最大 HP 70%・生まれつきの装甲 0。倒れると挑戦が終わる。\n★2 でいつも死霊術の道になる。弓の札・弓の必殺技は持たない。\n戦闘で誰かが倒れるたびに魂が集まり、10 ごとに強くなる（魂 20・40・60 で札が ★3・★4・★5 の強さに。使うと減る）。","Fragile: max HP 70%, natural Armor 0. If they fall, the run ends.\nAlways becomes the Path of Necromancy at ★2. Has no Bow cards or Bow Techniques.\nEach time someone falls in battle, Souls gather; every 10 makes them stronger (at 20, 40, 60 Souls, cards reach ★3, ★4, ★5 strength. Spending lowers the count)."
 codex.special.own_cards,"はじめに持つ札",Starting Cards
 codex.special.dragon_rules,"決まり",Rules
 codex.special.dragon_note,"昇進せず、食べて育つ（★1 から ★5 まで 1つずつ。★3 で若竜、★5 で竜になる）。日当 0。かえる前に与えた物で、竜の種類が決まる。","Not promoted; grows by eating (from ★1 to ★5, one at a time. Becomes a Young Dragon at ★3 and a Dragon at ★5). Wage 0. What you give it before hatching decides the kind of dragon."
@@ -77,4 +77,4 @@ merc_flavor.texts.drj_wyvern.1,"母竜の顔に、だんだん似てきた。",I
 merc_flavor.texts.drj_wyvern.2,"卵を運んだ日のことを、覚えているのかもしれない。団の者の前でだけ、首を低くする。",Maybe it remembers the days the egg was carried. Only before the company does it lower its head.
 egg.grew_star,"{name}が ★{tier} になった。",{name} became ★{tier}.
 codex.special.line_summary,"出自が決めた者だけの系統。雇えない。",A Line only for those decided by the Origin. Can't be hired.
-codex.special.technique_detail,"{summary}\n★3 になるときに 3つから 1つ選んで覚え、魂 30・60・90 で強くなる。","{summary}\nOn reaching ★3, choose 1 of 3 to learn; it grows stronger at 30, 60, 90 Souls."
+codex.special.technique_detail,"{summary}\n★3 になるときに 3つから 1つ選んで覚え、魂 20・40・60 で強くなる。","{summary}\nOn reaching ★3, choose 1 of 3 to learn; it grows stronger at 20, 40, 60 Souls."

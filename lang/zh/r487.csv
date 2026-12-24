@@ -157,7 +157,7 @@ r4877.log.hunger,灵魂饥渴: 给予了最后一击
 r4877.log.rush,献祭的亢奋: {name}获得格挡 {n}
 r4877.log.bond,骨之羁绊: {name}崩塌，其他骷髅全员获得格挡 {n}
 card.necro_soul_torrent.name,灵魂奔流
-card.necro_soul_torrent.extra,使用5灵魂，能量＋2，抽2张（每场战斗最多1次）。灵魂30时2次，60时使用灵魂4，90时＋3
+card.necro_soul_torrent.extra,使用5灵魂，能量＋2，抽2张（每场战斗最多1次）。灵魂20时2次，40时使用灵魂4，60时＋3
 r488.block.torrent,本场战斗已经不能再用了（最多{n}次）
 r488.log.torrent,{card}: 能量 ＋{n}，抽了2张
 r488.cant_forge,这个骷髅无法再锻造了（★5・黑骨骑士・骨巨人）

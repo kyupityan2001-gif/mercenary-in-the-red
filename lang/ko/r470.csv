@@ -7,14 +7,14 @@ dead470.block.doom_boss,보스와 정예에게는 통하지 않는다(죽은 자
 dead470.soul.line,영혼: {n}(다음 단계까지 {m})
 dead470.soul.line_max,영혼: {n}(단계는 최고)
 dead470.soul.tier_row,{step}: {text}
-dead470.soul.none,단계 없음(영혼 15에서 1단계)
-dead470.tier.15,해골 전원의 최대 HP ＋5
+dead470.soul.none,단계 없음(영혼 10에서 1단계)
+dead470.tier.15,해골 전원의 최대 HP ＋8
 dead470.tier.30,카드의 강함이 ★3이 된다. 기술이 1단계가 된다
 dead470.tier.45,일으키는 해골의 ★ ＋1(★5까지)
 dead470.tier.60,카드의 강함이 ★4가 된다. 기술이 2단계가 된다
-dead470.tier.75,"네크로맨서의 최대 HP ＋10, 전투 시작 시 해골 전원의 힘 ＋3"
+dead470.tier.75,"네크로맨서의 최대 HP ＋15, 전투 시작 시 해골 전원의 힘 ＋4"
 dead470.tier.90,카드의 강함이 ★5가 된다. 기술이 3단계가 된다
-dead470.tier.105,"해골을 무너뜨릴 때마다 네크로맨서에게 방어도 8, 영혼 ＋1"
+dead470.tier.105,"해골을 무너뜨릴 때마다 네크로맨서에게 방어도 12, 영혼 ＋1"
 dead470.tier.120,해골을 무너뜨리는 카드를 1턴에 1회만 해골을 무너뜨리지 않고 쓸 수 있다
 dead470.tech_now,기술 {name}({lv}단계): {text}
 dead470.tech.necro_dark_pact.lv0,해골을 무너뜨릴 때마다 1장 뽑는다
@@ -56,7 +56,7 @@ dead470.log.end_gain,전투가 끝났다: 영혼 ＋{n}({total})
 dead470.log.bone_strength,영혼 {step}: 해골 전원의 힘 ＋{n}
 dead470.calc.king,죽은 자의 왕
 dead470.glossary.soul.name,영혼
-dead470.glossary.soul.text,"전투에서 누군가 쓰러질 때마다 늘어난다. 보통 적과 아군은 1, 정예는 3, 보스는 5. 도전 동안 남는다. 15마다 네크로맨서가 강해지며, 영혼 30·60·90에서 카드가 ★3·★4·★5의 강함이 된다(단계는 120까지). 카드나 야영에서 쓰면 줄고 강함도 내려간다."
+dead470.glossary.soul.text,"전투에서 누군가 쓰러질 때마다 늘어난다. 보통 적과 아군은 1, 정예는 3, 보스는 5. 도전 동안 남는다. 10마다 네크로맨서가 강해지며, 영혼 20·40·60에서 카드가 ★3·★4·★5의 강함이 된다(단계는 80까지). 카드나 야영에서 쓰면 줄고 강함도 내려간다."
 dead470.camp.button,영혼 {n}
 dead470.camp.button_tip,영혼을 쓴다(해골의 HP 회복·카드 강화·★ 올리기)
 dead470.camp.title,영혼을 쓴다
@@ -117,10 +117,10 @@ card.necro_hades_gate.extra,영혼을 10 쓴다. 이번 전투에서 무너진 �
 card.necro_undying.name,불사의 계약
 card.necro_undying.extra,"영혼을 5 쓴다. 이번 전투에서 1회만, 쓰러질 피해를 받으면 HP가 최대 HP의 절반까지 회복된다"
 card.tech_necro_dark_pact_3.name,어두운 계약
-card.tech_necro_dark_pact_3.extra,해골을 무너뜨릴 때마다 1장 뽑는다. 영혼 30·60·90에서 강해진다
+card.tech_necro_dark_pact_3.extra,해골을 무너뜨릴 때마다 1장 뽑는다. 영혼 20·40·60에서 강해진다
 card.tech_necro_grudge_3.name,죽은 자의 원한
-card.tech_necro_grudge_3.extra,해골을 무너뜨릴 때마다 적 전원에게 취약 1 부여. 영혼 30·60·90에서 강해진다
+card.tech_necro_grudge_3.extra,해골을 무너뜨릴 때마다 적 전원에게 취약 1 부여. 영혼 20·40·60에서 강해진다
 card.tech_necro_soul_eater_3.name,영혼을 먹다
-card.tech_necro_soul_eater_3.extra,전투에서 이길 때마다 영혼 ＋2. 영혼 30·60·90에서 강해진다
+card.tech_necro_soul_eater_3.extra,전투에서 이길 때마다 영혼 ＋2. 영혼 20·40·60에서 강해진다
 dead470.rule.bone_cost_short,해골을 1체 무너뜨린다
 dead470.fx.spend,영혼 −{n}

@@ -285,23 +285,24 @@ static func path_cards(path_id: String = "") -> Array:
 
 const TECHS:= ["necro_dark_pact", "necro_grudge", "necro_soul_eater"]
 
-const SOUL_STEP:= 15
-const SOUL_TOP:= 120
-const SOUL_TIERS:= [15, 30, 45, 60, 75, 90, 105, 120]
+# 魂（T2.2で強く）：10 ごとに段階が上がる（前は 15 ごと）。段階ごとの伸びも大きく
+const SOUL_STEP:= 10
+const SOUL_TOP:= 80
+const SOUL_TIERS:= [10, 20, 30, 40, 50, 60, 70, 80]
 
 
-const STEP_BONE_HP:= 15
-const STEP_BONE_STAR:= 45
-const STEP_BODY:= 75
-const STEP_CRUMBLE:= 105
-const STEP_FREE_BONE:= 120
+const STEP_BONE_HP:= 10
+const STEP_BONE_STAR:= 30
+const STEP_BODY:= 50
+const STEP_CRUMBLE:= 70
+const STEP_FREE_BONE:= 80
 
-const SOUL_BONE_HP:= 5
-const SOUL_HP:= 10
-const SOUL_BONE_STRENGTH:= 3
-const SOUL_CRUMBLE_BLOCK:= 8
+const SOUL_BONE_HP:= 8
+const SOUL_HP:= 15
+const SOUL_BONE_STRENGTH:= 4
+const SOUL_CRUMBLE_BLOCK:= 12
 
-const CARD_TIER_STEPS:= { 30: 3, 60: 4, 90: 5 }
+const CARD_TIER_STEPS:= { 20: 3, 40: 4, 60: 5 }
 
 const EATER_SOULS:= [2, 3, 4, 6]
 const GRUDGE_DAMAGE:= 6
@@ -484,7 +485,8 @@ static func sync_bone(bone: Merc, party: Array = Battle.party) -> void:
 
 
 static func tier_text(step: int) -> String:
-	return L.t("dead470.tier.%d" % step)
+	# 文の名前は、段階が 15 ごとだった頃の数のまま（段階の順番で引く）
+	return L.t("dead470.tier.%d" % (step / SOUL_STEP * 15))
 
 
 
@@ -659,14 +661,16 @@ const KNIGHT_CARDS:= ["necro_knight_shield", "necro_knight_charge", "necro_knigh
 
 const GIANT_LINE:= "槍"
 const GIANT_MAX:= 4
-const GIANT_COSTS:= [10, 15, 20, 25]
-const GIANT_SPLASH:= [30, 40, 50, 60]
+# 骨の巨人（T2.2で強く）：魂が安く、攻撃がよく飛び散り、縫い合わせた骨の HP が 1.3倍になる
+const GIANT_COSTS:= [8, 12, 16, 20]
+const GIANT_SPLASH:= [40, 50, 60, 75]
+const GIANT_HP_PERCENT:= 130
 const GIANT_CARDS:= [4, 5, 6, 7]
 const GIANT_REACH:= 2
 
 const GIANT_HEAVY_SIZE:= 2
 const GIANT_CASTLE_SIZE:= 4
-const GIANT_CASTLE_CUT:= 3
+const GIANT_CASTLE_CUT:= 5
 
 const GIANT_MEND_PER:= 5
 
@@ -864,9 +868,11 @@ static func stitch(materials: Array, picked: Array, party: Array = Battle.party)
 	var hp_sum:= 0
 	for bone in materials:
 		top = maxi(top, bone.tier)
-
-		max_sum += bone.max_hp - int(bone.history.get("soul_hp", 0)) - int(bone.history.get("lord_hp", 0))
-		hp_sum += mini(bone.hp, bone.max_hp - int(bone.history.get("soul_hp", 0)) - int(bone.history.get("lord_hp", 0)))
+		# 縫い合わせた骨は、HP が 1.3倍になって巨人に入る
+		var bone_max: int = bone.max_hp - int(bone.history.get("soul_hp", 0)) - int(bone.history.get("lord_hp", 0))
+		var bone_hp: int = mini(bone.hp, bone_max)
+		max_sum += bone_max * GIANT_HP_PERCENT / 100
+		hp_sum += bone_hp * GIANT_HP_PERCENT / 100
 	spend(cost, party)
 	var cards: Array = []
 	var tier:= 1

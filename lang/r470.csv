@@ -7,14 +7,14 @@ dead470.block.doom_boss,"ボスと精鋭には効かない（死者の王を使�
 dead470.soul.line,"魂: {n}（次の段階まで {m}）",Souls: {n} ({m} to the next tier)
 dead470.soul.line_max,"魂: {n}（段階はいちばん上）",Souls: {n} (top tier)
 dead470.soul.tier_row,"{step}: {text}",{step}: {text}
-dead470.soul.none,"段階なし（魂 15 で 1段目）",No tier (tier 1 at 15 Souls)
-dead470.tier.15,"骸骨全員の最大 HP ＋5",All Skeletons' max HP +5
+dead470.soul.none,"段階なし（魂 10 で 1段目）",No tier (tier 1 at 10 Souls)
+dead470.tier.15,"骸骨全員の最大 HP ＋8",All Skeletons' max HP +8
 dead470.tier.30,"札の強さが ★3 になる。必殺技が段階 1 になる",Card strength becomes ★3. Technique becomes tier 1
 dead470.tier.45,"起こす骸骨の★ ＋1（★5 まで）",★ of raised Skeletons +1 (up to ★5)
 dead470.tier.60,"札の強さが ★4 になる。必殺技が段階 2 になる",Card strength becomes ★4. Technique becomes tier 2
-dead470.tier.75,"ネクロマンサーの最大 HP ＋10、戦闘の始めに骸骨全員の筋力 ＋3",Necromancer's max HP +10; all Skeletons get Strength +3 at the start of battle
+dead470.tier.75,"ネクロマンサーの最大 HP ＋15、戦闘の始めに骸骨全員の筋力 ＋4",Necromancer's max HP +15; all Skeletons get Strength +4 at the start of battle
 dead470.tier.90,"札の強さが ★5 になる。必殺技が段階 3 になる",Card strength becomes ★5. Technique becomes tier 3
-dead470.tier.105,"骸骨を崩すたびに、ネクロマンサーにブロック 8、魂 ＋1","Each time a Skeleton crumbles, the Necromancer gets 8 Block and Souls +1"
+dead470.tier.105,"骸骨を崩すたびに、ネクロマンサーにブロック 12、魂 ＋1","Each time a Skeleton crumbles, the Necromancer gets 12 Block and Souls +1"
 dead470.tier.120,"骸骨を崩す札を、1ターンに 1回だけ、骸骨を崩さずに使える","Once per turn, a card that crumbles a Skeleton can be played without crumbling one"
 dead470.tech_now,"必殺技 {name}（段階 {lv}）: {text}",Technique {name} (tier {lv}): {text}
 dead470.tech.necro_dark_pact.lv0,"骸骨を崩すたびに 1枚引く",Draw 1 each time a Skeleton crumbles
@@ -56,7 +56,7 @@ dead470.log.end_gain,"戦闘が終わった: 魂 ＋{n}（{total}）",Battle ove
 dead470.log.bone_strength,"魂 {step}: 骸骨全員の筋力 ＋{n}",{step} Souls: all Skeletons' Strength +{n}
 dead470.calc.king,"死者の王",King of the Dead
 dead470.glossary.soul.name,"魂",Souls
-dead470.glossary.soul.text,"戦闘で誰かが倒れるたびに増える。ふつうの敵と味方は 1、精鋭は 3、ボスは 5。挑戦のあいだ残る。15 ごとにネクロマンサーが強くなり、魂 30・60・90 で札が ★3・★4・★5 の強さになる（段階は 120 まで）。札や野営で使うと減り、強さも下がる。","Increase each time someone falls in battle. Ordinary enemies and allies 1, Elites 3, Bosses 5. They last for the run. Every 15 makes the Necromancer stronger; at 30, 60, 90 Souls, cards reach ★3, ★4, ★5 strength (tiers go up to 120). Spending them on cards or at camp lowers the count, and the strength with it."
+dead470.glossary.soul.text,"戦闘で誰かが倒れるたびに増える。ふつうの敵と味方は 1、精鋭は 3、ボスは 5。挑戦のあいだ残る。10 ごとにネクロマンサーが強くなり、魂 20・40・60 で札が ★3・★4・★5 の強さになる（段階は 80 まで）。札や野営で使うと減り、強さも下がる。","Increase each time someone falls in battle. Ordinary enemies and allies 1, Elites 3, Bosses 5. They last for the run. Every 10 makes the Necromancer stronger; at 20, 40, 60 Souls, cards reach ★3, ★4, ★5 strength (tiers go up to 80). Spending them on cards or at camp lowers the count, and the strength with it."
 dead470.camp.button,"魂 {n}",Souls {n}
 dead470.camp.button_tip,"魂を使う（骸骨の HP を戻す・カードを強くする・★を上げる）","Spend Souls (restore Skeleton HP, improve cards, raise ★)"
 dead470.camp.title,"魂を使う",Spend Souls
@@ -117,10 +117,10 @@ card.necro_hades_gate.extra,"魂を10使う。この戦闘で崩れた骸骨を�
 card.necro_undying.name,"不死の契り",Undying Pact
 card.necro_undying.extra,"魂を5使う。この戦闘で1回だけ、倒れるダメージを受けたら、HPが最大HPの半分まで戻る","Spend 5 Souls. Once this battle, when you take damage that would fell you, HP returns to half of max HP"
 card.tech_necro_dark_pact_3.name,"冥い契り",Dark Pact
-card.tech_necro_dark_pact_3.extra,"骸骨を崩すたびに1枚引く。魂30・60・90で強くなる","Draw 1 each time a Skeleton crumbles. Grows stronger at 30, 60, 90 Souls"
+card.tech_necro_dark_pact_3.extra,"骸骨を崩すたびに1枚引く。魂20・40・60で強くなる","Draw 1 each time a Skeleton crumbles. Grows stronger at 20, 40, 60 Souls"
 card.tech_necro_grudge_3.name,"死者の怨み",Grudge of the Dead
-card.tech_necro_grudge_3.extra,"骸骨を崩すたびに、敵全員に脆弱を1付与。魂30・60・90で強くなる","Each time a Skeleton crumbles, apply Vulnerable 1 to all enemies. Grows stronger at 30, 60, 90 Souls"
+card.tech_necro_grudge_3.extra,"骸骨を崩すたびに、敵全員に脆弱を1付与。魂20・40・60で強くなる","Each time a Skeleton crumbles, apply Vulnerable 1 to all enemies. Grows stronger at 20, 40, 60 Souls"
 card.tech_necro_soul_eater_3.name,"魂を喰らう",Soul Eater
-card.tech_necro_soul_eater_3.extra,"戦闘に勝つたびに魂＋2。魂30・60・90で強くなる","Souls +2 for each battle won. Grows stronger at 30, 60, 90 Souls"
+card.tech_necro_soul_eater_3.extra,"戦闘に勝つたびに魂＋2。魂20・40・60で強くなる","Souls +2 for each battle won. Grows stronger at 20, 40, 60 Souls"
 dead470.rule.bone_cost_short,"骸骨を 1体崩す",Crumble 1 Skeleton
 dead470.fx.spend,"魂 −{n}",Souls −{n}

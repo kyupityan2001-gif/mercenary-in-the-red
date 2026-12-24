@@ -8,7 +8,7 @@ special.block.change,특수 계통인 자는 길을 바꿀 수 없다
 codex.special.line_note,"출신이 정한 자만 되는 계통(죽은 자의 용병단의 네크로맨서＝사령술의 길, 용의 알을 나르는 용병단의 새끼 용＝용의 길). 고용할 수 없고, 주점에 나오지 않으며, 전직도 할 수 없다."
 codex.special.path_about,{summary}\n\n직종\n{jobs}
 codex.special.necro_rules,규칙
-codex.special.necro_note,"약함: 최대 HP 70%·타고난 장갑 0. 쓰러지면 도전이 끝난다.\n★2에서 항상 사령술의 길이 된다. 활 카드·활 기술은 갖지 않는다.\n전투에서 누군가 쓰러질 때마다 영혼이 모이며, 15마다 강해진다(영혼 30·60·90에서 카드가 ★3·★4·★5의 강함으로. 쓰면 줄어든다)."
+codex.special.necro_note,"약함: 최대 HP 70%·타고난 장갑 0. 쓰러지면 도전이 끝난다.\n★2에서 항상 사령술의 길이 된다. 활 카드·활 기술은 갖지 않는다.\n전투에서 누군가 쓰러질 때마다 영혼이 모이며, 10마다 강해진다(영혼 20·40·60에서 카드가 ★3·★4·★5의 강함으로. 쓰면 줄어든다)."
 codex.special.own_cards,처음 가진 카드
 codex.special.dragon_rules,규칙
 codex.special.dragon_note,"승진하지 않고 먹고 자란다(★1부터 ★5까지 1씩. ★3에서 젊은 용, ★5에서 용이 된다). 일당 0. 부화 전에 준 물건으로 용의 종류가 정해진다."
@@ -77,4 +77,4 @@ merc_flavor.texts.drj_wyvern.1,어미 용의 얼굴을 점점 닮아 간다.
 merc_flavor.texts.drj_wyvern.2,알을 나르던 날을 기억하는지도 모른다. 용병단 사람들 앞에서만 고개를 낮춘다.
 egg.grew_star,{name}이(가) ★{tier}이(가) 되었다.
 codex.special.line_summary,출신이 정한 자만의 계통. 고용할 수 없다.
-codex.special.technique_detail,"{summary}\n★3이 될 때 3개 중 1개를 골라 익히고, 영혼 30·60·90에서 강해진다."
+codex.special.technique_detail,"{summary}\n★3이 될 때 3개 중 1개를 골라 익히고, 영혼 20·40·60에서 강해진다."

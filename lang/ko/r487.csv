@@ -157,7 +157,7 @@ r4877.log.hunger,영혼의 굶주림: 숨통을 끊었다
 r4877.log.rush,제물의 고양: {name}에게 방어도 {n}
 r4877.log.bond,뼈의 유대: {name}이(가) 무너져 다른 해골 전원에게 방어도 {n}
 card.necro_soul_torrent.name,영혼의 분류
-card.necro_soul_torrent.extra,"영혼을 5 쓰고 에너지 ＋2, 2장 뽑는다(1전투에 1회까지). 영혼 30이면 2회, 60이면 쓰는 영혼 4, 90이면 ＋3"
+card.necro_soul_torrent.extra,"영혼을 5 쓰고 에너지 ＋2, 2장 뽑는다(1전투에 1회까지). 영혼 20이면 2회, 40이면 쓰는 영혼 4, 60이면 ＋3"
 r488.block.torrent,이번 전투에서는 더 쓸 수 없다({n}회까지)
 r488.log.torrent,"{card}: 에너지 ＋{n}, 2장 뽑았다"
 r488.cant_forge,이 해골은 더 이상 단련할 수 없다(★5·흑골 기사·뼈 거인)

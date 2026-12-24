@@ -7,14 +7,14 @@ dead470.block.doom_boss,对首领和精英无效（使用死者之王则有效�
 dead470.soul.line,灵魂: {n}（距下一阶段 {m}）
 dead470.soul.line_max,灵魂: {n}（已是最高阶段）
 dead470.soul.tier_row,{step}: {text}
-dead470.soul.none,无阶段（灵魂 15 为第 1阶段）
-dead470.tier.15,骷髅全员最大 HP ＋5
+dead470.soul.none,无阶段（灵魂 10 为第 1阶段）
+dead470.tier.15,骷髅全员最大 HP ＋8
 dead470.tier.30,牌的强度变为 ★3。技巧变为阶段 1
 dead470.tier.45,唤起的骷髅★ ＋1（到 ★5）
 dead470.tier.60,牌的强度变为 ★4。技巧变为阶段 2
-dead470.tier.75,死灵法师最大 HP ＋10，战斗开始时骷髅全员力量 ＋3
+dead470.tier.75,死灵法师最大 HP ＋15，战斗开始时骷髅全员力量 ＋4
 dead470.tier.90,牌的强度变为 ★5。技巧变为阶段 3
-dead470.tier.105,每次让骷髅崩塌，死灵法师获得格挡 8，灵魂 ＋1
+dead470.tier.105,每次让骷髅崩塌，死灵法师获得格挡 12，灵魂 ＋1
 dead470.tier.120,让骷髅崩塌的牌，每回合仅 1次，可以不让骷髅崩塌而使用
 dead470.tech_now,技巧 {name}（阶段 {lv}）: {text}
 dead470.tech.necro_dark_pact.lv0,每次让骷髅崩塌抽 1张
@@ -56,7 +56,7 @@ dead470.log.end_gain,战斗结束: 灵魂 ＋{n}（{total}）
 dead470.log.bone_strength,灵魂 {step}: 骷髅全员力量 ＋{n}
 dead470.calc.king,死者之王
 dead470.glossary.soul.name,灵魂
-dead470.glossary.soul.text,战斗中每有人倒下就会增加。普通敌人和同伴为 1，精英为 3，首领为 5。挑战期间保留。每 15 死灵法师变强，灵魂 30・60・90 时牌变为 ★3・★4・★5 的强度（阶段到 120）。用牌或在野营使用会减少，强度也会下降。
+dead470.glossary.soul.text,战斗中每有人倒下就会增加。普通敌人和同伴为 1，精英为 3，首领为 5。挑战期间保留。每 10 死灵法师变强，灵魂 20・40・60 时牌变为 ★3・★4・★5 的强度（阶段到 80）。用牌或在野营使用会减少，强度也会下降。
 dead470.camp.button,灵魂 {n}
 dead470.camp.button_tip,使用灵魂（恢复骷髅 HP・强化卡牌・提升★）
 dead470.camp.title,使用灵魂
@@ -117,10 +117,10 @@ card.necro_hades_gate.extra,使用10灵魂。把本场战斗中崩塌的骷髅�
 card.necro_undying.name,不死之契
 card.necro_undying.extra,使用5灵魂。本场战斗仅1次，受到致命伤害时，HP恢复到最大HP的一半
 card.tech_necro_dark_pact_3.name,冥契
-card.tech_necro_dark_pact_3.extra,每次让骷髅崩塌抽1张。灵魂30・60・90时变强
+card.tech_necro_dark_pact_3.extra,每次让骷髅崩塌抽1张。灵魂20・40・60时变强
 card.tech_necro_grudge_3.name,死者之怨
-card.tech_necro_grudge_3.extra,每次让骷髅崩塌，对敌人全员施加易伤1。灵魂30・60・90时变强
+card.tech_necro_grudge_3.extra,每次让骷髅崩塌，对敌人全员施加易伤1。灵魂20・40・60时变强
 card.tech_necro_soul_eater_3.name,噬魂
-card.tech_necro_soul_eater_3.extra,每赢得一场战斗灵魂＋2。灵魂30・60・90时变强
+card.tech_necro_soul_eater_3.extra,每赢得一场战斗灵魂＋2。灵魂20・40・60时变强
 dead470.rule.bone_cost_short,让 1个骷髅崩塌
 dead470.fx.spend,灵魂 −{n}
