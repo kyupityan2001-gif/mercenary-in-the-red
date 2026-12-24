@@ -661,10 +661,10 @@ const KNIGHT_CARDS:= ["necro_knight_shield", "necro_knight_charge", "necro_knigh
 
 const GIANT_LINE:= "槍"
 const GIANT_MAX:= 4
-# 骨の巨人（T2.2で強く）：魂が安く、攻撃がよく飛び散り、縫い合わせた骨の HP が 1.3倍になる
+# 骨の巨人（T2.2で強く）：魂が安く、攻撃がよく飛び散る（縫い合わせた骨の HP はそのまま足す）
 const GIANT_COSTS:= [8, 12, 16, 20]
 const GIANT_SPLASH:= [40, 50, 60, 75]
-const GIANT_HP_PERCENT:= 130
+const GIANT_HP_PERCENT:= 100
 const GIANT_CARDS:= [4, 5, 6, 7]
 const GIANT_REACH:= 2
 
@@ -868,7 +868,7 @@ static func stitch(materials: Array, picked: Array, party: Array = Battle.party)
 	var hp_sum:= 0
 	for bone in materials:
 		top = maxi(top, bone.tier)
-		# 縫い合わせた骨は、HP が 1.3倍になって巨人に入る
+		# 縫い合わせた骨の HP は、そのまま巨人に入る（GIANT_HP_PERCENT）
 		var bone_max: int = bone.max_hp - int(bone.history.get("soul_hp", 0)) - int(bone.history.get("lord_hp", 0))
 		var bone_hp: int = mini(bone.hp, bone_max)
 		max_sum += bone_max * GIANT_HP_PERCENT / 100
