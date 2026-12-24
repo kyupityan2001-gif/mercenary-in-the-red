@@ -600,6 +600,9 @@ func tier_capped() -> bool:
 
 
 func merit_goal() -> int:
+	# 育たない者（骸骨など）は、戦功の目標を出さない
+	if not merit_useful():
+		return 0
 	if merit_needed() > 0:
 		return merit_needed()
 	return drill_merit() if drilling() else 0

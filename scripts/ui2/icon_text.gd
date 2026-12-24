@@ -76,7 +76,7 @@ static func _learn_merc(merc: Merc) -> void:
 	var name:= MercTypes.shown_name(merc.display_name)
 	if name == "":
 		return
-	_mercs[name] = { "icon": MercTypes.image_path(merc.type_id, merc.look), "hint": "%s　%s %s" % [name, merc.job_name, "★".repeat(merc.tier)] }
+	_mercs[name] = { "icon": merc._image_file(), "hint": "%s　%s %s" % [name, merc.job_name, "★".repeat(merc.tier)] }
 
 
 static func _with_mercs(text: String, size: int) -> String:

@@ -909,7 +909,7 @@ func _build_party(view: Vector2) -> void:
 					glow.draw_circle(Vector2.ZERO, r, Color(1, 0.8, 0.3, 0.07 + k * 0.02))
 				glow.draw_set_transform(Vector2.ZERO, 0, Vector2.ONE))
 		var art:= TextureRect.new()
-		art.texture = load(MercTypes.image_path(merc.type_id, merc.look))
+		art.texture = load(merc._image_file())
 		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1013,7 +1013,7 @@ func _lift(merc: Merc, at: Vector2) -> void:
 		lifted.z_index = 50
 		lifted.size = Vector2(150, 150)
 		var art:= TextureRect.new()
-		art.texture = load(MercTypes.image_path(merc.type_id, merc.look))
+		art.texture = load(merc._image_file())
 		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1464,7 +1464,7 @@ func _build_gear_party(view: Vector2) -> void:
 		var left: float = cx - block_w / 2.0
 		var pic_w: float = 56.0 if small else 70.0
 		var art:= TextureRect.new()
-		art.texture = load(MercTypes.image_path(merc.type_id, merc.look))
+		art.texture = load(merc._image_file())
 		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2155,7 +2155,7 @@ func _build_attach(view: Vector2) -> void:
 		var merc: Merc = party[r]
 		var y:= area_top + r * row_h
 		var art:= TextureRect.new()
-		art.texture = load(MercTypes.image_path(merc.type_id, merc.look))
+		art.texture = load(merc._image_file())
 		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
