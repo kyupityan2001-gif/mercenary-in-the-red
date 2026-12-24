@@ -735,3 +735,4 @@ setup.leave.title,选择留下的1人
 setup.leave.note,在此难度下，出发时最多只能带{n}人。请选择留下的1人。
 setup.leave.pick,留下
 map_screen.elder_intro,喂，我是老手。／骷髅越多，敌人越强。先从一个骷髅的仗打起。／有不懂的，我什么都教你。
+quest.penalty.effect,（{text}）

@@ -629,6 +629,7 @@ quest.penalty.raid,"その町は使えなくなり、そのあと 2つの町で�
 quest.penalty.witness,"町に 2回着くまで、戦闘に追っ手の精鋭が加わる","Until you reach 2 more towns, pursuing Elites join your battles"
 quest.penalty.well,"全員の持ち札に「悪夢」","""Nightmare"" in everyone's cards"
 quest.penalty.grave,"祟りの備品「死者の囁き」","Curse Supply ""Whispers of the Dead"""
+quest.penalty.effect,"（{text}）"," ({text})"
 quest.rule.bounty,"その戦闘の敵 1体が、名前の付いた精鋭（冠「賞金首の」）になる。倒せば賞金。","One enemy in that battle becomes a named Elite (Crown ""Bounty""). Kill it for the bounty."
 quest.rule.capture,"人間のお尋ね者を、降参させて捕虜（身代金）にすると、次の町で引き渡して報酬。倒してしまうと、その場で半額。","Make a human Wanted man surrender and take him Captive (Ransom), then hand him over at the next town for the reward. Kill him and you get half on the spot."
 quest.rule.escort,"次の戦闘 1回、依頼人（HP {hp}。戦えない）が隊列のいちばん後ろに加わる。勝って依頼人が生きていれば成功。","For the next battle, the client (HP {hp}; can't fight) joins at the rear of the formation. Win with the client alive to succeed."

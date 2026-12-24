@@ -1718,7 +1718,8 @@ static func penalty_text(kind: String) -> String:
 		WELL:
 			return L.t("quest.penalty.well")
 		GRAVE:
-			return L.t("quest.penalty.grave")
+			# 祟りの備品は、受ける前に効果も分かるように
+			return L.t("quest.penalty.grave") + L.t("quest.penalty.effect", { "text": Supplies.text_of(WHISPER) })
 	return ""
 
 
