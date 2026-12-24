@@ -100,7 +100,7 @@ static func open(host: Control, hover_sound: AudioStreamPlayer, on_close: Callab
 			ui_note.visible = true)
 
 	# 右上：言語。上に小さく「言語 / Language」、下に大きく言語の名前を並べ、選んでいる方を金字＋金の下線
-	if not from_title and L.english_enabled():
+	if L.english_enabled():
 		var lang_row:= HBoxContainer.new()
 		lang_row.name = "LanguageRow"
 		lang_row.add_theme_constant_override("separation", 26)
@@ -427,6 +427,15 @@ static func _add_exits(foot: HBoxContainer, overlay: Control, host: Control, hov
 	var host_path:= _script_path(host)
 	var in_run: bool = not host_path.ends_with("title.gd")
 	if not in_run:
+		# スタート画面：記録をすべて消す（3度押しで確かめる。中身はスタート画面の処理）
+		if host.has_method("_on_erase_pressed"):
+			var erase:= _link(L.t("ui.options.erase"), 19, RED, hover)
+			_box(erase)
+			erase.name = "EraseRecords"
+			erase.pressed.connect(func():
+				host._on_erase_pressed()
+				erase.text = String(host.erase_button.text))
+			foot.add_child(erase)
 		return
 	var to_title:= _link(L.t("ui.options.to_title_short"), 19, DIM, hover)
 	_box(to_title)

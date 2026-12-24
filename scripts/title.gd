@@ -249,6 +249,14 @@ func _on_base_pressed() -> void:
 
 
 func _on_options_pressed() -> void:
+	# スタート画面のオプションも、新しい画面のオプション（OptionsScreen）を開く
+	erase_confirmed = false
+	erase_presses = 0
+	erase_button.text = L.t("ui.options.erase")
+	open_more_options()
+
+
+func _open_old_options() -> void:
 	erase_confirmed = false
 	erase_presses = 0
 	erase_button.text = L.t("ui.options.erase")

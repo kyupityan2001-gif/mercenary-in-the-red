@@ -637,6 +637,11 @@ static func _switch_language(overlay: Control, host: Control, code: String, on_c
 	L.set_lang(code, tree)
 	Settings.save()
 	var script_path: String = String(host.get_script().resource_path) if host.get_script() != null else ""
+	# スタート画面：文字を全部入れ替えるため、開き直してからオプションをもう一度開く
+	if host == tree.current_scene and script_path.ends_with("title.gd"):
+		host.get_script().reopen_options = true
+		tree.reload_current_scene()
+		return
 	if host == tree.current_scene and (script_path.ends_with("camp.gd") or script_path.ends_with("map_screen.gd")):
 		tree.reload_current_scene()
 		await tree.process_frame
