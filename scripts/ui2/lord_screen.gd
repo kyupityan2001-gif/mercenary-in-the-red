@@ -104,7 +104,15 @@ func _top_bar() -> void:
 	UI2.add(self, title, 32, 6, 400, 40)
 	UI2.add(self, UI2.label(sub, 14, UI2.CREAM_DIM), 32 + title.get_minimum_size().x + 28, 10, 500, 32)
 	if not spoils:
-		UI2.add(self, UI2.label(L.t("ui2.lord.gold", { "n": Run.gold }), 17, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT), 840, 8, 340, 36)
+		UI2.add(self, UI2.label(L.t("ui2.lord.gold", { "n": Run.gold }), 17, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT), 680, 8, 340, 36)
+	# デッキを見る（選ぶ前に、今の札を確かめられるように）
+	var deck:= UI2.button(L.t("header.deck"), "dark", 17)
+	deck.name = "LordDeck"
+	deck.icon = Icons.texture("deck")
+	deck.expand_icon = false
+	deck.add_theme_constant_override("icon_max_width", 26)
+	deck.pressed.connect(func(): DeckView.open(self, null))
+	UI2.add(self, deck, 1280 - 16 - OptionsMenu.OPEN_SIZE - 150, 14, 150, 52)
 	# 右上の歯車（オプション）
 	var cog:= OptionsMenu.make_open_button(null)
 	cog.name = "OptionsButton"
