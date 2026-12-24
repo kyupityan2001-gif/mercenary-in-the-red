@@ -16,7 +16,7 @@ fame_corner.sep,｜
 fame_corner.stock,酒馆的钱 {stock}
 fame_corner.tip.next,距下一个名声段还差 {left}点: {what}
 fame_corner.tip.all,名声段已全部开放
-fame_corner.tip.stock,酒馆的钱用于挖掘遗迹・开放出身（在斗技场增加）
+fame_corner.tip.stock,酒馆的钱用于挖掘遗迹・开放出身（远征归来时和斗技场中增加）
 fame_corner.tip.press,点名声打开团的记录，点酒馆的钱打开发掘场
 records_screen.back_setup,◀ 返回准备
 run_end.origin_visit,新的人来到了佣兵团

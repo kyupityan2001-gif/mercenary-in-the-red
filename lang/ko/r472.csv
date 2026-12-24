@@ -16,7 +16,7 @@ fame_corner.fame,명성 {fame}({word} 용병단)
 fame_corner.stock,주점의 돈 {stock}
 fame_corner.tip.next,다음 명성 단계까지 앞으로 {left}점: {what}
 fame_corner.tip.all,명성 단계는 모두 열렸다
-fame_corner.tip.stock,주점의 돈은 유적 발굴·출신 개방에 지불한다(투기장에서 늘어난다)
+fame_corner.tip.stock,주점의 돈은 유적 발굴·출신 개방에 지불한다(원정에서 돌아올 때와 투기장에서 늘어난다)
 fame_corner.tip.press,명성을 누르면 단의 기록, 주점의 돈을 누르면 발굴장을 연다
 records_screen.back_setup,◀ 준비로
 run_end.origin_visit,용병단에 새로운 자들이 찾아왔다

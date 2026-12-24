@@ -16,7 +16,7 @@ fame_corner.sep,"｜",|
 fame_corner.stock,"酒場の金 {stock}","Tavern gold {stock}"
 fame_corner.tip.next,"次の名声の段まで あと {left}点: {what}",{left} pts to the next Renown level: {what}
 fame_corner.tip.all,"名声の段はすべて開いた",All Renown levels unlocked
-fame_corner.tip.stock,"酒場の金は、遺跡を掘る・出自を開くのに払う（闘技場で増える）","Tavern gold is paid to dig the ruins and unlock Origins (earned in the Arena)"
+fame_corner.tip.stock,"酒場の金は、遺跡を掘る・出自を開くのに払う（遠征から戻ったときと、闘技場で増える）","Tavern gold is paid to dig the ruins and unlock Origins (earned from expeditions and the Arena)"
 fame_corner.tip.press,"名声を押すと団の記録、酒場の金を押すと発掘場を開く","Press Renown for the Company Records, Tavern gold for the Dig Site"
 records_screen.back_setup,"◀ 準備へ",◀ To Preparation
 run_end.origin_visit,"傭兵団に、新しい者たちが訪れた",New people have come to visit the Company
