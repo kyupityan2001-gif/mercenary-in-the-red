@@ -689,6 +689,9 @@ static func tag(id: String) -> String:
 
 static func after_fit(merc: Merc, card_path: String, id: String) -> void:
 	if id == "keepsake_cord" and merc != null and merc.cards.has(card_path):
+		# 写しは、仕込みが無いだけで同じカード：元のカードが【天賦】なら、写しも【天賦】
+		if merc.innate_cards.count(card_path) > 0:
+			merc.innate_cards.append(card_path)
 		# 写しは「覚えたカード」として残す。持ち札を作り直したとき（出来事でカードを覚えたときなど）に消えないように
 		var card_id:= card_path.get_file().get_basename()
 		if Paths.card_path(card_id) == card_path:
