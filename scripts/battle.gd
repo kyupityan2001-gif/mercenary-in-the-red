@@ -7923,6 +7923,30 @@ func _swap_enemy_back(enemy: Enemy) -> bool:
 	return _swap_enemy_forward(living[at + 1])
 
 
+# 敵の並び（生きている敵）を、前後まるごと逆にする。動かせない敵がいれば何もしない
+func _reverse_enemy_line() -> bool:
+	var line:= _living_enemies()
+	if line.size() < 2 or line.any(func(one): return one.immovable()):
+		return false
+	var spots: Array = line.map(func(one): return enemies.find(one))
+	var old_x:= []
+	for view in enemy_views:
+		old_x.append(view.global_position.x)
+	var moved_views:= enemy_views.duplicate()
+	var views: Array = spots.map(func(i): return enemy_views[i])
+	for k in spots.size():
+		enemies[spots[k]] = line[line.size() - 1 - k]
+		enemy_views[spots[k]] = views[views.size() - 1 - k]
+	for one in line:
+		_note_moved(one)
+	_trap_sync()
+	for i in enemy_views.size():
+		enemy_row.move_child(enemy_views[i], i)
+	if Effects.enabled:
+		_animate_swap.call_deferred(moved_views, old_x)
+	return true
+
+
 func _swap_enemy_forward(enemy: Enemy) -> bool:
 	var living:= _line_enemies()
 	var at:= living.find(enemy)
@@ -25695,7 +25719,13 @@ func _path_follow_hits(card: CardData, user: Merc, reach: int, results: Array, d
 
 	if card.charge_swap_at > 0 and _path_charge_steps(user) >= card.charge_swap_at:
 		var living:= _living_enemies()
-		if living.size() >= 2:
+		# 書いてあるとおり、敵の並びを前後まるごと逆にする（動かせない敵がいるときは、前と後ろの2体だけ入れ替える）
+		if living.size() >= 2 and _reverse_enemy_line():
+			for one in living:
+				if _view_of(one) not in debuffed:
+					debuffed.append(_view_of(one))
+			_log(L.t("pr.log.split_line", { "a": living[0].display_name, "b": living[-1].display_name }))
+		elif living.size() >= 2:
 			var front: Enemy = living[0]
 			var rear: Enemy = living[-1]
 			if _move_enemy(rear, true, false):
