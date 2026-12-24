@@ -229,13 +229,11 @@ static func auto_pick() -> void:
 
 
 
-# 剣をどうするかを聞く：2枚目の地図で1度。それとは別に、魔剣（最後の段）まで育ったときにも1度（壊すか受け入れるか）
+# 剣をどうするかを聞くのは、魔剣（最後の段）まで育ったときの1度だけ（壊すか受け入れるか）。2枚目の地図では聞かない
 static func fate_due() -> bool:
 	if not active() or owner() == null or Run.blade.get("fate", "") in [FATE_BREAK, FATE_SEAL]:
 		return false
-	if at_top() and not Run.blade.get("asked_top", false):
-		return true
-	return Run.act == 2 and not Run.blade.get("asked", false)
+	return at_top() and not Run.blade.get("asked_top", false)
 
 
 static func at_top() -> bool:
