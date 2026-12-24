@@ -1,8 +1,8 @@
 key,ko
 records_screen.tab.dig,발굴
 records_screen.tab.old_story,옛 나라의 이야기
-ruins.stock,명성 비축 {stock}
-ruins.stock_note,대를 보낼 때는 비축만 지불한다.
+ruins.stock,주점의 돈 {stock}
+ruins.stock_note,대를 보낼 때는 주점의 돈을 지불한다.
 ruins.sites_head,유적　발굴 수 {n} / {all}
 ruins.site_line,{site}　{n} / {all}
 ruins.site_line_party,{site}　{n} / {all}　(대)
@@ -14,10 +14,10 @@ ruins.locked_note,아직 열리지 않은 유적. {need}
 ruins.layer,제{n}층
 ruins.layer.done,발굴함: {name}
 ruins.layer.digging,대가 파고 있다(다음 도전이 끝날 때)
-ruins.layer.send,대를 보낸다　비축 {cost}
+ruins.layer.send,대를 보낸다　{cost}금
 ruins.layer.deep,아직 깊다
 ruins.layer.busy,"대는 ""{site}""을(를) 파고 있다"
-ruins.layer.short,비축이 모자라다({cost} 필요)
+ruins.layer.short,주점의 돈이 부족하다({cost} 필요)
 ruins.layer.all_done,이 유적은 다 팠다.
 ruins.frags_head,파낸 단편
 ruins.frag_unknown,?

@@ -1749,8 +1749,7 @@ static func buy_origin(id: String) -> Array:
 	if buy_origin_block(id) != "":
 		return []
 	var lines_before: Array = NEW_LINES.filter(func(line): return line_open(line))
-	var dig:= Ruins.state()
-	dig["stock"] = Ruins.stock() - Origins.price(id)
+	Ruins.spend(Origins.price(id))
 	if not data.get("bought_origins") is Array:
 		data["bought_origins"] = []
 	data["bought_origins"].append(id)
@@ -2298,7 +2297,6 @@ static func add_fame(parts: Array) -> PackedStringArray:
 
 	var after: int = before + total
 
-	Ruins.add_stock(total)
 	var capped: bool = after > Renown.CAP
 	if capped:
 		after = maxi(before, Renown.CAP)

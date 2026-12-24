@@ -18,7 +18,7 @@ const SITES:= [
 	{ "id": "port", "count": 4, "need": "sea" },
 ]
 
-const COSTS:= [30, 50, 80, 110, 150]
+const COSTS:= [100, 150, 250, 350, 450]
 
 const PAPERS:= [Color("#d9cfb8"), Color("#d8bf8e"), Color("#b9b49a"), Color("#d6a184"), Color("#e2c46e"), Color("#aab6bf"), Color("#9fc0b0")]
 const MURAL:= "res://images/ruins/mural.png"
@@ -74,14 +74,17 @@ static func total() -> int:
 	return sum
 
 
+# 出自を開く・遺跡を掘るのに払う金。名声の蓄えはなくし、酒場の金（遠征をまたいで残る金）から払う
 static func stock() -> int:
-	return int(state().get("stock", 0))
+	return BetData.wallet()
 
 
-static func add_stock(points: int) -> void:
-	if points <= 0:
-		return
-	state()["stock"] = stock() + points
+static func spend(n: int) -> void:
+	RecruitData.pay(n)
+
+
+static func add_stock(_points: int) -> void:
+	pass
 
 
 static func dug(id: String) -> int:
@@ -139,7 +142,7 @@ static func send(id: String) -> bool:
 	if send_block(id) != "":
 		return false
 	var dig:= state()
-	dig["stock"] = stock() - next_cost(id)
+	spend(next_cost(id))
 	dig["party"] = id
 	Records.save_records()
 	return true

@@ -1,23 +1,23 @@
 key,ja,en
-origin.buy_or,"または、蓄え {n} を払う",Or pay {n} stock
-records.cause.bought,"名声の蓄え {n} を払った",Paid {n} Renown stock
+origin.buy_or,"または、酒場の金 {n} を払う","Or pay {n} tavern gold"
+records.cause.bought,"酒場の金 {n} を払った","Paid {n} tavern gold"
 records.cause.loosened,"開く条件を満たした",Met the unlock condition
-setup.buy.button,"蓄え {n}で開く",Unlock for {n} stock
-setup.buy.short,"蓄え {n}\nあと {left}",Stock {n}\n{left} short
-setup.buy.tip,"名声の蓄え {n} を払って開く（今の蓄え {stock}）。払っても名声の合計は減らない",Pay {n} Renown stock to unlock (current stock {stock}). Paying doesn't lower your total Renown
-setup.buy.short_tip,"名声の蓄え {n} で開ける。蓄えが あと {left} 足りない（今の蓄え {stock}）",Unlockable for {n} Renown stock. You're {left} short (current stock {stock})
+setup.buy.button,"{n}金で開く","Unlock for {n}g"
+setup.buy.short,"{n}金\nあと {left}","{n}g\n{left} short"
+setup.buy.tip,"酒場の金 {n} を払って開く（今の酒場の金 {stock}）","Pay {n} tavern gold to unlock (current {stock})"
+setup.buy.short_tip,"酒場の金 {n} で開ける。あと {left} 足りない（今の酒場の金 {stock}）","Unlockable for {n} tavern gold. You're {left} short (current {stock})"
 setup.buy.title,"出自を開く",Unlock Origin
-setup.buy.confirm,"蓄え {n} を払って『{name}』を開く？\n残りの蓄え {left}","Pay {n} stock to unlock ""{name}""?\nStock left: {left}"
+setup.buy.confirm,"酒場の金 {n} を払って『{name}』を開く？\n残りの酒場の金 {left}","Pay {n} tavern gold to unlock ""{name}""?\nTavern gold left: {left}"
 setup.buy.line_note,"「{line}」の兵種も一緒に開き、雇えるようになる。","The ""{line}"" troop type also unlocks and can be hired."
 setup.buy.yes,"払って開く",Pay and Unlock
 setup.buy.no,"やめる",Cancel
 fame_corner.fame,"名声 {fame}（{word}団）",Renown {fame} ({word} Company)
 fame_corner.sep,"｜",|
-fame_corner.stock,"蓄え {stock}",Stock {stock}
+fame_corner.stock,"酒場の金 {stock}","Tavern gold {stock}"
 fame_corner.tip.next,"次の名声の段まで あと {left}点: {what}",{left} pts to the next Renown level: {what}
 fame_corner.tip.all,"名声の段はすべて開いた",All Renown levels unlocked
-fame_corner.tip.stock,"蓄えは、遺跡を掘る・出自を開くのに払う。払っても名声の合計は減らない",Stock is paid to dig the ruins and unlock Origins. Paying doesn't lower your total Renown
-fame_corner.tip.press,"名声を押すと団の記録、蓄えを押すと発掘場を開く","Press Renown for the Company Records, Stock for the Dig Site"
+fame_corner.tip.stock,"酒場の金は、遺跡を掘る・出自を開くのに払う（闘技場で増える）","Tavern gold is paid to dig the ruins and unlock Origins (earned in the Arena)"
+fame_corner.tip.press,"名声を押すと団の記録、酒場の金を押すと発掘場を開く","Press Renown for the Company Records, Tavern gold for the Dig Site"
 records_screen.back_setup,"◀ 準備へ",◀ To Preparation
 run_end.origin_visit,"傭兵団に、新しい者たちが訪れた",New people have come to visit the Company
 run_end.origin_supply,"出自の品: {name}",Origin item: {name}

@@ -1,23 +1,23 @@
 key,zh
-origin.buy_or,或者，支付积蓄 {n}
-records.cause.bought,支付了名声积蓄 {n}
+origin.buy_or,或者，支付酒馆的钱 {n}
+records.cause.bought,支付了酒馆的钱 {n}
 records.cause.loosened,满足了开放条件
-setup.buy.button,用积蓄 {n}开放
-setup.buy.short,积蓄 {n}\n还差 {left}
-setup.buy.tip,支付名声积蓄 {n} 开放（当前积蓄 {stock}）。支付后名声合计不减少
-setup.buy.short_tip,可用名声积蓄 {n} 开放。积蓄还差 {left}（当前积蓄 {stock}）
+setup.buy.button,{n}金开放
+setup.buy.short,{n}金\n还差 {left}
+setup.buy.tip,支付酒馆的钱 {n} 开放（现在 {stock}）
+setup.buy.short_tip,可用酒馆的钱 {n} 开放。还差 {left}（现在 {stock}）
 setup.buy.title,开放出身
-setup.buy.confirm,支付积蓄 {n} 开放『{name}』？\n剩余积蓄 {left}
+setup.buy.confirm,支付酒馆的钱 {n} 开放『{name}』？\n剩余酒馆的钱 {left}
 setup.buy.line_note,「{line}」的兵种也一起开放，变得可以雇用。
 setup.buy.yes,支付并开放
 setup.buy.no,取消
 fame_corner.fame,名声 {fame}（{word}团）
 fame_corner.sep,｜
-fame_corner.stock,积蓄 {stock}
+fame_corner.stock,酒馆的钱 {stock}
 fame_corner.tip.next,距下一个名声段还差 {left}点: {what}
 fame_corner.tip.all,名声段已全部开放
-fame_corner.tip.stock,积蓄用于挖掘遗迹・开放出身。支付后名声合计不减少
-fame_corner.tip.press,按名声打开团的记录，按积蓄打开发掘场
+fame_corner.tip.stock,酒馆的钱用于挖掘遗迹・开放出身（在斗技场增加）
+fame_corner.tip.press,点名声打开团的记录，点酒馆的钱打开发掘场
 records_screen.back_setup,◀ 返回准备
 run_end.origin_visit,新的人来到了佣兵团
 run_end.origin_supply,出身之物: {name}

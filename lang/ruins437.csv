@@ -1,8 +1,8 @@
 key,ja,en
 records_screen.tab.dig,"発掘",Dig
 records_screen.tab.old_story,"古い国の物語",Tales of the Old Kingdom
-ruins.stock,"名声の蓄え {stock}",Renown stock {stock}
-ruins.stock_note,隊を出すときは蓄えだけを払う。,Sending a party costs only stock.
+ruins.stock,"酒場の金 {stock}","Tavern gold {stock}"
+ruins.stock_note,"隊を出すときは酒場の金を払う。","Sending a party costs tavern gold."
 ruins.sites_head,"遺跡　掘った数 {n} / {all}",Ruins  dug {n} / {all}
 ruins.site_line,"{site}　{n} / {all}",{site}  {n} / {all}
 ruins.site_line_party,"{site}　{n} / {all}　（隊）",{site}  {n} / {all}  (party)
@@ -14,10 +14,10 @@ ruins.locked_note,"まだ開いていない遺跡。{need}",A ruin not yet unloc
 ruins.layer,"第{n}層",Layer {n}
 ruins.layer.done,"掘った: {name}",Dug: {name}
 ruins.layer.digging,"隊が掘っている（次の挑戦の終わりに）",A party is digging (done at the end of the next run)
-ruins.layer.send,"隊を出す　蓄え {cost}",Send a Party  stock {cost}
+ruins.layer.send,"隊を出す　{cost}金","Send a Party  {cost}g"
 ruins.layer.deep,"まだ深い",Still deep
 ruins.layer.busy,"隊は「{site}」を掘っている","The party is digging at ""{site}"""
-ruins.layer.short,"蓄えが足りない（{cost} 要る）",Not enough stock (need {cost})
+ruins.layer.short,"酒場の金が足りない（{cost} 要る）","Not enough tavern gold (need {cost})"
 ruins.layer.all_done,"この遺跡は掘り切った。",This ruin has been fully dug.
 ruins.frags_head,"掘り当てた断片",Fragments Unearthed
 ruins.frag_unknown,"？",?

@@ -37,7 +37,7 @@ base.line.trophy,飾った戦利品 {n},Trophies displayed {n}
 base.line.library,図鑑 {p}%,Codex {p}%
 base.line.record_tower,名声 {points}点（{word} 団）,Renown {points} pts ({word} Company)
 base.line.graveyard,墓 {n},Graves {n}
-base.line.dig,掘った断片 {n}／{all}・名声の蓄え {stock},Fragments dug {n}/{all} · Renown stock {stock}
+base.line.dig,"掘った断片 {n}／{all}・酒場の金 {stock}","Fragments dug {n}/{all} · Tavern gold {stock}"
 base.spot.shield,盾の的,Shield Target
 base.spot.spear,槍の木人,Spear Dummy
 base.spot.bow,弓の的,Archery Target

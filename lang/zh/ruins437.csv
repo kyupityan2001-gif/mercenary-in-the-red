@@ -1,8 +1,8 @@
 key,zh
 records_screen.tab.dig,发掘
 records_screen.tab.old_story,古国的故事
-ruins.stock,名声储备 {stock}
-ruins.stock_note,派出队伍时只支付储备。
+ruins.stock,酒馆的钱 {stock}
+ruins.stock_note,派出队伍时支付酒馆的钱。
 ruins.sites_head,遗迹　已挖掘 {n} / {all}
 ruins.site_line,{site}　{n} / {all}
 ruins.site_line_party,{site}　{n} / {all}　（队伍）
@@ -14,10 +14,10 @@ ruins.locked_note,尚未开放的遗迹。{need}
 ruins.layer,第{n}层
 ruins.layer.done,已挖掘: {name}
 ruins.layer.digging,队伍正在挖掘（下次挑战结束时）
-ruins.layer.send,派出队伍　储备 {cost}
+ruins.layer.send,派出队伍　{cost}金
 ruins.layer.deep,还很深
 ruins.layer.busy,队伍正在挖掘「{site}」
-ruins.layer.short,储备不足（需要 {cost}）
+ruins.layer.short,酒馆的钱不够（需要 {cost}）
 ruins.layer.all_done,这个遗迹已挖掘完毕。
 ruins.frags_head,挖到的碎片
 ruins.frag_unknown,？

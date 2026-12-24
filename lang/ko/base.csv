@@ -37,7 +37,7 @@ base.line.trophy,장식한 전리품 {n}
 base.line.library,도감 {p}%
 base.line.record_tower,명성 {points}점({word} 용병단)
 base.line.graveyard,무덤 {n}
-base.line.dig,파낸 단편 {n}/{all}·명성 비축 {stock}
+base.line.dig,파낸 조각 {n}／{all}・주점의 돈 {stock}
 base.spot.shield,방패 과녁
 base.spot.spear,창 허수아비
 base.spot.bow,활 과녁

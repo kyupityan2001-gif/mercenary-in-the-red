@@ -37,7 +37,7 @@ base.line.trophy,陈列的战利品 {n}
 base.line.library,图鉴 {p}%
 base.line.record_tower,名声 {points}点（{word} 团）
 base.line.graveyard,墓 {n}
-base.line.dig,挖到的残片 {n}／{all}・名声储备 {stock}
+base.line.dig,挖到的碎片 {n}／{all}・酒馆的钱 {stock}
 base.spot.shield,盾靶
 base.spot.spear,枪术木人
 base.spot.bow,弓靶
