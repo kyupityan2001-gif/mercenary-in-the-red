@@ -584,3 +584,5 @@ ui2.bet.today_done_short,今日已12胜（明天再来）
 ui.title.patch_notes,更新公告
 ui.title.patch_notes_close,关闭
 ui2.guide.patch_notes,新的变更可以在这里查看
+smithy2.skill_line,技 {text}
+smithy2.skill_mark,技

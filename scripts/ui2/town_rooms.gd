@@ -381,7 +381,7 @@ static func _forge_panel(camp: Control, canvas: Control, party: Array, x: float,
 			take.name = "SmithTake_%d" % i
 			take.custom_minimum_size = Vector2(cell_w, 40)
 			take.alignment = HORIZONTAL_ALIGNMENT_CENTER
-			take.position = Vector2(x + i * (cell_w + 10), y + 30 + 210)
+			take.position = Vector2(x + i * (cell_w + 10), y + 30 + 270)
 			take.pressed.connect(func():
 				if Smithy.take(id):
 					Sfx.play("forge" if ResourceLoader.exists("res://sounds/forge.ogg") else "buy")
@@ -390,7 +390,7 @@ static func _forge_panel(camp: Control, canvas: Control, party: Array, x: float,
 		var stop:= OptionsScreen._link(L.t("smithy2.cancel"), 16, DIM, null)
 		_chip(stop, 8)
 		stop.name = "SmithCancel"
-		stop.position = Vector2(x, y + 30 + 260)
+		stop.position = Vector2(x, y + 30 + 318)
 		stop.pressed.connect(func():
 			Smithy.cancel()
 			camp._refresh_store())
@@ -498,8 +498,9 @@ static func _melt_tile(camp: Control, one: Dictionary, size: float, chosen: bool
 # 打つ候補の札：絵・名前・格・効果
 static func _offer_card(id: String, width: float) -> Control:
 	var card:= PanelContainer.new()
-	card.custom_minimum_size = Vector2(width, 200)
-	card.size = Vector2(width, 200)
+	card.custom_minimum_size = Vector2(width, 262)
+	card.size = Vector2(width, 262)
+	card.clip_contents = true
 	var box:= StyleBoxFlat.new()
 	box.bg_color = Color(0.1, 0.085, 0.07, 0.95)
 	box.border_color = Grades.color(Grades.of_item(id))
@@ -507,7 +508,9 @@ static func _offer_card(id: String, width: float) -> Control:
 	box.set_corner_radius_all(6)
 	box.set_content_margin_all(6)
 	card.add_theme_stylebox_override("panel", box)
-	card.tooltip_text = Equipment.item_name(id) + "\n" + Equipment.describe(id)
+	# 技は名前だけでなく、何をする技かも出す（打つ前に確かめられるように）
+	var skill_line:= _skill_line(id)
+	card.tooltip_text = Equipment.item_name(id) + "\n" + Equipment.describe(id) + ("\n" + skill_line if skill_line != "" else "")
 	var column:= VBoxContainer.new()
 	column.add_theme_constant_override("separation", 2)
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -533,7 +536,26 @@ static func _offer_card(id: String, width: float) -> Control:
 	effect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	effect.add_theme_font_size_override("normal_font_size", 12)
 	effect.custom_minimum_size = Vector2(width - 12, 0)
+	effect.fit_content = false
+	effect.clip_contents = true
+	effect.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var lines: PackedStringArray = Equipment.describe(id).split("\n")
-	effect.text = ShopView.stat_icons("\n".join(lines.slice(0, 4)), 13)
+	if skill_line != "":
+		# 「技【名前】」の行を、技の中身つきの行に置きかえる
+		var kept: PackedStringArray = []
+		var skill_name:= L.t(String(Equipment.skill(id).get("name", "")))
+		for one in lines:
+			if not (one.begins_with(L.t("smithy2.skill_mark")) and one.contains(skill_name)):
+				kept.append(one)
+		lines = kept
+		lines.insert(mini(1, lines.size()), skill_line)
+	effect.text = ShopView.stat_icons("\n".join(lines.slice(0, 5)), 13)
 	column.add_child(effect)
 	return card
+
+
+static func _skill_line(id: String) -> String:
+	var info:= Equipment.skill(id)
+	if info.is_empty():
+		return ""
+	return L.t("smithy2.skill_line", { "text": Equipment.skill_text(id) })
