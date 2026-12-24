@@ -617,7 +617,7 @@ static func _shelves(camp: Control) -> Array:
 		var trade_price: int = Trade.buy_price(town)
 		var block: String = Trade.buy_block()
 		misc.append({ "key": "trade", "name": Trade.good_name(good), "color": Trade.COLOR, "price": trade_price, "can": block == "",
-			"text": Trade.text(good), "why": block, "tag": L.t("camp.shop.tag_trade"), "kind_line": L.t("camp.shop.tag_trade"),
+			"text": Trade.buyer_line(good), "why": block, "tag": L.t("camp.shop.tag_trade"), "kind_line": L.t("camp.shop.tag_trade"),
 			"art": _chip_art(func(size: int): return Trade.chip(good, size)), "buy": func(): camp._buy_trade() })
 	for item_id in Consumables.ITEMS:
 		if not Consumables.town_stock(town).has(item_id):

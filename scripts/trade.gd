@@ -114,6 +114,26 @@ static func buyer_towns(id: String) -> PackedStringArray:
 
 
 
+# 買う前に分かるように：この交易品を高く買う町。今の地図のこの先にあれば「Nマス先」も添える
+static func buyer_line(id: String) -> String:
+	var names: PackedStringArray = []
+	var nearest:= -1
+	if not Run.map.is_empty() and Run.map.has("rows"):
+		var here: int = int(Run.map_pos[0]) if Run.map_pos.size() > 0 else -1
+		for row in Run.map["rows"]:
+			for node in row:
+				if node.get("kind", "") != WorldMap.TOWN or not wants_of(node).has(id):
+					continue
+				var steps: int = int(node.get("row", 0)) - here
+				if steps > 0:
+					if town_name(node) not in names:
+						names.append(town_name(node))
+					nearest = steps if nearest < 0 else mini(nearest, steps)
+	if names.is_empty():
+		return L.t("trade.buyer_line", { "towns": L.t("fitting.sep.dot").join(buyer_towns(id)) })
+	return L.t("trade.buyer_line", { "towns": L.t("fitting.sep.dot").join(names) }) + L.t("trade.buyer_ahead", { "n": nearest })
+
+
 static func stock(node: Dictionary, taken: Array = []) -> void:
 	var free: Array = GOODS.keys().filter(func(id): return id not in taken)
 	var good: String = (free if not free.is_empty() else GOODS.keys()).pick_random()
