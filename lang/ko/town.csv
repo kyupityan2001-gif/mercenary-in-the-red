@@ -737,4 +737,4 @@ setup.leave.pick,남겨 둔다
 map_screen.elder_intro,"어이, 난 고참이다.／해골이 많을수록 적이 강하다. 우선 해골 1개짜리 싸움부터 시작해.／모르는 게 있으면 내가 뭐든 가르쳐 주지."
 quest.penalty.effect,（{text}）
 trade.buyer_line,비싸게 팔리는 곳: {towns}
-trade.buyer_ahead,（가장 가까운 곳 {n}칸 앞）
+trade.buyer_ahead,（{n}칸 앞）
