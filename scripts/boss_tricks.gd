@@ -286,11 +286,19 @@ static func counter_wait(id: String, light: bool, turn: int) -> int:
 	return posmod(-maxi(turn, 0), every)
 
 
+# 表示に使う「あと何ターン」：このターンにもう発動したなら、次の発動まで（「今」のままにしない）
+static func counter_wait_shown(enemy: Enemy, turn: int) -> int:
+	var wait:= counter_wait(enemy.counter, enemy.counter_light, turn)
+	if wait == 0 and enemy.counter_used_turn == turn and turn > 0:
+		return pick_number(enemy.counter_light, SHAKE_TURNS) if enemy.counter == "shake" else BREAK_TURNS
+	return wait
+
+
 
 static func counter_number(enemy: Enemy, turn: int) -> String:
 	match enemy.counter:
 		"shake", "break_line":
-			var wait:= counter_wait(enemy.counter, enemy.counter_light, turn)
+			var wait:= counter_wait_shown(enemy, turn)
 			return L.t("counter.now") if wait == 0 else str(wait)
 		"horde":
 			return str(enemy.horde_pending) if enemy.horde_pending > 0 else ""
@@ -306,7 +314,7 @@ static func counter_text(enemy: Enemy, turn: int, mark_name: String = "") -> Str
 		"horde":
 			text += "\n" + (L.tn("counter.text.horde", enemy.horde_pending) if enemy.horde_pending > 0 else L.t("counter.text.horde_none"))
 		"shake", "break_line":
-			var wait:= counter_wait(enemy.counter, enemy.counter_light, turn)
+			var wait:= counter_wait_shown(enemy, turn)
 			text += "\n" + (L.t("counter.text.this_turn") if wait == 0 else L.tn("trick.chip.turns_left", wait))
 		"wrath":
 			text += "\n" + (L.t("counter.text.wrath_used") if enemy.counter_used_turn == turn and turn > 0 else L.t("counter.text.wrath_ready"))

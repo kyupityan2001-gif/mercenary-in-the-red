@@ -20817,6 +20817,7 @@ func _break_line_now() -> void:
 	for enemy in enemies:
 		if enemy.counter != "break_line" or enemy.is_dead() or enemy.fled or not BossTricks.counter_turn("break_line", enemy.counter_light, turn_number):
 			continue
+		enemy.counter_used_turn = turn_number
 		var stripped:= 0
 		for merc in _living_mercs():
 			stripped += merc.block + merc.armor
@@ -20830,6 +20831,7 @@ func _break_line_now() -> void:
 func _shake_off(enemy: Enemy) -> void:
 	if enemy.counter != "shake" or enemy.is_dead() or not BossTricks.counter_turn("shake", enemy.counter_light, turn_number):
 		return
+	enemy.counter_used_turn = turn_number
 	var gone: PackedStringArray = []
 	for id in BossTricks.SHAKE_STATUSES:
 		if enemy.get_status(id) > 0:
@@ -20837,6 +20839,7 @@ func _shake_off(enemy: Enemy) -> void:
 			enemy.statuses.erase(id)
 	if gone.is_empty():
 		_log(L.t("battle.log.shook_nothing", { "display_name": enemy.display_name }))
+		_refresh_ui()
 		return
 	_trick_notice(enemy, L.t("battle.trick.shook"), L.t("battle.trick.shook_log", { "display_name": enemy.display_name, "join": L.t("battle.sep.dot").join(gone) }))
 	_refresh_ui()
