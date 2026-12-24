@@ -163,8 +163,9 @@ static func extra_for(camp: Control, kind: String, merc: Merc) -> Control:
 			medal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			medal.custom_minimum_size = Vector2(18, 22)
 			row.add_child(medal)
-			var need: int = merc.merit_needed()
-			row.add_child(OptionsScreen._text("%d → %d ／ %d" % [merc.merit, merc.merit + gain, merc.merit + need] if need > 0 else "+%d" % gain, 17, INK))
+			# 団の画面と同じ「今 → 鍛えたあと ／ 昇進（★5 は鍛錬）に要る数」
+			var need: int = merc.merit_goal()
+			row.add_child(OptionsScreen._text("%d → %d ／ %d" % [merc.merit, merc.merit + gain, need] if need > 0 else "+%d" % gain, 17, INK))
 			if need > 0:
 				var after_left: int = need - gain
 				box.add_child(_label(L.t("camp.rest.train_ready") if after_left <= 0 else L.t("camp.rest.train_left", { "n": after_left }), 16, GOLD if after_left <= 0 else DIM))
