@@ -1646,9 +1646,8 @@ func _item_detail(id: String, pouch_id: String = "") -> void:
 func _build_stash(view: Vector2) -> void:
 	var counts:= {}
 	var order: Array = []
+	# 売れない装備（ローンウルフの剣など）も、外したら一覧に出す（また装備できるように。売るボタンだけ出さない）
 	for id in Run.stash:
-		if Equipment.bound(id):
-			continue
 		if not counts.has(id):
 			order.append(id)
 		counts[id] = int(counts.get(id, 0)) + 1
@@ -1706,7 +1705,7 @@ func _build_stash(view: Vector2) -> void:
 	# 右下：売る（選んだ物に効く）
 	if picked_item != "":
 		var index:= Run.stash.find(picked_item)
-		if index >= 0:
+		if index >= 0 and not Equipment.bound(picked_item):
 			var box:= Control.new()
 			box.name = "SellBox"
 			_put(box, view.x - 220, view.y - 120, 180, 60)
