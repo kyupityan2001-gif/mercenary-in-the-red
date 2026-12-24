@@ -103,6 +103,8 @@ static func enter(node: Dictionary, act: int = Run.act) -> void:
 		return
 	node["tavern"] = roll(node, act)
 	for slot in node["tavern"]:
+		if not slot.has("kind"):
+			continue
 		if slot["kind"] == NOTABLE:
 
 			Records.note_notable(slot["id"], "met")
@@ -153,6 +155,9 @@ static func roll(node: Dictionary, act: int) -> Array:
 			pupil.will_merit = int(will.get("merit", 0))
 			taken.append(pupil.display_name)
 			slots.push_front({ "kind": HEIR, "pack": SaveGame.pack_merc(pupil), "gone": false })
+			# 先頭に入れたぶん、取っておいた旧友の席も1つ後ろへずれる（ずらさないと、空の席が残っていた）
+			if friend_at >= 0:
+				friend_at += 1
 
 	var lines: Array = MercTypes.recruit_line_order()
 
@@ -248,6 +253,8 @@ static func slots() -> Array:
 		return []
 	var node: Dictionary = Market.town()
 	enter(node)
+	# 前の版で作られた空の席（中身の無い候補）は外す
+	node["tavern"] = Array(node["tavern"]).filter(func(slot): return slot is Dictionary and slot.has("pack") and slot.has("kind"))
 	return node["tavern"]
 
 
