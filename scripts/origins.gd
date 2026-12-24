@@ -384,7 +384,7 @@ static func party_cap(origin: String) -> int:
 
 
 const PRICES:= {
-	# 酒場の金で開く値段（T2.2）
+	# 酒場の金で開く値段（T2.3）
 	"militia": 300, "archers": 500, "lone_wolf": 700, "thieves": 900, "miners": 900,
 	"greenskin": 1200, "deserters": 1200, "dead_band": 1500, "heretics": 1500, "egg_bearers": 1800, "cursed_blade": 1800,
 }
