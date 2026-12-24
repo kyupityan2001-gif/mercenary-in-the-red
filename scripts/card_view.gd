@@ -320,7 +320,7 @@ static func _make_face(card: CardData, tier: int, owner_name: String = "",
 		var base_block:= card.scaled(block_base, tier)
 		var block: int = shown_block.call(block_base) if shown_block.is_valid() else base_block
 
-		_add_number(numbers, "shield", L.t("card.view.x_times", { "n": block }) if card.cost_x else "%d" % block, block, base_block, L.t("card.view.block_to." + block_receiver(card)), number_size)
+		_add_number(numbers, "shield", L.t("card.view.x_times", { "n": block }) if card.cost_x else "%d" % block, block, base_block, L.t("card.view.block_to." + block_receiver(card)), number_size, block_receiver(card) == "self")
 
 
 
@@ -1120,7 +1120,7 @@ static func block_of(card: CardData) -> int:
 
 
 
-static func _add_number(flow: Control, icon_kind: String, text: String, value: int, base: int, word: String = "", font_size: int = 22) -> void:
+static func _add_number(flow: Control, icon_kind: String, text: String, value: int, base: int, word: String = "", font_size: int = 22, loud_word:= false) -> void:
 	var parent:= HBoxContainer.new()
 	parent.add_theme_constant_override("separation", 3)
 	parent.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1134,6 +1134,12 @@ static func _add_number(flow: Control, icon_kind: String, text: String, value: i
 	if word != "":
 		var word_label:= UI.make_label(word, 13)
 		word_label.add_theme_color_override("font_color", icon.color.lightened(0.35))
+		# 「自分に」だけのブロックは、見落とさないよう金色で太く目立たせる
+		if loud_word:
+			word_label.add_theme_font_size_override("font_size", UI.fs(15))
+			word_label.add_theme_color_override("font_color", Color(1.0, 0.84, 0.3))
+			word_label.add_theme_color_override("font_outline_color", Color(0.3, 0.18, 0.0))
+			word_label.add_theme_constant_override("outline_size", 4)
 		word_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		word_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		parent.add_child(word_label)
