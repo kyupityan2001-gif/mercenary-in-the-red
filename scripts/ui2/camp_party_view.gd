@@ -2555,7 +2555,8 @@ func _build_origin_tools(view: Vector2) -> void:
 		egg.name = "BandEgg"
 		egg.pressed.connect(func(): camp._open_egg())
 		row.add_child(egg)
-	if CursedBlade.active():
+	# 砕いた剣は、もう出さない（押しても何も開かない札が残っていた）
+	if CursedBlade.active() and Run.blade.get("fate", "") != CursedBlade.FATE_BREAK:
 		var holder:= CursedBlade.owner()
 		var next:= CursedBlade.blood_to_next()
 		var text:= L.t("camp.blade.button", { "stage": CursedBlade.stage(), "name": CursedBlade.stage_name(CursedBlade.stage()), "blood": CursedBlade.blood() })
