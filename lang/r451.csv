@@ -167,3 +167,6 @@ card.dr_crush.extra,"これで倒すと、子竜の食べた量＋1","If this ki
 card.dr_steel_scales.extra,"この戦闘のあいだ、自分の装甲＋10、受けるダメージ−2","For this battle, own Armor +10 and damage taken −2"
 blade.detail.sated,"魔剣はもう血を吸わない（最大 HP は減らない）","The Demon Sword drinks no more blood (max HP no longer drops)"
 blade.fate.accept_top,"受け入れる（魔剣のまま持ち続ける）",Accept it (keep bearing the Demon Sword)
+blade.fate.break_top,"壊す（剣は砕け、最大 HP ＋40・金 400）","Break it (the sword shatters; max HP +40, gold 400)"
+blade.fate.tip.break_top,"良い: 最大 HP ＋{heal}・刃を売って金 {gold}\n悪い: 剣の力を失い、並の武器になる","Good: max HP +{heal}, sell the blade for {gold} gold\nBad: the sword loses its power and becomes a Common weapon"
+blade.fate.done.grow,"{name}の最大 HP が {n} 増えた。",{name}'s max HP rose by {n}.

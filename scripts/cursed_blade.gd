@@ -38,6 +38,8 @@ const FATES:= [FATE_BREAK, FATE_SEAL, FATE_ACCEPT]
 
 const BREAK_HP:= 5
 const BREAK_GOLD:= 50
+const TOP_BREAK_HP:= 40
+const TOP_BREAK_GOLD:= 400
 const SEAL_HP:= 2
 const ACCEPT_BLOOD:= 1
 
@@ -246,13 +248,19 @@ static func fate_numbers(merc: Merc = null) -> Dictionary:
 		merc = owner()
 	var at:= stage()
 	var drained: int = int(merc.history.get("blade_drain", 0)) if merc != null else 0
+	# 魔剣（最後の段）を砕くと、吸われた分にかかわらず最大 HP ＋40・金 400
+	if at >= STAGES.size():
+		return { "heal": TOP_BREAK_HP, "heal_top": TOP_BREAK_HP, "gold": TOP_BREAK_GOLD, "seal_hp": at * SEAL_HP, "blood": at * ACCEPT_BLOOD, "stage": at }
 	return { "heal": mini(at * BREAK_HP, drained), "heal_top": at * BREAK_HP, "gold": at * BREAK_GOLD, "seal_hp": at * SEAL_HP, "blood": at * ACCEPT_BLOOD, "stage": at }
 
 
 
 static func fate_tip(fate: String) -> String:
 	var n:= fate_numbers()
-	return L.t("r478.fate.tip." + fate, { "stage": n["stage"], "heal": n["heal"], "top": n["heal_top"], "gold": n["gold"], "hp": n["seal_hp"], "blood": n["blood"] })
+	var key:= "r478.fate.tip." + fate
+	if fate == FATE_BREAK and at_top():
+		key = "blade.fate.tip.break_top"
+	return L.t(key, { "stage": n["stage"], "heal": n["heal"], "top": n["heal_top"], "gold": n["gold"], "hp": n["seal_hp"], "blood": n["blood"] })
 
 
 
@@ -272,7 +280,7 @@ static func choose_fate(fate: String) -> String:
 				if int(n["heal"]) > 0:
 					merc.add_max_hp(int(n["heal"]))
 					merc.history["blade_drain"] = maxi(int(merc.history.get("blade_drain", 0)) - int(n["heal"]), 0)
-					break_lines.append(L.t("r478.fate.done.heal", { "name": MercTypes.shown_name(merc.display_name), "n": n["heal"] }))
+					break_lines.append(L.t("blade.fate.done.grow" if at_top() else "r478.fate.done.heal", { "name": MercTypes.shown_name(merc.display_name), "n": n["heal"] }))
 			if int(n["gold"]) > 0:
 				Tally.note_sale(L.t("r478.shards"), int(n["gold"]))
 				Run.earn("blade", int(n["gold"]))

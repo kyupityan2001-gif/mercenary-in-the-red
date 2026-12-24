@@ -167,3 +167,6 @@ card.dr_crush.extra,이것으로 쓰러뜨리면 새끼 용의 먹은 양 ＋1
 card.dr_steel_scales.extra,"이번 전투 동안 자신의 장갑 ＋10, 받는 피해 −2"
 blade.detail.sated,마검은 더 이상 피를 빨지 않는다(최대 HP가 줄지 않는다)
 blade.fate.accept_top,받아들인다(마검인 채로 계속 지닌다)
+blade.fate.break_top,부순다(검은 산산조각 나고, 최대 HP ＋40·금 400)
+blade.fate.tip.break_top,좋음: 최대 HP ＋{heal}·칼날을 팔아 금 {gold}\n나쁨: 검의 힘을 잃고 평범한 무기가 된다
+blade.fate.done.grow,{name}의 최대 HP가 {n} 늘었다.

@@ -167,3 +167,6 @@ card.dr_crush.extra,以此打倒的话，幼龙食量＋1
 card.dr_steel_scales.extra,本场战斗期间，自己护甲＋10，受到伤害−2
 blade.detail.sated,魔剑不再吸血（最大 HP 不再减少）
 blade.fate.accept_top,接受（作为魔剑继续持有）
+blade.fate.break_top,毁掉（剑碎裂，最大 HP ＋40・金 400）
+blade.fate.tip.break_top,好处: 最大 HP ＋{heal}・卖掉刀刃得金 {gold}\n坏处: 剑失去力量，变成普通武器
+blade.fate.done.grow,{name}的最大 HP 增加了 {n}。
