@@ -919,6 +919,9 @@ func _stack_rows(info: VBoxContainer) -> void:
 		side.grow_horizontal = Control.GROW_DIRECTION_END if on_left else Control.GROW_DIRECTION_BEGIN
 		side.clip_contents = false
 		status_box.clip_contents = false
+		# 状態の列の空いた所は、クリックを受け取らない（下の「下がる」などのボタンが押せるように。状態の札そのものは、説明が出る）
+		side.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		status_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if grit_tag != null:
 		grit_tag.visible = false
 	hp_row.clip_contents = false
