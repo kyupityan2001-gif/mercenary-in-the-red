@@ -186,7 +186,14 @@ static func set_profile(emblem: int, owner: String, hitokoto: String, crest: Dic
 		"hitokoto": clean(hitokoto, int(cfg("profile.hitokoto_max", 16))) }
 	if not crest.is_empty():
 		data["profile"]["crest"] = Crest.normalized(crest)
+	data["profile_set"] = true
 	save()
+
+
+# 団長名・紋章・ひとことを、一度でも決めたか（前の版で団長名を変えていた人も、決めたことにする）
+static func profile_set() -> bool:
+	ensure()
+	return bool(data.get("profile_set", false)) or String(profile().get("owner", "")) != L.t("ui2.bet.default_owner")
 
 
 static func emblem_color(index: int) -> Color:

@@ -586,3 +586,5 @@ ui.title.patch_notes_close,关闭
 ui2.guide.patch_notes,新的变更可以在这里查看
 smithy2.skill_line,技 {text}
 smithy2.skill_mark,技
+ui2.guide.arena_profile,smile|先决定团长的名字和纹章吧。会显示在排行榜上哦。
+ui2.guide.arena_profile_point,在这里决定

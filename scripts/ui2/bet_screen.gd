@@ -47,9 +47,13 @@ func _ready() -> void:
 		_first_arena_guide.call_deferred()
 
 
-# 闘技場に初めて入ったとき：ロッテが決まりの違いと備品の数を案内する（「闘技場のきまり」を光らせる）
+# 闘技場に初めて入ったとき：まず団長名と紋章を決めてもらう。そのあと、ロッテが決まりの違いと備品の数を案内する（「闘技場のきまり」を光らせる）
 func _first_arena_guide() -> void:
 	if page != "lounge":
+		return
+	if not BetData.profile_set():
+		var edit: Control = find_child("EditProfile", true, false)
+		LotteGuide.show(self, Array(L.t("ui2.guide.arena_profile").split("／")), edit, L.t("ui2.guide.arena_profile_point"), open_profile)
 		return
 	var seen: Dictionary = RecruitData._d().get("guides_seen", {})
 	if bool(seen.get("arena", false)):
@@ -1011,6 +1015,10 @@ func _enter_button(parent: Node, team_view: Dictionary, x: float, y: float, w: f
 		word_label.text = L.t("ui2.bet.today_done_short")
 		coin.visible = false
 	enter.pressed.connect(func():
+		# 団長名と紋章を決める前なら、先に決めてもらう（ランキングに出るので）
+		if not BetData.profile_set():
+			open_profile()
+			return
 		if BetData.enter(team_view, chosen_relics):
 			Sfx.play("buy")
 			chosen_offer = 1
@@ -1173,7 +1181,9 @@ func open_profile() -> void:
 	save.pressed.connect(func():
 		BetData.set_profile(int(crest["color"]), owner_edit.text, word_edit.text, crest)
 		close_overlay()
-		show_page(page))
+		show_page(page)
+		# 初めて決めたあとは、闘技場のきまりの案内へ
+		_first_arena_guide.call_deferred())
 	UI2.add(win, save, 760, 572, 200, 50)
 
 

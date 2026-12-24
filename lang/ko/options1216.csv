@@ -586,3 +586,5 @@ ui.title.patch_notes_close,닫기
 ui2.guide.patch_notes,새로운 변경점은 여기서 볼 수 있어요
 smithy2.skill_line,기술 {text}
 smithy2.skill_mark,기술
+ui2.guide.arena_profile,smile|먼저 단장 이름과 문장을 정해 줘. 랭킹에 나와.
+ui2.guide.arena_profile_point,여기서 정하기

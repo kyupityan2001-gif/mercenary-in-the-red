@@ -590,3 +590,5 @@ ui2.bet.today_done,"今日はもう12勝した。また明日、挑んでくれ�
 ui2.bet.today_done_short,"今日は12勝済み（また明日）","12 wins today (back tomorrow)"
 smithy2.skill_line,"技 {text}","Technique {text}"
 smithy2.skill_mark,"技","Technique"
+ui2.guide.arena_profile,"smile|まずは、団長の名前と紋章を決めてね。ランキングに出るよ。","smile|First, choose your captain's name and crest. They appear in the rankings."
+ui2.guide.arena_profile_point,"ここで決める","Set it here"
