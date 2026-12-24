@@ -68,7 +68,8 @@ func _build_ui() -> void:
 	other_button = UI2.button(L.t("ui2.origin.other"), "ghost", 15)
 	other_button.name = "OtherSettings"
 	other_button.pressed.connect(open_other)
-	UI2.add(self, other_button, 1010 + extra_w, 12, 190, 36)
+	# 歯車（オプション）はいちばん右。その左に「そのほかの設定」
+	UI2.add(self, other_button, 1280 + extra_w - 8 - OptionsMenu.OPEN_SIZE - 14 - 190, 12, 190, 36)
 
 	# 右の一覧
 	var rect: Dictionary = Admin.cfg("origin_screen.list_rect", { "x": 930, "y": 72, "w": 326 })
