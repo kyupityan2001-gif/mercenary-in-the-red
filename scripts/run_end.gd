@@ -784,10 +784,11 @@ static func _make_bar(screen: Control) -> Control:
 	retry.custom_minimum_size = Vector2(200, 46)
 
 	retry.pressed.connect(func(): FarewellView.then(screen, func():
-		if Admin.new_ui():
+		# 難しさ2から：連れていく人数を選ぶ所（出発の画面）を通らないと、人数の制限がかからない
+		if Admin.new_ui() or Run.start_party_cap() < 99:
 			Records.data["last_difficulty"] = Run.difficulty
 			Records.save_records()
-			SceneSwap.go(screen.get_tree(), UI2.ORIGIN_SCENE)
+			SceneSwap.go(screen.get_tree(), UI2.ORIGIN_SCENE if Admin.new_ui() else UI.SETUP_SCENE)
 			return
 		Battle.new_run(Run.origin, Run.difficulty, Run.vows, Run.helps)
 		SceneSwap.go(screen.get_tree(), UI.CAMP_SCENE)))
