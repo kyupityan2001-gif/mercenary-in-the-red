@@ -426,7 +426,7 @@ func _refresh_icons() -> void:
 		rule_label.mouse_filter = Control.MOUSE_FILTER_PASS
 		UI2.add(roster_layer, rule_label, 42, 102, 392, 30)
 	var front: int = Origins.front_party(origin)
-	var gold:= 0 if difficulty >= 9 else int(chosen["gold"])
+	var gold:= int(chosen["gold"]) / 2 if difficulty >= 9 else int(chosen["gold"])
 	var cap_text:= str(front) if front == chosen["max_party"] else "%d → %d" % [front, mini(front + 2, Run.MAX_PARTY)]
 	UI2.add(roster_layer, UI2.label(L.t("ui2.origin.gold"), 14, UI2.INK), 28, 142, 60, 30)
 	UI2.add(roster_layer, UI2.label(str(gold), 20, UI2.GOLD_DIM, HORIZONTAL_ALIGNMENT_LEFT, true), 80, 138, 60, 34)
