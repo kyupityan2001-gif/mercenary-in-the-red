@@ -1413,7 +1413,11 @@ func _put(node: Control, x: float, y: float, w: float = -1, h: float = -1) -> vo
 
 
 # 1行の RichTextLabel が幅を越えるあいだ、字を1ずつ小さくする（描いた幅で見る）
-func _shrink_rich(label: RichTextLabel, room: float) -> void:
+# 呼ぶまでに画面が作り直されて文が消えていることがある：型を付けずに受け、生きているか確かめてから使う
+func _shrink_rich(target: Variant, room: float) -> void:
+	if not is_instance_valid(target) or not (target is RichTextLabel):
+		return
+	var label: RichTextLabel = target
 	for step in 8:
 		if not is_instance_valid(label) or not label.is_inside_tree():
 			return
