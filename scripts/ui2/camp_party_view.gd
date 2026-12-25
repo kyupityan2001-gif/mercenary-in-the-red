@@ -2198,6 +2198,18 @@ func _attach_card(merc: Merc, path: String, id: String, index: int, ratio: float
 	tile.add_child(face)
 	if not ok:
 		face.modulate = Color(0.45, 0.45, 0.45, 0.85)
+		# 付けられない訳を、カードの上に短く出す（持続×・廃棄× など）。くわしい訳はカーソルを合わせると出る
+		if reason != "" and reason != "undead":
+			var why:= OptionsScreen._text(camp._short_fit_reason(reason, now), 15, Color(1.0, 0.62, 0.5))
+			why.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			why.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+			why.add_theme_constant_override("outline_size", 4)
+			why.size = Vector2(w, 22)
+			why.position = Vector2(0, h * 0.5 - 11)
+			why.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			tile.add_child(why)
+			tile.tooltip_text = reason
+			tile.mouse_filter = Control.MOUSE_FILTER_PASS
 	# 付け口：カードの下の ○（付いている物は印）
 	var slots:= Control.new()
 	slots.mouse_filter = Control.MOUSE_FILTER_IGNORE
