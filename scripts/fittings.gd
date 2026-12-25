@@ -102,7 +102,8 @@ const FITTINGS:= {
 	"stag_antler": { "name": "fitting.stag_antler.name", "kind": ATTACK, "grade": FINE, "needs_target": true, "text": "fitting.stag_antler.text" },
 	"orc_warpaint": { "name": "fitting.orc_warpaint.name", "kind": ATTACK, "grade": RARE, "text": "fitting.orc_warpaint.text" },
 	"goblin_dart": { "name": "fitting.goblin_dart.name", "kind": ATTACK, "text": "fitting.goblin_dart.text" },
-	"troll_blood": { "name": "fitting.troll_blood.name", "kind": ANY, "grade": RARE, "exhaust_only": true, "text": "fitting.troll_blood.text" },
+	# 廃棄されなくなる（T2.4 で名品から逸品へ）
+	"troll_blood": { "name": "fitting.troll_blood.name", "kind": ANY, "grade": MASTER, "exhaust_only": true, "text": "fitting.troll_blood.text" },
 	"bone_dust": { "name": "fitting.bone_dust.name", "kind": ATTACK, "text": "fitting.bone_dust.text" },
 	"barrow_silver": { "name": "fitting.barrow_silver.name", "kind": ANY, "grade": FINE, "junk": true, "text": "fitting.barrow_silver.text" },
 	"strange_potion": { "name": "fitting.strange_potion.name", "kind": ANY, "grade": RARE, "x_only": true, "text": "fitting.strange_potion.text" },
