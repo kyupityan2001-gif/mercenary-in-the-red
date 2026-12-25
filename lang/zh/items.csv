@@ -1593,3 +1593,33 @@ item.ar_physician_robe.flavor,每个袖口都缝着药包的长袍。是游方�
 item.skill.flinch_foe,使目标佣兵下回合昏迷（对昏迷无效的佣兵、刚醒来的佣兵无效）
 supply.abatis.text_short,最前方的佣兵在战斗开始时获得荆棘（数量随该佣兵的★变化）
 supply.tier_table_note,由该佣兵的★（阶级）决定的数值
+fitting.rusty_nail.name,生锈的钉子
+fitting.rusty_nail.text,给命中的敌人流血 2（只命中1次的攻击则流血 4）
+fitting.rusty_nail.short,给命中的敌人流血 2（只命中1次的攻击则流血 4）
+fitting.wrap_cloth.name,包布
+fitting.wrap_cloth.text,这张卡的格挡的一半，也给 HP 最少的同伴
+fitting.wrap_cloth.short,这张卡的格挡的一半，也给 HP 最少的同伴
+fitting.sand_bag.name,沙袋
+fitting.sand_bag.text,给命中的敌人虚弱 1
+fitting.sand_bag.short,给命中的敌人虚弱 1
+fitting.broken_mirror.name,碎镜
+fitting.broken_mirror.text,给命中的敌人易伤 1
+fitting.broken_mirror.short,给命中的敌人易伤 1
+fitting.leather_sheath.name,皮鞘
+fitting.leather_sheath.text,使用后，自己获得招架 3
+fitting.leather_sheath.short,使用后，自己获得招架 3
+fitting.fox_tail.name,狐尾
+fitting.fox_tail.text,使用后，可免费与相邻同伴换位 1次（向前或向后1格）
+fitting.fox_tail.short,使用后，可免费与相邻同伴换位 1次（向前或向后1格）
+fitting.trapper_oil.name,陷阱师之油
+fitting.trapper_oil.text,对中了陷阱的敌人和栅栏前的敌人伤害 1.5倍
+fitting.trapper_oil.short,对中了陷阱的敌人和栅栏前的敌人伤害 1.5倍
+fitting.warrior_belt.name,战士腰带
+fitting.warrior_belt.text,使用后，自己获得力量 3（每回合 1次）
+fitting.warrior_belt.short,使用后，自己获得力量 3（每回合 1次）
+fitting.herb_pack.name,药师之包
+fitting.herb_pack.text,使用后，使用的佣兵恢复最大 HP 的 10%（进位）
+fitting.herb_pack.short,使用后，使用的佣兵恢复最大 HP 的 10%（进位）
+fitting.thief_finger.name,盗贼之指
+fitting.thief_finger.text,用这张卡击倒敌人时，金 ＋20 和赃物 ＋3（赃物仅在有盗贼之道佣兵时）
+fitting.thief_finger.short,用这张卡击倒敌人时，金 ＋20 和赃物 ＋3（赃物仅在有盗贼之道佣兵时）

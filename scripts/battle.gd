@@ -6651,6 +6651,15 @@ func play_card(index: int, target: Enemy = null, ally: Merc = null) -> void:
 		if not instead:
 			_give_block(card, user, _block_amount(user, user.card_value(card, card.block_self), card, null, null, "block_self"))
 
+		# 包み布：このカードのブロックの半分を、いちばん HP の少ない味方（使った人と受けた人のほか）にも
+		if card.fit_share_low_percent > 0 and maxi(card.block, card.block_self) > 0:
+			var base_block: int = _block_amount(user, user.card_value(card, maxi(card.block, card.block_self)), card, null, null, "block")
+			var others: Array = _living_mercs().filter(func(m): return m != user and (ally == null or m != ally))
+			if not others.is_empty() and base_block > 0:
+				others.sort_custom(func(a, b): return a.hp < b.hp)
+				_give_block(card, others[0], base_block * card.fit_share_low_percent / 100)
+				guarded.append(merc_views[others[0]])
+
 		if cond_hit and card.cond_block_self > 0:
 			_give_block(card, user, _block_amount(user, user.card_value(card, card.cond_block_self), card, null, null, "cond_block_self"))
 			guarded.append(merc_views[user])
@@ -6668,6 +6677,11 @@ func play_card(index: int, target: Enemy = null, ally: Merc = null) -> void:
 		if card.taunt:
 			_start_taunt(user)
 
+		# 戦士の帯：筋力 ＋N（1ターンに 1回） / 狐の尾：只の入れ替え ＋N
+		if card.fit_strength_turn > 0 and not echoing and not user.is_dead() and _once("fit_strength:%d" % user.get_instance_id()):
+			user.add_status("strength", card.fit_strength_turn)
+		if card.fit_swaps > 0 and not echoing:
+			supply_swaps_left += card.fit_swaps
 		if not card.exhaust and not card.lasting and card.return_once and not echoing and _once_fit(card, "return_once"):
 
 			if hand.size() >= MAX_HAND:
@@ -7175,6 +7189,8 @@ func _card_kill_effects(card: CardData, user: Merc, enemy: Enemy, instance: Card
 	if user.perk_stat("kill_draw") > 0 and _once_perk(user, "kill_draw"):
 		pending_draw += user.perk_stat("kill_draw")
 
+	if card.kill_steal_loot > 0 and not echoing:
+		_path_add_loot(card.kill_steal_loot, card.shown_name())
 	if card.kill_gold > 0:
 		Run.earn("plunder", card.kill_gold)
 		drawn_note = L.t("battle.note.kill_gold", { "drawn_note": drawn_note, "kill_gold": card.kill_gold, "display_name": enemy.display_name })
@@ -10305,6 +10321,10 @@ func _attack_damage_core(attacker: Combatant, target: Combatant, base: int, vuln
 
 	if card != null and _fit_side(attacker) and card.power_damage > 0:
 		mul_factors.append(_times(steps, Fittings.label_for(card, ["orc_warpaint"]), card.power_damage / 100.0, true, "", "orc_warpaint"))
+	if card != null and _fit_side(attacker) and card.fit_trap_percent > 0 and target is Enemy:
+		var enemy_line:= _line_enemies()
+		var caught: bool = not (target as Enemy).traps.is_empty() or (not fences.is_empty() and not enemy_line.is_empty() and enemy_line[0] == target)
+		mul_factors.append(_times(steps, Fittings.label_for(card, ["trapper_oil"]), card.fit_trap_percent / 100.0, caught, L.t("battle.calc.trapped_or_fence"), "trapper_oil"))
 	if card != null and _fit_side(attacker) and card.first_card_percent > 0:
 		mul_factors.append(_times(steps, Fittings.label_for(card, ["lynx_whisker"]), card.first_card_percent / 100.0, (cards_played == 0 if attacker is Merc else ghost_used_names.size() <= 1) and not echoing, L.t("battle.calc.first_card"), "lynx_whisker"))
 	if card != null and _fit_side(attacker) and card.wide_percent > 0:

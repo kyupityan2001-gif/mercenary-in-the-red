@@ -71,7 +71,7 @@ const SHOP_SIZE:= 2
 
 
 # 効果が札の文・数字・言葉にもう出る仕込み（札の面に仕込みの文を書き足さない）
-const SHOWN_ON_CARD:= ["whetstone", "awl", "poison_vial", "fang", "barbed_head", "hook_rope", "heavy_chain", "long_shaft", "iron_studs",
+const SHOWN_ON_CARD:= ["rusty_nail", "sand_bag", "broken_mirror", "leather_sheath", "whetstone", "awl", "poison_vial", "fang", "barbed_head", "hook_rope", "heavy_chain", "long_shaft", "iron_studs",
 	"thick_hide", "old_charm", "bear_pelt", "eagle_feather", "stag_antler", "goblin_dart", "bone_dust", "fire_liquor", "black_feather",
 	"trap_spring", "hunter_whistle", "twin_head", "rough_grit", "leather_patch", "iron_core", "keepsake_cord",
 	"troll_blood", "tactician_piece", "spider_silk", "strange_potion"]
@@ -88,6 +88,17 @@ const FITTINGS:= {
 
 	"iron_studs": { "name": "fitting.iron_studs.name", "kind": BLOCK, "text": "fitting.iron_studs.text" },
 	"thick_hide": { "name": "fitting.thick_hide.name", "kind": BLOCK, "grade": GOOD, "text": "fitting.thick_hide.text" },
+	# T2.4 で足した仕込み
+	"rusty_nail": { "name": "fitting.rusty_nail.name", "kind": ATTACK, "grade": GOOD, "text": "fitting.rusty_nail.text" },
+	"wrap_cloth": { "name": "fitting.wrap_cloth.name", "kind": BLOCK, "grade": GOOD, "text": "fitting.wrap_cloth.text" },
+	"sand_bag": { "name": "fitting.sand_bag.name", "kind": ATTACK, "grade": FINE, "text": "fitting.sand_bag.text" },
+	"broken_mirror": { "name": "fitting.broken_mirror.name", "kind": ATTACK, "grade": FINE, "text": "fitting.broken_mirror.text" },
+	"leather_sheath": { "name": "fitting.leather_sheath.name", "kind": BLOCK, "grade": FINE, "text": "fitting.leather_sheath.text" },
+	"fox_tail": { "name": "fitting.fox_tail.name", "kind": ANY, "grade": FINE, "text": "fitting.fox_tail.text" },
+	"trapper_oil": { "name": "fitting.trapper_oil.name", "kind": ATTACK, "grade": FINE, "text": "fitting.trapper_oil.text" },
+	"warrior_belt": { "name": "fitting.warrior_belt.name", "kind": ANY, "grade": RARE, "text": "fitting.warrior_belt.text" },
+	"herb_pack": { "name": "fitting.herb_pack.name", "kind": BLOCK, "grade": RARE, "text": "fitting.herb_pack.text" },
+	"thief_finger": { "name": "fitting.thief_finger.name", "kind": ATTACK, "grade": MASTER, "text": "fitting.thief_finger.text" },
 	# 天賦にする護符（T2.4 で上物から稀物へ）
 	"old_charm": { "name": "fitting.old_charm.name", "kind": ANY, "grade": RARE, "text": "fitting.old_charm.text" },
 	"banner_scrap": { "name": "fitting.banner_scrap.name", "kind": ANY, "grade": FINE, "text": "fitting.banner_scrap.text" },
@@ -252,17 +263,18 @@ const FILL_230:= {
 }
 
 
-const MID_DROPS:= ["long_shaft", "tallow_oil", "master_mark", "dragonbone_pin", "blood_oath", "veteran_sash", "powder_pouch", "tactician_piece", "lord_seal"]
+const MID_DROPS:= ["long_shaft", "tallow_oil", "master_mark", "dragonbone_pin", "blood_oath", "veteran_sash", "powder_pouch", "tactician_piece", "lord_seal", "thief_finger"]
 
 
 const NEW_FACTION_MATERIALS:= {
-	"human": ["weighted_head", "styptic_moss", "clasp", "signal_ember"],
-	"kingdom": ["weighted_head", "styptic_moss", "clasp", "signal_ember"],
-	"bandit": ["weighted_head", "styptic_moss"],
-	"north": ["clasp", "signal_ember"],
-	"beast": ["hunter_whistle", "headhunter_cord"],
-	"greenskin": ["hunter_whistle", "headhunter_cord"],
-	"undead": ["clasp"],
+	"human": ["weighted_head", "styptic_moss", "clasp", "signal_ember", "wrap_cloth", "leather_sheath", "herb_pack"],
+	"kingdom": ["weighted_head", "styptic_moss", "clasp", "signal_ember", "wrap_cloth", "leather_sheath"],
+	"bandit": ["weighted_head", "styptic_moss", "rusty_nail", "sand_bag", "fox_tail"],
+	"north": ["clasp", "signal_ember", "leather_sheath", "warrior_belt"],
+	"beast": ["hunter_whistle", "headhunter_cord", "fox_tail", "trapper_oil"],
+	"greenskin": ["hunter_whistle", "headhunter_cord", "sand_bag", "trapper_oil", "warrior_belt"],
+	"undead": ["clasp", "rusty_nail", "broken_mirror"],
+	"cult": ["broken_mirror", "herb_pack"],
 }
 
 const RARE_ANY:= ["twin_head", "keepsake_cord"]
@@ -836,6 +848,32 @@ static func applied(card: CardData, id: String) -> CardData:
 			copy.combo_draw += 1
 
 
+		"rusty_nail":
+			# 1回だけ当たる攻撃なら出血 4、何度も当たるなら 2（1回ごと）
+			copy.enemy_statuses = card.enemy_statuses.duplicate()
+			copy.enemy_statuses["bleed"] = int(copy.enemy_statuses.get("bleed", 0)) + (4 if card.hits <= 1 else 2)
+		"sand_bag":
+			copy.enemy_statuses = card.enemy_statuses.duplicate()
+			copy.enemy_statuses["weak"] = int(copy.enemy_statuses.get("weak", 0)) + 1
+		"broken_mirror":
+			copy.enemy_statuses = card.enemy_statuses.duplicate()
+			copy.enemy_statuses["vulnerable"] = int(copy.enemy_statuses.get("vulnerable", 0)) + 1
+		"leather_sheath":
+			copy.self_statuses = card.self_statuses.duplicate()
+			copy.self_statuses["parrying"] = int(copy.self_statuses.get("parrying", 0)) + 3
+		"wrap_cloth":
+			copy.fit_share_low_percent += 50
+		"fox_tail":
+			copy.fit_swaps += 1
+		"trapper_oil":
+			copy.fit_trap_percent = maxi(copy.fit_trap_percent, 150)
+		"warrior_belt":
+			copy.fit_strength_turn += 3
+		"herb_pack":
+			copy.heal_percent += 10
+		"thief_finger":
+			copy.kill_gold += 20
+			copy.kill_steal_loot += 3
 		"strong_drink":
 			copy.heal_percent += 5
 			copy.heal_min = maxi(copy.heal_min, 3)
