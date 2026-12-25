@@ -1217,3 +1217,7 @@ battle.log.gear_poison_cut,"{name}の毒が {n} 減った（{item}）","{name}'s
 battle.intent.cut_by_target,"狙われた傭兵の守りで、{was} → {now}（踏みとどまる・重装・装備などで減る）","Reduced by the target's defenses: {was} → {now} (Stand Fast, Heavy Armor, gear, etc.)"
 battle.ui.tap_close,どこかを押すと閉じる,Tap anywhere to close
 battle.log.keg_ignite,"{name}の火薬樽に火が回った！","The keg on {name} caught fire!"
+battle.log.slam_wall,"{enemy} が壁にぶつかった（{n} ダメージ）","{enemy} slammed into the wall ({n} damage)"
+battle.log.slam_merc,"{enemy} が {merc} にぶつかった（{n} ダメージ。{merc} はブロック ＋3）","{enemy} slammed into {merc} ({n} damage. {merc} gains 3 Block)"
+battle.fx.slam_wall,"壁に激突！","Wall slam!"
+battle.fx.slam_merc,"激突！","Collision!"

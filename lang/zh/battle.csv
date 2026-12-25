@@ -1199,3 +1199,7 @@ battle.log.gear_poison_cut,{name}的毒减少了{n}（{item}）
 battle.intent.cut_by_target,被瞄准佣兵的防御使其 {was} → {now}（坚守、重装、装备等可减少）
 battle.ui.tap_close,点击任意处关闭
 battle.log.keg_ignite,{name}的火药桶着火了！
+battle.log.slam_wall,{enemy} 撞上了墙（{n} 伤害）
+battle.log.slam_merc,{enemy} 撞上了 {merc}（{n} 伤害。{merc} 获得格挡 ＋3）
+battle.fx.slam_wall,撞墙！
+battle.fx.slam_merc,相撞！

@@ -1844,6 +1844,13 @@ func has_partial() -> bool:
 
 
 
+const SLAM_DAMAGE:= [5, 10, 20, 30, 40]
+
+
+static func slam_damage(tier: int) -> int:
+	return SLAM_DAMAGE[clampi(tier, 1, SLAM_DAMAGE.size()) - 1]
+
+
 func rule_lines(tier: int = 0) -> PackedStringArray:
 	var lines: PackedStringArray = []
 
@@ -1863,6 +1870,11 @@ func rule_lines(tier: int = 0) -> PackedStringArray:
 		lines.append(L.t("card.rule.push_one"))
 	if pull_one:
 		lines.append(L.t("card.rule.pull_one"))
+	# 端の敵をさらに押す・引くと、ぶつかってダメージ（★で 5・10・20・30・40。装甲で受ける）
+	if push_one or push_back:
+		lines.append(L.t("card.rule.slam_wall", { "n": slam_damage(tier) }))
+	if pull_one or pull_front:
+		lines.append(L.t("card.rule.slam_merc", { "n": slam_damage(tier) }))
 	if lasting_block_percent >= 100:
 		lines.append(L.t("card.rule.lasting_block"))
 	if flinch_percent > 0:

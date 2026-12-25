@@ -165,6 +165,7 @@ const SOUND_NAMES:= [
 	"fx_guard", "fx_rally", "fx_weaken", "fx_fall", "fx_card", "fx_hooves",
 
 	"fx_fence", "fx_trap", "fx_keg", "fx_trap_snap", "fx_blast",
+	"fx_slam_wall_1", "fx_slam_wall_2", "fx_slam_wall_3", "fx_slam_merc_1", "fx_slam_merc_2", "fx_slam_merc_3",
 
 	"victory_mid",
 
@@ -6469,7 +6470,12 @@ func play_card(index: int, target: Enemy = null, ally: Merc = null) -> void:
 			if at_pair >= 0 and at_pair + 1 < living_pair.size():
 				pair_enemy = living_pair[at_pair + 1]
 
-		if not enemy.is_dead() and (((card.push_back or card.pull_front) and _move_enemy(enemy, card.pull_front)) \
+		# 押す・引く先が無い（いちばん後ろの敵をさらに押す／先頭の敵をさらに引く）と、ぶつかってダメージ
+		var slam: String = _slam_kind(card, enemy)
+		if slam != "":
+			_slam(slam, enemy, user, results)
+
+		if slam == "" and not enemy.is_dead() and (((card.push_back or card.pull_front) and _move_enemy(enemy, card.pull_front)) \
 		or (card.pull_one and _swap_enemy_forward(enemy)) or (card.push_one and _swap_enemy_back(enemy)) \
 		or (card.kick_to_trap and _kick_toward_trap(enemy))):
 
@@ -7917,6 +7923,44 @@ static func _main_block_field(card: CardData) -> String:
 	return ""
 
 
+
+
+# 押す先・引く先が無いときのぶつかり方："wall"（いちばん後ろを押した）・"merc"（先頭を引いた）・""（ぶつからない）
+func _slam_kind(card: CardData, enemy: Enemy) -> String:
+	if enemy == null or enemy.is_dead() or enemy.immovable():
+		return ""
+	var line:= _line_enemies()
+	if enemy not in line:
+		return ""
+	if (card.push_one or card.push_back) and not card.pull_front and enemy == line[-1]:
+		return "wall"
+	if (card.pull_one or card.pull_front) and enemy == line[0]:
+		return "merc"
+	return ""
+
+
+# ぶつけたダメージ（★で 5・10・20・30・40）。装甲で受ける。先頭の傭兵にぶつけたときは、その傭兵がブロック ＋3
+const SLAM_CATCH_BLOCK:= 3
+func _slam(kind: String, enemy: Enemy, user: Merc, results: Array) -> void:
+	var n:= CardData.slam_damage(user.card_tier() if user != null else 1)
+	var had_guard: bool = enemy.block + enemy.armor > 0
+	results.append(_hit_result(enemy, enemy.take_damage(n), had_guard))
+	var front: Merc = null
+	if kind == "merc":
+		var living:= _living_mercs()
+		front = living[0] if not living.is_empty() else null
+		if front != null:
+			front.block += SLAM_CATCH_BLOCK
+	# 音：ダメージが大きいほど重い音（10まで・20まで・それより上）
+	var level: int = 1 if n <= 10 else (2 if n <= 20 else 3)
+	_play_sound("fx_slam_%s_%d" % [kind, level], randf_range(0.95, 1.05), [-3.0, 0.0, 2.0][level - 1])
+	if Effects.enabled and fx != null:
+		fx.shake([4.0, 7.0, 11.0][level - 1])
+		var at:= enemies.find(enemy)
+		if at >= 0 and at < enemy_views.size():
+			fx.float_text(enemy_views[at].get_global_rect().get_center() - Vector2(0, 70), L.t("battle.fx.slam_" + kind), Color(1.0, 0.78, 0.35), [22, 26, 32][level - 1])
+	_log(L.t("battle.log.slam_wall" if kind == "wall" else "battle.log.slam_merc",
+		{ "enemy": enemy.display_name, "n": n, "merc": MercTypes.shown_name(front.display_name) if front != null else "" }))
 
 
 func _swap_enemy_back(enemy: Enemy) -> bool:
