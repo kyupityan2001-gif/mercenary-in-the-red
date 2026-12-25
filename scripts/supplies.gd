@@ -409,7 +409,7 @@ const SUPPLIES:= {
 		"flavor": "supply.stolen_crown.flavor" },
 	"enemy_head": { "name": "supply.enemy_head.name", "rarity": BOSS, "text": "supply.enemy_head.text", "human_start_weak": 2, "head_price": 500,
 		"flavor": "supply.enemy_head.flavor" },
-	"locked_chest": { "name": "supply.locked_chest.name", "rarity": BOSS, "text": "supply.locked_chest.text", "war_chest_wins": 5, "war_chest_gold": 300,
+	"locked_chest": { "name": "supply.locked_chest.name", "rarity": BOSS, "text": "supply.locked_chest.text", "war_chest_wins": 4, "war_chest_gold": 100,
 		"flavor": "supply.locked_chest.flavor" },
 
 	"war_purse": { "name": "supply.war_purse.name", "rarity": BOSS, "text": "supply.war_purse.text", "purse_price": 10, "purse_step": 10, "purse_uses": 2,

@@ -983,3 +983,7 @@ icons.drops_plain,떨어뜨리는 것: {text}
 camp.mend.wearers,사용 가능: {names}
 camp.mend.wearers_none,단에 사용할 수 있는 사람이 없다
 camp.mend.party,단: {list}
+camp.war_chest.title,군자금 상자가 열렸다
+camp.war_chest.pick_gear,일품 장비를 1개 고른다
+camp.war_chest.pick_supply,일품 비품을 1개 고른다
+camp.war_chest.take,이것으로 한다

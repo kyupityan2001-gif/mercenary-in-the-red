@@ -1303,7 +1303,7 @@ supply.enemy_head.name,적장의 수급
 supply.enemy_head.text,전투 시작에 인간 적 전원에게 약화 2. 마을 가게에서 골드 500에 팔 수 있다
 supply.enemy_head.flavor,"썩기 전에 팔까, 썩어도 내걸까."
 supply.locked_chest.name,자물쇠 걸린 군자금 상자
-supply.locked_chest.text,전투에서 5번 이기면 열린다. 내용물은 골드 300과 일품 장비 1개
+supply.locked_chest.text,전투에서 4번 이기면 열린다. 안에는 금 100과 일품 장비·일품 비품(3개 중 1개씩 고른다)
 supply.locked_chest.flavor,이길 때마다 녹슨 걸쇠가 조금씩 느슨해진다.
 supply.war_purse.name,적장의 돈주머니
 supply.war_purse.text,"전투 중 골드로 에너지를 1 살 수 있다(1턴에 2번까지). 값은 10부터, 살 때마다 10 오른다(전투마다 10으로 돌아간다)"

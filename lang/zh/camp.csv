@@ -983,3 +983,7 @@ icons.drops_plain,掉落物：{text}
 camp.mend.wearers,可使用: {names}
 camp.mend.wearers_none,团里没有人能使用
 camp.mend.party,团: {list}
+camp.war_chest.title,军资箱打开了
+camp.war_chest.pick_gear,选择 1件逸品装备
+camp.war_chest.pick_supply,选择 1件逸品备品
+camp.war_chest.take,就要这些

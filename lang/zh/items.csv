@@ -1306,7 +1306,7 @@ supply.enemy_head.name,敌将的首级
 supply.enemy_head.text,战斗开始时，人类敌人全员虚弱 2。可在城镇商店以金币 500 卖出
 supply.enemy_head.flavor,趁烂之前卖掉，还是烂了也要高举。
 supply.locked_chest.name,上锁的军资箱
-supply.locked_chest.text,赢得 5场战斗后打开。内有金币 300 和逸品装备 1件
+supply.locked_chest.text,战斗胜利 4次后打开。里面有金 100，以及逸品装备和逸品备品（各从 3件中选 1件）
 supply.locked_chest.flavor,每赢一次，生锈的扣件就松一点。
 supply.war_purse.name,敌将的钱袋
 supply.war_purse.text,战斗中可用金币购买 1 能量（每回合最多 2次）。价格从 10 起，每买一次涨 10（每场战斗重置为 10）

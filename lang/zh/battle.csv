@@ -1011,7 +1011,7 @@ battle.log.crown_hold,{display_name}凭冠「{crown}」之力撑住了（HP 1）
 battle.msg.crown_hold,{text} {display_name}以 HP 1 撑住了。
 battle.fx.crown_hold,撑住了
 battle.card.war_chest,军资箱打开了
-battle.card.war_chest_tip,上了锁的军资箱，在第 5次胜利时打开了。里面是金币和逸品装备。
+battle.card.war_chest_tip,上锁的军资箱在第4次胜利时打开了。里面有金，以及逸品装备・逸品备品（在下一个营地选择）。
 battle.after.war_chest,上了锁的军资箱打开了: 金币 {gold} 和「{item}」。
 battle.msg.pick_baton,指挥: 点击要变为费用 0 的牌。
 battle.msg.baton_unplayable,「{shown_name}」是无法使用的卡牌，不能选。
@@ -1205,3 +1205,4 @@ battle.fx.slam_wall,撞墙！
 battle.fx.slam_merc,相撞！
 battle.log.spare_grip_gold,缠布握柄：金 ＋{n}
 battle.calc.trapped_or_fence,陷阱·栅栏前
+battle.after.war_chest_pick,军资箱打开了：金 {gold}。在下一个营地，各选 1件逸品装备和逸品备品

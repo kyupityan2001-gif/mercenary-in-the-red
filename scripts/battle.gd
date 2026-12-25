@@ -21850,14 +21850,18 @@ func _war_chest_win() -> PackedStringArray:
 	var pool: Array = Equipment.masterworks().filter(func(id): return id not in held)
 	if pool.is_empty():
 		pool = Equipment.masterworks()
-	var item: String = pool.pick_random() if not pool.is_empty() else ""
-	if item != "":
-		Run.stash.append(item)
+	# 逸品の装備 3つと、逸品の備品 3つから、次の野営で 1つずつ選ぶ
+	pool.shuffle()
+	Run.chest_gear_offers = pool.slice(0, 3)
 	Supplies.give_up("locked_chest")
+	var supply_pool: Array = Supplies.of_rarity(Supplies.BOSS).filter(func(id): return id != Supplies.WRIT and id != "locked_chest" and not Supplies.has(id) and id not in Run.spent_supplies)
+	supply_pool.shuffle()
+	Run.chest_supply_offers = supply_pool.slice(0, 3)
+	var item: String = ""
 	if supply_row != null:
 		Supplies.fill_row(supply_row, 20)
 	victory_cards.append({ "kind": "gold", "title": L.t("battle.card.war_chest"), "value": gold, "tip": L.t("battle.card.war_chest_tip") })
-	lines.append(L.t("battle.after.war_chest", { "gold": gold, "item": Equipment.item_name(item) if item != "" else "—" }))
+	lines.append(L.t("battle.after.war_chest_pick", { "gold": gold }))
 	return lines
 
 

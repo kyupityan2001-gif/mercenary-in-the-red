@@ -1011,7 +1011,7 @@ battle.log.crown_hold,{display_name}은(는) 왕관 「{crown}」의 힘으로 �
 battle.msg.crown_hold,{text} {display_name}은(는) HP 1로 버텼다.
 battle.fx.crown_hold,버텼다
 battle.card.war_chest,군자금 상자가 열렸다
-battle.card.war_chest_tip,자물쇠가 걸린 군자금 상자가 5번째 승리로 열렸다. 내용물은 골드와 일품 장비.
+battle.card.war_chest_tip,잠긴 군자금 상자가 4번째 승리로 열렸다. 안에는 금과 일품 장비·일품 비품(다음 야영에서 고른다).
 battle.after.war_chest,자물쇠가 걸린 군자금 상자가 열렸다: 골드 {gold}와(과) 「{item}」.
 battle.msg.pick_baton,지휘봉: 코스트 0으로 만들 패를 누른다.
 battle.msg.baton_unplayable,「{shown_name}」은(는) 쓸 수 없는 카드라서 고를 수 없다.
@@ -1205,3 +1205,4 @@ battle.fx.slam_wall,벽에 충돌!
 battle.fx.slam_merc,충돌!
 battle.log.spare_grip_gold,천 감은 손잡이: 금 ＋{n}
 battle.calc.trapped_or_fence,덫·울타리 앞
+battle.after.war_chest_pick,군자금 상자가 열렸다: 금 {gold}. 다음 야영에서 일품 장비와 일품 비품을 1개씩 고른다

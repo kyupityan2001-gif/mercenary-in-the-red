@@ -376,6 +376,8 @@ func _ready() -> void:
 
 	if not Run.rare_offers.is_empty():
 		UI.when_free(self, _ask_boss_rare)
+	if not Run.chest_gear_offers.is_empty() or not Run.chest_supply_offers.is_empty():
+		UI.when_free(self, _ask_war_chest)
 
 
 	if first_visit:
@@ -12940,6 +12942,126 @@ func _hide_combo_glow() -> void:
 	if combo_glow_row != null and is_instance_valid(combo_glow_row):
 		combo_glow_row.modulate.a = 0.0
 
+
+
+# 鍵の掛かった軍資金箱：逸品の装備 3つ・逸品の備品 3つから 1つずつ選ぶ
+var chest_gear_pick:= -1
+var chest_supply_pick:= -1
+func _ask_war_chest() -> void:
+	if Run.chest_gear_offers.is_empty() and Run.chest_supply_offers.is_empty():
+		return
+	if confirm_overlay != null and is_instance_valid(confirm_overlay):
+		if not confirm_overlay.tree_exited.is_connected(_ask_war_chest):
+			confirm_overlay.tree_exited.connect(_ask_war_chest, CONNECT_ONE_SHOT)
+		return
+	_build_war_chest_popup()
+
+
+func _build_war_chest_popup() -> void:
+	confirm_overlay = ColorRect.new()
+	confirm_overlay.name = "WarChest"
+	confirm_overlay.color = Color(0, 0, 0, 0.8)
+	confirm_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	confirm_overlay.z_index = 55
+	UI.mark_modal(confirm_overlay)
+	add_child(confirm_overlay)
+	var center:= CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	confirm_overlay.add_child(center)
+	var panel:= PanelContainer.new()
+	var style:= StyleBoxFlat.new()
+	style.bg_color = Color(0.15, 0.13, 0.1)
+	style.border_color = GOLD_COLOR
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(10)
+	style.set_content_margin_all(20)
+	panel.add_theme_stylebox_override("panel", style)
+	center.add_child(panel)
+	var box:= VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	panel.add_child(box)
+	box.add_child(UI.make_title(L.t("camp.war_chest.title"), 24))
+	var rows: Array = []
+	if not Run.chest_gear_offers.is_empty():
+		rows.append(["gear", L.t("camp.war_chest.pick_gear"), Run.chest_gear_offers])
+	if not Run.chest_supply_offers.is_empty():
+		rows.append(["supply", L.t("camp.war_chest.pick_supply"), Run.chest_supply_offers])
+	for row_info in rows:
+		box.add_child(_make_heading(row_info[1]))
+		var row:= HBoxContainer.new()
+		row.add_theme_constant_override("separation", 12)
+		box.add_child(row)
+		for i in row_info[2].size():
+			var id: String = row_info[2][i]
+			var gear: bool = String(row_info[0]) == "gear"
+			var picked: bool = (chest_gear_pick if gear else chest_supply_pick) == i
+			var button:= UI.make_button("", hover_sound)
+			button.name = ("ChestGear_%d" if gear else "ChestSupply_%d") % i
+			button.custom_minimum_size = Vector2(300, 130)
+			button.focus_mode = Control.FOCUS_NONE
+			button.modulate = Color(1.15, 1.05, 0.75) if picked else Color.WHITE
+			var column:= VBoxContainer.new()
+			column.set_anchors_preset(Control.PRESET_FULL_RECT)
+			column.alignment = BoxContainer.ALIGNMENT_CENTER
+			column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			button.add_child(column)
+			var head:= HBoxContainer.new()
+			head.alignment = BoxContainer.ALIGNMENT_CENTER
+			head.add_theme_constant_override("separation", 8)
+			head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			column.add_child(head)
+			if gear:
+				var icon:= TextureRect.new()
+				icon.texture = Equipment.icon(id)
+				icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+				icon.custom_minimum_size = Vector2(34, 34)
+				icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				head.add_child(icon)
+			else:
+				var chip:= Supplies.chip(id, 34)
+				chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				head.add_child(chip)
+			var name_label:= UI.make_label(Equipment.item_name(id) if gear else Supplies.supply_name(id), 17)
+			name_label.add_theme_color_override("font_color", GOLD_COLOR if picked else Color.WHITE)
+			name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			head.add_child(name_label)
+			var text:= UI.make_label(Equipment.short_effect(id) if gear else Supplies.text_of(id), 13)
+			text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			text.custom_minimum_size.x = 280
+			text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			column.add_child(text)
+			button.tooltip_text = Equipment.item_name(id) if gear else Supplies.describe(id)
+			var index: int = i
+			button.pressed.connect(func():
+				if gear:
+					chest_gear_pick = index
+				else:
+					chest_supply_pick = index
+				Sfx.play("select")
+				close_confirm()
+				_build_war_chest_popup())
+			row.add_child(button)
+	var ready: bool = (Run.chest_gear_offers.is_empty() or chest_gear_pick >= 0) and (Run.chest_supply_offers.is_empty() or chest_supply_pick >= 0)
+	var take:= _make_action(L.t("camp.war_chest.take"), _take_war_chest, ready)
+	take.name = "ChestTake"
+	box.add_child(take)
+
+
+func _take_war_chest() -> void:
+	if chest_gear_pick >= 0 and chest_gear_pick < Run.chest_gear_offers.size():
+		Run.stash.append(Run.chest_gear_offers[chest_gear_pick])
+	if chest_supply_pick >= 0 and chest_supply_pick < Run.chest_supply_offers.size():
+		Supplies.gain(Run.chest_supply_offers[chest_supply_pick])
+	Run.chest_gear_offers = []
+	Run.chest_supply_offers = []
+	chest_gear_pick = -1
+	chest_supply_pick = -1
+	Sfx.play("supply")
+	close_confirm()
+	SaveGame.save("camp")
+	_refresh()
 
 
 func _ask_boss_rare() -> void:

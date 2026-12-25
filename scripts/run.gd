@@ -244,6 +244,9 @@ static var egg:= {}
 static var writ_offers: Array = []
 
 static var crown_offers: Array = []
+# 鍵の掛かった軍資金箱が開いたとき：逸品の装備 3つ・逸品の備品 3つから 1つずつ選ぶ
+static var chest_gear_offers: Array = []
+static var chest_supply_offers: Array = []
 
 static var war_chest_wins:= 0
 
@@ -635,6 +638,8 @@ static func reset() -> void:
 	egg = {}
 	writ_offers = []
 	crown_offers = []
+	chest_gear_offers = []
+	chest_supply_offers = []
 	war_chest_wins = 0
 	head_bag_heads = 0
 	souls = 0
@@ -1478,7 +1483,7 @@ static func snapshot() -> Dictionary:
 		"chain": chain, "chains_done": chains_done, "orphan": orphan, "skip_wages_left": skip_wages_left,
 		"markup_pending": markup_pending, "final_vulnerable": final_vulnerable, "no_poison": no_poison, "crone_wager": crone_wager, "crone_sight": crone_sight, "shortcuts": shortcuts, "van_loot": van_loot, "beat_second": beat_second,
 		"loan": loan, "loan_paid": loan_paid, "loan_overdue": loan_overdue, "cult_kills": cult_kills, "van_with_grick": van_with_grick,
-		"limit_hit": limit_hit, "raisable": raisable, "raise_left": raise_left, "blade": blade, "egg": egg, "writ_offers": writ_offers, "crown_offers": crown_offers, "war_chest_wins": war_chest_wins, "head_bag_heads": head_bag_heads, "souls": souls, "soul_hp": soul_hp, "spent_supplies": spent_supplies, "helps": helps, "grave_used": grave_used,
+		"limit_hit": limit_hit, "raisable": raisable, "raise_left": raise_left, "blade": blade, "egg": egg, "writ_offers": writ_offers, "crown_offers": crown_offers, "chest_gear_offers": chest_gear_offers, "chest_supply_offers": chest_supply_offers, "war_chest_wins": war_chest_wins, "head_bag_heads": head_bag_heads, "souls": souls, "soul_hp": soul_hp, "spent_supplies": spent_supplies, "helps": helps, "grave_used": grave_used,
 		"serpent": serpent, "endless_wave": endless_wave, "endless_rest": endless_rest, "endless_told": endless_told, "smith_master": smith_master, "bullion": bullion, "camp_seen": camp_seen.duplicate(), "smith_forged": smith_forged, "gate_wins": gate_wins, "mirror": mirror,
 		"omens": omens, "omen_extra": omen_extra, "omen_lines": omen_lines, "omen_sources": omen_sources, "chest_omen": chest_omen, "pursuit_again": pursuit_again, "true_scenes": true_scenes,
 		"books": books, "lender_met": lender_met, "ever_debt": ever_debt,
@@ -1511,6 +1516,8 @@ static func restore(saved: Dictionary) -> void:
 	writ_offers = saved.get("writ_offers", [])
 
 	crown_offers = saved.get("crown_offers", [])
+	chest_gear_offers = saved.get("chest_gear_offers", [])
+	chest_supply_offers = saved.get("chest_supply_offers", [])
 	war_chest_wins = int(saved.get("war_chest_wins", 0))
 
 	head_bag_heads = int(saved.get("head_bag_heads", 0))
