@@ -148,7 +148,7 @@ run.expense_kinds.gear_gamble,노름꾼의 단검
 run.expense_kinds.other,그 밖
 run.difficulty_rules.0,표준
 run.difficulty_rules.1,일당이 15% 늘어난다. 적의 HP·공격·장갑·방어도가 10% 늘어난다
-run.difficulty_rules.2,출발할 때 2명까지만 데려갈 수 있다(남겨 둘 1명을 고른다). 마을의 고용 후보가 1명 줄어든다(2명)
+run.difficulty_rules.2,출발할 때 데려갈 수 있는 인원이 1명 줄어든다(2명보다 줄지 않는다. 남길 사람을 고른다). 마을 고용 후보가 1명 줄어든다(2명)
 run.difficulty_rules.3,고용 비용과 마을 치료비가 25% 늘어난다
 run.difficulty_rules.4,정예의 왕관이 1개 많다
 run.difficulty_rules.5,적의 공격이 5% 늘어난다. 보스의 졸개도 왕관을 1개 가진 정예가 된다

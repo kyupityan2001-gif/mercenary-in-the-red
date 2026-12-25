@@ -602,8 +602,13 @@ static func hire_markup(cost: int) -> int:
 const HARD_START_PARTY:= 2
 
 
-static func start_party_cap() -> int:
-	return HARD_START_PARTY if rule(2) else 99
+# 難しさ 2：出発のときに連れていける人数は、出自の人数より 1人少ない（ただし 2人より減らさない）
+static var start_cap_from:= 0
+static func start_party_cap(size: int = -1) -> int:
+	if not rule(2):
+		return 99
+	var base: int = size if size > 0 else (start_cap_from if start_cap_from > 0 else 3)
+	return maxi(base - 1, HARD_START_PARTY)
 
 
 static func reset() -> void:

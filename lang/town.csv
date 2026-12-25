@@ -151,7 +151,7 @@ run.expense_kinds.gear_gamble,"博打うちの短剣","Gambler's Dagger"
 run.expense_kinds.other,"そのほか","Other"
 run.difficulty_rules.0,"標準","Standard"
 run.difficulty_rules.1,"日当が 20% 増える。敵の HP・攻撃・装甲・ブロックが 15% 増える","Wages +20%. Enemy HP, attack, Armor and Block +15%"
-run.difficulty_rules.2,出発のときに 2人までしか連れていけない（置いていく1人を選ぶ）。町の雇用の候補が 1人減る（2人）,Only 2 mercenaries can set out (choose 1 to leave behind). One fewer hiring candidate in towns (2)
+run.difficulty_rules.2,"出発のときに連れていける人数が 1人減る（2人より減らない。置いていく人を選ぶ）。町の雇用の候補が 1人減る（2人）","You can take 1 fewer mercenary on departure (never below 2; choose who stays). Town hiring offers 1 fewer candidate (2)"
 run.difficulty_rules.3,"職の昇進先（道）が 3つのうち 2つしか選べない（選べない 1つはランダムで灰色になる）。雇う金と、町の治療が 50% 増える","Only 2 of the 3 paths can be chosen on promotion (a random one is greyed out). Hiring and town healing cost +50%"
 run.difficulty_rules.4,"精鋭の冠が 1つ多い","Elites have 1 more Crown"
 run.difficulty_rules.5,"ボスの手下も、冠を 1つ持つ精鋭になる。雇う金と、町の治療がさらに 50% 増える（合わせて ＋100%）","Boss minions also become Elites with 1 Crown. Hiring and town healing cost +50% more (+100% in total)"

@@ -221,6 +221,7 @@ func depart() -> void:
 
 	Wager.pending = bet if Wager.shown() else ""
 	Battle.new_run(origin, difficulty, vows, helps)
+	Run.start_cap_from = Battle.party.size()
 
 	if hearth_pick != "" and hearth_allowed() and not Records.guard_entry(hearth_pick).is_empty():
 		Run.hearth_pick = hearth_pick

@@ -148,7 +148,7 @@ run.expense_kinds.gear_gamble,赌徒的短剑
 run.expense_kinds.other,其他
 run.difficulty_rules.0,标准
 run.difficulty_rules.1,日薪增加 15%。敌人的 HP・攻击・护甲・格挡增加 10%
-run.difficulty_rules.2,出发时最多只能带2人（选择留下的1人）。城镇的雇佣候选减少1人（2人）
+run.difficulty_rules.2,出发时可带的人数减少1人（不少于2人。选择留下的人）。城镇的雇佣候选减少1人（2人）
 run.difficulty_rules.3,雇用费和城镇的治疗费增加 25%
 run.difficulty_rules.4,精英的冠多 1个
 run.difficulty_rules.5,敌人的攻击增加 5%。首领的手下，也会成为带 1个冠的精英
