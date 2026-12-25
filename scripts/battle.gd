@@ -747,7 +747,7 @@ static func new_run(origin_id: String = Origins.DEFAULT, level: int = 0, chosen_
 					Run.stash.append(merc.unequip(slot))
 
 
-	# 難しさ 9：最初の所持金が半分（T2.3。前は 0）
+	# 難しさ 9：最初の所持金が半分（T2.4。前は 0）
 	var start_gold: int = int(Origins.stat(origin_id, "gold", Run.START_GOLD))
 	Run.set_purse((start_gold / 2 if Run.rule(9) else start_gold) + Vows.help_stat("start_gold"))
 
