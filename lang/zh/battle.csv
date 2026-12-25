@@ -1203,3 +1203,4 @@ battle.log.slam_wall,{enemy} 撞上了墙（{n} 伤害）
 battle.log.slam_merc,{enemy} 撞上了 {merc}（{n} 伤害）
 battle.fx.slam_wall,撞墙！
 battle.fx.slam_merc,相撞！
+battle.log.spare_grip_gold,缠布握柄：金 ＋{n}

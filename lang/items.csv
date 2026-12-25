@@ -770,11 +770,11 @@ fitting.old_charm.text,"【天賦】になる（戦闘の最初の手札に必�
 fitting.banner_scrap.name,"戦旗の切れ端","Scrap of War Banner"
 fitting.banner_scrap.text,"直前が別の傭兵のカードなら、1枚引く","[Combo] (the previous card was another merc's): draw 1 card"
 fitting.strong_drink.name,"気付けの酒","Bracing Liquor"
-fitting.strong_drink.text,"使うと、自分の HP が最大 HP の 5% 戻る（切り上げ）","On play, restore 5% of your max HP (rounded up)"
+fitting.strong_drink.text,"使うと、自分の HP が最大 HP の 5% 戻る（切り上げ・最低 3）","On play, restore 5% of your max HP (rounded up, at least 3)"
 fitting.tallow_oil.name,"獣脂の油","Tallow Oil"
 fitting.tallow_oil.text,"コストが 1 減る","Cost −1"
 fitting.lead_weight.name,"鉛の重り","Lead Weight"
-fitting.lead_weight.text,"溜めている敵に当てると、必ず怯ませる","Hitting an enemy that is winding up always Staggers it"
+fitting.lead_weight.text,"当てた敵に脆弱 1。溜めている敵に当てると、必ず怯ませる","Inflict Vulnerable 1. Hitting an enemy that is winding up always Staggers it"
 fitting.bear_pelt.name,"熊の毛皮","Bear Pelt"
 fitting.bear_pelt.text,"使うと、全員にブロック 3 も","On play, also 3 Block to everyone"
 fitting.eagle_feather.name,"鷲の風切り羽","Eagle Flight Feather"
@@ -794,13 +794,13 @@ fitting.bone_dust.text,"当てた敵に、脆化 1","Frail 1 to the enemy hit"
 fitting.barrow_silver.name,"塚の銀","Barrow Silver"
 fitting.barrow_silver.text,"売り物。カードには仕込めない","Loot only. Can't be fitted to a card"
 fitting.strange_potion.name,"怪しい薬","Strange Potion"
-fitting.strange_potion.text,"X ＋2（払ったエナジーより 2 多く数える。1戦闘に 1度だけ）","X +2 (counts 2 more than the Energy paid; once per battle)"
+fitting.strange_potion.text,"X ＋2（払ったエナジーより 2 多く数える。1ターンに 1度だけ）","X +2 (counts 2 more than the Energy paid; once per turn)"
 fitting.horn_shard.name,"角笛の欠片","Horn Shard"
 fitting.horn_shard.text,"使うと、2枚引く（1戦闘に 1度だけ）","On play, draw 2 cards (once per battle)"
 fitting.fire_liquor.name,"火酒","Firewater"
 fitting.fire_liquor.text,"使うと、エナジー ＋1。そのカードは廃棄される","On play, +1 Energy. Exhaust that card"
 fitting.black_feather.name,"黒い羽根","Black Feather"
-fitting.black_feather.text,"使うと、1枚引く","On play, draw 1 card"
+fitting.black_feather.text,"使うと、1枚引く（コストが 1以上のカードにだけ付けられる）","On play, draw 1 card (only on cards costing 1 or more)"
 fitting.lynx_whisker.name,"山猫の髭","Lynx Whisker"
 fitting.lynx_whisker.text,"そのターンに最初に使うカード（団の誰のでも）なら、ダメージ 1.5倍","If it's the first card played this turn (by anyone), ×1.5 damage"
 fitting.toad_fat.name,"大蟇の脂","Giant Toad Fat"
@@ -808,17 +808,17 @@ fitting.toad_fat.text,"当てた敵の毒を、すぐ 1回効かせる（毒の�
 fitting.trap_spring.name,"罠のばね","Trap Spring"
 fitting.trap_spring.text,"【盾砕き】になる（相手のブロックに 1.5倍のダメージ）","Gains [Shield Break] (1.5× damage to the target's Block)"
 fitting.cloth_grip.name,"布巻きの柄","Cloth-Wrapped Grip"
-fitting.cloth_grip.text,このカードで、降参できる最後の 1体を HP 1 で止める（頭目・獣・不死には効かない。1枚の地図で 2回まで）,"This card stops the last enemy able to surrender at HP 1 (not Leaders, Beasts or the Dead; up to 2 times per Map)"
+fitting.cloth_grip.text,"このカードで、降参できる最後の 1体を HP 1 で止める（頭目・獣・不死には効かない。1枚の地図で 2回まで）。止めたら金 ＋15","This card stops the last enemy able to surrender at HP 1 (not Leaders, Beasts or the Dead; up to 2 times per Map). Gold +15 when it does"
 fitting.weighted_head.name,"錘の鏃","Weighted Arrowhead"
 fitting.weighted_head.text,"前から 2番目か、それより後ろの敵に、ダメージ ＋3","+3 damage vs the 2nd enemy from the front or further back"
 fitting.styptic_moss.name,"血止めの苔","Styptic Moss"
-fitting.styptic_moss.text,"使うと、自分の毒と弱体を消す","On play, clear your own Poison and Weak"
+fitting.styptic_moss.text,"使うと、自分の毒と弱体を消し、ブロック ＋3","On play, clear your own Poison and Weak, and +3 Block"
 fitting.clasp.name,"留め金","Clasp"
 fitting.clasp.text,"このカードは保留（使うまで手札に残る）","This card is Held: it stays in Hand until played (not discarded at turn end)"
 fitting.signal_ember.name,"狼煙の燃えさし","Signal-Fire Ember"
 fitting.signal_ember.text,"使うと、このターンに次に使うカード（誰のでも）のコスト −1（1ターンに 1回）","On play, the next card played this turn (anyone's) costs −1 (once per turn)"
 fitting.hunter_whistle.name,"狩人の呼子","Hunter's Whistle"
-fitting.hunter_whistle.text,"使うと、自分に狙い 3","On play, gain Aim 3"
+fitting.hunter_whistle.text,"使うと、自分に狙い 4","On play, gain Aim 4"
 fitting.headhunter_cord.name,"首狩りの紐","Headhunter's Cord"
 fitting.headhunter_cord.text,"このカードで敵を倒すと、2枚引く（1ターンに 1回）","Kill an enemy with this card: draw 2 cards (once per turn)"
 fitting.twin_head.name,"双子の鏃","Twin Arrowhead"
@@ -842,7 +842,7 @@ fitting.bear_fat.text,"このカードのブロックが 1.5倍（切り上げ�
 fitting.master_mark.name,"名工の刻印","Master's Hallmark"
 fitting.master_mark.text,"このカードのダメージとブロックが 2倍（武器・仕込みの ＋N を足したあとに掛ける）。このカードは廃棄される","This card's damage and Block ×2 (applied after weapon and Fitting +N bonuses). Exhaust this card"
 fitting.dragonbone_pin.name,"竜骨の針","Dragonbone Pin"
-fitting.dragonbone_pin.text,"使ったあと、1度だけ手札に戻る（1ターンに 1回）。持続・廃棄のカードには付けられない","After playing it, it returns to Hand once (can be played again the same turn; once per turn). Can't be fitted to Lasting or Exhaust cards"
+fitting.dragonbone_pin.text,"使ったあと、1度だけ手札に戻る（1ターンに 1回）。戻ったカードは、そのターンだけコスト −1。持続・廃棄のカードには付けられない","After playing it, it returns to Hand once (once per turn); the returned card costs 1 less that turn. Can't be fitted to Lasting or Exhaust cards"
 fitting.blood_oath.name,"血の契り","Blood Pact"
 fitting.blood_oath.text,"与えた HP のダメージの半分（切り捨て）だけ、持ち主の HP が戻る。このカードは廃棄される","The owner heals half (rounded down) of the HP damage dealt. Exhaust this card"
 fitting.veteran_sash.name,"百戦の帯","Sash of a Hundred Fights"
@@ -1584,19 +1584,19 @@ fitting.headhunter_cord.short,倒すと2枚引く,Kill: draw 2
 fitting.golden_clasp.short,倒すと1枚引く,Kill: draw 1
 fitting.ancestor_shard.short,倒すと全員にブロック5,Kill: 5 Block to all
 fitting.master_mark.short,ダメージとブロック2倍・廃棄,×2 damage and Block; Exhaust
-fitting.dragonbone_pin.short,使ったあと1度手札に戻る,Returns to Hand once
+fitting.dragonbone_pin.short,1度手札に戻り、コスト−1,Returns to Hand once at cost −1
 fitting.blood_oath.short,与えたダメージの半分回復・廃棄,Heal half the damage; Exhaust
 fitting.veteran_sash.short,ブロックが戦闘のあいだ残る,Block lasts all battle
 fitting.powder_pouch.short,敵全員に半分のダメージ,Hits all enemies for half
 fitting.lord_seal.short,全員の次のカードのコスト−1,Everyone's next card costs −1
-fitting.cloth_grip.short,最後の1体をHP1で止める,Stops the last enemy at 1 HP
+fitting.cloth_grip.short,最後の1体をHP1で止め、金＋15,Stops the last enemy at 1 HP; Gold +15
 fitting.horn_shard.short,使うと2枚引く（1戦闘1度）,Draw 2 (once per battle)
 fitting.weighted_head.short,2番目より後ろの敵にダメージ＋3,+3 damage vs 2nd enemy or further
 fitting.toad_fat.short,当てた敵の毒をすぐ1回効かせる,Trigger the enemy's Poison once
 fitting.clasp.short,保留（手札に残る）,Held (stays in Hand)
-fitting.lead_weight.short,溜めている敵を必ず怯ませる,Always Staggers a winding-up enemy
+fitting.lead_weight.short,脆弱1・溜める敵を必ず怯ませる,Vulnerable 1; always Staggers a winding-up enemy
 fitting.burial_cloth.short,自分の悪い状態を全部消す,Clear all your bad statuses
-fitting.styptic_moss.short,自分の毒と弱体を消す,Clear your Poison and Weak
+fitting.styptic_moss.short,自分の毒と弱体を消し、ブロック＋3,Clear your Poison and Weak; +3 Block
 fitting.bear_fat.short,ブロック1.5倍,Block ×1.5
 fitting.orc_warpaint.short,ダメージ1.5倍,Damage ×1.5
 fitting.tallow_oil.short,コスト−1,Cost −1

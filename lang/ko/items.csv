@@ -767,11 +767,11 @@ fitting.old_charm.text,【천부】가 된다(전투의 첫 손패에 반드시 
 fitting.banner_scrap.name,전기 조각
 fitting.banner_scrap.text,직전이 다른 용병의 카드라면 1장 뽑는다
 fitting.strong_drink.name,기운 나는 술
-fitting.strong_drink.text,쓰면 자신의 HP가 최대 HP의 5% 회복된다(올림)
+fitting.strong_drink.text,사용하면 자신의 HP가 최대 HP의 5% 회복(올림・최소 3)
 fitting.tallow_oil.name,짐승 기름
 fitting.tallow_oil.text,코스트가 1 줄어든다
 fitting.lead_weight.name,납추
-fitting.lead_weight.text,힘을 모으는 적에게 맞히면 반드시 경직시킨다
+fitting.lead_weight.text,맞힌 적에게 취약 1. 힘을 모으는 적에게 맞히면 반드시 움찔하게 한다
 fitting.bear_pelt.name,곰 모피
 fitting.bear_pelt.text,쓰면 전원에게 방어도 3도
 fitting.eagle_feather.name,독수리 칼깃
@@ -791,13 +791,13 @@ fitting.bone_dust.text,맞힌 적에게 쇠약 1
 fitting.barrow_silver.name,무덤의 은
 fitting.barrow_silver.text,팔 물건. 카드에는 개조할 수 없다
 fitting.strange_potion.name,수상한 약
-fitting.strange_potion.text,X +2(낸 에너지보다 2 많게 센다. 1전투에 1번만)
+fitting.strange_potion.text,X ＋2(지불한 에너지보다 2 많이 센다. 1턴에 1번만)
 fitting.horn_shard.name,뿔피리 조각
 fitting.horn_shard.text,쓰면 2장 뽑는다(1전투에 1번만)
 fitting.fire_liquor.name,화주
 fitting.fire_liquor.text,쓰면 에너지 +1. 그 카드는 소멸된다
 fitting.black_feather.name,검은 깃털
-fitting.black_feather.text,쓰면 1장 뽑는다
+fitting.black_feather.text,사용하면 1장 뽑는다(코스트 1 이상인 카드에만 붙일 수 있다)
 fitting.lynx_whisker.name,살쾡이 수염
 fitting.lynx_whisker.text,그 턴에 처음 쓰는 카드(용병단 누구 것이든)라면 피해 1.5배
 fitting.toad_fat.name,큰두꺼비 기름
@@ -805,17 +805,17 @@ fitting.toad_fat.text,맞힌 적의 독을 즉시 1번 발동시킨다(독 수�
 fitting.trap_spring.name,함정 용수철
 fitting.trap_spring.text,【방패 분쇄】가 된다(상대의 방어도에 1.5배 피해)
 fitting.cloth_grip.name,천 감은 자루
-fitting.cloth_grip.text,이 카드로 항복할 수 있는 마지막 1명을 HP 1에서 멈춘다(두목·짐승·망자에게는 효과 없음. 지도 1장에 2번까지)
+fitting.cloth_grip.text,이 카드로 항복할 수 있는 마지막 1명을 HP 1에서 멈춘다(두목·짐승·망자에게는 효과 없음. 지도 1장에 2번까지). 막으면 금 ＋15
 fitting.weighted_head.name,추 달린 화살촉
 fitting.weighted_head.text,앞에서 2번째이거나 그보다 뒤의 적에게 피해 +3
 fitting.styptic_moss.name,지혈 이끼
-fitting.styptic_moss.text,쓰면 자신의 독과 약화를 지운다
+fitting.styptic_moss.text,사용하면 자신의 독과 약화를 없애고, 블록 ＋3
 fitting.clasp.name,걸쇠
 fitting.clasp.text,이 카드는 보류(쓸 때까지 손패에 남는다)
 fitting.signal_ember.name,봉화 불씨
 fitting.signal_ember.text,쓰면 이번 턴 다음에 쓰는 카드(누구 것이든)의 코스트 −1(1턴에 1번)
 fitting.hunter_whistle.name,사냥꾼의 호루라기
-fitting.hunter_whistle.text,쓰면 자신에게 조준 3
+fitting.hunter_whistle.text,사용하면 자신에게 조준 4
 fitting.headhunter_cord.name,목 사냥꾼의 끈
 fitting.headhunter_cord.text,이 카드로 적을 쓰러뜨리면 2장 뽑는다(1턴에 1번)
 fitting.twin_head.name,쌍둥이 화살촉
@@ -839,7 +839,7 @@ fitting.bear_fat.text,이 카드의 방어도가 1.5배(올림)
 fitting.master_mark.name,명장의 각인
 fitting.master_mark.text,이 카드의 피해와 방어도가 2배(무기·개조의 +N을 더한 뒤에 곱한다). 이 카드는 소멸된다
 fitting.dragonbone_pin.name,용골 바늘
-fitting.dragonbone_pin.text,쓴 뒤 1번만 손패로 돌아온다(1턴에 1번). 지속·폐기 카드에는 붙일 수 없다
+fitting.dragonbone_pin.text,사용한 뒤 1번만 손패로 돌아온다(1턴에 1번). 돌아온 카드는 그 턴만 코스트 −1. 지속·폐기 카드에는 붙일 수 없다
 fitting.blood_oath.name,피의 맹약
 fitting.blood_oath.text,준 HP 피해의 절반(버림)만큼 주인의 HP가 회복된다. 이 카드는 소멸된다
 fitting.veteran_sash.name,백전의 띠

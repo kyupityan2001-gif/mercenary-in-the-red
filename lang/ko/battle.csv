@@ -1203,3 +1203,4 @@ battle.log.slam_wall,{enemy}이(가) 벽에 부딪쳤다({n} 대미지)
 battle.log.slam_merc,{enemy}이(가) {merc}에게 부딪쳤다({n} 대미지)
 battle.fx.slam_wall,벽에 충돌!
 battle.fx.slam_merc,충돌!
+battle.log.spare_grip_gold,천 감은 손잡이: 금 ＋{n}

@@ -1221,3 +1221,4 @@ battle.log.slam_wall,"{enemy} が壁にぶつかった（{n} ダメージ）","{
 battle.log.slam_merc,"{enemy} が {merc} にぶつかった（{n} ダメージ）","{enemy} slammed into {merc} ({n} damage)"
 battle.fx.slam_wall,"壁に激突！","Wall slam!"
 battle.fx.slam_merc,"激突！","Collision!"
+battle.log.spare_grip_gold,"布巻きの柄: 金 ＋{n}","Cloth-Wrapped Grip: Gold +{n}"

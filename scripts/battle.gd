@@ -6036,7 +6036,7 @@ func play_card(index: int, target: Enemy = null, ally: Merc = null) -> void:
 		cost = 0 if echoing else maxi(energy, 0)
 		card = _x_card(card, user, cost)
 		if card.x_plus_once > 0:
-			x_once_used[_x_once_key(card, user)] = true
+			x_once_used[_x_once_key(card, user)] = turn_number
 
 	_flush_hit_by()
 
@@ -6677,6 +6677,9 @@ func play_card(index: int, target: Enemy = null, ally: Merc = null) -> void:
 				_log(back_full)
 			else:
 				hand.append(instance)
+				# 戻ったときは、そのターンだけコストが下がる
+				if card.return_cost_cut > 0:
+					remake_card_cut[instance] = int(remake_card_cut.get(instance, 0)) + card.return_cost_cut
 				_log(L.t("battle.log.dragonbone_pin", { "shown_name": card.shown_name() }))
 		elif not card.exhaust and not card.lasting:
 			discard_after = instance
@@ -20689,8 +20692,13 @@ var barrow_used: Array = []
 
 
 
+const SPARE_GRIP_GOLD:= 15
 func _spare_notice(attacker: Combatant, target: Combatant, card: CardData) -> void:
 	var source:= Surrender.spare_source(attacker, card)
+	# 布巻きの柄で止めたら、金 ＋15
+	if card != null and Surrender.SPARE_FITTING in Fittings.ids_on(card):
+		Run.earn("ransom", SPARE_GRIP_GOLD)
+		_log(L.t("battle.log.spare_grip_gold", { "n": SPARE_GRIP_GOLD }))
 	_log(L.t("battle.log.spared", { "display_name": MercTypes.shown_name(attacker.display_name), "v2": L.t("battle.word.card_quoted", { "shown_name": card.shown_name() }) if card != null else L.t("battle.word.attack"), "display_name3": target.display_name, "source": source }))
 	if Effects.enabled and fx != null and target is Enemy and enemies.has(target):
 		fx.float_text(_view_of(target).body.get_global_rect().get_center() - Vector2(40, 125), L.t("battle.fx.spared"), Surrender.COLOR, 22)
@@ -22012,6 +22020,14 @@ func _refresh_boss_loot() -> void:
 var x_once_used:= {}
 
 
+# 怪しい薬の X ＋N：1戦闘に 1度（x_once_turn なら 1ターンに 1度）
+func _x_once_spent(card: CardData, user: Merc) -> bool:
+	var key:= _x_once_key(card, user)
+	if not x_once_used.has(key):
+		return false
+	return not card.x_once_turn or int(x_once_used[key]) == turn_number
+
+
 func _x_once_key(card: CardData, user: Merc) -> String:
 	return "%d:%s" % [user.get_instance_id(), Fittings.key_of(card.source_path if card.source_path != "" else card.resource_path)]
 
@@ -22022,8 +22038,9 @@ func _x_card(card: CardData, user: Merc, x: int) -> CardData:
 	copy.cost_x = false
 
 	copy.cost = maxi(x, 0)
-	copy.x_value = maxi(x, 0) + card.x_plus + (card.x_plus_once if not x_once_used.has(_x_once_key(card, user)) else 0)
-	copy.x_plus_once = card.x_plus_once if not x_once_used.has(_x_once_key(card, user)) else 0
+	var once_spent: bool = _x_once_spent(card, user)
+	copy.x_value = maxi(x, 0) + card.x_plus + (card.x_plus_once if not once_spent else 0)
+	copy.x_plus_once = card.x_plus_once if not once_spent else 0
 	x = copy.x_value
 	match card.x_kind:
 		"hits":
@@ -25156,7 +25173,7 @@ func _use_fit_314(card: CardData, user: Merc) -> void:
 	if user == null or user.is_dead():
 		return
 	if card.heal_percent > 0 and not user.undead and user.hp < user.max_hp:
-		var amount: int = user.healed(ceili(user.max_hp * card.heal_percent / 100.0))
+		var amount: int = user.healed(maxi(ceili(user.max_hp * card.heal_percent / 100.0), card.heal_min))
 		user.hp = mini(user.hp + amount, user.max_hp)
 	if not card.self_cure.is_empty():
 		var ids: Array = Fittings.BAD_STATUSES + [DAZE] if "all" in card.self_cure else card.self_cure

@@ -108,7 +108,7 @@ const FITTINGS:= {
 	"barrow_silver": { "name": "fitting.barrow_silver.name", "kind": ANY, "grade": FINE, "junk": true, "text": "fitting.barrow_silver.text" },
 	"strange_potion": { "name": "fitting.strange_potion.name", "kind": ANY, "grade": RARE, "x_only": true, "text": "fitting.strange_potion.text" },
 
-	"horn_shard": { "name": "fitting.horn_shard.name", "kind": ANY, "grade": RARE, "text": "fitting.horn_shard.text" },
+	"horn_shard": { "name": "fitting.horn_shard.name", "kind": ANY, "grade": FINE, "text": "fitting.horn_shard.text" },
 	"fire_liquor": { "name": "fitting.fire_liquor.name", "kind": ANY, "grade": RARE, "costly": true, "text": "fitting.fire_liquor.text" },
 
 	"black_feather": { "name": "fitting.black_feather.name", "kind": ANY, "grade": GOOD, "costly": true, "text": "fitting.black_feather.text" },
@@ -120,7 +120,7 @@ const FITTINGS:= {
 
 	"weighted_head": { "name": "fitting.weighted_head.name", "kind": ATTACK, "text": "fitting.weighted_head.text" },
 	"styptic_moss": { "name": "fitting.styptic_moss.name", "kind": BLOCK, "grade": GOOD, "text": "fitting.styptic_moss.text" },
-	"clasp": { "name": "fitting.clasp.name", "kind": ANY, "grade": RARE, "text": "fitting.clasp.text" },
+	"clasp": { "name": "fitting.clasp.name", "kind": ANY, "grade": FINE, "text": "fitting.clasp.text" },
 	"signal_ember": { "name": "fitting.signal_ember.name", "kind": ANY, "grade": RARE, "text": "fitting.signal_ember.text" },
 
 	"hunter_whistle": { "name": "fitting.hunter_whistle.name", "kind": ATTACK, "grade": FINE, "text": "fitting.hunter_whistle.text" },
@@ -838,11 +838,14 @@ static func applied(card: CardData, id: String) -> CardData:
 
 		"strong_drink":
 			copy.heal_percent += 5
+			copy.heal_min = maxi(copy.heal_min, 3)
 		"tallow_oil":
 			copy.cost_cut += 1
 
 		"lead_weight":
 			copy.force_flinch = true
+			copy.enemy_statuses = card.enemy_statuses.duplicate()
+			copy.enemy_statuses["vulnerable"] = int(copy.enemy_statuses.get("vulnerable", 0)) + 1
 
 
 		"bear_pelt":
@@ -877,6 +880,7 @@ static func applied(card: CardData, id: String) -> CardData:
 
 		"strange_potion":
 			copy.x_plus_once += 2
+			copy.x_once_turn = true
 		"horn_shard":
 			copy.once_draw += 2
 		"fire_liquor":
@@ -906,6 +910,7 @@ static func applied(card: CardData, id: String) -> CardData:
 			for cure_id in ["poison", "weak"]:
 				if cure_id not in copy.self_cure:
 					copy.self_cure.append(cure_id)
+			copy.fit_block += 3
 		"clasp":
 			copy.retain = true
 		"signal_ember":
@@ -914,8 +919,8 @@ static func applied(card: CardData, id: String) -> CardData:
 
 		"hunter_whistle":
 			copy.self_statuses = card.self_statuses.duplicate()
-			copy.self_statuses["aim"] = copy.self_statuses.get("aim", 0) + 3
-			_flat(copy, "self_statuses:aim", 3)
+			copy.self_statuses["aim"] = copy.self_statuses.get("aim", 0) + 4
+			_flat(copy, "self_statuses:aim", 4)
 
 		"headhunter_cord":
 			copy.fit_kill_draw += 2
@@ -955,6 +960,7 @@ static func applied(card: CardData, id: String) -> CardData:
 			copy.exhaust = true
 		"dragonbone_pin":
 			copy.return_once = true
+			copy.return_cost_cut = 1
 		"blood_oath":
 			copy.oath_percent += 50
 			copy.exhaust = true

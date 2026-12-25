@@ -767,11 +767,11 @@ fitting.old_charm.text,变为【天赋】（必定出现在战斗的初始手牌
 fitting.banner_scrap.name,战旗碎片
 fitting.banner_scrap.text,若前一张是其他佣兵的卡牌，抽 1张
 fitting.strong_drink.name,提神酒
-fitting.strong_drink.text,使用时，自身恢复最大 HP 的 5%（向上取整）
+fitting.strong_drink.text,使用后，自己的 HP 恢复最大 HP 的 5%（进位・最少 3）
 fitting.tallow_oil.name,兽脂油
 fitting.tallow_oil.text,费用减少 1
 fitting.lead_weight.name,铅坠
-fitting.lead_weight.text,命中蓄力中的敌人时，必定使其畏缩
+fitting.lead_weight.text,给命中的敌人易伤 1。命中蓄力中的敌人必定使其畏缩
 fitting.bear_pelt.name,熊皮
 fitting.bear_pelt.text,使用时，全员还获得格挡 3
 fitting.eagle_feather.name,鹰的飞羽
@@ -791,13 +791,13 @@ fitting.bone_dust.text,对命中的敌人施加脆化 1
 fitting.barrow_silver.name,古冢之银
 fitting.barrow_silver.text,卖品。不能改装到卡牌上
 fitting.strange_potion.name,可疑的药
-fitting.strange_potion.text,X ＋2（比支付的能量多算 2。每场战斗仅 1次）
+fitting.strange_potion.text,X ＋2（比支付的能量多算 2。每回合 1次）
 fitting.horn_shard.name,号角碎片
 fitting.horn_shard.text,使用时，抽 2张（每场战斗仅 1次）
 fitting.fire_liquor.name,烈酒
 fitting.fire_liquor.text,使用时，能量 ＋1。这张卡会被废弃
 fitting.black_feather.name,黑羽毛
-fitting.black_feather.text,使用时，抽 1张
+fitting.black_feather.text,使用后，抽 1张（只能装在费用 1以上的卡牌上）
 fitting.lynx_whisker.name,山猫胡须
 fitting.lynx_whisker.text,若为本回合第一张使用的卡牌（团中谁的都行），伤害 1.5倍
 fitting.toad_fat.name,大蟾蜍脂
@@ -805,17 +805,17 @@ fitting.toad_fat.text,让命中敌人的毒立即生效 1次（造成毒数值�
 fitting.trap_spring.name,陷阱弹簧
 fitting.trap_spring.text,变为【碎盾】（对对方格挡 1.5倍伤害）
 fitting.cloth_grip.name,缠布柄
-fitting.cloth_grip.text,此卡会让可投降的最后1名敌人停在HP 1（对头目・野兽・不死者无效。每张地图最多2次）
+fitting.cloth_grip.text,此卡会让可投降的最后1名敌人停在HP 1（对头目・野兽・不死者无效。每张地图最多2次）。止住后金 ＋15
 fitting.weighted_head.name,配重箭头
 fitting.weighted_head.text,对从前数第 2位或更靠后的敌人，伤害 ＋3
 fitting.styptic_moss.name,止血苔
-fitting.styptic_moss.text,使用时，消除自身的毒和虚弱
+fitting.styptic_moss.text,使用后，清除自己的毒和虚弱，格挡 ＋3
 fitting.clasp.name,扣件
 fitting.clasp.text,这张卡为保留（使用前一直留在手牌中）
 fitting.signal_ember.name,狼烟余烬
 fitting.signal_ember.text,使用时，本回合下一张使用的卡牌（谁的都行）费用 −1（每回合 1次）
 fitting.hunter_whistle.name,猎人哨子
-fitting.hunter_whistle.text,使用时，自己获得瞄准 3
+fitting.hunter_whistle.text,使用后，自己获得瞄准 4
 fitting.headhunter_cord.name,猎头绳
 fitting.headhunter_cord.text,用这张卡打倒敌人时，抽 2张（每回合 1次）
 fitting.twin_head.name,双子箭头
@@ -839,7 +839,7 @@ fitting.bear_fat.text,这张卡的格挡 1.5倍（向上取整）
 fitting.master_mark.name,名匠刻印
 fitting.master_mark.text,这张卡的伤害和格挡 2倍（在加上武器・改装的 ＋N 之后再乘）。这张卡会被废弃
 fitting.dragonbone_pin.name,龙骨针
-fitting.dragonbone_pin.text,使用后，回到手牌 1次（每回合 1次）。不能装在持续・废弃的卡牌上
+fitting.dragonbone_pin.text,使用后，回到手牌 1次（每回合 1次）。回来的卡牌当回合费用 −1。不能装在持续・废弃的卡牌上
 fitting.blood_oath.name,血之契
 fitting.blood_oath.text,按造成 HP 伤害的一半（向下取整），恢复主人的 HP。这张卡会被废弃
 fitting.veteran_sash.name,百战腰带

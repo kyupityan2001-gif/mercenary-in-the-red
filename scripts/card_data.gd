@@ -118,6 +118,10 @@ static var scaling_enabled:= true
 @export var pull_one: bool = false
 
 @export var push_one: bool = false
+# 気付けの酒：回復の最低値 / 怪しい薬：X＋N を 1ターンに 1度（false なら 1戦闘に 1度） / 竜骨の針：戻ったときのコスト −N（そのターンだけ）
+@export var heal_min: int = 0
+@export var x_once_turn: bool = false
+@export var return_cost_cut: int = 0
 # 押し出す・引っ張るマス数（push_one・pull_one のとき。1 なら 1つ）
 @export var move_steps: int = 1
 
