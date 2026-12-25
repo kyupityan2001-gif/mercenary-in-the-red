@@ -18,6 +18,12 @@ fi
 # 書き出した日時を、タイトル画面の版の横に出す（日本時間）
 # タイトル画面の「更新のお知らせ」に、いちばん新しいパッチノートを入れる
 python3 tools/patch_notes.py
+# 出す前に、台本の書き間違いが無いか確かめる（あると、その画面が灰色になって進めなくなる）
+godot --headless --path . --import >/dev/null 2>&1 || true
+if ! godot --headless --path . -s tools/check_scripts.gd; then
+	echo "台本に書き間違いがあるので、書き出しをやめた" >&2
+	exit 1
+fi
 TZ=Asia/Tokyo date +%m%d-%H%M > build_stamp.txt
 godot --headless --path . --import >/dev/null 2>&1 || true
 godot --headless --path . -s tools/build_lang_packs.gd -- "$OUT"

@@ -16,6 +16,12 @@ javac -cp "$JAR" -d build/android_sign tools/android_sign/Sign.java tools/androi
 mv -f lang_packs.cfg /tmp/lang_packs.cfg.keep 2>/dev/null || true
 # タイトル画面の「更新のお知らせ」に、いちばん新しいパッチノートを入れる
 python3 tools/patch_notes.py
+# 出す前に、台本の書き間違いが無いか確かめる（あると、その画面が灰色になって進めなくなる）
+godot --headless --path . --import >/dev/null 2>&1 || true
+if ! godot --headless --path . -s tools/check_scripts.gd; then
+	echo "台本に書き間違いがあるので、書き出しをやめた" >&2
+	exit 1
+fi
 godot --headless --path . --export-release "Android" "$OUT/unsigned.apk" || true
 mv -f /tmp/lang_packs.cfg.keep lang_packs.cfg 2>/dev/null || true
 JOPT="--add-exports java.base/sun.security.x509=ALL-UNNAMED --add-exports java.base/sun.security.pkcs=ALL-UNNAMED --add-exports java.base/sun.security.util=ALL-UNNAMED"

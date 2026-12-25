@@ -17,6 +17,12 @@ godot --headless --path . --import >/dev/null 2>&1 || true
 mv -f lang_packs.cfg /tmp/lang_packs.cfg.keep 2>/dev/null || true
 EXE="mercenary-$VERSION.exe"
 rm -f "$OUT/$EXE"
+# 出す前に、台本の書き間違いが無いか確かめる（あると、その画面が灰色になって進めなくなる）
+godot --headless --path . --import >/dev/null 2>&1 || true
+if ! godot --headless --path . -s tools/check_scripts.gd; then
+	echo "台本に書き間違いがあるので、書き出しをやめた" >&2
+	exit 1
+fi
 godot --headless --path . --export-release "Windows" "$OUT/$EXE" || true
 mv -f /tmp/lang_packs.cfg.keep lang_packs.cfg 2>/dev/null || true
 [ -f "$OUT/$EXE" ] || { echo "書き出しに失敗した"; exit 1; }
