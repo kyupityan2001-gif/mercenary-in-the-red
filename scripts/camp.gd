@@ -266,7 +266,7 @@ func _ready() -> void:
 	add_child(hover_sound)
 	if Run.camp_state.has("recruits"):
 
-		recruits = Run.camp_state["recruits"]
+		recruits = Run.camp_state["recruits"] if Run.place == "site" else []
 	else:
 		_roll_offers()
 
@@ -3288,7 +3288,8 @@ static func recruit_count() -> int:
 
 func _roll_recruits() -> void:
 
-	if Run.first_camp:
+	# 野営（町や村ではない所）では雇えない
+	if Run.first_camp or Run.place != "site":
 		recruits.clear()
 		return
 	var taken:= []
