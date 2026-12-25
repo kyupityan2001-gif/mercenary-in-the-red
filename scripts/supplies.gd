@@ -383,9 +383,9 @@ const SUPPLIES:= {
 	"general_tent": { "name": "supply.general_tent.name", "rarity": EPIC, "text": "supply.general_tent.text", "first_turn_energy": 2 },
 	"keepsake_box": { "name": "supply.keepsake_box.name", "rarity": EPIC, "text": "supply.keepsake_box.text", "keep_fittings": 1 },
 
-	"unbeaten_shield": { "name": "supply.unbeaten_shield.name", "rarity": EPIC, "text": "supply.unbeaten_shield.text", "front_negate": 1 },
+	"unbeaten_shield": { "name": "supply.unbeaten_shield.name", "rarity": EPIC, "text": "supply.unbeaten_shield.text", "front_negate": 2 },
 	"last_stand_banner": { "name": "supply.last_stand_banner.name", "rarity": EPIC, "text": "supply.last_stand_banner.text",
-		"empty_slot_damage_percent": 15 },
+		"empty_slot_damage_percent": 20 },
 	"piercing_head": { "name": "supply.piercing_head.name", "rarity": EPIC, "text": "supply.piercing_head.text", "turn_first_pierce": 1 },
 	"veteran_pot": { "name": "supply.veteran_pot.name", "rarity": EPIC, "text": "supply.veteran_pot.text", "drill_merit_cut": 2, "drill_limit_bonus": 2 },
 	"crown_taker": { "name": "supply.crown_taker.name", "rarity": EPIC, "text": "supply.crown_taker.text", "elite_kill_hp_percent": 5 },
@@ -393,9 +393,9 @@ const SUPPLIES:= {
 
 	"first_cut_oath": { "name": "supply.first_cut_oath.name", "rarity": EPIC, "text": "supply.first_cut_oath.text",
 		"first_attack_card_percent": 50 },
-	"iron_discipline": { "name": "supply.iron_discipline.name", "rarity": EPIC, "text": "supply.iron_discipline.text", "sturdy_all": 2 },
+	"iron_discipline": { "name": "supply.iron_discipline.name", "rarity": EPIC, "text": "supply.iron_discipline.text", "sturdy_all": 5 },
 
-	"command_drum": { "name": "supply.command_drum.name", "rarity": EPIC, "text": "supply.command_drum.text", "five_first_attack_damage": 4 },
+	"command_drum": { "name": "supply.command_drum.name", "rarity": EPIC, "text": "supply.command_drum.text", "five_first_attack_damage": 5 },
 
 	"head_bag": { "name": "supply.head_bag.name", "rarity": EPIC, "text": "supply.head_bag.text", "head_block": 2 },
 

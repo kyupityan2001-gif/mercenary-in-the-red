@@ -335,7 +335,8 @@ var shared_out:= 0
 
 var wave_attack:= false
 
-var front_negate_used:= false
+# 不敗の大盾：前から front_negate 人の傭兵が、それぞれ最初に受ける攻撃 1回を無効にする（使った傭兵）
+var front_negate_done: Array = []
 
 var ranged_echo_used:= false
 var pierce_used:= false
@@ -2096,7 +2097,7 @@ func _dodge(merc: Merc, attack: bool = true) -> bool:
 	if merc.get_status("dodge") <= 0:
 		if not attack or not _front_negate_ready(merc):
 			return false
-		front_negate_used = true
+		front_negate_done.append(merc)
 		shielded = true
 		_flash_supply("front_negate")
 	else:
@@ -7613,7 +7614,10 @@ func _use_hit_plan(user: Merc, reach: int) -> void:
 
 
 func _front_negate_ready(merc: Merc) -> bool:
-	return Supplies.stat("front_negate") > 0 and not front_negate_used and not _living_mercs().is_empty() and _living_mercs()[0] == merc
+	var front_count: int = Supplies.stat("front_negate")
+	if front_count <= 0 or merc in front_negate_done:
+		return false
+	return merc in _living_mercs().slice(0, front_count)
 
 
 
@@ -10794,7 +10798,7 @@ func _incoming_damage() -> Dictionary:
 		path_sim_parry[merc] = merc.get_status("parrying")
 	path_sim_on = true
 
-	sim_negate_left = Supplies.stat("front_negate") > 0 and not front_negate_used
+	sim_negate_mercs = living.slice(0, maxi(Supplies.stat("front_negate"), 0)).filter(func(one): return one not in front_negate_done)
 
 	var real_mercs: Array[Merc] = mercs
 	mercs = mercs.duplicate()
@@ -11064,7 +11068,7 @@ var forecast_aim:= {}
 
 var forecast_guess:= {}
 
-var sim_negate_left:= false
+var sim_negate_mercs: Array = []
 
 
 
@@ -11096,13 +11100,9 @@ func _sim_dodge(merc: Merc, state: Dictionary, sim: Dictionary) -> bool:
 	if state["dodge"] > 0:
 		state["dodge"] -= 1
 		return true
-	if sim_negate_left:
-		for one in mercs:
-			if sim.has(one) and sim[one]["hp"] > 0:
-				if one == merc:
-					sim_negate_left = false
-					return true
-				break
+	if merc in sim_negate_mercs:
+		sim_negate_mercs.erase(merc)
+		return true
 	return false
 
 
@@ -12713,7 +12713,8 @@ func _resolve_deaths() -> void:
 	if Supplies.stat("saw") > 0 and not Run.saw_used:
 		for merc in mercs:
 			if merc.is_dead() and merc not in fallen:
-				merc.hp = 1
+				# 軍医の鋸：HP 1 で耐え、最大 HP の半分まで戻る
+				merc.hp = maxi(1, merc.max_hp / 2)
 				Run.saw_used = true
 				message_label.text = (L.t("battle.msg.saw", { "text": message_label.text, "display_name": MercTypes.shown_name(merc.display_name) })).strip_edges()
 				if Effects.enabled:

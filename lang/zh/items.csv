@@ -583,7 +583,7 @@ supply.ransom_bond.name,赎金字据
 supply.ransom_bond.text,赎金 1.5倍
 supply.ransom_bond.flavor,盖着三个官印。每个印，都把价钱往上抬了一点。
 supply.surgeon_saw.name,军医之锯
-supply.surgeon_saw.text,每次挑战仅 1次，佣兵受到本该倒下的伤害时，以 HP 1 撑住
+supply.surgeon_saw.text,每次挑战仅1次，佣兵会在致命伤害下以 HP 1 撑住，并恢复到最大 HP 的一半
 supply.golden_cup.name,黄金杯
 supply.golden_cup.text,打倒精英的战斗中，幸存全员的战功再 ＋1
 supply.golden_cup.flavor,似乎是从古冢里出来的。不擦也不会暗淡。
@@ -594,9 +594,9 @@ supply.general_tent.text,战斗的第一回合，能量 ＋2
 supply.keepsake_box.name,遗物箱
 supply.keepsake_box.text,佣兵倒下时，其卡牌上的改装回到行李中
 supply.unbeaten_shield.name,不败大盾
-supply.unbeaten_shield.text,每场战斗，最前的佣兵受到的第一次攻击完全无效
+supply.unbeaten_shield.text,每场战斗，前面 2名佣兵各自受到的第一次攻击完全无效
 supply.last_stand_banner.name,死地军旗
-supply.last_stand_banner.text,团人数少于上限时，每空缺 1人，全员攻击伤害增加 1成5
+supply.last_stand_banner.text,团的人数少于上限时，每空 1人，全员攻击伤害增加 20%
 supply.piercing_head.name,贯穿箭头
 supply.piercing_head.text,每个自己的回合，团中第一次攻击只对 1个敌人变为贯穿（穿过格挡和护甲）
 supply.veteran_pot.name,老兵之锅
@@ -608,9 +608,9 @@ supply.tireless_donkey.text,抽到疲劳时，丢弃并重抽 1张（每回合 1
 supply.first_cut_oath.name,首刀之誓
 supply.first_cut_oath.text,每个自己的回合，团中第一张使用的攻击卡（谁的都行）伤害 1.5倍。该回合从第 2张起减少 1成
 supply.iron_discipline.name,铁之纪律
-supply.iron_discipline.text,全员获得坚固 2（受到的攻击伤害每一击减少 2）
+supply.iron_discipline.text,全员获得坚固 5（受到的攻击伤害每次减少 5）
 supply.command_drum.name,号令之鼓
-supply.command_drum.text,团有 5人以上时，每回合团中第一次使用的攻击（谁的都行）伤害 ＋4
+supply.command_drum.text,团有 5人以上时，每回合团里第一次使用的攻击（谁的都行）伤害 ＋5
 supply.head_bag.name,首级袋
 supply.head_bag.text,每打倒首领或精英，首级增加 1个。战斗开始时，每个首级全员格挡 ＋2（无上限）
 supply.unfallen_line.name,不落之阵

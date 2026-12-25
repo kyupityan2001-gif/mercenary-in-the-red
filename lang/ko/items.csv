@@ -583,7 +583,7 @@ supply.ransom_bond.name,몸값 증서
 supply.ransom_bond.text,몸값이 1.5배
 supply.ransom_bond.flavor,관리의 도장이 셋. 도장마다 조금씩 값을 올려 두었다.
 supply.surgeon_saw.name,군의관의 톱
-supply.surgeon_saw.text,"한 도전에 1번만, 용병이 쓰러질 피해를 HP 1로 버틴다"
+supply.surgeon_saw.text,1번의 도전에 1번만, 용병이 쓰러질 대미지를 HP 1로 버티고 최대 HP의 절반까지 회복한다
 supply.golden_cup.name,황금 잔
 supply.golden_cup.text,정예를 쓰러뜨린 전투에서는 살아남은 전원의 전공이 추가로 +1
 supply.golden_cup.flavor,무덤에서 나온 물건인 듯하다. 닦지 않아도 흐려지지 않는다.
@@ -594,9 +594,9 @@ supply.general_tent.text,"전투의 첫 턴, 에너지 +2"
 supply.keepsake_box.name,유품 상자
 supply.keepsake_box.text,용병이 쓰러졌을 때 그 카드에 붙어 있던 개조가 짐으로 돌아온다
 supply.unbeaten_shield.name,불패의 대방패
-supply.unbeaten_shield.text,전투마다 선두 용병이 처음 받는 공격 1번을 통째로 무효로 한다
+supply.unbeaten_shield.text,전투마다, 앞에서 2명의 용병이 각각 처음 받는 공격 1번을 완전히 무효로 한다
 supply.last_stand_banner.name,사지의 군기
-supply.last_stand_banner.text,"용병단 인원이 상한보다 적을 때, 빈자리 1명당 전원의 공격 피해가 15% 늘어난다"
+supply.last_stand_banner.text,단의 인원이 상한보다 적을 때, 빈자리 1명당 전원의 공격 대미지가 20% 늘어난다
 supply.piercing_head.name,관통 화살촉
 supply.piercing_head.text,자신의 턴마다 용병단의 첫 공격은 1체에게만 관통이 된다(방어도도 장갑도 통과)
 supply.veteran_pot.name,고참병의 솥
@@ -608,9 +608,9 @@ supply.tireless_donkey.text,피로를 뽑으면 버리고 1장 다시 뽑는다(
 supply.first_cut_oath.name,첫 칼의 맹세
 supply.first_cut_oath.text,자신의 턴마다 용병단이 처음 쓴 공격 카드(누구 것이든)의 피해가 1.5배. 그 턴의 2장째부터는 10% 줄어든다
 supply.iron_discipline.name,철의 규율
-supply.iron_discipline.text,전원에게 견고 2(받는 공격 피해를 한 방마다 2 줄인다)
+supply.iron_discipline.text,전원에게 견고 5(받는 공격의 대미지를 1발마다 5 줄인다)
 supply.command_drum.name,호령의 북
-supply.command_drum.text,용병단이 5명 이상이면 매 턴 용병단이 처음 쓰는 공격(누구 것이든)의 피해 +4
+supply.command_drum.text,단이 5명 이상이면, 매 턴 단에서 처음 쓰는 공격(누구의 것이든)의 대미지 ＋5
 supply.head_bag.name,수급 자루
 supply.head_bag.text,보스나 정예를 쓰러뜨릴 때마다 목이 1개 늘어난다. 전투 시작에 목 1개당 전원에게 방어도 +2(상한 없음)
 supply.unfallen_line.name,불락의 진
