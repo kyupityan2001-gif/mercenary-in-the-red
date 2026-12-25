@@ -842,7 +842,7 @@ fitting.bear_fat.text,"このカードのブロックが 1.5倍（切り上げ�
 fitting.master_mark.name,"名工の刻印","Master's Hallmark"
 fitting.master_mark.text,"このカードのダメージとブロックが 2倍（武器・仕込みの ＋N を足したあとに掛ける）。このカードは廃棄される","This card's damage and Block ×2 (applied after weapon and Fitting +N bonuses). Exhaust this card"
 fitting.dragonbone_pin.name,"竜骨の針","Dragonbone Pin"
-fitting.dragonbone_pin.text,"使ったあと、1度だけ手札に戻る（1ターンに 1回）","After playing it, it returns to Hand once (can be played again the same turn; once per turn)"
+fitting.dragonbone_pin.text,"使ったあと、1度だけ手札に戻る（1ターンに 1回）。持続・廃棄のカードには付けられない","After playing it, it returns to Hand once (can be played again the same turn; once per turn). Can't be fitted to Lasting or Exhaust cards"
 fitting.blood_oath.name,"血の契り","Blood Pact"
 fitting.blood_oath.text,"与えた HP のダメージの半分（切り捨て）だけ、持ち主の HP が戻る。このカードは廃棄される","The owner heals half (rounded down) of the HP damage dealt. Exhaust this card"
 fitting.veteran_sash.name,"百戦の帯","Sash of a Hundred Fights"

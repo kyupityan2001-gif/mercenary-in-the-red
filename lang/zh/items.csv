@@ -839,7 +839,7 @@ fitting.bear_fat.text,这张卡的格挡 1.5倍（向上取整）
 fitting.master_mark.name,名匠刻印
 fitting.master_mark.text,这张卡的伤害和格挡 2倍（在加上武器・改装的 ＋N 之后再乘）。这张卡会被废弃
 fitting.dragonbone_pin.name,龙骨针
-fitting.dragonbone_pin.text,使用后，回到手牌 1次（每回合 1次）
+fitting.dragonbone_pin.text,使用后，回到手牌 1次（每回合 1次）。不能装在持续・废弃的卡牌上
 fitting.blood_oath.name,血之契
 fitting.blood_oath.text,按造成 HP 伤害的一半（向下取整），恢复主人的 HP。这张卡会被废弃
 fitting.veteran_sash.name,百战腰带

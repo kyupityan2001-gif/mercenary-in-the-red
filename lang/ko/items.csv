@@ -839,7 +839,7 @@ fitting.bear_fat.text,이 카드의 방어도가 1.5배(올림)
 fitting.master_mark.name,명장의 각인
 fitting.master_mark.text,이 카드의 피해와 방어도가 2배(무기·개조의 +N을 더한 뒤에 곱한다). 이 카드는 소멸된다
 fitting.dragonbone_pin.name,용골 바늘
-fitting.dragonbone_pin.text,쓴 뒤 1번만 손패로 돌아온다(1턴에 1번)
+fitting.dragonbone_pin.text,쓴 뒤 1번만 손패로 돌아온다(1턴에 1번). 지속·폐기 카드에는 붙일 수 없다
 fitting.blood_oath.name,피의 맹약
 fitting.blood_oath.text,준 HP 피해의 절반(버림)만큼 주인의 HP가 회복된다. 이 카드는 소멸된다
 fitting.veteran_sash.name,백전의 띠
