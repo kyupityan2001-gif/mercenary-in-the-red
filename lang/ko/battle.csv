@@ -1206,3 +1206,4 @@ battle.fx.slam_merc,충돌!
 battle.log.spare_grip_gold,천 감은 손잡이: 금 ＋{n}
 battle.calc.trapped_or_fence,덫·울타리 앞
 battle.after.war_chest_pick,군자금 상자가 열렸다: 금 {gold}. 다음 야영에서 일품 장비와 일품 비품을 1개씩 고른다
+battle.msg.keep_at_end,보류할 카드 1장을 누른다(안 하면 턴 종료를 한 번 더)

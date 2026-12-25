@@ -1206,3 +1206,4 @@ battle.fx.slam_merc,相撞！
 battle.log.spare_grip_gold,缠布握柄：金 ＋{n}
 battle.calc.trapped_or_fence,陷阱·栅栏前
 battle.after.war_chest_pick,军资箱打开了：金 {gold}。在下一个营地，各选 1件逸品装备和逸品备品
+battle.msg.keep_at_end,点击 1张要保留的卡（不保留就再按一次回合结束）

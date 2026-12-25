@@ -408,6 +408,8 @@ var once_used: Array = []
 
 var kept_card: CardInstance = null
 var keeping:= false
+# 見張り台：ターン終了を押したときに、保留にするカードを聞いたターン（もう一度押せば保留せずに終える）
+var keep_asked_turn:= -1
 
 var stashing:= false
 var stashed: Array[CardInstance] = []
@@ -5832,6 +5834,20 @@ func _reverse_enemies() -> void:
 			_note_moved(enemy)
 
 
+# 見張り台を持っていて、まだ保留のカードを選んでいなければ、ターン終了の前に 1度だけ選ばせる
+func _ask_keep_before_end() -> bool:
+	if Supplies.stat("keep_card") <= 0 or kept_card != null or keep_asked_turn == turn_number:
+		return false
+	if not hand.any(func(one): return not one.held and one not in retained):
+		return false
+	keep_asked_turn = turn_number
+	keeping = true
+	message_label.text = L.t("battle.msg.keep_at_end")
+	_play_sound("hover")
+	_refresh_ui()
+	return true
+
+
 func choose_kept(index: int) -> void:
 	if index < 0 or index >= hand.size():
 		return
@@ -5843,6 +5859,9 @@ func choose_kept(index: int) -> void:
 	keeping = false
 	message_label.text = L.t("battle.msg.keep_card", { "shown_name": kept_card.data.shown_name() }) if kept_card != null else L.t("battle.msg.keep_cancel")
 	_refresh_ui()
+	# ターン終了を押して聞かれたときは、選んだらそのままターンを終える
+	if kept_card != null and keep_asked_turn == turn_number:
+		end_turn.call_deferred()
 
 
 
@@ -8558,6 +8577,8 @@ func _apply_surrender() -> PackedStringArray:
 
 func end_turn() -> void:
 	if battle_over or input_locked:
+		return
+	if _ask_keep_before_end():
 		return
 	input_locked = true
 	selected_card = -1
