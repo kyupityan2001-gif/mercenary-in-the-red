@@ -7939,8 +7939,7 @@ func _slam_kind(card: CardData, enemy: Enemy) -> String:
 	return ""
 
 
-# ぶつけたダメージ（★で 5・10・20・30・40）。装甲で受ける。先頭の傭兵にぶつけたときは、その傭兵がブロック ＋3
-const SLAM_CATCH_BLOCK:= 3
+# ぶつけたダメージ（★で 5・10・20・30・40）。装甲で受ける
 func _slam(kind: String, enemy: Enemy, user: Merc, results: Array) -> void:
 	var n:= CardData.slam_damage(user.card_tier() if user != null else 1)
 	var front: Merc = null
@@ -7948,7 +7947,6 @@ func _slam(kind: String, enemy: Enemy, user: Merc, results: Array) -> void:
 		var living:= _living_mercs()
 		front = living[0] if not living.is_empty() else null
 		if front != null:
-			front.block += SLAM_CATCH_BLOCK
 			# 先頭の傭兵にぶつけたときは、その傭兵の与ダメージの上乗せ（筋力・装備・状態など）も効く
 			n = maxi(_attack_damage(front, enemy, n), 0)
 	var had_guard: bool = enemy.block + enemy.armor > 0

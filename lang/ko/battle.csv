@@ -1200,6 +1200,6 @@ battle.intent.cut_by_target,노려진 용병의 방어로 {was} → {now} (버�
 battle.ui.tap_close,아무 곳이나 누르면 닫힌다
 battle.log.keg_ignite,{name}의 화약통에 불이 붙었다!
 battle.log.slam_wall,{enemy}이(가) 벽에 부딪쳤다({n} 대미지)
-battle.log.slam_merc,{enemy}이(가) {merc}에게 부딪쳤다({n} 대미지. {merc}는 블록 ＋3)
+battle.log.slam_merc,{enemy}이(가) {merc}에게 부딪쳤다({n} 대미지)
 battle.fx.slam_wall,벽에 충돌!
 battle.fx.slam_merc,충돌!
