@@ -40,3 +40,5 @@ run_end.kit.stats,HP {hp}/{max}  장갑 {armor}
 run_end.kit.stats_up,  강화: {list}
 run_end.kit.upgrades,영구 강화: {list}
 run_end.kit.no_upgrades,없음
+run_end.kin.skeleton,해골({line})
+run_end.kin.giant,뼈 거인

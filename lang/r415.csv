@@ -40,3 +40,5 @@ run_end.kit.stats,HP {hp}/{max}　装甲 {armor},HP {hp}/{max}  Armor {armor}
 run_end.kit.stats_up,　強化: {list},  Upgrades: {list}
 run_end.kit.upgrades,恒久的な強化: {list},Permanent upgrades: {list}
 run_end.kit.no_upgrades,なし,none
+run_end.kin.skeleton,"骸骨（{line}）","Skeleton ({line})"
+run_end.kin.giant,"骨の巨人","Bone Giant"

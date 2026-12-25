@@ -245,7 +245,8 @@ static func capture(info: Dictionary) -> Dictionary:
 	for merc in info.get("survivors", []):
 		if merc is Merc:
 			survivors.append({ "name": merc.display_name, "epithet": merc.epithet, "notable": merc.notable, "type_id": merc.type_id,
-				"tier": merc.tier, "look": merc.look, "kin": merc.kin, "battles": merc.battles_survived })
+				"tier": merc.tier, "look": merc.look, "kin": merc.kin, "battles": merc.battles_survived,
+				"image": merc._image_file(), "kin_job": kin_job_of(merc) })
 	var fallen:= []
 	for entry in Run.fallen_log:
 		var one: Dictionary = entry.duplicate(true)
@@ -831,9 +832,22 @@ static func _scroll(inner: Control) -> ScrollContainer:
 
 
 
-static func _portrait(type_id: String, look: int, notable: String, size: Vector2) -> TextureRect:
+# 骸骨・骨の巨人・黒骨の騎士などの呼び方（生きた人なら ""）
+static func kin_job_of(merc: Merc) -> String:
+	if merc == null or merc.kin != "skeleton":
+		return ""
+	if bool(merc.history.get("knight", false)):
+		return L.t("r487.knight.name")
+	if int(merc.history.get("giant", 0)) > 0:
+		return L.t("run_end.kin.giant")
+	return L.t("run_end.kin.skeleton", { "line": MercTypes.line_name(merc.line()) })
+
+
+static func _portrait(type_id: String, look: int, notable: String, size: Vector2, image: String = "") -> TextureRect:
 	var picture:= TextureRect.new()
 	var path: String = Notables.image_path(notable, MercTypes.image_path(type_id, look)) if MercTypes.TYPES.has(type_id) else ""
+	if image != "" and ResourceLoader.exists(image):
+		path = image
 	if path != "" and ResourceLoader.exists(path):
 		picture.texture = load(path)
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -1042,7 +1056,7 @@ static func _make_result(view: Dictionary, info: Dictionary, accent: Color) -> C
 		var card:= VBoxContainer.new()
 		card.custom_minimum_size.x = 140
 		card.add_theme_constant_override("separation", 1)
-		card.add_child(_portrait(String(one.get("type_id", "")), int(one.get("look", 0)), String(one.get("notable", "")), Vector2(96, 112)))
+		card.add_child(_portrait(String(one.get("type_id", "")), int(one.get("look", 0)), String(one.get("notable", "")), Vector2(96, 112), String(one.get("image", ""))))
 		var name_label:= UI.make_label(_called_of(one), 13)
 		name_label.custom_minimum_size.x = 140
 
@@ -1068,7 +1082,7 @@ static func _make_result(view: Dictionary, info: Dictionary, accent: Color) -> C
 		var row:= HBoxContainer.new()
 		row.add_theme_constant_override("separation", 8)
 		row.modulate = Color(1, 1, 1, 0.8)
-		row.add_child(_portrait(String(entry.get("type_id", "")), int(entry.get("look", 0)), String(entry.get("notable", "")), Vector2(34, 38)))
+		row.add_child(_portrait(String(entry.get("type_id", "")), int(entry.get("look", 0)), String(entry.get("notable", "")), Vector2(34, 38), String(entry.get("image", ""))))
 
 		var lines:= VBoxContainer.new()
 		lines.add_theme_constant_override("separation", 0)
@@ -1125,6 +1139,8 @@ static func _fallen_called(entry: Dictionary) -> String:
 
 
 static func _job_of(one: Dictionary) -> String:
+	if String(one.get("kin_job", "")) != "":
+		return String(one["kin_job"])
 	var type_id:= String(one.get("type_id", ""))
 	return MercTypes.job_name(type_id) if MercTypes.TYPES.has(type_id) else String(one.get("job", ""))
 
@@ -1383,7 +1399,7 @@ static func _merc_cell(label: String, best: Dictionary, value: String, unit: Str
 	var row:= HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	panel.add_child(row)
-	row.add_child(_portrait(best.get("type_id", ""), best.get("look", 0), best.get("notable", ""), Vector2(56, 66)))
+	row.add_child(_portrait(best.get("type_id", ""), best.get("look", 0), best.get("notable", ""), Vector2(56, 66), String(best.get("image", ""))))
 	var text:= VBoxContainer.new()
 	text.add_theme_constant_override("separation", 0)
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1697,7 +1713,7 @@ static func capture_kit(mercs: Array) -> Dictionary:
 		if not merc is Merc or merc.escort:
 			continue
 		var one:= { "name": merc.display_name, "epithet": merc.epithet, "notable": merc.notable, "type_id": merc.type_id, "tier": merc.tier, "look": merc.look,
-			"dead": merc.is_dead(), "path": merc.path, "weapon": merc.weapon, "armor": merc.armor_item, "technique": merc.technique if merc.tier >= Techniques.FIRST_TIER else "",
+			"dead": merc.is_dead(), "image": merc._image_file(), "kin_job": kin_job_of(merc), "path": merc.path, "weapon": merc.weapon, "armor": merc.armor_item, "technique": merc.technique if merc.tier >= Techniques.FIRST_TIER else "",
 			"perks": Array(merc.perks).duplicate(), "path_perk": merc.path_perk(),
 			# 団のデータ（この記録から同じ団を作るため）：HP・装甲・恒久的な強化と、傭兵の中身そのもの
 			"hp": merc.hp, "max_hp": merc.max_hp, "max_armor": merc.max_armor(), "upgrades": TeamData.upgrades_of(merc), "pack": SaveGame.pack_merc(merc) }
@@ -1920,7 +1936,7 @@ static func _kit_merc_row(one: Dictionary, cards: Array = [], screen: Control = 
 	var row:= HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	row.name = "KitMerc"
-	var face:= _portrait(String(one.get("type_id", "")), int(one.get("look", 0)), String(one.get("notable", "")), KIT_FACE)
+	var face:= _portrait(String(one.get("type_id", "")), int(one.get("look", 0)), String(one.get("notable", "")), KIT_FACE, String(one.get("image", "")))
 	if dead:
 		face.modulate = Color(0.6, 0.6, 0.6, 0.8)
 	row.add_child(face)
