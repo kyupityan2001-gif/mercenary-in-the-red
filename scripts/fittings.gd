@@ -860,7 +860,7 @@ static func applied(card: CardData, id: String) -> CardData:
 			copy.enemy_statuses["vulnerable"] = int(copy.enemy_statuses.get("vulnerable", 0)) + 1
 		"leather_sheath":
 			copy.self_statuses = card.self_statuses.duplicate()
-			copy.self_statuses["parrying"] = int(copy.self_statuses.get("parrying", 0)) + 3
+			copy.self_statuses["parrying"] = int(copy.self_statuses.get("parrying", 0)) + 4
 		"wrap_cloth":
 			copy.fit_share_low_percent += 50
 		"fox_tail":
