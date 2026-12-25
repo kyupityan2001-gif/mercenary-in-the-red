@@ -1606,8 +1606,8 @@ fitting.broken_mirror.name,깨진 거울
 fitting.broken_mirror.text,맞힌 적에게 취약 1
 fitting.broken_mirror.short,맞힌 적에게 취약 1
 fitting.leather_sheath.name,가죽 칼집
-fitting.leather_sheath.text,사용하면 자신에게 받아넘기기 3
-fitting.leather_sheath.short,사용하면 자신에게 받아넘기기 3
+fitting.leather_sheath.text,사용하면 자신에게 받아넘기기 4
+fitting.leather_sheath.short,사용하면 자신에게 받아넘기기 4
 fitting.fox_tail.name,여우 꼬리
 fitting.fox_tail.text,사용하면 옆의 아군과 1번 무료로 자리를 바꿀 수 있다(1칸 앞이나 뒤로)
 fitting.fox_tail.short,사용하면 옆의 아군과 1번 무료로 자리를 바꿀 수 있다(1칸 앞이나 뒤로)
@@ -1621,5 +1621,5 @@ fitting.herb_pack.name,약사의 보따리
 fitting.herb_pack.text,사용하면 사용한 용병의 HP가 최대 HP의 10% 회복(올림)
 fitting.herb_pack.short,사용하면 사용한 용병의 HP가 최대 HP의 10% 회복(올림)
 fitting.thief_finger.name,도둑의 손가락
-fitting.thief_finger.text,이 카드로 적을 쓰러뜨리면 금 ＋20과 훔친 물건 ＋3(훔친 물건은 도적의 길 용병이 있을 때만)
-fitting.thief_finger.short,이 카드로 적을 쓰러뜨리면 금 ＋20과 훔친 물건 ＋3(훔친 물건은 도적의 길 용병이 있을 때만)
+fitting.thief_finger.text,이 카드로 적을 쓰러뜨리면 금 ＋20과 훔친 물건 ＋3
+fitting.thief_finger.short,이 카드로 적을 쓰러뜨리면 금 ＋20과 훔친 물건 ＋3

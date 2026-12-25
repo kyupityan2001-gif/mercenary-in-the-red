@@ -7190,7 +7190,7 @@ func _card_kill_effects(card: CardData, user: Merc, enemy: Enemy, instance: Card
 		pending_draw += user.perk_stat("kill_draw")
 
 	if card.kill_steal_loot > 0 and not echoing:
-		_path_add_loot(card.kill_steal_loot, card.shown_name())
+		_path_add_loot(card.kill_steal_loot, card.shown_name(), true)
 	if card.kill_gold > 0:
 		Run.earn("plunder", card.kill_gold)
 		drawn_note = L.t("battle.note.kill_gold", { "drawn_note": drawn_note, "kill_gold": card.kill_gold, "display_name": enemy.display_name })
@@ -26204,8 +26204,9 @@ func thief_here() -> bool:
 
 
 
-func _path_add_loot(amount: int, source: String) -> void:
-	if amount <= 0 or not thief_here():
+# anyone：盗賊の道の傭兵がいなくても盗品が溜まる（盗人の指）
+func _path_add_loot(amount: int, source: String, anyone: bool = false) -> void:
+	if amount <= 0 or (not thief_here() and not anyone):
 		return
 	var add: int = mini(amount, loot_cap() - path_loot_battle)
 	if add <= 0:
@@ -26540,7 +26541,8 @@ func _path_win_339(reward: int) -> PackedStringArray:
 
 
 	var thief_alive: bool = _crew().any(func(merc): return merc.path == "rg_thief" and not merc.is_dead())
-	if thief_alive and Run.loot >= Run.loot_need():
+	# 盗品袋が満杯なら、盗賊の道の傭兵がいなくても次の野営でさばける（盗人の指で溜めたときも）
+	if (thief_alive or not _crew().is_empty()) and Run.loot >= Run.loot_need():
 		Run.loot = 0
 		Run.loot_fulls += 1
 		Run.loot_sales += 1

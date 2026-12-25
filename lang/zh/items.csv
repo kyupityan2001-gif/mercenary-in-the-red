@@ -1606,8 +1606,8 @@ fitting.broken_mirror.name,碎镜
 fitting.broken_mirror.text,给命中的敌人易伤 1
 fitting.broken_mirror.short,给命中的敌人易伤 1
 fitting.leather_sheath.name,皮鞘
-fitting.leather_sheath.text,使用后，自己获得招架 3
-fitting.leather_sheath.short,使用后，自己获得招架 3
+fitting.leather_sheath.text,使用后，自己获得招架 4
+fitting.leather_sheath.short,使用后，自己获得招架 4
 fitting.fox_tail.name,狐尾
 fitting.fox_tail.text,使用后，可免费与相邻同伴换位 1次（向前或向后1格）
 fitting.fox_tail.short,使用后，可免费与相邻同伴换位 1次（向前或向后1格）
@@ -1621,5 +1621,5 @@ fitting.herb_pack.name,药师之包
 fitting.herb_pack.text,使用后，使用的佣兵恢复最大 HP 的 10%（进位）
 fitting.herb_pack.short,使用后，使用的佣兵恢复最大 HP 的 10%（进位）
 fitting.thief_finger.name,盗贼之指
-fitting.thief_finger.text,用这张卡击倒敌人时，金 ＋20 和赃物 ＋3（赃物仅在有盗贼之道佣兵时）
-fitting.thief_finger.short,用这张卡击倒敌人时，金 ＋20 和赃物 ＋3（赃物仅在有盗贼之道佣兵时）
+fitting.thief_finger.text,用这张卡击倒敌人时，金 ＋20 和赃物 ＋3
+fitting.thief_finger.short,用这张卡击倒敌人时，金 ＋20 和赃物 ＋3
