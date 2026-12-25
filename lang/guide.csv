@@ -581,11 +581,13 @@ guide.tag.fit_row,"① 仕込み",① Fittings
 guide.tag.fit_sell,"② 売る",② Sell
 guide.tag.siege_fire,"① 撃つ",① Fire
 guide.tag.siege_engine,"② 兵器",② Engine
-glossary.push_one_slam.name,"相手を1つ後ろへ","Push enemy back 1"
-glossary.push_one_slam.text,"相手を後ろへ押す。いちばん後ろの相手をさらに押すと、壁に当たってダメージ（使ったカードの★で ★1:5・★2:10・★3:20・★4:30・★5:40。装甲で受ける）","Pushes the enemy back. Pushing the rearmost enemy further slams it into the wall for damage (by the card's ★: 5/10/20/30/40; Armor absorbs)"
-glossary.push_back_slam.name,"相手をいちばん後ろへ","Push enemy to rear"
-glossary.push_back_slam.text,"相手を後ろへ押す。いちばん後ろの相手をさらに押すと、壁に当たってダメージ（使ったカードの★で ★1:5・★2:10・★3:20・★4:30・★5:40。装甲で受ける）","Pushes the enemy back. Pushing the rearmost enemy further slams it into the wall for damage (by the card's ★: 5/10/20/30/40; Armor absorbs)"
-glossary.pull_one_slam.name,"相手を1つ前へ","Pull enemy forward 1"
-glossary.pull_one_slam.text,"相手を前へ引く。先頭の相手をさらに引くと、先頭の傭兵に当たってダメージ（使ったカードの★で ★1:5・★2:10・★3:20・★4:30・★5:40。先頭の傭兵の与ダメージの上乗せも効く。装甲で受ける）","Pulls the enemy forward. Pulling the front enemy further slams it into your front merc for damage (by the card's ★: 5/10/20/30/40; the merc's damage bonuses apply; Armor absorbs)."
-glossary.pull_front_slam.name,"相手を先頭へ","Pull enemy to front"
-glossary.pull_front_slam.text,"相手を前へ引く。先頭の相手をさらに引くと、先頭の傭兵に当たってダメージ（使ったカードの★で ★1:5・★2:10・★3:20・★4:30・★5:40。先頭の傭兵の与ダメージの上乗せも効く。装甲で受ける）","Pulls the enemy forward. Pulling the front enemy further slams it into your front merc for damage (by the card's ★: 5/10/20/30/40; the merc's damage bonuses apply; Armor absorbs)."
+glossary.push_one_slam.name,"相手を1つ押し出す","Push enemy back 1"
+glossary.push_one_slam.text,"相手を後ろへ押し出す。いちばん後ろの相手をさらに押し出すと、壁に当たってダメージ（使ったカードの★で ★1:5・★2:10・★3:20・★4:30・★5:40。装甲で受ける）","Pushes the enemy back. Pushing the rearmost enemy further slams it into the wall for damage (by the card's ★: 5/10/20/30/40; Armor absorbs)"
+glossary.push_back_slam.name,"相手をいちばん後ろへ押し出す","Push enemy to rear"
+glossary.push_back_slam.text,"相手を後ろへ押し出す。いちばん後ろの相手をさらに押し出すと、壁に当たってダメージ（使ったカードの★で ★1:5・★2:10・★3:20・★4:30・★5:40。装甲で受ける）","Pushes the enemy back. Pushing the rearmost enemy further slams it into the wall for damage (by the card's ★: 5/10/20/30/40; Armor absorbs)"
+glossary.pull_one_slam.name,"相手を1つ引っ張る","Pull enemy forward 1"
+glossary.pull_one_slam.text,"相手を前へ引っ張る。先頭の相手をさらに引っ張ると、先頭の傭兵に当たってダメージ（使ったカードの★で ★1:5・★2:10・★3:20・★4:30・★5:40。先頭の傭兵の与ダメージの上乗せも効く。装甲で受ける）","Pulls the enemy forward. Pulling the front enemy further slams it into your front merc for damage (by the card's ★: 5/10/20/30/40; the merc's damage bonuses apply; Armor absorbs)."
+glossary.pull_front_slam.name,"相手を先頭へ引っ張る","Pull enemy to front"
+glossary.pull_front_slam.text,"相手を前へ引っ張る。先頭の相手をさらに引っ張ると、先頭の傭兵に当たってダメージ（使ったカードの★で ★1:5・★2:10・★3:20・★4:30・★5:40。先頭の傭兵の与ダメージの上乗せも効く。装甲で受ける）","Pulls the enemy forward. Pulling the front enemy further slams it into your front merc for damage (by the card's ★: 5/10/20/30/40; the merc's damage bonuses apply; Armor absorbs)."
+glossary.push_x_slam.name,"マス押し出す","spaces back"
+glossary.push_x_slam.text,"相手を後ろへ押し出す。いちばん後ろの相手をさらに押し出すと、壁に当たってダメージ（使ったカードの★で ★1:5・★2:10・★3:20・★4:30・★5:40。装甲で受ける）","Pushes the enemy back. Pushing the rearmost enemy further slams it into the wall for damage (by the card's ★: 5/10/20/30/40; Armor absorbs)"

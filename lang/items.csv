@@ -782,7 +782,7 @@ fitting.eagle_feather.text,"当たる回数 ＋1、当たるたびダメージ �
 fitting.spider_silk.name,"蜘蛛の糸","Spider Silk"
 fitting.spider_silk.text,"X ＋1（払ったエナジーより 1 多く数える）","X +1 (counts 1 more than the Energy paid)"
 fitting.stag_antler.name,"鹿の角","Stag Antler"
-fitting.stag_antler.text,当てた敵を、1つ後ろへ押す,"Push the enemy hit 1 back (nothing happens to the rearmost enemy)"
+fitting.stag_antler.text,"当てた敵を1つ押し出す","Push the enemy hit 1 back (nothing happens to the rearmost enemy)"
 fitting.orc_warpaint.name,"オークの戦化粧","Orc Warpaint"
 fitting.orc_warpaint.text,"このカードのダメージが 1.5倍","This card's damage ×1.5"
 fitting.goblin_dart.name,"ゴブリンの吹き矢","Goblin Blowdart"

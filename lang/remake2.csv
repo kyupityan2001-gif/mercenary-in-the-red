@@ -16,7 +16,7 @@ card.cond_phrase.lasting_n,"場に【持続】が{n}つ以上あれば","If {n}+
 # 条件がそろったときの文
 remake.cond.turn_buff,"上乗せが＋{n}になる","the bonus is +{n}"
 remake.cond.fence_twice,"柵を2つ","2 Fences"
-remake.cond.push_back,"相手をいちばん後ろへ","push it to the back"
+remake.cond.push_back,"相手をいちばん後ろへ押し出す","push it to the back"
 # カードの決まりの文
 remake.line.halve_block,"先に敵のブロックを半分にする","First halves the enemy's Block"
 remake.line.per_break,"相手の脆弱・弱体・脆化1種につき＋{n}","+{n} per Vulnerable / Weak / Frail on the foe"

@@ -37,10 +37,11 @@ const TERMS:= {
 
 	"進めたら": "glossary.advance_full.text",
 	# 押す・引く：端の敵をさらに押す・引くと、ぶつかってダメージ
-	"相手を1つ後ろへ": "glossary.push_one_slam.text",
-	"相手をいちばん後ろへ": "glossary.push_back_slam.text",
-	"相手を1つ前へ": "glossary.pull_one_slam.text",
-	"相手を先頭へ": "glossary.pull_front_slam.text",
+	"相手を1つ押し出す": "glossary.push_one_slam.text",
+	"相手をいちばん後ろへ押し出す": "glossary.push_back_slam.text",
+	"相手を1つ引っ張る": "glossary.pull_one_slam.text",
+	"相手を先頭へ引っ張る": "glossary.pull_front_slam.text",
+	"マス押し出す": "glossary.push_x_slam.text",
 	"下がれたら": "glossary.retreat_full.text",
 	"鎧の重さ": "glossary.armor_weight.text",
 	"武器の系統": "glossary.weapon_line.text",

@@ -116,7 +116,7 @@ remake.cond.trap_double,"罠を2倍の強さで、すぐかける","spring its t
 remake.cond.block_match,"直前の傭兵と自分のブロックを多いほうにそろえる","raise your and the previous merc's Block to the higher"
 remake.cond.prev_status,"{status}{n}も付ける","plus {status} {n}"
 remake.cond.partners_status,"{who}の味方全員が{status}を{n}得る","{who} allies gain {status} {n}"
-remake.cond.pull_front,"相手を先頭まで動かす","pull the target to the front"
+remake.cond.pull_front,"相手を先頭へ引っ張る","pull the target to the front"
 remake.cond.push_more,"{n}つ後ろへ","push back {n} instead"
 remake.cond.steal,"この戦闘の報酬＋{n}%（盗んだ分）","+{n}% reward (stolen)"
 remake.cond.focus_after,"撃ったあと、集中を{n}得る","gain Concentration {n} after"

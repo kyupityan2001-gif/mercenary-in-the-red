@@ -5,7 +5,7 @@ card.cond_word.self_rear,"自分が最後尾","[At Rear]"
 card.cond_phrase.self_rear,"自分がいちばん後ろなら","If you're at the rear:"
 # 条件がそろったときの文
 remake.cond.arrows,"手札に【矢】{n}枚","{n} [Arrow] to hand"
-remake.cond.push_one,"当たった敵を1つ後ろへ","push the target back 1"
+remake.cond.push_one,"当たった敵を1つ押し出す","push the target back 1"
 remake.cond.poison_all,"敵全員に毒を{n}付与","Poison {n} to all foes"
 remake.cond.poison_others,"ほかの敵全員にも毒を{n}付与","Poison {n} to every other foe too"
 remake.cond.per_mark,"＋急所の印の数×{n}（印は残る）","+{n} per Weak Spot (marks stay)"
