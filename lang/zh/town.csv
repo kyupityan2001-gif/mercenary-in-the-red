@@ -155,7 +155,7 @@ run.difficulty_rules.5,敌人的攻击增加 5%。首领的手下，也会成为
 run.difficulty_rules.6,休息地「休息」的回复减半
 run.difficulty_rules.7,休息地「休息」的回复减半。选卡时的选项减少1个（系统之间组合的卡牌不减少）
 run.difficulty_rules.8,首领头目的 HP 多 25%，HP 低于一半时会发怒（攻击 ＋20%）
-run.difficulty_rules.9,最初持有金币为 0
+run.difficulty_rules.9,最初持有金币减半
 run.difficulty_rules.10,荒芜边境: 敌人的 HP 再增加 10%，攻击再增加 5%（合计 HP ＋25%・攻击 ＋20%）。所有地图的先锋和中首领，都带 1个冠
 run.difficulty_rules.11,城镇的雇佣候选仅1人
 run.difficulty_rules.12,危险度 2 的战斗中，大约每 5次也会出现 1次精英（第1张地图的第 4层之前没有）
@@ -166,7 +166,7 @@ map_screen.early_grace,前期宽限: 不会出现精英・增加的敌人
 run.difficulty_rules.16,危险度 3 的战斗中，出现 2个精英
 run.difficulty_rules.17,城镇的物品贵 10%
 run.difficulty_rules.18,休息地可选的项目少 1个（「休息」以外的 1个，随机不出现）
-run.difficulty_rules.19,战斗开始时疲劳4张。城镇里只有铁匠铺或修炼场其中之一
+run.difficulty_rules.19,城镇里只有铁匠铺或修炼场其中之一
 run.difficulty_rules.20,众神的试炼: 敌人的 HP 再增加 10%，攻击再增加 10%（合计 HP ＋35%・攻击 ＋30%）。首领 HP 多 10%，决战的头目带 1个冠
 run.difficulty_milestone,从这里开始，明显变难
 run.party_grows,（之后可以增加）

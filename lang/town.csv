@@ -158,7 +158,7 @@ run.difficulty_rules.5,"ボスの手下も、冠を 1つ持つ精鋭になる。
 run.difficulty_rules.6,"戦闘の始めに、山札に疲労が 2枚入る","2 Fatigue are added to the draw pile at the start of battle"
 run.difficulty_rules.7,休息地の「休む」の回復が半分。カードを選ぶときの選択肢が 1つ減る（系統どうしで組むカードは減らない）,"""Rest"" at Rest Sites heals half as much. One fewer card to choose from (cross-line combo cards are not reduced)"
 run.difficulty_rules.8,"ボスの頭目は HP が 25% 多く、HP が半分を切ると怒る（攻撃 ＋25%）","Boss Leaders have 25% more HP and get enraged below half HP (attack +25%)"
-run.difficulty_rules.9,"最初の所持金が 0","Starting gold is 0"
+run.difficulty_rules.9,"最初の所持金が半分","Starting gold is halved"
 run.difficulty_rules.10,"荒れた辺境: 敵の HP がさらに 10%、攻撃がさらに 5% 増える（合わせて HP ＋25%・攻撃 ＋20%）。どの地図の先鋒と中ボスにも、冠が 1つ付く","Wild Frontier: enemy HP +10% more, attack +5% more (HP +25%, attack +20% in total). Every map's Vanguard and mid-boss gets 1 Crown"
 run.difficulty_rules.11,町の雇用の候補が 1人,Only 1 hiring candidate in towns
 run.difficulty_rules.12,"危険度 2 の戦闘にも、5回に 1回ほど精鋭が出る（1枚目の地図の 4段目までは無し）","About 1 in 5 danger-2 battles also has an Elite (none up to row 4 of the 1st map)"
@@ -169,7 +169,7 @@ map_screen.early_grace,"序盤の猶予: 精鋭・増えた敵は出ない",Earl
 run.difficulty_rules.16,"危険度 3 の戦闘に、精鋭が 2体出る","Danger-3 battles have 2 Elites"
 run.difficulty_rules.17,"町の品が 15% 高い","Town goods cost 15% more"
 run.difficulty_rules.18,"休息地で選べる物が 2つではなく 1つ","Only 1 choice instead of 2 at Rest Sites"
-run.difficulty_rules.19,戦闘の始めの疲労が 4枚。町には鍛冶屋と修練場のどちらか一方しか無い,"4 Fatigue at the start of battle. Towns have only a Smithy or a Training Yard, not both"
+run.difficulty_rules.19,町には鍛冶屋と修練場のどちらか一方しか無い,"Towns have only a Smithy or a Training Ground, not both"
 run.difficulty_rules.20,"神々の試し: 敵の HP がさらに 10%、攻撃がさらに 10% 増える（合わせて HP ＋35%・攻撃 ＋30%）。ボスは HP が 10% 多く、決戦の頭目には冠が 1つ付く","Gods' Trial: enemy HP +10% more, attack +10% more (HP +35%, attack +30% in total). Bosses have 10% more HP, and the final battle's Leader gets 1 Crown"
 run.difficulty_milestone,"ここから、はっきり難しくなる","From here, it gets noticeably harder"
 run.party_grows,"（あとで増やせる）"," (can be raised later)"

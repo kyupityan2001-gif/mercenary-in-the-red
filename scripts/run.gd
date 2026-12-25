@@ -526,8 +526,8 @@ static func wage_markup_percent() -> int:
 
 
 static func start_fatigue() -> int:
-	# 難しさ 6 で 2枚、難しさ 19 で 4枚
-	return 4 if rule(19) else (2 if rule(6) else 0)
+	# 難しさ 6 で 2枚（難しさ 19 で増やすのはやめた。T2.3）
+	return 2 if rule(6) else 0
 
 
 
