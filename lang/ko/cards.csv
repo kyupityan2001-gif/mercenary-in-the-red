@@ -1611,3 +1611,5 @@ card.kw.self_cure.name,자신의 {statuses} 제거
 card.kw.self_cure.text,이 카드를 쓴 용병의 해당 상태를 없앤다.
 card.burn.behind,바로 뒤의 적에게도 연소 {n} 부여
 card.burn.side,양옆의 적에게도 연소 {n} 부여
+card.rule.push_n,상대를 {n}칸 밀어낸다
+card.rule.pull_n,상대를 {n}칸 끌어당긴다

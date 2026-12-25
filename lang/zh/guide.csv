@@ -584,3 +584,7 @@ glossary.pull_front_slam.name,把对手拉到最前
 glossary.pull_front_slam.text,把对手往前拉。再拉最前面的对手，会撞上前排佣兵造成伤害（按所用卡牌的★：5・10・20・30・40。前排佣兵的增伤也有效。由装甲承受）
 glossary.push_x_slam.text,把对手往后推。再推最后面的对手，会撞墙造成伤害（按所用卡牌的★：5・10・20・30・40。由装甲承受）
 glossary.push_x_slam.name,格推出
+glossary.push_2_slam.text,把对手往后推。再推最后面的对手，会撞墙造成伤害（按所用卡牌的★：5・10・20・30・40。由装甲承受）
+glossary.pull_2_slam.text,把对手往前拉。再拉最前面的对手，会撞上前排佣兵造成伤害（按所用卡牌的★：5・10・20・30・40。前排佣兵的增伤也有效。由装甲承受）
+glossary.push_2_slam.name,把对手推出2格
+glossary.pull_2_slam.name,把对手拉近2格

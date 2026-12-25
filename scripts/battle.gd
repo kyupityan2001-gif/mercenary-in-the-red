@@ -6472,11 +6472,23 @@ func play_card(index: int, target: Enemy = null, ally: Merc = null) -> void:
 
 		# 押す・引く先が無い（いちばん後ろの敵をさらに押す／先頭の敵をさらに引く）と、ぶつかってダメージ
 		var slam: String = _slam_kind(card, enemy)
+		var stepped:= false
 		if slam != "":
 			_slam(slam, enemy, user, results)
+		elif not enemy.is_dead() and (card.push_one or card.pull_one) and card.move_steps > 1:
+			# 2つ以上押し出す・引っ張る：途中で端に着いたら、残りの勢いでぶつかる
+			for step in card.move_steps:
+				var moved_now: bool = _swap_enemy_forward(enemy) if card.pull_one else _swap_enemy_back(enemy)
+				if moved_now:
+					stepped = true
+					continue
+				var end_kind:= _slam_kind(card, enemy)
+				if end_kind != "":
+					_slam(end_kind, enemy, user, results)
+				break
 
-		if slam == "" and not enemy.is_dead() and (((card.push_back or card.pull_front) and _move_enemy(enemy, card.pull_front)) \
-		or (card.pull_one and _swap_enemy_forward(enemy)) or (card.push_one and _swap_enemy_back(enemy)) \
+		if slam == "" and not enemy.is_dead() and (stepped or ((card.push_back or card.pull_front) and _move_enemy(enemy, card.pull_front)) \
+		or (card.move_steps <= 1 and card.pull_one and _swap_enemy_forward(enemy)) or (card.move_steps <= 1 and card.push_one and _swap_enemy_back(enemy)) \
 		or (card.kick_to_trap and _kick_toward_trap(enemy))):
 
 			if card.lure_mark > 0:

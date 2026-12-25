@@ -42,6 +42,8 @@ const TERMS:= {
 	"相手を1つ引っ張る": "glossary.pull_one_slam.text",
 	"相手を先頭へ引っ張る": "glossary.pull_front_slam.text",
 	"マス押し出す": "glossary.push_x_slam.text",
+	"相手を2つ押し出す": "glossary.push_2_slam.text",
+	"相手を2つ引っ張る": "glossary.pull_2_slam.text",
 	"下がれたら": "glossary.retreat_full.text",
 	"鎧の重さ": "glossary.armor_weight.text",
 	"武器の系統": "glossary.weapon_line.text",

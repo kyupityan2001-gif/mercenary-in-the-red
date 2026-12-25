@@ -118,6 +118,8 @@ static var scaling_enabled:= true
 @export var pull_one: bool = false
 
 @export var push_one: bool = false
+# 押し出す・引っ張るマス数（push_one・pull_one のとき。1 なら 1つ）
+@export var move_steps: int = 1
 
 @export var guard_sturdy: int = 0
 
@@ -1867,9 +1869,9 @@ func rule_lines(tier: int = 0) -> PackedStringArray:
 		lines.append(L.t("card.rule.lure_mark", { "n": scaled(lure_mark, tier) }))
 
 	if push_one:
-		lines.append(L.t("card.rule.push_one"))
+		lines.append(L.t("card.rule.push_one") if move_steps <= 1 else L.t("card.rule.push_n", { "n": move_steps }))
 	if pull_one:
-		lines.append(L.t("card.rule.pull_one"))
+		lines.append(L.t("card.rule.pull_one") if move_steps <= 1 else L.t("card.rule.pull_n", { "n": move_steps }))
 	if lasting_block_percent >= 100:
 		lines.append(L.t("card.rule.lasting_block"))
 	if flinch_percent > 0:

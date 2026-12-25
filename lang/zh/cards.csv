@@ -1611,3 +1611,5 @@ card.kw.self_cure.name,清除自己的{statuses}
 card.kw.self_cure.text,清除使用此牌的佣兵的该状态。
 card.burn.behind,对正后方的敌人也施加{n}层燃烧
 card.burn.side,对两侧敌人也施加{n}层燃烧
+card.rule.push_n,把对手推出{n}格
+card.rule.pull_n,把对手拉近{n}格

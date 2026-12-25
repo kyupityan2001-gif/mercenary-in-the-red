@@ -584,3 +584,7 @@ glossary.pull_front_slam.name,상대를 선두로
 glossary.pull_front_slam.text,상대를 앞으로 끈다. 선두의 상대를 더 끌면 선두 용병에게 부딪쳐 대미지(사용한 카드의 ★: 5·10·20·30·40. 선두 용병의 대미지 상승도 적용. 장갑으로 받는다)
 glossary.push_x_slam.text,상대를 뒤로 민다. 맨 뒤의 상대를 더 밀면 벽에 부딪쳐 대미지(사용한 카드의 ★: 5·10·20·30·40. 장갑으로 받는다)
 glossary.push_x_slam.name,칸 밀어낸다
+glossary.push_2_slam.text,상대를 뒤로 민다. 맨 뒤의 상대를 더 밀면 벽에 부딪쳐 대미지(사용한 카드의 ★: 5·10·20·30·40. 장갑으로 받는다)
+glossary.pull_2_slam.text,상대를 앞으로 끈다. 선두의 상대를 더 끌면 선두 용병에게 부딪쳐 대미지(사용한 카드의 ★: 5·10·20·30·40. 선두 용병의 대미지 상승도 적용. 장갑으로 받는다)
+glossary.push_2_slam.name,상대를 2칸 밀어낸다
+glossary.pull_2_slam.name,상대를 2칸 끌어당긴다
