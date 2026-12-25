@@ -1405,7 +1405,7 @@ func _ask_blade_fate() -> void:
 		# 魔剣まで育った剣は、もう血を吸わない。封じる意味がないので出さない
 		if fate == CursedBlade.FATE_SEAL and CursedBlade.at_top():
 			continue
-		var fate_key:= "blade.fate." + fate
+		var fate_key: String = "blade.fate." + String(fate)
 		if CursedBlade.at_top() and fate in [CursedBlade.FATE_ACCEPT, CursedBlade.FATE_BREAK]:
 			fate_key = "blade.fate." + fate + "_top"
 		var button:= _make_action(L.t(fate_key), func():
