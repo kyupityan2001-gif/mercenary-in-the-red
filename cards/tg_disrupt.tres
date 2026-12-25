@@ -8,4 +8,5 @@ card_name = "揺さぶり押し"
 cost = 1
 reach = 99
 push_one = true
+move_steps = 2
 draw = 1

@@ -10,6 +10,7 @@ cost = 1
 reach = 2
 damage = 15
 push_one = true
+move_steps = 2
 cond = "moved"
 cond_damage = 13
 cond_statuses = {"knock": 2}

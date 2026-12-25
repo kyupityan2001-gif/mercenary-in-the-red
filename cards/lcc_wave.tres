@@ -10,6 +10,7 @@ reach = 2
 damage = 8
 front_count = 2
 push_one = true
+move_steps = 2
 cond = "crew"
 cond_with = PackedStringArray("lance")
 cond_count = 2

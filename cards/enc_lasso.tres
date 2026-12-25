@@ -9,3 +9,4 @@ cost = 1
 reach = 2
 damage = 4
 pull_one = true
+move_steps = 2
