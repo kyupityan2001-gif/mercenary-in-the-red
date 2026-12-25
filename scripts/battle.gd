@@ -7943,14 +7943,16 @@ func _slam_kind(card: CardData, enemy: Enemy) -> String:
 const SLAM_CATCH_BLOCK:= 3
 func _slam(kind: String, enemy: Enemy, user: Merc, results: Array) -> void:
 	var n:= CardData.slam_damage(user.card_tier() if user != null else 1)
-	var had_guard: bool = enemy.block + enemy.armor > 0
-	results.append(_hit_result(enemy, enemy.take_damage(n), had_guard))
 	var front: Merc = null
 	if kind == "merc":
 		var living:= _living_mercs()
 		front = living[0] if not living.is_empty() else null
 		if front != null:
 			front.block += SLAM_CATCH_BLOCK
+			# 先頭の傭兵にぶつけたときは、その傭兵の与ダメージの上乗せ（筋力・装備・状態など）も効く
+			n = maxi(_attack_damage(front, enemy, n), 0)
+	var had_guard: bool = enemy.block + enemy.armor > 0
+	results.append(_hit_result(enemy, enemy.take_damage(n), had_guard))
 	# 音：ダメージが大きいほど重い音（10まで・20まで・それより上）
 	var level: int = 1 if n <= 10 else (2 if n <= 20 else 3)
 	_play_sound("fx_slam_%s_%d" % [kind, level], randf_range(0.95, 1.05), [-3.0, 0.0, 2.0][level - 1])
