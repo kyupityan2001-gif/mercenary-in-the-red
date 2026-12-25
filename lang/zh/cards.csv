@@ -1611,5 +1611,3 @@ card.kw.self_cure.name,清除自己的{statuses}
 card.kw.self_cure.text,清除使用此牌的佣兵的该状态。
 card.burn.behind,对正后方的敌人也施加{n}层燃烧
 card.burn.side,对两侧敌人也施加{n}层燃烧
-card.rule.slam_wall,若在最后，撞墙造成 {n}（由装甲承受）
-card.rule.slam_merc,若在最前，撞上前排佣兵造成 {n}（由装甲承受）

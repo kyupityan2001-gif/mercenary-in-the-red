@@ -574,3 +574,11 @@ guide.tag.fit_row,① 개조
 guide.tag.fit_sell,② 판매
 guide.tag.siege_fire,① 쏘기
 guide.tag.siege_engine,② 병기
+glossary.push_one_slam.name,상대를 1칸 뒤로
+glossary.push_one_slam.text,상대를 뒤로 민다. 맨 뒤의 상대를 더 밀면 벽에 부딪쳐 대미지(사용한 카드의 ★: 5·10·20·30·40. 장갑으로 받는다)
+glossary.push_back_slam.name,상대를 맨 뒤로
+glossary.push_back_slam.text,상대를 뒤로 민다. 맨 뒤의 상대를 더 밀면 벽에 부딪쳐 대미지(사용한 카드의 ★: 5·10·20·30·40. 장갑으로 받는다)
+glossary.pull_one_slam.name,상대를 1칸 앞으로
+glossary.pull_one_slam.text,상대를 앞으로 끈다. 선두의 상대를 더 끌면 선두 용병에게 부딪쳐 대미지(사용한 카드의 ★: 5·10·20·30·40. 선두 용병의 대미지 상승도 적용. 장갑으로 받는다). 선두 용병은 블록 ＋3
+glossary.pull_front_slam.name,상대를 선두로
+glossary.pull_front_slam.text,상대를 앞으로 끈다. 선두의 상대를 더 끌면 선두 용병에게 부딪쳐 대미지(사용한 카드의 ★: 5·10·20·30·40. 선두 용병의 대미지 상승도 적용. 장갑으로 받는다). 선두 용병은 블록 ＋3
