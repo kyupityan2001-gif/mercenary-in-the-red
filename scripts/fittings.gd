@@ -88,7 +88,8 @@ const FITTINGS:= {
 
 	"iron_studs": { "name": "fitting.iron_studs.name", "kind": BLOCK, "text": "fitting.iron_studs.text" },
 	"thick_hide": { "name": "fitting.thick_hide.name", "kind": BLOCK, "grade": GOOD, "text": "fitting.thick_hide.text" },
-	"old_charm": { "name": "fitting.old_charm.name", "kind": ANY, "grade": FINE, "text": "fitting.old_charm.text" },
+	# 天賦にする護符（T2.4 で上物から稀物へ）
+	"old_charm": { "name": "fitting.old_charm.name", "kind": ANY, "grade": RARE, "text": "fitting.old_charm.text" },
 	"banner_scrap": { "name": "fitting.banner_scrap.name", "kind": ANY, "grade": FINE, "text": "fitting.banner_scrap.text" },
 	"strong_drink": { "name": "fitting.strong_drink.name", "kind": ANY, "grade": GOOD, "text": "fitting.strong_drink.text" },
 	"tallow_oil": { "name": "fitting.tallow_oil.name", "kind": ANY, "grade": MASTER, "costly": true, "text": "fitting.tallow_oil.text" },
