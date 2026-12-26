@@ -470,7 +470,7 @@ static func boss_fight_damp(contract: Dictionary) -> Array:
 
 
 # クイックモードの強さの上がり方（[HP の倍率, 攻撃の倍率] の、1段目とボス）。2枚目は、ふつうの 2枚目と 3枚目のあいだ
-const QUICK_STEP_POWER:= { 0: [[1.0, 1.0], [1.15, 1.05]], 2: [[1.05, 1.05], [1.35, 1.2]] }
+const QUICK_STEP_POWER:= { 0: [[1.0, 1.0], [1.15, 1.05]], 2: [[1.05, 1.05], [1.45, 1.25]] }
 
 
 static func step_power(act: int, step: int) -> Array:
