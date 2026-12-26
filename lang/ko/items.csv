@@ -228,7 +228,7 @@ item.recruit_drum.perk_text,주인이 용병단에 있으면 야영의 고용 �
 item.recruit_drum.drawback,공격 피해 −3
 item.recruit_drum.flavor,두드리면 배고픈 젊은이들이 모여든다. 적은 모여들지 않는다.
 item.grave_spade.name,무덤꾼의 삽
-item.grave_spade.perk_text,"주인이 마무리한 적이 20% 확률로 골드 10을 떨어뜨린다(이 전투 2번째 15, 3번째부터 20)"
+item.grave_spade.perk_text,"주인이 마무리한 적이 40% 확률로 골드 15를 떨어뜨린다"
 item.grave_spade.drawback,공격 피해 −2
 item.grave_spade.flavor,묻기 전에 품을 살핀다. 무덤꾼의 오랜 규칙이다.
 item.apothecary_knife.name,약사의 작은 칼

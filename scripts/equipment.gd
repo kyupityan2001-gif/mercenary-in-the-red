@@ -340,7 +340,7 @@ const ITEMS:= {
 	"recruit_drum": { "name": "item.recruit_drum.name", "slot": WEAPON, "kind": "special", "line": "", "quality": FINE, "price": 60, "recruit_extra": 1, "no_enemy": true, "added": 185,
 		"perk_text": "item.recruit_drum.perk_text",
 		"flavor": "item.recruit_drum.flavor" },
-	"grave_spade": { "name": "item.grave_spade.name", "slot": WEAPON, "kind": "special", "line": "", "quality": COMMON, "price": 25, "kill_gold_chance": 20, "kill_gold_steps": [10, 15, 20], "no_enemy": true, "added": 185,
+	"grave_spade": { "name": "item.grave_spade.name", "slot": WEAPON, "kind": "special", "line": "", "quality": COMMON, "price": 25, "kill_gold_chance": 40, "kill_gold_drop": 15, "no_enemy": true, "added": 185,
 		"perk_text": "item.grave_spade.perk_text",
 		"flavor": "item.grave_spade.flavor" },
 	"apothecary_knife": { "name": "item.apothecary_knife.name", "slot": WEAPON, "kind": "special", "line": "", "quality": COMMON, "price": 25, "rest_heal_bonus": 10, "no_enemy": true, "added": 185,

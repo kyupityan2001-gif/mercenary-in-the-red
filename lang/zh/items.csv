@@ -228,7 +228,7 @@ item.recruit_drum.perk_text,主人在团中时，野营的雇用候选增加 1�
 item.recruit_drum.drawback,攻击伤害 −3
 item.recruit_drum.flavor,一敲，饿着肚子的年轻人就凑过来。敌人不会凑过来。
 item.grave_spade.name,掘墓铲
-item.grave_spade.perk_text,主人给出最后一击的敌人，20% 几率掉落金币 10（本场战斗第 2次 15，第 3次起 20）
+item.grave_spade.perk_text,"主人给出最后一击的敌人，40% 几率掉落金币 15"
 item.grave_spade.drawback,攻击伤害 −2
 item.grave_spade.flavor,埋之前，先搜一搜怀里。是掘墓人自古以来的规矩。
 item.apothecary_knife.name,药师小刀

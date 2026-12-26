@@ -229,7 +229,7 @@ item.recruit_drum.perk_text,"持ち主が団にいると、野営の雇う候補
 item.recruit_drum.drawback,"攻撃のダメージ −3","Attack damage −3"
 item.recruit_drum.flavor,"叩くと、腹を空かせた若いのが寄ってくる。敵は寄ってこない。","Beat it and hungry young men come running. Enemies don't."
 item.grave_spade.name,"墓掘りの鋤","Gravedigger's Spade"
-item.grave_spade.perk_text,"持ち主がとどめを刺した敵が、20% で金 10 を落とす（この戦闘の 2回目 15、3回目から 20）","Enemies the wielder finishes have a 20% chance to drop gold (10 gold; 15 the 2nd time this battle, 20 from the 3rd)"
+item.grave_spade.perk_text,"持ち主がとどめを刺した敵が、40% で金 15 を落とす","Enemies the wielder finishes have a 40% chance to drop 15 gold"
 item.grave_spade.drawback,"攻撃のダメージ −2","Attack damage −2"
 item.grave_spade.flavor,"埋める前に、懐を検める。墓掘りの、昔からの決まりだ。","Check the pockets before you bury them. The gravediggers' oldest rule."
 item.apothecary_knife.name,"薬師の小刀","Apothecary's Knife"

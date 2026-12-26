@@ -473,7 +473,6 @@ var gear_attacks:= {}
 var gear_kills:= {}
 var wrath_gained:= {}
 var light_bow_used: Array = []
-var spade_drops:= 0
 var appraised_by_gear: Array = []
 var butchered: Array = []
 
@@ -20034,9 +20033,7 @@ func _gear_after_hit(attacker: Combatant, target: Combatant, dealt: int, was_ali
 			_log(L.t("battle.log.gamble_loss", { "item_name": Equipment.item_name(id), "lost": lost }))
 
 	if int(item.get("kill_gold_chance", 0)) > 0 and randi() % 100 < int(item["kill_gold_chance"]) and _once_gear(merc, "kill_gold_chance"):
-		var spade_steps: Array = item.get("kill_gold_steps", [10])
-		spade_drops += 1
-		var dug: int = spade_steps[mini(spade_drops, spade_steps.size()) - 1]
+		var dug: int = int(item.get("kill_gold_drop", 15))
 		Run.earn("gear_spade", dug)
 		_gear_notice(spot, L.t("battle.fx.gold_plus", { "n": dug }), Color(1.0, 0.85, 0.35))
 		_log(L.t("battle.log.purse_dug", { "item_name": Equipment.item_name(id), "display_name": enemy.display_name, "dug": dug }))
