@@ -12,6 +12,4 @@ charge = true
 charge_per_foe = true
 charge_step_damage = 2
 mark_moved = true
-push_one = true
-move_steps = 2
 technique = true
