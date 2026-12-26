@@ -1315,7 +1315,7 @@ const EVENTS:= {
 		"name": "event.shrine_letter.name", "shrine": true,
 		"text": "event.shrine_letter.text",
 		"choices": [
-			{ "name": "event.shrine_letter.choices.0.name", "pick": { "living": true, "e313": "heir_tech" }, "effects": [{ "type": "max_hp_percent", "amount": -20, "who": "p" }, { "type": "letter" }] },
+			{ "name": "event.shrine_letter.choices.0.name", "pick": { "living": true, "e313": "heir_tech" }, "effects": [{ "type": "max_hp_percent", "amount": -10, "who": "p" }, { "type": "letter" }] },
 			{ "name": "event.leave", "safe": true, "effects": [] },
 		],
 	},
