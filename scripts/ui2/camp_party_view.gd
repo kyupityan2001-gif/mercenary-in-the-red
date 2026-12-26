@@ -808,7 +808,7 @@ func _build_party(view: Vector2) -> void:
 		var y:= 330.0
 		# 下から：戦功の勲章 → HP・装甲の帯 → 絵 → 名前 → ★ → ▲
 		var goal:= merc.merit_goal()
-		var shown:= clampi(goal, 3, 5) if goal > 0 else 0
+		var shown:= clampi(goal, 1, 5) if goal > 0 else 0
 		var as_number: bool = goal > 5
 		var full: bool = goal > 0 and merc.merit >= goal
 		y -= 26

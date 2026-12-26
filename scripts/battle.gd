@@ -735,12 +735,6 @@ static func new_run(origin_id: String = Origins.DEFAULT, level: int = 0, chosen_
 
 	WorldMap.start_act(0)
 
-	# クイックモード：出発の野営ですぐ★2に昇進できる
-	if quick:
-		for merc in party:
-			if not merc.undead and merc.tier == 1:
-				merc.merit = maxi(merc.merit, merc.merit_needed())
-
 	if Vows.active("one_line"):
 		Run.vow_line = party[0].line()
 		var kept: Array[Merc] = []
