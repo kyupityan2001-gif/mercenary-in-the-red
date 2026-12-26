@@ -248,18 +248,15 @@ static func _build_mercs(camp: Control, canvas: Control, width: float, height: f
 		plate.add_child(wage)
 		var heir_slot: bool = slot["kind"] == Tavern.HEIR
 		if notable or heir_slot:
-			var ribbon:= _text(L.t("camp.tavern.notable_tag"), 12, Color(0.15, 0.1, 0.02))
-			if heir_slot:
-				# 弟子の帯は、読みやすい本文の字で
-				ribbon = UI.make_label(L.t("heir.ribbon", { "name": MercTypes.shown_name(merc.will_of) }), 13)
-				ribbon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-				ribbon.add_theme_color_override("font_color", Color(0.12, 0.06, 0.02))
-				ribbon.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-			ribbon.add_theme_constant_override("outline_size", 0)
+			# 帯の字は、読みやすい本文の字で。影も縁も付けない
+			var ribbon:= UI.make_label(L.t("camp.tavern.notable_tag") if notable else L.t("heir.ribbon", { "name": MercTypes.shown_name(merc.will_of) }), 13)
+			ribbon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			ribbon.add_theme_color_override("font_color", Color(0.12, 0.06, 0.02))
+			ribbon.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			ribbon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			var ribbon_w: float = 100.0 if notable else sw - 24
-			ribbon.position = Vector2((sw - 20) / 2 - ribbon_w / 2, -12 if notable else -16)
-			ribbon.size = Vector2(ribbon_w, 16 if notable else 22)
+			var ribbon_w: float = 132.0 if notable else sw - 24
+			ribbon.position = Vector2((sw - 20) / 2 - ribbon_w / 2, -22 if notable else -16)
+			ribbon.size = Vector2(ribbon_w, 24 if notable else 22)
 			var ribbon_bg:= ColorRect.new()
 			ribbon_bg.color = GOLD if notable else Tavern.KIND_COLORS[Tavern.HEIR]
 			ribbon_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE

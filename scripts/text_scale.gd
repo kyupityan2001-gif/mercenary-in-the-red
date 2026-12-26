@@ -23,8 +23,6 @@ static func active() -> bool:
 func _on_added(node: Node) -> void:
 	if not (node is Label or node is Button or node is RichTextLabel):
 		return
-	if not active():
-		return
 	if _pending.is_empty():
 		call_deferred("_flush")
 	_pending.append(node)
@@ -33,9 +31,27 @@ func _on_added(node: Node) -> void:
 func _flush() -> void:
 	var list:= _pending
 	_pending = []
+	var scaled:= active()
 	for node in list:
 		if is_instance_valid(node) and node.is_inside_tree():
-			apply(node)
+			drop_dark_shadow(node)
+			if scaled:
+				apply(node)
+
+
+# 濃い字に黒い影や縁を重ねると、二重につぶれて読めない（酒場の「名のある傭兵」の札）。どの画面でも必ず外す
+const DARK_TEXT:= 0.25
+
+static func drop_dark_shadow(node: Control) -> void:
+	if not (node is Label or node is RichTextLabel):
+		return
+	var color: Color = node.get_theme_color("default_color" if node is RichTextLabel else "font_color")
+	if color.get_luminance() >= DARK_TEXT:
+		return
+	if node.get_theme_color("font_shadow_color").get_luminance() < DARK_TEXT:
+		node.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
+	if node.get_theme_constant("outline_size") > 0 and node.get_theme_color("font_outline_color").get_luminance() < DARK_TEXT:
+		node.add_theme_constant_override("outline_size", 0)
 
 
 static func refresh_all() -> void:
