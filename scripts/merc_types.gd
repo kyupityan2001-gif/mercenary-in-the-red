@@ -932,6 +932,7 @@ static func make_old_friend(entry: Dictionary, cap_tier: int = 5, min_tier: int 
 
 	for key in ["bonus_max_hp", "bonus_wage", "bonus_damage", "bonus_armor", "merit", "battles_survived", "wounds", "free_promotions", "armor_lost", "armor_mended", "armor_wear"]:
 		packed[key] = 0
+	packed["heir_tech"] = ""
 	for key in ["fittings", "offers"]:
 		packed[key] = {}
 	for key in ["learned", "pruned", "drills", "afflictions"]:

@@ -154,9 +154,9 @@ event.shrine_charm.choices.0.name,부적을 꿰매 달라고 한다
 event.shrine_offering.name,공물의 모닥불
 event.shrine_offering.text,돌로 둘러싼 큰 모닥불이 아무도 없는 들판에서 타고 있었다.\n불에 넣은 것의 무게만큼 온기가 돌아온다. 그런 불이라고 고참이 말한다.
 event.shrine_offering.choices.0.name,불에 넣는다
-event.shrine_letter.name,전우에게 남긴 편지
-event.shrine_letter.text,갈림길의 작은 사당에 접은 편지가 끼워져 있었다. 돌이 눌러 놓여 있다.\n전에 이 길을 지나간 어느 용병단 누군가의 글씨다.
-event.shrine_letter.choices.0.name,편지를 받는다
+event.shrine_letter.name,"이전 용병단의 유품"
+event.shrine_letter.text,"갈림길의 작은 사당에 접은 편지가 끼워져 있었다. 돌이 눌러 놓여 있다.\n전에 이 길을 지나간 이름 모를 용병단 누군가의 글씨다. 싸우는 법이 자세히 적혀 있다."
+event.shrine_letter.choices.0.name,"기술을 이어받는다"
 event.shrine_gold.name,길가의 황금 사당
 event.shrine_gold.text,"길가 작은 사당의 상에, 지나가던 이들이 붙인 금박이 빛나고 있다."
 event.shrine_gold.choices.0.name,기도한다
@@ -176,7 +176,6 @@ e313.fx.arena_lose,"지면 ""{card}""이(가) 카드에 들어간다"
 e313.fx.remove_hp,깎은 카드 주인의 HP −{n}%
 e313.fx.lose_card,"""{card}""을(를) 잃는다"
 e313.fx.give_fit,"짐의 개조 ""{name}""을(를) 내놓는다"
-e313.fx.letter_leave,"대신 ""{card}""을(를) 두고 간다(다음 도전의 누군가에게)"
 e313.fx.fitting_get,"개조 ""{name}""({grade})을(를) 얻는다"
 e313.fx.armor_boost,{who}의 갑옷 최대 장갑 ＋{n}%(영구)
 e313.fx.armor_full,{who}의 장갑이 최대치
@@ -197,7 +196,7 @@ e313.fx.blood_sip,"{who}의 기본 공격 카드가 전부 ""{card}""(으)로 �
 e313.fx.good_traits,{who}에게 좋은 소질이 {n}개 붙는다(소질은 3개까지)
 e313.fx.if_room,(용병단에 빈자리가 있는 만큼만)
 e313.fx.arena_win,이기면 골드 ＋{gold}·전공 ＋{m}
-e313.fx.letter_get,"{who}이(가) 놓여 있던 ""{card}""을(를) 받는다({text})"
+e313.fx.letter_get,"{who}이(가) 필살기 ""{card}""을(를) 익힌다({text})"
 e313.fx.cleanse,불리한 카드를 전부 없앤다({list}. 옛 상처는 사라지지 않는다)
 e313.note.junk,"{name}의 카드에 ""{card}""이(가) 들어갔다."
 e313.note.patrol,횃불이 다가온다. 순찰이 돌아왔다!
@@ -214,7 +213,7 @@ e313.note.offered_rare,"{name}의 ""{card}""을(를) 바쳤다. 전원의 상처
 e313.note.learned,"{name}이(가) ""{card}""을(를) 익혔다."
 e313.note.trait,"{name}에게 좋은 소질 ""{trait}""이(가) 붙었다."
 e313.note.joined,{name}이(가) 합류했다.
-e313.note.letter,"{name}이(가) ""{card}""을(를) 받고 ""{left}""을(를) 두고 갔다."
+e313.note.letter,"{name}이(가) 유품의 기술 ""{card}""을(를) 이어받았다."
 e313.note.cleansed,등이 가벼워졌다.
 e313.note.arena_won,{name}이(가) 이겼다! 골드 ＋{gold}·전공 ＋{m}
 e313.block.no_card,고를 수 있는 카드가 없다
@@ -294,7 +293,6 @@ e313.fx.copy_any,카드를 1장 골라 복제한다(개조는 붙지 않는다)
 e313.fx.innate_any,카드를 1장 골라 【천부】로 만든다(전투 첫 손패에 반드시 온다)
 e313.fx.fit_card_any,고른 카드 1장에 {grade} 개조
 e313.fx.lose_card_any,떨어지는 3장 중에서 1장을 골라 잃는다
-e313.fx.letter_leave_any,대신 그 사람의 카드를 1장 두고 간다(다음 도전의 누군가에게)
 e313.fx.learn_any,{who}이(가) 제시되는 길의 카드 중 1장을 익힌다
 e313.word.chosen_card,고른 카드
 e313.fx.parasite,"""기생""을 없애면 주인의 최대 HP −{n}%"
@@ -323,3 +321,4 @@ event.ev_captive_merc.name,묶인 용병
 event.ev_captive_merc.text,"산적이 버린 짐수레에, 밧줄에 묶인 용병이 굴러다니고 있었다.\n“풀어 주면, 은혜는 칼로 갚지. 이름은 {recruit}.”"
 event.ev_captive_merc.choices.0.name,밧줄을 풀어 준다
 event.ev_captive_merc.choices.1.name,현상범으로 마을에 넘긴다
+event.shrine_letter.text_known,"갈림길의 작은 사당에 접은 편지가 끼워져 있었다. 돌이 눌러 놓여 있다.\n이전 원정에서 쓰러진 {name}의 글씨다. 특기였던 기술이 자세히 적혀 있다."

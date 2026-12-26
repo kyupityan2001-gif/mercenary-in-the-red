@@ -154,9 +154,9 @@ event.shrine_charm.choices.0.name,请她缝护身符
 event.shrine_offering.name,供品之火
 event.shrine_offering.text,空无一人的原野上，燃烧着用石头围起的大篝火。\n投进火里的东西有多重，就会返还多少温暖。老手说，就是这样的火。
 event.shrine_offering.choices.0.name,投入火中
-event.shrine_letter.name,留给战友的信
-event.shrine_letter.text,岔路口的小祠堂里，夹着一封折好的信。上面压着石头。\n是以前走过这条路的某个佣兵团里某个人的字。
-event.shrine_letter.choices.0.name,收下信
+event.shrine_letter.name,"前一支佣兵团的遗物"
+event.shrine_letter.text,"岔路口的小祠堂里，夹着一封折好的信。上面压着石头。\n是以前走过这条路的某个无名佣兵团里某人的字。上面详细写着战斗的方法。"
+event.shrine_letter.choices.0.name,"继承招式"
 event.shrine_gold.name,路旁的金祠
 event.shrine_gold.text,路边小祠的神像上，过路人贴的金箔闪闪发光。
 event.shrine_gold.choices.0.name,祈祷
@@ -176,7 +176,6 @@ e313.fx.arena_lose,输了的话「{card}」会加入持有牌
 e313.fx.remove_hp,被删卡牌的主人 HP −{n}%
 e313.fx.lose_card,失去「{card}」
 e313.fx.give_fit,交出行李中的改装「{name}」
-e313.fx.letter_leave,作为替换，留下「{card}」（给下次挑战的某人）
 e313.fx.fitting_get,获得改装「{name}」（{grade}）
 e313.fx.armor_boost,{who}的铠甲最大护甲 ＋{n}%（永久）
 e313.fx.armor_full,{who}的护甲回满
@@ -197,7 +196,7 @@ e313.fx.blood_sip,{who}的基础攻击卡牌全部变为「{card}」（{text}）
 e313.fx.good_traits,{who}获得 {n}个良好素质（素质最多 3个）
 e313.fx.if_room,（仅限团中空位的数量）
 e313.fx.arena_win,获胜则金币 ＋{gold}・战功 ＋{m}
-e313.fx.letter_get,{who}收下留在那里的「{card}」（{text}）
+e313.fx.letter_get,"{who}学会必杀技「{card}」（{text}）"
 e313.fx.cleanse,消除全部不利卡牌（{list}。旧伤不会消除）
 e313.note.junk,{name}的持有牌中加入了「{card}」。
 e313.note.patrol,火把靠近了。巡逻的人回来了！
@@ -214,7 +213,7 @@ e313.note.offered_rare,献上了{name}的「{card}」。全员的伤都痊愈了
 e313.note.learned,{name}学会了「{card}」。
 e313.note.trait,{name}获得了良好素质「{trait}」。
 e313.note.joined,{name}加入了。
-e313.note.letter,{name}收下了「{card}」，留下了「{left}」。
+e313.note.letter,"{name}继承了遗物的招式「{card}」。"
 e313.note.cleansed,背上变轻了。
 e313.note.arena_won,{name}赢了！金币 ＋{gold}・战功 ＋{m}
 e313.block.no_card,没有可选的卡牌
@@ -294,7 +293,6 @@ e313.fx.copy_any,选择 1张卡牌复制（不带改装）
 e313.fx.innate_any,选择 1张卡牌变为【天赋】（必定出现在战斗的初始手牌中）
 e313.fx.fit_card_any,给选中的 1张卡牌加上{grade}的改装
 e313.fx.lose_card_any,从掉落的 3张中，选择 1张失去
-e313.fx.letter_leave_any,作为替换，留下那人的 1张卡牌（给下次挑战的某人）
 e313.fx.learn_any,{who}从展示的道路卡牌中学会 1张
 e313.word.chosen_card,选中的卡牌
 e313.fx.parasite,消除「寄生」时，主人最大 HP −{n}%
@@ -323,3 +321,4 @@ event.ev_captive_merc.name,被绑的佣兵
 event.ev_captive_merc.text,强盗丢下的货车上，躺着一个被绳子捆住的佣兵。\n“给我松绑，我用剑来报恩。我叫{recruit}。”
 event.ev_captive_merc.choices.0.name,解开绳子
 event.ev_captive_merc.choices.1.name,当作悬赏犯送去镇上
+event.shrine_letter.text_known,"岔路口的小祠堂里，夹着一封折好的信。上面压着石头。\n是上次远征中倒下的{name}的字。上面详细写着其拿手的招式。"

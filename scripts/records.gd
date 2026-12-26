@@ -2462,7 +2462,7 @@ static func next_goals(summary: Dictionary) -> PackedStringArray:
 
 static func _grave_of(entry: Dictionary) -> Dictionary:
 	return { "name": entry["name"], "job": entry["job"], "tier": entry["tier"],
-		"type_id": entry["type_id"], "line": entry.get("line", ""), "look": entry.get("look", 0),
+		"type_id": entry["type_id"], "line": entry.get("line", ""), "look": entry.get("look", 0), "technique": String(entry.get("technique", "")),
 		"notable": String(entry.get("notable", "")), "blade": bool(entry.get("blade", false)), "epithet": String(entry.get("epithet", "")),
 		"land": String(entry.get("land", "")), "day": int(entry.get("day", 0)), "killer": String(entry.get("killer", "")) }
 

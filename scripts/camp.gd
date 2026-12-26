@@ -6290,6 +6290,7 @@ func promoted_preview(merc: Merc) -> Merc:
 	preview.path = merc.path
 	preview.picked_cards = merc.picked_cards.duplicate()
 	preview.perks = merc.perks.duplicate()
+	preview.heir_tech = merc.heir_tech
 	preview.learn(merc.technique)
 	return preview
 

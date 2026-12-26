@@ -14821,7 +14821,7 @@ func _finish_battle(won: bool) -> void:
 
 				"land": WorldMap.story_land(true) if not Run.map.is_empty() else "", "day": WorldMap.story_day(),
 
-				"type_id": merc.type_id, "line": merc.line(), "look": merc.look,
+				"type_id": merc.type_id, "line": merc.line(), "look": merc.look, "technique": merc.technique if merc.tier >= Techniques.FIRST_TIER else "",
 				# 骸骨などは、終わりの画面でも骸骨の絵と呼び方で出す
 				"kin": merc.kin, "image": merc._image_file(), "kin_job": RunEnd.kin_job_of(merc),
 

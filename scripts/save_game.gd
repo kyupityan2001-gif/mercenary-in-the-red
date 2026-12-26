@@ -22,7 +22,7 @@ static var enabled:= true
 
 const MERC_KEYS:= ["kin",
 	"hp", "merit", "weapon", "armor_item", "bonus_max_hp", "bonus_wage", "bonus_damage", "bonus_armor",
-	"technique", "trait_id", "traits", "background", "look", "epithet", "kills", "unhurt_streak", "first_kills", "rear_streak", "broke_streak", "battles_survived", "keystone",
+	"technique", "heir_tech", "trait_id", "traits", "background", "look", "epithet", "kills", "unhurt_streak", "first_kills", "rear_streak", "broke_streak", "battles_survived", "keystone",
 	"path", "picked_cards", "perks", "offers", "started_tier", "old_guard", "fittings", "history", "learned", "wounds", "pruned", "free_promotions", "undead", "drills", "afflictions", "foundling",
 	"notable", "proven", "heir",
 

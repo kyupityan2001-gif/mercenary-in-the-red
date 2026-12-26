@@ -1315,7 +1315,7 @@ const EVENTS:= {
 		"name": "event.shrine_letter.name", "shrine": true,
 		"text": "event.shrine_letter.text",
 		"choices": [
-			{ "name": "event.shrine_letter.choices.0.name", "pick": { "living": true }, "card_pick": { "from": "p", "rule": "leave" }, "effects": [{ "type": "letter" }] },
+			{ "name": "event.shrine_letter.choices.0.name", "pick": { "living": true, "e313": "heir_tech" }, "effects": [{ "type": "max_hp_percent", "amount": -20, "who": "p" }, { "type": "letter" }] },
 			{ "name": "event.leave", "safe": true, "effects": [] },
 		],
 	},
@@ -1867,6 +1867,9 @@ static func text(context: Dictionary) -> String:
 
 	if context["id"] == "collector" and context.get("collector_again", false):
 		result = L.t("event.collector.text_again")
+	# 前の遠征で倒れた者の形見なら、その名前で語る
+	if context["id"] == "shrine_letter" and String(context.get("heir", {}).get("name", "")) != "":
+		result = L.t("event.shrine_letter.text_known", { "name": MercTypes.shown_name(context["heir"]["name"]) })
 	result = fill_names(result, context)
 	for key in ["a", "b", "recruit"]:
 		if context.has(key):
@@ -3619,7 +3622,7 @@ static func lose_in_mine(merc: Merc, context: Dictionary) -> PackedStringArray:
 		"merc": merc.display_name, "survived": merc.battles_survived, "battle": BattleScene.stage + 1, "about": merc.about(),
 		"journey": merc.journey_entry(), "place": where_text,
 		"land": WorldMap.story_land(true) if not Run.map.is_empty() else "", "day": WorldMap.story_day(),
-		"type_id": merc.type_id, "line": merc.line(), "look": merc.look, "killer": MINE_KILLER, "keepsake": "",
+		"type_id": merc.type_id, "line": merc.line(), "look": merc.look, "technique": merc.technique if merc.tier >= Techniques.FIRST_TIER else "", "killer": MINE_KILLER, "keepsake": "",
 		"kin": merc.kin, "image": merc._image_file(), "kin_job": RunEnd.kin_job_of(merc),
 
 		"guard_id": String(merc.old_guard.get("gid", "")) })

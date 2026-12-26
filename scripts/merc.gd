@@ -56,6 +56,8 @@ var trait_id: String:
 
 
 var technique:= ""
+# 前の団の形見：ほかの傭兵が使っていた必殺技（自分の必殺技とは別に 1枚持てる）
+var heir_tech:= ""
 
 var path:= ""
 
@@ -1418,6 +1420,8 @@ func refresh_cards() -> void:
 
 	if technique != "" and tier >= Techniques.FIRST_TIER and not DeadBand.is_tech(technique):
 		cards[Techniques.card_path(technique, technique_tier())] = 1
+	if heir_card() != "":
+		cards[heir_card()] = cards.get(heir_card(), 0) + 1
 
 	if Backgrounds.card_path(background) != "":
 		cards[Backgrounds.card_path(background)] = 1
@@ -1472,8 +1476,13 @@ static func as_keepsake(card: CardData, from_name: String) -> CardData:
 
 
 
+func heir_card() -> String:
+	return Techniques.card_path(heir_tech, tier) if Techniques.TECHNIQUES.has(heir_tech) else ""
+
+
+
 func can_prune(card_path: String) -> bool:
-	if not cards.has(card_path) or card_count() <= MIN_CARDS:
+	if not cards.has(card_path) or card_count() <= MIN_CARDS or card_path == heir_card():
 		return false
 	return not (technique != "" and tier >= Techniques.FIRST_TIER and card_path == Techniques.card_path(technique, technique_tier()))
 
@@ -1568,7 +1577,7 @@ static func is_bad_card(card_path: String) -> bool:
 
 
 func can_cap_drop(card_path: String) -> bool:
-	if not cards.has(card_path) or is_bad_card(card_path):
+	if not cards.has(card_path) or is_bad_card(card_path) or card_path == heir_card():
 		return false
 	return not (technique != "" and tier >= Techniques.FIRST_TIER and card_path == Techniques.card_path(technique, technique_tier()))
 

@@ -377,6 +377,8 @@ static func pick_ok(rules: Dictionary, merc: Merc, context: Dictionary) -> bool:
 			return merc.hp > blood_hp(merc, context)
 		"armored":
 			return merc.armor_item != ""
+		"heir_tech":
+			return can_inherit(merc, String(context.get("heir", {}).get("tech", "")))
 		"good_room":
 			return not merc.undead and merc.traits.size() < 3 and Traits.enabled
 
@@ -536,7 +538,7 @@ static func make(event: Dictionary, context: Dictionary, party: Array, tier: int
 			context["blood_n"] = 0
 			context["cons"] = random_consumable()
 		"shrine_letter":
-			context["letter_in"] = letter_card()
+			context["heir"] = letter_heir(party)
 
 		"ev_armor_reforge":
 			context["new_armor"] = Equipment.roll_graded(Grades.RARE, Equipment.ARMOR, party_line(party))
@@ -577,9 +579,9 @@ static func highlight(choice: Dictionary, layer: int) -> String:
 			"card_remove":
 				if not effect.get("lose", false):
 					return "remove"
-			"card_offer", "letter":
+			"card_offer":
 				return "remove"
-			"card_innate", "card_copy":
+			"card_innate", "card_copy", "letter":
 				return "card"
 			"merit":
 				if amount >= 3:
@@ -666,21 +668,36 @@ static func random_consumable() -> String:
 
 
 
-static func letter_card() -> String:
-	var kept: String = str(Records.data.get("letter", {}).get("card", ""))
-	if kept != "" and ResourceLoader.exists(Paths.card_path(kept)):
-		return kept
-	var pool: Array = []
-	for line in Paths.LINE_CARDS:
-		for id in Paths.LINE_CARDS[line]:
-			if id not in pool and ResourceLoader.exists(Paths.card_path(id)):
-				pool.append(id)
-	return pool.pick_random() if not pool.is_empty() else ""
+# 前の団の形見：前の遠征で倒れた者の必殺技。だれも倒れていなければ、名も知らぬ者の技にする
+const HEIR_GRAVES:= 10
+
+static func letter_heir(party: Array) -> Dictionary:
+	Records._ensure_loaded()
+	var found: Array = []
+	for grave in Records.data.get("graves", []):
+		if found.size() >= HEIR_GRAVES:
+			break
+		var tech:= String(grave.get("technique", ""))
+		if heir_tech_ok(tech) and party.any(func(merc): return can_inherit(merc, tech)):
+			found.append({ "name": String(grave.get("name", "")), "tech": tech })
+	if not found.is_empty():
+		return found.pick_random()
+	var pool: Array = Techniques.TECHNIQUES.keys().filter(func(id): return heir_tech_ok(id) and party.any(func(merc): return can_inherit(merc, id)))
+	return { "name": "", "tech": pool.pick_random() } if not pool.is_empty() else {}
 
 
-static func leave_letter(card_id: String) -> void:
-	Records.data["letter"] = { "card": card_id }
-	Records.save_records()
+static func can_inherit(merc: Merc, tech: String) -> bool:
+	return heir_tech_ok(tech) and not merc.undead and not merc.escort and not DragonEgg.is_dragon(merc) and merc.technique != tech and merc.heir_tech == ""
+
+
+# 骸骨・攻城兵器・柵など、その道の仕組みが無いと使えない技は渡さない
+static func heir_tech_ok(id: String) -> bool:
+	if not Techniques.TECHNIQUES.has(id) or DeadBand.is_tech(id):
+		return false
+	var path_id:= String(Techniques.TECHNIQUES[id].get("path", ""))
+	if not Paths.PATHS.has(path_id) or Paths.is_special(path_id):
+		return false
+	return Daily._anyone_can_use(Techniques.card_path(id, Techniques.FIRST_TIER).get_file().get_basename())
 
 
 
@@ -743,8 +760,6 @@ static func costs(effect: Dictionary, context: Dictionary) -> PackedStringArray:
 				lines.append(L.t("e313.fx.parasite", { "n": PARASITE_PERCENT }))
 		"give_supply":
 			lines.append(L.t("event.fx.give_supply", { "name": Supplies.supply_name(context.get(effect["key"], "")) }))
-		"letter":
-			lines.append(L.t("e313.fx.letter_leave", { "card": entry_name(context["card"]) }) if context.get("card") != null else L.t("e313.fx.letter_leave_any"))
 	return lines
 
 
@@ -818,10 +833,11 @@ static func rewards(effect: Dictionary, context: Dictionary) -> PackedStringArra
 			if cons != "":
 				lines.append(L.t("event.fx.consumable", { "name": Consumables.item_name(cons), "place": Consumables.place_name(Consumables.use_place(cons)) }))
 		"letter":
-			var got: String = context.get("letter_in", "")
-			if got != "" and ResourceLoader.exists(Paths.card_path(got)):
-				var card:= load(Paths.card_path(got)) as CardData
-				lines.append(L.t("e313.fx.letter_get", { "who": _who({ "who": "p" }, context), "card": card.shown_name(), "text": _card_text(card) }))
+			var tech:= String(context.get("heir", {}).get("tech", ""))
+			if heir_tech_ok(tech):
+				var tier: int = maxi(context["p"].tier if context.get("p") is Merc else 0, Techniques.FIRST_TIER)
+				var card:= load(Techniques.card_path(tech, tier)) as CardData
+				lines.append(L.t("e313.fx.letter_get", { "who": _who({ "who": "p" }, context), "card": card.shown_name(), "text": card.describe_for_tier(tier).replace("\n", L.t("event.sep.list")) }))
 		"repair_half":
 			lines.append(L.t("e313.fx.armor_full", { "who": L.t("event.who.all") }))
 		"cleanse_junk":
@@ -842,7 +858,7 @@ static func blocked(effect: Dictionary, context: Dictionary) -> String:
 			if context.get("cons", "") == "":
 				return L.t("event.block.sold")
 		"letter":
-			if context.get("letter_in", "") == "":
+			if not heir_tech_ok(String(context.get("heir", {}).get("tech", ""))):
 				return L.t("e313.block.no_card")
 		"fit_random":
 			if fit_slots(context["party"], effect["grade"]).is_empty():
@@ -1070,16 +1086,11 @@ static func apply(effect: Dictionary, context: Dictionary, notes: PackedStringAr
 				notes.append(L.t("event.note.duel", { "name": Events._merc_name(fighter) }))
 		"letter":
 			var receiver = context.get("p")
-			var entry = context.get("card")
-			var got: String = context.get("letter_in", "")
-			if receiver != null and got != "" and entry != null and entry.has("path"):
-				var left_id: String = entry["path"].get_file().get_basename()
-				var left_name:= entry_name(entry)
-				if remove_card(entry["merc"], entry["path"]):
-					receiver.learned.append(got)
-					receiver.refresh_cards()
-					leave_letter(left_id)
-					notes.append(L.t("e313.note.letter", { "name": MercTypes.shown_name(receiver.display_name), "card": (load(Paths.card_path(got)) as CardData).shown_name(), "left": left_name }))
+			var tech:= String(context.get("heir", {}).get("tech", ""))
+			if receiver is Merc and can_inherit(receiver, tech):
+				receiver.heir_tech = tech
+				receiver.refresh_cards()
+				notes.append(L.t("e313.note.letter", { "name": MercTypes.shown_name(receiver.display_name), "card": Techniques.technique_name(tech) }))
 		"repair_half":
 			var price:= repair_half_price(party)
 			if price > 0:
@@ -1135,7 +1146,7 @@ static func repair_half_price(party: Array) -> int:
 static func is_cost(effect: Dictionary) -> bool:
 	if effect["type"] == "card_remove":
 		return effect.get("lose", false) or int(effect.get("hp_percent", 0)) > 0
-	return effect["type"] in ["junk", "armor_cut", "no_rest_heal", "half_gold", "gold_all", "blood_pay", "scavenge", "repair_half", "arena", "give_fit", "letter", "give_supply"]
+	return effect["type"] in ["junk", "armor_cut", "no_rest_heal", "half_gold", "gold_all", "blood_pay", "scavenge", "repair_half", "arena", "give_fit", "give_supply"]
 
 
 static func is_reward(effect: Dictionary) -> bool:
