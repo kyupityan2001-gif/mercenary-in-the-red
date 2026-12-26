@@ -211,4 +211,31 @@ test("daily challenge", async () => {
   sql(`UPDATE daily_runs SET day = '${yesterday}' WHERE id = '${sd.data.run_id}'`);
   assert.equal((await send(d, sd.data.run_id, good)).status, 200);
   assert.equal((await call("GET", "/v1/daily/ranking?day=yesterday&game=T2.5")).data.rows.length, 1);
+  // 遊んだ時間：早帰り（踏破したときだけ）と、並べ方
+  const timed = async (facts, hours = 10) => {
+    const who = await newPlayer();
+    const st = await begin(who, "T9.9");
+    sql(`UPDATE daily_runs SET started = started - ${hours * 3600} WHERE id = '${st.data.run_id}'`);
+    return { who, ...(await send(who, st.data.run_id, facts)) };
+  };
+  sql("DELETE FROM rate"); // 接続先ごとの人数の制限に当たらないように
+  const base = 1770;
+  for (const [sec, bonus] of [[7200, 120], [3600, 240], [1800, 240], [10800, 0], [12000, 0], [7199, 120], [7141, 120], [7140, 122]])
+    assert.equal((await timed({ ...good, play_seconds: sec })).data.score, base + bonus, String(sec));
+  assert.equal((await timed({ ...good, boss2: true, cleared: false, survivors: 0, play_seconds: 3600 })).data.score, 450 + 120 + 300);
+  assert.equal((await timed(good)).data.score, base); // 時間を送って来ない古い版
+  assert.equal((await timed({ ...good, play_seconds: -1 })).status, 400);
+  assert.equal((await timed({ ...good, play_seconds: 1.5 })).status, 400);
+  assert.equal((await timed({ ...good, play_seconds: 7200 }, 1)).data.counted, false); // 実際の時間より長い
+  assert.equal((await timed({ ...good, play_seconds: 60 })).data.counted, false); // 戦闘の数に対して短すぎる
+  sql("DELETE FROM daily_runs WHERE game = 'T9.9'; DELETE FROM rate");
+  const slow = await timed({ ...good, play_seconds: 12000 });
+  const none = await timed(good);
+  const quick = await timed({ ...good, play_seconds: 11000 });
+  const tie = await timed({ ...good, play_seconds: 11000 });
+  const board = (await call("GET", "/v1/daily/ranking?day=today&game=T9.9")).data;
+  assert.deepEqual(board.rows.map((r) => [r.rank, r.play_seconds]), [[1, 11000], [1, 11000], [3, 12000], [4, null]]);
+  const rankOf = async (p) => (await call("GET", "/v1/daily/ranking?day=today&game=T9.9", undefined, p.who)).data.me;
+  assert.deepEqual([(await rankOf(quick)).rank, (await rankOf(tie)).rank, (await rankOf(slow)).rank, (await rankOf(none)).rank], [1, 1, 3, 4]);
+  assert.equal((await rankOf(slow)).play_seconds, 12000);
 });

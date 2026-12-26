@@ -433,7 +433,8 @@ const PLAY_SCENES:= ["res://map.tscn", "res://main.tscn", "res://camp.tscn", "re
 
 
 static func play_clock_counts(tree: SceneTree) -> bool:
-	if not play_clock_on or Settings.unfocused or tree == null:
+	# デイリーの間は、別の窓・別のアプリを見ていても止めない（順位に時間を使うため）
+	if not play_clock_on or (Settings.unfocused and not Daily.on()) or tree == null:
 		return false
 	var scene:= tree.current_scene
 	if scene == null or scene.scene_file_path not in PLAY_SCENES:

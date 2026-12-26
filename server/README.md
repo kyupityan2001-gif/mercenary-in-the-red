@@ -10,6 +10,12 @@ Cloudflare Workers ＋ D1（データベース）で動く小さな API です�
 
 ゲーム側は `scripts/ui2/net.gd`。`data/ui2/ui_config.json` の `net.url` が空なら、サーバーを使わず今までどおり（仮の相手と仮のランキング）。
 
+### デイリーチャレンジ
+- その日のシードは、サーバーだけが持つ文字列 `DAILY_SECRET`・日付（日本時間）・版から作る。登録は `npx wrangler secret put DAILY_SECRET`。
+  **変えると、その日の途中でシードが変わるので、いじらない**
+- 決算の額はサーバーが計算する（`src/index.js` の `DAILY.points`）。ゲームの `ui_config.json` の `daily.points` と同じにする
+- 前からある DB には `migrations/003_daily.sql`・`004_daily_time.sql` の順に当てる
+
 ## 手元で動かす
 
 ```

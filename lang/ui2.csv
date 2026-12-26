@@ -633,3 +633,4 @@ daily.log.reversed,{rule}: 敵の並びが前後逆になった,{rule}: the enem
 name.title,団長の名前,Your Captain's Name
 name.ok,決める,Confirm
 name.chief,団長 {name}　✎,Captain {name}  ✎
+daily.score.time,早帰り,Early return

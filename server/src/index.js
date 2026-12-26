@@ -36,7 +36,7 @@ const RANK_ROWS = 300;
 const MIN_SECONDS_PER_FIGHT = 15;
 // デイリーチャレンジの数字（points はゲームの ui_config.json の daily.points と同じにする）
 const DAILY = {
-  points: { square: 10, elite: 30, boss1: 100, boss2: 200, boss3: 400, survivor: 50 },
+  points: { square: 10, elite: 30, boss1: 100, boss2: 200, boss3: 400, survivor: 50, time_limit_seconds: 10800, time_per_minute: 2, time_max: 240 },
   squares_max: 45, squares_per_map: 13, battles_max: 80, elites_per_battle: 6, party_max: 8, debt_max: 600, gold_max: 20000,
   rank_rows: 100, moves_top: 10, moves_days: 14,
 };
@@ -278,6 +278,9 @@ async function ranking(url, env) {
 
 // ---------------------------------------------------------------- デイリーチャレンジ
 
+// 並べ方：額の高い順、同じ額なら遊んだ時間の短い順（時間が空の古い版は最後）
+const DAILY_ORDER = "score DESC, play_seconds IS NULL, play_seconds ASC, finished ASC";
+
 // 日本時間の日付（例：2026-12-26）。add 日ずらす
 export function jstDay(ms = Date.now(), add = 0) {
   return new Date(ms + 9 * 3600000 + add * 86400000).toISOString().slice(0, 10);
@@ -323,6 +326,9 @@ export function dailyFacts(body) {
     n[key] = Number(body[key]);
     if (!Number.isInteger(n[key])) return null;
   }
+  // 遊んだ時間（秒）。送って来ない古い版は空のまま
+  n.play_seconds = body.play_seconds === undefined || body.play_seconds === null ? null : Number(body.play_seconds);
+  if (n.play_seconds !== null && (!Number.isInteger(n.play_seconds) || n.play_seconds < 0)) return null;
   for (const key of ["boss1", "boss2", "cleared"]) n[key] = body[key] === true || body[key] === 1 ? 1 : 0;
   const bosses = n.boss1 + n.boss2 + n.cleared;
   if (n.squares < 0 || n.squares > DAILY.squares_max || n.battles < 0 || n.battles > DAILY.battles_max) return null;
@@ -340,6 +346,10 @@ export function dailyScore(n) {
   const p = DAILY.points;
   let score = n.squares * p.square + n.elites * p.elite + n.boss1 * p.boss1 + n.boss2 * p.boss2 + n.cleared * p.boss3;
   if (n.cleared) score += n.survivors * p.survivor + n.gold;
+  // 早帰り：踏破したときだけ、3時間より1分早いごとに
+  if (n.cleared && n.play_seconds !== null) {
+    score += Math.min(p.time_max, Math.max(0, Math.floor((p.time_limit_seconds - n.play_seconds) / 60) * p.time_per_minute));
+  }
   return score;
 }
 
@@ -356,17 +366,20 @@ async function dailyFinish(request, env, player) {
   if (!facts) return json({ error: "facts" }, 400);
   const score = dailyScore(facts);
   const now = nowSec();
-  const flagged = now - Number(run.started) < facts.battles * MIN_SECONDS_PER_FIGHT ? 1 : 0;
+  const elapsed = now - Number(run.started);
+  const play = facts.play_seconds;
+  // 早すぎる記録と、実際にたった時間と合わない「遊んだ時間」は、順位に出さない
+  const flagged = elapsed < facts.battles * MIN_SECONDS_PER_FIGHT || (play !== null && (play > elapsed + 60 || play < facts.battles * MIN_SECONDS_PER_FIGHT)) ? 1 : 0;
   const moves = body.moves === undefined || flagged ? null : JSON.stringify(body.moves).slice(0, 512 * 1024);
   await env.DB.prepare(
-    `UPDATE daily_runs SET finished = ?, score = ?, squares = ?, elites = ?, boss1 = ?, boss2 = ?, cleared = ?, survivors = ?, gold = ?, battles = ?, moves = ?, flagged = ?
+    `UPDATE daily_runs SET finished = ?, score = ?, squares = ?, elites = ?, boss1 = ?, boss2 = ?, cleared = ?, survivors = ?, gold = ?, battles = ?, play_seconds = ?, moves = ?, flagged = ?
      WHERE id = ? AND finished IS NULL`
-  ).bind(now, score, facts.squares, facts.elites, facts.boss1, facts.boss2, facts.cleared, facts.survivors, facts.gold, facts.battles, moves, flagged, run.id).run();
+  ).bind(now, score, facts.squares, facts.elites, facts.boss1, facts.boss2, facts.cleared, facts.survivors, facts.gold, facts.battles, play, moves, flagged, run.id).run();
   // 手の記録は、その日の上位だけ・決めた日数だけ残す
   await env.DB.batch([
     env.DB.prepare(
       `UPDATE daily_runs SET moves = NULL WHERE day = ? AND game = ? AND moves IS NOT NULL AND id NOT IN
-       (SELECT id FROM daily_runs WHERE day = ? AND game = ? AND finished IS NOT NULL AND flagged = 0 ORDER BY score DESC, finished ASC LIMIT ?)`
+       (SELECT id FROM daily_runs WHERE day = ? AND game = ? AND finished IS NOT NULL AND flagged = 0 ORDER BY ${DAILY_ORDER} LIMIT ?)`
     ).bind(run.day, run.game, run.day, run.game, DAILY.moves_top),
     env.DB.prepare("UPDATE daily_runs SET moves = NULL WHERE day < ? AND moves IS NOT NULL").bind(jstDay(Date.now(), -DAILY.moves_days)),
   ]);
@@ -384,13 +397,13 @@ async function dailyRanking(request, url, env) {
   let top = dailyCache.get(key);
   if (!top || nowSec() - top.at >= keep) {
     const rows = await env.DB.prepare(
-      `SELECT owner, team_name, crest, score, cleared FROM daily_runs
-       WHERE day = ? AND game = ? AND finished IS NOT NULL AND flagged = 0 ORDER BY score DESC, finished ASC LIMIT ?`
+      `SELECT owner, team_name, crest, score, cleared, play_seconds FROM daily_runs
+       WHERE day = ? AND game = ? AND finished IS NOT NULL AND flagged = 0 ORDER BY ${DAILY_ORDER} LIMIT ?`
     ).bind(day, game, DAILY.rank_rows).all();
     const list = [];
     for (const row of rows.results ?? []) {
       const last = list[list.length - 1];
-      list.push({ rank: last && last.score === row.score ? last.rank : list.length + 1, ...row });
+      list.push({ rank: last && last.score === row.score && last.play_seconds === row.play_seconds ? last.rank : list.length + 1, ...row });
     }
     const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM daily_runs WHERE day = ? AND game = ? AND finished IS NOT NULL AND flagged = 0").bind(day, game).first();
     top = { at: nowSec(), rows: list, total: Number(count?.n ?? 0) };
@@ -400,11 +413,14 @@ async function dailyRanking(request, url, env) {
   let me = null;
   const player = request.headers.get("Authorization") ? await auth(request, env) : null;
   if (player) {
-    const mine = await env.DB.prepare("SELECT score, finished, flagged, cleared FROM daily_runs WHERE player_id = ? AND day = ? AND game = ?").bind(player.id, day, game).first();
+    const mine = await env.DB.prepare("SELECT score, finished, flagged, cleared, play_seconds FROM daily_runs WHERE player_id = ? AND day = ? AND game = ?").bind(player.id, day, game).first();
     if (mine) {
-      me = { finished: mine.finished !== null, counted: mine.finished !== null && Number(mine.flagged) === 0, score: Number(mine.score ?? 0), cleared: Number(mine.cleared ?? 0), rank: 0 };
+      me = { finished: mine.finished !== null, counted: mine.finished !== null && Number(mine.flagged) === 0, score: Number(mine.score ?? 0), cleared: Number(mine.cleared ?? 0), play_seconds: mine.play_seconds ?? null, rank: 0 };
       if (me.counted) {
-        const above = await env.DB.prepare("SELECT COUNT(*) AS n FROM daily_runs WHERE day = ? AND game = ? AND finished IS NOT NULL AND flagged = 0 AND score > ?").bind(day, game, me.score).first();
+        const above = await env.DB.prepare(
+          `SELECT COUNT(*) AS n FROM daily_runs WHERE day = ? AND game = ? AND finished IS NOT NULL AND flagged = 0
+           AND (score > ? OR (score = ? AND play_seconds < ?))`
+        ).bind(day, game, me.score, me.score, me.play_seconds ?? 1e12).first();
         me.rank = Number(above?.n ?? 0) + 1;
       }
     }

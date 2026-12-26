@@ -98,6 +98,8 @@ static func enter() -> void:
 static func leave() -> void:
 	if not using:
 		return
+	if Run.play_clock_on:
+		keep_clock(true)
 	using = false
 	Run.daily = {}
 	Admin._use_paths(Admin.ADMIN_PATHS if Admin.on else Admin.NORMAL_PATHS)
@@ -159,6 +161,7 @@ static func resume(tree: SceneTree) -> bool:
 	if scene == "":
 		leave()
 		return false
+	restore_clock()
 	Run.preview_event = false
 	SceneSwap.go(tree, scene)
 	return true
@@ -376,7 +379,7 @@ static func haggled(price: int, kind: String, id: String) -> int:
 static func facts_of(summary: Dictionary) -> Dictionary:
 	var cleared:= bool(summary.get("cleared", false))
 	return { "squares": int(summary.get("squares", 0)), "elites": int(summary.get("elites", 0)), "boss1": bool(summary.get("beat_mid", false)), "boss2": bool(summary.get("beat_second", false)),
-		"cleared": cleared, "survivors": Array(summary.get("survivors", [])).size() if cleared else 0, "gold": int(summary.get("gold", 0)) if cleared else 0, "battles": int(Run.daily.get("fights", 0)) }
+		"cleared": cleared, "survivors": Array(summary.get("survivors", [])).size() if cleared else 0, "gold": int(summary.get("gold", 0)) if cleared else 0, "battles": int(Run.daily.get("fights", 0)), "play_seconds": int(summary.get("play_seconds", Run.play_seconds)) }
 
 
 # 決算の内訳：[[名前, 額], …]（サーバーと同じ計算。順位に使うのはサーバーの額）
@@ -393,7 +396,36 @@ static func score_rows(facts: Dictionary) -> Array:
 	if facts["cleared"]:
 		add.call("survivors", int(facts["survivors"]), int(facts["survivors"]) * num("points.survivor", 50))
 		add.call("gold", 1, int(facts["gold"]))
+		add.call("time", 1, early_bonus(int(facts.get("play_seconds", num("points.time_limit_seconds", 10800)))))
 	return rows
+
+
+# 早帰り：3時間より1分早いごとに 2、上限 240
+static func early_bonus(seconds: int) -> int:
+	return clampi(floori((num("points.time_limit_seconds", 10800) - seconds) / 60.0) * num("points.time_per_minute", 2), 0, num("points.time_max", 240))
+
+
+# 時間の見せ方（1:52 = 1時間52分）
+static func clock_text(seconds: int) -> String:
+	return "%d:%02d" % [seconds / 3600, seconds / 60 % 60]
+
+
+# 遊んだ時間の控え。途中セーブは戦闘の中では書かれないので、別に残して、途中でやめても巻き戻らないようにする
+const CLOCK_PATH:= "user://daily_clock.dat"
+static var _clock_kept:= 0.0
+
+
+static func keep_clock(force: bool = false) -> void:
+	if not on() or (not force and Run.play_seconds - _clock_kept < 5.0 and Run.play_seconds >= _clock_kept):
+		return
+	_clock_kept = Run.play_seconds
+	Vault.write(CLOCK_PATH, { "at": [Run.daily.get("day", ""), Run.daily.get("seed", 0), Run.daily.get("run_id", "")], "seconds": Run.play_seconds })
+
+
+static func restore_clock() -> void:
+	var kept: Variant = Vault.read(CLOCK_PATH) if FileAccess.file_exists(CLOCK_PATH) else null
+	if kept is Dictionary and kept.get("at") == [Run.daily.get("day", ""), Run.daily.get("seed", 0), Run.daily.get("run_id", "")]:
+		Run.play_seconds = maxf(Run.play_seconds, float(kept.get("seconds", 0.0)))
 
 
 static func total(rows: Array) -> int:

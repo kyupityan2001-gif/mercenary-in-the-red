@@ -375,14 +375,32 @@ func _web_focus_tick(delta: float) -> void:
 		Settings.set_unfocused(away)
 
 
+# 遊んだ時間を進める。デイリーのときは、画面が裏にあって止まっていた分も、戻ってきたときにまとめて足す
+var _daily_clock_at:= -1
+
+
+func _play_clock_tick(delta: float) -> void:
+	if not Run.play_clock_counts(get_tree()):
+		_daily_clock_at = -1
+		return
+	if not Daily.on():
+		_daily_clock_at = -1
+		Run.play_seconds += delta
+		return
+	var now:= Time.get_ticks_msec()
+	if _daily_clock_at >= 0:
+		Run.play_seconds += (now - _daily_clock_at) / 1000.0
+	_daily_clock_at = now
+	Daily.keep_clock()
+
+
 func _process(delta: float) -> void:
 	_web_focus_tick(delta)
 	_corner_wait -= delta
 	if _corner_wait <= 0.0:
 		_corner_wait = 0.3
 		_place_options_corner()
-	if Run.play_clock_counts(get_tree()):
-		Run.play_seconds += delta
+	_play_clock_tick(delta)
 	_reveal_tooltips()
 	_keep_tips_inside()
 	_place_version_corner()

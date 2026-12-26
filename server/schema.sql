@@ -87,6 +87,8 @@ CREATE TABLE IF NOT EXISTS daily_runs (
   survivors INTEGER,
   gold INTEGER,
   battles INTEGER,
+  -- 遊んだ時間（秒）。前からある DB には migrations/004_daily_time.sql で足す
+  play_seconds INTEGER,
   owner TEXT NOT NULL DEFAULT '',
   team_name TEXT NOT NULL DEFAULT '',
   crest TEXT NOT NULL DEFAULT '',

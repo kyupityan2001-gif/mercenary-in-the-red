@@ -160,9 +160,9 @@ func _draw_ranking(answer: Dictionary) -> void:
 		UI2.add(rank_box, tab, i * 120, 0, 112, 36)
 	var me: Dictionary = answer.get("me", {})
 	if not answer.is_empty() and me.get("counted", false):
-		var mine:= UI2.label(L.t("daily.my_rank", { "n": int(me["rank"]), "all": int(answer["total"]) }), 18, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT, true)
+		var mine:= UI2.label(L.t("daily.my_rank", { "n": int(me["rank"]), "all": int(answer["total"]) }) + ("　" + Daily.clock_text(int(me["play_seconds"])) if me.get("play_seconds") != null else ""), 17, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT, true)
 		mine.name = "MyRank"
-		UI2.add(rank_box, mine, 240, 2, 230, 34)
+		UI2.add(rank_box, mine, 236, 2, 234, 34)
 	elif not yesterday and phase == "finished":
 		# まだ順位に出ていない（送信中など）：自分の決算だけ見せる
 		var score:= int(Daily.state().get("score", int(me.get("score", 0))))
@@ -194,5 +194,7 @@ func _draw_ranking(answer: Dictionary) -> void:
 			Crest.make(line, crest, 76, 20, 15)
 		var owner_name:= UI2.label(String(row.get("owner", "")), 17, UI2.CREAM)
 		owner_name.clip_text = true
-		UI2.add(line, owner_name, 104, 2, 230, 36)
-		UI2.add(line, UI2.label(str(int(row.get("score", 0))), 18, UI2.CREAM, HORIZONTAL_ALIGNMENT_RIGHT, true), 336, 2, 108, 36)
+		UI2.add(line, owner_name, 104, 2, 196, 36)
+		if row.get("play_seconds") != null:
+			UI2.add(line, UI2.label(Daily.clock_text(int(row["play_seconds"])), 16, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT), 384, 2, 60, 36)
+		UI2.add(line, UI2.label(str(int(row.get("score", 0))), 18, UI2.CREAM, HORIZONTAL_ALIGNMENT_RIGHT, true), 290, 2, 90, 36)
