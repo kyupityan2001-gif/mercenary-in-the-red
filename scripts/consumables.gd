@@ -179,7 +179,7 @@ static func list_price(id: String) -> int:
 
 static func buy_price(id: String) -> int:
 	var price: int = Daily.haggled(list_price(id) * (100 + Run.town_markup()) / 100, "item", id)
-	return Run.with_credit(Run.shop_markup(price))
+	return Run.with_credit(Run.quick_cost(Run.shop_markup(price), sell_price(id)))
 
 
 

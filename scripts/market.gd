@@ -267,7 +267,7 @@ static func junk_price(node: Dictionary = {}) -> int:
 	price = price * Origins.stat(Run.origin, "buy_percent", 100) / 100
 
 	price = price * (100 + Supplies.stat("shop_markup_percent")) / 100
-	return Run.with_credit(Run.shop_markup(price))
+	return Run.with_credit(Run.quick_cost(Run.shop_markup(price)))
 
 
 
@@ -520,7 +520,11 @@ static func buy_price(kind: String, index: int) -> int:
 
 	price = price * Origins.stat(Run.origin, "buy_percent", 100) / 100
 	price = Daily.haggled(price, kind, goods[index])
-	return Run.with_credit(Run.shop_markup(price))
+	price = Run.shop_markup(price)
+	# 組合の許し状は、クイックモードでも 300 のまま
+	if goods[index] != Supplies.LICENSE:
+		price = Run.quick_cost(price, 0 if kind == SUPPLY else sell_price(kind, goods[index]))
+	return Run.with_credit(price)
 
 
 

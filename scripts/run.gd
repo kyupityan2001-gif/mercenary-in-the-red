@@ -554,6 +554,16 @@ static func grit_tier() -> int:
 
 
 
+# クイックモード：店の品と日当は半額（遠征が短く、金の入りが少ないため）。
+# 買ってすぐ売って儲からないよう、その店の買い取り値より安くはしない
+const QUICK_COST_PERCENT:= 50
+
+static func quick_cost(price: int, sells_for: int = 0) -> int:
+	if not quick or price <= 0:
+		return price
+	return maxi((price * QUICK_COST_PERCENT + 99) / 100, mini(sells_for, price))
+
+
 static func shop_markup(price: int) -> int:
 	return (price * 115 + 99) / 100 if rule(17) else price
 
