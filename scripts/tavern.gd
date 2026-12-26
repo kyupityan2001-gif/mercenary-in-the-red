@@ -305,11 +305,11 @@ static func _cost_mods(merc: Merc, cost: int) -> int:
 
 static func hire_cost(slot: Dictionary) -> int:
 	if slot["kind"] == NOTABLE:
-		return Run.with_credit(Run.quick_cost(Notables.arrival_cost(slot["id"], SaveGame.unpack_merc(slot["pack"]).tier)))
+		return Run.with_credit(Notables.arrival_cost(slot["id"], SaveGame.unpack_merc(slot["pack"]).tier))
 	var merc:= SaveGame.unpack_merc(slot["pack"])
 	if slot["kind"] == ACE:
-		return Run.with_credit(Run.quick_cost(ace_cost(merc)))
-	return Run.with_credit(Run.quick_cost(normal_cost(merc) * HIRE_PERCENT[slot["kind"]] / 100))
+		return Run.with_credit(ace_cost(merc))
+	return Run.with_credit(normal_cost(merc) * HIRE_PERCENT[slot["kind"]] / 100)
 
 
 

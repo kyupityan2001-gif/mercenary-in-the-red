@@ -179,14 +179,14 @@ static func list_price(id: String) -> int:
 
 static func buy_price(id: String) -> int:
 	var price: int = Daily.haggled(list_price(id) * (100 + Run.town_markup()) / 100, "item", id)
-	return Run.with_credit(Run.quick_cost(Run.shop_markup(price), sell_price(id)))
+	return Run.with_credit(Run.shop_markup(price))
 
 
 
 static func town_price(id: String) -> int:
 	if id == STONE:
 		return STONE_PRICES[clampi(Run.act, 0, STONE_PRICES.size() - 1)]
-	return Run.quick_cost(list_price(id) * SELL_PERCENT / 100)
+	return list_price(id) * SELL_PERCENT / 100
 
 
 

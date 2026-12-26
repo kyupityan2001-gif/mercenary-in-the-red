@@ -267,7 +267,7 @@ static func junk_price(node: Dictionary = {}) -> int:
 	price = price * Origins.stat(Run.origin, "buy_percent", 100) / 100
 
 	price = price * (100 + Supplies.stat("shop_markup_percent")) / 100
-	return Run.with_credit(Run.quick_cost(Run.shop_markup(price)))
+	return Run.with_credit(Run.shop_markup(price))
 
 
 
@@ -520,9 +520,7 @@ static func buy_price(kind: String, index: int) -> int:
 
 	price = price * Origins.stat(Run.origin, "buy_percent", 100) / 100
 	price = Daily.haggled(price, kind, goods[index])
-	price = Run.shop_markup(price)
-	price = Run.quick_cost(price, 0 if kind == SUPPLY else sell_price(kind, goods[index]))
-	return Run.with_credit(price)
+	return Run.with_credit(Run.shop_markup(price))
 
 
 
@@ -686,8 +684,8 @@ static func town_price(kind: String, id: String) -> int:
 		return Consumables.town_price(id)
 
 	if kind == FITTING:
-		return Run.quick_cost(Grades.MATERIAL_SELL_PRICES[grade_of(kind, id)])
-	return Run.quick_cost(Grades.SELL_PRICES[grade_of(kind, id)])
+		return Grades.MATERIAL_SELL_PRICES[grade_of(kind, id)]
+	return Grades.SELL_PRICES[grade_of(kind, id)]
 
 
 

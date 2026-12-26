@@ -410,7 +410,7 @@ func wage() -> int:
 
 	if gear_stat("no_wage") > 0:
 		return 0
-	return Run.quick_cost((pay * (100 + gear_stat("wage_percent")) + 99) / 100)
+	return (pay * (100 + gear_stat("wage_percent")) + 99) / 100
 
 
 

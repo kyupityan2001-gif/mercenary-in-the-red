@@ -178,12 +178,12 @@ static func list_price(id: String) -> int:
 
 
 static func buy_price(id: String) -> int:
-	return Run.with_credit(Run.quick_cost(Run.shop_markup(Daily.haggled(list_price(id) * (100 + Run.town_markup()) / 100, "pouch", id)), sell_price(id)))
+	return Run.with_credit(Run.shop_markup(Daily.haggled(list_price(id) * (100 + Run.town_markup()) / 100, "pouch", id)))
 
 
 
 static func sell_price(id: String) -> int:
-	return Run.sell_cut(Run.quick_cost(list_price(id) * SELL_PERCENT / 100) * (100 - mini(Run.town_markup(), 100)) / 100)
+	return Run.sell_cut(list_price(id) * SELL_PERCENT / 100 * (100 - mini(Run.town_markup(), 100)) / 100)
 
 
 

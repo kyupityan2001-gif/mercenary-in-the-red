@@ -522,7 +522,7 @@ func reroll_cost() -> int:
 	if Run.camp_state.get("free_rerolls", 0) > 0:
 		return 0
 	var price: int = Run.REROLL_COST + Run.REROLL_STEP * int(Run.camp_state.get("rerolls", 0))
-	return Run.quick_cost((price * (100 - mini(Supplies.stat("reroll_discount"), 100)) + 99) / 100)
+	return (price * (100 - mini(Supplies.stat("reroll_discount"), 100)) + 99) / 100
 
 
 
@@ -2931,7 +2931,7 @@ func hire_percent(merc: Merc) -> int:
 func hire_cost(merc: Merc) -> int:
 
 
-	return Run.with_credit(Run.quick_cost(Tavern.normal_cost(merc)))
+	return Run.with_credit(Tavern.normal_cost(merc))
 
 
 

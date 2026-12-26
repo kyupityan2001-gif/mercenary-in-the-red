@@ -1252,7 +1252,6 @@ provision.advance,赢得第一个中首领时的报酬金币没有了
 provision.pouch,道具袋中 {list}
 provision.pouch_times, ×{n}
 repair.unit,每 1 护甲 金币 {n}
-repair.unit_quick,每 {a} 护甲 金币 {n}
 repair.block.vow,立了清贫之誓，所以不能花钱修理。
 repair.step,{name} 护甲 {from} → {to}（金币 {price}）
 repair.tip.debt,※ 会变成欠债
