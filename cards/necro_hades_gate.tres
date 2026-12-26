@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 card_name = "冥府の門"
-cost = 2
+cost = 1
 exhaust = true
 soul_cost = 10
 necro_trick = "gate"
