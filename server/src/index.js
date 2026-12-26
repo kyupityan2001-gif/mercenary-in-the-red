@@ -5,6 +5,9 @@
 // GET    /v1/teams/mine     (鍵)     自分が上げた団                    → { teams }
 // DELETE /v1/teams/:id      (鍵)     自分の団を下げる
 // POST   /v1/teams/:id/report (鍵)   団を通報する（3人で見えなくなる）
+// POST   /v1/daily/start    (鍵)     デイリーを始める（1日1回）         { game, owner, team_name, crest } → { run_id, seed, day }
+// POST   /v1/daily/finish   (鍵)     デイリーの成果を送る（額はサーバーが計算） → { score, counted }
+// GET    /v1/daily/ranking           その日の順位（日本時間）           ?day=today|yesterday&game= → { rows, total, me }
 // GET    /v1/opponents      (鍵)     賭け試合の相手の候補              ?power=&n=&game= → { teams: [{ id, code, ... }] }
 // POST   /v1/bet/start      (鍵)     賭け試合の挑戦を始める（種をもらう） { team_id?, team_name, owner, origin, hitokoto, game } → { run_id, seed }
 // POST   /v1/bet/finish     (鍵)     挑戦の結果                        { run_id, wins, losses, gold, moves? } → { ok, rank? }
@@ -22,6 +25,8 @@ const RATE = {
   report: [20, 3600],
   bet_start: [30, 3600],
   bet_finish: [30, 3600],
+  daily_start: [30, 3600],
+  daily_finish: [30, 3600],
   read: [600, 3600],
 };
 const REPORTS_TO_HIDE = 3;
@@ -29,6 +34,12 @@ const TEAMS_PER_PLAYER = 30;
 const RANK_ROWS = 300;
 // 1試合にかかる時間の下限（秒）。これより早く終わった挑戦は、ランキングに出さない
 const MIN_SECONDS_PER_FIGHT = 15;
+// デイリーチャレンジの数字（points はゲームの ui_config.json の daily.points と同じにする）
+const DAILY = {
+  points: { square: 10, elite: 30, boss1: 100, boss2: 200, boss3: 400, survivor: 50 },
+  squares_max: 45, squares_per_map: 13, battles_max: 80, elites_per_battle: 6, party_max: 8, debt_max: 600, gold_max: 20000,
+  rank_rows: 100, moves_top: 10, moves_days: 14,
+};
 
 export default {
   async fetch(request, env) {
@@ -54,6 +65,7 @@ async function route(request, env) {
   // ランキングの団の中身（団の写しのコード）。押されたときだけ取り寄せる
   const teamCode = path.match(/^\/v1\/teams\/([0-9a-f-]{36})\/code$/);
   if (method === "GET" && teamCode) return publicTeamCode(env, teamCode[1]);
+  if (method === "GET" && path === "/v1/daily/ranking") return dailyRanking(request, url, env);
   if (method === "GET" && path === "/v1/health") return json({ ok: true, game: LIMITS ? "ok" : "" });
 
   const player = await auth(request, env);
@@ -69,6 +81,8 @@ async function route(request, env) {
   if (method === "GET" && path === "/v1/opponents") return opponents(url, env, player);
   if (method === "POST" && path === "/v1/bet/start") return betStart(request, env, player);
   if (method === "POST" && path === "/v1/bet/finish") return betFinish(request, env, player);
+  if (method === "POST" && path === "/v1/daily/start") return dailyStart(request, env, player);
+  if (method === "POST" && path === "/v1/daily/finish") return dailyFinish(request, env, player);
   return json({ error: "not_found" }, 404);
 }
 
@@ -260,6 +274,142 @@ async function ranking(url, env) {
   ).bind(week, line, line, week, line, line, RANK_ROWS).all();
   const list = (rows.results ?? []).map((row, i) => ({ rank: i + 1, ...row }));
   return json({ week, rows: list });
+}
+
+// ---------------------------------------------------------------- デイリーチャレンジ
+
+// 日本時間の日付（例：2026-12-26）。add 日ずらす
+export function jstDay(ms = Date.now(), add = 0) {
+  return new Date(ms + 9 * 3600000 + add * 86400000).toISOString().slice(0, 10);
+}
+
+// その日のシード（31ビットの正の数）。サーバーだけが知る文字列から作るので、先の日のシードは読めない
+async function dailySeed(env, day, game) {
+  const hex = await sha256(`${env.DAILY_SECRET}|${day}|${game}`);
+  return 1 + (parseInt(hex.slice(0, 8), 16) % 0x7ffffffe);
+}
+
+// 名前（団・団長）と紋章を確かめる。{ error } か { teamName, owner, crest }
+function checkedNames(body) {
+  const teamName = String(body.team_name ?? "").trim();
+  const owner = String(body.owner ?? "").trim();
+  if ([...teamName].length > LIMITS.team_name_max || [...owner].length > LIMITS.owner_max) return { error: "name" };
+  if (hasNgWord(teamName) || hasNgWord(owner)) return { error: "ng_word" };
+  return { teamName, owner, crest: String(body.crest ?? "").replace(/[^0-9,]/g, "").slice(0, 32) };
+}
+
+async function dailyStart(request, env, player) {
+  if (!env.DAILY_SECRET) return json({ error: "not_ready" }, 503);
+  if (!(await allow(env, player.id, "daily_start"))) return json({ error: "rate" }, 429);
+  const body = (await readJson(request)) ?? {};
+  const game = String(body.game ?? "").slice(0, 16);
+  if (!game) return json({ error: "game" }, 400);
+  const names = checkedNames(body);
+  if (names.error) return json({ error: names.error }, 400);
+  const day = jstDay();
+  const seed = await dailySeed(env, day, game);
+  await env.DB.prepare(
+    "INSERT OR IGNORE INTO daily_runs (id, player_id, day, game, seed, started, owner, team_name, crest) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+  ).bind(crypto.randomUUID(), player.id, day, game, seed, nowSec(), names.owner, names.teamName, names.crest).run();
+  const run = await env.DB.prepare("SELECT id, seed, game, finished FROM daily_runs WHERE player_id = ? AND day = ?").bind(player.id, day).first();
+  if (run.finished) return json({ error: "finished", day }, 409);
+  return json({ run_id: run.id, seed: Number(run.seed), day, game: run.game });
+}
+
+// ゲームから来た成果の数を確かめる。ありえない数なら null
+export function dailyFacts(body) {
+  const n = {};
+  for (const key of ["squares", "elites", "survivors", "gold", "battles"]) {
+    n[key] = Number(body[key]);
+    if (!Number.isInteger(n[key])) return null;
+  }
+  for (const key of ["boss1", "boss2", "cleared"]) n[key] = body[key] === true || body[key] === 1 ? 1 : 0;
+  const bosses = n.boss1 + n.boss2 + n.cleared;
+  if (n.squares < 0 || n.squares > DAILY.squares_max || n.battles < 0 || n.battles > DAILY.battles_max) return null;
+  if ((n.boss2 && !n.boss1) || (n.cleared && !n.boss2)) return null;
+  // ボスは地図の終わりにいる：1枚ぶんのマスを進んでいないと倒せない
+  if (n.squares < bosses * DAILY.squares_per_map || n.battles < bosses) return null;
+  if (n.elites < 0 || n.elites > n.battles * DAILY.elites_per_battle) return null;
+  if (n.survivors < 0 || n.survivors > DAILY.party_max || (n.cleared && n.survivors < 1)) return null;
+  if (n.gold < -DAILY.debt_max || n.gold > DAILY.gold_max) return null;
+  return n;
+}
+
+// 決算の額
+export function dailyScore(n) {
+  const p = DAILY.points;
+  let score = n.squares * p.square + n.elites * p.elite + n.boss1 * p.boss1 + n.boss2 * p.boss2 + n.cleared * p.boss3;
+  if (n.cleared) score += n.survivors * p.survivor + n.gold;
+  return score;
+}
+
+async function dailyFinish(request, env, player) {
+  if (!(await allow(env, player.id, "daily_finish"))) return json({ error: "rate" }, 429);
+  const body = (await readJson(request)) ?? {};
+  const run = await env.DB.prepare("SELECT * FROM daily_runs WHERE id = ? AND player_id = ?").bind(String(body.run_id ?? ""), player.id).first();
+  if (!run) return json({ error: "not_found" }, 404);
+  // 送り直し（前の返事が届かなかったとき）は、記録ずみの額を返す
+  if (run.finished) return json({ ok: true, score: Number(run.score), counted: Number(run.flagged) === 0, day: run.day });
+  // 始めた日の翌日の終わりまで
+  if (run.day < jstDay(Date.now(), -1)) return json({ error: "late" }, 400);
+  const facts = dailyFacts(body);
+  if (!facts) return json({ error: "facts" }, 400);
+  const score = dailyScore(facts);
+  const now = nowSec();
+  const flagged = now - Number(run.started) < facts.battles * MIN_SECONDS_PER_FIGHT ? 1 : 0;
+  const moves = body.moves === undefined || flagged ? null : JSON.stringify(body.moves).slice(0, 512 * 1024);
+  await env.DB.prepare(
+    `UPDATE daily_runs SET finished = ?, score = ?, squares = ?, elites = ?, boss1 = ?, boss2 = ?, cleared = ?, survivors = ?, gold = ?, battles = ?, moves = ?, flagged = ?
+     WHERE id = ? AND finished IS NULL`
+  ).bind(now, score, facts.squares, facts.elites, facts.boss1, facts.boss2, facts.cleared, facts.survivors, facts.gold, facts.battles, moves, flagged, run.id).run();
+  // 手の記録は、その日の上位だけ・決めた日数だけ残す
+  await env.DB.batch([
+    env.DB.prepare(
+      `UPDATE daily_runs SET moves = NULL WHERE day = ? AND game = ? AND moves IS NOT NULL AND id NOT IN
+       (SELECT id FROM daily_runs WHERE day = ? AND game = ? AND finished IS NOT NULL AND flagged = 0 ORDER BY score DESC, finished ASC LIMIT ?)`
+    ).bind(run.day, run.game, run.day, run.game, DAILY.moves_top),
+    env.DB.prepare("UPDATE daily_runs SET moves = NULL WHERE day < ? AND moves IS NOT NULL").bind(jstDay(Date.now(), -DAILY.moves_days)),
+  ]);
+  return json({ ok: true, score, counted: flagged === 0, day: run.day });
+}
+
+// 上位の一覧の使い回し（日付と版ごと）
+const dailyCache = new Map();
+
+async function dailyRanking(request, url, env) {
+  const day = jstDay(Date.now(), url.searchParams.get("day") === "yesterday" ? -1 : 0);
+  const game = String(url.searchParams.get("game") ?? "").slice(0, 16);
+  const key = `${day}|${game}`;
+  const keep = clampInt(env.DAILY_CACHE_SEC, 0, 3600, 60);
+  let top = dailyCache.get(key);
+  if (!top || nowSec() - top.at >= keep) {
+    const rows = await env.DB.prepare(
+      `SELECT owner, team_name, crest, score, cleared FROM daily_runs
+       WHERE day = ? AND game = ? AND finished IS NOT NULL AND flagged = 0 ORDER BY score DESC, finished ASC LIMIT ?`
+    ).bind(day, game, DAILY.rank_rows).all();
+    const list = [];
+    for (const row of rows.results ?? []) {
+      const last = list[list.length - 1];
+      list.push({ rank: last && last.score === row.score ? last.rank : list.length + 1, ...row });
+    }
+    const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM daily_runs WHERE day = ? AND game = ? AND finished IS NOT NULL AND flagged = 0").bind(day, game).first();
+    top = { at: nowSec(), rows: list, total: Number(count?.n ?? 0) };
+    if (dailyCache.size > 20) dailyCache.clear();
+    dailyCache.set(key, top);
+  }
+  let me = null;
+  const player = request.headers.get("Authorization") ? await auth(request, env) : null;
+  if (player) {
+    const mine = await env.DB.prepare("SELECT score, finished, flagged, cleared FROM daily_runs WHERE player_id = ? AND day = ? AND game = ?").bind(player.id, day, game).first();
+    if (mine) {
+      me = { finished: mine.finished !== null, counted: mine.finished !== null && Number(mine.flagged) === 0, score: Number(mine.score ?? 0), cleared: Number(mine.cleared ?? 0), rank: 0 };
+      if (me.counted) {
+        const above = await env.DB.prepare("SELECT COUNT(*) AS n FROM daily_runs WHERE day = ? AND game = ? AND finished IS NOT NULL AND flagged = 0 AND score > ?").bind(day, game, me.score).first();
+        me.rank = Number(above?.n ?? 0) + 1;
+      }
+    }
+  }
+  return json({ day, rows: top.rows, total: Math.max(top.total, me?.rank ?? 0), me });
 }
 
 // ---------------------------------------------------------------- 道具

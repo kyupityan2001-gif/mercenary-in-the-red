@@ -21,7 +21,7 @@ before(async () => {
   rmSync(path.join(root, ".wrangler/state"), { recursive: true, force: true });
   execFileSync("npx", ["wrangler", "d1", "execute", "mercenary", "--local", "--file=schema.sql"], { cwd: root, env, stdio: "ignore" });
   // 子の子（workerd）まで止められるように、別のプロセスの組で動かす
-  server = spawn("npx", ["wrangler", "dev", "--local", "--port", String(PORT), "--ip", "127.0.0.1"], { cwd: root, env, stdio: "ignore", detached: true });
+  server = spawn("npx", ["wrangler", "dev", "--local", "--port", String(PORT), "--ip", "127.0.0.1", "--var", "DAILY_SECRET:test-secret", "--var", "DAILY_CACHE_SEC:0"], { cwd: root, env, stdio: "ignore", detached: true });
   for (let i = 0; i < 120; i++) {
     try {
       const r = await fetch(`${BASE}/v1/health`);
@@ -157,4 +157,58 @@ test("bet runs and ranking", async () => {
     assert.equal(again.status, 409);
     assert.equal(again.data.error, "already_listed");
   }
+});
+
+test("daily challenge", async () => {
+  const [a, b, c] = [await newPlayer(), await newPlayer(), await newPlayer()];
+  const begin = (who, game = "T2.5") => call("POST", "/v1/daily/start", { game, owner: "団長", team_name: "団" }, who);
+  const good = { squares: 45, elites: 4, boss1: true, boss2: true, cleared: true, survivors: 4, gold: 300, battles: 28 };
+  assert.equal((await call("POST", "/v1/daily/start", { game: "T2.5" })).status, 401);
+  const s = await begin(a);
+  assert.equal(s.status, 200, JSON.stringify(s.data));
+  assert.ok(s.data.seed > 0);
+  assert.equal(s.data.day, new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10));
+  // 2回目は同じ番号とシード。ほかの人も同じシード。版が違えば別のシード
+  const s2 = await begin(a);
+  assert.equal(s2.data.run_id, s.data.run_id);
+  const sb = await begin(b);
+  assert.equal(sb.data.seed, s.data.seed);
+  assert.notEqual(sb.data.run_id, s.data.run_id);
+  assert.notEqual((await begin(c, "T2.6")).data.seed, s.data.seed);
+  // ありえない数・ほかの人の番号は断る
+  const send = (who, id, facts) => call("POST", "/v1/daily/finish", { run_id: id, moves: [[0, 0, 0, []]], ...facts }, who);
+  for (const bad of [{ squares: 46 }, { boss1: false }, { squares: 20 }, { survivors: 0 }, { survivors: 9 }, { gold: 99999 }, { elites: 999 }, { gold: 1.5 }, { battles: 2 }])
+    assert.equal((await send(a, s.data.run_id, { ...good, ...bad })).status, 400, JSON.stringify(bad));
+  assert.equal((await send(b, s.data.run_id, good)).status, 404);
+  // 早すぎる記録は受け取るが、順位に出さない。額はサーバーが計算する
+  const fast = await send(a, s.data.run_id, { ...good, score: 999999 });
+  assert.equal(fast.status, 200);
+  assert.equal(fast.data.counted, false);
+  assert.equal(fast.data.score, 450 + 120 + 700 + 200 + 300);
+  assert.equal((await call("GET", "/v1/daily/ranking?day=today&game=T2.5")).data.rows.length, 0);
+  // 終わったら、もう始められない。送り直しは同じ額を返す
+  assert.equal((await begin(a)).status, 409);
+  assert.equal((await send(a, s.data.run_id, { ...good, gold: 0 })).data.score, 1770);
+  // 時間をかけた記録：全滅なら残った金と人数は足さない
+  sql("UPDATE daily_runs SET started = started - 36000 WHERE finished IS NULL");
+  const lost = await send(b, sb.data.run_id, { squares: 20, elites: 2, boss1: true, boss2: false, cleared: false, survivors: 0, gold: 500, battles: 10 });
+  assert.equal(lost.data.score, 200 + 60 + 100);
+  assert.equal(lost.data.counted, true);
+  sql(`UPDATE daily_runs SET flagged = 0, score = 360 WHERE id = '${s.data.run_id}'`);
+  // 同じ額は同じ順位。自分の順位と全体の人数。版は混ぜない
+  const rank = await call("GET", "/v1/daily/ranking?day=today&game=T2.5", undefined, b);
+  assert.deepEqual(rank.data.rows.map((r) => [r.rank, r.score]), [[1, 360], [1, 360]]);
+  assert.equal(rank.data.total, 2);
+  assert.equal(rank.data.me.rank, 1);
+  assert.equal((await call("GET", "/v1/daily/ranking?day=today&game=T2.6", undefined, c)).data.me.finished, false);
+  // 昨日始めた分は今日も送れて、昨日の順位に入る。おとといの分は断る
+  const yesterday = new Date(Date.now() + 9 * 3600000 - 86400000).toISOString().slice(0, 10);
+  const old = new Date(Date.now() + 9 * 3600000 - 2 * 86400000).toISOString().slice(0, 10);
+  const d = await newPlayer();
+  const sd = await begin(d);
+  sql(`UPDATE daily_runs SET day = '${old}', started = started - 90000 WHERE id = '${sd.data.run_id}'`);
+  assert.equal((await send(d, sd.data.run_id, good)).data.error, "late");
+  sql(`UPDATE daily_runs SET day = '${yesterday}' WHERE id = '${sd.data.run_id}'`);
+  assert.equal((await send(d, sd.data.run_id, good)).status, 200);
+  assert.equal((await call("GET", "/v1/daily/ranking?day=yesterday&game=T2.5")).data.rows.length, 1);
 });
