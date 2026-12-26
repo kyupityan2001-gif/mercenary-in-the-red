@@ -235,7 +235,7 @@ static func uses_left(state: Dictionary) -> int:
 
 static func gold_price(id: String) -> int:
 	var price: int = GOLD_PRICES.get(grade_of(id), 60)
-	price = price * (100 + Run.town_markup()) / 100
+	price = Daily.haggled(price * (100 + Run.town_markup()) / 100, "lesson", id)
 	return Run.with_credit(Run.shop_markup(price))
 
 

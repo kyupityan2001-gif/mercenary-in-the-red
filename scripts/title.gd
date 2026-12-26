@@ -52,6 +52,7 @@ var erase_presses:= 0
 
 
 func _ready() -> void:
+	Daily.leave()
 	Music.play(self, "title")
 	if not settings_loaded:
 		Settings.load_and_apply()

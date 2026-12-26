@@ -30,6 +30,8 @@ func _continue_expedition() -> void:
 func _ready() -> void:
 	# 闘技場の試合から戻ったら、遠征のセーブの置き場所に戻す
 	BetFight.use_expedition_paths()
+	Daily.leave()
+	Daily.send()
 	Music.play(self, "title")
 	theme = UI.make_theme()
 	hover_sound = UI.make_hover_sound()
@@ -238,7 +240,7 @@ func _build_menu(stage: Control) -> void:
 	var head2:= UI2.label("◆ " + L.t("ui2.tavern.group_rooms"), 14, UI2.GOLD_TEXT)
 	UI2.add(stage, head2, x, y + 156, w, 24)
 	# 施設：掲示板・酒場の賭け試合・酒場の改修・砦へ（4つ入るよう、間隔を少し詰める）
-	_menu_button(stage, "Board", L.t("ui2.tavern.board"), x, y + 186, w, 44, false, _soon)
+	_menu_button(stage, "Board", L.t("ui2.tavern.board"), x, y + 186, w, 44, false, func(): DailyBoard.open(self))
 	# 酒場の賭け試合（控え室で、賭け試合か友人戦を選ぶ）は、酒場が Lv2（bet.open_at_tavern_lv）になってから開く
 	# ベータ版では、新しい要素を試せるように最初から開く（ui_config の beta.bet_open_from_start）
 	var open:= int(BetData.tavern_level().get("lv", 1)) >= int(BetData.cfg("open_at_tavern_lv", 2)) or (not Admin.on and Admin.new_ui() and bool(Admin.cfg("beta.bet_open_from_start", true)))

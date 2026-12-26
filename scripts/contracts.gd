@@ -365,6 +365,8 @@ static func make_fight(tier: int, skulls: int, depth: int, max_enemies: int = SW
 
 		if Run.rule(15) and not grace and skulls != SAFE and tiers.size() < SWARM_SIZE:
 			tiers.append(tier)
+		if Daily.rule("horde"):
+			tiers.append(tier)
 	var encounter:= build(faction, tiers)
 
 	if skulls == DANGEROUS or (skulls == NORMAL and randi() % 100 < REACHER_NORMAL_CHANCE):

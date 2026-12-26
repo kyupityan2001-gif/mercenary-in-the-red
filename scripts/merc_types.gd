@@ -754,7 +754,14 @@ const QUICK_PROMOTION_MERIT:= { 1: 1, 2: 2, 3: 4, 4: 6 }
 static func promotion_merit() -> Dictionary:
 	if Run.quick:
 		return QUICK_PROMOTION_MERIT
-	return OLD_PROMOTION_MERIT if old_merit else PROMOTION_MERIT
+	var table: Dictionary = OLD_PROMOTION_MERIT if old_merit else PROMOTION_MERIT
+	# デイリー「早熟」：昇進に要る戦功が半分（切り上げ）
+	if Daily.rule("early"):
+		var half:= {}
+		for tier in table:
+			half[tier] = (int(table[tier]) + 1) / 2
+		return half
+	return table
 
 
 const WAGES:= { 1: 5, 2: 10, 3: 18, 4: 30, 5: 45 }

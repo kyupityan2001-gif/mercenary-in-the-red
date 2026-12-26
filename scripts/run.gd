@@ -419,6 +419,8 @@ static var rumors_told: Array = []
 static var first_run:= false
 # クイックモード（T2.5）：地図2枚・各7マスの短い遠征
 static var quick:= false
+# デイリーチャレンジの中身（空ならデイリーではない。scripts/daily.gd）
+static var daily:= {}
 
 static var tally: Dictionary = {}
 
@@ -610,7 +612,7 @@ const HARD_START_PARTY:= 2
 # 難しさ 2：出発のときに連れていける人数は、出自の人数より 1人少ない（ただし 2人より減らさない）
 static var start_cap_from:= 0
 static func start_party_cap(size: int = -1) -> int:
-	if not rule(2):
+	if not rule(2) or Daily.on():
 		return 99
 	var base: int = size if size > 0 else (start_cap_from if start_cap_from > 0 else 3)
 	return maxi(base - 1, HARD_START_PARTY)
@@ -885,6 +887,8 @@ static func wages(party: Array) -> int:
 
 	if wage_double_left > 0:
 		total *= 2
+	if Daily.rule("split"):
+		total *= 2
 
 	if Supplies.stat("wage_discount") > 0:
 		total = (total * (100 - Supplies.stat("wage_discount")) + 50) / 100
@@ -1066,6 +1070,8 @@ static func charge(kind: String, amount: int) -> int:
 static func debt_limit() -> int:
 	if not debt_enabled or debt_closed:
 		return 0
+	if Daily.rule("deep_red"):
+		return Daily.num("deep_red_limit", 300)
 
 	var limit: int = DEBT_LIMITS[clampi(act, 0, DEBT_LIMITS.size() - 1)]
 
@@ -1125,6 +1131,8 @@ static func borrows(cost: int) -> bool:
 
 
 static func interest_due() -> int:
+	if Daily.rule("deep_red"):
+		return 0
 	return maxi((debt() * INTEREST_PERCENT + 99) / 100, INTEREST_MIN) if gold < 0 and endless_wave <= 0 else 0
 
 
@@ -1496,7 +1504,7 @@ static func snapshot() -> Dictionary:
 		"vows": vows, "broken_vows": broken_vows, "vow_line": vow_line, "fame_bet": fame_bet, "fame_bet_bonus": fame_bet_bonus,
 		"notables_hired": notables_hired, "notables_fallen": notables_fallen, "friends_seen": friends_seen, "new_bosses": new_bosses,
 		"hearth_pick": hearth_pick, "hearth_met": hearth_met, "farewell_gids": farewell_gids,
-		"deeds": deeds, "rumors_told": rumors_told, "tally": tally, "first_run": first_run, "quick": quick, "play_seconds": play_seconds,
+		"deeds": deeds, "rumors_told": rumors_told, "tally": tally, "first_run": first_run, "quick": quick, "daily": daily, "play_seconds": play_seconds,
 		"map": map, "act": act, "map_pos": map_pos, "map_path": map_path, "place": place, "camp_from_site": camp_from_site,
 	}
 
@@ -1566,6 +1574,7 @@ static func restore(saved: Dictionary) -> void:
 	play_clock_on = true
 	first_run = saved.get("first_run", false)
 	quick = bool(saved.get("quick", false))
+	daily = Dictionary(saved.get("daily", {})).duplicate(true)
 	map = saved.get("map", {})
 	act = saved.get("act", 0)
 	map_pos = saved.get("map_pos", [-1, 0])

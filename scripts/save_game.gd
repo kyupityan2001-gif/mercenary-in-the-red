@@ -83,8 +83,24 @@ static func save(phase: String) -> void:
 			packed["target"] = Battle.party.find(packed["target"])
 		return packed)
 
+	if Daily.on():
+		Daily.count_save(_daily_mark(state))
+		state["run"]["daily"] = Run.daily
 	Vault.write(path, state, 1)
+	if Daily.on():
+		Daily.reseed_after_save(phase)
+		return
 	reseed_from(state)
+
+
+# デイリー：セーブの中身の印（遊んだ時間とセーブの回数は外す）。読み直しただけなら同じになる
+static func _daily_mark(state: Dictionary) -> int:
+	var shape:= state.duplicate()
+	shape["run"] = Dictionary(state["run"]).duplicate()
+	for key in ["play_seconds", "daily"]:
+		shape["run"].erase(key)
+	return hash(var_to_bytes(shape))
+
 
 
 # 書いた中身から乱数の種を決め直す。読み込み直して同じ手を打てば、同じ結果が出る
@@ -247,6 +263,8 @@ static func load_game() -> String:
 			offer["target"] = party[clampi(offer["target"], 0, party.size() - 1)]
 		provisions.append(offer)
 	Run.provisions = provisions
+	if Daily.on():
+		Daily.reseed_after_save(state["phase"])
 	if state["phase"] in ["camp", "map"]:
 		return state["phase"]
 	return "event" if not Run.pending_event.is_empty() else "battle"

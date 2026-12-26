@@ -481,12 +481,13 @@ static func next_step(merc: Merc) -> String:
 
 	if merc.path == "":
 		return PATH
-	if merc.picked_cards.size() < 1:
+	var no_cards: bool = Daily.rule("loot_only")
+	if merc.picked_cards.size() < 1 and not no_cards:
 		return CARD
 	if merc.tier >= Techniques.FIRST_TIER and merc.technique == "":
 		return TECHNIQUE
 	for tier in [4, 5]:
-		if merc.tier >= tier and merc.picked_cards.size() < cards_due(tier):
+		if merc.tier >= tier and merc.picked_cards.size() < cards_due(tier) and not no_cards:
 			return CARD
 		if merc.tier >= tier and merc.perks.size() < perks_due(tier):
 			return PERK
@@ -510,12 +511,12 @@ static func plan(merc: Merc) -> Array:
 	if merc.tier < 2:
 		return steps
 	steps.append({ "step": PATH, "tier": 2, "done": merc.path != "" })
-	steps.append({ "step": CARD, "tier": 2, "done": merc.picked_cards.size() >= 1 })
+	steps.append({ "step": CARD, "tier": 2, "done": merc.picked_cards.size() >= 1 or Daily.rule("loot_only") })
 	if merc.tier >= Techniques.FIRST_TIER:
 		steps.append({ "step": TECHNIQUE, "tier": Techniques.FIRST_TIER, "done": merc.technique != "" })
 	for tier in [4, 5]:
 		if merc.tier >= tier:
-			steps.append({ "step": CARD, "tier": tier, "done": merc.picked_cards.size() >= cards_due(tier) })
+			steps.append({ "step": CARD, "tier": tier, "done": merc.picked_cards.size() >= cards_due(tier) or Daily.rule("loot_only") })
 			steps.append({ "step": PERK, "tier": tier, "done": merc.perks.size() >= perks_due(tier) })
 	return steps
 
@@ -734,6 +735,8 @@ static func shown_cards(path_id: String) -> Array:
 
 
 static func offer_count() -> int:
+	if Daily.rule("face_down"):
+		return Daily.num("face_down_offers", 5)
 	return maxi(OFFER_COUNT - (1 if Run.rule(7) else 0), 1)
 
 
@@ -781,6 +784,7 @@ static func card_offer(merc: Merc, path_id: String) -> Array:
 		if rare_rolls:
 			Remake.roll_rares(merc, path_id, offer)
 		offer.append_array(combo)
+		Daily.mix_foreign(merc, offer)
 		merc.offers[key] = offer
 	return merc.offers[key]
 

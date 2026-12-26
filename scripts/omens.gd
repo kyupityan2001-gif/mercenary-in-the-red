@@ -46,7 +46,7 @@ const QUIET:= "omen.quiet"
 
 
 static func active() -> bool:
-	return not Run.quick and Records.serpent_open() and not Run.serpent and Run.act < TrueCalamity.ACT
+	return not Run.quick and not Daily.on() and Records.serpent_open() and not Run.serpent and Run.act < TrueCalamity.ACT
 
 
 
@@ -56,7 +56,7 @@ static func shown() -> bool:
 
 
 static func can_pursue() -> bool:
-	if Run.quick:
+	if Run.quick or Daily.on():
 		return false
 	return not Records.has_pursued() or Run.omens >= NEED
 

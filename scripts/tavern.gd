@@ -172,6 +172,17 @@ static func roll(node: Dictionary, act: int) -> Array:
 	var limit:= Run.hire_limit()
 	if limit > 0:
 		slot_count = mini(slot_count, limit)
+	# デイリー「名のある酒場」：名のある傭兵だけ。候補が残っていなければ、腕利きを代わりに出す
+	if Daily.rule("named_tavern"):
+		slots = slots.filter(func(slot): return not slot.is_empty() and slot["kind"] == NOTABLE)
+		friend_at = -1
+		var more: Array = Notables.candidates(act, true).filter(func(id): return not slots.any(func(slot): return slot["id"] == id))
+		while slots.size() < slot_count and not more.is_empty():
+			var more_id:= Notables.pick(more)
+			more.erase(more_id)
+			var known:= Notables.make_for_act(more_id, act)
+			taken.append(known.display_name)
+			slots.append({ "kind": NOTABLE, "id": more_id, "pack": SaveGame.pack_merc(known), "gone": false })
 	while slots.size() < slot_count:
 		var ace:= make_ace(ace_tier(act), lines[count % lines.size()], taken, used_traits)
 		count += 1

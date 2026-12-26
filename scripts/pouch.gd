@@ -178,7 +178,7 @@ static func list_price(id: String) -> int:
 
 
 static func buy_price(id: String) -> int:
-	return Run.with_credit(Run.shop_markup(list_price(id) * (100 + Run.town_markup()) / 100))
+	return Run.with_credit(Run.shop_markup(Daily.haggled(list_price(id) * (100 + Run.town_markup()) / 100, "pouch", id)))
 
 
 

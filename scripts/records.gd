@@ -1453,6 +1453,13 @@ static func finish_run(summary: Dictionary) -> PackedStringArray:
 		pay_line = L.t("ui2.pay.result", { "n": paid, "list": RecruitData.last_pay_detail })
 		last_pay = { "n": paid, "marks": RecruitData.last_pay_marks.duplicate(true), "text": pay_line }
 
+	if Daily.on():
+		# デイリー：名声・図鑑・勲章・開放・炉端は動かさない。酒場の金だけ入る
+		Daily.finish(summary)
+		last_pay_line = pay_line
+		last_finished = {}
+		last_fame = {}
+		return PackedStringArray()
 	Ruins.finish_dig()
 	var notices: PackedStringArray = []
 	last_pay_line = pay_line

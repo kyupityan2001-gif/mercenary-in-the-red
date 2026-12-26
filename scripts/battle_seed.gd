@@ -113,4 +113,6 @@ static var fixed_seed:= 0
 static func _fresh_seed() -> int:
 	if fixed_seed != 0:
 		return fixed_seed
+	if Daily.on() and not Run.contract.has("bet2"):
+		return Daily.seed_of("battle", Daily._spot())
 	return Crypto.new().generate_random_bytes(8).decode_s64(0)

@@ -141,6 +141,8 @@ const REST_HEAL_PERCENT:= 30
 
 
 static func rest_heal_percent() -> int:
+	if Daily.rule("deep_drink"):
+		return 100
 
 	if Run.no_rest_heal:
 		return 0
@@ -223,6 +225,8 @@ static func generate(act: int) -> Dictionary:
 
 	if act == 0 and Run.first_run:
 		Guide.script_first_map(map)
+	if Daily.rule("one_road"):
+		map = _one_road(map, act)
 
 	Market.place_license(map)
 
@@ -238,6 +242,36 @@ static func generate(act: int) -> Dictionary:
 	return map
 
 
+
+
+# デイリー「一本道」：どの段も、進めるマスは 1つだけ。町・休息地・出来事・精鋭が 1つ以上ある道を選んで残す
+static func _one_road(map: Dictionary, act: int) -> Dictionary:
+	var best: Array = []
+	var best_count:= -1
+	for attempt in 400:
+		if attempt > 0 and attempt % 40 == 0:
+			map = _generate_once(act)
+		var rows: Array = map["rows"]
+		var node: Dictionary = rows[0].pick_random()
+		var path: Array = [node]
+		while not node["next"].is_empty():
+			node = rows[int(node["row"]) + 1][node["next"].pick_random()]
+			path.append(node)
+		var kinds: Array = path.slice(1).map(func(one): return one["kind"])
+		var count: int = [TOWN, REST, EVENT, ELITE].filter(func(kind): return kind in kinds).size()
+		if count > best_count:
+			best = path
+			best_count = count
+		if best_count == 4:
+			break
+	var lined: Array = []
+	for one: Dictionary in best:
+		one["col"] = 0
+		one["lane"] = START_LANE
+		one["next"] = [0] if int(one["row"]) < best.size() - 1 else []
+		lined.append([one])
+	map["rows"] = lined
+	return map
 
 
 const MASTERWORK_ELITE_CHANCES:= [3, 8, 8]
@@ -914,6 +948,13 @@ static func _roll_kind(row: int) -> String:
 
 	if row == ROWS - 1:
 		return REST
+	if Daily.rule("crowned") or Daily.rule("festival"):
+		var weights: Dictionary = ANY_WEIGHTS.duplicate()
+		if Daily.rule("crowned"):
+			weights[ELITE] = Daily.num("crowned_weight", 20)
+		if Daily.rule("festival"):
+			weights[EVENT] = Daily.num("festival_weight", 44)
+		return _weighted(weights, row)
 	return _weighted(ANY_WEIGHTS, row)
 
 
@@ -1305,6 +1346,7 @@ static func start_act(act: int) -> void:
 	Run.act = act
 
 	Events.lapse_chain()
+	Daily.reseed("map", [act])
 	Run.map = generate(act)
 	Run.map_pos = [-1, 0]
 	Run.map_path = []
@@ -1329,6 +1371,8 @@ const SHORTCUT_BACKGROUNDS:= ["courier"]
 
 
 static func gain_shortcut(count: int = 1) -> String:
+	if Daily.rule("one_road"):
+		return L.t("daily.no_shortcut")
 	if Run.shortcuts >= SHORTCUT_MAX:
 		return L.t("shortcut.full", { "max": SHORTCUT_MAX })
 	Run.shortcuts = mini(Run.shortcuts + count, SHORTCUT_MAX)
@@ -1352,6 +1396,16 @@ static func shortcut_options() -> Array:
 		return []
 	var linked:= options()
 	return Run.map["rows"][row + 1].filter(func(node): return node not in linked)
+
+
+# 抜け道を 1回使ったあとの残り（デイリー「抜け道だらけ」では減らない）
+static func shortcuts_after() -> int:
+	return maxi(Run.shortcuts, 1) if Daily.rule("shortcuts") else Run.shortcuts - 1
+
+
+# デイリー「霧の道」：今選べる段より先は、マスの中身が見えない（ボスは見せる）
+static func fogged(node: Dictionary) -> bool:
+	return Daily.rule("fog") and node.get("kind", "") != BOSS and int(node.get("row", -1)) > int(Run.map_pos[0]) + 1
 
 
 static func can_shortcut(node: Dictionary) -> bool:
@@ -1440,9 +1494,10 @@ static func arrive(node: Dictionary, force: bool = false, shortcut: bool = false
 	if combat and not Run.can_pay_wages():
 		return ""
 	if by_shortcut:
-		Run.shortcuts -= 1
+		Run.shortcuts = shortcuts_after()
 	Run.map_pos = [node["row"], node["col"]]
 	Run.map_path.append([node["row"], node["col"]])
+	Daily.reseed_here("arrive")
 	Run.squares += 1
 	Tally.note_visit(node["kind"])
 
@@ -1514,6 +1569,8 @@ static func arrive(node: Dictionary, force: bool = false, shortcut: bool = false
 				Run.chest_consumable = Consumables.roll()
 				Consumables.gain(Run.chest_consumable)
 			Run.chest_way = L.t("event.fx.shortcut") if Run.shortcuts < SHORTCUT_MAX else L.t("event.fx.shortcut_full", { "max": SHORTCUT_MAX })
+			if Daily.rule("one_road"):
+				Run.chest_way = ""
 			gain_shortcut()
 		node["used"] = true
 		Run.place = "map"

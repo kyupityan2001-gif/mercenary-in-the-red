@@ -48,13 +48,13 @@ static func gather() -> Dictionary:
 		"game": game_version(),
 		"made": int(Time.get_unix_time_from_system()),
 		"admin": Admin.on,
-		"records": Vault.read(Records.path),
+		"records": Vault.read(_home("records", Records.path)),
 	}
-	var state = Vault.read(SaveGame.path)
+	var state = Vault.read(_home("save", SaveGame.path))
 	if state is Dictionary:
 		payload["save"] = state
 		for key in ["seed", "moves"]:
-			var file_path: String = BattleSeed.path if key == "seed" else BattleSeed.moves_path
+			var file_path: String = _home("seed", BattleSeed.path) if key == "seed" else _home("moves", BattleSeed.moves_path)
 			if FileAccess.file_exists(file_path):
 				payload[key] = FileAccess.get_file_as_bytes(file_path)
 	if Admin.new_ui() and FileAccess.file_exists(BetData.PATH):
@@ -236,20 +236,21 @@ static func ahead(now, incoming) -> bool:
 
 
 static func current_summary() -> String:
-	return summary(Vault.read(Records.path), Vault.read(SaveGame.path))
+	return summary(Vault.read(_home("records", Records.path)), Vault.read(_home("save", SaveGame.path)))
 
 
 # 今の記録を控えに残してから、コードの中身に置き換える。
 static func apply(payload: Dictionary) -> void:
+	Daily.leave()
 	Records.keep_backup()
-	Vault.keep_named(SaveGame.path, "before_import")
+	Vault.keep_named(_home("save", SaveGame.path), "before_import")
 	var records = payload.get("records", null)
 	if records is Dictionary:
-		Vault.write(Records.path, records, 3)
+		Vault.write(_home("records", Records.path), records, 3)
 	if payload.get("save", null) is Dictionary:
-		Vault.write(SaveGame.path, payload["save"], 1)
+		Vault.write(_home("save", SaveGame.path), payload["save"], 1)
 		for key in ["seed", "moves"]:
-			var file_path: String = BattleSeed.path if key == "seed" else BattleSeed.moves_path
+			var file_path: String = _home("seed", BattleSeed.path) if key == "seed" else _home("moves", BattleSeed.moves_path)
 			if payload.get(key, null) is PackedByteArray:
 				var file:= FileAccess.open(file_path, FileAccess.WRITE)
 				if file != null:
@@ -718,7 +719,7 @@ static func open_import(host: Control, hover_sound: AudioStreamPlayer, pasted: S
 		compare.show()
 		message.text = L.t("transfer.import.replace_note")
 		# 今の記録のほうが進んでいたら（名声や遠征回数が多ければ）、その旨を警告する
-		if ahead(Vault.read(Records.path), payload.get("records")):
+		if ahead(Vault.read(_home("records", Records.path)), payload.get("records")):
 			message.add_theme_color_override("font_color", WARN_COLOR)
 			message.text = L.t("transfer.import.current_ahead") + "\n" + L.t("transfer.import.replace_note")
 		replace.disabled = false
@@ -800,3 +801,8 @@ static func open_hub(host: Control, hover_sound: AudioStreamPlayer) -> ColorRect
 	close.pressed.connect(overlay.queue_free)
 	file_row.add_child(close)
 	return overlay
+
+
+# デイリーの途中でも、引き継ぎコードにはふつうの遠征の記録を入れる
+static func _home(key: String, now: String) -> String:
+	return String((Admin.ADMIN_PATHS if Admin.on else Admin.NORMAL_PATHS)[key]) if Daily.using else now

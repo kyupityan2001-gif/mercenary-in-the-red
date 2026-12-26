@@ -222,6 +222,9 @@ func type_max_hp(p_type_id: String = "") -> int:
 		base = base * EARLY_BONE_HP_PERCENT / 100
 
 	base = base * crown_hp_percent() / 100
+	# デイリー「背水の陣」：最大HP は 3分の2（昇進・途中の加入でも同じように掛かる）
+	if Daily.rule("last_stand"):
+		base = (base * 2 + 2) / 3
 
 	return DeadBand.kind_hp(self, base * Notables.stat(self, "max_hp_percent", 100) / 100 * (100 - mini(gear_stat("max_hp_cut"), 90)) / 100)
 
@@ -589,8 +592,8 @@ func tier_cap() -> int:
 	var kins: Array = Origins.ORIGINS.get(Run.origin, {}).get("tier_cap_kins", [])
 	var my_kin: String = kin if kin != "" else String(Notables.NOTABLES.get(notable, {}).get("cap_kin", ""))
 	if not kins.is_empty() and my_kin not in kins:
-		return 5
-	return Origins.stat(Run.origin, "tier_cap", 5)
+		return 5 if not Daily.rule("early") else Daily.num("early_cap", 4)
+	return mini(Origins.stat(Run.origin, "tier_cap", 5), Daily.num("early_cap", 4) if Daily.rule("early") else 5)
 
 
 
@@ -1407,9 +1410,10 @@ func refresh_cards() -> void:
 				continue
 			if (load(card_path) as CardData).damage > 0:
 				cards.erase(card_path)
+	# デイリー「二枚組」：選んだカードは 2枚ずつ入る
 	for card_id in picked_cards:
 		var card_path:= Paths.card_path(card_id)
-		cards[card_path] = cards.get(card_path, 0) + 1
+		cards[card_path] = cards.get(card_path, 0) + (2 if Daily.rule("twin") else 1)
 
 
 	if technique != "" and tier >= Techniques.FIRST_TIER and not DeadBand.is_tech(technique):

@@ -544,3 +544,89 @@ quick.name,"クイック","Quick"
 quick.normal_note,"地図3枚・2時間ほど","3 maps · about 2 hours"
 quick.note,"地図2枚・30〜40分ほど","2 maps · about 30-40 min"
 quick.best_time,"クイックモードの最短記録: {m}分{s}秒","Quick Mode best time: {m}:{s}"
+daily.rule.stagger.name,千鳥足,Staggering
+daily.rule.stagger.text,毎ターンの始めに、隣どうしの傭兵1組が入れ替わる。⇄は1ターンに1回ただ,"At the start of each turn, 2 adjacent mercs swap places. The first ⇄ each turn is free."
+daily.rule.reversed.name,逆さ隊列,Reversed Ranks
+daily.rule.reversed.text,3ターンごとに、敵の並びが前後逆になる,"Every 3 turns, the enemy line flips front to back."
+daily.rule.free_swap.name,入れ替え自由,Free Swap
+daily.rule.free_swap.text,⇄が1ターンに1回ただ,The first ⇄ each turn is free.
+daily.rule.drowsy.name,寝ぼけまなこ,Half Asleep
+daily.rule.drowsy.text,1ターン目のエナジーは1。2ターン目からは毎ターン＋1,"Turn 1 has 1 Energy. From turn 2 on, +1 Energy each turn."
+daily.rule.use_up.name,使い切れ,Use It Up
+daily.rule.use_up.text,毎ターン2枚多く引く。使い残した札1枚につき、先頭の傭兵がHPを1失う,Draw 2 more cards each turn. The front merc loses 1 HP for each card left unused.
+daily.rule.hot_blood.name,血の気,Hot Blood
+daily.rule.hot_blood.text,敵も味方も、筋力3で戦いを始める,Foes and allies all start battles with 3 Strength.
+daily.rule.poison_bog.name,毒の沼,Poison Bog
+daily.rule.poison_bog.text,敵も味方も、毒4で戦いを始める,Foes and allies all start battles with 4 Poison.
+daily.rule.mourning.name,弔い合戦,Battle of Mourning
+daily.rule.mourning.text,傭兵が倒れるたび、残った全員がその戦いの間、筋力4を得る,"Each time a merc falls, all others gain 4 Strength for the battle."
+daily.rule.last_stand.name,背水の陣,Back to the River
+daily.rule.last_stand.text,傭兵の与えるダメージが1.5倍。最大HPは3分の2,Mercs deal 1.5x damage. Max HP is 2/3.
+daily.rule.deep_drink.name,深酒,Deep Drinking
+daily.rule.deep_drink.text,「休む」で全回復。代わりに最大HPが5減る,"""Rest"" heals fully, but lowers max HP by 5."
+daily.rule.blood_pay.name,血の報酬,Paid in Blood
+daily.rule.blood_pay.text,とどめを刺した傭兵のHPが6戻る。「休む」では回復しない,"A merc who lands a kill heals 6 HP. ""Rest"" cannot be used to heal."
+daily.rule.night_raid.name,寝込みを襲う,Night Raid
+daily.rule.night_raid.text,敵は1ターン目に動かない。代わりに敵のHPが3割多い,"Foes do not act on turn 1, but have 30% more HP."
+daily.rule.horde.name,大群,Horde
+daily.rule.horde.text,敵が1体多く出る。代わりに敵のHPが2割少ない,"1 more foe appears, but foes have 20% less HP."
+daily.rule.crowned.name,冠だらけ,Crowns Everywhere
+daily.rule.crowned.text,精鋭のマスが約2倍。精鋭を倒すと名品の装備が必ず1つ,About twice as many Elite spaces. Beating an Elite always gives 1 Rare gear.
+daily.rule.heirloom.name,形見の武具,Heirloom Arms
+daily.rule.heirloom.text,全員が名品の装備を1つ持って始める,Everyone starts with 1 Rare gear.
+daily.rule.loot_only.name,戦利品だけ,Loot Only
+daily.rule.loot_only.text,カードを選べない。代わりに上質の装備か備品が1つ落ちる,"You cannot pick cards. Instead, each win drops 1 Fine gear or supply."
+daily.rule.face_down.name,伏せ札,Face Down
+daily.rule.face_down.text,カードの選択肢が5枚に増える。うち2枚は裏向き,"Card choices go up to 5, but 2 are face down."
+daily.rule.foreign.name,よそ者の技,Outsider's Trick
+daily.rule.foreign.text,カードの選択肢の1枚が、別の系統の札になる,1 of your card choices comes from another line.
+daily.rule.twin.name,二枚組,Pairs
+daily.rule.twin.text,選んだカードが2枚入る,You gain 2 copies of each card you pick.
+daily.rule.early.name,早熟,Early Bloomers
+daily.rule.early.text,昇進に要る戦功が半分。★4までしか上がらない,"Promotions need half the Merit, but stop at ★4."
+daily.rule.day_labor.name,日雇いの団,Day Laborers
+daily.rule.day_labor.text,傭兵は5戦で去る。勝つたびに1人をただで雇える,"Mercs leave after 5 battles. After each win, you may hire 1 for free."
+daily.rule.motley.name,寄せ集めの団,Motley Crew
+daily.rule.motley.text,★1の傭兵5人で始まる。職はばらばら,Start with 5 ★1 mercs of mixed jobs.
+daily.rule.named_tavern.name,名のある酒場,Tavern of Renown
+daily.rule.named_tavern.text,町で雇えるのは、名のある傭兵だけ,Only named mercs can be hired in towns.
+daily.rule.deep_red.name,大赤字,Deep in the Red
+daily.rule.deep_red.text,所持金−150で始まる。借金は300まで、利子なし,"Start with −150 gold. Debt up to 300, no interest."
+daily.rule.split.name,山分け,Even Split
+daily.rule.split.text,契約の報酬が2倍。日当も2倍,Contract pay is doubled. So are wages.
+daily.rule.haggle.name,言い値の市,Name Your Price
+daily.rule.haggle.text,店の品は、1つずつ半額か2倍のどちらか,Each shop item is either half price or double.
+daily.rule.shortcuts.name,抜け道だらけ,Shortcuts Everywhere
+daily.rule.shortcuts.text,抜け道を何回でも使える,Use shortcuts as many times as you like.
+daily.rule.one_road.name,一本道,One Road
+daily.rule.one_road.text,地図の道が1本だけ。始めに金100をもらう,The map has a single road. Start with +100 gold.
+daily.rule.fog.name,霧の道,Road of Fog
+daily.rule.fog.text,次の段より先のマスの中身が見えない,Spaces beyond the next row are hidden.
+daily.rule.festival.name,祭りの季節,Festival Season
+daily.rule.festival.text,出来事のマスが約2倍,About twice as many Event spaces.
+daily.title,デイリーチャレンジ,Daily Challenge
+daily.loading,読み込み中…,Loading...
+daily.offline,サーバーにつながらない,Can't reach the server
+daily.date,{m}月{d}日,{m}/{d}
+daily.depart,出発,Depart
+daily.resume,続ける,Continue
+daily.today,今日,Today
+daily.yesterday,昨日,Yesterday
+daily.my_rank,{all}人中 {n}位,Rank {n} of {all}
+daily.my_score,決算 {n},Score {n}
+daily.total,決算 {n},Score {n}
+daily.to_tavern,酒場へ,To the Tavern
+daily.score.squares,進んだマス {n},Spaces {n}
+daily.score.elites,倒した精鋭 {n},Elites {n}
+daily.score.boss1,1番目のボス,1st boss
+daily.score.boss2,2番目のボス,2nd boss
+daily.score.boss3,最後のボス,Final boss
+daily.score.survivors,生きて帰った傭兵 {n},Survivors {n}
+daily.score.gold,残った金,Gold left
+daily.gain,{rule}：{name}を手に入れた,{rule}: gained {name}
+daily.left,{name}は、約束の5戦を終えて団を去った,{name} finished the agreed 5 battles and left
+daily.no_shortcut,この地図に抜け道は無い,There are no shortcuts on this map
+daily.log.hp_lost,{rule}: {name} が HP を {n} 失った,{rule}: {name} loses {n} HP
+daily.log.strength,{rule}: 残った全員が筋力 ＋{n},{rule}: all others gain {n} Strength
+daily.log.stagger,{rule}: {a} と {b} が入れ替わった,{rule}: {a} and {b} swap
+daily.log.reversed,{rule}: 敵の並びが前後逆になった,{rule}: the enemy line flips

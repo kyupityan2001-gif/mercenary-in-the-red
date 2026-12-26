@@ -485,6 +485,13 @@ func _build_ui() -> void:
 		heading.text = L.t("map_screen.heading_true", { "place": WorldMap.place_text(), "name": TrueCalamity.gate_name("serpent") })
 		heading.tooltip_text = L.t(TrueCalamity.MAP_TEXT)
 		heading.mouse_filter = Control.MOUSE_FILTER_STOP
+	for rule_id in Run.daily.get("rules", []):
+		var rule_tag:= UI.make_label(Daily.rule_name(rule_id), 15)
+		rule_tag.name = "DailyRuleTag"
+		rule_tag.add_theme_color_override("font_color", GOLD_COLOR)
+		rule_tag.tooltip_text = "%s\n%s" % [Daily.rule_name(rule_id), Daily.rule_text(rule_id)]
+		rule_tag.mouse_filter = Control.MOUSE_FILTER_STOP
+		top.add_child(rule_tag)
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 
@@ -868,7 +875,27 @@ func _fit_node_text(button: Button) -> void:
 	button.text = "\n".join(lines)
 
 
+# 霧の中のマス：形と場所だけ。押しても中身は出ない
+func _add_fog_button(node: Dictionary) -> void:
+	var button:= UI.make_button("？", hover_sound)
+	button.name = "FogNode"
+	button.focus_mode = Control.FOCUS_NONE
+	button.disabled = true
+	button.custom_minimum_size = NODE_SIZE
+	button.size = NODE_SIZE
+	button.position = node_center(node) - NODE_SIZE / 2
+	button.add_theme_font_size_override("font_size", UI.fs(30))
+	button.modulate = Color(1, 1, 1, 0.55)
+	area.add_child(button)
+	button.set_meta("node_tip", "")
+	button.set_meta("name_line", "？")
+	node_buttons[node] = button
+
+
 func _add_node_button(node: Dictionary) -> void:
+	if WorldMap.fogged(node):
+		_add_fog_button(node)
+		return
 	var kind: String = node["kind"]
 	var button:= UI.make_button("", hover_sound)
 	button.focus_mode = Control.FOCUS_NONE
@@ -961,7 +988,7 @@ func _add_node_button(node: Dictionary) -> void:
 		button.tooltip_text += "\n" + Contracts.grace_line(Run.act, int(node["row"]))
 
 	if WorldMap.can_shortcut(node):
-		button.tooltip_text += "\n" + L.t("map_screen.shortcut_node", { "left": Run.shortcuts - 1 })
+		button.tooltip_text += "\n" + L.t("map_screen.shortcut_node", { "left": WorldMap.shortcuts_after() })
 	for warn in Quests.lost_by(node):
 		button.tooltip_text += "\n" + warn
 
@@ -1569,6 +1596,9 @@ func _info_has_text(text: String) -> bool:
 
 func _show_node_inner(node: Dictionary) -> void:
 	_clear_info()
+	if WorldMap.fogged(node):
+		_add_info_text("？", 30, Color.WHITE)
+		return
 	var kind: String = node["kind"]
 	var near:= WorldMap.can_go(node)
 	# 12/16：町・村の説明は「名物」と「欲しいもの」の2つだけ
@@ -1708,7 +1738,7 @@ func _add_route_lines(node: Dictionary) -> void:
 		info_box.add_child(way_warn)
 
 	if WorldMap.can_shortcut(node):
-		var way_line:= Icons.line(Icons.chip("shortcut", L.t("glossary.shortcut.name"), "", 20), L.t("map_screen.shortcut_node", { "left": Run.shortcuts - 1 }), 13, SHORTCUT_COLOR)
+		var way_line:= Icons.line(Icons.chip("shortcut", L.t("glossary.shortcut.name"), "", 20), L.t("map_screen.shortcut_node", { "left": WorldMap.shortcuts_after() }), 13, SHORTCUT_COLOR)
 		way_line.name = "ShortcutLine"
 		way_line.tooltip_text = L.t("glossary.shortcut.text", { "max": WorldMap.SHORTCUT_MAX })
 		info_box.add_child(way_line)
@@ -1981,7 +2011,7 @@ func ask_shortcut(node: Dictionary) -> void:
 	box.add_theme_constant_override("separation", 12)
 	panel.add_child(box)
 	box.add_child(Icons.line(Icons.chip("shortcut", L.t("glossary.shortcut.name"), "", 32), L.t("map_screen.shortcut_head", { "left": Run.shortcuts }), 24, SHORTCUT_COLOR))
-	var body:= UI.make_label(L.t("map_screen.shortcut_body", { "place": WorldMap.describe(node), "now": Run.shortcuts, "after": Run.shortcuts - 1 }), 16)
+	var body:= UI.make_label(L.t("map_screen.shortcut_body", { "place": WorldMap.describe(node), "now": Run.shortcuts, "after": WorldMap.shortcuts_after() }), 16)
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.custom_minimum_size.x = 560
 	box.add_child(body)

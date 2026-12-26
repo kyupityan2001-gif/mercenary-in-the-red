@@ -251,3 +251,27 @@ static func fetch_ranking(week: String) -> bool:
 				"", String(one.get("team_id", "") if one.get("team_id") != null else ""), crest_of_text(String(one.get("crest", "") if one.get("crest") != null else ""))])
 	ranking_cache[week] = rows
 	return true
+
+
+# ---------------------------------------------------------------- デイリーチャレンジ
+
+static func daily_start(profile: Dictionary) -> Dictionary:
+	var answer:= await request(HTTPClient.METHOD_POST, "/v1/daily/start", { "game": Transfer.game_version(), "owner": String(profile.get("owner", "")),
+		"team_name": "", "crest": crest_text(Crest.of_profile(profile)) })
+	var data: Dictionary = answer["data"]
+	return { "ok": answer["ok"], "error": last_error, "run_id": String(data.get("run_id", "")), "seed": int(data.get("seed", 0)), "day": String(data.get("day", "")) }
+
+
+static func daily_finish(run_id: String, facts: Dictionary, log: Array) -> Dictionary:
+	var body:= facts.duplicate()
+	body["run_id"] = run_id
+	body["moves"] = log
+	return await request(HTTPClient.METHOD_POST, "/v1/daily/finish", body)
+
+
+# { ok, day, rows: [{ rank, owner, team_name, crest, score, cleared }], total, me }
+static func daily_ranking(yesterday: bool) -> Dictionary:
+	var answer:= await request(HTTPClient.METHOD_GET, "/v1/daily/ranking?day=%s&game=%s" % ["yesterday" if yesterday else "today", Transfer.game_version().uri_encode()])
+	var data: Dictionary = answer["data"]
+	return { "ok": answer["ok"], "day": String(data.get("day", "")), "rows": Array(data.get("rows", [])), "total": int(data.get("total", 0)),
+		"me": data["me"] if data.get("me") is Dictionary else {} }

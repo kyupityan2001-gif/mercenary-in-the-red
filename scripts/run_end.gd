@@ -784,7 +784,12 @@ static func _make_bar(screen: Control) -> Control:
 	retry.text = L.t(Battle.RETRY_TEXT)
 	retry.custom_minimum_size = Vector2(200, 46)
 
+	if Daily.on():
+		retry.text = L.t("daily.to_tavern")
 	retry.pressed.connect(func(): FarewellView.then(screen, func():
+		if Daily.on():
+			SceneSwap.go(screen.get_tree(), UI2.TAVERN_SCENE)
+			return
 		# 難しさ2から：連れていく人数を選ぶ所（出発の画面）を通らないと、人数の制限がかからない
 		if Admin.new_ui() or Run.start_party_cap() < 99:
 			Records.data["last_difficulty"] = Run.difficulty
@@ -873,6 +878,23 @@ static func _wrapped(text: String, font_size: int, color: Color) -> Label:
 
 
 # 酒場に入った稼ぎ。金の帯の中で、数が 0 から増えていき、金貨が弾けて飛ぶ（見えたときに一度だけ）
+# デイリーの決算：内訳と合計
+static func _daily_rows(rows: Array) -> Control:
+	var flow:= HFlowContainer.new()
+	flow.name = "DailyScore"
+	flow.alignment = FlowContainer.ALIGNMENT_CENTER
+	flow.add_theme_constant_override("h_separation", 18)
+	var head:= UI.make_label(L.t("daily.total", { "n": Daily.total(rows) }), 24)
+	head.name = "DailyTotal"
+	head.add_theme_color_override("font_color", GOLD_COLOR)
+	flow.add_child(head)
+	for row in rows:
+		var part:= UI.make_label("%s %+d" % [row[0], int(row[1])], 16)
+		part.add_theme_color_override("font_color", SUB_COLOR)
+		flow.add_child(part)
+	return flow
+
+
 static func _pay_row(pay: Dictionary) -> Control:
 	var center:= CenterContainer.new()
 	center.name = "Pay"
@@ -1013,6 +1035,8 @@ static func _make_result(view: Dictionary, info: Dictionary, accent: Color) -> C
 	var pay = view.get("pay", {})
 	if pay is Dictionary and not pay.is_empty():
 		box.add_child(_pay_row(pay))
+	if info.get("daily", []) is Array and not Array(info.get("daily", [])).is_empty():
+		box.add_child(_daily_rows(info["daily"]))
 	var closing: Array = view.get("closing", [])
 	if not closing.is_empty():
 		var story:= _wrapped("\n".join(PackedStringArray(closing)), 19, STORY_COLOR)

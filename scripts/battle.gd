@@ -717,11 +717,12 @@ var target_lines: Control
 static func new_run(origin_id: String = Origins.DEFAULT, level: int = 0, chosen_vows: Array = [], chosen_helps: Array = [], quick: bool = false) -> void:
 	BattleSeed.clear()
 	Run.quick = quick
+	Run.daily = Daily.take_pending()
 	stage = 0
 	dev_variant = -1
 	Run.origin = origin_id
 	Run.difficulty = level
-	party = Origins.make_party(origin_id)
+	party = Origins.make_party(origin_id) if not Daily.rule("motley") else Daily.motley_party()
 	for merc in party:
 		merc.history["joined"] = L.t("battle.joined_start")
 		merc.history["ep_founder"] = 1
@@ -761,6 +762,7 @@ static func new_run(origin_id: String = Origins.DEFAULT, level: int = 0, chosen_
 	var start_gold: int = int(Origins.stat(origin_id, "gold", Run.START_GOLD))
 	Run.set_purse((start_gold / 2 if Run.rule(9) else start_gold) + Vows.help_stat("start_gold"))
 
+	Daily.after_new_run()
 	Tally.enroll(party, true)
 
 	SaveGame.erase()
@@ -866,6 +868,11 @@ func _ready() -> void:
 
 		for id in Run.next_statuses:
 			merc.add_status(id, Run.next_statuses[id])
+		if not contract_is_bet() and not merc.is_dead():
+			if Daily.rule("hot_blood"):
+				merc.add_status("strength", Daily.num("hot_blood_strength", 3))
+			if Daily.rule("poison_bog"):
+				merc.add_status("poison", Daily.num("poison_bog", 4))
 	Run.next_statuses = {}
 
 	night_watch_battle = Run.night_watch
@@ -1037,7 +1044,10 @@ func _ready() -> void:
 
 		if Run.rule(20) and boss_enemy and not contract.has("endless"):
 			enemy.max_hp = (enemy.max_hp * (100 + Run.TRIAL_BOSS_HP_PERCENT) + 99) / 100
+		_daily_foe(enemy, boss_enemy)
 		enemy.hp = enemy.max_hp
+		if Daily.rule("poison_bog"):
+			enemy.add_status("poison", Daily.num("poison_bog", 4))
 
 	_setup_master_foes()
 
@@ -2821,7 +2831,7 @@ func _start_player_turn() -> void:
 		formation_note = L.t("battle.formation.now", { "formation_count": formation_count, "formation_text": formation_text(formation_count) })
 
 	energy_capped = false
-	energy = MAX_ENERGY + Supplies.stat("turn_energy") + (Supplies.stat("first_turn_energy") if turn_number == 1 else 0) + formation["energy"]
+	energy = _daily_energy() + Supplies.stat("turn_energy") + (Supplies.stat("first_turn_energy") if turn_number == 1 else 0) + formation["energy"]
 	if Supplies.stat("drum_turns") > 0 and turn_number % Supplies.stat("drum_turns") == 0:
 		energy += 1
 		_flash_supply("drum_turns")
@@ -2851,7 +2861,7 @@ func _start_player_turn() -> void:
 	tech_draw_used = false
 	discard_pending = 0
 	keeping = false
-	supply_swaps_left = Supplies.stat("free_swaps")
+	supply_swaps_left = Supplies.stat("free_swaps") + (1 if Daily.rule("free_swap") or Daily.rule("stagger") else 0)
 
 	if turn_number > 1:
 		for merc in mercs:
@@ -2937,6 +2947,8 @@ func _start_player_turn() -> void:
 
 			if Notables.stat(merc, "start_hide") > 0:
 				merc.add_status("hide", Notables.stat(merc, "start_hide"))
+
+	_daily_turn_start()
 
 	_r502_turn_start()
 
@@ -3034,6 +3046,8 @@ func _start_player_turn() -> void:
 		draws += next_draw_bonus
 		next_draw_bonus = 0
 		draws += formation["draw"]
+		if Daily.rule("use_up"):
+			draws += Daily.num("use_up_draw", 2)
 
 		# 番の始めに引く枚数は、追加ドローの上限に数えない（上限は番の途中で引く分だけ）
 		extra_draws_turn = 0
@@ -8627,6 +8641,7 @@ func end_turn() -> void:
 	_gear_poison_cut()
 
 	var carried: Array[CardInstance] = []
+	var daily_unused:= 0
 	for instance in hand:
 		if instance == kept_card and Supplies.stat("keep_card") > 0:
 			instance.held = true
@@ -8639,8 +8654,16 @@ func end_turn() -> void:
 				retained.append(instance)
 		else:
 			discard_pile.append(instance)
+			daily_unused += 1
 	hand.clear()
 	hand.append_array(carried)
+	# デイリー「使い切れ」：使い残した札1枚につき、先頭の傭兵が HP を 1 失う（これでは倒れない）
+	if Daily.rule("use_up") and daily_unused > 0 and not _living_mercs().is_empty():
+		var payer: Merc = _living_mercs()[0]
+		var lost_hp: int = mini(daily_unused, payer.hp - 1)
+		if lost_hp > 0:
+			payer.hp -= lost_hp
+			_log(L.t("daily.log.hp_lost", { "rule": Daily.rule_name("use_up"), "name": MercTypes.shown_name(payer.display_name), "n": lost_hp }))
 	kept_card = null
 	keeping = false
 	stashed = []
@@ -9540,6 +9563,7 @@ func _summon(type_id: String) -> Enemy:
 		fresh.max_hp = (fresh.max_hp * FactionSpoils.tough_hp_percent(fresh.faction, fresh.tier) + 99) / 100
 	fresh.max_hp = (fresh.max_hp * Run.enemy_hp_percent() + 99) / 100
 	fresh.apply_guard_percent(Run.enemy_guard_percent())
+	_daily_foe(fresh, false)
 	fresh.hp = fresh.max_hp
 	fresh.called_once = true
 
@@ -10045,6 +10069,10 @@ func _attack_damage(attacker: Combatant, target: Combatant, base: int, vulnerabl
 	if attacker is Merc and card != null and dealt > 0 and Supplies.path_stat(attacker, "pt_damage") > 0:
 		dealt += _plus(steps, L.t("battle.calc.path_supply"), Supplies.path_stat(attacker, "pt_damage"))
 	dealt = _hardship_bonus(attacker, dealt, steps)
+	if attacker is Merc and dealt > 0 and Daily.rule("last_stand"):
+		var daily_times:= Daily.num("last_stand_damage_percent", 150) / 100.0
+		_times(steps, Daily.rule_name("last_stand"), daily_times, true)
+		dealt = ceili(dealt * daily_times)
 	if target != null and target is Enemy and card != null and target.get_status("scatter") > 0 and card.multi_target() and dealt > 0:
 		dealt = dealt / 2
 		if steps != null:
@@ -10641,12 +10669,61 @@ static var fresh_wait_enabled:= true
 
 
 
+# ---------------------------------------------------------------- デイリーチャレンジの特殊ルール（scripts/daily.gd）
+
+func contract_is_bet() -> bool:
+	return Run.contract.has("bet2")
+
+
+# 敵の強さ：血の気（筋力）、寝込みを襲う（HP 増）、大群（HP 減。ボスには掛けない）
+func _daily_foe(enemy: Enemy, boss: bool) -> void:
+	if not Daily.on() or enemy.hostage:
+		return
+	if Daily.rule("hot_blood"):
+		enemy.add_status("strength", Daily.num("hot_blood_strength", 3))
+	if Daily.rule("night_raid"):
+		enemy.max_hp = (enemy.max_hp * Daily.num("night_raid_hp_percent", 130) + 99) / 100
+	if Daily.rule("horde") and not boss:
+		enemy.max_hp = maxi((enemy.max_hp * Daily.num("horde_hp_percent", 80) + 99) / 100, 1)
+
+
+# 寝ぼけまなこ：1ターン目は 1、2ターン目からはいつもより 1 多い
+func _daily_energy() -> int:
+	if not Daily.rule("drowsy"):
+		return MAX_ENERGY
+	return Daily.num("drowsy_first", 1) if turn_number == 1 else MAX_ENERGY + Daily.num("drowsy_plus", 1)
+
+
+func _daily_turn_start() -> void:
+	if not Daily.on():
+		return
+	# 千鳥足：生きている隣どうし1組が入れ替わる
+	if Daily.rule("stagger"):
+		var living:= _living_mercs()
+		if living.size() >= 2:
+			var at:= BattleSeed.rng.randi_range(0, living.size() - 2)
+			_swap_two(living[at], living[at + 1])
+			moved_this_turn.clear()
+			_log(L.t("daily.log.stagger", { "rule": Daily.rule_name("stagger"), "a": MercTypes.shown_name(living[at].display_name), "b": MercTypes.shown_name(living[at + 1].display_name) }))
+	# 逆さ隊列：3・6・9…ターン目に、敵の並びが前後逆になる
+	if Daily.rule("reversed") and turn_number % 3 == 0:
+		var line:= _line_enemies()
+		if line.size() >= 2:
+			for i in line.size() - 1:
+				_move_enemy_to(line[i], line.size() - 1 - i)
+			moved_enemies.clear()
+			_log(L.t("daily.log.reversed", { "rule": Daily.rule_name("reversed") }))
+
+
 func _note_arrival(enemy: Enemy) -> void:
 	enemy.arrived_turn = turn_number + (1 if enemy_phase else 0)
 
 
 
 func _fresh_waiting(enemy: Enemy) -> bool:
+	# デイリー「寝込みを襲う」：敵は 1ターン目に動かない
+	if Daily.rule("night_raid") and turn_number <= 1:
+		return true
 	return fresh_wait_enabled and enemy.arrived_turn >= 0 and turn_number <= enemy.arrived_turn
 
 
@@ -12772,6 +12849,8 @@ func _resolve_deaths() -> void:
 				Run.cult_kills += 1
 			killed_ids.append(enemy.type_id)
 			Tally.note_kill(acting_merc, enemy)
+			if Daily.rule("blood_pay") and acting_merc != null and not acting_merc.is_dead() and not acting_merc.undead:
+				acting_merc.hp = mini(acting_merc.hp + acting_merc.healed(Daily.num("blood_pay_heal", 6)), acting_merc.max_hp)
 
 			if enemy.is_elite():
 				Run.elites_slain += 1
@@ -13504,6 +13583,11 @@ func _notables_at_start() -> void:
 
 
 func _notables_on_fall(newly_fallen: Array) -> void:
+	if Daily.rule("mourning"):
+		for gone in newly_fallen:
+			for merc in _living_mercs():
+				merc.add_status("strength", Daily.num("mourning_strength", 4))
+			_log(L.t("daily.log.strength", { "rule": Daily.rule_name("mourning"), "n": Daily.num("mourning_strength", 4) }))
 
 	for gone in newly_fallen:
 		var kept:= Events.oath_fall(gone, party + fled_mercs)
@@ -14678,6 +14762,7 @@ func _finish_battle(won: bool) -> void:
 	var battle_number:= stage + 1
 	var details: PackedStringArray = []
 
+	Daily.note_battle()
 	Tally.note_fight(won, turn_number, contract.get("name", enemies[0].display_name if not enemies.is_empty() else ""), _living_mercs() if won else [])
 
 
@@ -14919,7 +15004,11 @@ func _finish_battle(won: bool) -> void:
 
 		Run.add_free_merit(contract.get("merit", Contracts.MERIT[Contracts.NORMAL]) + (Supplies.stat("win_free_merit") if not is_duel() else 0))
 
+		# デイリー：ここから先の戦利品は、全員が同じ乱数から
+		Daily.reseed_here("spoils")
 		var reward: int = contract.get("reward", Contracts.base_reward(stage))
+		if Daily.rule("split"):
+			reward *= 2
 
 
 
@@ -15192,6 +15281,10 @@ func _finish_battle(won: bool) -> void:
 
 		details.append_array(_skip_all(_war_chest_win()))
 
+		if Daily.on() and not run_ending:
+			var daily_lines:= Daily.after_win(defeated.filter(func(enemy): return enemy.is_elite() and not enemy.fled).size(), contract.has("boss"))
+			details.append_array(daily_lines)
+
 		for enemy in defeated:
 			if enemy.master_gear != "" and not enemy.fled and not enemy.surrendered and not endless_fight:
 				Run.stash.append(enemy.master_gear)
@@ -15404,10 +15497,10 @@ func _finish_battle(won: bool) -> void:
 					serpent_note.append(final_spoils_line)
 				pursue_button.show()
 				retry_button.text = L.t("battle.ui.end_here", { "RETRY_TEXT": L.t(RETRY_TEXT) })
-			elif cleared and serpent_was_open and not Run.quick:
+			elif cleared and serpent_was_open and not Run.quick and not Daily.on():
 
 				serpent_note = Omens.quiet_lines()
-			elif cleared and Records.serpent_open() and not Run.quick:
+			elif cleared and Records.serpent_open() and not Run.quick and not Daily.on():
 
 				serpent_note = TrueCalamity.reveal_lines()
 		for i in notices.size():
@@ -15525,7 +15618,7 @@ func _finish_battle(won: bool) -> void:
 
 		result_overlay.z_index = 30
 		end_screen = RunEnd.open(result_overlay, { "kind": "endless" if contract.has("endless") else ("true_clear" if slain else ("clear" if cleared else "wipe")), "title": result_label.text,
-			"heads": end_heads, "story": story, "epithets": epithet_lines, "survivors": _living_mercs(), "notices": end_notices, "pay": end_pay,
+			"heads": end_heads, "story": story, "epithets": epithet_lines, "survivors": _living_mercs(), "notices": end_notices, "pay": end_pay, "daily": Daily.score_rows(Daily.state().get("facts", {})) if Daily.on() else [],
 
 			"party": _kit_party(),
 			"journey": journey_box, "fame": fame_box, "goals": goals_label,
@@ -15982,7 +16075,7 @@ func _run_summary(cleared: bool) -> Dictionary:
 		listed["heir"] = Heirlooms.fallen_note(str(entry.get("name", "")))
 		fallen_list.append(listed)
 	return {
-		"origin": Run.origin, "calamity": Run.calamity, "difficulty": Run.difficulty, "quick": Run.quick,
+		"origin": Run.origin, "calamity": Run.calamity, "difficulty": Run.difficulty, "quick": Run.quick, "daily": Daily.on(),
 		"heir_lines": Heirlooms.bearer_lines(_living_mercs()),
 		"cleared": cleared, "battle": stage + 1, "gold": Run.gold, "beat_mid": Run.beat_mid, "beat_second": Run.beat_second,
 

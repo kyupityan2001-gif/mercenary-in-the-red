@@ -367,6 +367,9 @@ func _ready() -> void:
 	if not Run.cargo_waiting.is_empty():
 		UI.when_free(self, func(): if not Run.cargo_waiting.is_empty(): open_cargo_choice())
 
+	if Daily.hire_offer() != null:
+		UI.when_free(self, _ask_daily_hire)
+
 	if Run.provisions.is_empty():
 		if not Run.writ_offers.is_empty():
 			UI.when_free(self, _ask_writ_hire)
@@ -492,7 +495,7 @@ func can_use_rest() -> bool:
 
 func can_pick_rest(id: String) -> bool:
 
-	return can_use_rest() and id not in RestSite.done(WorldMap.current()) and id != RestSite.hidden(WorldMap.current())
+	return can_use_rest() and not (id == RestSite.REST and Daily.rule("blood_pay")) and id not in RestSite.done(WorldMap.current()) and id != RestSite.hidden(WorldMap.current())
 
 
 
@@ -550,6 +553,9 @@ func rest() -> void:
 	_mark_rest(RestSite.REST)
 	for merc in Battle.party:
 		Run.heal_percent(merc, rest_percent())
+		# デイリー「深酒」：全部戻る代わりに、最大HP が減る（1 より下がらない）
+		if Daily.rule("deep_drink") and not merc.undead:
+			merc.add_max_hp(-mini(Daily.num("deep_drink_loss", 5), merc.max_hp - 1))
 	Run.report = L.t("camp.report.rest", { "percent": rest_percent() })
 	rest_note = Run.report
 	close_rest_pick(false)
@@ -1600,6 +1606,53 @@ func _ask_raise_swap(entry: Dictionary) -> void:
 	box.add_child(_make_action(L.t("dead452.raise.back"), _ask_raise, true))
 
 
+
+
+# デイリー「日雇いの団」：勝つたびに、1人をただで雇える（断れる。団に誰もいないときは断れない）
+func _ask_daily_hire() -> void:
+	var merc:= Daily.hire_offer()
+	if merc == null or (confirm_overlay != null and is_instance_valid(confirm_overlay)):
+		return
+	confirm_overlay = ColorRect.new()
+	confirm_overlay.name = "DailyHire"
+	confirm_overlay.color = Color(0, 0, 0, 0.8)
+	confirm_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	confirm_overlay.z_index = 55
+	UI.mark_modal(confirm_overlay)
+	add_child(confirm_overlay)
+	var center:= CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	confirm_overlay.add_child(center)
+	var panel:= PanelContainer.new()
+	var style:= StyleBoxFlat.new()
+	style.bg_color = Color(0.14, 0.15, 0.2)
+	style.border_color = GOLD_COLOR
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(10)
+	style.set_content_margin_all(20)
+	panel.add_theme_stylebox_override("panel", style)
+	center.add_child(panel)
+	var box:= VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	panel.add_child(box)
+	box.add_child(UI.make_label(Daily.rule_name("day_labor"), 24))
+	box.add_child(_make_compare_panel(merc, true).get_parent())
+	var full: bool = not Battle.party.is_empty() and Battle.party.size() + Quests.lent_count() >= Run.max_party()
+	var answer:= func(yes: bool) -> void:
+		Daily.answer_hire(yes)
+		if yes:
+			Sfx.play("hire")
+		close_confirm()
+		_refresh()
+		SaveGame.save("camp")
+	var hire:= _make_action(L.t("camp.writ.hire") if not full else L.t("tavern.block.full"), answer.bind(true), not full)
+	hire.name = "DailyHireYes"
+	hire.custom_minimum_size = Vector2(0, 44)
+	box.add_child(hire)
+	var skip:= _make_action(L.t("camp.writ.skip"), answer.bind(false), not Battle.party.is_empty())
+	skip.name = "DailyHireNo"
+	skip.custom_minimum_size = Vector2(0, 40)
+	box.add_child(skip)
 
 
 func _ask_writ_hire() -> void:
@@ -7100,6 +7153,37 @@ func choice_label(step: String, choice: String) -> String:
 
 
 
+# デイリー「伏せ札」：札を裏向きに隠す
+func _cover_card(face: Control) -> void:
+	var back:= Panel.new()
+	back.name = "CardBack"
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	back.set_anchors_preset(Control.PRESET_FULL_RECT)
+	back.z_index = 3
+	back.add_theme_stylebox_override("panel", UI2.box_style(Color("#4a2a1c"), UI2.GOLD, 3, 8, 0))
+	var mark:= UI.make_title("？", 64)
+	mark.set_anchors_preset(Control.PRESET_FULL_RECT)
+	mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	mark.add_theme_color_override("font_color", GOLD_COLOR)
+	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	back.add_child(mark)
+	face.add_child(back)
+
+
+# 裏向きの札を選んだ：表にして見せてから決まる（選び直しはできない）
+func _choose_face_down(merc: Merc, step: String, option: String, panel: Control) -> void:
+	for other in technique_overlay.find_children("*", "Button", true, false):
+		(other as Button).disabled = true
+	var back:= panel.find_child("CardBack", true, false)
+	if back != null:
+		back.queue_free()
+	Sfx.play("choice")
+	await get_tree().create_timer(1.1).timeout
+	if is_inside_tree():
+		choose(merc, step, option)
+
+
 func choose(merc: Merc, step: String, choice: String) -> void:
 	if step == Paths.PATH and choice in Paths.locked_paths(merc, Paths.choices(merc, step)):
 		return
@@ -7587,6 +7671,7 @@ func _open_choice(merc: Merc, cancellable: bool) -> void:
 
 	var room: float = get_viewport_rect().size.x - 40.0
 	var panel_width: float = minf(CHOICE_WIDTHS[step], (room - CHOICE_GAP * (options.size() - 1)) / maxi(options.size(), 1))
+	var face_down: Array = Daily.hidden_choices(merc, options) if step == Paths.CARD else []
 	for option in options:
 		var panel:= PanelContainer.new()
 		panel.name = "ChoicePanel"
@@ -7599,7 +7684,7 @@ func _open_choice(merc: Merc, cancellable: bool) -> void:
 		panel.add_theme_stylebox_override("panel", style)
 		panel.custom_minimum_size.x = panel_width
 
-		panel.tooltip_text = choice_detail_text(merc, step, option)
+		panel.tooltip_text = choice_detail_text(merc, step, option) if option not in face_down else ""
 		row.add_child(panel)
 		var column:= VBoxContainer.new()
 		column.add_theme_constant_override("separation", 8)
@@ -7616,13 +7701,16 @@ func _open_choice(merc: Merc, cancellable: bool) -> void:
 				face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 				face.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 				column.add_child(face)
-
-				_add_combo_badge(column, card)
-				panel.mouse_entered.connect(_show_combo_glow.bind(card, merc))
-				panel.mouse_exited.connect(_hide_combo_glow)
+				var hidden: bool = option in face_down
+				if hidden:
+					_cover_card(face)
+				else:
+					_add_combo_badge(column, card)
+					panel.mouse_entered.connect(_show_combo_glow.bind(card, merc))
+					panel.mouse_exited.connect(_hide_combo_glow)
 
 				var from:= CardView.origin(card)
-				if not from.is_empty():
+				if not from.is_empty() and not hidden:
 					var origin_line:= Icons.line(Icons.chip(from["icon"], from["text"], "", 20), from["text"], 13, GOLD_COLOR)
 					origin_line.name = "OriginLine"
 					column.add_child(origin_line)
@@ -7685,7 +7773,10 @@ func _open_choice(merc: Merc, cancellable: bool) -> void:
 		pick.custom_minimum_size.y = 44
 		pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		pick.clip_text = true
-		pick.pressed.connect(choose.bind(merc, step, option))
+		if option in face_down:
+			pick.pressed.connect(_choose_face_down.bind(merc, step, option, panel))
+		else:
+			pick.pressed.connect(choose.bind(merc, step, option))
 		buttons.add_child(pick)
 		# 難しさ 13：道（職の昇進先）の 3つのうち、1つはランダムに選べない（灰色）
 		if step == Paths.PATH and option in Paths.locked_paths(merc, options):
@@ -7700,7 +7791,7 @@ func _open_choice(merc: Merc, cancellable: bool) -> void:
 		_restyle_choice(step, row, purpose, step_head, note, current, maxi(choice_plan.size(), 1), titles[step])
 
 	var note_id:= Consumables.item_for(Consumables.PROMOTE)
-	if step in [Paths.TECHNIQUE, Paths.CARD] and Consumables.count(note_id) > 0 and choice_test_options.is_empty():
+	if step in [Paths.TECHNIQUE, Paths.CARD] and Consumables.count(note_id) > 0 and choice_test_options.is_empty() and face_down.is_empty():
 		var reroll_row:= HBoxContainer.new()
 		reroll_row.name = "TacticsRow"
 		reroll_row.alignment = BoxContainer.ALIGNMENT_CENTER

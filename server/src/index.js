@@ -312,7 +312,7 @@ async function dailyStart(request, env, player) {
     "INSERT OR IGNORE INTO daily_runs (id, player_id, day, game, seed, started, owner, team_name, crest) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
   ).bind(crypto.randomUUID(), player.id, day, game, seed, nowSec(), names.owner, names.teamName, names.crest).run();
   const run = await env.DB.prepare("SELECT id, seed, game, finished FROM daily_runs WHERE player_id = ? AND day = ?").bind(player.id, day).first();
-  if (run.finished) return json({ error: "finished", day }, 409);
+  if (run.finished) return json({ error: "finished", day, seed: Number(run.seed) }, 409);
   return json({ run_id: run.id, seed: Number(run.seed), day, game: run.game });
 }
 

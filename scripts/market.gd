@@ -519,6 +519,7 @@ static func buy_price(kind: String, index: int) -> int:
 	price = price * (100 - mini(discount(kind), 100)) * (100 + Run.town_markup()) / 10000
 
 	price = price * Origins.stat(Run.origin, "buy_percent", 100) / 100
+	price = Daily.haggled(price, kind, goods[index])
 	return Run.with_credit(Run.shop_markup(price))
 
 

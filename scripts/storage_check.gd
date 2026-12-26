@@ -133,6 +133,8 @@ static func banner_before_departure(host: Control) -> void:
 # ---------------------------------------------------------------- 対策2: 引き継ぎコードをコピーする案内
 
 static func _quiet() -> bool:
+	if Daily.using:
+		return true
 	var runs:= int(Records.data.get("runs", 0))
 	return Settings.transfer_copied_runs >= 0 and runs - Settings.transfer_copied_runs < QUIET_RUNS
 
