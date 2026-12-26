@@ -29,7 +29,7 @@ supply.origin_named_band.name,老伙伴的酒杯
 supply.origin_named_band.text,从遇到的知名佣兵中选 3人开始。全员从 ★1 起（专用的力量和卡牌保持不变）
 supply.origin_named_band.flavor,所谓从零开始，就是这么回事。
 supply.origin_greenskin.name,兽群的骨饰
-supply.origin_greenskin.text,佣兵团最多6人。成群：团里每有1人，全员攻击＋1。日薪减半。只能雇用绿皮（哥布林至★4・兽人至★5）。城镇购物价格×1.5
+supply.origin_greenskin.text,佣兵团最多6人。成群：团里每有1人，全员攻击＋1。日薪减半。只能雇用绿皮（哥布林至★4・兽人至★5）。城镇购物价格×1.2
 supply.origin_greenskin.flavor,骨头有多少，兽群就有多强。
 supply.origin_deserters.name,撕下的王国徽章
 supply.origin_deserters.text,军纪：每回合1次调整站位的能量为0。追兵：每张地图与王国军追兵交战2次（获胜得上等以上装备）。日薪×1.5。重甲容易积累疲劳。

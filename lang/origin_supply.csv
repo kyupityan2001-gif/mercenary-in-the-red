@@ -30,7 +30,7 @@ supply.origin_named_band.name,"古い仲間の盃",Old Comrades' Cup
 supply.origin_named_band.text,"出会った名のある傭兵から 3人で始めた。全員 ★1 から（専用の力とカードはそのまま）",Started with 3 named mercenaries you've met. All from ★1 (signature powers and cards intact)
 supply.origin_named_band.flavor,"一から、というのは、こういうことだ。",This is what starting from scratch means.
 supply.origin_greenskin.name,"群れの骨飾り",Pack Bone Charm
-supply.origin_greenskin.text,団は 6人まで。群れ: 団の 1人につき全員の攻撃 ＋1。日当が半分。雇えるのは緑肌だけ（ゴブリン ★4・オーク ★5 まで）。町で買う物は 1.5倍,"Company of up to 6. Pack: +1 attack to everyone per member. Wages halved. Can only hire greenskins (Goblins up to ★4, Orcs up to ★5). Town purchases ×1.5"
+supply.origin_greenskin.text,団は 6人まで。群れ: 団の 1人につき全員の攻撃 ＋1。日当が半分。雇えるのは緑肌だけ（ゴブリン ★4・オーク ★5 まで）。町で買う物は 1.2倍,"Company of up to 6. Pack: +1 attack to everyone per member. Wages halved. Can only hire greenskins (Goblins up to ★4, Orcs up to ★5). Town purchases ×1.2"
 supply.origin_greenskin.flavor,"骨の数だけ、群れは強い。","The more bones, the stronger the pack."
 supply.origin_deserters.name,"剥がした王国の徽章",Torn-Off Royal Insignia
 supply.origin_deserters.text,軍律: 並び替えのエナジーが 1ターンに 1回 0。追っ手: 地図ごとに王国軍の追っ手と 2回戦う（勝つと上質以上の装備）。日当が 1.5倍。重い鎧で疲労がたまりやすい。,Military Discipline: one Reposition per turn costs 0 Energy. Pursuers: fight Royal Army pursuers 2 times per map (winning gives Fine or better gear). Wages ×1.5. Heavy armor builds Fatigue easily.

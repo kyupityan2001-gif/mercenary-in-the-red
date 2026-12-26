@@ -106,7 +106,7 @@ const ORIGINS:= {
 		"party": ["peasant", "watchman", "hunter", "shieldbearer"], "kins": ["goblin", "goblin", "goblin", "orc"],
 		"gold": 30, "max_party": 6, "no_growth": true,
 		"rule": "origin.greenskin.rule",
-		"tier_cap": 4, "tier_cap_kins": ["goblin"], "swarm_damage": 1, "wage_percent": 50, "recruit_kin": "greenskin", "notable_only": "glick", "buy_percent": 150,
+		"tier_cap": 4, "tier_cap_kins": ["goblin"], "swarm_damage": 1, "wage_percent": 50, "recruit_kin": "greenskin", "notable_only": "glick", "buy_percent": 120,
 		"trial": true,
 	},
 	"deserters": {
