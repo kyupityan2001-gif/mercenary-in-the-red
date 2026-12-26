@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 card_name = "兵器の名工"
-cost = 0
+cost = 1
 rare = true
 lasting = true
 lasting_fast_reload = true
