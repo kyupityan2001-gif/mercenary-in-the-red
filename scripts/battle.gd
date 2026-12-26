@@ -15407,7 +15407,7 @@ func _finish_battle(won: bool) -> void:
 			elif cleared and serpent_was_open and not Run.quick:
 
 				serpent_note = Omens.quiet_lines()
-			elif cleared and Records.serpent_open():
+			elif cleared and Records.serpent_open() and not Run.quick:
 
 				serpent_note = TrueCalamity.reveal_lines()
 		for i in notices.size():
