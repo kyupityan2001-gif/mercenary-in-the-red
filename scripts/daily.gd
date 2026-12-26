@@ -151,7 +151,7 @@ static func begin(info: Dictionary) -> void:
 	Wager.pending = ""
 	save_state({ "day": pending["day"], "seed": day_seed, "run_id": pending["run_id"], "origin": origin_id, "rules": rules, "finished": false, "sent": false })
 	seed(day_seed)
-	Battle.new_run(origin_id, num("difficulty", 5))
+	Battle.new_run(origin_id, num("difficulty", 0))
 
 
 static func resume(tree: SceneTree) -> bool:
