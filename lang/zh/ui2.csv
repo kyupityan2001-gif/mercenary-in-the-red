@@ -541,6 +541,7 @@ ui2.friend.sample.gido_hitokoto,连亡者行进都击退了的毒与影
 ui2.journal.got,到手了。
 quick.normal,普通
 quick.name,快速
+quick.writ_line,获得{name}（团上限 ＋1）
 quick.tag,（快速）
 ui.title.quick,快速模式
 quick.normal_note,普通模式

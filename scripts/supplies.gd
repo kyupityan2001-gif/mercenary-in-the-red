@@ -242,6 +242,9 @@ static func license_count() -> int:
 
 
 static func license_price() -> int:
+	# クイックモードは金の入りが少ないので、2枚目も 300 のまま
+	if Run.quick:
+		return LICENSE_PRICES[0]
 	return LICENSE_PRICES[mini(license_count(), LICENSE_PRICES.size() - 1)]
 
 

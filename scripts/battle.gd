@@ -15355,7 +15355,9 @@ func _finish_battle(won: bool) -> void:
 			else:
 				Run.beat_second = true
 
-			Run.provisions = Supplies.roll_boss_offers().map(func(id): return { "drop": id })
+			# クイックモード：中ボスを倒すだけで、団の上限 ＋1 の募兵状が必ず手に入る（3つから1つは、別にもらえる）
+			var quick_writ: bool = Run.quick and Supplies.writ_open() and Supplies.license_open()
+			Run.provisions = Supplies.roll_boss_offers(quick_writ).map(func(id): return { "drop": id })
 			if not Run.provisions.is_empty():
 				victory_cards.append({ "kind": "note", "icon": "map_chest", "title": L.t("battle.card.leader_supply"), "text": L.t("battle.card.pick_of_three"), "color": GOAL_COLOR })
 				details.append(_skip(L.t("battle.after.leader_supply")))
@@ -15370,6 +15372,9 @@ func _finish_battle(won: bool) -> void:
 					details.append(L.t("battle.after.epithet", { "plain_name": MercTypes.shown_name(merc.display_name), "called": merc.called() }))
 					details.append_array(Records.note_epithet(map_title))
 			WorldMap.start_act(1 if first_mid and not Run.quick else 2)
+			if quick_writ:
+				Supplies.gain(Supplies.WRIT)
+				details.append(L.t("quick.writ_line", { "name": Supplies.supply_name(Supplies.WRIT) }))
 
 			Run.narrate_act = Run.act if not Run.quick else -1
 			details.append(L.t("battle.after.map_open", { "act_name": WorldMap.act_name(Run.act) }))

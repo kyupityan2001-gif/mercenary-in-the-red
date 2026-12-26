@@ -541,6 +541,7 @@ ui2.friend.sample.gido_hitokoto,죽은 자의 행진도 물리친 독과 그림�
 ui2.journal.got,을(를) 손에 넣었다.
 quick.normal,일반
 quick.name,퀵
+quick.writ_line,{name}을(를) 손에 넣었다（용병단 상한 ＋1）
 quick.tag,（퀵）
 ui.title.quick,퀵 모드
 quick.normal_note,일반 모드
