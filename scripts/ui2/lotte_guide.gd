@@ -59,6 +59,9 @@ static func show(host: Control, lines: Array, target: Control = null, point_text
 
 
 # ボタンを金の枠で囲んで、ゆっくり光らせる。横に「ここを押してね」。ボタンが押されるか、画面が変わると消える
+const COVERS:= ["DailyBoard", "NameWindow", "RecruitUI"]
+
+
 static func point_at(host: Control, target: Control, text: String = "") -> Control:
 	var mark:= Control.new()
 	mark.name = "LotteGuidePoint"
@@ -75,6 +78,12 @@ static func point_at(host: Control, target: Control, text: String = "") -> Contr
 	var follow:= func() -> void:
 		# 指すボタンが隠れた・押せなくなった（戦闘が終わったなど）ときは、光も隠す
 		var usable: bool = is_instance_valid(target) and target.is_visible_in_tree() and not (target is BaseButton and (target as BaseButton).disabled)
+		# 上に別の画面（掲示板・名前の小窓・勧誘）が開いているあいだも隠す。閉じれば、また光る
+		if usable:
+			for cover in COVERS:
+				var over:= host.get_node_or_null(cover)
+				if over != null and not over.is_queued_for_deletion() and not over.is_ancestor_of(target):
+					usable = false
 		mark.visible = usable
 		if not usable:
 			return
