@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>傭兵団、本日も赤字</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #242424;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+<style>
+#rot-ask{display:none;position:fixed;inset:0;z-index:9999;background:#2a1d14;color:#f3e6c8;font-family:sans-serif;text-align:center;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box}
+#rot-ask .ico{font-size:64px;transform:rotate(90deg)}
+#rot-ask p{margin:0;font-size:18px;line-height:1.6}
+#rot-ask button{font-size:18px;padding:12px 22px;border-radius:8px;border:2px solid #c9a24a;background:#4a3322;color:#f3e6c8}
+@media (orientation:portrait) and (pointer:coarse){#rot-ask{display:flex}}
+#fs-btn{position:fixed;right:6px;bottom:6px;z-index:9000;width:34px;height:34px;padding:0;border-radius:6px;border:1px solid #c9a24a;background:rgba(42,29,20,0.75);color:#f3e6c8;font-size:20px;line-height:30px;cursor:pointer;opacity:0.6;touch-action:manipulation}
+#fs-btn:hover{opacity:1}
+@media (pointer:coarse){#fs-btn{width:46px;height:46px;font-size:26px;line-height:42px;opacity:0.8}}
+#fs-note{display:none;position:fixed;left:50%;bottom:60px;transform:translateX(-50%);z-index:9500;max-width:86%;padding:10px 16px;border-radius:8px;border:1px solid #c9a24a;background:rgba(42,29,20,0.92);color:#f3e6c8;font-family:sans-serif;font-size:15px;line-height:1.5;text-align:center}
+</style>
+<script>
+(function(){
+var phone=window.matchMedia&&window.matchMedia('(pointer:coarse)').matches;
+var root=document.documentElement;
+var canFull=!!(root.requestFullscreen||root.webkitRequestFullscreen)&&(document.fullscreenEnabled!==false||document.webkitFullscreenEnabled);
+var autoDone=false,last=0;
+function isFull(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
+function lock(){try{if(screen.orientation&&screen.orientation.lock){screen.orientation.lock('landscape').catch(function(){});}}catch(x){}}
+function note(){var n=document.getElementById('fs-note');if(!n)return;
+n.innerHTML=(navigator.language||'').indexOf('ja')===0?'この端末のブラウザは全画面にできません。<br>横向きにして遊んでください（ホーム画面に追加すると広く使えます）。':'This browser cannot go fullscreen.<br>Please play in landscape (Add to Home Screen for more room).';
+n.style.display='block';clearTimeout(n._t);n._t=setTimeout(function(){n.style.display='none';},4000);}
+function enter(){var now=Date.now();if(now-last<700)return;last=now;
+if(isFull()){lock();return;}
+if(!canFull){note();return;}
+var f=root.requestFullscreen||root.webkitRequestFullscreen;
+try{Promise.resolve(f.call(root,{navigationUI:'hide'})).then(lock,function(){});}catch(x){}}
+function leave(){var x=document.exitFullscreen||document.webkitExitFullscreen;if(x){try{Promise.resolve(x.call(document)).catch(function(){});}catch(e){}}}
+function mine(ev){var t=ev.target;return t&&t.closest&&(t.closest('#fs-btn')||t.closest('#rot-ask'));}
+// スマホは、最初に画面に触れたときだけ、自動で横向きの全画面にする（やめたあとは、勝手に戻さない）
+function firstTap(ev){if(!phone||autoDone||mine(ev))return;autoDone=true;if(canFull)enter();}
+document.addEventListener('DOMContentLoaded',function(){
+var d=document.createElement('div');d.id='rot-ask';
+d.innerHTML=canFull?'<div class="ico">📱</div><p>横向きの全画面で遊べます<br><small>Play in fullscreen landscape</small></p><button>横向き・全画面で遊ぶ / Play fullscreen</button>':'<div class="ico">📱</div><p>スマホを横向きにしてください<br><small>Please rotate your phone</small></p>';
+d.addEventListener('click',function(ev){ev.stopPropagation();autoDone=true;enter();});
+document.body.appendChild(d);
+var n=document.createElement('div');n.id='fs-note';document.body.appendChild(n);
+var b=document.createElement('button');b.id='fs-btn';b.type='button';b.title='全画面 / Fullscreen';b.textContent='⛶';
+b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();autoDone=true;
+if(isFull())leave();else{last=0;enter();}
+var c=document.getElementById('canvas');if(c)c.focus();});
+document.body.appendChild(b);
+});
+document.addEventListener('touchend',firstTap,true);
+document.addEventListener('click',firstTap,true);
+})();
+</script>
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":62188576,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
+
