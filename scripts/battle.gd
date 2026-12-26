@@ -15411,6 +15411,18 @@ func _finish_battle(won: bool) -> void:
 			Run.stash.append(loot)
 			details.append(_skip(L.t("battle.after.spoils_item", { "item_name": Equipment.item_name(loot) })))
 
+		# クイックモードの追加の戦利品（地図を作るときに決めてある）
+		var quick_gear: String = contract.get("quick_gear", "")
+		if quick_gear != "":
+			Run.stash.append(quick_gear)
+			Records.note_relic(quick_gear)
+			details.append(_skip(L.t("battle.after.spoils_item", { "item_name": Equipment.item_name(quick_gear) })))
+		var quick_fitting: String = contract.get("quick_fitting", "")
+		if quick_fitting != "":
+			Run.fittings.append(quick_fitting)
+			Records.note_fitting(quick_fitting)
+			details.append(_skip(L.t("battle.after.got_fitting", { "fitting_name": Fittings.fitting_name(quick_fitting), "fitting_text": Fittings.fitting_text(quick_fitting) })))
+
 		details.append_array(_skip_all(Equipment.new_skill_notes(stash_before)))
 
 		var fit_notice:= Fittings.gained_notice(had[1])

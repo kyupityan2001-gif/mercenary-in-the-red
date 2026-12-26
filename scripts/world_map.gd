@@ -475,6 +475,10 @@ static func _generate_quick(act: int) -> Dictionary:
 			# 短い分、勝てば仕込みが必ず 1つ手に入る
 			if String(contract.get("fitting", "")) == "":
 				contract["fitting"] = Fittings.roll_drop(String(contract.get("faction", "human")), tier_at(act, int(node["row"])))
+			# さらに、装備と仕込みを 1つずつ多く落とす（戦闘の数が少なく、鍛冶に溶かす分も足りないため）
+			var drop_tier: int = tier_at(act, int(node["row"]))
+			contract["quick_gear"] = Equipment.roll_slot([Equipment.WEAPON, Equipment.ARMOR].pick_random(), drop_tier)
+			contract["quick_fitting"] = Fittings.roll_drop(String(contract.get("faction", "human")), drop_tier)
 
 	var map:= { "act": act, "rows": rows,
 		"boss": { "row": rows.size(), "col": 0, "lane": START_LANE, "kind": BOSS, "next": [], "used": false } }
