@@ -534,7 +534,7 @@ pr.line.trap_random,"罠にかかった敵に、悪い状態を{n}つ付与（�
 pr.line.trap_brittle,"罠にかかった敵に脆化を{n}付与。その敵が次に受ける攻撃＋{m}","Trapped foes get Frail {n}; next attack on it +{m}"
 pr.line.tower,"ターンの始めに柵のHP＋{n}（柵が無ければ、HP{m}の柵を置く）","Turn start: fence HP +{n} (or a {m} HP fence)"
 pr.line.fort_cut,"柵があれば、受けるダメージ−{n}","While a fence stands, damage taken -{n}"
-pr.line.fast_reload,"兵器の込め直しが1ターン早い（2ターンに1回撃てる）","Engines reload 1 turn sooner"
+pr.line.fast_reload,"兵器の込め直しが1ターン早い（毎ターン撃てる）","Engines reload 1 turn sooner (can fire every turn)"
 pr.line.end_fence_strike,"ターンの終わりに、すべての柵のHPの合計の{n}%のダメージを、先頭の敵に","Turn end: {n}% of fence HP to the front foe"
 pr.line.turn_keg,"ターンの始めに、先頭の敵に火薬樽（{n}）を付ける","Turn start: a keg ({n}) on the front foe"
 pr.line.fuse_chain,"火薬樽が爆ぜると、両隣の敵の火薬樽も続けて爆ぜる","A blast sets off kegs beside it"

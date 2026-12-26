@@ -490,7 +490,7 @@ glossary.cost_x.text,"使うと、今のエナジーを全部使う。使った�
 glossary.siege_engine.name,"攻城兵器","Siege Engine"
 glossary.siege_engine.text,工兵の築城の道のカードで、団の後ろに据える兵器（大弩・投石機・衝車）。2つまで。兵器の下のボタンで、エナジー無しで撃つ。強さは据えた工兵の ★ で伸び、「増し締め」で 3段目まで強くなる。敵に狙われず、人数・日当にも数えない。,"Weapons an Engineer sets behind the company with Fortification Path cards (Ballista, Catapult, Ram). Up to 2. Fire with the button under it, no Energy needed. Grows with the Engineer's ★; ""Tighten the Bolts"" strengthens it up to Stage 3. Never targeted; doesn't count for headcount or wages."
 glossary.empty_engine.name,"弾切れ","Out of Shot"
-glossary.empty_engine.text,撃った攻城兵器は、3ターンに 1回しか撃てない（自動で込め直す）。「弾を込める」「早込め」ならすぐ撃てる。,"A fired Siege Engine can fire only once every 3 turns (reloads itself). ""Load Another Shot"" or ""Quick Reload"" makes it ready at once."
+glossary.empty_engine.text,撃った攻城兵器は、2ターンに 1回しか撃てない（自動で込め直す）。「弾を込める」「早込め」ならすぐ撃てる。,"A fired Siege Engine can fire only once every 2 turns (reloads itself). ""Load Another Shot"" or ""Quick Reload"" makes it ready at once."
 guide.tip.siege.title,"攻城兵器","Siege Engines"
 guide.tip.siege.text,兵器の印を押せば、エナジー無しで撃てる。,"Press an engine's mark to fire it, no Energy needed."
 guide.tip.cost_x.title,"コスト X","Cost X"

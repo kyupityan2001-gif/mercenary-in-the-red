@@ -485,7 +485,7 @@ glossary.cost_x.text,使用时，用掉当前全部能量。用掉的量为 X，
 glossary.siege_engine.name,攻城兵器
 glossary.siege_engine.text,用工兵筑城之道的卡，设置在佣兵团后方的兵器（大弩・投石机・冲车）。最多2个。点兵器下方按钮，无需能量即可发射。威力随设置者工兵的★提升，“加固”可强化至第3阶。不会被敌人瞄准，也不计入人数・日薪。
 glossary.empty_engine.name,弹尽
-glossary.empty_engine.text,发射过的攻城兵器每3回合只能发射1次（自动装填）。用“装填弹药”“快速装填”可立即发射。
+glossary.empty_engine.text,发射过的攻城兵器每2回合只能发射1次（自动装填）。用“装填弹药”“快速装填”可立即发射。
 guide.tip.siege.title,攻城兵器
 guide.tip.siege.text,点兵器的标记，无需能量就能发射。
 guide.tip.cost_x.title,费用 X

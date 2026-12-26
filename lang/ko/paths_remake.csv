@@ -514,7 +514,7 @@ pr.line.trap_random,함정에 걸린 적에게 나쁜 상태를 {n}개 부여 (�
 pr.line.trap_brittle,함정에 걸린 적에게 취화 {n} 부여. 그 적이 다음에 받는 공격 ＋{m}
 pr.line.tower,턴 시작 시 울타리 HP ＋{n} (울타리가 없으면 HP {m}의 울타리를 설치)
 pr.line.fort_cut,울타리가 있으면 받는 피해 −{n}
-pr.line.fast_reload,병기의 재장전이 1턴 빠르다 (2턴에 1회 쏠 수 있다)
+pr.line.fast_reload,병기의 재장전이 1턴 빠르다 (매 턴 쏠 수 있다)
 pr.line.end_fence_strike,턴 종료 시 모든 울타리 HP 합계의 {n}%만큼 피해를 선두의 적에게
 pr.line.turn_keg,턴 시작 시 선두의 적에게 화약통({n})을 붙인다
 pr.line.fuse_chain,화약통이 터지면 양옆 적의 화약통도 연달아 터진다

@@ -22222,7 +22222,8 @@ func _x_turn_start() -> void:
 const SIEGE_LIMIT:= 2
 const SIEGE_MAX_STAGE:= 3
 
-const SIEGE_RELOAD_TURNS:= 3
+# 攻城兵器は 2ターンに 1回撃てる（T2.5。前は 3）
+const SIEGE_RELOAD_TURNS:= 2
 
 const SIEGE_WIDTH:= 78.0
 const SIEGE_COMPACT_WIDTH:= 66.0

@@ -415,7 +415,7 @@ pr.line.trap_random,对中了陷阱的敌人施加{n}个负面状态（哪个用
 pr.line.trap_brittle,对中了陷阱的敌人施加脆化{n}。该敌人下次受到的攻击＋{m}
 pr.line.tower,回合开始时栅栏HP＋{n}（没有栅栏则放置HP{m}的栅栏）
 pr.line.fort_cut,若有栅栏，受到的伤害−{n}
-pr.line.fast_reload,兵器重新装填快1回合（2回合可射击1次）
+pr.line.fast_reload,兵器重新装填快1回合（每回合可射击）
 pr.line.end_fence_strike,回合结束时，对最前的敌人造成所有栅栏HP合计{n}%的伤害
 pr.line.turn_keg,回合开始时，给最前的敌人附着火药桶（{n}）
 pr.line.fuse_chain,火药桶爆炸时，两侧敌人的火药桶也接连爆炸

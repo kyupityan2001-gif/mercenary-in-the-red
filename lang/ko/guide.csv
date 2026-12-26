@@ -485,7 +485,7 @@ glossary.cost_x.text,"사용하면 지금의 에너지를 전부 쓴다. 쓴 양
 glossary.siege_engine.name,공성 병기
 glossary.siege_engine.text,"공병 축성의 길 카드로 용병단 뒤에 설치하는 병기(대형 쇠뇌·투석기·충차). 2개까지. 병기 아래 버튼으로 에너지 없이 쏜다. 위력은 설치한 공병의 ★로 늘고, “나사 조이기”로 3단계까지 강해진다. 적에게 노려지지 않고, 인원·일당에도 세지 않는다."
 glossary.empty_engine.name,탄 소진
-glossary.empty_engine.text,발사한 공성 병기는 3턴에 1번만 쏠 수 있다(자동으로 재장전). “탄 장전”·“빠른 장전”이면 바로 쏠 수 있다.
+glossary.empty_engine.text,발사한 공성 병기는 2턴에 1번만 쏠 수 있다(자동으로 재장전). “탄 장전”·“빠른 장전”이면 바로 쏠 수 있다.
 guide.tip.siege.title,공성 병기
 guide.tip.siege.text,병기 표시를 누르면 에너지 없이 쏠 수 있다.
 guide.tip.cost_x.title,비용 X
