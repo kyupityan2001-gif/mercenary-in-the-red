@@ -541,6 +541,7 @@ ui2.friend.sample.gido_hitokoto,죽은 자의 행진도 물리친 독과 그림�
 ui2.journal.got,을(를) 손에 넣었다.
 quick.normal,일반
 quick.name,퀵
+ui.title.quick,퀵 모드
 quick.normal_note,지도 3장・약 2시간
 quick.note,지도 2장・약 30〜40분
 quick.best_time,퀵 모드 최단 기록: {m}분 {s}초

@@ -42,10 +42,12 @@ var shake_check: CheckButton
 var card_fx_check: CheckButton
 var detail_check: CheckButton
 var start_button: Button
+var quick_button: Button
 var continue_button: Button
 var erase_button: Button
 
 var start_confirmed:= false
+var quick_confirmed:= false
 var erase_confirmed:= false
 
 var erase_presses:= 0
@@ -209,6 +211,23 @@ func _on_start_pressed() -> void:
 		Narration.show(self, Narration.split(L.t("narration.enter_tavern")), func(): SceneSwap.go(get_tree(), UI2.TAVERN_SCENE), true)
 		return
 	SceneSwap.go(get_tree(), UI.SETUP_SCENE)
+
+
+
+# クイックモード：酒場を通らず、クイックを選んだ遠征の支度へ
+func _on_quick_pressed() -> void:
+	# 遠征の途中なら、もう一度押して確かめる（セーブが上書きされるのは、支度の画面で出発したとき）
+	if SaveGame.exists() and not quick_confirmed:
+		quick_confirmed = true
+		quick_button.text = L.t("ui.title.start_confirm")
+		return
+	quick_button.disabled = true
+	if not BetData.owner_named():
+		await NameWindow.open(self, false).decided
+		if not is_inside_tree():
+			return
+	Run.quick_wish = true
+	SceneSwap.go(get_tree(), UI2.ORIGIN_SCENE)
 
 
 
@@ -412,8 +431,21 @@ func _build_ui() -> void:
 	gap.custom_minimum_size.y = 10
 	menu.add_child(gap)
 	start_button = _make_menu_button(L.t("ui.title.start"), _on_start_pressed)
-	start_button.custom_minimum_size = Vector2(MENU_BUTTON_SIZE.x * 2 + MENU_GAP, MENU_BUTTON_SIZE.y)
-	menu.add_child(start_button)
+	# はじめての人には、クイックモードを出さない（案内がふつうの地図で作ってあるため）
+	if Admin.new_ui() and not Guide.first_time():
+		var start_row:= HBoxContainer.new()
+		start_row.name = "StartRow"
+		start_row.add_theme_constant_override("separation", MENU_GAP)
+		start_row.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		menu.add_child(start_row)
+		start_row.add_child(start_button)
+		quick_button = _make_menu_button(L.t("ui.title.quick"), _on_quick_pressed)
+		quick_button.name = "QuickButton"
+		quick_button.tooltip_text = L.t("quick.note")
+		start_row.add_child(quick_button)
+	else:
+		start_button.custom_minimum_size = Vector2(MENU_BUTTON_SIZE.x * 2 + MENU_GAP, MENU_BUTTON_SIZE.y)
+		menu.add_child(start_button)
 
 	var menu_grid:= GridContainer.new()
 	menu_grid.name = "MenuGrid"

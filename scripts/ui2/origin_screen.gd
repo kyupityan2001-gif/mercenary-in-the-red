@@ -155,8 +155,10 @@ func _build_ui() -> void:
 	UI2.add(self, raise_button, lx + 118, ly + 2, 28, 32)
 
 	# ふつうの遠征か、クイックモードか（はじめての人には出さない。案内がふつうの地図で作ってあるため）
+	var from_title:= Run.quick_wish
+	Run.quick_wish = false
 	if not Guide.first_time():
-		quick = bool(Records.data.get("last_quick", false))
+		quick = from_title or bool(Records.data.get("last_quick", false))
 		mode_buttons = []
 		for i in 2:
 			var mode:= UI2.button("", "ghost", 15)

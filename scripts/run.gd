@@ -292,6 +292,8 @@ static var wage_double_left:= 0
 static var big_acts: Array = []
 
 static var fallen_log: Array = []
+# タイトルの「クイックモード」から来た（支度の画面で、はじめからクイックを選んでおく）
+static var quick_wish:= false
 
 
 
