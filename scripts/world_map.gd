@@ -447,7 +447,7 @@ static func _generate_quick(act: int) -> Dictionary:
 					faction = _roll_faction(tier)
 				factions.append(faction)
 				node["contract"] = Contracts.make_fight(tier, KIND_SKULLS[node["kind"]], depth_at(act, row), max_enemies_at(act, row),
-					is_late(act), is_late(act), faction, act + 1, false, 0, Contracts.early_grace(act, row))
+					is_late(act), is_late(act), faction, shown_act(act) + 1, false, 0, Contracts.early_grace(act, row))
 			elif node["kind"] == TOWN:
 				Market.stock_town(node, act, premiums)
 				premiums.append(node["premium"])
