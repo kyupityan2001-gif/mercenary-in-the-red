@@ -542,8 +542,8 @@ ui2.journal.got,到手了。
 quick.normal,普通
 quick.name,快速
 ui.title.quick,快速模式
-quick.normal_note,3张地图・约2小时
-quick.note,2张地图・约30〜40分钟
+quick.normal_note,普通模式
+quick.note,比普通短得多的模式
 quick.best_time,快速模式最短记录：{m}分{s}秒
 daily.rule.stagger.name,醉步
 daily.rule.stagger.text,每回合开始时，相邻的1对佣兵交换位置。⇄每回合有1次免费

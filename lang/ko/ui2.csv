@@ -542,8 +542,8 @@ ui2.journal.got,을(를) 손에 넣었다.
 quick.normal,일반
 quick.name,퀵
 ui.title.quick,퀵 모드
-quick.normal_note,지도 3장・약 2시간
-quick.note,지도 2장・약 30〜40분
+quick.normal_note,일반 모드
+quick.note,일반보다 훨씬 짧은 모드
 quick.best_time,퀵 모드 최단 기록: {m}분 {s}초
 daily.rule.stagger.name,갈지자걸음
 daily.rule.stagger.text,매 턴 시작에 이웃한 용병 1쌍의 자리가 바뀐다. ⇄는 턴마다 1번 무료
