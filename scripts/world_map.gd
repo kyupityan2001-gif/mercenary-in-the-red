@@ -227,6 +227,8 @@ static func generate(act: int) -> Dictionary:
 		Guide.script_first_map(map)
 	if Daily.rule("one_road"):
 		map = _one_road(map, act)
+	if Daily.rule("festival"):
+		_add_festival(map)
 
 	Market.place_license(map)
 
@@ -242,6 +244,33 @@ static func generate(act: int) -> Dictionary:
 	return map
 
 
+
+
+# デイリー「祭りの季節」：ほかのマスを出来事に変えて、約2倍にする。
+# （重みを増やすだけだと、作り直しが増えて時間がかかり、出来事もあまり増えない）
+# 出来事が続く数の上限・戦うマスの下限・1段が同じ種類だけにならないことは、いつもの地図と同じに守る
+static func _add_festival(map: Dictionary) -> void:
+	var rows: Array = map["rows"]
+	var spots: Array = []
+	var events:= 0
+	for row in range(1, rows.size() - 1):
+		for node in rows[row]:
+			if node["kind"] == EVENT:
+				events += 1
+			elif node["kind"] in [FIGHT, SKIRMISH, ELITE, REST] and not node.get("pursuer", false):
+				spots.append(node)
+	spots.shuffle()
+	var want: int = events * (Daily.num("festival_percent", 200) - 100) / 100
+	for node in spots:
+		if want <= 0:
+			break
+		var was: String = node["kind"]
+		node["kind"] = EVENT
+		if longest_chain(map, EVENT) > MAX_EVENT_CHAIN or combat_range(map)[0] < MIN_COMBATS or _all_same(rows[node["row"]]):
+			node["kind"] = was
+			continue
+		node.erase("contract")
+		want -= 1
 
 
 # デイリー「一本道」：どの段も、進めるマスは 1つだけ。町・休息地・出来事・精鋭が 1つ以上ある道を選んで残す
@@ -948,12 +977,9 @@ static func _roll_kind(row: int) -> String:
 
 	if row == ROWS - 1:
 		return REST
-	if Daily.rule("crowned") or Daily.rule("festival"):
+	if Daily.rule("crowned"):
 		var weights: Dictionary = ANY_WEIGHTS.duplicate()
-		if Daily.rule("crowned"):
-			weights[ELITE] = Daily.num("crowned_weight", 20)
-		if Daily.rule("festival"):
-			weights[EVENT] = Daily.num("festival_weight", 44)
+		weights[ELITE] = Daily.num("crowned_weight", 20)
 		return _weighted(weights, row)
 	return _weighted(ANY_WEIGHTS, row)
 

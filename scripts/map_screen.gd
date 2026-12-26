@@ -485,13 +485,6 @@ func _build_ui() -> void:
 		heading.text = L.t("map_screen.heading_true", { "place": WorldMap.place_text(), "name": TrueCalamity.gate_name("serpent") })
 		heading.tooltip_text = L.t(TrueCalamity.MAP_TEXT)
 		heading.mouse_filter = Control.MOUSE_FILTER_STOP
-	for rule_id in Run.daily.get("rules", []):
-		var rule_tag:= UI.make_label(Daily.rule_name(rule_id), 15)
-		rule_tag.name = "DailyRuleTag"
-		rule_tag.add_theme_color_override("font_color", GOLD_COLOR)
-		rule_tag.tooltip_text = "%s\n%s" % [Daily.rule_name(rule_id), Daily.rule_text(rule_id)]
-		rule_tag.mouse_filter = Control.MOUSE_FILTER_STOP
-		top.add_child(rule_tag)
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 
@@ -885,7 +878,12 @@ func _add_fog_button(node: Dictionary) -> void:
 	button.size = NODE_SIZE
 	button.position = node_center(node) - NODE_SIZE / 2
 	button.add_theme_font_size_override("font_size", UI.fs(30))
-	button.modulate = Color(1, 1, 1, 0.55)
+	button.modulate = Color(1, 1, 1, 0.7)
+	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
+		button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	button.draw.connect(func():
+		button.draw_circle(NODE_SIZE / 2, 30, Color(0.1, 0.09, 0.09, 0.9))
+		button.draw_arc(NODE_SIZE / 2, 30, 0, TAU, 40, Color(0.6, 0.57, 0.5), 2.0, true))
 	area.add_child(button)
 	button.set_meta("node_tip", "")
 	button.set_meta("name_line", "？")
@@ -1147,6 +1145,14 @@ func _on_node_unhovered(node: Dictionary) -> void:
 
 
 func _show_resting() -> void:
+	_show_resting_inner()
+	# デイリー：その日のルールを、右の説明の下に出しておく
+	for rule_id in Run.daily.get("rules", []) if pinned.is_empty() else []:
+		_add_info_text(Daily.rule_name(rule_id), 16, GOLD_COLOR)
+		_add_info_text(Daily.rule_text(rule_id), 14, Color.WHITE)
+
+
+func _show_resting_inner() -> void:
 	if not pinned.is_empty():
 		for one in node_buttons:
 			if [one["row"], one["col"]] == pinned:

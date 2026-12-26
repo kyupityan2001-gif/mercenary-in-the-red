@@ -360,7 +360,8 @@ static func _anyone_can_use(id: String) -> bool:
 	if id in Paths.SIEGE_ONLY_CARDS or not ResourceLoader.exists(Paths.card_path(id)):
 		return false
 	var card:= load(Paths.card_path(id)) as CardData
-	return card != null and not card.siege_card() and card.soul_cost <= 0 and not card.bone_cost and not card.bone_wall and card.necro_trick == "" and card.kin_trick == ""
+	return card != null and not card.siege_card() and card.soul_cost <= 0 and not card.bone_cost and not card.bone_wall and card.necro_trick == "" and card.kin_trick == "" \
+		and not card.fence_up and card.axis != "works" and card.role != "link"
 
 
 # 「言い値の市」：店の品1つずつに、半額か2倍。同じ町の同じ品は、出入りしても変わらない

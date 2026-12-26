@@ -15617,6 +15617,9 @@ func _finish_battle(won: bool) -> void:
 		result_label.get_parent().hide()
 
 		result_overlay.z_index = 30
+		# デイリーは1日1回：「もう一度」の代わりに酒場へ
+		if Daily.on():
+			retry_button.text = L.t("daily.to_tavern")
 		end_screen = RunEnd.open(result_overlay, { "kind": "endless" if contract.has("endless") else ("true_clear" if slain else ("clear" if cleared else "wipe")), "title": result_label.text,
 			"heads": end_heads, "story": story, "epithets": epithet_lines, "survivors": _living_mercs(), "notices": end_notices, "pay": end_pay, "daily": Daily.score_rows(Daily.state().get("facts", {})) if Daily.on() else [],
 
@@ -16315,6 +16318,9 @@ func _memorial_lines(cleared: bool) -> PackedStringArray:
 func _on_result_button_pressed() -> void:
 	if run_over:
 
+		if Daily.on():
+			SceneSwap.go(get_tree(), UI2.TAVERN_SCENE)
+			return
 		FarewellView.then(self, func():
 			# 新しい画面：もう一度は、難しさ（前の難しさが選ばれている）と出自を選ぶ所から
 			# 難しさ2から：連れていく人数を選ぶ所（出発の画面）を通らないと、人数の制限がかからない

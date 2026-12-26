@@ -21,7 +21,7 @@
     "deep_red_debt": 150, "deep_red_limit": 300, "one_road_gold": 100, "motley_size": 5, "day_labor_fights": 5,
     "hot_blood_strength": 3, "poison_bog": 4, "mourning_strength": 4, "last_stand_damage_percent": 150, "use_up_draw": 2,
     "drowsy_first": 1, "drowsy_plus": 1, "deep_drink_loss": 5, "blood_pay_heal": 6, "night_raid_hp_percent": 130, "horde_hp_percent": 80,
-    "face_down_offers": 5, "face_down_hidden": 2, "early_cap": 4, "crowned_weight": 20, "festival_weight": 44
+    "face_down_offers": 5, "face_down_hidden": 2, "early_cap": 4, "crowned_weight": 20, "festival_percent": 200
   },
   "expedition_pay": {
     "_note": "遠征から戻ったときに酒場の所持金に入る金。難しさ0で *_min、top_difficulty で *_max（あいだは比例）。踏破 clear、最後のボスで負け final、それより前で終わると final×達成度%（マス×percent_per_square + 精鋭×percent_per_elite + 中ボス/二番目のボス、percent_cap_unfinished まで）。大蛇は踏破に上乗せ: 討伐 serpent、負け serpent_lost",
