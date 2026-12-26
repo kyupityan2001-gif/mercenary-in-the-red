@@ -25928,7 +25928,7 @@ func _path_targets(card: CardData, user: Merc, target: Enemy, targets: Array, re
 	elif card.charge_two_at > 0 and _path_charge_steps(user) >= card.charge_two_at:
 		out.assign(_reachable_enemies(2))
 	elif card.charge_per_foe:
-		out.assign(_reachable_enemies(maxi(_path_charge_steps(user), 1)))
+		out.assign(_reachable_enemies(_path_charge_steps(user) + 1))
 	elif card.ready_target:
 		out.clear()
 		for enemy in _living_enemies():

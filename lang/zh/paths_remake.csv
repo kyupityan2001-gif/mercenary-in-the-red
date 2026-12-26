@@ -228,7 +228,7 @@ pr.line.charge,自己冲到最前
 pr.line.charge_step,每前进1格＋{n}
 pr.line.charge_with_step,自己冲到最前。每前进1格＋{n}
 pr.line.charge_wide,{a}格以上命中前2个，{b}格以上命中敌人全员
-pr.line.charge_per_foe,按前进格数，从前往后依次命中敌人
+pr.line.charge_per_foe,从前往后命中前进格数＋1个敌人
 pr.line.charge_swap,若前进{n}格，将敌人的排列前后颠倒
 pr.line.charge_dodge,每前进{n}格，获得闪避1
 pr.line.charge_return,攻击后，回到原位置

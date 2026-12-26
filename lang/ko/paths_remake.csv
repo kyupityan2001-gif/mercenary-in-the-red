@@ -321,7 +321,7 @@ pr.line.charge,자신이 선두로 달린다
 pr.line.charge_step,나아간 1칸당 ＋{n}
 pr.line.charge_with_step,자신이 선두로 달린다. 나아간 1칸당 ＋{n}
 pr.line.charge_wide,"{a}칸 이상이면 앞의 2체, {b}칸 이상이면 적 전원에게 맞는다"
-pr.line.charge_per_foe,나아간 칸 수만큼의 적에게 앞에서부터 차례로 맞는다
+pr.line.charge_per_foe,앞에서부터 나아간 칸 수＋1명의 적에게 맞는다
 pr.line.charge_swap,{n}칸 나아가면 적의 배치를 앞뒤로 뒤집는다
 pr.line.charge_dodge,나아간 {n}칸마다 회피 1을 얻는다
 pr.line.charge_return,공격 후 원래 위치로 돌아간다
