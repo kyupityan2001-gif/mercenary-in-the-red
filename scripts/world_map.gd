@@ -162,11 +162,16 @@ const TRIES:= 300
 const QUICK_ROWS:= 6
 const QUICK_TIERS:= { 0: [1, 2, 2, 2, 2, 2], 2: [3, 3, 4, 4, 4, 4] }
 const QUICK_DEPTHS:= { 0: [2, 3, 4, 5, 6, 6], 2: [8, 9, 10, 11, 12, 12] }
-# 段ごとの行き先（段の中で並べ替える）。町と休息地は必ず 1回ずつ通る
-const QUICK_PLANS:= {
-	0: [[FIGHT, FIGHT, FIGHT], [FIGHT, EVENT, EVENT], [TOWN, TOWN], [ELITE, FIGHT, FIGHT], [CHEST, EVENT, FIGHT], [REST]],
-	2: [[FIGHT, FIGHT, FIGHT], [CHEST, EVENT, FIGHT], [ELITE, FIGHT, FIGHT], [TOWN, TOWN], [ELITE, EVENT, EVENT], [REST]],
+# 段ごとの行き先の出やすさ。町は QUICK_TOWN_ROW の段かその次の段で、どの道でも必ず通る
+const QUICK_WEIGHTS:= {
+	0: [{ FIGHT: 75, SKIRMISH: 25 }, { FIGHT: 40, EVENT: 50, CHEST: 10 }, { FIGHT: 50, EVENT: 30, ELITE: 20 }, { FIGHT: 50, EVENT: 25, ELITE: 25 }, { FIGHT: 30, EVENT: 35, CHEST: 20, ELITE: 15 }, { REST: 1 }],
+	2: [{ FIGHT: 100 }, { FIGHT: 40, EVENT: 40, CHEST: 20 }, { FIGHT: 50, EVENT: 25, ELITE: 25 }, { FIGHT: 50, EVENT: 25, ELITE: 25 }, { FIGHT: 35, EVENT: 35, ELITE: 30 }, { REST: 1 }],
 }
+const QUICK_TOWN_ROW:= { 0: 2, 2: 3 }
+# 1段の行き先の数の下限と、1本の道の戦闘の数（ボスを除く）
+const QUICK_ROW_MIN:= 4
+const QUICK_FIGHTS:= [2, 4]
+const QUICK_TRIES:= 400
 const QUICK_REWARD_PERCENT:= 150
 
 
@@ -359,18 +364,11 @@ static func _generate_true() -> Dictionary:
 # クイックモードの地図：段の中身は決まっていて、並びとつながりだけが毎回変わる
 static func _generate_quick(act: int) -> Dictionary:
 	Contracts.reset_seen()
-	var plan: Array = QUICK_PLANS[act]
-	var lanes:= { 1: [3], 2: [2, 4], 3: [2, 3, 4] }
-	var rows:= []
-	for row in plan.size():
-		var kinds: Array = plan[row].duplicate()
-		kinds.shuffle()
-		var nodes:= []
-		for col in kinds.size():
-			nodes.append({ "row": row, "col": col, "lane": lanes[kinds.size()][col], "kind": kinds[col], "next": [], "used": false })
-		rows.append(nodes)
-	for row in plan.size() - 1:
-		_link_quick(rows[row], rows[row + 1])
+	var rows:= _quick_rows(act)
+	for attempt in QUICK_TRIES:
+		if _quick_ok({ "act": act, "rows": rows }):
+			break
+		rows = _quick_rows(act)
 
 	var premiums:= []
 	var notables:= []
@@ -396,10 +394,13 @@ static func _generate_quick(act: int) -> Dictionary:
 
 	# 追っ手のいる出自：1枚に 1組だけ来る
 	if Origins.stat(Run.origin, "pursuers", 0) > 0:
-		var chased: Array = rows[3 if act == 0 else 2].filter(func(node): return node["kind"] == FIGHT)
-		var node: Dictionary = chased.pick_random()
-		node["contract"] = pursuer_contract(act, node["row"])
-		node["pursuer"] = true
+		var chased: Array = []
+		for nodes in rows.slice(1):
+			chased.append_array(nodes.filter(func(node): return node["kind"] == FIGHT))
+		if not chased.is_empty():
+			var node: Dictionary = chased.pick_random()
+			node["contract"] = pursuer_contract(act, node["row"])
+			node["pursuer"] = true
 
 	for nodes in rows:
 		for node in nodes:
@@ -422,21 +423,58 @@ static func _generate_quick(act: int) -> Dictionary:
 	return map
 
 
-# 隣の列までしか行かず、線が交わらないように段をつなぐ
-static func _link_quick(from: Array, to: Array) -> void:
-	for node in from:
-		for target in to:
-			var step: int = absi(int(node["lane"]) - int(target["lane"]))
-			if to.size() == 1 or step == 0 or (step == 1 and from.size() != to.size()):
-				node["next"].append(target["col"])
-	if from.size() == to.size():
-		for i in from.size() - 1:
-			if randi() % 2 == 0:
-				from[i]["next"].append(i + 1)
-			else:
-				from[i + 1]["next"].append(i)
-	for node in from:
-		node["next"].sort()
+# 形は通常の地図と同じ作り方（7列・枝分かれ）で、下の 6段だけを使う
+static func _quick_rows(act: int) -> Array:
+	var rows: Array = _grid(false).slice(0, QUICK_ROWS)
+	for node in rows[-1]:
+		node["next"] = []
+	for row in rows.size():
+		for node in rows[row]:
+			node["kind"] = _quick_kind(QUICK_WEIGHTS[act][row])
+
+	# 町：左か右のどちらかの側は早い段、反対の側は次の段。早い段で町を通らない道は、次の段が必ず町
+	var at: int = QUICK_TOWN_ROW[act]
+	var early: Array = rows[at]
+	var cut: int = early.size() / 2 + randi() % (1 + early.size() % 2)
+	var left: bool = randi() % 2 == 0
+	for i in early.size():
+		if (i < cut) == left:
+			early[i]["kind"] = TOWN
+	for node in early:
+		if node["kind"] != TOWN:
+			for col in node["next"]:
+				rows[at + 1][col]["kind"] = TOWN
+	return rows
+
+
+static func _quick_kind(weights: Dictionary) -> String:
+	var total:= 0
+	for kind in weights:
+		total += int(weights[kind])
+	var roll:= randi() % total
+	for kind in weights:
+		roll -= int(weights[kind])
+		if roll < 0:
+			return kind
+	return FIGHT
+
+
+static func _quick_ok(map: Dictionary) -> bool:
+	var rows: Array = map["rows"]
+	var chests:= 0
+	for row in rows.size():
+		var nodes: Array = rows[row]
+		if row < rows.size() - 1 and nodes.size() < QUICK_ROW_MIN:
+			return false
+		# 最初の段と休息地のほかは、同じ種類だけの段を作らない
+		if row > 0 and row < rows.size() - 1 and _all_same(nodes):
+			return false
+		chests += nodes.filter(func(node): return node["kind"] == CHEST).size()
+	if chests < 1 or chests > 2:
+		return false
+	var fights:= combat_range(map)
+	return fights[0] >= QUICK_FIGHTS[0] and fights[1] <= QUICK_FIGHTS[1] \
+		and fewest_on_path(map, ELITE) == 0 and most_on_path(map, ELITE) >= 1
 
 
 
@@ -1190,11 +1228,11 @@ static func _has_first_skirmish(rows: Array) -> bool:
 static func fewest_on_path(map: Dictionary, kind: String) -> int:
 	var rows: Array = map["rows"]
 	var least:= {}
-	for row in range(ROWS - 1, -1, -1):
+	for row in range(rows.size() - 1, -1, -1):
 		var here:= {}
 		for node in rows[row]:
 			var ahead:= 0
-			if row < ROWS - 1:
+			if row < rows.size() - 1:
 				ahead = 99
 				for col in node["next"]:
 					ahead = mini(ahead, least[col])
@@ -1239,14 +1277,14 @@ static func combat_range(map: Dictionary) -> Array:
 
 	var low:= {}
 	var high:= {}
-	for row in range(ROWS - 1, -1, -1):
+	for row in range(rows.size() - 1, -1, -1):
 		var next_low:= {}
 		var next_high:= {}
 		for node in rows[row]:
 			var here:= 1 if node["kind"] in COMBAT else 0
 			var best_low:= 0
 			var best_high:= 0
-			if row < ROWS - 1:
+			if row < rows.size() - 1:
 				best_low = 99
 				for col in node["next"]:
 					best_low = mini(best_low, low[col])
