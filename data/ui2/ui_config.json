@@ -16,7 +16,7 @@
   },
   "daily": {
     "_note": "デイリーチャレンジ（scripts/daily.gd）。points はサーバー（server/src/index.js の DAILY.points）と同じにする",
-    "difficulty": 5,
+    "difficulty": 5, "clear_gold": 2000,
     "points": { "square": 10, "elite": 30, "boss1": 100, "boss2": 200, "boss3": 400, "survivor": 50, "time_limit_seconds": 10800, "time_per_minute": 2, "time_max": 240 },
     "deep_red_debt": 150, "deep_red_limit": 300, "one_road_gold": 100, "motley_size": 5, "day_labor_fights": 5,
     "hot_blood_strength": 3, "poison_bog": 4, "mourning_strength": 4, "last_stand_damage_percent": 150, "use_up_draw": 2,

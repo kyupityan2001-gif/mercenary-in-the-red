@@ -210,6 +210,9 @@ static func expedition_pay(summary: Dictionary) -> int:
 	if summary.get("cleared", false):
 		_mark("spoil_trophy", "", L.t("ui2.pay.cleared"))
 		var paid:= clear_pay(difficulty) * share / 100
+		# デイリーチャレンジの踏破は、決まった額
+		if Daily.on():
+			paid = Daily.num("clear_gold", 2000)
 		_give(paid, [L.t("ui2.pay.cleared")])
 		return paid
 	if summary.get("at_final", false):
