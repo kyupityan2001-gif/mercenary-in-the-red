@@ -99,8 +99,7 @@ const FITTINGS:= {
 	"warrior_belt": { "name": "fitting.warrior_belt.name", "kind": ANY, "grade": RARE, "text": "fitting.warrior_belt.text" },
 	"herb_pack": { "name": "fitting.herb_pack.name", "kind": BLOCK, "grade": RARE, "text": "fitting.herb_pack.text" },
 	"thief_finger": { "name": "fitting.thief_finger.name", "kind": ATTACK, "grade": MASTER, "text": "fitting.thief_finger.text" },
-	# 天賦にする護符（T2.4 で上物から稀物へ）
-	"old_charm": { "name": "fitting.old_charm.name", "kind": ANY, "grade": RARE, "text": "fitting.old_charm.text" },
+	"old_charm": { "name": "fitting.old_charm.name", "kind": ANY, "grade": FINE, "text": "fitting.old_charm.text" },
 	"banner_scrap": { "name": "fitting.banner_scrap.name", "kind": ANY, "grade": FINE, "text": "fitting.banner_scrap.text" },
 	"strong_drink": { "name": "fitting.strong_drink.name", "kind": ANY, "grade": GOOD, "text": "fitting.strong_drink.text" },
 	"tallow_oil": { "name": "fitting.tallow_oil.name", "kind": ANY, "grade": MASTER, "costly": true, "text": "fitting.tallow_oil.text" },
@@ -113,8 +112,7 @@ const FITTINGS:= {
 	"stag_antler": { "name": "fitting.stag_antler.name", "kind": ATTACK, "grade": FINE, "needs_target": true, "text": "fitting.stag_antler.text" },
 	"orc_warpaint": { "name": "fitting.orc_warpaint.name", "kind": ATTACK, "grade": RARE, "text": "fitting.orc_warpaint.text" },
 	"goblin_dart": { "name": "fitting.goblin_dart.name", "kind": ATTACK, "text": "fitting.goblin_dart.text" },
-	# 廃棄されなくなる（T2.4 で名品から逸品へ）
-	"troll_blood": { "name": "fitting.troll_blood.name", "kind": ANY, "grade": MASTER, "exhaust_only": true, "text": "fitting.troll_blood.text" },
+	"troll_blood": { "name": "fitting.troll_blood.name", "kind": ANY, "grade": RARE, "exhaust_only": true, "text": "fitting.troll_blood.text" },
 	"bone_dust": { "name": "fitting.bone_dust.name", "kind": ATTACK, "text": "fitting.bone_dust.text" },
 	"barrow_silver": { "name": "fitting.barrow_silver.name", "kind": ANY, "grade": FINE, "junk": true, "text": "fitting.barrow_silver.text" },
 	"strange_potion": { "name": "fitting.strange_potion.name", "kind": ANY, "grade": RARE, "x_only": true, "text": "fitting.strange_potion.text" },
