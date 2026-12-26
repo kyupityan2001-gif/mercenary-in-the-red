@@ -247,6 +247,9 @@ static func teams() -> Array:
 	for summary in Records.data.get("history", []):
 		if not (summary is Dictionary) or (summary as Dictionary).get("survivors", []).is_empty():
 			continue
+		# クイックモードの団は、闘技場（賭け試合・友人戦）に出せない
+		if summary.get("quick", false):
+			continue
 		var id:= team_id(summary)
 		# 自分の団になれるのは、3枚目のラスボスまでたどり着いた団だけ（前に出場した団は残す）
 		if not reached_final(summary) and not data["teams"].has(id):
