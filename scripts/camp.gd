@@ -7846,19 +7846,29 @@ func _open_choice(merc: Merc, cancellable: bool) -> void:
 			if old_corner != null:
 				technique_overlay.remove_child(old_corner)
 				old_corner.queue_free()
-			var corner:= VBoxContainer.new()
+			var corner:= HBoxContainer.new()
 			corner.name = "PromotionCorner"
 			corner.add_theme_constant_override("separation", 10)
+			# 「詳しく」の窓や山札より手前に出ないよう、z_index は付けない
 			corner.position = Vector2(28, 26)
-			corner.z_index = 5
 			technique_overlay.add_child(corner)
-			# 上に「やめる」、その下に上がる日当（題の「昇進」に重ならない）
+			# 「やめる」の右に、上がる日当を2行で（題の「昇進」にも、下の名前の行にも重ならない）
 			var kids: Array = bottom.get_children()
 			kids.reverse()
 			for child in kids:
 				child.reparent(corner, false)
 				if child is Control:
 					(child as Control).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+				if child is Button:
+					(child as Button).custom_minimum_size.x = 150
+					# 長い言葉（英語など）は、幅を広げずに2行へ
+					UI.fit_button(child, 20, 14, true)
+				elif child is HBoxContainer:
+					var wage_text:= child.get_child(-1) as Label
+					var head_text:= L.t("camp.promote.if")
+					wage_text.text = head_text.strip_edges() + "\n" + wage_text.text.trim_prefix(head_text)
+					wage_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+					wage_text.add_theme_constant_override("line_spacing", -6)
 			bottom.visible = false
 	Sfx.play("open")
 	technique_overlay.show()
