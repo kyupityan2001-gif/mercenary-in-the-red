@@ -5,11 +5,13 @@
 [resource]
 script = ExtResource("1")
 card_name = "蹄の波"
-cost = 2
+cost = 1
 reach = 2
 damage = 16
 charge = true
 charge_per_foe = true
+charge_step_damage = 2
+mark_moved = true
 push_one = true
 move_steps = 2
 technique = true

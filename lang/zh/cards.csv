@@ -1613,3 +1613,6 @@ card.burn.behind,对正后方的敌人也施加{n}层燃烧
 card.burn.side,对两侧敌人也施加{n}层燃烧
 card.rule.push_n,把对手推出{n}格
 card.rule.pull_n,把对手拉近{n}格
+pr.line.charge_per_foe_short,命中前进格数＋1个
+pr.line.charge_with_step_short,到最前。每格＋{n}
+card.tech.mark_moved_short,变为【被移动】

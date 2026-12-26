@@ -3406,6 +3406,12 @@ func face_shorts(tier: int = 0) -> Dictionary:
 
 	if charge_dodge_per > 0:
 		add.call(L.t("pr.line.charge_dodge", { "n": charge_dodge_per }), L.t("pr.line.charge_dodge_short", { "n": charge_dodge_per }))
+	if charge_per_foe:
+		add.call(L.t("pr.line.charge_per_foe"), L.t("pr.line.charge_per_foe_short"))
+		if charge_step_damage > 0:
+			add.call(L.t("pr.line.charge_with_step", { "n": scaled(charge_step_damage, tier) }), L.t("pr.line.charge_with_step_short", { "n": scaled(charge_step_damage, tier) }))
+		if mark_moved:
+			add.call(L.t("card.tech.mark_moved"), L.t("card.tech.mark_moved_short"))
 	if charge_swap_at > 0:
 		add.call(L.t("pr.line.charge_swap", { "n": charge_swap_at }), L.t("pr.line.charge_swap_short", { "n": charge_swap_at }))
 	if turn_block_strike:

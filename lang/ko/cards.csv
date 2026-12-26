@@ -1613,3 +1613,6 @@ card.burn.behind,바로 뒤의 적에게도 연소 {n} 부여
 card.burn.side,양옆의 적에게도 연소 {n} 부여
 card.rule.push_n,상대를 {n}칸 밀어낸다
 card.rule.pull_n,상대를 {n}칸 끌어당긴다
+pr.line.charge_per_foe_short,나아간 칸＋1명에게 맞는다
+pr.line.charge_with_step_short,선두로. 1칸당 ＋{n}
+card.tech.mark_moved_short,【움직여짐】으로 만든다

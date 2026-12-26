@@ -1625,3 +1625,6 @@ card.burn.behind,"すぐ後ろの敵にも炎上を{n}付与","Also {n} Ablaze t
 card.burn.side,"両隣の敵にも炎上を{n}付与","Also {n} Ablaze to both neighbors"
 card.rule.push_n,"相手を{n}つ押し出す","Push enemy back {n}"
 card.rule.pull_n,"相手を{n}つ引っ張る","Pull enemy forward {n}"
+pr.line.charge_per_foe_short,"進んだマス＋1体に当たる","Hits spaces moved + 1"
+pr.line.charge_with_step_short,"先頭へ。1マスにつき＋{n}","To front. +{n}/space"
+card.tech.mark_moved_short,"【動かされた】にする","Marks [Moved]"
