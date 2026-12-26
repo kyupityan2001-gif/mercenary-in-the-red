@@ -16515,6 +16515,8 @@ func _build_ui() -> void:
 		stage_text = L.t("battle.ui.duel_prefix") + stage_text
 	if Run.difficulty > 0:
 		stage_text += L.t("battle.ui.hardship", { "difficulty": Run.difficulty })
+	if Run.quick:
+		stage_text += L.t("quick.tag")
 	if contract.has("bet2"):
 		stage_text = BetFight.stage_text(contract["bet2"])
 

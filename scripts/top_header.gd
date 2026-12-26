@@ -342,6 +342,9 @@ func refresh() -> void:
 		place = Endless.title()
 	if Run.difficulty > 0:
 		place += L.t("header.hardship", { "level": Run.difficulty })
+	# 場所が狭いと後ろが「…」で切れるので、先頭に付ける
+	if Run.quick:
+		place = L.t("quick.tag") + place
 	place_label.text = place
 	place_label.tooltip_text = place
 	UI.fit_text(place_label, 15, 13)

@@ -1410,7 +1410,7 @@ static func today() -> Dictionary:
 
 
 static func keep_end_view(view: Dictionary) -> void:
-	if last_finished.is_empty() or not data.get("history", []).any(func(one): return is_same(one, last_finished)):
+	if last_finished.is_empty() or not (data.get("history", []) + data.get("quick_history", [])).any(func(one): return is_same(one, last_finished)):
 		return
 	last_finished["end_view"] = view
 	save_records()
@@ -1420,7 +1420,8 @@ static func keep_end_view(view: Dictionary) -> void:
 
 
 
-# クイックモードの記録は、ふつうの遠征と分ける（難しさの開放・踏破の記録・名声・闘技場の団には数えない）
+# クイックモードの記録は、ふつうの遠征と分ける（難しさの開放・踏破の記録・名声・闘技場の団には数えない）。
+# 挑戦の一覧も quick_history に分ける（history は、出自の開放や闘技場の団を決めるのにも使うため）。見せるときに一緒に並べる
 static func _finish_quick(summary: Dictionary) -> PackedStringArray:
 	var notices: PackedStringArray = []
 	var kept: Dictionary = data.get("quick", { "runs": 0, "clears": 0, "best_time": -1, "best_difficulty": -1 })
@@ -1437,10 +1438,53 @@ static func _finish_quick(summary: Dictionary) -> PackedStringArray:
 		if one is Dictionary:
 			one.erase("away")
 	data["lottery_seed"] = 0
-	last_finished = {}
 	last_fame = {}
+	summary["ended"] = today()
+	summary["ended_at"] = int(Time.get_unix_time_from_system())
+	if not summary.has("place_at"):
+		summary["place_at"] = WorldMap.place_at()
+	last_finished = summary
+	if not data.get("quick_history") is Array:
+		data["quick_history"] = []
+	data["quick_history"].push_front(summary)
+	if data["quick_history"].size() > HISTORY_LIMIT:
+		data["quick_history"].resize(HISTORY_LIMIT)
 	save_records()
 	return notices
+
+
+# 挑戦の一覧に出す順（新しい順に、ふつうの遠征とクイックモードを混ぜる）
+static func all_history() -> Array:
+	_ensure_loaded()
+	var quick: Array = data.get("quick_history", []) if data.get("quick_history") is Array else []
+	if quick.is_empty():
+		return data["history"]
+	var out: Array = []
+	var q:= 0
+	for one in data["history"]:
+		while q < quick.size() and _ended_key(quick[q]) >= _ended_key(one):
+			out.append(quick[q])
+			q += 1
+		out.append(one)
+	return out + quick.slice(q)
+
+
+static func _ended_key(summary) -> int:
+	if not summary is Dictionary:
+		return 0
+	if int(summary.get("ended_at", 0)) > 0:
+		return int(summary["ended_at"])
+	var day = summary.get("ended")
+	if not day is Dictionary or not day.has("year"):
+		return 0
+	return int(Time.get_unix_time_from_datetime_dict({ "year": int(day["year"]), "month": int(day.get("month", 1)), "day": int(day.get("day", 1)), "hour": 0, "minute": 0, "second": 0 }))
+
+
+# その記録の「最速」を比べる相手（クイックモードはクイックモードどうし）
+static func best_time_for(summary: Dictionary) -> int:
+	if summary.get("quick", false):
+		return int(data.get("quick", {}).get("best_time", -2)) if data.get("quick") is Dictionary else -2
+	return int(data.get("best_time", -2))
 
 
 
@@ -1576,6 +1620,7 @@ static func finish_run(summary: Dictionary) -> PackedStringArray:
 			data["best_time"] = int(summary["play_seconds"])
 
 	summary["ended"] = today()
+	summary["ended_at"] = int(Time.get_unix_time_from_system())
 
 	if not summary.has("place_at"):
 		summary["place_at"] = WorldMap.place_at()

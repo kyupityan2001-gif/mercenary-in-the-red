@@ -141,7 +141,7 @@ static func _build(host: Control, view: Dictionary, info: Dictionary) -> Control
 	screen.add_child(frame)
 
 	var title_lines: PackedStringArray = String(view.get("title", "")).split("\n")
-	var title:= UI.make_title(title_lines[0], 34)
+	var title:= UI.make_title(title_lines[0] + (L.t("quick.tag") if view.get("quick", false) else ""), 34)
 	title.name = "Title"
 	title.add_theme_color_override("font_color", accent)
 	UI.fit_text(title, 34, 22)
@@ -263,7 +263,7 @@ static func capture(info: Dictionary) -> Dictionary:
 	var goals: Label = info.get("goals")
 	var goals_text: String = (goals.text if goals.visible else "") if goals != null else String(info.get("goals_text", ""))
 	var run_book: Dictionary = Run.books.get("run", {})
-	return { "version": VIEW_VERSION, "kind": String(info.get("kind", "wipe")), "title": String(info.get("title", "")),
+	return { "version": VIEW_VERSION, "quick": Run.quick, "kind": String(info.get("kind", "wipe")), "title": String(info.get("title", "")),
 		"heads": Array(info.get("heads", PackedStringArray())), "pay": info.get("pay", {}) if info.get("pay", {}) is Dictionary else {}, "closing": Array(story_closing(info.get("story", PackedStringArray()))),
 		"epithets": Array(info.get("epithets", PackedStringArray())), "survivors": survivors, "fallen": fallen,
 		"journey": entries.duplicate(true), "heir_lines": Array(Heirlooms.bearer_lines(info.get("survivors", []))),

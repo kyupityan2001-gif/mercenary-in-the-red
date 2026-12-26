@@ -78,7 +78,7 @@ func run_title(summary: Dictionary) -> String:
 		result += L.t("records_screen.with_aid")
 
 	var time_word:= Tally.record_time_text(summary)
-	if summary["cleared"] and summary.has("play_seconds") and int(summary["play_seconds"]) == int(Records.data.get("best_time", -2)):
+	if summary["cleared"] and summary.has("play_seconds") and int(summary["play_seconds"]) == Records.best_time_for(summary):
 		time_word += L.t("records_screen.fastest_mark")
 	return L.t("records_screen.run_title", { "origin": Origins.origin_name(summary["origin"], L.t("records_screen.unknown_short")), "calamity": Calamities.calamity_name(summary["calamity"], L.t("records_screen.unknown_short")), "level": summary["difficulty"], "result": result, "alive": summary["survivors"].size(), "dead": summary["fallen"].size(), "time": time_word })
 
@@ -143,7 +143,7 @@ func row_detail(summary: Dictionary, full: bool = true) -> String:
 	parts.append(L.t("records_screen.row.where", { "place": place }) if place != "" else L.t("records_screen.row.battles", { "battle": summary.get("battle", 1) }))
 
 	var time_word:= Tally.record_time_text(summary)
-	if summary.get("cleared", false) and summary.has("play_seconds") and int(summary["play_seconds"]) == int(Records.data.get("best_time", -2)):
+	if summary.get("cleared", false) and summary.has("play_seconds") and int(summary["play_seconds"]) == Records.best_time_for(summary):
 		time_word += L.t("records_screen.fastest_mark")
 	parts.append(time_word)
 	if not full:
@@ -159,6 +159,8 @@ func row_detail(summary: Dictionary, full: bool = true) -> String:
 func row_head(summary: Dictionary) -> String:
 	var text:= L.t("records_screen.row.head", { "origin": Origins.origin_name(summary.get("origin", ""), L.t("records_screen.unknown_short")),
 		"calamity": Calamities.calamity_name(summary.get("calamity", ""), L.t("records_screen.unknown_short")), "level": summary.get("difficulty", 0) })
+	if summary.get("quick", false):
+		text = L.t("quick.tag") + text
 	if not summary.get("vows", []).is_empty():
 		text += L.t("records_screen.row.vows", { "count": summary["vows"].size() })
 	if not summary.get("helps", []).is_empty():
@@ -172,7 +174,7 @@ static var _samples: Array = []
 
 
 static func shown_history() -> Array:
-	var list: Array = Records.data["history"]
+	var list: Array = Records.all_history()
 	return list + sample_records() if Admin.on else list
 
 
@@ -218,6 +220,7 @@ func open_detail(index: int) -> void:
 		view["kit"] = summary["kit"]
 		view["title"] = L.t("records_screen.admin_sample", { "name": String(summary.get("team_name", "")) })
 	view["extras"] = Array(extra_lines(summary))
+	view["quick"] = bool(summary.get("quick", false))
 	var date:= date_text(summary)
 	var line:= L.t("records_screen.record_line", { "origin": Origins.origin_name(summary.get("origin", ""), L.t("records_screen.unknown_short")),
 		"calamity": Calamities.calamity_name(summary.get("calamity", ""), L.t("records_screen.unknown_short")), "level": summary.get("difficulty", 0),
@@ -845,6 +848,22 @@ func _make_summary() -> Control:
 		var tile:= _stat_tile(Icons.texture(one[0]), one[1], L.t("records_screen.tile." + String(one[2])), one[3], one[4])
 		tile.name = "Stat_" + String(one[2])
 		stats.add_child(tile)
+
+	# クイックモードの成績（ふつうの遠征とは別に数える）
+	var quick: Dictionary = data["quick"] if data.get("quick") is Dictionary else {}
+	if int(quick.get("runs", 0)) > 0:
+		box.add_child(_section_head(Icons.texture("runup"), L.t("ui.title.quick")))
+		var quick_flow:= _tile_flow("SummaryQuick")
+		box.add_child(quick_flow)
+		var quick_best:= int(quick.get("best_difficulty", -1))
+		var quick_time:= int(quick.get("best_time", -1))
+		for one in [["company_banner", str(int(quick["runs"])), "runs", Color.WHITE],
+				["leader", str(int(quick.get("clears", 0))), "clears", GOLD_COLOR if int(quick.get("clears", 0)) > 0 else Color.WHITE],
+				[Icons.SKULL_ICON, str(quick_best) if quick_best >= 0 else "—", "best", Color.WHITE],
+				["runup", Tally.time_text(float(quick_time)) if quick_time >= 0 else "—", "fastest", Color.WHITE]]:
+			var quick_tile:= _stat_tile(Icons.texture(one[0]), one[1], L.t("records_screen.tile." + String(one[2])), "", one[3])
+			quick_tile.name = "Quick_" + String(one[2])
+			quick_flow.add_child(quick_tile)
 
 	box.add_child(_section_head(load("res://images/ui/calamity.png"), L.t("records_screen.head.calamities")))
 	var calamities:= _tile_flow("SummaryCalamities")
