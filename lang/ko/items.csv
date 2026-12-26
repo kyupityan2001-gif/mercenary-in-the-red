@@ -1250,6 +1250,7 @@ provision.advance,첫 중간 보스를 이겼을 때의 보수 골드가 없어�
 provision.pouch,도구 주머니에 {list}
 provision.pouch_times, ×{n}
 repair.unit,장갑 1당 골드 {n}
+repair.unit_quick,장갑 {a}당 골드 {n}
 repair.block.vow,청빈의 맹세를 세웠기 때문에 골드를 내고 고칠 수 없다.
 repair.step,{name} 장갑 {from} → {to}(골드 {price})
 repair.tip.debt,※ 빚이 된다

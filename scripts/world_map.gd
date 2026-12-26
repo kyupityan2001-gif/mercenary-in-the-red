@@ -174,7 +174,7 @@ const QUICK_TOWN_ROW:= { 0: 2, 2: 3 }
 const QUICK_ROW_MIN:= 4
 const QUICK_FIGHTS:= [2, 4]
 const QUICK_TRIES:= 400
-const QUICK_REWARD_PERCENT:= 150
+const QUICK_REWARD_PERCENT:= 100
 
 
 # 画面に出す「何枚目」の番号（0 から）

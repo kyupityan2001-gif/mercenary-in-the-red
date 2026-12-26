@@ -183,7 +183,7 @@ static func buy_price(id: String) -> int:
 
 
 static func sell_price(id: String) -> int:
-	return Run.sell_cut(list_price(id) * SELL_PERCENT / 100 * (100 - mini(Run.town_markup(), 100)) / 100)
+	return Run.sell_cut(Run.quick_cost(list_price(id) * SELL_PERCENT / 100) * (100 - mini(Run.town_markup(), 100)) / 100)
 
 
 

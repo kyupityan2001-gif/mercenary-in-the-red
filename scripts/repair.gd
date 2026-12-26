@@ -43,6 +43,8 @@ static func price_for(amount: int) -> int:
 
 static func unit_text() -> String:
 
+	if Run.quick:
+		return L.t("repair.unit_quick", { "a": 4 if Origins.stat(Run.origin, "repair_half") > 0 else 2, "n": unit() })
 	if Origins.stat(Run.origin, "repair_half") > 0:
 		return L.t("repair.unit_half", { "n": unit() })
 	return L.t("repair.unit", { "n": unit() })
@@ -70,7 +72,7 @@ static func origin_half(price: int) -> int:
 	var cut: int = mini(Supplies.stat("repair_discount"), 100)
 	if cut > 0 and price > 0:
 		price = (price * (100 - cut) + 99) / 100
-	return price
+	return Run.quick_cost(price)
 
 
 
@@ -136,7 +138,7 @@ static func plan(mercs: Array, full: bool, money: int = -1) -> Array:
 		if not full:
 			amount = mini(amount, pool_left() - pool_used)
 		if money >= 0:
-			amount = mini(amount, (money / unit()) * 2)
+			amount = mini(amount, (money / unit()) * 4)
 		if amount <= 0:
 			continue
 		var price:= price_of(merc, amount)

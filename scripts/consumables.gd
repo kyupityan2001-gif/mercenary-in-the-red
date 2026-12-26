@@ -186,7 +186,7 @@ static func buy_price(id: String) -> int:
 static func town_price(id: String) -> int:
 	if id == STONE:
 		return STONE_PRICES[clampi(Run.act, 0, STONE_PRICES.size() - 1)]
-	return list_price(id) * SELL_PERCENT / 100
+	return Run.quick_cost(list_price(id) * SELL_PERCENT / 100)
 
 
 

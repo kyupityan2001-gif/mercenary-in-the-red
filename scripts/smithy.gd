@@ -230,7 +230,7 @@ static func material_worth(picked: Array) -> int:
 static func price(mode: String, picked: Array) -> int:
 	var amount:= base_price(mode, picked)
 	amount = amount * (100 + Run.town_markup()) / 100
-	return Run.with_credit(Run.shop_markup(amount))
+	return Run.with_credit(Run.quick_cost(Run.shop_markup(amount)))
 
 
 

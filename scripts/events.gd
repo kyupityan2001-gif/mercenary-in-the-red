@@ -2143,7 +2143,7 @@ static func _drifter_line(merc: Merc) -> String:
 
 static func hire_price(merc: Merc) -> int:
 	var price: int = Run.hire_markup(MercTypes.HIRE_COSTS[merc.tier] * Traits.hire_percent(merc.traits) / 100)
-	return price * Origins.stat(Run.origin, "bow_hire_percent", 100) / 100 if merc.line() == "弓" else price
+	return Run.quick_cost(price * Origins.stat(Run.origin, "bow_hire_percent", 100) / 100 if merc.line() == "弓" else price)
 
 
 
@@ -2177,7 +2177,7 @@ static func add_bad_trait(merc: Merc) -> String:
 
 
 static func item_price(context: Dictionary) -> int:
-	return Equipment.ITEMS[context["item"]]["price"] / 2
+	return Run.quick_cost(Equipment.ITEMS[context["item"]]["price"] / 2)
 
 
 
@@ -2583,7 +2583,7 @@ static func in_layer(event_id: String) -> bool:
 
 
 static func guild_fee() -> int:
-	return Run.with_credit(Run.shop_markup(Supplies.guild_fee()))
+	return Run.with_credit(Run.quick_cost(Run.shop_markup(Supplies.guild_fee())))
 
 
 
@@ -2602,7 +2602,11 @@ static func scaled_amount(effect: Dictionary, context: Dictionary) -> int:
 			amount *= maxi(context.get("party", []).size(), 1)
 
 	var percent: int = scale_of(effect, context)[0]
-	return amount * percent / 100 if percent != 100 else amount
+	amount = amount * percent / 100 if percent != 100 else amount
+	# クイックモード：出来事で払う金も半額（借金の返済・取り立ては、そのまま）
+	if effect["type"] == "gold" and amount < 0 and String(context.get("id", "")) not in ["loan_due", "collector"]:
+		return -Run.quick_cost(-amount)
+	return amount
 
 
 

@@ -80,7 +80,7 @@ static func good_name(id: String) -> String:
 
 
 static func base_price(id: String) -> int:
-	return GOODS.get(id, {}).get("price", 0)
+	return Run.quick_cost(int(GOODS.get(id, {}).get("price", 0)))
 
 
 static func text(id: String) -> String:

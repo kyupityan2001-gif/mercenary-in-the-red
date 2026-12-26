@@ -554,8 +554,8 @@ static func grit_tier() -> int:
 
 
 
-# クイックモード：店の品と日当は半額（遠征が短く、金の入りが少ないため）。
-# 買ってすぐ売って儲からないよう、その店の買い取り値より安くはしない
+# クイックモード：日当と、金を払うもの（店・雇う・治療・修理・鍛冶・修練場・出来事）は半額（遠征が短く、金の入りが少ないため）。
+# 装備・仕込み・道具・交易品は、売値も同じく半額。買ってすぐ売って儲からないよう、買値はその店の買い取り値より安くしない
 const QUICK_COST_PERCENT:= 50
 
 static func quick_cost(price: int, sells_for: int = 0) -> int:
@@ -1447,7 +1447,7 @@ const HEAL_PRICE_BY_ACT:= [2, 3, 4, 4]
 
 
 static func heal_unit() -> int:
-	return HEAL_PRICE_BY_ACT[clampi(act, 0, HEAL_PRICE_BY_ACT.size() - 1)]
+	return quick_cost(HEAL_PRICE_BY_ACT[clampi(act, 0, HEAL_PRICE_BY_ACT.size() - 1)])
 
 
 

@@ -521,9 +521,7 @@ static func buy_price(kind: String, index: int) -> int:
 	price = price * Origins.stat(Run.origin, "buy_percent", 100) / 100
 	price = Daily.haggled(price, kind, goods[index])
 	price = Run.shop_markup(price)
-	# 組合の許し状は、クイックモードでも 300 のまま
-	if goods[index] != Supplies.LICENSE:
-		price = Run.quick_cost(price, 0 if kind == SUPPLY else sell_price(kind, goods[index]))
+	price = Run.quick_cost(price, 0 if kind == SUPPLY else sell_price(kind, goods[index]))
 	return Run.with_credit(price)
 
 
@@ -688,8 +686,8 @@ static func town_price(kind: String, id: String) -> int:
 		return Consumables.town_price(id)
 
 	if kind == FITTING:
-		return Grades.MATERIAL_SELL_PRICES[grade_of(kind, id)]
-	return Grades.SELL_PRICES[grade_of(kind, id)]
+		return Run.quick_cost(Grades.MATERIAL_SELL_PRICES[grade_of(kind, id)])
+	return Run.quick_cost(Grades.SELL_PRICES[grade_of(kind, id)])
 
 
 
