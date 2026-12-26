@@ -630,3 +630,6 @@ daily.log.hp_lost,{rule}：{name}失去{n}点HP
 daily.log.strength,{rule}：其余所有人力量＋{n}
 daily.log.stagger,{rule}：{a}与{b}交换了位置
 daily.log.reversed,{rule}：敌人的队列颠倒了
+name.title,团长的名字
+name.ok,确定
+name.chief,团长 {name}　✎

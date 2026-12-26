@@ -195,6 +195,11 @@ func _on_start_pressed() -> void:
 	# 新しい画面では、酒場の扉をくぐる語りを出してから、酒場に入る
 	if Admin.new_ui():
 		start_button.disabled = true
+		# まだ団長の名前を付けていない人は、先に名前を付ける。語りはそのあと
+		if not BetData.owner_named():
+			await NameWindow.open(self, false).decided
+			if not is_inside_tree():
+				return
 		LotteTalk.arrival = true
 		# 酒場の扉をくぐる語りは、1回見たら出さない
 		if RecruitData.guide_seen("enter_tavern"):

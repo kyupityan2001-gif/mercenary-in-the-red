@@ -202,6 +202,13 @@ func _build_top(stage: Control) -> void:
 	var title:= UI2.label(L.t("ui2.tavern.title"), 24, CREAM_TITLE, HORIZONTAL_ALIGNMENT_LEFT, true)
 	title.name = "TavernTitle"
 	UI2.add(stage, title, 32, 8, 200, 40)
+	# 団長の名前（押すと変えられる）
+	var chief:= UI2.button(L.t("name.chief", { "name": BetData.profile().get("owner", "") }), "ghost", 16)
+	chief.name = "ChiefName"
+	chief.pressed.connect(func():
+		NameWindow.open(self, true).decided.connect(func():
+			chief.text = L.t("name.chief", { "name": BetData.profile().get("owner", "") })))
+	UI2.add(stage, chief, 560, 10, 270, 36)
 	var gold:= UI2.label(L.t("ui2.tavern.gold", { "n": BetData.wallet() }), 18, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT)
 	gold.name = "Gold"
 	UI2.add(stage, gold, 844, 8, 260, 40)

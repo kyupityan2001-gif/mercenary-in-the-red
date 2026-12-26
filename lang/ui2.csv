@@ -630,3 +630,6 @@ daily.log.hp_lost,{rule}: {name} が HP を {n} 失った,{rule}: {name} loses {
 daily.log.strength,{rule}: 残った全員が筋力 ＋{n},{rule}: all others gain {n} Strength
 daily.log.stagger,{rule}: {a} と {b} が入れ替わった,{rule}: {a} and {b} swap
 daily.log.reversed,{rule}: 敵の並びが前後逆になった,{rule}: the enemy line flips
+name.title,団長の名前,Your Captain's Name
+name.ok,決める,Confirm
+name.chief,団長 {name}　✎,Captain {name}  ✎

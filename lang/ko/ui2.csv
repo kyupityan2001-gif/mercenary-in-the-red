@@ -630,3 +630,6 @@ daily.log.hp_lost,{rule}: {name} HP {n} 감소
 daily.log.strength,{rule}: 남은 전원 근력 +{n}
 daily.log.stagger,{rule}: {a}와(과) {b}의 자리가 바뀌었다
 daily.log.reversed,{rule}: 적의 대열이 뒤집혔다
+name.title,단장의 이름
+name.ok,정하기
+name.chief,단장 {name}　✎

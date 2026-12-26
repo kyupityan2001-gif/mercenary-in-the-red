@@ -193,7 +193,31 @@ static func set_profile(emblem: int, owner: String, hitokoto: String, crest: Dic
 # 団長名・紋章・ひとことを、一度でも決めたか（前の版で団長名を変えていた人も、決めたことにする）
 static func profile_set() -> bool:
 	ensure()
-	return bool(data.get("profile_set", false)) or String(profile().get("owner", "")) != L.t("ui2.bet.default_owner")
+	# スタートで名前だけ付けた人には、闘技場で紋章とひとことを決めてもらう
+	return bool(data.get("profile_set", false)) or (not data.get("owner_named", false) and String(profile().get("owner", "")) != L.t("ui2.bet.default_owner"))
+
+
+# 団長の名前を、自分で付けたか
+static func owner_named() -> bool:
+	ensure()
+	return bool(data.get("owner_named", false)) or profile_set()
+
+
+# 団長の名前だけを変える（紋章とひとことはそのまま）。自分の団に書いてある名前も合わせる
+static func set_owner(owner: String) -> void:
+	ensure()
+	var was:= String(data["profile"].get("owner", ""))
+	var now:= clean(owner, int(cfg("profile.owner_name_max", 10)))
+	if now == "":
+		return
+	if not profile_set():
+		data["owner_named"] = true
+	data["profile"]["owner"] = now
+	for id in data.get("teams", {}):
+		var state: Dictionary = data["teams"][id]
+		if String(state.get("owner", "")) == was:
+			state["owner"] = now
+	save()
 
 
 static func emblem_color(index: int) -> Color:
