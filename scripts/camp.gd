@@ -380,7 +380,7 @@ func _ready() -> void:
 		UI.when_free(self, _ask_war_chest)
 
 
-	if first_visit:
+	if first_visit and not Run.quick:
 		narration = Narration.show(self, Narration.origin_lines(Run.origin), Callable(), false, "", FrontierMap.for_narration(-1, -1))
 	if Run.narrate_act >= 0:
 		var entered: int = Run.narrate_act

@@ -791,7 +791,7 @@ static func _make_bar(screen: Control) -> Control:
 			Records.save_records()
 			SceneSwap.go(screen.get_tree(), UI2.ORIGIN_SCENE if Admin.new_ui() else UI.SETUP_SCENE)
 			return
-		Battle.new_run(Run.origin, Run.difficulty, Run.vows, Run.helps)
+		Battle.new_run(Run.origin, Run.difficulty, Run.vows, Run.helps, Run.quick)
 		SceneSwap.go(screen.get_tree(), UI.CAMP_SCENE)))
 	buttons.add_child(retry)
 	var to_title:= Button.new()

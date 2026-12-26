@@ -158,16 +158,39 @@ const TRIES:= 300
 
 
 
+# クイックモード（T2.5）：地図2枚・各7マス（6段＋ボス）。中の番号は 1枚目 0・2枚目 2（決戦の地図）を使う
+const QUICK_ROWS:= 6
+const QUICK_TIERS:= { 0: [1, 2, 2, 2, 2, 2], 2: [3, 3, 4, 4, 4, 4] }
+const QUICK_DEPTHS:= { 0: [2, 3, 4, 5, 6, 6], 2: [8, 9, 10, 11, 12, 12] }
+# 段ごとの行き先（段の中で並べ替える）。町と休息地は必ず 1回ずつ通る
+const QUICK_PLANS:= {
+	0: [[FIGHT, FIGHT, FIGHT], [FIGHT, EVENT, EVENT], [TOWN, TOWN], [ELITE, FIGHT, FIGHT], [CHEST, EVENT, FIGHT], [REST]],
+	2: [[FIGHT, FIGHT, FIGHT], [CHEST, EVENT, FIGHT], [ELITE, FIGHT, FIGHT], [TOWN, TOWN], [ELITE, EVENT, EVENT], [REST]],
+}
+const QUICK_REWARD_PERCENT:= 150
+
+
+# 画面に出す「何枚目」の番号（0 から）
+static func shown_act(act: int) -> int:
+	return 1 if Run.quick and act == 2 else act
+
+
 static func tier_at(act: int, row: int) -> int:
+	if Run.quick and QUICK_TIERS.has(act):
+		return QUICK_TIERS[act][clampi(row, 0, QUICK_ROWS - 1)]
 	return TIERS[clampi(act, 0, ACTS - 1)][clampi(row, 0, ROWS - 1)]
 
 
 static func max_enemies_at(act: int, row: int) -> int:
+	if Run.quick:
+		return 4
 	return MAX_ENEMIES[clampi(act, 0, ACTS - 1)][clampi(row, 0, ROWS - 1)]
 
 
 
 static func depth_at(act: int, row: int) -> int:
+	if Run.quick and QUICK_DEPTHS.has(act):
+		return QUICK_DEPTHS[act][clampi(row, 0, QUICK_ROWS - 1)]
 	return (act * ROWS + row) / 2
 
 
@@ -184,6 +207,8 @@ static func generate(act: int) -> Dictionary:
 	Market.masterwork_seen = []
 	if act == TrueCalamity.ACT:
 		return _generate_true()
+	if Run.quick:
+		return _generate_quick(act)
 	var map:= _generate_once(act)
 	for attempt in TRIES:
 		if problems(map).is_empty():
@@ -328,6 +353,90 @@ static func _generate_true() -> Dictionary:
 	Trade.stock_map(true_map)
 	Consumables.stock_map(true_map)
 	return true_map
+
+
+
+# クイックモードの地図：段の中身は決まっていて、並びとつながりだけが毎回変わる
+static func _generate_quick(act: int) -> Dictionary:
+	Contracts.reset_seen()
+	var plan: Array = QUICK_PLANS[act]
+	var lanes:= { 1: [3], 2: [2, 4], 3: [2, 3, 4] }
+	var rows:= []
+	for row in plan.size():
+		var kinds: Array = plan[row].duplicate()
+		kinds.shuffle()
+		var nodes:= []
+		for col in kinds.size():
+			nodes.append({ "row": row, "col": col, "lane": lanes[kinds.size()][col], "kind": kinds[col], "next": [], "used": false })
+		rows.append(nodes)
+	for row in plan.size() - 1:
+		_link_quick(rows[row], rows[row + 1])
+
+	var premiums:= []
+	var notables:= []
+	for row in rows.size():
+		var factions:= []
+		for node in rows[row]:
+			var tier:= tier_at(act, row)
+			if node["kind"] in COMBAT:
+				var faction:= _roll_faction(tier)
+				for attempt in 6:
+					if faction not in factions:
+						break
+					faction = _roll_faction(tier)
+				factions.append(faction)
+				node["contract"] = Contracts.make_fight(tier, KIND_SKULLS[node["kind"]], depth_at(act, row), max_enemies_at(act, row),
+					is_late(act), is_late(act), faction, act + 1, false, 0, Contracts.early_grace(act, row))
+			elif node["kind"] == TOWN:
+				Market.stock_town(node, act, premiums)
+				premiums.append(node["premium"])
+				Tavern.stock(node, act, notables)
+				if node["notable"] != "":
+					notables.append(node["notable"])
+
+	# 追っ手のいる出自：1枚に 1組だけ来る
+	if Origins.stat(Run.origin, "pursuers", 0) > 0:
+		var chased: Array = rows[3 if act == 0 else 2].filter(func(node): return node["kind"] == FIGHT)
+		var node: Dictionary = chased.pick_random()
+		node["contract"] = pursuer_contract(act, node["row"])
+		node["pursuer"] = true
+
+	for nodes in rows:
+		for node in nodes:
+			if not node.has("contract"):
+				continue
+			var contract: Dictionary = node["contract"]
+			contract["step"] = int(node["row"]) + 1
+			contract["reward"] = int(contract.get("reward", 0)) * QUICK_REWARD_PERCENT / 100
+			# 短い分、勝てば仕込みが必ず 1つ手に入る
+			if String(contract.get("fitting", "")) == "":
+				contract["fitting"] = Fittings.roll_drop(String(contract.get("faction", "human")), tier_at(act, int(node["row"])))
+
+	var map:= { "act": act, "rows": rows,
+		"boss": { "row": rows.size(), "col": 0, "lane": START_LANE, "kind": BOSS, "next": [], "used": false } }
+	Market.place_license(map)
+	Trade.stock_map(map)
+	Consumables.stock_map(map)
+	arm_elites(map, act)
+	Relics.place_pending(map)
+	return map
+
+
+# 隣の列までしか行かず、線が交わらないように段をつなぐ
+static func _link_quick(from: Array, to: Array) -> void:
+	for node in from:
+		for target in to:
+			var step: int = absi(int(node["lane"]) - int(target["lane"]))
+			if to.size() == 1 or step == 0 or (step == 1 and from.size() != to.size()):
+				node["next"].append(target["col"])
+	if from.size() == to.size():
+		for i in from.size() - 1:
+			if randi() % 2 == 0:
+				from[i]["next"].append(i + 1)
+			else:
+				from[i + 1]["next"].append(i)
+	for node in from:
+		node["next"].sort()
 
 
 
@@ -1393,7 +1502,7 @@ static func arrive(node: Dictionary, force: bool = false, shortcut: bool = false
 
 
 static func act_name(act: int) -> String:
-	return L.t(ACT_NAMES[clampi(act, 0, ACT_NAMES.size() - 1)])
+	return L.t(ACT_NAMES[clampi(shown_act(act), 0, ACT_NAMES.size() - 1)])
 
 
 
@@ -1442,7 +1551,7 @@ static func story_day() -> int:
 		return 1
 	var row: int = Run.map_pos[0]
 	var here: int = rows_count() + 1 if row >= rows_count() else row + 1
-	return maxi(clampi(Run.act, 0, STORY_LANDS.size() - 1) * (ROWS + 1) + maxi(here, 0), 1)
+	return maxi(shown_act(clampi(Run.act, 0, STORY_LANDS.size() - 1)) * ((QUICK_ROWS if Run.quick else ROWS) + 1) + maxi(here, 0), 1)
 
 
 

@@ -747,6 +747,15 @@ const PROMOTION_MERIT:= { 1: 3, 2: 7, 3: 13, 4: 19 }
 
 const OLD_PROMOTION_MERIT:= { 1: 2, 2: 4, 3: 6, 4: 8 }
 static var old_merit:= false
+# クイックモードの昇進の戦功（短い遠征でも★5まで届くように）
+const QUICK_PROMOTION_MERIT:= { 1: 1, 2: 2, 3: 4, 4: 6 }
+
+
+static func promotion_merit() -> Dictionary:
+	if Run.quick:
+		return QUICK_PROMOTION_MERIT
+	return OLD_PROMOTION_MERIT if old_merit else PROMOTION_MERIT
+
 
 const WAGES:= { 1: 5, 2: 10, 3: 18, 4: 30, 5: 45 }
 

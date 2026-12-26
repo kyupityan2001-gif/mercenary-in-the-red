@@ -14,6 +14,8 @@ const VOW_ON_COLOR:= Color(1.0, 0.75, 0.45)
 
 var origin:= Origins.DEFAULT
 var difficulty:= 0
+# クイックモードで出発するか
+var quick:= false
 
 var vows: Array = []
 
@@ -217,10 +219,11 @@ func depart() -> void:
 		Records.data["last_named_picks"] = named.duplicate()
 	Records.data["last_origin"] = origin
 	Records.data["last_difficulty"] = difficulty
+	Records.data["last_quick"] = quick
 	Records.save_records()
 
-	Wager.pending = bet if Wager.shown() else ""
-	Battle.new_run(origin, difficulty, vows, helps)
+	Wager.pending = bet if Wager.shown() and not quick else ""
+	Battle.new_run(origin, difficulty, vows, helps, quick)
 	Run.start_cap_from = Battle.party.size()
 
 	if hearth_pick != "" and hearth_allowed() and not Records.guard_entry(hearth_pick).is_empty():

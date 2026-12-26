@@ -18,7 +18,7 @@
     "_note": "遠征から戻ったときに酒場の所持金に入る金。難しさ0で *_min、top_difficulty で *_max（あいだは比例）。踏破 clear、最後のボスで負け final、それより前で終わると final×達成度%（マス×percent_per_square + 精鋭×percent_per_elite + 中ボス/二番目のボス、percent_cap_unfinished まで）。大蛇は踏破に上乗せ: 討伐 serpent、負け serpent_lost",
     "clear_min": 1000, "clear_max": 3000, "final_min": 750, "final_max": 2500,
     "serpent_min": 500, "serpent_max": 1000, "serpent_lost_min": 250, "serpent_lost_max": 500, "top_difficulty": 20,
-    "percent_per_square": 1, "percent_per_elite": 2, "percent_beat_mid": 15, "percent_beat_second": 20, "percent_cap_unfinished": 90
+    "percent_per_square": 1, "percent_per_elite": 2, "percent_beat_mid": 15, "percent_beat_second": 20, "percent_cap_unfinished": 90, "quick_percent": 40
   },
 
   "beta": {

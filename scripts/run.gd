@@ -417,6 +417,8 @@ static var deeds: Array = []
 static var rumors_told: Array = []
 
 static var first_run:= false
+# クイックモード（T2.5）：地図2枚・各7マスの短い遠征
+static var quick:= false
 
 static var tally: Dictionary = {}
 
@@ -1494,7 +1496,7 @@ static func snapshot() -> Dictionary:
 		"vows": vows, "broken_vows": broken_vows, "vow_line": vow_line, "fame_bet": fame_bet, "fame_bet_bonus": fame_bet_bonus,
 		"notables_hired": notables_hired, "notables_fallen": notables_fallen, "friends_seen": friends_seen, "new_bosses": new_bosses,
 		"hearth_pick": hearth_pick, "hearth_met": hearth_met, "farewell_gids": farewell_gids,
-		"deeds": deeds, "rumors_told": rumors_told, "tally": tally, "first_run": first_run, "play_seconds": play_seconds,
+		"deeds": deeds, "rumors_told": rumors_told, "tally": tally, "first_run": first_run, "quick": quick, "play_seconds": play_seconds,
 		"map": map, "act": act, "map_pos": map_pos, "map_path": map_path, "place": place, "camp_from_site": camp_from_site,
 	}
 
@@ -1563,6 +1565,7 @@ static func restore(saved: Dictionary) -> void:
 	play_seconds = float(saved.get("play_seconds", 0.0))
 	play_clock_on = true
 	first_run = saved.get("first_run", false)
+	quick = bool(saved.get("quick", false))
 	map = saved.get("map", {})
 	act = saved.get("act", 0)
 	map_pos = saved.get("map_pos", [-1, 0])

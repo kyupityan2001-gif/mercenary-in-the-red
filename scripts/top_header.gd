@@ -737,7 +737,7 @@ static func open_party(host: Control, hover: AudioStreamPlayer = null, top: int 
 		var repair_label:= Icons.rich_label(L.t("map_screen.repair", { "amount": repair_need }), 15, REPAIR_LOW_COLOR, false, 17)
 		repair_label.name = "RepairLine"
 		repair_label.mouse_filter = Control.MOUSE_FILTER_STOP
-		repair_label.tooltip_text = L.t("map_screen.repair_tip", { "unit": Repair.unit_text(), "act": Run.act + 1 })
+		repair_label.tooltip_text = L.t("map_screen.repair_tip", { "unit": Repair.unit_text(), "act": WorldMap.shown_act(Run.act) + 1 })
 		box.add_child(repair_label)
 
 	# 傭兵は 2列に並べて、全員が一目で見えるように

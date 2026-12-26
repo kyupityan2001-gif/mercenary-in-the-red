@@ -245,7 +245,7 @@ static func tip_text(mercs: Array, full: bool) -> String:
 		lines.append(L.t("repair.tip.short", { "n": whole }))
 	if not full:
 		lines.append(L.t("repair.tip.camp_cap", { "n": CAMP_PERCENT }))
-	lines.append(L.t("repair.tip.unit", { "unit": unit_text(), "map": Run.act + 1 }))
+	lines.append(L.t("repair.tip.unit", { "unit": unit_text(), "map": WorldMap.shown_act(Run.act) + 1 }))
 	return "\n".join(lines)
 
 

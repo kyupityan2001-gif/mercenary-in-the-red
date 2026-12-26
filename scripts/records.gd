@@ -1420,6 +1420,30 @@ static func keep_end_view(view: Dictionary) -> void:
 
 
 
+# クイックモードの記録は、ふつうの遠征と分ける（難しさの開放・踏破の記録・名声・闘技場の団には数えない）
+static func _finish_quick(summary: Dictionary) -> PackedStringArray:
+	var notices: PackedStringArray = []
+	var kept: Dictionary = data.get("quick", { "runs": 0, "clears": 0, "best_time": -1, "best_difficulty": -1 })
+	kept["runs"] = int(kept["runs"]) + 1
+	if summary.get("cleared", false):
+		kept["clears"] = int(kept["clears"]) + 1
+		kept["best_difficulty"] = maxi(int(kept["best_difficulty"]), int(summary.get("difficulty", 0)))
+		var took:= int(summary.get("play_seconds", 0))
+		if took > 0 and (int(kept["best_time"]) < 0 or took < int(kept["best_time"])):
+			kept["best_time"] = took
+			notices.append(L.t("quick.best_time", { "m": took / 60, "s": "%02d" % (took % 60) }))
+	data["quick"] = kept
+	for one in data["old_guard"]:
+		if one is Dictionary:
+			one.erase("away")
+	data["lottery_seed"] = 0
+	last_finished = {}
+	last_fame = {}
+	save_records()
+	return notices
+
+
+
 static func finish_run(summary: Dictionary) -> PackedStringArray:
 	_ensure_loaded()
 	# 新しい酒場：遠征から戻ると、どこまで進んだかに応じて酒場の所持金に金が入る（難しさで上乗せ。金庫の上限まで）
@@ -1432,6 +1456,8 @@ static func finish_run(summary: Dictionary) -> PackedStringArray:
 	Ruins.finish_dig()
 	var notices: PackedStringArray = []
 	last_pay_line = pay_line
+	if summary.get("quick", false):
+		return _finish_quick(summary)
 
 	var origins_before: Array = Origins.ORIGINS.keys().filter(func(id): return origin_open(id))
 	var vows_before:= vows_open()

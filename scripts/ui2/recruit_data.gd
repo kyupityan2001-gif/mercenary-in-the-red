@@ -204,19 +204,22 @@ static func expedition_pay(summary: Dictionary) -> int:
 	var parts: Array = []
 	var percent:= 0
 	last_pay_marks = []
+	# クイックモードは短いので、額を減らす（quick_percent）。その分、1マスの達成度は大きく数える
+	var quick:= bool(summary.get("quick", false))
+	var share:= int(c.get("quick_percent", 40)) if quick else 100
 	if summary.get("cleared", false):
 		_mark("spoil_trophy", "", L.t("ui2.pay.cleared"))
-		var paid:= clear_pay(difficulty)
+		var paid:= clear_pay(difficulty) * share / 100
 		_give(paid, [L.t("ui2.pay.cleared")])
 		return paid
 	if summary.get("at_final", false):
 		_mark("map_boss", "", L.t("ui2.pay.at_final"))
-		var paid:= final_pay(difficulty)
+		var paid:= final_pay(difficulty) * share / 100
 		_give(paid, [L.t("ui2.pay.at_final")])
 		return paid
 	var squares:= int(summary.get("squares", 0))
 	if squares > 0:
-		percent += squares * int(c.get("percent_per_square", 1))
+		percent += squares * int(c.get("percent_per_square", 1)) * (3 if quick else 1)
 		parts.append(L.t("ui2.pay.squares", { "n": squares }))
 		_mark("map_fight", str(squares), parts[-1])
 	var elites:= int(summary.get("elites", 0))
@@ -236,7 +239,7 @@ static func expedition_pay(summary: Dictionary) -> int:
 	parts.append(L.t("ui2.pay.progress", { "n": percent }))
 	_mark("", "%d%%" % percent, parts[-1])
 	# 途中で終わったとき：最後のボスまで行けたときの額の、達成度の割合
-	var total:= final_pay(difficulty) * percent / 100
+	var total:= final_pay(difficulty) * percent / 100 * share / 100
 	_give(total, parts)
 	return total
 

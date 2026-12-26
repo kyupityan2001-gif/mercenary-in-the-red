@@ -539,3 +539,8 @@ ui2.friend.sample.gido,吉德毒箭队
 ui2.friend.sample.gido_owner,吉德
 ui2.friend.sample.gido_hitokoto,连亡者行进都击退了的毒与影
 ui2.journal.got,到手了。
+quick.normal,普通
+quick.name,快速
+quick.normal_note,3张地图・约2小时
+quick.note,2张地图・约30〜40分钟
+quick.best_time,快速模式最短记录：{m}分{s}秒

@@ -469,7 +469,15 @@ static func boss_fight_damp(contract: Dictionary) -> Array:
 
 
 
+# クイックモードの強さの上がり方（[HP の倍率, 攻撃の倍率] の、1段目とボス）。2枚目は、ふつうの 2枚目と 3枚目のあいだ
+const QUICK_STEP_POWER:= { 0: [[1.0, 1.0], [1.15, 1.05]], 2: [[1.05, 1.05], [1.35, 1.2]] }
+
+
 static func step_power(act: int, step: int) -> Array:
+	if Run.quick and QUICK_STEP_POWER.has(act):
+		var ends: Array = QUICK_STEP_POWER[act]
+		var at: float = clampf((step - 1) / 6.0, 0.0, 1.0)
+		return [lerpf(ends[0][0], ends[1][0], at), lerpf(ends[0][1], ends[1][1], at)]
 	if act == STEP_POWER_ACT - 1:
 		var t1: float = clampf((step - 1) / float(STEP_POWER_STEPS - 1), 0.0, 1.0)
 		return [lerpf(STEP_POWER_ACT1_FIRST[0], STEP_POWER_ACT1_LAST[0], t1), lerpf(STEP_POWER_ACT1_FIRST[1], STEP_POWER_ACT1_LAST[1], t1)]

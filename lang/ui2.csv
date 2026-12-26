@@ -539,3 +539,8 @@ ui2.friend.sample.gido,"ギードの毒矢隊",Gido's Venom Archers
 ui2.friend.sample.gido_owner,"ギード",Gido
 ui2.friend.sample.gido_hitokoto,"死者の行進も退けた毒と影",Poison and shadow that turned back the Dead March
 ui2.journal.got,"を手に入れた。","— gained."
+quick.normal,"通常","Normal"
+quick.name,"クイック","Quick"
+quick.normal_note,"地図3枚・2時間ほど","3 maps · about 2 hours"
+quick.note,"地図2枚・30〜40分ほど","2 maps · about 30-40 min"
+quick.best_time,"クイックモードの最短記録: {m}分{s}秒","Quick Mode best time: {m}:{s}"

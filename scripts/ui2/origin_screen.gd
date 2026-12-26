@@ -17,6 +17,24 @@ var list_top:= 0
 var shown_ids: Array = []
 
 
+var mode_buttons: Array = []
+var mode_note: Label
+
+
+func set_quick(on: bool) -> void:
+	quick = on
+	Sfx.play("tab")
+	_refresh_mode()
+
+
+func _refresh_mode() -> void:
+	for i in mode_buttons.size():
+		var chosen: bool = (i == 1) == quick
+		mode_buttons[i].text = ("● " if chosen else "") + L.t(["quick.normal", "quick.name"][i])
+		mode_buttons[i].modulate = Color.WHITE if chosen else Color(1, 1, 1, 0.55)
+	mode_note.text = L.t("quick.note" if quick else "quick.normal_note")
+
+
 # 横に長い画面（スマホなど）では、1280 より広い分を右の一覧と下の名簿に回す
 var extra_w:= 0.0
 var list_drag_from:= -1.0
@@ -135,6 +153,21 @@ func _build_ui() -> void:
 	raise_button.z_index = 5
 	raise_button.pressed.connect(change_difficulty.bind(1))
 	UI2.add(self, raise_button, lx + 118, ly + 2, 28, 32)
+
+	# ふつうの遠征か、クイックモードか（はじめての人には出さない。案内がふつうの地図で作ってあるため）
+	if not Guide.first_time():
+		quick = bool(Records.data.get("last_quick", false))
+		mode_buttons = []
+		for i in 2:
+			var mode:= UI2.button("", "ghost", 15)
+			mode.name = ["ModeNormal", "ModeQuick"][i]
+			mode.pressed.connect(set_quick.bind(i == 1))
+			UI2.add(self, mode, list_x + i * (list_w + 8) / 2.0, 576, (list_w - 8) / 2.0, 38)
+			mode_buttons.append(mode)
+		mode_note = UI2.label("", 13, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER)
+		mode_note.name = "ModeNote"
+		UI2.add(self, mode_note, list_x, 616, list_w, 26)
+		_refresh_mode()
 
 	depart_button = UI2.button(L.t("ui2.origin.depart"), "red", 20)
 	depart_button.name = "DepartButton"

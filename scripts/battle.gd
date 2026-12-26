@@ -714,8 +714,9 @@ var target_lines: Control
 
 
 
-static func new_run(origin_id: String = Origins.DEFAULT, level: int = 0, chosen_vows: Array = [], chosen_helps: Array = []) -> void:
+static func new_run(origin_id: String = Origins.DEFAULT, level: int = 0, chosen_vows: Array = [], chosen_helps: Array = [], quick: bool = false) -> void:
 	BattleSeed.clear()
+	Run.quick = quick
 	stage = 0
 	dev_variant = -1
 	Run.origin = origin_id
@@ -733,6 +734,12 @@ static func new_run(origin_id: String = Origins.DEFAULT, level: int = 0, chosen_
 	Origins.after_new_run(party)
 
 	WorldMap.start_act(0)
+
+	# クイックモード：出発の野営ですぐ★2に昇進できる
+	if quick:
+		for merc in party:
+			if not merc.undead and merc.tier == 1:
+				merc.merit = maxi(merc.merit, merc.merit_needed())
 
 	if Vows.active("one_line"):
 		Run.vow_line = party[0].line()
@@ -1156,7 +1163,7 @@ func _ready() -> void:
 	boss_fx = BOSS_FX.attach(self)
 
 
-	if contract.get("boss", "") == "final":
+	if contract.get("boss", "") == "final" and not Run.quick:
 		Records.note_final_reached()
 	var intro_info: Dictionary = BOSS_INTRO.plan(contract, enemies, Run.calamity) if Effects.enabled and not contract.get("belly", false) and replay_queue.is_empty() else {}
 
@@ -15276,9 +15283,9 @@ func _finish_battle(won: bool) -> void:
 					epithet_mercs.append(merc)
 					details.append(L.t("battle.after.epithet", { "plain_name": MercTypes.shown_name(merc.display_name), "called": merc.called() }))
 					details.append_array(Records.note_epithet(map_title))
-			WorldMap.start_act(1 if first_mid else 2)
+			WorldMap.start_act(1 if first_mid and not Run.quick else 2)
 
-			Run.narrate_act = Run.act
+			Run.narrate_act = Run.act if not Run.quick else -1
 			details.append(L.t("battle.after.map_open", { "act_name": WorldMap.act_name(Run.act) }))
 
 		if TrueCalamity.is_gate(contract):
@@ -15397,7 +15404,7 @@ func _finish_battle(won: bool) -> void:
 					serpent_note.append(final_spoils_line)
 				pursue_button.show()
 				retry_button.text = L.t("battle.ui.end_here", { "RETRY_TEXT": L.t(RETRY_TEXT) })
-			elif cleared and serpent_was_open:
+			elif cleared and serpent_was_open and not Run.quick:
 
 				serpent_note = Omens.quiet_lines()
 			elif cleared and Records.serpent_open():
@@ -15975,7 +15982,7 @@ func _run_summary(cleared: bool) -> Dictionary:
 		listed["heir"] = Heirlooms.fallen_note(str(entry.get("name", "")))
 		fallen_list.append(listed)
 	return {
-		"origin": Run.origin, "calamity": Run.calamity, "difficulty": Run.difficulty,
+		"origin": Run.origin, "calamity": Run.calamity, "difficulty": Run.difficulty, "quick": Run.quick,
 		"heir_lines": Heirlooms.bearer_lines(_living_mercs()),
 		"cleared": cleared, "battle": stage + 1, "gold": Run.gold, "beat_mid": Run.beat_mid, "beat_second": Run.beat_second,
 

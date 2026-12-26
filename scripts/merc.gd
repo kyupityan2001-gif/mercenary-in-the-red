@@ -285,7 +285,7 @@ func shown_mark_name() -> String:
 # これまでに得た戦功の合計（いまの戦功＋昇進と鍛錬に使った分）
 func lifetime_merit() -> int:
 	var total:= maxi(merit, 0)
-	var promotions: Dictionary = MercTypes.OLD_PROMOTION_MERIT if MercTypes.old_merit else MercTypes.PROMOTION_MERIT
+	var promotions: Dictionary = MercTypes.promotion_merit()
 	for t in range(maxi(started_tier, 1), tier):
 		total += int(promotions.get(t, 0))
 	for i in drills.size():
@@ -416,7 +416,7 @@ func merit_needed() -> int:
 
 	if tier >= tier_cap():
 		return 0
-	var need: int = (MercTypes.OLD_PROMOTION_MERIT if MercTypes.old_merit else MercTypes.PROMOTION_MERIT).get(tier, 0)
+	var need: int = MercTypes.promotion_merit().get(tier, 0)
 
 	if tier == 1:
 		need = maxi(need - Origins.stat(Run.origin, "promotion_discount"), 1)
