@@ -748,7 +748,7 @@ const PROMOTION_MERIT:= { 1: 3, 2: 7, 3: 13, 4: 19 }
 const OLD_PROMOTION_MERIT:= { 1: 2, 2: 4, 3: 6, 4: 8 }
 static var old_merit:= false
 # クイックモードの昇進の戦功（短い遠征でも★5まで届くように）
-const QUICK_PROMOTION_MERIT:= { 1: 1, 2: 3, 3: 5, 4: 7 }
+const QUICK_PROMOTION_MERIT:= { 1: 1, 2: 3, 3: 6, 4: 8 }
 
 
 static func promotion_merit() -> Dictionary:
