@@ -135,21 +135,39 @@ static func plan(mercs: Array, full: bool, money: int = -1) -> Array:
 		var amount:= room(merc, full)
 		if not full:
 			amount = mini(amount, pool_left() - pool_used)
-		if money >= 0:
-			amount = mini(amount, (money / unit()) * 2)
 		if amount <= 0:
 			continue
-		var price:= price_of(merc, amount)
-		if money >= 0:
-			while amount > 0 and price > money:
-				amount -= 1
-				price = price_of(merc, amount)
-			if amount <= 0:
-				continue
-			money -= price
-		steps.append({ "merc": merc, "amount": amount, "price": price })
+		steps.append({ "merc": merc, "amount": amount, "price": price_of(merc, amount) })
 		pool_used += amount
-	return steps
+	if money < 0 or total(steps) <= money:
+		return steps
+	return share(steps, money)
+
+
+# 金が足りないとき：1人につぎ込まず、減りの大きい者から順に 1ずつ、全員に配って直す（steps は減りの大きい順）
+static func share(steps: Array, money: int) -> Array:
+	var given: Array = steps.map(func(_step): return 0)
+	var open: Array = range(steps.size())
+	var left:= money
+	while not open.is_empty():
+		var low: int = open[0]
+		for i in open:
+			if int(given[i]) < int(given[low]):
+				low = i
+		var who: Merc = steps[low]["merc"]
+		var more: int = price_of(who, int(given[low]) + 1) - price_of(who, int(given[low]))
+		if more > left:
+			open.erase(low)
+			continue
+		left -= more
+		given[low] += 1
+		if int(given[low]) >= int(steps[low]["amount"]):
+			open.erase(low)
+	var out:= []
+	for i in steps.size():
+		if int(given[i]) > 0:
+			out.append({ "merc": steps[i]["merc"], "amount": int(given[i]), "price": price_of(steps[i]["merc"], int(given[i])) })
+	return out
 
 
 
