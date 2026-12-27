@@ -85,7 +85,7 @@ remake.card.boss_rare_title,稀有卡牌
 remake.card.boss_rare_text,4张选 1张（下次野营）
 remake.boss_rare_note,首领的战利品: 下次野营时，可从 4张稀有卡牌中选 1张。
 remake.boss_rare.title,首领的战利品: 稀有卡牌
-remake.boss_rare.note,只能选 1张（也可以不选）。拿到的卡牌，进入该佣兵的牌库。
+remake.boss_rare.note,"只能选 1张。进入该佣兵的牌库。"
 remake.boss_rare.owner,{name}（★{tier}）
 remake.boss_rare.pick,选这个
 remake.boss_rare.skip,不选

@@ -821,7 +821,6 @@ popup.kind.useless,"使えないカード","Unplayable card"
 popup.owner_tier,"★{tier} の持ち主","Owner ★{tier}"
 popup.technique,"必殺技","Technique"
 popup.sub_sep,"　・　","  ·  "
-popup.technique_note,数字は、その ★ のもの。,Numbers are for that ★.
 popup.damage,"ダメージ","Damage"
 popup.block,"ブロック","Block"
 popup.block_self,"自分にブロック","Block to self"
@@ -853,7 +852,7 @@ popup.breakdown,"数字の内訳（今の戦闘）","Number Breakdown (this batt
 popup.terms,"用語","Terms"
 popup.term_row,"[color=#{to_html}]{replace}[/color]　{replace3}","[color=#{to_html}]{replace}[/color]  {replace3}"
 popup.per_tier,"★ごとの数字","Numbers by ★"
-popup.card_only,"カードだけの数字（武器・仕込み・筋力などは入れない）。★を押すと、その★のカードを出す","The card's own numbers (without weapons, fittings, Strength, etc.). Press a ★ to show the card at that ★"
+popup.card_only,"カードだけの数字（武器・仕込み・筋力などは入れない）","The card's own numbers (no weapons, fittings, Strength, etc.)"
 popup.card_only.brief,カードだけの数字（武器・仕込み・筋力などは入れない）,"The card's own numbers (without weapons, fittings, Strength, etc.)"
 popup.tier_now,"今",Now
 popup.no_tier_change,"★ で変わる数字は無い","No numbers change with ★"

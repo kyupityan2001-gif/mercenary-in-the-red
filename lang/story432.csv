@@ -22,5 +22,5 @@ frontier.tip.pass,"峠の砦: 山脈を越える、ただ一つの道",The Fort 
 frontier.tip.empire,"山脈の向こう: 千年前、北から逃れた者たちの国",Beyond the mountains: the country of those who fled the north a thousand years ago
 frontier.tip.sea,"北の海: 北の民の船が来る",The Northern Sea: the Northfolk's ships come
 frontier.tip.fog,"まだ行ったことが無い",Not visited yet
-frontier.page_note,"行ったことのある所だけが、地図に描かれる。描かれた所を押すと、一言が出る。",Only places you've been are drawn on the map. Press a drawn place for a word about it.
+frontier.page_note,"行ったことのある所が描かれる。","Places you've been are drawn here."
 records_screen.tab.frontier,"辺境の地図",Map of the Frontier

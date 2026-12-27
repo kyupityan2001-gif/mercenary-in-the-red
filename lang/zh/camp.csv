@@ -194,11 +194,11 @@ camp.prune.confirm,要移除{name}的「{card}」吗？
 camp.prune.yes,是，移除
 camp.cancel,取消
 camp.rest.title,休息地
-camp.rest.sub,可以从 6张牌中选 {picks} 个。同样的不能选 2次。光标悬停在牌上会显示详细说明。
-camp.rest.sub.brief,可以从 6张牌中选 {picks} 个。同样的不能选 2次。
+camp.rest.sub,"从 6张牌中选 {picks} 个。"
+camp.rest.sub.brief,"从 6张牌中选 {picks} 个。"
 camp.rest.left,还可选 {left} 个
 camp.rest.picked,已选 {picks} 个
-camp.rest.hint,在休息地不付日薪。用「查看佣兵团」可以做和野营相同的事（装备・站位・晋升等）。选完后「出发」。
+camp.rest.hint,"在休息地不付日薪。"
 camp.rest.hint.brief,在休息地不付日薪。
 camp.rest.bones,接骨\n{text}
 camp.rest.bones_text,恢复{name} 50% 的 HP
@@ -218,10 +218,10 @@ camp.report.mended_who,{name}的
 camp.report.mended_stash,行李中的 
 camp.rest_pick.again,◀ 重新选择
 camp.rest_pick.train_note,点击锻炼该佣兵（战功）。
-camp.rest_pick.prune_note,点击显示该佣兵的持有牌。选择要移除的卡牌。
-camp.rest_pick.talk_note,点击选择要消除的不良素质或要添加的良好素质。
+camp.rest_pick.prune_note,"选择要移除卡牌的佣兵。"
+camp.rest_pick.talk_note,"选择要交谈的佣兵。"
 camp.rest_pick.talk_note.brief,消除不良素质，或添加良好素质。
-camp.rest_pick.rest_note,点击后该佣兵的 HP 恢复最大值的 {one}%。骷髅和满血者无法选择。
+camp.rest_pick.rest_note,"所选佣兵的 HP 恢复最大值的 {one}%。"
 camp.rest_pick.rest_note.brief,HP 恢复最大值的 {one}%。骷髅和满血者无法选择。
 camp.rest_pick.rest_line,HP ＋{gain}
 camp.rest_hp.undead,无法治疗
@@ -351,11 +351,11 @@ camp.hint.in_debt,。借款
 camp.hint.pay,下次前往战斗时，支付日薪 金币 {due}（剩余 金币 {left}{debt}）。
 camp.hint.skip_wages,下次的日薪不用付。
 camp.hint.first_free,第一场战斗不需要日薪。
-camp.hint.town,正在城镇。可以在商店购买。出售的话，城镇的价格更高（高价收购: {premium}）。　
-camp.hint.rest,正在休息地。可以从右下的「休息地的牌」中再选 {left} 个。　
-camp.hint.rest_done,正在休息地（已选 {picks} 个）。　
+camp.hint.town,"高价收购: {premium}　"
+camp.hint.rest,"休息地的牌还能选 {left} 个。　"
+camp.hint.rest_done,"已选 {picks} 个休息地的牌。　"
 camp.hint.camp_tail,　恢复 HP 请到休息地。购物请到城镇。
-camp.hint.promote_warn,{names}可以晋升（金色的「晋升」按钮。晋升后日薪上涨）。如果不晋升就打开地图，请再按一次。
+camp.hint.promote_warn,"{names}可以晋升。若要继续前进，请再按一次。"
 camp.hint.promote,{names}可以晋升。
 camp.hint.hire_warn,雇用{name}的话，下次前往战斗时日薪会差金币 {short}（在付得起之前必须解雇某人）。如果仍要雇用，请再按一次。
 camp.rest_board_button,休息地的牌\n{text}
@@ -429,7 +429,7 @@ camp.merit.room,还可{room}
 camp.promote.to,晋升 → {job}
 camp.promote.cannot,无法晋升
 camp.promote.tip,晋升（★{tier} → ★{next}）\n晋升时要选择: {steps}\n全部选完之前，可以用「取消」撤销。
-camp.promote.tip_tail,\n{wage_line}\n也可以不晋升（战功保留，之后可以晋升）。
+camp.promote.tip_tail,"\n{wage_line}\n也可以之后再晋升。"
 camp.promote.pending,◆ 尚未选择: {text}
 camp.drill.tip,锻炼\n★5 的佣兵可以用战功提升体、臂、甲中的一项。\n{next}。再下一次需要战功 {amount}（每次增加 {step}）。
 camp.promote.capped,在本团只能到此为止
@@ -448,7 +448,7 @@ camp.hire.formation,雇用后: {gain}
 camp.hire.formation_tip,队列: 回合开始时活着的佣兵有 4人以上则手牌 ＋1，5人以上再加能量 ＋1。
 camp.technique_none,技巧 无
 camp.none,无
-camp.info.pick,点击佣兵牌显示详情（左键或右键）
+camp.info.pick,"点击佣兵显示详情"
 camp.info.rules,野营规则
 camp.info.merit,分配战功
 camp.info.merit_text,分配给活过战斗的佣兵
@@ -577,11 +577,11 @@ camp.path.grows,每次晋升自动变强。
 camp.path.growth,HP {hps}・护甲 {armors}（★{min} → ★{max}）
 camp.details_title,详细: {choice}
 camp.close_arrow,关闭 ▶
-camp.technique.detail,{name}（{summary}）。只能选择一次。之后每次晋升会自动变强（右侧为各 ★ 的数值）。倒下后技巧也会失去。\n{forms}
+camp.technique.detail,"{name}（{summary}）。晋升后变强。\n{forms}"
 camp.perk.detail,{text}\n\n无法重选。
 camp.stat.cost,费用
 camp.stat.cost_tip,使用所需的能量。
-camp.path.techniques_head,技巧（★3 时从中列出 3个，选择 1个。图为 ★5 的完成形态）
+camp.path.techniques_head,"技巧（★3 时从 3个中选 1个）"
 camp.path.gain_at3_line,★3 获得　
 camp.path.cards_head,卡牌候选（已解锁 {count}／{all}张。每次晋升从中出现 3张）
 camp.path.face_cards,卡牌候选
@@ -621,9 +621,9 @@ camp.store.note.dojo_short,卡牌数值随学会的佣兵的 ★ 提升。
 camp.store.note.dojo,传授的技巧，任何职系的佣兵都能学。每人最多 {max}张（在休息地削减后可以再学）。卡牌数值随学会的佣兵的★提升。
 camp.store.note.trade_short,在产地低价买入，到高价收购的城镇卖出（可装载 {capacity}件）。
 camp.store.note.trade,交易品在产地城镇低价买入，到高价收购的城镇卖出。其他物品各城镇价格也略有不同（±{spread}%）。最多装载 {capacity}件。在上一张地图得到的东西，在下一张地图的任何城镇出售都贵 1成。
-camp.store.note.tavern_short,雇用后加入团的最后排。在此城镇期间人员不变。
+camp.store.note.tavern_short,"雇用后加入团的最后排。"
 camp.store.note.tavern_short.brief,在此城镇期间人员不变。
-camp.store.note.tavern,雇用后加入团的最后排。在此城镇期间人员不变（有可更换的道具时，用右下的按钮）。
+camp.store.note.tavern,"雇用后加入团的最后排。"
 camp.store.note.buy_short,红色价格表示购买后会变成借款。特价品打 6折。右键查看详细说明。
 camp.store.note.buy_short.brief,红色价格表示购买后会变成借款。特价品打 6折。
 camp.store.note.buy,光标悬停在商品上会显示效果（右键查看详细）。红色价格表示购买后会变成借款。特价品打 6折（发光的边框和「原价 N」）。
@@ -780,7 +780,7 @@ camp.sell.cargo_note,在野营出售为{tenths}0%。在城镇商店“出售”�
 camp.sell.items_note,使用后消失。在酒馆・商店・修炼场・雇用牌上会出现「使用」按钮
 camp.sell.items_note.brief,使用后消失。
 camp.fit.fitting,要装的东西: {name}
-camp.fit.pick_card_note,选择要装上的卡牌。卡牌下方是当前装着的改装（改装 {slots}）。暗色卡牌无法装。
+camp.fit.pick_card_note,"选择要装上的卡牌（改装 {slots}）。"
 camp.fit.pick_card_note.brief,选择要装上的卡牌（改装 {slots}）。
 camp.fit.slots2,N／2。每人最多 4张卡牌可以装 2个
 camp.fit.slots1,N／1

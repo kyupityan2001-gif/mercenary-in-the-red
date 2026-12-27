@@ -85,7 +85,7 @@ remake.card.boss_rare_title,레어 카드
 remake.card.boss_rare_text,4장 중 1장(다음 야영)
 remake.boss_rare_note,"보스의 전리품: 레어 카드를 4장 중 1장, 다음 야영에서 고를 수 있다."
 remake.boss_rare.title,보스의 전리품: 레어 카드
-remake.boss_rare.note,1장만 고를 수 있다(고르지 않아도 된다). 얻은 카드는 그 용병의 덱에 들어간다.
+remake.boss_rare.note,"1장만 고를 수 있다. 그 용병의 덱에 들어간다."
 remake.boss_rare.owner,{name}(★{tier})
 remake.boss_rare.pick,이걸로 한다
 remake.boss_rare.skip,고르지 않는다

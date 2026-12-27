@@ -43,7 +43,7 @@ renown.named.raised,"★5 まで育った",Raised to ★5
 renown.named.epithet,"二つ名で呼ばれた",Earned an epithet
 renown.named.lived,"{n}回目の挑戦を生きて終えた",Finished run {n} alive
 renown.named.fell,"{n}回目の挑戦で倒れた",Fell in run {n}
-renown.named.none,"まだ、名を残した傭兵はいない。★5 まで育てるか、二つ名が付くと載る。",No mercenary has made a name yet. Raise one to ★5 or earn them an epithet to be listed.
+renown.named.none,"まだいない（★5 か、二つ名が付くと載る）","None yet (★5 or an epithet gets you listed)"
 renown.named.name,"{name}　{stars}",{name}  {stars}
 renown.boss.van,"先鋒",Vanguard
 renown.boss.second,"2体目の中ボス",Second mid-boss

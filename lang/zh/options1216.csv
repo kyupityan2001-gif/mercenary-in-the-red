@@ -1,6 +1,6 @@
 key,zh
 battle.calc.single_suffix,（单发）
-camp.fit.note,改装。点击选择，连按两次进入安装界面。在此出售为野营价（城镇的60%）
+camp.fit.note,"连按两次进入安装界面。售价为城镇的60%"
 ui.options.tab.sound,声音
 ui.options.tab.screen,画面
 ui.options.tab.speed,速度
@@ -437,14 +437,14 @@ ui2.bet.full_head,{team}的竞技场（{w}胜{l}负）
 ui2.bet.full_fight,第{n}战　对{team}{result}（{turns}回合）　+{pay}金
 ui2.bet.full_close,关闭并查看竞技场结果
 camp.fit.attach_short,装上
-camp.cargo.note_sell,只能卖的货物和金属锭。在这里卖是野营价（城镇的60%）。在城镇「杂货铺」能卖全价
+camp.cargo.note_sell,"此处售价为城镇的60%"
 camp.cargo.camp_price,以野营价（城镇的60%）出售
 battle.intent.winding_n,{n}时崩溃
 map_pin.msg.route_peek,已点亮前往该处的路线。连按两次可钉选
 card.rg_hamstring.name,刺手
 ui2.tavern.continue_expedition,继续远征
 ui.options.to_tavern,前往酒馆（远征稍后继续）
-ui.options.to_tavern_tip,在此保存远征并前往酒馆。在竞技场战斗也不会让远征消失。可从酒馆的「继续远征」返回
+ui.options.to_tavern_tip,"保存并前往酒馆。可从「继续远征」返回"
 remake.line.poison_weak_vuln,每当友方给敌人施加中毒，对该敌人施加虚弱{n}与易伤{v}
 status.grit_guard.name,坚守
 status.grit_guard.text,凭老兵的骨气撑住了。直到自己的下个回合开始前，不受伤害（竞技场・好友对战）

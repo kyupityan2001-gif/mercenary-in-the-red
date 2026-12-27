@@ -105,8 +105,8 @@ ui2.bet.finished_at,以难度{n}完成了远征
 ui2.bet.finished_short,完成远征的难度　{n}
 ui2.bet.result_none,竞技场：尚未出赛
 ui2.bet.result_line,竞技场：{w}胜{l}负・{gold}金
-ui2.bet.detail_result_none,竞技场：尚未出赛（出赛后会留下当时的一句话）
-ui2.bet.no_team,还没有完成远征的佣兵团。完成远征后，旗帜会排列在这里。
+ui2.bet.detail_result_none,"竞技场：尚未参加"
+ui2.bet.no_team,"还没有佣兵团。到达最终决战的团会显示在这里。"
 ui2.bet.gold_n,{n} 金
 ui2.bet.wins_losses,{w}胜{l}负
 ui2.bet.count_chars,{n} / {max}字
@@ -183,7 +183,7 @@ ui2.journal.battle,战斗
 ui2.journal.percent,持有金 {sign}{n}%
 ui2.journal.gold,{sign}{n} 金
 ui2.journal.needs_background,经历：{name}
-ui2.journal.hint,点击记录会画上红圈。再点一次即确定
+ui2.journal.hint,"再点一次即确定"
 ui2.journal.caption.tax,—— 在关卡前被拦了下来
 ui2.tavern.friend,好友对战
 ui2.tavern.locked,等酒馆到 Lv{lv} 再说。先把店再修一修吧。

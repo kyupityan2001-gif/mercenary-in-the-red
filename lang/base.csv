@@ -65,7 +65,7 @@ base.hall.best,勝った最高の難しさ {n},Best Hardship won {n}
 base.hall.van_yes,先鋒を倒した,Vanguard defeated
 base.hall.van_no,先鋒はまだ,Vanguard not yet defeated
 base.hall.table,長机の昔の仲間（{n}人。町の酒場に現れることがある）,Old comrades at the long table ({n}. They may turn up at town taverns)
-base.hall.table_empty,まだ誰も座っていない。生きて挑戦を終えた傭兵が、ここに座る。,No one is seated yet. Mercenaries who finish a run alive sit here.
+base.hall.table_empty,"まだ誰も座っていない。","No one is seated yet."
 base.hall.friend,{name} {stars} {job},{name} {stars} {job}
 base.grave.sub,"墓 {n}（倒れた者は、これまでに {all}人）",Graves {n} ({all} fallen so far)
 base.grave.more,"もっと見る（あと {left}）",Show more ({left} left)

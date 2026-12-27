@@ -105,8 +105,8 @@ ui2.bet.finished_at,난이도 {n}(으)로 원정을 마쳤다
 ui2.bet.finished_short,원정을 마친 난이도　{n}
 ui2.bet.result_none,투기장: 아직 출전 안 함
 ui2.bet.result_line,투기장: {w}승 {l}패・{gold}금
-ui2.bet.detail_result_none,투기장: 아직 출전 안 함 (출전하면 그때의 한마디가 남는다)
-ui2.bet.no_team,원정을 마친 용병단이 아직 없습니다. 원정을 마치면 여기에 깃발이 늘어섭니다.
+ui2.bet.detail_result_none,"투기장: 아직 나가지 않았다"
+ui2.bet.no_team,"아직 용병단이 없습니다. 최후의 결전까지 간 용병단이 나옵니다."
 ui2.bet.gold_n,{n} 금
 ui2.bet.wins_losses,{w}승 {l}패
 ui2.bet.count_chars,{n} / {max}자
@@ -183,7 +183,7 @@ ui2.journal.battle,전투
 ui2.journal.percent,소지금 {sign}{n}%
 ui2.journal.gold,{sign}{n} 금
 ui2.journal.needs_background,경력: {name}
-ui2.journal.hint,기록을 누르면 빨간 동그라미가 쳐진다. 한 번 더 누르면 결정
+ui2.journal.hint,"한 번 더 누르면 결정"
 ui2.journal.caption.tax,—— 관문 앞에서 발이 묶였다
 ui2.tavern.friend,친구전
 ui2.tavern.locked,그건 주점이 Lv{lv}가 되고 나서야. 가게를 조금만 더 고치고 와.

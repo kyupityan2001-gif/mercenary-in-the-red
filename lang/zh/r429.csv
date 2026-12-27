@@ -43,7 +43,7 @@ renown.named.raised,培养到了 ★5
 renown.named.epithet,被冠以称号
 renown.named.lived,活着结束了第{n}次挑战
 renown.named.fell,在第{n}次挑战中倒下
-renown.named.none,还没有留名的佣兵。培养到 ★5，或获得称号即可登载。
+renown.named.none,"还没有（★5 或获得称号即可登载）"
 renown.named.name,{name}　{stars}
 renown.boss.van,先锋
 renown.boss.second,第 2个中首领

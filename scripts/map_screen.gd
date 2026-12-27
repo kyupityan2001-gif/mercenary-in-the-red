@@ -1162,7 +1162,6 @@ func _show_resting_inner() -> void:
 	if current.is_empty():
 		_clear_info()
 
-		_add_info_text(L.t("map_screen.at_entrance_town" if Run.map["rows"][0].size() == 1 and Run.map["rows"][0][0]["kind"] == WorldMap.TOWN else "map_screen.at_entrance"))
 		if Run.act == TrueCalamity.ACT:
 			_add_info_text(L.t(TrueCalamity.MAP_TEXT))
 			if not Run.mirror.is_empty():

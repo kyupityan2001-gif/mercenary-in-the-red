@@ -366,7 +366,7 @@ records_screen.serpent_team,平息蛇的团（{count}次）\n{team}
 records_screen.paths_head,道路（培养到 ★5 / 带着该道路的佣兵通关）
 records_screen.path_line,{path}　培养 {raised}　通关 {cleared}
 records_screen.done_mark,已
-records_screen.no_history,还没有挑战记录。挑战结束（通关・全灭・放弃）后，会留在这里。
+records_screen.no_history,"还没有记录。"
 run_end.view_all,一并查看
 run_end.next,下一个（{now}／{all}）
 run_end.close_count,关闭（{now}／{all}）
@@ -549,7 +549,7 @@ codex.opened,开放物
 codex.opened_summary,至今开放的东西 {count}{new}。由新到旧。\n点击后，前往该物的图鉴。
 codex.opened_new,（新 {count}）
 codex.opened_before,以前就已开放的东西
-codex.opened_none,还没有。提升名声・获得勋章・打倒先锋・通关等，会开放新的东西。
+codex.opened_none,"还没有。"
 codex.new,新
 codex.close,◀ 关闭
 codex.to_title,◀ 返回标题
@@ -613,7 +613,7 @@ records_screen.row.people,幸存 {alive}人・战死 {dead}人
 records_screen.row.sep,　
 records_screen.row.tip,点击后，可以详细查看该挑战的最终画面。
 records_screen.date,{year}年{month}月{day}日
-records_screen.history_hint,由新到旧。点击行，会打开该挑战的最终画面（结果・团的历程・成绩・账目・名声与开放）。
+records_screen.history_hint,"点击行，打开该挑战的最终画面。"
 records_screen.history_hint.brief,由新到旧。
 records_screen.position,第 {now} / {all}条
 records_screen.record_line,{origin}・{calamity}・难度 {level}{date}

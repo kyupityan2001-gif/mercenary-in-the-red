@@ -800,7 +800,6 @@ popup.kind.useless,쓸 수 없는 카드
 popup.owner_tier,★{tier}의 주인
 popup.technique,기술
 popup.sub_sep,　·　
-popup.technique_note,수치는 해당 ★의 것.
 popup.damage,피해
 popup.block,방어도
 popup.block_self,자신에게 방어도
@@ -831,7 +830,7 @@ battle.sep.wide,
 popup.terms,용어
 popup.term_row,[color=#{to_html}]{replace}[/color]　{replace3}
 popup.per_tier,★별 수치
-popup.card_only,카드만의 수치(무기·개조·힘 등은 넣지 않는다). ★를 누르면 그 ★의 카드를 보여 준다
+popup.card_only,"카드만의 수치(무기·개조·힘 등은 넣지 않는다)"
 popup.card_only.brief,카드만의 수치(무기·개조·힘 등은 넣지 않는다)
 popup.tier_now,현재
 popup.no_tier_change,★에 따라 바뀌는 수치는 없다

@@ -44,4 +44,4 @@ ledger.depart_room,출발하면 {gold}({paid}). 빚 독촉까지 앞으로 {left
 ledger.depart_over_short,출발 후 {gold}. 한도를 {over} 넘는다
 ledger.depart_at_limit_short,출발 후 {gold}. 한도에 닿는다
 ledger.depart_room_short,출발 후 {gold}. 빚 독촉까지 앞으로 {left}
-camp.hint.over_limit,일당을 내면 빚 한도를 {over} 넘는다. 이대로 나가면 다음 야영 후에 빚 독촉이 온다(해고해서 낼 수 있는 인원으로 해도 된다).
+camp.hint.over_limit,"일당을 내면 빚 한도를 {over} 넘어 빚 독촉이 온다(해고해도 된다)."

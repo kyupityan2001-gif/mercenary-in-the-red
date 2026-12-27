@@ -44,7 +44,7 @@ renown.named.raised,★5까지 성장했다
 renown.named.epithet,별명으로 불렸다
 renown.named.lived,{n}회째 도전을 살아서 마쳤다
 renown.named.fell,{n}회째 도전에서 쓰러졌다
-renown.named.none,아직 이름을 남긴 용병은 없다. ★5까지 키우거나 별명이 붙으면 실린다.
+renown.named.none,"아직 없다 (★5이거나 별칭이 붙으면 실린다)"
 renown.named.name,{name}　{stars}
 renown.boss.van,선봉
 renown.boss.second,2번째 중간 보스

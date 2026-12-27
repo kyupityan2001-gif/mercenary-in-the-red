@@ -363,7 +363,7 @@ records_screen.serpent_team,뱀을 잠재운 용병단 ({count}회)\n{team}
 records_screen.paths_head,길 (★5까지 키움 / 그 길의 용병을 데리고 클리어)
 records_screen.path_line,{path}　키움 {raised}　클리어 {cleared}
 records_screen.done_mark,완료
-records_screen.no_history,아직 도전 기록이 없다. 도전이 끝나면 (클리어・전멸・포기) 여기에 남는다.
+records_screen.no_history,"아직 기록이 없다."
 run_end.view_all,한꺼번에 보기
 run_end.next,다음 ({now}／{all})
 run_end.close_count,닫기 ({now}／{all})
@@ -544,7 +544,7 @@ codex.opened,열린 것
 codex.opened_summary,지금까지 열린 것 {count}{new}. 새로운 순.\n누르면 그것의 도감으로.
 codex.opened_new,(새로운 것 {count})
 codex.opened_before,전부터 열려 있던 것
-codex.opened_none,"아직 없다. 명성을 올리거나, 훈장을 얻거나, 선봉을 쓰러뜨리거나, 클리어하는 등으로 새로운 것이 열린다."
+codex.opened_none,"아직 없다."
 codex.new,새로운
 codex.close,◀ 닫기
 codex.to_title,◀ 타이틀로
@@ -607,7 +607,7 @@ records_screen.row.battles,{battle}번째 전투까지
 records_screen.row.people,생존 {alive}명・전사 {dead}명
 records_screen.row.tip,누르면 이 도전의 마지막 화면을 자세히 볼 수 있다.
 records_screen.date,{year}년 {month}월 {day}일
-records_screen.history_hint,새로운 순. 줄을 누르면 그 도전의 마지막 화면 (결과・용병단의 발자취・성적・회계・명성과 개방)이 열린다.
+records_screen.history_hint,"줄을 누르면 그 도전의 마지막 화면이 열린다."
 records_screen.history_hint.brief,새로운 순.
 records_screen.position,{now} / {all}번째
 records_screen.record_line,{origin}・{calamity}・난이도 {level}{date}

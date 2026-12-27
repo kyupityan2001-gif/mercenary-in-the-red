@@ -355,7 +355,6 @@ static func tier_table(card: CardData) -> Dictionary:
 		for tier in range(1, 6):
 			if tier >= Techniques.FIRST_TIER and tier <= Techniques.LAST_TIER:
 				forms[tier] = load(Techniques.card_path(technique_id, tier)) as CardData
-		note = L.t("popup.technique_note", { "FIRST_TIER": Techniques.FIRST_TIER, "LAST_TIER": Techniques.LAST_TIER })
 	else:
 		for tier in range(1, 6):
 			forms[tier] = card

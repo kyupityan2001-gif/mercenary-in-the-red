@@ -99,7 +99,7 @@ map.kind_names.chest,보물 상자
 map.kind_texts.fight,"평범한 적과 싸운다. 갈 때 일당을 내고, 이기면 골드와 전공을 받고 야영이 된다."
 map.kind_texts.elite,"강한 적과 싸운다 (1체가 한 단계 위). 보수와 전공이 많고, 무기를 가진 적이 반드시 있다."
 map.kind_texts.skirmish,약하거나 수가 적은 적과 싸운다. 보수는 적은 편.
-map.kind_texts.event,"가는 길에 무슨 일이 일어난다. 무언가를 내주고 무언가를 얻을지, 그냥 지나칠지 고른다."
+map.kind_texts.event,"가는 길에 무슨 일이 일어난다."
 map.kind_texts.town,상점에서 장비・개조・비품・교역품・일회용 물품을 살 수 있다. 팔려면 야영보다 비싸다.
 map.kind_texts.rest,6개 (쉬기・단련・덜어내기・이야기 나누기・들풀과 사냥감・손질) 중 2개를 고를 수 있다.
 map.kind_texts.boss,이 지도의 종점. 두목을 쓰러뜨리면 승리.
@@ -196,7 +196,7 @@ rest.talk_lines.11,{name}이(가) 옛 동료의 이름을 하나씩 들었다. �
 rest.talk_lines.12,"{name}에게 이 용병단에 와서 좋았냐고 물었다. ""아직 모르겠다""는 대답이 돌아왔다."
 rest.talk_lines.13,{name}와(과) 별을 셌다. 도중에 둘 다 수를 속였다.
 rest.talk_lines.14,{name}이(가) 언젠가 가 보고 싶은 마을 이야기를 했다. 바다가 보이는 마을이라고 한다.
-map_screen.message_start,행선지를 누르면 오른쪽 칸에 고정된다. 「여기로 간다」 (빠르게 2번 눌러도)로 진행한다. 우클릭으로 경로.
+map_screen.message_start,"행선지를 두 번 누르면 나아간다. 우클릭으로 경로."
 run.party_size,용병단 {size} / {max}
 run.wage.merc_line,{name} ({job} {stars})　{wage}{note}
 run.wage.skeleton,(해골은 받지 않는다)
@@ -409,12 +409,12 @@ tally.biggest_blow,최대의 일격: {text}
 tally.card_line,{label}: {owner}의 「{card}」　{value}{unit}
 tally.unit.uses,회
 tally.unit.damage,피해
-map_screen.msg.selected,{kind}을(를) 오른쪽 칸에 고정했다. 「여기로 간다」를 누르거나 한 번 더 빠르게 누르면 그곳으로 나아간다.
-map_screen.msg.cannot_go,그곳으로는 갈 수 없다. 선으로 이어진 곳으로만 나아갈 수 있다.
+map_screen.msg.selected,"{kind}. 한 번 더 누르면 나아간다."
+map_screen.msg.cannot_go,"선으로 이어진 곳으로만 나아갈 수 있다."
 map_screen.route.none,지금 있는 곳에서는 그곳으로 갈 수 없다.
 map_screen.route.none_way,(샛길을 써도 닿지 않는다)
-map_screen.route.shown,{kind}까지의 경로 (빛나는 선). 우클릭・바깥 클릭・Esc로 사라진다.
-map_screen.route.shown_touch,{kind}까지의 경로 (빛나는 선). 오른쪽 칸의 「×」로 사라진다.
+map_screen.route.shown,"{kind}까지의 경로 (Esc로 사라진다)"
+map_screen.route.shown_touch,"{kind}까지의 경로"
 map_screen.route.way,선으로는 이어져 있지 않다. 샛길을 1개 써서 점선 너머로 나아가면 {kind}에 갈 수 있다 (샛길 남은 수 {count}).
 map_screen.msg.short_wages,일당이 골드 {amount} 부족하다 (빚 한도까지 빌려도). 야영에서 내보낼 용병을 고를 것.
 map_screen.msg.nothing,아무 일도 일어나지 않았다.
@@ -498,7 +498,6 @@ map_screen.wage_line_tip,싸우러 갈 때 용병단의 일당을 낸다. 이기
 map_screen.more,▼ 계속 있음 (휠로 넘기기)
 map_screen.here,\n★ 현재 위치
 map_screen.here_short,\n★ 현재 위치
-map_screen.at_entrance,입구에 있다. 첫 칸은 원하는 행선지에서 고를 수 있다.
 map_screen.mirror,거울의 용병단: {heading}
 map_screen.cancel_quest,의뢰 그만두기
 map_screen.keep_quest,그만두지 않는다
@@ -655,7 +654,6 @@ quest.badge.wanted_tip,상점에서 2번째 물건을 슬쩍했다 (손버릇). 
 run.income_kinds.head,수급을 팔았다
 run.income_kinds.war_chest,군자금 상자 내용물
 run.expense_kinds.momentum,기세를 샀다
-map_screen.at_entrance_town,입구에 있다. 이 지도는 마을에서 시작한다. 마을을 나선 곳에서 길이 갈라진다.
 map_screen.shortcut_count,샛길 {count}／{max}
 map_screen.shortcut_node,샛길로 갈 수 있다 (쓰면 남은 수 {left})
 map_screen.shortcut_head,샛길을 쓴다 (현재 {left})
@@ -732,7 +730,7 @@ quest.badge.wanted.plural,수배: 앞으로 마을 {count}곳
 quest.badge.wanted_tip.plural,"가게에서 2번째 물건을 슬쩍했다(손버릇). 다음 마을 {count}곳에서는 들어갈 때 경비대가 습격한다(이기면 들어갈 수 있고, 가격은 오르지 않는다)."
 setup.rules_none,추가되는 규칙은 없다
 setup.leave.title,남겨 둘 1명을 고른다
-setup.leave.note,이 난이도에서는 출발할 때 {n}명까지만 데려갈 수 있다. 남겨 둘 1명을 골라 주세요.
+setup.leave.note,"이 난이도에서는 {n}명까지. 남겨 둘 1명을 고른다."
 setup.leave.pick,남겨 둔다
 map_screen.elder_intro,"어이, 난 고참이다.／해골이 많을수록 적이 강하다. 우선 해골 1개짜리 싸움부터 시작해.／모르는 게 있으면 내가 뭐든 가르쳐 주지."
 quest.penalty.effect,（{text}）

@@ -105,8 +105,8 @@ ui2.bet.finished_at,難しさ {n} で遠征を終えた,Finished an expedition a
 ui2.bet.finished_short,遠征を終えた難しさ　{n},Finished at hardship　{n}
 ui2.bet.result_none,闘技場：まだ出ていない,Arena: not entered yet
 ui2.bet.result_line,闘技場：{w}勝{l}敗・{gold}金,"Arena: {w}-{l}, {gold} gold"
-ui2.bet.detail_result_none,闘技場：まだ出ていない（出ると、そのときのひとことが残る）,Arena: not entered yet (the motto at entry will be kept)
-ui2.bet.no_team,遠征を終えた団がまだありません。遠征を終えると、ここに旗が並びます。,No company has finished an expedition yet. Finished companies appear here as banners.
+ui2.bet.detail_result_none,"闘技場：まだ出ていない","Arena: not entered yet"
+ui2.bet.no_team,"まだ団がありません。最後の決戦まで行った団が並びます。","No companies yet. Those that reached the final battle appear here."
 ui2.bet.gold_n,{n} 金,{n} gold
 ui2.bet.wins_losses,{w}勝{l}敗,{w}-{l}
 ui2.bet.count_chars,{n} / {max}文字,{n} / {max} chars
@@ -183,7 +183,7 @@ ui2.journal.battle,戦闘,Fight
 ui2.journal.percent,所持金 {sign}{n}%,Purse {sign}{n}%
 ui2.journal.gold,{sign}{n} 金,{sign}{n} gold
 ui2.journal.needs_background,経歴：{name},Background: {name}
-ui2.journal.hint,書き込みを押すと赤丸が付く。もう一度押すと決まる,Tap an entry to circle it in red. Tap again to decide.
+ui2.journal.hint,"もう一度押すと決まる","Tap again to decide."
 ui2.journal.caption.tax,—— 関所の手前で、足止めを食った,— Held up before the checkpoint
 ui2.tavern.friend,友人戦,Friend matches
 ui2.tavern.locked,それは酒場が Lv{lv} になってから。もう少し店を直してからね。,That opens once the tavern reaches Lv{lv}. Fix the place up a little more first.

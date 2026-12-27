@@ -65,7 +65,7 @@ base.hall.best,승리한 최고 난이도 {n}
 base.hall.van_yes,선봉을 쓰러뜨렸다
 base.hall.van_no,선봉은 아직
 base.hall.table,긴 탁자의 옛 동료({n}명. 마을 주점에 나타날 때가 있다)
-base.hall.table_empty,아직 아무도 앉아 있지 않다. 살아서 도전을 마친 용병이 여기 앉는다.
+base.hall.table_empty,"아직 아무도 앉지 않았다."
 base.hall.friend,{name} {stars} {job}
 base.grave.sub,무덤 {n}(지금까지 쓰러진 자 {all}명)
 base.grave.more,더 보기(남은 {left})

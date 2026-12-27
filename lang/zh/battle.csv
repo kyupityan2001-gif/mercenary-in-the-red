@@ -800,7 +800,6 @@ popup.kind.useless,无法使用的卡
 popup.owner_tier,★{tier} 的持有者
 popup.technique,技巧
 popup.sub_sep,　・　
-popup.technique_note,数字为该 ★ 的数值。
 popup.damage,伤害
 popup.block,格挡
 popup.block_self,自身格挡
@@ -831,7 +830,7 @@ popup.breakdown,数字明细（当前战斗）
 popup.terms,术语
 popup.term_row,[color=#{to_html}]{replace}[/color]　{replace3}
 popup.per_tier,各★的数值
-popup.card_only,仅卡牌本身的数值（不含武器、改装、力量等）。点击★显示该★的卡牌
+popup.card_only,"仅卡牌本身的数值（不含武器、改装、力量等）"
 popup.card_only.brief,仅卡牌本身的数值（不含武器、改装、力量等）
 popup.tier_now,当前
 popup.no_tier_change,没有随 ★ 变化的数值

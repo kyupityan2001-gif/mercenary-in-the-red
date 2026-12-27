@@ -65,7 +65,7 @@ base.hall.best,获胜最高难度 {n}
 base.hall.van_yes,已击败先锋
 base.hall.van_no,尚未击败先锋
 base.hall.table,长桌旁的昔日伙伴（{n}人。有时会出现在城镇酒馆）
-base.hall.table_empty,还没有人坐下。活着完成挑战的佣兵会坐在这里。
+base.hall.table_empty,"还没有人就座。"
 base.hall.friend,{name} {stars} {job}
 base.grave.sub,墓 {n}（至今倒下者共 {all}人）
 base.grave.more,查看更多（还有 {left}）

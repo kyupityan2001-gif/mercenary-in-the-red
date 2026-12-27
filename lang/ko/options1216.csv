@@ -1,6 +1,6 @@
 key,ko
 battle.calc.single_suffix, (단발)
-camp.fit.note,"개조. 눌러서 고르고, 두 번 연속 누르면 장착 화면으로. 여기서 팔면 야영 가격(마을의 60%)"
+camp.fit.note,"두 번 연속 누르면 장착 화면으로. 판매가는 마을의 60%"
 ui.options.tab.sound,소리
 ui.options.tab.screen,화면
 ui.options.tab.speed,속도
@@ -437,14 +437,14 @@ ui2.bet.full_head,{team}의 투기장 ({w}승 {l}패)
 ui2.bet.full_fight,{n}전째　{team}에게 {result} ({turns}턴)　+{pay}금
 ui2.bet.full_close,닫고 투기장 결과로
 camp.fit.attach_short,달기
-camp.cargo.note_sell,팔기만 하는 물건과 지금. 여기서 팔면 야영 가격(마을의 60%). 마을 '잡화점'에선 제값에 팔린다
+camp.cargo.note_sell,"여기서의 판매가는 마을의 60%"
 camp.cargo.camp_price,야영 가격(마을의 60%)으로 팔기
 battle.intent.winding_n,{n}에서 무너짐
 map_pin.msg.route_peek,거기까지 가는 길을 표시했다. 두 번 연속 누르면 고정
 card.rg_hamstring.name,손을 찌르다
 ui2.tavern.continue_expedition,원정 이어 하기
 ui.options.to_tavern,주점으로 (원정은 나중에 이어서)
-ui.options.to_tavern_tip,원정을 여기서 저장하고 주점으로 간다. 투기장에서 싸워도 원정은 사라지지 않는다. 주점의 '원정 이어 하기'로 돌아올 수 있다
+ui.options.to_tavern_tip,"저장하고 주점으로 간다. '원정 이어 하기'로 돌아올 수 있다"
 remake.line.poison_weak_vuln,아군이 적에게 독을 걸 때마다 그 적에게 약화 {n}와 취약 {v} 부여
 status.grit_guard.name,버티기
 status.grit_guard.text,고참의 오기로 버텼다. 다음 자기 차례가 시작될 때까지 피해를 받지 않는다(투기장·친구 대전)

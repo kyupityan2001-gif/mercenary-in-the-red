@@ -22,5 +22,5 @@ frontier.tip.pass,山口要塞: 翻越山脉的，唯一道路
 frontier.tip.empire,山脉那边: 千年前，从北方逃出之人的国家
 frontier.tip.sea,北方之海: 北方民族的船会来
 frontier.tip.fog,还没去过
-frontier.page_note,只有去过的地方，才会画在地图上。点击画出的地方，会出现一句话。
+frontier.page_note,"去过的地方会画在这里。"
 records_screen.tab.frontier,边境地图

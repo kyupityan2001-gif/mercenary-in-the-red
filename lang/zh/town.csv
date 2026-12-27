@@ -99,7 +99,7 @@ map.kind_names.chest,宝箱
 map.kind_texts.fight,与普通敌人战斗。前往时支付日薪，胜利后获得金币和战功并进入野营。
 map.kind_texts.elite,与强敌战斗（1个敌人高 1阶段）。报酬和战功更多，必定有持有武器的敌人。
 map.kind_texts.skirmish,与较弱或数量较少的敌人战斗。报酬较少。
-map.kind_texts.event,路上会发生什么。选择交出什么换取什么，或者直接路过。
+map.kind_texts.event,"路上会发生什么。"
 map.kind_texts.town,在商店可以买装备・改装・备品・交易品・消耗品。卖的话，比野营价高。
 map.kind_texts.rest,可以从 6种（休息・锻炼・削减・交谈・野草与猎物・保养）中选 2种。
 map.kind_texts.boss,这张地图的终点。打倒头目即获胜。
@@ -196,7 +196,7 @@ rest.talk_lines.11,{name}一个个说出以前同伴的名字。说到最后一�
 rest.talk_lines.12,问{name}来这个团好不好。回答是「还不知道」。
 rest.talk_lines.13,和{name}数星星。中途，两人都数错了还装没事。
 rest.talk_lines.14,{name}讲了总有一天想去的城镇。据说是能看见海的城镇。
-map_screen.message_start,点击目的地，会停留在右栏。按「前往这里」（或快速点击 2次）前进。右键显示路线。
+map_screen.message_start,"点击目的地两次即可前往。右键显示路线。"
 run.party_size,团 {size} / {max}
 run.wage.merc_line,{name}（{job} {stars}）　{wage}{note}
 run.wage.skeleton,（骷髅不收）
@@ -414,12 +414,12 @@ tally.biggest_blow,最大一击: {text}
 tally.card_line,{label}: {owner}的「{card}」　{value}{unit}
 tally.unit.uses,次
 tally.unit.damage,伤害
-map_screen.msg.selected,把{kind}留在了右栏。按「前往这里」，或再快速点击一次，就会前往那里。
-map_screen.msg.cannot_go,不能前往那里。只能前往线连着的地方。
+map_screen.msg.selected,"{kind}。再点一次前往。"
+map_screen.msg.cannot_go,"只能前往线连着的地方。"
 map_screen.route.none,从现在的位置，无法到达那里。
 map_screen.route.none_way,（用捷径也到不了）
-map_screen.route.shown,到{kind}的路线（发光的线）。右键・点击外部・Esc 消除。
-map_screen.route.shown_touch,到{kind}的路线（发光的线）。点击右栏的「×」消除。
+map_screen.route.shown,"到{kind}的路线（Esc 消除）"
+map_screen.route.shown_touch,"到{kind}的路线"
 map_screen.route.way,没有用线连着。用 1条捷径前往虚线的另一端，就能到{kind}（捷径 剩余 {count}）。
 map_screen.msg.short_wages,日薪差金币 {amount}（即使借到欠债上限）。请在野营选择要放走的佣兵。
 map_screen.msg.nothing,什么都没发生。
@@ -509,7 +509,6 @@ map_screen.wage_line_tip,前往战斗时，支付团的日薪。胜利后进入�
 map_screen.more,▼ 还有更多（滚轮翻动）
 map_screen.here,\n★ 当前位置
 map_screen.here_short,\n★ 当前位置
-map_screen.at_entrance,在入口。第一格，可以从任意目的地中选。
 map_screen.mirror,镜之团: {heading}
 map_screen.cancel_quest,放弃委托
 map_screen.keep_quest,不放弃
@@ -670,7 +669,6 @@ quest.badge.wanted_tip,在商店顺走了第 2件物品（手脚不干净）。�
 run.income_kinds.head,卖了首级
 run.income_kinds.war_chest,军资箱的内容
 run.expense_kinds.momentum,买了气势
-map_screen.at_entrance_town,在入口。这张地图从城镇开始。出了城镇道路就会分岔。
 map_screen.shortcut_count,捷径 {count}／{max}
 map_screen.shortcut_node,可用捷径前往（使用后，剩余 {left}）
 map_screen.shortcut_head,使用捷径（当前 {left}）
@@ -732,7 +730,7 @@ quest.badge.wanted.plural,通缉：还剩{count}个城镇
 quest.badge.wanted_tip.plural,你从店里顺走了第2件物品（手脚不干净）。接下来的{count}个城镇，进城时卫兵会袭击（获胜即可进城，价格不上涨）。
 setup.rules_none,没有追加的规则
 setup.leave.title,选择留下的1人
-setup.leave.note,在此难度下，出发时最多只能带{n}人。请选择留下的1人。
+setup.leave.note,"此难度最多 {n}人。选择留下的1人。"
 setup.leave.pick,留下
 map_screen.elder_intro,喂，我是老手。／骷髅越多，敌人越强。先从一个骷髅的仗打起。／有不懂的，我什么都教你。
 quest.penalty.effect,（{text}）
