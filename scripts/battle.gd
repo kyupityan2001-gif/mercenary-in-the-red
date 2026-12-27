@@ -1022,7 +1022,8 @@ func _ready() -> void:
 
 			var hit_extra: float = Enemy.boss_hit_extra(contract) if boss_enemy else 1.0
 			var minion: Array = minion_power if boss_fight and not boss_enemy and enemy.tier == 0 and not enemy.mirrored else [1.0, 1.0]
-			enemy.apply_power(power[0] * step_power[0] * minion[0] * boss_damp[0], power[1] * step_power[1] * hit_extra * minion[1] * boss_damp[1])
+			var body: Array = Enemy.quick_boss_power(enemy) if boss_fight else [1.0, 1.0]
+			enemy.apply_power(power[0] * step_power[0] * minion[0] * boss_damp[0] * body[0], power[1] * step_power[1] * hit_extra * minion[1] * boss_damp[1] * body[1])
 
 			if not boss_enemy:
 				enemy.max_hp = (enemy.max_hp * FactionSpoils.tough_hp_percent(enemy.faction, enemy.tier) + 99) / 100

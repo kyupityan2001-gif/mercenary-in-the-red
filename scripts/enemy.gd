@@ -473,6 +473,18 @@ static func boss_fight_damp(contract: Dictionary) -> Array:
 const QUICK_STEP_POWER:= { 0: [[1.0, 1.0], [1.15, 1.05]], 2: [[1.05, 1.05], [1.45, 1.25]] }
 
 
+# クイックモードのボス本体（[HP の倍率, 攻撃の倍率]）。その地図のドクロ3の精鋭（1枚目 HP＋装甲 113・攻撃 12、2枚目 288・19 ほど）と
+# 同じか、少し強いくらいにそろえる。足りない所だけ上げる（決戦のボスの HP と、大族長の攻撃は、もう上回っている）
+const QUICK_BOSS_POWER:= {
+	"bb_scout_chief": [1.2, 1.3], "gs_wolf_master": [1.55, 1.7], "ud_bell_ringer": [1.15, 1.7], "dr_priest": [1.25, 1.7],
+	"bb_captain": [1.0, 1.2], "ud_king": [1.0, 1.15], "dr_body": [1.0, 1.6],
+}
+
+
+static func quick_boss_power(enemy: Enemy) -> Array:
+	return QUICK_BOSS_POWER.get(enemy.type_id, [1.0, 1.0]) if Run.quick and enemy.is_leader else [1.0, 1.0]
+
+
 static func step_power(act: int, step: int) -> Array:
 	if Run.quick and QUICK_STEP_POWER.has(act):
 		var ends: Array = QUICK_STEP_POWER[act]
