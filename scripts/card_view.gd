@@ -57,6 +57,7 @@ const GEM_COLOR:= Color(0.5, 0.9, 1.0)
 const MINI_RATIO:= 0.5
 
 const BODY_HEIGHT:= 72.0
+const FITTED_MORE:= 26.0
 
 const HINTS:= {
 	"card_exhaust": "card.hint.card_exhaust",
@@ -440,6 +441,19 @@ static func _make_face(card: CardData, tier: int, owner_name: String = "",
 			else:
 				at += 1
 		rows = wrap_lines(detail_lines, DETAIL_UNITS_SMALL)
+	# 仕込みの文は最後に並ぶので、入りきらないと真っ先に消えていた。付けた効果が見えるように、絵を少し縮めて文の欄を広げる
+	if card.fitting != "":
+		var lacking:= ceilf(rows.size() * DETAIL_ROW - (body_height - 5.0 - used))
+		if lacking > 0.0:
+			var grow: float = minf(lacking, FITTED_MORE)
+			body_height += grow
+			body.position.y -= grow
+			body.size.y += grow
+			band.position.y -= grow
+			if art_node is TextureRect:
+				art_node.size.y -= grow
+			elif art_node != null:
+				art_node.position.y -= grow / 2.0
 	while rows.size() * DETAIL_ROW > body_height - 5.0 - used and not detail_lines.is_empty():
 		var drop:= detail_lines.size() - 1
 		for i in range(detail_lines.size() - 1, -1, -1):
@@ -537,7 +551,8 @@ static func _make_face(card: CardData, tier: int, owner_name: String = "",
 
 	_add_luxe(button, tier, card.technique)
 
-	var cost:= card.cost if shown_cost < 0 else shown_cost
+	# 仕込みで減ったコストも、戦闘の外の絵に入れる（戦闘中は、減らしたあとの数が shown_cost で来る）
+	var cost:= maxi(card.cost - card.cost_cut, 0) if shown_cost < 0 else shown_cost
 
 	if shown_cost < 0 and card.max_tier_free and tier >= 5:
 		cost = 0

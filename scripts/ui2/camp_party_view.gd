@@ -2287,7 +2287,7 @@ func _confirm_fit(merc: Merc, path: String, id: String) -> void:
 	var head:= OptionsScreen._text(L.t("camp.fit.confirm_head", { "card": now.shown_name(), "fit": Fittings.fitting_name(id) }), 26, GOLD)
 	UI.use_title_font(head)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	head.position = Vector2(0, 62)
+	head.position = Vector2(0, 54)
 	head.size = Vector2(view.x, 36)
 	layer.add_child(head)
 	for k in 2:
@@ -2305,7 +2305,7 @@ func _confirm_fit(merc: Merc, path: String, id: String) -> void:
 		var tag:= OptionsScreen._text(L.t("camp.fit.before" if k == 0 else "camp.fit.after"), 20, INK if k == 0 else Color(0.5, 0.85, 0.55))
 		UI.use_title_font(tag)
 		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		tag.position = Vector2(x, y0)
+		tag.position = Vector2(x, y0 - 16)
 		tag.size = Vector2(card_size.x, 26)
 		layer.add_child(tag)
 	var arrow:= OptionsScreen._text("▶", 40, GOLD)
@@ -2317,8 +2317,11 @@ func _confirm_fit(merc: Merc, path: String, id: String) -> void:
 	lines.append(Fittings.fitting_text(id))
 	var changes: Array = Fittings.diff_lines(now, after, merc.tier)
 	if after.cost_cut > now.cost_cut:
+		changes.erase(L.tn("fitting.total.cost_cut", after.cost_cut - now.cost_cut))
 		changes.append(L.t("camp.fit.cost", { "before": maxi(now.cost - now.cost_cut, 0), "after": maxi(after.cost - after.cost_cut, 0) }))
-	if not changes.is_empty():
+	if id != "keepsake_cord" and Fittings.wasted(now, after):
+		lines.append("[color=#ff9a6a]" + L.t("camp.fit.wasted") + "[/color]")
+	elif not changes.is_empty():
 		lines.append("[color=#7fd08a]" + L.t("camp.fit.changes", { "list": L.t("camp.sep").join(changes) }) + "[/color]")
 	if id == "keepsake_cord":
 		lines.append("[color=#7fd08a]" + L.t("camp.fit.keepsake_copy", { "card": now.shown_name() }) + "[/color]")

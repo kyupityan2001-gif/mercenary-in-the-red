@@ -84,6 +84,7 @@ camp.fit.attach,装上
 camp.fit.repick,重新选择
 camp.fit.here,装在这里
 camp.fit.no_undo,装上后无法拆下
+camp.fit.wasted,"此卡牌已有相同效果，不会有任何变化"
 map_screen.town.specialty,特产
 map_screen.town.wants,需求品
 map_screen.town.sells_high,高价收购

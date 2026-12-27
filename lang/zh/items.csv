@@ -804,6 +804,7 @@ fitting.toad_fat.name,大蟾蜍脂
 fitting.toad_fat.text,让命中敌人的毒立即生效 1次（造成毒数值的伤害）
 fitting.trap_spring.name,陷阱弹簧
 fitting.trap_spring.text,变为【碎盾】（对对方格挡 1.5倍伤害）
+fitting.trap_spring.short,【碎盾】
 fitting.cloth_grip.name,缠布柄
 fitting.cloth_grip.text,此卡会让可投降的最后1名敌人停在HP 1（对头目・野兽・不死者无效。每张地图最多2次）。止住后金 ＋15
 fitting.weighted_head.name,配重箭头

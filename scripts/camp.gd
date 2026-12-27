@@ -12705,8 +12705,11 @@ func _show_fit_preview(small: Control, merc: Merc, card_path: String, chosen: St
 	add_line.call(L.t("camp.fit.result_tag", { "name": Fittings.fitting_name(chosen), "tag": Fittings.tag(chosen), "text": Fittings.fitting_text(chosen) }), Color.WHITE)
 	var changes:= Fittings.diff_lines(now, after, merc.tier)
 	if after.cost_cut > now.cost_cut:
+		changes.erase(L.tn("fitting.total.cost_cut", after.cost_cut - now.cost_cut))
 		changes.append(L.t("camp.fit.cost", { "before": maxi(now.cost - now.cost_cut, 0), "after": maxi(after.cost - after.cost_cut, 0) }))
-	if not changes.is_empty():
+	if chosen != "keepsake_cord" and Fittings.wasted(now, after):
+		add_line.call(L.t("camp.fit.wasted"), Color(1.0, 0.6, 0.42))
+	elif not changes.is_empty():
 		add_line.call(L.t("camp.fit.changes", { "list": L.t("camp.sep").join(changes) }), CardView.UP_COLOR)
 	if chosen == "keepsake_cord":
 		add_line.call(L.t("camp.fit.keepsake_copy", { "card": now.shown_name() }), CardView.UP_COLOR)

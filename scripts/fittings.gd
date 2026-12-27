@@ -74,7 +74,7 @@ const SHOP_SIZE:= 2
 const SHOWN_ON_CARD:= ["rusty_nail", "sand_bag", "broken_mirror", "leather_sheath", "whetstone", "awl", "poison_vial", "fang", "barbed_head", "hook_rope", "heavy_chain", "long_shaft", "iron_studs",
 	"thick_hide", "old_charm", "bear_pelt", "eagle_feather", "stag_antler", "goblin_dart", "bone_dust", "fire_liquor", "black_feather",
 	"trap_spring", "hunter_whistle", "twin_head", "rough_grit", "leather_patch", "iron_core", "keepsake_cord",
-	"troll_blood", "tactician_piece", "spider_silk", "strange_potion"]
+	"troll_blood", "tactician_piece", "spider_silk", "strange_potion", "tallow_oil"]
 
 const FITTINGS:= {
 	"whetstone": { "name": "fitting.whetstone.name", "kind": ATTACK, "grade": GOOD, "text": "fitting.whetstone.text" },
@@ -1021,6 +1021,18 @@ static func _flat(copy: CardData, key: String, n: int) -> void:
 static func ids_on(card: CardData) -> Array:
 	return [card.fitting, card.fitting2].filter(func(id): return id != "" and FITTINGS.has(id))
 
+
+
+# 仕込んでも中身が何も変わらない（もともと同じ効果を持つカード）か
+static func wasted(base: CardData, card: CardData) -> bool:
+	# 全部の当たりが【貫通】のカードに「最初の1発だけ貫通」を足しても変わらない
+	if card.pierce_first and not base.pierce_first and (base.piercing or base.guard_proof):
+		return true
+	for info in card.get_property_list():
+		if info["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE and String(info["name"]) not in ["fitting", "fitting2", "source_path"] \
+				and card.get(info["name"]) != base.get(info["name"]):
+			return false
+	return true
 
 
 static func label_for(card: CardData, which: Array) -> String:

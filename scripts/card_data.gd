@@ -3230,6 +3230,22 @@ func head_rules() -> PackedStringArray:
 	return lines
 
 
+# コストX のカードは文の作り方が別で、仕込みの効果が文にも数字にも出ないことがある。その分だけ、仕込みの文を足す
+const X_NUMBER_FITTINGS:= ["rough_grit", "leather_patch", "iron_core", "eagle_feather", "keepsake_cord", "tactician_piece", "spider_silk", "strange_potion", "tallow_oil"]
+func _x_hidden_fittings(tier: int) -> PackedStringArray:
+	var lines: PackedStringArray = []
+	if fitting == "" or source_path == "" or not ResourceLoader.exists(source_path):
+		return lines
+	var base:= load(source_path) as CardData
+	for id in Fittings.ids_on(self):
+		if id not in Fittings.SHOWN_ON_CARD or id in X_NUMBER_FITTINGS:
+			continue
+		var one:= Fittings.applied(base, id)
+		if one.x_lines(tier, true) == base.x_lines(tier, true) and one.head_rules() == base.head_rules() and one.reach == base.reach:
+			lines.append(Fittings.text_on(self, id))
+	return lines
+
+
 func detail_lines(tier: int = 0, shown_block: Callable = Callable(), with_statuses: bool = true) -> PackedStringArray:
 	var lines:= _detail_lines_base(tier, shown_block, with_statuses)
 	lines.append_array(fitting_lines())
@@ -3246,6 +3262,8 @@ func _detail_lines_base(tier: int = 0, shown_block: Callable = Callable(), with_
 		if not with_statuses and exhaust:
 			x_rows.remove_at(x_rows.find(L.t("card.line.exhaust")))
 		lines.append_array(x_rows)
+		if not with_statuses:
+			lines.append_array(_x_hidden_fittings(tier))
 		return lines
 	if unplayable:
 		lines.append(L.t("card.line.unplayable"))
@@ -3266,7 +3284,7 @@ func _detail_lines_base(tier: int = 0, shown_block: Callable = Callable(), with_
 		lines.append(L.t("card.line.armor_break"))
 	if piercing and with_statuses and not guard_proof:
 		lines.append(L.t("card.line.pierce"))
-	if pierce_first and not piercing and with_statuses:
+	if pierce_first and not piercing:
 		lines.append(L.t("card.line.pierce_first"))
 	if moved_pierce and not piercing and with_statuses and per_moved_foe_damage <= 0 and not hit_moved:
 		lines.append(L.t("card.line.moved_pierce"))
