@@ -35,10 +35,10 @@ static func fill(camp: Control) -> void:
 	band.mouse_filter = Control.MOUSE_FILTER_PASS
 	canvas.add_child(band)
 	var left_w: float = w - POSTER_W - 30.0
-	_build_rumor(canvas, left_w)
+	var lower: float = _build_rumor(canvas, left_w)
 	var show_band:= func(index: int) -> void:
 		_fill_band(camp, band, index, w)
-	_build_mercs(camp, canvas, left_w, h, state, show_band)
+	_build_mercs(camp, canvas, left_w, h, state, show_band, lower)
 	_build_posters(camp, canvas, w, h)
 	var line:= Control.new()
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -55,8 +55,38 @@ static func _text(text: String, size: int, color: Color) -> Label:
 	return label
 
 
-# 噂：左に客の小さな胸像とジョッキ、その上に小さく「酒場の客」。噂は白で2行まで
-static func _build_rumor(canvas: Control, width: float) -> void:
+# 噂の欄の高さ。ふだんは RUMOR_H まで。長い噂のときは、字を小さくする前に、下の傭兵の列を RUMOR_MORE まで下げて場所を作る
+const RUMOR_H:= 80.0
+const RUMOR_MORE:= 44.0
+const RUMOR_FONT:= 15
+
+
+static func rumor_height(plain: String, size: int, width: float) -> float:
+	var font: Font = UI.body_font()
+	var total:= 0.0
+	for line in plain.split("\n"):
+		total += font.get_multiline_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, width * 0.98, size).y
+	return total
+
+
+# factor は「文字の大きさ」の設定の倍率。画面に出る大きさ（倍率を掛けたあと）で測る
+static func rumor_font_size(plain: String, room: Vector2, factor: float) -> int:
+	for more in [0.0, RUMOR_MORE]:
+		for size in range(17, 9, -1):
+			var shown:= roundi(size * factor)
+			if shown < RUMOR_FONT:
+				break
+			if rumor_height(plain, shown, room.x) <= room.y + more:
+				return size
+	for size in range(17, 9, -1):
+		if rumor_height(plain, roundi(size * factor), room.x) <= room.y + RUMOR_MORE:
+			return size
+	return 9
+
+
+# 噂：左に客の小さな胸像とジョッキ、その上に小さく「酒場の客」
+# 返すのは、傭兵の列を下げる量
+static func _build_rumor(canvas: Control, width: float) -> float:
 	var bust:= TextureRect.new()
 	bust.texture = load(CUSTOMER)
 	bust.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -80,6 +110,8 @@ static func _build_rumor(canvas: Control, width: float) -> void:
 	canvas.add_child(who)
 	var words:= RichTextLabel.new()
 	words.name = "RumorText"
+	# 共通の「小さい字を18に上げる」処理の対象から外す（後から大きくなって、最後の行が欄からはみ出していた）
+	words.set_meta(UI.SMALL_OK, "酒場の噂。高さを測って字の大きさを決める")
 	words.bbcode_enabled = true
 	words.scroll_active = false
 	words.fit_content = false
@@ -90,30 +122,29 @@ static func _build_rumor(canvas: Control, width: float) -> void:
 	words.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.75))
 	words.add_theme_constant_override("outline_size", 4)
 	words.position = Vector2(104, 22)
-	words.size = Vector2(width - 104, 54)
+	words.size = Vector2(width - 104, RUMOR_H)
 	words.text = L.t("camp.tavern.tip_%d" % tip_index) if tip_index >= 0 else Rumors.rich(Rumors.hear())
-	# 長い噂は、2行に収まるよう字を小さくする
-	var plain_len: int = RegEx.create_from_string("\\[[^\\]]*\\]").sub(words.text, "", true).length()
-	var rumor_size: int = clampi(int((width - 104) * 2 / maxf(plain_len + 2, 1)), 12, 17)
+	# 噂は「世間話＋この先の手がかり（最大2行）」で、行ごとに折り返す。最後の行まで見える大きさにする
+	var plain: String = RegEx.create_from_string("\\[[^\\]]*\\]").sub(words.text, "", true)
+	canvas.add_child(words)
+	var factor: float = TextScale.factor_of(words)
+	var rumor_size:= rumor_font_size(plain, words.size, factor)
 	words.add_theme_font_size_override("normal_font_size", rumor_size)
 	words.add_theme_font_size_override("bold_font_size", rumor_size)
-	words.tooltip_text = L.t("camp.tavern.rumor_tip")
-	canvas.add_child(words)
+	var need: float = rumor_height(plain, roundi(rumor_size * factor), words.size.x)
+	words.size.y = maxf(RUMOR_H, need + 2.0)
+	return clampf(need - RUMOR_H, 0.0, RUMOR_MORE)
 
 
 # 雇える傭兵：上に★と名前、胸像、足もとに値段。カーソルを合わせるか押すと下の帯に詳しく
-static func _build_mercs(camp: Control, canvas: Control, width: float, height: float, state: Dictionary, show_band: Callable) -> void:
+static func _build_mercs(camp: Control, canvas: Control, width: float, height: float, state: Dictionary, show_band: Callable, lower: float = 0.0) -> void:
 	var slots: Array = Tavern.slots()
 	if slots.is_empty():
 		return
 	var step: float = width / slots.size()
-	var top_y:= 104.0
+	var top_y: float = 104.0 + lower
 	var room: float = height - BAND_H - top_y - 12.0
 	var bust_h: float = clampf(room - 150.0, 110.0, 200.0)
-	# 「腕を売りに来た者たち」：雇い口を探す傭兵が、卓について待っている
-	var heading:= _text(L.t("camp.tavern.seekers"), 15, DIM)
-	heading.position = Vector2(8, top_y - 24)
-	canvas.add_child(heading)
 	var said_lines: Array = []
 	for i in slots.size():
 		var slot: Dictionary = slots[i]
@@ -172,7 +203,7 @@ static func _build_mercs(camp: Control, canvas: Control, width: float, height: f
 		said.add_theme_constant_override("outline_size", 0)
 		said.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
 		said.add_theme_font_override("font", UI.body_font())
-		said.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+		said.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if L.spaced() else TextServer.AUTOWRAP_ARBITRARY
 		said.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		said.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		said.clip_text = true
@@ -254,7 +285,7 @@ static func _build_mercs(camp: Control, canvas: Control, width: float, height: f
 			ribbon.add_theme_color_override("font_color", Color(0.12, 0.06, 0.02))
 			ribbon.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			ribbon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			var ribbon_w: float = 132.0 if notable else sw - 24
+			var ribbon_w: float = clampf(ribbon.get_combined_minimum_size().x + 20.0, 132.0, sw - 24) if notable else sw - 24
 			ribbon.position = Vector2((sw - 20) / 2 - ribbon_w / 2, -22 if notable else -16)
 			ribbon.size = Vector2(ribbon_w, 24 if notable else 22)
 			var ribbon_bg:= ColorRect.new()
@@ -580,11 +611,14 @@ static func _build_posters(camp: Control, canvas: Control, width: float, height:
 		var where:= _text(where_text, 14, PAPER_INK)
 		where.add_theme_constant_override("outline_size", 0)
 		where.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
-		where.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+		where.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if L.spaced() else TextServer.AUTOWRAP_ARBITRARY
 		where.max_lines_visible = 2
 		where.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		where.position = Vector2(22, 58)
-		where.size = Vector2(pw * 0.5 - 6, paper_h - 62)
+		# 右下の報酬の札（幅 pw×0.46）に隠れない幅で折り返す
+		where.size = Vector2(pw * 0.54 - 36, paper_h - 62)
+		if where_text.length() * 14 > where.size.x * 2 - 14:
+			where.add_theme_font_size_override("font_size", 12)
 		paper.add_child(where)
 		# 報酬札：右下に金色の帯
 		if kind != Quests.DUEL:
@@ -622,7 +656,7 @@ static func _build_posters(camp: Control, canvas: Control, width: float, height:
 				extra.add_theme_constant_override("outline_size", 0)
 				extra.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
 				extra.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-				extra.position = Vector2(pw - 190, tag.position.y - 16)
+				extra.position = Vector2(pw - 190, tag.position.y - 20)
 				extra.size = Vector2(180, 16)
 				paper.add_child(extra)
 		else:
