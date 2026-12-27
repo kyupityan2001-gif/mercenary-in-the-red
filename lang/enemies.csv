@@ -825,6 +825,7 @@ bounty.line.capture,"生け捕り: {name}　報酬 金 {n}（降参させて捕�
 bounty.line.bounty,"賞金首: {name}　賞金 金 {n}（倒せば、契約金とは別に）","Bounty: {name}  {n} gold (on top of the pay, if you kill them)"
 bounty.wanted_prefix,"お尋ね者","Wanted: "
 bounty.result.surrendered,"お尋ね者「{name}」が降参した。捕虜にすれば、次の町で引き渡せる。","The wanted man ""{name}"" surrendered. Take them Captive and hand them over at the next Town."
+bounty.result.surrendered_quick,"お尋ね者「{name}」が降参した。","The wanted man ""{name}"" surrendered."
 bounty.result.killed_wanted,"{name}を討ち取ってしまった。生け捕りの報酬は半額（金 {n}）。","{name} ended up dead. Half the reward for a live capture ({n} gold)."
 bounty.result.got_away_reason,"取り逃がした","got away"
 bounty.result.taken_surrendered,"賞金首「{name}」を降参させた。賞金 金 {n}。","The bounty ""{name}"" surrendered. Bounty: {n} gold."

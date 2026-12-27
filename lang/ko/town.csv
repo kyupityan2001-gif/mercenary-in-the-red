@@ -587,6 +587,7 @@ quest.detail.deadline,기한: 마을에 앞으로 {count}번 도착할 때까지
 quest.flavor,"""{text}"""
 quest.goal.bounty,현상범 「{name}」을(를) 쓰러뜨린다
 quest.goal.capture,"수배자를 항복시켜 붙잡고, 다음 마을에서 넘긴다"
+quest.goal.capture_quick,"수배자를 항복시켜 붙잡는다"
 quest.goal.escort,다음 전투에서 의뢰인을 지켜 낸다
 quest.goal.courier,봉인한 짐을 {town}까지 나른다
 quest.some_town,지정된 마을
@@ -607,6 +608,7 @@ quest.penalty.well,전원의 카드에 「악몽」
 quest.penalty.grave,저주의 비품 「죽은 자의 속삭임」
 quest.rule.bounty,그 전투의 적 1체가 이름이 붙은 정예 (왕관 「현상금이 걸린」)가 된다. 쓰러뜨리면 현상금.
 quest.rule.capture,인간 수배자를 항복시켜 포로 (몸값)로 삼으면 다음 마을에서 넘기고 보수. 쓰러뜨려 버리면 그 자리에서 반값.
+quest.rule.capture_quick,"인간 수배자를 항복시켜 포로 (몸값)로 삼으면 그 자리에서 보수. 쓰러뜨려 버리면 반값."
 quest.rule.escort,"다음 전투 1회, 의뢰인 (HP {hp}. 싸울 수 없다)이 대열 맨 뒤에 더해진다. 이기고 의뢰인이 살아 있으면 성공."
 quest.rule.courier,봉인한 짐 (짐칸 {slots}개를 쓴다. 팔 수 없다)을 {town}에 배달한다. 도둑맞으면 훔친 적을 쓰러뜨리면 돌아온다.
 quest.rule.hunt,{faction}을(를) {count}체 쓰러뜨린다 (받은 뒤부터 센다). 다 모인 전투 후 그 자리에서 보수.

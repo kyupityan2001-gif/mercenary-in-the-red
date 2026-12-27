@@ -71,6 +71,9 @@ const ESCORT_HP:= [20, 30, 40]
 const HOSTAGE_HP:= [15, 20, 25]
 
 const LEND_BATTLES:= 2
+# クイックモードは町から先の戦闘が少ないので、討伐の数と貸す戦闘を減らす
+const QUICK_HUNT_NEED:= 4
+const QUICK_LEND_BATTLES:= 1
 const LEND_MERIT:= 3
 
 const HOSTAGE_JOIN:= 30
@@ -145,6 +148,14 @@ const BOOK_LOOT:= "loot"
 static var enabled:= true
 
 
+
+
+static func hunt_need() -> int:
+	return QUICK_HUNT_NEED if Run.quick else HUNT_NEED[act_index()]
+
+
+static func lend_battles() -> int:
+	return QUICK_LEND_BATTLES if Run.quick else LEND_BATTLES
 
 
 static func act_index() -> int:
@@ -261,6 +272,9 @@ static func post(town: Dictionary) -> void:
 		for n in weight:
 			kinds.append(kind)
 	kinds.shuffle()
+	# 護衛と貸すはいつでも作れるので、先の短いクイックモードではこの2つに偏る。ほかが作れないときだけ出す
+	if Run.quick:
+		kinds = kinds.filter(func(kind): return kind not in [LEND, ESCORT]) + [LEND, ESCORT]
 	var tried: Array = []
 	for kind in kinds:
 		if posters.size() >= count:
@@ -358,7 +372,36 @@ static func _towns_between(from: Dictionary, to: Dictionary) -> int:
 
 
 
+# この先の 1本の道で、その勢力をいちばん多く倒せる数
+static func _most_foes(node: Dictionary, faction: String, memo: Dictionary) -> int:
+	var row: int = int(node.get("row", 0)) + 1
+	if row >= WorldMap.rows_count():
+		return 0
+	var top:= 0
+	for col in node.get("next", []):
+		if not memo.has([row, col]):
+			var one:= WorldMap.node_at(row, col)
+			var here: int = one["contract"]["encounter"].size() if one.has("contract") and one["contract"].get("faction", "") == faction else 0
+			memo[[row, col]] = here + _most_foes(one, faction, memo)
+		top = maxi(top, memo[[row, col]])
+	return top
+
+
+# この先、ボスの前に必ず通る戦闘の数
+static func _least_fights(node: Dictionary) -> int:
+	var row: int = int(node.get("row", 0)) + 1
+	if row >= WorldMap.rows_count() or node.get("next", []).is_empty():
+		return 0
+	var least:= 99
+	for col in node["next"]:
+		var one:= WorldMap.node_at(row, col)
+		least = mini(least, (1 if one.has("contract") else 0) + _least_fights(one))
+	return least
+
+
 static func hunt_factions(town: Dictionary) -> Array:
+	if Run.quick:
+		return EnemyTypes.FACTION_NAMES.keys().filter(func(faction): return _most_foes(town, faction, {}) >= hunt_need())
 	var counts:= {}
 	for node in in_time_from(town):
 		if node.get("kind", "") in [WorldMap.FIGHT, WorldMap.ELITE, WorldMap.SKIRMISH] and node.has("contract") and not Bounties.visited(node):
@@ -420,12 +463,14 @@ static func _make_poster(kind: String, town: Dictionary, used_names: Array) -> D
 			if factions.is_empty():
 				return {}
 			poster["faction"] = factions.pick_random()
-			poster["need"] = HUNT_NEED[act_index()]
+			poster["need"] = hunt_need()
 			poster["name"] = L.t("quest.hunt_name", { "faction": EnemyTypes.faction_name(poster["faction"]) })
 		ESCORT:
 			poster["hp"] = ESCORT_HP[act_index()]
 		LEND:
-			pass
+			# 次の戦闘がボスになる道があるなら、1人欠けたまま挑むことになるので出さない
+			if Run.quick and _least_fights(town) < lend_battles():
+				return {}
 		RAID:
 			if towns_ahead(town).is_empty() and not Bounties.reachable_from(town).any(func(node): return node.get("kind", "") == WorldMap.TOWN):
 				return {}
@@ -580,7 +625,7 @@ static func accept(town: Dictionary, index: int, merc: Merc = null) -> bool:
 		LEND:
 			entry["merc"] = merc.display_name
 			entry["pack"] = SaveGame.pack_merc(merc)
-			entry["battles"] = LEND_BATTLES
+			entry["battles"] = lend_battles()
 			Battle.party.erase(merc)
 		RAID:
 			entry["from"] = [town.get("row", -1), town.get("col", -1)]
@@ -1706,19 +1751,19 @@ static func goal_text(kind: String, info: Dictionary = {}) -> String:
 		BOUNTY:
 			return L.t("quest.goal.bounty", { "name": info.get("name", "") })
 		CAPTURE:
-			return L.t("quest.goal.capture")
+			return L.t("quest.goal.capture_quick" if Run.quick else "quest.goal.capture")
 		ESCORT:
 			return L.t("quest.goal.escort")
 		COURIER:
 			return L.t("quest.goal.courier", { "town": info.get("dest_name", L.t("quest.some_town")) })
 		HUNT:
-			return L.t("quest.goal.hunt", { "faction": EnemyTypes.faction_name(info.get("faction", ""), L.t("quest.some_faction")), "count": int(info.get("need", HUNT_NEED[act_index()])) })
+			return L.t("quest.goal.hunt", { "faction": EnemyTypes.faction_name(info.get("faction", ""), L.t("quest.some_faction")), "count": int(info.get("need", hunt_need())) })
 		SCOUT:
 			return L.t("quest.goal.scout")
 		DEFEND:
 			return L.t("quest.goal.defend", { "turns": int(info.get("turns", DEFEND_TURNS[act_index()])) })
 		LEND:
-			return L.t("quest.goal.lend", { "battles": LEND_BATTLES })
+			return L.t("quest.goal.lend", { "battles": lend_battles() })
 		RESCUE:
 			return L.t("quest.goal.rescue")
 		DUEL:
@@ -1755,19 +1800,19 @@ static func rule_text(kind: String, info: Dictionary = {}) -> String:
 		BOUNTY:
 			return L.t("quest.rule.bounty")
 		CAPTURE:
-			return L.t("quest.rule.capture")
+			return L.t("quest.rule.capture_quick" if Run.quick else "quest.rule.capture")
 		ESCORT:
 			return L.t("quest.rule.escort", { "hp": int(info.get("hp", ESCORT_HP[act_index()])) })
 		COURIER:
 			return L.t("quest.rule.courier", { "slots": PARCEL_SLOTS, "town": info.get("dest_name", L.t("quest.some_town")) })
 		HUNT:
-			return L.t("quest.rule.hunt", { "faction": EnemyTypes.faction_name(info.get("faction", ""), L.t("quest.some_faction")), "count": int(info.get("need", HUNT_NEED[act_index()])) })
+			return L.t("quest.rule.hunt", { "faction": EnemyTypes.faction_name(info.get("faction", ""), L.t("quest.some_faction")), "count": int(info.get("need", hunt_need())) })
 		SCOUT:
 			return L.t("quest.rule.scout")
 		DEFEND:
 			return L.t("quest.rule.defend", { "turns": int(info.get("turns", DEFEND_TURNS[act_index()])) })
 		LEND:
-			return L.t("quest.rule.lend", { "battles": LEND_BATTLES, "amount": LEND_MERIT })
+			return L.t("quest.rule.lend", { "battles": lend_battles(), "amount": LEND_MERIT })
 		RESCUE:
 			return L.t("quest.rule.rescue", { "hp": int(info.get("hp", HOSTAGE_HP[act_index()])) })
 		DUEL:
@@ -1811,7 +1856,7 @@ static func poster_where(town: Dictionary, poster: Dictionary) -> String:
 		ESCORT:
 			where = L.t("quest.poster.next_battle")
 		LEND:
-			where = L.t("quest.poster.lend", { "battles": LEND_BATTLES })
+			where = L.t("quest.poster.lend", { "battles": lend_battles() })
 		RAID:
 			where = L.t("quest.poster.next_town")
 		DUEL:

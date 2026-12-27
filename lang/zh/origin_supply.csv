@@ -44,7 +44,7 @@ supply.origin_heretics.name,摇篮曲的乐谱
 supply.origin_heretics.text,佣兵团最多3人。摇篮曲：我方回合每结束1次积累1首歌，满3首时全体敌人下回合沉睡（每场战斗1次）。城镇商品少2件，酒馆仅2人。异端信徒的战斗可不战而过。
 supply.origin_heretics.flavor,被禁止的曲调。只有歌手女儿，记到了最后。
 supply.origin_egg_bearers.name,龙蛋的货签
-supply.origin_egg_bearers.text,运送龙蛋（占1格货物。不能出售）。每张地图会混入2〜3次觊觎龙蛋的敌人。战斗中龙蛋站在佣兵团后方（HP 30）。若破裂，该地图期间全员攻击−2。温度积累够了会孵出★2幼龙，喂食即可成长。
+supply.origin_egg_bearers.text,运送龙蛋（占1格货物。不能出售）。每张地图会混入2〜3次（快速模式 1次）觊觎龙蛋的敌人。战斗中龙蛋站在佣兵团后方（HP 30）。若破裂，该地图期间全员攻击−2。温度积累够了会孵出★2幼龙，喂食即可成长。
 supply.origin_egg_bearers.flavor,内容物: 蛋 1个。易碎品，小心轻放。
 supply.origin_cursed_blade.name,诅咒之剑的剑鞘
 supply.origin_cursed_blade.text,诅咒之刃无法卸下。持有者每亲手完成一次最后一击就会积累鲜血，最大HP减少（不会恢复）。以鲜血成长至5阶，第5阶为魔剑。持有者倒下后，选择下一位持有者。

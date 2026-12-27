@@ -129,7 +129,7 @@ static func roll_thief(contract: Dictionary) -> String:
 		return ""
 	if int(Run.egg.get("thief_act", -1)) != Run.act:
 		Run.egg["thief_act"] = Run.act
-		Run.egg["thieves_left"] = THIEVES_MIN + randi() % (THIEVES_MAX - THIEVES_MIN + 1)
+		Run.egg["thieves_left"] = QUICK_THIEVES if Run.quick else THIEVES_MIN + randi() % (THIEVES_MAX - THIEVES_MIN + 1)
 	if int(Run.egg.get("thieves_left", 0)) <= 0 or randi() % 100 >= THIEF_CHANCE:
 		return ""
 	Run.egg["thieves_left"] = int(Run.egg["thieves_left"]) - 1
@@ -223,7 +223,8 @@ static func after_win(party: Array = Battle.party) -> Array:
 	var merc:= dragon(party)
 	if merc == null or not active():
 		return []
-	Run.egg["food"] = food() + WIN_FOOD
+	Run.egg["food"] = food() + win_food()
+	settle_kind()
 	if needs_grow(merc):
 		grow(merc)
 		var said:= grew_note
@@ -262,6 +263,19 @@ static func buy_stone() -> bool:
 # 毒か鋼を 3つ食べさせると、そちらの竜になる（両方 3つ以上なら多いほう。同じなら後から 3つに届いたほう＝毒を先に見る）。
 # どちらも足りなければ炎
 const KIND_NEED:= 3
+# クイックモードは戦闘が少ないので、早く育ち、卵狙いも少ない
+const QUICK_KIND_NEED:= 2
+const QUICK_WIN_FOOD:= 3
+const QUICK_FEED_TIMES:= 2
+const QUICK_THIEVES:= 1
+
+
+static func kind_need() -> int:
+	return QUICK_KIND_NEED if Run.quick else KIND_NEED
+
+
+static func win_food() -> int:
+	return QUICK_WIN_FOOD if Run.quick else WIN_FOOD
 
 static func leaning() -> String:
 	var feeds: Dictionary = Run.egg.get("feeds2", {})
@@ -269,7 +283,7 @@ static func leaning() -> String:
 	var best_n:= 0
 	for kind in ["poison", "steel"]:
 		var n:= int(feeds.get(kind, 0))
-		if n >= KIND_NEED and n > best_n:
+		if n >= kind_need() and n > best_n:
 			best = kind
 			best_n = n
 	return best
@@ -277,7 +291,7 @@ static func leaning() -> String:
 
 static func kind_progress() -> String:
 	var feeds: Dictionary = Run.egg.get("feeds2", {})
-	return L.t("egg.panel.kind_progress", { "poison": mini(int(feeds.get("poison", 0)), KIND_NEED), "steel": mini(int(feeds.get("steel", 0)), KIND_NEED), "need": KIND_NEED })
+	return L.t("egg.panel.kind_progress", { "poison": mini(int(feeds.get("poison", 0)), kind_need()), "steel": mini(int(feeds.get("steel", 0)), kind_need()), "need": kind_need() })
 
 
 
@@ -460,7 +474,7 @@ static func feed_dragon(kind: String) -> String:
 	var merc:= dragon()
 	if merc == null:
 		return ""
-	Run.egg["food"] = food() + (2 if kind == "meat" else 1)
+	Run.egg["food"] = food() + feed_amount(kind)
 	if String(Run.egg.get("kind", "fire")) == "" and kind in ["poison", "steel"]:
 		var feeds2: Dictionary = Run.egg.get("feeds2", {})
 		feeds2[kind] = int(feeds2.get(kind, 0)) + 1
@@ -596,7 +610,7 @@ const BAR_TOP:= 30
 
 
 static func feed_amount(kind: String) -> int:
-	return 2 if kind == "meat" else 1
+	return (2 if kind == "meat" else 1) * (QUICK_FEED_TIMES if Run.quick else 1)
 
 
 

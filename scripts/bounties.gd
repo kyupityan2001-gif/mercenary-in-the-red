@@ -233,7 +233,7 @@ static func settle(contract: Dictionary, enemies: Array) -> PackedStringArray:
 	if bounty.get("capture", false):
 		if target != null and target.surrendered:
 			bounty["state"] = "surrendered"
-			lines.append(L.t("bounty.result.surrendered", { "name": bounty["name"].trim_prefix(L.t("bounty.wanted_prefix")) }))
+			lines.append(L.t("bounty.result.surrendered_quick" if Run.quick else "bounty.result.surrendered", { "name": bounty["name"].trim_prefix(L.t("bounty.wanted_prefix")) }))
 		elif target != null and target.is_dead() and not target.fled:
 			bounty["state"] = "done"
 			if not entry.is_empty():

@@ -601,6 +601,7 @@ quest.detail.deadline,期限: 再到达城镇 {count}次为止。
 quest.flavor,「{text}」
 quest.goal.bounty,打倒悬赏犯「{name}」
 quest.goal.capture,让通缉犯投降并抓住，在下一个城镇交出
+quest.goal.capture_quick,"让通缉犯投降并抓住"
 quest.goal.escort,在下一场战斗中，保护好委托人
 quest.goal.courier,把封好的货物，运到{town}
 quest.some_town,指定的城镇
@@ -621,6 +622,7 @@ quest.penalty.well,全员持有牌中加入「噩梦」
 quest.penalty.grave,作祟备品「死者的低语」
 quest.rule.bounty,那场战斗的 1个敌人，会变成有名字的精英（冠「悬赏犯」）。打倒得赏金。
 quest.rule.capture,让人类通缉犯投降成为俘虏（赎金），在下一个城镇交出可得报酬。若打倒了，当场得半额。
+quest.rule.capture_quick,"让人类通缉犯投降成为俘虏（赎金），当场可得报酬。若打倒了则为半额。"
 quest.rule.escort,下一场战斗 1次，委托人（HP {hp}。不能战斗）加入队列最后排。获胜且委托人存活即成功。
 quest.rule.courier,把封好的货物（占用 {slots}个货物格。不能卖），送到{town}。被偷的话，打倒偷的敌人就能拿回。
 quest.rule.hunt,打倒 {count}个{faction}（从接取后开始计数）。凑齐的那场战斗后，当场支付报酬。

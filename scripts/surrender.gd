@@ -202,7 +202,7 @@ static func line_for(enemy: Enemy) -> String:
 static func block_reason(kind: String, enemy: Enemy) -> String:
 	match kind:
 		RANSOM_KIND:
-			if captive_count() >= captive_limit():
+			if captive_count() >= captive_limit() and not _paid_now(enemy):
 				return L.t("surrender.block.captives", { "n": captive_limit(), "names": L.t("surrender.sep.names").join(captives().map(func(one): return held_name(one))) })
 		HIRE:
 			if Origins.ORIGINS.get(Run.origin, {}).get("recruit_kin", "") == "greenskin":
@@ -297,8 +297,19 @@ static func captive_count() -> int:
 
 
 
+# クイックモードは先に町が無いことが多いので、お尋ね者はその場で引き渡す
+static func _paid_now(enemy: Enemy) -> bool:
+	return Run.quick and not Quests.find(enemy.quest_id).is_empty()
+
+
 static func capture(enemy: Enemy) -> PackedStringArray:
 	var lines: PackedStringArray = []
+	if _paid_now(enemy):
+		Run.captures += 1
+		lines.append(L.t("surrender.result.handed_wanted", { "name": enemy.display_name }) + Quests.complete(Quests.find(enemy.quest_id)))
+		lines.append_array(Records.note_capture())
+		lines.append_array(clear_mercy(enemy.faction))
+		return lines
 	var held:= { "name": enemy.display_name, "type_id": enemy.type_id, "faction": enemy.faction, "tier": _tier(enemy), "elite": enemy.is_elite(), "ransom": ransom_of(enemy) }
 
 	var wanted: Dictionary = Quests.find(enemy.quest_id)

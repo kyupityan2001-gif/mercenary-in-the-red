@@ -44,7 +44,7 @@ supply.origin_heretics.name,자장가의 악보
 supply.origin_heretics.text,"용병단은 3명까지. 자장가: 아군 턴이 끝날 때마다 노래가 1개 쌓이고, 3개면 적 전원이 다음 차례를 잔다(1전투에 1번). 마을 물건이 2개 적고, 주점은 2명. 이단 무리와의 전투는 싸우지 않고 지나갈 수 있다."
 supply.origin_heretics.flavor,금지된 가락. 노래하는 딸만이 끝까지 기억하고 있다.
 supply.origin_egg_bearers.name,용의 알 꼬리표
-supply.origin_egg_bearers.text,"용의 알(짐 1칸. 팔 수 없음)을 운반한다. 지도마다 2~3번 알을 노리는 적이 섞인다. 알은 전투에서 용병단 뒤에 선다(HP 30). 깨지면 그 지도 동안 전원의 공격 −2. 온기가 쌓이면 ★2 새끼 용이 부화하고, 먹이를 주면 자란다."
+supply.origin_egg_bearers.text,"용의 알(짐 1칸. 팔 수 없음)을 운반한다. 지도마다 2~3번(퀵은 1번) 알을 노리는 적이 섞인다. 알은 전투에서 용병단 뒤에 선다(HP 30). 깨지면 그 지도 동안 전원의 공격 −2. 온기가 쌓이면 ★2 새끼 용이 부화하고, 먹이를 주면 자란다."
 supply.origin_egg_bearers.flavor,내용물: 알 1개. 깨지기 쉬우니 취급 주의.
 supply.origin_cursed_blade.name,저주받은 검의 칼집
 supply.origin_cursed_blade.text,"저주받은 칼날은 뺄 수 없다. 소지자가 직접 마무리할 때마다 피가 쌓이고 최대 HP가 줄어든다(돌아오지 않음). 피로 5단계까지 자라며, 5단계는 마검. 소지자가 쓰러지면 다음 소지자를 고른다."

@@ -811,6 +811,7 @@ bounty.line.capture,活捉: {name}　报酬 金币 {n}（使其投降并俘虏�
 bounty.line.bounty,悬赏目标: {name}　赏金 金币 {n}（击倒即可，与契约金分开）
 bounty.wanted_prefix,通缉犯
 bounty.result.surrendered,通缉犯「{name}」投降了。收为俘虏，可在下一个城镇交出。
+bounty.result.surrendered_quick,"通缉犯「{name}」投降了。"
 bounty.result.killed_wanted,把{name}杀了。活捉报酬减半（金币 {n}）。
 bounty.result.got_away_reason,让其逃脱了
 bounty.result.taken_surrendered,使悬赏目标「{name}」投降了。赏金 金币 {n}。

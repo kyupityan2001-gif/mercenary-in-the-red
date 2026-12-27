@@ -806,6 +806,7 @@ bounty.line.capture,생포: {name}　보상 골드 {n} (항복시켜 포로로. 
 bounty.line.bounty,현상범: {name}　현상금 골드 {n} (쓰러뜨리면 계약금과 별도로)
 bounty.wanted_prefix,수배자
 bounty.result.surrendered,수배자 「{name}」이(가) 항복했다. 포로로 삼으면 다음 마을에서 넘길 수 있다.
+bounty.result.surrendered_quick,"수배자 「{name}」이(가) 항복했다."
 bounty.result.killed_wanted,{name}을(를) 죽여 버렸다. 생포 보상은 반값 (골드 {n}).
 bounty.result.got_away_reason,놓쳤다
 bounty.result.taken_surrendered,현상범 「{name}」을(를) 항복시켰다. 현상금 골드 {n}.

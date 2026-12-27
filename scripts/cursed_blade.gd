@@ -24,6 +24,8 @@ const STAGES:= [
 	{ "need": 28, "drain": 7 },
 ]
 
+const QUICK_NEEDS:= [0, 2, 5, 9, 14]
+
 const BIG_TIMES:= 2
 
 const ENGRAVED:= ["blade.engraved.0", "blade.engraved.1", "blade.engraved.2", "blade.engraved.3"]
@@ -77,12 +79,17 @@ static func blood() -> int:
 
 
 
+# 段に上がるのに要る血。クイックモードは戦闘が少ないので、およそ半分
+static func need_at(index: int) -> int:
+	return QUICK_NEEDS[index] if Run.quick else int(STAGES[index]["need"])
+
+
 static func stage(amount: int = -1) -> int:
 	if amount < 0:
 		amount = blood()
 	var at:= 1
 	for i in STAGES.size():
-		if amount >= int(STAGES[i]["need"]):
+		if amount >= need_at(i):
 			at = i + 1
 	return at
 
@@ -92,7 +99,7 @@ static func blood_to_next() -> int:
 	var now:= stage()
 	if now >= STAGES.size():
 		return 0
-	return int(STAGES[now]["need"]) - blood()
+	return need_at(now) - blood()
 
 
 

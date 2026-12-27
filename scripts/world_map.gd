@@ -174,6 +174,8 @@ const QUICK_TOWN_ROW:= { 0: 2, 2: 3 }
 const QUICK_ROW_MIN:= 4
 const QUICK_FIGHTS:= [2, 4]
 const QUICK_TRIES:= 400
+# 最初の段のドクロ2に、★2 の敵が混ざる割合（%）
+const QUICK_FIRST_STRONG_CHANCE:= 25
 const QUICK_REWARD_PERCENT:= 150
 
 
@@ -190,7 +192,7 @@ static func tier_at(act: int, row: int) -> int:
 
 static func max_enemies_at(act: int, row: int) -> int:
 	if Run.quick:
-		return 4
+		return 3 if act == 0 and row == 0 else 4
 	return MAX_ENEMIES[clampi(act, 0, ACTS - 1)][clampi(row, 0, ROWS - 1)]
 
 
@@ -448,6 +450,9 @@ static func _generate_quick(act: int) -> Dictionary:
 				factions.append(faction)
 				node["contract"] = Contracts.make_fight(tier, KIND_SKULLS[node["kind"]], depth_at(act, row), max_enemies_at(act, row),
 					is_late(act), is_late(act), faction, shown_act(act) + 1, false, 0, Contracts.early_grace(act, row))
+				# いちばん最初のドクロ2は、準備なしで挑むので、★2 はたまにしか混ぜない
+				if act == 0 and row == 0 and node["kind"] == FIGHT and randi() % 100 >= QUICK_FIRST_STRONG_CHANCE:
+					node["contract"] = _soften(node["contract"], faction, act, row)
 			elif node["kind"] == TOWN:
 				Market.stock_town(node, act, premiums)
 				premiums.append(node["premium"])
@@ -512,6 +517,18 @@ static func _quick_rows(act: int) -> Array:
 			for col in node["next"]:
 				rows[at + 1][col]["kind"] = TOWN
 	return rows
+
+
+# 同じ勢力の ★1 だけの組に替える（名前・報酬の決まりはそのまま）
+static func _soften(contract: Dictionary, faction: String, act: int, row: int) -> Dictionary:
+	for attempt in 12:
+		if contract["encounter"].all(func(id): return EnemyTypes.TYPES[id]["tier"] <= 1):
+			break
+		var tiers:= []
+		tiers.resize(contract["encounter"].size())
+		tiers.fill(1)
+		contract = Contracts.make_at(contract["name"], Contracts.build(faction, tiers), Contracts.NORMAL, tier_at(act, row), depth_at(act, row), is_late(act))
+	return contract
 
 
 static func _quick_kind(weights: Dictionary) -> String:

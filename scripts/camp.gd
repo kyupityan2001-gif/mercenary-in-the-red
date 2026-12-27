@@ -714,7 +714,7 @@ func _open_egg_panel() -> void:
 		Color(1.0, 0.6, 0.5) if DragonEgg.egg_hp() < DragonEgg.EGG_HP else Color(0.92, 0.9, 0.85))
 	if lean != "":
 		_egg_line(box, lean, 16, tint)
-	_egg_line(box, L.t("egg.panel.note"), 13, Color(0.75, 0.72, 0.66))
+	_egg_line(box, L.t("egg.panel.note_quick" if Run.quick else "egg.panel.note", { "n": DragonEgg.kind_need() }), 13, Color(0.75, 0.72, 0.66))
 	var stay:= _egg_stay()
 	var warm_button:= _make_action(L.t("egg.panel.warm", { "n": DragonEgg.CAMP_WARMTH, "heal": DragonEgg.WARM_HEAL }), func():
 		DragonEgg.warm(stay)
