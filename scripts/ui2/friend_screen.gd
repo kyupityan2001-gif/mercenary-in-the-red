@@ -85,6 +85,8 @@ func _top_bar() -> void:
 			BetData.last_line = ""
 			show_page("home"))
 	back.name = "Back"
+	# 題が長い言葉（英語）では、題の右へずらす
+	back.position.x = maxf(back.position.x, 24.0 + title.get_combined_minimum_size().x + 16.0)
 
 
 func _note(text: String, size: int = 15, color: Color = SUB, width: float = 560) -> Label:

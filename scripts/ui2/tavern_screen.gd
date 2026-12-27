@@ -214,7 +214,8 @@ func _build_top(stage: Control) -> void:
 	UI2.add(stage, gold, 844, 8, 260, 40)
 	var fame:= UI2.label(L.t("ui2.tavern.fame", { "n": Renown.points() }), 18, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT)
 	fame.name = "Fame"
-	UI2.add(stage, fame, 1120, 8, 100, 40)
+	fame.clip_text = true
+	UI2.add(stage, fame, 1120, 8, 68, 40)
 
 const CREAM_TITLE:= Color("#f3ead8")
 # ハンスの立つ場所（ロッテの右、カウンターの後ろ）

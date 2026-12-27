@@ -282,8 +282,13 @@ static func _text_room(label: Label) -> float:
 
 
 static func watch_clipped(label: Label) -> void:
-	if label.has_meta("clip_watch") or label.has_meta("fit_sizes") or label.autowrap_mode != TextServer.AUTOWRAP_OFF \
-			or not (label.clip_text or label.text_overrun_behavior != TextServer.OVERRUN_NO_TRIMMING):
+	if label.has_meta("clip_watch") or label.has_meta("fit_sizes"):
+		return
+	# 折り返す文は、行の数に決まりがあるとき（図鑑の名前は2行まで、など）だけ見る
+	if label.autowrap_mode != TextServer.AUTOWRAP_OFF:
+		if label.max_lines_visible <= 0:
+			return
+	elif not (label.clip_text or label.text_overrun_behavior != TextServer.OVERRUN_NO_TRIMMING):
 		return
 	label.set_meta("clip_watch", true)
 	label.resized.connect(func(): _shrink_clipped(label))
@@ -305,6 +310,12 @@ static func _shrink_clipped(label: Label) -> void:
 	var font: Font = label.get_theme_font("font")
 	var lowest: int = mini(base, maxi(CLIP_MIN, roundi(base * 0.5)))
 	var want:= base
+	if label.autowrap_mode != TextServer.AUTOWRAP_OFF:
+		var room: float = _text_room(label)
+		lowest = mini(base, maxi(12, lowest))
+		while want > lowest and roundi(font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, room, want).y / font.get_height(want)) > label.max_lines_visible:
+			want -= 1
+		lowest = want
 	while want > lowest:
 		var widest:= 0.0
 		for line in label.text.split("\n"):
