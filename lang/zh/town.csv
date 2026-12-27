@@ -96,14 +96,14 @@ map.kind_names.town,城镇
 map.kind_names.rest,休息地
 map.kind_names.boss,首领
 map.kind_names.chest,宝箱
-map.kind_texts.fight,与普通敌人战斗。前往时支付日薪，胜利后获得金币和战功并进入野营。
-map.kind_texts.elite,与强敌战斗（1个敌人高 1阶段）。报酬和战功更多，必定有持有武器的敌人。
+map.kind_texts.fight,"获胜可得金币和战功。"
+map.kind_texts.elite,"有高 1阶段的敌人。报酬和战功更多。"
 map.kind_texts.skirmish,与较弱或数量较少的敌人战斗。报酬较少。
 map.kind_texts.event,"路上会发生什么。"
-map.kind_texts.town,在商店可以买装备・改装・备品・交易品・消耗品。卖的话，比野营价高。
-map.kind_texts.rest,可以从 6种（休息・锻炼・削减・交谈・野草与猎物・保养）中选 2种。
+map.kind_texts.town,"可以购物。卖价比野营高。"
+map.kind_texts.rest,"可从休息・锻炼・保养等 6种中选 2种。"
 map.kind_texts.boss,这张地图的终点。打倒头目即获胜。
-map.kind_texts.chest,打开可获得 1个备品（属于团的东西，一直有效）。
+map.kind_texts.chest,"可获得 1个备品。"
 map.act_names.0,第1张
 map.act_names.1,第2张
 map.act_names.2,第3张
@@ -314,7 +314,7 @@ rest.mend.no_fine,没有同种类的上等品
 setup.back,◀ 返回标题
 setup.title,挑战准备
 setup.origin_head,出身（团的起始方式）
-setup.difficulty_head,难度阶段（1以下一开始就能选，通关后可选下一个）
+setup.difficulty_head,"难度"
 setup.possible,本次可能出现的灾厄: {list}\n{world}
 setup.sep.list,、
 setup.depart,出发
@@ -322,9 +322,9 @@ setup.fame_note,本次挑战的名声 {sign}{amount}%{aid}
 setup.plus,＋
 setup.with_aid,（有援助）
 setup.vows_word,誓约
-setup.vows_about,誓约: 给自己加的限制。每个名声 ＋{percent}%。坚守到底通关可获得勋章。
+setup.vows_about,"誓约: 每个名声 ＋{percent}%。坚守到底通关可获得勋章。"
 setup.helps_word,援助
-setup.helps_about,援助: 让自己轻松些。每个名声 −{percent}%。加上后，难度的下一阶段和誓约的勋章不会开放。
+setup.helps_about,"援助: 每个名声 −{percent}%。下一难度和誓约勋章不会开放。"
 setup.popup_button,{word}（{count}）
 setup.bullet,・
 setup.chosen,已选的{word}:\n{list}
@@ -353,7 +353,7 @@ setup.close,关闭 ▶
 setup.vows_title,誓约（给自己加的限制）
 setup.vows_popup_note,每个名声 ＋{percent}%。坚守到底通关可获得勋章。
 setup.helps_title,援助（让自己轻松些）
-setup.helps_popup_note,每个名声 −{percent}%。加上后，难度的下一阶段不会开放，也不会获得誓约的勋章。
+setup.helps_popup_note,"每个名声 −{percent}%。下一难度和誓约勋章不会开放。"
 setup.fame_line,本次挑战的名声 {sign}{amount}%（誓约 {vows}・援助 {helps}）
 setup.rules_title,难度 {level} 的规则
 setup.rules_this,这一阶段增加的规则:
@@ -420,21 +420,20 @@ map_screen.route.none,从现在的位置，无法到达那里。
 map_screen.route.none_way,（用捷径也到不了）
 map_screen.route.shown,"到{kind}的路线（Esc 消除）"
 map_screen.route.shown_touch,"到{kind}的路线"
-map_screen.route.way,没有用线连着。用 1条捷径前往虚线的另一端，就能到{kind}（捷径 剩余 {count}）。
-map_screen.msg.short_wages,日薪差金币 {amount}（即使借到欠债上限）。请在野营选择要放走的佣兵。
+map_screen.route.way,"用捷径就能到{kind}（剩余 {count}）。"
+map_screen.msg.short_wages,"日薪差金币 {amount}。请在野营选择要放走的佣兵。"
 map_screen.msg.nothing,什么都没发生。
 map_screen.msg.heretics_pass,异端信徒默默让开了道路。也有人对歌女垂下了目光。
 map_screen.node.deadly,非常危险: 敌人的攻击和 HP，比平常的战斗强。
 map_screen.node.faction,{faction}　{trait}
 map_screen.node.trade,交易品: {goods}
 map_screen.node.unseen,敌人的阵容，到跟前才能看到。
-map_screen.node.pay_wages,前往时支付日薪。胜利后进入野营。
 map_screen.node.event,路上，会发生什么。
 map_screen.node.mark,{title}: 「{text}」
 map_screen.node.town,在商店买卖（比野营卖得贵）。
 map_screen.node.old_item,好像摆着 1件没见过的古老物品。
-map_screen.node.chest_seen,打开可获得 1个备品。{by}: 内容是「{supply}」。
-map_screen.node.chest,打开可获得 1个备品。会出什么，打开前不知道。
+map_screen.node.chest_seen,"{by}: 内容是「{supply}」。"
+map_screen.node.chest,"可获得 1个备品。"
 map_screen.node.rest,从 6种中选 2种（同一种只能 1次）。
 map_screen.node.rest_rest,・休息: 全员 HP 回复 {percent}%
 map_screen.node.rest_train,・锻炼: 1人战功 ＋{amount}
@@ -453,7 +452,6 @@ map_screen.back_rest,返回休息地
 map_screen.open_camp,打开野营（装备・队列・晋升・雇用）
 map_screen.deck,查看牌库
 map_screen.ledger,查看账本
-map_screen.msg.tip,把光标移到目的地上，右侧会显示内容。地图可以上下滚动，看到更远处。
 map_screen.purse,持有金币
 map_screen.minus_wages,−　日薪
 map_screen.wages_next,下次战斗支付的日薪
@@ -540,9 +538,10 @@ quest.duel.lost,{name}在一对一中落败（以 HP 1 返回）。连胜归 0�
 quest.duel.won,赢得了一对一（连胜 {wins}／{need}）。赏金 金币 {prize}，{name}战功 ＋1。
 quest.duel.prize_title,连胜的奖励
 quest.duel.epithet,{plain}开始被称为{called}。
-quest.duel.five,连胜了5人。名声 ＋{fame}。可从 3个奖励中选 1个（在城镇）。
+quest.duel.five,连胜了{n}人。名声 ＋{fame}。可从 3个奖励中选 1个（在城镇）。
 quest.duel.gottfried,戈特弗里德「{line}」
 quest.duel.next,下一个城镇，也会贴出一对一的告示。
+quest.duel.next_here,可以在这个城镇继续挑战下一个对手。
 quest.done,完成了委托「{name}」。
 quest.done_rest,完成了委托「{name}」。领主的使者，送来了剩下的金币 {pay}。
 quest.done_pay,完成了委托「{name}」。领主的使者，送来了约定的金币 {pay}。
@@ -672,7 +671,7 @@ run.expense_kinds.momentum,买了气势
 map_screen.shortcut_count,捷径 {count}／{max}
 map_screen.shortcut_node,可用捷径前往（使用后，剩余 {left}）
 map_screen.shortcut_head,使用捷径（当前 {left}）
-map_screen.shortcut_body,用捷径前往{place}。即使没有线连着也能去。\n捷径减少 1条（{now} → {after}）。
+map_screen.shortcut_body,"用捷径前往{place}（捷径 {now} → {after}）。"
 map_screen.shortcut_yes,用捷径前进
 map_screen.quest_lost_word,委托
 quest.no_road,委托「{name}」: 经过了目的地。无惩罚地消失了。
@@ -705,7 +704,7 @@ shortcut.from_background,{name}（{background}）
 map_screen.peek,（只是查看。点击则留在右栏）
 map_screen.master_mark,精英持有逸品「{item_name}」。打倒即可获得
 setup.pick.title,选择第{n}人
-setup.pick.note,从 ★1 的职业中选 1个。素质按职系决定（没有坏素质）
+setup.pick.note,"从 ★1 的职业中选 1个。"
 setup.pick.line,{line}职系\n素质 {trait}
 setup.pick.choose,选择
 setup.pick.change,更换

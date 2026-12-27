@@ -96,14 +96,14 @@ map.kind_names.town,마을
 map.kind_names.rest,휴식처
 map.kind_names.boss,보스
 map.kind_names.chest,보물 상자
-map.kind_texts.fight,"평범한 적과 싸운다. 갈 때 일당을 내고, 이기면 골드와 전공을 받고 야영이 된다."
-map.kind_texts.elite,"강한 적과 싸운다 (1체가 한 단계 위). 보수와 전공이 많고, 무기를 가진 적이 반드시 있다."
+map.kind_texts.fight,"이기면 골드와 전공을 얻는다."
+map.kind_texts.elite,"한 단계 위의 적이 있다. 보수와 전공이 많다."
 map.kind_texts.skirmish,약하거나 수가 적은 적과 싸운다. 보수는 적은 편.
 map.kind_texts.event,"가는 길에 무슨 일이 일어난다."
-map.kind_texts.town,상점에서 장비・개조・비품・교역품・일회용 물품을 살 수 있다. 팔려면 야영보다 비싸다.
-map.kind_texts.rest,6개 (쉬기・단련・덜어내기・이야기 나누기・들풀과 사냥감・손질) 중 2개를 고를 수 있다.
+map.kind_texts.town,"물건을 살 수 있다. 야영보다 비싸게 팔린다."
+map.kind_texts.rest,"쉬기・단련・손질 등 6개 중 2개를 고를 수 있다."
 map.kind_texts.boss,이 지도의 종점. 두목을 쓰러뜨리면 승리.
-map.kind_texts.chest,"열면 비품을 1개 얻는다 (용병단에 붙는 것으로, 계속 효과가 있다)."
+map.kind_texts.chest,"비품을 1개 얻는다."
 map.act_names.0,1번째
 map.act_names.1,2번째
 map.act_names.2,3번째
@@ -311,16 +311,16 @@ rest.mend.no_fine,같은 종류의 상질이 없다
 setup.back,◀ 타이틀로
 setup.title,도전 준비
 setup.origin_head,출신 (용병단의 시작)
-setup.difficulty_head,난이도 단계 (1까지는 처음부터 고를 수 있다. 클리어하면 다음을 고를 수 있다)
+setup.difficulty_head,"난이도"
 setup.possible,이번에 있을 수 있는 재앙: {list}\n{world}
 setup.depart,출발
 setup.fame_note,이번 도전의 명성 {sign}{amount}%{aid}
 setup.plus,＋
 setup.with_aid,(도움 있음)
 setup.vows_word,맹세
-setup.vows_about,맹세: 스스로 거는 제약. 1개당 명성 ＋{percent}%. 끝까지 지키고 클리어하면 훈장.
+setup.vows_about,"맹세: 1개당 명성 ＋{percent}%. 끝까지 지키고 클리어하면 훈장."
 setup.helps_word,도움
-setup.helps_about,도움: 스스로 쉽게 한다. 1개당 명성 −{percent}%. 붙이면 다음 난이도 단계와 맹세 훈장은 열리지 않는다.
+setup.helps_about,"도움: 1개당 명성 −{percent}%. 다음 난이도와 맹세 훈장은 열리지 않는다."
 setup.popup_button,{word} ({count})
 setup.bullet,・
 setup.chosen,고른 {word}:\n{list}
@@ -349,7 +349,7 @@ setup.close,닫기 ▶
 setup.vows_title,맹세 (스스로 거는 제약)
 setup.vows_popup_note,1개당 명성 ＋{percent}%. 끝까지 지키고 클리어하면 훈장.
 setup.helps_title,도움 (스스로 쉽게 한다)
-setup.helps_popup_note,"1개당 명성 −{percent}%. 붙이면 다음 난이도 단계가 열리지 않고, 맹세 훈장도 붙지 않는다."
+setup.helps_popup_note,"1개당 명성 −{percent}%. 다음 난이도와 맹세 훈장은 열리지 않는다."
 setup.fame_line,이번 도전의 명성 {sign}{amount}% (맹세 {vows}・도움 {helps})
 setup.rules_title,난이도 {level}의 규칙
 setup.rules_this,이 단계에서 추가되는 규칙:
@@ -415,21 +415,20 @@ map_screen.route.none,지금 있는 곳에서는 그곳으로 갈 수 없다.
 map_screen.route.none_way,(샛길을 써도 닿지 않는다)
 map_screen.route.shown,"{kind}까지의 경로 (Esc로 사라진다)"
 map_screen.route.shown_touch,"{kind}까지의 경로"
-map_screen.route.way,선으로는 이어져 있지 않다. 샛길을 1개 써서 점선 너머로 나아가면 {kind}에 갈 수 있다 (샛길 남은 수 {count}).
-map_screen.msg.short_wages,일당이 골드 {amount} 부족하다 (빚 한도까지 빌려도). 야영에서 내보낼 용병을 고를 것.
+map_screen.route.way,"샛길을 쓰면 {kind}에 갈 수 있다 (남은 수 {count})."
+map_screen.msg.short_wages,"일당이 골드 {amount} 부족하다. 야영에서 내보낼 용병을 고른다."
 map_screen.msg.nothing,아무 일도 일어나지 않았다.
 map_screen.msg.heretics_pass,이단의 무리는 말없이 길을 비켜 주었다. 노래하는 처녀에게 눈을 내리까는 자도 있었다.
 map_screen.node.deadly,매우 위험: 적의 공격과 HP가 평소 전투보다 강하다.
 map_screen.node.faction,{faction}　{trait}
 map_screen.node.trade,교역품: {goods}
 map_screen.node.unseen,적의 면면은 바로 앞까지 오면 보인다.
-map_screen.node.pay_wages,갈 때 일당을 낸다. 이기면 야영이 된다.
 map_screen.node.event,가는 길에 무슨 일이 일어난다.
 map_screen.node.mark,"{title}: ""{text}"""
 map_screen.node.town,상점에서 사고판다 (야영보다 비싸게 팔린다).
 map_screen.node.old_item,낯선 옛 물건이 1개 진열되어 있는 모양이다.
-map_screen.node.chest_seen,열면 비품을 1개 얻는다. {by}: 내용물은 「{supply}」.
-map_screen.node.chest,열면 비품을 1개 얻는다. 무엇이 나올지는 열기 전까지 모른다.
+map_screen.node.chest_seen,"{by}: 내용물은 「{supply}」."
+map_screen.node.chest,"비품을 1개 얻는다."
 map_screen.node.rest,6개 중 2개를 고른다 (같은 것은 1번).
 map_screen.node.rest_rest,・쉬기: 전원 HP {percent}% 회복
 map_screen.node.rest_train,・단련: 1명에게 전공 ＋{amount}
@@ -448,7 +447,6 @@ map_screen.back_rest,휴식처로 돌아가기
 map_screen.open_camp,야영 열기 (장비・배치・승진・고용)
 map_screen.deck,덱 보기
 map_screen.ledger,장부 보기
-map_screen.msg.tip,행선지에 커서를 올리면 오른쪽에 내용이 나온다. 지도는 위아래로 넘겨 앞까지 볼 수 있다.
 map_screen.purse,소지금
 map_screen.minus_wages,−　일당
 map_screen.wages_next,다음 전투에서 낼 일당
@@ -529,9 +527,10 @@ quest.duel.lost,{name}은(는) 일대일 대결에서 졌다 (HP 1로 돌아왔�
 quest.duel.won,"일대일 대결에서 이겼다 (연승 {wins}／{need}). 상금 골드 {prize}, {name}에게 전공 ＋1."
 quest.duel.prize_title,연승의 포상
 quest.duel.epithet,{plain}은(는) {called}(이)라고 불리게 되었다.
-quest.duel.five,5명을 연달아 이겼다. 명성 ＋{fame}. 포상을 3개 중 1개 고를 수 있다 (마을에서).
+quest.duel.five,{n}명을 연달아 이겼다. 명성 ＋{fame}. 포상을 3개 중 1개 고를 수 있다 (마을에서).
 quest.duel.gottfried,"고트프리트 ""{line}"""
 quest.duel.next,다음 마을에도 일대일 대결 게시물이 붙는다.
+quest.duel.next_here,이 마을에서 이어서 다음 상대에게 도전할 수 있다.
 quest.done,의뢰 「{name}」을(를) 완수했다.
 quest.done_rest,의뢰 「{name}」을(를) 완수했다. 영주의 사자가 남은 돈 {pay}을(를) 가져왔다.
 quest.done_pay,의뢰 「{name}」을(를) 완수했다. 영주의 사자가 약속한 돈 {pay}을(를) 가져왔다.
@@ -657,7 +656,7 @@ run.expense_kinds.momentum,기세를 샀다
 map_screen.shortcut_count,샛길 {count}／{max}
 map_screen.shortcut_node,샛길로 갈 수 있다 (쓰면 남은 수 {left})
 map_screen.shortcut_head,샛길을 쓴다 (현재 {left})
-map_screen.shortcut_body,{place}(으)로 샛길로 나아간다. 선으로 이어져 있지 않아도 갈 수 있다.\n샛길이 1개 줄어든다 ({now} → {after}).
+map_screen.shortcut_body,"{place}(으)로 샛길로 나아간다 (샛길 {now} → {after})."
 map_screen.shortcut_yes,샛길로 나아간다
 map_screen.quest_lost_word,의뢰
 quest.no_road,의뢰 「{name}」: 행선지를 지나쳤다. 벌 없이 사라졌다.
@@ -690,7 +689,7 @@ shortcut.from_background,{name} ({background})
 map_screen.peek,(보기만 하는 중. 누르면 오른쪽 칸에 고정한다)
 map_screen.master_mark,정예가 일품 「{item_name}」을(를) 갖고 있다. 쓰러뜨리면 손에 넣는다
 setup.pick.title,{n}번째 고르기
-setup.pick.note,★1 직업 중 1개. 소질은 계통마다 정해져 있다 (나쁜 소질은 없음)
+setup.pick.note,"★1 직업 중 1개를 고른다."
 setup.pick.line,{line} 계통\n소질 {trait}
 setup.pick.choose,고르기
 setup.pick.change,바꾸기

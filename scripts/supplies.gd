@@ -412,7 +412,7 @@ const SUPPLIES:= {
 		"flavor": "supply.stolen_crown.flavor" },
 	"enemy_head": { "name": "supply.enemy_head.name", "rarity": BOSS, "text": "supply.enemy_head.text", "human_start_weak": 2, "head_price": 500,
 		"flavor": "supply.enemy_head.flavor" },
-	"locked_chest": { "name": "supply.locked_chest.name", "rarity": BOSS, "text": "supply.locked_chest.text", "war_chest_wins": 4, "war_chest_gold": 100,
+	"locked_chest": { "name": "supply.locked_chest.name", "rarity": BOSS, "text": "supply.locked_chest.text", "war_chest_wins": 4, "war_chest_wins_quick": 2, "war_chest_gold": 100,
 		"flavor": "supply.locked_chest.flavor" },
 
 	"war_purse": { "name": "supply.war_purse.name", "rarity": BOSS, "text": "supply.war_purse.text", "purse_price": 10, "purse_step": 10, "purse_uses": 2,
@@ -613,7 +613,7 @@ static func flavor(id: String) -> String:
 
 
 static func text_of(id: String) -> String:
-	var text: String = L.t(SUPPLIES[id]["text"])
+	var text: String = L.t(SUPPLIES[id]["text"], { "wins": chest_wins_needed() } if id == "locked_chest" else {})
 	if SUPPLIES[id].get("party", 0) > 0 and Origins.party_cap(Run.origin) != Run.MAX_PARTY:
 		text = text.replace(L.t("supply.party_cap", { "n": Run.MAX_PARTY }), L.t("supply.party_cap", { "n": Origins.party_cap(Run.origin) }))
 	return text
@@ -942,7 +942,7 @@ static func counts_as_head(enemy, boss_fight: bool) -> bool:
 
 
 static func chest_wins_needed() -> int:
-	return int(SUPPLIES["locked_chest"]["war_chest_wins"])
+	return int(SUPPLIES["locked_chest"]["war_chest_wins_quick" if Run.quick else "war_chest_wins"])
 
 
 

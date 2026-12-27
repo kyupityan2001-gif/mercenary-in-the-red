@@ -1256,7 +1256,7 @@ repair.tip.debt,※ 빚이 된다
 repair.tip.short,골드가 부족해서 줄어든 비율이 큰 용병부터 되는 만큼만 고친다(전부라면 골드 {n}).
 repair.tip.camp_cap,이 야영에서 고칠 수 있는 건 1명당 최대 장갑의 {n}%까지(마을·휴식처라면 가득 찰 때까지).
 repair.tip.unit,{unit}(어느 지도에서나 같다).
-repair.merc.now,현재 {now}／최대 {max}. 전투 뒤에도 줄어든 채로 다음 전투로 넘어간다.
+repair.merc.now,"지금 {now}／최대 {max}. 전투 뒤에도 줄어든 그대로."
 repair.merc.split,"갑옷 「{name}」 {gear}／{gear_max}, 타고난 것 {innate}／{innate_max}(갑옷 몫이 먼저 줄어든다)."
 repair.full,줄어들지 않았다.
 repair.merc.capped,이 야영에서는 여기까지(마을·휴식처라면 가득 채워 고칠 수 있다).
@@ -1303,7 +1303,7 @@ supply.enemy_head.name,적장의 수급
 supply.enemy_head.text,전투 시작에 인간 적 전원에게 약화 2. 마을 가게에서 골드 500에 팔 수 있다
 supply.enemy_head.flavor,"썩기 전에 팔까, 썩어도 내걸까."
 supply.locked_chest.name,자물쇠 걸린 군자금 상자
-supply.locked_chest.text,전투에서 4번 이기면 열린다. 안에는 금 100과 일품 장비·일품 비품(3개 중 1개씩 고른다)
+supply.locked_chest.text,전투에서 {wins}번 이기면 열린다. 안에는 금 100과 일품 장비·일품 비품(3개 중 1개씩 고른다)
 supply.locked_chest.flavor,이길 때마다 녹슨 걸쇠가 조금씩 느슨해진다.
 supply.war_purse.name,적장의 돈주머니
 supply.war_purse.text,"전투 중 골드로 에너지를 1 살 수 있다(1턴에 2번까지). 값은 10부터, 살 때마다 10 오른다(전투마다 10으로 돌아간다)"

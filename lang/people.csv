@@ -352,7 +352,7 @@ epithet.rallier.how,"味方（自分以外）に強化をかける。累計10回
 epithet.strong_arm.name,"剛腕の","the Strong-Arm"
 epithet.strong_arm.how,"1回の攻撃で、30以上のダメージを出す","Deal 30+ damage with a single attack"
 epithet.duel_champion.name,"勝ち抜きの","the Champion"
-epithet.duel_champion.how,"町の一騎打ちで、5人を勝ち抜く","Win 5 Duels in a row in a town"
+epithet.duel_champion.how,"町の一騎打ちで、5人（クイックは 3人）を勝ち抜く","Win 5 Duels (3 in Quick) in a row in a town"
 # ---------- perks.gd ----------
 perk.shield_sense.name,"盾の心得","Shield Sense"
 perk.shield_sense.text,"自分が先頭にいるあいだ、攻撃で受けるダメージ −{n}（1回ごと）","While at the front, damage taken from attacks −{n} (each hit)"

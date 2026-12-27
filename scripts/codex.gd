@@ -359,7 +359,7 @@ func _collect_entries() -> void:
 		quest_total += int(pair[0])
 		quest_lines.append(L.t("codex.quest_line", { "dirty": L.t("codex.dirty_prefix") if Quests.is_dirty(kind) else "", "kind": Quests.kind_name(kind), "taken": int(pair[0]), "done": int(pair[1]) }))
 	quest_lines.append("")
-	quest_lines.append(L.t("codex.duel_best", { "best": int(Records.data.get("duel_best", 0)), "need": Quests.DUEL_WINS }))
+	quest_lines.append(L.t("codex.duel_best", { "best": int(Records.data.get("duel_best", 0)), "need": Quests.duel_wins_needed() }))
 	var quest_rules: PackedStringArray = []
 	for kind in Quests.KINDS:
 		quest_rules.append("%s: %s" % [Quests.kind_name(kind), Quests.rule_text(kind)])

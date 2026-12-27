@@ -166,7 +166,7 @@ const QUICK_TIERS:= { 0: [1, 2, 2, 2, 2, 2], 2: [3, 3, 4, 4, 4, 4] }
 const QUICK_DEPTHS:= { 0: [2, 3, 4, 5, 6, 6], 2: [8, 9, 10, 11, 12, 12] }
 # 段ごとの行き先の出やすさ。町は QUICK_TOWN_ROW の段かその次の段で、どの道でも必ず通る
 const QUICK_WEIGHTS:= {
-	0: [{ FIGHT: 60, SKIRMISH: 40 }, { FIGHT: 25, SKIRMISH: 15, EVENT: 50, CHEST: 10 }, { FIGHT: 35, SKIRMISH: 15, EVENT: 30, ELITE: 20 }, { FIGHT: 38, SKIRMISH: 12, EVENT: 25, ELITE: 25 }, { FIGHT: 22, SKIRMISH: 8, EVENT: 35, CHEST: 20, ELITE: 15 }, { REST: 1 }],
+	0: [{ FIGHT: 50, SKIRMISH: 50 }, { FIGHT: 25, SKIRMISH: 15, EVENT: 50, CHEST: 10 }, { FIGHT: 35, SKIRMISH: 15, EVENT: 30, ELITE: 20 }, { FIGHT: 38, SKIRMISH: 12, EVENT: 25, ELITE: 25 }, { FIGHT: 22, SKIRMISH: 8, EVENT: 35, CHEST: 20, ELITE: 15 }, { REST: 1 }],
 	2: [{ FIGHT: 80, SKIRMISH: 20 }, { FIGHT: 30, SKIRMISH: 10, EVENT: 40, CHEST: 20 }, { FIGHT: 40, SKIRMISH: 10, EVENT: 25, ELITE: 25 }, { FIGHT: 50, EVENT: 25, ELITE: 25 }, { FIGHT: 35, EVENT: 35, ELITE: 30 }, { REST: 1 }],
 }
 const QUICK_TOWN_ROW:= { 0: 2, 2: 3 }
@@ -528,11 +528,11 @@ static func _quick_kind(weights: Dictionary) -> String:
 
 static func _quick_ok(map: Dictionary) -> bool:
 	var rows: Array = map["rows"]
-	# 1枚目の最初の段は、ドクロ1（弱い敵）とドクロ2のどちらも選べる
+	# 1枚目の最初の段は、ドクロ1（弱い敵）が 2つ以上、ドクロ2も 1つ以上ある
 	if int(map["act"]) == 0:
-		for kind in [SKIRMISH, FIGHT]:
-			if not rows[0].any(func(node): return node["kind"] == kind):
-				return false
+		var weak: int = rows[0].filter(func(node): return node["kind"] == SKIRMISH).size()
+		if weak < 2 or weak == rows[0].size():
+			return false
 	var chests:= 0
 	for row in rows.size():
 		var nodes: Array = rows[row]

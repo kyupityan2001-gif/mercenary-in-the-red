@@ -322,7 +322,7 @@ epithet.rearguard.how,在团的最后排，连续 5次在战斗中存活
 epithet.old_hand.name,老兵的
 epithet.old_hand.how,在 8场战斗中存活
 epithet.duel_champion.name,连胜的
-epithet.duel_champion.how,在城镇的一对一中，连胜 5人
+epithet.duel_champion.how,在城镇的一对一中，连胜 5人（快速模式为 3人）
 perk.shield_sense.name,持盾心得
 perk.shield_sense.text,自己在最前期间，受到攻击的伤害 −{n}（每次）
 perk.cut_in.name,突入

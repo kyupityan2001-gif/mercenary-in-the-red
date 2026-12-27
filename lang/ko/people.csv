@@ -323,7 +323,7 @@ epithet.rearguard.how,용병단 맨 뒤에서 5번 연속 전투에서 살아남
 epithet.old_hand.name,백전노장
 epithet.old_hand.how,8번의 전투에서 살아남는다
 epithet.duel_champion.name,연승의
-epithet.duel_champion.how,마을 일기토에서 5명을 연달아 이긴다
+epithet.duel_champion.how,마을 일기토에서 5명(퀵은 3명)을 연달아 이긴다
 perk.shield_sense.name,방패의 소양
 perk.shield_sense.text,자신이 선두에 있는 동안 공격으로 받는 피해 −{n}(1회마다)
 perk.cut_in.name,돌입

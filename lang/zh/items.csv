@@ -1258,7 +1258,7 @@ repair.tip.debt,※ 会变成欠债
 repair.tip.short,金币不足，从减少比例大的佣兵开始，修够钱的部分（全部的话金币 {n}）。
 repair.tip.camp_cap,在这次野营中，每人最多可修到最大护甲的 {n}%（城镇・休息地可修到满）。
 repair.tip.unit,{unit}（所有地图都一样）。
-repair.merc.now,当前 {now}／最大 {max}。战斗后也保持减少的状态带到下场战斗。
+repair.merc.now,"当前 {now}／最大 {max}。战斗后不会恢复。"
 repair.merc.split,铠甲「{name}」{gear}／{gear_max}，天生 {innate}／{innate_max}（铠甲部分先减少）。
 repair.full,没有减少。
 repair.merc.capped,这次野营只能修到这里（城镇・休息地可修到满）。
@@ -1306,7 +1306,7 @@ supply.enemy_head.name,敌将的首级
 supply.enemy_head.text,战斗开始时，人类敌人全员虚弱 2。可在城镇商店以金币 500 卖出
 supply.enemy_head.flavor,趁烂之前卖掉，还是烂了也要高举。
 supply.locked_chest.name,上锁的军资箱
-supply.locked_chest.text,战斗胜利 4次后打开。里面有金 100，以及逸品装备和逸品备品（各从 3件中选 1件）
+supply.locked_chest.text,战斗胜利 {wins}次后打开。里面有金 100，以及逸品装备和逸品备品（各从 3件中选 1件）
 supply.locked_chest.flavor,每赢一次，生锈的扣件就松一点。
 supply.war_purse.name,敌将的钱袋
 supply.war_purse.text,战斗中可用金币购买 1 能量（每回合最多 2次）。价格从 10 起，每买一次涨 10（每场战斗重置为 10）

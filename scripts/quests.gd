@@ -78,6 +78,8 @@ const HOSTAGE_JOIN:= 30
 const DUEL_PRIZES:= [30, 50, 80, 120, 200]
 const DUEL_ACT_PERCENT:= [100, 150, 200]
 const DUEL_WINS:= 5
+# クイックモードは 3回目が決勝。何戦目かごとに、上の表の何戦目の強さ・賞金を使うか
+const QUICK_DUEL_LEVELS:= [1, 2, 4]
 # 町の一騎打ち 1〜5戦目の相手：HP・装甲・連撃の1発・通常・大技・守り（ブロック）
 const DUEL_STATS:= [[38, 28, 4, 8, 14, 6], [75, 65, 8, 15, 28, 12], [170, 160, 17, 34, 64, 25], [270, 250, 27, 54, 100, 40], [400, 380, 40, 80, 150, 60]]
 # 何戦目かの動きの並び
@@ -160,8 +162,17 @@ static func deposit_of(_kind: String, _reward: int) -> int:
 	return 0
 
 
+static func duel_wins_needed() -> int:
+	return QUICK_DUEL_LEVELS.size() if Run.quick else DUEL_WINS
+
+
+# 何戦目かを、強さの表の段に直す
+static func duel_level(round_no: int) -> int:
+	return QUICK_DUEL_LEVELS[clampi(round_no - 1, 0, QUICK_DUEL_LEVELS.size() - 1)] if Run.quick else round_no
+
+
 static func duel_prize(wins_after: int) -> int:
-	return DUEL_PRIZES[clampi(wins_after - 1, 0, DUEL_PRIZES.size() - 1)] * DUEL_ACT_PERCENT[act_index()] / 100
+	return DUEL_PRIZES[clampi(duel_level(wins_after) - 1, 0, DUEL_PRIZES.size() - 1)] * DUEL_ACT_PERCENT[act_index()] / 100
 
 
 static func is_dirty(kind: String) -> bool:
@@ -438,7 +449,7 @@ static func node_of(poster: Dictionary) -> Dictionary:
 static func _duel_poster(used_names: Array) -> Dictionary:
 	var round_no: int = Run.duel_wins + 1
 	var poster:= { "kind": DUEL, "reward": 0, "deposit": 0, "taken": false, "name": kind_name(DUEL), "round": round_no }
-	if round_no >= DUEL_WINS:
+	if round_no >= duel_wins_needed():
 		poster["foe_type"] = fifth_foe()
 		poster["foe_name"] = EnemyTypes.type_name(poster["foe_type"])
 		poster["foe_epithet"] = ""
@@ -677,13 +688,13 @@ static func barrow_roster(tier: int, max_enemies: int) -> Array:
 
 
 static func duel_tier(round_no: int, merc_tier: int) -> int:
-	var row: Array = DUEL_TABLE[clampi(round_no - 1, 0, DUEL_TABLE.size() - 1)]
+	var row: Array = DUEL_TABLE[clampi(duel_level(round_no) - 1, 0, DUEL_TABLE.size() - 1)]
 	return clampi(merc_tier + int(row[0]), 1, Contracts.MAX_TIER)
 
 
 
 static func duel_type(poster: Dictionary, merc_tier: int) -> String:
-	if int(poster.get("round", 1)) >= DUEL_WINS:
+	if int(poster.get("round", 1)) >= duel_wins_needed():
 		return poster.get("foe_type", GOTTFRIED)
 	return MercTypes.LINES[poster.get("line", "盾")][duel_tier(int(poster.get("round", 1)), merc_tier) - 1]
 
@@ -691,7 +702,7 @@ static func duel_type(poster: Dictionary, merc_tier: int) -> String:
 
 static func duel_foe_line(poster: Dictionary, merc_tier: int = 0) -> String:
 	var round_no: int = int(poster.get("round", 1))
-	var job: String = L.t("quest.duel.swordmaster") if round_no >= DUEL_WINS else (EnemyTypes.type_name(duel_type(poster, merc_tier)) if merc_tier > 0 else L.t("quest.duel.line_soldier", { "line": MercTypes.line_name(poster.get("line", "盾")) }))
+	var job: String = L.t("quest.duel.swordmaster") if round_no >= duel_wins_needed() else (EnemyTypes.type_name(duel_type(poster, merc_tier)) if merc_tier > 0 else L.t("quest.duel.line_soldier", { "line": MercTypes.line_name(poster.get("line", "盾")) }))
 	var called: String = MercTypes.shown_name(poster.get("foe_name", "")) if poster.get("foe_epithet", "") == "" else L.t("quest.duel.called", { "epithet": L.shown(poster["foe_epithet"]), "name": MercTypes.shown_name(poster.get("foe_name", "")) })
 	return L.t("quest.duel.foe_line", { "round": round_no, "name": called, "job": job })
 
@@ -709,7 +720,7 @@ static func start_duel(town: Dictionary, index: int, merc: Merc) -> bool:
 	if poster["kind"] != DUEL:
 		return false
 	var round_no: int = int(poster.get("round", 1))
-	var row: Array = DUEL_TABLE[clampi(round_no - 1, 0, DUEL_TABLE.size() - 1)]
+	var row: Array = DUEL_TABLE[clampi(duel_level(round_no) - 1, 0, DUEL_TABLE.size() - 1)]
 	var tier:= duel_tier(round_no, merc.tier)
 	var scale: float = float(row[2]) * (float(row[3]) if merc.tier >= Contracts.MAX_TIER and int(row[0]) > 0 else 1.0)
 	var type_id:= duel_type(poster, merc.tier)
@@ -726,7 +737,7 @@ static func start_duel(town: Dictionary, index: int, merc: Merc) -> bool:
 	Run.duelist = Battle.party.find(merc)
 	Run.contract = { "name": L.t("quest.duel.contract"), "faction": EnemyTypes.TYPES[type_id]["faction"], "encounter": [type_id], "skulls": Contracts.NORMAL,
 		"reward": 0, "merit": 0, "weapons": {}, "drops": {}, "duel": true,
-		"town_duel": { "round": round_no, "tier": tier, "crowns": crowns, "scale": scale, "name": called, "wrath": round_no >= DUEL_WINS, "foe_type": type_id,
+		"town_duel": { "round": round_no, "tier": tier, "crowns": crowns, "scale": scale, "name": called, "wrath": round_no >= duel_wins_needed(), "foe_type": type_id,
 			"town": [town.get("row", -1), town.get("col", -1)], "line": duel_foe_line(poster, merc.tier) } }
 	Run.camp_state = {}
 	Run.place = "battle"
@@ -740,7 +751,7 @@ static func setup_duel_foe(enemy: Enemy, info: Dictionary) -> void:
 	enemy.tier = tier
 	enemy.display_name = str(info.get("name", enemy.display_name))
 	# 町の一騎打ち：何戦目かで決まった強さ（HP・装甲）と、連撃→通常→溜め→大技 の決まった動き
-	var round_no: int = clampi(int(info.get("round", 1)), 1, DUEL_STATS.size())
+	var round_no: int = clampi(duel_level(int(info.get("round", 1))), 1, DUEL_STATS.size())
 	var stats: Array = DUEL_STATS[round_no - 1]
 	enemy.max_hp = int(stats[0])
 	enemy.hp = enemy.max_hp
@@ -782,10 +793,10 @@ static func finish_duel(info: Dictionary, merc: Merc, won: bool) -> PackedString
 	if not merc.undead:
 		merc.merit += 1
 	Records.note_quest(DUEL, true)
-	lines.append(L.t("quest.duel.won", { "wins": Run.duel_wins, "need": DUEL_WINS, "prize": prize, "name": MercTypes.shown_name(merc.display_name) }))
+	lines.append(L.t("quest.duel.won", { "wins": Run.duel_wins, "need": duel_wins_needed(), "prize": prize, "name": MercTypes.shown_name(merc.display_name) }))
 
 	lines.append(L.t("quest.duel.shortcut", { "text": WorldMap.gain_shortcut() }))
-	if Run.duel_wins >= DUEL_WINS:
+	if Run.duel_wins >= duel_wins_needed():
 
 		Run.quest_prizes = duel_prize_offers()
 		Run.quest_prize_title = L.t("quest.duel.prize_title")
@@ -797,7 +808,7 @@ static func finish_duel(info: Dictionary, merc: Merc, won: bool) -> PackedString
 			lines.append_array(Records.note_epithet(DUEL_EPITHET))
 		Run.quest_fame += DUEL_FAME
 		Deeds.note(Deeds.DUEL, merc, str(info.get("name", "")))
-		lines.append(L.t("quest.duel.five", { "fame": DUEL_FAME }))
+		lines.append(L.t("quest.duel.five", { "n": duel_wins_needed(), "fame": DUEL_FAME }))
 
 		if info.get("foe_type", GOTTFRIED) == GOTTFRIED:
 			Records.note_gottfried_beaten()
@@ -807,9 +818,24 @@ static func finish_duel(info: Dictionary, merc: Merc, won: bool) -> PackedString
 		Run.duel_next = false
 	else:
 		Run.duel_next = true
-		lines.append(L.t("quest.duel.next"))
+		if Run.quick and _next_duel_here(info.get("town", [-1, -1])):
+			lines.append(L.t("quest.duel.next_here"))
+		else:
+			lines.append(L.t("quest.duel.next"))
 	return lines
 
+
+
+# クイックモードは町が少ないので、勝てば同じ町ですぐ次の相手に挑める（貼り紙を次の相手に替える）
+static func _next_duel_here(at: Array) -> bool:
+	var town:= WorldMap.node_at(int(at[0]), int(at[1]))
+	var list: Array = town.get("posters", [])
+	for i in list.size():
+		if list[i].get("kind", "") == DUEL:
+			list[i] = _duel_poster(_used_names())
+			town["duel_done"] = false
+			return true
+	return false
 
 
 static func duel_prize_offers() -> Array:
@@ -1789,7 +1815,7 @@ static func poster_where(town: Dictionary, poster: Dictionary) -> String:
 		RAID:
 			where = L.t("quest.poster.next_town")
 		DUEL:
-			return L.t("quest.poster.duel", { "line": duel_foe_line(poster), "wins": int(poster.get("round", 1)) - 1, "need": DUEL_WINS })
+			return L.t("quest.poster.duel", { "line": duel_foe_line(poster), "wins": int(poster.get("round", 1)) - 1, "need": duel_wins_needed() })
 
 	if where != "" and map_spots(poster).any(func(spot): return needs_way(spot)):
 		where += L.t("quest.poster.need_way")
@@ -1847,7 +1873,7 @@ static func badges() -> Array:
 	if Run.wanted_towns > 0:
 		found.append([L.tn("quest.badge.wanted", Run.wanted_towns, { "count": Run.wanted_towns }), L.tn("quest.badge.wanted_tip", Run.wanted_towns, { "count": Run.wanted_towns })])
 	if Run.duel_wins > 0:
-		found.append([L.t("quest.badge.streak", { "wins": Run.duel_wins }), L.t("quest.badge.streak_tip", { "wins": Run.duel_wins, "need": DUEL_WINS, "note": L.t("quest.badge.streak_next") if Run.duel_next else "" })])
+		found.append([L.t("quest.badge.streak", { "wins": Run.duel_wins }), L.t("quest.badge.streak_tip", { "wins": Run.duel_wins, "need": duel_wins_needed(), "note": L.t("quest.badge.streak_next") if Run.duel_next else "" })])
 	return found
 
 
