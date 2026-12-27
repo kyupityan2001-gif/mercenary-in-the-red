@@ -91,11 +91,11 @@ egg.kind.meat,"肉",Meat
 egg.kind.goods,"そのほか",Other
 egg.button.egg,"竜の卵",Dragon Egg
 egg.button.dragon,"子竜",Hatchling
-egg.button.tip,"竜の卵（かえったあとは子竜）の様子を見る。温める・与える・食べさせる","Check on the dragon egg (the hatchling, once hatched). Warm, give, feed"
+egg.button.tip,"竜の卵の様子を見る","Check on the dragon egg"
 egg.panel.title,"竜の卵",Dragon Egg
 egg.panel.warmth,"温もり: {n}／{max}（たまりきると、次の野営でかえる）","Warmth: {n}/{max} (when full, it hatches at the next camp)"
 egg.panel.wounds,"傷: {n}／{max}",Damage: {n}/{max}
-egg.panel.note,勝つと温もり ＋5。2枚目のボスを倒すと、足りなくてもかえる。かえると★2の子竜。★2のあいだに毒を 3つ食べさせると毒の竜、鋼を 3つで鋼の竜、どちらも足りなければ炎の竜になる（★3になるとき）。,"Wins give warmth +5. Defeating the 2nd boss hatches it even if warmth is short. It hatches as a ★2 hatchling. Feed it 3 poisons while ★2 for a Poison Dragon, 3 steels for a Steel Dragon; if neither, a Fire Dragon (on reaching ★3)."
+egg.panel.note,"勝つと温もり ＋5。2枚目のボスを倒すと、必ずかえる。\n★2のあいだに毒を 3つ食べさせると毒の竜、鋼を 3つで鋼の竜、ほかは炎の竜。","Win: Warmth +5. Beating the map 2 boss always hatches it.\nAt ★2, feed 3 poison for a Poison Dragon, 3 steel for a Steel Dragon; otherwise Fire."
 egg.panel.warm,"火を焚いて温める（温もり ＋{n}・HP ＋{heal}。野営ごとに 1回）","Build a fire to warm it (warmth +{n}, HP +{heal}. Once per camp)"
 egg.panel.stone,"火の石を買って与える（金 {gold}・温もり ＋{n}）","Buy a fire stone and give it (gold {gold}, warmth +{n})"
 egg.panel.give,"与える: {name}（{kind}）",Give: {name} ({kind})

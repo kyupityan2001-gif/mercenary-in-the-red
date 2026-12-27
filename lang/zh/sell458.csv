@@ -15,5 +15,5 @@ sell458.info.plain,售价 {price}
 sell458.info.premium,高价收购: 普通售价 {base} 的 1.5倍 → {price}
 sell458.info.camp,野营中为城镇的 6成: {price}（城镇为 {town}）
 sell458.touch_again,再点一次出售
-sell458.hint.camp,野营中为城镇的 6成。改装在「改装」页签出售。
+sell458.hint.camp,"野营售价为城镇的 60%。"
 sell458.hint.merchant,连战的商人按城镇价格收购（没有高价收购）。

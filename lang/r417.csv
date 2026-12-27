@@ -1,13 +1,13 @@
 key,ja,en
 camp.store.smith,"鍛冶屋",Smithy
 camp.smithy_button,"鍛冶屋",Smithy
-camp.store.note.smith_short,"等級のそろった装備を 3つ選ぶ。鍛え直すときは、できる種類を選べる。","Choose 3 pieces of gear of the same grade. When reforging, you can choose the type."
-camp.store.note.smith,"等級のそろった装備 3つを、鍛え直すか合わせる。鍛え直すと同じ等級、合わせると 1つ上の等級になる。鍛え直しの金: 並 {r0}・良品 {r1}・上質 {r2}・名品 {r3}。",Reforge or combine 3 pieces of gear of the same grade. Reforging gives the same grade; combining gives one grade higher. Reforge cost: Common {r0} · Good {r1} · Fine {r2} · Renowned {r3}.
+camp.store.note.smith_short,"等級のそろった装備を 3つ選ぶ。","Pick 3 pieces of the same grade."
+camp.store.note.smith,"等級のそろった装備 3つを、同じ等級か 1つ上の等級に作り直す。金: 並 {r0}・良品 {r1}・上質 {r2}・名品 {r3}。","Remake 3 pieces of one grade into the same grade or one higher. Gold: Common {r0}, Good {r1}, Fine {r2}, Renowned {r3}."
 run.expense_kinds.smith,"鍛冶屋",Smithy
 heir.state.forged,"鍛冶屋で打ち直した",Reforged at the smithy
 smithy.preview,"鍛冶屋: 使える組 {n}",Smithy: {n} usable sets
 smithy.rest_notice,"鍛冶屋が開いている（いらない装備 3つを、別の装備 1つに）",The smithy is open (turn 3 unwanted pieces of gear into 1 other piece)
-smithy.intro,いらない装備を溶かすと地金になる。地金で、新しい装備を打てる（町に1度）。,Melt down unwanted gear into bullion. Use bullion to forge new gear (once per town).
+smithy.intro,"いらない装備を溶かした地金で、新しい装備を打てる（町に1度）。","Melt unwanted gear into bullion to forge new gear (once per Town)."
 smithy.list_head,"材料にできる装備（荷物 {stash}・身に付けている {worn}）",Gear usable as material (stash {stash} · equipped {worn})
 smithy.none,"材料にできる装備が無い。逸品・遺物・専用の物は使えない。","No gear usable as material. Masterpieces, Relics and signature items can't be used."
 smithy.group,"{grade}の{slot}　{n}つ",{grade} {slot}  ×{n}

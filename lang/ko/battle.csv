@@ -31,7 +31,7 @@ battle.msg.poisoned,{join}은(는) 독 피해를 입었다.
 battle.fx.your_turn,내 턴
 battle.log.reshuffle,뽑을 더미를 다시 섞었다({reshuffles}번째. 피로가 늘어난다)
 battle.msg.discarded,{shown_name}을(를) 버렸다.
-battle.msg.pick_keep,턴이 끝날 때 보류할 카드를 고른다(손패를 누른다).
+battle.msg.pick_keep,"보류할 카드를 고른다."
 battle.formation.hand,손패 +{bonus}
 battle.formation.energy,에너지 +{bonus}
 battle.formation.none,이득 없음
@@ -99,9 +99,9 @@ battle.fx.surrendered,{display_name}이(가) 항복했다
 battle.fx.surrender,항복
 battle.surrender.chip,항복
 battle.surrender.sub,HP {hp}/{max_hp}. 무기를 버리고 무릎을 꿇었다. 어떻게 할까?
-battle.surrender.foot,자세한 내용은 커서를 올리면 나온다. 무엇을 골라도 전투는 승리로 끝난다.
+battle.surrender.foot,"무엇을 골라도 전투는 승리로 끝난다."
 battle.surrender.map,지도 보기
-battle.surrender.map_tip,지도 보기(보기만. 닫으면 이 화면으로 돌아온다)
+battle.surrender.map_tip,"지도를 본다"
 battle.surrender.pick,이걸로 한다
 battle.log.surrender_joined,{display_name}이(가) {job_name} ★{tier}(으)로 용병단에 들어왔다(HP {hp}/{max_hp}. 소질: {names}).
 battle.surrender.not_captive,포로로 삼지 않았다
@@ -540,7 +540,7 @@ battle.ui.options,옵션
 battle.ui.stage,{place_text}　{v2}번째 전투
 battle.ui.stage_plain,{v1}번째 전투
 battle.ui.hardship, 난이도 {difficulty}
-battle.ui.detail_tip,카드 상세\n켜져 있는 동안 손패의 카드에 커서를 올리면 수치의 내역이 나온다. Tab 키로도 바꿀 수 있다.
+battle.ui.detail_tip,"손패 수치의 내역을 표시한다 (Tab)"
 battle.ui.log,기록
 battle.ui.log_tip,이 전투에서 일어난 일을 최신순으로 본다(L 키).
 battle.ui.defend_tip,방어(마을 의뢰): 정해진 턴 동안 적의 차례를 버티면 승리. 적을 전부 쓰러뜨려도 승리.
@@ -850,7 +850,7 @@ sounds.music,곡
 sounds.music_note,누르면 재생된다. 닫으면 원래 곡으로 돌아간다.
 sounds.no_track,(없음: 대체 곡)
 log.title,전투 기록
-log.note,최신순. 줄을 누르면 수치의 변화가 열린다. 왼쪽 띠: 파랑=이쪽·빨강=적
+log.note,"최신순. 줄을 누르면 수치의 변화가 나온다."
 log.note.brief,최신순.
 log.close,닫기(L)
 log.empty,아직 아무 일도 일어나지 않았다.
@@ -870,7 +870,7 @@ fx.armor_minus,장갑 -{result}
 fx.blocked,막았다
 victory.gold_value,+{amount}
 victory.gold_tip,{title} 골드 +{amount}
-battle.formation_hint,"사람이 모이면 손도 돈다. 4명 이상이면 뽑는 패가 1장, 5명 이상이면 에너지도 1 늘어난다(턴 시작에 센다)."
+battle.formation_hint,"4명 이상이면 뽑는 패 ＋1, 5명 이상이면 에너지도 ＋1."
 battle.shouts.finisher.0,지금이다
 battle.shouts.finisher.1,받았다
 battle.shouts.finisher.2,거기다
@@ -1010,7 +1010,7 @@ battle.log.crown_hold,{display_name}은(는) 왕관 「{crown}」의 힘으로 �
 battle.msg.crown_hold,{text} {display_name}은(는) HP 1로 버텼다.
 battle.fx.crown_hold,버텼다
 battle.card.war_chest,군자금 상자가 열렸다
-battle.card.war_chest_tip,잠긴 군자금 상자가 4번째 승리로 열렸다. 안에는 금과 일품 장비·일품 비품(다음 야영에서 고른다).
+battle.card.war_chest_tip,"군자금 상자가 열렸다. 안에는 금과 일품 장비·일품 비품 (다음 야영에서 고른다)."
 battle.after.war_chest,자물쇠가 걸린 군자금 상자가 열렸다: 골드 {gold}와(과) 「{item}」.
 battle.msg.pick_baton,지휘봉: 코스트 0으로 만들 패를 누른다.
 battle.msg.baton_unplayable,「{shown_name}」은(는) 쓸 수 없는 카드라서 고를 수 없다.
@@ -1205,4 +1205,4 @@ battle.fx.slam_merc,충돌!
 battle.log.spare_grip_gold,천 감은 손잡이: 금 ＋{n}
 battle.calc.trapped_or_fence,덫·울타리 앞
 battle.after.war_chest_pick,군자금 상자가 열렸다: 금 {gold}. 다음 야영에서 일품 장비와 일품 비품을 1개씩 고른다
-battle.msg.keep_at_end,보류할 카드 1장을 누른다(안 하면 턴 종료를 한 번 더)
+battle.msg.keep_at_end,"보류할 카드를 고른다 (하지 않으려면 한 번 더 턴 종료)"

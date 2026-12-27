@@ -9,7 +9,7 @@ base.to_codex,図鑑で見る,View in Codex
 base.none,まだ無い,None yet
 base.lot,空き地,Empty Lot
 base.lot_of,空き地（{building}）,Empty Lot ({building})
-base.lot_note,杭と縄で区切っただけの土地。条件を満たした挑戦が終わると、ここに建つ。,Land marked off with stakes and rope. Something gets built here when a run that meets the conditions ends.
+base.lot_note,"まだ何も建っていない。","Nothing built here yet."
 base.stage.0,天幕,Tent
 base.stage.1,柵の宿営,Palisade Camp
 base.stage.2,木の砦,Wooden Fort

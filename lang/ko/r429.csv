@@ -132,7 +132,7 @@ wager.detail.short,그보다 전에 끝나면 {rate}.
 wager.detail.keep,가진 명성은 결코 줄지 않는다. 별명 점수에도 걸리지 않는다.
 wager.detail.close,누르면 닫힘
 setup.bet.title,명성을 건다
-setup.bet.note,거는 것은 이번 도전에서 얻는 명성뿐.\n닿지 못해도 목표의 1단계 앞까지 쓰러뜨렸으면 ×1. 그보다 전에 끝나면 ×0.7.
+setup.bet.note,"거는 것은 이번 명성뿐.\n목표의 1단계 앞까지 쓰러뜨리면 ×1, 그보다 전이면 ×0.7."
 setup.bet.revenge,"설욕: 지난 도전은 ""{target}""에 닿지 못했다. 같거나 그보다 위에 걸면 배율 ＋0.2(이번 도전만)."
 setup.bet.none,걸지 않는다
 setup.bet.line,{goal} — 달성하면 {rate}
@@ -140,7 +140,7 @@ setup.bet.with_revenge,(설욕 ＋0.2)
 setup.bet.about,목표에 닿으면 이번에 얻는 명성이 늘어난다
 setup.bet.button_none,명성을 건다(없음)
 setup.named.title,{n}번째를 고른다
-setup.named.note,만난 이름 있는 용병 중 1명. ★1부터 시작한다(전용 힘과 카드는 그대로). 쌍둥이는 고를 수 없다
+setup.named.note,"만난 이름 있는 용병 중 1명. ★1부터 시작한다 (쌍둥이는 불가)."
 setup.named.down,(쓰러져 쉬고 있다)
 setup.named.taken,({n}번째로 골랐다)
 setup.named.short,이름 있는 용병을 앞으로 {n}명 더 만나면 고를 수 있다(마을 주점에 가끔 나타난다)

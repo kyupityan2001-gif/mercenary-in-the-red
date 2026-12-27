@@ -249,7 +249,7 @@ path.en_powder.short,화약통을 붙여 때리고 터뜨린다
 camp.band.merit_tip,전공 {now} / {goal} (모이면 승진·단련 가능)
 camp.band.rename,이름 변경
 map_screen.faction_sentence,{faction}의 적은 {trait}
-camp.band.drag_hint,그림을 드래그하면 대열을 바꿀 수 있다 (오른쪽이 선두)
+camp.band.drag_hint,"드래그로 순서 변경 (오른쪽이 선두)"
 ui2.tavern.after_arrival,"다녀와요, 단장님!"
 ui2.guide.press_here,여기를 눌러 줘
 ui2.guide.press_expedition,여기를 눌러 의뢰를 받자 ▶
@@ -421,9 +421,9 @@ ui2.pay.serpent,큰 뱀 토벌
 ui2.pay.at_final,마지막 보스까지 도달
 ui2.pay.serpent_lost,큰 뱀에 도전함
 ui2.pay.result,주점 수입 +{n}금 ({list})
-ui2.ghost.owner_hidden,상대 용병단은 누가 어떤 패를 쓰고 누구를 노리는지 숨긴다. 쓰는 패의 줄을 읽고 막자
+ui2.ghost.owner_hidden,"상대는 누가 누구를 노리는지 숨긴다."
 ui2.lounge.list_team,용병단을\n서버에 등록
-ui2.lounge.list_tip,"이 용병단을 서버에 등록합니다. 랭킹에 오르고, 다른 단장의 투기장 상대로 나오게 됩니다(베타 버전 한정)"
+ui2.lounge.list_tip,"서버에 등록한다. 랭킹에 오르고 다른 단장의 상대로 나온다 (베타 버전 한정)"
 ui2.lounge.listed,"등록했어! 수입 {n}금으로 랭킹에 오르고,\n다른 단장님들 투기장에도 나오게 될 거야."
 ui2.lounge.listed_done,등록 완료
 ui2.net.error.already_listed,이 용병단은 이미 등록되어 있습니다
@@ -440,7 +440,7 @@ camp.fit.attach_short,달기
 camp.cargo.note_sell,"여기서의 판매가는 마을의 60%"
 camp.cargo.camp_price,야영 가격(마을의 60%)으로 팔기
 battle.intent.winding_n,{n}에서 무너짐
-map_pin.msg.route_peek,거기까지 가는 길을 표시했다. 두 번 연속 누르면 고정
+map_pin.msg.route_peek,"두 번 연속 누르면 고정"
 card.rg_hamstring.name,손을 찌르다
 ui2.tavern.continue_expedition,원정 이어 하기
 ui.options.to_tavern,주점으로 (원정은 나중에 이어서)
@@ -538,7 +538,7 @@ ui.title.discord_note,"감상, 버그 제보 대환영!"
 ui2.room.wip,언젠가 올 전역을 위한 용병들
 ui2.recruit.treat_all,모두에게 술 한턱 (10명)　{n}금
 ui2.recruit.ten_head,10명이 나섰다!
-ui2.recruit.ten_pick,대기소에 넣을 사람을 눌러 고른다 ({n}명 선택／빈자리 {free}명. 빈자리보다 많으면 교체할 사람을 고른다)
+ui2.recruit.ten_pick,"대기소에 넣을 사람을 고른다 ({n}명／빈자리 {free}명)"
 ui2.recruit.ten_mark,넣기
 ui2.recruit.ten_done,고른 {n}명을 대기소에 넣는다 (나머지는 돌아감)
 ui2.recruit.ten_said,"{n}명, 대기소에 들어갔어!"

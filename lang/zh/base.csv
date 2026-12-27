@@ -9,7 +9,7 @@ base.to_codex,在图鉴中查看
 base.none,还没有
 base.lot,空地
 base.lot_of,空地（{building}）
-base.lot_note,只用木桩和绳子圈出来的土地。完成满足条件的挑战后，会在这里建起来。
+base.lot_note,"还什么都没有建。"
 base.stage.0,帐篷
 base.stage.1,栅栏营地
 base.stage.2,木堡

@@ -67,14 +67,14 @@ deck.kind_count,{t} {counts}장
 deck.kind_cards,{t} 카드
 deck.fitted,개조
 deck.fitted_count,개조 {fitted}장
-deck.fitted_tip,개조가 붙은 카드의 장수. 목록에서는 카드 왼쪽 아래에 개조 그림이 나온다.
+deck.fitted_tip,"개조가 붙은 카드의 장수"
 deck.title,용병단의 덱
 deck.count_title,카드 장수
 deck.total,{total}장
 deck.count_tip,용병단 전원의 카드를 섞은 것이 전투의 뽑을 더미가 된다.
 deck.back,돌아가기 ▶
 deck.sort_label,정렬:
-deck.note,커서를 올리면 크게 나온다 (우클릭으로 자세한 설명). 용병이 쓰러지면 그 카드는 사라진다.
+deck.note,"용병이 쓰러지면 그 카드는 사라진다."
 deck.note.brief,용병이 쓰러지면 그 카드는 사라진다.
 deck.copies,{count}장
 deck.kind_heading,{t}　{kind_counts}장
@@ -175,7 +175,7 @@ camp.report.raised,{name}이(가) 해골 용병으로 일어섰다.
 camp.report.trained,{name}을(를) 단련시켰다. 전공 ＋{gained}.
 camp.report.pruned,{name}의 카드에서 「{card}」을(를) 뺐다.
 camp.prune.title,덜어내기: {name} ({job})의 카드에서 1장 빼기
-camp.prune.note,뺀 카드는 영영 돌아오지 않는다. 기술 카드는 뺄 수 없다. 카드는 {min}장보다 적게 할 수 없다.\n카드 {count}장 → {after}장　용병단 덱 {deck}장 → {deck_after}장
+camp.prune.note,"뺀 카드는 돌아오지 않는다. {min}장보다 적게 할 수 없다.\n카드 {count}장 → {after}장　용병단 덱 {deck}장 → {deck_after}장"
 camp.prune.remove,빼기
 camp.prune.one_of,(×{count} 중 1장)
 camp.prune.cannot,뺄 수 없음
@@ -234,10 +234,10 @@ camp.talk.add_word,더하기
 camp.talk.drop_word,없애기
 camp.mend.title,손질: {item} ({who})
 camp.mend.stash,짐
-camp.mend.note,같은 종류 ({kind})의 상질 장비가 된다. 어느 것으로 할지 고른다.{v2}
+camp.mend.note,"같은 종류 ({kind})의 상질 장비가 된다. {v2}"
 camp.mend.worn,착용한 채로 바뀐다.
 camp.mend.pick_title,손질: 장비 고르기
-camp.mend.pick_note,보통이나 양품 장비 1개를 같은 종류의 상질 장비로 바꾼다 (유품・상질보다 위는 고를 수 없다).
+camp.mend.pick_note,"보통이나 양품 장비 1개를 같은 종류의 상질로 바꾼다 (유품은 불가)."
 camp.mend.none,장비가 없다.
 camp.mend.tile_line,{who}・{kind}
 camp.mend.owner,주인: {name}
@@ -249,7 +249,7 @@ camp.fitted_pair,{card}의 {fitting}
 camp.hire.cant_pay,이 용병을 고용하면 일당을 낼 수 없게 된다!
 camp.hire.cost_line,{name} ({job} {stars}) 고용 비용: {cost}
 camp.hire.after_line,고용 후 소지금: {gold}　　다음에 낼 일당: {due}　→　빚 한도 ({limit})까지 빌려도 {short} 부족
-camp.hire.no_wages,일당을 낼 수 없으면 싸우러 갈 수 없다. 낼 수 있을 때까지 누군가를 내보내게 된다.
+camp.hire.no_wages,"일당을 낼 수 있을 때까지 누군가를 내보내게 된다."
 camp.hire.sure,그래도 고용할까?
 camp.hire.yes,"예, 고용한다"
 camp.dismiss.line,{name} ({job} {stars})을(를) 용병단에서 뺀다. 해고하면 되돌릴 수 없다.
@@ -285,7 +285,7 @@ camp.leftover.carry,남은 전공 {amount}은(는) 다음으로 넘긴다.
 camp.leftover.split_rest,남은 전공 {amount}은(는) 받을 수 있는 사람에게 나눈다 (남은 {rest}은(는) 다음으로 넘김).
 camp.leftover.split,남은 전공 {amount}은(는) 받을 수 있는 사람에게 나눈다.
 camp.merit_warn.title,나눠 주지 않은 전공
-camp.merit_warn.text,아직 나눠 주지 않은 전공이 {amount} 있다. 이대로 진행하면 받을 수 있는 사람에게 자동으로 나눈다 (남은 것은 다음으로 넘김).
+camp.merit_warn.text,"아직 나눠 주지 않은 전공이 {amount} 있다. 이대로 진행하면 자동으로 나눈다."
 camp.merit_warn.back,돌아가서 나눠 준다
 camp.merit_warn.go,이대로 진행한다
 camp.to_title,◀ 타이틀로
@@ -307,7 +307,7 @@ camp.tab.party,용병단
 camp.tab.recruit,고용
 camp.wage_total,일당 합계
 camp.wage_total_tip,싸우러 갈 때마다 전원 몫을 낸다.
-camp.recruit.compare_head,현재 용병단 (비교용. 전공・승진・해고는 「용병단」 탭에서)
+camp.recruit.compare_head,"현재 용병단"
 camp.recruit.head,고용 후보 (고용하면 용병단 맨 뒤에 합류한다)
 camp.more_mark,▼ 계속 있음 (휠로 넘기기)
 camp.recruit.after_first,첫 전투 후
@@ -316,30 +316,29 @@ camp.recruit.full,후보 {count}・만원
 camp.recruit.can,후보 {count}・고용 가능
 camp.recruit.poor,후보 {count}・골드 부족
 camp.tab.recruit_note,고용 ({note})
-camp.tab.recruit_tip,고용 후보를 본다. 고용하면 용병단 맨 뒤에 합류한다.
+camp.tab.recruit_tip,"고용 후보를 본다"
 camp.wage.minus,−　일당
 camp.wage.next,다음에 낼 일당
 camp.wage.next_tip,싸우는 곳 (전투・강적・소규모 충돌・보스)으로 갈 때 낸다.\n\n{lines}
 camp.wage.equals_short,＝　부족
 camp.wage.equals_left,＝　남은 돈
 camp.wage.short_arrow,→ {n} 부족
-camp.gear_tip,장비를 바꾼다. 짐 속 장비를 판다 (야영에서는 마을의 60% 가격).
+camp.gear_tip,"장비를 바꾸거나 판다"
 camp.party_title,"{party}　왼쪽이 뒤, 오른쪽이 선두\n{formation}"
 camp.wage_total_full_tip,일당 합계\n싸우러 갈 때마다 전원 몫을 낸다.\n\n{lines}
 camp.recruit.later,첫 전투 후부터 고용할 수 있다.
 camp.recruit.reroll,후보 교체  {cost}
 camp.recruit.free,공짜
 camp.recruit.reroll_tip,누를 때마다 비싸진다 (＋{step}). 다음 야영에서 원래대로 돌아온다.
-camp.hint.no_wages,일당이 골드 {short} 부족하다 (빚 한도 {limit}까지 빌려도). 해고해서 낼 수 있는 인원으로 줄일 때까지 출발할 수 없다.
-camp.hint.pay_repair,다음에 싸우러 갈 때 일당 골드 {due}와 수리비 골드 {repair}를 낸다 (남은 돈 골드 {left}{debt}).
+camp.hint.no_wages,"일당이 골드 {short} 부족하다. 누군가를 해고할 때까지 출발할 수 없다."
+camp.hint.pay_repair,"다음 싸움에서 일당 골드 {due}와(과) 수리 골드 {repair}을(를) 낸다 (남은 골드 {left}{debt})."
 camp.hint.in_debt,. 빚
-camp.hint.pay,다음에 싸우러 갈 때 일당 골드 {due}를 낸다 (남은 돈 골드 {left}{debt}).
+camp.hint.pay,"다음 싸움에서 일당 골드 {due}을(를) 낸다 (남은 골드 {left}{debt})."
 camp.hint.skip_wages,다음 일당은 내지 않아도 된다.
 camp.hint.first_free,첫 전투에서는 일당이 들지 않는다.
-camp.hint.camp_tail,　HP를 회복하는 것은 휴식처에서. 쇼핑은 마을에서.
 camp.hint.promote_warn,"{names}이(가) 승진할 수 있다. 이대로 나아가려면 한 번 더 누른다."
 camp.hint.promote,{names}이(가) 승진할 수 있다.
-camp.hint.hire_warn,{name}을(를) 고용하면 다음에 싸우러 갈 때 일당이 골드 {short} 부족해진다 (낼 수 있을 때까지 누군가를 해고하게 된다). 그래도 고용하려면 한 번 더 누른다.
+camp.hint.hire_warn,"{name}을(를) 고용하면 다음 일당이 골드 {short} 부족하다. 그래도 고용하려면 한 번 더 누른다."
 camp.rest_board_button,휴식처의 패\n{text}
 camp.open_map,지도 열기\n{text}
 camp.open_map.town,마을을 나가 행선지를 고른다
@@ -392,13 +391,13 @@ camp.stat.wage,일당
 camp.stat.wage_tip,싸우러 갈 때마다 낸다. 단계가 오르면 늘어난다.
 camp.stat.cards,카드
 camp.stat.card_count,{count}／{limit}
-camp.stat.cards_tip,용병단 덱에 넣는 카드 장수. 1명 {limit}장까지. 넘을 때는 1장 버린다. 내용은 오른쪽 칸에 나온다.
+camp.stat.cards_tip,"카드 장수. 1명 {limit}장까지."
 camp.technique_line,기술 {card}
 camp.slot_none,{slot} 없음
 camp.slot_none.weapon,무기 없음
 camp.slot_none.armor,갑옷 없음
 camp.armor_worn,\n장갑 {now}/{max} (줄어든 양은 이 갑옷에 남는다)
-camp.slot_empty_tip,{slot} 없음. 누르면 짐 속 {slot2}을(를) 들게 할 수 있다.
+camp.slot_empty_tip,"{slot} 없음"
 camp.stat.merit,전공
 camp.stat.merit_max,{amount} (최고)
 camp.stat.merit_tip,필요한 수만큼 모이면 승진할 수 있다 (★5는 단련). 전투에서 살아남으면 ＋1.
@@ -458,7 +457,7 @@ camp.history.blocked,방어도와 장갑으로 막은 양 합계
 camp.history.duels,일대일 대결 승리 ×{count}
 camp.history.joined,합류: {text}
 camp.fitted_line,{card}에 개조 「{fitting}」: {text}
-camp.cards_title,카드 {count}／{limit}장 (올리면 커진다)
+camp.cards_title,"카드 {count}／{limit}장"
 camp.promotion_wage,일당 {wage} → {wage2}
 camp.promote.max,[color=#{color}]더 이상 승진하지 않는다 (최고 단계).[/color]
 camp.promote.preview,[color=#{color}]▲ 승진하면: {job} {stars}[/color] (전공 {amount} / {needed})
@@ -499,11 +498,11 @@ camp.gear.premium_tip,고가 매입 (이 마을은 {premium}을(를) 1.5배로 �
 camp.gear.camp_price_tip,야영에서는 마을의 60% 가격. 마을에서 팔면 골드 {price} (고가 매입 마을이라면 더 비싸다).
 camp.gear.worn_tip,줄어든 갑옷은 싸진다 ({text}. 하한은 30%).
 camp.gear.town_price,마을이라면 {price}
-camp.gear.shop_note_camp,사는 것은 마을의 「상점」에서.\n파는 것도 마을이 더 비싸다\n(야영은 마을의 60%).
+camp.gear.shop_note_camp,"판매가는 마을의 60%"
 camp.gear.shop_note_town,이 마을의 상점에서\n살 수 있고 비싸게 팔 수 있다.
 camp.gear.open_shop,상점 열기
 camp.gear.armor_value,장갑 {now}/{max}
-camp.gear.slot_empty_tip,{slot} 없음. 짐 속 {slot2}을(를) 고른 뒤 누르면 들게 한다.
+camp.gear.slot_empty_tip,"{slot} 없음"
 camp.gear.fixed,\n전용. 뺄 수 없다.
 camp.gear.click_remove,\n누르면 뺀다.
 camp.heir.sell_title,{name}의 유품 팔기
@@ -511,14 +510,14 @@ camp.heir.sell_item,팔 물건: {item}
 camp.heir.sell_price,판매가: 골드 {price}
 camp.heir.sell_yes,"예, 판다"
 camp.gear.info,{name}　{describe}　판매가 {price}
-camp.gear.pick_slot,「{item}」을(를) 들게 할 칸을 고른다 (한 번 더 누르면 취소).
+camp.gear.pick_slot,"「{item}」을(를) 들게 할 칸을 고른다."
 camp.gear.pick_item,{name}에게 들게 할 {slot}을(를) 짐에서 고른다.
-camp.gear.howto,짐 속 장비를 누른 뒤 들게 할 칸 (무기나 갑옷)을 누른다. 장비에 커서를 올리면 효과가 나온다.
+camp.gear.howto,"짐의 장비를 누른 뒤 들게 할 칸을 누른다."
 camp.choice_log,{step} (★{tier}분): {choice}
 camp.drill.head,{name}　{job}
 camp.drill.nth,단련　{nth}회째 (전공 {amount})
 camp.drill.purpose,{name}: 단련 (★5 이후의 성장. 다음 회는 전공 {amount})
-camp.drill.note,전공 {amount}을(를) 써서 다음 3개 중 1개를 키운다. 다시 고를 수 없다. 필요한 전공은 1회마다 {step}씩 늘어난다.
+camp.drill.note,"전공 {amount}(으)로 1개를 키운다. 다시 고를 수 없다 (다음은 전공 ＋{step})."
 camp.drill.taken,지금까지 {count}회
 camp.drill.pick,{name} 단련
 camp.drill.gain_hp,최대 HP {now} → {after}
@@ -585,23 +584,23 @@ camp.store.shop,상점
 camp.store.buy,사기
 camp.store.sell,팔기
 camp.store.heal,치료
-camp.store.sell_tip,팔기만 하는 물건 {goods}・일회용 물품 {items}. 장비・개조・물건・짐 (교역품)은 이 탭에서 판다.
-camp.store.trade_tip,짐칸 {used}／{capacity}. 교역품은 이 탭에서 사고판다.
+camp.store.sell_tip,"팔기만 하는 물건 {goods}・일회용 물품 {items}"
+camp.store.trade_tip,"짐칸 {used}／{capacity}"
 camp.store.premium,고가 매입: {premium} (판매가 1.5배)
 camp.store.note.heal_short,적자인 동안은 20% 비싸다. 해골이 된 자는 치료할 수 없다.
-camp.store.note.heal,치료는 마을에서만. 잃은 HP 1당 골드 {unit} (지도가 진행될수록 비싸다). 적자인 동안은 20% 비싸다. 해골이 된 자는 치료할 수 없다.
+camp.store.note.heal,"잃은 HP 1당 골드 {unit} (적자인 동안은 20% 비싸다). 해골은 치료할 수 없다."
 camp.store.note.dojo_short,카드 수치는 익힌 용병의 ★로 늘어난다.
-camp.store.note.dojo,배우는 기술은 어느 계통의 용병이든 익힐 수 있다. 1명 {max}장까지 (휴식처에서 덜어내면 다시 배울 수 있다). 카드 수치는 익힌 용병의 ★로 늘어난다.
+camp.store.note.dojo,"어느 계통의 용병이든 익힐 수 있다. 1명 {max}장까지."
 camp.store.note.trade_short,산지에서 싸게 사서 비싸게 사는 마을에서 판다 (실을 수 있는 것은 {capacity}개).
-camp.store.note.trade,교역품은 산지 마을에서 싸게 사서 비싸게 사는 마을에서 판다. 다른 물건도 마을마다 값이 조금 다르다 (±{spread}%). 실을 수 있는 것은 {capacity}개까지. 이전 지도에서 손에 넣은 물건은 다음 지도의 마을이라면 어디서 팔아도 10% 비싸다.
+camp.store.note.trade,"산지에서 싸게 사서 비싸게 사는 마을에서 판다 ({capacity}개까지). 이전 지도의 물건은 어느 마을에서든 10% 비싸게 팔린다."
 camp.store.note.tavern_short,"고용하면 용병단 맨 뒤에 합류한다."
 camp.store.note.tavern_short.brief,얼굴들은 이 마을에 있는 동안 바뀌지 않는다.
 camp.store.note.tavern,"고용하면 용병단 맨 뒤에 합류한다."
-camp.store.note.buy_short,빨간 가격은 사면 빚이 된다. 세일 상품은 40% 할인. 우클릭으로 자세한 설명.
-camp.store.note.buy_short.brief,빨간 가격은 사면 빚이 된다. 세일 상품은 40% 할인.
-camp.store.note.buy,물건에 커서를 올리면 효과가 나온다 (우클릭으로 자세히). 빨간 가격은 사면 빚이 된다. 세일 상품은 40% 할인 (빛나는 테두리와 「원래 N」).
-camp.store.note.sell_short,★는 고가 매입 (1.5배). 야영에서는 마을의 60%.
-camp.store.note.sell,★는 고가 매입 (1.5배). 야영에서도 팔 수 있지만 마을의 60% 가격이 된다.
+camp.store.note.buy_short,"빨간 가격은 사면 빚이 된다."
+camp.store.note.buy_short.brief,"빨간 가격은 사면 빚이 된다."
+camp.store.note.buy,"빨간 가격은 사면 빚이 된다."
+camp.store.note.sell_short,"★은 고가 매입(1.5배)."
+camp.store.note.sell,"★은 고가 매입(1.5배)."
 camp.store.poverty,(청빈의 맹세: 상점에서는 사지 않는다)
 camp.store.grudge,"짐을 빼앗은 이야기가 마을에 닿아 있다. 물건이 {up}% 비싸고, 판매가가 {down}% 싸다."
 camp.store.col.gear,장비 (사면 짐에 들어간다)
@@ -634,7 +633,7 @@ camp.heal.poor,골드가 부족하다
 camp.heal.all,전원을 가득 찰 때까지 {price}
 camp.heal.all_unhurt,전원 상처가 없다
 camp.heal.all_unhurt_done,✓ 전원 상처가 없다
-camp.dojo.head,어느 계통의 용병이든 익힐 수 있는 「배우는 기술」. 이 마을에서 앞으로 {left}회 배울 수 있다 (1명 {max}장까지. 명품은 ★{rare}부터).
+camp.dojo.head,"배우는 기술 (이 마을에서 앞으로 {left}회. 1명 {max}장까지, 명품은 ★{rare}부터)"
 camp.dojo.taught,(배웠다)
 camp.dojo.grade,배우는 기술 ({grade})
 camp.dojo.info,[{grade}] {card}　{text} (수치는 ★1일 때. 익힌 용병의 ★로 늘어난다)
@@ -644,7 +643,7 @@ camp.dojo.title,「{card}」 배우기 ({grade})
 camp.dojo.step1,1. 배울 용병 (왼쪽 카드는 그 용병의 ★ 수치)
 camp.dojo.step2,2. 대가 (누르면 배운다)
 camp.dojo.pay_why,　({why})
-camp.dojo.merc_tip,배우는 기술 {count}／{max}. 누르면 이 용병이 배운다.
+camp.dojo.merc_tip,"배우는 기술 {count}／{max}"
 camp.dojo.merc_count,배우는 기술 {count}／{max}
 camp.dojo.learned,{called}이(가) 「{card}」을(를) 익혔다.
 camp.tavern.customer,주점 손님
@@ -700,7 +699,7 @@ camp.hire.free_fee,고용 (비용 없음)
 camp.hire.full_inline,　용병단 만원
 camp.hire.wage_short_inline,　일당이 {short} 부족
 camp.quests.head,의뢰\n게시물
-camp.quests.head_tip,의뢰 게시물\n가질 수 있는 것은 {hold}개까지 (현상범도 센다). 한 마을에서 받을 수 있는 것도 {town}장까지.\n기한은 이 마을을 떠난 뒤 마을에 {towns}번 도착할 때까지. 조건을 채우면 그 자리에서 보수가 온다. 스스로 그만둬도 벌은 없다.\n더러운 일은 손을 댄 시점에 벌이 붙는다.
+camp.quests.head_tip,"가질 수 있는 것은 {hold}개, 한 마을에서 받을 수 있는 것은 {town}장까지.\n기한은 마을에 {towns}번 도착할 때까지. 그만둬도 벌은 없다 (더러운 일은 예외)."
 camp.quests.none,게시물이 없다
 camp.quests.held,의뢰 {count}／{max}
 camp.quests.held_none,아직 받지 않았다.
@@ -818,8 +817,8 @@ camp.hint.split,.　
 camp.hint.end,.
 camp.gear_button,장비 ({count})
 camp.gear_button_stash,장비 (짐 {count})
-camp.step_note.card,"고른 카드가 {name}의 카드에 1장 더해진다. 카드에 커서로 자세히, 우클릭으로 더 자세히."
-camp.step_note.other,"{text}　커서로 짧은 설명, 「자세히」로 전부."
+camp.step_note.card,"{name}의 카드에 1장 더해진다."
+camp.step_note.other,"{text}"
 camp.fit_short.damage,공격만
 camp.fit_short.block,방어도만
 camp.fit_short.ranged,원거리만
@@ -851,9 +850,9 @@ camp.pilfer.confirm_line,수배된다: 다음 {towns}개 마을은 들어갈 때
 camp.pilfer.confirm_yes,슬쩍하기
 camp.pilfer.confirm_no,그만두기
 camp.crown.title,빼앗은 왕관
-camp.crown.note,왕관을 1개 골라 용병단 1명에게 씌운다. 쓴 용병은 이번 도전 동안 왕관의 힘을 가진다 (쓰러지면 잃는다).
+camp.crown.note,"왕관을 1개 골라 용병단 1명에게 씌운다 (쓰러지면 잃는다)."
 camp.crown.pick_crown,① 왕관 고르기
-camp.crown.pick_merc,② 씌울 용병 고르기 (★로 수치가 정해지는 왕관은 용병에게 커서를 올리면 그 수치가 나온다)
+camp.crown.pick_merc,"② 씌울 용병을 고른다"
 camp.crown.merc,{name} ({job} ★{tier})
 camp.crown.later,나중에 고른다
 camp.crown.wear,왕관 「{crown}」 씌우기
@@ -872,7 +871,7 @@ camp.change.button,전직 (길 바꾸기)
 camp.change.button_done,전직: 이 마을에서는 끝났다
 camp.change.button_tip,★2 이상 용병의 길을 같은 계통의 다른 길로 바꾼다 (다른 계통으로는 바꿀 수 없다). 승진으로 고른 카드・기술・특성은 빠지고 다시 고른다.\n가격: 골드 {path}×★. 한 마을에서 {n}명까지.
 camp.change.title,전직
-camp.change.note,★는 그대로. 승진으로 고른 것은 빠지고 ★2 카드부터 다시 고른다. 이 마을에서 {n}명까지.
+camp.change.note,"★은 그대로. ★2 카드부터 다시 고른다. 이 마을에서 {n}명까지."
 camp.change.note_tip,같은 계통 안에서 길을 바꾼다 (다른 계통으로는 바꿀 수 없다).\n그대로 남는 것: 소질・경력・성격・별명・전공・단련・배우는 기술・장비・이름 있는 용병의 힘.\n빠지는 것: 승진으로 고른 카드・기술・특성과 거기 붙어 있던 개조.\n현재 HP는 비율 그대로.
 camp.change.step1,1. 전직할 용병
 camp.change.step2,2. 되고 싶은 길 (같은 계통의 길. 누르면 빠지는 것을 확인한다)
@@ -886,7 +885,7 @@ camp.change.confirm_lose,빠지는 것: {list}
 camp.change.confirm_lose_none,빠지는 것: 없음
 camp.change.confirm_base,★1의 3장도 {line} 계통의 것으로 바뀐다.
 camp.change.confirm_fittings,개조 {n}개를 잃는다: {list}
-camp.change.confirm_redo,이후 ★2부터 현재 ★까지 다시 고른다 (고를 때까지 출발할 수 없다).
+camp.change.confirm_redo,"이후 ★2부터 현재 ★까지 다시 고른다."
 camp.change.confirm_price,지불: 골드 {n}
 camp.change.confirm_yes,전직한다
 camp.change.tech_word,기술 「{name}」
@@ -902,10 +901,10 @@ camp.fit_short.multi,연격만
 camp.fit_short.x,X만
 camp.fit_short.exhaust,소멸만
 deck.focus_mark,(현재 고른 용병)
-deck.choice_tip,현재 덱 목록을 연다 (닫으면 이 화면으로 돌아온다)
+deck.choice_tip,"지금의 덱을 본다"
 camp.sell.pouch_head,도구 주머니 ({count}／{limit})
 camp.more_on_hover,　… (나머지는 커서로)
-camp.pick.final,반드시 1개를 고른다 (후보를 본 뒤에는 되돌릴 수 없다).
+camp.pick.final,"반드시 1개를 고른다."
 camp.hint.join, 
 camp.note.wanted_prefix,고가 
 camp.note.later_prefix,이전 

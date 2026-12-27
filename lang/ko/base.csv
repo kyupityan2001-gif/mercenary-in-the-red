@@ -9,7 +9,7 @@ base.to_codex,도감에서 보기
 base.none,아직 없다
 base.lot,빈터
 base.lot_of,빈터({building})
-base.lot_note,말뚝과 밧줄로 구획만 해 둔 땅. 조건을 채운 도전이 끝나면 여기에 세워진다.
+base.lot_note,"아직 아무것도 세워지지 않았다."
 base.stage.0,천막
 base.stage.1,울타리 진영
 base.stage.2,나무 요새

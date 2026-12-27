@@ -32,7 +32,7 @@ battle.msg.poisoned,{join}受到了中毒伤害。
 battle.fx.your_turn,我方回合
 battle.log.reshuffle,重新洗混了牌库（第{reshuffles}次。疲劳增加）
 battle.msg.discarded,丢弃了{shown_name}。
-battle.msg.pick_keep,选择在回合结束时保留的卡牌（点击手牌）。
+battle.msg.pick_keep,"选择要保留的牌。"
 battle.formation.hand,手牌 ＋{bonus}
 battle.formation.energy,能量 ＋{bonus}
 battle.sep.dot,・
@@ -103,9 +103,9 @@ battle.fx.surrendered,{display_name}投降了
 battle.fx.surrender,投降
 battle.surrender.chip,投降
 battle.surrender.sub,HP {hp}／{max_hp}。扔下武器，跪倒在地。怎么办？
-battle.surrender.foot,详细内容在光标悬停时显示。无论选哪个，战斗都以胜利结束。
+battle.surrender.foot,"无论选哪个，战斗都以胜利结束。"
 battle.surrender.map,查看地图
-battle.surrender.map_tip,查看地图（仅查看。关闭后回到此画面）
+battle.surrender.map_tip,"查看地图"
 battle.surrender.pick,就这个
 battle.log.surrender_joined,{display_name}以{job_name} ★{tier} 的身份加入了佣兵团（HP {hp}／{max_hp}。素质: {names}）。
 battle.surrender.not_captive,没有收为俘虏
@@ -536,7 +536,7 @@ battle.ui.stage,{place_text}　第 {v2}战
 battle.ui.stage_plain,第 {v1}战
 battle.ui.duel_prefix,单挑　
 battle.ui.hardship, 难{difficulty}
-battle.ui.detail_tip,卡牌详情\n开启期间，光标悬停在手牌上会显示数字明细。也可用 Tab 键切换。
+battle.ui.detail_tip,"显示手牌数字的明细（Tab）"
 battle.ui.log,记录
 battle.ui.log_tip,按从新到旧查看本场战斗发生的事（L 键）。
 battle.ui.defend_tip,防卫（城镇委托）: 撑过规定回合数的敌方行动即获胜。击倒全部敌人也算获胜。
@@ -850,7 +850,7 @@ sounds.music,曲目
 sounds.music_note,点击播放。关闭后恢复原来的曲子。
 sounds.no_track,（无: 替代曲目）
 log.title,战斗记录
-log.note,从新到旧。点击一行可展开数值变化。左侧色带: 蓝＝我方・红＝敌人
+log.note,"从新到旧。点击一行查看数值变化。"
 log.note.brief,从新到旧。
 log.close,关闭（L）
 log.empty,还什么都没发生。
@@ -870,7 +870,7 @@ fx.armor_minus,护甲 -{result}
 fx.blocked,挡住了
 victory.gold_value,＋{amount}
 victory.gold_tip,{title} 金币 ＋{amount}
-battle.formation_hint,人手齐了，手也转得开。4人以上多抽 1张牌，5人以上能量也多 1点（在回合开始时计算）。
+battle.formation_hint,"4人以上多抽 1张牌，5人以上能量再 ＋1。"
 battle.shouts.finisher.0,就是现在
 battle.shouts.finisher.1,拿下了
 battle.shouts.finisher.2,就是那里
@@ -1010,7 +1010,7 @@ battle.log.crown_hold,{display_name}凭冠「{crown}」之力撑住了（HP 1）
 battle.msg.crown_hold,{text} {display_name}以 HP 1 撑住了。
 battle.fx.crown_hold,撑住了
 battle.card.war_chest,军资箱打开了
-battle.card.war_chest_tip,上锁的军资箱在第4次胜利时打开了。里面有金，以及逸品装备・逸品备品（在下一个营地选择）。
+battle.card.war_chest_tip,"军资箱打开了。里面有金币，以及逸品装备・逸品备品（下次野营时选择）。"
 battle.after.war_chest,上了锁的军资箱打开了: 金币 {gold} 和「{item}」。
 battle.msg.pick_baton,指挥: 点击要变为费用 0 的牌。
 battle.msg.baton_unplayable,「{shown_name}」是无法使用的卡牌，不能选。
@@ -1205,4 +1205,4 @@ battle.fx.slam_merc,相撞！
 battle.log.spare_grip_gold,缠布握柄：金 ＋{n}
 battle.calc.trapped_or_fence,陷阱·栅栏前
 battle.after.war_chest_pick,军资箱打开了：金 {gold}。在下一个营地，各选 1件逸品装备和逸品备品
-battle.msg.keep_at_end,点击 1张要保留的卡（不保留就再按一次回合结束）
+battle.msg.keep_at_end,"选择要保留的牌（不保留请再按一次结束回合）"

@@ -1,6 +1,6 @@
 key,ja,en
 endless.button,果てなき連戦へ,Endless Gauntlet
-endless.button_tip,今の団・持ち札・装備・仕込み・道具袋・金のまま、戦闘だけの連戦に挑む。敵は物を落とさず、勝つたびに少しの金。5戦ごとに商人が来る。全滅するか、あきらめるまで続く。蛇を討った記録は、もう残してある。難しさの決まりは効かない。,"Take on battle after battle with your current company, deck, gear, fittings, pouch, and gold. It lasts until you are wiped out or give up. Your victory over the serpent is already recorded. Hardship rules do not apply."
+endless.button_tip,"今の団のまま、戦闘だけの連戦に挑む。敵は物を落とさず、5戦ごとに商人が来る。\nクリアの記録は、もう残してある。","Fight on and on with your company as it is. Foes drop nothing; a merchant comes every 5 fights.\nYour clear is already recorded."
 endless.contract,果てなき連戦 {n}戦目,Endless Gauntlet - Battle {n}
 endless.title,果てなき連戦 {n}戦目（連勝 {wins}）,Gauntlet #{n} ({wins} wins)
 endless.camp_heading,{title}　野営,{title} - Camp
@@ -34,4 +34,4 @@ endless.record_new,果てなき連戦の最高連勝（難しさ {level}）: {wi
 endless.records.head,果てなき連戦の最高連勝,Endless Gauntlet Best Streaks
 endless.records.line,難しさ {level}: 連勝 {wins}（{origin}・{date}）　{team},Hardship {level}: {wins} wins ({origin} - {date})  {team}
 endless.records.member,{name}（{path}{stars}）,{name} ({path} {stars})
-endless.no_hardship,果てなき連戦では、難しさの決まり（難しさ {level} までに足された物）はどれも効かない。日当は増えず、敵の強さは連戦の段階だけで決まる。,"In the Endless Gauntlet, none of the hardship rules (those added up to Hardship {level}) apply. Wages are not raised, and enemy strength depends only on how far you are into the Gauntlet."
+endless.no_hardship,"果てなき連戦では、難しさの決まりは効かない。","Hardship rules don't apply in the endless fights."

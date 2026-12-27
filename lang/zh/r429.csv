@@ -131,7 +131,7 @@ wager.detail.short,在那之前结束的话为 {rate}。
 wager.detail.keep,持有的名声绝不会减少。也不作用于称号的点数。
 wager.detail.close,按下关闭
 setup.bet.title,赌名声
-setup.bet.note,赌的只是本次挑战获得的名声。\n即使未达到，只要打倒到目标的前 1个就是 ×1。在那之前结束的话为 ×0.7。
+setup.bet.note,"赌的只是本次的名声。\n打倒到目标的前 1个为 ×1，更早结束为 ×0.7。"
 setup.bet.revenge,雪耻: 上次挑战未达到「{target}」。赌同等或更高的话，倍率 ＋0.2（仅限本次挑战）。
 setup.bet.none,不赌
 setup.bet.line,{goal} — 达到则 {rate}
@@ -139,7 +139,7 @@ setup.bet.with_revenge,（雪耻 ＋0.2）
 setup.bet.about,达到目标的话，本次获得的名声增加
 setup.bet.button_none,赌名声（无）
 setup.named.title,选择第{n}人
-setup.named.note,从遇到的知名佣兵中选 1人。从 ★1 开始（专用的力量和卡牌保持不变）。不能选双子
+setup.named.note,"从遇到的知名佣兵中选 1人。从 ★1 开始（双子不可）。"
 setup.named.down,（倒下休养中）
 setup.named.taken,（已选为第{n}人）
 setup.named.short,再遇到 {n}名知名佣兵即可选择（城镇酒馆中偶尔出现）

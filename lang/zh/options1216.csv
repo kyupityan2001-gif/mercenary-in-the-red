@@ -249,7 +249,7 @@ path.en_powder.short,绑上火药桶痛击，再引爆
 camp.band.merit_tip,战功 {now} / {goal}（攒够可晋升·锻炼）
 camp.band.rename,改名
 map_screen.faction_sentence,{faction}的敌人：{trait}
-camp.band.drag_hint,拖动头像可调整队列（右边是最前）
+camp.band.drag_hint,"拖动调整站位（右侧为排头）"
 ui2.tavern.after_arrival,路上小心，团长！
 ui2.guide.press_here,点这里哦
 ui2.guide.press_expedition,点这里接委托 ▶
@@ -421,9 +421,9 @@ ui2.pay.serpent,讨伐大蛇
 ui2.pay.at_final,抵达最终头目
 ui2.pay.serpent_lost,挑战了大蛇
 ui2.pay.result,酒馆收入 +{n}金（{list}）
-ui2.ghost.owner_hidden,对方佣兵团隐藏了谁出哪张牌、瞄准谁。看出牌顺序来防守吧
+ui2.ghost.owner_hidden,"对方隐藏了谁瞄准谁。"
 ui2.lounge.list_team,将佣兵团\n登记到服务器
-ui2.lounge.list_tip,将此佣兵团登记到服务器。会登上排行榜，并成为其他团长竞技场的对手（仅限测试版）
+ui2.lounge.list_tip,"登记到服务器。会登上排行榜，并成为其他团长的对手（仅限测试版）"
 ui2.lounge.listed,登记好啦！以收入{n}金登上排行榜，\n也会出现在其他团长的竞技场里哦。
 ui2.lounge.listed_done,已登记
 ui2.net.error.already_listed,此佣兵团已经登记过了
@@ -440,7 +440,7 @@ camp.fit.attach_short,装上
 camp.cargo.note_sell,"此处售价为城镇的60%"
 camp.cargo.camp_price,以野营价（城镇的60%）出售
 battle.intent.winding_n,{n}时崩溃
-map_pin.msg.route_peek,已点亮前往该处的路线。连按两次可钉选
+map_pin.msg.route_peek,"连按两次可钉选"
 card.rg_hamstring.name,刺手
 ui2.tavern.continue_expedition,继续远征
 ui.options.to_tavern,前往酒馆（远征稍后继续）
@@ -538,7 +538,7 @@ ui.title.discord_note,欢迎反馈与报告Bug！
 ui2.room.wip,为终将到来的战役而备的佣兵们
 ui2.recruit.treat_all,请所有人喝酒（10人）　{n}金
 ui2.recruit.ten_head,有10人报上名来！
-ui2.recruit.ten_pick,点击选择进入候命所的人（已选{n}人／空位{free}人。超过空位时，选择要替换的人）
+ui2.recruit.ten_pick,"选择进入候命所的人（{n}人／空位{free}人）"
 ui2.recruit.ten_mark,入所
 ui2.recruit.ten_done,让选中的{n}人进入候命所（其他人离开）
 ui2.recruit.ten_said,{n}个人进候命所啦！

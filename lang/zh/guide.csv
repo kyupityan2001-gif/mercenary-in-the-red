@@ -442,9 +442,9 @@ guide.help.records.1.2,在最终画面，用 ← → 切换标签，用 PageUp�
 guide.click_close,点击关闭
 guide.codex_summary,老手的指导（{no}）
 guide.codex_quote,「{plain}」
-guide.codex_unmet,还没遇到。在挑战中遇到那个场面时，老手会告诉你。
+guide.codex_unmet,"还没遇到。"
 guide.list_title,玩法（老手的指导）
-guide.list_note,在挑战中老手教过的东西，会积累在这里。还没遇到的，只能看到标题。操作可从任何画面右上角的「？」查看。
+guide.list_note,"老手教过的东西会积累在这里。"
 guide.list_battle,战斗
 guide.list_outside,战斗之外
 guide.close,关闭

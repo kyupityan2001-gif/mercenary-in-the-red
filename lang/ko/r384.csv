@@ -9,10 +9,10 @@ camp.step_noun.technique,기술
 camp.step_noun.perk,특성
 camp.tier_and, 와(과) 
 camp.fit_new_mark,　새 {n}
-camp.fit_new_tip,새로 얻은 개조가 {n}개 있다. 개조 탭을 열면 표시가 사라진다.
+camp.fit_new_tip,"새 개조가 {n}개 있다."
 camp.fit.new_row,새
 camp.pack_button,짐({counts})
-camp.pack_tip,팔기만 하는 물건 {goods}　적재물 {used}／{capacity}　소모품 {items}\n누르면 짐 탭이 열린다. 마을 가게에서 파는 쪽이 비싸다.
+camp.pack_tip,"팔기만 하는 물건 {goods}　적재물 {used}／{capacity}　소모품 {items}"
 camp.pack.items,소모품 {count}
 camp.pack.title,짐
 camp.pack_tab,짐({count})

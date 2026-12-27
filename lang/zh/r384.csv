@@ -9,10 +9,10 @@ camp.step_noun.technique,技巧
 camp.step_noun.perk,特性
 camp.tier_and, 和 
 camp.fit_new_mark,　新 {n}
-camp.fit_new_tip,有 {n}个新获得的改装。打开改装页签，标记就会消失。
+camp.fit_new_tip,"有 {n}个新改装。"
 camp.fit.new_row,新
 camp.pack_button,行李（{counts}）
-camp.pack_tip,只能卖的物品 {goods}　货物 {used}／{capacity}　消耗品 {items}\n按下打开行李页签。在城镇店里卖更贵。
+camp.pack_tip,"只能卖的货物 {goods}　货物 {used}／{capacity}　消耗品 {items}"
 camp.pack.items,消耗品 {count}
 camp.pack.title,行李
 camp.pack_tab,行李（{count}）

@@ -255,7 +255,7 @@ records.cause.prev_origin,하나 전의 출신으로 도전을 1회 마쳤다
 records.notice.line,새로운 병종을 고용할 수 있게 되었다: 「{line}」 ({how})
 records.cause.four_text,네 가지 재앙을 물리쳤다.
 records.cause.four,네 가지 재앙을 물리쳤다
-records.notice.vows,맹세를 세울 수 있게 되었다 (도전 준비에서 자신에게 제약을 걸고 도전할 수 있다. 끝까지 지키면 훈장)
+records.notice.vows,"맹세를 세울 수 있게 되었다 (도전 준비에서 고를 수 있다)"
 records.cause.first_clear,처음으로 클리어했다
 records.unknown,???
 records.notice.hidden_origin,어딘가에서 다른 용병단이 이름을 걸었다: 「{name}」 (도전 준비에서 고를 수 있다)
@@ -279,10 +279,10 @@ records.fame.helps,도움 {count}개 (−{percent}%)
 records.fame.epithets,별명 ({list})
 records.cause.fame,명성 Lv {level}
 records.notice.fame,명성이 올랐다. 나돌게 되었다: {what}
-records.unlocks.world,■ 세계의 확장　{world} / {last} (첫 중간 보스를 쓰러뜨린 도전이 끝날 때마다 1개 넓어진다)
-records.unlocks.relics,■ 명품　{have} / {all} (첫 중간 보스를 쓰러뜨린 도전이 끝날 때마다 1개 나돈다)
+records.unlocks.world,"■ 세계의 확장　{world} / {last} (첫 중간 보스를 쓰러뜨린 도전마다 1개)"
+records.unlocks.relics,"■ 명품　{have} / {all} (첫 중간 보스를 쓰러뜨린 도전마다 1개)"
 records.unlocks.difficulty,■ 난이도　{level}까지 고를 수 있다 (클리어하면 다음 단계가 열린다)
-records.unlocks.fame,■ 명성　Lv.{level} / {levels} (도전이 끝날 때마다 나아간 곳까지의 점수가 들어온다. 이기든 지든 쌓인다)
+records.unlocks.fame,"■ 명성　Lv.{level} / {levels} (도전이 끝날 때마다 쌓인다)"
 records.unlocks.fame_next,　다음 Lv까지 앞으로 {left}점 →　{what}
 records.unlocks.fame_level,　{mark} Lv.{level}: {what}
 records.mark.locked,・
@@ -290,7 +290,7 @@ records.unlocks.lines,■ 새로운 병종 ({how})
 records.unlocks.line,　{mark} {line}
 records.unlocks.medal_supplies,■ 훈장으로 나도는 비품
 records.unlocks.medal_supply,　{mark} 훈장 「{medal}」 ({text}) → 비품 「{supply}」
-records.unlocks.path_cards,■ 길의 카드 (처음에는 {count}장. 그 길의 용병을 ★5까지 키울 때마다 1장씩 늘어난다)
+records.unlocks.path_cards,"■ 길의 카드 (그 길의 용병을 ★5까지 키우면 1장 늘어난다)"
 records.unlocks.path_card,　{path}　{have} / {all}장
 records.goal.medal_close,훈장 「{name}」까지 조금 남았다 ({text}: {now} / {need})
 records.goal.fame,명성: 다음 Lv까지 앞으로 {left}점 (열리는 것은 {what})
@@ -499,8 +499,8 @@ codex.minions,　졸개: {list}
 codex.progress,도감 {percent}% ({parts})
 codex.progress_head,도감 {percent}%
 codex.unknown,???
-codex.unseen,{group}\n아직 보지 못했다. 도전 중에 만나면 여기에 실린다.
-codex.unmet_notable,{group}\n아직 만나지 못했다. 마을 주점에서 만나면 여기에 실린다.\n단서: {hint}
+codex.unseen,"{group}\n아직 보지 못했다."
+codex.unmet_notable,"{group}\n아직 만나지 못했다.\n단서: {hint}"
 codex.locked,{group}\n아직 나돌지 않았다. 여는 법: {how}
 codex.raised_mark,　◎ ★5까지 키웠다
 codex.grade_suffix,　({grade})
@@ -541,7 +541,7 @@ codex.tech_cards,기술 (★3에서 3개가 나오고 1개를 고른다. 승진�
 codex.card_locked,이 길의 용병을 ★5까지 키우면 1장 열린다.
 codex.card_tip,{name} (비용 {cost})\n{text}{extra}
 codex.opened,열린 것
-codex.opened_summary,지금까지 열린 것 {count}{new}. 새로운 순.\n누르면 그것의 도감으로.
+codex.opened_summary,"지금까지 열린 것 {count}{new}"
 codex.opened_new,(새로운 것 {count})
 codex.opened_before,전부터 열려 있던 것
 codex.opened_none,"아직 없다."
@@ -605,7 +605,7 @@ records_screen.row.helps,　도움 있음
 records_screen.row.where,{place}까지
 records_screen.row.battles,{battle}번째 전투까지
 records_screen.row.people,생존 {alive}명・전사 {dead}명
-records_screen.row.tip,누르면 이 도전의 마지막 화면을 자세히 볼 수 있다.
+records_screen.row.tip,"자세히 본다"
 records_screen.date,{year}년 {month}월 {day}일
 records_screen.history_hint,"줄을 누르면 그 도전의 마지막 화면이 열린다."
 records_screen.history_hint.brief,새로운 순.
@@ -656,7 +656,7 @@ records_screen.head.fame_unlocks,명성 Lv로 열리는 것
 records_screen.head.path_cards,길의 카드
 records_screen.medal_tip,훈장 「{medal}」: {text}
 records_screen.grid_head_short,출신 × 재앙　{have} / {all}
-records_screen.grid_tip,칸은 클리어한 최고 난이도. 커서를 올리면 마지막으로 클리어한 용병단의 면면.
+records_screen.grid_tip,"칸은 클리어한 최고 난이도."
 records_screen.head.paths,길
 records_screen.renown_points,명성 {fame} / {cap}
 records_screen.chapter.first,첫 페이지

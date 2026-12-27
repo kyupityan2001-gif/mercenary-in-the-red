@@ -256,7 +256,7 @@ records.cause.prev_origin,以前一个出身完成了 1次挑战
 records.notice.line,可以雇用新兵种了: 「{line}」（{how}）
 records.cause.four_text,击退了四大灾厄。
 records.cause.four,击退了四大灾厄
-records.notice.vows,可以立誓约了（在挑战准备时，可以给自己加上限制挑战。坚守到底可获得勋章）
+records.notice.vows,"可以立誓约了（在挑战准备时选择）"
 records.cause.first_clear,首次通关
 records.unknown,？？？
 records.notice.hidden_origin,在某处，另一个团报上了名号: 「{name}」（在挑战准备中选择）
@@ -280,10 +280,10 @@ records.fame.helps,援助 {count} 个（−{percent}%）
 records.fame.epithets,称号（{list}）
 records.cause.fame,名声 Lv {level}
 records.notice.fame,名声提升了。开始流通: {what}
-records.unlocks.world,■ 世界的扩展　{world} / {last}（每完成一次打倒第一个中首领的挑战，扩展 1个）
-records.unlocks.relics,■ 名品　{have} / {all}（每完成一次打倒第一个中首领的挑战，流通 1个）
+records.unlocks.world,"■ 世界的扩展　{world} / {last}（每次打倒第一个中首领的挑战 1个）"
+records.unlocks.relics,"■ 名品　{have} / {all}（每次打倒第一个中首领的挑战 1个）"
 records.unlocks.difficulty,■ 难度　可选到 {level}（通关后，开放下一阶段）
-records.unlocks.fame,■ 名声　Lv.{level} / {levels}（每次挑战结束，获得到达位置为止的点数。无论胜负都会积累）
+records.unlocks.fame,"■ 名声　Lv.{level} / {levels}（每次挑战结束都会积累）"
 records.unlocks.fame_next,　距下一个 Lv 还差 {left}点 →　{what}
 records.unlocks.fame_level,　{mark} Lv.{level}: {what}
 records.mark.locked,・
@@ -291,7 +291,7 @@ records.unlocks.lines,■ 新兵种（{how}）
 records.unlocks.line,　{mark} {line}
 records.unlocks.medal_supplies,■ 因勋章流通的备品
 records.unlocks.medal_supply,　{mark} 勋章「{medal}」（{text}）→ 备品「{supply}」
-records.unlocks.path_cards,■ 道路卡牌（最初 {count}张。每把该道路的佣兵培养到 ★5，增加 1张）
+records.unlocks.path_cards,"■ 道路卡牌（把该道路的佣兵培养到 ★5 就增加 1张）"
 records.unlocks.path_card,　{path}　{have} / {all}张
 records.goal.medal_close,距勋章「{name}」只差一点（{text}: {now} / {need}）
 records.goal.fame,名声: 距下一个 Lv 还差 {left}点（开放{what}）
@@ -504,8 +504,8 @@ codex.minions,　手下: {list}
 codex.progress,图鉴 {percent}%（{parts}）
 codex.progress_head,图鉴 {percent}%
 codex.unknown,？？？
-codex.unseen,{group}\n还没见过。在挑战中遇到后，会记录在这里。
-codex.unmet_notable,{group}\n还没遇到。在城镇酒馆遇到后，会记录在这里。\n线索: {hint}
+codex.unseen,"{group}\n还没见过。"
+codex.unmet_notable,"{group}\n还没遇到。\n线索: {hint}"
 codex.locked,{group}\n还没开始流通。开放方式: {how}
 codex.raised_mark,　◎ 已培养到 ★5
 codex.grade_suffix,　（{grade}）
@@ -546,7 +546,7 @@ codex.tech_cards,技巧（★3 时排出 3种，选 1种。每次晋升都会成
 codex.card_locked,把该道路的佣兵培养到 ★5 后，开放 1张。
 codex.card_tip,{name}（费用 {cost}）\n{text}{extra}
 codex.opened,开放物
-codex.opened_summary,至今开放的东西 {count}{new}。由新到旧。\n点击后，前往该物的图鉴。
+codex.opened_summary,"至今开放的内容 {count}{new}"
 codex.opened_new,（新 {count}）
 codex.opened_before,以前就已开放的东西
 codex.opened_none,"还没有。"
@@ -611,7 +611,7 @@ records_screen.row.where,到{place}
 records_screen.row.battles,到第{battle}战
 records_screen.row.people,幸存 {alive}人・战死 {dead}人
 records_screen.row.sep,　
-records_screen.row.tip,点击后，可以详细查看该挑战的最终画面。
+records_screen.row.tip,"查看详情"
 records_screen.date,{year}年{month}月{day}日
 records_screen.history_hint,"点击行，打开该挑战的最终画面。"
 records_screen.history_hint.brief,由新到旧。
@@ -662,7 +662,7 @@ records_screen.head.fame_unlocks,名声 Lv 开放的东西
 records_screen.head.path_cards,道路卡牌
 records_screen.medal_tip,勋章「{medal}」: {text}
 records_screen.grid_head_short,出身 × 灾厄　{have} / {all}
-records_screen.grid_tip,格子为通关的最高难度。悬停可查看最后通关的团的成员。
+records_screen.grid_tip,"格子为通关的最高难度。"
 records_screen.head.paths,道路
 records_screen.renown_points,名声 {fame} / {cap}
 records_screen.chapter.first,第一页

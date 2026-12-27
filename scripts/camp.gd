@@ -4650,10 +4650,6 @@ func _refresh_inner() -> void:
 			depart_hint.text = L.t("camp.hint.town", { "premium": Market.premium_name(Market.town().get("premium", "fine")) }) + depart_hint.text
 		WorldMap.REST:
 			depart_hint.text = (L.t("camp.hint.rest", { "left": RestSite.left(WorldMap.current()) }) if can_use_rest() else L.t("camp.hint.rest_done", { "picks": RestSite.picks() })) + depart_hint.text
-		_:
-
-			if due <= 0 or Run.gold - Run.interest_due() - due >= 0:
-				depart_hint.text += L.t("camp.hint.camp_tail")
 	depart_hint.text = leftover + depart_hint.text
 
 	if Endless.active():

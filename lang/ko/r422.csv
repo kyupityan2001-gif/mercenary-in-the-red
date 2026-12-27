@@ -7,7 +7,7 @@ supply.row.all_close,닫기
 battle.options.head,이번 전투
 map.status.gold_press,누르면 장부
 map.status.wage,일당 {n}
-map.status.party_tip,"용병단의 인원. 누르면 용병의 HP·장갑·일당, 빌릴 수 있는 골드·수리·받은 의뢰를 볼 수 있다"
+map.status.party_tip,"용병단의 상태를 본다"
 map.status.quest_tip,"받은 의뢰. 누르면 내용과 ""그만두기"""
 map.party.title,용병단의 상태({n} / {max}명)
 map.party.close,닫기

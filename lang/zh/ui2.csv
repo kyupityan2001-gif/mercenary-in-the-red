@@ -43,7 +43,7 @@ ui2.bet.hitokoto,◆ 一句话
 ui2.bet.examples,一句话示例（点击填入）
 ui2.bet.preview,◆ 对手看到的样子
 ui2.bet.profile_note,出赛时的团长名和一句话会留在该佣兵团上
-ui2.bet.profile_note2,之后修改，已出赛佣兵团的一句话也不会改变
+ui2.bet.profile_note2,"不会反映到已参赛的佣兵团"
 ui2.bet.mask_note,写下不当言辞者，可能被竞技场永久驱逐
 ui2.bet.cancel,取消
 ui2.bet.save,保存
@@ -54,9 +54,9 @@ ui2.bet.fitting_note,金边卡牌带有改装（点击显示改装内容）
 ui2.bet.rank_head,竞技场排行榜
 ui2.bet.this_week,本周
 ui2.bet.last_week,上周
-ui2.bet.rank_note,按单次挑战赚得金额的最佳记录排序。每天24点更新
+ui2.bet.rank_note,"按单次挑战赚得的金额排名。每天24点更新"
 ui2.bet.rank_cols,名次|佣兵团名　／　团长|出身|胜负|收入
-ui2.bet.rank_click,点击一行可查看该佣兵团详情（成员·卡牌·改装·备品）
+ui2.bet.rank_click,"点击行可查看佣兵团详情"
 ui2.bet.prep,候命所
 ui2.bet.pick_opp,选择下一个对手
 ui2.bet.owner,团长：{name}
@@ -187,7 +187,7 @@ ui2.journal.hint,"再点一次即确定"
 ui2.journal.caption.tax,—— 在关卡前被拦了下来
 ui2.tavern.friend,好友对战
 ui2.tavern.locked,等酒馆到 Lv{lv} 再说。先把店再修一修吧。
-ui2.bet.sheet_note,比赛中 HP 变为 {n} 倍，装甲变为 {a} 倍。触碰卡牌可放大查看。
+ui2.bet.sheet_note,"比赛中 HP {n}倍、装甲 {a}倍。"
 ui2.bet.turn_limit,{n}回合内未分胜负。挑战方判负。
 ui2.friend.title,友谊赛
 ui2.friend.stage,友谊赛　对阵{team}
@@ -195,11 +195,11 @@ ui2.friend.owner_line,团长 {owner}「{hitokoto}」
 ui2.friend.to_tavern,◀ 返回候场室
 ui2.friend.to_home,◀ 返回友谊赛首页
 ui2.friend.give_head,交出自家佣兵团的副本
-ui2.friend.give_about,选择佣兵团并按下「复制副本」，就会生成佣兵团代码。发给好友，好友就能与该团交战。
+ui2.friend.give_about,"把代码发给好友，好友就能与该团交战。"
 ui2.friend.copy_team,复制此团的副本
 ui2.friend.see_mine,查看此团详情
 ui2.friend.fight_head,与好友的佣兵团交战
-ui2.friend.fight_about,粘贴好友给的佣兵团代码，即可先查看对方阵容再交战。同一对手可反复挑战。不获得金币与名声。
+ui2.friend.fight_about,"粘贴好友的佣兵团代码来交战。不获得金币与名声。"
 ui2.friend.paste_team,粘贴佣兵团副本
 ui2.friend.paste_result,粘贴结果代码
 ui2.friend.records_head,各团长战绩
@@ -215,7 +215,7 @@ ui2.friend.foe_head,{owner}的佣兵团「{name}」
 ui2.friend.replaced,此副本由旧版本生成，部分卡牌已被替换。
 ui2.friend.pick_mine,出战的自家佣兵团
 ui2.friend.fight,用此团出战
-ui2.friend.rules,规则与竞技场相同（无道具袋，{turns}回合内未分胜负则挑战方判负）。
+ui2.friend.rules,"规则与竞技场相同（无道具袋）。"
 ui2.friend.close_hint,（点击任意处关闭）
 ui2.friend.line_won,战胜了好友的佣兵团！
 ui2.friend.line_lost,输给了好友的佣兵团……
@@ -281,17 +281,17 @@ ui2.bet.spare_note,选中的团会加入「出战团」列表。
 ui2.bet.spare_take,就用这个团
 ui2.bet.spare_taken,已选择
 ui2.lounge.bet,在竞技场战斗
-ui2.lounge.bet_about,支付{fee}金报名费派出佣兵团，与其他团进行连胜赛。赢得越多奖金越高。每个团只能参赛一次。
-ui2.lounge.friend_about,与好友交换佣兵团副本对战。同一对手可反复挑战。不涉及金币与名声。
+ui2.lounge.bet_about,"报名费{fee}金的连胜赛。每个团只能参赛一次。"
+ui2.lounge.friend_about,"互换佣兵团代码交战。不涉及金币与名声。"
 ui2.lounge.go,就这个
 ui2.lounge.line,欢迎来到竞技场候场室！\n今天要在竞技场打？还是跟朋友切磋一下？
 ui2.lounge.mine,自家佣兵团
-ui2.lounge.mine_about,查看远征中幸存的佣兵团。选择3件备品生成分享代码，可交给好友。
+ui2.lounge.mine_about,"远征中幸存的佣兵团。带上3件备品即可分享给好友。"
 ui2.lounge.mine_line,选好佣兵团，再挑3件要带的备品吧。\n点分享代码就会复制，粘贴发给好友就行。
 ui2.lounge.share_head,分享代码
 ui2.lounge.empty_slot,空位
 ui2.lounge.code_short,{code}…（{n}字）
-ui2.lounge.code_tip,点击复制。好友在友谊赛的「粘贴佣兵团副本」中粘贴，即可与此团交战。
+ui2.lounge.code_tip,"点击复制。可用于好友战。"
 ui2.lounge.copy_code,复制分享代码
 ui2.lounge.copied,分享代码复制好了（{n}字）。\n粘贴发给好友吧。在友谊赛的「粘贴佣兵团副本」里就能用。
 ui2.lounge.back,◀ 返回候场室
@@ -306,7 +306,7 @@ ui2.teams.result,{w}胜{l}负・{gold}金
 ui2.teams.result_champion,{w}胜{l}负・冠军
 ui2.teams.ended,{m}/{d} 远征结束
 ui2.teams.picked,已选中
-ui2.teams.row_tip,点击选择。右键查看详情。
+ui2.teams.row_tip,"右键查看详情"
 ui2.bet.hardship_bonus,佣兵团难度（＋{n}%）
 crest.row.shape,形状
 crest.row.pattern,纹样
@@ -412,7 +412,7 @@ hans.solo.ledger,这账本，哪里写着什么……\n洛特不在，我完全�
 hans.solo.lotte,洛特从小就给这家店记账。\n要不是她，店早就倒了。
 hans.solo.drink,趁洛特不在，来一杯怎么样？\n……记账的事，可要对她保密。
 ui2.lounge.post_team,贴到告示板
-ui2.lounge.post_tip,将本佣兵团的副本上传到服务器。它会作为对手出现在其他团长的竞技场中
+ui2.lounge.post_tip,"上传到服务器。会成为其他团长的对手"
 ui2.lounge.posted,贴到告示板上啦！\n其他团长的竞技场里，会出现这个佣兵团哦。
 ui2.lounge.post_failed,抱歉，没贴上……（{why}）
 ui2.net.error.off,已设置为不使用服务器
@@ -434,7 +434,7 @@ ui2.net.checking,服务器：确认中…
 ui2.net.status_ok,● 服务器：已连接
 ui2.net.status_ng,● 服务器：未连接
 ui2.net.status_off,服务器：不使用
-ui2.net.status_tip,排行榜与竞技场对手（其他人的佣兵团）从此服务器获取：{url}
+ui2.net.status_tip,"提供排行榜和竞技场对手的服务器：{url}"
 ui2.bonus.all,全能力 +{n}%
 ui2.bonus.some,能力 +{n}%
 ui2.bonus.level,难度 {n}

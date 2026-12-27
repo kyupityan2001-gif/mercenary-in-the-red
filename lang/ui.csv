@@ -77,11 +77,11 @@ ui.options.glossary,用語の一覧（F1）,Glossary (F1)
 ui.options.codex,図鑑（開いた物の一覧）,Codex (unlocked entries)
 ui.options.dev_unlock,開発者用: すべてのロックを解除,Dev: Unlock Everything
 ui.options.dev_unlocked,"すべてのロックを解除した",Everything unlocked
-ui.options.give_up_note,"あきらめると、この挑戦は終わる。そこまで進んだぶんの名声は入り、団の記録に残る。続きからは遊べない。","Giving up ends this run (it can't be continued). You keep the Renown earned so far, and the run goes into the company records."
+ui.options.give_up_note,"この挑戦は終わる。進んだぶんの名声は入り、記録に残る。","This venture ends. You keep the Renown earned, and it goes on record."
 ui.options.give_up,挑戦をあきらめる,Give Up This Run
 ui.options.give_up_confirm,"本当にあきらめる？ もう一度押すと、挑戦が終わる",Really give up? Press again to end the run
 ui.options.to_title,タイトルへ戻る（あとで、続きから遊べる）,Back to Title (continue later)
-ui.options.to_title_tip,"今の挑戦は途中のまま残る。タイトルの「続きから」で続きを遊べる（戦闘と出来事は、その始めから）。","Your run is kept as it is. Pick ""Continue"" on the title screen to carry on (a battle or event starts over)."
+ui.options.to_title_tip,"「続きから」で続きを遊べる（戦闘と出来事は、その始めから）。","Continue picks it up again (battles and events restart from their beginning)."
 ui.options.open_button,オプション,Options
 ui.options.open_button_tip,"設定・用語の一覧・図鑑・タイトルへ戻る・挑戦をあきらめる","Settings, Glossary, Codex, Back to Title, Give Up"
 ui.options.more,画面と音の設定（くわしく）,Display & Sound (more)
@@ -100,21 +100,21 @@ ui.options.tip_mode_tip,カーソルを合わせたときの説明の出し方�
 # 2026-10-26（ユーザーがチャットで頼んだ）: 傭兵 1人のカードは 8枚まで（card_cap.gd）
 cap.title,"カードは 1人 {limit}枚まで","Up to {limit} Cards per Merc"
 cap.left,"（このあと、もう {n}回）"," ({n} more after this)"
-cap.note,"{called}のカードが {count}枚になった。1枚選んで捨てる。捨てた札は戻らない。","{called} now has {count} cards. Pick 1 to discard (it won't come back)."
-cap.note_bad,"{card}は不利な札なので捨てられない。ほかの札を 1枚、必ず捨てる。","{card} is a harmful card and can't be discarded. You must discard 1 other card."
-cap.note_technique,"{card}は必殺技のカードなので捨てられない。ほかの札を 1枚、必ず捨てる。","{card} is a Technique card and can't be discarded. You must discard 1 other card."
+cap.note,"{called}のカードが {count}枚になった。1枚選んで捨てる（戻らない）。","{called} now has {count} cards. Pick 1 to discard for good."
+cap.note_bad,"{card}は捨てられない。ほかの札を 1枚捨てる。","{card} can't be discarded. Discard another card."
+cap.note_technique,"{card}は捨てられない。ほかの札を 1枚捨てる。","{card} can't be discarded. Discard another card."
 cap.new_head,"新しく入った札","New card"
 cap.held_head,"持ち札","Cards held"
 cap.drop_new,"入れない（捨てる）","Don't take it"
 cap.drop,"捨てる","Discard"
 cap.cannot,"捨てられない","Can't discard"
-cap.cannot_bad_tip,"不利な札は、休息地の「削る」などで外す。ここでは捨てられない。","Harmful cards can't be discarded here (remove them by Pruning at a Rest Site, etc.)."
+cap.cannot_bad_tip,"不利な札は、ここでは捨てられない。","Bad cards can't be discarded here."
 cap.cannot_tech_tip,"必殺技のカードは捨てられない。","Technique cards can't be discarded."
 cap.fitting_tip,"付いている仕込み（{fitting}）も失う。","The Fitting on it ({fitting}) is lost too."
-cap.foot,"持ち札を減らすなら、休息地の「削る」。戦闘の中だけ手札に入るカード（【矢】・疲労など）は数えない。","Cards that only enter your hand during battle (Arrows, Fatigue, etc.) don't count. To trim cards, Prune at a Rest Site."
+cap.foot,"持ち札は、休息地の「削る」でも減らせる。","You can also Prune cards at a Rest Site."
 cap.merc_line,"カード {count}／{limit}","Cards {count}/{limit}"
 cap.drop_one,"1枚捨てる","Discard 1"
-cap.drop_one_tip,"同じ札を {count}枚持っている。捨てるのは 1枚だけ。","You hold {count} copies of this card. Only 1 is discarded."
+cap.drop_one_tip,"{count}枚のうち、1枚だけ捨てる。","Discards just 1 of the {count}."
 # 2026-10-27: 開発者モード（dev.gd。エディタから実行したときだけ出る）
 dev.option,"デバッグモード","Debug Mode"
 dev.option_tip,"テスト用。戦功が減らない・すべて開く・野営と戦闘に「開発」のボタン。遊んだ挑戦は記録に残らない。","For testing: Merit is never spent, everything is unlocked, and camp and battle get a Dev button. Runs are not recorded."
@@ -181,7 +181,7 @@ ui.options.guide_text,案内の文,Guide Text
 ui.options.guide_text.always,いつも,Always
 ui.options.guide_text.first,初めだけ,First Times Only
 ui.options.guide_text.never,出さない,Never
-ui.options.guide_text_tip,画面の操作の案内（押すと〜・カーソルを合わせると〜 など）。「初めだけ」は、それぞれ 3回出したあと、短い文にする。,"On-screen control hints (""press to…"", ""hover to…"", etc.). ""First Times Only"" shortens each after showing it 3 times."
+ui.options.guide_text_tip,"操作の案内。「初めだけ」は、3回出したあと短くなる。","Control hints. ""First Times Only"" shortens them after 3 showings."
 ui.options.guide_text_again,案内の文をもう一度出す,Show Guide Text Again
 ui.options.guide_text_again_tip,数えた回数を 0 に戻す（「初めだけ」の案内が、また 3回出る）。,"Resets the counts to 0 (""First Times Only"" hints show 3 more times)."
 devmenu.open,開発,Dev
@@ -291,7 +291,7 @@ dev.battle.ghost_hand,"相手の手札・山札を見る","See the Opponent's Ha
 dev.battle.ghost_none,"相手は山札を持っていない","The opponent has no deck"
 ui.options.web_size,解像度,Resolution
 ui.options.web_size_tip,"ブラウザの中で、その大きさ（画素）の枠に出す。ブラウザの窓のほうが小さいときは、縮めて入れる。「画面に合わせる」でブラウザの窓いっぱい。","Shows the game in a frame of that size (pixels) inside the browser. Shrinks to fit when the browser window is smaller. ""Fit to screen"" fills the browser window."
-ui.options.quit_bet_note,闘技場の挑戦をここで終える（今は {w}勝{l}敗、稼ぎ {gold}金）。稼いだ金はそのまま。試合の途中なら、その試合は無かったことになる。,"End this Arena challenge here (now {w}W {l}L, earned {gold}g). You keep what you earned. A match in progress is voided."
+ui.options.quit_bet_note,"今は {w}勝{l}敗、稼ぎ {gold}金。稼いだ金はそのまま、途中の試合は無しになる。","{w} wins, {l} losses, {gold} gold so far. You keep the gold; a match in progress is void."
 ui.options.quit_bet,この挑戦を諦める,Give Up This Challenge
 ui.options.quit_bet_confirm,本当に諦める？ もう一度押すと、挑戦を終える,Really give up? Press again to end the challenge
 guide.tab_help,操作,Controls

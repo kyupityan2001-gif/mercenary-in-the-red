@@ -442,9 +442,9 @@ guide.help.records.1.2,"마지막 화면에서는 ← →로 탭을, PageUp·Pag
 guide.click_close,클릭하여 닫기
 guide.codex_summary,고참의 가르침({no})
 guide.codex_quote,"""{plain}"""
-guide.codex_unmet,아직 만나지 않았다. 도전 중에 그 장면을 만나면 고참이 가르쳐 준다.
+guide.codex_unmet,"아직 만나지 않았다."
 guide.list_title,플레이 방법(고참의 가르침)
-guide.list_note,"도전 중에 고참이 가르쳐 준 것이 여기에 쌓인다. 아직 만나지 않은 것은 제목만 보인다. 조작은 어느 화면에서든 오른쪽 위의 ""?""에서."
+guide.list_note,"고참이 가르쳐 준 것이 여기에 쌓인다."
 guide.list_battle,전투
 guide.list_outside,전투 밖
 guide.close,닫기

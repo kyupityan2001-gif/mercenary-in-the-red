@@ -131,7 +131,7 @@ wager.detail.short,"それより前で終わったら {rate}。","If it ends bef
 wager.detail.keep,"持っている名声は決して減らない。二つ名の点にも掛けない。",Renown you already have never goes down. It doesn't apply to epithet points either.
 wager.detail.close,"押すと閉じる",Press to close
 setup.bet.title,"名声を賭ける",Wager Renown
-setup.bet.note,賭けるのは、今回の挑戦で入る名声だけ。\n届かなくても、目標の 1つ手前まで倒していれば ×1。それより前で終わったら ×0.7。,"You only wager the Renown you earn this run.\nEven if you fall short, ×1 if you defeated up to one step before the goal. If it ends before that, ×0.7."
+setup.bet.note,"賭けるのは、今回の名声だけ。\n目標の 1つ手前まで倒せば ×1、それより前なら ×0.7。","You only bet this venture's Renown.\nFall one short of the goal: x1. Earlier than that: x0.7."
 setup.bet.revenge,"雪辱: 前の挑戦は「{target}」に届かなかった。同じかそれより上に賭けると、倍率に ＋0.2（この挑戦だけ）。","Revenge: last run fell short of ""{target}"". Bet on it or higher for +0.2 to the multiplier (this run only)."
 setup.bet.none,"賭けない",No wager
 setup.bet.line,"{goal} — 届けば {rate}",{goal} — {rate} if reached
@@ -139,7 +139,7 @@ setup.bet.with_revenge,"（雪辱 ＋0.2）",(Revenge +0.2)
 setup.bet.about,"目標に届けば、今回入る名声が増える",Reach the goal and this run's Renown goes up
 setup.bet.button_none,"名声を賭ける（なし）",Wager Renown (none)
 setup.named.title,"{n}人目を選ぶ",Choose #{n}
-setup.named.note,"出会った名のある傭兵から 1人。★1 から始まる（専用の力とカードはそのまま）。双子は選べない",1 of the named mercenaries you've met. Starts from ★1 (signature powers and cards intact). Twins can't be chosen
+setup.named.note,"出会った名のある傭兵から 1人。★1 から始まる（双子は不可）。","1 Named merc you've met. Starts at ★1 (no twins)."
 setup.named.down,"（倒れて休んでいる）",(resting after a fall)
 setup.named.taken,"（{n}人目に選んでいる）",(chosen as #{n})
 setup.named.short,"名のある傭兵に、あと {n}人 出会うと選べる（町の酒場に、たまに現れる）",Meet {n} more named mercenaries to choose (they sometimes turn up at town taverns)

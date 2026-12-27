@@ -408,8 +408,6 @@ func node_lines(node: Dictionary, near: bool) -> PackedStringArray:
 
 		if Omens.glows(node):
 			lines.append(Omens.stir())
-		lines.append("")
-		lines.append(L.t("map_screen.node.pay_wages"))
 		return lines
 	match kind:
 		WorldMap.EVENT:
@@ -620,7 +618,6 @@ func _build_ui() -> void:
 
 	message_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	message_label.custom_minimum_size.x = 200
-	message_label.tooltip_text = L.t("map_screen.msg.tip")
 	message_label.mouse_filter = Control.MOUSE_FILTER_PASS
 	message_label.add_theme_color_override("font_color", GOLD_COLOR)
 	root.add_child(message_label)

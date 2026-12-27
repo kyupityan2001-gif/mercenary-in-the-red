@@ -43,7 +43,7 @@ ui2.bet.hitokoto,◆ 한마디
 ui2.bet.examples,한마디 예시 (누르면 입력)
 ui2.bet.preview,◆ 상대에게는 이렇게 보인다
 ui2.bet.profile_note,시합에 나갈 때의 단장 이름과 한마디가 그 용병단에 남는다
-ui2.bet.profile_note2,나중에 바꿔도 출전 완료된 용병단의 한마디는 바뀌지 않는다
+ui2.bet.profile_note2,"이미 출전한 용병단에는 반영되지 않는다"
 ui2.bet.mask_note,부적절한 말을 쓴 사람은 투기장에서 영구 추방될 수 있다
 ui2.bet.cancel,취소
 ui2.bet.save,저장
@@ -54,9 +54,9 @@ ui2.bet.fitting_note,금테 카드에는 개조가 붙어 있다 (누르면 개�
 ui2.bet.rank_head,투기장 랭킹
 ui2.bet.this_week,이번 주
 ui2.bet.last_week,지난주
-ui2.bet.rank_note,한 번의 도전에서 번 금액의 최고 기록 순. 매일 24시에 갱신
+ui2.bet.rank_note,"한 번의 도전에서 번 금액 순. 매일 24시에 갱신"
 ui2.bet.rank_cols,순위|용병단 이름　／　단장|출신|승패|수입
-ui2.bet.rank_click,행을 누르면 그 용병단의 상세(멤버·카드·개조·비품)를 볼 수 있다
+ui2.bet.rank_click,"줄을 누르면 용병단의 상세를 볼 수 있다"
 ui2.bet.prep,대기소
 ui2.bet.pick_opp,다음 상대를 골라라
 ui2.bet.owner,단장: {name}
@@ -187,7 +187,7 @@ ui2.journal.hint,"한 번 더 누르면 결정"
 ui2.journal.caption.tax,—— 관문 앞에서 발이 묶였다
 ui2.tavern.friend,친구전
 ui2.tavern.locked,그건 주점이 Lv{lv}가 되고 나서야. 가게를 조금만 더 고치고 와.
-ui2.bet.sheet_note,"시합에서는 HP가 {n}배, 장갑이 {a}배가 된다. 카드를 터치하면 크게 보인다."
+ui2.bet.sheet_note,"시합에서는 HP {n}배, 장갑 {a}배."
 ui2.bet.turn_limit,{n}턴 안에 승부가 나지 않았다. 도전한 쪽의 패배.
 ui2.friend.title,친선전
 ui2.friend.stage,친선전　{team}와(과)
@@ -195,11 +195,11 @@ ui2.friend.owner_line,단장 {owner} 「{hitokoto}」
 ui2.friend.to_tavern,◀ 대기실로
 ui2.friend.to_home,◀ 친선전 처음으로
 ui2.friend.give_head,내 용병단의 사본 건네기
-ui2.friend.give_about,용병단을 고르고 「사본 복사」를 누르면 용병단 코드가 나온다. 친구에게 보내면 친구가 그 용병단과 싸울 수 있다.
+ui2.friend.give_about,"코드를 친구에게 보내면 친구가 그 용병단과 싸울 수 있다."
 ui2.friend.copy_team,이 용병단의 사본 복사
 ui2.friend.see_mine,이 용병단 살펴보기
 ui2.friend.fight_head,친구의 용병단과 싸우기
-ui2.friend.fight_about,친구에게 받은 용병단 코드를 붙여 넣으면 상대 용병단을 살펴본 뒤 싸울 수 있다. 같은 상대와 몇 번이든 싸울 수 있다. 돈도 명성도 없다.
+ui2.friend.fight_about,"친구의 용병단 코드를 붙여 넣고 싸운다. 돈도 명성도 없다."
 ui2.friend.paste_team,용병단 사본 붙여 넣기
 ui2.friend.paste_result,결과 코드 붙여 넣기
 ui2.friend.records_head,단장별 전적
@@ -215,7 +215,7 @@ ui2.friend.foe_head,{owner}의 용병단 「{name}」
 ui2.friend.replaced,이 사본은 이전 버전에서 만들어져 일부 카드가 대체되었습니다.
 ui2.friend.pick_mine,싸우게 할 내 용병단
 ui2.friend.fight,이 용병단으로 싸운다
-ui2.friend.rules,"규칙은 투기장과 같다(도구 주머니 없음, {turns}턴 안에 승부가 나지 않으면 도전한 쪽의 패배)."
+ui2.friend.rules,"규칙은 투기장과 같다 (도구 자루 없음)."
 ui2.friend.close_hint,(아무 데나 누르면 닫힘)
 ui2.friend.line_won,친구의 용병단을 이겼다!
 ui2.friend.line_lost,친구의 용병단에게 졌다……
@@ -281,17 +281,17 @@ ui2.bet.spare_note,고른 용병단은 「출전 용병단」 목록에 추가�
 ui2.bet.spare_take,이 용병단으로
 ui2.bet.spare_taken,선택됨
 ui2.lounge.bet,투기장에서 싸우기
-ui2.lounge.bet_about,참가비 {fee}금을 내고 용병단을 내보내 다른 용병단과 연승전. 이길수록 배당이 늘어난다. 각 용병단은 한 번만 출전할 수 있다.
-ui2.lounge.friend_about,친구와 용병단 사본을 주고받으며 싸운다. 같은 상대와 몇 번이든. 돈도 명성도 오가지 않는다.
+ui2.lounge.bet_about,"참가비 {fee}금으로 연승전. 각 용병단은 한 번만 출전할 수 있다."
+ui2.lounge.friend_about,"용병단 코드를 주고받아 싸운다. 돈도 명성도 움직이지 않는다."
 ui2.lounge.go,이걸로 할게
 ui2.lounge.line,"어서 와, 투기장 대기실이야!\n오늘은 투기장에서 싸울래? 아니면 친구랑 실력 겨루기?"
 ui2.lounge.mine,내 용병단
-ui2.lounge.mine_about,원정에서 살아남은 용병단을 본다. 비품 3개를 골라 공유 코드를 만들어 친구에게 줄 수 있다.
+ui2.lounge.mine_about,"원정에서 살아남은 용병단. 비품 3개를 들려 친구에게 줄 수 있다."
 ui2.lounge.mine_line,"용병단을 고르고, 들려 보낼 비품을 3개 골라 줘.\n공유 코드를 누르면 복사되니까, 친구한테 붙여 넣어서 보내."
 ui2.lounge.share_head,공유 코드
 ui2.lounge.empty_slot,빈칸
 ui2.lounge.code_short,{code}…({n}자)
-ui2.lounge.code_tip,누르면 복사. 친구가 친선전의 「용병단 사본 붙여 넣기」에 붙이면 이 용병단과 싸울 수 있다.
+ui2.lounge.code_tip,"누르면 복사. 친구전에서 쓸 수 있다."
 ui2.lounge.copy_code,공유 코드 복사
 ui2.lounge.copied,공유 코드를 복사했어({n}자).\n친구한테 붙여 넣어서 보내 줘. 친선전의 「용병단 사본 붙여 넣기」에서 쓸 수 있어.
 ui2.lounge.back,◀ 대기실로
@@ -306,7 +306,7 @@ ui2.teams.result,{w}승 {l}패・{gold}금
 ui2.teams.result_champion,{w}승 {l}패・챔피언
 ui2.teams.ended,{m}/{d} 원정 종료
 ui2.teams.picked,선택 중
-ui2.teams.row_tip,눌러서 선택. 우클릭으로 자세히 보기.
+ui2.teams.row_tip,"우클릭으로 자세히 본다"
 ui2.bet.hardship_bonus,용병단 난이도(＋{n}%)
 crest.row.shape,모양
 crest.row.pattern,무늬
@@ -412,7 +412,7 @@ hans.solo.ledger,"이 장부, 어디에 뭐가 적혀 있는 건지……\n로�
 hans.solo.lotte,로테는 어릴 때부터 이 가게 장부를 써 왔지.\n그 애가 없었으면 진작 망했을 거야.
 hans.solo.drink,로테 없는 동안 한잔 어때.\n……외상 얘긴 그 애한텐 비밀이다.
 ui2.lounge.post_team,게시판에 붙이기
-ui2.lounge.post_tip,이 용병단의 사본을 서버에 올립니다. 다른 단장의 투기장 상대로 나오게 됩니다
+ui2.lounge.post_tip,"서버에 올린다. 다른 단장의 상대로 나온다"
 ui2.lounge.posted,게시판에 붙였어!\n다른 단장님의 투기장에 이 용병단이 나오게 될 거야.
 ui2.lounge.post_failed,"미안, 못 붙였어……({why})"
 ui2.net.error.off,서버를 사용하지 않는 설정입니다
@@ -434,7 +434,7 @@ ui2.net.checking,서버: 확인 중…
 ui2.net.status_ok,● 서버: 연결됨
 ui2.net.status_ng,● 서버: 연결 안 됨
 ui2.net.status_off,서버: 사용 안 함
-ui2.net.status_tip,랭킹과 투기장 상대(다른 사람의 용병단)는 이 서버에서 가져옴: {url}
+ui2.net.status_tip,"랭킹과 투기장 상대를 가져오는 서버: {url}"
 ui2.bonus.all,전 능력 +{n}%
 ui2.bonus.some,능력 +{n}%
 ui2.bonus.level,난이도 {n}

@@ -71,11 +71,11 @@ ui.options.glossary,术语一览（F1）
 ui.options.codex,图鉴（已解锁内容一览）
 ui.options.dev_unlock,开发者用: 解除所有锁定
 ui.options.dev_unlocked,已解除所有锁定
-ui.options.give_up_note,放弃后，本次挑战结束。已取得的名声会入账，并记入佣兵团记录。无法继续游玩。
+ui.options.give_up_note,"本次挑战结束。已取得的名声会入账，并留下记录。"
 ui.options.give_up,放弃挑战
 ui.options.give_up_confirm,真的要放弃吗？再按一次，挑战结束
 ui.options.to_title,返回标题（之后可以继续）
-ui.options.to_title_tip,当前挑战会保留在中途。可从标题的「继续」接着玩（战斗和事件从其开头开始）。
+ui.options.to_title_tip,"可从「继续」接着玩（战斗和事件从头开始）。"
 ui.options.open_button,选项
 ui.options.open_button_tip,设置・术语一览・图鉴・返回标题・放弃挑战
 ui.options.more,画面与声音设置（详细）
@@ -92,21 +92,21 @@ ui.options.tip_mode.right,仅右键时
 ui.options.tip_mode_tip,光标悬停时说明的显示方式。「稍等后显示」在光标稍作停留时出现。「仅右键时」只显示右键的详细说明。
 cap.title,每人最多 {limit}张卡牌
 cap.left,（之后还有 {n}次）
-cap.note,{called}的卡牌达到了 {count}张。选 1张丢弃。丢弃的牌不会回来。
-cap.note_bad,{card}是不利的牌，无法丢弃。必须丢弃另外 1张牌。
-cap.note_technique,{card}是技巧卡，无法丢弃。必须丢弃另外 1张牌。
+cap.note,"{called}的卡牌达到了 {count}张。选 1张丢弃（不会回来）。"
+cap.note_bad,"{card}无法丢弃。请丢弃另外 1张牌。"
+cap.note_technique,"{card}无法丢弃。请丢弃另外 1张牌。"
 cap.new_head,新加入的牌
 cap.held_head,持有的牌
 cap.drop_new,不加入（丢弃）
 cap.drop,丢弃
 cap.cannot,无法丢弃
-cap.cannot_bad_tip,不利的牌，要在休息地「削减」等处移除。这里无法丢弃。
+cap.cannot_bad_tip,"不利的牌不能在这里丢弃。"
 cap.cannot_tech_tip,技巧卡无法丢弃。
 cap.fitting_tip,附带的改装（{fitting}）也会失去。
-cap.foot,想减少持有的牌，请到休息地「削减」。只在战斗中加入手牌的卡（【箭】、疲劳等）不计数。
+cap.foot,"也可以在休息地「削减」持有的牌。"
 cap.merc_line,卡牌 {count}／{limit}
 cap.drop_one,丢弃 1张
-cap.drop_one_tip,同样的牌有 {count}张。只丢弃 1张。
+cap.drop_one_tip,"{count}张中只丢弃 1张。"
 dev.option,调试模式
 dev.option_tip,测试用。战功不减少・全部解锁・野营和战斗中有「开发」按钮。游玩的挑战不留记录。
 dev.confirm,要开启调试模式吗？\n\n开启期间游玩的挑战，不会记入佣兵团记录、解锁、勋章和最高连胜。\n（战功不减少・视为全部解锁・野营和战斗中有「开发」按钮）
@@ -172,7 +172,7 @@ ui.options.guide_text,引导文字
 ui.options.guide_text.always,总是
 ui.options.guide_text.first,仅开始时
 ui.options.guide_text.never,不显示
-ui.options.guide_text_tip,画面操作的引导（按下即～・光标悬停即～ 等）。「仅开始时」在各显示 3次后改为简短文字。
+ui.options.guide_text_tip,"操作提示。「仅开始时」显示 3次后会变短。"
 ui.options.guide_text_again,再次显示引导文字
 ui.options.guide_text_again_tip,将计数归 0（「仅开始时」的引导会再出现 3次）。
 ui.options.light_mode,轻量模式（适用于手机・平板。稍微降低画面精细度，使运行更流畅）
@@ -283,7 +283,7 @@ dev.battle.ghost_hand,查看对手的手牌和牌堆
 dev.battle.ghost_none,对手没有牌堆
 ui.options.web_size,分辨率
 ui.options.web_size_tip,在浏览器中以该尺寸（像素）的框显示。浏览器窗口较小时会缩小放入。“适应屏幕”则铺满浏览器窗口。
-ui.options.quit_bet_note,在此结束竞技场挑战（当前{w}胜{l}负，赚得{gold}金）。赚到的钱保留。若在比赛中途，该场比赛作废。
+ui.options.quit_bet_note,"当前{w}胜{l}负，赚得{gold}金。赚到的钱保留，进行中的比赛作废。"
 ui.options.quit_bet,放弃这次挑战
 ui.options.quit_bet_confirm,真的要放弃？再按一次结束挑战
 guide.tab_help,操作
