@@ -1135,6 +1135,11 @@ func _build_band(view: Vector2) -> void:
 	var job_stars:= UI.make_stars(merc.tier, 16)
 	job_stars.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	job_box.add_child(job_stars)
+	# 道の特性と、昇進で選んだ特性は、★の右に絵で並べる（カーソル・右クリックで名前と説明）
+	for perk_id in merc.all_perks():
+		var perk_mark: Control = Perks.chip(perk_id, 18, perk_id == merc.path_perk(), merc.tier)
+		perk_mark.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		job_box.add_child(perk_mark)
 	_put(job_box, 40, view.y - BAND_H + 52)
 	stats.add_child(Icons.number("hp", L.t("camp.stat.hp"), "%d/%d" % [merc.hp, merc.max_hp], "", 17, 17, INK))
 	if merc.max_armor() > 0:
