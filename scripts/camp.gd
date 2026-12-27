@@ -4491,6 +4491,9 @@ func wage_after_texts(recruit: Merc = null) -> Array:
 
 
 func _refresh() -> void:
+	# 戦闘の外では、今の装甲の数を本当の値にそろえる（昇進・防具の付け替え・加入のあとに、古い数が画面に残らないように）
+	for merc in Battle.party:
+		merc.armor = merc.armor_now()
 	_refresh_inner()
 	if party_view != null and is_instance_valid(party_view):
 		party_view.rebuild()

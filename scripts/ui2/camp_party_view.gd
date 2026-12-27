@@ -891,10 +891,10 @@ func _build_party(view: Vector2) -> void:
 			var top_armor:= merc.max_armor()
 			if top_armor > 0:
 				bars.draw_rect(Rect2(x0, 10, bar_w, 7), Color(0.08, 0.1, 0.18))
-				bars.draw_rect(Rect2(x0, 10, bar_w * clampf(float(merc.armor) / top_armor, 0, 1), 7), ARMOR_BLUE)
+				bars.draw_rect(Rect2(x0, 10, bar_w * clampf(float(merc.armor_now()) / top_armor, 0, 1), 7), ARMOR_BLUE)
 				bars.draw_rect(Rect2(x0, 10, bar_w, 7), Color(0.55, 0.7, 1.0, 0.5), false, 1.0)
-				bars.draw_string_outline(font, Vector2(x0 + bar_w + 5, 19), "%d/%d" % [merc.armor, top_armor], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 3, Color(0, 0, 0, 0.8))
-				bars.draw_string(font, Vector2(x0 + bar_w + 5, 19), "%d/%d" % [merc.armor, top_armor], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.72, 0.82, 1.0)))
+				bars.draw_string_outline(font, Vector2(x0 + bar_w + 5, 19), "%d/%d" % [merc.armor_now(), top_armor], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 3, Color(0, 0, 0, 0.8))
+				bars.draw_string(font, Vector2(x0 + bar_w + 5, 19), "%d/%d" % [merc.armor_now(), top_armor], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.72, 0.82, 1.0)))
 		y -= body.y + 4
 		if sel:
 			var glow:= Control.new()
@@ -1138,7 +1138,7 @@ func _build_band(view: Vector2) -> void:
 	_put(job_box, 40, view.y - BAND_H + 52)
 	stats.add_child(Icons.number("hp", L.t("camp.stat.hp"), "%d/%d" % [merc.hp, merc.max_hp], "", 17, 17, INK))
 	if merc.max_armor() > 0:
-		stats.add_child(Icons.number("armor", L.t("camp.stat.armor"), "%d/%d" % [merc.armor, merc.max_armor()], "", 17, 17, INK))
+		stats.add_child(Icons.number("armor", L.t("camp.stat.armor"), "%d/%d" % [merc.armor_now(), merc.max_armor()], "", 17, 17, INK))
 	# 生まれと素質は、HP・装甲の右にアイコンだけで並べる（カーソルで名前と説明）
 	for mark in _band_marks(merc):
 		stats.add_child(mark)
