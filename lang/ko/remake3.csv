@@ -17,7 +17,7 @@ remake.line.random_poison,무작위 적에게 독 {n}을(를) {times}회 부여
 remake.line.pass_status,맞힌 적에게 {status}을(를) {n} 부여
 remake.line.pass_hit_status,맞을 때마다 {status}을(를) {n} 부여
 remake.line.trap_poison,다음에 함정에 다친 적에게 독 {n} 부여(쓸 때까지 남는다)
-remake.line.corpse_burst,이 전투에서 이 적이 쓰러지면, 걸려 있던 독의 절반을 다른 적 모두에게 퍼뜨린다
+remake.line.corpse_burst,"이 전투에서 이 적이 쓰러지면, 걸려 있던 독의 절반을 다른 적 모두에게 퍼뜨린다"
 remake.line.marks_crew,급소 표식을 (용병단 인원수×{n}) 단다
 remake.line.marks_times,급소 표식의 수를 곱한다(표식은 사라진다)
 remake.line.arrow_ping,【화살】을 쓸 때마다 무작위 적에게 {n} 피해

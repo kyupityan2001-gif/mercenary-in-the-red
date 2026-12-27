@@ -344,7 +344,8 @@ func refresh() -> void:
 		place += L.t("header.hardship", { "level": Run.difficulty })
 	# 場所が狭いと後ろが「…」で切れるので、先頭に付ける
 	if Run.quick:
-		place = L.t("quick.tag") + place
+		# 「野営」「地図」の言葉は画面を見れば分かるので、狭いこの欄では省く
+		place = L.t("quick.tag") + (WorldMap.place_text() if not Run.map.is_empty() else place) + (L.t("header.hardship", { "level": Run.difficulty }) if Run.difficulty > 0 else "")
 	place_label.text = place
 	place_label.tooltip_text = place
 	UI.fit_text(place_label, 15, 13)

@@ -271,11 +271,62 @@ static func _may_change(node: Control, key: String, text: String) -> bool:
 	return true
 
 
+# 1行の文が欄より長くて端が切れるとき、入るまで字を小さくする（11 か、もとの 6割まで）。
+# clip_text か「…」で切る設定の Label すべてに、Hotkeys が付ける
+const CLIP_MIN:= 11
+
+# 字を書ける幅（枠の左右の余白を引いたあと）
+static func _text_room(label: Label) -> float:
+	var style:= label.get_theme_stylebox("normal")
+	return label.size.x - (style.get_minimum_size().x if style != null else 0.0)
+
+
+static func watch_clipped(label: Label) -> void:
+	if label.has_meta("clip_watch") or label.has_meta("fit_sizes") or label.autowrap_mode != TextServer.AUTOWRAP_OFF \
+			or not (label.clip_text or label.text_overrun_behavior != TextServer.OVERRUN_NO_TRIMMING):
+		return
+	label.set_meta("clip_watch", true)
+	label.resized.connect(func(): _shrink_clipped(label))
+	label.draw.connect(func():
+		if str(label.get_meta("clip_text", "")) != label.text:
+			_shrink_clipped.call_deferred(label))
+	_shrink_clipped(label)
+
+
+static func _shrink_clipped(label: Label) -> void:
+	if not is_instance_valid(label) or label.size.x <= 4.0 or label.has_meta("fit_sizes"):
+		return
+	label.set_meta("clip_text", label.text)
+	var now: int = label.get_theme_font_size("font_size")
+	var base: int = int(label.get_meta("clip_base", now))
+	# ほかの所が字の大きさを変えたら、それをもとの大きさにする
+	if now != int(label.get_meta("clip_set", now)):
+		base = now
+	var font: Font = label.get_theme_font("font")
+	var lowest: int = mini(base, maxi(CLIP_MIN, roundi(base * 0.6)))
+	var want:= base
+	while want > lowest:
+		var widest:= 0.0
+		for line in label.text.split("\n"):
+			widest = maxf(widest, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, want).x)
+		if widest <= _text_room(label) + 1.0:
+			break
+		want -= 1
+		# いちばん小さくしても入らない長い文は、縮めずに元の大きさで「…」にする
+		if want == lowest and _widest_line(label.text, font, want) > _text_room(label) + 1.0:
+			want = base
+			break
+	label.set_meta("clip_base", base)
+	label.set_meta("clip_set", want)
+	if want != now:
+		label.add_theme_font_size_override("font_size", want)
+
+
 static func _fit_now(label: Label) -> void:
 	if not is_instance_valid(label) or not label.has_meta("fit_sizes"):
 		return
 	label.set_meta("fit_text", label.text)
-	var width:= label.size.x
+	var width:= _text_room(label)
 	if width <= 4.0:
 		return
 	var sizes: Vector3i = label.get_meta("fit_sizes")
@@ -300,6 +351,16 @@ static func _fit_now(label: Label) -> void:
 	while size > sizes.y and _widest_line(label.text, font, size) > width:
 		size -= 1
 	var wrap:= sizes.z == 1 and _widest_line(label.text, font, size) > width
+	# それでも入らないとき（英語の長い名前など）は、「…」で切る前に、もう少し小さくする
+	var lowest: int = maxi(CLIP_MIN, roundi(sizes.x * 0.6))
+	if not wrap:
+		while size > lowest and _widest_line(label.text, font, size) > width:
+			size -= 1
+		if _widest_line(label.text, font, size) > width:
+			size = sizes.y
+	elif label.max_lines_visible > 0:
+		while size > lowest and font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, width, size).y > font.get_height(size) * label.max_lines_visible + 1.0:
+			size -= 1
 	var mode:= TextServer.AUTOWRAP_WORD_SMART if wrap else TextServer.AUTOWRAP_OFF
 	if (label.autowrap_mode != mode or label.get_theme_font_size("font_size") != size) and not _may_change(label, "fit_changes", label.text):
 		return

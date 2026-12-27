@@ -463,6 +463,7 @@ camp.info.wage_text,前往战斗时支付。付不起就解雇
 camp.info.merc,{called}　{job}
 camp.stat.wage_short_tip,每次前往战斗时支付。
 camp.stat.armor,护甲
+camp.stat.hp,"HP"
 camp.stat.armor_tip,当前 {now}／最大 {max}。在格挡之后被削减，战斗后也保持减少的状态带到下一场。城镇・休息地可修满，野营每次最多修理 50%。天生 {innate}。
 camp.keystone,头
 camp.keystone_text,此佣兵倒下即败北。无法解雇。

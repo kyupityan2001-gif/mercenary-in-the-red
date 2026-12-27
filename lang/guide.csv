@@ -161,7 +161,7 @@ glossary.staggered.text,"次の番を休む。攻撃で怯んだ敵に付く。�
 glossary.stripped.name,"鎧を剥がれた","Stripped"
 glossary.stripped.text,"戦闘の初めに装甲を持っていて、今は装甲が 0 の敵。","An enemy that had Armor at the start of battle and now has 0. Enemies with no Armor to begin with don't count."
 glossary.no_guard.name,"守りなし","Unguarded"
-glossary.no_guard.text,"ブロックも装甲も 0 の敵。","An unguarded enemy has 0 Block and 0 Armor right now. Block is the guard an enemy gains on its turn; Armor is the guard from its gear. If either is 1 or more, it is guarded. Strip its Block and Armor first, and it becomes unguarded. For ",f unguarded: N hits", the number of hits is decided when the card is played (before the first hit); stripping the guard mid-attack does not add hits."
+glossary.no_guard.text,"ブロックも装甲も 0 の敵。","An enemy with 0 Block and 0 Armor."
 glossary.combo.name,"連携","Combo"
 glossary.combo.text,"直前に使ったカードが、別の傭兵のカードならそろう。","The card played just before this one this turn belonged to a different merc. The first card of the turn doesn't count."
 glossary.hp_half.name,"HP半分以下","≤50% HP"

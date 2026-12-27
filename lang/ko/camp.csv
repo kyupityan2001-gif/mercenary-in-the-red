@@ -444,6 +444,7 @@ camp.info.wage_text,싸우러 갈 때 낸다. 낼 수 없으면 해고
 camp.info.merc,{called}　{job}
 camp.stat.wage_short_tip,싸우러 갈 때마다 낸다.
 camp.stat.armor,장갑
+camp.stat.hp,"HP"
 camp.stat.armor_tip,"현재 {now}／최대 {max}. 방어도 다음에 깎이며, 전투 후에도 줄어든 채로 넘어간다. 마을・휴식처에서는 가득 찰 때까지, 야영에서는 1회에 50%까지 수리할 수 있다. 타고난 수치 {innate}."
 camp.keystone,우두머리
 camp.keystone_text,이 용병이 쓰러지면 패배. 해고할 수 없다.

@@ -130,6 +130,7 @@ func _make_hearth_entrance() -> Control:
 	button.add_child(art)
 	var plate:= UI.make_label(L.t("r495.hearth.name"), 13)
 	plate.name = "Plate"
+	plate.clip_text = true
 	plate.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	plate.add_theme_stylebox_override("normal", UI.text_band(0.6))
 	plate.size = Vector2(spec["size"].x, 0)
@@ -241,6 +242,7 @@ static func _make_building(id: String, sound: AudioStreamPlayer, on_press: Calla
 
 	var plate:= UI.make_label(BaseCamp.building_name(id) if is_built else L.t("base.lot"), 15)
 	plate.name = "Plate"
+	plate.clip_text = true
 	plate.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	plate.add_theme_stylebox_override("normal", UI.text_band(0.6))
 	plate.size = Vector2(spec["size"].x + 20, 0)

@@ -232,8 +232,8 @@ ui2.ghost.speed.0,ふつう,Normal
 ui2.ghost.speed.1,速い,Fast
 ui2.ghost.speed.2,とても速い,Very fast
 ui2.friend.sample.fight,"見本の相手と戦う：{name}",Fight a sample company: {name}
-ui2.friend.sample.cursed_blade,"おねがいドラゴン",Please, Dragon
-ui2.friend.sample.owner,"おねがいドラゴン",Please, Dragon
+ui2.friend.sample.cursed_blade,"おねがいドラゴン","Please, Dragon"
+ui2.friend.sample.owner,"おねがいドラゴン","Please, Dragon"
 ui2.friend.sample.hitokoto,"ねばり勝ちします",Winning by hanging on
 ui2.friend.sample.goswin,"チームゴスヴィン",Team Goswin
 ui2.friend.sample.goswin_owner,"チームゴスヴィン",Team Goswin
@@ -489,7 +489,7 @@ ui2.recruit.err_gold,{n}金かかるんだ……ごめんね,That costs {n} gold
 ui2.recruit.err_room,待機所がいっぱいだよ。広げるか、だれかに帰ってもらってね,The waiting room is full. Expand it or send someone home.
 ui2.recruit.lotte_go,まかせて！ いい人、知ってるんだ！,Leave it to me! I know just the person!
 ui2.recruit.lotte_low,えっと……,Umm...
-ui2.recruit.lotte_shake,わっ、紹介状が……震えてる！？,Whoa, the letter is... shaking!?
+ui2.recruit.lotte_shake,"わっ、紹介状が……震えてる！？","Whoa, the letter is... shaking!?"
 ui2.recruit.say_1,えっと……この子！,Umm... this one!
 ui2.recruit.say_3,お、いい感じじゃない？,"Oh, not bad, right?"
 ui2.recruit.say_4,ほらね！！\nわたしの目に狂いはないんだから！,See!!\nMy eye never fails!

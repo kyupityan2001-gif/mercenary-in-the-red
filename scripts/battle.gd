@@ -11381,7 +11381,11 @@ func _card_damage_preview(instance: CardInstance) -> Dictionary:
 	elif card.necro_trick == "strangle":
 
 		var held_fc: Dictionary = _necro_cling_of_bone(user)
-		targets = [held_fc["enemy"]] if not held_fc.is_empty() and not held_fc["enemy"].is_dead() else []
+		# 条件つきの [ ] は型の無い配列になり、代入で止まる。空にしてから足す
+		var held_only: Array[Enemy] = []
+		if not held_fc.is_empty() and not held_fc["enemy"].is_dead():
+			held_only.append(held_fc["enemy"])
+		targets = held_only
 	elif card.target_all:
 		targets = _living_enemies()
 	elif card.front_count > 0:

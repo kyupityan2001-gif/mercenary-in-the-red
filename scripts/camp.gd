@@ -6909,7 +6909,7 @@ func _refresh_gear() -> void:
 			_set_coin(mend_button, "gold")
 			mend_button.tooltip_text = "%s\n%s" % [Repair.stash_armor_text(i), Repair.stash_block(i) if Repair.stash_block(i) != "" else L.t("camp.gear.repair_tip")]
 			row.add_child(mend_button)
-		var sell_button:= _make_action(L.t("camp.gear.sell", { "price": Repair.stash_sell_price(i), "mark": "★" if Market.is_premium(Market.GEAR, id) else "" }), _on_sell_pressed.bind(i), not Equipment.bound(id))
+		var sell_button:= _make_action(L.t("camp.gear.sell", { "price": Repair.stash_sell_price(i), "n": Repair.stash_sell_price(i), "mark": "★" if Market.is_premium(Market.GEAR, id) else "" }), _on_sell_pressed.bind(i), not Equipment.bound(id))
 		_set_coin(sell_button, "gold")
 		sell_button.tooltip_text = L.t("camp.gear.premium_tip", { "premium": Market.premium_name(Market.town()["premium"]) }) if Market.is_premium(Market.GEAR, id) \
 		else (L.t("camp.gear.camp_price_tip", { "price": Market.town_price(Market.GEAR, id) }) if not shop_here() else "")

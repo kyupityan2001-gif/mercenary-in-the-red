@@ -634,6 +634,7 @@ static func _build_posters(camp: Control, canvas: Control, width: float, height:
 		where.size = Vector2(pw * 0.54 - 36, paper_h - 62)
 		if where_text.length() * 14 > where.size.x * 2 - 14:
 			where.add_theme_font_size_override("font_size", 12)
+			where.max_lines_visible = 3
 		paper.add_child(where)
 		# 報酬札：右下に金色の帯
 		if kind != Quests.DUEL:

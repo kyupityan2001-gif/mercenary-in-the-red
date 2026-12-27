@@ -1340,6 +1340,10 @@ static func _condition_met(event_id: String, party: Array) -> bool:
 	for merc in party:
 		tiers[merc.tier] = true
 		has_bow = has_bow or merc.line() == "弓"
+	# 主役を「去れる者」から選ぶ出来事は、その者がいないと文が作れない（骸骨と団長だけの死者の団など）
+	for who in ["a", "b"]:
+		if String(EVENTS[event_id].get(who, "")) in ["leaver", "highest_leaver"] and _leavers(party).is_empty():
+			return false
 	match EVENTS[event_id].get("condition", ""):
 		"tier3":
 			return tiers.keys().max() >= 3

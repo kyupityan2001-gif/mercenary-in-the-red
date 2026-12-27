@@ -258,6 +258,8 @@ func _build_street(view: Vector2) -> void:
 		UI.use_title_font(name_label)
 		name_label.add_theme_constant_override("outline_size", 6)
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		# 長い名前（英語など）は、看板の幅に収まるまで字を小さくする
+		name_label.clip_text = true
 		name_label.size = Vector2(190, 40)
 		name_label.position = Vector2(0, local_y + 116)
 		spot.add_child(name_label)

@@ -115,7 +115,7 @@ ui.options.tab.text,"文字",Text
 ui.options.text.all,"全体",Everything
 ui.options.text.all_tip,"すべての文字を大きくする（下の設定と掛け合わさる）",Enlarges all text (multiplies with the settings below)
 ui.options.text.ui,"UI",UI
-ui.options.text.ui_tip,"カード以外の文字（ボタン・説明・名前など）",All text except on cards (buttons, descriptions, names...)
+ui.options.text.ui_tip,"カード以外の文字（ボタン・説明・名前など）","All text except on cards (buttons, descriptions, names...)"
 ui.options.text.cards,"カード",Cards
 ui.options.text.cards_tip,"カードの上の文字",Text on cards
 ui.options.text.top,"上の列",Top Bar
@@ -155,7 +155,7 @@ camp.heal.verb,"治す",Heal
 camp.heal.all_n,"全員 治す　{n}",Heal All  {n}
 camp.heal.doctor,療養所の修道女,Infirmary Sister
 camp.heal.doctor_line,"失った血は 1 につき金 {unit} 枚。骨になっちまった者は、わたしにも治せないよ。",One drop of lost blood costs {unit} gold. Those already bones are beyond even me.
-camp.heal.doctor_debt,赤字の団からは、20%増しでもらうよ。,A company in the red pays 20% extra., I charge two tenths more.
+camp.heal.doctor_debt,"赤字の団からは、20%増しでもらうよ。","A company in the red pays 20% extra."
 camp.dojo.left,"残り {n}",Left {n}
 camp.dojo.teacher,"修練場の教官",Drill Master
 camp.dojo.teacher_line,"一度に覚えられるのは、二つまでだ。欲張るやつから、剣を落とす。",Two at a time. The greedy ones drop their swords first.
@@ -489,7 +489,7 @@ heir.greet_1,「{name}の弟子です。師の最期は聞きました。」,"""
 heir.greet_2,「師の遺志を、継がせてください。」,"""Let me carry on that will."""
 heir.greet_3,「酒場で待ってます。」,"""I'll be waiting at the tavern."""
 heir.greet_ok,分かった,Got it
-heir.band,† 師{name}の遺志を継ぐ。雇うと、師の戦功 {n} を受け取る,† Carries on the will of master {name}. Hire to receive the master's {n} Merit, inherits {n} Merit from {name}
+heir.band,"† 師{name}の遺志を継ぐ。雇うと、師の戦功 {n} を受け取る","† Carries on the will of master {name}. Hire to receive the master's {n} Merit"
 heir.band_who,† 師{name}の遺志を継ぐ,† Carries on {name}'s will
 heir.band_gain,雇うと 戦功 ＋{n},On hire: Merit +{n}
 guide.tip.heir.title,弟子,Apprentices

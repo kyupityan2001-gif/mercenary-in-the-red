@@ -161,6 +161,8 @@ func _floor_later(id: int) -> void:
 	if node == null or not is_instance_valid(node) or not (node is Control) or not (node as Control).is_inside_tree():
 		return
 	var control:= node as Control
+	if control is Label and control.has_meta(UI.SMALL_OK):
+		UI.watch_clipped(control)
 	if control.has_meta(UI.SMALL_OK) or control.has_meta(UI.CARD_FACE) or _in_card(control) or control.has_meta("detail") and str((control.get_meta("detail") as Dictionary).get("kind", "")) == "card":
 		return
 	if control is BaseButton:
@@ -171,6 +173,8 @@ func _floor_later(id: int) -> void:
 	elif control is Label or control is Button:
 		if control.get_theme_font_size("font_size") < UI.FONT_MIN:
 			control.add_theme_font_size_override("font_size", UI.FONT_MIN)
+	if control is Label:
+		UI.watch_clipped(control)
 
 
 
