@@ -35,10 +35,10 @@ static func fill(camp: Control) -> void:
 	band.mouse_filter = Control.MOUSE_FILTER_PASS
 	canvas.add_child(band)
 	var left_w: float = w - POSTER_W - 30.0
-	var lower: float = _build_rumor(canvas, left_w)
+	_build_rumor(canvas, left_w)
 	var show_band:= func(index: int) -> void:
 		_fill_band(camp, band, index, w)
-	_build_mercs(camp, canvas, left_w, h, state, show_band, lower)
+	_build_mercs(camp, canvas, left_w, h, state, show_band)
 	_build_posters(camp, canvas, w, h)
 	var line:= Control.new()
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -55,38 +55,43 @@ static func _text(text: String, size: int, color: Color) -> Label:
 	return label
 
 
-# 噂の欄の高さ。ふだんは RUMOR_H まで。長い噂のときは、字を小さくする前に、下の傭兵の列を RUMOR_MORE まで下げて場所を作る
+# 噂の欄の高さと、右の「次へ」の幅
 const RUMOR_H:= 80.0
-const RUMOR_MORE:= 44.0
-const RUMOR_FONT:= 15
+const NEXT_W:= 96.0
+# どの町の、何番目の台詞まで聞いたか（雇ったあとに画面を作り直しても、同じ台詞のまま）
+static var rumor_at:= { "town": "", "page": 0 }
 
 
-static func rumor_height(plain: String, size: int, width: float) -> float:
-	var font: Font = UI.body_font()
-	var total:= 0.0
-	for line in plain.split("\n"):
-		total += font.get_multiline_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, width * 0.98, size).y
-	return total
+# 台詞を1つずつ並べる：主人の世間話 → この先の手がかり（1〜2つ）→ 客の役に立つ話
+static func rumor_pages() -> Array:
+	var pages: Array = []
+	var rumor: Dictionary = Rumors.hear()
+	var keeper: String = L.t("camp.tavern.keeper")
+	if String(rumor.get("world", "")) != "":
+		pages.append({ "who": keeper, "text": L.t("camp.quote", { "text": rumor["world"] }) })
+	var hints: Array = rumor.get("hints", [])
+	for i in hints.size():
+		var hint: String = "[b][color=#%s]%s[/color][/b]" % [Rumors.HINT_COLOR.to_html(false), hints[i]]
+		pages.append({ "who": keeper, "text": L.t("camp.quote", { "text": (String(rumor.get("bridge", "")) if i == 0 else "") + hint }) })
+	pages.append({ "who": L.t("camp.tavern.guest"), "text": L.t("camp.tavern.tip_%d" % (absi(hash(_town_key())) % TIPS)) })
+	return pages
 
 
-# factor は「文字の大きさ」の設定の倍率。画面に出る大きさ（倍率を掛けたあと）で測る
-static func rumor_font_size(plain: String, room: Vector2, factor: float) -> int:
-	for more in [0.0, RUMOR_MORE]:
-		for size in range(17, 9, -1):
-			var shown:= roundi(size * factor)
-			if shown < RUMOR_FONT:
-				break
-			if rumor_height(plain, shown, room.x) <= room.y + more:
-				return size
+static func _town_key() -> String:
+	return "%d/%s/%s" % [Run.act, str(Run.map_pos), Rumors.hear().get("world", "")]
+
+
+# 欄に収まる、いちばん大きい字。factor は「文字の大きさ」の設定の倍率（画面に出る大きさで測る）
+static func rumor_font_size(text: String, room: Vector2, factor: float) -> int:
+	var plain: String = RegEx.create_from_string("\\[[^\\]]*\\]").sub(text, "", true)
 	for size in range(17, 9, -1):
-		if rumor_height(plain, roundi(size * factor), room.x) <= room.y + RUMOR_MORE:
+		if UI.body_font().get_multiline_string_size(plain, HORIZONTAL_ALIGNMENT_LEFT, room.x * 0.98, roundi(size * factor)).y <= room.y:
 			return size
 	return 9
 
 
 # 噂：左に客の小さな胸像とジョッキ、その上に小さく「酒場の客」
-# 返すのは、傭兵の列を下げる量
-static func _build_rumor(canvas: Control, width: float) -> float:
+static func _build_rumor(canvas: Control, width: float) -> void:
 	var bust:= TextureRect.new()
 	bust.texture = load(CUSTOMER)
 	bust.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -103,9 +108,10 @@ static func _build_rumor(canvas: Control, width: float) -> float:
 	mug.position = Vector2(56, 40)
 	mug.size = Vector2(34, 34)
 	canvas.add_child(mug)
-	# 半分くらいは、噂のかわりに客が役に立つ話（tips）をする
-	var tip_index: int = randi() % TIPS if randi() % 2 == 0 else -1
-	var who:= _text(L.t("camp.tavern.guest") if tip_index >= 0 else L.t("camp.tavern.keeper"), 14, DIM)
+	var pages: Array = rumor_pages()
+	if rumor_at["town"] != _town_key():
+		rumor_at = { "town": _town_key(), "page": 0 }
+	var who:= _text("", 14, DIM)
 	who.position = Vector2(104, 0)
 	canvas.add_child(who)
 	var words:= RichTextLabel.new()
@@ -122,27 +128,36 @@ static func _build_rumor(canvas: Control, width: float) -> float:
 	words.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.75))
 	words.add_theme_constant_override("outline_size", 4)
 	words.position = Vector2(104, 22)
-	words.size = Vector2(width - 104, RUMOR_H)
-	words.text = L.t("camp.tavern.tip_%d" % tip_index) if tip_index >= 0 else Rumors.rich(Rumors.hear())
-	# 噂は「世間話＋この先の手がかり（最大2行）」で、行ごとに折り返す。最後の行まで見える大きさにする
-	var plain: String = RegEx.create_from_string("\\[[^\\]]*\\]").sub(words.text, "", true)
+	words.size = Vector2(width - 104 - NEXT_W - 12, RUMOR_H)
 	canvas.add_child(words)
-	var factor: float = TextScale.factor_of(words)
-	var rumor_size:= rumor_font_size(plain, words.size, factor)
-	words.add_theme_font_size_override("normal_font_size", rumor_size)
-	words.add_theme_font_size_override("bold_font_size", rumor_size)
-	var need: float = rumor_height(plain, roundi(rumor_size * factor), words.size.x)
-	words.size.y = maxf(RUMOR_H, need + 2.0)
-	return clampf(need - RUMOR_H, 0.0, RUMOR_MORE)
+	var show_page:= func() -> void:
+		var page: Dictionary = pages[int(rumor_at["page"]) % pages.size()]
+		who.text = page["who"]
+		var size: int = rumor_font_size(page["text"], words.size, TextScale.factor_of(words))
+		words.add_theme_font_size_override("normal_font_size", size)
+		words.add_theme_font_size_override("bold_font_size", size)
+		words.text = page["text"]
+		TextScale.apply(words)
+	show_page.call()
+	# 「次へ」：次の台詞へ。最後まで聞いたら、はじめに戻る
+	var next:= OptionsScreen._link(L.t("camp.next"), 18, GOLD, null)
+	OptionsScreen._box(next)
+	next.name = "RumorNext"
+	next.custom_minimum_size = Vector2(NEXT_W, 40)
+	next.position = Vector2(width - NEXT_W, 30)
+	canvas.add_child(next)
+	next.pressed.connect(func():
+		rumor_at["page"] = (int(rumor_at["page"]) + 1) % pages.size()
+		show_page.call())
 
 
 # 雇える傭兵：上に★と名前、胸像、足もとに値段。カーソルを合わせるか押すと下の帯に詳しく
-static func _build_mercs(camp: Control, canvas: Control, width: float, height: float, state: Dictionary, show_band: Callable, lower: float = 0.0) -> void:
+static func _build_mercs(camp: Control, canvas: Control, width: float, height: float, state: Dictionary, show_band: Callable) -> void:
 	var slots: Array = Tavern.slots()
 	if slots.is_empty():
 		return
 	var step: float = width / slots.size()
-	var top_y: float = 104.0 + lower
+	var top_y:= 104.0
 	var room: float = height - BAND_H - top_y - 12.0
 	var bust_h: float = clampf(room - 150.0, 110.0, 200.0)
 	var said_lines: Array = []
