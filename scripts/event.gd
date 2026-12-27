@@ -290,6 +290,7 @@ func let_go(merc: Merc) -> void:
 		Repair.stash_put(gear, merc.last_wear if Equipment.ITEMS[gear]["slot"] == Equipment.ARMOR else 0)
 	Tally.note_left(merc)
 	Battle.party.erase(merc)
+	Run.eligible.erase(merc)
 	result_label.text += "\n" + L.t("event.ui.let_go", { "name": MercTypes.shown_name(merc.display_name) })
 	_refresh_status()
 	_check_overflow()

@@ -271,9 +271,9 @@ static func _may_change(node: Control, key: String, text: String) -> bool:
 	return true
 
 
-# 1行の文が欄より長くて端が切れるとき、入るまで字を小さくする（11 か、もとの 6割まで）。
+# 1行の文が欄より長くて端が切れるとき、入るまで字を小さくする（10 か、もとの半分まで）。
 # clip_text か「…」で切る設定の Label すべてに、Hotkeys が付ける
-const CLIP_MIN:= 11
+const CLIP_MIN:= 10
 
 # 字を書ける幅（枠の左右の余白を引いたあと）
 static func _text_room(label: Label) -> float:
@@ -303,7 +303,7 @@ static func _shrink_clipped(label: Label) -> void:
 	if now != int(label.get_meta("clip_set", now)):
 		base = now
 	var font: Font = label.get_theme_font("font")
-	var lowest: int = mini(base, maxi(CLIP_MIN, roundi(base * 0.6)))
+	var lowest: int = mini(base, maxi(CLIP_MIN, roundi(base * 0.5)))
 	var want:= base
 	while want > lowest:
 		var widest:= 0.0
@@ -352,7 +352,7 @@ static func _fit_now(label: Label) -> void:
 		size -= 1
 	var wrap:= sizes.z == 1 and _widest_line(label.text, font, size) > width
 	# それでも入らないとき（英語の長い名前など）は、「…」で切る前に、もう少し小さくする
-	var lowest: int = maxi(CLIP_MIN, roundi(sizes.x * 0.6))
+	var lowest: int = maxi(CLIP_MIN, roundi(sizes.x * 0.5))
 	if not wrap:
 		while size > lowest and _widest_line(label.text, font, size) > width:
 			size -= 1
