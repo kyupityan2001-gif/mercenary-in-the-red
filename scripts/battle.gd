@@ -9246,6 +9246,7 @@ func _enemy_turn(enemy: Enemy, again: bool = false) -> void:
 		var wave_results: Array = []
 
 		var wave_order: Array = []
+		var wave_struck: Array = []
 		for rep in maxi(int(action.get("all_hits", 1)), 1):
 			wave_order.append_array(_living_mercs())
 
@@ -9284,6 +9285,7 @@ func _enemy_turn(enemy: Enemy, again: bool = false) -> void:
 			Tally.note_attack(enemy, merc, null, dealt_all, last_sturdy_cut)
 			wave_results.append(_hit_result(merc, dealt_all, had_guard))
 			_pain_to_strength(merc, dealt_all)
+			wave_struck.append(merc)
 			worst = maxi(worst, dealt_all)
 		messages.append(L.t("battle.msg.wave", { "display_name": enemy.display_name }))
 		_play_sound("fx_sweep" if worst > 0 else "block", 0.8)
@@ -9293,6 +9295,11 @@ func _enemy_turn(enemy: Enemy, again: bool = false) -> void:
 		var wave_color:= Effects.FIRE_COLOR if (L.text_in(L.SOURCE, wave_label) if L.has(wave_label) else wave_label).contains("炎") else Color(0.95, 0.95, 1.0)
 		fx.wave(enemy_view, _views_of(_living_mercs()), wave_color)
 		fx.attack(Effects.SWEEP, enemy_view, wave_results, { "together": true, "color": wave_color })
+		# 全体攻撃にも「槍衾の陣」「穂先の構え」が返す。槍衾の陣は、何人に当たっても1回の攻撃につき1回
+		for merc in wave_struck:
+			_remake2_counter_weak(enemy, merc)
+		for rep in (maxi(int(action.get("all_hits", 1)), 1) if not wave_struck.is_empty() else 0):
+			_remake2_hedge(enemy)
 
 	if action.get("push_front", false) and not enemy.is_dead():
 		var pushed:= _push_front_back()
@@ -24453,10 +24460,18 @@ func _remake2_moved(merc) -> void:
 func _remake2_on_attacked(attacker: Combatant, target: Combatant, _dealt: int) -> void:
 	if not (target is Merc and attacker is Enemy) or attacker.is_dead():
 		return
+	_remake2_counter_weak(attacker, target)
+	_remake2_hedge(attacker)
+
+
+func _remake2_counter_weak(attacker: Combatant, target: Combatant) -> void:
 	var weak: int = int(remake_counter_weak.get(target, 0))
 	if weak > 0:
 		remake_counter_due[attacker] = maxi(int(remake_counter_due.get(attacker, 0)), weak)
 
+
+# 「槍衾の陣」：味方を攻撃した敵に返す
+func _remake2_hedge(attacker: Combatant) -> void:
 	for entry in _lasting_with("lasting_hedge"):
 		if attacker.is_dead():
 			break
