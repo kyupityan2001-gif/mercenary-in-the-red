@@ -17729,11 +17729,18 @@ func _swap_lift() -> float:
 func _stacked_bar_lift() -> float:
 	if not bet_look() or compact:
 		return 0.0
-	# バーのあいだに空きがあれば HP のバーと同じ高さ、狭ければバーのすぐ上
-	var bar_gap: int = cell_width + view_gap - mini(CombatantView.STACK_BAR_W, cell_width - 16)
-	if bar_gap >= int(SWAP_FACE.x) + 6:
-		return float(CombatantView.stacked_info_height() - 42)
-	return float(CombatantView.stacked_info_height() + 16)
+	# いつも HP のバーと同じ高さ。バーの上に置くと、強化や毒の印に重なって押せなくなる（狭いときは縦長の札にする）
+	return float(CombatantView.stacked_info_height() - 42)
+
+
+# HP のバーのあいだの空き
+func _bar_gap() -> int:
+	return cell_width + view_gap - mini(CombatantView.STACK_BAR_W, cell_width - 16)
+
+
+# バーのあいだが狭く、「⇄1」を横に並べられないか
+func _swap_narrow() -> bool:
+	return bet_look() and not compact and _bar_gap() < int(SWAP_FACE.x) + 6
 
 
 
@@ -18530,21 +18537,25 @@ func _over_merc_mark(at: Vector2) -> bool:
 
 
 
-const SWAP_HIT:= Vector2(52, 46)
+const SWAP_HIT:= Vector2(64, 60)
 const SWAP_FACE:= Vector2(46, 26)
+# 狭いときの縦長の札
+const SWAP_FACE_TALL:= Vector2(30, 40)
 
 
 func _make_swap_button(index: int) -> Button:
 	var button: Button = SWAP_HIT_BUTTON.new()
 
-	button.avoid = _over_merc_mark
+	# HP のバーの高さに置くときは、印と重ならないので、どこでも押せる
+	if compact or not bet_look():
+		button.avoid = _over_merc_mark
 	var cost:= swap_cost(index)
 	button.name = "SwapButton%d" % index
 
 	button.custom_minimum_size = SWAP_HIT
 	for state in ["normal", "hover", "pressed", "disabled", "focus", "hover_pressed"]:
 		button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
-	button.set_meta(UI.SMALL_OK, "入れ替えの札は見た目だけ小さい（押せる所は 52×46）")
+	button.set_meta(UI.SMALL_OK, "入れ替えの札は見た目だけ小さい（押せる所は 64×60）")
 	# 説明は「両隣の傭兵の位置を入れ替える」だけ（用語の説明は付けない）
 	button.set_meta("no_terms", true)
 	button.focus_mode = Control.FOCUS_NONE
@@ -18552,26 +18563,42 @@ func _make_swap_button(index: int) -> Button:
 	var face:= PanelContainer.new()
 	face.name = "SwapFace"
 	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	face.custom_minimum_size = SWAP_FACE
+	var narrow: bool = _swap_narrow()
+	face.custom_minimum_size = SWAP_FACE_TALL if narrow else SWAP_FACE
 	var face_style:= StyleBoxFlat.new()
 	face_style.bg_color = Color(0.13, 0.15, 0.2, 0.88)
 	face_style.border_color = Color(0.55, 0.62, 0.75)
 	face_style.set_border_width_all(1)
 	face_style.set_corner_radius_all(6)
-	face_style.content_margin_left = 3
-	face_style.content_margin_right = 4
+	face_style.content_margin_left = 1 if narrow else 3
+	face_style.content_margin_right = 1 if narrow else 4
+	if narrow:
+		face_style.content_margin_top = 0
+		face_style.content_margin_bottom = 0
 	face.add_theme_stylebox_override("panel", face_style)
-	face.set_anchors_preset(Control.PRESET_CENTER)
+	# 縦長の札は下に寄せる（装甲のバーの左に出るブロックの数字に隠れないように）
+	face.set_anchors_preset(Control.PRESET_CENTER_BOTTOM if narrow else Control.PRESET_CENTER)
 	face.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	face.grow_vertical = Control.GROW_DIRECTION_BOTH
+	face.grow_vertical = Control.GROW_DIRECTION_BEGIN if narrow else Control.GROW_DIRECTION_BOTH
 	button.add_child(face)
-	var line:= HBoxContainer.new()
+	button.face = face
+	var line:= BoxContainer.new()
+	line.vertical = narrow
 	line.alignment = BoxContainer.ALIGNMENT_CENTER
-	line.add_theme_constant_override("separation", 1)
+	line.add_theme_constant_override("separation", -12 if narrow else 1)
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	face.add_child(line)
 
-	var word:= UI.make_label("⇄%d" % cost, 18)
+	if narrow:
+		var arrow:= UI.make_label("⇄", 16)
+		arrow.set_meta(UI.SMALL_OK, "狭いときの縦長の札")
+		arrow.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		line.add_child(arrow)
+	var word:= UI.make_label(str(cost) if narrow else "⇄%d" % cost, 16 if narrow else 18)
+	if narrow:
+		word.set_meta(UI.SMALL_OK, "狭いときの縦長の札")
+	word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	word.name = "SwapCost"
 	word.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	line.add_child(word)
