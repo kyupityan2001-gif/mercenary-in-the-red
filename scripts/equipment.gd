@@ -1018,7 +1018,7 @@ static func _short_line(id: String, line: String) -> String:
 	return line.replace(L.t("item.skill.scaled"), "").replace(L.t("item.scaled_short"), "")
 
 
-# 鎧の説明（短く）：格・「中の鎧は、〜の系統だけ」を消し、装甲を先頭に。悪い点は同じ行に
+# 鎧の説明（短く）：格・「中の鎧は、〜の系統だけ」を消し、装甲を先頭に。デメリットは同じ行に、色で（UI.bad）
 static func describe_armor(id: String) -> String:
 	var parts: PackedStringArray = []
 	var drop: String = weight_block_text(id) if weight(id) != "" and weight(id) != LIGHT else "~"
@@ -1030,7 +1030,7 @@ static func describe_armor(id: String) -> String:
 		parts.append(_short_line(id, line))
 	var text: String = L.t("item.sep.list").join(parts)
 	if ITEMS[id].has("drawback"):
-		text += L.t("item.sep.list") + L.t("item.short2.drawback", { "text": L.t(ITEMS[id]["drawback"]) })
+		text += L.t("item.sep.list") + UI.bad(L.t("item.short2.drawback", { "text": L.t(ITEMS[id]["drawback"]) }))
 	if weight(id) != "" and weight(id) != LIGHT and not party_can_wear(id):
 		text += "\n" + weight_block_text(id)
 	return text
@@ -1113,7 +1113,7 @@ static func effects(id: String, with_drawback: bool = true) -> PackedStringArray
 		parts.append(L.t("item.fx.sturdy", { "n": item["sturdy"] }))
 
 	if item.get("fatigue", 0) > 0 and not item.has("drawback"):
-		parts.append(L.tn("item.fx.fatigue", item["fatigue"]))
+		parts.append(UI.bad(L.tn("item.fx.fatigue", item["fatigue"])))
 	for status_id in item.get("immune", []):
 		parts.append(L.t("item.fx.immune", { "status": Status.display_name(status_id) }))
 	for status_id in item.get("start_statuses", {}):
@@ -1265,7 +1265,7 @@ static func reach_cut(id: String, ranged: bool) -> int:
 
 
 static func drawback_text(id: String) -> String:
-	return L.t("item.drawback", { "text": L.t(ITEMS[id]["drawback"]) }) if id != "" and ITEMS[id].has("drawback") else ""
+	return UI.bad(L.t("item.drawback", { "text": L.t(ITEMS[id]["drawback"]) })) if id != "" and ITEMS[id].has("drawback") else ""
 
 
 

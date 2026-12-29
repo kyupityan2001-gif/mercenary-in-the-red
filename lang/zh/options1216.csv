@@ -181,7 +181,7 @@ camp.band.give_tip,交给1个战功（剩余 {n}）
 camp.gear.nobody,没有人能装备
 item.short2.skill,技能【{name}】
 item.short2.armor,护甲 {n}
-item.short2.drawback,缺点：{text}
+item.short2.drawback,{text}
 item.scaled_short,（随★增减）
 fitting.each_time,（每次）
 poster.head,委托

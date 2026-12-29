@@ -6760,6 +6760,7 @@ func _build_gear_overlay() -> void:
 	gear_shop_box = _make_gear_column(columns, L.t("camp.gear.shop_col"), 0.6)
 
 	gear_info_label = UI.make_label("", 18)
+	UI.watch_bad(gear_info_label)
 	gear_info_label.custom_minimum_size.y = 56
 
 	gear_info_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -9167,6 +9168,7 @@ func _refresh_store() -> void:
 		store_info_box.remove_child(store_info)
 		store_info.queue_free()
 	store_info = UI.make_label("", 13)
+	UI.watch_bad(store_info)
 	store_info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	store_info.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	store_info.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

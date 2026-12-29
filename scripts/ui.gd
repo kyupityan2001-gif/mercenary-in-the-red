@@ -994,6 +994,85 @@ static func brief_text(text: String) -> String:
 		.join(kept)
 
 
+# デメリットの文は、「悪い点:」と書かずに色で示す。文を見えない印で挟んでおき、出すときに朱色にする
+const BAD_OPEN:= "\u2062"
+const BAD_CLOSE:= "\u2063"
+const BAD_COLOR:= Color(1.0, 0.48, 0.4)
+# 紙の色の上（濃い字の画面）で使う色
+const BAD_COLOR_DARK:= Color(0.66, 0.13, 0.08)
+
+
+static func bad(text: String) -> String:
+	return BAD_OPEN + text + BAD_CLOSE
+
+
+# 印を色のタグに替える（bbcode の文に使う）
+static func tint_bad(text: String, color: Color = BAD_COLOR) -> String:
+	if not text.contains(BAD_OPEN):
+		return text.replace(BAD_CLOSE, "")
+	var opened: int = text.count(BAD_OPEN) - text.count(BAD_CLOSE)
+	return text.replace(BAD_OPEN, "[color=#%s]" % color.to_html(false)).replace(BAD_CLOSE, "[/color]") + "[/color]".repeat(maxi(opened, 0))
+
+
+static func show_bad(node: Control) -> void:
+	if node is RichTextLabel:
+		var rich:= node as RichTextLabel
+		if rich.bbcode_enabled and rich.text.contains(BAD_OPEN):
+			rich.text = tint_bad(rich.text, _bad_on(rich.get_theme_color("default_color")))
+	elif node is Label and (node as Label).text.contains(BAD_OPEN):
+		watch_bad(node)
+
+
+static func _bad_on(ink: Color) -> Color:
+	return BAD_COLOR if ink.get_luminance() >= 0.45 else BAD_COLOR_DARK
+
+
+# ふつうの文字（Label）は一部だけ色を変えられないので、同じ字の RichTextLabel を重ねて見せる
+static func watch_bad(label: Label) -> void:
+	if label.has_meta("bad_watch"):
+		return
+	label.set_meta("bad_watch", true)
+	label.draw.connect(func(): _sync_bad.call_deferred(label.get_instance_id()))
+	_sync_bad(label.get_instance_id())
+
+
+static func _sync_bad(id: int) -> void:
+	var label:= instance_from_id(id) as Label
+	if label == null or not is_instance_valid(label):
+		return
+	var over:= label.get_node_or_null("BadTint") as RichTextLabel
+	# 「…」で切れている文は、重ねるとずれるので、そのまま出す
+	var cut: bool = label.text_overrun_behavior != TextServer.OVERRUN_NO_TRIMMING and label.get_visible_line_count() < label.get_line_count()
+	if not label.text.contains(BAD_OPEN) or cut:
+		if over != null:
+			over.queue_free()
+			label.self_modulate.a = 1.0
+		return
+	if over == null:
+		over = RichTextLabel.new()
+		over.name = "BadTint"
+		over.bbcode_enabled = true
+		over.scroll_active = false
+		over.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		over.set_meta(SMALL_OK, "下の Label と同じ大きさ")
+		over.set_anchors_preset(Control.PRESET_FULL_RECT)
+		label.add_child(over)
+	var ink: Color = label.get_theme_color("font_color")
+	var key:= [label.text, ink, label.get_theme_font_size("font_size"), label.autowrap_mode]
+	if over.get_meta("key", []) == key:
+		return
+	over.set_meta("key", key)
+	over.autowrap_mode = label.autowrap_mode
+	over.horizontal_alignment = label.horizontal_alignment
+	over.vertical_alignment = label.vertical_alignment
+	over.add_theme_font_override("normal_font", label.get_theme_font("font"))
+	over.add_theme_font_size_override("normal_font_size", key[2])
+	over.add_theme_color_override("default_color", ink)
+	over.add_theme_constant_override("line_separation", label.get_theme_constant("line_spacing"))
+	over.text = tint_bad(label.text.replace("[", "[lb]"), _bad_on(ink))
+	label.self_modulate.a = 0.0
+
+
 static func fit_tooltip(node: Node) -> void:
 	if not (node is Label) or (node as Label).theme_type_variation != &"TooltipLabel":
 		return
@@ -1022,6 +1101,7 @@ static func fit_tooltip(node: Node) -> void:
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.custom_minimum_size.x = limit
 	_tooltip_flavor(label, minf(widest, limit), limit)
+	show_bad(label)
 
 
 

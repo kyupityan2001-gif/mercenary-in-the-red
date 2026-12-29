@@ -169,6 +169,7 @@ const RICH_WORDS_EN:= [["Wages", "wage"], ["Wage", "wage"], ["wages", "wage"], [
 static func rich(text: String, size: int = 18, only_gold: bool = false) -> String:
 	var result:= text.replace("[", "[lb]")
 
+	result = UI.tint_bad(result)
 	result = result.replace(SKULL_MARK, "\u0001%s\u0002" % SKULL_ICON)
 
 	result = gold_word().sub(result, "\u0001gold\u0002", true)

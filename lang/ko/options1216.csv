@@ -181,7 +181,7 @@ camp.band.give_tip,전공을 1개 건넨다 (남은 {n})
 camp.gear.nobody,쓸 수 있는 사람이 없다
 item.short2.skill,기술【{name}】
 item.short2.armor,장갑 {n}
-item.short2.drawback,단점: {text}
+item.short2.drawback,{text}
 item.scaled_short,(★에 따라 증감)
 fitting.each_time,(1회마다)
 poster.head,의뢰

@@ -1045,7 +1045,7 @@ item.armor.heal_percent,주인이 HP를 회복할 때 {times}배(올림)
 item.once_word,1턴에
 item.tenths,{p}%
 item.percent,{p}%
-item.drawback,불리한 점: {text}
+item.drawback,{text}
 item.skill.whom.front,선두의 적에게
 item.skill.whom.any,원하는 적에게
 item.skill.whom.all,적 전체에게

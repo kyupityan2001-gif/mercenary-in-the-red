@@ -1047,7 +1047,7 @@ item.armor.heal_percent,主人恢复 HP 时，{times}倍（向上取整）
 item.once_word,每回合
 item.tenths,{p}%
 item.percent,{p}%
-item.drawback,不利之处: {text}
+item.drawback,{text}
 item.skill.whom.front,对最前的敌人
 item.skill.whom.any,对任意敌人
 item.skill.whom.all,对敌人全体

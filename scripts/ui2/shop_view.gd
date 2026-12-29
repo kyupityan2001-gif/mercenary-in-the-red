@@ -232,7 +232,7 @@ static func _list_row(entry: Dictionary, width: float, show: Callable) -> Contro
 		text = body
 	var price_w:= 96.0
 	if nobody:
-		text += ("　" if text != "" else "") + "[color=#ff8a66]" + L.t("camp.shop.nobody_short") + "[/color]"
+		text += ("　" if text != "" else "") + "[color=#b0a898]" + L.t("camp.shop.nobody_short") + "[/color]"
 	var effect_w: float = width - x - price_w - 8
 	# 1行に収まらなければ字を小さくして2行（それでも長ければ、さらに小さく）
 	var plain_len: int = RegEx.create_from_string("\\[[^\\]]*\\]").sub(text, "", true).length()
@@ -615,8 +615,7 @@ static func _shelves(camp: Control) -> Array:
 				var is_armor: bool = Equipment.ITEMS[id]["slot"] == Equipment.ARMOR
 				entry["badge"] = Equipment.slot_name(Equipment.ARMOR if is_armor else Equipment.WEAPON)
 				entry["power"] = _gear_power(id) if is_armor else ""
-				var extra: String = Equipment.describe(id).get_slice("\n", 1) if Equipment.describe(id).contains("\n") else ""
-				entry["text"] = _armor_text(id) if is_armor else (Equipment.short_effect(id).replace("　", " ") + ("\n" + extra if extra != "" else ""))
+				entry["text"] = _armor_text(id) if is_armor else _weapon_text(id)
 				entry["skill"] = _skill_line(id)
 				entry["skill_name"] = _skill_name(id)
 				entry["flavor"] = Equipment.flavor(id)
@@ -706,7 +705,14 @@ static func _gear_kind(id: String) -> String:
 	return Equipment.slot_name(Equipment.WEAPON)
 
 
-# 鎧の追加の効果と悪い点（装甲の数字は強さの行に出すので、ここでは省く）
+# 武器の強さ・追加の効果・デメリット（1行目の強さは short_effect で出すので、2行目から後ろを足す）
+static func _weapon_text(id: String) -> String:
+	var lines: PackedStringArray = [Equipment.short_effect(id).replace("　", " ")]
+	lines.append_array(Equipment.describe(id).split("\n").slice(1))
+	return "\n".join(lines)
+
+
+# 鎧の追加の効果とデメリット（装甲の数字は強さの行に出すので、ここでは省く）
 static func _armor_text(id: String) -> String:
 	return Equipment.describe_armor(id).trim_prefix(L.t("item.short2.armor", { "n": Equipment.ITEMS[id].get("armor", 0) })).trim_prefix(L.t("item.sep.list")).strip_edges()
 
@@ -794,7 +800,7 @@ static func _sell_shelves(camp: Control) -> Array:
 		var heir_at: int = Heirlooms.stash_index(i)
 		var shown: String = Heirlooms.name_of(heir_at) if heir_at >= 0 else Equipment.item_name(id)
 		var index: int = i
-		var entry:= _sell_entry("sg_%d" % i, shown, Grades.color(Grades.of_item(id)), Repair.stash_sell_price(i), Equipment.short_effect(id).replace("　", " "),
+		var entry:= _sell_entry("sg_%d" % i, shown, Grades.color(Grades.of_item(id)), Repair.stash_sell_price(i), _weapon_text(id) if Equipment.ITEMS[id]["slot"] != Equipment.ARMOR else "",
 			_texture_art(Equipment.icon(id)), func():
 				camp.sell(index)
 				after.call(), _gear_tag(id), Market.is_premium(Market.GEAR, id))
@@ -816,7 +822,7 @@ static func _sell_shelves(camp: Control) -> Array:
 			var shown: String = Heirlooms.merc_label(merc, slot)
 			var who_merc: Merc = merc
 			var which: String = slot
-			var entry:= _sell_entry("sw_%d_%s" % [party.find(merc), slot], shown, Grades.color(Grades.of_item(id)), price, Equipment.short_effect(id).replace("　", " "),
+			var entry:= _sell_entry("sw_%d_%s" % [party.find(merc), slot], shown, Grades.color(Grades.of_item(id)), price, _weapon_text(id) if Equipment.ITEMS[id]["slot"] != Equipment.ARMOR else "",
 				_texture_art(Equipment.icon(id)), func():
 					camp.ask_confirm(L.t("camp.sell.worn_ask", { "name": MercTypes.shown_name(who_merc.display_name), "slot": Equipment.slot_name(which) }),
 						[L.t("camp.heir.sell_item", { "item": shown }), L.t("camp.heir.sell_price", { "price": price }), L.t("camp.sold_gone")], L.t("camp.sell.worn_yes"), func():
@@ -894,6 +900,7 @@ static func _armor_icons(text: String) -> String:
 
 # 「ダメージ ＋2」「ブロック ＋1」「装甲 40」を、アイコン＋数字に（剣・盾・鎧の印）
 static func stat_icons(text: String, size: int = 18) -> String:
+	text = UI.tint_bad(text)
 	var pairs: Array = [
 		[L.t("item.short.damage", { "n": "" }).strip_edges(), "intent_attack"],
 		[L.t("camp.gear.damage_n", { "n": "" }).strip_edges(), "intent_attack"],

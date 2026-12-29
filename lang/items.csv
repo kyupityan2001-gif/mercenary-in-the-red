@@ -1059,7 +1059,7 @@ item.armor.heal_percent,"持ち主が HP を回復するとき、{times}倍（�
 item.once_word,"1ターンに","per turn"
 item.tenths,{p}%,{p}%
 item.percent,"{p}%","{p}%"
-item.drawback,"不利な点: {text}","Drawback: {text}"
+item.drawback,{text},{text}
 item.skill.whom.front,"先頭の敵に","the front enemy"
 item.skill.whom.any,"好きな敵に","any enemy"
 item.skill.whom.all,"敵全体に","all enemies"

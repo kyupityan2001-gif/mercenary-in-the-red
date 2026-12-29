@@ -440,7 +440,7 @@ static func _gear_line(id: String) -> String:
 	if Equipment.weight(id) != "":
 		skip.append(L.t("item.fx.weight", { "w": Equipment.weight_name(id), "who": Equipment.weight_block_text(id) }))
 	if int(item.get("fatigue", 0)) > 0:
-		skip.append(L.tn("item.fx.fatigue", item["fatigue"]))
+		skip.append(UI.bad(L.tn("item.fx.fatigue", item["fatigue"])))
 	var kept: Array = []
 	for part in Equipment.effects(id):
 		if not part in skip:

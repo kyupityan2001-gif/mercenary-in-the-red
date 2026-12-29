@@ -161,6 +161,7 @@ func _floor_later(id: int) -> void:
 	if node == null or not is_instance_valid(node) or not (node is Control) or not (node as Control).is_inside_tree():
 		return
 	var control:= node as Control
+	UI.show_bad(control)
 	if control is Label and control.has_meta(UI.SMALL_OK):
 		UI.watch_clipped(control)
 	if control.has_meta(UI.SMALL_OK) or control.has_meta(UI.CARD_FACE) or _in_card(control) or control.has_meta("detail") and str((control.get_meta("detail") as Dictionary).get("kind", "")) == "card":
