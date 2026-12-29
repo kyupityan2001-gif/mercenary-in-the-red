@@ -119,6 +119,25 @@ static func fill(camp: Control, selling: bool = false) -> void:
 		show.call(chosen)
 
 
+# 右の説明が枠からはみ出すなら、語りを消し、それでも長ければ効果の字を小さくする
+static func _fit_info(column: VBoxContainer, text: RichTextLabel, room: float) -> void:
+	for step in 8:
+		if not is_instance_valid(column) or not column.is_inside_tree():
+			return
+		await column.get_tree().process_frame
+		if not is_instance_valid(column) or column.get_combined_minimum_size().y <= room:
+			return
+		var flavor:= column.get_node_or_null("Flavor") as Control
+		if flavor != null and flavor.visible:
+			flavor.visible = false
+			continue
+		var size_now: int = text.get_theme_font_size("normal_font_size")
+		if size_now <= 14:
+			return
+		text.set_meta(UI.SMALL_OK, "長い説明を枠に収める")
+		text.add_theme_font_size_override("normal_font_size", size_now - 1)
+
+
 # 効果の文が行の枠に収まるまで字を小さくし、上下の真ん中に置く（描いた高さで見る）
 static func _fit_effect(effect: RichTextLabel, row_h: float, x: float) -> void:
 	for step in 10:
@@ -452,7 +471,15 @@ static func _fill_info(camp: Control, panel: Control, entry: Dictionary) -> void
 		var power:= _rich(String(entry["power"]), 22, INK)
 		power.custom_minimum_size = Vector2(PANEL_W, 28)
 		column.add_child(power)
-	var text:= Icons.rich_label(String(entry["text"]), 16, INK, false)
+	var full: String = String(entry["text"])
+	var skill_line: String = String(entry.get("skill", ""))
+	if skill_line != "":
+		# 右の説明では、技は名前だけでなく中身まで出す（名前だけの方は消す）
+		var name_only: String = String(entry.get("skill_name", ""))
+		var sep: String = L.t("item.sep.list")
+		full = full.replace(name_only + sep, "").replace(sep + name_only, "").replace(name_only, "").strip_edges()
+		full += ("\n" if full != "" else "") + skill_line
+	var text:= Icons.rich_label(full, 16, INK, false)
 	text.custom_minimum_size.x = PANEL_W
 	column.add_child(text)
 	if entry.get("wanted", false):
@@ -462,7 +489,9 @@ static func _fill_info(camp: Control, panel: Control, entry: Dictionary) -> void
 		flavor.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		flavor.custom_minimum_size.x = PANEL_W
 		flavor.max_lines_visible = 2
+		flavor.name = "Flavor"
 		column.add_child(flavor)
+	_fit_info.call_deferred(column, text, column.size.y)
 	var who: Array = entry.get("who", [])
 	if String(entry.get("where", "")) != "":
 		who = [[String(entry["where"]), DIM]] + who
@@ -587,7 +616,9 @@ static func _shelves(camp: Control) -> Array:
 				entry["badge"] = Equipment.slot_name(Equipment.ARMOR if is_armor else Equipment.WEAPON)
 				entry["power"] = _gear_power(id) if is_armor else ""
 				var extra: String = Equipment.describe(id).get_slice("\n", 1) if Equipment.describe(id).contains("\n") else ""
-				entry["text"] = extra if is_armor else (Equipment.short_effect(id).replace("　", " ") + ("\n" + extra if extra != "" else ""))
+				entry["text"] = _armor_text(id) if is_armor else (Equipment.short_effect(id).replace("　", " ") + ("\n" + extra if extra != "" else ""))
+				entry["skill"] = _skill_line(id)
+				entry["skill_name"] = _skill_name(id)
 				entry["flavor"] = Equipment.flavor(id)
 				entry["who"] = _gear_who(id)
 				entry["buy"] = func(): camp._ask_buy_gear(index)
@@ -675,6 +706,22 @@ static func _gear_kind(id: String) -> String:
 	return Equipment.slot_name(Equipment.WEAPON)
 
 
+# 鎧の追加の効果と悪い点（装甲の数字は強さの行に出すので、ここでは省く）
+static func _armor_text(id: String) -> String:
+	return Equipment.describe_armor(id).trim_prefix(L.t("item.short2.armor", { "n": Equipment.ITEMS[id].get("armor", 0) })).trim_prefix(L.t("item.sep.list")).strip_edges()
+
+
+static func _skill_name(id: String) -> String:
+	return "" if Equipment.skill(id).is_empty() else L.t("item.short2.skill", { "name": L.t(Equipment.ITEMS[id]["skill"]["name"]) })
+
+
+# 右の説明に出す、技の中身
+static func _skill_line(id: String) -> String:
+	if Equipment.skill(id).is_empty():
+		return ""
+	return L.t("item.fx.skill", { "text": Equipment.skill_text(id) })
+
+
 # 強さの行：装甲は印＋数字
 static func _gear_power(id: String) -> String:
 	var item: Dictionary = Equipment.ITEMS[id]
@@ -752,7 +799,11 @@ static func _sell_shelves(camp: Control) -> Array:
 				camp.sell(index)
 				after.call(), _gear_tag(id), Market.is_premium(Market.GEAR, id))
 		entry["kind_line"] = "%s　%s" % [Grades.grade_name(Grades.of_item(id)), _gear_kind(id)]
-		entry["power"] = _gear_power(id) if Equipment.ITEMS[id]["slot"] == Equipment.ARMOR else ""
+		if Equipment.ITEMS[id]["slot"] == Equipment.ARMOR:
+			entry["power"] = _gear_power(id)
+			entry["text"] = _armor_text(id)
+		entry["skill"] = _skill_line(id)
+		entry["skill_name"] = _skill_name(id)
 		entry["where"] = L.t("camp.shop.in_stash")
 		entry["who"] = _gear_who(id)
 		gear.append(entry)
@@ -774,7 +825,11 @@ static func _sell_shelves(camp: Control) -> Array:
 			entry["worn_by"] = merc.called()
 			entry["where"] = L.t("camp.shop.worn_by", { "name": merc.called() })
 			entry["kind_line"] = "%s　%s" % [Grades.grade_name(Grades.of_item(id)), _gear_kind(id)]
-			entry["power"] = _gear_power(id) if slot == Equipment.ARMOR else ""
+			if slot == Equipment.ARMOR:
+				entry["power"] = _gear_power(id)
+				entry["text"] = _armor_text(id)
+			entry["skill"] = _skill_line(id)
+			entry["skill_name"] = _skill_name(id)
 			gear.append(entry)
 	for i in Run.fittings.size():
 		var id: String = Run.fittings[i]
