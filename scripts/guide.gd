@@ -372,6 +372,8 @@ static func reset() -> void:
 	var notes:= data()
 	notes["seen"] = []
 	notes["hints"] = []
+	# デイリーの記録に残る「見た」で、元に戻らないように（daily.gd の _share_guide）
+	notes["resets"] = int(notes.get("resets", 0)) + 1
 	Records.save_records()
 	# ロッテの案内・酒場へ入る語りも、もう一度出す
 	RecruitData.reset_guides()

@@ -87,11 +87,13 @@ static func enter() -> void:
 		return
 	BetFight.use_expedition_paths()
 	using = true
+	var known: Dictionary = Guide.data().duplicate(true)
 	SaveGame.path = PATHS["save"]
 	BattleSeed.path = PATHS["seed"]
 	BattleSeed.moves_path = PATHS["moves"]
 	Records.path = PATHS["records"]
 	Records.load_records()
+	_share_guide(known)
 
 
 # 酒場・タイトルに戻ったとき。ふつうの遠征のセーブと団の記録に戻す
@@ -102,12 +104,38 @@ static func leave() -> void:
 		keep_clock(true)
 	using = false
 	Run.daily = {}
+	var known: Dictionary = Guide.data().duplicate(true)
 	Admin._use_paths(Admin.ADMIN_PATHS if Admin.on else Admin.NORMAL_PATHS)
+	if _share_guide(known):
+		Records.save_records()
 
 
-# 全員が同じ「全部開放ずみ」の記録から始める（普通の記録からは何も写さない）
+# もう見た案内は、ふつうの遠征とデイリーのどちらで見ても、2度は出さない。増えたら true
+static func _share_guide(known: Dictionary) -> bool:
+	var notes:= Guide.data()
+	var grew:= false
+	# 「案内をもう一度見る」を後に押した方が正しい
+	var resets:= int(known.get("resets", 0)) - int(notes.get("resets", 0))
+	if resets < 0:
+		return false
+	if resets > 0:
+		notes["seen"] = []
+		notes["hints"] = []
+		notes["resets"] = int(known["resets"])
+		grew = true
+	for key in ["seen", "hints"]:
+		for id in known.get(key, []):
+			if id not in notes[key]:
+				notes[key].append(id)
+				grew = true
+	return grew
+
+
+# 全員が同じ「全部開放ずみ」の記録から始める（普通の記録から写すのは、もう見た案内だけ）
 static func _fresh_records() -> void:
+	var known: Dictionary = Guide.data().duplicate(true)
 	Records.data = Records.fresh()
+	_share_guide(known)
 	Records.unlock_everything()
 	# 0 だと、はじめての人用の地図になる
 	Records.data["runs"] = 1
