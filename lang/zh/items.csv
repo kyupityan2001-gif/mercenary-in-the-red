@@ -1251,6 +1251,7 @@ provision.kept,永久: {text}
 provision.lose_gold,持有金币变为 0
 provision.advance,赢得第一个中首领时的报酬金币没有了
 provision.pouch,道具袋中 {list}
+provision.pouch_spare,装不下的部分会在野营时补充
 provision.pouch_times, ×{n}
 repair.unit,每 1 护甲 金币 {n}
 repair.block.vow,立了清贫之誓，所以不能花钱修理。

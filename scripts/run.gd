@@ -373,6 +373,8 @@ static var camp_state:= {}
 
 
 static var provisions: Array = []
+# 支度でもらって、道具袋に入りきらなかった分（Pouch.refill）
+static var pouch_spare: Array = []
 
 
 static var referral:= false
@@ -722,6 +724,7 @@ static func reset() -> void:
 	cargo_waiting = []
 	consumables = []
 	pouch = []
+	pouch_spare = []
 	chest_pouch = ""
 	map_surrenders = 0
 	map_surrenders_act = 0
@@ -1507,7 +1510,7 @@ static func snapshot() -> Dictionary:
 		"vows": vows, "broken_vows": broken_vows, "vow_line": vow_line, "fame_bet": fame_bet, "fame_bet_bonus": fame_bet_bonus,
 		"notables_hired": notables_hired, "notables_fallen": notables_fallen, "friends_seen": friends_seen, "new_bosses": new_bosses,
 		"hearth_pick": hearth_pick, "hearth_met": hearth_met, "farewell_gids": farewell_gids,
-		"deeds": deeds, "rumors_told": rumors_told, "tally": tally, "first_run": first_run, "quick": quick, "daily": daily, "play_seconds": play_seconds,
+		"deeds": deeds, "rumors_told": rumors_told, "tally": tally, "first_run": first_run, "quick": quick, "pouch_spare": pouch_spare, "daily": daily, "play_seconds": play_seconds,
 		"map": map, "act": act, "map_pos": map_pos, "map_path": map_path, "place": place, "camp_from_site": camp_from_site,
 	}
 
@@ -1609,6 +1612,7 @@ static func restore(saved: Dictionary) -> void:
 	consumables = saved.get("consumables", [])
 
 	pouch = Array(saved.get("pouch", [])).filter(func(id): return Pouch.ITEMS.has(String(id))).slice(0, Pouch.LIMIT + 1)
+	pouch_spare = Array(saved.get("pouch_spare", [])).filter(func(id): return Pouch.ITEMS.has(String(id)))
 	chest_pouch = String(saved.get("chest_pouch", ""))
 	map_surrenders = int(saved.get("map_surrenders", 0))
 	map_surrenders_act = int(saved.get("map_surrenders_act", 0))

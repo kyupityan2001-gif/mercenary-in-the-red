@@ -131,6 +131,12 @@ static func gain(id: String) -> bool:
 
 
 
+# 支度でもらって入りきらなかった分を、空いた所へ入れる（野営に戻るたび）
+static func refill() -> void:
+	while not Run.pouch_spare.is_empty() and not full():
+		gain(Run.pouch_spare.pop_front())
+
+
 static func take(index: int) -> String:
 	if index < 0 or index >= Run.pouch.size():
 		return ""

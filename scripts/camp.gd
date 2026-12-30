@@ -294,6 +294,8 @@ func _ready() -> void:
 		Run.provisions = Provisions.roll(Battle.party)
 
 
+	Pouch.refill()
+
 	var endless_rest_lines:= Endless.take_rest(Battle.party) if Endless.active() else PackedStringArray()
 	var lent_back:= Quests.return_lent()
 	if not lent_back.is_empty():
@@ -4792,6 +4794,8 @@ func _build_calamity_overlay() -> void:
 	calamity_name_label = UI.make_label("", 30)
 	root.add_child(calamity_name_label)
 	calamity_edict_label = UI.make_label("", 17)
+	calamity_edict_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	calamity_edict_label.custom_minimum_size.x = 1100
 	calamity_edict_label.add_theme_constant_override("line_spacing", 1)
 	root.add_child(calamity_edict_label)
 
