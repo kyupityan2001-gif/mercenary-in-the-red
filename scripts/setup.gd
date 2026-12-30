@@ -594,6 +594,7 @@ func _build_ui() -> void:
 	spacer.alignment = BoxContainer.ALIGNMENT_END
 	top.add_child(spacer)
 	spacer.add_child(Guide.help_button(self, "setup"))
+	spacer.add_child(OptionsMenu.corner_room())
 
 	var columns:= HBoxContainer.new()
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -1133,7 +1134,8 @@ func _refresh_icons() -> void:
 	elif drawing:
 		_build_lottery_tiles(team)
 	for i in (0 if picking or naming or drawing else chosen["party"].size()):
-		var type: Dictionary = MercTypes.TYPES[chosen["party"][i]]
+		var start_id: String = Origins.start_type(chosen["party"][i])
+		var type: Dictionary = MercTypes.TYPES[start_id]
 		var tile_kin: String = chosen.get("kins", [])[i] if i < chosen.get("kins", []).size() else ""
 		var kin_picture: String = MercTypes.kin_image(tile_kin, MercTypes.line_of(chosen["party"][i]), int(type.get("tier", 1)))
 		var tile:= VBoxContainer.new()
@@ -1147,7 +1149,7 @@ func _refresh_icons() -> void:
 		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		picture.custom_minimum_size.y = 84
 		tile.add_child(picture)
-		tile.add_child(UI.make_job_line(MercTypes.job_name(chosen["party"][i]), type["tier"], 14, Color.WHITE))
+		tile.add_child(UI.make_job_line(MercTypes.job_name(start_id), type["tier"], 14, Color.WHITE))
 
 		var tile_background: String = Origins.START_BACKGROUNDS.get(origin, [])[i] if i < Origins.START_BACKGROUNDS.get(origin, []).size() else ""
 		if tile_background != "":

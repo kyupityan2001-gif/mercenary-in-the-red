@@ -307,7 +307,9 @@ func _ready() -> void:
 	_build_calamity_overlay()
 	_refresh()
 
-	if first_visit or not Run.provisions.is_empty():
+	if edict_waiting():
+		pass
+	elif first_visit or not Run.provisions.is_empty():
 		setup_pending = true
 		_open_calamity(true)
 	elif Run.first_camp and Battle.party.any(func(merc): return merc.needs_choice()):
@@ -3446,6 +3448,9 @@ func _show_merit_glow() -> void:
 
 
 func open_map() -> void:
+	if edict_waiting():
+		_show_waiting_edict()
+		return
 
 	if Endless.active():
 		Endless.depart()
@@ -7133,12 +7138,29 @@ func _continue_choices() -> void:
 
 
 
+# 戦功を持って始まる出自：最初の野営では、領主の触れと支度を出発まで待たせる
+func edict_waiting() -> bool:
+	return Run.first_camp and not setup_pending and site_kind() == "" and not Run.provisions.is_empty() and not Run.provisions[0].has("drop") and Origins.camp_first(Run.origin)
+
+
+# 支度を選ぶ前に昇進できた者の数（出発の途中でなければ -1）
+var leaving_with:= -1
+
+
+func _show_waiting_edict() -> void:
+	leaving_with = promotable_names().size()
+	setup_pending = true
+	_open_calamity(true)
+
+
 func _leave_after_setup() -> void:
 	if not setup_pending or calamity_overlay.visible or not Run.provisions.is_empty():
 		return
 	setup_pending = false
-	if Run.first_camp and promotable_names().is_empty():
+	# 出発の途中なら、昇進をあと回しにした者がいてもそのまま出る（支度で新しく昇進できるようになったときだけ残る）
+	if Run.first_camp and (promotable_names().is_empty() or leaving_with >= 0 and promotable_names().size() <= leaving_with):
 		open_map()
+	leaving_with = -1
 
 
 

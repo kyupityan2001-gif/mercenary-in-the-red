@@ -25,6 +25,7 @@ func set_quick(on: bool) -> void:
 	quick = on
 	Sfx.play("tab")
 	_refresh_mode()
+	_refresh()
 
 
 func _refresh_mode() -> void:
@@ -506,13 +507,14 @@ func _refresh_icons() -> void:
 			tiles.append({ "key": "unknown", "name": L.t("ui2.origin.lottery"), "line": "", "mark": "?", "tip": L.t("setup.lottery.tip") })
 	else:
 		for i in chosen["party"].size():
-			var type_id: String = chosen["party"][i]
+			var type_id: String = Origins.start_type(chosen["party"][i])
+			var saved: int = Origins.start_merit(chosen["party"][i], quick)
 			var type: Dictionary = MercTypes.TYPES[type_id]
 			var kin: String = chosen.get("kins", [])[i] if i < chosen.get("kins", []).size() else ""
 			var background: String = Origins.START_BACKGROUNDS.get(origin, [])[i] if i < Origins.START_BACKGROUNDS.get(origin, []).size() else ""
 			var hp: int = type["max_hp"] * Merc.kin_hp_percent(kin) / 100 + Backgrounds.stat(background, "max_hp")
 			var key:= "cursed" if origin == "cursed_blade" and i == 0 else UI2.portrait_key(type_id, kin)
-			tiles.append({ "key": key, "merc": _face_merc(type_id, kin) if key != "cursed" else null, "name": MercTypes.job_name(type_id), "line": L.t("ui2.origin.member_short", { "tier": type["tier"], "hp": hp }),
+			tiles.append({ "key": key, "merc": _face_merc(type_id, kin) if key != "cursed" else null, "name": MercTypes.job_name(type_id), "line": L.t("ui2.origin.member_merit", { "tier": type["tier"], "n": saved }) if saved > 0 else L.t("ui2.origin.member_short", { "tier": type["tier"], "hp": hp }),
 				"tip": Backgrounds.background_name(background) if background != "" else "" })
 	_draw_tiles(tiles)
 	# 羊皮紙の上の字は縁取りなし（明るい紙の上で太って見えるため）

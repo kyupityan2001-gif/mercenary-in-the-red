@@ -96,6 +96,7 @@ ui2.origin.close,关闭
 ui2.origin.locked,？？？
 ui2.origin.count,{n} / {all}
 ui2.origin.member_line,{line}・★{tier}・HP {hp}
+ui2.origin.member_merit,★{tier}・战功 {n}
 ui2.origin.member_short,★{tier}・HP {hp}
 ui2.origin.choose,点击选择
 ui2.origin.lottery,抽签决定

@@ -479,6 +479,29 @@ static func start_background(origin: String, index: int) -> String:
 
 
 
+# どの出自も ★1 から始める。もとは ★2・★3 だった者は、そこまで上がれる戦功を最初から持つ（昇進は、好きなときに自分で押す）
+static func start_type(type_id: String) -> String:
+	var line: String = MercTypes.line_of(type_id)
+	if int(MercTypes.TYPES[type_id]["tier"]) <= 1 or not MercTypes.LINES.has(line):
+		return type_id
+	return MercTypes.LINES[line][0]
+
+
+# 戦功を持って始まる出自は、まず野営から始まる（領主の触れと支度は、出発を押したときに出す）
+static func camp_first(origin: String) -> bool:
+	return ORIGINS.has(origin) and party_types(origin).any(func(type_id): return start_type(type_id) != type_id)
+
+
+static func start_merit(type_id: String, quick: bool = Run.quick) -> int:
+	if start_type(type_id) == type_id:
+		return 0
+	var need: Dictionary = MercTypes.QUICK_PROMOTION_MERIT if quick else MercTypes.promotion_merit()
+	var total:= 0
+	for tier in range(1, int(MercTypes.TYPES[type_id]["tier"])):
+		total += int(need.get(tier, 0))
+	return total
+
+
 static func make_party(origin: String) -> Array[Merc]:
 	var info: Dictionary = ORIGINS[origin]
 
@@ -515,7 +538,8 @@ static func make_party(origin: String) -> Array[Merc]:
 	var kins: Array = info.get("kins", [])
 	for i in party_types(origin).size():
 		var kin: String = kins[i] if i < kins.size() else ""
-		var merc:= Merc.new(party_types(origin)[i], MercTypes.kin_name(kin, party.map(func(one): return one.display_name)) if kin in ["goblin", "orc", "singer"] else names[i])
+		var full_type: String = party_types(origin)[i]
+		var merc:= Merc.new(start_type(full_type), MercTypes.kin_name(kin, party.map(func(one): return one.display_name)) if kin in ["goblin", "orc", "singer"] else names[i])
 		if starting_traits[i] != "":
 			merc.set_trait(starting_traits[i])
 		merc.set_background(start_background(origin, i))
@@ -530,5 +554,6 @@ static func make_party(origin: String) -> Array[Merc]:
 			merc.equip(item_id)
 
 		merc.keystone = info.get("keystone", -1) == i
+		merc.merit += start_merit(full_type)
 		party.append(merc)
 	return party
