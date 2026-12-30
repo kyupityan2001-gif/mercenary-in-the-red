@@ -2044,7 +2044,7 @@ static func help_button(host: Control, screen: String = "") -> Button:
 
 
 
-static func add_corner_help(host: Control, screen: String = "", margin: Vector2 = Vector2(16, 12)) -> Button:
+static func add_corner_help(host: Control, screen: String = "", margin: Vector2 = Vector2(OptionsMenu.OPEN_ROOM, 12)) -> Button:
 	var button:= help_button(host, screen)
 	button.custom_minimum_size = Vector2(34, 34)
 	host.add_child(button)

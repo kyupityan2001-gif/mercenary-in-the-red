@@ -1487,6 +1487,7 @@ func _build_ui() -> void:
 	top_spacer.alignment = BoxContainer.ALIGNMENT_END
 	top.add_child(top_spacer)
 	top_spacer.add_child(Guide.help_button(self, "codex"))
+	top_spacer.add_child(OptionsMenu.corner_room())
 
 	var columns:= HBoxContainer.new()
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL

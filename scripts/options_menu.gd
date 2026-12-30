@@ -107,6 +107,17 @@ const OPEN_BUTTON_COLOR:= Color(0.52, 0.34, 0.11)
 const OPEN_BUTTON_BORDER:= Color(0.96, 0.78, 0.36)
 # 歯車（オプション）のボタンの大きさ。スマホでも押しやすいよう、ほかのボタンより大きめ
 const OPEN_SIZE:= 80
+# 右上の歯車（いつも同じ場所）のために空ける幅
+const OPEN_ROOM:= 96
+
+# 右上の行のいちばん右に入れる、歯車のぶんの空き
+static func corner_room() -> Control:
+	var room:= Control.new()
+	room.name = "CornerRoom"
+	room.custom_minimum_size.x = OPEN_ROOM - 24
+	room.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return room
+
 
 static func make_open_button(hover_sound: AudioStreamPlayer) -> Button:
 	var button:= Button.new()

@@ -334,6 +334,7 @@ func _build_ui() -> void:
 			top.add_child(dev_button)
 
 	top.add_child(Guide.help_button(self, "records"))
+	top.add_child(OptionsMenu.corner_room())
 
 
 	tabs = TabContainer.new()

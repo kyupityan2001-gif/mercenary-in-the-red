@@ -141,7 +141,7 @@ func _build() -> void:
 	var leave:= UI.make_button(L.t("r495.back"), hover_sound)
 	leave.name = "HearthBack"
 	leave.custom_minimum_size = Vector2(200, UI.PRESS_MIN - 8)
-	leave.position = Vector2(AREA.x - 216, 6)
+	leave.position = Vector2(AREA.x - 216 - OptionsMenu.OPEN_ROOM - 72, 6)
 	leave.pressed.connect(func(): closed.emit())
 	area.add_child(leave)
 

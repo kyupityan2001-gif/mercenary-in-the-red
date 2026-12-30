@@ -16626,6 +16626,20 @@ func _build_ui() -> void:
 	top.add_child(top_marks)
 	top.move_child(party_deck, -1)
 	top.move_child(options_button, -1)
+	# 歯車は、ほかの画面と同じ所（右上から 8px）にぴったり置く。列の中には同じ大きさの空きだけ残す
+	var cog_room:= Control.new()
+	cog_room.name = "CogRoom"
+	cog_room.custom_minimum_size = options_button.custom_minimum_size
+	cog_room.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	top.add_child(cog_room)
+	top.move_child(cog_room, options_button.get_index())
+	options_button.reparent(cog_room, false)
+	var pin_cog:= func():
+		if is_instance_valid(options_button) and options_button.is_inside_tree():
+			options_button.global_position = Vector2(get_viewport_rect().size.x - OptionsMenu.OPEN_SIZE - 8, 8)
+			options_button.size = Vector2(OptionsMenu.OPEN_SIZE, OptionsMenu.OPEN_SIZE)
+	cog_room.item_rect_changed.connect(func(): pin_cog.call_deferred())
+	pin_cog.call_deferred()
 	top.move_child(top_marks, message_label.get_index())
 
 	if contract.has("defend"):

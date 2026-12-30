@@ -1,5 +1,6 @@
 extends CanvasLayer
 ## Puts the options cog in the top-right corner of every screen that has none of its own.
+## 場所はいつも同じ（右上）。ほかのボタンのほうが、歯車の場所（右上の 96×96）を空ける。
 
 const SKIP_SCENES:= []
 const OWN_BUTTONS:= ["OptionsButton", "HeaderOptions"]
@@ -30,8 +31,6 @@ func _process(delta: float) -> void:
 		return
 	_wait = 0.25
 	button.visible = _wanted()
-	if button.visible:
-		_dodge()
 
 
 func _wanted() -> bool:
@@ -63,30 +62,3 @@ func _open() -> void:
 		else:
 			OptionsMenu.open(scene, null)
 		button.hide()
-
-
-# 右上にほかのボタン（「戻る」など）があれば、その左へずらす
-func _dodge() -> void:
-	var width:= get_viewport().get_visible_rect().size.x
-	var spot:= Rect2(width - OptionsMenu.OPEN_SIZE - 8, 8, OptionsMenu.OPEN_SIZE, OptionsMenu.OPEN_SIZE)
-	var right_edge:= width - 8
-	for _i in 4:
-		var hit:= _button_at(get_tree().current_scene, spot)
-		if hit == null:
-			break
-		right_edge = hit.get_global_rect().position.x - 6
-		spot.position.x = right_edge - OptionsMenu.OPEN_SIZE
-	button.offset_right = right_edge - width
-	button.offset_left = button.offset_right - OptionsMenu.OPEN_SIZE
-
-
-func _button_at(node: Node, spot: Rect2) -> Control:
-	for child in node.get_children():
-		if child is CanvasItem and not child.visible:
-			continue
-		if child is BaseButton and (child as Control).get_global_rect().intersects(spot):
-			return child
-		var found:= _button_at(child, spot)
-		if found != null:
-			return found
-	return null

@@ -127,9 +127,10 @@ func _build_lounge() -> void:
 	# サーバーとつながっているか（右上）
 	var net_mark:= UI2.label(L.t("ui2.net.checking"), 13, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT)
 	net_mark.name = "NetStatus"
-	UI2.add(stage, net_mark, 760, 30, 270, 24)
+	UI2.add(stage, net_mark, 782, 30, 188, 24)
 	_show_net_status.call_deferred(net_mark)
-	_rules_button(1046, 24, 196)
+	# 右上は歯車の場所
+	_rules_button(980, 24, 196)
 	var choices:= [
 		["LoungeMine", L.t("ui2.lounge.mine"), L.t("ui2.lounge.mine_about"), func():
 			mine_relics = []
