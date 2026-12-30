@@ -271,7 +271,7 @@ func _heading(tag: Panel, text: String, size: int, width: float, y: float) -> vo
 # 札の説明（領主の支度）。provisions.gd の rewards と costs を1行ずつ。色分けする語は色を変える。
 # もらえる物は、アイコンで見せられるものはすべてアイコンを添える（金・装備・戦功・最大HP・道具袋の品）
 func _lord_text(tag: Panel, offer: Dictionary, width: float) -> void:
-	var info: Dictionary = Provisions.info_of(offer["id"])
+	var info: Dictionary = Provisions.PROVISIONS[offer["id"]]
 	_heading(tag, L.t(info["name"]), 24, width, 8)
 	var lines: Array = []
 	for line in Provisions.costs(offer):
@@ -284,12 +284,7 @@ func _lord_text(tag: Panel, offer: Dictionary, width: float) -> void:
 		lines.append(_c(GREEN_INK, L.t("ui2.lord.joins")))
 		if not merc.traits.is_empty():
 			lines.append(_c(GRAY_INK, L.t("ui2.lord.traits", { "traits": Traits.names(merc.traits) })))
-	if offer.has("item2"):
-		# クイックは装備が2つ：1つを1行で（強さは名前の横に）
-		for key in ["item", "item2"]:
-			var gear: String = offer[key]
-			lines.append(_hint(Equipment.describe(gear), _img(Equipment.icon(gear), 24) + _c(BLUE_INK, Equipment.item_name(gear))) + "　" + _gear_line(gear))
-	elif offer.has("item"):
+	if offer.has("item"):
 		lines.append(_hint(Equipment.describe(offer["item"]), _img(Equipment.icon(offer["item"]), 26) + L.t("ui2.lord.item", { "name": _c(BLUE_INK, Equipment.item_name(offer["item"])) })))
 		lines.append(_gear_line(String(offer["item"])))
 	if offer.has("target"):
@@ -311,7 +306,7 @@ func _lord_text(tag: Panel, offer: Dictionary, width: float) -> void:
 			continue
 		if offer.has("recruit") and line.begins_with(MercTypes.shown_name(offer["recruit"].display_name)):
 			continue
-		if offer.has("item") and line.contains(Equipment.item_name(offer["item"])) or offer.has("item2") and line.contains(Equipment.item_name(offer["item2"])):
+		if offer.has("item") and line.contains(Equipment.item_name(offer["item"])):
 			continue
 		if offer.has("target") and line == L.t("provision.merit", { "name": MercTypes.shown_name(offer["target"].display_name), "job": offer["target"].job_name, "n": info["merit"] }):
 			continue

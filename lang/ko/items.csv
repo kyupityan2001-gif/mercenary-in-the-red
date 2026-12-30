@@ -1249,7 +1249,6 @@ provision.kept,계속: {text}
 provision.lose_gold,소지금이 0이 된다
 provision.advance,첫 중간 보스를 이겼을 때의 보수 골드가 없어진다
 provision.pouch,도구 주머니에 {list}
-provision.pouch_spare,넘치는 분은 야영에서 보충된다
 provision.pouch_times, ×{n}
 repair.unit,장갑 1당 골드 {n}
 repair.block.vow,청빈의 맹세를 세웠기 때문에 골드를 내고 고칠 수 없다.

@@ -294,8 +294,6 @@ func _ready() -> void:
 		Run.provisions = Provisions.roll(Battle.party)
 
 
-	Pouch.refill()
-
 	var endless_rest_lines:= Endless.take_rest(Battle.party) if Endless.active() else PackedStringArray()
 	var lent_back:= Quests.return_lent()
 	if not lent_back.is_empty():
