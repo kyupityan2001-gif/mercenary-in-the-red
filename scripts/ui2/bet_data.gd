@@ -993,6 +993,17 @@ static func arena_stage(wins_now: int) -> Dictionary:
 	return stages[stages.size() - 1]
 
 
+# その週の集計の始めと終わり（遊ぶ人の端末の時刻で「12/28 9:00」の形）。サーバーの週は月曜 0時（UTC）で変わる（server の weekKey）
+static func week_span(week: String, now: int = int(Time.get_unix_time_from_system())) -> Array:
+	var days: int = now / 86400
+	# 1970年1月1日は木曜
+	var monday: int = days - (days + 3) % 7 - (7 if week == "last_week" else 0)
+	var shift: int = int(Time.get_time_zone_from_system().get("bias", 0)) * 60
+	return [monday, monday + 7].map(func(day):
+		var at:= Time.get_datetime_dict_from_unix_time(day * 86400 + shift)
+		return "%d/%d %d:%02d" % [at["month"], at["day"], at["hour"], at["minute"]])
+
+
 static func ranking(week: String) -> Array:
 	# サーバーを使うときは、取り寄せたランキング（取り寄せる前・失敗したときは仮のもの）
 	if Net.enabled() and Net.ranking_cache.has(week):

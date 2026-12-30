@@ -54,7 +54,7 @@ ui2.bet.fitting_note,금테 카드에는 개조가 붙어 있다 (누르면 개�
 ui2.bet.rank_head,투기장 랭킹
 ui2.bet.this_week,이번 주
 ui2.bet.last_week,지난주
-ui2.bet.rank_note,"한 번의 도전에서 번 금액 순. 매일 24시에 갱신"
+ui2.bet.rank_note,"집계 {from} ~ {to}　한 번의 도전에서 번 금액 순"
 ui2.bet.rank_cols,순위|용병단 이름　／　단장|출신|승패|수입
 ui2.bet.rank_click,"줄을 누르면 용병단의 상세를 볼 수 있다"
 ui2.bet.prep,대기소

@@ -1304,7 +1304,10 @@ func open_ranking(week: String = "this_week") -> void:
 			close_overlay()
 			open_ranking(key))
 		UI2.add(win, tab, 28 + i * 110, 48, 100, 36)
-	UI2.add(win, UI2.label(L.t("ui2.bet.rank_note"), 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT), 300, 54, 640, 24)
+	var span: Array = BetData.week_span(week)
+	var note:= UI2.label(L.t("ui2.bet.rank_note", { "from": span[0], "to": span[1] }), 16, UI2.CREAM)
+	note.name = "RankSpan"
+	UI2.add(win, note, 268, 54, 560, 24)
 	var cols:= L.t("ui2.bet.rank_cols").split("|")
 	var col_x:= [30, 116, 486, 666, 820]
 	for i in cols.size():

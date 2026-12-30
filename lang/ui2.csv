@@ -54,7 +54,7 @@ ui2.bet.fitting_note,金の縁のカードには仕込みが付いている（�
 ui2.bet.rank_head,闘技場ランキング,Arena ranking
 ui2.bet.this_week,今週,This week
 ui2.bet.last_week,先週,Last week
-ui2.bet.rank_note,"1回の挑戦で稼いだ額の順。毎日 24時に更新","By the most earned in one run. Updates daily at 24:00"
+ui2.bet.rank_note,"集計 {from} 〜 {to}　1回の挑戦で稼いだ額の順","{from} – {to} · Most earned in one run"
 ui2.bet.rank_cols,順位|団の名前　／　団長|出自|勝敗|稼ぎ,Rank|Company / Captain|Origin|Record|Earnings
 ui2.bet.rank_click,"行を押すと、団の詳細が見られる","Tap a row to see the company"
 ui2.bet.prep,控え室,Waiting room

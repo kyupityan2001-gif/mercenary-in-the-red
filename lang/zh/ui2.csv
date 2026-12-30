@@ -54,7 +54,7 @@ ui2.bet.fitting_note,金边卡牌带有改装（点击显示改装内容）
 ui2.bet.rank_head,竞技场排行榜
 ui2.bet.this_week,本周
 ui2.bet.last_week,上周
-ui2.bet.rank_note,"按单次挑战赚得的金额排名。每天24点更新"
+ui2.bet.rank_note,"统计 {from} ～ {to}　按单次挑战赚得的金额排名"
 ui2.bet.rank_cols,名次|佣兵团名　／　团长|出身|胜负|收入
 ui2.bet.rank_click,"点击行可查看佣兵团详情"
 ui2.bet.prep,候命所
