@@ -177,11 +177,42 @@ const QUICK_TRIES:= 400
 # 最初の段のドクロ2に、★2 の敵が混ざる割合（%）
 const QUICK_FIRST_STRONG_CHANCE:= 25
 const QUICK_REWARD_PERCENT:= 150
+# 勝てば必ず落ちる装備と仕込みの格（並・良品・上質・名品・逸品の割合 %）。先の段ほど良くなる。ドクロ3は1段先の割合で引く
+const QUICK_DROP_ODDS:= {
+	0: [[40, 60, 0, 0, 0], [0, 70, 30, 0, 0], [0, 40, 60, 0, 0], [0, 15, 75, 10, 0], [0, 0, 80, 20, 0], [0, 0, 70, 30, 0]],
+	2: [[0, 0, 65, 35, 0], [0, 0, 50, 45, 5], [0, 0, 35, 55, 10], [0, 0, 20, 65, 15], [0, 0, 0, 75, 25], [0, 0, 0, 65, 35]],
+}
 
 
 # 画面に出す「何枚目」の番号（0 から）
 static func shown_act(act: int) -> int:
 	return 1 if Run.quick and act == 2 else act
+
+
+static func _quick_grade(act: int, row: int, elite: bool) -> String:
+	var odds: Array = QUICK_DROP_ODDS[act][clampi(row + (1 if elite else 0), 0, QUICK_ROWS - 1)]
+	var roll:= randi() % 100
+	for i in odds.size():
+		roll -= int(odds[i])
+		if roll < 0:
+			return Grades.ORDER[i]
+	return Grades.COMMON
+
+
+# 逸品は店に並ばないので、ここで選ぶ
+static func _quick_gear(grade: String) -> String:
+	if grade == Grades.MASTER:
+		var pool: Array = Equipment.ITEMS.keys().filter(func(id): return Grades.of_item(id) == grade and not Equipment.ITEMS[id].get("unique", false) \
+			and Equipment.circulates(id) and not Equipment.line_closed(id) and not CursedBlade.is_blade(id))
+		if not pool.is_empty():
+			return pool.pick_random()
+		grade = Grades.RARE
+	return Market._roll(Market.GEAR, grade)
+
+
+static func _quick_fitting(faction: String, grade: String) -> String:
+	var pool: Array = Fittings.faction_pool(faction if Fittings.DROPS.has(faction) else "human", 5).filter(func(id): return id not in Fittings.MID_DROPS)
+	return Fittings.pick_graded(grade, Fittings.DROPS.get(faction, []), pool)
 
 
 static func tier_at(act: int, row: int) -> int:
@@ -479,11 +510,10 @@ static func _generate_quick(act: int) -> Dictionary:
 			contract["reward"] = int(contract.get("reward", 0)) * QUICK_REWARD_PERCENT / 100
 			# 短い分、勝てば仕込みが必ず 1つ手に入る
 			if String(contract.get("fitting", "")) == "":
-				contract["fitting"] = Fittings.roll_drop(String(contract.get("faction", "human")), tier_at(act, int(node["row"])))
+				contract["fitting"] = _quick_fitting(String(contract.get("faction", "human")), _quick_grade(act, int(node["row"]), node["kind"] == ELITE))
 			# さらに、装備と仕込みを 1つずつ多く落とす（戦闘の数が少なく、鍛冶に溶かす分も足りないため）
-			var drop_tier: int = tier_at(act, int(node["row"]))
-			contract["quick_gear"] = Equipment.roll_slot([Equipment.WEAPON, Equipment.ARMOR].pick_random(), drop_tier)
-			contract["quick_fitting"] = Fittings.roll_drop(String(contract.get("faction", "human")), drop_tier)
+			contract["quick_gear"] = _quick_gear(_quick_grade(act, int(node["row"]), node["kind"] == ELITE))
+			contract["quick_fitting"] = _quick_fitting(String(contract.get("faction", "human")), _quick_grade(act, int(node["row"]), node["kind"] == ELITE))
 
 	var map:= { "act": act, "rows": rows,
 		"boss": { "row": rows.size(), "col": 0, "lane": START_LANE, "kind": BOSS, "next": [], "used": false } }
