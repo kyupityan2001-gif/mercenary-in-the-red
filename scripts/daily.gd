@@ -32,6 +32,19 @@ const RULES:= [
 ]
 
 
+# やめた決まりと、代わりに出す決まり。RULES から抜くと、ほかの日の決まりまで変わるので、選んだあとで置きかえる
+const REPLACED:= { "face_down": "foreign" }
+
+
+static func live_rules(rules: Array) -> Array:
+	var live: Array = []
+	for id in rules:
+		var now: String = REPLACED.get(id, id)
+		if now not in live:
+			live.append(now)
+	return live
+
+
 static func cfg(key: String, fallback: Variant) -> Variant:
 	return Admin.cfg("daily." + key, fallback)
 
@@ -68,7 +81,7 @@ static func rules_of(day_seed: int) -> Array:
 		var one: Array = pool[rng.randi_range(0, pool.size() - 1)]
 		picked.append(one[0])
 		pool = pool.filter(func(other): return not other[1].any(func(kind): return kind in one[1]))
-	return picked
+	return live_rules(picked)
 
 
 static func origin_of(day_seed: int) -> String:
@@ -356,19 +369,6 @@ static func answer_hire(yes: bool) -> void:
 	merc.history["joined"] = WorldMap.story_where()
 	Battle.party.append(merc)
 	Tally.enroll([merc], false)
-
-
-# 選んだカードのうち、裏向きで見せるもの（「伏せ札」）
-static func hidden_choices(merc: Merc, options: Array) -> Array:
-	if not rule("face_down") or options.size() <= 2:
-		return []
-	var rng:= RandomNumberGenerator.new()
-	rng.seed = seed_of("face_down", [merc.display_name, options])
-	var pool: Array = options.duplicate()
-	var hidden: Array = []
-	for i in mini(num("face_down_hidden", 2), pool.size() - 1):
-		hidden.append(pool.pop_at(rng.randi_range(0, pool.size() - 1)))
-	return hidden
 
 
 # 「よそ者の技」：カードの選択肢の1枚を、別の系統の道のカードにする

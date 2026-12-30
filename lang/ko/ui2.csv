@@ -580,8 +580,6 @@ daily.rule.heirloom.name,유품 무구
 daily.rule.heirloom.text,전원이 명품 장비를 1개씩 가지고 시작한다
 daily.rule.loot_only.name,전리품뿐
 daily.rule.loot_only.text,카드를 고를 수 없다. 대신 이길 때마다 상질 장비나 비품이 1개 떨어진다
-daily.rule.face_down.name,엎어 둔 패
-daily.rule.face_down.text,카드 선택지가 5장으로 늘어난다. 그중 2장은 뒷면
 daily.rule.foreign.name,이방인의 기술
 daily.rule.foreign.text,카드 선택지 중 1장이 다른 계통의 카드가 된다
 daily.rule.twin.name,두 장 한 벌

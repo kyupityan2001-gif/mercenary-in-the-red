@@ -580,8 +580,6 @@ daily.rule.heirloom.name,形見の武具,Heirloom Arms
 daily.rule.heirloom.text,全員が名品の装備を1つ持って始める,Everyone starts with 1 Rare gear.
 daily.rule.loot_only.name,戦利品だけ,Loot Only
 daily.rule.loot_only.text,カードを選べない。代わりに上質の装備か備品が1つ落ちる,"You cannot pick cards. Instead, each win drops 1 Fine gear or supply."
-daily.rule.face_down.name,伏せ札,Face Down
-daily.rule.face_down.text,カードの選択肢が5枚に増える。うち2枚は裏向き,"Card choices go up to 5, but 2 are face down."
 daily.rule.foreign.name,よそ者の技,Outsider's Trick
 daily.rule.foreign.text,カードの選択肢の1枚が、別の系統の札になる,1 of your card choices comes from another line.
 daily.rule.twin.name,二枚組,Pairs

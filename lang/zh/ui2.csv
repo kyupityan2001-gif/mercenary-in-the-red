@@ -580,8 +580,6 @@ daily.rule.heirloom.name,遗物武具
 daily.rule.heirloom.text,所有人各带1件名品装备开始
 daily.rule.loot_only.name,只有战利品
 daily.rule.loot_only.text,不能选择卡牌。取而代之，每次胜利掉落1件上质装备或备品
-daily.rule.face_down.name,盖牌
-daily.rule.face_down.text,卡牌选项增加到5张，其中2张背面朝上
 daily.rule.foreign.name,外人之技
 daily.rule.foreign.text,卡牌选项中有1张来自其他系统
 daily.rule.twin.name,双份

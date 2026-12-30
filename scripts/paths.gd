@@ -735,8 +735,6 @@ static func shown_cards(path_id: String) -> Array:
 
 
 static func offer_count() -> int:
-	if Daily.rule("face_down"):
-		return Daily.num("face_down_offers", 5)
 	return maxi(OFFER_COUNT - (1 if Run.rule(7) else 0), 1)
 
 

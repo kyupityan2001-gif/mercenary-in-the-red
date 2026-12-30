@@ -1578,6 +1578,8 @@ static func restore(saved: Dictionary) -> void:
 	first_run = saved.get("first_run", false)
 	quick = bool(saved.get("quick", false))
 	daily = Dictionary(saved.get("daily", {})).duplicate(true)
+	if daily.has("rules"):
+		daily["rules"] = Daily.live_rules(daily["rules"])
 	map = saved.get("map", {})
 	act = saved.get("act", 0)
 	map_pos = saved.get("map_pos", [-1, 0])

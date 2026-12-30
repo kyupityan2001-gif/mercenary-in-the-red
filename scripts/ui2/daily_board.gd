@@ -93,7 +93,7 @@ func _draw_left() -> void:
 		return
 	var day_seed:= int(info["seed"])
 	var origin_id: String = String(info.get("origin", Daily.origin_of(day_seed)))
-	var rules: Array = info.get("rules", Daily.rules_of(day_seed))
+	var rules: Array = Daily.live_rules(info.get("rules", Daily.rules_of(day_seed)))
 	var parts:= String(info["day"]).split("-")
 	var date_text: String = L.t("daily.date", { "m": int(parts[1]), "d": int(parts[2]) }) if parts.size() == 3 else ""
 	var date:= UI2.label(date_text, 26, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_LEFT, true)
