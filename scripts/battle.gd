@@ -8691,6 +8691,8 @@ func end_turn() -> void:
 
 		merc.statuses.erase("rally")
 		merc.statuses.erase("breath")
+	# 「張り詰めた弦」の印は、狙いを消し終わってから外す（先に外すと、だれの狙いも残らない）
+	path_aim_keep.clear()
 	if contract.has("bet2"):
 		daze_rest = BetFight.turn_over(daze_rest, _living_mercs())
 	for merc in was_dazed:
@@ -26704,8 +26706,6 @@ func _path_turn_end_339() -> void:
 		for enemy in _living_enemies():
 			enemy.take_damage(amount)
 		_log(L.t("pr.log.end_volley", { "card": entry["card"].shown_name(), "n": amount, "a": left.size() }))
-
-	path_aim_keep.clear()
 
 
 
