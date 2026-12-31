@@ -571,9 +571,9 @@ daily.rule.deep_drink.text,“休息”可完全恢复，但最大HP减少5
 daily.rule.blood_pay.name,血之报酬
 daily.rule.blood_pay.text,完成击杀的佣兵恢复6点HP。无法用“休息”恢复
 daily.rule.night_raid.name,夜袭
-daily.rule.night_raid.text,敌人第1回合不行动，但HP多三成
+daily.rule.night_raid.text,敌人第1回合不行动，但HP多30%
 daily.rule.horde.name,大群
-daily.rule.horde.text,多出现1个敌人，但敌人HP少两成
+daily.rule.horde.text,多出现1个敌人，但敌人HP少20%
 daily.rule.crowned.name,遍地王冠
 daily.rule.crowned.text,精锐格约为2倍。击败精锐必得1件名品装备
 daily.rule.heirloom.name,遗物武具

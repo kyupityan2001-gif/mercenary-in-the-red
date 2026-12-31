@@ -571,9 +571,9 @@ daily.rule.deep_drink.text,「休む」で全回復。代わりに最大HPが5�
 daily.rule.blood_pay.name,血の報酬,Paid in Blood
 daily.rule.blood_pay.text,とどめを刺した傭兵のHPが6戻る。「休む」では回復しない,"A merc who lands a kill heals 6 HP. ""Rest"" cannot be used to heal."
 daily.rule.night_raid.name,寝込みを襲う,Night Raid
-daily.rule.night_raid.text,敵は1ターン目に動かない。代わりに敵のHPが3割多い,"Foes do not act on turn 1, but have 30% more HP."
+daily.rule.night_raid.text,敵は1ターン目に動かない。代わりに敵のHPが30%多い,"Foes do not act on turn 1, but have 30% more HP."
 daily.rule.horde.name,大群,Horde
-daily.rule.horde.text,敵が1体多く出る。代わりに敵のHPが2割少ない,"1 more foe appears, but foes have 20% less HP."
+daily.rule.horde.text,敵が1体多く出る。代わりに敵のHPが20%少ない,"1 more foe appears, but foes have 20% less HP."
 daily.rule.crowned.name,冠だらけ,Crowns Everywhere
 daily.rule.crowned.text,精鋭のマスが約2倍。精鋭を倒すと名品の装備が必ず1つ,About twice as many Elite spaces. Beating an Elite always gives 1 Rare gear.
 daily.rule.heirloom.name,形見の武具,Heirloom Arms

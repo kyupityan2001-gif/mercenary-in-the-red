@@ -18,6 +18,8 @@ fi
 # 書き出した日時を、タイトル画面の版の横に出す（日本時間）
 # タイトル画面の「更新のお知らせ」に、いちばん新しいパッチノートを入れる
 python3 tools/patch_notes.py
+# 作者が使わないと決めた言葉が、画面の文に残っていないか確かめる
+python3 tools/check_words.py
 # 出す前に、台本の書き間違いが無いか確かめる（あると、その画面が灰色になって進めなくなる）
 godot --headless --path . --import >/dev/null 2>&1 || true
 if ! godot --headless --path . -s tools/check_scripts.gd; then
