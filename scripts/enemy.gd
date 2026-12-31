@@ -81,6 +81,17 @@ var size_scale:= 1.0
 var looked:= false
 
 var lure_mark:= 0
+
+# 戦役の群れ（帝国兵）：1つの枠に大勢いる。[始めの人数, 1人ぶんのHP]。人数は残りのHPから数える
+var horde_size:= 0
+var horde_each:= 0
+# 何人で1発の攻撃になるか（減るほど攻撃の回数が減る）
+var horde_per_hit:= 20
+
+
+func horde_left() -> int:
+	return ceili(hp / float(horde_each)) if horde_size > 0 and hp > 0 else 0
+
 const LOOK_TINTS:= [Color.WHITE, Color(1.0, 0.9, 0.82), Color(0.84, 0.9, 1.0), Color(0.82, 0.82, 0.8), Color(1.0, 0.96, 0.88), Color(0.9, 0.84, 0.78)]
 const LOOK_SCALES:= [1.0, 0.95, 1.04, 0.97, 1.02, 1.0]
 const LOOK_COUNT:= 6
@@ -152,6 +163,12 @@ func _init(type: Dictionary, p_type_id: String = "") -> void:
 			armor = shape["armor"]
 
 		base_armor = armor
+		if type.has("horde"):
+			horde_size = int(type["horde"][0])
+			horde_each = int(type["horde"][1])
+			horde_per_hit = int(type.get("horde_per_hit", 20))
+			max_hp = horde_size * horde_each
+			hp = max_hp
 	else:
 
 		max_hp += EnemyTypes.hp_cut(p_type_id)
@@ -591,4 +608,8 @@ func ensure_boss_reach() -> void:
 
 
 func current_action() -> Dictionary:
-	return pattern[turn_index % pattern.size()]
+	var action: Dictionary = pattern[turn_index % pattern.size()]
+	if horde_size > 0 and action.has("damage"):
+		action = action.duplicate()
+		action["hits"] = maxi(ceili(horde_left() / float(horde_per_hit)), 1)
+	return action

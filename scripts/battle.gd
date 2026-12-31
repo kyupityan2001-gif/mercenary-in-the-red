@@ -923,7 +923,8 @@ func _ready() -> void:
 
 	Records.note_job_battles(mercs)
 
-	Records.note_met(encounter)
+	if not contract.has("campaign"):
+		Records.note_met(encounter)
 
 	if contract.get("encounter", []) == encounter:
 		Endless.name_foes(enemies, contract)
@@ -1007,6 +1008,9 @@ func _ready() -> void:
 			continue
 		# 町の一騎打ちの相手は、何戦目かで決めた強さのまま（遠征の強さの補正を受けない）
 		if contract.has("town_duel"):
+			continue
+		# 戦役の敵も、決めた強さのまま（章ごとに決める）
+		if contract.has("campaign"):
 			continue
 
 		# 賞金首の冠: あらゆる強さ（HP・攻撃・ブロック・装甲など）が BOUNTY_POWER 倍。

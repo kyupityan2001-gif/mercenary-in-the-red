@@ -387,7 +387,7 @@ func _collect_entries() -> void:
 		for type_id in EnemyTypes.TYPES:
 			await _breath()
 			var type: Dictionary = EnemyTypes.TYPES[type_id]
-			if type["faction"] != faction:
+			if type["faction"] != faction or type.get("campaign", false):
 				continue
 			var entry:= type.duplicate()
 			entry["name"] = L.t(type["name"])

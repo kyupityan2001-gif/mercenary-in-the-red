@@ -1,6 +1,7 @@
 class_name Campaign
 extends RefCounted
-# 戦役：待機所の傭兵（勧誘の名簿）を、戦える傭兵にする。決めごとは 戦役の設計.md。
+# 戦役：遠征で育てた団で、帝国兵の大群と戦う。決めごとは 戦役の設計.md。
+# 待機所の傭兵（勧誘の名簿）を戦える傭兵にする所も、ここに置く。
 
 # 名簿の★6 も、傭兵としては★5 まで（★6 だけの札は、まだ無い）
 const TOP_TIER:= 5
@@ -31,3 +32,19 @@ static func make_merc(id: String) -> Merc:
 	merc.hp = merc.max_hp
 	merc.history["hp"] = merc.max_hp
 	return merc
+
+
+# 遠征で育てた団の写し（闘技場と同じ BetData.teams の形）から、戦役に出る傭兵を作る
+static func make_band(team_view: Dictionary) -> Array[Merc]:
+	var band: Array[Merc] = []
+	for member in team_view.get("members", []):
+		var merc:= BetData.merc_of(member)
+		merc.hp = merc.max_hp
+		band.append(merc)
+	return band
+
+
+# 戦役の1戦の中身（敵は決めた強さのまま。落とし物・戦功は無し）
+static func fight_contract(foes: Array) -> Dictionary:
+	return { "name": L.t("ui2.tavern.campaign"), "faction": EnemyTypes.EMPIRE, "encounter": foes, "skulls": Contracts.NORMAL,
+		"reward": 0, "merit": 0, "weapons": {}, "drops": {}, "campaign": {} }

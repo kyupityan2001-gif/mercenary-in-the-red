@@ -157,6 +157,7 @@ var intent_label: Label
 var body: TextureRect
 
 var art_zone: Control
+var crowd: HordeCrowd
 var info_zone: Control
 
 var small_line: HBoxContainer
@@ -356,6 +357,11 @@ func setup(p_combatant: Combatant, show_intent: bool, p_compact: bool = false) -
 	if _is_dragon_part():
 		_link_dragon_art()
 
+	if combatant is Enemy and combatant.horde_size > 0:
+		crowd = HordeCrowd.new()
+		crowd.setup(combatant, my_width())
+		body.self_modulate = Color(1, 1, 1, 0)
+		body.add_child(crowd)
 
 
 	var art_height:= float(art_height_for(compact, wide, field_height, merc_reserve))
@@ -1812,6 +1818,8 @@ func refresh(intent: Array, p_targetable: bool, is_front: bool) -> void:
 	highlighted = false
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if targetable else Control.CURSOR_ARROW
 
+	if crowd != null:
+		crowd.show_left(combatant.horde_left())
 	hp_bar.value = combatant.hp
 	hp_label.text = _bar_text(hp_label, combatant.hp, combatant.max_hp, _bar_width()) if side_bars else ("%d / %d" if my_width() >= 100 else "%d/%d") % [combatant.hp, combatant.max_hp]
 	if stacked:
