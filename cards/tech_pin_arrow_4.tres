@@ -9,5 +9,4 @@ cost = 2
 reach = 99
 damage = 7
 pin = true
-enemy_statuses = {"weak": 1}
 technique = true
