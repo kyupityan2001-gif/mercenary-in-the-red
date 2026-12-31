@@ -1006,6 +1006,11 @@ static func bad(text: String) -> String:
 	return BAD_OPEN + text + BAD_CLOSE
 
 
+# 印を取る（色を付けられない、カーソルを合わせたときの説明に使う）
+static func strip_bad(text: String) -> String:
+	return text.replace(BAD_OPEN, "").replace(BAD_CLOSE, "")
+
+
 # 印を色のタグに替える（bbcode の文に使う）
 static func tint_bad(text: String, color: Color = BAD_COLOR) -> String:
 	if not text.contains(BAD_OPEN):

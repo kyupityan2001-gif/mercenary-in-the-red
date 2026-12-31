@@ -95,7 +95,7 @@ static func _with_mercs(text: String, size: int) -> String:
 		var info: Dictionary = _mercs[name]
 		var icon:= String(info["icon"])
 		var img:= "[img height=%d]%s[/img]" % [size + 16, icon] if ResourceLoader.exists(icon) else ""
-		marks[mark] = "[hint=\"%s\"]%s[u]%s[/u][/hint]" % [String(info["hint"]).replace("]", "").replace("\"", ""), img, name]
+		marks[mark] = "[hint=\"%s\"]%s[u]%s[/u][/hint]" % [UI.strip_bad(String(info["hint"])).replace("]", "").replace("\"", ""), img, name]
 	for mark in marks:
 		text = text.replace(mark, marks[mark])
 	return text
@@ -190,7 +190,7 @@ static func _with_hint(about: String, body: String) -> String:
 	if about == "":
 		return body
 	var safe:= about.replace("[", "［").replace("]", "］").replace("\"", "”")
-	return "[hint=\"%s\"]%s[/hint]" % [safe, body]
+	return "[hint=\"%s\"]%s[/hint]" % [UI.strip_bad(safe), body]
 
 
 static func label(text: String, size: int, color: Color, width: float, short: bool = false) -> RichTextLabel:

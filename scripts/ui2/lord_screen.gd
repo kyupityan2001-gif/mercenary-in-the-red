@@ -323,7 +323,7 @@ func _lord_text(tag: Panel, offer: Dictionary, width: float) -> void:
 # 文の中に入れる小さなアイコン
 # カーソルを合わせると出る説明を付ける
 static func _hint(tip: String, body: String) -> String:
-	return "[hint=%s]%s[/hint]" % [tip.replace("[", "［").replace("]", "］").replace("\"", "”"), body]
+	return "[hint=\"%s\"]%s[/hint]" % [UI.strip_bad(tip).replace("[", "［").replace("]", "］").replace("\"", "”"), body]
 
 
 static func _img(texture: Texture2D, size: int = 22) -> String:
