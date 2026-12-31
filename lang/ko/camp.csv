@@ -425,7 +425,7 @@ camp.hire.full,\n용병단 만원
 camp.hire.wage_short,\n일당이 {short} 부족
 camp.hire.word,고용
 camp.hire.formation,고용하면: {gain}
-camp.hire.formation_tip,"대열: 턴 시작에 살아 있는 용병이 4명 이상이면 손패 ＋1, 5명 이상이면 추가로 에너지 ＋1."
+camp.hire.formation_tip,"대열: 턴 시작에 살아 있는 용병이 4명 이상이면 손패 ＋1, 5명 이상이면 추가로 에너지 ＋1, 6명이면 손패 ＋2."
 camp.technique_none,기술 없음
 camp.none,없음
 camp.info.pick,"용병을 누르면 내용이 나온다"

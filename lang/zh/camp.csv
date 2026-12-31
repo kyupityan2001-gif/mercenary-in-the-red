@@ -444,7 +444,7 @@ camp.hire.full,\n团已满员
 camp.hire.wage_short,\n日薪不足 {short}
 camp.hire.word,雇用
 camp.hire.formation,雇用后: {gain}
-camp.hire.formation_tip,队列: 回合开始时活着的佣兵有 4人以上则手牌 ＋1，5人以上再加能量 ＋1。
+camp.hire.formation_tip,队列: 回合开始时活着的佣兵有 4人以上则手牌 ＋1，5人以上再加能量 ＋1，6人则手牌 ＋2。
 camp.technique_none,技巧 无
 camp.none,无
 camp.info.pick,"点击佣兵显示详情"

@@ -561,6 +561,7 @@ battle.ui.energy_tip,能量\n用于卡牌和调整站位。每个我方回合恢
 battle.ui.energy,能量
 battle.formation.title,队列
 battle.formation.hand_plus,手牌 +1
+battle.formation.hand_plus2,手牌 +2
 battle.formation.energy_plus,能量 +1
 battle.formation.at_least,{line}人以上
 battle.formation.title_count,队列 {count}人
@@ -870,7 +871,7 @@ fx.armor_minus,护甲 -{result}
 fx.blocked,挡住了
 victory.gold_value,＋{amount}
 victory.gold_tip,{title} 金币 ＋{amount}
-battle.formation_hint,"4人以上多抽 1张牌，5人以上能量再 ＋1。"
+battle.formation_hint,"4人以上多抽 1张牌，5人以上能量再 ＋1，6人则多抽 2张。"
 battle.shouts.finisher.0,就是现在
 battle.shouts.finisher.1,拿下了
 battle.shouts.finisher.2,就是那里

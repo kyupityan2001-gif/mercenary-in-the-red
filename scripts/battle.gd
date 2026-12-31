@@ -5140,7 +5140,8 @@ func toggle_keeping() -> void:
 
 
 static func formation_bonus(count: int) -> Dictionary:
-	return { "draw": 1 if count >= 4 else 0, "energy": 1 if count >= 5 else 0 }
+	# 6人なら手札 ＋2・エナジー ＋1（12/31）
+	return { "draw": 2 if count >= 6 else (1 if count >= 4 else 0), "energy": 1 if count >= 5 else 0 }
 
 
 
@@ -17910,9 +17911,8 @@ func _make_formation_badge() -> PanelContainer:
 
 func _formation_detail_text(count: int) -> String:
 	var lines: PackedStringArray = []
-	for one in [[4, L.t("battle.formation.hand_plus")], [5, L.t("battle.formation.energy_plus")]]:
-		lines.append("%s%s  %s" % ["▶ " if count >= one[0] else "　 ", L.t("battle.formation.at_least", { "line": one[0] }), one[1]])
-	lines.append(L.t(FORMATION_HINT))
+	for one in [[4, L.t("battle.formation.hand_plus")], [5, L.t("battle.formation.energy_plus")], [6, L.t("battle.formation.hand_plus2")]]:
+		lines.append("%s%s  %s" % ["▶ " if count >= one[0] and not (one[0] == 4 and count >= 6) else "　 ", L.t("battle.formation.at_least", { "line": one[0] }), one[1]])
 	return "\n".join(lines)
 
 
@@ -17958,7 +17958,7 @@ func _make_formation_table_full() -> PanelContainer:
 	formation_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_child(formation_title)
 	formation_rows = []
-	for line in [[4, L.t("battle.formation.hand_plus")], [5, L.t("battle.formation.energy_plus")]]:
+	for line in [[4, L.t("battle.formation.hand_plus")], [5, L.t("battle.formation.energy_plus")], [6, L.t("battle.formation.hand_plus2")]]:
 
 		var row:= GridContainer.new()
 		row.columns = 2

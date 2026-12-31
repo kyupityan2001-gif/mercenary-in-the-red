@@ -54,7 +54,7 @@ glossary.acts_twice.text,在1轮中连续进行 2个行动。预告显示 2个�
 glossary.veterans_grit.name,老兵的骨气
 glossary.veterans_grit.text,即使受到本该倒下的伤害，也以 HP 1 撑住。★3 以上的佣兵，每场战斗仅 1次。第 2次会倒下，HP 1 时不生效。
 glossary.formation.name,队列
-glossary.formation.text,在我方回合开始时，若存活佣兵有 4人以上则抽牌数 ＋1，5人以上则再加能量 ＋1。人数减少时，从下回合起减少。
+glossary.formation.text,在我方回合开始时，若存活佣兵有 4人以上则抽牌数 ＋1，5人以上则再加能量 ＋1，6人则抽牌数 ＋2。人数减少时，从下回合起减少。
 glossary.fatigue.name,疲劳
 glossary.fatigue.text,只会占据手牌的卡。每次重洗抽牌堆增加1张，战斗结束后消失。⏎牌组一半以上为疲劳时，每抽到疲劳，最前方的佣兵就会失去HP。
 glossary.exhaust.name,废弃
@@ -415,7 +415,7 @@ guide.help.camp.1.9,F1: 用语一览。
 guide.help.battle.0,战斗
 guide.help.battle.1.0,按下牌（卡牌），再按对象（敌人或同伴）即可使用。不需选择对象的牌，按下就会使用。
 guide.help.battle.1.1,右键点击: 正在选牌时会重新选择（再按一次同一张牌也能取消）。否则会打开详细说明（也包括用语的意思。卡牌的话还有各 ★ 的数值表）。
-guide.help.battle.1.2,牌左上的数字是使用所需的能量。左下的圆圈是本回合剩余的能量。下方的队列表: 4人以上手牌 ＋1，5人以上再加能量 ＋1。
+guide.help.battle.1.2,牌左上的数字是使用所需的能量。左下的圆圈是本回合剩余的能量。下方的队列表: 4人以上手牌 ＋1，5人以上再加能量 ＋1，6人手牌 ＋2。
 guide.help.battle.1.3,佣兵之间的「⇄」: 与相邻者交换（消耗 1 能量）。在使用牌之前，可用右边的「撤销」或 Ctrl＋Z 撤回。按右下的「结束回合」，进入敌人的回合。
 guide.help.battle.1.4,右下的「撤退」: 被敌人打 1回合后脱离战斗（视为失败。首领战和单挑中不显示）。
 guide.help.battle.1.5,佣兵脚下的武器・铠甲标记: 装备技巧（每场战斗 1次，不需能量）。金色边框表示可用，灰色带勾表示已用。名字和内容用光标或右键点击查看。

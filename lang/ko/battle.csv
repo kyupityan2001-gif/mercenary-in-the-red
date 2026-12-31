@@ -565,6 +565,7 @@ battle.ui.energy_tip,에너지\n카드와 자리 바꾸기에 쓴다. 내 턴마
 battle.ui.energy,에너지
 battle.formation.title,대열
 battle.formation.hand_plus,손패 +1
+battle.formation.hand_plus2,손패 +2
 battle.formation.energy_plus,에너지 +1
 battle.formation.at_least,{line}명 이상
 battle.formation.title_count,대열 {count}명
@@ -870,7 +871,7 @@ fx.armor_minus,장갑 -{result}
 fx.blocked,막았다
 victory.gold_value,+{amount}
 victory.gold_tip,{title} 골드 +{amount}
-battle.formation_hint,"4명 이상이면 뽑는 패 ＋1, 5명 이상이면 에너지도 ＋1."
+battle.formation_hint,"4명 이상이면 뽑는 패 ＋1, 5명 이상이면 에너지도 ＋1, 6명이면 뽑는 패 ＋2."
 battle.shouts.finisher.0,지금이다
 battle.shouts.finisher.1,받았다
 battle.shouts.finisher.2,거기다

@@ -463,7 +463,7 @@ map_screen.repair,수리 골드 {amount}
 map_screen.repair_tip,"전원의 장갑을 가득 채우는 금액 (마을・휴식처라면 가득 찰 때까지, 야영은 1회에 50%까지).\n{unit} ({act}번째 지도)."
 map_screen.cancel,그만두기
 map_screen.period,.
-map_screen.formation_tip,"대열: 턴 시작에 살아 있는 용병이 4명 이상이면 손패 ＋1, 5명 이상이면 추가로 에너지 ＋1."
+map_screen.formation_tip,"대열: 턴 시작에 살아 있는 용병이 4명 이상이면 손패 ＋1, 5명 이상이면 추가로 에너지 ＋1, 6명이면 손패 ＋2."
 map_screen.merc_name,{name} ({job})
 map_screen.armor,장갑
 map_screen.armor_tip,현재 {now}／최대 {max}. 전투 후에도 줄어든 채로 넘어간다.
