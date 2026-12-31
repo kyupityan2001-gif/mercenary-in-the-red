@@ -878,9 +878,25 @@ const GAME_VERSION_LABEL:= "13"
 
 
 
+# GitHub のページ（作者とテスターが使う、いちばん新しいブラウザ版）で動いているか。そこではベータ版として「B2.6」と出す
+static var _beta_site:= -1
+
+
+static func on_beta_site() -> bool:
+	if _beta_site < 0:
+		_beta_site = 0
+		if OS.has_feature("web"):
+			var host = JavaScriptBridge.eval("window.location.hostname", true)
+			_beta_site = 1 if host is String and String(host).ends_with(".github.io") else 0
+	return _beta_site == 1
+
+
+# 画面に出す版の名前。中の版（Transfer.game_version）は T のまま（B にすると、順位や出場の決まりまで変わるため）
 static func version_name() -> String:
-	var value:= str(ProjectSettings.get_setting("application/config/version", ""))
-	return value if value != "" else GAME_VERSION_LABEL
+	var value:= String(ProjectSettings.get_setting("application/config/version", ""))
+	if value == "":
+		return GAME_VERSION_LABEL
+	return "B" + value.substr(1) if value.begins_with("T") and on_beta_site() else value
 
 
 

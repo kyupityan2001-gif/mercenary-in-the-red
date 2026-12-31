@@ -38,7 +38,7 @@ static func begin() -> void:
 	if Run.play_key != "" or Daily.on() or Run.dev_run or Dev.active():
 		return
 	Run.play_key = _new_key()
-	_add({ "id": Run.play_key, "state": "start", "game": Transfer.game_version(), "build": build(), "origin": Run.origin, "calamity": Run.calamity,
+	_add({ "id": Run.play_key, "state": "start", "game": UI.version_name(), "build": build(), "origin": Run.origin, "calamity": Run.calamity,
 		"difficulty": Run.difficulty, "quick": Run.quick, "at": int(Time.get_unix_time_from_system()) })
 
 
@@ -70,7 +70,7 @@ static func finish(summary: Dictionary, fallen_log: Array = []) -> void:
 	if String(summary.get("play_key", "")) == "":
 		summary["play_key"] = Run.play_key if Run.play_key != "" else _new_key()
 	if String(summary.get("game", "")) == "":
-		summary["game"] = Transfer.game_version()
+		summary["game"] = UI.version_name()
 		summary["build"] = build()
 	# 続けて大蛇に挑んだときは、4枚目の分まで入れ直す
 	if Run.play_key == String(summary["play_key"]):
