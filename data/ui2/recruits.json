@@ -1,5 +1,5 @@
 {
- "_note": "勧誘で出る傭兵の名簿（59人）。能力の数値はまだ決めていない。pitch は一杯おごったときの売り文句、greet は待機所に入る前のあいさつ",
+ "_note": "勧誘で出る傭兵の名簿（59人）。pitch は一杯おごったときの売り文句、greet は待機所に入る前のあいさつ。family・traits・short は戦役で使う（scripts/campaign.gd）：系統（中の名前。「ならず者」は画面では「短剣」）・素質・短い呼び名",
  "recruits": [
   {
    "id": "vil",
@@ -11,7 +11,14 @@
    "look": "70過ぎの陽気な酔っぱらい、白い長髭",
    "pitch": "わしか？ ただの飲んだくれじゃよ。……まあ、一度も負けたことはないがの",
    "greet": "ほっほ、ええ酒場じゃ。ここの酒が尽きるまで、わしが付きおうてやろう",
-   "art": "res://images/recruits/vil.png"
+   "art": "res://images/recruits/vil.png",
+   "short": "ヴィルフリート",
+   "family": "盾",
+   "traits": [
+    "strong",
+    "first_strike",
+    "drunk"
+   ]
   },
   {
    "id": "ilsa",
@@ -23,7 +30,13 @@
    "look": "黒髪、金の瞳、鱗の模様の手",
    "pitch": "……魔法使いを探しているの？ 本物は、自分からそうは名乗らないものよ",
    "greet": "……「鱗の手」と呼ばれている。あなたが呼んだんじゃない。わたしが来たの",
-   "art": "res://images/recruits/ilsa.png"
+   "art": "res://images/recruits/ilsa.png",
+   "short": "イルザ",
+   "family": "弓",
+   "traits": [
+    "sharp_eyed",
+    "careful"
+   ]
   },
   {
    "id": "wurm",
@@ -35,7 +48,13 @@
    "look": "灰色の長髪、橙の瞳、毛皮の襟",
    "pitch": "千年ぶりの酒だ。悪くない。……人の子よ、なぜわたしを見て震えぬ",
    "greet": "ヴルムと呼べ。おまえたちの戦は短い。だから、見ていてやろう",
-   "art": "res://images/recruits/wurm.png"
+   "art": "res://images/recruits/wurm.png",
+   "short": "ヴルム",
+   "family": "盾",
+   "traits": [
+    "strong",
+    "big_boned"
+   ]
   },
   {
    "id": "falco",
@@ -47,7 +66,13 @@
    "look": "白髪と白ひげ、片腕、傷だらけの古い鎧",
    "pitch": "腕は一本しか残っとらんが、盾を持つには一本で足りる",
    "greet": "ファルコだ。後ろは見なくていい。わしの前には、誰も通さん",
-   "art": "res://images/recruits/falco.png"
+   "art": "res://images/recruits/falco.png",
+   "short": "ファルコ",
+   "family": "盾",
+   "traits": [
+    "showoff",
+    "cornered"
+   ]
   },
   {
    "id": "gromubak",
@@ -59,7 +84,13 @@
    "look": "片方折れた牙、山のような体、継ぎはぎの大盾",
    "pitch": "牙は一本折れた。だが、百の戦で一度も退いたことはない",
    "greet": "グロムバク。群れはもうない。今日からここが、おれの群れだ",
-   "art": "res://images/recruits/gromubak.png"
+   "art": "res://images/recruits/gromubak.png",
+   "short": "グロムバク",
+   "family": "盾",
+   "traits": [
+    "strong",
+    "tough"
+   ]
   },
   {
    "id": "adele",
@@ -71,7 +102,13 @@
    "look": "銀髪の結い髪、えんじの服、閉じた日傘",
    "pitch": "あら、ごちそうさま。わたくし、昔は少しだけ槍を振っておりましたのよ",
    "greet": "アデーレと申します。日差しの強い日は、前に出させていただきますわね",
-   "art": "res://images/recruits/adele.png"
+   "art": "res://images/recruits/adele.png",
+   "short": "アデーレ",
+   "family": "槍",
+   "traits": [
+    "first_strike",
+    "careful"
+   ]
   },
   {
    "id": "irene",
@@ -83,7 +120,13 @@
    "look": "赤い外套、短い髪、細い長槍",
    "pitch": "騎兵が何人いようと関係ない。わたしが走り抜けたら、残るのは馬だけ",
    "greet": "……イレーネ。走れる場所さえくれれば、騎兵はひとりも残さない",
-   "art": "res://images/recruits/irene.png"
+   "art": "res://images/recruits/irene.png",
+   "short": "イレーネ",
+   "family": "槍",
+   "traits": [
+    "nimble",
+    "opener"
+   ]
   },
   {
    "id": "roswitha",
@@ -95,31 +138,49 @@
    "look": "黒い頭巾、片目の眼帯、長弓",
    "pitch": "……昼に起こさないで。夜なら、月のない夜でも外さない",
    "greet": "ロスヴィタ。夜になったら呼んで。それまで寝てる",
-   "art": "res://images/recruits/roswitha.png"
+   "art": "res://images/recruits/roswitha.png",
+   "short": "ロスヴィタ",
+   "family": "弓",
+   "traits": [
+    "sharp_eyed",
+    "enduring"
+   ]
   },
   {
    "id": "kasimir",
    "star": 5,
    "name": "夜更かし伯爵カジミール",
    "race": "吸血鬼",
-   "job": "斥候",
+   "job": "短剣",
    "line": "落ちぶれた吸血鬼の貴族。夜の偵察なら誰にも負けない。血の代わりに赤ワインで我慢している",
    "look": "青白い肌、古い燕尾服、日傘と手袋",
    "pitch": "赤ワインとは気が利く。……血のほうが好みだが、今は我慢しておこう",
    "greet": "カジミール伯爵だ。夜の見回りは任せたまえ。朝は起こさないでくれたまえ",
-   "art": "res://images/recruits/kasimir.png"
+   "art": "res://images/recruits/kasimir.png",
+   "short": "カジミール",
+   "family": "ならず者",
+   "traits": [
+    "nimble",
+    "lone"
+   ]
   },
   {
    "id": "crone",
    "star": 5,
    "name": "名も知らぬ老婆",
    "race": "人間",
-   "job": "技師",
+   "job": "工兵",
    "line": "古い国の職人の血筋。イルザの古い知り合いで、魔法の欠片だけ持つ",
    "look": "灰色の外套、首に光る鱗の欠片、白湯",
    "pitch": "酒はいらんよ、白湯でいい。……この欠片かい？ 古い国の、ちょっとした残り物さ",
    "greet": "名前なんぞ、とうに忘れたよ。直してほしいものがあったら持っておいで",
-   "art": "res://images/recruits/crone.png"
+   "art": "res://images/recruits/crone.png",
+   "short": "老婆",
+   "family": "工兵",
+   "traits": [
+    "support",
+    "careful"
+   ]
   },
   {
    "id": "euphemia",
@@ -131,7 +192,13 @@
    "look": "焦げた三角帽、逆立った髪、樫の杖",
    "pitch": "雷を呼べるのは一日一度だけ。でも、一度で十分でしょう？",
    "greet": "エウフェミアよ。帽子が焦げてるのは気にしないで。いつものことだから",
-   "art": "res://images/recruits/euphemia.png"
+   "art": "res://images/recruits/euphemia.png",
+   "short": "エウフェミア",
+   "family": "弓",
+   "traits": [
+    "first_strike",
+    "sharp_eyed"
+   ]
   },
   {
    "id": "quiet",
@@ -143,7 +210,13 @@
    "look": "地味な服、ジョッキ、手の甲の刺青",
    "pitch": "……（黙ってジョッキを掲げる。手の甲に、精鋭兵の刺青が見える）",
    "greet": "……ん。（うなずいて、盾を担ぐ）",
-   "art": "res://images/recruits/quiet.png"
+   "art": "res://images/recruits/quiet.png",
+   "short": "無口なおじさん",
+   "family": "盾",
+   "traits": [
+    "big_boned",
+    "lone"
+   ]
   },
   {
    "id": "rosmarie",
@@ -155,7 +228,13 @@
    "look": "鍋の兜、太い腕、エプロン",
    "pitch": "この鍋で百人分のスープを作ってきたのさ。矢だって百本は受けたよ",
    "greet": "ロスマリーだよ！ 腹が減っては戦はできない。まずは飯にしよう！",
-   "art": "res://images/recruits/rosmarie.png"
+   "art": "res://images/recruits/rosmarie.png",
+   "short": "ロスマリー",
+   "family": "盾",
+   "traits": [
+    "tough",
+    "support"
+   ]
   },
   {
    "id": "bulga",
@@ -167,7 +246,13 @@
    "look": "大きな体、腕まくり、小さすぎるエプロン",
    "pitch": "皿、また割った。……でも、盾なら割れない。おれ、戦う",
    "greet": "ブルガ。皿洗い、終わった。今度は、敵を洗う",
-   "art": "res://images/recruits/bulga.png"
+   "art": "res://images/recruits/bulga.png",
+   "short": "ブルガ",
+   "family": "盾",
+   "traits": [
+    "strong",
+    "thrifty"
+   ]
   },
   {
    "id": "egmont",
@@ -179,7 +264,13 @@
    "look": "背中に槍2本、細身、口笛",
    "pitch": "槍は一本より二本のほうが強い。当たり前だろ？",
    "greet": "エグモントだ。二本あれば、一本折れても平気ってわけさ",
-   "art": "res://images/recruits/egmont.png"
+   "art": "res://images/recruits/egmont.png",
+   "short": "エグモント",
+   "family": "槍",
+   "traits": [
+    "teamwork",
+    "enduring"
+   ]
   },
   {
    "id": "laszlo",
@@ -191,7 +282,13 @@
    "look": "顔に大きな傷、派手な羽飾り",
    "pitch": "闘技場じゃ、勝つだけじゃだめなのさ。客を沸かせなきゃな！",
    "greet": "ラースロー様の登場だ！ 戦場でも、いちばん目立ってやるぜ",
-   "art": "res://images/recruits/laszlo.png"
+   "art": "res://images/recruits/laszlo.png",
+   "short": "ラースロー",
+   "family": "槍",
+   "traits": [
+    "showoff",
+    "finisher"
+   ]
   },
   {
    "id": "petra",
@@ -203,7 +300,13 @@
    "look": "矢筒2つ、そばかす、大きな声",
    "pitch": "あたし、矢を三本いっぺんに撃てるの！ ……あれ、四本だったかな？",
    "greet": "ペトラだよ！ 矢はたくさん持ってきた！ 数は……たくさん！",
-   "art": "res://images/recruits/petra.png"
+   "art": "res://images/recruits/petra.png",
+   "short": "ペトラ",
+   "family": "弓",
+   "traits": [
+    "strong",
+    "awkward"
+   ]
   },
   {
    "id": "jutta",
@@ -215,55 +318,85 @@
    "look": "黒い羽根飾り、革の胸当て",
    "pitch": "……おごりなら飲む。話すのは苦手",
    "greet": "ユッタ。……よろしく",
-   "art": "res://images/recruits/jutta.png"
+   "art": "res://images/recruits/jutta.png",
+   "short": "ユッタ",
+   "family": "弓",
+   "traits": [
+    "sharp_eyed",
+    "lone"
+   ]
   },
   {
    "id": "jonas",
    "star": 4,
    "name": "裏口のヨナス",
    "race": "人間",
-   "job": "斥候",
+   "job": "短剣",
    "line": "元密輸人。どんな砦にも裏口を見つける",
    "look": "細い目、長い外套、鍵束",
    "pitch": "正面から入るのは素人さ。どんな砦にも、裏口はあるもんだ",
    "greet": "ヨナスだ。鍵がなくても困らない。開けられない扉はないんでね",
-   "art": "res://images/recruits/jonas.png"
+   "art": "res://images/recruits/jonas.png",
+   "short": "ヨナス",
+   "family": "ならず者",
+   "traits": [
+    "nimble",
+    "thrifty"
+   ]
   },
   {
    "id": "fine",
    "star": 4,
    "name": "小鳥のフィーネ",
    "race": "人間",
-   "job": "斥候",
+   "job": "短剣",
    "line": "元曲芸師。屋根から屋根へ跳ぶ",
    "look": "小柄、短い髪、縞の服",
    "pitch": "屋根の上なら、だれにも捕まらないよ！ 見ててね、ほら！",
    "greet": "フィーネだよ！ 高いところの見張りなら任せて！",
-   "art": "res://images/recruits/fine.png"
+   "art": "res://images/recruits/fine.png",
+   "short": "フィーネ",
+   "family": "ならず者",
+   "traits": [
+    "nimble",
+    "opener"
+   ]
   },
   {
    "id": "zik",
    "star": 4,
    "name": "すばしこいズィク",
    "race": "ゴブリン",
-   "job": "斥候",
+   "job": "短剣",
    "line": "小さくて素早いゴブリン。盗み癖はあるが、偵察は確か",
    "look": "大きな耳、ぶかぶかの帽子、盗んだ指輪だらけ",
    "pitch": "ズィク、速い。ズィク、見つからない。……この指輪？ 拾った",
    "greet": "ズィクだ！ 敵の数、数えてくる！ ついでに、ちょっともらってくる！",
-   "art": "res://images/recruits/zik.png"
+   "art": "res://images/recruits/zik.png",
+   "short": "ズィク",
+   "family": "ならず者",
+   "traits": [
+    "nimble",
+    "greedy"
+   ]
   },
   {
    "id": "matthaeus",
    "star": 4,
    "name": "橋大工のマテウス",
    "race": "人間",
-   "job": "技師",
+   "job": "工兵",
    "line": "どんな川にも半日で橋を架ける",
    "look": "大工の前掛け、肩に縄、太い眉",
    "pitch": "川があるなら言ってくれ。半日で渡れるようにしてやる",
    "greet": "マテウスだ。道がなけりゃ作る。それが大工ってもんだ",
-   "art": "res://images/recruits/matthaeus.png"
+   "art": "res://images/recruits/matthaeus.png",
+   "short": "マテウス",
+   "family": "工兵",
+   "traits": [
+    "support",
+    "enduring"
+   ]
   },
   {
    "id": "theobald",
@@ -275,7 +408,13 @@
    "look": "煤けたローブ、腰にランタン、ずり落ちた眼鏡",
    "pitch": "わたしの魔法は、灯りと焚きつけだけです。……でも、夜道では役に立ちますよ",
    "greet": "テオバルトです。暗いところは、わたしが照らしますね",
-   "art": "res://images/recruits/theobald.png"
+   "art": "res://images/recruits/theobald.png",
+   "short": "テオバルト",
+   "family": "工兵",
+   "traits": [
+    "support",
+    "careful"
+   ]
   },
   {
    "id": "klara",
@@ -287,7 +426,13 @@
    "look": "錆びた家紋入りの胸当て、金髪",
    "pitch": "わたしは騎士の家の……ひっく。……騎士の家の生まれなのだ",
    "greet": "クラーラだ。家は捨てたが、騎士の誇りは捨てていない",
-   "art": "res://images/recruits/klara.png"
+   "art": "res://images/recruits/klara.png",
+   "short": "クラーラ",
+   "family": "盾",
+   "traits": [
+    "first_strike",
+    "drunk"
+   ]
   },
   {
    "id": "eugen",
@@ -299,7 +444,13 @@
    "look": "大柄、粉まみれ、石の板",
    "pitch": "盾？ 石の板で十分だ。矢なんか通らんぞ",
    "greet": "オイゲンだ。重いものを運ぶなら、おれを呼べ",
-   "art": "res://images/recruits/eugen.png"
+   "art": "res://images/recruits/eugen.png",
+   "short": "オイゲン",
+   "family": "盾",
+   "traits": [
+    "big_boned",
+    "strong"
+   ]
   },
   {
    "id": "rosina",
@@ -311,7 +462,13 @@
    "look": "麦わら帽子、三つ編み、熊手",
    "pitch": "槍なんて使ったことないけど、熊手なら毎日振ってたよ！",
    "greet": "ロジーナだよ。畑を荒らすやつは、だれでも追い払ってきたんだ",
-   "art": "res://images/recruits/rosina.png"
+   "art": "res://images/recruits/rosina.png",
+   "short": "ロジーナ",
+   "family": "槍",
+   "traits": [
+    "tough",
+    "learner"
+   ]
   },
   {
    "id": "sebald",
@@ -323,7 +480,13 @@
    "look": "灰色の巡礼服、杖のような槍",
    "pitch": "巡礼の旅を十年守ってきた。道中の危険には慣れている",
    "greet": "ゼバルトだ。守ると決めたら、最後まで守る",
-   "art": "res://images/recruits/sebald.png"
+   "art": "res://images/recruits/sebald.png",
+   "short": "ゼバルト",
+   "family": "槍",
+   "traits": [
+    "careful",
+    "thrifty"
+   ]
   },
   {
    "id": "linus",
@@ -335,7 +498,13 @@
    "look": "日焼け、長い棒、牛の鈴",
    "pitch": "暴れ牛に比べたら、人間なんておとなしいもんさ",
    "greet": "リヌスだ！ 突っこんでくるやつは、棒一本で止めてやる",
-   "art": "res://images/recruits/linus.png"
+   "art": "res://images/recruits/linus.png",
+   "short": "リヌス",
+   "family": "槍",
+   "traits": [
+    "strong",
+    "cornered"
+   ]
   },
   {
    "id": "timo",
@@ -347,7 +516,13 @@
    "look": "毛皮の肩掛け、弓、灰色の犬",
    "pitch": "山で鹿を追ってた。こいつ（犬）の鼻と、おれの弓があれば外さない",
    "greet": "ティーモだ。こっちは相棒。二人で一人前だと思ってくれ",
-   "art": "res://images/recruits/timo.png"
+   "art": "res://images/recruits/timo.png",
+   "short": "ティーモ",
+   "family": "弓",
+   "traits": [
+    "sharp_eyed",
+    "teamwork"
+   ]
   },
   {
    "id": "sophia",
@@ -359,7 +534,13 @@
    "look": "羽根の帽子、そばかす",
    "pitch": "飛んでる鳥だって落とせるの！ ……人は撃ったことないけど",
    "greet": "ゾフィアです！ がんばって、慣れます！",
-   "art": "res://images/recruits/sophia.png"
+   "art": "res://images/recruits/sophia.png",
+   "short": "ゾフィア",
+   "family": "弓",
+   "traits": [
+    "sharp_eyed",
+    "squeamish"
+   ]
   },
   {
    "id": "helga",
@@ -371,67 +552,103 @@
    "look": "太い腕、櫂、短弓",
    "pitch": "揺れる舟の上から当ててきたんだ。地面の上なら楽なもんさ",
    "greet": "ヘルガだよ。川を渡るときは、あたしに任せな",
-   "art": "res://images/recruits/helga.png"
+   "art": "res://images/recruits/helga.png",
+   "short": "ヘルガ",
+   "family": "弓",
+   "traits": [
+    "tough",
+    "rearguard"
+   ]
   },
   {
    "id": "valentin",
    "star": 3,
    "name": "早馬のヴァレンティン",
    "race": "人間",
-   "job": "斥候",
+   "job": "短剣",
    "line": "元早馬の伝令。足と口が速い",
    "look": "伝令の帽子、革の鞄",
    "pitch": "伝令をやってた！ 足も速いし、しゃべるのも速いって言われる！",
    "greet": "ヴァレンティンです！ 知らせなら、だれより早く届けます！",
-   "art": "res://images/recruits/valentin.png"
+   "art": "res://images/recruits/valentin.png",
+   "short": "ヴァレンティン",
+   "family": "ならず者",
+   "traits": [
+    "nimble",
+    "learner"
+   ]
   },
   {
    "id": "milos",
    "star": 3,
    "name": "いかさまのミロシュ",
    "race": "人間",
-   "job": "斥候",
+   "job": "短剣",
    "line": "賭場のいかさま師。手先が器用",
    "look": "派手なチョッキ、袖にサイコロ",
    "pitch": "おっと、袖からサイコロが。……ただの癖さ、気にしないでくれ",
    "greet": "ミロシュだ。手先の仕事なら任せてくれ。賭けは……やめとこう",
-   "art": "res://images/recruits/milos.png"
+   "art": "res://images/recruits/milos.png",
+   "short": "ミロシュ",
+   "family": "ならず者",
+   "traits": [
+    "finisher",
+    "greedy"
+   ]
   },
   {
    "id": "else",
    "star": 3,
    "name": "エルゼ",
    "race": "人間",
-   "job": "技師",
+   "job": "工兵",
    "line": "本物の戦場の手当て役",
    "look": "頭巾、黒髪、薬草の籠",
    "pitch": "戦場で手当てをしてきました。薬草の見分けなら、だれにも負けません",
    "greet": "エルゼです。けがをしたら、すぐに言ってくださいね",
-   "art": "res://images/recruits/else.png"
+   "art": "res://images/recruits/else.png",
+   "short": "エルゼ",
+   "family": "工兵",
+   "traits": [
+    "support",
+    "careful"
+   ]
   },
   {
    "id": "ivo",
    "star": 3,
    "name": "鍛冶見習いのイヴォ",
    "race": "人間",
-   "job": "技師",
+   "job": "工兵",
    "line": "鍛冶屋を追い出された見習い。罠を作るのはうまい",
    "look": "煤だらけの顔、金槌",
    "pitch": "鍛冶屋は追い出されたけど、罠を作るのは得意なんだ",
    "greet": "イヴォです！ 何か作ってほしいものがあったら言ってください！",
-   "art": "res://images/recruits/ivo.png"
+   "art": "res://images/recruits/ivo.png",
+   "short": "イヴォ",
+   "family": "工兵",
+   "traits": [
+    "learner",
+    "clumsy"
+   ]
   },
   {
    "id": "zaza",
    "star": 2,
    "name": "ザザ",
    "race": "人間",
-   "job": "斥候",
+   "job": "短剣",
    "line": "「本物の魔法使い」を名乗る旅の手品師。煙玉で目くらまし",
    "look": "とんがり帽子、星の飾り",
    "pitch": "わたしこそ本物の魔法使い！ ……ほら、カードが消えた！",
    "greet": "大魔法使いザザ、参上！ （ぼふん、と煙が出る）",
-   "art": "res://images/recruits/zaza.png"
+   "art": "res://images/recruits/zaza.png",
+   "short": "ザザ",
+   "family": "ならず者",
+   "traits": [
+    "opener",
+    "coward"
+   ]
   },
   {
    "id": "gunter",
@@ -443,7 +660,13 @@
    "look": "兜、赤ひげ、丸盾",
    "pitch": "おれが「嵐のグンター」だ！ ……兄貴じゃないぞ、おれだぞ",
    "greet": "グンターだ！ 嵐のほうの！ ……たぶん",
-   "art": "res://images/recruits/gunter.png"
+   "art": "res://images/recruits/gunter.png",
+   "short": "グンター",
+   "family": "盾",
+   "traits": [
+    "tough",
+    "showoff"
+   ]
   },
   {
    "id": "lambert",
@@ -455,7 +678,13 @@
    "look": "大柄、黒ひげ、斧",
    "pitch": "竜を倒したことがあるんだ！ 素手で！ 三匹！",
    "greet": "ラムベルトだ！ 竜が出たら、おれに任せろ！",
-   "art": "res://images/recruits/lambert.png"
+   "art": "res://images/recruits/lambert.png",
+   "short": "ラムベルト",
+   "family": "槍",
+   "traits": [
+    "strong",
+    "awkward"
+   ]
   },
   {
    "id": "alois",
@@ -467,19 +696,31 @@
    "look": "兜、口ひげ、矛槍",
    "pitch": "門番を二十年やってた。立っているのは得意だ",
    "greet": "アロイスです。……どこに立っていればいい？",
-   "art": "res://images/recruits/alois.png"
+   "art": "res://images/recruits/alois.png",
+   "short": "アロイス",
+   "family": "槍",
+   "traits": [
+    "big_boned",
+    "clumsy"
+   ]
   },
   {
    "id": "rico",
    "star": 2,
    "name": "リコ",
    "race": "人間",
-   "job": "斥候",
+   "job": "短剣",
    "line": "元スリ。財布はすぐ返す",
    "look": "帽子、細い目",
    "pitch": "ほい、あんたの財布。落としてたよ。……ほんとだって",
    "greet": "リコだ。手癖は直した。だいたいな",
-   "art": "res://images/recruits/rico.png"
+   "art": "res://images/recruits/rico.png",
+   "short": "リコ",
+   "family": "ならず者",
+   "traits": [
+    "nimble",
+    "thrifty"
+   ]
   },
   {
    "id": "dragan",
@@ -491,7 +732,13 @@
    "look": "はげ頭、ひげ、太い腕",
    "pitch": "酒樽を毎日運んでた。盾くらい軽いもんだ",
    "greet": "ドラガンだ。重いもの担当でいいぞ",
-   "art": "res://images/recruits/dragan.png"
+   "art": "res://images/recruits/dragan.png",
+   "short": "ドラガン",
+   "family": "盾",
+   "traits": [
+    "strong",
+    "clumsy"
+   ]
   },
   {
    "id": "ida",
@@ -503,7 +750,13 @@
    "look": "頭巾、三つ編み",
    "pitch": "羊飼いをしてたの。弓より石を投げるほうが得意かも",
    "greet": "イダです。オオカミなら追い払ったことあります！",
-   "art": "res://images/recruits/ida.png"
+   "art": "res://images/recruits/ida.png",
+   "short": "イダ",
+   "family": "弓",
+   "traits": [
+    "tough",
+    "teamwork"
+   ]
   },
   {
    "id": "nora",
@@ -515,7 +768,13 @@
    "look": "赤い鉢巻き、長い髪",
    "pitch": "家には帰らないから！ 傭兵になるって決めたの！",
    "greet": "ノーラよ。……うちの親には、内緒にしてね",
-   "art": "res://images/recruits/nora.png"
+   "art": "res://images/recruits/nora.png",
+   "short": "ノーラ",
+   "family": "槍",
+   "traits": [
+    "learner",
+    "lonely"
+   ]
   },
   {
    "id": "bartl",
@@ -527,7 +786,13 @@
    "look": "格子の服、ひげ",
    "pitch": "この盾は自分で作ったんだ。木のことなら任せてくれ",
    "greet": "バルトルだ。斧も盾も、木でできてりゃ直せるぞ",
-   "art": "res://images/recruits/bartl.png"
+   "art": "res://images/recruits/bartl.png",
+   "short": "バルトル",
+   "family": "盾",
+   "traits": [
+    "big_boned",
+    "thrifty"
+   ]
   },
   {
    "id": "kaethe",
@@ -539,43 +804,67 @@
    "look": "緑の頭巾",
    "pitch": "狩りの手伝いをしてました。弓はひととおり使えます",
    "greet": "ケーテです。よろしくお願いします",
-   "art": "res://images/recruits/kaethe.png"
+   "art": "res://images/recruits/kaethe.png",
+   "short": "ケーテ",
+   "family": "弓",
+   "traits": [
+    "sharp_eyed",
+    "careful"
+   ]
   },
   {
    "id": "tybalt",
    "star": 2,
    "name": "ティボルト",
    "race": "人間",
-   "job": "技師",
+   "job": "工兵",
    "line": "樽職人。何でも樽で直そうとする",
    "look": "前掛け、口ひげ、たが",
    "pitch": "壊れたものは樽にすればいい。樽はすべてを解決する",
    "greet": "ティボルトだ。困ったら樽を持ってこい",
-   "art": "res://images/recruits/tybalt.png"
+   "art": "res://images/recruits/tybalt.png",
+   "short": "ティボルト",
+   "family": "工兵",
+   "traits": [
+    "support",
+    "awkward"
+   ]
   },
   {
    "id": "jaroslav",
    "star": 2,
    "name": "ヤロスラフ",
    "race": "人間",
-   "job": "斥候",
+   "job": "短剣",
    "line": "道に詳しいと言うが、よく迷う",
    "look": "地図、困り顔",
    "pitch": "このあたりの道なら全部知ってるよ！ ……ここ、どこだっけ？",
    "greet": "ヤロスラフです！ 道案内なら任せて……たぶん",
-   "art": "res://images/recruits/jaroslav.png"
+   "art": "res://images/recruits/jaroslav.png",
+   "short": "ヤロスラフ",
+   "family": "ならず者",
+   "traits": [
+    "enduring",
+    "clumsy"
+   ]
   },
   {
    "id": "pippin",
    "star": 1,
    "name": "ピピン",
    "race": "人間",
-   "job": "斥候",
+   "job": "短剣",
    "line": "逃げ足だけは本物",
    "look": "巻き毛、そばかす",
    "pitch": "逃げるのだけは、だれにも負けない！ ……戦うのは、ちょっと",
    "greet": "よ、よろしく！ 危なくなったら、いちばんに逃げ道を教えるよ！",
-   "art": "res://images/recruits/pippin.png"
+   "art": "res://images/recruits/pippin.png",
+   "short": "ピピン",
+   "family": "ならず者",
+   "traits": [
+    "nimble",
+    "coward"
+   ]
   },
   {
    "id": "mia",
@@ -587,7 +876,13 @@
    "look": "羽根の帽子、三つ編み",
    "pitch": "お祭りの射的で、三年続けて一等だったの！",
    "greet": "ミアです……。ほ、本番は、ちょっとだけ緊張します",
-   "art": "res://images/recruits/mia.png"
+   "art": "res://images/recruits/mia.png",
+   "short": "ミア",
+   "family": "弓",
+   "traits": [
+    "sharp_eyed",
+    "coward"
+   ]
   },
   {
    "id": "heini",
@@ -599,7 +894,13 @@
    "look": "ぼさぼさ頭、農具",
    "pitch": "畑はもう飽きた！ おれは傭兵になって、一旗あげるんだ！",
    "greet": "ハイニだ！ 何でもやるぞ！ 何をすればいい？",
-   "art": "res://images/recruits/heini.png"
+   "art": "res://images/recruits/heini.png",
+   "short": "ハイニ",
+   "family": "槍",
+   "traits": [
+    "learner",
+    "bored"
+   ]
   },
   {
    "id": "jochen",
@@ -611,7 +912,13 @@
    "look": "困り眉、鍋のふた",
    "pitch": "盾は……これ、鍋のふたなんですけど、だめですか？",
    "greet": "ヨッヘンです。ふたは、ちゃんと洗ってきました",
-   "art": "res://images/recruits/jochen.png"
+   "art": "res://images/recruits/jochen.png",
+   "short": "ヨッヘン",
+   "family": "盾",
+   "traits": [
+    "tough",
+    "awkward"
+   ]
   },
   {
    "id": "minna",
@@ -623,19 +930,31 @@
    "look": "頭巾、エプロン、パン",
    "pitch": "パン屋の娘です！ 弓は借りてきました！",
    "greet": "ミンナです。おなかがすいたら、パンありますよ！",
-   "art": "res://images/recruits/minna.png"
+   "art": "res://images/recruits/minna.png",
+   "short": "ミンナ",
+   "family": "弓",
+   "traits": [
+    "learner",
+    "squeamish"
+   ]
   },
   {
    "id": "leni",
    "star": 1,
    "name": "レニ",
    "race": "人間",
-   "job": "斥候",
+   "job": "短剣",
    "line": "酒場の皿洗い。こっそりついてくる",
    "look": "前髪、エプロン、皿",
    "pitch": "（皿を拭きながら）……わたしも、連れてってもらえますか",
    "greet": "レニです。お皿は全部、洗い終わりました",
-   "art": "res://images/recruits/leni.png"
+   "art": "res://images/recruits/leni.png",
+   "short": "レニ",
+   "family": "ならず者",
+   "traits": [
+    "nimble",
+    "lonely"
+   ]
   },
   {
    "id": "kuno",
@@ -647,19 +966,31 @@
    "look": "赤い鼻、ジョッキ",
    "pitch": "おれはなぁ、飲めば飲むほど強くなるんだ！ ひっく",
    "greet": "クノだ！ もう一杯飲んだら、もっと強くなるぞ！",
-   "art": "res://images/recruits/kuno.png"
+   "art": "res://images/recruits/kuno.png",
+   "short": "クノ",
+   "family": "盾",
+   "traits": [
+    "cornered",
+    "drunk"
+   ]
   },
   {
    "id": "bepp",
    "star": 1,
    "name": "ベップ",
    "race": "人間",
-   "job": "技師",
+   "job": "工兵",
    "line": "釘とかなづちしか持っていない",
    "look": "釘、かなづち",
    "pitch": "道具？ 釘とかなづちがある。……それだけだ",
    "greet": "ベップ。釘を打つのは得意だ",
-   "art": "res://images/recruits/bepp.png"
+   "art": "res://images/recruits/bepp.png",
+   "short": "ベップ",
+   "family": "工兵",
+   "traits": [
+    "learner",
+    "sickly"
+   ]
   },
   {
    "id": "susanne",
@@ -671,7 +1002,13 @@
    "look": "結い髪、ほうき",
    "pitch": "これは槍よ。ほうきに見える？ 槍よ",
    "greet": "ズザンネよ。ついでに、ここも掃除しておいてあげる",
-   "art": "res://images/recruits/susanne.png"
+   "art": "res://images/recruits/susanne.png",
+   "short": "ズザンネ",
+   "family": "槍",
+   "traits": [
+    "learner",
+    "awkward"
+   ]
   },
   {
    "id": "polde",
@@ -683,31 +1020,49 @@
    "look": "大きな体",
    "pitch": "体が大きいから、盾になれって言われて来た",
    "greet": "ポルデ。……後ろに隠れていいよ",
-   "art": "res://images/recruits/polde.png"
+   "art": "res://images/recruits/polde.png",
+   "short": "ポルデ",
+   "family": "盾",
+   "traits": [
+    "big_boned",
+    "glutton"
+   ]
   },
   {
    "id": "gerda",
    "star": 1,
    "name": "ゲルダ",
    "race": "人間",
-   "job": "技師",
+   "job": "工兵",
    "line": "縄を結ぶのだけはうまい",
    "look": "ポニーテール、縄",
    "pitch": "縄なら、どんな結び方でもできるよ。ほどくのは苦手だけど",
    "greet": "ゲルダです！ 縛るものがあったら呼んでね",
-   "art": "res://images/recruits/gerda.png"
+   "art": "res://images/recruits/gerda.png",
+   "short": "ゲルダ",
+   "family": "工兵",
+   "traits": [
+    "support",
+    "sickly"
+   ]
   },
   {
    "id": "pepi",
    "star": 1,
    "name": "ペピ",
    "race": "人間",
-   "job": "斥候",
+   "job": "短剣",
    "line": "町の子ども。勝手についてくる",
    "look": "そばかす、木の棒",
    "pitch": "ねえねえ、傭兵ってかっこいいよね！ おれも行く！",
    "greet": "ペピだよ！ もうついてきちゃったもんね！",
-   "art": "res://images/recruits/pepi.png"
+   "art": "res://images/recruits/pepi.png",
+   "short": "ペピ",
+   "family": "ならず者",
+   "traits": [
+    "nimble",
+    "sickly"
+   ]
   }
  ]
 }

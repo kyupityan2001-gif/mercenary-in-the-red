@@ -123,6 +123,9 @@ var keystone:= false
 
 var notable:= ""
 
+# 戦役で連れてきた、待機所の傭兵の名簿の番号（data/ui2/recruits.json の id）
+var recruit:= ""
+
 var proven:= false
 
 var fled_shame:= 0
@@ -135,6 +138,7 @@ var memories: Array = []
 
 
 const SECOND_FITTING:= "#2"
+const RECRUIT_IMAGE:= "res://images/recruits/%s.png"
 
 const BONE_TINT:= Color(0.86, 0.86, 0.74)
 
@@ -528,6 +532,8 @@ func set_kin(value: String) -> void:
 
 
 func _image_file() -> String:
+	if recruit != "" and ResourceLoader.exists(RECRUIT_IMAGE % recruit):
+		return RECRUIT_IMAGE % recruit
 	var plain:= MercTypes.image_path(type_id, look)
 	if notable == "" and kin != "":
 		var kin_path:= MercTypes.kin_image(kin, MercTypes.line_of(type_id), tier)

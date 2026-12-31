@@ -4,7 +4,7 @@ extends RefCounted
 # 記録は BetData.data（admin_bet.dat）に一緒に置く（引き継ぎコードでそのまま運べる）。数字は ui_config の recruit / tavern_upgrade / expedition_pay。
 
 const PATH:= "res://data/ui2/recruits.json"
-const JOBS:= ["盾", "槍", "弓", "斥候", "技師", "魔法"]
+const JOBS:= ["盾", "槍", "弓", "短剣", "工兵", "魔法"]
 
 static var _all: Array = []
 
