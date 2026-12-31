@@ -65,6 +65,7 @@ func _ready() -> void:
 		return
 	hover_sound = UI.make_hover_sound()
 	add_child(hover_sound)
+	PlayLog.flush()
 	_build_ui()
 
 	Records._ensure_loaded()

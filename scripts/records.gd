@@ -593,6 +593,8 @@ static func finish_serpent(summary: Dictionary) -> PackedStringArray:
 		base["ended"] = today()
 		if summary.get("abandoned", false):
 			base["serpent"]["abandoned"] = true
+		if not String(base.get("play_key", "")).is_empty():
+			PlayLog.finish(base)
 	save_records()
 	return notices
 
@@ -1444,6 +1446,7 @@ static func _finish_quick(summary: Dictionary) -> PackedStringArray:
 	if not summary.has("place_at"):
 		summary["place_at"] = WorldMap.place_at()
 	last_finished = summary
+	PlayLog.finish(summary, Run.fallen_log)
 	if not data.get("quick_history") is Array:
 		data["quick_history"] = []
 	data["quick_history"].push_front(summary)
@@ -1641,6 +1644,7 @@ static func finish_run(summary: Dictionary) -> PackedStringArray:
 
 	data["lottery_seed"] = 0
 	last_finished = summary
+	PlayLog.finish(summary, Run.fallen_log)
 	data["history"].push_front(summary)
 	if data["history"].size() > HISTORY_LIMIT:
 		data["history"].resize(HISTORY_LIMIT)

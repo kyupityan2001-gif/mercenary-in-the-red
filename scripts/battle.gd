@@ -922,6 +922,7 @@ func _ready() -> void:
 			Run.new_bosses.append(leader_name)
 
 	Records.note_job_battles(mercs)
+	play_hp_start = PlayLog.hp_of(mercs)
 
 	if not contract.has("campaign"):
 		Records.note_met(encounter)
@@ -14806,6 +14807,7 @@ func _finish_battle(won: bool) -> void:
 		_sync_party()
 		details.append(L.t("battle.after.grave_mercy", { "display_name": MercTypes.shown_name(spared.display_name) }))
 
+	play_dead = fallen.size()
 	var facts:= {
 		"won": won, "swarm": contract.get("swarm", false), "deaths": fallen.size(), "turn_kills": best_turn_kills,
 		"boss": contract.has("leader"), "minions_killed": defeated.filter(func(enemy): return not enemy.is_leader).size(),
@@ -15502,6 +15504,7 @@ func _finish_battle(won: bool) -> void:
 			Records.note_relic(id)
 	var battle_notices:= rest_lines.duplicate()
 	battle_notices.append_array(Records.note_battle(facts))
+	PlayLog.note_battle(self, won)
 	for i in battle_notices.size():
 		details.insert(i, battle_notices[i])
 	if run_over:
@@ -15509,6 +15512,9 @@ func _finish_battle(won: bool) -> void:
 		var summary:= _run_summary(won)
 		# 酒場の稼ぎ用：最後のボスの戦いで終わったか
 		summary["at_final"] = String(contract.get("boss", "")) == "final"
+		# 戦績用：最後に戦った相手（PlayLog）
+		summary["last_foes"] = encounter.duplicate()
+		summary["last_boss"] = String(contract.get("boss", ""))
 		var notices: PackedStringArray
 		if contract.has("endless"):
 
@@ -16090,6 +16096,9 @@ func _show_fame() -> void:
 
 
 var serpent_party: Array = []
+# 戦績用：戦いの始めの [HPの合計, 最大HPの合計] と、倒れた人数（PlayLog.note_battle）
+var play_hp_start:= [0, 0]
+var play_dead:= 0
 
 
 func _member_entry(merc: Merc) -> Dictionary:

@@ -96,6 +96,7 @@ func _ready() -> void:
 		WorldMap.start_act(Run.act)
 	if not view_only:
 		Run.place = "map"
+		PlayLog.begin()
 
 		WorldMap.apply_signpost()
 

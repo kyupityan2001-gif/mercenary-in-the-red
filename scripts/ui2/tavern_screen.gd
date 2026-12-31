@@ -32,6 +32,7 @@ func _ready() -> void:
 	BetFight.use_expedition_paths()
 	Daily.leave()
 	Daily.send()
+	PlayLog.flush()
 	Music.play(self, "title")
 	theme = UI.make_theme()
 	hover_sound = UI.make_hover_sound()

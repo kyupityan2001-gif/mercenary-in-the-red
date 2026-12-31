@@ -428,6 +428,10 @@ static var tally: Dictionary = {}
 
 
 static var play_seconds:= 0.0
+# 戦績を送るときの、この遠征の番号（PlayLog）
+static var play_key:= ""
+# 1戦ごとの短い記録（PlayLog.note_battle）
+static var play_battles: Array = []
 
 static var play_clock_on:= false
 const PLAY_SCENES:= ["res://map.tscn", "res://main.tscn", "res://camp.tscn", "res://event.tscn", "res://chest.tscn", "res://event2.tscn"]
@@ -688,6 +692,8 @@ static func reset() -> void:
 	tally = Tally.fresh()
 
 	play_seconds = 0.0
+	play_key = ""
+	play_battles = []
 	play_clock_on = true
 	beat_mid = false
 	camp_state = {}
@@ -1507,7 +1513,7 @@ static func snapshot() -> Dictionary:
 		"vows": vows, "broken_vows": broken_vows, "vow_line": vow_line, "fame_bet": fame_bet, "fame_bet_bonus": fame_bet_bonus,
 		"notables_hired": notables_hired, "notables_fallen": notables_fallen, "friends_seen": friends_seen, "new_bosses": new_bosses,
 		"hearth_pick": hearth_pick, "hearth_met": hearth_met, "farewell_gids": farewell_gids,
-		"deeds": deeds, "rumors_told": rumors_told, "tally": tally, "first_run": first_run, "quick": quick, "daily": daily, "play_seconds": play_seconds,
+		"deeds": deeds, "rumors_told": rumors_told, "tally": tally, "first_run": first_run, "quick": quick, "daily": daily, "play_seconds": play_seconds, "play_key": play_key, "play_battles": play_battles,
 		"map": map, "act": act, "map_pos": map_pos, "map_path": map_path, "place": place, "camp_from_site": camp_from_site,
 	}
 
@@ -1574,6 +1580,8 @@ static func restore(saved: Dictionary) -> void:
 	tally = saved.get("tally", Tally.fresh())
 
 	play_seconds = float(saved.get("play_seconds", 0.0))
+	play_key = String(saved.get("play_key", ""))
+	play_battles = saved.get("play_battles", []) if saved.get("play_battles") is Array else []
 	play_clock_on = true
 	first_run = saved.get("first_run", false)
 	quick = bool(saved.get("quick", false))
