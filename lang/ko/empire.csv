@@ -86,6 +86,6 @@ empire.flavor.im_eagle.3,독수리 깃발은 제국 밖으로 나간 적이 한 
 empire.flavor.im_grandmaster.1,제국 기사단의 장. 한 번 호령하면 모든 기사가 한 번 더 움직인다. 자신도 두 번 움직인다.
 empire.flavor.im_grandmaster.2,"호령의 차례를 세어 둬라. 두목을 쓰러뜨리면 이기지만, 갑옷이 두꺼워 좀처럼 쓰러지지 않는다. 뒤의 두 명을 지킬 수단을 먼저 준비하라."
 empire.flavor.im_grandmaster.3,"단장은 검을 거두며 말했다. ""북쪽의 힘이라는 걸 확인하러 왔다."" 확인한 뒤 어떻게 할지는 말하지 않았다."
-enemy.em3_sword.name,3등 검병
-enemy.em3_spear.name,3등 창병
-enemy.em3_bolt.name,3등 쇠뇌병
+enemy.em_recruit_sword.name,신병 검대
+enemy.em_recruit_spear.name,신병 창대
+enemy.em_recruit_bolt.name,신병 쇠뇌대

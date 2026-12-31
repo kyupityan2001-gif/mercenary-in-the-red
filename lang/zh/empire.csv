@@ -86,6 +86,6 @@ empire.flavor.im_eagle.3,据说鹰旗从未出过帝国。它却来到了北方�
 empire.flavor.im_grandmaster.1,帝国骑士团之长。一旦下令，所有骑士都会再行动一次。自己也行动两次。
 empire.flavor.im_grandmaster.2,数好号令的轮次。击倒头目即获胜，但铠甲厚重，很难倒下。先准备好保护后方二人的手段。
 empire.flavor.im_grandmaster.3,团长收剑说道:「我来确认所谓北方的力量」。确认之后要做什么，他没有说。
-enemy.em3_sword.name,三等剑兵
-enemy.em3_spear.name,三等枪兵
-enemy.em3_bolt.name,三等弩兵
+enemy.em_recruit_sword.name,新兵剑队
+enemy.em_recruit_spear.name,新兵枪队
+enemy.em_recruit_bolt.name,新兵弩队

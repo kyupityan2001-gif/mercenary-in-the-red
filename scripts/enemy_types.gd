@@ -610,32 +610,32 @@ const TYPES:= {
 	},
 
 
-	# 戦役の帝国兵（階級＋兵種。戦役の敵_帝国兵.md）。horde は [人数, 1人ぶんのHP]。絵は仮
-	"em3_sword": {
-		"name": "enemy.em3_sword.name", "faction": "empire", "tier": 0, "slot": "front", "max_hp": 1000, "plain_hp": true, "campaign": true,
+	# 戦役の帝国兵（階級＋兵種。攻撃は 8×残り人数。戦役の敵_帝国兵.md）。horde は [人数, 1人ぶんのHP]。絵は仮
+	"em_recruit_sword": {
+		"name": "enemy.em_recruit_sword.name", "faction": "empire", "tier": 0, "slot": "front", "max_hp": 1000, "plain_hp": true, "campaign": true,
 		"horde": [100, 10],
 		"image": "res://images/bb_soldier.png", "size": Vector2(150, 180),
 		"pattern": [
 			{ "damage": 8 },
-			{ "damage": 5, "block": 40 },
-			{ "damage": 10 },
+			{ "damage": 8, "block": 40 },
+			{ "damage": 8 },
 		],
 	},
-	"em3_spear": {
-		"name": "enemy.em3_spear.name", "faction": "empire", "tier": 0, "slot": "mid", "max_hp": 1000, "reach": 2, "plain_hp": true, "campaign": true,
+	"em_recruit_spear": {
+		"name": "enemy.em_recruit_spear.name", "faction": "empire", "tier": 0, "slot": "mid", "max_hp": 1000, "reach": 2, "plain_hp": true, "campaign": true,
 		"horde": [100, 10],
 		"image": "res://images/kg_pikeman.png", "size": Vector2(150, 180),
 		"pattern": [
-			{ "damage": 5, "front_n": 2 },
-			{ "damage": 7, "front_n": 2 },
+			{ "damage": 8, "front_n": 2 },
+			{ "damage": 8, "front_n": 2 },
 		],
 	},
-	"em3_bolt": {
-		"name": "enemy.em3_bolt.name", "faction": "empire", "tier": 0, "slot": "back", "max_hp": 1000, "reach": Reach.RANGED, "plain_hp": true, "campaign": true,
-		"horde": [100, 10], "horde_per_hit": 12,
+	"em_recruit_bolt": {
+		"name": "enemy.em_recruit_bolt.name", "faction": "empire", "tier": 0, "slot": "back", "max_hp": 1000, "reach": Reach.RANGED, "plain_hp": true, "campaign": true,
+		"horde": [100, 10],
 		"image": "res://images/bb_crossbow.png", "size": Vector2(150, 180),
 		"pattern": [
-			{ "damage": 6, "scatter": true },
+			{ "damage": 8, "scatter": true },
 			{ "damage": 8, "scatter": true },
 		],
 	},

@@ -44,7 +44,20 @@ static func make_band(team_view: Dictionary) -> Array[Merc]:
 	return band
 
 
-# 戦役の1戦の中身（敵は決めた強さのまま。落とし物・戦功は無し）
-static func fight_contract(foes: Array) -> Dictionary:
+# 戦役の1回の出陣の中身（敵は決めた強さのまま。落とし物・戦功は無し）
+# left は、前に出た団が残した敵のHP。戦場は、何団もかけて少しずつ削る
+static func fight_contract(foes: Array, left: Array = []) -> Dictionary:
 	return { "name": L.t("ui2.tavern.campaign"), "faction": EnemyTypes.EMPIRE, "encounter": foes, "skulls": Contracts.NORMAL,
-		"reward": 0, "merit": 0, "weapons": {}, "drops": {}, "campaign": {} }
+		"reward": 0, "merit": 0, "weapons": {}, "drops": {}, "campaign": { "left": left } }
+
+
+# 戦闘が終わったときの敵のHP（出陣したときの並びの順。戦闘中に並びが入れ替わっても、同じ隊に戻す）
+static func left_after(enemies: Array, count: int) -> Array:
+	var left: Array = []
+	left.resize(count)
+	left.fill(0)
+	for enemy: Enemy in enemies:
+		var at:= int(enemy.get_meta("front_at", -1))
+		if at >= 0 and at < count:
+			left[at] = maxi(enemy.hp, 0)
+	return left

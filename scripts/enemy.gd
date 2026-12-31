@@ -85,8 +85,8 @@ var lure_mark:= 0
 # 戦役の群れ（帝国兵）：1つの枠に大勢いる。[始めの人数, 1人ぶんのHP]。人数は残りのHPから数える
 var horde_size:= 0
 var horde_each:= 0
-# 何人で1発の攻撃になるか（減るほど攻撃の回数が減る）
-var horde_per_hit:= 20
+# 何人で1発の攻撃になるか（1 なら、残っている人数だけ飛んでくる）
+var horde_per_hit:= 1
 
 
 func horde_left() -> int:
@@ -166,7 +166,7 @@ func _init(type: Dictionary, p_type_id: String = "") -> void:
 		if type.has("horde"):
 			horde_size = int(type["horde"][0])
 			horde_each = int(type["horde"][1])
-			horde_per_hit = int(type.get("horde_per_hit", 20))
+			horde_per_hit = int(type.get("horde_per_hit", 1))
 			max_hp = horde_size * horde_each
 			hp = max_hp
 	else:

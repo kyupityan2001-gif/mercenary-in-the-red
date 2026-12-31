@@ -1011,6 +1011,11 @@ func _ready() -> void:
 			continue
 		# 戦役の敵も、決めた強さのまま（章ごとに決める）
 		if contract.has("campaign"):
+			var left: Array = contract["campaign"].get("left", [])
+			var at:= enemies.find(enemy)
+			enemy.set_meta("front_at", at)
+			if at < left.size():
+				enemy.hp = clampi(int(left[at]), 0, enemy.max_hp)
 			continue
 
 		# 賞金首の冠: あらゆる強さ（HP・攻撃・ブロック・装甲など）が BOUNTY_POWER 倍。
