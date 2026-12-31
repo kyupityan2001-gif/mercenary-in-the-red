@@ -6,7 +6,7 @@
 script = ExtResource("1")
 card_name = "二枚刃"
 cost = 0
-damage = 5
+damage = 4
 hits = 2
 cond = "behind"
 cond_hits = 3

@@ -6,7 +6,7 @@
 script = ExtResource("1")
 card_name = "宝探し"
 cost = 1
-damage = 5
+damage = 4
 clues = 1
 behind_clues = 2
 exhaust = true

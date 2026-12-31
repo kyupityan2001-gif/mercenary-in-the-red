@@ -6,7 +6,7 @@
 script = ExtResource("1")
 card_name = "止めの一刺し"
 cost = 2
-damage = 39
+damage = 34
 cond = "half"
 cond_percent = 200
 cond_pierce = true

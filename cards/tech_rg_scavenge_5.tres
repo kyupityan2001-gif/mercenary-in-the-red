@@ -6,7 +6,7 @@
 script = ExtResource("1")
 card_name = "死体を漁る"
 cost = 1
-damage = 18
+damage = 16
 kill_clues = 4
 exhaust = true
 technique = true

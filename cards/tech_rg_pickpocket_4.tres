@@ -6,7 +6,7 @@
 script = ExtResource("1")
 card_name = "掏り取る"
 cost = 0
-damage = 8
+damage = 7
 loot = 2
 behind_loot = 3
 technique = true

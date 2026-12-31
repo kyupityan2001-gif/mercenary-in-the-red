@@ -8,4 +8,4 @@ card_name = "じわじわ"
 cost = 0
 enemy_statuses = {"poison": 3}
 draw = 1
-behind_poison = 2
+behind_poison = 1

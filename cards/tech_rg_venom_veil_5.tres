@@ -7,5 +7,5 @@ script = ExtResource("1")
 card_name = "毒の霧隠れ"
 cost = 1
 self_statuses = {"dodge": 2, "hide": 1}
-poisoned_poison = 5
+poisoned_poison = 4
 technique = true

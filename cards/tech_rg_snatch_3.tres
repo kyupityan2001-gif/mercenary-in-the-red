@@ -7,6 +7,6 @@ script = ExtResource("1")
 card_name = "掠め取り"
 cost = 0
 lasting = true
-lasting_sly_ping = 8
+lasting_sly_ping = 7
 lasting_sly_loot = 1
 technique = true

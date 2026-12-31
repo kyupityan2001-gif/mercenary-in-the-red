@@ -7,4 +7,4 @@ script = ExtResource("1")
 card_name = "しびれ針"
 cost = 0
 enemy_statuses = {"poison": 3, "weak": 1}
-behind_poison = 2
+behind_poison = 1

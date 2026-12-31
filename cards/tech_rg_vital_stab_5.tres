@@ -6,8 +6,8 @@
 script = ExtResource("1")
 card_name = "急所刺し"
 cost = 1
-damage = 18
+damage = 16
 piercing = true
-bleed_damage = 18
-behind_damage = 18
+bleed_damage = 16
+behind_damage = 16
 technique = true

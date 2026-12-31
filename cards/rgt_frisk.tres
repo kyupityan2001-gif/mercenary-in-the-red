@@ -6,9 +6,9 @@
 script = ExtResource("1")
 card_name = "懐を探る"
 cost = 1
-damage = 8
+damage = 7
 steal_block = true
-steal_block_cap = 12
+steal_block_cap = 10
 loot = 1
 axis = "move"
 role = "start"

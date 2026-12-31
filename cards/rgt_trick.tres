@@ -6,8 +6,8 @@
 script = ExtResource("1")
 card_name = "手品"
 cost = 1
-damage = 9
-sly_damage = 9
+damage = 8
+sly_damage = 8
 sly_loot = 1
 axis = "move"
 role = "finish"
