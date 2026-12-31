@@ -51,6 +51,12 @@ xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 -s t
 
 ブラウザ版を置く場所を変えたら、`wrangler.toml` の `ALLOWED_ORIGINS` も直す。
 
+## 戦績（遠征の記録。作者だけが見る）
+- 送る側：`scripts/play_log.gd`。始めたとき・終わったときに `POST /v1/plays`。開発中のテスト（エディタの Godot）からは送らない
+- 見る側：`<サーバーのURL>/stats`。合言葉は Worker の秘密 `STATS_KEY`（コードにも README にも書かない）
+- はじめて本番に入れるとき：`npx wrangler d1 execute mercenary --remote --file=migrations/005_plays.sql` → `npx wrangler secret put STATS_KEY` → `npx wrangler deploy`
+- 札・敵などを足したら、名前の一覧も作り直す：`godot --headless --path . -s tools/export_stat_names.gd`
+
 ## 札・装備などを足したとき
 団の写しの確かめに使う ID の一覧を作り直す：
 ```

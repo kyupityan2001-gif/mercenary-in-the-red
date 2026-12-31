@@ -21,7 +21,7 @@ before(async () => {
   rmSync(path.join(root, ".wrangler/state"), { recursive: true, force: true });
   execFileSync("npx", ["wrangler", "d1", "execute", "mercenary", "--local", "--file=schema.sql"], { cwd: root, env, stdio: "ignore" });
   // 子の子（workerd）まで止められるように、別のプロセスの組で動かす
-  server = spawn("npx", ["wrangler", "dev", "--local", "--port", String(PORT), "--ip", "127.0.0.1", "--var", "DAILY_SECRET:test-secret", "--var", "DAILY_CACHE_SEC:0"], { cwd: root, env, stdio: "ignore", detached: true });
+  server = spawn("npx", ["wrangler", "dev", "--local", "--port", String(PORT), "--ip", "127.0.0.1", "--var", "DAILY_SECRET:test-secret", "--var", "DAILY_CACHE_SEC:0", "--var", "STATS_KEY:見せて"], { cwd: root, env, stdio: "ignore", detached: true });
   for (let i = 0; i < 120; i++) {
     try {
       const r = await fetch(`${BASE}/v1/health`);
@@ -238,4 +238,43 @@ test("daily challenge", async () => {
   const rankOf = async (p) => (await call("GET", "/v1/daily/ranking?day=today&game=T9.9", undefined, p.who)).data.me;
   assert.deepEqual([(await rankOf(quick)).rank, (await rankOf(tie)).rank, (await rankOf(slow)).rank, (await rankOf(none)).rank], [1, 1, 3, 4]);
   assert.equal((await rankOf(slow)).play_seconds, 12000);
+});
+
+test("plays: receive, overwrite, stats page behind the key", async () => {
+  const a = await newPlayer();
+  const b = await newPlayer();
+  const id = "0123456789abcdef0123456789abcdef";
+  const start = { id, state: "start", game: "T2.5", build: "1231-1747", origin: "survivors", calamity: "dragon", difficulty: 3, quick: false, at: Math.floor(Date.now() / 1000) - 600 };
+  const end = { ...start, state: "end", cleared: false, act: 1, row: 4, squares: 17, seconds: 3000, at: Math.floor(Date.now() / 1000), foes: ["wolf"], supplies: ["ledger", "<script>"],
+    team: [{ name: "<b>ロルフ</b>", type: "knight", tier: 5, path: "sword", cards: ["advance"], dead: true, last: true, by: "wolf" }], battles: [[1, 4, ["wolf", "wolf"], "", 2, 6, 80, 80, 3, false, false, 4]] };
+  assert.equal((await call("POST", "/v1/plays", { owner: "団長", items: [start] })).status, 401);
+  assert.equal((await call("POST", "/v1/plays", { owner: "団長", items: "x" }, a)).status, 400);
+  assert.deepEqual((await call("POST", "/v1/plays", { owner: "団長", items: [start, { id: "bad" }] }, a)).data, { saved: 1 });
+  // ほかの人は、同じ番号を上書きできない
+  await call("POST", "/v1/plays", { owner: "別人", items: [{ ...end, cleared: true }] }, b);
+  await call("POST", "/v1/plays", { owner: "団長", items: [end, { ...end, id: "past-" + id, game: "", past: true }] }, a);
+  // 終わったあとに「始めた」が遅れて届いても、戻らない
+  await call("POST", "/v1/plays", { owner: "団長", items: [start] }, a);
+  const look = (key) => fetch(BASE + "/v1/stats/rows", { headers: { Authorization: "Stats " + encodeURIComponent(key) } });
+  assert.equal((await look("ちがう")).status, 401);
+  const r = await look("見せて");
+  assert.equal(r.status, 200);
+  const { rows } = await r.json();
+  assert.equal(rows.length, 2);
+  const row = rows.find((x) => x.id === id);
+  assert.equal(row.owner, "団長");
+  assert.equal(row.state, "end");
+  assert.equal(row.cleared, 0);
+  assert.equal(row.build, "1231-1747");
+  assert.equal(row.started, start.at);
+  assert.equal(row.ended, end.at);
+  const detail = JSON.parse(row.detail);
+  assert.deepEqual(detail.supplies, ["ledger"]);
+  assert.equal(detail.battles[0][7], 80);
+  assert.equal(rows.find((x) => x.id !== id).past, 1);
+  const html = await (await fetch(BASE + "/stats")).text();
+  assert.ok(html.includes("傭兵団の戦績") && html.includes("黒旗") && !html.includes("ロルフ"));
+  // 間違い続けると、しばらく開けない
+  for (let i = 0; i < 20; i++) await look("x" + i);
+  assert.equal((await look("見せて")).status, 429);
 });

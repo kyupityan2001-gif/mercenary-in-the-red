@@ -13,11 +13,16 @@
 // POST   /v1/bet/finish     (鍵)     挑戦の結果                        { run_id, wins, losses, gold, moves? } → { ok, rank? }
 // GET    /v1/ranking                 週ごとのランキング                ?week=this|last&game= → { week, rows }
 //
+// POST   /v1/plays          (鍵)     遠征の戦績を送る（作者が調整のために見る） { owner, items } → { saved }
+// GET    /stats                      戦績のページ（中身は合言葉が要る）
+// GET    /v1/stats/rows     (合言葉) 戦績の一覧（Authorization: Stats <STATS_KEY>） ?before=
+//
 // 不正防止は「そこそこ」：ありえない値・ID をはじく、送る回数の制限、種はサーバーが決める、
 // 早すぎる挑戦は印を付けてランキングに出さない。手の記録は保存だけ（あとで打ち直しに使える）。
 
 import { decodeTeamCode } from "./godot.js";
 import { validateTeam, maxRunGold, LIMITS, hasNgWord } from "./validate.js";
+import { receivePlays, statsPage, statsRows } from "./plays.js";
 
 const RATE = {
   players: [20, 3600], // 1時間に20人まで（同じ接続先から。番号がないので "ip:" で数える）
@@ -28,6 +33,8 @@ const RATE = {
   daily_start: [30, 3600],
   daily_finish: [30, 3600],
   read: [600, 3600],
+  plays: [120, 3600],
+  stats_miss: [20, 3600], // 戦績のページの合言葉を間違えられる回数
 };
 const REPORTS_TO_HIDE = 3;
 const TEAMS_PER_PLAYER = 30;
@@ -66,6 +73,11 @@ async function route(request, env) {
   const teamCode = path.match(/^\/v1\/teams\/([0-9a-f-]{36})\/code$/);
   if (method === "GET" && teamCode) return publicTeamCode(env, teamCode[1]);
   if (method === "GET" && path === "/v1/daily/ranking") return dailyRanking(request, url, env);
+  if (method === "GET" && path === "/stats") return statsPage();
+  if (method === "GET" && path === "/v1/stats/rows") {
+    const denied = await checkStatsKey(request, env);
+    return denied || json(await statsRows(url, env), 200, { "Cache-Control": "no-store" });
+  }
   if (method === "GET" && path === "/v1/health") return json({ ok: true, game: LIMITS ? "ok" : "" });
 
   const player = await auth(request, env);
@@ -83,7 +95,28 @@ async function route(request, env) {
   if (method === "POST" && path === "/v1/bet/finish") return betFinish(request, env, player);
   if (method === "POST" && path === "/v1/daily/start") return dailyStart(request, env, player);
   if (method === "POST" && path === "/v1/daily/finish") return dailyFinish(request, env, player);
+  if (method === "POST" && path === "/v1/plays") {
+    if (!(await allow(env, player.id, "plays"))) return json({ error: "rate" }, 429);
+    const { status = 200, ...answer } = await receivePlays(await readJson(request), env, player, nowSec());
+    return json(answer, status);
+  }
   return json({ error: "not_found" }, 404);
+}
+
+// 戦績を見る合言葉（Worker の秘密 STATS_KEY）。違うときの返事を返す。合っていれば null
+async function checkStatsKey(request, env) {
+  if (!env.STATS_KEY) return json({ error: "off" }, 503);
+  const ip = "stats:" + (request.headers.get("CF-Connecting-IP") || "local");
+  const bucket = `stats_miss:${Math.floor(nowSec() / RATE.stats_miss[1])}`;
+  const row = await env.DB.prepare("SELECT count FROM rate WHERE player_id = ? AND bucket = ?").bind(ip, bucket).first();
+  if (Number(row?.count ?? 0) >= RATE.stats_miss[0]) return json({ error: "rate" }, 429);
+  let given = (request.headers.get("Authorization") || "").replace(/^Stats /, "");
+  try {
+    given = decodeURIComponent(given);
+  } catch {}
+  if ((await sha256(given)) === (await sha256(String(env.STATS_KEY)))) return null;
+  await allow(env, ip, "stats_miss");
+  return json({ error: "auth" }, 401);
 }
 
 // ---------------------------------------------------------------- 遊ぶ人

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>傭兵団の戦績</title>
+<style>
+:root { color-scheme: dark; --bg: #1b1815; --card: #26211c; --line: #40372e; --ink: #f0e8da; --dim: #b3a692; --bar: #c98a2b; --bad: #e0714f; --good: #7fb069; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 22px; margin: 4px 0 12px; }
+h2 { font-size: 18px; margin: 0 0 8px; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin: 14px 0; }
+.note { color: var(--dim); font-size: 14px; margin: 0 0 8px; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 2; }
+label { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--dim); }
+select, input, button { font: inherit; font-size: 15px; color: var(--ink); background: #332c25; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; max-width: 100%; }
+button { cursor: pointer; }
+button.on { background: var(--bar); color: #1b1815; }
+:focus-visible { outline: 2px solid var(--bar); outline-offset: 2px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.tile b { display: block; font-size: 26px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.tile span { color: var(--dim); font-size: 14px; }
+.wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+th { color: var(--dim); font-weight: 600; font-size: 14px; }
+th button { background: none; border: 0; color: inherit; padding: 0; font-size: inherit; }
+th:first-child, td:first-child { text-align: left; white-space: normal; min-width: 130px; }
+tr.few td { opacity: .5; }
+.bar { display: inline-block; width: 90px; height: 10px; background: #3a322a; border-radius: 4px; margin-right: 8px; vertical-align: middle; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--bar); }
+.up { color: var(--good); } .down { color: var(--bad); }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+details { border-bottom: 1px solid var(--line); padding: 6px 0; }
+summary { cursor: pointer; }
+.pre { margin: 6px 0 6px 16px; font-size: 14px; color: var(--dim); }
+#gate { max-width: 420px; margin: 15vh auto; padding: 16px; }
+#gate form { display: flex; gap: 8px; }
+#gate input { flex: 1; min-width: 0; }
+[hidden] { display: none !important; }
+.more { margin-top: 8px; }
+@media (max-width: 640px) { .filters { position: static; } main { padding: 10px; } section { padding: 10px; } th, td { padding: 5px 5px; } th:first-child, td:first-child { min-width: 76px; } .bar { width: 40px; margin-right: 5px; } }
+</style>
+</head>
+<body>
+<div id="gate"><h1>傭兵団の戦績</h1><form id="form"><input id="key" type="password" placeholder="合言葉" aria-label="合言葉" autocomplete="current-password"><button>開く</button></form><p id="msg" class="note" role="status"></p></div>
+<main id="main" hidden>
+<h1>傭兵団の戦績</h1>
+<div class="filters" id="filters"></div>
+<p class="note" id="status" role="status"></p>
+<div class="tiles" id="tiles"></div>
+<div id="out"></div>
+</main>
+<script>
+"use strict";
+const NAMES = /*NAMES*/{};
+const FEW = 5;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+const nm = (kind, id) => (NAMES[kind] && NAMES[kind][id]) || id || "なし";
+const pct = (a, b) => (b ? Math.round((a * 1000) / b) / 10 : 0);
+const avg = (list) => (list.length ? list.reduce((a, b) => a + b, 0) / list.length : 0);
+const one = (n) => (Math.round(n * 10) / 10).toFixed(1);
+const day = (t) => (t ? new Date(t * 1000).toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "―");
+let rows = [];
+let kind = "paths";
+let sort = {};
+const opened = new Set();
+const SHOW = 30;
+
+function mapNo(r, act) { return act < 0 ? "?" : r.quick ? (act >= 2 ? 2 : 1) : act + 1; }
+
+$("form").addEventListener("submit", (e) => { e.preventDefault(); load($("key").value.trim()); });
+async function load(key) {
+  $("msg").textContent = "読み込んでいます…";
+  const got = [];
+  let before = "";
+  do {
+    let r;
+    try { r = await fetch("/v1/stats/rows" + (before ? "?before=" + before : ""), { headers: { Authorization: "Stats " + encodeURIComponent(key) } }); }
+    catch { $("msg").textContent = "つながりませんでした。"; return; }
+    if (!r.ok) { $("msg").textContent = r.status === 401 ? "合言葉が違います。" : r.status === 429 ? "間違いが続いたので、1時間ほど待ってください。" : "読めませんでした（" + r.status + "）。"; return; }
+    const d = await r.json();
+    for (const x of d.rows) { try { x.d = JSON.parse(x.detail); } catch { x.d = {}; } delete x.detail; got.push(x); }
+    before = d.next;
+    $("msg").textContent = got.length + "件 読みました…";
+  } while (before && got.length < 20000);
+  rows = got;
+  $("gate").hidden = true; $("main").hidden = false;
+  buildFilters(); draw();
+}
+
+const uniq = (list) => [...new Set(list)];
+function buildFilters() {
+  const pick = (id, name, options) => `<label>${name}<select id="${id}">${options.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("")}</select></label>`;
+  const games = uniq(rows.map((r) => r.game)).sort().reverse();
+  $("filters").innerHTML =
+    pick("f_mode", "遊び", [["0", "通常"], ["1", "クイック"], ["", "両方"]]) +
+    pick("f_game", "版", [["", "全部"], ...games.map((g) => [g || "past", g || "過去の分（版は不明）"])]) +
+    pick("f_diff", "難しさ", [["", "全部"], ...uniq(rows.map((r) => r.difficulty)).sort((a, b) => a - b).map((d) => [d, d])]) +
+    pick("f_origin", "出自", [["", "全部"], ...uniq(rows.map((r) => r.origin)).map((o) => [o, nm("origins", o)])]) +
+    pick("f_days", "期間", [["", "全部"], ["1", "1日"], ["7", "7日"], ["30", "30日"]]) +
+    `<label><input type="checkbox" id="f_quit" checked>諦めた回も数える</label>`;
+  $("filters").querySelectorAll("select,input").forEach((x) => x.addEventListener("change", draw));
+}
+
+function chosen() {
+  const v = (id) => $(id).value;
+  const from = v("f_days") ? Date.now() / 1000 - v("f_days") * 86400 : 0;
+  return rows.filter((r) => (v("f_mode") === "" || r.quick === +v("f_mode")) && (v("f_game") === "" || (r.game || "past") === v("f_game")) &&
+    (v("f_diff") === "" || r.difficulty === +v("f_diff")) && (v("f_origin") === "" || r.origin === v("f_origin")) && (r.ended || r.started || r.received) >= from);
+}
+
+const bar = (p) => `<span class="bar"><i style="width:${Math.min(100, Math.max(0, p))}%"></i></span>${one(p)}%`;
+// cols: [見出し, 値を出す式, 見せ方]。見出しを押すと並べ替え
+function table(id, first, cols, data, base) {
+  const s = sort[id] ?? base ?? [1, -1];
+  const val = (r) => (s[0] === 0 ? r.name : cols[s[0] - 1][1](r));
+  data = [...data].sort((a, b) => (val(a) > val(b) ? 1 : val(a) < val(b) ? -1 : 0) * s[1]);
+  if (!data.length) return `<p class="note">まだ記録がありません。</p>`;
+  const head = [first, ...cols.map((c) => c[0])].map((t, i) => `<th aria-sort="${s[0] === i ? (s[1] > 0 ? "ascending" : "descending") : "none"}"><button data-t="${id}" data-c="${i}">${esc(t)}${s[0] === i ? (s[1] > 0 ? " ▲" : " ▼") : ""}</button></th>`).join("");
+  return `<div class="wrap"><table><thead><tr>${head}</tr></thead><tbody>${data.slice(0, opened.has(id) ? 500 : SHOW).map((r) => `<tr class="${r.n < FEW ? "few" : ""}"><td>${esc(r.name)}</td>${cols.map((c) => `<td>${c[2] ? c[2](c[1](r), r) : esc(c[1](r))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` + (data.length > SHOW && !opened.has(id) ? `<button class="more" data-more="${id}">残り ${data.length - SHOW}行も見る</button>` : "");
+}
+function group(list, keyOf, nameOf) {
+  const m = new Map();
+  for (const r of list) { const k = keyOf(r); if (!m.has(k)) m.set(k, { key: k, name: nameOf(k), n: 0, list: [] }); const g = m.get(k); g.n++; g.list.push(r); }
+  return [...m.values()];
+}
+const clears = (list) => list.filter((r) => r.cleared).length;
+const RUN_COLS = [["回数", (g) => g.n], ["人数", (g) => new Set(g.list.map((r) => r.player)).size], ["クリア率", (g) => pct(clears(g.list), g.n), bar],
+  ["諦めた", (g) => pct(g.list.filter((r) => r.abandoned).length, g.n), (v) => one(v) + "%"], ["平均の分", (g) => avg(g.list.filter((r) => r.seconds).map((r) => r.seconds / 60)), one]];
+const sec = (title, body, note) => `<section><h2>${title}</h2>${note ? `<p class="note">${note}</p>` : ""}${body}</section>`;
+
+const KINDS = { paths: "道", techs: "必殺技", weapons: "武器", armors: "鎧", supplies: "備品", cards: "選んだ札", fits: "仕込み", perks: "特性" };
+function thingsOf(r, k) {
+  // 最後の顔ぶれだけ（生き残りと、全滅した戦いで倒れた者）
+  const team = (r.d.team || []).filter((m) => !m.dead || m.last);
+  if (k === "supplies") return uniq(r.d.supplies || []);
+  const f = { paths: (m) => [m.path], techs: (m) => [m.tech], weapons: (m) => [m.weapon], armors: (m) => [m.armor], cards: (m) => m.cards || [], fits: (m) => m.fits || [], perks: (m) => m.perks || [] }[k];
+  return uniq(team.flatMap(f).filter(Boolean));
+}
+
+function draw() {
+  const all = chosen();
+  const quit = $("f_quit").checked;
+  const done = all.filter((r) => r.state === "end" && (quit || !r.abandoned));
+  const left = all.filter((r) => r.state === "start" && Date.now() / 1000 - (r.started || r.received) > 3 * 86400);
+  const players = group(done, (r) => r.player, (k) => k);
+  const won = clears(done);
+  $("status").textContent = `読んだ記録 ${rows.length}件。${FEW}回より少ない行は、薄く出しています。`;
+  $("tiles").innerHTML = [["クリア率", one(pct(won, done.length)) + "%"], ["終わった遠征", done.length], ["遊んだ人", new Set(all.map((r) => r.player)).size],
+    ["1回でもクリアした人", one(pct(players.filter((p) => clears(p.list)).length, players.length)) + "%"], ["始めたまま3日以上", left.length],
+    ["平均の時間", Math.round(avg(done.filter((r) => r.seconds).map((r) => r.seconds / 60))) + "分"]].map(([t, v]) => `<div class="tile"><span>${t}</span><b>${esc(v)}</b></div>`).join("");
+
+  let h = "";
+  h += sec("難しさごと", table("diff", "難しさ", RUN_COLS, group(done, (r) => r.difficulty, (k) => k), [0, 1]));
+  h += sec("版ごと", table("game", "版", RUN_COLS, group(done, (r) => r.game, (k) => k || "過去の分（版は不明）"), [0, -1]));
+  h += sec("公開した日時ごと", table("build", "公開した日時", RUN_COLS, group(done.filter((r) => r.build), (r) => r.game + " " + r.build, (k) => k), [0, -1]), "同じ版の中で、強さを変えた前と後を比べるときに。");
+  h += sec("出自ごと", table("origin", "出自", RUN_COLS, group(done, (r) => r.origin, (k) => nm("origins", k))));
+  h += sec("災いごと", table("calamity", "災い", RUN_COLS, group(done, (r) => r.calamity, (k) => nm("calamities", k))));
+
+  const lost = done.filter((r) => !r.cleared);
+  h += sec("どこで終わったか", table("where", "場所", [["回数", (g) => g.n], ["負けのうち", (g) => pct(g.n, lost.length), bar], ["諦めた", (g) => g.list.filter((r) => r.abandoned).length]],
+    group(lost, (r) => (r.act < 0 ? "?" : mapNo(r, r.act) + "枚目 " + String(r.map_row + 1).padStart(2, "0") + "段"), (k) => (k === "?" ? "分からない" : k)), [0, 1]), "クリアできなかった遠征が、最後にいた所。");
+
+  // 1戦ごと
+  const fights = done.flatMap((r) => (r.d.battles || []).map((b) => ({ map: mapNo(r, b[0]), row: b[1], foes: b[2], boss: b[3], skulls: b[4], turns: b[5], hp: b[6], lost: b[7], dead: b[8], won: b[9], elite: b[10] })));
+  const FIGHT_COLS = [["戦い", (g) => g.n], ["失ったHP", (g) => avg(g.list.map((f) => f.lost)), (v) => bar(v)], ["倒れた人／戦", (g) => avg(g.list.map((f) => f.dead)), (v) => (Math.round(v * 100) / 100).toFixed(2)],
+    ["負けた", (g) => pct(g.list.filter((f) => !f.won).length, g.n), (v) => one(v) + "%"], ["ターン", (g) => avg(g.list.map((f) => f.turns)), one], ["始めのHP", (g) => avg(g.list.map((f) => f.hp)), (v) => one(v) + "%"]];
+  h += sec("地図とドクロごとの戦い", table("skull", "場所", FIGHT_COLS, group(fights, (f) => `${f.map}枚目 ${f.boss ? "頭目" : "ドクロ" + f.skulls + (f.elite ? "（精鋭）" : "")}`, (k) => k), [0, 1]), "失ったHPは、団の最大HPの合計に対する割合。");
+  h += sec("段ごとの戦い", table("row", "場所", FIGHT_COLS, group(fights, (f) => `${f.map}枚目 ${String(f.row + 1).padStart(2, "0")}段`, (k) => k), [0, 1]), "急に苦しくなる段を探すときに。");
+  const byFoe = fights.flatMap((f) => uniq(f.foes).map((id) => ({ ...f, id })));
+  h += sec("敵ごとの戦い", table("foe", "敵", FIGHT_COLS, group(byFoe, (f) => f.id, (k) => nm("foes", k)), [2, -1]), "その敵がいた戦い。いっしょにいた敵の強さも混ざる。");
+  h += sec("負けた戦いの相手", table("last", "相手", [["回数", (g) => g.n], ["負けのうち", (g) => pct(g.n, lost.length), bar]],
+    group(lost.filter((r) => (r.d.foes || []).length && !r.abandoned), (r) => uniq(r.d.foes).sort().join(","), (k) => k.split(",").map((x) => nm("foes", x)).join("・"))));
+  const deaths = done.flatMap((r) => (r.d.team || []).filter((m) => m.dead));
+  h += sec("傭兵を倒した敵", table("killer", "敵", [["倒した数", (g) => g.n], ["全体のうち", (g) => pct(g.n, deaths.length), bar], ["倒れた者の★", (g) => avg(g.list.map((m) => m.tier)), one]], group(deaths, (m) => m.by || "", (k) => (k === "poison" ? "毒" : k ? nm("foes", k) : "分からない"))));
+
+  // 持ち物・道ごと。長く続いた団ほど物が増えるので、最後の地図まで行った回だけで比べる
+  const far = done.filter((r) => r.act >= 2);
+  const baseRate = pct(clears(far), far.length);
+  const things = new Map();
+  for (const r of far) for (const x of thingsOf(r, kind)) { if (!things.has(x)) things.set(x, { name: nm(kind === "weapons" || kind === "armors" ? "items" : kind, x), n: 0, won: 0 }); const g = things.get(x); g.n++; g.won += r.cleared; }
+  h += sec("団の中身", `<div class="tabs">${Object.entries(KINDS).map(([k, t]) => `<button data-k="${k}" class="${k === kind ? "on" : ""}">${t}</button>`).join("")}</div>` +
+    table("thing_" + kind, KINDS[kind], [["回数", (g) => g.n], ["使われた率", (g) => pct(g.n, far.length), bar], ["クリア率", (g) => pct(g.won, g.n), bar], ["平均との差", (g) => pct(g.won, g.n) - baseRate, (v) => `<span class="${v >= 0 ? "up" : "down"}">${v >= 0 ? "＋" : "−"}${one(Math.abs(v))}</span>`]], [...things.values()]),
+    `最後の地図まで行った ${far.length}回だけで比べる（クリア率 ${one(baseRate)}%）。上手な人がよく選ぶ物も高く出るので、強さそのものとは限らない。`);
+
+  h += sec("遊んだ人", table("player", "団長", [["回数", (g) => g.n], ["クリア", (g) => clears(g.list)], ["クリア率", (g) => pct(clears(g.list), g.n), bar], ["勝った最高の難しさ", (g) => Math.max(-1, ...g.list.filter((r) => r.cleared).map((r) => r.difficulty)), (v) => (v < 0 ? "―" : v)], ["最後に遊んだ日", (g) => Math.max(...g.list.map((r) => r.ended || 0)), day]],
+    players.map((p) => ({ ...p, name: (p.list.find((r) => r.owner) || {}).owner || "（名前なし）" }))));
+
+  const recent = [...all].sort((a, b) => (b.ended || b.started || b.received) - (a.ended || a.started || a.received)).slice(0, 100);
+  h += sec("最近の遠征", recent.map((r) => `<details><summary>${day(r.ended || r.started)}　${esc(r.owner || "（名前なし）")}　${esc(nm("origins", r.origin))}　難しさ${r.difficulty}${r.quick ? "（クイック）" : ""}　<b>${r.state === "start" ? "まだ終わっていない" : r.cleared ? "クリア" + (r.serpent === 1 ? "・大蛇を討伐" : r.serpent === 0 ? "・大蛇に敗れた" : "") : r.abandoned ? "諦めた" : "全滅"}</b>${r.state === "end" && !r.cleared && r.act >= 0 ? `　${mapNo(r, r.act)}枚目 ${r.map_row + 1}段` : ""}</summary>${r.state === "end" ? runDetail(r) : ""}</details>`).join("") || `<p class="note">まだ記録がありません。</p>`, "新しい100回。押すと中身が開く。");
+  $("out").innerHTML = h;
+}
+function runDetail(r) {
+  const d = r.d;
+  const list = (k, ids) => (ids || []).map((x) => esc(nm(k, x))).join("・") || "なし";
+  const team = (d.team || []).map((m) => `<div>${m.dead ? "✕ " : ""}${esc(m.name)}　★${m.tier} ${esc(nm("jobs", m.type))}${m.path ? "（" + esc(nm("paths", m.path)) + "）" : ""}${m.tech ? "　必殺技: " + esc(nm("techs", m.tech)) : ""}${m.weapon || m.armor ? "　装備: " + list("items", [m.weapon, m.armor].filter(Boolean)) : ""}${(m.cards || []).length ? "　札: " + list("cards", m.cards) : ""}${(m.fits || []).length ? "　仕込み: " + list("fits", m.fits) : ""}${m.by ? "　倒した敵: " + esc(m.by === "poison" ? "毒" : nm("foes", m.by)) : ""}</div>`).join("");
+  const fights = (d.battles || []).map((b) => `<div>${mapNo(r, b[0])}枚目 ${b[1] + 1}段　${list("foes", uniq(b[2]))}　${b[5]}ターン　HP ${b[6]}%→${b[6] - b[7]}%${b[8] ? "　倒れた " + b[8] + "人" : ""}${b[9] ? "" : "　負け"}</div>`).join("");
+  return `<div class="pre">版 ${esc(r.game || "不明")} ${esc(r.build)}　${esc(nm("calamities", r.calamity))}　${Math.round(r.seconds / 60)}分　金 ${r.gold}　マス ${r.squares}</div><div class="pre">${team}</div><div class="pre">備品: ${list("supplies", d.supplies)}</div>${fights ? `<div class="pre">${fights}</div>` : ""}`;
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button[data-t]");
+  if (t) { const c = +t.dataset.c; const s = sort[t.dataset.t]; sort[t.dataset.t] = [c, s && s[0] === c ? -s[1] : c === 0 ? 1 : -1]; draw(); }
+  const m = e.target.closest("button[data-more]");
+  if (m) { opened.add(m.dataset.more); draw(); }
+  const k = e.target.closest("button[data-k]");
+  if (k) { kind = k.dataset.k; draw(); }
+});
+</script>
+</body>
+</html>
