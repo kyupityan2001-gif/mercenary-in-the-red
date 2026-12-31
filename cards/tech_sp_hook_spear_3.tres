@@ -8,6 +8,6 @@ card_name = "鉤槍の引き寄せ"
 cost = 1
 reach = 99
 any_target = true
-damage = 12
+damage = 13
 pull_front = true
 technique = true

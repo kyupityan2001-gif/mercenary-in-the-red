@@ -6,5 +6,5 @@
 script = ExtResource("1")
 card_name = "鎧剥ぎ"
 cost = 1
-damage = 9
+damage = 10
 strip_armor_keep = 50

@@ -7,6 +7,6 @@ script = ExtResource("1")
 card_name = "一矢"
 cost = 2
 reach = 99
-damage = 14
+damage = 17
 piercing = true
 technique = true

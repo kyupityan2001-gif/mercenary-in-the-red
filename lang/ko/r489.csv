@@ -75,11 +75,11 @@ card.tech_necro_drain_4.extra,준 만큼 HP가 회복된다. 피해를 올리는
 card.tech_necro_drain_5.name,생명을 옮기다
 card.tech_necro_drain_5.extra,준 만큼 HP가 회복된다. 피해를 올리는 효과는 절반만 적용된다
 card.tech_necro_bone_storm_3.name,뼈의 폭풍
-card.tech_necro_bone_storm_3.extra,해골 전원이 적 전원에게 1회씩 3 피해
+card.tech_necro_bone_storm_3.extra,해골 전원이 적 전원에게 1회씩 5 피해
 card.tech_necro_bone_storm_4.name,뼈의 폭풍
-card.tech_necro_bone_storm_4.extra,해골 전원이 적 전원에게 1회씩 4 피해
+card.tech_necro_bone_storm_4.extra,해골 전원이 적 전원에게 1회씩 6 피해
 card.tech_necro_bone_storm_5.name,뼈의 폭풍
-card.tech_necro_bone_storm_5.extra,해골 전원이 적 전원에게 1회씩 5 피해
+card.tech_necro_bone_storm_5.extra,해골 전원이 적 전원에게 1회씩 8 피해
 card.tech_necro_strangle_3.name,조르기
 card.tech_necro_strangle_3.extra,달라붙은 적에게 맞는다
 card.tech_necro_strangle_4.name,조르기

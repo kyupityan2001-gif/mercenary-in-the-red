@@ -7,5 +7,5 @@ script = ExtResource("1")
 card_name = "強弓引き"
 cost = 1
 reach = 99
-damage = 10
+damage = 12
 focus_after = 2

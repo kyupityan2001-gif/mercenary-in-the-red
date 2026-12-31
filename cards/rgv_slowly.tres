@@ -6,6 +6,6 @@
 script = ExtResource("1")
 card_name = "じわじわ"
 cost = 0
-enemy_statuses = {"poison": 2}
+enemy_statuses = {"poison": 3}
 draw = 1
-behind_poison = 1
+behind_poison = 2

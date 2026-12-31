@@ -96,11 +96,11 @@ card.necro_corpse_gather.extra,이번 전투 동안 적을 쓰러뜨릴 때마�
 card.necro_corpse_shield.name,시체를 방패로
 card.necro_corpse_shield.extra,"이번 턴, 적의 공격을 시체병이 먼저 받는다"
 card.necro_corpse_puppet.name,시체를 조종하다
-card.necro_corpse_puppet.extra,시체병 전원이 앞의 적에게 1회씩 6 피해(시체병은 줄지 않는다)
+card.necro_corpse_puppet.extra,시체병 전원이 앞의 적에게 1회씩 8 피해(시체병은 줄지 않는다)
 card.necro_rot_wall.name,썩은 살의 벽
 card.necro_rot_wall.extra,시체병 1체당 자신에게 방어도 5
 card.necro_corpse_chain.name,시체의 연쇄
-card.necro_corpse_chain.extra,"시체병을 전부 무너뜨리고, 1체당 적 전원에게 6 피해"
+card.necro_corpse_chain.extra,"시체병을 전부 무너뜨리고, 1체당 적 전원에게 8 피해"
 card.necro_blood_altar.name,피의 제단
 card.necro_brand.name,제물의 낙인
 card.necro_brand.extra,해골 1체에 표시를 단다. 무너지면 적 전원에게 그 해골의 최대 HP만큼 피해

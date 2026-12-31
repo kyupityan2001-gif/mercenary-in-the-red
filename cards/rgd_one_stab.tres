@@ -6,9 +6,9 @@
 script = ExtResource("1")
 card_name = "一刺しで仕留める"
 cost = 1
-damage = 10
+damage = 15
 cond = "half"
-cond_damage = 10
+cond_damage = 15
 kill_hide = true
 axis = "heavy"
 role = "finish"

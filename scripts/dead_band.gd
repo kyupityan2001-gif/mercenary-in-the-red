@@ -12,6 +12,8 @@ const Battle:= preload("res://scripts/battle.gd")
 const NECRO_KIN:= "necromancer"
 
 const ARMOR_DIVISOR:= 3
+# ネクロマンサーの生まれつきの装甲（★1〜5）
+const NECRO_ARMOR:= [4, 6, 10, 14, 18]
 
 const MAX_TIER:= 5
 
@@ -310,10 +312,10 @@ const GRUDGE_DAMAGE:= 6
 const KING_STRENGTH:= 4
 const KING_COST_CUT:= 1
 const SHROUD_EXTRA:= 5
-const FINAL_TIMES:= 6
-const BLAST_PER_TIER:= 4
+const FINAL_TIMES:= 8
+const BLAST_PER_TIER:= 5
 const SIP_PER:= 10
-const SIP_PLUS:= 2
+const SIP_PLUS:= 3
 const VESSEL_SOULS:= 2
 
 const CAMP_COSTS:= { "mend": 5, "infuse": 5, "forge": 10 }
@@ -982,9 +984,9 @@ const CORPSE_HP:= 10
 const CORPSE_TIER:= 1
 
 const REAP_KILL_SOULS:= 3
-const CORPSE_PUPPET_DAMAGE:= 6
+const CORPSE_PUPPET_DAMAGE:= 8
 const CORPSE_WALL_BLOCK:= 5
-const CORPSE_CHAIN_DAMAGE:= 6
+const CORPSE_CHAIN_DAMAGE:= 8
 
 const ALTAR_NEED:= 5
 const ALTAR_PER_TIER:= 6

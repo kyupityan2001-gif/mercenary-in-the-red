@@ -75,7 +75,7 @@ dead470.camp.done_infuse_none,"{name}には、強くできるカードが無か�
 dead470.camp.done_forge,"{name}を鍛えた（★{tier}）。",Tempered {name} (★{tier}).
 dead470.camp.fit_pair,"{card}に{fitting}",{fitting} on {card}
 merc.kin.necromancer.name,"ネクロマンサー",Necromancer
-merc.kin.necromancer.text,"脆い: 最大 HP 70%・生まれつきの装甲 0","Fragile: max HP 70%, natural Armor 0"
+merc.kin.necromancer.text,"倒れると挑戦が終わる","If they fall, the run ends"
 technique.necro_dark_pact.name,"冥い契り",Dark Pact
 technique.necro_dark_pact.summary,"骸骨を崩すたびに引く（魂で強くなる）",Draw each time a Skeleton crumbles (grows with Souls)
 technique.necro_dark_pact.flavor,"崩れた骨の数だけ、次の手が見える。","For every crumbled bone, the next move comes into view."
@@ -89,7 +89,7 @@ card.necro_bone_bolt.extra,"敵が脆弱なら2倍",×2 if the enemy is Vulnerab
 card.necro_shroud.name,"死者の衣",Shroud of the Dead
 card.necro_shroud.extra,"このターンに骸骨が崩れていれば＋5",+5 if a Skeleton crumbled this turn
 card.necro_soul_sip.name,"魂を啜る",Sip Souls
-card.necro_soul_sip.extra,"魂10につき＋2（魂は減らない）",+2 per 10 Souls (Souls aren't spent)
+card.necro_soul_sip.extra,"魂10につき＋3（魂は減らない）",+3 per 10 Souls (Souls aren't spent)
 card.necro_dead_king.name,"死者の王",King of the Dead
 card.necro_dead_king.extra,"魂を10使う。この戦闘のあいだ、骸骨全員の筋力＋4、自分の札のコスト−1。死の宣告がボスと精鋭にも効く","Spend 10 Souls. For this battle, all Skeletons' Strength +4 and your cards cost −1. Death Sentence works on Bosses and Elites too"
 card.necro_bone_spear.name,"骨の槍",Bone Spear
@@ -97,9 +97,9 @@ card.necro_bone_spear.extra,"崩した骸骨のHPぶんダメージ",Damage equa
 card.necro_bone_blast.name,"骨が爆ぜる",Bone Burst
 card.necro_bone_blast.extra,"崩した骸骨の★×4を敵全員に",Crumbled Skeleton's ★ ×4 to all enemies
 card.necro_final_curse.name,"とどめの呪い",Final Curse
-card.necro_final_curse.extra,"弱体と脆弱の付いた敵なら18",18 vs an enemy with Weak and Vulnerable
+card.necro_final_curse.extra,"弱体と脆弱の付いた敵なら24",24 vs an enemy with Weak and Vulnerable
 card.necro_dead_march.name,"死者の行進",March of the Dead
-card.necro_dead_march.extra,"生きている骸骨1体につき4ダメージ",4 damage per living Skeleton
+card.necro_dead_march.extra,"生きている骸骨1体につき6ダメージ",6 damage per living Skeleton
 card.necro_deepen.name,"呪いを深める",Deepen the Curse
 card.necro_deepen.extra,"敵1体の脆弱と弱体を2倍にし、その合計ぶん貫通のダメージ","Double 1 enemy's Vulnerable and Weak, and deal their total as pierce damage"
 card.necro_grave_chill.name,"墓の冷気",Grave Chill

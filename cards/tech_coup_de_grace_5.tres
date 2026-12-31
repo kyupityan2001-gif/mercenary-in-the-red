@@ -6,7 +6,7 @@
 script = ExtResource("1")
 card_name = "介錯の太刀"
 cost = 1
-damage = 16
+damage = 19
 execute_percent = 40
 execute_bare = true
 technique = true

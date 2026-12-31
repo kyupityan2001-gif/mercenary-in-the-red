@@ -6,7 +6,7 @@
 script = ExtResource("1")
 card_name = "狂乱"
 cost = 1
-damage = 9
+damage = 10
 lost_hp_per = 5
 lost_hp_damage = 2
 armor_break = true

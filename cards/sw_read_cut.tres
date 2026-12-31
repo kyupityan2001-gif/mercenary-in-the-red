@@ -6,8 +6,8 @@
 script = ExtResource("1")
 card_name = "見切り斬り"
 cost = 1
-damage = 6
+damage = 7
 parry_strike = true
-bare_damage = 3
+bare_damage = 4
 axis = "flurry"
 role = "finish"

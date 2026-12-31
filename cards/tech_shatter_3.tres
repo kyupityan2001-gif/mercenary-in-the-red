@@ -6,6 +6,6 @@
 script = ExtResource("1")
 card_name = "打ち砕き"
 cost = 1
-damage = 10
+damage = 11
 armor_double = true
 technique = true

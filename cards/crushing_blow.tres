@@ -6,7 +6,7 @@
 script = ExtResource("1")
 card_name = "叩き潰し"
 cost = 2
-damage = 18
+damage = 20
 enemy_statuses = {"dull": 2}
 windup_percent = 200
 style = "bash"

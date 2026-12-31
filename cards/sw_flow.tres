@@ -6,8 +6,8 @@
 script = ExtResource("1")
 card_name = "流れ斬り"
 cost = 1
-damage = 4
+damage = 5
 hits = 2
 cond = "combo"
 cond_hits = 3
-bare_damage = 2
+bare_damage = 3

@@ -6,5 +6,5 @@
 script = ExtResource("1")
 card_name = "瘴気の壺"
 cost = 1
-poison_level_cap = 12
+poison_level_cap = 18
 technique = true

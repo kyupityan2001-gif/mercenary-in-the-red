@@ -6,8 +6,8 @@
 script = ExtResource("1")
 card_name = "切り込み"
 cost = 0
-damage = 3
+damage = 4
 enemy_statuses = {"bleed": 1}
 cond = "combo"
 cond_draw = 1
-bare_damage = 3
+bare_damage = 4

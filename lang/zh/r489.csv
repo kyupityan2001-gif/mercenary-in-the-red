@@ -60,9 +60,9 @@ card.tech_necro_veil_5.extra,若两侧是骷髅，死灵法师不会被瞄准，
 card.tech_necro_drain_3.extra,恢复造成伤害量的HP。提升伤害的效果只叠加一半
 card.tech_necro_drain_4.extra,恢复造成伤害量的HP。提升伤害的效果只叠加一半
 card.tech_necro_drain_5.extra,恢复造成伤害量的HP。提升伤害的效果只叠加一半
-card.tech_necro_bone_storm_3.extra,骷髅全员对敌人全员各造成1次3伤害
-card.tech_necro_bone_storm_4.extra,骷髅全员对敌人全员各造成1次4伤害
-card.tech_necro_bone_storm_5.extra,骷髅全员对敌人全员各造成1次5伤害
+card.tech_necro_bone_storm_3.extra,骷髅全员对敌人全员各造成1次5伤害
+card.tech_necro_bone_storm_4.extra,骷髅全员对敌人全员各造成1次6伤害
+card.tech_necro_bone_storm_5.extra,骷髅全员对敌人全员各造成1次8伤害
 card.tech_necro_strangle_3.name,勒紧
 card.tech_necro_strangle_3.extra,命中被缠住的敌人
 card.tech_necro_strangle_4.name,勒紧

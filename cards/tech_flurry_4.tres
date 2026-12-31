@@ -6,7 +6,7 @@
 script = ExtResource("1")
 card_name = "連撃"
 cost = 1
-damage = 5
+damage = 6
 hits = 3
-bare_damage = 3
+bare_damage = 4
 technique = true

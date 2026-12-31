@@ -7,4 +7,4 @@ script = ExtResource("1")
 card_name = "毒の小瓶を投げる"
 cost = 1
 target_all = true
-enemy_statuses = {"poison": 2}
+enemy_statuses = {"poison": 3}

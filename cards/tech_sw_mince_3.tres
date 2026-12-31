@@ -6,7 +6,7 @@
 script = ExtResource("1")
 card_name = "斬り刻む"
 cost = 1
-damage = 3
+damage = 4
 hits = 3
 hit_statuses = {"bleed": 1}
 bare_bleed = 1

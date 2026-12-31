@@ -7,5 +7,5 @@ script = ExtResource("1")
 card_name = "返し刃"
 cost = 1
 block_self = 5
-return_edge_damage = 4
-return_edge_bleed = 2
+return_edge_damage = 6
+return_edge_bleed = 3

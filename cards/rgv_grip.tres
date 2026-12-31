@@ -6,9 +6,9 @@
 script = ExtResource("1")
 card_name = "毒手の握り"
 cost = 1
-damage = 4
+damage = 6
 poison_add_percent = 200
-poison_add_cap = 30
+poison_add_cap = 45
 axis = "poison"
 role = "finish"
-behind_cap_plus = 5
+behind_cap_plus = 8

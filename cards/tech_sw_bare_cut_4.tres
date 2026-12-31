@@ -6,6 +6,6 @@
 script = ExtResource("1")
 card_name = "鎧なき所を斬る"
 cost = 1
-damage = 12
+damage = 14
 bare_hits = 2
 technique = true

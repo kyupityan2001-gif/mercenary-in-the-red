@@ -6,5 +6,5 @@
 script = ExtResource("1")
 card_name = "毒を煮詰める"
 cost = 1
-poison_double = 20
+poison_double = 30
 exhaust = true

@@ -96,11 +96,11 @@ card.necro_corpse_gather.extra,本场战斗期间，每打倒一个敌人尸兵�
 card.necro_corpse_shield.name,以尸为盾
 card.necro_corpse_shield.extra,本回合，敌人的攻击由尸兵先承受
 card.necro_corpse_puppet.name,操纵尸体
-card.necro_corpse_puppet.extra,尸兵全员对前方敌人各造成1次6伤害（尸兵不减少）
+card.necro_corpse_puppet.extra,尸兵全员对前方敌人各造成1次8伤害（尸兵不减少）
 card.necro_rot_wall.name,腐肉之墙
 card.necro_rot_wall.extra,每有1个尸兵，自己获得5格挡
 card.necro_corpse_chain.name,尸之连锁
-card.necro_corpse_chain.extra,让所有尸兵崩塌，每个对敌人全员造成6伤害
+card.necro_corpse_chain.extra,让所有尸兵崩塌，每个对敌人全员造成8伤害
 card.necro_blood_altar.name,血之祭坛
 card.necro_brand.name,活祭刻印
 card.necro_brand.extra,给1个骷髅打上印记。崩塌时，对敌人全员造成等于该骷髅最大HP的伤害

@@ -6,8 +6,8 @@
 script = ExtResource("1")
 card_name = "切り払い"
 cost = 1
-damage = 5
+damage = 6
 self_statuses = {"parrying": 5}
-bare_damage = 4
+bare_damage = 5
 axis = "flurry"
 role = "link"

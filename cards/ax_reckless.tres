@@ -6,7 +6,7 @@
 script = ExtResource("1")
 card_name = "捨て身の一撃"
 cost = 1
-damage = 13
+damage = 14
 self_statuses = {"vulnerable": 2}
 axis = "heavy"
 role = "link"

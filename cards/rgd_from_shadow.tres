@@ -6,7 +6,7 @@
 script = ExtResource("1")
 card_name = "影から"
 cost = 0
-damage = 3
+damage = 5
 self_statuses = {"hide": 1}
 cond = "behind"
 cond_hits = 2

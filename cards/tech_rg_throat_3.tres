@@ -6,8 +6,8 @@
 script = ExtResource("1")
 card_name = "喉笛"
 cost = 1
-damage = 6
-enemy_statuses = {"bleed": 6}
+damage = 9
+enemy_statuses = {"bleed": 9}
 cond = "behind"
-cond_statuses = {"bleed": 6}
+cond_statuses = {"bleed": 9}
 technique = true

@@ -6,9 +6,9 @@
 script = ExtResource("1")
 card_name = "腐蝕"
 cost = 1
-damage = 4
-enemy_statuses = {"poison": 2}
+damage = 6
+enemy_statuses = {"poison": 3}
 poison_burst = 1
 burst_percent = 50
 technique = true
-behind_poison = 1
+behind_poison = 2

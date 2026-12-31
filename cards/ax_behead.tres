@@ -6,8 +6,8 @@
 script = ExtResource("1")
 card_name = "首落とし"
 cost = 2
-damage = 16
-bare_damage = 8
+damage = 18
+bare_damage = 9
 kill_heal = 6
 axis = "heavy"
 role = "finish"

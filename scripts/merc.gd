@@ -481,7 +481,7 @@ func set_crown(value: String) -> void:
 
 
 
-const KIN_HP_PERCENT:= { "orc": 130, "goblin": 90, "necromancer": 70 }
+const KIN_HP_PERCENT:= { "orc": 130, "goblin": 90, "necromancer": 110 }
 const EARLY_BONE_TIER:= 2
 const EARLY_BONE_HP_PERCENT:= 150
 const KIN_DAMAGE:= { "orc": 2 }
@@ -1134,7 +1134,10 @@ var bonus_armor:= 0
 
 func innate_armor() -> int:
 
-	if kin == DeadBand.NECRO_KIN or dragon_egg:
+	# ネクロマンサー：柔らかすぎたので、★に合わせた生まれつきの装甲を持つ（1/1）
+	if kin == DeadBand.NECRO_KIN:
+		return DeadBand.NECRO_ARMOR[clampi(tier, 1, 5) - 1] + bonus_armor
+	if dragon_egg:
 		return 0
 	if not innate_armor_enabled:
 		return DeadBand.undead_armor(bonus_armor) if undead else bonus_armor
@@ -1429,7 +1432,8 @@ func refresh_cards() -> void:
 	if heir_card() != "":
 		cards[heir_card()] = cards.get(heir_card(), 0) + 1
 
-	if Backgrounds.card_path(background) != "":
+	# ネクロマンサーは守りの札が多すぎたので、墓掘りの「土をかける」は持たない（1/1）
+	if Backgrounds.card_path(background) != "" and not (kin == DeadBand.NECRO_KIN and background == "gravedigger"):
 		cards[Backgrounds.card_path(background)] = 1
 
 	if kin == "singer":

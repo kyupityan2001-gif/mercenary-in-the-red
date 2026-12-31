@@ -75,7 +75,7 @@ dead470.camp.done_infuse_none,{name}没有可强化的卡牌（未使用灵魂�
 dead470.camp.done_forge,锻造了{name}（★{tier}）。
 dead470.camp.fit_pair,{card}加{fitting}
 merc.kin.necromancer.name,死灵法师
-merc.kin.necromancer.text,脆弱: 最大 HP 7成・天生护甲 0
+merc.kin.necromancer.text,倒下则挑战结束
 technique.necro_dark_pact.name,冥契
 technique.necro_dark_pact.summary,每次让骷髅崩塌就抽牌（随灵魂变强）
 technique.necro_dark_pact.flavor,崩塌的骨头有多少，就能看到多少下一步。
@@ -89,7 +89,7 @@ card.necro_bone_bolt.extra,若敌人易伤则2倍
 card.necro_shroud.name,死者之衣
 card.necro_shroud.extra,若本回合有骷髅崩塌则＋5
 card.necro_soul_sip.name,啜魂
-card.necro_soul_sip.extra,每10灵魂＋2（灵魂不减少）
+card.necro_soul_sip.extra,每10灵魂＋3（灵魂不减少）
 card.necro_dead_king.name,死者之王
 card.necro_dead_king.extra,使用10灵魂。本场战斗期间，骷髅全员力量＋4，自己的牌费用−1。死亡宣告对首领和精英也有效
 card.necro_bone_spear.name,骨枪
@@ -97,9 +97,9 @@ card.necro_bone_spear.extra,造成等于崩塌骷髅HP的伤害
 card.necro_bone_blast.name,骨爆
 card.necro_bone_blast.extra,对敌人全员造成崩塌骷髅的★×4
 card.necro_final_curse.name,致命诅咒
-card.necro_final_curse.extra,若敌人有虚弱和易伤则18
+card.necro_final_curse.extra,若敌人有虚弱和易伤则24
 card.necro_dead_march.name,死者行军
-card.necro_dead_march.extra,每有1个存活骷髅造成4伤害
+card.necro_dead_march.extra,每有1个存活骷髅造成6伤害
 card.necro_deepen.name,加深诅咒
 card.necro_deepen.extra,使1个敌人的易伤和虚弱变为2倍，造成其合计的贯穿伤害
 card.necro_grave_chill.name,墓穴寒气

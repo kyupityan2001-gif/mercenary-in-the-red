@@ -75,11 +75,11 @@ card.tech_necro_drain_4.extra,"与えたぶんHPが戻る。ダメージを上�
 card.tech_necro_drain_5.name,"命を移す",Transfer Life
 card.tech_necro_drain_5.extra,"与えたぶんHPが戻る。ダメージを上げる効果は半分だけ乗る",Recover HP equal to damage dealt. Damage boosts apply at only half
 card.tech_necro_bone_storm_3.name,"骨の嵐",Bone Storm
-card.tech_necro_bone_storm_3.extra,"骸骨全員が、敵全員に1回ずつ3ダメージ",Every Skeleton deals 3 damage once to every enemy
+card.tech_necro_bone_storm_3.extra,"骸骨全員が、敵全員に1回ずつ5ダメージ",Every Skeleton deals 5 damage once to every enemy
 card.tech_necro_bone_storm_4.name,"骨の嵐",Bone Storm
-card.tech_necro_bone_storm_4.extra,"骸骨全員が、敵全員に1回ずつ4ダメージ",Every Skeleton deals 4 damage once to every enemy
+card.tech_necro_bone_storm_4.extra,"骸骨全員が、敵全員に1回ずつ6ダメージ",Every Skeleton deals 6 damage once to every enemy
 card.tech_necro_bone_storm_5.name,"骨の嵐",Bone Storm
-card.tech_necro_bone_storm_5.extra,"骸骨全員が、敵全員に1回ずつ5ダメージ",Every Skeleton deals 5 damage once to every enemy
+card.tech_necro_bone_storm_5.extra,"骸骨全員が、敵全員に1回ずつ8ダメージ",Every Skeleton deals 8 damage once to every enemy
 card.tech_necro_strangle_3.name,"締め上げる",Strangle
 card.tech_necro_strangle_3.extra,"しがみついた敵に当たる",Hits the enemy it clings to
 card.tech_necro_strangle_4.name,"締め上げる",Strangle

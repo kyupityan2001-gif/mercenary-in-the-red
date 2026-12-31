@@ -6,7 +6,7 @@
 script = ExtResource("1")
 card_name = "死神の鎌"
 cost = 2
-damage = 10
+damage = 16
 target_all = true
 necro_trick = "scythe"
 necro_num = 3

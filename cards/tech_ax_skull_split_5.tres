@@ -7,6 +7,6 @@ script = ExtResource("1")
 card_name = "脳天割り"
 style = "bash"
 cost = 1
-damage = 19
+damage = 21
 break_stun = true
 technique = true

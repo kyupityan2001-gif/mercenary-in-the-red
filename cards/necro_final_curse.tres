@@ -9,4 +9,4 @@ cost = 1
 reach = 99
 damage = 3
 necro_trick = "final"
-extra_text = "弱体と脆弱の付いた敵なら18"
+extra_text = "弱体と脆弱の付いた敵なら24"

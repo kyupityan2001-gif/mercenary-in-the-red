@@ -8,6 +8,6 @@ card_name = "刃の舞"
 cost = 0
 rare = true
 lasting = true
-lasting_hit_bleed = 2
+lasting_hit_bleed = 3
 axis = "flurry"
 role = "link"

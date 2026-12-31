@@ -96,11 +96,11 @@ card.necro_corpse_gather.extra,"この戦闘のあいだ、敵を倒すたびに
 card.necro_corpse_shield.name,"屍を盾に",Corpses as Shields
 card.necro_corpse_shield.extra,"このターン、敵の攻撃を屍兵が先に受ける","This turn, Corpse Soldiers take enemy attacks first"
 card.necro_corpse_puppet.name,"屍を操る",Corpse Puppetry
-card.necro_corpse_puppet.extra,"屍兵全員が、前の敵に1回ずつ6ダメージ（屍兵は減らない）",Every Corpse Soldier deals 6 damage once to the front enemy (Corpse Soldiers aren't spent)
+card.necro_corpse_puppet.extra,"屍兵全員が、前の敵に1回ずつ8ダメージ（屍兵は減らない）",Every Corpse Soldier deals 8 damage once to the front enemy (Corpse Soldiers aren't spent)
 card.necro_rot_wall.name,"腐肉の壁",Wall of Rot
 card.necro_rot_wall.extra,"屍兵1体につき、自分に5ブロック",5 Block to self per Corpse Soldier
 card.necro_corpse_chain.name,"屍の連鎖",Corpse Chain
-card.necro_corpse_chain.extra,"屍兵を全部崩し、1体につき敵全員に6ダメージ",Crumble all Corpse Soldiers; 6 damage to all enemies per soldier
+card.necro_corpse_chain.extra,"屍兵を全部崩し、1体につき敵全員に8ダメージ",Crumble all Corpse Soldiers; 8 damage to all enemies per soldier
 card.necro_blood_altar.name,"血の祭壇",Blood Altar
 card.necro_brand.name,"生贄の刻印",Sacrificial Brand
 card.necro_brand.extra,"骸骨1体に印を付ける。崩れたら、敵全員にその骸骨の最大HPぶんのダメージ","Brand 1 Skeleton. When it crumbles, damage equal to its max HP to all enemies"

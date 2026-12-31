@@ -6,7 +6,7 @@
 script = ExtResource("1")
 card_name = "返す刀"
 cost = 1
-damage = 8
+damage = 10
 kill_draw = 2
-bare_damage = 6
+bare_damage = 7
 extra_text = "この攻撃で敵を倒したら、2枚引く"

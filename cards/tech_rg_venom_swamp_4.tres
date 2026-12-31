@@ -7,5 +7,5 @@ script = ExtResource("1")
 card_name = "毒沼"
 cost = 1
 lasting = true
-lasting_end_poison_all = 4
+lasting_end_poison_all = 6
 technique = true

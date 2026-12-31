@@ -6,7 +6,7 @@
 script = ExtResource("1")
 card_name = "止めの毒"
 cost = 1
-enemy_statuses = {"poison": 3}
+enemy_statuses = {"poison": 5}
 poison_execute = 75
 technique = true
-behind_poison = 1
+behind_poison = 2

@@ -6,7 +6,7 @@
 script = ExtResource("1")
 card_name = "大上段"
 cost = 0
-damage = 8
+damage = 9
 cost_x = true
 x_kind = "times"
 x_bonus_at = 3
