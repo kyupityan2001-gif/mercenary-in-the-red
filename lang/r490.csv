@@ -30,7 +30,7 @@ status.necro_avatar.name,"冥府の化身",Avatar of the Underworld
 status.necro_avatar.text,"札のダメージとブロックが 1.5倍になる。魂を使う札の魂 −2。戦闘のあいだ続く。",Card damage and Block ×1.5. Cards that spend Souls cost 2 fewer Souls. Lasts for the battle.
 status.short.necro_avatar,"化身: 札が 1.5倍",Avatar: cards ×1.5
 r490.block.pick_bone,"骸骨を選ぶ",Choose a Skeleton
-r490.block.rebirth_top,"★5 の骸骨・黒骨の騎士・骨の巨人には使えない","Can't be used on ★5 Skeletons, the Black Bone Knight or the Bone Giant"
+r490.block.rebirth_top,★5 でない黒骨の騎士・骨の巨人には使えない,Can't be used on the Black Bone Knight or the Bone Giant below ★5
 r490.block.no_room,"並びに空きが無い",No open space in the lineup
 r490.block.two_bones,"骸骨が 2体以上いないと使えない",Needs 2 or more Skeletons
 r490.log.last_cry,"{name} の最期の叫び: 札を {n}枚使って崩れた",{name}'s Last Cry: played {n} cards and crumbled
@@ -45,6 +45,7 @@ r490.log.fusion_fell,"骨の大合体が崩れ、合体していた骸骨が全�
 r490.log.march,"死者の行軍歌: {name} が {card} を使った",Marching Song of the Dead: {name} played {card}
 r490.log.copies,"骨の写し身: {name} の写しが {n}体立った",Bone Doubles: {n} copies of {name} stood up
 r490.log.rebirth,"骨の転生: {name} が ★{tier} になって起き直した（{card} を覚えた）",Bone Rebirth: {name} rose again as ★{tier} (learned {card})
+r490.log.rebirth_same,骨の転生: {name} が ★{tier} のまま起き直した,Bone Rebirth: {name} rose again at ★{tier}
 r490.log.bell,"終焉の鐘が鳴りはじめた（{n}ターン後に鳴る）",The Bell of the End began to swing (tolls in {n} turns)
 r490.log.bell_ring,"終焉の鐘が鳴った",The Bell of the End tolled
 r490.log.scale,"魂の天秤: {name} の HP {a} ⇄ {enemy} の HP {b}",Scales of the Soul: {name}'s HP {a} ⇄ {enemy}'s HP {b}
@@ -118,6 +119,6 @@ card.necro_r_march_song.extra,"毎ターン敵の番の前に、骸骨が自分�
 card.necro_r_possess.name,"魂の乗り移り",Soul Possession
 card.necro_r_possess.extra,"ネクロマンサーが倒れたら、骸骨1体に乗り移って戦い続ける。勝つと、ネクロマンサーはHP1で戻り、その骸骨は崩れる","If the Necromancer falls, they possess 1 Skeleton and keep fighting. On a win, the Necromancer returns with 1 HP and that Skeleton crumbles"
 card.necro_r_rebirth.name,"骨の転生",Bone Rebirth
-card.necro_r_rebirth.extra,"骸骨1体を崩し、その場で★＋1にして起こし直す。HPは全部戻り、札を1枚足す。ずっと残る",Crumble 1 Skeleton and raise it again on the spot at ★+1. HP fully restored and 1 card added. Permanent
+card.necro_r_rebirth.extra,骸骨1体を崩し、★＋1で起こし直す（★5は★5のまま）。HPは全部戻る。★が上がれば札＋1。ずっと残る,Crumble 1 Skeleton and raise it at ★+1 (★5 stays ★5). Fully restores HP. +1 card if its ★ rose. Permanent
 card.necro_r_soul_scale.name,"魂の天秤",Scales of the Soul
 card.necro_r_soul_scale.extra,"ネクロマンサーと敵1体の、HPの割合を入れ替える（ボスにも効く）",Swap the HP percentages of the Necromancer and 1 enemy (works on Bosses too)

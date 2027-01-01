@@ -125,7 +125,7 @@ func _top_bar() -> void:
 func _offer(i: int) -> void:
 	var offer: Dictionary = offers[i]
 	var cx: float = CENTERS[i]
-	var bottom:= 470.0 if spoils else 376.0
+	var bottom:= 432.0 if spoils else 376.0
 	var scale:= 1.2 if spoils else 0.9
 	var tex:= _picture(offer)
 	var size:= Vector2(240, 170) * scale
@@ -168,7 +168,8 @@ func _offer(i: int) -> void:
 
 	var tag_w:= 368.0 if spoils else 340.0
 	var tag_h:= 112.0 if spoils else 160.0
-	var top:= 466.0 if spoils else 404.0
+	# 戦利品の札は、下の台詞の名札にも「もう一度押して決定」にもかぶらない高さに置く
+	var top:= 428.0 if spoils else 404.0
 	if not spoils:
 		# 机の縁から2本の紐で下げる
 		var strings:= Control.new()
@@ -188,6 +189,7 @@ func _offer(i: int) -> void:
 		_spoil_text(tag, offer, tag_w)
 	else:
 		_lord_text(tag, offer, tag_w)
+	_grow_tag.call_deferred(tag)
 	# 札そのものを押せるようにする（中の文のアイコンに説明を出すため、上に押す板を重ねない）
 	tag.mouse_filter = Control.MOUSE_FILTER_STOP
 	tag.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -198,9 +200,23 @@ func _offer(i: int) -> void:
 	note.name = "Again%d" % i
 	note.visible = false
 	note.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UI2.add(self, note, cx - 90, top + tag_h - 14, 180, 28)
-	UI2.add(note, UI2.label(L.t("ui2.lord.again"), 13, INK, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 0, 180, 28)
+	var note_h:= 25.0 if spoils else 28.0
+	UI2.add(self, note, cx - 90, top + tag_h + (1.0 if spoils else -14.0), 180, note_h)
+	UI2.add(note, UI2.label(L.t("ui2.lord.again"), 13, INK, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 0, 180, note_h)
 	notes.append(note)
+
+
+# 文が札に入りきらないときは、札を上へ伸ばす（下には台詞と「もう一度押して決定」があるので、下へははみ出さない）
+func _grow_tag(tag: Panel) -> void:
+	await get_tree().process_frame
+	if not is_instance_valid(tag):
+		return
+	for column in tag.get_children():
+		if column is VBoxContainer:
+			var more: float = column.position.y + column.get_combined_minimum_size().y + 8.0 - tag.size.y
+			if more > 0.0:
+				tag.position.y -= more
+				tag.size.y += more
 
 
 func _picture(offer: Dictionary) -> Texture2D:

@@ -30,7 +30,7 @@ status.necro_avatar.name,명부의 화신
 status.necro_avatar.text,카드의 피해와 방어도가 1.5배가 된다. 영혼을 쓰는 카드의 영혼 −2. 전투 동안 지속된다.
 status.short.necro_avatar,화신: 카드 1.5배
 r490.block.pick_bone,해골을 고른다
-r490.block.rebirth_top,★5 해골·흑골 기사·뼈 거인에게는 쓸 수 없다
+r490.block.rebirth_top,★5가 아닌 흑골 기사·뼈 거인에게는 쓸 수 없다
 r490.block.no_room,대열에 빈자리가 없다
 r490.block.two_bones,해골이 2체 이상 없으면 쓸 수 없다
 r490.log.last_cry,{name}의 최후의 외침: 카드를 {n}장 쓰고 무너졌다
@@ -45,6 +45,7 @@ r490.log.fusion_fell,"뼈의 대합체가 무너져, 합체했던 해골이 전�
 r490.log.march,죽은 자의 행군가: {name}이(가) {card}을(를) 썼다
 r490.log.copies,뼈의 분신: {name}의 분신이 {n}체 섰다
 r490.log.rebirth,뼈의 환생: {name}이(가) ★{tier}이(가) 되어 다시 일어났다({card}을(를) 익혔다)
+r490.log.rebirth_same,뼈의 환생: {name}이(가) ★{tier} 그대로 다시 일어났다
 r490.log.bell,종언의 종이 울리기 시작했다({n}턴 뒤에 울린다)
 r490.log.bell_ring,종언의 종이 울렸다
 r490.log.scale,영혼의 천칭: {name}의 HP {a} ⇄ {enemy}의 HP {b}
@@ -118,6 +119,6 @@ card.necro_r_march_song.extra,매 턴 적의 차례 전에 해골이 자신의 �
 card.necro_r_possess.name,영혼 빙의
 card.necro_r_possess.extra,"네크로맨서가 쓰러지면 해골 1체에 빙의해 계속 싸운다. 이기면 네크로맨서는 HP 1로 돌아오고, 그 해골은 무너진다"
 card.necro_r_rebirth.name,뼈의 환생
-card.necro_r_rebirth.extra,"해골 1체를 무너뜨리고 그 자리에서 ★＋1로 다시 일으킨다. HP는 전부 회복, 카드를 1장 더한다. 영구히 남는다"
+card.necro_r_rebirth.extra,해골 1체를 무너뜨리고 ★＋1로 다시 일으킨다(★5는 ★5 그대로). HP는 전부 회복. ★이 오르면 카드 ＋1. 영구히 남는다
 card.necro_r_soul_scale.name,영혼의 천칭
 card.necro_r_soul_scale.extra,네크로맨서와 적 1체의 HP 비율을 맞바꾼다(보스에게도 통한다)

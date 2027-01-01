@@ -30,7 +30,7 @@ status.necro_avatar.name,冥府化身
 status.necro_avatar.text,牌的伤害和格挡变为 1.5倍。使用灵魂的牌灵魂 −2。战斗期间持续。
 status.short.necro_avatar,化身: 牌 1.5倍
 r490.block.pick_bone,选择骷髅
-r490.block.rebirth_top,不能用于 ★5 骷髅・黑骨骑士・骨巨人
+r490.block.rebirth_top,不能用于未满 ★5 的黑骨骑士・骨巨人
 r490.block.no_room,队列没有空位
 r490.block.two_bones,没有 2个以上骷髅无法使用
 r490.log.last_cry,{name} 的临终呐喊: 使用了 {n}张牌后崩塌
@@ -45,6 +45,7 @@ r490.log.fusion_fell,骨之大合体崩塌，合体的骷髅全部崩塌
 r490.log.march,死者行军歌: {name} 使用了 {card}
 r490.log.copies,骨之分身: {name} 的 {n}个分身站了起来
 r490.log.rebirth,骨之转生: {name} 变为 ★{tier} 重新站起（学会了 {card}）
+r490.log.rebirth_same,骨之转生：{name} 以 ★{tier} 重新站起
 r490.log.bell,终焉之钟开始鸣响（{n}回合后响起）
 r490.log.bell_ring,终焉之钟响了
 r490.log.scale,灵魂天秤: {name} 的 HP {a} ⇄ {enemy} 的 HP {b}
@@ -100,7 +101,7 @@ card.necro_r_march_song.extra,每回合敌人回合前，骷髅自动使用1张�
 card.necro_r_possess.name,灵魂附身
 card.necro_r_possess.extra,死灵法师倒下后，附身到1个骷髅上继续战斗。获胜的话，死灵法师以HP1回来，该骷髅崩塌
 card.necro_r_rebirth.name,骨之转生
-card.necro_r_rebirth.extra,让1个骷髅崩塌，当场★＋1重新唤起。HP全部恢复，增加1张牌。永久保留
+card.necro_r_rebirth.extra,让1个骷髅崩塌，以★＋1重新唤起（★5保持★5）。HP全部恢复。★提升时牌＋1。永久保留
 card.necro_r_soul_scale.name,灵魂天秤
 card.necro_r_soul_scale.extra,交换死灵法师和1个敌人的HP比例（对首领也有效）
 card.tech_necro_last_cry_3.name,临终呐喊

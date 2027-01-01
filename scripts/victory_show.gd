@@ -59,7 +59,12 @@ static func card(picture: Control, main_text: String, main_color: Color, sub_tex
 	sub.name = "Sub"
 	sub.add_theme_color_override("font_color", Color(0.78, 0.8, 0.86))
 	sub.custom_minimum_size.x = CARD_WIDTH - 8
+	# 長いときは2行に折り返す（「…」で切らない）
+	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	sub.max_lines_visible = 2
+	sub.add_theme_constant_override("line_spacing", -3)
 	sub.clip_text = true
+	UI.fit_text(sub, 12, 10, true)
 	sub.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(sub)

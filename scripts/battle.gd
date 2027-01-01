@@ -14878,6 +14878,8 @@ func give_up_bet() -> void:
 
 func _finish_battle(won: bool) -> void:
 	battle_over = true
+	# 山札・捨て札の小窓が、勝利の画面の上に残らないように
+	_hide_pile()
 	battle_won = won
 
 	# 酒場の賭け試合（管理者モードの試作）：結果を記録して賭け試合の画面へ戻る
@@ -16769,7 +16771,13 @@ func _build_ui() -> void:
 
 	message_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 
-	UI.fit_text(message_label, 18, 13)
+	# 長い文は「…」で切らず、2行に折り返して見せる
+	message_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	message_label.max_lines_visible = 2
+	message_label.custom_minimum_size.y = 46
+	message_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	message_label.add_theme_constant_override("line_spacing", -3)
+	UI.fit_text(message_label, 18, 12, true)
 	message_label.add_theme_color_override("font_color", SUB_COLOR)
 	message_label.add_theme_stylebox_override("normal", UI.text_band(0.55))
 	top.add_child(message_label)
@@ -30092,7 +30100,7 @@ func _necro_ally_reason(card: CardData, ally: Merc) -> String:
 	if card.necro_trick == "carve" and int(ally.history.get("carved", 0)) >= CardData.CARVE_MAX:
 		return L.t("r487.block.carved", { "name": MercTypes.shown_name(ally.display_name), "n": CardData.CARVE_MAX })
 
-	if card.necro_trick == "rebirth" and not DeadBand.can_forge(ally):
+	if card.necro_trick == "rebirth" and not DeadBand.can_rebirth(ally):
 		return L.t("r490.block.rebirth_top")
 	return ""
 
@@ -31685,7 +31693,7 @@ func _necro_copies_490(bone: Merc) -> void:
 
 
 func _necro_rebirth_490(user: Merc, bone: Merc) -> void:
-	if bone == null or bone.is_dead() or not DeadBand.can_forge(bone):
+	if bone == null or bone.is_dead() or not DeadBand.can_rebirth(bone):
 		return
 
 	necro_crumbled_turn = true
@@ -31694,7 +31702,9 @@ func _necro_rebirth_490(user: Merc, bone: Merc) -> void:
 	_altar_add(1)
 	_necro_bond_4877(bone)
 	var before: Dictionary = bone.cards.duplicate()
-	if not DeadBand.forge(bone):
+	# もう★5なら、★5のまま起こし直す（HP は全部戻る。札は増えない）
+	var same:= not DeadBand.can_forge(bone)
+	if not same and not DeadBand.forge(bone):
 		return
 	DeadBand.sync_bone(bone, mercs)
 	DeadBand.set_bone_hp(bone, bone.max_hp)
@@ -31707,7 +31717,7 @@ func _necro_rebirth_490(user: Merc, bone: Merc) -> void:
 			added.append(data.shown_name())
 	if merc_views.has(bone) and merc_views[bone] != null and is_instance_valid(merc_views[bone]) and merc_views[bone].body != null:
 		merc_views[bone].body.texture = bone.image
-	_log(L.t("r490.log.rebirth", { "name": MercTypes.shown_name(bone.display_name), "tier": bone.tier, "card": L.t("battle.sep.comma").join(added) }), "", true)
+	_log(L.t("r490.log.rebirth_same", { "name": MercTypes.shown_name(bone.display_name), "tier": bone.tier }) if added.is_empty() else L.t("r490.log.rebirth", { "name": MercTypes.shown_name(bone.display_name), "tier": bone.tier, "card": L.t("battle.sep.comma").join(added) }), "", true)
 	if Effects.enabled and fx != null and merc_views.has(bone):
 		fx.float_text(merc_views[bone].body.get_global_rect().get_center() - Vector2(0, 50), "★%d" % bone.tier, Color(1.0, 0.85, 0.4), 26)
 

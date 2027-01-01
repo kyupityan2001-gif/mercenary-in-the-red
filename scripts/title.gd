@@ -373,7 +373,8 @@ func _build_ui() -> void:
 	credit.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	credit.offset_left = 12
 
-	credit.offset_right = -190
+	# 右下の版の表示にかぶらない幅で折り返す
+	credit.offset_right = -300
 	credit.offset_bottom = -8
 	credit.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(credit)

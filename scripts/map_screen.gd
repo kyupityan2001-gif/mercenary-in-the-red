@@ -100,7 +100,8 @@ func _ready() -> void:
 
 		WorldMap.apply_signpost()
 
-	AREA.y = WorldMap.rows_count() * ROW_STEP + 72.0
+	# 上の余白は、いちばん上の丸（決戦）が光の輪ごと入る分を取る
+	AREA.y = WorldMap.rows_count() * ROW_STEP + 156.0
 
 	var most_cols:= WorldMap.LANES
 	if not lane_map():

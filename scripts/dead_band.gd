@@ -632,6 +632,11 @@ static func can_forge(bone: Merc) -> bool:
 
 
 
+# 骨の転生：★が上がる骸骨か、もう★5の者（★5のまま起こし直す）
+static func can_rebirth(bone: Merc) -> bool:
+	return bone != null and (can_forge(bone) or bone.tier >= MAX_TIER)
+
+
 static func camp_ready(kind: String, party: Array = Battle.party) -> bool:
 	if not can_spend(int(CAMP_COSTS.get(kind, 999))):
 		return false

@@ -2529,7 +2529,8 @@ func _open_rest_pick_panel(title: String, note: String, lift_hp: bool = false) -
 	var boxless: bool = CampPartyView.wanted(self)
 	if boxless:
 		# 新しい画面：箱はやめて、後ろをほぼ真っ黒に。上に名前（明朝）と金の線
-		rest_pick_overlay.color = Color(0, 0, 0, 0.92)
+		# 後ろの札の字が透けて、上の字と重なって見えないように
+		rest_pick_overlay.color = Color(0, 0, 0, 0.98)
 		var empty:= StyleBoxEmpty.new()
 		empty.set_content_margin_all(10)
 		panel.add_theme_stylebox_override("panel", empty)
@@ -8426,6 +8427,10 @@ func _fill_path_cards_face(face: ScrollContainer, path_id: String) -> void:
 	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_child(heading)
+	# 「変わるカード」の札が、見出しにかからないだけ空ける
+	var gap:= Control.new()
+	gap.custom_minimum_size.y = 8
+	column.add_child(gap)
 	var grid:= GridContainer.new()
 	grid.name = "PathCardsGrid"
 	# 2段に収める（スクロールさせない）

@@ -117,6 +117,7 @@ static func option_tile(camp: Control, icon: Control, title: String, text: Strin
 	UI.use_title_font(name_label)
 	column.add_child(name_label)
 	var body:= Icons.rich_label(text, 16, INK if reason == "" else RED, true)
+	body.text = UI.tint_bad(body.text)
 	body.custom_minimum_size.x = w - 24
 	column.add_child(body)
 	if reason != "":

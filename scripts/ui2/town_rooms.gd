@@ -370,7 +370,7 @@ static func _forge_panel(camp: Control, canvas: Control, party: Array, x: float,
 		var head:= OptionsScreen._text(L.t("smithy2.offers_head", { "n": cost }), 16, INK)
 		head.position = Vector2(x, y)
 		canvas.add_child(head)
-		var cell_w: float = minf((w - 20) / 3.0, 200.0)
+		var cell_w: float = minf((w - 10.0 * (offers.size() - 1)) / offers.size(), 300.0)
 		for i in offers.size():
 			var id: String = offers[i]
 			var card:= _offer_card(id, cell_w)
@@ -381,7 +381,7 @@ static func _forge_panel(camp: Control, canvas: Control, party: Array, x: float,
 			take.name = "SmithTake_%d" % i
 			take.custom_minimum_size = Vector2(cell_w, 40)
 			take.alignment = HORIZONTAL_ALIGNMENT_CENTER
-			take.position = Vector2(x + i * (cell_w + 10), y + 30 + 270)
+			take.position = Vector2(x + i * (cell_w + 10), y + 30 + OFFER_H + 8)
 			take.pressed.connect(func():
 				if Smithy.take(id):
 					Sfx.play("forge" if ResourceLoader.exists("res://sounds/forge.ogg") else "buy")
@@ -390,7 +390,7 @@ static func _forge_panel(camp: Control, canvas: Control, party: Array, x: float,
 		var stop:= OptionsScreen._link(L.t("smithy2.cancel"), 16, DIM, null)
 		_chip(stop, 8)
 		stop.name = "SmithCancel"
-		stop.position = Vector2(x, y + 30 + 318)
+		stop.position = Vector2(x, y + 30 + OFFER_H + 56)
 		stop.pressed.connect(func():
 			Smithy.cancel()
 			camp._refresh_store())
@@ -496,10 +496,27 @@ static func _melt_tile(camp: Control, one: Dictionary, size: float, chosen: bool
 
 
 # 打つ候補の札：絵・名前・格・効果
+const OFFER_H:= 276.0
+
+
+# 説明が札に収まるまで、字を少しずつ小さくする（切らない）
+static func _shrink_to_fit(text: RichTextLabel) -> void:
+	for i in 2:
+		if not is_instance_valid(text) or not text.is_inside_tree():
+			return
+		await text.get_tree().process_frame
+	if not is_instance_valid(text) or not text.is_inside_tree():
+		return
+	var size:= text.get_theme_font_size("normal_font_size")
+	while size > 10 and text.get_content_height() > text.size.y:
+		size -= 1
+		text.add_theme_font_size_override("normal_font_size", size)
+
+
 static func _offer_card(id: String, width: float) -> Control:
 	var card:= PanelContainer.new()
-	card.custom_minimum_size = Vector2(width, 262)
-	card.size = Vector2(width, 262)
+	card.custom_minimum_size = Vector2(width, OFFER_H)
+	card.size = Vector2(width, OFFER_H)
 	card.clip_contents = true
 	var box:= StyleBoxFlat.new()
 	box.bg_color = Color(0.1, 0.085, 0.07, 0.95)
@@ -539,17 +556,26 @@ static func _offer_card(id: String, width: float) -> Control:
 	effect.fit_content = false
 	effect.clip_contents = true
 	effect.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var lines: PackedStringArray = Equipment.describe(id).split("\n")
+	# 1行に1つずつ。技は、名前だけの「技【名前】」をやめて、中身つきの行にまとめる（同じことを2回書かない）
+	var item: Dictionary = Equipment.ITEMS[id]
+	var only_name:= L.t("item.short2.skill", { "name": L.t(String(Equipment.skill(id).get("name", ""))) })
+	var lines: PackedStringArray = []
+	if item.get("slot", "") == Equipment.ARMOR:
+		lines.append(L.t("item.short2.armor", { "n": int(item.get("armor", 0)) }))
+		lines.append_array(Equipment.armor_notes(id))
+	else:
+		lines = Equipment.describe(id).split("\n")
 	if skill_line != "":
-		# 「技【名前】」の行を、技の中身つきの行に置きかえる
 		var kept: PackedStringArray = []
-		var skill_name:= L.t(String(Equipment.skill(id).get("name", "")))
 		for one in lines:
-			if not (one.begins_with(L.t("smithy2.skill_mark")) and one.contains(skill_name)):
-				kept.append(one)
+			if one == only_name or (one.begins_with(L.t("smithy2.skill_mark")) and one.contains(only_name)):
+				continue
+			kept.append(one.replace(L.t("item.sep.list") + only_name, ""))
 		lines = kept
 		lines.insert(mini(1, lines.size()), skill_line)
-	effect.text = ShopView.stat_icons("\n".join(lines.slice(0, 5)), 13)
+	effect.text = UI.tint_bad(ShopView.stat_icons("\n".join(lines), 16))
+	effect.add_theme_font_size_override("normal_font_size", 15)
+	_shrink_to_fit.call_deferred(effect)
 	column.add_child(effect)
 	return card
 

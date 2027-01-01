@@ -514,6 +514,7 @@ static func _make_face(card: CardData, tier: int, owner_name: String = "",
 		detail.add_theme_constant_override("line_spacing", -2)
 		detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		body.add_child(detail)
+		detail.resized.connect(_fit_detail.bind(detail))
 
 
 	if card.fitting != "":
@@ -850,6 +851,14 @@ static func _lift_orphan(rows: PackedStringArray, units: float) -> void:
 	rows[rows.size() - 1] = moved + last
 
 
+
+
+# 説明がカードの下で切れるときだけ、収まるまで字を小さくする
+static func _fit_detail(detail: Label) -> void:
+	var size:= detail.get_theme_font_size("font_size")
+	while size > 8 and detail.size.y > 8.0 and detail.get_line_count() * (detail.get_line_height() + detail.get_theme_constant("line_spacing")) > detail.size.y + 1.0:
+		size -= 1
+		detail.add_theme_font_size_override("font_size", size)
 
 
 static func make_small(card: CardData, tier: int, ratio: float,

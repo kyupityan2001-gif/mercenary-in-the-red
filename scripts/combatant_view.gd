@@ -1025,6 +1025,27 @@ func _round_bar(bar: ProgressBar, fill_color: Color, rim: Color) -> void:
 	bar.add_theme_stylebox_override("background", back)
 
 
+# 名前の段に今出ている★。戦闘中に★が上がったら（骨の転生など）、名前の段と絵を作り直す
+var stack_tier:= -1
+
+
+func _refresh_rank() -> void:
+	if stack_tier < 0 or not ("tier" in combatant) or int(combatant.tier) == stack_tier:
+		return
+	var row:= find_child("StackName", true, false) as Control
+	if row == null:
+		return
+	for child in row.get_children():
+		row.remove_child(child)
+		child.queue_free()
+	var line:= _stack_name_line()
+	line.set_meta("not_popup", true)
+	row.add_child(line)
+	line.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	if body != null and combatant.image != null:
+		body.texture = combatant.image
+
+
 func _stack_name_line() -> HBoxContainer:
 	# 字の形・色は前のまま（名前は前の名前の字、★は前の職の段の★）。置き場所だけ絵の上
 	var line:= HBoxContainer.new()
@@ -1036,6 +1057,7 @@ func _stack_name_line() -> HBoxContainer:
 	name_label.name = "StackNameLabel"
 	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var tier: int = int(combatant.tier) if "tier" in combatant else 0
+	stack_tier = tier
 	# ★の幅を引いた残りに名前を収める（収まらなければ字を小さく、それでも無理なら「…」）
 	# 幅が狭いときは★を「★3」と1つにまとめて、名前に場所を回す
 	var short_stars: bool = tier >= 2
@@ -1822,6 +1844,7 @@ func _status_signature(dead: bool) -> String:
 
 func refresh(intent: Array, p_targetable: bool, is_front: bool) -> void:
 	_refresh_foot_marks.call_deferred()
+	_refresh_rank()
 	if job_row_ref != null and is_instance_valid(job_row_ref):
 		_squeeze_job_line(job_row_ref)
 	var dead:= combatant.is_dead()

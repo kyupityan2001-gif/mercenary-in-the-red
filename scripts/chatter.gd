@@ -808,7 +808,8 @@ const TOP_BAR:= 74.0
 static func bubble_spot(rect: Rect2, bubble_size: Vector2, screen: Vector2) -> Vector2:
 	return Vector2(
 		clampf(rect.get_center().x - bubble_size.x / 2.0, 4.0, screen.x - bubble_size.x - 4.0),
-		clampf(rect.position.y + 12.0 - bubble_size.y, TOP_BAR, screen.y - bubble_size.y - 4.0))
+		# 名前の下、頭の上の端に重ねる（名前や予告の数字にかぶせない）
+		clampf(rect.position.y + 4.0, TOP_BAR, screen.y - bubble_size.y - 4.0))
 
 
 static func _show(who: Combatant, key: String, big: bool, wait_for_intro: bool, tries: int = 0, delay: float = 0.0) -> void:

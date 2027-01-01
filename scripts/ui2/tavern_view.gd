@@ -379,8 +379,13 @@ static func _fill_band(camp: Control, band: Control, index: int, width: float) -
 			line.add_child(chip)
 		line.add_child(_text(Traits.trait_name(id), 16, INK))
 		var about:= _text(Traits.trait_text(id), 14, DIM)
-		about.clip_text = true
-		about.custom_minimum_size.x = 260
+		# 切らずに全部見せる：カードが1段なら、その下まで使って1行で。2段なら狭いので、小さい字で折り返す
+		var wide: bool = merc.cards.values().reduce(func(sum, n): return sum + int(n), 0) <= 6
+		about.custom_minimum_size.x = 440 if wide else 260
+		if _text_width(about) > about.custom_minimum_size.x:
+			about.add_theme_font_size_override("font_size", 12)
+			about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			about.add_theme_constant_override("line_spacing", -3)
 		about.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		line.add_child(about)
 		trait_y += 30
@@ -789,3 +794,7 @@ static func _intro_of(merc: Merc, shift: int = 0) -> String:
 		var seed: int = abs(hash(merc.display_name)) % 4
 		return L.t("camp.tavern.intro.any_%d" % seed)
 	return text
+
+
+static func _text_width(label: Label) -> float:
+	return label.get_theme_font("font").get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x
