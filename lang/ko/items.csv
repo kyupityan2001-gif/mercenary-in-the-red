@@ -813,6 +813,8 @@ fitting.styptic_moss.name,지혈 이끼
 fitting.styptic_moss.text,"사용하면 자신의 독과 약화를 없애고, 블록 ＋3"
 fitting.clasp.name,걸쇠
 fitting.clasp.text,이 카드는 보류(쓸 때까지 손패에 남는다)
+fitting.card_case.name,가죽 카드첩
+fitting.card_case.text,쓰면 손패를 1장 골라 보류로 할 수 있다(쓸 때까지 손패에 남는다)
 fitting.signal_ember.name,봉화 불씨
 fitting.signal_ember.text,쓰면 이번 턴 다음에 쓰는 카드(누구 것이든)의 코스트 −1(1턴에 1번)
 fitting.hunter_whistle.name,사냥꾼의 호루라기
@@ -1172,6 +1174,7 @@ fitting.total.exhaust,소멸
 fitting.total.mark_moved,【움직여짐】으로 만든다
 fitting.total.guard_halve_poison,독을 절반으로
 fitting.total.retain,보류
+fitting.total.hold_pick,손패 {n}장을 보류
 fitting.total.twin_hit,절반으로 한 번 더
 fitting.total.keepsake,유품이 된다
 fitting.total.return_once,1번만 손패로 돌아온다
@@ -1569,6 +1572,7 @@ fitting.horn_shard.short,사용 시 2장 뽑기(1전투 1번)
 fitting.weighted_head.short,2번째보다 뒤의 적에게 피해 +3
 fitting.toad_fat.short,맞힌 적의 독을 즉시 1번 발동
 fitting.clasp.short,보류(손패에 남는다)
+fitting.card_case.short,손패 1장을 보류
 fitting.lead_weight.short,힘을 모으는 적을 반드시 경직시킨다
 fitting.burial_cloth.short,자신의 나쁜 상태를 모두 제거
 fitting.styptic_moss.short,자신의 독과 약화를 제거

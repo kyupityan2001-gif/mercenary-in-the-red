@@ -816,6 +816,8 @@ fitting.styptic_moss.name,"血止めの苔","Styptic Moss"
 fitting.styptic_moss.text,"使うと、自分の毒と弱体を消し、ブロック ＋3","On play, clear your own Poison and Weak, and +3 Block"
 fitting.clasp.name,"留め金","Clasp"
 fitting.clasp.text,"このカードは保留（使うまで手札に残る）","This card is Held: it stays in Hand until played (not discarded at turn end)"
+fitting.card_case.name,"革の札入れ","Leather Card Case"
+fitting.card_case.text,"使うと、手札を 1枚選んで保留にできる（使うまで手札に残る）","When played, you may choose 1 card in Hand to be Held (it stays in Hand until played)"
 fitting.signal_ember.name,"狼煙の燃えさし","Signal-Fire Ember"
 fitting.signal_ember.text,"使うと、このターンに次に使うカード（誰のでも）のコスト −1（1ターンに 1回）","On play, the next card played this turn (anyone's) costs −1 (once per turn)"
 fitting.hunter_whistle.name,"狩人の呼子","Hunter's Whistle"
@@ -1198,6 +1200,7 @@ fitting.total.exhaust,"廃棄","Exhaust"
 fitting.total.mark_moved,"【動かされた】にする","Mark as [Moved]"
 fitting.total.guard_halve_poison,"毒を半分に","Halve Poison"
 fitting.total.retain,"保留","Held"
+fitting.total.hold_pick,"手札を {n}枚保留","Hold {n} in Hand"
 fitting.total.twin_hit,"半分でもう 1回","Hits again for half"
 fitting.total.keepsake,"形見になる","Becomes a keepsake"
 fitting.total.return_once,"1度だけ手札に戻る","Returns to hand once"
@@ -1595,6 +1598,7 @@ fitting.horn_shard.short,使うと2枚引く（1戦闘1度）,Draw 2 (once per b
 fitting.weighted_head.short,2番目より後ろの敵にダメージ＋3,+3 damage vs 2nd enemy or further
 fitting.toad_fat.short,当てた敵の毒をすぐ1回効かせる,Trigger the enemy's Poison once
 fitting.clasp.short,保留（手札に残る）,Held (stays in Hand)
+fitting.card_case.short,手札1枚を保留,Hold 1 card in Hand
 fitting.lead_weight.short,脆弱1・溜める敵を必ず怯ませる,Vulnerable 1; always Staggers a winding-up enemy
 fitting.burial_cloth.short,自分の悪い状態を全部消す,Clear all your bad statuses
 fitting.styptic_moss.short,自分の毒と弱体を消し、ブロック＋3,Clear your Poison and Weak; +3 Block

@@ -78,7 +78,7 @@ battle.note.drew,{v1}장 뽑았다({join}).
 battle.note.hand_full,손패가 가득 차서 뽑지 못했다.
 battle.msg.played,{display_name}이(가) {shown_name}을(를) 썼다. {drawn_note}{v4}{v5}
 battle.msg.pick_discard,버릴 카드를 1장 고른다(손패를 누른다).
-battle.msg.pick_stash,보류할 카드를 고른다(손패를 누른다).
+battle.msg.pick_stash,보류할 카드를 고른다.
 battle.msg.mimic_miss,{text}　흉내 낸 공격은 닿지 않았다.
 battle.log.watch_learn,{display_name}은(는) 어깨너머 수련으로 『{shown_name}』을(를) 한 번 더 썼다
 battle.calc.supply,비품 「{supply_name}」
@@ -998,7 +998,7 @@ battle.msg.held_card,「{shown_name}」을(를) 보류했다(쓸 때까지 손�
 battle.msg.held_more,「{shown_name}」을(를) 보류했다(앞으로 {n}장).
 battle.msg.hold_done,보류할 카드 고르기를 그만두었다.
 battle.ui.keep_tip,망루: 매 턴이 끝날 때 손패를 1장 골라 보류할 수 있다. 보류한 카드는 쓸 때까지 손패에 남는다.
-battle.ui.hold_done,여기까지(앞으로 {n})
+battle.ui.hold_done,고르지 않음
 battle.ui.hold_done_tip,보류할 카드 고르기를 여기서 그만둔다.
 battle.groundwork.name,채비 울타리
 battle.log.groundwork,{display_name}이(가) 채비대로 미리 울타리를 세워 두었다(HP {hp}).

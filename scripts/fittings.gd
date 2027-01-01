@@ -74,7 +74,7 @@ const SHOP_SIZE:= 2
 const SHOWN_ON_CARD:= ["rusty_nail", "sand_bag", "broken_mirror", "leather_sheath", "whetstone", "awl", "poison_vial", "fang", "barbed_head", "hook_rope", "heavy_chain", "long_shaft", "iron_studs",
 	"thick_hide", "old_charm", "bear_pelt", "eagle_feather", "stag_antler", "goblin_dart", "bone_dust", "fire_liquor", "black_feather",
 	"trap_spring", "hunter_whistle", "twin_head", "rough_grit", "leather_patch", "iron_core", "keepsake_cord",
-	"troll_blood", "tactician_piece", "spider_silk", "strange_potion", "tallow_oil"]
+	"troll_blood", "tactician_piece", "spider_silk", "strange_potion", "tallow_oil", "card_case"]
 
 const FITTINGS:= {
 	"whetstone": { "name": "fitting.whetstone.name", "kind": ATTACK, "grade": GOOD, "text": "fitting.whetstone.text" },
@@ -130,6 +130,8 @@ const FITTINGS:= {
 	"weighted_head": { "name": "fitting.weighted_head.name", "kind": ATTACK, "text": "fitting.weighted_head.text" },
 	"styptic_moss": { "name": "fitting.styptic_moss.name", "kind": BLOCK, "grade": GOOD, "text": "fitting.styptic_moss.text" },
 	"clasp": { "name": "fitting.clasp.name", "kind": ANY, "grade": FINE, "text": "fitting.clasp.text" },
+	# 使うと、手札の別の1枚を保留にできる（1/1。「留め金」は、付けたカードそのものが保留になる）
+	"card_case": { "name": "fitting.card_case.name", "kind": ANY, "grade": FINE, "text": "fitting.card_case.text" },
 	"signal_ember": { "name": "fitting.signal_ember.name", "kind": ANY, "grade": RARE, "text": "fitting.signal_ember.text" },
 
 	"hunter_whistle": { "name": "fitting.hunter_whistle.name", "kind": ATTACK, "grade": FINE, "text": "fitting.hunter_whistle.text" },
@@ -265,14 +267,14 @@ const MID_DROPS:= ["long_shaft", "tallow_oil", "master_mark", "dragonbone_pin", 
 
 
 const NEW_FACTION_MATERIALS:= {
-	"human": ["weighted_head", "styptic_moss", "clasp", "signal_ember", "wrap_cloth", "leather_sheath", "herb_pack"],
-	"kingdom": ["weighted_head", "styptic_moss", "clasp", "signal_ember", "wrap_cloth", "leather_sheath"],
-	"bandit": ["weighted_head", "styptic_moss", "rusty_nail", "sand_bag", "fox_tail"],
+	"human": ["weighted_head", "styptic_moss", "clasp", "card_case", "signal_ember", "wrap_cloth", "leather_sheath", "herb_pack"],
+	"kingdom": ["weighted_head", "styptic_moss", "clasp", "card_case", "signal_ember", "wrap_cloth", "leather_sheath"],
+	"bandit": ["weighted_head", "styptic_moss", "card_case", "rusty_nail", "sand_bag", "fox_tail"],
 	"north": ["clasp", "signal_ember", "leather_sheath", "warrior_belt"],
 	"beast": ["hunter_whistle", "headhunter_cord", "fox_tail", "trapper_oil"],
 	"greenskin": ["hunter_whistle", "headhunter_cord", "sand_bag", "trapper_oil", "warrior_belt"],
 	"undead": ["clasp", "rusty_nail", "broken_mirror"],
-	"cult": ["broken_mirror", "herb_pack"],
+	"cult": ["broken_mirror", "herb_pack", "card_case"],
 }
 
 const RARE_ANY:= ["twin_head", "keepsake_cord"]
@@ -949,6 +951,8 @@ static func applied(card: CardData, id: String) -> CardData:
 			copy.fit_block += 3
 		"clasp":
 			copy.retain = true
+		"card_case":
+			copy.hold_pick = maxi(card.hold_pick, 1 if card.stash else 0) + 1
 		"signal_ember":
 			copy.ember_cut += 1
 
@@ -1067,7 +1071,7 @@ static func diff_lines(base: CardData, card: CardData, tier: int = 1) -> PackedS
 
 		"combo_draw", "fatigue_block", "heal_wounded", "far_bonus", "ember_cut", "fit_kill_draw", "kill_merit", "fit_gold", "fit_kill_block",
 
-		"fit_damage", "fit_block", "oath_percent", "tactic_skip", "seal_cut", "discard_pick", "poison_burst",
+		"fit_damage", "fit_block", "oath_percent", "tactic_skip", "seal_cut", "discard_pick", "poison_burst", "hold_pick",
 
 		"hits", "x_plus", "block_all", "heal_percent",
 

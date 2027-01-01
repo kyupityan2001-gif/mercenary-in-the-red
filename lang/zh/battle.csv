@@ -82,7 +82,7 @@ battle.note.hand_full,手牌已满，无法抽牌。
 battle.sep.wide,　
 battle.msg.played,{display_name}使用了{shown_name}。{drawn_note}{v4}{v5}
 battle.msg.pick_discard,选择 1张要丢弃的卡牌（点击手牌）。
-battle.msg.pick_stash,选择要保留的卡牌（点击手牌）。
+battle.msg.pick_stash,选择要保留的卡牌。
 battle.msg.mimic_miss,{text}　模仿的攻击没能命中。
 battle.log.watch_learn,{display_name}靠观摩学习又使用了 1次『{shown_name}』
 battle.calc.supply,备品「{supply_name}」
@@ -998,7 +998,7 @@ battle.msg.held_card,保留了「{shown_name}」（使用前一直留在手牌�
 battle.msg.held_more,保留了「{shown_name}」（还可 {n}张）。
 battle.msg.hold_done,不再选择要保留的卡牌。
 battle.ui.keep_tip,瞭望台: 每回合结束时，可以选 1张手牌保留。保留的卡牌在使用前一直留在手牌。
-battle.ui.hold_done,到此为止（还剩 {n}）
+battle.ui.hold_done,不选择
 battle.ui.hold_done_tip,在此停止选择要保留的卡牌。
 battle.groundwork.name,预先布置的栅栏
 battle.log.groundwork,{display_name}按计划预先立好了栅栏（HP {hp}）。

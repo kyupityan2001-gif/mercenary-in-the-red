@@ -86,7 +86,7 @@ battle.note.hand_full,"手札がいっぱいで、引けなかった。","Hand f
 battle.sep.wide,　,  
 battle.msg.played,"{display_name}が{shown_name}を使った。{drawn_note}{v4}{v5}","{display_name} played {shown_name}. {drawn_note}{v4}{v5}"
 battle.msg.pick_discard,"捨てるカードを 1枚選ぶ（手札を押す）。","Pick 1 card to discard (click your hand)."
-battle.msg.pick_stash,"保留にするカードを選ぶ（手札を押す）。","Pick a card to Hold (click your hand)."
+battle.msg.pick_stash,"保留にする札を選ぶ。","Pick a card to Hold."
 battle.msg.mimic_miss,"{text}　まねた攻撃は、届かなかった。","{text}  The copied attack fell short."
 battle.log.watch_learn,"{display_name}は、見取り稽古で『{shown_name}』をもう 1度使った","{display_name} used ""{shown_name}"" once more (Learn by Watching)"
 battle.calc.supply,"備品「{supply_name}」","Supply ""{supply_name}"""
@@ -1029,7 +1029,7 @@ battle.msg.held_card,"「{shown_name}」を保留にした（使うまで手札�
 battle.msg.held_more,"「{shown_name}」を保留にした（あと {n}枚）。","""{shown_name}"" is now Held ({n} more)."
 battle.msg.hold_done,"保留にするカードを選ぶのを、やめた。","Done holding cards."
 battle.ui.keep_tip,"見張り台: 毎ターンの終わりに、手札を 1枚選んで保留にできる。保留のカードは、使うまで手札に残る。","Watchtower: at the end of each turn, you may make 1 card in hand Held. Held cards stay in your hand until played."
-battle.ui.hold_done,"ここまで（あと {n}）","Done ({n} left)"
+battle.ui.hold_done,"選ばない","Skip"
 battle.ui.hold_done_tip,"保留にするカードを選ぶのを、ここでやめる。","Stop picking cards to Hold."
 battle.groundwork.name,"段取りの柵","Groundwork Fence"
 battle.log.groundwork,"{display_name}が、段取りどおり、前もって柵を立てておいた（HP {hp}）。","{display_name} had a fence up ahead of time, as planned (HP {hp})."

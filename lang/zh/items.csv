@@ -813,6 +813,8 @@ fitting.styptic_moss.name,止血苔
 fitting.styptic_moss.text,使用后，清除自己的毒和虚弱，格挡 ＋3
 fitting.clasp.name,扣件
 fitting.clasp.text,这张卡为保留（使用前一直留在手牌中）
+fitting.card_case.name,皮革牌夹
+fitting.card_case.text,打出时，可以选择 1张手牌设为保留（使用前一直留在手牌中）
 fitting.signal_ember.name,狼烟余烬
 fitting.signal_ember.text,使用时，本回合下一张使用的卡牌（谁的都行）费用 −1（每回合 1次）
 fitting.hunter_whistle.name,猎人哨子
@@ -1174,6 +1176,7 @@ fitting.total.exhaust,废弃
 fitting.total.mark_moved,变为【被移动】
 fitting.total.guard_halve_poison,毒减半
 fitting.total.retain,保留
+fitting.total.hold_pick,保留 {n}张手牌
 fitting.total.twin_hit,以一半再打 1次
 fitting.total.keepsake,成为遗物
 fitting.total.return_once,回到手牌 1次
@@ -1569,6 +1572,7 @@ fitting.horn_shard.short,使用时抽2张（每战1次）
 fitting.weighted_head.short,对第2位之后的敌人伤害+3
 fitting.toad_fat.short,立即触发命中敌人的毒1次
 fitting.clasp.short,保留（留在手牌）
+fitting.card_case.short,保留1张手牌
 fitting.lead_weight.short,蓄力中的敌人必定硬直
 fitting.burial_cloth.short,清除自身所有不良状态
 fitting.styptic_moss.short,清除自身的毒与虚弱

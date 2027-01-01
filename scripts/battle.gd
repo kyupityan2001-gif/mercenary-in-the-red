@@ -5124,6 +5124,10 @@ func choose_discard(index: int) -> void:
 	discard_pile.append(dropped)
 	discard_pending -= 1
 	message_label.text = L.t("battle.msg.discarded", { "shown_name": dropped.data.shown_name() })
+	# 捨てたあと、保留にできる札が無くなったら、保留を選ぶのも終える
+	if stashing and discard_pending <= 0 and hand.all(func(one: CardInstance) -> bool: return one.held):
+		stashing = false
+		hold_left = 0
 
 	_sly([dropped])
 	_refresh_ui()
@@ -6954,6 +6958,9 @@ func play_card(index: int, target: Enemy = null, ally: Merc = null) -> void:
 	_log_changes(L.t("battle.log.play_on", { "user": MercTypes.shown_name(user.display_name), "card": card.shown_name(), "target": MercTypes.shown_name(target.display_name) }) if target != null else L.t("battle.log.play", { "user": MercTypes.shown_name(user.display_name), "card": card.shown_name() }), log_before,
 		"%s%s" % [card.get_description(user.card_value(card, card.damage)).replace("\n", L.t("battle.sep.comma")), L.t("battle.sep.wide") + drawn_note if drawn_note != "" else ""])
 	message_label.text = L.t("battle.msg.played", { "display_name": MercTypes.shown_name(user.display_name), "shown_name": card.shown_name(), "drawn_note": drawn_note, "v4": L.t("battle.msg.pick_discard") if discard_pending > 0 else "", "v5": L.t("battle.msg.pick_stash") if stashing else "" })
+	# 札を選ぶ番のときは、何をするかだけを出す（長いと、肝心の所が切れて読めない）
+	if stashing and discard_pending <= 0:
+		message_label.text = L.t("battle.msg.pick_stash")
 	drawn_note = ""
 
 	card_fx_ally = ally
