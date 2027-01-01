@@ -1780,9 +1780,10 @@ func _stash_bar(id: String, count: int, cell: Vector2) -> Control:
 	effect.scroll_active = false
 	effect.autowrap_mode = TextServer.AUTOWRAP_OFF
 	effect.clip_contents = true
-	effect.add_theme_font_size_override("normal_font_size", 13)
+	# とても長い説明だけ、切れないように字を少し小さくする
+	effect.add_theme_font_size_override("normal_font_size", 15 if UI.strip_bad(effect_text).length() <= 50 else 13)
 	effect.add_theme_color_override("default_color", INK)
-	effect.text = ShopView.stat_icons(effect_text, 16)
+	effect.text = UI.tint_bad(ShopView.stat_icons(effect_text, 16))
 	effect.tooltip_text = Equipment.describe(id)
 	effect.mouse_filter = Control.MOUSE_FILTER_PASS
 	bar.add_child(effect)
@@ -1856,7 +1857,11 @@ static func _gear_effect_text(id: String, tag_text: String) -> String:
 	var item: Dictionary = Equipment.ITEMS[id]
 	var parts: Array = []
 	if item.get("slot", "") == Equipment.ARMOR:
+		# 鎧の説明は1行（装甲・効果・デメリット）なので、装甲の数のあとに残りをそのまま出す
 		parts.append(L.t("camp.gear.armor_n", { "n": int(item.get("armor", 0)) }))
+		for line in Equipment.armor_notes(id):
+			parts.append(line)
+		return "　".join(PackedStringArray(parts))
 	else:
 		var short: String = Equipment.short_effect(id).replace("　", " ").strip_edges()
 		if tag_text != "" and short.begins_with(tag_text):
@@ -2136,6 +2141,9 @@ func _fit_sell_menu(id: String, anchor: Control) -> void:
 
 # ---------------------------------------------------------------- 付ける画面
 
+const ATTACH_RATIO:= 1.0
+
+
 func _build_attach(view: Vector2) -> void:
 	if picked_fit == "" or not Run.fittings.has(picked_fit):
 		mode = "fit"
@@ -2159,29 +2167,44 @@ func _build_attach(view: Vector2) -> void:
 	_put(again, view.x - 160, top + 114)
 	var party: Array = Battle_party()
 	var area_top:= top + 172
-	var row_h:= (view.y - area_top - 10) / maxf(party.size(), 1)
-	var ratio:= clampf((row_h - 26) / CardView.SIZE.y, 0.3, 0.62)
+	# カードは、字が読める大きさで出す。入りきらない分は下へスクロール（1/2「スクロールしていいから、1枚1枚をでかく」）
+	var scroll:= ScrollContainer.new()
+	scroll.name = "AttachScroll"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_put(scroll, 40, area_top, view.x - 60, view.y - area_top - 8)
+	var rows:= VBoxContainer.new()
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rows.add_theme_constant_override("separation", 14)
+	rows.mouse_filter = Control.MOUSE_FILTER_PASS
+	scroll.add_child(rows)
 	var index:= Run.fittings.find(id)
-	for r in party.size():
-		var merc: Merc = party[r]
-		var y:= area_top + r * row_h
+	for merc: Merc in party:
+		var row:= HBoxContainer.new()
+		row.add_theme_constant_override("separation", 14)
+		row.mouse_filter = Control.MOUSE_FILTER_PASS
+		rows.add_child(row)
+		var who:= VBoxContainer.new()
+		who.custom_minimum_size.x = 130
+		who.mouse_filter = Control.MOUSE_FILTER_PASS
+		row.add_child(who)
 		var art:= TextureRect.new()
 		art.texture = load(merc._image_file())
 		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_put(art, 60, y, 90, row_h - 28)
-		var name_label:= OptionsScreen._text(merc.shown_mark_name(), 16, INK)
+		art.custom_minimum_size = Vector2(130, 150)
+		who.add_child(art)
+		var name_label:= OptionsScreen._text(merc.shown_mark_name(), 18, INK)
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_put(name_label, 40, y + row_h - 30, 130, 22)
-		var scroll:= ScrollContainer.new()
-		scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-		_put(scroll, 190, y, view.x - 230, row_h)
-		var line:= HBoxContainer.new()
-		line.add_theme_constant_override("separation", 10)
-		scroll.add_child(line)
+		who.add_child(name_label)
+		var line:= HFlowContainer.new()
+		line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		line.add_theme_constant_override("h_separation", 12)
+		line.add_theme_constant_override("v_separation", 10)
+		line.mouse_filter = Control.MOUSE_FILTER_PASS
+		row.add_child(line)
 		for path in merc.cards.keys():
-			line.add_child(_attach_card(merc, String(path), id, index, ratio))
+			line.add_child(_attach_card(merc, String(path), id, index, ATTACH_RATIO))
 
 
 func _attach_card(merc: Merc, path: String, id: String, index: int, ratio: float) -> Control:
@@ -2198,7 +2221,7 @@ func _attach_card(merc: Merc, path: String, id: String, index: int, ratio: float
 	var w:= CardView.SIZE.x * ratio
 	var h:= CardView.SIZE.y * ratio
 	tile.custom_minimum_size = Vector2(w, h + 20)
-	tile.mouse_filter = Control.MOUSE_FILTER_STOP if ok else Control.MOUSE_FILTER_IGNORE
+	tile.mouse_filter = Control.MOUSE_FILTER_PASS
 	tile.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var face:= CardView.make_small(now, merc.card_tier(), ratio)
 	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2241,16 +2264,28 @@ func _attach_card(merc: Merc, path: String, id: String, index: int, ratio: float
 		note.position = Vector2(0, 24)
 		hint.z_index = 5
 		tile.add_child(hint)
-		hint.position = Vector2(w + 8, h * 0.4)
+		# カードの絵の上に重ねる（横に出すと、隣のカードにかぶる）
+		hint.size = Vector2(w, 54)
+		hint.position = Vector2(0, h * 0.2)
+		hint.draw.connect(func(): hint.draw_rect(Rect2(Vector2.ZERO, hint.size), Color(0, 0, 0, 0.82)))
+		for label: Label in [here, note]:
+			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			label.size.x = w
 		tile.mouse_entered.connect(func():
 			face.modulate = Color(1.15, 1.05, 0.8)
 			hint.visible = true)
 		tile.mouse_exited.connect(func():
 			face.modulate = Color.WHITE
 			hint.visible = false)
+		# 押して離したら選ぶ。指で動かしたとき（スクロール）は選ばない
+		var hold:= { "at": Vector2.INF }
 		tile.gui_input.connect(func(event: InputEvent):
-			if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-				_confirm_fit(merc, path, id))
+			if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+				if event.pressed:
+					hold["at"] = event.global_position
+				elif event.global_position.distance_to(hold["at"]) < 12.0:
+					hold["at"] = Vector2.INF
+					_confirm_fit(merc, path, id))
 	return tile
 
 

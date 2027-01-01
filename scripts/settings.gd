@@ -278,7 +278,8 @@ static func _apply_view_inner() -> void:
 	var mode:= Window.CONTENT_SCALE_MODE_VIEWPORT if light_mode else Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	if root.content_scale_mode != mode:
 		root.content_scale_mode = mode
-	OS.low_processor_usage_mode = light_mode
+	# ブラウザ版は、PC でも「何も変わらないときは描き直さない」（1/2。じっとしている画面でも重かった）
+	OS.low_processor_usage_mode = light_mode or OS.has_feature("web") or OS.get_environment("MITR_SAVE_DRAW") != ""
 	Engine.max_fps = 30 if light_mode else 0
 	var ratio: float = SCREEN_SHAPES[clampi(screen_shape, 0, SCREEN_SHAPES.size() - 1)]
 	var stretch:= Window.CONTENT_SCALE_STRETCH_FRACTIONAL

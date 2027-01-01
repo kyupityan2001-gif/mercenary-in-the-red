@@ -239,9 +239,28 @@ func _process(delta: float) -> void:
 			shapes.remove_at(i)
 	if not finale_state.is_empty():
 		_tick_finale(delta)
-	queue_redraw()
-	if is_instance_valid(back):
-		back.queue_redraw()
+	# 動く物があるあいだだけ描き直す（ずっと描き直すと重い。1/2）。最後の1回は、消えた跡を消すため
+	var busy:= not shapes.is_empty() or not finale_state.is_empty()
+	if busy or was_busy:
+		queue_redraw()
+		if is_instance_valid(back):
+			back.queue_redraw()
+	was_busy = busy
+
+
+var was_busy:= false
+const AURA_SHOW:= 1.2
+
+
+# ボスの後ろの光：ため始めた・怒った などの変わり目だけ動いて、あとは止まった絵で残す
+func _aura_moves(aura: Control, enemy: Enemy) -> bool:
+	if String(aura.get_meta("motif", "")) == "heart" or float(aura.get_meta("fade", 1.0)) < 1.0:
+		return true
+	var state:= "%s%s" % [enemy.winding() or wound.has(enemy), phased.has(enemy)]
+	if state != String(aura.get_meta("state", "")):
+		aura.set_meta("state", state)
+		aura.set_meta("until", time + AURA_SHOW)
+	return time < float(aura.get_meta("until", 0.0))
 
 
 
@@ -276,7 +295,8 @@ func _tick_auras() -> void:
 				aura.queue_free()
 				auras.erase(enemy)
 				continue
-		aura.queue_redraw()
+		if _aura_moves(aura, enemy):
+			aura.queue_redraw()
 
 
 

@@ -7,6 +7,7 @@ extends Control
 # - buff：自分や仲間を強くしようとしている（金色の山形が立ちのぼる）
 # - call：仲間を呼ぼうとしている（頭から輪が広がる）
 # - curse：弱らせる術だけを掛けようとしている（紫のもやが渦を巻く）
+# ずっと動かすと、画面全体を描き直し続けて重い（1/2）。出た瞬間だけ SHOW 秒動いて、あとは止まった絵で残す。
 # 予告の印から決めるので、予告が隠れる場面では何も出ない。「カードの演出」を切ると出ない。
 
 const HEAL_ICONS:= ["intent_heal", "intent_tend", "intent_lick"]
@@ -15,10 +16,12 @@ const COLORS:= {
 	"buff": Color(1.0, 0.82, 0.3), "call": Color(1.0, 0.9, 0.6), "curse": Color(0.72, 0.4, 1.0),
 }
 const FRAME:= 1.0 / 30.0
+const SHOW:= 1.0
 
 var kind:= ""
 var time:= 0.0
 var wait:= 0.0
+var left:= 0.0
 var power:= 1.0
 var back: Control
 
@@ -80,6 +83,8 @@ func show_kind(next: String, strong: float = 1.0) -> void:
 	kind = next
 	visible = kind != ""
 	back.visible = visible
+	left = SHOW
+	wait = 0.0
 	set_process(visible)
 	queue_redraw()
 	back.queue_redraw()
@@ -91,6 +96,11 @@ func show_kind(next: String, strong: float = 1.0) -> void:
 
 func _process(delta: float) -> void:
 	time += delta
+	left -= delta
+	if left <= 0.0:
+		set_process(false)
+		_rest()
+		return
 	wait -= delta
 	if wait > 0.0:
 		return
@@ -101,6 +111,15 @@ func _process(delta: float) -> void:
 		var beat:= 0.5 + 0.5 * sin(time * (5.0 if kind == "charge" else 11.0))
 		var warm:= Color(1.0 + 0.35 * beat, 1.0 + 0.12 * beat, 1.0 - 0.15 * beat) if kind == "charge" else Color(1.0 + 0.5 * beat, 1.0 - 0.12 * beat, 1.0 - 0.18 * beat)
 		body.self_modulate = Color(warm, body.self_modulate.a)
+	queue_redraw()
+	back.queue_redraw()
+
+
+# 動き終わり：体の色だけを、ためは橙・放つ直前は赤に残す。線は少し薄くして、体や数字のじゃまをしない
+func _rest() -> void:
+	var body:= get_parent() as CanvasItem
+	if body != null and kind in ["charge", "unleash"]:
+		body.self_modulate = Color(Color(1.2, 1.06, 0.92) if kind == "charge" else Color(1.35, 0.92, 0.88), body.self_modulate.a)
 	queue_redraw()
 	back.queue_redraw()
 
@@ -117,8 +136,8 @@ func _draw_back() -> void:
 	var middle:= Vector2(s.x * 0.5, s.y * 0.55)
 	var reach:= minf(s.x, s.y)
 	var beat:= 0.5 + 0.5 * sin(time * (5.0 if kind != "unleash" else 11.0))
-	for k in 5:
-		back.draw_circle(middle, reach * (0.66 - 0.09 * k) * (0.94 + 0.1 * beat), _color((0.05 + 0.035 * beat) * power))
+	for k in 3:
+		back.draw_circle(middle, reach * (0.64 - 0.14 * k) * (0.94 + 0.1 * beat), _color((0.05 + 0.035 * beat) * power))
 	if kind in ["charge", "unleash"]:
 		var tongues:= 9 if kind == "charge" else 13
 		for k in tongues:

@@ -348,6 +348,8 @@ func _tick_dust(delta: float) -> void:
 			var tween:= far.create_tween()
 			tween.tween_property(far, "position:y", -5.0, 0.8).set_trans(Tween.TRANS_SINE)
 			tween.tween_property(far, "position:y", 0.0, 1.4).set_trans(Tween.TRANS_SINE)
+	if puffs.is_empty():
+		return
 	for puff in puffs:
 		puff["age"] += delta
 	puffs = puffs.filter(func(puff): return puff["age"] < 2.2)

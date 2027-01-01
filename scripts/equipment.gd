@@ -1021,19 +1021,26 @@ static func _short_line(id: String, line: String) -> String:
 # 鎧の説明（短く）：格・「中の鎧は、〜の系統だけ」を消し、装甲を先頭に。デメリットは同じ行に、色で（UI.bad）
 static func describe_armor(id: String) -> String:
 	var parts: PackedStringArray = []
-	var drop: String = weight_block_text(id) if weight(id) != "" and weight(id) != LIGHT else "~"
-	for line in effects(id, false):
-		if line == L.t("item.fx.weight", { "w": weight_name(id), "who": weight_block_text(id) }) or line == drop:
-			continue
-		if line == L.t("item.fx.armor", { "n": ITEMS[id].get("armor", 0) }):
-			line = L.t("item.short2.armor", { "n": ITEMS[id].get("armor", 0) })
-		parts.append(_short_line(id, line))
+	if ITEMS[id].has("armor"):
+		parts.append(L.t("item.short2.armor", { "n": ITEMS[id]["armor"] }))
+	parts.append_array(armor_notes(id))
 	var text: String = L.t("item.sep.list").join(parts)
-	if ITEMS[id].has("drawback"):
-		text += L.t("item.sep.list") + UI.bad(L.t("item.short2.drawback", { "text": L.t(ITEMS[id]["drawback"]) }))
 	if weight(id) != "" and weight(id) != LIGHT and not party_can_wear(id):
 		text += "\n" + weight_block_text(id)
 	return text
+
+
+# 鎧の、装甲の数のほかの説明（効果とデメリット）
+static func armor_notes(id: String) -> PackedStringArray:
+	var parts: PackedStringArray = []
+	var drop: String = weight_block_text(id) if weight(id) != "" and weight(id) != LIGHT else "~"
+	for line in effects(id, false):
+		if line == L.t("item.fx.weight", { "w": weight_name(id), "who": weight_block_text(id) }) or line == drop or line == L.t("item.fx.armor", { "n": ITEMS[id].get("armor", 0) }):
+			continue
+		parts.append(_short_line(id, line))
+	if ITEMS[id].has("drawback"):
+		parts.append(UI.bad(L.t("item.short2.drawback", { "text": L.t(ITEMS[id]["drawback"]) })))
+	return parts
 
 
 # 武器の説明（短く）：先頭に「【斧】 ダメージ ＋1」。格・得意・系統だけが持てる・（★で伸びる）は出さない

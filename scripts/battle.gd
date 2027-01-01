@@ -8339,7 +8339,8 @@ func _style_end_turn() -> void:
 		end_turn_tween.kill()
 	end_turn_button.modulate = Color.WHITE
 	if end_turn_ready and Effects.enabled:
-		end_turn_tween = end_turn_button.create_tween().set_loops()
+		# 3回だけ光って、あとは明るい色のまま（ずっと動かすと、画面を描き直し続けて重い）
+		end_turn_tween = end_turn_button.create_tween().set_loops(3)
 		end_turn_tween.tween_property(end_turn_button, "modulate", Color(1.25, 1.2, 1.05), 0.6)
 		end_turn_tween.tween_property(end_turn_button, "modulate", Color.WHITE, 0.6)
 
@@ -32949,7 +32950,7 @@ func _draw_hand_heat() -> void:
 	hand_heat.visible = n >= MAX_HAND - 2
 	if n >= MAX_HAND:
 		if hand_heat_tween == null or not hand_heat_tween.is_valid():
-			hand_heat_tween = hand_heat.create_tween().set_loops()
+			hand_heat_tween = hand_heat.create_tween().set_loops(3)
 			hand_heat_tween.tween_property(hand_heat, "modulate:a", 0.35, 0.55).set_trans(Tween.TRANS_SINE)
 			hand_heat_tween.tween_property(hand_heat, "modulate:a", 1.0, 0.55).set_trans(Tween.TRANS_SINE)
 	elif hand_heat_tween != null and hand_heat_tween.is_valid():

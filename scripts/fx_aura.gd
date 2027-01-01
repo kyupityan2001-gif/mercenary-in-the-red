@@ -13,6 +13,10 @@ var is_hidden:= false
 var rage:= false
 var focus:= 0
 var time:= 0.0
+# ずっと動かすと重いので、変わった瞬間だけ動いて、あとは止まった絵で残す（1/2）
+const SHOW:= 1.0
+var left:= 0.0
+var shown:= ""
 
 var base_alpha:= 1.0
 
@@ -39,7 +43,11 @@ func update_from(combatant: Combatant, body: CanvasItem, dead: bool) -> void:
 		body.self_modulate.a = base_alpha
 	var active:= is_hidden or rage or focus > 0
 	visible = active
-	set_process(active)
+	var now_shown:= "%s%s%d" % [is_hidden, rage, focus]
+	if active and now_shown != shown:
+		left = SHOW
+	shown = now_shown
+	set_process(active and left > 0.0)
 	queue_redraw()
 
 
@@ -49,6 +57,9 @@ func is_active() -> bool:
 
 func _process(delta: float) -> void:
 	time += delta
+	left -= delta
+	if left <= 0.0:
+		set_process(false)
 	queue_redraw()
 
 
