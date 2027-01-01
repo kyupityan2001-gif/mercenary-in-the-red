@@ -127,7 +127,7 @@ func _build_lounge() -> void:
 	# サーバーとつながっているか（右上）
 	var net_mark:= UI2.label(L.t("ui2.net.checking"), 13, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT)
 	net_mark.name = "NetStatus"
-	UI2.add(stage, net_mark, 770, 30, 196, 24)
+	UI2.add(stage, net_mark, 226, 30, 264, 24)
 	_show_net_status.call_deferred(net_mark)
 	# 右上は歯車の場所
 	_rules_button(980, 24, 196)
@@ -219,7 +219,7 @@ func _origin_line(face: Control, team_view: Dictionary) -> void:
 	if badge != null:
 		badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(badge)
-	UI2.add(face, row, 10, 59, 280, 22)
+	UI2.add(face, row, 10, 65, 280, 22)
 
 
 # 右の列：選んだ団の顔ぶれ、備品の空き（3つ）、共有コード
@@ -227,9 +227,9 @@ func _mine_column(team_view: Dictionary) -> void:
 	var face:= _right_column(L.t("ui2.lounge.share_head"))
 	if team_view.is_empty():
 		return
-	UI2.add(face, UI2.label(team_view["name"], 22, UI2.CREAM, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 30, 300, 32)
+	UI2.add(face, UI2.label(team_view["name"], 22, UI2.CREAM, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 37, 300, 30)
 	_origin_line(face, team_view)
-	var y:= _member_rows(face, team_view, 88, false)
+	var y:= _member_rows(face, team_view, 91, false)
 	var relic_max:= int(BetData.cfg("relic_max", 3))
 	var relics: Array = Array(team_view.get("relics", [])).filter(func(id): return BetData.is_match_supply(String(id)))
 	mine_relics = mine_relics.filter(func(id): return id in relics)
@@ -444,7 +444,11 @@ func _member_rows(face: Panel, team_view: Dictionary, top: float, hp_bar: bool, 
 		UI2.add(row, UI2.merc_face(merc, size), 4, 3, size, size)
 		var name_label:= UI2.label(MercTypes.shown_name(merc.display_name), 16, UI2.CREAM)
 		UI2.add(row, name_label, size + 12, 2, 120, 22)
-		var job:= UI2.label(merc.job_name if hp_bar else "%s・HP %d" % [merc.job_name, merc.max_hp], 12, UI2.CREAM_DIM)
+		# 骸骨は「農民兵」などの元の職でなく、骸骨として書く（記録の画面と同じ）
+		var job_text:= RunEnd.kin_job_of(merc)
+		if job_text == "":
+			job_text = merc.job_name
+		var job:= UI2.label(job_text if hp_bar else "%s・HP %d" % [job_text, merc.max_hp], 13, UI2.CREAM_DIM)
 		UI2.add(row, job, size + 12 + (name_label.get_minimum_size().x + 8 if hp_bar else 0), 4 if hp_bar else 24, 140, 18 if hp_bar else 18)
 		var stars:= UI2.label(_stars(merc.tier), 14, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT)
 		UI2.add(row, stars, 180, 2, 92, 20)
@@ -833,7 +837,7 @@ func _banner(board: Panel, team_view: Dictionary, x: float, y: float, for_page: 
 func _party_band() -> void:
 	var band:= _bottom_band()
 	var fee:= int(BetData.cfg("entry_fee", 100))
-	var cols:= [[L.t("ui2.bet.fee"), fee], [L.t("ui2.origin.gold"), BetData.wallet()],
+	var cols:= [[L.t("ui2.bet.fee"), fee], [L.t("ui2.bet.wallet"), BetData.wallet()],
 		[L.t("ui2.bet.my_best"), int(BetData.data.get("best", 0))]]
 	for i in cols.size():
 		var x:= 18.0 + i * 160.0
@@ -856,9 +860,9 @@ func _party_column() -> void:
 	var team_view:= BetData.team(chosen_team) if chosen_team != "" else {}
 	if team_view.is_empty():
 		return
-	UI2.add(face, UI2.label(team_view["name"], 22, UI2.CREAM, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 30, 300, 32)
+	UI2.add(face, UI2.label(team_view["name"], 22, UI2.CREAM, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 37, 300, 30)
 	_origin_line(face, team_view)
-	var y:= _member_rows(face, team_view, 88, false)
+	var y:= _member_rows(face, team_view, 91, false)
 	var relic_max:= int(BetData.cfg("relic_max", 3))
 	var relics: Array = team_view["relics"]
 	# はじめてこの団を選んだときだけ、先頭から3つを入れておく（全部外しても入れ直さない）
@@ -894,9 +898,12 @@ func _relic_slots(face: Panel, picked: Array, y: float) -> float:
 			slot.set_meta(UI.TIP_INSTANT, true)
 			slot.tooltip_text = Relics.text_of(String(picked[i]))
 			_relic_dot(slot, String(picked[i]), 6, 6, 11)
-			var tag:= UI2.label(_relic_name(String(picked[i])), 11, UI2.CREAM)
-			tag.clip_text = true
-			UI2.add(slot, tag, 36, 10, 50, 20)
+			# 名前は切らずに2行まで折り返す
+			var tag:= UI2.wrap_label(_relic_name(String(picked[i])), 11, UI2.CREAM, 48)
+			tag.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY if L.lang == L.SOURCE else TextServer.AUTOWRAP_WORD_SMART
+			tag.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			tag.add_theme_constant_override("line_spacing", -2)
+			UI2.add(slot, tag, 39, 1, 48, 38)
 		else:
 			UI2.add(slot, UI2.label(L.t("ui2.lounge.empty_slot"), 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 10, 88, 20)
 	return y + 48
@@ -1675,9 +1682,9 @@ func _own_column(title: String, highlight: Array) -> Panel:
 	var team_view:= _current_team()
 	if team_view.is_empty():
 		return face
-	UI2.add(face, UI2.label(team_view["name"], 22, UI2.CREAM, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 30, 300, 32)
-	UI2.add(face, UI2.label("%s　%s" % [L.t("ui2.bet.origin_of", { "name": Origins.origin_name(team_view["origin"]) }), "%s %d" % [L.t("ui2.origin.hardship"), team_view["difficulty"]]], 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 62, 300, 18)
-	var y:= _member_rows(face, team_view, 88, true, highlight)
+	UI2.add(face, UI2.label(team_view["name"], 22, UI2.CREAM, HORIZONTAL_ALIGNMENT_CENTER, true), 0, 37, 300, 30)
+	UI2.add(face, UI2.label("%s　%s" % [L.t("ui2.bet.origin_of", { "name": Origins.origin_name(team_view["origin"]) }), "%s %d" % [L.t("ui2.origin.hardship"), team_view["difficulty"]]], 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER), 0, 67, 300, 18)
+	var y:= _member_rows(face, team_view, 91, true, highlight)
 	UI2.add(face, UI2.label(L.t("ui2.bet.relics"), 15, UI2.GOLD_TEXT), 10, y, 200, 22)
 	# 自分の団の詳しい中身（装備・札・仕込み）
 	var look:= UI2.button(L.t("ui2.bet.detail"), "gold", 13)

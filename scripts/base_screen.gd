@@ -1,5 +1,8 @@
 extends Control
 
+# 来た所へ戻る（酒場の「砦へ」から来たら酒場、スタート画面から来たらスタート画面）
+static var back_scene:= "res://title.tscn"
+
 
 
 
@@ -84,7 +87,7 @@ func _build_ui() -> void:
 	head_box.add_child(band)
 
 
-	var back:= UI.make_button(L.t("base.to_title"), hover_sound)
+	var back:= UI.make_button(L.t("base.to_tavern") if back_scene == UI2.TAVERN_SCENE else L.t("base.to_title"), hover_sound)
 	back.name = "BaseBack"
 	back.custom_minimum_size = Vector2(220, UI.PRESS_MIN)
 	back.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -154,7 +157,7 @@ func open_hearth() -> void:
 func go_title() -> void:
 
 	CodexScreen.forget_pictures()
-	SceneSwap.go(get_tree(), UI.TITLE_SCENE)
+	SceneSwap.go(get_tree(), back_scene)
 
 
 func _unhandled_input(event: InputEvent) -> void:

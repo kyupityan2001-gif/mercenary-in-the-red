@@ -86,10 +86,22 @@ func _clear(box: Control) -> void:
 
 func _draw_left() -> void:
 	_clear(left_box)
+	rank_box.visible = phase != "offline"
 	if phase in ["loading", "offline"]:
 		var word:= UI2.label(L.t("daily.loading" if phase == "loading" else "daily.offline"), 20, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER)
 		word.name = "DailyState"
-		UI2.add(left_box, word, 0, 240, 600, 40)
+		if phase == "loading":
+			UI2.add(left_box, word, 0, 240, 600, 40)
+			return
+		# つながらないとき：板の真ん中に一言と、もう一度試すボタンだけ
+		UI2.add(left_box, word, 0, 200, 1100, 40)
+		var again:= UI2.button(L.t("daily.retry"), "gold", 20)
+		again.name = "DailyRetry"
+		again.pressed.connect(func():
+			Sfx.play("tab")
+			phase = "loading"
+			_load())
+		UI2.add(left_box, again, 430, 262, 240, 52)
 		return
 	var day_seed:= int(info["seed"])
 	var origin_id: String = String(info.get("origin", Daily.origin_of(day_seed)))
@@ -178,7 +190,7 @@ func _draw_ranking(answer: Dictionary) -> void:
 	scroll.add_child(list)
 	var rows: Array = answer.get("rows", [])
 	if rows.is_empty():
-		var none:= UI2.label("—" if not answer.is_empty() else "…", 20, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER)
+		var none:= UI2.label(L.t("ui2.bet.res_none") if not answer.is_empty() else "…", 20, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER)
 		none.custom_minimum_size = Vector2(456, 80)
 		list.add_child(none)
 		return

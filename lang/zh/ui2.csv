@@ -636,3 +636,5 @@ name.title,团长的名字
 name.ok,确定
 name.chief,团长 {name}　✎
 daily.score.time,提前归来
+daily.retry,重新连接
+ui2.bet.wallet,酒馆的钱

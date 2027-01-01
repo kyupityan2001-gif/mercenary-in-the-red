@@ -253,8 +253,8 @@ static func _list_row(entry: Dictionary, width: float, show: Callable) -> Contro
 	var money:= Icons.number("gold", L.t("camp.purse"), str(price), "", 18, 18, price_color)
 	money.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	money.alignment = BoxContainer.ALIGNMENT_END
-	money.position = Vector2(width - price_w - 6, 12)
-	money.size = Vector2(price_w, 26)
+	money.position = Vector2(width - price_w - 6, 0)
+	money.size = Vector2(price_w, row_h - 4)
 	line.add_child(money)
 	if not entry["can"]:
 		art.modulate = Color(0.6, 0.6, 0.6)

@@ -636,3 +636,5 @@ name.title,단장의 이름
 name.ok,정하기
 name.chief,단장 {name}　✎
 daily.score.time,빠른 귀환
+daily.retry,다시 연결하기
+ui2.bet.wallet,주점 돈

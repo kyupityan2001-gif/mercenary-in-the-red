@@ -3,6 +3,7 @@ ui.title.base,용병단 거점
 base.title,용병단 거점
 base.band,{word} 용병단　·　거점: {stage}
 base.to_title,타이틀로 돌아가기
+base.to_tavern,주점으로 돌아가기
 base.back_to_base,거점으로 돌아가기
 base.close,닫기
 base.to_codex,도감에서 보기

@@ -3,6 +3,7 @@ ui.title.base,傭兵団の拠点,Company Stronghold
 base.title,傭兵団の拠点,Company Stronghold
 base.band,"{word} 団　・　拠点: {stage}",{word} Company  ·  Stronghold: {stage}
 base.to_title,タイトルへ戻る,Back to Title
+base.to_tavern,酒場へ戻る,Back to the Tavern
 base.back_to_base,拠点へ戻る,Back to Stronghold
 base.close,閉じる,Close
 base.to_codex,図鑑で見る,View in Codex

@@ -5017,12 +5017,73 @@ func _show_calamity_page(page_id: String) -> void:
 		calamity_edict_label.remove_theme_color_override("font_color")
 	if page_id == "story":
 		calamity_edict_label.text = calamity.get("story", calamity["edict"])
+	_dress_edict(page_id == "story")
 	if page_id == "provisions" and not Run.provisions[0].has("drop"):
 		calamity_heading.text = L.t("camp.provisions.title")
 
 	provision_box.size_flags_vertical = Control.SIZE_EXPAND_FILL if page_id == "provisions" else Control.SIZE_FILL
 	provision_box.alignment = BoxContainer.ALIGNMENT_CENTER
 
+
+
+# 領主の触れ：災いの地の絵の上に、羊皮紙のお触れを1枚
+const EDICT_PAPER:= Vector2(1040, 360)
+
+func _dress_edict(on: bool) -> void:
+	var art: Control = calamity_overlay.get_node_or_null("EdictArt")
+	if art != null:
+		calamity_overlay.remove_child(art)
+		art.queue_free()
+	var root: VBoxContainer = calamity_heading.get_parent()
+	root.add_theme_constant_override("separation", 16 if on else 5)
+	calamity_edict_label.custom_minimum_size.x = EDICT_PAPER.x - 110 if on else 1100.0
+	calamity_edict_label.size_flags_horizontal = Control.SIZE_SHRINK_CENTER if on else Control.SIZE_FILL
+	if not on:
+		calamity_heading.add_theme_color_override("font_color", SUB_COLOR)
+		calamity_heading.remove_theme_color_override("font_shadow_color")
+		calamity_name_label.remove_theme_color_override("font_color")
+		calamity_name_label.add_theme_font_size_override("font_size", UI.fs(30))
+		return
+	art = Control.new()
+	art.name = "EdictArt"
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	calamity_overlay.add_child(art)
+	calamity_overlay.move_child(art, 0)
+	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var place: String = "res://images/backgrounds/bg_boss_%s_3.png" % Run.calamity
+	if not ResourceLoader.exists(place):
+		place = "res://images/backgrounds/bg_interior.png"
+	var back:= TextureRect.new()
+	back.texture = load(place)
+	back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	back.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	back.modulate = Color(0.55, 0.52, 0.5)
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	art.add_child(back)
+	back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var paper:= Control.new()
+	paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	art.add_child(paper)
+	paper.set_anchors_preset(Control.PRESET_CENTER)
+	paper.offset_left = -EDICT_PAPER.x / 2
+	paper.offset_right = EDICT_PAPER.x / 2
+	paper.offset_top = -EDICT_PAPER.y / 2
+	paper.offset_bottom = EDICT_PAPER.y / 2
+	paper.draw.connect(func():
+		var whole:= Rect2(Vector2.ZERO, EDICT_PAPER)
+		paper.draw_rect(Rect2(Vector2(8, 10), EDICT_PAPER), Color(0, 0, 0, 0.45))
+		paper.draw_rect(whole, Color("#e9dcc0"))
+		paper.draw_rect(whole, Color("#2a1a12"), false, 4.0)
+		paper.draw_rect(whole.grow(-14), Color("#8a6a3a"), false, 2.0)
+		for x in [0.0, EDICT_PAPER.x]:
+			for y in [0.0, EDICT_PAPER.y]:
+				paper.draw_circle(Vector2(absf(x - 24), absf(y - 24)), 5.0, Color("#8a6a3a")))
+	calamity_heading.add_theme_color_override("font_color", Color("#6a4a1e"))
+	calamity_heading.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
+	calamity_name_label.add_theme_color_override("font_color", Color("#3a2a1e"))
+	calamity_name_label.add_theme_font_size_override("font_size", UI.fs(42))
+	UI.use_title_font(calamity_name_label)
+	calamity_edict_label.add_theme_color_override("font_color", Color("#3a2a1e"))
 
 
 func _edict_next() -> void:
@@ -7409,7 +7470,8 @@ func _restyle_choice(step: String, row: HBoxContainer, purpose: Label, step_head
 		technique_overlay.add_child(tent)
 		technique_overlay.move_child(tent, 0)
 	if tent != null:
-		tent.visible = step == Paths.PATH
+		# 道・必殺技・カードのどの段でも、同じ天幕の中で選ぶ
+		tent.visible = true
 	if step == Paths.CARD:
 		# 「これを加える」を4つとも同じ高さに：ボタンの上に伸びるすき間を入れる
 		for panel in row.get_children():
@@ -7419,9 +7481,9 @@ func _restyle_choice(step: String, row: HBoxContainer, purpose: Label, step_head
 				spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 				column.add_child(spacer)
 				column.move_child(spacer, column.get_child_count() - 2)
+	_promo_header(purpose, step_head, note, current, total, step, title)
 	if step != Paths.PATH:
 		return
-	_promo_header(purpose, step_head, note, current, total)
 	var panels: Array = row.get_children()
 	for k in panels.size():
 		var panel: PanelContainer = panels[k]
@@ -7478,7 +7540,7 @@ func _promo_button_style(state: String) -> StyleBoxFlat:
 
 
 # 昇進の頭：金色に光る「昇進！」、その下に「名前　前の職★ → 新しい職★★　1/2」、もう1行の説明
-func _promo_header(purpose: Label, step_head: Label, note: Label, current: int, total: int) -> void:
+func _promo_header(purpose: Label, step_head: Label, note: Label, current: int, total: int, step: String, title: String) -> void:
 	var merc: Merc = choice_merc
 	if merc == null or promoting != merc:
 		return
@@ -7549,7 +7611,8 @@ func _promo_header(purpose: Label, step_head: Label, note: Label, current: int, 
 			gap.custom_minimum_size.x = 8
 			line.add_child(gap)
 		line.add_child(piece)
-	var sub:= UI.make_label(L.t("camp.promote.base_change"), 17)
+	# 道のときは何が変わるか、必殺技・カードのときは何を選ぶか
+	var sub:= UI.make_label(L.t("camp.promote.base_change") if step == Paths.PATH else title, 17)
 	sub.add_theme_color_override("font_color", Color(0.85, 0.72, 0.45))
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	head.add_child(sub)

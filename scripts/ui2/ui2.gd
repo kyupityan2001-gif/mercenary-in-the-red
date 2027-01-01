@@ -37,7 +37,8 @@ static func label(text: String, size: int = 16, color: Color = CREAM, align: int
 	node.text = text
 	node.horizontal_alignment = align
 	node.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	node.add_theme_font_size_override("font_size", size)
+	# 札や帯の字を 12 のような小さい字にしない（いちばん小さくても 14）
+	node.add_theme_font_size_override("font_size", maxi(size, 14))
 	node.add_theme_color_override("font_color", color)
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if title:
@@ -257,13 +258,13 @@ const TOP_BACK_POS:= Vector2(120, 10)
 
 
 static func top_back(parent: Node, text: String, action: Callable) -> Button:
-	var back:= button(text, "ghost", 13)
+	var back:= button(text, "ghost", 17)
 	back.name = "TopBack"
-	back.custom_minimum_size = Vector2(0, 34)
+	back.custom_minimum_size = Vector2(0, 42)
 	back.pressed.connect(func():
 		Sfx.play("tab")
 		action.call())
-	add(parent, back, TOP_BACK_POS.x, TOP_BACK_POS.y, 0, 34)
+	add(parent, back, TOP_BACK_POS.x, TOP_BACK_POS.y, 0, 42)
 	back.z_index = 5
 	(func(): if is_instance_valid(back): back.move_to_front()).call_deferred()
 	return back

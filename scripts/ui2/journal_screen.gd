@@ -99,9 +99,14 @@ func _fit_book_under_header() -> void:
 
 # ---------------------------------------------------------------- 左のページ
 
+# 挿絵は 640×240。枠も同じ形にして、空いたぶんは選択肢に回す
 const FRAME_H:= 250.0
-const LEDGER_Y:= 420.0
-const PAGE_H:= 300.0
+const FRAME_ART_H:= 184.0
+const LEDGER_LOW:= 420.0
+const PAGE_TOP:= 108.0
+
+var ledger_y:= LEDGER_LOW
+var ledger_head: Label
 
 func _left_page() -> void:
 	var day:= WorldMap.story_day() if not Run.map.is_empty() else 1
@@ -112,7 +117,8 @@ func _left_page() -> void:
 	frame.name = "Sketch"
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frame.add_theme_stylebox_override("panel", UI2.box_style(Color(1, 1, 1, 0.0), PAPER_INK, 2, 0, 0))
-	UI2.add(self, frame, 112, 140, 470, FRAME_H)
+	var frame_h:= FRAME_H
+	UI2.add(self, frame, 112, 140, 470, frame_h)
 	var id: String = context["id"]
 	if SKETCHES.has(id):
 		var sketch:= UI2.picture(ART + SKETCHES[id], TextureRect.STRETCH_KEEP_ASPECT_COVERED)
@@ -132,7 +138,11 @@ func _left_page() -> void:
 		if art_path != "":
 			var art:= UI2.picture(art_path, TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
 			art.name = "EventArt"
-			UI2.add(frame, art, 6, 6, 458, FRAME_H - 12)
+			frame_h = FRAME_ART_H
+			frame.custom_minimum_size.y = frame_h
+			frame.size.y = frame_h
+			ledger_y = 140.0 + frame_h + 34.0
+			UI2.add(frame, art, 6, 6, 458, frame_h - 12)
 		# 敵の顔ぶれ（待ち伏せ・一騎打ち）は、挿絵の枠の中に出す
 		if foes:
 			var view: Control = Icons.contract_view(context["ambush"], 76, true) if context.has("ambush") else Icons.enemy_tile(context["foe"], true, false, false, "", 120)
@@ -152,7 +162,7 @@ func _left_page() -> void:
 	if caption != caption_key and caption != "":
 		var caption_label:= _ink(caption, 15, PAPER_DIM, true)
 		caption_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		UI2.add(frame, caption_label, 0, FRAME_H - 26, 470, 24)
+		UI2.add(frame, caption_label, 0, frame_h - 26, 470, 24)
 	var page:= day * 2 + 8
 	UI2.add(self, _ink(_kanji(page), 14, PAPER_DIM, true), 112, 648, 80, 24)
 	var right_no:= _ink(_kanji(page + 1), 14, PAPER_DIM, true)
@@ -182,7 +192,7 @@ func _right_page() -> void:
 	page_scroll = ScrollContainer.new()
 	page_scroll.name = "RightPage"
 	page_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	UI2.add(self, page_scroll, 690, 108, 476, PAGE_H)
+	UI2.add(self, page_scroll, 690, PAGE_TOP, 476, LEDGER_LOW - 12.0 - PAGE_TOP)
 	var column:= VBoxContainer.new()
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_theme_constant_override("separation", 6)
@@ -208,13 +218,13 @@ func _right_page() -> void:
 	column.add_child(text_label)
 
 	# 選択肢と報酬は、見開きの下の段に左右2列で書く（左のページ→右のページの順）
-	var head:= _ink(L.t("ui2.journal.what"), 14, PAPER_DIM, true)
-	head.name = "LedgerHead"
-	UI2.add(self, head, 112, LEDGER_Y - 24, 300, 22)
+	ledger_head = _ink(L.t("ui2.journal.what"), 16, PAPER_DIM, true)
+	ledger_head.name = "LedgerHead"
+	UI2.add(self, ledger_head, 112, ledger_y - 26, 300, 24)
 	ledger_scroll = ScrollContainer.new()
 	ledger_scroll.name = "LedgerScroll"
 	ledger_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	UI2.add(self, ledger_scroll, 112, LEDGER_Y, 1060, 644 - LEDGER_Y)
+	UI2.add(self, ledger_scroll, 112, ledger_y, 1060, 644 - ledger_y)
 	rows_box = HBoxContainer.new()
 	rows_box.name = "Ledger"
 	rows_box.add_theme_constant_override("separation", 108)
@@ -327,7 +337,10 @@ func _fit_page() -> void:
 	for step in 12:
 		await get_tree().process_frame
 		await get_tree().process_frame
-		if not is_instance_valid(main_box) or main_box.get_combined_minimum_size().y <= page_scroll.size.y:
+		if not is_instance_valid(main_box) or decided:
+			return
+		if main_box.get_combined_minimum_size().y <= page_scroll.size.y:
+			_raise_ledger()
 			return
 		var text_size: int = text_label.get_theme_font_size("font_size")
 		var title_size: int = title_label.get_theme_font_size("font_size")
@@ -340,6 +353,15 @@ func _fit_page() -> void:
 		else:
 			page_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 			return
+
+
+# 選択肢の段を、本文のすぐ下まで上げる（絵の下より上へは行かない）
+func _raise_ledger() -> void:
+	var y: float = clampf(PAGE_TOP + main_box.get_combined_minimum_size().y + 18.0, ledger_y, LEDGER_LOW)
+	page_scroll.size.y = y - 10.0 - PAGE_TOP
+	ledger_scroll.position.y = y
+	ledger_scroll.size.y = 644 - y
+	ledger_head.position.y = y - 26.0
 
 
 func _fit_result() -> void:
@@ -393,13 +415,12 @@ func _ledger_row(choice: Dictionary, index: int, number: int) -> Control:
 	box.add_theme_constant_override("separation", 2)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(box)
-	var name_label:= _ink("%d. %s" % [number, Events.choice_name(choice, context)], 19, PAPER_INK, true)
-	name_label.clip_text = true
-	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var name_label:= _ink("%d. %s" % [number, Events.choice_name(choice, context)], 20, PAPER_INK, true)
+	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	name_label.custom_minimum_size = Vector2(440, 28)
 	box.add_child(name_label)
 	for line in lines:
-		var rich:= IconText.label(String(line[0]), 14, line[1], 430, true)
+		var rich:= IconText.label(String(line[0]), 16, line[1], 430, true)
 		# 文の上では、アイコンにカーソルを合わせると説明が出る（押せば、この選択肢を選ぶ）
 		rich.mouse_filter = Control.MOUSE_FILTER_STOP
 		rich.tooltip_text = ""
@@ -611,9 +632,6 @@ func _turn_page() -> void:
 	text_label.hide()
 	rows_box.hide()
 	ledger_scroll.hide()
-	var ledger_head:= get_node_or_null("LedgerHead")
-	if ledger_head == null:
-		ledger_head = find_child("LedgerHead", true, false)
 	if ledger_head != null:
 		ledger_head.hide()
 	page_scroll.size.y = 496

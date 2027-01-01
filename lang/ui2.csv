@@ -636,3 +636,5 @@ name.title,団長の名前,Your Captain's Name
 name.ok,決める,Confirm
 name.chief,団長 {name}　✎,Captain {name}  ✎
 daily.score.time,早帰り,Early return
+daily.retry,もう一度つなぐ,Try again
+ui2.bet.wallet,酒場の金,Tavern Gold

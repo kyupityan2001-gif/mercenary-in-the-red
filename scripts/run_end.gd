@@ -1080,11 +1080,12 @@ static func _make_result(view: Dictionary, info: Dictionary, accent: Color) -> C
 		var card:= VBoxContainer.new()
 		card.custom_minimum_size.x = 140
 		card.add_theme_constant_override("separation", 1)
-		card.add_child(_portrait(String(one.get("type_id", "")), int(one.get("look", 0)), String(one.get("notable", "")), Vector2(96, 112), String(one.get("image", ""))))
-		var name_label:= UI.make_label(_called_of(one), 13)
+		card.add_child(_portrait(String(one.get("type_id", "")), int(one.get("look", 0)), String(one.get("notable", "")), Vector2(84, 92), String(one.get("image", ""))))
+		var name_label:= UI.make_label(_called_of(one), 15)
 		name_label.custom_minimum_size.x = 140
 
-		UI.fit_text(name_label, 13, 11, true)
+		# 長い二つ名は字を縮めて1行に（折り返すと、下の戦闘数が枠の外へ出る）
+		UI.fit_text(name_label, 15, 11)
 		card.add_child(name_label)
 		card.add_child(UI.make_job_line(_job_of(one), int(one.get("tier", 1)), 13))
 		card.add_child(Icons.number("map_fight", L.t("run_end.battles_survived"), str(int(one.get("battles", 0))), "", 14, 13, SUB_COLOR))

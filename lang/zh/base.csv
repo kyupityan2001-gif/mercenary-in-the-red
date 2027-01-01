@@ -3,6 +3,7 @@ ui.title.base,佣兵团据点
 base.title,佣兵团据点
 base.band,{word} 团　・　据点: {stage}
 base.to_title,返回标题
+base.to_tavern,返回酒馆
 base.back_to_base,返回据点
 base.close,关闭
 base.to_codex,在图鉴中查看

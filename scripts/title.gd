@@ -277,6 +277,7 @@ func _on_erase_pressed() -> void:
 
 
 func _on_base_pressed() -> void:
+	load("res://scripts/base_screen.gd").back_scene = UI.TITLE_SCENE
 	SceneSwap.go(get_tree(), UI.BASE_SCENE)
 
 

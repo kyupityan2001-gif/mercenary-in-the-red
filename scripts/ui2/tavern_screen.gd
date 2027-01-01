@@ -221,7 +221,7 @@ func _build_top(stage: Control) -> void:
 # 名前をまだ決めていない人は「団長」だけ（「団長 団長」にしない）
 func _chief_text() -> String:
 	var owner_name:= String(BetData.profile().get("owner", ""))
-	return L.t("name.chief", { "name": "" if owner_name == L.t("name.chief", { "name": "" }).strip_edges().trim_suffix("✎").strip_edges() else owner_name })
+	return L.t("name.chief", { "name": "" if owner_name == L.t("name.chief", { "name": "" }).replace("✎", "").replace("　", "").strip_edges() else owner_name })
 
 
 const CREAM_TITLE:= Color("#f3ead8")
@@ -268,7 +268,9 @@ func _build_menu(stage: Control) -> void:
 		new_mark.name = "UpgradeNew"
 		new_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		UI2.add(upgrade, new_mark, w - 70, 12, 56, 20)
-	_menu_button(stage, "Fort", L.t("ui2.tavern.fort"), x, y + 336, w, 44, false, func(): _first_time("fort", _go.bind(UI.BASE_SCENE)))
+	_menu_button(stage, "Fort", L.t("ui2.tavern.fort"), x, y + 336, w, 44, false, func():
+		load("res://scripts/base_screen.gd").back_scene = UI2.TAVERN_SCENE
+		_first_time("fort", _go.bind(UI.BASE_SCENE)))
 
 
 func _menu_button(stage: Control, button_name: String, text: String, x: float, y: float, w: float, h: float, strong: bool, action: Callable) -> Button:
@@ -287,7 +289,7 @@ func _menu_button(stage: Control, button_name: String, text: String, x: float, y
 	button.flat = false
 	button.focus_mode = Control.FOCUS_NONE
 	button.set_meta(UI.SMALL_OK, "酒場のメニュー（見本の高さ）")
-	button.add_theme_font_size_override("font_size", 18 if strong else 17)
+	button.add_theme_font_size_override("font_size", 20)
 	for state in ["normal", "pressed", "focus", "disabled"]:
 		button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
 	# カーソルが触れている項目は、明るい帯と金の太い枠・金の字で分かるように

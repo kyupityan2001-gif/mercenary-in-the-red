@@ -1370,8 +1370,7 @@ func _opened_row(one: Dictionary) -> Control:
 	cause.name = "OpenedCause"
 	cause.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cause.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	cause.clip_text = true
-	cause.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	cause.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	cause.add_theme_color_override("font_color", SUB_COLOR)
 	cause.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top.add_child(cause)
@@ -1379,8 +1378,8 @@ func _opened_row(one: Dictionary) -> Control:
 	effect.name = "OpenedEffect"
 	effect.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	effect.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	effect.clip_text = true
-	effect.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	# 長い文は「…」で切らずに折り返す
+	effect.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	effect.add_theme_color_override("font_color", Color(0.85, 0.86, 0.9))
 	effect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	words.add_child(effect)
