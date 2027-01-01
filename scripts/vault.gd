@@ -13,6 +13,14 @@ static var generations_enabled:= true
 
 
 static func write(path: String, value, generations: int = 0) -> bool:
+	# ブラウザ版：別のタブで開かれて止まったタブからは書かない。番号を進めて、控えにも残す
+	if WebKeep.stopped:
+		return false
+	WebKeep.stamp(path, value)
+	return put(path, value, generations)
+
+
+static func put(path: String, value, generations: int = 0) -> bool:
 	var temp:= path + ".tmp"
 	var file:= FileAccess.open(temp, FileAccess.WRITE)
 	if file == null:

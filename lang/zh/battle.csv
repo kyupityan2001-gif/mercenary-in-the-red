@@ -1221,5 +1221,7 @@ oldver.web,"这台设备上玩过更新的 {newest}。\n请重新载入页面。
 oldver.quit,关闭游戏
 oldver.reload,重新载入
 oldver.go,仍然用旧版本玩
+othertab.text,游戏已在其他标签页打开，此页已停止。
+othertab.here,在这里玩
 battle.fx.bleed,出血 +{n}
 fx.best_blow,最强一击！{n}

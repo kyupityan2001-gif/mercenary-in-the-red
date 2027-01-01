@@ -75,6 +75,9 @@ func _ready() -> void:
 
 	SaveGame.discard_old()
 	SaveGame.exists()
+	if WebKeep.restored:
+		WebKeep.restored = false
+		Records.recovery_note = L.t("records.load.browser")
 	show_recovery_note()
 
 	show_base_news()

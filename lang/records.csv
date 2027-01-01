@@ -224,6 +224,7 @@ codex.relic_veil,"千年前の物は、まだどこかに眠っている","Thing
 records.load.fresh,"記録が読めず、控えも無かった。新しい記録で始める（読めなかったファイルは、名前を変えて残した）。","Couldn't read the records. There was no backup either, so starting fresh (the unreadable file was kept under another name)."
 records.load.from_backup,"記録が読めなかったので、ひとつ前の控えから戻した（読めなかったファイルは、名前を変えて残した）。","Couldn't read the records, so restored the previous backup (the unreadable file was kept under another name)."
 records.load.missing,"記録のファイルが見つからなかったので、控えから戻した。","The records file was missing, so restored from a backup."
+records.load.browser,"ブラウザの中の記録が消えていたので、控えから戻した。","Your records had been lost in the browser, so they were restored from a backup."
 records.team_member,"{name}（{job}）","{name} ({job})"
 records.serpent_noted,"団の記録に残った: 大地を巻く蛇を鎮めた。","Written into the Company Records: calmed The Coiling Serpent."
 records.fame.map4_squares,"4枚目で進んだマス {count}","Nodes advanced on the 4th Map {count}"

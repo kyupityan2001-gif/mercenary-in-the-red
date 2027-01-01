@@ -18,13 +18,39 @@ const TAILS:= ["", ".bak1", ".bak2", ".bak3"]
 static var allowed:= false
 
 
+var web_wait:= 0.0
+
+
 func _init() -> void:
 	move_once()
+	WebKeep.start()
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+func _ready() -> void:
+	set_process(WebKeep.on)
+
+
+# ブラウザ版だけ：別のタブで開かれていないかを見張り、控えを書く
+func _process(delta: float) -> void:
+	if WebKeep.stopped:
+		return
+	web_wait += delta
+	if web_wait < WebKeep.WAIT:
+		return
+	web_wait = 0.0
+	if not WebKeep.mine():
+		WebKeep.stop_screen(self)
+		return
+	WebKeep.flush()
 
 
 # 前の版のファイルを、新しい名前へ1度だけ写す。写せなかったら、途中の物を消して、前の名前のまま使う（記録を失わないのが先）
 static func move_once() -> bool:
 	if FileAccess.file_exists(MARK):
+		# 写した印はあるのに新しい記録が無い（ブラウザに消された）：前の版の記録が残っていれば、もう一度写す
+		if Vault.fallbacks("user://records2.dat").is_empty():
+			_copy("user://records.dat", "user://records2.dat", [])
 		return true
 	var made: Array = []
 	for old: String in MOVES:

@@ -1221,5 +1221,7 @@ oldver.web,"이 기기에서는 더 새로운 {newest}(으)로 플레이했습�
 oldver.quit,게임 닫기
 oldver.reload,새로 고침
 oldver.go,그래도 이 오래된 버전으로 플레이
+othertab.text,다른 탭에서 열었으므로 이쪽은 멈췄습니다.
+othertab.here,여기서 플레이
 battle.fx.bleed,출혈 +{n}
 fx.best_blow,최대의 일격! {n}

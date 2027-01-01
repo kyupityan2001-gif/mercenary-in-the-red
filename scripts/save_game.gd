@@ -124,6 +124,7 @@ static func erase() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 	Vault.remove_backups(path)
+	WebKeep.gone(path)
 
 
 

@@ -217,6 +217,7 @@ codex.relic_veil,千年前之物，还沉睡在某处
 records.load.fresh,无法读取记录，也没有备份。以新记录开始（无法读取的文件，已改名保留）。
 records.load.from_backup,无法读取记录，已从上一个备份恢复（无法读取的文件，已改名保留）。
 records.load.missing,找不到记录文件，已从备份恢复。
+records.load.browser,浏览器中的记录已丢失，已从备份恢复。
 records.team_member,{name}（{job}）
 records.serpent_noted,载入团的记录: 平息了缠绕大地之蛇。
 records.fame.map4_squares,第4张地图前进的格数 {count}
