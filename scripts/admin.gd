@@ -14,11 +14,12 @@ const TAP_COUNT:= 5
 const TAP_GAP_MS:= 1000
 
 # 通常モードと管理者モードのファイルの置き場所
-const NORMAL_PATHS:= {
-	"save": "user://savegame.dat",
-	"seed": "user://battle_seed.dat",
-	"moves": "user://battle_moves.dat",
-	"records": "user://records.dat",
+# 写せなかったときは、save_home.gd が前の名前に戻す
+static var NORMAL_PATHS:= {
+	"save": "user://savegame2.dat",
+	"seed": "user://battle_seed2.dat",
+	"moves": "user://battle_moves2.dat",
+	"records": "user://records2.dat",
 }
 const ADMIN_PATHS:= {
 	"save": "user://admin_savegame.dat",

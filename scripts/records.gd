@@ -12,7 +12,8 @@ extends RefCounted
 
 
 
-static var path:= "user://records.dat"
+# 1/1 に名前を変えた（古い exe から見えないように。写すのは save_home.gd）
+static var path:= "user://records2.dat"
 
 static var world_override:= -1
 

@@ -13,8 +13,8 @@ extends RefCounted
 #
 # 記録は、途中セーブを書くたびに消える（新しい区切りになる。SaveGame.save が clear を呼ぶ）。
 
-static var path:= "user://battle_seed.dat"
-static var moves_path:= "user://battle_moves.dat"
+static var path:= "user://battle_seed2.dat"
+static var moves_path:= "user://battle_moves2.dat"
 
 static var rng:= RandomNumberGenerator.new()
 

@@ -59,6 +59,9 @@ func _ready() -> void:
 	if not settings_loaded:
 		Settings.load_and_apply()
 		settings_loaded = true
+	# この端末で、もっと新しい版を開いたことがあるなら、警告を出す
+	if preload("res://scripts/save_home.gd").guard(self, func(): get_tree().reload_current_scene()):
+		return
 	# 選んである言葉の字と文章がまだ無ければ（ブラウザ版の韓国語・中国語）、先に読み込む。
 	if not LangPack.try_local(L.lang):
 		_boot_lang_pack()

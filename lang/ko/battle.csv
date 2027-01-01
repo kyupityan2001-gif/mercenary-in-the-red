@@ -1215,3 +1215,9 @@ battle.ui.swap_whose,{name}의 「{why}」
 battle.ui.swap_rogue_word,몸놀림
 battle.msg.swapped_free,{why}(으)로 무료로 자리를 바꿨다.
 battle.ui.swap_free_by,{why}(으)로 무료(턴마다 1번)
+oldver.title,이것은 오래된 버전({now})입니다
+oldver.text,"이 기기에서는 더 새로운 {newest}(으)로 플레이했습니다.\n새로운 쪽을 열어 주세요. 오래된 쪽은 지워도 됩니다(기록은 지워지지 않습니다)."
+oldver.web,"이 기기에서는 더 새로운 {newest}(으)로 플레이했습니다.\n페이지를 새로 고쳐 주세요."
+oldver.quit,게임 닫기
+oldver.reload,새로 고침
+oldver.go,그래도 이 오래된 버전으로 플레이

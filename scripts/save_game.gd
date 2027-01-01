@@ -15,7 +15,7 @@ extends RefCounted
 const Battle:= preload("res://scripts/battle.gd")
 
 
-static var path:= "user://savegame.dat"
+static var path:= "user://savegame2.dat"
 
 static var enabled:= true
 

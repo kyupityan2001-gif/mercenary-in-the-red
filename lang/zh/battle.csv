@@ -1215,3 +1215,9 @@ battle.ui.swap_whose,{name}的「{why}」
 battle.ui.swap_rogue_word,身法
 battle.msg.swapped_free,因{why}，免费换位。
 battle.ui.swap_free_by,因{why}而免费（每回合 1次）
+oldver.title,这是旧版本（{now}）
+oldver.text,"这台设备上玩过更新的 {newest}。\n请打开新版本。旧文件可以删除（记录不会丢失）。"
+oldver.web,"这台设备上玩过更新的 {newest}。\n请重新载入页面。"
+oldver.quit,关闭游戏
+oldver.reload,重新载入
+oldver.go,仍然用旧版本玩
