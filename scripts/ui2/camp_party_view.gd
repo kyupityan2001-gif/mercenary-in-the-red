@@ -127,7 +127,7 @@ func rebuild() -> void:
 		"rest":
 			_build_rest_board(view)
 			_build_depart(view)
-			_build_repair(view)
+			_build_repair(view, true)
 		_:
 			_build_party(view)
 			_build_band(view)
@@ -2529,7 +2529,7 @@ func _band_small_button(text: String, tip: String) -> Button:
 
 # ---------------------------------------------------------------- 装甲を直す
 # 出発の上に「装甲を直す 金N」。減った装甲がある時だけ出す（出発のときの自動の直しとは別に、いつでも押せる）
-func _build_repair(view: Vector2) -> void:
+func _build_repair(view: Vector2, beside: bool = false) -> void:
 	var party: Array = Battle_party()
 	if not party.any(func(merc: Merc) -> bool: return merc.lost_armor() > 0):
 		return
@@ -2559,7 +2559,11 @@ func _build_repair(view: Vector2) -> void:
 	button.text = text
 	button.tooltip_text = L.t("camp.band.repair_tip") + ("" if full else "\n" + L.t("repair.tip.camp_cap", { "n": Repair.CAMP_PERCENT }))
 	button.pressed.connect(func(): camp.repair_all())
-	_put(button, view.x - 320, view.y - 142, 280, 40)
+	# 休息地では、上に「手入れ」の札があるので、出発の左に置く
+	if beside:
+		_put(button, view.x - 560, view.y - 88, 226, 56)
+	else:
+		_put(button, view.x - 320, view.y - 142, 280, 40)
 
 
 # ---------------------------------------------------------------- 荷物（売るだけの素材など）

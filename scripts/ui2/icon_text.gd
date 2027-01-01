@@ -213,7 +213,8 @@ static func label(text: String, size: int, color: Color, width: float, short: bo
 	UI.use_title_font(probe)
 	var font:= probe.get_theme_font("font")
 	probe.free()
-	if font != null:
+	# 英語の題字の字体は全部大文字なので、本文には使わない
+	if font != null and L.lang != "en":
 		rich.add_theme_font_override("normal_font", font)
 		rich.add_theme_font_override("bold_font", font)
 	rich.text = bbcode(text, size, short)

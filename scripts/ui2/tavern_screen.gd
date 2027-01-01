@@ -221,7 +221,7 @@ func _build_top(stage: Control) -> void:
 # 名前をまだ決めていない人は「団長」だけ（「団長 団長」にしない）
 func _chief_text() -> String:
 	var owner_name:= String(BetData.profile().get("owner", ""))
-	return L.t("name.chief", { "name": "" if owner_name == L.t("name.chief", { "name": "" }).replace("✎", "").replace("　", "").strip_edges() else owner_name })
+	return L.t("name.chief", { "name": "" if owner_name in ["団長", "Captain", "단장", "团长"] or owner_name == L.t("name.chief", { "name": "" }).replace("✎", "").replace("　", "").strip_edges() else owner_name })
 
 
 const CREAM_TITLE:= Color("#f3ead8")
@@ -249,7 +249,7 @@ func _build_menu(stage: Control) -> void:
 	campaign.modulate = Color(1, 1, 1, 0.45)
 	var soon_mark:= UI2.label(L.t("ui2.tavern.campaign_soon"), 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT, true)
 	soon_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UI2.add(campaign, soon_mark, w - 90, 12, 76, 20)
+	UI2.add(campaign, soon_mark, w - 134, 12, 120, 20)
 	y += 50
 	_menu_button(stage, "Hire", L.t("ui2.tavern.recruit"), x, y + 96, w, 48, false, func(): _first_time_inside("hire", func(): RecruitUI.open(self, "menu")))
 	var head2:= UI2.label("◆ " + L.t("ui2.tavern.group_rooms"), 14, UI2.GOLD_TEXT)

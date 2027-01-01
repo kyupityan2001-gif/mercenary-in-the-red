@@ -400,6 +400,9 @@ func _process(delta: float) -> void:
 static func calamity_short() -> String:
 	var whole: String = Calamities.calamity_name(Run.calamity)
 	var head: String = whole.get_slice(L.t("camp.calamity_cut"), 0) if whole.contains(L.t("camp.calamity_cut")) else whole
+	# 英語は語順が違うので、切り出さずに短い名前を使う
+	if L.lang == "en":
+		head = { "black_banner": "Black Banner", "green_tide": "Greenskins", "dead_march": "The Dead", "dragon": "Dragon" }.get(Run.calamity, whole)
 	var left:= WorldMap.rows_to_boss()
 	return L.t("camp.calamity_short_next", { "name": head }) if left <= 1 else L.t("camp.calamity_short", { "name": head, "left": left })
 

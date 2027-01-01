@@ -171,6 +171,8 @@ func _left_page() -> void:
 
 
 static func _kanji(n: int) -> String:
+	if L.lang in ["en", "ko"]:
+		return str(n)
 	if n < 10:
 		return KANJI[n]
 	if n < 100:
@@ -181,6 +183,9 @@ static func _kanji(n: int) -> String:
 
 
 func _ink(text: String, size: int, color: Color = PAPER_INK, mincho: bool = false) -> Label:
+	# 英語の題字の字体は全部大文字なので、本文には使わない（題だけ）
+	if L.lang == "en" and size < 24:
+		mincho = false
 	var label:= UI2.label(text, size, color, HORIZONTAL_ALIGNMENT_LEFT, mincho)
 	label.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
 	return label
