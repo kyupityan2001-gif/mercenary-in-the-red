@@ -1029,7 +1029,7 @@ battle.ui.purse,기세를 산다\n{price}·앞으로 {left}
 battle.ui.purse_tip,"적장의 돈주머니\n골드 {price}을(를) 내면 에너지를 1 얻는다(1턴에 {uses}번까지). 살 때마다 값이 {step} 오르고, 다음 전투에서 원래대로 돌아온다. 빌릴 수 있는 한도까지는 소지금이 부족해도 낼 수 있다."
 battle.ui.purse_gold,소지금: {gold}
 battle.ui.saved_energy,비축 {n}
-battle.ui.saved_energy_tip,비축의 모래시계: 이대로 턴을 끝내면 쓰고 남은 에너지 {n}을(를) 다음 턴으로 넘긴다({cap}까지).
+battle.ui.saved_energy_tip,비축의 모래시계: 이대로 턴을 끝내면 쓰고 남은 에너지 {n}을(를) 다음 턴으로 넘긴다.
 battle.ui.hurt_cut_note,비품 「{supply_name}」: 받는 공격 피해 −{percent}%(이 예상에 포함됨)
 popup.ally_crown,왕관
 battle.log.x_push,{enemy}을(를) {n}칸 밀었다

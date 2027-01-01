@@ -1318,14 +1318,14 @@ static func _legacy_opened() -> Array:
 	for level in range(1, mini(fame_level(), FAME_UNLOCKS.size()) + 1):
 		var entry: Dictionary = FAME_UNLOCKS[level - 1]
 		if entry.has("supply") and Supplies.SUPPLIES.has(entry["supply"]):
-			add.call("supply", entry["supply"], Supplies.supply_name(entry["supply"]), L.t(Supplies.SUPPLIES[entry["supply"]]["text"]), L.t("records.head.new_circulation"))
+			add.call("supply", entry["supply"], Supplies.supply_name(entry["supply"]), Supplies.text_of(entry["supply"]), L.t("records.head.new_circulation"))
 		elif entry.has("crown") and Crowns.CROWNS.has(entry["crown"]):
 			add.call("crown", entry["crown"], Crowns.crown_name(entry["crown"]), Crowns.describe(entry["crown"], 3), L.t("records.head.new_crown"))
 	for id in data.get("medals", []):
 		if MEDALS.has(id):
 			add.call("medal", id, medal_name(id), medal_text(id), L.t("records.head.medal"))
 			if MEDAL_SUPPLIES.has(id) and Supplies.SUPPLIES.has(MEDAL_SUPPLIES[id]):
-				add.call("supply", MEDAL_SUPPLIES[id], Supplies.supply_name(MEDAL_SUPPLIES[id]), L.t(Supplies.SUPPLIES[MEDAL_SUPPLIES[id]]["text"]), L.t("records.head.new_circulation"))
+				add.call("supply", MEDAL_SUPPLIES[id], Supplies.supply_name(MEDAL_SUPPLIES[id]), Supplies.text_of(MEDAL_SUPPLIES[id]), L.t("records.head.new_circulation"))
 	for relic in data.get("unlocked_relics", []):
 		if relic not in STARTING_RELICS and Equipment.ITEMS.has(relic):
 			add.call("relic", relic, Equipment.item_name(relic), Equipment.describe(relic), L.t("records.head.new_circulation"))
@@ -2132,7 +2132,7 @@ static func fame_unlock_text(level: int) -> String:
 		return ""
 	var entry: Dictionary = FAME_UNLOCKS[level - 1]
 	if entry.has("supply"):
-		return L.t("records.fame_unlock.supply", { "name": Supplies.supply_name(entry["supply"]), "text": L.t(Supplies.SUPPLIES[entry["supply"]]["text"]) })
+		return L.t("records.fame_unlock.supply", { "name": Supplies.supply_name(entry["supply"]), "text": Supplies.text_of(entry["supply"]) })
 	return L.t("records.fame_unlock.crown", { "name": Crowns.crown_name(entry["crown"]), "text": Crowns.describe(entry["crown"], 3) })
 
 
@@ -2391,7 +2391,7 @@ static func add_fame(parts: Array) -> PackedStringArray:
 		if level >= 1 and level <= FAME_UNLOCKS.size():
 			var entry: Dictionary = FAME_UNLOCKS[level - 1]
 			if entry.has("supply"):
-				reveal("supply", entry["supply"], Supplies.supply_name(entry["supply"]), L.t(Supplies.SUPPLIES[entry["supply"]]["text"]), L.t("records.head.new_circulation"), L.t("records.cause.fame", { "level": level }))
+				reveal("supply", entry["supply"], Supplies.supply_name(entry["supply"]), Supplies.text_of(entry["supply"]), L.t("records.head.new_circulation"), L.t("records.cause.fame", { "level": level }))
 			else:
 				reveal("crown", entry["crown"], Crowns.crown_name(entry["crown"]), Crowns.describe(entry["crown"], 3), L.t("records.head.new_crown"), L.t("records.cause.fame", { "level": level }))
 

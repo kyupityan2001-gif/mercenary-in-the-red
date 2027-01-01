@@ -1060,7 +1060,7 @@ battle.ui.purse,"勢いを買う\n{price}・あと {left}","Buy Energy\n{price} 
 battle.ui.purse_tip,敵将の金袋\n金 {price} を払うと、エナジーを 1 得る（1ターンに {uses}回まで）。買うたびに値段が {step} 上がり、次の戦闘で元に戻る。借りられる限度までは、所持金が足りなくても払える。,"Enemy Commander's Purse\nPay {price} gold to gain 1 Energy (up to {uses} times per turn). Each purchase raises the price by {step}; it resets next battle. You can pay even without the gold, up to your borrowing limit."
 battle.ui.purse_gold,"所持金: {gold}","Purse: {gold}"
 battle.ui.saved_energy,"蓄え {n}","Saved {n}"
-battle.ui.saved_energy_tip,"蓄えの砂時計: このままターンを終えると、使い残したエナジー {n} を次のターンへ持ち越す（{cap}まで）。","Hourglass of Reserves: end your turn now and {n} unspent Energy carries over to next turn (up to {cap})."
+battle.ui.saved_energy_tip,"蓄えの砂時計: このままターンを終えると、使い残したエナジー {n} を次のターンへ持ち越す。","Hourglass of Reserves: end your turn now and {n} unspent Energy carries over to next turn."
 battle.ui.hurt_cut_note,"備品「{supply_name}」: 受ける攻撃のダメージ −{percent}%（この見込みに入っている）","Supply ""{supply_name}"": −{percent}% damage from each hit (already in this forecast)"
 popup.ally_crown,"冠","Crown"
 battle.log.x_push,"{enemy}を{n}マス押した","Pushed {enemy} back {n}"

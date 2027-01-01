@@ -1310,7 +1310,7 @@ supply.war_purse.name,적장의 돈주머니
 supply.war_purse.text,"전투 중 골드로 에너지를 1 살 수 있다(1턴에 2번까지). 값은 10부터, 살 때마다 10 오른다(전투마다 10으로 돌아간다)"
 supply.war_purse.flavor,적장의 지갑은 아직 무겁다.
 supply.saving_glass.name,비축의 모래시계
-supply.saving_glass.text,쓰고 남은 에너지를 다음 턴으로 넘긴다(3까지). 넘긴 턴에는 카드를 1장 더 뽑는다
+supply.saving_glass.text,쓰고 남은 에너지를 모두 다음 턴으로 넘긴다. 넘긴 턴에는 카드를 1장 더 뽑는다
 supply.saving_glass.flavor,서두르지 마라. 모래가 다 떨어질 때까지 기다려라.
 supply.now.war_chest,현재: 이긴 전투 {now}／{of}
 supply.now.head_bag,목: {n}(전투 시작에 전원에게 방어도 +{block})

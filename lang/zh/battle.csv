@@ -1029,7 +1029,7 @@ battle.ui.purse,购买气势\n{price}・还剩 {left}
 battle.ui.purse_tip,敌将的钱袋\n支付金币 {price}，获得 1点能量（每回合最多 {uses}次）。每买一次价格上涨 {step}，下场战斗恢复原价。在可借额度以内，持有金币不足也能支付。
 battle.ui.purse_gold,持有金币: {gold}
 battle.ui.saved_energy,储蓄 {n}
-battle.ui.saved_energy_tip,储蓄沙漏: 就这样结束回合，剩余的能量 {n} 会带到下回合（最多 {cap}）。
+battle.ui.saved_energy_tip,储蓄沙漏: 就这样结束回合，剩余的能量 {n} 会带到下回合。
 battle.ui.hurt_cut_note,备品「{supply_name}」: 受到的攻击伤害 −{percent}%（已计入此预估）
 popup.ally_crown,冠
 battle.log.x_push,将{enemy}推开了{n}格

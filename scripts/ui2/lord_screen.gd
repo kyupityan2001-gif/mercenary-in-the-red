@@ -166,7 +166,7 @@ func _offer(i: int) -> void:
 	items.append(holder)
 	UI2.hit_area(self, cx - 150, bottom - size.y, 300, size.y, _press.bind(i))
 
-	var tag_w:= 340.0
+	var tag_w:= 368.0 if spoils else 340.0
 	var tag_h:= 112.0 if spoils else 160.0
 	var top:= 466.0 if spoils else 404.0
 	if not spoils:
@@ -342,11 +342,11 @@ func _spoil_text(tag: Panel, offer: Dictionary, width: float) -> void:
 	head.alignment = BoxContainer.ALIGNMENT_CENTER
 	head.add_theme_constant_override("separation", 10)
 	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UI2.add(tag, head, 0, 6, width, 36)
+	UI2.add(tag, head, 0, 2, width, 34)
 	var name_label:= UI2.label(name_text, 22, INK, HORIZONTAL_ALIGNMENT_CENTER, true)
 	name_label.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
 	head.add_child(name_label)
-	var grade:= Supplies.grade_label(id).split("・")[0]
+	var grade:= Supplies.grade_label(id).split("・")[0].split(" · ")[0].split("·")[0]
 	var grade_box:= PanelContainer.new()
 	grade_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	grade_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -359,12 +359,12 @@ func _spoil_text(tag: Panel, offer: Dictionary, width: float) -> void:
 	grade_box.add_child(grade_label)
 	var line:= Control.new()
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UI2.add(tag, line, 40, 46, width - 80, 2)
+	UI2.add(tag, line, 40, 38, width - 80, 2)
 	line.draw.connect(func(): line.draw_line(Vector2(0, 0), Vector2(width - 80, 0), Color(INK_DIM, 0.6), 1.0))
-	var text: String = L.t(info["text"])
+	var text: String = Supplies.text_of(id)
 	if id == Supplies.WRIT:
 		text = L.t("camp.provisions.writ_line") + ("\n" + Supplies.writ_offer_line() if Supplies.writ_offer_line() != "" else "")
-	var column:= _column(tag, 54, width)
+	var column:= _column(tag, 42, width)
 	var rows:= text.split("\n")
 	for k in mini(rows.size(), 2):
 		column.add_child(_rich(_color_words(rows[k]), 15 if k == 0 else 14, width - 24))

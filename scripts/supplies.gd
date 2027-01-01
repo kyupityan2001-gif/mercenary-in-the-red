@@ -417,7 +417,7 @@ const SUPPLIES:= {
 
 	"war_purse": { "name": "supply.war_purse.name", "rarity": BOSS, "text": "supply.war_purse.text", "purse_price": 10, "purse_step": 10, "purse_uses": 2,
 		"flavor": "supply.war_purse.flavor" },
-	"saving_glass": { "name": "supply.saving_glass.name", "rarity": BOSS, "text": "supply.saving_glass.text", "energy_save": 3,
+	"saving_glass": { "name": "supply.saving_glass.name", "rarity": BOSS, "text": "supply.saving_glass.text", "energy_save": 999,
 		"flavor": "supply.saving_glass.flavor" },
 
 	"standing_orders": { "name": "supply.standing_orders.name", "rarity": BOSS, "text": "supply.standing_orders.text",

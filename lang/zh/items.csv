@@ -1313,7 +1313,7 @@ supply.war_purse.name,敌将的钱袋
 supply.war_purse.text,战斗中可用金币购买 1 能量（每回合最多 2次）。价格从 10 起，每买一次涨 10（每场战斗重置为 10）
 supply.war_purse.flavor,敌将的钱包，还很沉。
 supply.saving_glass.name,积蓄沙漏
-supply.saving_glass.text,把剩余的能量带到下回合（最多 3）。带过去的回合，多抽 1张卡牌
+supply.saving_glass.text,把剩余的能量全部带到下回合。带过去的回合，多抽 1张卡牌
 supply.saving_glass.flavor,别急。等沙子落完。
 supply.now.war_chest,当前: 已赢战斗 {now}／{of}
 supply.now.head_bag,首级: {n}（战斗开始时，全员格挡 ＋{block}）

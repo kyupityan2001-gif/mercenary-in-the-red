@@ -15426,7 +15426,7 @@ func _finish_battle(won: bool) -> void:
 
 		if contract.get("supply", "") != "" and contract["supply"] not in Run.supplies:
 			Supplies.gain(contract["supply"])
-			details.append(_skip(L.t("battle.after.got_supply", { "supply_name": Supplies.supply_name(contract["supply"]), "t": L.t(Supplies.SUPPLIES[contract["supply"]]["text"]) })))
+			details.append(_skip(L.t("battle.after.got_supply", { "supply_name": Supplies.supply_name(contract["supply"]), "t": Supplies.text_of(contract["supply"]) })))
 
 		if cleared and not run_ending:
 			var final_drop: Dictionary = Calamities.final_spoils(survivors)
@@ -22239,7 +22239,7 @@ func _refresh_boss_loot() -> void:
 		saved_mark.visible = Supplies.stat("energy_save") > 0 and not battle_over
 		var keep: int = mini(maxi(energy, 0), Supplies.stat("energy_save"))
 		saved_mark.text = L.t("battle.ui.saved_energy", { "n": keep })
-		saved_mark.tooltip_text = L.t("battle.ui.saved_energy_tip", { "n": keep, "cap": Supplies.stat("energy_save") })
+		saved_mark.tooltip_text = L.t("battle.ui.saved_energy_tip", { "n": keep })
 
 	if hand_right != null:
 		var shown:= 0

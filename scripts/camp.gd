@@ -11555,7 +11555,7 @@ func open_quest_prizes() -> void:
 		var top:= Icons.line(chip, name_text, 17, name_color)
 		top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		column.add_child(top)
-		var text:= UI.make_label(L.t(Supplies.SUPPLIES[offer["id"]]["text"]) if supply else (Fittings.fitting_text(offer["id"]) if fitting else L.t("camp.sep").join(Equipment.effects(offer["id"]))), 13)
+		var text:= UI.make_label(Supplies.text_of(offer["id"]) if supply else (Fittings.fitting_text(offer["id"]) if fitting else L.t("camp.sep").join(Equipment.effects(offer["id"]))), 13)
 		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		text.custom_minimum_size.x = 300
 		text.add_theme_color_override("font_color", REWARD_COLOR)
