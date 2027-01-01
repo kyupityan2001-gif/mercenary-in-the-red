@@ -1572,7 +1572,7 @@
 		"whetstone",
 		"wrap_cloth"
 	],
-	"game": "T2.7",
+	"game": "T2.8",
 	"limits": {
 		"difficulty_max": 20,
 		"hitokoto_max": 16,
