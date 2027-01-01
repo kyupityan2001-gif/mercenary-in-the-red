@@ -502,6 +502,16 @@ static func quick_boss_power(enemy: Enemy) -> Array:
 	return QUICK_BOSS_POWER.get(enemy.type_id, [1.0, 1.0]) if Run.quick and enemy.is_leader else [1.0, 1.0]
 
 
+# 通常の遠征の敵を、どの地図でも HP・装甲・攻撃とも10%弱く（作者の決定 1/1。クイック・果てなき連戦・闘技場は別）
+const FOE_POWER:= 0.9
+# この日のデイリーは、もう遊んだ人がいるので、前の強さのまま
+const OLD_POWER_DAY:= "2027-01-01"
+
+
+static func foe_power() -> float:
+	return 1.0 if Daily.on() and String(Run.daily.get("day", "")) == OLD_POWER_DAY else FOE_POWER
+
+
 static func step_power(act: int, step: int) -> Array:
 	if Run.quick and QUICK_STEP_POWER.has(act):
 		var ends: Array = QUICK_STEP_POWER[act]
@@ -509,11 +519,11 @@ static func step_power(act: int, step: int) -> Array:
 		return [lerpf(ends[0][0], ends[1][0], at), lerpf(ends[0][1], ends[1][1], at)]
 	if act == STEP_POWER_ACT - 1:
 		var t1: float = clampf((step - 1) / float(STEP_POWER_STEPS - 1), 0.0, 1.0)
-		return [lerpf(STEP_POWER_ACT1_FIRST[0], STEP_POWER_ACT1_LAST[0], t1), lerpf(STEP_POWER_ACT1_FIRST[1], STEP_POWER_ACT1_LAST[1], t1)]
+		return [lerpf(STEP_POWER_ACT1_FIRST[0], STEP_POWER_ACT1_LAST[0], t1) * foe_power(), lerpf(STEP_POWER_ACT1_FIRST[1], STEP_POWER_ACT1_LAST[1], t1) * foe_power()]
 	if act < STEP_POWER_ACT:
-		return [1.0, 1.0]
+		return [foe_power(), foe_power()]
 	var t: float = 1.0 if act > STEP_POWER_ACT else clampf((step - 1) / float(STEP_POWER_STEPS - 1), 0.0, 1.0)
-	return [lerpf(STEP_POWER_FIRST[0], STEP_POWER_LAST[0], t), lerpf(STEP_POWER_FIRST[1], STEP_POWER_LAST[1], t)]
+	return [lerpf(STEP_POWER_FIRST[0], STEP_POWER_LAST[0], t) * foe_power(), lerpf(STEP_POWER_FIRST[1], STEP_POWER_LAST[1], t) * foe_power()]
 
 
 
