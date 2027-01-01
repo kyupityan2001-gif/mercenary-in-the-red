@@ -1610,7 +1610,8 @@ static func restore(saved: Dictionary) -> void:
 	calamity = saved.get("calamity", calamity)
 	edict_shown = saved.get("edict_shown", false)
 	mid_loot = saved.get("mid_loot", "")
-	fittings = saved.get("fittings", [])
+	# 「革の札入れ」（1/1 に少しだけ出て、すぐ無くした仕込み）は「留め金」に替える
+	fittings = saved.get("fittings", []).map(func(id): return "clasp" if id == "card_case" else id)
 
 	fittings_seen = saved.get("fittings_seen", fittings.duplicate())
 	goods = saved.get("goods", [])

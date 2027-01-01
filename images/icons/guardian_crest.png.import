@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4s8borutk4pa"
-path="res://.godot/imported/card_case.png-c97c8992c70f1e0684d9b90b87f7728a.ctex"
+uid="uid://cuexcvmfk1tvb"
+path="res://.godot/imported/guardian_crest.png-10855e47c278ed1b021cc8843d2e8ff0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/icons/card_case.png"
-dest_files=["res://.godot/imported/card_case.png-c97c8992c70f1e0684d9b90b87f7728a.ctex"]
+source_file="res://images/icons/guardian_crest.png"
+dest_files=["res://.godot/imported/guardian_crest.png-10855e47c278ed1b021cc8843d2e8ff0.ctex"]
 
 [params]
 

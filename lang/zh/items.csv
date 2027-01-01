@@ -813,8 +813,6 @@ fitting.styptic_moss.name,止血苔
 fitting.styptic_moss.text,使用后，清除自己的毒和虚弱，格挡 ＋3
 fitting.clasp.name,扣件
 fitting.clasp.text,这张卡为保留（使用前一直留在手牌中）
-fitting.card_case.name,皮革牌夹
-fitting.card_case.text,打出时，可以选择 1张手牌设为保留（使用前一直留在手牌中）
 fitting.signal_ember.name,狼烟余烬
 fitting.signal_ember.text,使用时，本回合下一张使用的卡牌（谁的都行）费用 −1（每回合 1次）
 fitting.hunter_whistle.name,猎人哨子
@@ -847,6 +845,8 @@ fitting.blood_oath.name,血之契
 fitting.blood_oath.text,按造成 HP 伤害的一半（向下取整），恢复主人的 HP。这张卡会被废弃
 fitting.veteran_sash.name,百战腰带
 fitting.veteran_sash.text,这张卡获得的格挡，在战斗期间保留（只会因敌人的攻击减少）
+fitting.guardian_crest.name,替身纹章
+fitting.guardian_crest.text,打出后，到自己的下个回合为止，承受针对自己和两侧的攻击
 fitting.powder_pouch.name,火药包
 fitting.powder_pouch.text,这张卡的攻击命中敌人全员（伤害减半）
 fitting.tactician_piece.name,军师的棋子
@@ -1130,6 +1130,7 @@ fitting.block.short_reach,只能改装到射程 1 或 2 的卡牌上
 fitting.block.single,只能改装到只命中 1次的攻击卡上
 fitting.block.costly,只能改装到费用 1 以上的卡牌上
 fitting.block.technique,无法改装到技巧卡上
+fitting.block.taunt,已经会承受攻击的卡牌不能安装
 fitting.trade_goods,交易品
 fitting.drop_text.trade,交易品（「{text}」）
 fitting.drop_text.goods,只能卖的物品（「{text}」）
@@ -1176,11 +1177,11 @@ fitting.total.exhaust,废弃
 fitting.total.mark_moved,变为【被移动】
 fitting.total.guard_halve_poison,毒减半
 fitting.total.retain,保留
-fitting.total.hold_pick,保留 {n}张手牌
 fitting.total.twin_hit,以一半再打 1次
 fitting.total.keepsake,成为遗物
 fitting.total.return_once,回到手牌 1次
 fitting.total.sash_block,格挡不消失
+fitting.total.taunt,承受攻击
 fitting.total.target_all,全体攻击
 fitting.total.finisher,对 HP 在一半以下的敌人 ×{times}
 fitting.total.lasting,格挡的 {n}% 留到下回合
@@ -1565,6 +1566,7 @@ fitting.master_mark.short,伤害与格挡2倍・消耗
 fitting.dragonbone_pin.short,使用后返回手牌1次
 fitting.blood_oath.short,回复造成伤害的一半・消耗
 fitting.veteran_sash.short,格挡在战斗中保留
+fitting.guardian_crest.short,承受两侧的攻击
 fitting.powder_pouch.short,对全体敌人造成一半伤害
 fitting.lord_seal.short,全员下一张卡费用−1
 fitting.cloth_grip.short,让最后1名敌人停在HP 1
@@ -1572,7 +1574,6 @@ fitting.horn_shard.short,使用时抽2张（每战1次）
 fitting.weighted_head.short,对第2位之后的敌人伤害+3
 fitting.toad_fat.short,立即触发命中敌人的毒1次
 fitting.clasp.short,保留（留在手牌）
-fitting.card_case.short,保留1张手牌
 fitting.lead_weight.short,蓄力中的敌人必定硬直
 fitting.burial_cloth.short,清除自身所有不良状态
 fitting.styptic_moss.short,清除自身的毒与虚弱

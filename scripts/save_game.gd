@@ -305,6 +305,9 @@ static func unpack_merc(packed: Dictionary) -> Merc:
 	for key in MERC_KEYS:
 		if packed.has(key):
 			merc.set(key, packed[key])
+	for key in merc.fittings:
+		if String(merc.fittings[key]) == "card_case":
+			merc.fittings[key] = "clasp"
 
 	if not packed.has("gear_form"):
 		_adopt_two_slots(merc)
