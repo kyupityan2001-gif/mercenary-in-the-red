@@ -86,6 +86,8 @@ camp.fit.sell_grade,"{grade}をまとめて売る",Sell all {grade}
 camp.fit.repick,"選び直す",Pick another
 camp.fit.here,"ここに付ける",Fit here
 camp.fit.no_undo,"付けたら外せない",Can't be removed
+camp.fit.swap,付け替える,Swap in
+camp.fit.swap_note,前の仕込みは捨てる,The old one is discarded
 camp.fit.wasted,"このカードは同じ効果を持っているので、何も変わらない","This card already has that effect, so nothing changes"
 map_screen.town.specialty,"名物",Specialty
 map_screen.town.wants,"欲しいもの",Wants

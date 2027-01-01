@@ -8773,7 +8773,7 @@ func fit(merc: Merc, card_path: String, index: int, overwrite: int = -1) -> bool
 		return false
 	var id: String = Run.fittings[index]
 
-	if merc.undead or Fittings.blocked_reason(id, load(card_path) as CardData, fittings_on(merc, card_path)) != "":
+	if merc.undead or Fittings.blocked_reason(id, load(card_path) as CardData, fits_left(merc, card_path, overwrite)) != "":
 		return false
 	if Fittings.merc_blocked_reason(id, merc) != "":
 		return false
@@ -8790,6 +8790,20 @@ func fit(merc: Merc, card_path: String, index: int, overwrite: int = -1) -> bool
 	Sfx.play("fit")
 	return true
 
+
+
+# 付けるときに残る仕込み。付け口が埋まっていれば、which 番（無ければ 0番）を捨てて付け替える
+static func fits_left(merc: Merc, card_path: String, which: int = -1) -> Array:
+	var on:= fittings_on(merc, card_path)
+	if on.size() >= card_fit_slots(merc, card_path):
+		on.remove_at(clampi(which, 0, on.size() - 1))
+	return on
+
+
+# 付け替えで捨てられる番号（付けられない組み合わせと、同じ仕込みは外す）
+static func swap_choices(merc: Merc, card_path: String, id: String) -> Array:
+	var on:= fittings_on(merc, card_path)
+	return range(on.size()).filter(func(k): return on[k] != id and Fittings.blocked_reason(id, load(card_path) as CardData, fits_left(merc, card_path, k)) == "")
 
 
 func can_fit_second(merc: Merc, card_path: String) -> bool:
@@ -12632,9 +12646,11 @@ func _short_fit_reason(reason: String, card: CardData = null) -> String:
 
 
 
-func fit_result(merc: Merc, card_path: String, chosen: String) -> CardData:
+func fit_result(merc: Merc, card_path: String, chosen: String, which: int = 0) -> CardData:
 	var base:= load(card_path) as CardData
 	if can_fit_second(merc, card_path):
+		return Fittings.applied(Fittings.applied(base, merc.fitting_on(card_path)), chosen)
+	if which == 1 and merc.second_fitting_on(card_path) != "":
 		return Fittings.applied(Fittings.applied(base, merc.fitting_on(card_path)), chosen)
 	return Fittings.applied(Fittings.applied(base, chosen), merc.second_fitting_on(card_path))
 

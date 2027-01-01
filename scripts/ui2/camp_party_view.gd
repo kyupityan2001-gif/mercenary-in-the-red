@@ -2210,12 +2210,15 @@ func _build_attach(view: Vector2) -> void:
 func _attach_card(merc: Merc, path: String, id: String, index: int, ratio: float) -> Control:
 	var base:= load(path) as CardData
 	var on: Array = camp.fittings_on(merc, path)
-	var reason: String = Fittings.blocked_reason(id, base, on)
+	# 付け口が埋まっているカードは、前の仕込みを捨てて付け替える（1/2）
+	var full: bool = on.size() >= camp.card_fit_slots(merc, path)
+	var swaps: Array = camp.swap_choices(merc, path, id) if full else []
+	var reason: String = Fittings.blocked_reason(id, base, camp.fits_left(merc, path, swaps[0] if not swaps.is_empty() else 0))
 	if reason == "":
 		reason = Fittings.merc_blocked_reason(id, merc)
 	if merc.undead:
 		reason = "undead"
-	var ok: bool = reason == "" and on.size() < camp.card_fit_slots(merc, path)
+	var ok: bool = reason == "" and (not full or not swaps.is_empty())
 	var now: CardData = merc.card_data(path)
 	var tile:= Control.new()
 	var w:= CardView.SIZE.x * ratio
@@ -2235,7 +2238,7 @@ func _attach_card(merc: Merc, path: String, id: String, index: int, ratio: float
 			why.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
 			why.add_theme_constant_override("outline_size", 4)
 			why.size = Vector2(w, 22)
-			why.position = Vector2(0, h * 0.5 - 11)
+			why.position = Vector2(0, h * 0.28)
 			why.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			tile.add_child(why)
 			tile.tooltip_text = reason
@@ -2257,9 +2260,9 @@ func _attach_card(merc: Merc, path: String, id: String, index: int, ratio: float
 		var hint:= Control.new()
 		hint.visible = false
 		hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var here:= OptionsScreen._text(L.t("camp.fit.here"), 18, GOLD)
+		var here:= OptionsScreen._text(L.t("camp.fit.swap" if full else "camp.fit.here"), 18, GOLD)
 		hint.add_child(here)
-		var note:= OptionsScreen._text(L.t("camp.fit.no_undo"), 14, INK)
+		var note:= OptionsScreen._text(L.t("camp.fit.swap_note" if full else "camp.fit.no_undo"), 14, INK)
 		hint.add_child(note)
 		note.position = Vector2(0, 24)
 		hint.z_index = 5
@@ -2300,9 +2303,13 @@ func _quiet_card(node: Node) -> void:
 
 
 # 付ける前の確認：今 → 仕込むと の2枚を大きく並べ、変わる所を出す。「付ける」で装着
-func _confirm_fit(merc: Merc, path: String, id: String) -> void:
+func _confirm_fit(merc: Merc, path: String, id: String, which: int = -1) -> void:
+	var swaps: Array = camp.swap_choices(merc, path, id) if camp.fittings_on(merc, path).size() >= camp.card_fit_slots(merc, path) else []
+	if which < 0 and not swaps.is_empty():
+		which = swaps[0]
 	var old_layer:= get_node_or_null("FitConfirm")
 	if old_layer != null:
+		old_layer.name = "FitConfirmOld"
 		old_layer.queue_free()
 	var layer:= Control.new()
 	layer.name = "FitConfirm"
@@ -2320,7 +2327,7 @@ func _confirm_fit(merc: Merc, path: String, id: String) -> void:
 			layer.queue_free())
 	var view: Vector2 = size
 	var now: CardData = merc.card_data(path)
-	var after: CardData = camp.fit_result(merc, path, id)
+	var after: CardData = camp.fit_result(merc, path, id, which)
 	var zoom:= 1.35
 	var card_size: Vector2 = CardView.SIZE * zoom
 	var gap:= 90.0
@@ -2369,7 +2376,7 @@ func _confirm_fit(merc: Merc, path: String, id: String) -> void:
 		lines.append("[color=#7fd08a]" + L.t("camp.fit.keepsake_copy", { "card": now.shown_name() }) + "[/color]")
 	var olds: Array = camp.fittings_on(merc, path)
 	if not olds.is_empty() and olds.size() >= camp.card_fit_slots(merc, path):
-		lines.append("[color=#ff9a6a]" + L.t("camp.fit.overwrite", { "name": Fittings.fitting_name(olds[0]) }) + "[/color]")
+		lines.append("[color=#ff9a6a]" + L.t("camp.fit.overwrite", { "name": Fittings.fitting_name(olds[clampi(which, 0, olds.size() - 1)]) }) + "[/color]")
 	lines.append("[color=#e07060]" + L.t("camp.fit.no_undo") + "[/color]")
 	var text:= RichTextLabel.new()
 	text.bbcode_enabled = true
@@ -2382,6 +2389,20 @@ func _confirm_fit(merc: Merc, path: String, id: String) -> void:
 	text.position = Vector2(view.x / 2 - 360, y0 + 40 + card_size.y)
 	text.size = Vector2(720, 80)
 	layer.add_child(text)
+	# 付け口が2つとも埋まっているカードは、どちらを捨てるかを選べる
+	if swaps.size() >= 2:
+		var picks:= HBoxContainer.new()
+		picks.name = "FitSwapPick"
+		picks.add_theme_constant_override("separation", 24)
+		layer.add_child(picks)
+		for k: int in swaps:
+			var pick:= OptionsScreen._link(L.t("camp.fit.replace", { "name": Fittings.fitting_name(camp.fittings_on(merc, path)[k]) }), 18, GOLD if k == which else INK, null)
+			OptionsScreen._box(pick)
+			OptionsScreen._mark(pick, k == which)
+			pick.pressed.connect(func(): _confirm_fit(merc, path, id, k))
+			picks.add_child(pick)
+		picks.reset_size()
+		picks.position = Vector2(view.x / 2 - picks.size.x / 2, view.y - 146)
 	var buttons:= HBoxContainer.new()
 	buttons.add_theme_constant_override("separation", 60)
 	layer.add_child(buttons)
@@ -2401,7 +2422,7 @@ func _confirm_fit(merc: Merc, path: String, id: String) -> void:
 	yes.pressed.connect(func():
 		layer.queue_free()
 		var at:= Run.fittings.find(id)
-		if at >= 0 and camp.fit(merc, path, at):
+		if at >= 0 and camp.fit(merc, path, at, which):
 			picked_fit = id if Run.fittings.has(id) else ""
 			mode = "fit"
 			camp._refresh())

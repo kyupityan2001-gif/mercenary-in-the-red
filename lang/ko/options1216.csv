@@ -84,6 +84,8 @@ camp.fit.attach,장착
 camp.fit.repick,다시 고르기
 camp.fit.here,여기에 장착
 camp.fit.no_undo,장착하면 뗄 수 없다
+camp.fit.swap,바꿔 달기
+camp.fit.swap_note,전의 개조는 버린다
 camp.fit.wasted,"이 카드는 같은 효과를 이미 가지고 있어 아무것도 바뀌지 않는다"
 map_screen.town.specialty,특산품
 map_screen.town.wants,원하는 것
