@@ -127,7 +127,7 @@ func _build_lounge() -> void:
 	# サーバーとつながっているか（右上）
 	var net_mark:= UI2.label(L.t("ui2.net.checking"), 13, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT)
 	net_mark.name = "NetStatus"
-	UI2.add(stage, net_mark, 782, 30, 188, 24)
+	UI2.add(stage, net_mark, 770, 30, 196, 24)
 	_show_net_status.call_deferred(net_mark)
 	# 右上は歯車の場所
 	_rules_button(980, 24, 196)
@@ -321,7 +321,8 @@ func _board(inner: Color) -> Panel:
 
 func _right_column(title: String) -> Panel:
 	var face:= UI2.wood_frame(stage, 948, 16, 316, 690, UI2.DARK2)
-	UI2.plaque(stage, title, 948 + 158, 26, 200, 34, 17)
+	# 右上は歯車の場所なので、題は左へ寄せる
+	UI2.plaque(stage, title, 948 + 122, 26, 200, 34, 17)
 	return face
 
 
@@ -697,7 +698,7 @@ func _team_row(team_view: Dictionary, picked: bool, for_page: String, scroll: Sc
 	UI2.add(row, name_label, 22, 2, 270, 28)
 	UI2.add(row, UI2.label(L.t("ui2.bet.origin_of", { "name": Origins.origin_name(String(team_view["origin"])) }), 12, UI2.INK_DIM), 22, 30, 270, 18)
 	var members: Array = Array(team_view.get("members", [])).slice(0, 6)
-	var face:= 40.0 if members.size() <= 5 else 34.0
+	var face:= 40.0 if members.size() <= 5 else 32.0
 	for k in members.size():
 		UI2.add(row, UI2.merc_face(_cached_merc(members[k]), face), 300.0 + k * (face + 4.0), (h - face) / 2.0 - 1.0, face, face)
 	var badge:= UI2.panel(Color("#2a1a10"), Color(UI2.GOLD, 0.5), 1, 4)
@@ -1955,8 +1956,8 @@ func _arena_bar(parent: Node) -> void:
 			PackedColorArray([Color("#1e2a3a"), Color("#1e2a3a").lightened(0.15), Color("#2e4a6a"), Color("#2e4a6a")])))
 	UI2.add(parent, UI2.label(L.t("ui2.bet.title"), 22, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT, true), 32, 6, 260, 40)
 	UI2.add(parent, UI2.label(L.t("ui2.bet.nth", { "n": BetData.run().get("results", []).size() + 1 }), 16, UI2.GOLD_TEXT), 210, 8, 120, 36)
-	UI2.add(parent, UI2.label(L.t("ui2.bet.record"), 13, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT), 820, 14, 110, 24)
-	UI2.record_dots(parent, 946, 15, BetData.run().get("results", []), int(BetData.cfg("win_cap", 12)), 24.0, 9.0, false)
+	UI2.add(parent, UI2.label(L.t("ui2.bet.record"), 13, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT), 748, 14, 110, 24)
+	UI2.record_dots(parent, 874, 15, BetData.run().get("results", []), int(BetData.cfg("win_cap", 12)), 24.0, 9.0, false)
 
 
 func _admin_result(won: bool) -> void:

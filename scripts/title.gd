@@ -362,23 +362,7 @@ func _build_ui() -> void:
 	row.add_theme_constant_override("separation", 70)
 	add_child(row)
 
-	var credit:= UI.make_label(UI.font_credit(), 12)
-	credit.name = "FontCredit"
-
-	credit.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	credit.add_theme_color_override("font_color", Color(0.55, 0.58, 0.66))
-
-	credit.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	credit.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	credit.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	credit.offset_left = 12
-
-	# 右下の版の表示にかぶらない幅で折り返す
-	credit.offset_right = -300
-	credit.offset_bottom = -8
-	credit.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(credit)
-
+	# 字の名前（フォント）は、オプションの「文字」に置いた
 	var version_label:= UI.make_label(UI.version_title(), 12)
 	version_label.name = "GameVersion"
 	version_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -498,7 +482,6 @@ func _build_ui() -> void:
 	add_child(fame_corner)
 
 	_add_discord_button()
-	_keep_menu_above_credit.call_deferred(row, menu_grid, credit, title_label)
 	if Admin.on:
 		UI2.dress_admin_title(self, title_label, version_label)
 	_build_options()
@@ -653,32 +636,7 @@ func _open_patch_notes() -> void:
 
 
 # フォントの表記が長い言語では、表記がボタンに重ならないようメニュー全体を上へずらす
-func _keep_menu_above_credit(row: Control, menu_grid: Control, credit: Control, title_label: Control) -> void:
-	for i in 2:
-		await get_tree().process_frame
-	if not is_instance_valid(row) or not is_instance_valid(credit):
-		return
-	var overlap:= menu_grid.get_global_rect().end.y + 6.0 - credit.get_global_rect().position.y
-	if overlap <= 0.0:
-		return
-	# まず題字とボタンの間の空きを詰める（空の副題の行と、すき間）
-	var menu:= menu_grid.get_parent() as VBoxContainer
-	var title_gap:= menu.get_node_or_null("TitleGap") as Label
-	var gap:= menu.get_node_or_null("MenuGap") as Control
-	var saved:= 0.0
-	if gap != null and overlap > 0.0:
-		saved += gap.size.y + menu.get_theme_constant("separation")
-		gap.visible = false
-	if title_gap != null and title_gap.text.strip_edges() == "" and overlap - saved > 0.0:
-		saved += title_gap.size.y + menu.get_theme_constant("separation")
-		title_gap.visible = false
-	# 縮めた分の半分だけ下端が上がる（真ん中寄せのため）
-	overlap -= saved / 2.0
-	# 残りは全体を上げる。ただし題字が右上の名声の表示に届かない範囲で
-	if is_instance_valid(fame_corner):
-		overlap = minf(overlap, title_label.get_global_rect().position.y + saved / 2.0 - fame_corner.get_global_rect().end.y - 4.0)
-	if overlap > 0.0:
-		row.offset_bottom -= overlap * 2.0
+
 
 
 func _make_menu_button(text: String, on_pressed: Callable) -> Button:

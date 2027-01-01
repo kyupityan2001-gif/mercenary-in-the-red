@@ -86,7 +86,7 @@ ui2.admin.win,이긴 걸로 한다
 ui2.admin.lose,진 걸로 한다
 ui2.admin.make_team,테스트용 용병단 만들기
 ui2.admin.reset_bet,투기장 기록 삭제
-ui2.tavern.gold,소지금 {n}
+ui2.tavern.gold,주점 돈 {n}
 ui2.tavern.fame,명성 {n}
 ui2.tavern.soon,준비 중이에요. 조금만 더 기다려 줘.
 ui2.tavern.title_back,◀ 타이틀로
@@ -528,7 +528,7 @@ ui2.upgrade.now,현재
 ui2.upgrade.next,다음
 ui2.upgrade.buy,넓히기　{n}금
 ui2.upgrade.max,더 이상 넓힐 수 없음
-ui2.upgrade.gold,소지금 {n}
+ui2.upgrade.gold,주점 돈 {n}
 ui2.upgrade.short,돈이 부족해~
 ui2.upgrade.done_vault,금고가 커졌어! 이제 안심이네
 ui2.upgrade.done_room,대기소에 잠자리가 늘었어!

@@ -204,11 +204,11 @@ func _build_top(stage: Control) -> void:
 	title.name = "TavernTitle"
 	UI2.add(stage, title, 32, 8, 200, 40)
 	# 団長の名前（押すと変えられる）
-	var chief:= UI2.button(L.t("name.chief", { "name": BetData.profile().get("owner", "") }), "ghost", 16)
+	var chief:= UI2.button(_chief_text(), "ghost", 16)
 	chief.name = "ChiefName"
 	chief.pressed.connect(func():
 		NameWindow.open(self, true).decided.connect(func():
-			chief.text = L.t("name.chief", { "name": BetData.profile().get("owner", "") })))
+			chief.text = _chief_text()))
 	UI2.add(stage, chief, 560, 10, 270, 36)
 	var gold:= UI2.label(L.t("ui2.tavern.gold", { "n": BetData.wallet() }), 18, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT)
 	gold.name = "Gold"
@@ -217,6 +217,12 @@ func _build_top(stage: Control) -> void:
 	fame.name = "Fame"
 	fame.clip_text = true
 	UI2.add(stage, fame, 1120, 8, 68, 40)
+
+# 名前をまだ決めていない人は「団長」だけ（「団長 団長」にしない）
+func _chief_text() -> String:
+	var owner_name:= String(BetData.profile().get("owner", ""))
+	return L.t("name.chief", { "name": "" if owner_name == L.t("name.chief", { "name": "" }).strip_edges().trim_suffix("✎").strip_edges() else owner_name })
+
 
 const CREAM_TITLE:= Color("#f3ead8")
 # ハンスの立つ場所（ロッテの右、カウンターの後ろ）

@@ -13,7 +13,7 @@ const DIM:= Color(0.62, 0.58, 0.52)
 const RED:= Color(0.95, 0.45, 0.38)
 const TABS:= ["sound", "screen", "text", "speed", "guide", "lines", "code"]
 const LEFT:= 48.0
-const LABEL_W:= 200.0
+const LABEL_W:= 250.0
 
 static var last_tab:= 0
 
@@ -127,16 +127,16 @@ static func open(host: Control, hover_sound: AudioStreamPlayer, on_close: Callab
 	_place(overlay, tabs, LEFT, 62)
 	var tab_line:= Control.new()
 	tab_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_place(overlay, tab_line, LEFT - 4, 100, 460, 2)
-	tab_line.draw.connect(func(): tab_line.draw_line(Vector2(0, 1), Vector2(460, 1), GOLD_LINE, 1.0))
+	_place(overlay, tab_line, LEFT - 4, 104, 600, 2)
+	tab_line.draw.connect(func(): tab_line.draw_line(Vector2(0, 1), Vector2(600, 1), GOLD_LINE, 1.0))
 
 	var pages:= Control.new()
 	pages.name = "Pages"
 	pages.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_place(overlay, pages, LEFT, 118, 760, maxf(view.y - 118 - 80, 200))
+	_place(overlay, pages, LEFT, 124, 780, maxf(view.y - 124 - 80, 200))
 	var tab_buttons: Array = []
 	for i in TABS.size():
-		var tab:= _link(L.t("ui.options.tab." + TABS[i]), 20, INK, hover_sound)
+		var tab:= _link(L.t("ui.options.tab." + TABS[i]), 24, INK, hover_sound)
 		tab.name = "Tab_" + TABS[i]
 		tabs.add_child(tab)
 		tab_buttons.append(tab)
@@ -301,6 +301,13 @@ static func _fill_text(box: VBoxContainer, host: Control, hover: AudioStreamPlay
 			child.queue_free()
 		_fill_text(box, host, hover)
 		TextScale.refresh_all(), hover)
+	# 使っている字の名前（タイトル画面からここへ移した）
+	_space(box)
+	var credit:= _text(UI.font_credit(), 14, DIM)
+	credit.name = "FontCredit"
+	credit.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	credit.custom_minimum_size.x = 760
+	box.add_child(credit)
 
 
 static func _fill_sound(box: VBoxContainer, host: Control, hover: AudioStreamPlayer) -> void:
@@ -354,9 +361,9 @@ static func _dropdown_row(box: VBoxContainer, label_key: String, names: Array, c
 	pick.name = "Dropdown"
 	pick.focus_mode = Control.FOCUS_NONE
 	pick.fit_to_longest_item = true
-	pick.custom_minimum_size = Vector2(220, 34)
+	pick.custom_minimum_size = Vector2(260, 38)
 	pick.set_meta(UI.SMALL_OK, "オプションのプルダウン")
-	pick.add_theme_font_size_override("font_size", 16)
+	pick.add_theme_font_size_override("font_size", 19)
 	pick.add_theme_color_override("font_color", INK)
 	pick.add_theme_color_override("font_hover_color", GOLD)
 	for state in ["normal", "hover", "pressed", "focus"]:
@@ -370,7 +377,7 @@ static func _dropdown_row(box: VBoxContainer, label_key: String, names: Array, c
 		pick.add_item(String(name))
 	pick.select(clampi(chosen, 0, maxi(names.size() - 1, 0)))
 	var popup:= pick.get_popup()
-	popup.add_theme_font_size_override("font_size", 16)
+	popup.add_theme_font_size_override("font_size", 19)
 	pick.item_selected.connect(func(i: int):
 		on_pick.call(i)
 		Settings.apply()
@@ -501,9 +508,9 @@ static func _twice(button: Button, ask: String, then: Callable) -> void:
 static func _row(box: VBoxContainer, label_key: String, tip_key: String = "") -> HBoxContainer:
 	var row:= HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
-	row.custom_minimum_size.y = 30
+	row.custom_minimum_size.y = 38
 	box.add_child(row)
-	var label:= _text(L.t(label_key), 17, INK)
+	var label:= _text(L.t(label_key), 21, INK)
 	label.custom_minimum_size.x = LABEL_W
 	if tip_key != "":
 		label.tooltip_text = L.t(tip_key)
@@ -522,11 +529,11 @@ static func _space(box: VBoxContainer) -> void:
 static func _choice_row(box: VBoxContainer, label_key: String, words: Array, chosen: int, on_pick: Callable, hover: AudioStreamPlayer, tip_key: String = "") -> HBoxContainer:
 	var row:= _row(box, label_key, tip_key)
 	var list:= HBoxContainer.new()
-	list.add_theme_constant_override("separation", 22)
+	list.add_theme_constant_override("separation", 28)
 	row.add_child(list)
 	var buttons: Array = []
 	for i in words.size():
-		var word:= _link(L.t(words[i]), 16, INK, hover)
+		var word:= _link(L.t(words[i]), 20, INK, hover)
 		word.name = "Pick_%d" % i
 		list.add_child(word)
 		buttons.append(word)
@@ -551,11 +558,11 @@ static func _toggle_row(box: VBoxContainer, label_key: String, key: String, word
 static func _cycle_row(box: VBoxContainer, label_key: String, names: Array, chosen: int, on_pick: Callable, hover: AudioStreamPlayer, tip_key: String = "") -> HBoxContainer:
 	var row:= _row(box, label_key, tip_key)
 	var state:= { "i": clampi(chosen, 0, maxi(names.size() - 1, 0)) }
-	var left:= _link("◀", 15, GOLD, hover)
-	var value:= _text(String(names[state["i"]]) if not names.is_empty() else "", 16, INK)
-	value.custom_minimum_size.x = 120
+	var left:= _link("◀", 20, GOLD, hover)
+	var value:= _text(String(names[state["i"]]) if not names.is_empty() else "", 20, INK)
+	value.custom_minimum_size.x = 130
 	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var right:= _link("▶", 15, GOLD, hover)
+	var right:= _link("▶", 20, GOLD, hover)
 	row.add_child(left)
 	row.add_child(value)
 	row.add_child(right)
@@ -577,22 +584,22 @@ static func _volume_row(box: VBoxContainer, label_key: String, key: String, hove
 	var row:= _row(box, label_key)
 	var bar:= Control.new()
 	bar.name = "Volume_" + key
-	bar.custom_minimum_size = Vector2(160, 26)
+	bar.custom_minimum_size = Vector2(230, 32)
 	bar.mouse_filter = Control.MOUSE_FILTER_STOP
 	bar.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	row.add_child(bar)
-	var number:= _text(str(OptionsMenu._setting(key)), 15, INK)
+	var number:= _text(str(OptionsMenu._setting(key)), 20, INK)
 	number.custom_minimum_size.x = 40
 	row.add_child(number)
 	bar.draw.connect(func():
 		var level: int = int(OptionsMenu._setting(key))
 		for i in 10:
 			var filled: bool = level >= (i + 1) * 10
-			var rect:= Rect2(i * 16.0, 8, 10, 10)
+			var rect:= Rect2(i * 23.0, 8, 16, 16)
 			bar.draw_rect(rect, GOLD if filled else Color(0.3, 0.27, 0.22, 0.9)))
 	bar.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			var step: int = clampi(int(event.position.x / 16.0) + 1, 0, 10)
+			var step: int = clampi(int(event.position.x / 23.0) + 1, 0, 10)
 			var now: int = int(OptionsMenu._setting(key))
 			# いちばん左の1つ目をもう一度押すと 0
 			var value: int = 0 if step == 1 and now == 10 else step * 10
@@ -612,8 +619,8 @@ static func _more_link(box: VBoxContainer, key: String, on_press: Callable, hove
 	var gap:= Control.new()
 	gap.custom_minimum_size.x = LABEL_W + 12
 	holder.add_child(gap)
-	var link:= _link(L.t(key), 13, DIM, hover)
-	_box(link, 10)
+	var link:= _link(L.t(key), 17, INK, hover)
+	_box(link, 12)
 	if on_press.is_valid():
 		link.pressed.connect(on_press)
 	holder.add_child(link)

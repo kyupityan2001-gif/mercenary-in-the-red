@@ -2226,6 +2226,8 @@ func _fit_rest_board() -> void:
 		return
 	rest_fitting = true
 	for step in 4:
+		if not is_inside_tree():
+			break
 		await get_tree().process_frame
 		if not is_instance_valid(rest_box):
 			break
@@ -2742,8 +2744,8 @@ func open_rest_mend(entry: Dictionary = {}) -> void:
 	for entry_here in targets:
 		var who: Merc = entry_here["merc"]
 		var tile:= _make_rest_option(Grades.item_chip(entry_here["id"], 36), Equipment.item_name(entry_here["id"]),
-			(entry_here["block"] if entry_here["block"] != "" else L.t("camp.mend.tile_line", { "who": MercTypes.shown_name(who.display_name) if who != null else L.t("camp.mend.stash"), "kind": RestSite.kind_name(entry_here["id"]) })) \
-				+ "\n" + CampPartyView._gear_effect_text(String(entry_here["id"]), CampPartyView._gear_tag_text(String(entry_here["id"]))),
+			(("" if CampPartyView.wanted(self) else entry_here["block"]) if entry_here["block"] != "" else L.t("camp.mend.tile_line", { "who": MercTypes.shown_name(who.display_name) if who != null else L.t("camp.mend.stash"), "kind": RestSite.kind_name(entry_here["id"]) })) \
+				+ ("\n" if entry_here["block"] == "" or not CampPartyView.wanted(self) else "") + CampPartyView._gear_effect_text(String(entry_here["id"]), CampPartyView._gear_tag_text(String(entry_here["id"]))),
 			Grades.COLORS[Grades.of_item(entry_here["id"])], open_rest_mend.bind(entry_here), width, entry_here["block"])
 		# 新しい画面の札は高さ 330（説明まで入る）。縮めると説明が切れる
 		if not CampPartyView.wanted(self):

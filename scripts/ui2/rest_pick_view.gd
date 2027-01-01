@@ -44,7 +44,7 @@ static func merc_tile(camp: Control, merc: Merc, line: String, reason: String, o
 	column.position = Vector2(8, 0)
 	column.size = Vector2(width - 16, 430)
 	card.add_child(column)
-	column.add_child(_label("★".repeat(merc.tier), 18, GOLD))
+	column.add_child(_label("★".repeat(merc.tier), 18, UI.STAR_COLORS.get(merc.tier, GOLD)))
 	var name_label:= _label(merc.called(), 22, INK)
 	UI.use_title_font(name_label)
 	column.add_child(name_label)
@@ -72,7 +72,7 @@ static func merc_tile(camp: Control, merc: Merc, line: String, reason: String, o
 	elif line != "":
 		column.add_child(_label(line, 15, INK))
 	if reason != "":
-		column.add_child(_label(reason, 14, RED))
+		column.add_child(_label(reason, 16, RED))
 		card.modulate = Color(1, 1, 1, 0.5)
 	card.mouse_entered.connect(func():
 		lit["on"] = true
@@ -116,12 +116,12 @@ static func option_tile(camp: Control, icon: Control, title: String, text: Strin
 	var name_label:= _label(title, 22, color)
 	UI.use_title_font(name_label)
 	column.add_child(name_label)
-	var body:= Icons.rich_label(text, 16, INK if reason == "" else RED, true)
+	var body:= Icons.rich_label(text, 16, INK, true)
 	body.text = UI.tint_bad(body.text)
 	body.custom_minimum_size.x = w - 24
 	column.add_child(body)
 	if reason != "":
-		column.add_child(_label(reason, 14, RED))
+		column.add_child(_label(reason, 16, RED))
 		tile.modulate = Color(1, 1, 1, 0.5)
 	tile.mouse_entered.connect(func(): name_label.add_theme_color_override("font_color", GOLD))
 	tile.mouse_exited.connect(func(): name_label.add_theme_color_override("font_color", color))
@@ -150,8 +150,7 @@ static func extra_for(camp: Control, kind: String, merc: Merc) -> Control:
 				box.add_child(_label(L.t("camp.rest.talk_drop"), 17, RED))
 			else:
 				row.add_child(OptionsScreen._text("＋", 20, GREEN))
-				row.add_child(OptionsScreen._text(L.t("camp.rest.talk_good"), 18, INK))
-				box.add_child(_label(L.t("camp.rest.talk_add"), 17, GREEN))
+				row.add_child(OptionsScreen._text(L.t("camp.rest.talk_good") + L.t("camp.rest.talk_add"), 17, INK))
 		RestSite.TRAIN:
 			var gain: int = camp.train_merit(merc)
 			var row:= HBoxContainer.new()

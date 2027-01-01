@@ -342,7 +342,8 @@ static func mend_targets() -> Array:
 					"block": mend_item_block(held, Heirlooms.of_merc(merc, slot) >= 0, merc.gear_locked(slot)) })
 	for i in Run.stash.size():
 		list.append({ "id": Run.stash[i], "merc": null, "index": i, "block": mend_item_block(Run.stash[i], Heirlooms.stash_index(i) >= 0) })
-	return list
+	# 手入れできる物を先に（できない物は後ろへ。元の順は保つ）
+	return list.filter(func(one): return one["block"] == "") + list.filter(func(one): return one["block"] != "")
 
 
 

@@ -956,7 +956,8 @@ static func short_effect(id: String) -> String:
 	if item.get("sturdy", 0) > 0:
 		parts.append(L.t("item.short.sturdy", { "n": item["sturdy"] }))
 
-	if item.get("trap_times", 0) > 1:
+	# 罠の倍率は、専用の説明（line_text）がある武器ではそちらに書いてある
+	if item.get("trap_times", 0) > 1 and not item.has("line_text"):
 		parts.append(L.t("item.short.trap", { "n": item["trap_times"] }))
 
 	if item.has("since"):
@@ -1159,7 +1160,11 @@ static func effects(id: String, with_drawback: bool = true) -> PackedStringArray
 		parts.append(perk_line(id))
 
 	if item.has("line_text"):
-		parts.append(once_mark(id, L.t(item["line_text"])))
+		# その系統しか持てない武器なら、文の頭の「工兵の: 」は要らない
+		var line_note:= L.t(item["line_text"])
+		if Admin.new_ui() and wield_line(id) != "" and line_note.find(": ") in range(1, 10):
+			line_note = line_note.substr(line_note.find(": ") + 2)
+		parts.append(once_mark(id, line_note))
 	if item.has("drawback") and with_drawback:
 		parts.append(drawback_text(id))
 	return parts

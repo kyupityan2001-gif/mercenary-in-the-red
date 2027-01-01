@@ -33,6 +33,9 @@ static func texture(id: String) -> Texture2D:
 			var path:= "%s%s.%s" % [DIR, id, extension]
 			if found == null and ResourceLoader.exists(path):
 				found = load(path)
+		# 道ごとの備品（sup_path_…）は絵が無いので、その道の印を出す（頭文字だけの札にしない）
+		if found == null and id.begins_with("sup_path_"):
+			found = texture(id.trim_prefix("sup_"))
 		_cache[id] = found
 	return _cache[id]
 

@@ -109,7 +109,9 @@ func _build() -> void:
 	var sorts:= HBoxContainer.new()
 	sorts.name = "HearthSorts"
 	sorts.add_theme_constant_override("separation", 6)
-	sorts.position = Vector2(244, 6)
+	# 題の長さに合わせて、そのすぐ右に置く（英語は題が長い）
+	title.reset_size()
+	sorts.position = Vector2(maxf(244.0, 20.0 + title.get_combined_minimum_size().x + 16.0), 6)
 	area.add_child(sorts)
 	for how in Hearth.SORTS:
 		var button:= UI.make_button(L.t("r495.sort." + how), hover_sound)
@@ -140,9 +142,12 @@ func _build() -> void:
 	pager.add_child(next_button)
 	var leave:= UI.make_button(L.t("r495.back"), hover_sound)
 	leave.name = "HearthBack"
-	leave.custom_minimum_size = Vector2(200, UI.PRESS_MIN - 8)
-	leave.position = Vector2(AREA.x - 216 - OptionsMenu.OPEN_ROOM - 72, 6)
+	leave.custom_minimum_size = Vector2(178, UI.PRESS_MIN - 8)
+	leave.add_theme_font_size_override("font_size", UI.fs(18))
+	# めくるボタン（784〜1000）と歯車（1192〜）のあいだに入れる
+	leave.position = Vector2(1006, 6)
 	leave.pressed.connect(func(): closed.emit())
+	UI.fit_button(leave, 18, 12)
 	area.add_child(leave)
 
 	card_panel = PanelContainer.new()

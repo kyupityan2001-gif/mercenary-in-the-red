@@ -415,13 +415,13 @@ func _rest_card(id: String, at: Vector2, cell: Vector2) -> void:
 	var effect:= RichTextLabel.new()
 	effect.bbcode_enabled = true
 	effect.scroll_active = false
-	effect.autowrap_mode = TextServer.AUTOWRAP_OFF
+	effect.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	effect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# 長い文は字を小さくして1行に収める
+	# 長い文は字を少し小さくして、それでも入らなければ2行に折り返す（左右を切らない）
 	var plain_text:= RegEx.create_from_string("\\[[^\\]]*\\]").sub(effect_text, "", true)
 	var effect_size:= 17
 	var scale_by: float = Settings.text_scale.get("all", 100) / 100.0 * Settings.text_scale.get("ui", 100) / 100.0
-	while effect_size > 10 and maxf(_text_w(plain_text, effect_size), plain_text.length() * effect_size * 0.98) * scale_by > cell.x - 24:
+	while effect_size > 14 and maxf(_text_w(plain_text, effect_size), plain_text.length() * effect_size * 0.98) * scale_by > cell.x - 24:
 		effect_size -= 1
 	effect.add_theme_font_size_override("normal_font_size", effect_size)
 	effect.add_theme_color_override("default_color", INK)
@@ -429,9 +429,8 @@ func _rest_card(id: String, at: Vector2, cell: Vector2) -> void:
 	effect.add_theme_constant_override("outline_size", 4)
 	effect.text = "[center]%s[/center]" % effect_text
 	effect.position = Vector2(4, 68 + pic_size)
-	effect.size = Vector2(cell.x - 8, 28)
+	effect.size = Vector2(cell.x - 8, 48)
 	spot.add_child(effect)
-	_shrink_rich.call_deferred(effect, cell.x - 20)
 	if done:
 		pic.modulate = Color(1, 1, 1, 0.35)
 		name_label.modulate = Color(1, 1, 1, 0.45)
@@ -1421,20 +1420,7 @@ func _put(node: Control, x: float, y: float, w: float = -1, h: float = -1) -> vo
 
 # 1行の RichTextLabel が幅を越えるあいだ、字を1ずつ小さくする（描いた幅で見る）
 # 呼ぶまでに画面が作り直されて文が消えていることがある：型を付けずに受け、生きているか確かめてから使う
-func _shrink_rich(target: Variant, room: float) -> void:
-	if not is_instance_valid(target) or not (target is RichTextLabel):
-		return
-	var label: RichTextLabel = target
-	for step in 8:
-		if not is_instance_valid(label) or not label.is_inside_tree():
-			return
-		await get_tree().process_frame
-		if not is_instance_valid(label):
-			return
-		var now: int = label.get_theme_font_size("normal_font_size")
-		if label.get_content_width() <= room or now <= 10:
-			return
-		label.add_theme_font_size_override("normal_font_size", now - 1)
+
 
 
 func _text_w(text: String, size: int) -> float:
@@ -1867,8 +1853,9 @@ static func _gear_effect_text(id: String, tag_text: String) -> String:
 		if tag_text != "" and short.begins_with(tag_text):
 			short = short.substr(tag_text.length()).strip_edges()
 		# 先頭の［特殊］などの札は出さない（数字の無い武器は、効果だけ）
-		if short.begins_with("［") and short.find("］") > 0:
-			short = short.substr(short.find("］") + 1).strip_edges()
+		for pair in [["［", "］"], ["[", "]"]]:
+			if short.begins_with(pair[0]) and short.find(pair[1]) > 0:
+				short = short.substr(short.find(pair[1]) + 1).strip_edges()
 		if short != "":
 			parts.append(short)
 	var perk_key: String = "item.%s.perk_text" % id
@@ -1964,7 +1951,8 @@ func _build_fit_list(view: Vector2) -> void:
 
 # 荷物・仕込みの板：説明の一行と、縦に送れる一覧（区切った枠を並べる）を返す
 func _item_board(view: Vector2, note_text: String) -> VBoxContainer:
-	var y0:= 150.0
+	# 備品の段（y=118〜152）に重ねない
+	var y0:= 172.0
 	var board:= GameFrame.board(Rect2(48, y0 - 12, view.x - 96, view.y - y0 - 20))
 	add_child(board)
 	var note:= OptionsScreen._text(note_text, 16, DIM)

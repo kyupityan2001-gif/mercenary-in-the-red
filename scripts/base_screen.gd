@@ -727,6 +727,10 @@ func _open_dig() -> void:
 	close.custom_minimum_size = Vector2(180, UI.PRESS_MIN)
 	close.pressed.connect(close_popup)
 	top.add_child(close)
+	# 右上は歯車の場所
+	var cog_room:= Control.new()
+	cog_room.custom_minimum_size.x = OptionsMenu.OPEN_SIZE - 4
+	top.add_child(cog_room)
 
 	var tabs:= TabContainer.new()
 	tabs.name = "DigTabs"

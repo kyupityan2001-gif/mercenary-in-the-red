@@ -86,7 +86,7 @@ ui2.admin.win,勝ったことにする,Count as a win
 ui2.admin.lose,負けたことにする,Count as a loss
 ui2.admin.make_team,試し用の団を作る,Make a test company
 ui2.admin.reset_bet,闘技場の記録を消す,Clear Arena records
-ui2.tavern.gold,所持金 {n},Gold {n}
+ui2.tavern.gold,酒場の金 {n},Gold {n}
 ui2.tavern.fame,名声 {n},Renown {n}
 ui2.tavern.soon,準備中です。もう少し待っててね。,Not ready yet. Give us a little longer.
 ui2.tavern.title_back,◀ タイトルへ,◀ Title
@@ -126,7 +126,7 @@ ui2.bet.people,{n}人,{n}
 ui2.bet.hp_armor,HP {hp}・装甲 {armor},HP {hp}・Armor {armor}
 ui2.bet.you,あなた,you
 ui2.bet.no_relics,備品を持っていない,No supplies
-ui2.bet.short_gold,所持金が足りない,Not enough gold
+ui2.bet.short_gold,酒場の金が足りない,Not enough gold
 ui2.bet.line_opp,帳簿をめくって…「{team}」なら{word}。配当は {pay}金 ね。,"Checking the ledger... against ""{team}"" it is {word}. The payout is {pay} gold."
 ui2.bet.word_weak,分がいい,in your favor
 ui2.bet.word_even,互角,an even match
@@ -528,7 +528,7 @@ ui2.upgrade.now,いまここ,Now
 ui2.upgrade.next,次,Next
 ui2.upgrade.buy,広げる　{n}金,Expand  {n} gold
 ui2.upgrade.max,これ以上は広げられない,Can't expand further
-ui2.upgrade.gold,所持金 {n},Gold {n}
+ui2.upgrade.gold,酒場の金 {n},Gold {n}
 ui2.upgrade.short,お金が足りないよ〜,Not enough gold~
 ui2.upgrade.done_vault,金庫が大きくなった！ これで安心だね,The vault got bigger! What a relief.
 ui2.upgrade.done_room,待機所に寝床が増えたよ！,More beds in the waiting room!

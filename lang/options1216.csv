@@ -169,8 +169,8 @@ camp.rest.left_short,"あと {n}",{n} left
 camp.rest.chosen,"選んだ",Chosen
 camp.rest.forage_icons,{herb} と {fur} を 1つずつ手に入れる,Get one {herb} and one {fur}
 camp.rest.talk_drop,"を消す",— remove it
-camp.rest.talk_good,"良い素質",Good trait
-camp.rest.talk_add,"を1つ足す",— add one
+camp.rest.talk_good,"良い素質",Add 1 good trait
+camp.rest.talk_add,"を1つ足す",""
 camp.rest.train_ready,"昇進できる",Can promote
 camp.rest.train_left,"昇進まで あと {n}",{n} to promotion
 map_screen.here_word,"今ここ",You Are Here
