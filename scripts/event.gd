@@ -62,6 +62,8 @@ func _ready() -> void:
 
 		_leave.call_deferred()
 		return
+	if not context.has("party_before"):
+		context["party_before"] = Battle.party.size()
 	hover_sound = UI.make_hover_sound()
 	add_child(hover_sound)
 	_build_ui()
@@ -255,8 +257,13 @@ func _gained_tile(kind: String, id: String) -> Control:
 
 
 
+# 満員のときに卵がかえると、上限より1人多くなる。その分は出来事では減らさない（この出来事で増えた分だけを選ばせる）
+func _party_limit() -> int:
+	return maxi(Run.max_party(), int(context.get("party_before", 0)))
+
+
 func _check_overflow() -> void:
-	if Battle.party.size() <= Run.max_party():
+	if Battle.party.size() <= _party_limit():
 		pick_box.hide()
 		continue_button.show()
 		return
@@ -264,7 +271,7 @@ func _check_overflow() -> void:
 	for child in pick_box.get_children():
 		pick_box.remove_child(child)
 		child.queue_free()
-	pick_box.add_child(_make_line(L.t("event.ui.over_cap", { "max": Run.max_party(), "n": Battle.party.size() - Run.max_party() }), 20, GOLD_COLOR))
+	pick_box.add_child(_make_line(L.t("event.ui.over_cap", { "max": _party_limit(), "n": Battle.party.size() - _party_limit() }), 20, GOLD_COLOR))
 	var row:= HFlowContainer.new()
 	row.alignment = FlowContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("h_separation", 8)
@@ -283,7 +290,7 @@ func _check_overflow() -> void:
 
 
 func let_go(merc: Merc) -> void:
-	if merc.keystone or Battle.party.size() <= Run.max_party():
+	if merc.keystone or Battle.party.size() <= _party_limit():
 		return
 
 	for gear in merc.unequip_all():

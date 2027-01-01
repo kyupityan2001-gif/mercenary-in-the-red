@@ -354,9 +354,10 @@ static func on_screen(host: Node, key: String, at: Vector2 = Vector2(640, 380)) 
 		player.play()
 	host.add_child(layer)
 	play(layer, OUTSIDE[key], { "u": [Rect2(at - Vector2(75, 90), Vector2(150, 180))] }, 0.05, 1.5)
-	host.get_tree().create_timer(2.6).timeout.connect(func():
-		if is_instance_valid(layer):
-			layer.queue_free())
+	# 画面が先に切り替わっても困らないよう、片付けの時計は絵の層そのものに持たせる
+	var clock:= layer.create_tween()
+	clock.tween_interval(2.6)
+	clock.tween_callback(layer.queue_free)
 
 
 # 備品が働いた：画面の上のまん中に、その備品の絵が大きく出る（続けて働いたら、横に並べる）
