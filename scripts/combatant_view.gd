@@ -1449,8 +1449,42 @@ func _grit_rim(ready: bool, faded: bool) -> void:
 		hp_bar.remove_meta("detail")
 
 
+# 絵の横の状態が多いとき（4つ以上）：札を細くして、下から3段ずつ並べる。顔や隣の者にかぶせない
+const SIDE_CROWD:= 4
+
+func _pack_side_status() -> void:
+	var side:= status_box.get_parent() as Control
+	if side == null or side.name != "SideStatus":
+		return
+	var chips: Array = status_box.get_children().filter(func(child): return child is Control and child.visible and not child.is_queued_for_deletion())
+	if chips.size() < SIDE_CROWD:
+		side.anchor_top = 0.0
+		side.offset_top = 4.0
+		return
+	var tall:= 0.0
+	for chip in chips:
+		# ▲▼ は行から外して、絵の角に小さく重ねる（幅を取らない）
+		var arrow: Node = chip.find_child("GoodBad", true, false)
+		if arrow is Label and arrow.get_parent() != chip and chip is PanelContainer:
+			arrow.get_parent().remove_child(arrow)
+			chip.add_child(arrow)
+			arrow.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			arrow.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+			arrow.add_theme_font_size_override("font_size", 9)
+			arrow.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+			arrow.add_theme_constant_override("outline_size", 3)
+			var thin: StyleBoxFlat = chip.get_theme_stylebox("panel")
+			thin.content_margin_left = 2
+			thin.content_margin_right = 3
+		tall = maxf(tall, chip.get_combined_minimum_size().y)
+	var rows: int = 3 if chips.size() <= 6 else 4
+	side.anchor_top = 1.0
+	side.offset_top = side.offset_bottom - rows * (tall + 3.0)
+
+
 func _cap_status_rows() -> void:
 	if side_status:
+		_pack_side_status()
 		return
 	var chips: Array = status_box.get_children().filter(func(child): return not child.is_queued_for_deletion() and (child != grit_tag or grit_tag.visible) and (child != stun_guard_tag or stun_guard_tag.visible) and (child != block_tag or block_tag.visible))
 	var room: float = status_room if status_room > 0.0 else my_width() - 12.0
@@ -1941,11 +1975,11 @@ func refresh(intent: Array, p_targetable: bool, is_front: bool) -> void:
 		if behind_mark and combatant is Enemy:
 			status_box.add_child(Icons.chip("back", L.t("cv.behind"), L.t("cv.behind_tip"), 18))
 		if sturdy > 0:
-			status_box.add_child(Icons.number("sturdy", L.t("cv.sturdy", { "sturdy": sturdy }), str(sturdy),
-				L.t("cv.sturdy_tip", { "sturdy": sturdy, "sturdy_text": sturdy_text }), 16, 13, Color(0.85, 0.8, 0.6)))
+			status_box.add_child(_good_tag("sturdy", L.t("cv.sturdy", { "sturdy": sturdy }),
+				L.t("cv.sturdy_tip", { "sturdy": sturdy, "sturdy_text": sturdy_text }), str(sturdy)))
 
 		if shoulder > 0 and combatant is Merc:
-			var shoulder_chip:= Icons.number("origin_militia", L.t("r474.shoulder.title"), "-%d" % shoulder, L.t("r474.shoulder.tip", { "n": shoulder }), 16, 13, Color(0.75, 0.9, 0.6))
+			var shoulder_chip:= _good_tag("origin_militia", L.t("r474.shoulder.title"), L.t("r474.shoulder.tip", { "n": shoulder }), "-%d" % shoulder)
 			shoulder_chip.name = "ShoulderMark"
 
 			shoulder_chip.set_meta("shoulder", shoulder)
@@ -2477,6 +2511,16 @@ func set_highlighted(value: bool) -> void:
 	highlighted = value
 	_update_frame()
 
+
+
+# 状態ではないが、その者を助けている印（堅牢・肩代わり）。強化の札と同じ見た目にそろえる
+func _good_tag(icon: String, title: String, text: String, number: String) -> PanelContainer:
+	var chip:= _make_number_tag(icon, title, text, GOOD_FILL, _font(18, 15), _font(14, 12))
+	Icons.set_number(chip.get_child(0), number)
+	var style: StyleBoxFlat = chip.get_theme_stylebox("panel")
+	style.border_color = GOOD_EDGE
+	style.set_border_width_all(2)
+	return chip
 
 
 func _make_status_chip(id: String, amount: int) -> PanelContainer:

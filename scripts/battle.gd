@@ -2788,8 +2788,6 @@ func _start_battle() -> void:
 	message_label.text = ""
 	if stage == 0 and Run.act == 0 and not contract.has("endless"):
 		message_label.text = L.t("battle.msg.click_card")
-		if Effects.enabled and fx != null:
-			fx.banner(L.t("battle.msg.click_card"), Color(1.0, 0.92, 0.7), 40, 0.4, 1.6)
 	if is_duel():
 		message_label.text = L.t("battle.msg.duel_start", { "display_name": MercTypes.shown_name(mercs[0].display_name) })
 		if Effects.enabled:
@@ -16871,6 +16869,10 @@ func _build_ui() -> void:
 	orb_row.add_theme_constant_override("separation", 6)
 	orb_row.add_child(_make_energy_orb())
 	strip.add_child(orb_row)
+	# 人数の札は、エナジーと山札のあいだ（手札の横に置くと、そのぶん札が重なる）
+	var badge_row:= _make_formation_table()
+	badge_row.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	strip.add_child(badge_row)
 
 
 
@@ -17045,12 +17047,10 @@ func _build_ui() -> void:
 
 	var left:= VBoxContainer.new()
 	left.alignment = BoxContainer.ALIGNMENT_CENTER
-	left.custom_minimum_size.x = FORMATION_TABLE_WIDTH
 	hand_left = left
 	left.add_theme_constant_override("separation", 4)
 	bottom.add_child(left)
 
-	left.add_child(_make_formation_table())
 	# この番の上限（途中で増やせるエナジー・引ける札と、手札の上限）を小さく出す
 	turn_caps_label = UI.make_label("", 12)
 	turn_caps_label.name = "TurnCaps"
@@ -17994,13 +17994,13 @@ func _make_energy_orb() -> Panel:
 	orb.name = "EnergyOrb"
 	energy_orb = orb
 
-	orb.custom_minimum_size = Vector2(120, 120)
+	orb.custom_minimum_size = Vector2(96, 96)
 	orb.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var circle:= StyleBoxFlat.new()
 	circle.bg_color = Color(0.85, 0.5, 0.1)
 	circle.border_color = Color(1.0, 0.8, 0.5)
 	circle.set_border_width_all(3)
-	circle.set_corner_radius_all(60)
+	circle.set_corner_radius_all(48)
 	orb.add_theme_stylebox_override("panel", circle)
 	orb.tooltip_text = L.t("battle.ui.energy_tip")
 
@@ -18010,7 +18010,7 @@ func _make_energy_orb() -> Panel:
 	column.add_theme_constant_override("separation", -4)
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	orb.add_child(column)
-	var bolt:= Icons.chip("energy", L.t("battle.ui.energy"), "", 28)
+	var bolt:= Icons.chip("energy", L.t("battle.ui.energy"), "", 24)
 	bolt.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	bolt.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_child(bolt)
@@ -20024,11 +20024,11 @@ func _refresh_ui() -> void:
 
 
 
-	var hand_room: float = maxf(size.x - SCREEN_MARGIN * 2 - LEFT_STRIP_WIDTH - 8.0 - 16.0 - FORMATION_TABLE_WIDTH - END_TURN_SIZE.x - 12.0, 400.0)
+	var hand_room: float = maxf(size.x - SCREEN_MARGIN * 2 - LEFT_STRIP_WIDTH - 8.0 - 16.0 - END_TURN_SIZE.x - 12.0, 400.0)
 
 
 	if hand_left != null and hand_right != null:
-		var sides: float = maxf(hand_left.get_combined_minimum_size().x, FORMATION_TABLE_WIDTH) + maxf(hand_right.get_combined_minimum_size().x, END_TURN_SIZE.x) + 8.0 * 2.0
+		var sides: float = hand_left.get_combined_minimum_size().x + maxf(hand_right.get_combined_minimum_size().x, END_TURN_SIZE.x) + 8.0 * 2.0
 		hand_room = minf(hand_room, size.x - SCREEN_MARGIN * 2 - LEFT_STRIP_WIDTH - 8.0 - sides - 12.0)
 	var gap: int = 10
 	if hand.size() > 1 and hand.size() * CARD_SIZE.x + (hand.size() - 1) * 10 > hand_room:

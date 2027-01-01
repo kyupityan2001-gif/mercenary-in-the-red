@@ -839,7 +839,10 @@ static func _show(who: Combatant, key: String, big: bool, wait_for_intro: bool, 
 	var bubble:= make_bubble(key, big, MERC_COLOR if who is Merc else ENEMY_COLOR)
 	layer.add_child(bubble)
 	bubble.reset_size()
+	# 絵の段（名前より下）に合わせる。無ければ体の枠
 	var body: Control = view.get("body") if view.get("body") != null else view
+	if view.get("art_zone") != null and is_instance_valid(view.art_zone):
+		body = view.art_zone
 
 
 
