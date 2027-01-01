@@ -8327,7 +8327,7 @@ func _style_end_turn() -> void:
 	var style:= StyleBoxFlat.new()
 	style.set_corner_radius_all(8)
 	style.set_content_margin_all(8)
-	style.bg_color = Color(0.62, 0.42, 0.1) if end_turn_ready else Color(0.17, 0.18, 0.22)
+	style.bg_color = Color(0.62, 0.42, 0.1) if end_turn_ready else Color(0.186, 0.146, 0.114)
 	style.border_color = Color(1.0, 0.85, 0.3) if end_turn_ready else Color(0.35, 0.36, 0.42)
 	style.set_border_width_all(2 if end_turn_ready else 1)
 	for state in ["normal", "hover", "pressed"]:
@@ -8365,7 +8365,7 @@ func press_end_turn() -> void:
 	end_turn_confirm.add_child(center)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.16, 0.17, 0.22)
+	style.bg_color = Color(0.18, 0.141, 0.11)
 	style.border_color = Color(1.0, 0.85, 0.3)
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
@@ -8456,7 +8456,7 @@ func press_retreat() -> void:
 	retreat_confirm.add_child(center)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.16, 0.17, 0.22)
+	style.bg_color = Color(0.18, 0.141, 0.11)
 	style.border_color = Color(0.95, 0.5, 0.4)
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
@@ -8598,7 +8598,7 @@ func _open_surrender() -> void:
 	var panel:= PanelContainer.new()
 	panel.name = "SurrenderPanel"
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.16, 0.17, 0.22)
+	style.bg_color = Color(0.18, 0.141, 0.11)
 	style.border_color = Surrender.COLOR
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
@@ -8673,7 +8673,7 @@ func _make_surrender_option(kind: String, enemy: Enemy) -> PanelContainer:
 	option.mouse_filter = Control.MOUSE_FILTER_STOP
 	option.tooltip_text = Surrender.detail(kind, enemy)
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.22, 0.23, 0.29)
+	style.bg_color = Color(0.242, 0.19, 0.148)
 	style.set_corner_radius_all(8)
 	style.set_content_margin_all(10)
 	option.add_theme_stylebox_override("panel", style)
@@ -18047,7 +18047,7 @@ func _make_formation_badge() -> PanelContainer:
 	badge.name = "FormationTable"
 	badge.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	formation_badge_style = StyleBoxFlat.new()
-	formation_badge_style.bg_color = Color(0.08, 0.1, 0.16, 0.92)
+	formation_badge_style.bg_color = Color(0.111, 0.087, 0.068, 0.92)
 	formation_badge_style.border_color = Color(0.4, 0.5, 0.66)
 	formation_badge_style.set_border_width_all(2)
 	formation_badge_style.set_corner_radius_all(8)
@@ -18118,7 +18118,7 @@ func _make_formation_table_full() -> PanelContainer:
 	formation_table.name = "FormationTable"
 	formation_table.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.08, 0.1, 0.16, 0.92)
+	style.bg_color = Color(0.111, 0.087, 0.068, 0.92)
 	style.border_color = Color(0.4, 0.5, 0.66)
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(5)
@@ -18385,7 +18385,7 @@ func _show_pile(anchor: Control, pile: Array, title: String, note: String) -> vo
 	_hide_pile()
 	pile_popup = PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.1, 0.1, 0.13, 0.97)
+	style.bg_color = Color(0.108, 0.085, 0.066, 0.97)
 	style.border_color = Color(0.95, 0.8, 0.35)
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(8)
@@ -18627,7 +18627,7 @@ func _make_card_button(instance: CardInstance, index: int) -> Button:
 	if index == selected_card or (touch_pick != null and instance == touch_pick):
 
 		var selected_style:= StyleBoxFlat.new()
-		selected_style.bg_color = Color(0.22, 0.22, 0.28)
+		selected_style.bg_color = Color(0.235, 0.185, 0.144)
 		selected_style.border_color = SELECTED_COLOR
 		selected_style.set_border_width_all(3)
 		selected_style.set_corner_radius_all(4)
@@ -18771,7 +18771,7 @@ func _make_swap_button(index: int) -> Button:
 	var narrow: bool = _swap_narrow()
 	face.custom_minimum_size = SWAP_FACE_TALL if narrow else SWAP_FACE
 	var face_style:= StyleBoxFlat.new()
-	face_style.bg_color = Color(0.13, 0.15, 0.2, 0.88)
+	face_style.bg_color = Color(0.157, 0.123, 0.096, 0.88)
 	face_style.border_color = Color(0.55, 0.62, 0.75)
 	face_style.set_border_width_all(1)
 	face_style.set_corner_radius_all(6)
@@ -21869,7 +21869,7 @@ func _make_watch_mark() -> Control:
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.1, 0.12, 0.2, 0.9)
+	style.bg_color = Color(0.137, 0.108, 0.084, 0.9)
 	style.border_color = Color(0.95, 0.78, 0.4)
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(6)
@@ -22393,7 +22393,7 @@ func _make_saved_mark(orb: Panel) -> void:
 	saved_mark = UI.make_label("", 12)
 	saved_mark.name = "SavedEnergy"
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.12, 0.1, 0.18, 0.95)
+	style.bg_color = Color(0.131, 0.103, 0.08, 0.95)
 	style.border_color = Color(0.75, 0.65, 1.0)
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(4)
@@ -23280,8 +23280,8 @@ func _make_siege_view(index: int, choosable: bool) -> Control:
 	fire.set_meta(UI.SMALL_OK, "戦闘の兵器の札の撃つボタン（技のボタンと同じ 48。細い札では札の幅）")
 	fire.focus_mode = Control.FOCUS_NONE
 	var usable:= can_fire_siege(index)
-	var ready_box:= CombatantView._skill_box(SIEGE_COLOR, 2, Color(0.2, 0.18, 0.24, 0.95), true)
-	var idle_box:= CombatantView._skill_box(CombatantView.SKILL_IDLE_COLOR, 1, Color(0.14, 0.15, 0.19, 0.9))
+	var ready_box:= CombatantView._skill_box(SIEGE_COLOR, 2, Color(0.203, 0.159, 0.124, 0.95), true)
+	var idle_box:= CombatantView._skill_box(CombatantView.SKILL_IDLE_COLOR, 1, Color(0.157, 0.123, 0.096, 0.9))
 	for skin in ["normal", "hover", "pressed"]:
 		fire.add_theme_stylebox_override(skin, ready_box if usable else idle_box)
 	fire.add_theme_stylebox_override("disabled", idle_box)
@@ -29248,7 +29248,7 @@ func _card_drag_verdict(at: Vector2) -> void:
 	tag.text = L.t("battle.drag.play") if play else L.t("battle.drag.back")
 	tag.add_theme_color_override("font_color", Color(1.0, 0.85, 0.3) if play else Color(0.78, 0.8, 0.86))
 	var band:= StyleBoxFlat.new()
-	band.bg_color = Color(0.25, 0.18, 0.04, 0.92) if play else Color(0.1, 0.11, 0.15, 0.88)
+	band.bg_color = Color(0.25, 0.18, 0.04, 0.92) if play else Color(0.118, 0.092, 0.072, 0.88)
 	band.border_color = Color(1.0, 0.85, 0.3) if play else Color(0.45, 0.48, 0.56)
 	band.set_border_width_all(2)
 	band.set_corner_radius_all(6)

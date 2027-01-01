@@ -582,7 +582,7 @@ static func _panel(veil: Control, width: float) -> VBoxContainer:
 	panel.name = "Panel"
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.1, 0.11, 0.15, 0.98)
+	style.bg_color = Color(0.118, 0.092, 0.072, 0.98)
 	style.border_color = Color(0.85, 0.72, 0.35)
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
@@ -606,7 +606,7 @@ static func _party_card(merc: Merc, host: Control = null, hover: AudioStreamPlay
 	if not Settings.touch_mode():
 		card.set_meta("detail", { "kind": "combatant", "who": merc })
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.16, 0.17, 0.22, 0.95)
+	style.bg_color = Color(0.18, 0.141, 0.11, 0.95)
 	style.border_color = GOLD_COLOR if merc.keystone else Color(0.35, 0.37, 0.45)
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(6)

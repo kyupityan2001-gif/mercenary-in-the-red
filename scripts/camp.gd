@@ -1630,7 +1630,7 @@ func _ask_daily_hire() -> void:
 	confirm_overlay.add_child(center)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.14, 0.15, 0.2)
+	style.bg_color = Color(0.16, 0.126, 0.098)
 	style.border_color = GOLD_COLOR
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
@@ -1679,7 +1679,7 @@ func _ask_writ_hire() -> void:
 	confirm_overlay.add_child(center)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.14, 0.15, 0.2)
+	style.bg_color = Color(0.16, 0.126, 0.098)
 	style.border_color = GOLD_COLOR
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
@@ -1747,7 +1747,7 @@ func _build_crown_popup() -> void:
 	confirm_overlay.add_child(center)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.14, 0.15, 0.2)
+	style.bg_color = Color(0.16, 0.126, 0.098)
 	style.border_color = Crowns.ALLY_COLOR
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
@@ -2523,7 +2523,7 @@ func _open_rest_pick_panel(title: String, note: String, lift_hp: bool = false) -
 	rest_pick_overlay.add_child(center)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.16, 0.17, 0.22)
+	style.bg_color = Color(0.18, 0.141, 0.11)
 	style.border_color = Color(0.55, 0.85, 0.55)
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
@@ -3006,7 +3006,7 @@ func ask_confirm(title: String, lines: Array, yes_text: String, on_yes: Callable
 	confirm_overlay.add_child(center)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.16, 0.17, 0.22)
+	style.bg_color = Color(0.18, 0.141, 0.11)
 	style.border_color = COST_COLOR
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
@@ -3063,7 +3063,7 @@ func show_ransom_note() -> void:
 	ransom_overlay.add_child(center)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.16, 0.17, 0.22)
+	style.bg_color = Color(0.18, 0.141, 0.11)
 	style.border_color = Surrender.COLOR
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
@@ -3123,7 +3123,7 @@ func open_cargo_choice() -> void:
 	cargo_overlay.add_child(center)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.16, 0.17, 0.22)
+	style.bg_color = Color(0.18, 0.141, 0.11)
 	style.border_color = Trade.COLOR
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
@@ -3958,7 +3958,7 @@ func _build_ui() -> void:
 	more_mark.name = "MoreMark"
 	more_mark.add_theme_color_override("font_color", GOLD_COLOR)
 	var mark_style:= StyleBoxFlat.new()
-	mark_style.bg_color = Color(0.1, 0.1, 0.14, 0.92)
+	mark_style.bg_color = Color(0.111, 0.087, 0.068, 0.92)
 	mark_style.set_corner_radius_all(6)
 	mark_style.content_margin_left = 8
 	mark_style.content_margin_right = 8
@@ -4269,7 +4269,7 @@ func _style_scroll_bar(bar: VScrollBar) -> void:
 	for state in ["grabber", "grabber_highlight", "grabber_pressed"]:
 		bar.add_theme_stylebox_override(state, grabber)
 	var track:= StyleBoxFlat.new()
-	track.bg_color = Color(0.1, 0.1, 0.14, 0.9)
+	track.bg_color = Color(0.111, 0.087, 0.068, 0.9)
 	track.set_corner_radius_all(4)
 	track.content_margin_left = 4
 	track.content_margin_right = 4
@@ -5556,7 +5556,7 @@ func _make_unit_panel(merc: Merc, picture_height: float, compare: bool = false) 
 	if merc == selected_merc:
 		style.border_color = GOLD_COLOR
 		style.set_border_width_all(2)
-		style.bg_color = Color(0.2, 0.2, 0.24)
+		style.bg_color = Color(0.209, 0.164, 0.128)
 	panel.add_theme_stylebox_override("panel", style)
 
 
@@ -5921,7 +5921,7 @@ func _open_merc_more(merc: Merc, anchor: Control) -> void:
 	add_child(veil)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.1, 0.11, 0.15, 0.98)
+	style.bg_color = Color(0.118, 0.092, 0.072, 0.98)
 	style.border_color = GOLD_COLOR
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(8)
@@ -6157,7 +6157,7 @@ func open_rename(merc: Merc) -> void:
 	var panel:= PanelContainer.new()
 	panel.name = "RenamePanel"
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.14, 0.15, 0.2)
+	style.bg_color = Color(0.16, 0.126, 0.098)
 	style.border_color = GOLD_COLOR
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
@@ -7073,7 +7073,7 @@ func _make_slot_button(merc: Merc, slot: String) -> Button:
 
 func _mark_selected(button: Button) -> void:
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.22, 0.22, 0.28)
+	style.bg_color = Color(0.235, 0.185, 0.144)
 	style.border_color = GOLD_COLOR
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(4)
@@ -8057,7 +8057,7 @@ func open_choice_detail(merc: Merc, step: String, option: String) -> void:
 	var panel:= PanelContainer.new()
 	panel.name = "ChoiceDetailPanel"
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.13, 0.13, 0.17)
+	style.bg_color = Color(0.14, 0.11, 0.086)
 	style.border_color = GOLD_COLOR
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
@@ -8566,14 +8566,14 @@ static func make_locked_path_card(path_id: String, on_press: Callable, ratio: fl
 	locked.mouse_filter = Control.MOUSE_FILTER_STOP
 	locked.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.1, 0.11, 0.15)
+	style.bg_color = Color(0.118, 0.092, 0.072)
 	style.border_color = Color(0.4, 0.43, 0.52)
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(8)
 	locked.add_theme_stylebox_override("panel", style)
 	var lit:= style.duplicate() as StyleBoxFlat
 	lit.border_color = Color(1.0, 0.82, 0.35)
-	lit.bg_color = Color(0.14, 0.15, 0.2)
+	lit.bg_color = Color(0.16, 0.126, 0.098)
 	locked.mouse_entered.connect(func(): locked.add_theme_stylebox_override("panel", lit))
 	locked.mouse_exited.connect(func(): locked.add_theme_stylebox_override("panel", style))
 	var mark:= UI.make_label(L.t("camp.path.locked_mark"), int(round(96 * ratio)))
@@ -8629,7 +8629,7 @@ static func open_locked_card_note(host: Control, path_id: String) -> Control:
 	shade.add_child(center)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.1, 0.11, 0.15, 0.98)
+	style.bg_color = Color(0.118, 0.092, 0.072, 0.98)
 	style.border_color = Color(1.0, 0.82, 0.35)
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
@@ -9096,7 +9096,7 @@ func close_store() -> void:
 func _style_store_tab(button: Button, selected: bool) -> void:
 	for state in ["normal", "hover", "pressed"]:
 		var style:= StyleBoxFlat.new()
-		style.bg_color = Color(0.36, 0.31, 0.2) if selected else (Color(0.2, 0.21, 0.27) if state == "hover" else Color(0.13, 0.13, 0.17, 0.92))
+		style.bg_color = Color(0.36, 0.31, 0.2) if selected else (Color(0.222, 0.175, 0.136) if state == "hover" else Color(0.14, 0.11, 0.086, 0.92))
 		style.border_color = GOLD_COLOR if selected else Color(0.4, 0.42, 0.5)
 		style.set_border_width_all(2 if selected else 1)
 		style.border_width_bottom = 6 if selected else 1
@@ -10365,7 +10365,7 @@ func open_dojo(index: int) -> void:
 	dojo_overlay.add_child(center)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.16, 0.17, 0.22)
+	style.bg_color = Color(0.18, 0.141, 0.11)
 	style.border_color = Grades.color(Lessons.grade_of(id))
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
@@ -10633,7 +10633,7 @@ func open_job_change(merc: Merc = null) -> void:
 	change_overlay.add_child(center)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.16, 0.17, 0.22)
+	style.bg_color = Color(0.18, 0.141, 0.11)
 	style.border_color = GOLD_COLOR
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
@@ -10864,7 +10864,7 @@ func _make_tavern_panel(slot: Dictionary, index: int) -> Control:
 	if kind != Tavern.ACE:
 		style.border_color = tint
 		style.set_border_width_all(3 if kind == Tavern.NOTABLE else 2)
-		style.bg_color = Color(0.2, 0.18, 0.14) if kind == Tavern.NOTABLE else Color(0.18, 0.17, 0.24)
+		style.bg_color = Color(0.2, 0.18, 0.14) if kind == Tavern.NOTABLE else Color(0.193, 0.151, 0.118)
 	panel.add_theme_stylebox_override("panel", style)
 
 	if kind == Tavern.NOTABLE and not slot.get("gone", false):
@@ -11257,7 +11257,7 @@ func open_quest_pick(index: int) -> void:
 	quest_pick_overlay.add_child(center)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.16, 0.17, 0.22)
+	style.bg_color = Color(0.18, 0.141, 0.11)
 	style.border_color = Quests.COLOR
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
@@ -11490,7 +11490,7 @@ func show_quest_note() -> void:
 	quest_note_overlay.add_child(center)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.16, 0.17, 0.22)
+	style.bg_color = Color(0.18, 0.141, 0.11)
 	style.border_color = Quests.COLOR
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
@@ -11543,7 +11543,7 @@ func show_endless_rest(lines: PackedStringArray, title: String = "", icon: Strin
 	endless_rest_overlay.add_child(center)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.16, 0.17, 0.22)
+	style.bg_color = Color(0.18, 0.141, 0.11)
 	style.border_color = Endless.COLOR
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
@@ -11596,7 +11596,7 @@ func open_quest_prizes() -> void:
 	quest_prize_overlay.add_child(center)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.16, 0.17, 0.22)
+	style.bg_color = Color(0.18, 0.141, 0.11)
 	style.border_color = GOLD_COLOR
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
@@ -12765,7 +12765,7 @@ func _show_fit_preview(small: Control, merc: Merc, card_path: String, chosen: St
 	var note:= PanelContainer.new()
 	note.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var note_style:= StyleBoxFlat.new()
-	note_style.bg_color = Color(0.08, 0.08, 0.11)
+	note_style.bg_color = Color(0.088, 0.069, 0.054)
 	note_style.border_color = GOLD_COLOR
 	note_style.set_border_width_all(1)
 	note_style.set_content_margin_all(6)

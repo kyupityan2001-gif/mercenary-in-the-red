@@ -698,7 +698,7 @@ static func say(host: Control, picture: Texture2D, speaker: String, text: String
 	panel.z_index = 80
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.08, 0.08, 0.11, 0.94)
+	style.bg_color = Color(0.088, 0.069, 0.054, 0.94)
 	style.border_color = COLOR
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(8)

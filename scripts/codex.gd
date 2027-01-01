@@ -1318,7 +1318,7 @@ func _opened_row(one: Dictionary) -> Control:
 	row.custom_minimum_size.y = OPENED_ROW_HEIGHT
 	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.12, 0.13, 0.17, 0.9)
+	style.bg_color = Color(0.137, 0.108, 0.084, 0.9)
 	style.set_corner_radius_all(6)
 	style.content_margin_left = 8
 	style.content_margin_right = 10
@@ -1654,7 +1654,7 @@ func _make_tile(entry: Dictionary, index: int) -> Button:
 	tile.pressed.connect(select.bind(index))
 
 	var selected_style:= StyleBoxFlat.new()
-	selected_style.bg_color = Color(0.22, 0.22, 0.28)
+	selected_style.bg_color = Color(0.235, 0.185, 0.144)
 	selected_style.border_color = SELECTED_COLOR
 	selected_style.set_border_width_all(3)
 	selected_style.set_corner_radius_all(4)

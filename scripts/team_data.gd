@@ -148,7 +148,7 @@ static func open(screen: Control, kit: Dictionary) -> void:
 	layer.add_child(dim)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.12, 0.12, 0.16)
+	style.bg_color = Color(0.131, 0.103, 0.08)
 	style.border_color = Color(1.0, 0.8, 0.4)
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(8)

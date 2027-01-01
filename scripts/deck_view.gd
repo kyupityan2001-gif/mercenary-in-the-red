@@ -11,7 +11,8 @@ extends RefCounted
 const Battle:= preload("res://scripts/battle.gd")
 
 
-const RATIO:= 0.55
+# 1人の持ち札は9枚まで：横に9枚並ぶ大きさ（読める字にする）
+const RATIO:= 0.76
 
 const FITTED_MARK_SIZE:= 34
 const SUB_COLOR:= Color(0.75, 0.8, 0.9)

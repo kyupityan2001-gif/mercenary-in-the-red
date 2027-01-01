@@ -111,7 +111,7 @@ static func open(target: Control) -> Control:
 	var panel:= PanelContainer.new()
 	panel.name = "Panel"
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.1, 0.11, 0.15, 0.98)
+	style.bg_color = Color(0.118, 0.092, 0.072, 0.98)
 	style.border_color = Color(1.0, 0.82, 0.35)
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
@@ -1093,7 +1093,7 @@ static func _tier_button(column: int, tier: int, on_pick: Callable, cell_width: 
 	for state in ["normal", "hover", "pressed"]:
 		var style:= StyleBoxFlat.new()
 		var lit: bool = state != "normal" or column == tier
-		style.bg_color = Color(0.3, 0.32, 0.4, 0.95) if state == "hover" else (Color(0.22, 0.23, 0.3, 0.9) if lit else Color(0.16, 0.17, 0.22, 0.9))
+		style.bg_color = Color(0.333, 0.262, 0.204, 0.95) if state == "hover" else (Color(0.245, 0.193, 0.15, 0.9) if lit else Color(0.18, 0.141, 0.11, 0.9))
 		style.border_color = UI.STAR_COLORS[column] if state == "hover" or column == tier else Color(0.4, 0.43, 0.52)
 		style.set_border_width_all(2 if state == "hover" or column == tier else 1)
 		style.set_corner_radius_all(6)

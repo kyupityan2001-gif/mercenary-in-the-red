@@ -14,7 +14,7 @@ const CARD_GAP:= 10
 const GOLD_COLOR:= Color(1.0, 0.8, 0.3)
 const MERIT_COLOR:= Color(0.62, 0.8, 1.0)
 const NOTE_COLOR:= Color(0.75, 0.85, 0.75)
-const CARD_BG:= Color(0.11, 0.11, 0.15, 0.96)
+const CARD_BG:= Color(0.121, 0.095, 0.074, 0.96)
 
 const FALLEN_COLOR:= Color(0.62, 0.66, 0.74)
 

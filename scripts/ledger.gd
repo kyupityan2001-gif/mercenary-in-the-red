@@ -157,7 +157,7 @@ static func open(host: Control, hover_sound: AudioStreamPlayer, last_only: bool 
 	overlay.add_child(center)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.16, 0.17, 0.22)
+	style.bg_color = Color(0.18, 0.141, 0.11)
 	style.border_color = GOLD_COLOR
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(10)

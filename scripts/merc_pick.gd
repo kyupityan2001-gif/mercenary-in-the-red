@@ -204,7 +204,7 @@ static func open_popup(target: Control, merc: Merc, host: Control, hover: AudioS
 	panel.set_meta("pinned", pinned)
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP if pinned else Control.MOUSE_FILTER_IGNORE
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.1, 0.11, 0.15, 0.97)
+	style.bg_color = Color(0.118, 0.092, 0.072, 0.97)
 	style.border_color = GOLD
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(8)

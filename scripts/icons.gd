@@ -554,7 +554,7 @@ static func enemy_tile(type_id: String, known: bool = true, is_front: bool = fal
 	var panel:= PanelContainer.new()
 	panel.custom_minimum_size.x = width
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.12, 0.13, 0.17)
+	style.bg_color = Color(0.137, 0.108, 0.084)
 	style.set_corner_radius_all(8)
 	style.set_content_margin_all(3)
 	if is_leader:

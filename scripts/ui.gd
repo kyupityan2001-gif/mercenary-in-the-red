@@ -2,9 +2,9 @@ class_name UI
 extends RefCounted
 
 
-const BACKGROUND_COLOR:= Color(0.12, 0.13, 0.17)
+const BACKGROUND_COLOR:= Color(0.137, 0.108, 0.084)
 
-const PANEL_COLOR:= Color(0.16, 0.17, 0.22, 0.82)
+const PANEL_COLOR:= Color(0.18, 0.141, 0.11, 0.82)
 
 const PANEL_ALPHA:= 0.82
 const BUTTON_ALPHA:= 0.9

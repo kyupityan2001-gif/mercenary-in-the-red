@@ -1036,7 +1036,7 @@ func _add_node_button(node: Dictionary) -> void:
 		var marks:= PanelContainer.new()
 		marks.name = "RumorMarks_%d_%d" % [node["row"], node["col"]]
 		var back:= StyleBoxFlat.new()
-		back.bg_color = Color(0.09, 0.09, 0.12)
+		back.bg_color = Color(0.098, 0.077, 0.06)
 		back.border_color = Rumors.HINT_COLOR
 		back.set_border_width_all(1)
 		back.set_corner_radius_all(15)
@@ -2004,7 +2004,7 @@ func ask_shortcut(node: Dictionary) -> void:
 	shortcut_confirm.add_child(center)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.16, 0.17, 0.22)
+	style.bg_color = Color(0.18, 0.141, 0.11)
 	style.border_color = SHORTCUT_COLOR
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
@@ -2084,7 +2084,7 @@ func ask_cancel_quest(id: int) -> void:
 	quest_confirm.add_child(center)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.16, 0.17, 0.22)
+	style.bg_color = Color(0.18, 0.141, 0.11)
 	style.border_color = Quests.DIRTY_COLOR
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)

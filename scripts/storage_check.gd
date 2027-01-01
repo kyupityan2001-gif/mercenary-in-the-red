@@ -185,7 +185,7 @@ static func nudge(host: Node) -> CanvasLayer:
 	layer.add_child(holder)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.12, 0.13, 0.18, 0.97)
+	style.bg_color = Color(0.14, 0.11, 0.086, 0.97)
 	style.border_color = Color(1.0, 0.8, 0.4)
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)

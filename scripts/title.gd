@@ -521,7 +521,7 @@ func _add_discord_button() -> void:
 	note.name = "DiscordNote"
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	note.add_theme_color_override("font_color", Color.WHITE)
-	note.add_theme_color_override("font_outline_color", Color(0.1, 0.1, 0.16))
+	note.add_theme_color_override("font_outline_color", Color(0.118, 0.092, 0.072))
 	note.add_theme_constant_override("outline_size", 6)
 	note.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(note)
@@ -721,7 +721,7 @@ func _build_options() -> void:
 
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.16, 0.17, 0.22)
+	style.bg_color = Color(0.18, 0.141, 0.11)
 	style.border_color = Color(0.6, 0.6, 0.7)
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(10)

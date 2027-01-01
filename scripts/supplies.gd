@@ -1107,7 +1107,7 @@ static func open_all(flow: Control) -> void:
 	host.add_child(veil)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.08, 0.09, 0.12, 0.97)
+	style.bg_color = Color(0.095, 0.074, 0.058, 0.97)
 	style.border_color = Color(0.85, 0.72, 0.35)
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)

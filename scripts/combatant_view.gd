@@ -712,7 +712,7 @@ func setup(p_combatant: Combatant, show_intent: bool, p_compact: bool = false) -
 	armor_fill.bg_color = ARMOR_BAR_COLOR
 	armor_bar.add_theme_stylebox_override("fill", armor_fill)
 	var armor_back:= StyleBoxFlat.new()
-	armor_back.bg_color = Color(0.13, 0.14, 0.17, 0.9)
+	armor_back.bg_color = Color(0.144, 0.113, 0.088, 0.9)
 	armor_bar.add_theme_stylebox_override("background", armor_back)
 	armor_bar.hide()
 
@@ -2264,8 +2264,8 @@ func refresh_skill(usable: bool, choosing: bool, used: bool = false, slot: Strin
 	button.set_meta("used", used)
 	button.tooltip_text = ""
 	var grade_color: Color = button.get_meta("grade_color", SKILL_IDLE_COLOR)
-	var ready_box:= _skill_box(grade_color, 2, Color(0.2, 0.18, 0.24, 0.95), true)
-	var idle_box:= _skill_box(Color(grade_color, 0.55) if not used else SKILL_IDLE_COLOR, 1, Color(0.14, 0.15, 0.19, 0.9))
+	var ready_box:= _skill_box(grade_color, 2, Color(0.203, 0.159, 0.124, 0.95), true)
+	var idle_box:= _skill_box(Color(grade_color, 0.55) if not used else SKILL_IDLE_COLOR, 1, Color(0.157, 0.123, 0.096, 0.9))
 	for state in ["normal", "hover", "pressed"]:
 		button.add_theme_stylebox_override(state, ready_box if usable else idle_box)
 	button.add_theme_stylebox_override("disabled", idle_box)

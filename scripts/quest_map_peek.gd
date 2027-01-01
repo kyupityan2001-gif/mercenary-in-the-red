@@ -43,7 +43,7 @@ static func open(host: Node, quest: Dictionary, hover_sound: AudioStreamPlayer =
 	var panel:= PanelContainer.new()
 	panel.name = "PeekPanel"
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.13, 0.14, 0.18)
+	style.bg_color = Color(0.147, 0.115, 0.09)
 	style.border_color = Quests.color_of(quest.get("kind", ""))
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)

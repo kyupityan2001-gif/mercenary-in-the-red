@@ -270,7 +270,7 @@ const MARK_COLOR:= Color(1.0, 0.62, 0.3)
 
 static func _panel_style() -> StyleBoxFlat:
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.13, 0.14, 0.18, 0.97)
+	style.bg_color = Color(0.147, 0.115, 0.09, 0.97)
 	style.border_color = MARK_COLOR
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(6)

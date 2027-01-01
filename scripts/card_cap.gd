@@ -65,7 +65,7 @@ static func open(tree: SceneTree, merc: Merc) -> CanvasLayer:
 	var panel:= PanelContainer.new()
 	panel.name = "CardCapPanel"
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.09, 0.1, 0.13, 0.98)
+	style.bg_color = Color(0.105, 0.082, 0.064, 0.98)
 	style.border_color = COLOR
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(8)

@@ -925,7 +925,7 @@ func _paint_popup_button(button: Button, word: String, chosen: Array, table: Dic
 		else:
 			button.add_theme_color_override(state, on_color)
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.2, 0.22, 0.28) if chosen.is_empty() else Color(on_color.r * 0.3, on_color.g * 0.3, on_color.b * 0.3)
+	style.bg_color = Color(0.229, 0.18, 0.14) if chosen.is_empty() else Color(on_color.r * 0.3, on_color.g * 0.3, on_color.b * 0.3)
 	style.border_color = Color(0.45, 0.5, 0.6) if chosen.is_empty() else on_color
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(6)
@@ -1238,7 +1238,7 @@ func _open_popup(popup_name: String, title: String, top_note: String) -> VBoxCon
 	shade.add_child(center)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.13, 0.14, 0.19)
+	style.bg_color = Color(0.15, 0.118, 0.092)
 	style.border_color = GOLD_COLOR
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)

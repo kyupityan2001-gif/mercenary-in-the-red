@@ -144,7 +144,7 @@ static func _material_row(camp, one: Dictionary, picked: bool, other_grade: bool
 	var panel:= PanelContainer.new()
 	panel.name = "SmithyRow_%s" % one["key"].replace(":", "_")
 	var style:= StyleBoxFlat.new()
-	style.bg_color = PICKED_COLOR if picked else Color(0.13, 0.13, 0.17, 0.6)
+	style.bg_color = PICKED_COLOR if picked else Color(0.14, 0.11, 0.086, 0.6)
 	style.border_color = GOLD_COLOR if picked else Color(0.3, 0.32, 0.4)
 	style.set_border_width_all(2 if picked else 1)
 	style.set_corner_radius_all(5)
@@ -370,7 +370,7 @@ static func _family_row(camp, plan: VBoxContainer, picked: Array, family: String
 
 		var chosen: bool = one_family == family
 		var style:= StyleBoxFlat.new()
-		style.bg_color = PICKED_COLOR if chosen else Color(0.16, 0.17, 0.22, 0.95)
+		style.bg_color = PICKED_COLOR if chosen else Color(0.18, 0.141, 0.11, 0.95)
 		style.border_color = GOLD_COLOR if chosen else Color(0.36, 0.38, 0.46)
 		style.set_border_width_all(2 if chosen else 1)
 		style.set_corner_radius_all(5)

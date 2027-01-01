@@ -1957,7 +1957,7 @@ static func _tip_row(one: Dictionary) -> PanelContainer:
 	var row:= PanelContainer.new()
 	row.name = "Tip_%s" % one["id"]
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.12, 0.13, 0.17, 0.85) if known else Color(0.1, 0.1, 0.12, 0.5)
+	style.bg_color = Color(0.137, 0.108, 0.084, 0.85) if known else Color(0.1, 0.1, 0.12, 0.5)
 	style.set_corner_radius_all(6)
 	style.content_margin_left = 8
 	style.content_margin_right = 10

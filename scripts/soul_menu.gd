@@ -519,7 +519,7 @@ static func _overlay(camp: Node, node_name: String) -> VBoxContainer:
 	overlay.add_child(center)
 	var panel:= PanelContainer.new()
 	var style:= StyleBoxFlat.new()
-	style.bg_color = Color(0.1, 0.11, 0.14)
+	style.bg_color = Color(0.114, 0.09, 0.07)
 	style.border_color = BORDER
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
