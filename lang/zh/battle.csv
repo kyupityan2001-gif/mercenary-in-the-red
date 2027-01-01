@@ -1207,3 +1207,11 @@ battle.log.spare_grip_gold,缠布握柄：金 ＋{n}
 battle.calc.trapped_or_fence,陷阱·栅栏前
 battle.after.war_chest_pick,军资箱打开了：金 {gold}。在下一个营地，各选 1件逸品装备和逸品备品
 battle.msg.keep_at_end,"选择要保留的牌（不保留请再按一次结束回合）"
+cv.gain,▲ {status} +{n}
+battle.intent.raised,因力量 {n} 而提升
+fx.multi_kill,击破 {n}体！
+fx.wipe_out,全灭敌军！
+battle.ui.swap_whose,{name}的「{why}」
+battle.ui.swap_rogue_word,身法
+battle.msg.swapped_free,因{why}，免费换位。
+battle.ui.swap_free_by,因{why}而免费（每回合 1次）

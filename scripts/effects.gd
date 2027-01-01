@@ -158,7 +158,11 @@ func _land(view: CombatantView, result: Dictionary, direction: float, strength: 
 			_burst("spark", center, Color(1.0, 0.9, 0.55), 6 + int(10.0 * strength), 45.0 + 70.0 * strength, 0.3)
 
 		var behind_big: bool = result.get("behind", false) and card_fx
-		float_text(top, str(result["dealt"]), Color(1.0, 0.85, 0.3).lerp(Color(1.0, 0.3, 0.2), strength), int(22 + 22 * strength) + (BEHIND_NUMBER_PLUS if behind_big else 0), behind_big)
+		var level:= big_level(int(result["dealt"]), int(result["max_hp"])) if card_fx and direction > 0.0 else 0
+		if level > 0:
+			_big_hit(view, top, int(result["dealt"]), level)
+		else:
+			float_text(top, str(result["dealt"]), Color(1.0, 0.85, 0.3).lerp(Color(1.0, 0.3, 0.2), strength), int(22 + 22 * strength) + (BEHIND_NUMBER_PLUS if behind_big else 0), behind_big)
 	if result.get("behind", false) and card_fx:
 		behind_strike(view)
 
@@ -176,6 +180,97 @@ func _land(view: CombatantView, result: Dictionary, direction: float, strength: 
 	if card_fx:
 		_land_tricks(view, result, direction)
 
+
+
+# ---------------------------------------------------------------- 大きいダメージ（味方の攻撃だけ）
+
+# 大きさの段（0〜3）。数字そのものの大きさか、相手の最大 HP に対する大きさの、どちらかで決まる
+static func big_level(dealt: int, max_hp: int) -> int:
+	var part:= dealt / maxf(max_hp, 1.0)
+	if dealt >= 120 or (dealt >= 50 and part >= 0.9):
+		return 3
+	if dealt >= 60 or (dealt >= 25 and part >= 0.6):
+		return 2
+	if dealt >= 35 or (dealt >= 14 and part >= 0.4):
+		return 1
+	return 0
+
+
+const BIG_COLORS:= [Color.WHITE, Color(1.0, 0.72, 0.25), Color(1.0, 0.48, 0.18), Color(1.0, 0.92, 0.45)]
+var big_sound_at:= 0
+
+
+func _big_hit(view: CombatantView, top: Vector2, dealt: int, level: int) -> void:
+	var c:= view.body.get_global_rect().get_center()
+	var color: Color = BIG_COLORS[level]
+	_big_number(top, str(dealt), color, [0, 44, 60, 84][level], level)
+	_add({ "kind": "ring", "to": c, "radius": [0.0, 90.0, 150.0, 240.0][level], "color": color, "width": 6.0 + 4.0 * level, "life": 0.3 + 0.08 * level })
+	if level >= 2:
+		for k in 8 + 6 * (level - 1):
+			var way:= Vector2.RIGHT.rotated(TAU * k / (8.0 + 6.0 * (level - 1)) + rng.randf_range(-0.1, 0.1))
+			_add({ "kind": "line", "from": c + way * 40.0, "to": c + way * (130.0 + 90.0 * (level - 1)), "color": color, "width": 5.0, "life": 0.3 })
+		_burst("shard", c, color, 8 * level, 120.0, 0.5)
+	if level >= 3:
+		_flash_rect(Rect2(Vector2.ZERO, size), Color(1.0, 0.97, 0.85, 0.35), 0.16)
+	shake([0.0, 6.0, 11.0, 18.0][level], [0.0, 0.16, 0.24, 0.36][level])
+	hit_stop([0.0, 0.03, 0.06, 0.11][level])
+	# 続けて当たるときに、重い音が重なりすぎないように
+	if Time.get_ticks_msec() - big_sound_at > 120:
+		big_sound_at = Time.get_ticks_msec()
+		sound("fx_slam_wall_%d" % level, 1.05 - 0.1 * level)
+
+
+# 大きい数字：ふくらんで出て、少し止まってから上へ消える
+func _big_number(at: Vector2, text: String, color: Color, font_size: int, level: int) -> void:
+	var label:= UI.make_label(text, font_size)
+	label.name = "BigNumber"
+	label.add_theme_color_override("font_color", color)
+	label.add_theme_color_override("font_outline_color", Color(0.25, 0.03, 0.0) if level >= 2 else Color(0.05, 0.05, 0.08))
+	label.add_theme_constant_override("outline_size", 8 + 3 * level)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_add_label(label)
+	label.reset_size()
+	label.pivot_offset = label.size / 2
+	label.position = Vector2(clampf(at.x - label.size.x / 2 + rng.randf_range(-10.0, 10.0), 4.0, maxf(size.x, 1280.0) - label.size.x - 4.0), maxf(at.y - label.size.y * 0.8, 60.0))
+	label.scale = Vector2.ONE * (1.5 + 0.35 * level)
+	label.rotation = rng.randf_range(-0.07, 0.07)
+	var tween:= create_tween()
+	tween.tween_property(label, "scale", Vector2.ONE, t(0.14)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_interval(t(0.22 + 0.12 * level))
+	tween.tween_property(label, "position:y", label.position.y - 40.0, t(0.3))
+	tween.parallel().tween_property(label, "modulate:a", 0.0, t(0.3))
+	tween.tween_callback(label.queue_free)
+
+
+# 当たった瞬間だけ、ほんの少し止める。早送り・再生中・ほかのスローのあいだは止めない
+static func hit_stop(seconds: float) -> void:
+	if not enabled or speed < 1.0 or seconds <= 0.0 or not is_equal_approx(Engine.time_scale, 1.0):
+		return
+	var tree:= Engine.get_main_loop() as SceneTree
+	if tree == null:
+		return
+	Engine.time_scale = HIT_STOP_SCALE
+	tree.create_timer(seconds, true, false, true).timeout.connect(Effects.hit_stop_end)
+
+
+const HIT_STOP_SCALE:= 0.06
+
+
+static func hit_stop_end() -> void:
+	if is_equal_approx(Engine.time_scale, HIT_STOP_SCALE):
+		Engine.time_scale = 1.0
+
+
+# 1枚で2体以上倒した
+func multi_kill(count: int, all: bool, delay: float = 0.0) -> void:
+	if not card_fx_on():
+		return
+	var tween:= create_tween()
+	tween.tween_interval(t(delay))
+	tween.tween_callback(func():
+		banner(L.t("fx.wipe_out") if all else L.t("fx.multi_kill", { "n": count }), Color(1.0, 0.85, 0.3), 62 if all else 46 + 4 * mini(count, 4), 0.1, 0.55)
+		sound("fx_slam_wall_3" if all else "fx_slam_wall_2", 0.85)
+		shake(12.0 if all else 8.0, 0.25))
 
 
 func _land_tricks(view: CombatantView, result: Dictionary, direction: float) -> void:

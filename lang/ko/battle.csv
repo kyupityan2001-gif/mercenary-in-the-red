@@ -1207,3 +1207,11 @@ battle.log.spare_grip_gold,천 감은 손잡이: 금 ＋{n}
 battle.calc.trapped_or_fence,덫·울타리 앞
 battle.after.war_chest_pick,군자금 상자가 열렸다: 금 {gold}. 다음 야영에서 일품 장비와 일품 비품을 1개씩 고른다
 battle.msg.keep_at_end,"보류할 카드를 고른다 (하지 않으려면 한 번 더 턴 종료)"
+cv.gain,▲ {status} +{n}
+battle.intent.raised,힘 {n}(으)로 올라 있다
+fx.multi_kill,{n}체 격파!
+fx.wipe_out,일소!
+battle.ui.swap_whose,{name}의 「{why}」
+battle.ui.swap_rogue_word,몸놀림
+battle.msg.swapped_free,{why}(으)로 무료로 자리를 바꿨다.
+battle.ui.swap_free_by,{why}(으)로 무료(턴마다 1번)

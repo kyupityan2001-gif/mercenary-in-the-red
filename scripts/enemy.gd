@@ -330,6 +330,12 @@ func sturdy() -> int:
 
 
 
+# 前の番に力をためていて、次の行動で放つところか（見た目だけに使う）
+func just_wound() -> bool:
+	return pattern.size() > 1 and turn_index > 0 and bool(pattern[(turn_index - 1) % pattern.size()].get("windup", false))
+
+
+
 func winding() -> bool:
 
 	return not flinched and not is_dead() and current_action().get("windup", false) and not master_live

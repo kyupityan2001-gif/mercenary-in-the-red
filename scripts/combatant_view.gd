@@ -1310,6 +1310,17 @@ func _make_block_veil() -> void:
 const STATUS_MAX_ROWS:= 2
 
 const STATUS_BAD:= ["weak", "frail", "vulnerable", "poison", "charm", "daze", "bleed", "dull", "bind", "knock"]
+# 付いていると困る物（並べる順には使わない。印の色分けだけ）
+const MORE_BAD:= ["burn", "scatter", "vital_mark", "necro_cling"]
+# 強化は金の縁に▲、弱体は紫の縁に▼（絵と数字だけでは、どちらか分からなかったため。1/1）
+const GOOD_EDGE:= Color(1.0, 0.82, 0.3)
+const GOOD_FILL:= Color(0.36, 0.25, 0.03, 0.95)
+const BAD_EDGE:= Color(0.8, 0.52, 1.0)
+const BAD_FILL:= Color(0.24, 0.12, 0.34, 0.95)
+
+
+static func is_bad(id: String) -> bool:
+	return id in STATUS_BAD or id in MORE_BAD
 
 
 
@@ -1941,8 +1952,11 @@ func refresh(intent: Array, p_targetable: bool, is_front: bool) -> void:
 
 	if Effects.enabled and combatant.statuses != last_statuses and not dead:
 		_bounce_statuses()
+		_pop_gains()
+	seen_once = true
 	last_statuses = combatant.statuses.duplicate()
 	_refresh_aura(dead)
+	_refresh_mood(intent, dead)
 
 	if combatant is Enemy and combatant.silenced:
 
@@ -2443,6 +2457,20 @@ func _make_status_chip(id: String, amount: int) -> PanelContainer:
 	var chip:= _make_number_tag(id, Status.display_name(id), Status.text_for(id, combatant is Enemy), Color(Status.INFO[id]["color"], 0.85), _font(18, 15), _font(14, 12))
 
 	Icons.set_number(chip.get_child(0), "%d/%d" % [amount, CardData.KNOCK_LIMIT] if id == "knock" else str(amount))
+	var bad:= is_bad(id)
+	var style: StyleBoxFlat = chip.get_theme_stylebox("panel").duplicate()
+	style.bg_color = BAD_FILL if bad else GOOD_FILL
+	style.border_color = BAD_EDGE if bad else GOOD_EDGE
+	style.set_border_width_all(2)
+	chip.add_theme_stylebox_override("panel", style)
+	var arrow:= Label.new()
+	arrow.name = "GoodBad"
+	arrow.text = "▼" if bad else "▲"
+	arrow.add_theme_font_size_override("font_size", UI.fs(_font(11, 10)))
+	arrow.add_theme_color_override("font_color", BAD_EDGE if bad else GOOD_EDGE)
+	arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	arrow.set_meta(UI.SMALL_OK, "印の横の小さな矢印")
+	chip.get_child(0).add_child(arrow)
 
 	Glossary.link(chip, Status.term(id), true)
 	return chip
@@ -2574,6 +2602,46 @@ const FX_AURA:= preload("res://scripts/fx_aura.gd")
 var fx_aura: Control
 
 
+var foe_mood: FoeMood
+
+
+# 敵が次にしようとしていること（ため・回復・強化など）を、体のまわりの様子で見せる
+func _refresh_mood(intent: Array, dead: bool) -> void:
+	if not (combatant is Enemy):
+		return
+	var next:= FoeMood.kind_of(combatant, intent) if Effects.card_fx_on() and not dead else ""
+	if foe_mood == null:
+		if next == "":
+			return
+		foe_mood = FoeMood.new()
+		body.add_child(foe_mood.back)
+		body.add_child(foe_mood)
+	foe_mood.show_kind(next, 1.25 if combatant.is_leader else 1.0)
+
+
+# 付いた強化を、頭の上に大きく出す（敵だけ。「▲ 筋力 ＋3」）
+func _pop_gains() -> void:
+	if not (combatant is Enemy) or not seen_once:
+		return
+	var scene:= get_tree().current_scene if is_inside_tree() else null
+	var fx = scene.get("fx") if scene != null else null
+	if fx == null or not is_instance_valid(fx):
+		return
+	var rect:= body.get_global_rect()
+	var row:= 0
+	for id in combatant.statuses:
+		var gain: int = int(combatant.statuses[id]) - int(last_statuses.get(id, 0))
+		if gain <= 0 or is_bad(id):
+			continue
+		fx.float_text(Vector2(rect.get_center().x, rect.position.y + rect.size.y * 0.72 + 30.0 * row), L.t("cv.gain", { "status": Status.display_name(id), "n": gain }), GOOD_EDGE, 24, true)
+		row += 1
+	if row > 0:
+		fx.rally([self], GOOD_EDGE)
+
+
+var seen_once:= false
+
+
 func _refresh_aura(dead: bool) -> void:
 	if not (combatant is Merc):
 		return
@@ -2679,6 +2747,8 @@ func _fill_intent(parts: Array) -> void:
 			_font(14, 12) if small else _font(16, 13), INTENT_COLOR)
 		group.get_child(1).visible = part["value"] != ""
 		_add_was(group, part, _font(14, 12) if small else _font(16, 13))
+		if part.get("up", false):
+			_add_up(group, _font(12, 11) if small else _font(15, 12))
 		if part.get("windup", false):
 			group.name = "IntentWindup"
 
@@ -2976,6 +3046,21 @@ func _gui_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		clicked.emit(self)
+
+
+# 筋力で攻撃が上がっているとき：数字を赤くし、後ろに▲を付ける
+const UP_COLOR:= Color(1.0, 0.45, 0.3)
+
+
+func _add_up(group: Control, font_size: int) -> void:
+	(group.get_child(group.get_child_count() - 1) as Label).add_theme_color_override("font_color", UP_COLOR)
+	var up:= Label.new()
+	up.name = "IntentUp"
+	up.text = "▲"
+	up.add_theme_font_size_override("font_size", UI.fs(font_size))
+	up.add_theme_color_override("font_color", UP_COLOR)
+	up.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	group.add_child(up)
 
 
 # 予告の数字が、狙われた傭兵の守りで下がっているとき：もとの数字を小さく、打ち消し線を引いて数字の前に出す

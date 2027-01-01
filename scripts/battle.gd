@@ -1548,6 +1548,10 @@ func _card_tricks(card: CardData, user: Merc, user_view: CombatantView, results:
 			if view != null and is_instance_valid(view) and view not in popped and view.combatant != null and view.combatant.is_dead():
 				popped.append(view)
 				fx.kill_pop(view, charge_hit_lag / maxf(Effects.speed, 0.01) + 0.1)
+		# 1枚で何体も倒した
+		var fallen_now:= popped.filter(func(view): return view.combatant is Enemy).size()
+		if fallen_now >= 2:
+			fx.multi_kill(fallen_now, _living_enemies().is_empty(), charge_hit_lag / maxf(Effects.speed, 0.01) + 0.2)
 
 
 
@@ -2252,6 +2256,7 @@ func swap_mercs(index: int) -> bool:
 		"guards": _guard_snapshot(), "gear_armor_on": gear_armor_on.duplicate(),
 
 		"once": turn_once.duplicate() })
+	var free_why:= free_swap_reason(index)
 	_spend_free_swap(index, true)
 	energy -= cost
 
@@ -2284,6 +2289,8 @@ func swap_mercs(index: int) -> bool:
 	if Effects.enabled:
 		_animate_swap.call_deferred(moved, old_x)
 	message_label.text = L.t("battle.msg.swapped", { "display_name": MercTypes.shown_name(mercs[index + 1].display_name), "display_name2": MercTypes.shown_name(mercs[index].display_name) })
+	if free_why != "":
+		message_label.text = L.t("battle.msg.swapped_free", { "why": free_why })
 	Guide.did(self, "swap")
 	_play_sound("draw")
 	_refresh_ui()
@@ -2476,6 +2483,36 @@ func _spend_free_swap(index: int, flash: bool) -> void:
 		var rogue:= _rogue_free_merc(index)
 		if rogue != null:
 			rogue_swap_used.append(rogue)
+
+
+# この並び替えが、何のおかげでただになるか（_spend_free_swap と同じ順。ただでなければ空）
+func free_swap_reason(index: int) -> String:
+	if index < 0 or index + 1 >= mercs.size() or swap_cost(index) > 0:
+		return ""
+	if _supply_free_left():
+		for id in Run.supplies:
+			if int(Supplies.SUPPLIES.get(id, {}).get("swap_free", 0)) > 0:
+				return Supplies.supply_name(id)
+		return ""
+	if supply_swaps_left > 0:
+		for id in Run.supplies:
+			if int(Supplies.SUPPLIES.get(id, {}).get("free_swaps", 0)) > 0:
+				return Supplies.supply_name(id)
+		return ""
+	if _origin_free_left():
+		return Origins.origin_name(Run.origin)
+	if _free_swap_available():
+		for merc in _living_mercs():
+			for id in merc.all_perks():
+				if int(Perks.PERKS.get(id, {}).get("free_swap", 0)) > 0:
+					return L.t("battle.ui.swap_whose", { "name": MercTypes.shown_name(merc.display_name), "why": L.t(Perks.PERKS[id]["name"]) })
+		return ""
+	if _nimble_free_merc(index) != null:
+		return L.t("battle.ui.swap_whose", { "name": MercTypes.shown_name(_nimble_free_merc(index).display_name), "why": L.t("perk.nimble_feet.name") })
+	if _trait_free_merc(index) != null:
+		return L.t("battle.ui.swap_whose", { "name": MercTypes.shown_name(_trait_free_merc(index).display_name), "why": L.t("trait.nimble.name") })
+	var rogue:= _rogue_free_merc(index)
+	return L.t("battle.ui.swap_whose", { "name": MercTypes.shown_name(rogue.display_name), "why": L.t("battle.ui.swap_rogue_word") }) if rogue != null else ""
 
 
 func _free_swap_available() -> bool:
@@ -18650,9 +18687,9 @@ func _make_swap_button(index: int) -> Button:
 	button.pressed.connect(_act.bind("swap_mercs", [index]))
 	var swap_tip:= L.t("battle.ui.swap_tip", { "cost": cost })
 
-	var rogue:= _rogue_free_merc(index)
-	if rogue != null:
-		swap_tip += "\n" + L.t("battle.ui.swap_rogue_free", { "name": MercTypes.shown_name(rogue.display_name) })
+	var why:= free_swap_reason(index)
+	if why != "":
+		swap_tip += "\n" + L.t("battle.ui.swap_free_by", { "why": why })
 	button.mouse_entered.connect(_show_tooltip.bind(button, swap_tip, true))
 	button.mouse_exited.connect(_hide_tooltip)
 	return button
@@ -19721,7 +19758,7 @@ func _refresh_ui() -> void:
 
 	# 入れ替えのボタンは、中身（並び・生きている数・エナジー・押せるか）が変わったときだけ作り直す（毎回作ると重い）
 	var swap_key:= var_to_str([mercs.map(func(m): return m.get_instance_id()), living_mercs.size(), energy, battle_over, input_locked, bet_look(), cell_width, view_gap,
-		range(maxi(mercs.size() - 1, 0)).map(func(k): return [swap_cost(k), _rogue_free_merc(k) != null])])
+		range(maxi(mercs.size() - 1, 0)).map(func(k): return [swap_cost(k), free_swap_reason(k)])])
 	if swap_key != _swap_row_key or swap_row.get_child_count() == 0:
 		_swap_row_key = swap_key
 		_rebuild_swap_row(living_mercs)
@@ -32566,6 +32603,14 @@ func _ghost_act_target(enemy: Enemy, k: int) -> Array:
 # 狙われた傭兵の守り（踏みとどまる・重装など）で攻撃の数字が下がるとき、もとの数字も添える（予告で、打ち消し線を引いて出す）
 func _mark_cut(parts: Array, enemy: Enemy, shown: Dictionary) -> void:
 	var action:= _action_of(enemy)
+	# 筋力で上がっている攻撃には、▲の印を付ける
+	var more: int = enemy.get_status("strength")
+	if more > 0:
+		for part in parts:
+			if String(part.get("icon", "")) in ["intent_attack", "intent_attack_all"] and String(part.get("value", "")) != "":
+				part["up"] = true
+				part["text"] = String(part.get("text", "")) + "\n" + L.t("battle.intent.raised", { "n": more })
+				break
 	if not action.has("damage") or not shown.has("damage"):
 		return
 	skip_sturdy = true
