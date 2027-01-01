@@ -1302,6 +1302,7 @@ func _egg_hatch() -> void:
 	var young:= DragonEgg.hatch(Battle.party)
 	if young == null:
 		return
+	MoreFx.on_screen(self, "egg_hatch", Vector2(640, 300))
 	var box:= _egg_box("EggHatch", L.t("egg.hatch.title"), young.image.resource_path if young.image != null else "", Color.WHITE, Vector2(120, 144))
 	_egg_line(box, L.t("egg.hatch.text", { "name": MercTypes.shown_name(young.display_name), "kind": L.t("egg.kind." + (String(Run.egg.get("kind", "fire")) if String(Run.egg.get("kind", "fire")) != "" else "none")) }))
 	box.add_child(_make_action(L.t("egg.panel.close"), func():
@@ -1392,6 +1393,7 @@ func _ask_blade_owner() -> void:
 		_merc_pick_sound(button)
 		button.pressed.connect(func():
 			CursedBlade.pass_to(merc)
+			MoreFx.on_screen(self, "blade_pass")
 			close_confirm()
 			_refresh())
 		pick_row.add_child(button)
@@ -1420,6 +1422,7 @@ func _ask_blade_fate() -> void:
 			fate_key = "blade.fate." + fate + "_top"
 		var button:= _make_action(L.t(fate_key), func():
 			var said:= CursedBlade.choose_fate(fate)
+			MoreFx.on_screen(self, "blade_fate")
 			close_confirm()
 			_refresh()
 			show_endless_rest(PackedStringArray([said]), L.t("blade.fate.title"), "intent_attack"), true)
@@ -1944,6 +1947,7 @@ func raise_dead(entry: Dictionary, replaced: Merc = null) -> void:
 	if Run.raise_left <= 0:
 		Run.raise_left = 1
 	var merc:= DeadBand.raise(entry)
+	MoreFx.on_screen(self, "raise_dead")
 	Run.report = L.t("dead452.report.crumbled", { "old": MercTypes.shown_name(replaced.display_name), "name": MercTypes.shown_name(merc.display_name) }) if replaced != null \
 		else L.t("camp.report.raised", { "name": MercTypes.shown_name(merc.display_name) })
 	Sfx.play("hire")
@@ -10034,6 +10038,7 @@ func _do_pilfer(kind: String, index: int) -> void:
 		Sfx.play("deny")
 		return
 	_refresh_store()
+	MoreFx.on_screen(self, "pilfer")
 	var text:= L.t("camp.store.pilfered", { "name": item_name })
 	if Run.wanted_towns > 0 and Market.pilfered() >= 2:
 		text += L.t("camp.store.pilfered_wanted", { "towns": Run.wanted_towns })

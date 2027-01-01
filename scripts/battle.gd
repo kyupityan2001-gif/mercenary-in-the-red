@@ -1187,6 +1187,8 @@ func _ready() -> void:
 	if contract.get("gate", "") == "kingdom" and Origins.stat(Run.origin, "pursuers", 0) > 0:
 		_old_comrades.call_deferred()
 	_start_battle()
+	if is_inside_tree():
+		get_tree().create_timer(0.9).timeout.connect(_origin_show)
 
 	if not replay_queue.is_empty():
 		_replay_moves.call_deferred()
@@ -1538,8 +1540,13 @@ func _card_tricks(card: CardData, user: Merc, user_view: CombatantView, results:
 	if kind != "":
 		_trick(kind, user_view, _card_fx_opts(card, user, results))
 	elif fx != null and is_instance_valid(fx):
-
-		fx.flourish(card, card.motion(), user_view, _card_fx_opts(card, user, results))
+		# 専用の組み合わせがある札はそれを、無い札は道ごとの味付けを重ねる
+		var opts:= _card_fx_opts(card, user, results)
+		fx.flourish(card, card.motion(), user_view, opts)
+		var key:= card_fx_key(card)
+		var mine: bool = MoreFx.has_card(key)
+		var spots:= { "u": [user_view.body.get_global_rect()], "t": _fx_rects(opts["targets"]), "a": _fx_rects(opts["allies"]), "f": _fx_rects(opts["foes"]), "l": _fx_rects(opts.get("ally", [])) }
+		MoreFx.play(fx, MoreFx.CARDS[key] if mine else MoreFx.theme_of(key), spots, 0.07, 1.0 if mine else 0.75)
 
 	if fx != null and is_instance_valid(fx):
 		var popped:= []
@@ -1577,13 +1584,83 @@ var necro_fx:= {}
 static func card_trick_kind(card: CardData) -> String:
 	if card == null:
 		return ""
+	var key:= card_fx_key(card)
+	return "c_" + key if Effects.TRICKS.has("c_" + key) else ""
+
+
+# 演出を引くときの札の名前（必殺技は「tech_」と★の番号を取る）
+static func card_fx_key(card: CardData) -> String:
 	var key:= (card.source_path if card.source_path != "" else card.resource_path).get_file().get_basename()
 	if key.begins_with("tech_"):
 		key = key.substr(5)
 		var cut:= key.rfind("_")
 		if cut > 0 and key.substr(cut + 1).is_valid_int():
 			key = key.substr(0, cut)
-	return "c_" + key if Effects.TRICKS.has("c_" + key) else ""
+	return key
+
+
+static func _fx_rects(views: Array) -> Array:
+	return views.filter(func(one): return one is CombatantView and is_instance_valid(one)).map(func(one): return (one as CombatantView).body.get_global_rect())
+
+
+# 部品の組み合わせ（MoreFx）を、戦っている者の場所に出す
+func _more(recipe: String, who, aimed: Array = [], delay: float = 0.0, size_k: float = 1.0) -> void:
+	if recipe == "" or not Effects.card_fx_on() or fx == null or not is_instance_valid(fx) or replaying or not is_inside_tree():
+		return
+	var seen:= func(one) -> bool: return one != null and (merc_views.has(one) or enemies.has(one))
+	var mine: Array = _views_of([who]) if seen.call(who) else []
+	var friends: Array = _living_mercs()
+	var foes: Array = _living_enemies()
+	if who is Enemy:
+		friends = _living_enemies()
+		foes = _living_mercs()
+	MoreFx.play(fx, recipe, { "u": _fx_rects(mine), "t": _fx_rects(_views_of(aimed.filter(seen))), "a": _fx_rects(_views_of(friends.filter(seen))), "f": _fx_rects(_views_of(foes.filter(seen))) }, delay, size_k)
+
+
+# 敵の特別な行動（回復・盗み・呼び寄せ・鎧砕きなど）
+func _foe_act_fx(enemy: Enemy, action: Dictionary, target) -> void:
+	var shown:= 0
+	for key in action:
+		if MoreFx.ACTS.has(key) and not (action[key] is bool and action[key] == false):
+			_more(MoreFx.ACTS[key], enemy, [target] if target != null else [], 0.05 + 0.1 * shown)
+			shown += 1
+			if shown >= 2:
+				return
+
+
+# 戦闘の始めに、出自の色を見せる
+func _origin_show() -> void:
+	if battle_over or turn_number != 1 or contract.has("bet2"):
+		return
+	var line:= _living_mercs()
+	if line.is_empty():
+		return
+	match Run.origin:
+		"lone_wolf":
+			for merc in line:
+				if merc.keystone:
+					_more(MoreFx.EVENTS["lone_wolf_howl"], merc)
+		"greenskin":
+			_more(MoreFx.EVENTS["swarm"], line[0])
+		"deserters":
+			_more(MoreFx.EVENTS["deserters_drill"], line[0])
+			if contract.get("gate", "") == "kingdom":
+				_more(MoreFx.EVENTS["deserters_hunted"], line[0], [], 0.3)
+		"militia":
+			_more(MoreFx.EVENTS["militia_shoulder"], line[0])
+		"miners":
+			_more(MoreFx.EVENTS["miners_fence"], line[0])
+		"egg_bearers":
+			if egg_unit != null:
+				_more(MoreFx.EVENTS["egg_guard"], egg_unit)
+	for merc in line:
+		if merc.notable != "":
+			_more(MoreFx.EVENTS["named_enter"], merc, [], 0.15, 0.7)
+		if CursedBlade.demon(merc):
+			_more(MoreFx.EVENTS["blade_demon"], merc)
+
+
+var shoulder_shown:= {}
 
 
 
@@ -2297,6 +2374,7 @@ func swap_mercs(index: int) -> bool:
 		_animate_swap.call_deferred(moved, old_x)
 	message_label.text = L.t("battle.msg.swapped", { "display_name": MercTypes.shown_name(mercs[index + 1].display_name), "display_name2": MercTypes.shown_name(mercs[index].display_name) })
 	if free_why != "":
+		_more(MoreFx.EVENTS["swap_free"], mercs[index + 1], [], 0.0, 0.8)
 		message_label.text = L.t("battle.msg.swapped_free", { "why": free_why })
 	Guide.did(self, "swap")
 	_play_sound("draw")
@@ -2686,6 +2764,10 @@ func _start_battle() -> void:
 	if Supplies.stat("front_thorns") > 0 and not _living_mercs().is_empty():
 		var spiked: Merc = _living_mercs()[0]
 		spiked.add_status("thorns", Supplies.THORNS_BY_TIER[clampi(spiked.tier - 1, 0, Supplies.THORNS_BY_TIER.size() - 1)])
+	# 戦闘の始めに働く備品を光らせる
+	for key in ["start_block_all", "front_thorns", "rear_dodge", "bow_start_aim"]:
+		if Supplies.stat(key) > 0 and (key != "bow_start_aim" or _living_mercs().any(func(one: Merc) -> bool: return one.line() == BOW_LINE)):
+			_flash_supply(key)
 	_notables_at_start()
 
 	Chatter.battle_start(self)
@@ -2879,6 +2961,10 @@ func _start_player_turn() -> void:
 		formation_note = L.t("battle.formation.now", { "formation_count": formation_count, "formation_text": formation_text(formation_count) })
 
 	energy_capped = false
+	if Supplies.stat("turn_energy") > 0:
+		_flash_supply("turn_energy")
+	if turn_number == 1 and Supplies.stat("first_turn_energy") > 0:
+		_flash_supply("first_turn_energy")
 	energy = _daily_energy() + Supplies.stat("turn_energy") + (Supplies.stat("first_turn_energy") if turn_number == 1 else 0) + formation["energy"]
 	if Supplies.stat("drum_turns") > 0 and turn_number % Supplies.stat("drum_turns") == 0:
 		energy += 1
@@ -3001,6 +3087,7 @@ func _start_player_turn() -> void:
 	_r502_turn_start()
 
 	if turn_number > 1 and Supplies.stat("turn_armor_percent") > 0:
+		_flash_supply("turn_armor_percent")
 		for merc in _living_mercs():
 
 			var top: int = int(full_armor.get(merc, 0)) + int(armor_missing.get(merc, 0))
@@ -3087,6 +3174,10 @@ func _start_player_turn() -> void:
 	if not battle_over:
 
 
+		if Supplies.stat("turn_draw") > 0:
+			_flash_supply("turn_draw")
+		if turn_number == 1 and Supplies.stat("first_turn_draw") > 0:
+			_flash_supply("first_turn_draw")
 		var draws: int = maxi(HAND_SIZE + Supplies.stat("turn_draw") + (Supplies.stat("first_turn_draw") if turn_number == 1 else 0) + (BetBoons.draw_bonus(mercs, turn_number) if contract.has("bet2") else 0), 1)
 
 		for merc in _living_mercs():
@@ -6435,6 +6526,7 @@ func play_card(index: int, target: Enemy = null, ally: Merc = null) -> void:
 					_draw_cards(user.weapon_stat("behind_draw"))
 
 				if user.line() == ROGUE_LINE and Supplies.stat("rogue_hit_poison") > 0 and not enemy.is_dead() and _once_supply("rogue_hit_poison"):
+					_flash_supply("rogue_hit_poison")
 					enemy.add_status("poison", Supplies.stat("rogue_hit_poison"))
 					if _view_of(enemy) not in debuffed:
 						debuffed.append(_view_of(enemy))
@@ -6673,6 +6765,13 @@ func play_card(index: int, target: Enemy = null, ally: Merc = null) -> void:
 
 			if user not in battle_attackers:
 				battle_attackers.append(user)
+			# 最初の攻撃だけ強くする備品
+			if attack_cards_this_turn == 0:
+				for key in ["first_attack_card_percent", "five_first_attack_damage"]:
+					if Supplies.stat(key) > 0 and (key != "five_first_attack_damage" or _living_mercs().size() >= 5):
+						_flash_supply(key)
+				if turn_number == 1 and Supplies.stat("first_turn_damage_percent") > 0:
+					_flash_supply("first_turn_damage_percent")
 			attack_cards_this_turn += 1
 
 			attacks_by[user] = int(attacks_by.get(user, 0)) + 1
@@ -8464,6 +8563,7 @@ func _begin_surrender(enemy: Enemy) -> void:
 	close_end_turn_confirm()
 
 	Chatter.surrendered(enemy)
+	_more(MoreFx.EVENTS["surrender"], enemy)
 	_log(L.t("battle.log.surrendered", { "display_name": enemy.display_name, "hp": enemy.hp }), "", true)
 	message_label.text = L.t("battle.msg.drops_weapon", { "display_name": enemy.display_name })
 	if Effects.enabled and fx != null:
@@ -8765,6 +8865,7 @@ func end_turn() -> void:
 		BetFight.woke(was_dazed)
 
 	if Supplies.stat("rogue_turn_poison") > 0:
+		_flash_supply("rogue_turn_poison")
 		for merc in _living_mercs():
 			if merc.line() == ROGUE_LINE:
 				merc.add_status("poison", Supplies.stat("rogue_turn_poison"))
@@ -9118,6 +9219,7 @@ func _enemy_turn(enemy: Enemy, again: bool = false) -> void:
 		target = null
 
 	_path_cloak_cover(enemy, action, target)
+	_foe_act_fx(enemy, action, target)
 
 	# 相手の団（ゴースト）の札：狙う相手が決まったので、札の条件を確かめる（自分の団と同じ条件）
 	ghost_factor = 1.0
@@ -12855,6 +12957,7 @@ func _resolve_deaths() -> void:
 			message_label.text = (L.t("battle.msg.grit", { "text": message_label.text, "display_name": MercTypes.shown_name(merc.display_name) })).strip_edges()
 			_log(L.t("battle.log.grit", { "display_name": MercTypes.shown_name(merc.display_name) }), "", true)
 			_highlight("grit", merc)
+			_more(MoreFx.EVENTS["grit"], merc)
 			if Effects.enabled and fx != null:
 
 				var grit_at: Vector2 = _view_of(merc).body.get_global_rect().position + Vector2(_view_of(merc).body.size.x / 2.0 + 64.0, 4.0)
@@ -13975,6 +14078,8 @@ func _flash_supply(key: String) -> void:
 	Supplies.flash(supply_row, Supplies.holder(key))
 
 	if Supplies.holder(key) != "":
+		if Effects.card_fx_on() and fx != null and is_instance_valid(fx) and not replaying:
+			MoreFx.supply(fx, Icons.texture(Supplies.holder(key)), Supplies.grade_color(Supplies.holder(key)))
 		_log(L.t("battle.log.supply_worked", { "supply_name": Supplies.supply_name(Supplies.holder(key)) }), Supplies.text_of(Supplies.holder(key)))
 
 
@@ -15136,6 +15241,8 @@ func _finish_battle(won: bool) -> void:
 			NotableScenes.note_true_dragon()
 		if ilse_parley:
 			details.append(Notables.rename_in(L.t("n444.c.ilse.after"), party))
+		if Supplies.stat("win_heal_percent") > 0 and not survivors.is_empty():
+			_flash_supply("win_heal_percent")
 		for merc in survivors:
 			Run.heal_percent(merc, Run.natural_heal_percent())
 
@@ -15175,6 +15282,7 @@ func _finish_battle(won: bool) -> void:
 				if merc.hp * weakest.max_hp < weakest.hp * merc.max_hp:
 					weakest = merc
 			Run.heal_percent(weakest, Supplies.stat("win_heal_lowest_percent"))
+			_flash_supply("win_heal_lowest_percent")
 
 		var sticky:= 0
 		for merc in survivors:
@@ -20138,8 +20246,12 @@ func _gear_after_hit(attacker: Combatant, target: Combatant, dealt: int, was_ali
 		return
 
 	if CursedBlade.holds(merc):
+		var stage_before:= CursedBlade.stage()
 		for blade_line in CursedBlade.on_kill(merc, enemy):
 			_log(blade_line, "", true)
+		_more(MoreFx.EVENTS["blade_drink"], merc, [enemy], 0.15)
+		if CursedBlade.stage() > stage_before:
+			_more(MoreFx.EVENTS["blade_grow"], merc, [], 0.5)
 		if Effects.enabled and fx != null and merc_views.has(merc):
 			_gear_notice(merc, L.t("blade.fx.drink"), CursedBlade.AURA_COLOR.lightened(0.4))
 
@@ -20331,6 +20443,7 @@ func _gear_notice(who: Combatant, text: String, color: Color) -> void:
 	if view == null or not is_instance_valid(view):
 		return
 	fx.float_text(view.body.get_global_rect().get_center() + Vector2(0, -70), text, color, 18)
+	_more(MoreFx.EVENTS["gear_glint"], who, [], 0.0, 0.7)
 
 
 
@@ -21450,6 +21563,7 @@ func _egg_hit(amount: int) -> int:
 		return 0
 	var before:= egg_unit.hp
 	egg_unit.take_damage(amount)
+	_more(MoreFx.EVENTS["egg_break" if egg_unit.is_dead() else "egg_hit"], egg_unit)
 	if egg_view != null and is_instance_valid(egg_view):
 		egg_view.refresh([], false, false)
 	return before - egg_unit.hp
@@ -21504,6 +21618,7 @@ func _egg_persuade_check() -> void:
 	for enemy in enemies:
 		if enemy.is_leader and not enemy.is_dead() and enemy.hp * 100 <= enemy.max_hp * DragonEgg.PERSUADE_PERCENT:
 			Run.egg["persuaded"] = true
+			_more(MoreFx.EVENTS["dragon_persuade"], enemy)
 			for foe in _living_enemies():
 				foe.fled = true
 				foe.hp = 0
@@ -21652,6 +21767,7 @@ func _medicine_returns() -> PackedStringArray:
 			Run.notables_fallen.erase(merc.notable)
 			Records.notable_data()["down"].erase(merc.notable)
 	if not names.is_empty():
+		_flash_supply("fallen_return")
 		_sync_party()
 		lines.append(L.t("battle.after.medicine", { "supply_name": Supplies.supply_name(Supplies.holder("fallen_return")), "join": L.t("battle.sep.comma").join(names) }))
 	return lines
@@ -21782,6 +21898,8 @@ func lullaby_on() -> bool:
 
 func _add_song() -> void:
 	songs += 1
+	var singer: Merc = _living_mercs()[0] if not _living_mercs().is_empty() else null
+	_more(MoreFx.EVENTS["lullaby" if songs >= LULLABY_SONGS else "song"], singer)
 	if songs >= LULLABY_SONGS:
 		songs = 0
 		lullaby_done = true
@@ -21879,6 +21997,9 @@ func _shoulder_cut(merc: Combatant, line = null) -> int:
 func _shoulder_on(attacker: Combatant, target: Combatant) -> void:
 	if attacker is Enemy and target is Merc:
 		target.shoulder = _shoulder_cut(target)
+		if target.shoulder > 0 and int(shoulder_shown.get(target, -1)) != turn_number:
+			shoulder_shown[target] = turn_number
+			_more(MoreFx.EVENTS["militia_shoulder"], target, [], 0.0, 0.8)
 
 
 func _shoulder_off(target: Combatant) -> void:
@@ -21907,9 +22028,12 @@ func _volley_after_play(user: Merc) -> void:
 	volley_count += 1
 	var need: int = Origins.stat(Run.origin, "volley_cards")
 	if volley_done or volley_count < need or battle_over:
+		if not volley_done and not battle_over:
+			_more(MoreFx.EVENTS["archers_ready"], user)
 		_refresh_volley_mark()
 		return
 	volley_done = true
+	_more(MoreFx.EVENTS["archers_volley"], user)
 	var amount:= volley_damage()
 	var foes:= _living_enemies()
 	if amount <= 0 or foes.is_empty():
@@ -28139,6 +28263,7 @@ func use_pouch(index: int, who: Combatant = null) -> bool:
 	pouch_picking = -1
 	pouch_used += 1
 	message_label.text = ""
+	_more(String(MoreFx.POUCH.get(id, "")), who if who is Merc else (_living_mercs()[0] if not _living_mercs().is_empty() else null), [who] if who is Enemy else [])
 	_pouch_apply(id, who)
 	var whose:= ""
 	if who is Merc:
@@ -28733,6 +28858,7 @@ func _master_fire(enemy: Enemy, action: Dictionary) -> void:
 	if Effects.enabled and fx != null:
 		fx.banner(last_master_banner, MasterFoes.GOLD, 34, 0.3, 1.0)
 		fx.gather(_view_of(enemy), MasterFoes.GOLD)
+		_more("rays@u#gold roar@u#gold flame@u#gold", enemy)
 		_play_sound("buff")
 	if step_delay > 0 and is_inside_tree():
 		await get_tree().create_timer(minf(step_delay, 0.6)).timeout

@@ -296,19 +296,8 @@ func heal(view: CombatantView, n: int) -> void:
 func status_hit(view: CombatantView, id: String) -> void:
 	if not card_fx_on() or view == null or not is_instance_valid(view):
 		return
-	var rect:= view.body.get_global_rect()
-	var c:= rect.get_center()
-	match id:
-		"bleed":
-			for k in 9:
-				_add({ "kind": "blood", "from": c, "vel": Vector2(rng.randf_range(-150.0, 150.0), -rng.randf_range(40.0, 210.0)), "size": rng.randf_range(3.0, 6.0), "color": GORE_COLOR, "life": 0.55, "delay": t(0.1) })
-			_slash(c, -0.7, 90.0, GORE_COLOR, 8.0, 0.25, t(0.08))
-		"burn":
-			flames(rect, 7, 44.0, t(0.1))
-		"vulnerable":
-			_burst("shard", c, Color(1.0, 0.72, 0.35), 10, 70.0, 0.45, t(0.1))
-			for k in 3:
-				_slash(c + Vector2(-14.0 + 14.0 * k, 0), 1.1 + 0.5 * k, 60.0, Color(1.0, 0.8, 0.5), 3.0, 0.4, t(0.1))
+	# どの状態も MoreFx.STATUS の組み合わせで出す（毒・潜伏・ノックバック・狂戦士・集中は、もとから専用の絵がある）
+	MoreFx.play(self, String(MoreFx.STATUS.get(id, "")), { "u": [view.body.get_global_rect()] }, 0.1, 0.85)
 
 
 # 体の色を一瞬変える
@@ -3602,6 +3591,8 @@ func _draw_trick(shape: Dictionary, p: float, color: Color) -> bool:
 				at + Vector2(-s * 0.6, -s)]), frame, 2.0, true)
 		_:
 
+			if String(shape["kind"]).begins_with("mf_"):
+				return MoreFx.draw_shape(self, shape, p, color)
 			if String(shape["kind"]).begins_with("nf_"):
 				return NecroFx.draw_shape(self, shape, p, color)
 

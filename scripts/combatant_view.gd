@@ -2637,14 +2637,19 @@ func _show_heal(n: int) -> void:
 		fx.heal(self, n)
 
 
-# 出血・炎上・脆弱が付いた瞬間
+# 状態が付いた瞬間の絵（味方も敵も）
 func _pop_losses() -> void:
 	var fx:= _battle_fx()
 	if fx == null or not seen_once:
 		return
-	for id in ["bleed", "burn", "vulnerable"]:
-		if int(combatant.statuses.get(id, 0)) > int(last_statuses.get(id, 0)):
+	# 1度にたくさん付いても、絵は3つまで（ごちゃごちゃして見えなくなるため）
+	var shown:= 0
+	for id in combatant.statuses:
+		if int(combatant.statuses[id]) > int(last_statuses.get(id, 0)) and MoreFx.STATUS.has(id):
 			fx.status_hit(self, id)
+			shown += 1
+			if shown >= 3:
+				return
 
 
 # 付いた強化を、頭の上に大きく出す（敵だけ。「▲ 筋力 ＋3」）
@@ -2662,8 +2667,6 @@ func _pop_gains() -> void:
 			continue
 		fx.float_text(Vector2(rect.get_center().x, rect.position.y + rect.size.y * 0.72 + 30.0 * row), L.t("cv.gain", { "status": Status.display_name(id), "n": gain }), GOOD_EDGE, 24, true)
 		row += 1
-	if row > 0:
-		fx.rally([self], GOOD_EDGE)
 
 
 var seen_once:= false

@@ -20,6 +20,8 @@ fi
 python3 tools/patch_notes.py
 # 作者が使わないと決めた言葉が、画面の文に残っていないか確かめる
 python3 tools/check_words.py
+# 専用の演出が無い札・状態・道具・敵の行動・出自が無いか確かめる
+python3 tools/check_fx.py
 # 出す前に、台本の書き間違いが無いか確かめる（あると、その画面が灰色になって進めなくなる）
 godot --headless --path . --import >/dev/null 2>&1 || true
 if ! godot --headless --path . -s tools/check_scripts.gd; then
