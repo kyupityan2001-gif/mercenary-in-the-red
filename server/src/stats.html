@@ -69,6 +69,9 @@ const day = (t) => (t ? new Date(t * 1000).toLocaleString("ja-JP", { month: "num
 let rows = [];
 let kind = "paths";
 let sort = {};
+// リセマラ＝地図の1枚目のうちに諦めた回。はじめは除いて数える（ボタンで戻せる）
+let noReroll = true;
+const isReroll = (r) => r.state === "end" && r.abandoned && !r.cleared && r.act <= 0;
 const opened = new Set();
 const SHOW = 30;
 
@@ -104,7 +107,14 @@ function buildFilters() {
     pick("f_diff", "難しさ", [["", "全部"], ...uniq(rows.map((r) => r.difficulty)).sort((a, b) => a - b).map((d) => [d, d])]) +
     pick("f_origin", "出自", [["", "全部"], ...uniq(rows.map((r) => r.origin)).map((o) => [o, nm("origins", o)])]) +
     pick("f_days", "期間", [["", "全部"], ["1", "1日"], ["7", "7日"], ["30", "30日"]]) +
-    `<label><input type="checkbox" id="f_quit" checked>諦めた回も数える</label>`;
+    `<label><input type="checkbox" id="f_quit" checked>諦めた回も数える</label>` +
+    `<button id="b_reroll" class="${noReroll ? "on" : ""}" aria-pressed="${noReroll}">リセマラを除く</button>`;
+  $("b_reroll").addEventListener("click", () => {
+    noReroll = !noReroll;
+    $("b_reroll").classList.toggle("on", noReroll);
+    $("b_reroll").setAttribute("aria-pressed", noReroll);
+    draw();
+  });
   $("filters").querySelectorAll("select,input").forEach((x) => x.addEventListener("change", draw));
 }
 
@@ -145,13 +155,15 @@ function thingsOf(r, k) {
 }
 
 function draw() {
-  const all = chosen();
+  const picked = chosen();
+  const rerolls = picked.filter(isReroll).length;
+  const all = noReroll ? picked.filter((r) => !isReroll(r)) : picked;
   const quit = $("f_quit").checked;
   const done = all.filter((r) => r.state === "end" && (quit || !r.abandoned));
   const left = all.filter((r) => r.state === "start" && Date.now() / 1000 - (r.started || r.received) > 3 * 86400);
   const players = group(done, (r) => r.player, (k) => k);
   const won = clears(done);
-  $("status").textContent = `読んだ記録 ${rows.length}件。${FEW}回より少ない行は、薄く出しています。`;
+  $("status").textContent = `読んだ記録 ${rows.length}件。${FEW}回より少ない行は、薄く出しています。リセマラ（1枚目で諦めた回）${rerolls}件は、${noReroll ? "除いています" : "数えています"}。`;
   $("tiles").innerHTML = [["クリア率", one(pct(won, done.length)) + "%"], ["終わった遠征", done.length], ["遊んだ人", new Set(all.map((r) => r.player)).size],
     ["1回でもクリアした人", one(pct(players.filter((p) => clears(p.list)).length, players.length)) + "%"], ["始めたまま3日以上", left.length],
     ["平均の時間", Math.round(avg(done.filter((r) => r.seconds).map((r) => r.seconds / 60))) + "分"]].map(([t, v]) => `<div class="tile"><span>${t}</span><b>${esc(v)}</b></div>`).join("");
