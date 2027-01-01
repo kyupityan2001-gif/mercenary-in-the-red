@@ -84,6 +84,9 @@ static func point_at(host: Control, target: Control, text: String = "") -> Contr
 				var over:= host.get_node_or_null(cover)
 				if over != null and not over.is_queued_for_deletion() and not over.is_ancestor_of(target):
 					usable = false
+		# ほかの画面や小窓が上に重なっているあいだも隠す（どの画面でも）
+		if usable and Guide.covered(target):
+			usable = false
 		mark.visible = usable
 		if not usable:
 			return

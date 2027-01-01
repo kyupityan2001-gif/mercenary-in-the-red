@@ -470,6 +470,99 @@ static func relocate(host: Control) -> void:
 
 
 
+# 指す所（target）の上に、別の画面や小窓が重なっているか。重なっているあいだは、案内も光も出さない。
+# target の親をたどりながら、手前に描かれる大きな物（クリックを受け取る物）が、target の真ん中を覆っていないかを見る
+const COVER_AREA:= 0.12
+
+
+static func covered(target: Control) -> bool:
+	if target == null or not is_instance_valid(target) or not target.is_inside_tree():
+		return false
+	var view:= target.get_viewport_rect().size
+	var least:= view.x * view.y * COVER_AREA
+	var at:= target.get_global_rect().get_center()
+	var z:= _z_of(target)
+	# CanvasLayer の中の物は、外の物とは層で前後が決まる（層の外へ出たら、層の無い物とは比べない）
+	var layer:= 0
+	var up: Node = target
+	while up != null:
+		if up is CanvasLayer:
+			layer = (up as CanvasLayer).layer
+			break
+		up = up.get_parent()
+	var apart:= false
+	var node: Node = target
+	while node != null and node.get_parent() != null:
+		var parent:= node.get_parent()
+		apart = apart or node is CanvasLayer
+		for child in parent.get_children():
+			if child == node:
+				continue
+			if _covers(child, at, least, z, child.get_index() > node.get_index(), layer, apart, 0):
+				return true
+		node = parent
+	return false
+
+
+static func _covers(node: Node, at: Vector2, least: float, z: int, later: bool, layer: int, apart: bool, depth: int) -> bool:
+	if node.is_queued_for_deletion() or _own(node):
+		return false
+	if node is CanvasLayer:
+		if not (node as CanvasLayer).visible or (node as CanvasLayer).layer <= layer:
+			return false
+		for child in node.get_children():
+			if _covers(child, at, least, -100000, true, layer, false, depth + 1):
+				return true
+		return false
+	if not node is Control:
+		return false
+	var box:= node as Control
+	if not box.visible or box.modulate.a < 0.05 or apart:
+		return false
+	if box.mouse_filter == Control.MOUSE_FILTER_STOP:
+		var rect:= box.get_global_rect()
+		if rect.get_area() >= least and rect.has_point(at):
+			var own:= _z_of(box)
+			if own > z or (own == z and later):
+				return true
+	if depth < 2:
+		for child in node.get_children():
+			if _covers(child, at, least, z, later, layer, false, depth + 1):
+				return true
+	return false
+
+
+static func _own(node: Node) -> bool:
+	var title:= String(node.name)
+	return title.begins_with(BUBBLE) or title.begins_with(GLOW) or title.begins_with(SHADE) or title.begins_with("LotteGuidePoint")
+
+
+static func _z_of(item: CanvasItem) -> int:
+	var sum:= 0
+	var node: Node = item
+	while node is CanvasItem:
+		sum += (node as CanvasItem).z_index
+		if not (node as CanvasItem).z_as_relative or (node as CanvasItem).top_level:
+			break
+		node = node.get_parent()
+	return sum
+
+
+# 指す所の無い案内：出したあとで開いた、画面いっぱいの窓があるか（before は、出したときにもうあった窓）
+static func windows_over(host: Control) -> Array:
+	var view:= host.get_viewport_rect().size
+	var found: Array = []
+	var above: Array = host.get_children()
+	above.append_array(host.get_tree().get_nodes_in_group(UI.MODAL_GROUP))
+	for node in above:
+		var inside: Array = node.get_children() if node is CanvasLayer and (node as CanvasLayer).visible else [node]
+		for one in inside:
+			if one is Control and not one.is_queued_for_deletion() and not _own(one) and (one as Control).is_visible_in_tree() \
+					and (one as Control).mouse_filter == Control.MOUSE_FILTER_STOP and (one as Control).get_global_rect().get_area() >= view.x * view.y * 0.6:
+				found.append(one.get_instance_id())
+	return found
+
+
 static func blocked(host: Node) -> bool:
 	for child in host.get_children():
 		if String(child.name).begins_with("Narration") and not child.is_queued_for_deletion():
@@ -485,7 +578,7 @@ static func notice(host: Control, id: String, args: Dictionary = {}, target: Con
 		return false
 	if over_limit(host, id):
 		return false
-	if current(host) != null or blocked(host):
+	if current(host) != null or blocked(host) or covered(target):
 		_enqueue(host, id, args, target, more)
 		return false
 	_show(host, id, args, target, more)
@@ -545,6 +638,11 @@ static func pump(host: Control) -> void:
 		var id: String = entry["id"]
 		if not wanted(id) or over_limit(host, id):
 			continue
+		# 上に別の画面が開いているあいだは待つ
+		if entry["target"] != null and is_instance_valid(entry["target"]) and covered(entry["target"]):
+			queue.push_front(entry)
+			_wait(host)
+			return
 
 		if tip(id)["group"] == "battle" and id != "fallen" and host.get("battle_over") == true:
 			continue
@@ -633,6 +731,7 @@ static func _show(host: Control, id: String, args: Dictionary, target: Control, 
 	panel.set_meta("tip", id)
 	panel.set_meta("shown_at", Time.get_ticks_msec())
 	panel.set_meta("target", target)
+	panel.set_meta("before", windows_over(host))
 	panel.z_index = FLOAT_Z
 	# 新しい画面：指す所を、酒場の案内と同じ金の枠で光らせる（案内を閉じると消える）
 	if Admin.new_ui() and target != null and is_instance_valid(target) and target is Control:
@@ -928,6 +1027,8 @@ class GuideShade extends ColorRect:
 
 	var holes: Array = []
 	var arrow: Array = []
+	var next_look:= 0.0
+	var away:= false
 
 	func _ready() -> void:
 
@@ -944,6 +1045,21 @@ class GuideShade extends ColorRect:
 	func _process(delta: float) -> void:
 		age += delta
 		if panel == null or not is_instance_valid(panel):
+			return
+		# 上に別の画面が開いているあいだは、案内ごと隠す。閉じれば、また出る
+		if age >= next_look:
+			next_look = age + 0.1
+			var aim = panel.get_meta("target") if panel.has_meta("target") else null
+			var under: bool = false
+			if aim != null and is_instance_valid(aim) and (aim as Control).is_visible_in_tree():
+				under = Guide.covered(aim)
+			elif is_instance_valid(host) and host.is_inside_tree():
+				var before: Array = panel.get_meta("before", [])
+				under = Guide.windows_over(host).any(func(id): return id not in before)
+			panel.visible = not under
+			self_modulate.a = 0.0 if under else 1.0
+			away = under
+		if away:
 			return
 		Guide.arrange(host, panel)
 		var note:= panel.find_child(CLOSE_NOTE, true, false) as Control
@@ -1023,7 +1139,7 @@ class GuideShade extends ColorRect:
 
 
 	func _input(event: InputEvent) -> void:
-		if not is_visible_in_tree() or host == null or not is_instance_valid(host):
+		if away or not is_visible_in_tree() or host == null or not is_instance_valid(host):
 			return
 		if event is InputEventMouseButton and event.pressed:
 			if event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_LEFT, MOUSE_BUTTON_WHEEL_RIGHT]:
@@ -1076,6 +1192,8 @@ class GlowBox extends Panel:
 	var tag:= ""
 	var badge: PanelContainer
 	var time:= 0.0
+	var next_look:= 0.0
+	var under:= false
 
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1127,7 +1245,10 @@ class GlowBox extends Panel:
 			if above is ScrollContainer:
 				rect = rect.intersection((above as Control).get_global_rect())
 			above = above.get_parent()
-		if rect.size.x < 8.0 or rect.size.y < 8.0 or _covered(rect):
+		if time >= next_look:
+			next_look = time + 0.1
+			under = Guide.covered(target)
+		if rect.size.x < 8.0 or rect.size.y < 8.0 or under or _covered(rect):
 			hide()
 			return
 		show()
