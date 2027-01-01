@@ -74,7 +74,8 @@ func show_page(name_of_page: String) -> void:
 func _top_bar() -> void:
 	var title:= UI2.label(L.t("ui2.friend.title"), 26, UI2.GOLD_TEXT, HORIZONTAL_ALIGNMENT_LEFT, true)
 	title.name = "FriendTitle"
-	UI2.add(stage, title, 24, 8, 300, 40)
+	# 幅は字のぶんだけ（戻るボタンを題のすぐ右に置くため）
+	UI2.add(stage, title, 24, 8)
 	# 戻るボタンは、酒場の「◀ タイトルへ」と同じ左上に
 	var back:= UI2.top_back(stage, L.t("ui2.friend.to_tavern") if page == "home" else L.t("ui2.friend.to_home"), func():
 		if page == "home":
@@ -255,8 +256,10 @@ func _paste_result() -> void:
 
 func _build_foe() -> void:
 	var foe:= FriendData.foe
+	var back: Control = stage.find_child("Back", true, false)
+	var head_x: float = maxf(340.0, back.position.x + back.get_combined_minimum_size().x + 18.0) if back != null else 340.0
 	var head:= L.t("ui2.friend.foe_head", { "owner": foe.get("owner", ""), "name": foe.get("name", "") })
-	UI2.add(stage, UI2.label(head, 22, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT, true), 340, 10, 720, 36)
+	UI2.add(stage, UI2.label(head, 22, UI2.CREAM, HORIZONTAL_ALIGNMENT_LEFT, true), head_x, 10, 1060 - head_x, 36)
 	var sub:= "「%s」" % foe.get("hitokoto", "") if String(foe.get("hitokoto", "")) != "" else ""
 	var record:= FriendData.record_line(FriendData.captain_key(foe))
 	if record != "":

@@ -17060,7 +17060,6 @@ func _build_ui() -> void:
 	turn_caps_label.add_theme_constant_override("outline_size", 4)
 	turn_caps_label.tooltip_text = L.t("battle.ui.turn_caps_tip", { "e": MAX_EXTRA_ENERGY, "d": MAX_EXTRA_DRAW, "hand": MAX_HAND })
 	turn_caps_label.mouse_filter = Control.MOUSE_FILTER_STOP
-	left.add_child(turn_caps_label)
 	exhaust_label = UI.make_label(L.t("battle.exhausted.label"), 14)
 	exhaust_label.name = "ExhaustedMark"
 	exhaust_label.add_theme_color_override("font_color", Color(0.85, 0.6, 1.0))
@@ -17084,6 +17083,8 @@ func _build_ui() -> void:
 	hand_right = right
 	right.add_theme_constant_override("separation", 6)
 	bottom.add_child(right)
+	# 手札の横に置くと、その幅のぶん札が重なるので、ターン終了の上に置く
+	right.add_child(turn_caps_label)
 	end_turn_button = Button.new()
 	end_turn_button.name = "EndTurn"
 	end_turn_button.text = L.t("battle.ui.end_turn")
@@ -17111,7 +17112,7 @@ func _build_ui() -> void:
 	keep_button.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	keep_button.pressed.connect(_act.bind("toggle_keeping", []))
 	keep_button.visible = false
-	left.add_child(keep_button)
+	right_buttons.add_child(keep_button)
 
 	_make_boss_loot_buttons(left)
 
@@ -17735,7 +17736,7 @@ func _field_height() -> int:
 
 func _left_column_need() -> float:
 	var need: float = FORMATION_BADGE_HEIGHT
-	for stat in ["keep_card", "baton", "purse_price"]:
+	for stat in ["baton", "purse_price"]:
 		if Supplies.stat(stat) > 0:
 			need += 4.0 + UI.PRESS_MIN
 	return need
@@ -19964,7 +19965,7 @@ func _refresh_ui() -> void:
 	energy_label.text = "%d / %d" % [energy, MAX_ENERGY + formation_bonus(formation_count)["energy"]]
 	if turn_caps_label != null:
 		turn_caps_label.visible = contract.has("bet2")
-		turn_caps_label.text = L.t("battle.ui.turn_caps", { "e": extra_energy_turn, "emax": MAX_EXTRA_ENERGY, "d": extra_draws_turn, "dmax": MAX_EXTRA_DRAW, "hand": MAX_HAND })
+		turn_caps_label.text = L.t("battle.ui.turn_caps", { "e": extra_energy_turn, "emax": MAX_EXTRA_ENERGY, "d": extra_draws_turn, "dmax": MAX_EXTRA_DRAW, "hand": MAX_HAND }).replace("・", "\n").replace(", ", "\n")
 
 	_refresh_formation_table()
 	Icons.set_number(draw_label, str(draw_pile.size()))
