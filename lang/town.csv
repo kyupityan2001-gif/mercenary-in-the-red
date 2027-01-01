@@ -290,7 +290,7 @@ ledger.trade_big,"交易の儲け　{sign}{amount}","Trade profit  {sign}{amount
 rest.line.rest,"全員 {percent}%／1人 {one}% 戻す","Heal all {percent}% / one {one}%"
 rest.line.train,"1人に戦功 ＋{amount}","+{amount} Merit to 1 merc"
 rest.line.prune,"1人の持ち札を 1枚外す","Remove 1 card from 1 merc"
-rest.line.talk,"悪い素質を消すか、良い素質を足す","Remove 1 merc's Bad Trait or add a Good one"
+rest.line.talk,"1人の素質を良くする","Remove 1 merc's Bad Trait or add a Good one"
 rest.line.forage,薬草と毛皮を 1つずつ,1 Herbs and 1 Furs
 rest.line.mend,"並か良品の装備 1つを上質に","Turn 1 Common/Good item Fine"
 rest.line.bones,"骸骨 1人の HP を 50% 戻す","Heal 1 skeleton 50% HP"

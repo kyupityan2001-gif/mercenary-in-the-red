@@ -306,6 +306,8 @@ static func _make_face(card: CardData, tier: int, owner_name: String = "",
 	var number_size:= 19 if both_numbers else 22
 	if both_numbers:
 		numbers.add_theme_constant_override("v_separation", -5)
+		# 横に並べると枠に触れるときは、早めに2段にする
+		numbers.add_theme_constant_override("h_separation", 24)
 	if card.damage > 0:
 		var base_damage:= card.scaled(card.damage, tier)
 		var damage:= shown_damage if shown_damage >= 0 else base_damage

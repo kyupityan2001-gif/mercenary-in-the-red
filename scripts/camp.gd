@@ -2772,16 +2772,17 @@ func mend_wearers(id: String) -> String:
 
 
 # 手入れ：今の団の顔ぶれ（名前と系統）。系統しだいで持てない装備があるので
-func _mend_party_line() -> Label:
-	var parts: PackedStringArray = []
+# 1人ずつ別の字にして、名前の途中では折り返さない
+func _mend_party_line() -> Control:
+	var flow:= HFlowContainer.new()
+	flow.name = "RestMendParty"
+	flow.alignment = FlowContainer.ALIGNMENT_CENTER
+	flow.add_theme_constant_override("h_separation", 20)
 	for merc in Battle.party:
-		parts.append("%s（%s）" % [MercTypes.shown_name(merc.display_name), Paths.path_name(merc.effective_path()) if Paths.PATHS.has(merc.effective_path()) else merc.job_name])
-	var label:= UI.make_label(L.t("camp.mend.party", { "list": "　".join(parts) }), 15)
-	label.name = "RestMendParty"
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_color_override("font_color", Color(0.85, 0.82, 0.72))
-	return label
+		var label:= UI.make_label("%s（%s）" % [MercTypes.shown_name(merc.display_name), Paths.path_name(merc.effective_path()) if Paths.PATHS.has(merc.effective_path()) else merc.job_name], 15)
+		label.add_theme_color_override("font_color", Color(0.85, 0.82, 0.72))
+		flow.add_child(label)
+	return flow
 
 
 

@@ -259,7 +259,7 @@ static func _build_mercs(camp: Control, canvas: Control, width: float, height: f
 		var plate:= Control.new()
 		plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		plate.position = Vector2(10, body_y + bust_h + 2)
-		plate.size = Vector2(sw - 20, 66)
+		plate.size = Vector2(sw - 20, 74)
 		plate.draw.connect(func():
 			var r:= Rect2(Vector2.ZERO, plate.size)
 			plate.draw_rect(r, Color(0.1, 0.07, 0.05, 0.9))
@@ -281,16 +281,16 @@ static func _build_mercs(camp: Control, canvas: Control, width: float, height: f
 		var job_text:= "%s %s" % [merc.job_name, "★".repeat(merc.tier)]
 		if merc.background != "":
 			job_text += "・" + Backgrounds.background_name(merc.background)
-		var job:= _text(job_text, clampi(int(plate_w / maxf(job_text.length(), 1)), 10, 13), DIM)
+		var job:= _text(job_text, clampi(int(plate_w / maxf(job_text.length(), 1)), 11, 16), DIM)
 		job.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		job.clip_text = true
 		job.position = Vector2(4, 26)
-		job.size = Vector2(sw - 28, 18)
+		job.size = Vector2(sw - 28, 22)
 		plate.add_child(job)
-		var wage:= _text(L.t("camp.tavern.wage_n", { "n": merc.wage() }), 13, INK)
+		var wage:= _text(L.t("camp.tavern.wage_n", { "n": merc.wage() }), 16, INK)
 		wage.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		wage.position = Vector2(4, 44)
-		wage.size = Vector2(sw - 28, 18)
+		wage.position = Vector2(4, 48)
+		wage.size = Vector2(sw - 28, 22)
 		plate.add_child(wage)
 		var heir_slot: bool = slot["kind"] == Tavern.HEIR
 		if notable or heir_slot:

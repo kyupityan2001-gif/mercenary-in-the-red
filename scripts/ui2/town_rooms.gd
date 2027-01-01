@@ -261,7 +261,7 @@ static func fill_smith(camp: Control) -> void:
 	UI.use_title_font(melt_head)
 	melt_head.position = Vector2(4, 0)
 	canvas.add_child(melt_head)
-	var melt_sub:= OptionsScreen._text(L.t("smithy2.melt_sub"), 14, DIM)
+	var melt_sub:= OptionsScreen._text(L.t("smithy2.melt_sub"), 16, INK)
 	melt_sub.position = Vector2(4, 34)
 	canvas.add_child(melt_sub)
 	var all: Array = Smithy.melt_list(party)
@@ -398,7 +398,7 @@ static func _forge_panel(camp: Control, canvas: Control, party: Array, x: float,
 		return
 	# 1. 格を選ぶ
 	var grade_now: String = String(camp.get_meta("smith_grade", Grades.COMMON))
-	var step1:= OptionsScreen._text(L.t("smithy2.step_grade"), 15, DIM)
+	var step1:= OptionsScreen._text(L.t("smithy2.step_grade"), 17, INK)
 	step1.position = Vector2(x, y)
 	canvas.add_child(step1)
 	var grades_row:= HBoxContainer.new()
@@ -406,7 +406,7 @@ static func _forge_panel(camp: Control, canvas: Control, party: Array, x: float,
 	grades_row.position = Vector2(x, y + 24)
 	canvas.add_child(grades_row)
 	for grade in Smithy.FORGE_GRADES:
-		var pick:= OptionsScreen._link(Grades.grade_name(grade), 16, Grades.color(grade) if grade == grade_now else DIM, null)
+		var pick:= OptionsScreen._link(Grades.grade_name(grade), 20, Grades.color(grade) if grade == grade_now else DIM, null)
 		_chip(pick, 8, grade == grade_now)
 		pick.name = "SmithGrade_" + grade
 		if grade == grade_now:
@@ -417,7 +417,7 @@ static func _forge_panel(camp: Control, canvas: Control, party: Array, x: float,
 			camp._refresh_store())
 		grades_row.add_child(pick)
 	# 2. 打ち方：ランダム／系統を選ぶ
-	var step2:= OptionsScreen._text(L.t("smithy2.step_way"), 15, DIM)
+	var step2:= OptionsScreen._text(L.t("smithy2.step_way"), 17, INK)
 	step2.position = Vector2(x, y + 76)
 	canvas.add_child(step2)
 	var random_reason:= Smithy.forge_block(grade_now, "", party)
@@ -440,7 +440,7 @@ static func _forge_panel(camp: Control, canvas: Control, party: Array, x: float,
 	canvas.add_child(fam_flow)
 	for family in Smithy.forge_families(grade_now, party):
 		var reason:= Smithy.forge_block(grade_now, family, party)
-		var pick:= OptionsScreen._link(Smithy.family_name(family), 15, INK if reason == "" else DIM, null)
+		var pick:= OptionsScreen._link(Smithy.family_name(family), 18, INK if reason == "" else DIM, null)
 		_chip(pick, 8)
 		pick.name = "SmithFamily_" + family
 		pick.disabled = reason != ""
@@ -477,7 +477,7 @@ static func _melt_tile(camp: Control, one: Dictionary, size: float, chosen: bool
 	icon.size = Vector2(size - 16, size - 20)
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cell.add_child(icon)
-	var gain:= OptionsScreen._text("+%d" % Smithy.bullion_of(one["id"]), 12, GOLD)
+	var gain:= OptionsScreen._text("+%d" % Smithy.bullion_of(one["id"]), 15, GOLD)
 	gain.position = Vector2(size - 26, size - 18)
 	gain.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cell.add_child(gain)

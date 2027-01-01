@@ -421,15 +421,15 @@ func _rest_card(id: String, at: Vector2, cell: Vector2) -> void:
 	var plain_text:= RegEx.create_from_string("\\[[^\\]]*\\]").sub(effect_text, "", true)
 	var effect_size:= 17
 	var scale_by: float = Settings.text_scale.get("all", 100) / 100.0 * Settings.text_scale.get("ui", 100) / 100.0
-	while effect_size > 14 and maxf(_text_w(plain_text, effect_size), plain_text.length() * effect_size * 0.98) * scale_by > cell.x - 24:
+	while effect_size > 14 and maxf(_text_w(plain_text, effect_size), plain_text.length() * effect_size * 0.98) * scale_by > cell.x - 40:
 		effect_size -= 1
 	effect.add_theme_font_size_override("normal_font_size", effect_size)
 	effect.add_theme_color_override("default_color", INK)
 	effect.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.75))
 	effect.add_theme_constant_override("outline_size", 4)
 	effect.text = "[center]%s[/center]" % effect_text
-	effect.position = Vector2(4, 68 + pic_size)
-	effect.size = Vector2(cell.x - 8, 48)
+	effect.position = Vector2(14, 68 + pic_size)
+	effect.size = Vector2(cell.x - 28, 48)
 	spot.add_child(effect)
 	if done:
 		pic.modulate = Color(1, 1, 1, 0.35)
@@ -874,28 +874,28 @@ func _build_party(view: Vector2) -> void:
 				var who: Merc = merc
 				plus.pressed.connect(func(): camp.give_merit(who))
 				spot.add_child(plus)
-		y -= 22
+		y -= 33
 		var bars:= Control.new()
 		bars.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		bars.size = Vector2(w, 20)
+		bars.size = Vector2(w, 32)
 		bars.position = Vector2(0, y)
 		spot.add_child(bars)
-		var bar_w:= minf(w - 70, 120)
+		var bar_w:= minf(w - 84, 120)
 		bars.draw.connect(func():
 			# HP と装甲：それぞれ太めの帯と、右に数字
 			var font:= ThemeDB.fallback_font
-			var x0:= (w - bar_w) / 2 - 16
-			bars.draw_rect(Rect2(x0, 0, bar_w, 7), Color(0.15, 0.08, 0.07))
-			bars.draw_rect(Rect2(x0, 0, bar_w * clampf(float(merc.hp) / maxf(merc.max_hp, 1), 0, 1), 7), HP_RED)
-			bars.draw_string_outline(font, Vector2(x0 + bar_w + 5, 8), "%d/%d" % [merc.hp, merc.max_hp], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 3, Color(0, 0, 0, 0.8))
-			bars.draw_string(font, Vector2(x0 + bar_w + 5, 8), "%d/%d" % [merc.hp, merc.max_hp], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1, 0.75, 0.72))
+			var x0:= (w - bar_w) / 2 - 24
+			bars.draw_rect(Rect2(x0, 0, bar_w, 10), Color(0.15, 0.08, 0.07))
+			bars.draw_rect(Rect2(x0, 0, bar_w * clampf(float(merc.hp) / maxf(merc.max_hp, 1), 0, 1), 10), HP_RED)
+			bars.draw_string_outline(font, Vector2(x0 + bar_w + 5, 11), "%d/%d" % [merc.hp, merc.max_hp], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 3, Color(0, 0, 0, 0.8))
+			bars.draw_string(font, Vector2(x0 + bar_w + 5, 11), "%d/%d" % [merc.hp, merc.max_hp], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(1, 0.75, 0.72))
 			var top_armor:= merc.max_armor()
 			if top_armor > 0:
-				bars.draw_rect(Rect2(x0, 10, bar_w, 7), Color(0.08, 0.1, 0.18))
-				bars.draw_rect(Rect2(x0, 10, bar_w * clampf(float(merc.armor_now()) / top_armor, 0, 1), 7), ARMOR_BLUE)
-				bars.draw_rect(Rect2(x0, 10, bar_w, 7), Color(0.55, 0.7, 1.0, 0.5), false, 1.0)
-				bars.draw_string_outline(font, Vector2(x0 + bar_w + 5, 19), "%d/%d" % [merc.armor_now(), top_armor], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 3, Color(0, 0, 0, 0.8))
-				bars.draw_string(font, Vector2(x0 + bar_w + 5, 19), "%d/%d" % [merc.armor_now(), top_armor], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.72, 0.82, 1.0)))
+				bars.draw_rect(Rect2(x0, 17, bar_w, 10), Color(0.08, 0.1, 0.18))
+				bars.draw_rect(Rect2(x0, 17, bar_w * clampf(float(merc.armor_now()) / top_armor, 0, 1), 10), ARMOR_BLUE)
+				bars.draw_rect(Rect2(x0, 17, bar_w, 10), Color(0.55, 0.7, 1.0, 0.5), false, 1.0)
+				bars.draw_string_outline(font, Vector2(x0 + bar_w + 5, 28), "%d/%d" % [merc.armor_now(), top_armor], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 3, Color(0, 0, 0, 0.8))
+				bars.draw_string(font, Vector2(x0 + bar_w + 5, 28), "%d/%d" % [merc.armor_now(), top_armor], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(0.72, 0.82, 1.0)))
 		y -= body.y + 4
 		if sel:
 			var glow:= Control.new()
@@ -2006,7 +2006,7 @@ func _item_block(row: Dictionary) -> Control:
 		(row["extra"] as Control).mouse_filter = Control.MOUSE_FILTER_PASS
 		name_box.add_child(row["extra"])
 	line.add_child(name_box)
-	var about:= OptionsScreen._text(String(row.get("about", "")), 14, INK)
+	var about:= OptionsScreen._text(String(row.get("about", "")), 17, INK)
 	about.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	about.size_flags_vertical = Control.SIZE_SHRINK_CENTER
