@@ -44,6 +44,8 @@ func _initialize() -> void:
 	Settings.load_and_apply()
 	Settings.intro_seen = true
 	Settings.skip_narration = true
+	# 使える札が残っていると出る確認の小窓で、自動の手が止まらないように
+	Settings.confirm_end_turn = false
 	load("res://scripts/title.gd").settings_loaded = true
 	L.set_lang("ja", self)
 	await process_frame
