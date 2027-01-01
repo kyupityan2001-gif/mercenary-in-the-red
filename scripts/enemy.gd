@@ -502,7 +502,7 @@ static func quick_boss_power(enemy: Enemy) -> Array:
 	return QUICK_BOSS_POWER.get(enemy.type_id, [1.0, 1.0]) if Run.quick and enemy.is_leader else [1.0, 1.0]
 
 
-# 通常の遠征の敵を、どの地図でも HP・装甲・攻撃とも10%弱く（作者の決定 1/1。クイック・果てなき連戦・闘技場は別）
+# 遠征の敵を、通常もクイックも、どの地図でも HP・装甲・攻撃とも10%弱く（作者の決定 1/1。果てなき連戦・闘技場は別）
 const FOE_POWER:= 0.9
 # この日のデイリーは、もう遊んだ人がいるので、前の強さのまま
 const OLD_POWER_DAY:= "2027-01-01"
@@ -516,7 +516,7 @@ static func step_power(act: int, step: int) -> Array:
 	if Run.quick and QUICK_STEP_POWER.has(act):
 		var ends: Array = QUICK_STEP_POWER[act]
 		var at: float = clampf((step - 1) / 6.0, 0.0, 1.0)
-		return [lerpf(ends[0][0], ends[1][0], at), lerpf(ends[0][1], ends[1][1], at)]
+		return [lerpf(ends[0][0], ends[1][0], at) * foe_power(), lerpf(ends[0][1], ends[1][1], at) * foe_power()]
 	if act == STEP_POWER_ACT - 1:
 		var t1: float = clampf((step - 1) / float(STEP_POWER_STEPS - 1), 0.0, 1.0)
 		return [lerpf(STEP_POWER_ACT1_FIRST[0], STEP_POWER_ACT1_LAST[0], t1) * foe_power(), lerpf(STEP_POWER_ACT1_FIRST[1], STEP_POWER_ACT1_LAST[1], t1) * foe_power()]
