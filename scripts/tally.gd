@@ -189,6 +189,9 @@ static func _card(user: Merc, card: CardData) -> Dictionary:
 
 
 
+static var fresh_best:= 0
+
+
 static func note_attack(attacker: Combatant, target: Combatant, card: CardData, dealt: int, sturdy: int = 0) -> void:
 	var total: int = dealt + target.last_blocked + target.last_absorbed
 	if attacker is Merc and target is Enemy:
@@ -200,6 +203,9 @@ static func note_attack(attacker: Combatant, target: Combatant, card: CardData, 
 			_card(striker, card)["damage"] += total
 		var blow: Dictionary = data()["blow"]
 		if dealt > blow.get("amount", 0):
+			# 前の記録がある程度大きくなってから、塗りかえたら知らせる（battle.gd が読んで 0 に戻す）
+			if int(blow.get("amount", 0)) >= 30 and dealt >= 50:
+				fresh_best = dealt
 			data()["blow"] = { "amount": dealt, "merc": striker.display_name, "called": striker.called(),
 				"card": card.shown_name() if card != null else "", "foe": target.display_name }
 	elif attacker is Enemy and target is Merc:

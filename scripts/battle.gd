@@ -1550,6 +1550,13 @@ func _card_tricks(card: CardData, user: Merc, user_view: CombatantView, results:
 				fx.kill_pop(view, charge_hit_lag / maxf(Effects.speed, 0.01) + 0.1)
 		# 1枚で何体も倒した
 		var fallen_now:= popped.filter(func(view): return view.combatant is Enemy).size()
+		var lag: float = charge_hit_lag / maxf(Effects.speed, 0.01) + 0.1
+		if fallen_now >= 1 and _living_enemies().is_empty():
+			fx.last_blow(popped[-1], lag)
+		# この遠征でいちばん大きい一撃
+		if Tally.fresh_best > 0 and fallen_now < 2:
+			fx.best_blow(Tally.fresh_best, lag + 0.15)
+		Tally.fresh_best = 0
 		if fallen_now >= 2:
 			fx.multi_kill(fallen_now, _living_enemies().is_empty(), charge_hit_lag / maxf(Effects.speed, 0.01) + 0.2)
 
@@ -12162,7 +12169,7 @@ func _attack(attacker: Combatant, target: Combatant, base: int, reach: int, igno
 		var bled: int = target.lose_hp(target.get_status("bleed"))
 		dealt += bled
 		if bled > 0 and Effects.enabled and fx != null and ((target is Enemy and enemies.has(target)) or merc_views.has(target)):
-			fx.float_text(_view_of(target).body.get_global_rect().get_center() + Vector2(30, -10), "+%d" % bled, Status.INFO["bleed"]["color"].lightened(0.3), 20)
+			fx.bleed_hit(_view_of(target), bled, L.t("battle.fx.bleed", { "n": bled }), 1.0 if target is Enemy else -1.0)
 	target.hold_one = false
 	if target.held_one:
 		target.held_one = false
@@ -12723,11 +12730,7 @@ func _apply_poison(who: Combatant) -> bool:
 	if Effects.enabled and fx != null:
 
 		var view:= _view_of(who)
-		var body_rect:= view.body.get_global_rect()
-		fx.poison([view])
-		fx.float_text(Vector2(body_rect.get_center().x, body_rect.position.y), L.t("battle.fx.poison", { "poison": poison }), Effects.POISON_COLOR, 26)
-
-		_trick("poison_bubbles", view)
+		fx.poison_tick(view, poison, L.t("battle.fx.poison", { "poison": poison }))
 		view.recoil(-1.0 if who is Merc else 1.0, 7.0)
 	return true
 
@@ -16016,6 +16019,13 @@ func _animate_mid_victory() -> void:
 			var shine:= create_tween()
 			shine.tween_interval(delay)
 			shine.tween_callback(func(): Sfx.play("supply_rare" if rare else "supply"))
+			# 名品より上は、後ろで光の筋が回る
+			if Effects.card_fx_on() and one.get_meta("grade") in VictoryShow.SHINING:
+				var best: bool = one.get_meta("grade") != Grades.RARE
+				shine.tween_callback(func():
+					VictoryShow.rays(one, Grades.color(one.get_meta("grade")), best)
+					if fx != null and is_instance_valid(fx):
+						fx.sound("fx_bell", 1.1 if best else 1.3))
 			if rare:
 
 				var style: StyleBoxFlat = one.get_meta("card_style")
@@ -30825,7 +30835,7 @@ func _necro_after_hit_489(attacker: Merc, card: CardData, dealt: int) -> void:
 		if back > 0:
 			_log(L.t("r489.log.drain", { "name": MercTypes.shown_name(attacker.display_name), "n": back }))
 			if Effects.enabled and fx != null and merc_views.has(attacker):
-				fx.float_text(merc_views[attacker].body.get_global_rect().get_center() - Vector2(0, 40), "+%d" % back, Color(0.5, 1.0, 0.6), 22)
+				pass # 回復の演出は、駒が HP の増えたのを見て出す（combatant_view.gd）
 	if necro_mad.has(attacker) and not attacker.is_dead():
 		var loss: int = attacker.lose_hp(int(necro_mad[attacker]["loss"]))
 		if loss > 0 and Effects.enabled and fx != null and merc_views.has(attacker):
@@ -31850,8 +31860,6 @@ func _kin_heal_491(merc: Merc, n: int) -> int:
 	if back <= 0:
 		return 0
 	DeadBand.set_bone_hp(merc, merc.hp + back)
-	if Effects.enabled and fx != null and merc_views.has(merc):
-		fx.float_text(merc_views[merc].body.get_global_rect().get_center() - Vector2(0, 40), "+%d" % back, Color(0.5, 1.0, 0.6), 20)
 	return back
 
 
@@ -32018,7 +32026,7 @@ func _kin_burn_491(who: Combatant) -> bool:
 	who.add_status("burn", -1)
 	_log(L.t("r491.log.burn", { "name": who.display_name, "n": lost }))
 	if Effects.enabled and fx != null and _view_of(who) != null:
-		fx.float_text(_view_of(who).body.get_global_rect().get_center() - Vector2(0, 30), str(lost), Status.INFO["burn"]["color"], 24)
+		fx.burn_tick(_view_of(who), lost)
 	return true
 
 

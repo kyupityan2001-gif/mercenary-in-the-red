@@ -1239,3 +1239,5 @@ oldver.web,"この端末では、もっと新しい {newest} で遊んでいま�
 oldver.quit,"ゲームを閉じる","Close the Game"
 oldver.reload,"読み込み直す","Reload"
 oldver.go,"それでも、この古い版で遊ぶ","Play this old version anyway"
+battle.fx.bleed,"出血 ＋{n}","Bleed +{n}"
+fx.best_blow,"最大の一撃！ {n}","Biggest Blow! {n}"

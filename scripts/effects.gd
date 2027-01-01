@@ -182,6 +182,189 @@ func _land(view: CombatantView, result: Dictionary, direction: float, strength: 
 
 
 
+# ---------------------------------------------------------------- 毒・出血・炎上・回復（1/1）
+
+const GORE_COLOR:= Color(0.86, 0.08, 0.12)
+const HEAL_COLOR:= Color(0.45, 1.0, 0.55)
+
+
+# 数字が大きいほど派手に（0〜1）
+static func _heavy(n: int, max_hp: int) -> float:
+	return clampf(maxf(n / 30.0, n / maxf(max_hp * 0.35, 1.0)), 0.15, 1.0)
+
+
+# 毒で HP が減る：緑の霧に包まれ、泡が湧いて、しずくが垂れる
+func poison_tick(view: CombatantView, n: int, text: String) -> void:
+	if not enabled or view == null or not is_instance_valid(view):
+		return
+	var rect:= view.body.get_global_rect()
+	var heavy:= _heavy(n, view.combatant.max_hp)
+	if not card_fx:
+		poison([view])
+		float_text(Vector2(rect.get_center().x, rect.position.y), text, POISON_COLOR, 26)
+		return
+	var c:= rect.get_center()
+	for k in 3:
+		_add({ "kind": "glow", "to": c + Vector2(rng.randf_range(-24.0, 24.0), 20.0 - 26.0 * k), "radius": rect.size.x * (0.42 + 0.14 * heavy), "color": Color(0.28, 0.75, 0.15, 0.24 + 0.12 * heavy), "life": 0.8, "delay": t(0.08 * k) })
+	for k in int(9 + 14 * heavy):
+		var x:= rect.position.x + rect.size.x * rng.randf_range(0.08, 0.92)
+		var y:= rect.end.y - rect.size.y * rng.randf_range(0.0, 0.55)
+		_add({ "kind": "bubble", "from": Vector2(x, y), "to": Vector2(x + rng.randf_range(-14.0, 14.0), y - rng.randf_range(60.0, 130.0)), "size": rng.randf_range(5.0, 9.0 + 7.0 * heavy),
+			"color": POISON_COLOR.lerp(Color(0.8, 1.0, 0.3), rng.randf()), "life": rng.randf_range(0.6, 1.0), "delay": t(rng.randf_range(0.0, 0.3)) })
+	for k in 5:
+		var x:= rect.position.x + rect.size.x * (0.14 + 0.18 * k)
+		_add({ "kind": "drop", "from": Vector2(x, rect.position.y + 20.0), "to": Vector2(x, rect.end.y), "color": POISON_COLOR.darkened(0.15), "life": 0.65, "delay": t(0.06 * k) })
+	_add({ "kind": "pool", "to": Vector2(c.x, rect.end.y - 4.0), "radius": 34.0 + 30.0 * heavy, "color": Color(0.35, 0.8, 0.2, 0.55), "life": 1.0, "delay": t(0.2) })
+	_tint(view, Color(0.55, 1.5, 0.45), 0.45)
+	_big_number(Vector2(c.x, rect.position.y + rect.size.y * 0.35), text, Color(0.62, 1.0, 0.35), int(28 + 26 * heavy), 1 if heavy < 0.6 else 2)
+	if heavy >= 0.5:
+		shake(4.0 + 6.0 * heavy, 0.18)
+
+
+# 出血している相手に当てた：傷口から血がしぶく
+func bleed_hit(view: CombatantView, n: int, text: String, side: float = 1.0) -> void:
+	if not enabled or view == null or not is_instance_valid(view):
+		return
+	var rect:= view.body.get_global_rect()
+	var c:= rect.get_center()
+	if not card_fx:
+		float_text(c + Vector2(30, -10), text, GORE_COLOR.lightened(0.3), 20)
+		return
+	var heavy:= _heavy(n, view.combatant.max_hp)
+	var d:= t(0.1)
+	var wound:= c + Vector2(rng.randf_range(-10.0, 10.0), rng.randf_range(-20.0, 6.0))
+	_slash(wound, -0.7 * side + rng.randf_range(-0.2, 0.2), 150.0 + 90.0 * heavy, GORE_COLOR, 18.0 + 10.0 * heavy, 0.4, d)
+	_slash(wound, -0.7 * side, 90.0 + 60.0 * heavy, Color(1.0, 0.75, 0.75), 4.0, 0.2, d)
+	for k in int(24 + 34 * heavy):
+		var way:= Vector2(side * rng.randf_range(40.0, 330.0) + rng.randf_range(-90.0, 60.0), -rng.randf_range(60.0, 330.0)) * (0.75 + 0.45 * heavy)
+		_add({ "kind": "blood", "from": wound, "vel": way, "size": rng.randf_range(4.0, 9.0 + 6.0 * heavy), "color": GORE_COLOR.darkened(rng.randf_range(0.0, 0.3)), "life": rng.randf_range(0.6, 1.0), "delay": d })
+	_add({ "kind": "pool", "to": Vector2(c.x + 12.0 * side, rect.end.y - 3.0), "radius": 26.0 + 34.0 * heavy, "color": Color(0.6, 0.03, 0.06, 0.75), "life": 1.3, "delay": d + t(0.25) })
+	_add({ "kind": "glow", "to": wound, "radius": 46.0 + 34.0 * heavy, "color": Color(1.0, 0.08, 0.08, 0.45), "life": 0.35, "delay": d })
+	var later:= create_tween()
+	later.tween_interval(d)
+	later.tween_callback(func():
+		if is_instance_valid(view):
+			float_text(view.body.get_global_rect().get_center() + Vector2(26.0 * side, 96.0), text, Color(1.0, 0.4, 0.4), int(22 + 12 * heavy), true))
+	sound("fx_slash", 0.78, d)
+	if heavy >= 0.5:
+		_shake_at(d, 4.0 + 6.0 * heavy, 0.16)
+
+
+# 炎上で焼かれる
+func burn_tick(view: CombatantView, n: int) -> void:
+	if not enabled or view == null or not is_instance_valid(view):
+		return
+	var rect:= view.body.get_global_rect()
+	if not card_fx:
+		float_text(rect.get_center() - Vector2(0, 30), str(n), FIRE_COLOR, 24)
+		return
+	var heavy:= _heavy(n, view.combatant.max_hp)
+	flames(rect, int(9 + 10 * heavy), 46.0 + 40.0 * heavy)
+	_tint(view, Color(1.7, 0.85, 0.4), 0.4)
+	_big_number(Vector2(rect.get_center().x, rect.position.y + rect.size.y * 0.35), str(n), Color(1.0, 0.6, 0.15), int(26 + 24 * heavy), 1)
+
+
+func flames(rect: Rect2, count: int, tall: float, delay: float = 0.0) -> void:
+	for k in count:
+		var x:= rect.position.x + rect.size.x * (k + 0.5) / count
+		_add({ "kind": "flame", "from": Vector2(x, rect.end.y - rng.randf_range(0.0, rect.size.y * 0.35)), "size": tall * rng.randf_range(0.7, 1.2), "color": FIRE_COLOR.lerp(Color(1.0, 0.25, 0.05), rng.randf()), "life": rng.randf_range(0.45, 0.75), "delay": delay + t(rng.randf_range(0.0, 0.2)) })
+	_burst("spark", rect.get_center(), Color(1.0, 0.75, 0.3), count, 90.0, 0.6, delay)
+	_add({ "kind": "glow", "to": rect.get_center(), "radius": rect.size.x * 0.55, "color": Color(1.0, 0.45, 0.1, 0.35), "life": 0.5, "delay": delay })
+
+
+# 回復：足もとから光の柱が立ち、緑の十字が舞い上がる
+func heal(view: CombatantView, n: int) -> void:
+	if not enabled or n <= 0 or view == null or not is_instance_valid(view):
+		return
+	var rect:= view.body.get_global_rect()
+	var c:= rect.get_center()
+	if card_fx:
+		var heavy:= _heavy(n, view.combatant.max_hp)
+		for k in 7:
+			var x:= rect.position.x + rect.size.x * (k + 0.5) / 7.0
+			_add({ "kind": "line", "from": Vector2(x, rect.end.y), "to": Vector2(x, rect.position.y - 20.0 - 16.0 * (k % 3)), "color": Color(HEAL_COLOR, 0.55), "width": 9.0, "life": 0.6, "delay": t(0.03 * k) })
+		for k in int(6 + 8 * heavy):
+			var at:= Vector2(rect.position.x + rect.size.x * rng.randf_range(0.05, 0.95), rect.end.y - rng.randf_range(0.0, 50.0))
+			_add({ "kind": "plus", "from": at, "to": at - Vector2(rng.randf_range(-12.0, 12.0), rng.randf_range(80.0, 150.0)), "size": rng.randf_range(5.0, 10.0), "color": HEAL_COLOR, "life": rng.randf_range(0.7, 1.1), "delay": t(rng.randf_range(0.0, 0.25)) })
+		_add({ "kind": "glow", "to": c, "radius": rect.size.x * 0.55, "color": Color(HEAL_COLOR, 0.28), "life": 0.6 })
+		_add({ "kind": "ring", "to": Vector2(c.x, rect.end.y - 10.0), "radius": 90.0, "color": HEAL_COLOR, "width": 5.0, "life": 0.5 })
+		_tint(view, Color(0.8, 1.5, 0.9), 0.4)
+	float_text(c - Vector2(0, 24), "+%d" % n, HEAL_COLOR, 30, true)
+
+
+# 弱体が付いた瞬間（毒は poison_tick・poison、ほかの弱体は weaken の印がある）
+func status_hit(view: CombatantView, id: String) -> void:
+	if not card_fx_on() or view == null or not is_instance_valid(view):
+		return
+	var rect:= view.body.get_global_rect()
+	var c:= rect.get_center()
+	match id:
+		"bleed":
+			for k in 9:
+				_add({ "kind": "blood", "from": c, "vel": Vector2(rng.randf_range(-150.0, 150.0), -rng.randf_range(40.0, 210.0)), "size": rng.randf_range(3.0, 6.0), "color": GORE_COLOR, "life": 0.55, "delay": t(0.1) })
+			_slash(c, -0.7, 90.0, GORE_COLOR, 8.0, 0.25, t(0.08))
+		"burn":
+			flames(rect, 7, 44.0, t(0.1))
+		"vulnerable":
+			_burst("shard", c, Color(1.0, 0.72, 0.35), 10, 70.0, 0.45, t(0.1))
+			for k in 3:
+				_slash(c + Vector2(-14.0 + 14.0 * k, 0), 1.1 + 0.5 * k, 60.0, Color(1.0, 0.8, 0.5), 3.0, 0.4, t(0.1))
+
+
+# 体の色を一瞬変える
+func _tint(view: CombatantView, color: Color, seconds: float) -> void:
+	view.body.modulate = color
+	view.create_tween().tween_property(view.body, "modulate", Color.WHITE, t(seconds))
+
+
+# ---------------------------------------------------------------- 見せ場
+
+# 遠征でいちばん大きい一撃が出た
+func best_blow(amount: int, delay: float = 0.0) -> void:
+	if not card_fx_on():
+		return
+	var later:= create_tween()
+	later.tween_interval(t(delay))
+	later.tween_callback(func():
+		banner(L.t("fx.best_blow", { "n": amount }), Color(1.0, 0.9, 0.45), 44, 0.1, 0.8)
+		sound("fx_bell", 1.25))
+
+
+# 最後の敵を倒した：光の筋が広がり、ほんの少しゆっくりになる
+func last_blow(view: CombatantView, delay: float = 0.0) -> void:
+	if not card_fx_on() or view == null or not is_instance_valid(view):
+		return
+	var c:= view.body.get_global_rect().get_center()
+	var d:= t(delay)
+	for k in 18:
+		_add({ "kind": "ray", "to": c, "way": Vector2.RIGHT.rotated(TAU * k / 18.0 + rng.randf_range(-0.08, 0.08)), "radius": rng.randf_range(260.0, 460.0), "width": 26.0, "color": Color(1.0, 0.9, 0.55, 0.8), "life": 0.55, "delay": d })
+	_flash_rect(Rect2(Vector2.ZERO, size), Color(1.0, 0.98, 0.9, 0.4), 0.22, d)
+	var later:= create_tween()
+	later.tween_interval(d)
+	later.tween_callback(func(): slow(0.3, 0.45))
+
+
+# 少しのあいだ、全体をゆっくりにする（早送り・再生中・ほかのスローのあいだはしない）
+static func slow(scale: float, seconds: float) -> void:
+	if not enabled or speed < 1.0 or Engine.time_scale < 0.99 and not is_equal_approx(Engine.time_scale, HIT_STOP_SCALE) or Engine.time_scale > 1.01:
+		return
+	var tree:= Engine.get_main_loop() as SceneTree
+	if tree == null:
+		return
+	Engine.time_scale = scale
+	slow_now = scale
+	tree.create_timer(seconds, true, false, true).timeout.connect(Effects.slow_end)
+
+
+static var slow_now:= 0.0
+
+
+static func slow_end() -> void:
+	if slow_now > 0.0 and is_equal_approx(Engine.time_scale, slow_now):
+		Engine.time_scale = 1.0
+	slow_now = 0.0
+
+
 # ---------------------------------------------------------------- 大きいダメージ（味方の攻撃だけ）
 
 # 大きさの段（0〜3）。数字そのものの大きさか、相手の最大 HP に対する大きさの、どちらかで決まる
@@ -335,6 +518,12 @@ func guard(views: Array, color: Color = GUARD_COLOR, big: bool = false) -> void:
 	for view: CombatantView in views:
 		_add({ "kind": "shield", "to": view.body.get_global_rect().get_center(), "radius": 56.0 if big else 40.0,
 			"color": color, "width": 5.0 if big else 3.5, "life": 0.45 })
+		if card_fx:
+			var at:= view.body.get_global_rect().get_center()
+			_add({ "kind": "ring", "to": at, "radius": 96.0 if big else 72.0, "color": color.lightened(0.3), "width": 4.0, "life": 0.4, "delay": t(0.08) })
+			for n in 8:
+				var way:= Vector2.RIGHT.rotated(TAU * n / 8.0 + 0.2)
+				_add({ "kind": "star", "from": at + way * 34.0, "to": at + way * (84.0 if big else 64.0), "size": 6.0, "color": color.lightened(0.5), "life": 0.45, "delay": t(0.1) })
 
 
 
@@ -371,6 +560,10 @@ func poison(views: Array, delay: float = 0.0) -> void:
 				"to": Vector2(x, rect.position.y + 70.0), "color": POISON_COLOR, "life": 0.5, "delay": t(delay + 0.05 * n) })
 		_add({ "kind": "glow", "to": rect.get_center(), "radius": 46.0, "color": Color(POISON_COLOR, 0.35), "life": 0.5,
 			"delay": t(delay) })
+		if card_fx:
+			for n in 8:
+				var from:= rect.get_center() + Vector2(rng.randf_range(-34.0, 34.0), rng.randf_range(-10.0, 40.0))
+				_add({ "kind": "bubble", "from": from, "to": from - Vector2(0, rng.randf_range(40.0, 90.0)), "size": rng.randf_range(4.0, 9.0), "color": POISON_COLOR, "life": 0.6, "delay": t(delay + 0.03 * n) })
 
 
 
@@ -1035,6 +1228,54 @@ func _draw_one(shape: Dictionary, p: float, color: Color) -> void:
 				rect = Rect2(rect.position + Vector2(rect.size.x, 0), Vector2(-rect.size.x, rect.size.y))
 			if shape["texture"] != null:
 				draw_texture_rect(shape["texture"], rect, false, Color(color, color.a * (1.0 - p)))
+		"blood":
+			# 血のしずく：飛んで落ちる。進む向きに尾を引く
+			var bt: float = shape["age"]
+			var bv: Vector2 = shape["vel"] + Vector2(0, 760.0 * bt)
+			var bp: Vector2 = shape["from"] + shape["vel"] * bt + Vector2(0, 380.0 * bt * bt)
+			var bs: float = shape["size"] * (1.0 - 0.5 * p)
+			draw_line(bp, bp - bv.normalized() * bs * 2.6, color, bs * 0.9, true)
+			draw_circle(bp, bs * 0.75, color)
+			draw_circle(bp - Vector2(bs, bs) * 0.2, bs * 0.25, Color(1.0, 0.7, 0.7, color.a * 0.7))
+		"pool":
+			# 足もとに広がって消える、たまり
+			var grow: float = minf(p * 4.0, 1.0)
+			draw_set_transform(shape["to"], 0.0, Vector2(1.0, 0.28))
+			draw_circle(Vector2.ZERO, shape["radius"] * grow, color)
+			draw_circle(Vector2(shape["radius"] * 0.9, shape["radius"] * 0.5) * grow, shape["radius"] * 0.28 * grow, color)
+			draw_circle(Vector2(-shape["radius"] * 0.95, -shape["radius"] * 0.3) * grow, shape["radius"] * 0.2 * grow, color)
+			draw_set_transform(Vector2.ZERO)
+		"bubble":
+			# 泡：ゆれながら上がり、最後にはじける
+			var up: Vector2 = shape["from"].lerp(shape["to"], p) + Vector2(sin(p * 9.0 + shape["size"]) * 6.0, 0)
+			var r0: float = shape["size"] * (0.6 + 0.6 * p)
+			if p < 0.86:
+				draw_circle(up, r0, Color(color, color.a * 0.4))
+				draw_arc(up, r0, 0.0, TAU, 18, color, 2.0, true)
+				draw_arc(up, r0 * 0.6, PI * 1.05, PI * 1.45, 6, Color(1, 1, 1, color.a * 0.9), 2.0, true)
+			else:
+				for k in 6:
+					var way:= Vector2.RIGHT.rotated(TAU * k / 6.0)
+					draw_line(up + way * r0, up + way * r0 * 1.6, Color(shape["color"], 0.9), 2.0, true)
+		"flame":
+			# 炎の舌：ゆれながら伸びて消える
+			var fa: Vector2 = shape["from"]
+			var tall: float = shape["size"] * (0.5 + 1.1 * sin(minf(p * 1.3, 1.0) * PI))
+			var wide: float = shape["size"] * 0.3 * (1.0 - 0.5 * p)
+			var tip_at:= fa + Vector2(sin(p * 12.0 + shape["size"]) * 9.0, -tall - 24.0 * p)
+			draw_colored_polygon(PackedVector2Array([fa + Vector2(-wide, 0), tip_at, fa + Vector2(wide, 0), fa + Vector2(0, wide * 0.7)]), color)
+			draw_colored_polygon(PackedVector2Array([fa + Vector2(-wide * 0.5, 0), tip_at.lerp(fa, 0.4), fa + Vector2(wide * 0.5, 0), fa + Vector2(0, wide * 0.4)]), Color(1.0, 0.95, 0.55, color.a))
+		"plus":
+			var pc: Vector2 = shape["from"].lerp(shape["to"], 1.0 - (1.0 - p) * (1.0 - p))
+			var arm: float = shape["size"]
+			for row in [[Color(0.02, 0.2, 0.08, color.a * 0.6), 9.0, arm + 2.0], [color, 5.0, arm]]:
+				draw_line(pc - Vector2(row[2], 0), pc + Vector2(row[2], 0), row[0], row[1])
+				draw_line(pc - Vector2(0, row[2]), pc + Vector2(0, row[2]), row[0], row[1])
+		"ray":
+			# 中心から伸びる光の筋（だんだん細く）
+			var out_at: Vector2 = shape["to"] + shape["way"] * shape["radius"] * (0.3 + 0.9 * p)
+			var side_way: Vector2 = (shape["way"] as Vector2).orthogonal() * width * (1.0 - p)
+			draw_colored_polygon(PackedVector2Array([shape["to"] + side_way * 0.3, out_at, shape["to"] - side_way * 0.3 + Vector2(0.1, 0.1)]), color)
 		"clod":
 
 			var time: float = shape["age"]
@@ -3591,4 +3832,7 @@ func kill_pop(view, delay: float = 0.0) -> void:
 		_add({ "kind": "star", "from": c, "to": c + way * rng.randf_range(110.0, 170.0), "size": 10.0, "color": FLOURISH_GOLD if k % 2 else Color.WHITE,
 			"life": 0.55, "delay": d })
 	_burst("spark", c, Color(1.0, 0.9, 0.6), 14, 150.0, 0.45, d)
+	for k in 10:
+		_add({ "kind": "ray", "to": c, "way": Vector2.RIGHT.rotated(TAU * k / 10.0 + 0.15), "radius": rng.randf_range(130.0, 210.0), "width": 16.0, "color": Color(1.0, 0.86, 0.45, 0.7), "life": 0.4, "delay": d })
+	_burst("shard", c, Color(0.95, 0.9, 0.8), 10, 130.0, 0.55, d)
 	_shake_at(d, 7.0, 0.16)

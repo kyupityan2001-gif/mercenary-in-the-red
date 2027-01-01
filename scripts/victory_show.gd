@@ -4,6 +4,9 @@ extends RefCounted
 
 
 
+# 光の筋を出す格（名品より上）
+const SHINING:= [Grades.RARE, Grades.MASTER, Grades.RELIC]
+
 const CARD_WIDTH:= 124.0
 const CARD_HEIGHT:= 92.0
 const CARD_GAP:= 10
@@ -80,6 +83,39 @@ static func gold_card(title: String, amount: int, tip: String = "") -> VBoxConta
 
 static func note_card(icon_id: String, title: String, text: String, border: Color = NOTE_COLOR) -> VBoxContainer:
 	return card(icon(icon_id, 34), title, border, text, border, false, "%s\n%s" % [title, text], 16)
+
+
+
+# 名品・逸品：札の後ろで光の筋がゆっくり回り、粒が舞う
+static func rays(box: Control, color: Color, strong: bool) -> Node2D:
+	# 札は VBox なので、並びに入らない Node2D で描く
+	var shine:= Node2D.new()
+	shine.name = "RareRays"
+	shine.show_behind_parent = true
+	shine.set_meta("born", Time.get_ticks_msec())
+	shine.draw.connect(func():
+		var age: float = (Time.get_ticks_msec() - int(shine.get_meta("born"))) / 1000.0
+		var c:= box.size / 2.0
+		var beat:= 0.5 + 0.5 * sin(age * 3.0)
+		var long: float = (118.0 if strong else 92.0) * (1.0 + 0.5 * maxf(0.5 - age, 0.0))
+		for k in (14 if strong else 10):
+			var way:= Vector2.RIGHT.rotated(TAU * k / (14.0 if strong else 10.0) + age * 0.5)
+			var tip:= c + way * long * (1.0 if k % 2 == 0 else 0.78)
+			var side:= way.orthogonal() * 9.0
+			shine.draw_colored_polygon(PackedVector2Array([c + side, tip, c - side]), Color(color, 0.22 + 0.16 * beat))
+		for k in (16 if strong else 9):
+			var go:= fposmod(age * 0.45 + k * 0.381, 1.0)
+			var at:= c + Vector2(cos(k * 2.4) * (40.0 + 30.0 * go), 44.0 - 110.0 * go)
+			var r:= 3.4 * sin(go * PI)
+			shine.draw_line(at - Vector2(r * 2.0, 0), at + Vector2(r * 2.0, 0), Color(1, 1, 0.85, 0.9), 1.6)
+			shine.draw_line(at - Vector2(0, r * 2.0), at + Vector2(0, r * 2.0), Color(1, 1, 0.85, 0.9), 1.6))
+	var clock:= Timer.new()
+	clock.wait_time = 1.0 / 30.0
+	clock.autostart = true
+	clock.timeout.connect(shine.queue_redraw)
+	shine.add_child(clock)
+	box.add_child(shine, false, Node.INTERNAL_MODE_BACK)
+	return shine
 
 
 

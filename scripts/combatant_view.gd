@@ -1953,6 +1953,7 @@ func refresh(intent: Array, p_targetable: bool, is_front: bool) -> void:
 	if Effects.enabled and combatant.statuses != last_statuses and not dead:
 		_bounce_statuses()
 		_pop_gains()
+		_pop_losses()
 	seen_once = true
 	last_statuses = combatant.statuses.duplicate()
 	_refresh_aura(dead)
@@ -1992,6 +1993,8 @@ func refresh(intent: Array, p_targetable: bool, is_front: bool) -> void:
 	was_dead = dead
 	if combatant.hp < last_hp:
 		_flash()
+	elif combatant.hp > last_hp and seen_once and not dead:
+		_show_heal(combatant.hp - last_hp)
 	last_hp = combatant.hp
 	_update_frame()
 
@@ -2619,13 +2622,37 @@ func _refresh_mood(intent: Array, dead: bool) -> void:
 	foe_mood.show_kind(next, 1.25 if combatant.is_leader else 1.0)
 
 
+# 戦闘の画面の演出（無いときは null）
+func _battle_fx() -> Effects:
+	var scene:= get_tree().current_scene if is_inside_tree() else null
+	if scene == null or scene.get("battle_over") == true or scene.get("replaying") == true:
+		return null
+	var fx = scene.get("fx")
+	return fx if fx != null and is_instance_valid(fx) else null
+
+
+func _show_heal(n: int) -> void:
+	var fx:= _battle_fx()
+	if fx != null:
+		fx.heal(self, n)
+
+
+# 出血・炎上・脆弱が付いた瞬間
+func _pop_losses() -> void:
+	var fx:= _battle_fx()
+	if fx == null or not seen_once:
+		return
+	for id in ["bleed", "burn", "vulnerable"]:
+		if int(combatant.statuses.get(id, 0)) > int(last_statuses.get(id, 0)):
+			fx.status_hit(self, id)
+
+
 # 付いた強化を、頭の上に大きく出す（敵だけ。「▲ 筋力 ＋3」）
 func _pop_gains() -> void:
 	if not (combatant is Enemy) or not seen_once:
 		return
-	var scene:= get_tree().current_scene if is_inside_tree() else null
-	var fx = scene.get("fx") if scene != null else null
-	if fx == null or not is_instance_valid(fx):
+	var fx:= _battle_fx()
+	if fx == null:
 		return
 	var rect:= body.get_global_rect()
 	var row:= 0
