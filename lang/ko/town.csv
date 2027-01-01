@@ -36,6 +36,18 @@ quest.flavors.bounty.0,이 얼굴을 보면 목을 가져와라. 몸통은 필�
 quest.flavors.bounty.1,마을 셋을 불태운 남자다. 넷째는 당신들이 막아 줘.
 quest.flavors.bounty.2,현상금은 영주의 금고에서 나온다. 값을 깎지는 않는다.
 quest.flavors.bounty.3,살려 둘 이유는 없다. 아무도 울지 않을 거야.
+quest.flavors.bounty_beast.0,밤마다 가축이 한 마리씩 사라진다. 다음은 아이일지도 몰라.
+quest.flavors.bounty_beast.1,그놈이 마을 셋을 망쳐 놨다. 넷째는 당신들이 막아 줘.
+quest.flavors.bounty_beast.2,현상금은 영주의 금고에서 나온다. 증거로 송곳니를 가져와라.
+quest.flavors.bounty_beast.3,사냥꾼 다섯이 산에 들어가 돌아오지 않았다.
+quest.flavors.bounty_greenskin.0,무리의 우두머리다. 그놈만 쓰러뜨리면 나머지는 흩어진다.
+quest.flavors.bounty_greenskin.1,마을 셋이 불탔다. 넷째는 당신들이 막아 줘.
+quest.flavors.bounty_greenskin.2,현상금은 영주의 금고에서 나온다. 값을 깎지는 않는다.
+quest.flavors.bounty_greenskin.3,말이 통하는 상대가 아니다. 찾으면 망설이지 말고 베어라.
+quest.flavors.bounty_undead.0,무덤에서 나왔다. 다시 흙으로 돌려보내 줘.
+quest.flavors.bounty_undead.1,한 번 죽은 자다. 두 번째는 당신들에게 부탁한다.
+quest.flavors.bounty_undead.2,현상금은 영주의 금고에서 나온다. 값을 깎지는 않는다.
+quest.flavors.bounty_undead.3,밤마다 마을의 문을 두드리고 다닌다. 아무도 잠들지 못해.
 quest.flavors.capture.0,죽이지 마라. 밧줄로 묶어 데려와. 목매다는 건 우리 일이다.
 quest.flavors.capture.1,산 채로 넘기면 전액이다. 시체라면 그 절반.
 quest.flavors.capture.2,재판정에 끌어내고 싶다. 말을 할 수 있는 상태로.

@@ -1737,8 +1737,26 @@ const FLAVORS:= {
 
 
 
+# 人ではない賞金首（獣・緑肌・死者）のひとこと。人の言い方（男・首・顔）にしない
+const BOUNTY_FLAVORS:= {
+	"beast": ["quest.flavors.bounty_beast.0", "quest.flavors.bounty_beast.1", "quest.flavors.bounty_beast.2", "quest.flavors.bounty_beast.3"],
+	"greenskin": ["quest.flavors.bounty_greenskin.0", "quest.flavors.bounty_greenskin.1", "quest.flavors.bounty_greenskin.2", "quest.flavors.bounty_greenskin.3"],
+	"undead": ["quest.flavors.bounty_undead.0", "quest.flavors.bounty_undead.1", "quest.flavors.bounty_undead.2", "quest.flavors.bounty_undead.3"],
+}
+
+
+# 名前から、どの種類の賞金首かを決める（前に貼られた依頼にも効く）
+static func bounty_kind(shown: String) -> String:
+	for kind in BOUNTY_FLAVORS:
+		if Bounties.NAMES[kind].any(func(one): return L.t(one) == shown or one == shown):
+			return kind
+	return "person"
+
+
 static func flavor_of(info: Dictionary) -> String:
 	var pool: Array = FLAVORS.get(info.get("kind", ""), [])
+	if info.get("kind", "") == BOUNTY:
+		pool = BOUNTY_FLAVORS.get(bounty_kind(String(info.get("name", ""))), pool)
 	if pool.is_empty():
 		return ""
 	var index: int = int(info["flavor"]) if info.has("flavor") else absi(String(info.get("name", "")).hash())
