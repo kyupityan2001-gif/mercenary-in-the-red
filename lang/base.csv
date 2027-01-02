@@ -7,7 +7,7 @@ base.to_tavern,酒場へ戻る,Back to the Tavern
 base.back_to_base,拠点へ戻る,Back to Stronghold
 base.close,閉じる,Close
 base.to_codex,図鑑で見る,View in Codex
-base.none,まだ無い,None yet
+base.none,－,-
 base.lot,空き地,Empty Lot
 base.lot_of,空き地（{building}）,Empty Lot ({building})
 base.lot_note,"まだ何も建っていない。","Nothing built here yet."

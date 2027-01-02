@@ -52,8 +52,8 @@ ui.options.word.very_fast,매우 빠름
 ui.options.word.first_only,처음만
 ui.options.word.every_time,매번
 ui.options.word.always,항상
-ui.options.word.wait,조금 기다림
-ui.options.word.now,즉시
+ui.options.word.wait,고정함
+ui.options.word.now,고정 안 함
 ui.options.word.right_click,우클릭
 ui.options.word.more,많음
 ui.options.word.less,적음
@@ -179,6 +179,8 @@ item.short2.damage,【{kind}】 피해 ＋{n}
 item.short2.block,【{kind}】 방어 ＋{n}
 item.short2.curse,【저주】{n}단계 「{stage}」 처치할 때마다 최대 HP −{drain}
 map_screen.drops_head,떨어뜨리는 것
+map_screen.legend_marks,표시 보는 법
+map_screen.legend_skull,☠가 많을수록 강하다
 camp.band.give_tip,전공을 1개 건넨다 (남은 {n})
 camp.gear.nobody,쓸 수 있는 사람이 없다
 item.short2.skill,기술【{name}】

@@ -1928,7 +1928,7 @@ func _build_fit_list(view: Vector2) -> void:
 		var name_text:= Fittings.fitting_name(fit_id) + (" ×%d" % int(counts[fit_id]) if int(counts[fit_id]) > 1 else "")
 		var extra:= Fittings.fit_row(fit_id, 20)
 		var block:= _item_block({ "key": "fit_" + fit_id, "chip": chip, "name": name_text, "color": grade_color.lightened(0.2) if Fittings.grade_of(fit_id) != "common" else INK,
-			"about": Fittings.fitting_text(fit_id), "extra": extra, "price": Fittings.sell_price(fit_id), "fresh": fresh.has(fit_id), "picked": fit_id == picked_fit,
+			"about": Fittings.fitting_text(fit_id), "need": Fittings.fit_text(fit_id), "extra": extra, "price": Fittings.sell_price(fit_id), "fresh": fresh.has(fit_id), "picked": fit_id == picked_fit,
 			"sell": func():
 				var at:= Run.fittings.find(fit_id)
 				if at >= 0:
@@ -2011,7 +2011,21 @@ func _item_block(row: Dictionary) -> Control:
 	about.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	about.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	line.add_child(about)
+	if String(row.get("need", "")) == "":
+		line.add_child(about)
+	else:
+		# 仕込みは、付けられるカードの条件も初めから出す
+		var words:= VBoxContainer.new()
+		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		words.add_theme_constant_override("separation", 2)
+		words.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		words.add_child(about)
+		var need:= OptionsScreen._text(String(row["need"]), 14, DIM)
+		need.name = "FitNeed"
+		need.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		words.add_child(need)
+		line.add_child(words)
 	if row.get("fresh", false):
 		var dot:= OptionsScreen._text("●", 14, RED)
 		dot.size_flags_vertical = Control.SIZE_SHRINK_BEGIN

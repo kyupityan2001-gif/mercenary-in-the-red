@@ -73,9 +73,9 @@ card.tech_necro_last_cry_4.extra,"骸骨1体の札を全部、コストなしで
 card.tech_necro_last_cry_5.name,"最期の叫び",Last Cry
 card.tech_necro_last_cry_5.extra,"骸骨1体の札を全部、コストなしで1回ずつ使ってから、その骸骨を崩す。使った札1枚につき魂＋1","Play all of 1 Skeleton's cards once each at no cost, then crumble it. Souls +1 per card played"
 card.tech_necro_bone_bullet_3.name,"骨の弾丸",Bone Bullet
-card.tech_necro_bone_bullet_3.extra,"崩した骸骨の最大HPの50%ぶんダメージ（屍兵なら10）",Damage equal to 50% of the crumbled Skeleton's max HP (10 for a Corpse Soldier)
+card.tech_necro_bone_bullet_3.extra,"崩した骸骨の最大HPの50%ぶんダメージ（屍兵は10）","Damage equal to 50% of the crumbled Skeleton's max HP (10 for a Corpse Soldier)"
 card.tech_necro_bone_bullet_4.name,"骨の弾丸",Bone Bullet
-card.tech_necro_bone_bullet_4.extra,"崩した骸骨の最大HPの60%ぶんダメージ（屍兵なら10）",Damage equal to 60% of the crumbled Skeleton's max HP (10 for a Corpse Soldier)
+card.tech_necro_bone_bullet_4.extra,"崩した骸骨の最大HPの60%ぶんダメージ（屍兵は10）","Damage equal to 60% of the crumbled Skeleton's max HP (10 for a Corpse Soldier)"
 card.tech_necro_bone_bullet_5.name,"骨の弾丸",Bone Bullet
 card.tech_necro_bone_bullet_5.extra,"崩した骸骨の最大HPの70%ぶんダメージ。後ろの敵にも半分",Damage equal to 70% of the crumbled Skeleton's max HP. Half to the enemy behind too
 card.tech_necro_reaper_scythe_3.name,"死神の鎌",Reaper's Scythe

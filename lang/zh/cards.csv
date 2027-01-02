@@ -947,7 +947,7 @@ card.nb_appraise.name,估价
 card.nb_appraise.extra,若将选中的敌人作为最后 1个击倒，掉落物＋1
 card.nb_black_order.name,黑旗号令
 card.nb_breath.name,配合呼吸
-card.nb_breath.extra,本回合，若紧前方的搭档使用过卡牌则攻击2次
+card.nb_breath.extra,本回合，若搭档紧接在前使用过卡牌则＋1次
 card.nb_challenge.name,报名号
 card.nb_dragon_sword.name,斩龙之剑
 card.nb_dragon_sword.extra,若是龙或头目则2倍
@@ -1480,7 +1480,7 @@ card.enf_all_night.name,通宵作业
 card.enf_volley.name,齐射
 card.enf_quick_load.name,快速装填
 card.x.hits,{n}伤害X次
-card.x.bonus_hit,若X在{at}以上，再1次
+card.x.bonus_hit,若X在{at}以上，＋1次
 card.x.same_foe,对同一敌人
 card.x.storm,{n}伤害（X＋1）次
 card.x.storm_second,最后1次也打到第2个敌人
@@ -1542,7 +1542,7 @@ card.rgv_pass_venom.name,传毒
 card.rgd_gouge.name,剜伤口
 card.ax_split_open.name,劈开破绽
 card.cond.poison_percent,加上对手毒的{n}%
-card.cond.breaks,【碎盾】【碎甲】
+card.cond.breaks,【碎盾】、【碎甲】
 card.cond_word.bow_attack,上一张是弓或毒手的攻击
 card.cond_phrase.bow_attack,若上一张是弓或毒手佣兵的攻击
 lesson.change.block_undead,骷髅无法转职
@@ -1556,7 +1556,7 @@ card.rule.poison_add_full,加上对手的毒数
 card.rule.poison_add_percent,加上对手毒的{n}%
 card.cond.poison_full,不是一半而是全部加上
 card.rule.pass_venom,其他佣兵下一次使用的攻击附带毒{n}
-card.rule.pass_venom_bow,（若是弓职系则毒{bow}）
+card.rule.pass_venom_bow,"（弓职系为毒{bow}）"
 card.tip.powder,火药\n对格挡和护甲造成 1.5倍伤害。若也带有【碎甲】，对护甲 2倍。
 path.innate.nimble,身手敏捷: 与自己有关的调整站位，每回合 1次不消耗能量
 path.innate.nimble_left,（本回合还可用）
@@ -1580,7 +1580,7 @@ pr.line.charge_dodge_short,每格闪避1
 pr.line.charge_swap_short,{n}格则敌人前后对调
 pr.line.turn_block_strike_short,获得格挡的一半打给敌人
 pr.line.charge_wide_short,{a}格则前2个，{b}格则全员
-remake.line.poison_add_cap_behind,毒的部分最多{n}（【背后】则{b}）
+remake.line.poison_add_cap_behind,毒的部分最多{n}。若【背后】最多{b}
 card.cond.plus_instead,＋{n}而非＋{old}
 remake.cond.trap_status_plus,陷阱的{status}＋{n}
 remake.cond.poison_all_more,对敌人全员再施加毒{n}

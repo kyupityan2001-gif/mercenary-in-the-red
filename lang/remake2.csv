@@ -44,8 +44,8 @@ remake.line.drum,"味方が攻撃のカードを使うたび、その攻撃＋{n
 remake.line.line_vuln,"槍の系統の味方の攻撃が当たった敵に、脆弱を{n}付与","Spear Line attacks inflict Vulnerable {n}"
 remake.line.team_stand,"味方が倒れるほどの攻撃を受けたら、HP1で踏みとどまる（1戦闘に団で1回まで）","When an ally would fall: they stay at 1 HP (once per fight)"
 remake.line.move_power,"自分が動くたびに、次の自分の攻撃＋{n}（重なる）","Each time you move: your next attack +{n} (stacks)"
-remake.line.hedge,"敵が味方を攻撃するたび、その敵に（槍の系統の人数×{n}）ダメージ。溜めていた敵なら2倍","Whenever a foe attacks an ally: (Spear Line mercs × {n}) damage to it, doubled if it was winding up"
-remake.x.storm_vuln,"脆弱の付いた敵なら、さらに1回","vs [Vulnerable]: 1 more hit"
+remake.line.hedge,敵が味方を攻撃するたび、その敵に（槍の系統の人数×{n}）ダメージ。溜めていた敵なら2倍,"Whenever a foe attacks an ally: (Spear Line mercs × {n}) damage to it, doubled if it was winding up"
+remake.x.storm_vuln,脆弱の付いた敵なら＋1回,vs [Vulnerable]: +1 hit
 # 戦闘の記録
 remake.log.disarm,"{enemy}の攻撃は、この戦闘のあいだ −{n}","{enemy}'s attacks −{n} for this fight"
 remake.log.hedge,"{card}: {enemy}に {n}","{card}: {n} to {enemy}"

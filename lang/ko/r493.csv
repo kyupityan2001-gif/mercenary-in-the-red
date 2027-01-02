@@ -1,6 +1,6 @@
 key,ko
 r493.line.loot,장물 ＋{n}
-r493.line.loot_behind,장물 ＋{n}(【배후】면 ＋{b})
+r493.line.loot_behind,장물 ＋{n}. 【배후】라면 추가로 ＋{b}
 r493.line.loot_x,장물 ＋X
 r493.line.sly_damage,이 카드가 버려지면 선두의 적에게 {n} 피해
 r493.line.sly_damage_loot,이 카드가 버려지면 선두의 적에게 {n} 피해와 장물 ＋{p}

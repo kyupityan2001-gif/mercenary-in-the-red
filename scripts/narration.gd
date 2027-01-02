@@ -160,6 +160,57 @@ const NOTE_COLOR:= Color(0.78, 0.68, 0.48)
 
 
 const SIDE_LINE_WIDTH:= 720
+
+# 語りの上下に空ける幅（下は「クリックで進む」の分）
+const PAGE_MARGIN:= 64.0
+
+
+# 行を、高さ room に収まる組に分ける。切れ目は空行（段落）。1段落だけで収まらないときは行で分ける
+static func _pages(labels: Array, room: float) -> Array:
+	var blocks: Array = [[]]
+	for label in labels:
+		if label is Label and label.text == "":
+			blocks.append([])
+		else:
+			blocks[-1].append(label)
+	var gaps: Array = labels.filter(func(label): return label is Label and label.text == "")
+	var pages: Array = [[]]
+	var used:= 0.0
+	for i in blocks.size():
+		var tall:= 0.0
+		for label in blocks[i]:
+			tall += _line_height(label)
+		var gap: Label = gaps[i - 1] if i > 0 else null
+		if gap != null and not pages[-1].is_empty():
+			if used + _line_height(gap) + tall <= room:
+				pages[-1].append(gap)
+				used += _line_height(gap)
+			else:
+				pages.append([])
+				used = 0.0
+		for label in blocks[i]:
+			var height:= _line_height(label)
+			if used + height > room and not pages[-1].is_empty():
+				pages.append([])
+				used = 0.0
+			pages[-1].append(label)
+			used += height
+	return pages
+
+
+# 折り返した後の高さ（行の間の 10 を含む）。並べる前に要るので、字の幅から測る
+static func _line_height(line: Control) -> float:
+	if not line is Label:
+		var tall:= 10.0
+		for part in line.get_children():
+			tall += (_line_height(part) if part is Label else part.custom_minimum_size.y + 14.0)
+		return tall
+	var label: Label = line
+	var size: int = label.get_theme_font_size("font_size")
+	return label.get_theme_font("font").get_multiline_string_size(label.text if label.text != "" else " ", HORIZONTAL_ALIGNMENT_CENTER,
+		label.custom_minimum_size.x, size, -1, TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE).y + 10.0
+
+
 static func show(host: Control, lines: PackedStringArray, on_done: Callable = Callable(), force: bool = false, note: String = "", side: Control = null) -> ColorRect:
 	if lines.is_empty() or (Settings.skip_narration and not force):
 		if side != null and side.get_parent() == null:
@@ -240,29 +291,39 @@ static func show(host: Control, lines: PackedStringArray, on_done: Callable = Ca
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	overlay.add_child(hint)
 
-	var state:= { "all": not Effects.enabled }
-	var tween: Tween = null
-	if Effects.enabled:
-		tween = overlay.create_tween()
+	# 画面の高さに収まらない長い語りは、段落の切れ目で分け、クリックで次へ送る
+	var pages: Array = _pages(labels, overlay.get_viewport_rect().size.y - PAGE_MARGIN * 2.0)
+	var state:= { "all": false, "since": -1, "page": 0, "tween": null }
+	var start_page:= func(at: int) -> void:
+		state["page"] = at
 		for label in labels:
+			label.visible = label in pages[at]
+		if not Effects.enabled:
+			for label in pages[at]:
+				label.modulate.a = 1.0
+			state["all"] = true
+			state["since"] = -100000 if at == 0 else Time.get_ticks_msec()
+			return
+		state["all"] = false
+		state["since"] = -1
+		var tween: Tween = overlay.create_tween()
+		state["tween"] = tween
+		for label in pages[at]:
 			tween.tween_property(label, "modulate:a", 1.0, 0.5)
 			tween.tween_interval(0.2 if label is Label and label.text == "" else LINE_DELAY * Effects.speed)
-		tween.tween_callback(func(): state["all"] = true)
-	else:
-		for label in labels:
-			label.modulate.a = 1.0
-
-	state["since"] = -100000 if state["all"] else -1
-	if tween != null:
-		tween.tween_callback(func(): state["since"] = Time.get_ticks_msec())
+		tween.tween_callback(func():
+			state["all"] = true
+			state["since"] = Time.get_ticks_msec())
+	start_page.call(0)
 	var press:= func(event: InputEvent):
 		if UI.is_advance_press(event):
 			if not state["all"]:
 
 				state["all"] = true
+				var tween: Tween = state["tween"]
 				if tween != null and tween.is_valid():
 					tween.kill()
-				for label in labels:
+				for label in pages[state["page"]]:
 					label.modulate.a = 1.0
 				if side != null and is_instance_valid(side) and side.has_method("finish"):
 					side.finish()
@@ -270,6 +331,9 @@ static func show(host: Control, lines: PackedStringArray, on_done: Callable = Ca
 			elif int(state["since"]) != -1 and Time.get_ticks_msec() - int(state["since"]) >= int(CLICK_DELAY * 1000):
 
 				if overlay.is_queued_for_deletion():
+					return
+				if int(state["page"]) + 1 < pages.size():
+					start_page.call(int(state["page"]) + 1)
 					return
 				overlay.queue_free()
 				if on_done.is_valid():

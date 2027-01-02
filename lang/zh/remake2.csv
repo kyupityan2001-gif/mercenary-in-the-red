@@ -41,7 +41,7 @@ remake.line.line_vuln,对被枪职系友方攻击命中的敌人，施加{n}易�
 remake.line.team_stand,友方受到会倒下的攻击时，以HP1撑住（每场战斗全团限1次）
 remake.line.move_power,自己每移动一次，自己下次攻击＋{n}（可叠加）
 remake.line.hedge,敌人每攻击友方一次，对该敌人造成（枪职系人数×{n}）伤害。若是蓄力中的敌人则2倍
-remake.x.storm_vuln,若是带易伤的敌人，再1次
+remake.x.storm_vuln,若是易伤的敌人，＋1次
 remake.log.disarm,{enemy}的攻击，本场战斗期间 −{n}
 remake.log.hedge,{card}: 对{enemy} {n}
 remake.log.counter_weak,枪尖之势: 对{enemy}虚弱 {n}

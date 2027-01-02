@@ -13,10 +13,20 @@ const CURSE_BG:= Color("#5a2626")
 const CARD_INK:= Color("#f4ead6")
 
 
+# いまの出来事に出てくる品の名前（かぎ括弧の無い文でも、説明を付ける）
+static var _here:= {}
+static var _lang:= ""
+static var _quoted: RegEx = null
+
+
 static func _build() -> void:
-	if _ready:
+	if _ready and _lang == L.lang:
 		return
 	_ready = true
+	_lang = L.lang
+	_names = {}
+	_here = {}
+	_quoted = RegEx.create_from_string("「([^「」]+)」|\"([^\"]+)\"|“([^“”]+)”")
 	for id in Equipment.ITEMS:
 		var icon:= Equipment.icon(id)
 		_add(Equipment.item_name(id), { "kind": "item", "from": "gear", "id": id, "icon": icon.resource_path if icon != null else "" })
@@ -32,6 +42,8 @@ static func _build() -> void:
 		add_card(load(path) as CardData)
 	for id in Ev313.JUNK_IDS:
 		add_card(Ev313.junk_card(id))
+	for id in Traits.TRAITS:
+		_add(Traits.trait_name(id), { "kind": "trait", "from": "trait", "id": id })
 
 
 static func _add(name: String, info: Dictionary) -> void:
@@ -57,6 +69,9 @@ static func add_card(card: CardData) -> void:
 static func learn_context(context: Dictionary) -> void:
 	_build()
 	_mercs = {}
+	_here = {}
+	for value in context.values():
+		_learn_things(value)
 	for merc in context.get("party", []):
 		if merc is Merc:
 			_learn_merc(merc)
@@ -68,6 +83,34 @@ static func learn_context(context: Dictionary) -> void:
 			add_card(value)
 		elif value is String and String(value).begins_with("res://cards/") and ResourceLoader.exists(value):
 			add_card(load(value) as CardData)
+
+
+# 出来事の中身にある品の id から、いま出てくる名前を覚える
+static func _learn_things(value: Variant) -> void:
+	if value is Array:
+		for one in value:
+			_learn_things(one)
+	elif value is Dictionary:
+		for one in value.values():
+			if one is String:
+				_learn_things(one)
+	elif value is String or value is StringName:
+		var id:= String(value)
+		var name:= ""
+		if Equipment.ITEMS.has(id):
+			name = Equipment.item_name(id)
+		elif Supplies.SUPPLIES.has(id):
+			name = Supplies.supply_name(id)
+		elif Fittings.FITTINGS.has(id):
+			name = Fittings.fitting_name(id)
+		elif Consumables.ITEMS.has(id):
+			name = Consumables.item_name(id)
+		elif Pouch.ITEMS.has(id):
+			name = Pouch.item_name(id)
+		elif id != "" and not id.begins_with("res://") and ResourceLoader.exists(Paths.card_path(id)):
+			add_card(load(Paths.card_path(id)) as CardData)   # 教わるカード
+		if _names.has(name):
+			_here[name] = true
 
 
 static func _learn_merc(merc: Merc) -> void:
@@ -103,38 +146,38 @@ static func _with_mercs(text: String, size: int) -> String:
 
 static func bbcode(text: String, size: int = 13, short: bool = false) -> String:
 	_build()
-	var out:= ""
-	var known_seen:= false
-	var rest:= _with_mercs(text.replace("[", "［").replace("]", "］"), size)
+	var slots:= {}
+	var rest:= text.replace("[", "［").replace("]", "］")
+	# 括弧で囲んだ品・カード・素質の名前
+	var from:= 0
 	while true:
-		var open:= rest.find("「")
-		if open < 0:
-			out += rest
+		var hit:= _quoted.search(rest, from)
+		if hit == null:
 			break
-		var close:= rest.find("」", open + 1)
-		if close < 0:
-			out += rest
-			break
-		var name:= rest.substr(open + 1, close - open - 1)
-		out += rest.left(open)
-		out += _piece(name, size)
-		rest = rest.substr(close + 1)
-		# 短く書くとき：品やカードのすぐあとの説明（「（使えない）」「（効果…）」）は省く（アイコンで分かる）
-		if short and _names.has(name):
-			known_seen = true
-			if rest.begins_with("（"):
-				var paren_end:= _paren_end(rest)
-				var inside:= rest.substr(1, paren_end - 1)
-				# 格（並・上質・逸品など、短いもの）は残す
-				if inside.length() > 3:
-					rest = rest.substr(paren_end + 1)
-	# 短く書くとき：品の名前のあとの「: 説明」は省く
-	if short and known_seen:
-		for mark in ["を得る: ", "を得る："]:
-			var at:= out.find(mark)
-			if at >= 0:
-				out = out.left(at + 3)
-	return out
+		var name:= hit.get_string(1) + hit.get_string(2) + hit.get_string(3)
+		if not _names.has(name):
+			from = hit.get_start() + 1
+			continue
+		var slot:= "\u0003%d\u0004" % slots.size()
+		slots[slot] = _piece(name, size)
+		var after:= rest.substr(hit.get_end())
+		# 短く書くとき：すぐあとの説明（「（使えない）」など）は省く。格（並・上質・逸品など、短いもの）は残す
+		if short and after.begins_with("（") and _paren_end(after) > 4:
+			after = after.substr(_paren_end(after) + 1)
+		rest = rest.left(hit.get_start()) + slot + after
+		from = hit.get_start() + slot.length()
+	# 囲みの無い、この出来事の品の名前（長い名前から）
+	var here: Array = _here.keys()
+	here.sort_custom(func(a, b): return String(a).length() > String(b).length())
+	for name: String in here:
+		if rest.contains(name):
+			var slot:= "\u0003%d\u0004" % slots.size()
+			slots[slot] = _piece(name, size)
+			rest = rest.replace(name, slot)
+	rest = _with_mercs(rest, size)
+	for slot in slots:
+		rest = rest.replace(slot, slots[slot])
+	return rest
 
 
 static func _paren_end(text: String) -> int:
@@ -181,8 +224,12 @@ static func _hint_of(name: String, info: Dictionary) -> String:
 			text = Consumables.text(id)
 		"pouch":
 			text = Pouch.text(id)
+		"trait":
+			text = Traits.trait_text(id)
 	if info.get("card") is CardData:
 		text = (info["card"] as CardData).describe_for_tier(1)
+	# 装備の説明には、悪い効果を赤くする印が入っている。hint の中では色にできないので外す
+	text = text.replace(UI.BAD_OPEN, "").replace(UI.BAD_CLOSE, "")
 	return "%s\n%s" % [name, text] if text != "" else ""
 
 

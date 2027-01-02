@@ -4756,7 +4756,7 @@ static func contract_lines(contract: Dictionary) -> PackedStringArray:
 		if i < contract.get("mirror", []).size():
 			type = Mirror.as_type(contract["mirror"][i])
 		var reach: int = type.get("reach", 1)
-		var reach_text:= Reach.label(reach) if Reach.label(reach) != "" else L.t("icons.reach1")
+		var reach_text:= Reach.label(reach, true)
 		var mark:= L.t("icons.leader_tag") if i == contract.get("leader", -1) else ""
 
 		if contract.has("boss") and not contract.get("open", false) and not Records.boss_known(encounter[i]):
@@ -7757,7 +7757,9 @@ func _open_choice(merc: Merc, cancellable: bool) -> void:
 		panel.add_theme_stylebox_override("panel", style)
 		panel.custom_minimum_size.x = panel_width
 
-		panel.tooltip_text = choice_detail_text(merc, step, option)
+		# 列の全体には説明を付けない（動かすたびに開いて邪魔になる）。道は下線の題に、ほかは「詳しく」にある
+		if not Admin.new_ui():
+			panel.tooltip_text = choice_detail_text(merc, step, option)
 		row.add_child(panel)
 		var column:= VBoxContainer.new()
 		column.add_theme_constant_override("separation", 8)
@@ -8012,6 +8014,8 @@ func choice_detail_text(merc: Merc, step: String, option: String) -> String:
 		Paths.PATH:
 			var path: Dictionary = Paths.PATHS[option]
 			lines.append(Paths.path_name(option))
+			if Admin.new_ui():
+				lines.append(Glossary.meaning_of(Paths.path_name(option)))
 
 			if path["trait"] != "":
 				lines.append(L.t("camp.path.gain_at3", { "text": Perks.describe(path["trait"]) }))
@@ -8165,7 +8169,9 @@ func open_choice_detail(merc: Merc, step: String, option: String) -> void:
 			perk_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			perk_text.custom_minimum_size.x = PERK_DETAIL_WIDTH
 			perk_column.add_child(perk_text)
-	var first_word: String = terms[0][0] if not terms.is_empty() and Glossary.text_of(terms[0][0]) != "" else ""
+	var first_word: String = terms[0][0] if not terms.is_empty() else ""
+	if Glossary.text_of(first_word) == "":
+		first_word = "".join(Glossary.find(first_word).slice(0, 1))
 	to_glossary.pressed.connect(func(): Glossary.open_at(self, first_word))
 	if scroll != null:
 		_fit_choice_detail_scroll(scroll, body, head)
@@ -8303,6 +8309,10 @@ func _fill_path_choice_new(column: VBoxContainer, path_id: String, inner: float)
 	var path_title:= UI.make_label(Paths.path_name(path_id), 28)
 	UI.use_title_font(path_title)
 	path_title.add_theme_color_override("font_color", Color(0.98, 0.95, 0.88))
+	path_title.mouse_filter = Control.MOUSE_FILTER_PASS
+	path_title.mouse_default_cursor_shape = Control.CURSOR_HELP
+	path_title.tooltip_text = choice_detail_text(null, Paths.PATH, path_id)
+	Glossary.underline(path_title)
 	path_head.add_child(path_title)
 	var text:= UI.make_label(Paths.path_short(path_id), 16)
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

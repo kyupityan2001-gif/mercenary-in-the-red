@@ -117,8 +117,10 @@ icons.win_leader,두목을 쓰러뜨리면 승리. 이기면 클리어.
 icons.win_leader_short,두목을 쓰러뜨리면 승리
 icons.win_leader_tip,다른 적이 남아 있어도 두목을 쓰러뜨린 시점에 승리.
 icons.pay,계약금
-icons.pay_extra.butcher,(＋{gold} 해체)
-icons.pay_extra.trophy,(＋{gold} 토벌의 증표)
+icons.pay_extra.butcher,(해체)
+icons.pay_extra.trophy,(토벌의 증표)
+icons.pay_extra.grave, 또는 장비(부장품)
+icons.pay_extra_tip.grave,"부장품 예상: 골드 ＋{gold}, 또는 옛 장비 1개. 골드는 ★가 가장 높은 언데드로 정해진다."
 icons.pay_extra_tip.butcher,해체 대금 예상: 골드 ＋{gold}. 쓰러뜨린 짐승 1체마다 이긴 그 자리에서 들어온다. ★로 수가 정해지고 정예는 2배. 불려 온 짐승은 세지 않는다.
 icons.pay_extra_tip.trophy,토벌의 증표 예상: 골드 ＋{gold}. 녹색 피부 1체마다 증표 1개. 다음 마을에서 받는다. ★로 수가 정해지고 정예는 2배.
 icons.pay_tip,이기면 받는 골드. 적이 떨어뜨린 장비나 소재를 판 골드와 합쳐 용병단을 꾸려 간다.

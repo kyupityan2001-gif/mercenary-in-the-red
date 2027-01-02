@@ -122,6 +122,6 @@ remake.cond.steal,"この戦闘の報酬＋{n}%（盗んだ分）","+{n}% reward
 remake.cond.focus_after,"撃ったあと、集中を{n}得る","gain Concentration {n} after"
 remake.cond.focus_first,"先に集中を{n}得てから撃つ","gain Concentration {n} first"
 remake.cond.focus_double,"集中の上乗せを2倍で数える","Concentration counts double"
-remake.cond.bare,"守りなしなら1発ごとに＋{n}","+{n} per hit vs [Unguarded]"
+remake.cond.bare,【守りなし】なら1発ごとに＋{n},If [Unguarded]: +{n} per hit
 remake.line.focus_crew,"集中を（団の人数×{n}）得る","Concentration {n} per merc in the company"
 remake.cond_phrase.or_moved,"{word}か【動かされた】敵なら","{word} or vs a Moved foe:"

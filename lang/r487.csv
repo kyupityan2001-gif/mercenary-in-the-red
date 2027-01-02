@@ -166,7 +166,7 @@ r488.extra.shroud,"このターンに骸骨が崩れていれば＋{n}",+{n} if 
 r488.extra.sip,"魂10につき＋{n}（魂は減らない）",+{n} per 10 Souls (Souls aren't spent)
 r488.extra.order,"骸骨全員が、前の敵に1回ずつ{n}ダメージ",Every Skeleton deals {n} damage once to the front enemy
 r488.extra.march,"生きている骸骨1体につき{n}ダメージ",{n} damage per living Skeleton
-r488.extra.final,"弱体と脆弱の付いた敵なら{n}",{n} vs an enemy with Weak and Vulnerable
+r488.extra.final,弱体と脆弱の付いた敵なら{n},{n} vs an enemy with Weak and Vulnerable
 r488.extra.kshield,"後ろの骸骨全員に{n}ブロック",{n} Block to all Skeletons behind
 r488.extra.kcharge,"生きている骸骨1体につき＋{n}",+{n} per living Skeleton
 r488.extra.puppet,"屍兵全員が、前の敵に1回ずつ{n}ダメージ（屍兵は減らない）",Every Corpse Soldier deals {n} damage once to the front enemy (Corpse Soldiers aren't spent)

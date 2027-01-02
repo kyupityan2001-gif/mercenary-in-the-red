@@ -30,7 +30,7 @@ remake.line.lines_hits,용병단에 있는 계통 종류 수만큼 맞는다(최
 remake.line.break_draw,방어도를 다 깨면 {n}장 뽑는다
 remake.line.pain,직전 적의 차례부터 {who} 아군이 받은 피해를 더한다(최대 ＋{n})
 remake.line.kill_power,이 공격으로 쓰러뜨리면 이번 전투 동안 자신의 공격 ＋{n}
-remake.line.combo2_draw,【{who}와(과) 연계】라면 {n}장 뽑는다
+remake.line.combo2_draw,{who}와(과) 【연계】라면 {n}장 뽑는다
 remake.line.keep_block,자신의 방어도는 턴 시작 시 사라지지 않는다
 remake.line.guard_hit,공격을 방어도로 다 받아낼 때마다 그 적에게 {n} 피해
 remake.line.last_stand,자신이 쓰러질 만한 공격을 받으면 HP 1로 버티고 방어도 {n}(1전투에 1회까지)

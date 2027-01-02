@@ -79,6 +79,7 @@ const TERMS:= {
 	"矢": "glossary.arrow.text",
 	"捨てると": "glossary.sly.text",
 	"組むカード": "glossary.partner_card.text",
+	"系統": "glossary.merc_line.text",
 	"希少のカード": "glossary.rare.text",
 	"引く": "glossary.draw.text",
 	"山札": "glossary.draw_pile.text",
@@ -163,7 +164,6 @@ const TERMS:= {
 
 	"火薬樽（くわしく）": "glossary.powder_keg_more.text",
 	"柵の段": "glossary.fence_level.text",
-	"守りなしの回数": "glossary.bare_hits.text",
 	"減らない毒": "glossary.deep_poison.text",
 
 	"反撃": "glossary.counter.text",
@@ -262,6 +262,168 @@ static func text_of(word: String) -> String:
 
 
 
+# ---- 用語を含む名前（「剣の道」「受け流しの心得」など）。名前の一部にだけ印が付かないよう、名前まるごとを1つの言葉として扱う
+# 名前 → [種類, id]。説明の無い名前は、印を付けずに飛ばすためだけに持つ
+static var _names:= {}
+static var _name_order: Array = []
+static var _names_lang:= ""
+static var _name_texts:= {}
+
+static func names() -> Dictionary:
+	if _names_lang == L.lang:
+		return _names
+	_names_lang = L.lang
+	_names = {}
+	_name_texts = {}
+	var terms:= all_terms()
+	var inner: String = "|".join(terms.keys().map(func(word): return _escape(word)))
+	if L.lang == "en":
+		inner = "(?<![\\w])(?:%s)(?![\\w])" % inner
+	var has_term:= RegEx.create_from_string(inner)
+	var add:= func(name: String, kind: String, id: String) -> void:
+		if name.length() > 1 and not name.contains("{") and not terms.has(name) and not _names.has(name) and has_term.search(name) != null:
+			_names[name] = [kind, id]
+	for id in Paths.PATHS:
+		add.call(Paths.path_name(id), "path", id)
+	# 「槍の系統」など。説明は、その系統の道の一覧
+	for id in MercTypes.LINES:
+		add.call(Remake.key_long_name(id), "line", id)
+	for id in Perks.PERKS:
+		add.call(Perks.perk_name(id), "perk", id)
+	for id in Techniques.TECHNIQUES:
+		add.call(Techniques.technique_name(id), "technique", id)
+	for id in Traits.TRAITS:
+		add.call(Traits.trait_name(id), "trait", id)
+	for id in Backgrounds.BACKGROUNDS:
+		add.call(Backgrounds.background_name(id), "background", id)
+	for id in Equipment.ITEMS:
+		add.call(Equipment.item_name(id), "item", id)
+		add.call(Equipment.skill_name(id), "skill", id)
+	for id in Supplies.SUPPLIES:
+		add.call(Supplies.supply_name(id), "supply", id)
+	for id in Fittings.FITTINGS:
+		add.call(Fittings.fitting_name(id), "fitting", id)
+	for id in Pouch.ITEMS:
+		add.call(Pouch.item_name(id), "pouch", id)
+	for id in Trade.GOODS:
+		add.call(Trade.good_name(id), "good", id)
+	for key: String in L.keys():
+		if key.ends_with(".name") and not key.contains("glossary"):
+			add.call(L.t(key), "card" if key.begins_with("card.") and key.count(".") == 2 else "other", key.get_slice(".", 1))
+	_name_order = _names.keys()
+	_name_order.sort_custom(func(a, b): return a.length() > b.length())
+	return _names
+
+
+static func _name_text(name: String) -> String:
+	if not names().has(name):
+		return ""
+	if not _name_texts.has(name):
+		var id: String = _names[name][1]
+		var text:= ""
+		match _names[name][0]:
+			"path":
+				text = Paths.path_text(id) + "\n" + L.t("glossary.path_kind")
+			"line":
+				var paths: Array = Paths.for_line(id).map(func(path_id): return Paths.path_name(path_id))
+				text = L.t("glossary.line_paths", { "paths":L.t("remake.sep").join(paths) })
+			"perk":
+				text = Perks.perk_text(id)
+			"technique":
+				text = Techniques.technique_summary(id)
+			"trait":
+				text = Traits.trait_text(id)
+			"background":
+				text = Backgrounds.background_text(id)
+			"item":
+				text = L.t("icons.sep").join(Equipment.effects(id))
+			"skill":
+				text = Equipment.skill_text(id).trim_prefix(L.t("glossary.note_line", { "word": name, "text": "" }))
+			"supply":
+				text = Supplies.text_of(id)
+			"fitting":
+				text = Fittings.fitting_text(id)
+			"pouch":
+				text = Pouch.text(id)
+			"good":
+				text = Trade.text(id)
+			"card":
+				var path:= "res://cards/%s.tres" % id
+				if ResourceLoader.exists(path):
+					text = (load(path) as CardData).describe_for_tier(1)
+		_name_texts[name] = text
+	return _name_texts[name]
+
+
+# 用語か、用語を含む名前の説明
+static func meaning_of(word: String) -> String:
+	var text:= text_of(word)
+	return text if text != "" else _name_text(word)
+
+
+static func is_path_name(word: String) -> bool:
+	return names().get(word, [""])[0] == "path"
+
+
+const KANJI:= "[一-鿿々]"
+
+# 探す言葉の並び（名前も用語もまとめて、長い順）と、言葉ごとの形。言語か出自が変わるまで使い回す
+static var _order: Array = []
+static var _order_for: Array = []
+static var _shapes:= {}
+
+static func _search_order() -> Array:
+	if _order_for != [L.lang, Run.origin]:
+		_order_for = [L.lang, Run.origin]
+		_shapes = {}
+		names()
+		var words: Array = all_terms().keys()
+		_order = _name_order + words
+		_order.sort_custom(func(a, b): return a.length() > b.length())
+	return _order
+
+
+static func _whole(word: String) -> RegEx:
+	if not _shapes.has(word):
+		_shapes[word] = _make_shape(word)
+	return _shapes[word]
+
+
+# その言葉だけに当たる形。別の言葉の一部（「道具」の「道」など）には当てない
+static func _make_shape(word: String) -> RegEx:
+	if L.lang == "en":
+		return RegEx.create_from_string("(?<![\\w])%s(?![\\w])" % _escape(word))
+	var shape:= _escape(word)
+	if L.lang == L.SOURCE and (word.length() == 1 or _names.has(word)):
+		var kanji:= RegEx.create_from_string(KANJI)
+		if kanji.search(word.left(1)) != null:
+			shape = "(?<!%s)%s" % [KANJI, shape]
+		if kanji.search(word.right(1)) != null:
+			shape += "(?!%s)" % KANJI
+	return RegEx.create_from_string(shape)
+
+
+# 文の中の用語と名前を、出てくる順に。説明の無い名前も入る
+static func _find_whole(text: String) -> Array:
+	var hits:= []
+	var covered:= text
+	for word: String in _search_order():
+		if not covered.contains(word):
+			continue
+		var shape:= _whole(word)
+		var found:= shape.search(covered)
+		if found != null:
+			hits.append([found.get_start(), word])
+			covered = shape.sub(covered, "＿".repeat(word.length()), true)
+	hits.sort_custom(func(a, b): return a[0] < b[0])
+	return hits.map(func(hit): return hit[1])
+
+
+# 説明に触れる言葉（用語と、説明のある名前）
+static func find_linked(text: String) -> PackedStringArray:
+	return PackedStringArray(_find_whole(text).filter(func(word): return not _names.has(word) or _name_text(word) != ""))
+
+
 static func find(text: String) -> PackedStringArray:
 	var terms:= all_terms()
 	var words: Array = terms.keys()
@@ -288,6 +450,25 @@ static func find(text: String) -> PackedStringArray:
 
 
 
+# 用語の一覧に載せる言葉。「槍の系統」「剣の道」は長い名前で載せ、中の「系統」「道」は載せない（名前の説明からたどれる）
+static func find_listed(text: String, skip: String = "") -> Array:
+	var covered:= text
+	var hits:= []
+	names()
+	for name: String in _name_order:
+		if name == skip or not _names[name][0] in ["path", "line"] or not covered.contains(name):
+			continue
+		var shape:= _whole(name)
+		var found:= shape.search(covered)
+		if found != null and _name_text(name) != "":
+			hits.append([found.get_start(), name])
+			covered = shape.sub(covered, "＿".repeat(name.length()), true)
+	for word in find(covered):
+		hits.append([covered.find(word), word])
+	hits.sort_custom(func(a, b): return a[0] < b[0])
+	return hits.map(func(hit): return hit[1])
+
+
 static func _escape(word: String) -> String:
 	var out:= ""
 	for ch in word:
@@ -297,36 +478,60 @@ static func _escape(word: String) -> String:
 
 
 static func notes(text: String, limit: int = 4) -> String:
-	var words:= find(text)
+	var words:= find_listed(text)
 	if words.is_empty():
 		return ""
 	var lines: PackedStringArray = [L.t("glossary.notes_head")]
-	for word in Array(words).slice(0, limit):
-		lines.append(L.t("glossary.note_line", { "word": word, "text": text_of(word) }))
+	for word in words.slice(0, limit):
+		lines.append(L.t("glossary.note_line", { "word": word, "text": meaning_of(word) }))
 	return "\n".join(lines)
 
 
 
-static func mark(text: String) -> String:
+# style: ""＝色と下線だけ／HINT＝乗せると説明が出る（点線。色は変えない）／LINK＝HINT に加えて、色を付け、押しても分かる
+# WORD＝固定した説明の中の用語（色と点線。どの用語かだけを持つ。tip_stack.gd が使う）。skip の言葉には印を付けない
+const LINK:= "link"
+const HINT:= "hint"
+const WORD:= "word"
+static func mark(text: String, style: String = "", skip: PackedStringArray = []) -> String:
 	var result:= text.replace("[", "[lb]")
 	var number:= 0
 	var slots:= {}
-	for word in find(text):
+	# 長い言葉から置く（「剣の道」を先に取り、中の「道」を残さない）
+	var words:= _find_whole(text)
+	words.sort_custom(func(a, b): return a.length() > b.length())
+	for word: String in words:
 		var key:= "\u0001%d\u0002" % number
 		number += 1
 		slots[key] = "[color=#ffd87a][u]%s[/u][/color]" % word
-		if L.lang == "en":
-			result = RegEx.create_from_string("(?<![\\w])%s(?![\\w])" % _escape(word)).sub(result, key, true)
-		else:
-			result = result.replace(word, key)
+		var silent: bool = skip.has(word) or (_names.has(word) and _name_text(word) == "")
+		if silent:
+			slots[key] = word
+		elif style == WORD:
+			slots[key] = "[hint=%s][color=#ffd87a]%s[/color][/hint]" % [word, word]
+		elif style != "":
+			slots[key] = "[hint=%s]%s[/hint]" % [L.t("glossary.note_line", { "word": word, "text": meaning_of(word) }).replace("[", "［").replace("]", "］").replace("\"", "”").replace("'", "’"), word]
+		if style == LINK and not silent:
+			slots[key] = "[url=%s][color=#ffd87a]%s[/color][/url]" % [word, slots[key]]
+		result = _whole(word).sub(result, key, true)
+	# 射程の印は、カードの面と同じ色にする
+	for look in [["●", Reach.HIT_COLOR, "●"], ["○", Reach.MISS_COLOR, "○"], [Reach.FAR_MARK, Reach.FAR_COLOR, "●"]]:
+		result = result.replace(look[0], "[color=#%s]%s[/color]" % [(look[1] as Color).to_html(false), look[2]])
 	for key in slots:
 		result = result.replace(key, slots[key])
 	return result
 
 
 
+# 1語だけを、乗せると説明が出る形（mark の LINK と同じ見た目）にする。辞書に無い言葉は、渡された意味を出す
+static func word_link(word: String, meaning: String) -> String:
+	var clean:= func(part: String) -> String: return part.replace("[", "［").replace("]", "］").replace("\"", "”").replace("'", "’")
+	var shown: String = "[hint=%s][color=#ffd87a]%s[/color][/hint]" % [clean.call(L.t("glossary.note_line", { "word": word, "text": meaning })), clean.call(word)]
+	return "[url=%s]%s[/url]" % [word, shown] if meaning_of(word) != "" else shown
+
+
 static func short_of(word: String) -> String:
-	var text:= text_of(word)
+	var text:= meaning_of(word)
 	var end:= text.find(L.t("glossary.sentence_end"))
 	return text.substr(0, end + 1) if end >= 0 else text
 
@@ -349,6 +554,14 @@ static func link(control: Control, word: String, keep_tooltip: bool = false) -> 
 			control.accept_event()
 			open_at(control, word))
 
+
+
+# 乗せた瞬間に説明が出る言葉の印（点線の下線）。印の無い物は、カーソルが止まってから出る
+static func underline(control: Control, color: Color = Color(1.0, 0.85, 0.48, 0.9)) -> void:
+	control.set_meta(UI.TIP_UNDERLINED, true)
+	control.draw.connect(func():
+		var y: float = control.size.y - 2.0
+		control.draw_dashed_line(Vector2(1, y), Vector2(control.size.x - 1, y), color, 1.5, 4.0))
 
 
 static func open_at(from: Node, word: String) -> void:

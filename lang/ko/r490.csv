@@ -73,9 +73,9 @@ card.tech_necro_last_cry_4.extra,"해골 1체의 카드를 전부 비용 없이 
 card.tech_necro_last_cry_5.name,최후의 외침
 card.tech_necro_last_cry_5.extra,"해골 1체의 카드를 전부 비용 없이 1회씩 쓴 뒤, 그 해골을 무너뜨린다. 쓴 카드 1장당 영혼 ＋1"
 card.tech_necro_bone_bullet_3.name,뼈의 탄환
-card.tech_necro_bone_bullet_3.extra,무너뜨린 해골의 최대 HP 50%만큼 피해(시체병이면 10)
+card.tech_necro_bone_bullet_3.extra,"무너뜨린 해골의 최대 HP 50%만큼 피해(시체병은 10)"
 card.tech_necro_bone_bullet_4.name,뼈의 탄환
-card.tech_necro_bone_bullet_4.extra,무너뜨린 해골의 최대 HP 60%만큼 피해(시체병이면 10)
+card.tech_necro_bone_bullet_4.extra,"무너뜨린 해골의 최대 HP 60%만큼 피해(시체병은 10)"
 card.tech_necro_bone_bullet_5.name,뼈의 탄환
 card.tech_necro_bone_bullet_5.extra,무너뜨린 해골의 최대 HP 70%만큼 피해. 뒤의 적에게도 절반
 card.tech_necro_reaper_scythe_3.name,사신의 낫

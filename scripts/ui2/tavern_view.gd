@@ -323,6 +323,47 @@ static func _build_mercs(camp: Control, canvas: Control, width: float, height: f
 				show_band.call(index))
 
 
+# 名のある傭兵の力の文。「頭目」などの用語は、乗せるとその言葉の説明が出る
+static func _power_text(node_name: String, text: String, width: float) -> RichTextLabel:
+	var label:= RichTextLabel.new()
+	label.name = node_name
+	label.bbcode_enabled = true
+	label.fit_content = true
+	label.scroll_active = false
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("normal_font_size", 15)
+	label.add_theme_color_override("default_color", GOLD)
+	label.custom_minimum_size.x = width
+	label.mouse_filter = Control.MOUSE_FILTER_PASS
+	label.text = Glossary.mark(text, Glossary.HINT)
+	return label
+
+
+# 帯のカードを押した時の窓：その傭兵のデッキだけを、大きく並べる
+static func _deck_content(merc: Merc, list: Array) -> Dictionary:
+	var make:= func(width: float) -> Control:
+		var per_row: int = 6 if list.size() == 6 else clampi(list.size(), 1, 5)
+		var ratio: float = minf((width - 10.0 * (per_row - 1)) / per_row / CardView.SIZE.x, 1.2)
+		var grid:= GridContainer.new()
+		grid.name = "TavernDeck"
+		grid.columns = per_row
+		grid.add_theme_constant_override("h_separation", 10)
+		grid.add_theme_constant_override("v_separation", 10)
+		for path in list:
+			grid.add_child(_deck_card(path, merc, ratio))
+		return grid
+	return { "picture": null, "picture_for": make, "title": "%s　%s" % [merc.called(), L.t("deck.copies", { "count": list.size() })],
+		"sub": "", "text": "", "breakdown": PackedStringArray(), "terms": [] }
+
+
+static func _deck_card(path: String, merc: Merc, ratio: float) -> Control:
+	var card:= load(path) as CardData
+	var small:= CardView.make_small(card, merc.tier, ratio)
+	small.mouse_filter = Control.MOUSE_FILTER_PASS
+	small.tooltip_text = card.shown_name() + "\n" + card.describe_for_tier(merc.tier)
+	return small
+
+
 # 下の帯：名前（名のある傭兵は金字）／職★・HP・装甲・日当／素質ごとに印＋1行／山札／装備とひとこと／右下「雇う 値段」
 static func _fill_band(camp: Control, band: Control, index: int, width: float) -> void:
 	for child in band.get_children():
@@ -340,75 +381,96 @@ static func _fill_band(camp: Control, band: Control, index: int, width: float) -
 	var name_label:= _text(merc.called() + (Merc.WILL_MARK if merc.will_of != "" else ""), 28, INK)
 	UI.use_title_font(name_label)
 	name_row.add_child(name_label)
-	if slot["kind"] == Tavern.NOTABLE:
-		var tag:= _text(L.t("camp.tavern.notable_tag"), 18, GOLD)
-		tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		name_row.add_child(tag)
+	# 「名のある傭兵」の札は、上の絵に付いている
+	var notable: bool = slot["kind"] == Tavern.NOTABLE and Notables.has(String(merc.notable))
 	var stats:= HBoxContainer.new()
 	stats.add_theme_constant_override("separation", 14)
-	stats.position = Vector2(0, 42)
+	stats.position = Vector2(0, 40)
 	band.add_child(stats)
 	stats.add_child(UI.make_job_line(merc.job_name, merc.tier, 17, DIM))
 	stats.add_child(Icons.number("hp", "HP", "%d/%d" % [merc.max_hp, merc.max_hp], "", 20, 18))
 	stats.add_child(Icons.number("armor", L.t("camp.stat.armor"), str(merc.starting_armor()), "", 20, 18))
 	stats.add_child(_text(L.t("camp.tavern.wage_n", { "n": merc.wage() }), 17, INK))
-	var trait_y:= 72.0
-	# 名のある傭兵：その者だけの力（素質より先に、金色で）
-	if slot["kind"] == Tavern.NOTABLE and Notables.has(String(merc.notable)):
-		var power:= HBoxContainer.new()
-		power.add_theme_constant_override("separation", 8)
-		power.position = Vector2(0, trait_y)
-		band.add_child(power)
-		var power_chip: Control = Notables.chip(String(merc.notable), 20)
-		power_chip.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		power.add_child(power_chip)
-		var power_text:= _text(Notables.describe_power(String(merc.notable)), 15, GOLD)
-		power_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		power_text.custom_minimum_size.x = width * 0.36 - 40
-		power_text.mouse_filter = Control.MOUSE_FILTER_PASS
-		power_text.tooltip_text = Notables.describe_power(String(merc.notable))
-		power.add_child(power_text)
-		power.reset_size()
-		trait_y += maxf(power.get_combined_minimum_size().y, 26) + 6
-	for id in merc.traits.slice(0, 2):
-		var line:= HBoxContainer.new()
-		line.add_theme_constant_override("separation", 8)
-		line.position = Vector2(0, trait_y)
-		band.add_child(line)
-		for chip in Traits.chips([id], 20):
-			line.add_child(chip)
-		line.add_child(_text(Traits.trait_name(id), 16, INK))
-		var about:= _text(Traits.trait_text(id), 14, DIM)
-		# 切らずに全部見せる：カードが1段なら、その下まで使って1行で。2段なら狭いので、小さい字で折り返す
-		var wide: bool = merc.cards.values().reduce(func(sum, n): return sum + int(n), 0) <= 6
-		about.custom_minimum_size.x = 440 if wide else 260
-		if _text_width(about) > about.custom_minimum_size.x:
-			about.add_theme_font_size_override("font_size", 12)
-			about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			about.add_theme_constant_override("line_spacing", -3)
-		about.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		line.add_child(about)
-		trait_y += 30
-	# 山札：全部のカードを重ねずに小さく並べる（2段まで）、横に枚数
-	var deck_x: float = width * 0.36
+	# カードは名前のすぐ右。8枚までは1列で、その下まで文の幅に使う。9枚からは2段になるので、文はカードの左に収める
 	var list: Array = []
 	for path in merc.cards:
 		for k in int(merc.cards[path]):
 			list.append(path)
+	var gear_x: float = width * 0.36 + 8 * (CardView.SIZE.x * 0.3 + 3) + 30
+	# 数値の行が長い言語では、その分だけ右へ
+	var deck_x: float = maxf(width * 0.36, stats.get_combined_minimum_size().x + 16)
 	var ratio: float = 0.3 if list.size() <= 12 else 0.24
+	var one_row: bool = list.size() <= 8
+	var per_row: int = maxi(list.size(), 1) if one_row else ceili(list.size() / 2.0)
+	gear_x = maxf(gear_x, deck_x + per_row * (CardView.SIZE.x * ratio + 3) + 40)
+	# 欄の右端＝1列なら「雇う」の印の左、2段ならカードの左。印（28）と送りの棒（14）の分を引いて、文の幅にする
+	var text_w: float = (width - 660 if one_row else deck_x - 14) - 28 - 14
+	# 名前がカードに届く時は、字を小さくする
+	for font_size in range(27, 15, -1):
+		if name_row.get_combined_minimum_size().x <= deck_x - 14:
+			break
+		name_label.add_theme_font_size_override("font_size", font_size)
+	# 強みと弱み・素質は、左の欄にまとめる。入りきらない分は、欄の中を送って読む
+	var scroll:= ScrollContainer.new()
+	scroll.name = "TavernText"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.position = Vector2(0, 74)
+	scroll.size = Vector2(text_w + 28 + 14, BAND_H - 74)
+	band.add_child(scroll)
+	var texts:= VBoxContainer.new()
+	texts.add_theme_constant_override("separation", 4)
+	texts.mouse_filter = Control.MOUSE_FILTER_PASS
+	scroll.add_child(texts)
+	# 名のある傭兵：その者だけの力（素質より先に、金色で）
+	if notable:
+		var power:= HBoxContainer.new()
+		power.add_theme_constant_override("separation", 8)
+		power.mouse_filter = Control.MOUSE_FILTER_PASS
+		texts.add_child(power)
+		var power_chip: Control = Notables.chip(String(merc.notable), 20)
+		power_chip.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		power.add_child(power_chip)
+		# 強みと弱みは、上下に続けて全部出す
+		power.add_child(_power_text("NotablePower", Notables.describe_power(String(merc.notable)), text_w))
+	for id in merc.traits.slice(0, 2):
+		var line:= HBoxContainer.new()
+		line.add_theme_constant_override("separation", 8)
+		line.mouse_filter = Control.MOUSE_FILTER_PASS
+		texts.add_child(line)
+		for chip in Traits.chips([id], 20):
+			line.add_child(chip)
+		# 素質の名前に続けて、説明を最後まで出す（長ければ折り返す）
+		var about:= RichTextLabel.new()
+		about.name = "TraitText"
+		about.bbcode_enabled = true
+		about.fit_content = true
+		about.scroll_active = false
+		about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		about.add_theme_font_size_override("normal_font_size", 14)
+		about.add_theme_color_override("default_color", DIM)
+		about.custom_minimum_size.x = text_w
+		about.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		about.text = "[color=#%s]%s[/color]　%s" % [INK.to_html(false), Traits.trait_name(id), Traits.trait_text(id)]
+		line.add_child(about)
+	# 山札：全部のカードを重ねずに小さく並べる（2段まで）、横に枚数。どこを押しても、デッキ全体を大きく見せる
 	var card_size: Vector2 = CardView.SIZE * ratio
-	var per_row: int = maxi(ceili(list.size() / 2.0), 1) if list.size() > 6 else list.size()
+	var deck:= Control.new()
+	deck.name = "TavernCards"
+	deck.mouse_filter = Control.MOUSE_FILTER_PASS
+	deck.position = Vector2(deck_x, 4)
+	deck.size = Vector2(per_row * (card_size.x + 3) - 3, ceilf(list.size() / float(per_row)) * (card_size.y + 3) - 3)
+	deck.set_meta("detail", { "kind": "deck", "content": _deck_content.bind(merc, list) })
+	band.add_child(deck)
 	for k in list.size():
-		var small:= CardView.make_small(load(list[k]) as CardData, merc.tier, ratio)
-		small.mouse_filter = Control.MOUSE_FILTER_PASS
-		small.tooltip_text = (load(list[k]) as CardData).shown_name() + "\n" + (load(list[k]) as CardData).describe_for_tier(merc.tier)
-		small.position = Vector2(deck_x + (k % per_row) * (card_size.x + 3), 4 + (k / per_row) * (card_size.y + 3))
-		band.add_child(small)
+		var small:= _deck_card(list[k], merc, ratio)
+		small.position = Vector2((k % per_row) * (card_size.x + 3), (k / per_row) * (card_size.y + 3))
+		for part in small.find_children("*", "Control", true, false):
+			part.remove_meta("detail")
+		deck.add_child(small)
 	var count:= _text(str(merc.card_count()), 20, INK)
 	count.position = Vector2(deck_x + per_row * (card_size.x + 3) + 6, 4)
 	band.add_child(count)
 	# 装備とひとこと
-	var gear_x: float = width * 0.36 + 8 * (CardView.SIZE.x * 0.3 + 3) + 30
 	var gear_y:= 10.0
 	for slot_name in [Equipment.WEAPON, Equipment.ARMOR]:
 		var id: String = merc.slot_item(slot_name)
@@ -426,7 +488,7 @@ static func _fill_band(camp: Control, band: Control, index: int, width: float) -
 		row.add_child(icon)
 		row.add_child(_text(Equipment.item_name(id), 17, INK))
 		gear_y += 34
-	var quote: String = Notables.line_of(merc, "hire") if slot["kind"] == Tavern.NOTABLE else ""
+	# ひとことは、上の吹き出しに同じ文が出ているので、ここには出さない
 	if slot["kind"] == Tavern.HEIR:
 		# 弟子：師の戦功を受け取ることを、目立つ橙の札ではっきり出す
 		var gift:= PanelContainer.new()
@@ -448,13 +510,6 @@ static func _fill_band(camp: Control, band: Control, index: int, width: float) -
 			one.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			gift_box.add_child(one)
 		band.add_child(gift)
-	if quote != "":
-		var said:= _text(L.t("camp.quote", { "text": quote }), 15, DIM)
-		said.position = Vector2(gear_x, gear_y + 6)
-		said.size = Vector2(width * 0.38 - 300, 40)
-		said.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		said.clip_text = true
-		band.add_child(said)
 	# 右下「雇う 値段」（金の線ではさむ）
 	var cost: int = Tavern.hire_cost(slot)
 	var reason: String = Tavern.block_reason(slot)

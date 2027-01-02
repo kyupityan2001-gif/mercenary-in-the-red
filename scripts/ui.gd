@@ -942,8 +942,19 @@ const TIP_MODE_KEYS:= ["ui.options.tip_mode.wait", "ui.options.tip_mode.now", "u
 const TIP_DELAY:= 0.6
 # この印のある部品は、設定にかかわらずカーソルを合わせてすぐ説明を出す
 const TIP_INSTANT:= &"tip_instant"
+# 下線のある言葉の印（Glossary.underline が付ける）。これだけが、乗せた瞬間に説明を出す
+const TIP_UNDERLINED:= &"tip_underlined"
+
+
+static func tip_underlined(control: Variant) -> bool:
+	if not (control is Control) or not is_instance_valid(control):
+		return false
+	# 文の中の用語に下線がある物は、その用語の上でだけ説明を返す
+	return control.has_meta(TIP_UNDERLINED) or (control is RichTextLabel and control.tooltip_text == "")
 
 static var tips_hushed:= false
+# 固定した説明が開いている間は true。ほかの説明は出さない（scripts/tip_stack.gd）
+static var tips_locked:= false
 
 static var last_mouse_motion:= 0
 
@@ -966,8 +977,30 @@ static func custom_tip_open(tree: SceneTree) -> bool:
 
 
 
-static func cursor_rested() -> bool:
-	return Time.get_ticks_msec() - last_mouse_motion >= int(TIP_DELAY * 1000.0)
+# 説明を持つ物の上に入った時刻。物の上にいる間は動かしても進み、別の物へ移ると数え直す（hotkeys.gd が書く）
+static var hover_source: Control = null
+static var hover_since:= 0
+
+
+static func set_hover(source: Control) -> void:
+	if not is_instance_valid(hover_source):
+		hover_source = null
+	if source != hover_source:
+		hover_source = source
+		hover_since = Time.get_ticks_msec()
+
+
+# 説明が出るまでの進み（0〜1）。説明を持つ物が分からない時は、カーソルが止まっている時間で数える
+static func hover_part() -> float:
+	var since: int = hover_since if is_instance_valid(hover_source) else last_mouse_motion
+	return clampf((Time.get_ticks_msec() - since) / (TIP_DELAY * 1000.0), 0.0, 1.0)
+
+
+# 説明を出してよいか。target を渡した時、まだその物で数え始めていなければ、止まっている時間で見る
+static func cursor_rested(target: Variant = null) -> bool:
+	if target != null and target != hover_source:
+		return Time.get_ticks_msec() - last_mouse_motion >= int(TIP_DELAY * 1000.0)
+	return hover_part() >= 1.0
 
 
 
@@ -1515,7 +1548,13 @@ static func icon_row(row: Dictionary, width: float = 0.0, font_size: int = 15, i
 		words.add_child(name_label)
 	if text != "":
 		var body: Control
-		if Icons.has_gold(text) or text.contains(Icons.SKULL_MARK):
+		if row.get("linked", false):
+			# 文の中の用語に下線を付け、乗せると説明が出る（説明の窓の中の行）
+			var linked: RichTextLabel = load("res://scripts/detail_popup.gd").linked_text(glue(text), font_size - (1 if title != "" else 0))
+			linked.add_theme_color_override("default_color", ROW_SUB_COLOR if title != "" else row.get("color", Color.WHITE))
+			body = linked
+			line.tooltip_text = ""
+		elif Icons.has_gold(text) or text.contains(Icons.SKULL_MARK):
 			var rich_text:= Icons.rich_label(glue(text), font_size - (1 if title != "" else 0), ROW_SUB_COLOR if title != "" else Color.WHITE, false)
 			body = rich_text
 		else:
@@ -1526,7 +1565,7 @@ static func icon_row(row: Dictionary, width: float = 0.0, font_size: int = 15, i
 			body = plain
 		body.name = "RowText"
 		body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		body.mouse_filter = Control.MOUSE_FILTER_PASS if row.get("linked", false) else Control.MOUSE_FILTER_IGNORE
 		if text_width > 0.0:
 			body.custom_minimum_size.x = text_width
 		words.add_child(body)

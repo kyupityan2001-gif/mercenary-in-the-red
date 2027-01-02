@@ -302,7 +302,7 @@ records.goal.grid,제패표: 「{origin}」(으)로 「{calamity}」을(를) 아
 records.goal.path,{path} 용병을 아직 ★5까지 키우지 않았다
 records.goal.codex,도감: 현재 세계에 아직 만나지 않은 적이 {count}종류 있다 (도감 {percent}%)
 records.notables_back,상처가 나은 자가 다시 주점에 얼굴을 내밀게 되었다: {names}
-records_screen.none_yet,아직 없다
+records_screen.none_yet,－
 records_screen.fastest,　　최단 클리어: {time}
 records_screen.stats,도전 {runs}회　　클리어 {clears}회　　클리어한 최고 난이도: {best}\n재앙별 클리어: {per_calamity}\n{world}
 records_screen.unknown,???

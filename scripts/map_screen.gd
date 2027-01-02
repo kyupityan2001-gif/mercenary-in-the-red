@@ -1160,6 +1160,7 @@ func _show_resting_inner() -> void:
 	var current:= WorldMap.current()
 	if current.is_empty():
 		_clear_info()
+		_add_legend()
 
 		if Run.act == TrueCalamity.ACT:
 			_add_info_text(L.t(TrueCalamity.MAP_TEXT))
@@ -1316,7 +1317,6 @@ func _apply_route_tint() -> void:
 
 
 
-const TIP_DELAY:= UI.TIP_DELAY
 const TIP_WIDTH:= 420.0
 var tip_bubble: PanelContainer = null
 var tip_owner: Control = null
@@ -1343,10 +1343,9 @@ func _tip_wait(control: Control, button: Control) -> void:
 	tip_serial += 1
 	var mine:= tip_serial
 
-	if Settings.tip_mode == UI.TIP_WAIT:
-		await get_tree().create_timer(TIP_DELAY).timeout
-		while mine == tip_serial and not UI.cursor_rested():
-			await get_tree().process_frame
+	# 下線のある言葉は乗せた瞬間に、ほかはその物の上に少しいてから出す。固定した説明が開いている間は待つ
+	while mine == tip_serial and (UI.tips_locked or not (UI.cursor_rested(control) or (UI.tip_underlined(control) and not Settings.touch_mode()))):
+		await get_tree().process_frame
 	if mine == tip_serial and tip_owner == control and is_instance_valid(control) and is_instance_valid(button) and control.is_visible_in_tree():
 		show_tip(control, button)
 
@@ -1632,6 +1631,12 @@ func _show_node_inner(node: Dictionary) -> void:
 	var title:= Icons.line(Icons.chip("map_" + kind, WorldMap.kind_name(kind), WorldMap.kind_text(kind), 26),
 		"%s %s" % [Calamities.preview_name(contract), "☠".repeat(contract["skulls"])] if kind == WorldMap.BOSS else (WorldMap.describe(node).get_slice(L.t("map.describe.revenant"), 0) if near else WorldMap.describe(node)), 16)
 
+	var faction: String = String(contract.get("faction", ""))
+	if Admin.new_ui() and kind != WorldMap.BOSS and not Contracts.faction_trait(faction).is_empty():
+		var whole: String = WorldMap.describe(node).get_slice(L.t("map.describe.revenant"), 0) if near else WorldMap.describe(node)
+		if EnemyTypes.faction_name(faction) in whole:
+			title.free()
+			title = _faction_title(kind, whole, faction)
 	title.name = "MapNodeTitle"
 	info_box.add_child(title)
 	if kind == WorldMap.BOSS or near:
@@ -1685,7 +1690,9 @@ func _show_node_inner(node: Dictionary) -> void:
 			kind_line.queue_free()
 
 		var spoil_faction: String = contract["faction"]
-		if FactionSpoils.line_of(spoil_faction) != "":
+		# 代金が「48＋45（解体）」に出ている時は、同じ事をくり返さない
+		var guess: Dictionary = FactionSpoils.estimate(contract) if near and Admin.new_ui() else {}
+		if FactionSpoils.line_of(spoil_faction) != "" and int(guess.get("butcher", 0)) + int(guess.get("trophy", 0)) + int(guess.get("grave", 0)) <= 0:
 			var spoil_line:= Icons.line(Icons.chip(FactionSpoils.ICONS[spoil_faction], FactionSpoils.spoil_name(spoil_faction), FactionSpoils.detail(spoil_faction), 20),
 				L.t("map_screen.win_prefix") + FactionSpoils.line_of(spoil_faction), 13, GOLD_COLOR)
 			spoil_line.name = "FactionSpoilLine"
@@ -2417,6 +2424,68 @@ func _round_node(button: Button, node: Dictionary) -> void:
 	button.mouse_exited.connect(func(): name_label.add_theme_color_override("font_color", GOLD_COLOR if rare_event(node) or pinned == [node["row"], node["col"]] else Color(0.92, 0.88, 0.8)))
 
 
+# 今選べる行き先の印は、ゆっくり少しだけ大きくなったり戻ったりをくり返す
+const PULSE_SIZE:= 1.09
+const PULSE_TIME:= 0.75
+
+func _pulse(round: Control, on: bool) -> void:
+	var old = round.get_meta("pulse") if round.has_meta("pulse") else null
+	var running: bool = old is Tween and old.is_valid()
+	on = on and CardView.motion_on()
+	if on == running:
+		return
+	if running:
+		old.kill()
+		round.scale = Vector2.ONE
+		return
+	round.pivot_offset = round.size / 2.0
+	var tween:= round.create_tween().set_loops()
+	tween.tween_property(round, "scale", Vector2.ONE * PULSE_SIZE, PULSE_TIME).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(round, "scale", Vector2.ONE, PULSE_TIME).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
+	round.set_meta("pulse", tween)
+
+
+# 何も選んでいない時の右の欄：この地図に出ている印の一覧
+const LEGEND_KINDS:= [WorldMap.FIGHT, WorldMap.SKIRMISH, WorldMap.ELITE, WorldMap.EVENT, WorldMap.REST, WorldMap.CHEST]
+
+func _add_legend() -> void:
+	if not Admin.new_ui():
+		return
+	var title:= UI.make_label(L.t("map_screen.legend_marks"), 20)
+	UI.use_title_font(title)
+	title.name = "LegendTitle"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	title.add_theme_color_override("font_color", GOLD_COLOR)
+	info_box.add_child(title)
+	info_box.add_child(_info_rule())
+	var seen:= {}
+	for node in node_buttons:
+		var combat: bool = node["kind"] in WorldMap.COMBAT
+		if node["kind"] == WorldMap.BOSS or WorldMap.fogged(node):
+			continue
+		var faction: String = String(node.get("contract", {}).get("faction", "")) if combat else ""
+		var key: String = faction if faction != "" else String(node["kind"])
+		if not seen.has(key):
+			seen[key] = [faction_face(faction) if faction != "" else Icons.texture("map_" + key), EnemyTypes.faction_name(faction) if faction != "" else WorldMap.kind_name(key), faction != ""]
+	var keys: Array = seen.keys()
+	keys.sort_custom(func(a, b): return seen[a][2] and not seen[b][2])
+	for key in keys:
+		var row:= HBoxContainer.new()
+		row.add_theme_constant_override("separation", 12)
+		var pic:= TextureRect.new()
+		pic.texture = seen[key][0]
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.custom_minimum_size = Vector2(34, 34)
+		row.add_child(pic)
+		row.add_child(UI.make_label(seen[key][1], 17))
+		info_box.add_child(row)
+	info_box.add_child(_info_rule())
+	var strong:= Icons.skull_label(L.t("map_screen.legend_skull"), 16)
+	strong.name = "LegendSkull"
+	info_box.add_child(strong)
+
+
 func _tint_round(button: Button, node: Dictionary, open: bool, visited: bool, by_way: bool, is_current: bool) -> void:
 	var round: Control = button.get_node_or_null("Round")
 	if round == null:
@@ -2434,12 +2503,15 @@ func _tint_round(button: Button, node: Dictionary, open: bool, visited: bool, by
 	round.set_meta("ring", ring)
 	round.set_meta("glow", pinned == [node["row"], node["col"]])
 	round.queue_redraw()
+	_pulse(round, open and not is_current and not view_only)
 	var here: Control = button.get_node_or_null("HereMark")
 	if here != null:
 		here.visible = is_current
 	var name_label: Label = button.get_node_or_null("RoundName")
 	if name_label != null:
 		name_label.add_theme_color_override("font_color", GOLD_COLOR if pinned == [node["row"], node["col"]] or rare_event(node) else Color(0.92, 0.88, 0.8))
+		# 名前は、今選べる所だけに出す。先の印は右の「印の見方」か、乗せて確かめる
+		name_label.visible = open or by_way or is_current or not node["kind"] in LEGEND_KINDS or Settings.touch_mode()
 	button.modulate.a = 1.0 if open or visited or by_way or is_current else (DIM if skulls < 1 else maxf(DIM, 0.7))
 
 
@@ -2556,16 +2628,39 @@ var go_glow: Control = null
 
 
 # 新しい画面：勢力の性質を1行、その下に「落とす物」と印（1つずつ小さな四角で囲む）。上下にうすい金の線
-func _faction_block(faction: String, trait_text: String) -> void:
+# 題名：「戦闘（獣 ☠☠）」の「獣」に下線を引き、乗せると勢力の性質が出る
+func _faction_title(kind: String, whole: String, faction: String) -> HBoxContainer:
+	var row:= HBoxContainer.new()
+	row.add_theme_constant_override("separation", 0)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var icon:= Icons.chip("map_" + kind, WorldMap.kind_name(kind), WorldMap.kind_text(kind), 26)
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(icon)
+	var gap:= Control.new()
+	gap.custom_minimum_size.x = 6
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(gap)
+	var word: String = EnemyTypes.faction_name(faction)
+	var at:= whole.find(word)
+	for part in [whole.substr(0, at), word, whole.substr(at + word.length())]:
+		if part == "":
+			continue
+		var piece: Control = Icons.skull_label(part, 16)
+		piece.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		piece.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if part == word:
+			piece.name = "FactionWord"
+			piece.mouse_filter = Control.MOUSE_FILTER_STOP
+			piece.mouse_default_cursor_shape = Control.CURSOR_HELP
+			piece.tooltip_text = word + "\n" + L.t("map_screen.faction_sentence", { "faction": word, "trait": Contracts.faction_trait(faction)[1] })
+			(piece as Label).add_theme_color_override("font_color", GOLD_COLOR)
+			Glossary.underline(piece)
+		row.add_child(piece)
+	return row
+
+
+func _faction_block(faction: String, _trait_text: String) -> void:
 	info_box.add_child(_info_rule())
-	# 勢力の性質は「人間の兵士の敵は、装備が出やすい」のように文で。落とす物の見出しとは違う、細身の明朝・淡い色で
-	var trait_label:= UI.make_label(L.t("map_screen.faction_sentence", { "faction": EnemyTypes.faction_name(faction), "trait": trait_text }), 16)
-	UI.use_title_font(trait_label)
-	trait_label.name = "FactionTraitLine"
-	trait_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	trait_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	trait_label.add_theme_color_override("font_color", Color(0.78, 0.86, 0.7))
-	info_box.add_child(trait_label)
 	var drops: Array = Trade.FACTION_DROPS.get(faction, []) if Trade.drops_enabled else []
 	if not drops.is_empty():
 		var row:= HBoxContainer.new()

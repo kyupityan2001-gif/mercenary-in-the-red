@@ -1,0 +1,17 @@
+key,ja,en
+card.cond_said.behind,【背後】なら,If [Behind]:
+card.cond_said.no_guard,【守りなし】なら,If [Unguarded]:
+card.cond_said.combo,【連携】なら,On [Combo]:
+card.cond_said.combo_with,{who}と【連携】なら,On [Combo] with {who}:
+card.cond_said.combo_with_or_moved,{who}と【連携】か、【動かされた】敵なら,"On [Combo] with {who}, or vs [Moved]:"
+card.cond_said.bow_attack,弓か毒手の攻撃と【連携】なら,On [Combo] with a Bow or Venom attack:
+card.cond_said.crew,団に{who}が{n}人以上いれば,If {n}+ {who} are in the company:
+card.cond_said.instead,代わりに,instead
+card.more.hits,＋{n}回,+{n} hit
+card.more.hits.plural,,+{n} hits
+card.more.dmg_each,1発ごとに＋{n},+{n} per hit
+card.more.dmg_each_short,1発ごとに＋{n},+{n} each
+card.more.burst,＋{n}回,+{n} tick
+card.more.burst.plural,,+{n} ticks
+card.more.block,ブロック＋{n},+{n} Block
+card.more.behind_burn,すぐ後ろの敵にも{n}%のダメージ、炎上{b},{n}% and {b} Ablaze to the one behind

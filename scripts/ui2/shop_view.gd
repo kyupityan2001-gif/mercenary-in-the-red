@@ -117,6 +117,30 @@ static func fill(camp: Control, selling: bool = false) -> void:
 		chosen = all[0]
 	if not chosen.is_empty():
 		show.call(chosen)
+	else:
+		# 品が1つも無くても、「買う／売る」の切り替えは出す
+		_add_toggle(camp, panel)
+
+
+static func _add_toggle(camp: Control, panel: Control) -> void:
+	panel.add_child(GameFrame.board(Rect2(-12, -8, PANEL_W + 24, 56)))
+	var toggle:= HBoxContainer.new()
+	toggle.add_theme_constant_override("separation", 36)
+	toggle.position = Vector2(10, 2)
+	toggle.size.y = 40
+	panel.add_child(toggle)
+	toggle.draw.connect(func(): GameFrame.draw_dividers(toggle, toggle.get_children(), 6.0, 2.0))
+	for side in [["buy", "camp.store.buy"], ["sell", "camp.store.sell"]]:
+		var to: String = side[0]
+		var pick:= OptionsScreen._link(L.t(String(side[1])), 24, INK, null)
+		pick.name = "Shop_" + to
+		UI.use_title_font(pick)
+		OptionsScreen._mark(pick, camp.store_tab == to)
+		pick.pressed.connect(func():
+			Sfx.play("tab")
+			camp.store_tab = to
+			camp._refresh_store())
+		toggle.add_child(pick)
 
 
 # 右の説明が枠からはみ出すなら、語りを消し、それでも長ければ効果の字を小さくする
@@ -435,26 +459,9 @@ static func _fill_info(camp: Control, panel: Control, entry: Dictionary) -> void
 		panel.remove_child(child)
 		child.queue_free()
 	# 枠：買う/売る、品の説明、下の「買う」
-	panel.add_child(GameFrame.board(Rect2(-12, -8, PANEL_W + 24, 56)))
+	_add_toggle(camp, panel)
 	panel.add_child(GameFrame.board(Rect2(-12, 54, PANEL_W + 24, panel.size.y - 54 - 80)))
 	panel.add_child(GameFrame.board(Rect2(-12, panel.size.y - 74, PANEL_W + 24, 78)))
-	var toggle:= HBoxContainer.new()
-	toggle.add_theme_constant_override("separation", 36)
-	toggle.position = Vector2(10, 2)
-	toggle.size.y = 40
-	panel.add_child(toggle)
-	toggle.draw.connect(func(): GameFrame.draw_dividers(toggle, toggle.get_children(), 6.0, 2.0))
-	for side in [["buy", "camp.store.buy"], ["sell", "camp.store.sell"]]:
-		var to: String = side[0]
-		var pick:= OptionsScreen._link(L.t(String(side[1])), 24, INK, null)
-		pick.name = "Shop_" + to
-		UI.use_title_font(pick)
-		OptionsScreen._mark(pick, camp.store_tab == to)
-		pick.pressed.connect(func():
-			Sfx.play("tab")
-			camp.store_tab = to
-			camp._refresh_store())
-		toggle.add_child(pick)
 	var column:= VBoxContainer.new()
 	column.add_theme_constant_override("separation", 6)
 	column.position = Vector2(4, 66)

@@ -1,6 +1,6 @@
 key,ja,en
 r493.line.loot,"盗品＋{n}",Loot +{n}
-r493.line.loot_behind,"盗品＋{n}（【背後】なら＋{b}）",Loot +{n} (+{b} from [Behind])
+r493.line.loot_behind,盗品＋{n}。【背後】なら、さらに＋{b},Loot +{n}. If [Behind]: +{b} more
 r493.line.loot_x,"盗品＋X",Loot +X
 r493.line.sly_damage,"このカードが捨てられたら、先頭の敵に{n}ダメージ","When this card is discarded, {n} damage to the front enemy"
 r493.line.sly_damage_loot,"このカードが捨てられたら、先頭の敵に{n}ダメージと盗品＋{p}","When this card is discarded, {n} damage to the front enemy and Loot +{p}"

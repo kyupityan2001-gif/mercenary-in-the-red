@@ -65,9 +65,23 @@ static func t(key: String, args: Dictionary = {}) -> String:
 	if text.contains("（") and Settings.touch_mode():
 		for hint in TOUCH_DROP_HINTS:
 			text = text.replace(hint, "")
-	if args.is_empty():
-		return text
-	return text.format(args)
+	if not args.is_empty():
+		text = text.format(args)
+	return said(text) if RuleText.is_rule(key) else text
+
+
+# 効果の文は、どの画面でも同じ書き方で出す
+const RuleText:= preload("res://scripts/rule_text.gd")
+static var _said:= {}
+
+
+static func said(text: String) -> String:
+	var at:= lang + text
+	if not _said.has(at):
+		if _said.size() > 6000:
+			_said.clear()
+		_said[at] = RuleText.say(text, lang)
+	return _said[at]
 
 
 

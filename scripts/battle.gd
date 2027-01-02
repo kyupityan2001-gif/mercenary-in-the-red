@@ -8040,7 +8040,9 @@ func _cond_met(card: CardData, user: Merc, target: Combatant = null, receiver: C
 		return true
 
 
-	if card.cond == "behind" and target is Enemy:
+	if face_count == FACE_PLAIN:
+		return false
+	if card.cond == "behind" and (target is Enemy or face_count == FACE_SHOWN):
 		return behind_on(user, target)
 	if card.cond in CardData.TARGET_CONDS:
 		var enemy:= target as Enemy
@@ -12001,7 +12003,9 @@ func _refresh_forecasts() -> void:
 		if incoming.has(merc):
 
 			var lethal: bool = incoming[merc] >= merc.hp and not forecast_grit.has(merc)
-			view.set_forecast(_forecast_text(merc, incoming[merc], lethal), incoming[merc] == 0)
+			var whole:= _forecast_text(merc, incoming[merc], lethal)
+			view.set_forecast(whole, incoming[merc] == 0)
+			view.set_loss(incoming[merc], forecast_absorbed.get(merc, 0))
 
 			var notes: PackedStringArray = []
 			if Supplies.stat("hurt_cut_percent") > 0:
@@ -12014,6 +12018,7 @@ func _refresh_forecasts() -> void:
 			view.set_forecast_note("\n".join(notes))
 		else:
 			view.set_forecast("")
+			view.set_loss(0, 0)
 
 	if egg_view != null and is_instance_valid(egg_view):
 		egg_view.set_forecast(_egg_forecast() if not battle_over and not input_locked else "")
@@ -12045,7 +12050,9 @@ func _refresh_forecasts() -> void:
 			continue
 		if parts.has(enemy):
 			var result: Dictionary = parts[enemy]
-			enemy_views[i].set_forecast(_enemy_forecast_text(result), int(result["hp"]) == 0)
+			var whole:= _enemy_forecast_text(result)
+			enemy_views[i].set_forecast(whole, int(result["hp"]) == 0)
+			enemy_views[i].set_loss(enemy.hp if result.get("execute", false) else int(result["hp"]), int(result["armor"]))
 
 			var reason: Array = result.get("no_spare", [])
 			var why:= String(preview_notes.get(enemy, "")) if shown_card >= 0 and shown_card < hand.size() else ""
@@ -12055,6 +12062,7 @@ func _refresh_forecasts() -> void:
 			enemy_views[i].set_forecast_note(note_text)
 		else:
 			enemy_views[i].set_forecast("")
+			enemy_views[i].set_loss(0, 0)
 			enemy_views[i].set_forecast_note("")
 
 
@@ -15215,10 +15223,15 @@ func _finish_battle(won: bool) -> void:
 
 		if not contract.has("town_duel"):
 			var quest_before:= Run.gold
+			Quests.joined_hostage = null
 			var quest_lines: PackedStringArray = Quests.after_battle(contract, _quest_info(true))
 			if Run.gold > quest_before:
 				victory_cards.append({ "kind": "gold", "title": L.t("battle.card.job_reward"), "value": Run.gold - quest_before, "tip": "\n".join(quest_lines) })
 				quest_lines = _skip_all(quest_lines)
+			# 助けた人質が団に入ったら、誰が増えたのか分かるよう札を1枚出す
+			if Quests.joined_hostage != null:
+				victory_cards.append({ "kind": "note", "icon": "party", "title": L.t("battle.card.hostage_joined"), "text": MercTypes.shown_name(Quests.joined_hostage.display_name), "color": GOAL_COLOR,
+					"tip": L.t("quest.hostage_joined", { "name": MercTypes.shown_name(Quests.joined_hostage.display_name) }) })
 			details.append_array(quest_lines)
 
 		if contract.get("collector", false):
@@ -16712,7 +16725,16 @@ func _build_ui() -> void:
 
 	var help:= Guide.help_button(self, "battle")
 	help.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	top_left.add_child(help)
+	# 遠征の戦闘では、地図や野営の帯と同じ並びにする（左＝金・日当・体力、真ん中＝場所、右＝道具袋・?・デッキ・歯車）
+	var same_bar: bool = one_bar()
+	if same_bar:
+		_add_top_band()
+		help.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		help.custom_minimum_size.y = BAND_ITEM
+		help.set_meta(UI.SMALL_OK, "上の帯の中（押す所は帯の高さ）")
+		top_left.add_child(_make_purse_chips())
+	else:
+		top_left.add_child(help)
 	# 開発者モードでは、開発者コマンドのタブを、上の帯の下の左端に出す（上の帯を見出しに使えるように）
 	if Dev.active():
 		var dev_tab:= _make_dev_fold()
@@ -16739,7 +16761,19 @@ func _build_ui() -> void:
 	stage_line.name = "StageLine"
 
 	stage_line.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	top_left.add_child(stage_line)
+	var middle:= VBoxContainer.new()
+	middle.name = "TopMiddle"
+	if same_bar:
+		middle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		middle.add_theme_constant_override("separation", 8)
+		middle.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		stage_line.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		stage_line.custom_minimum_size.y = BAND_ITEM
+		middle.add_child(stage_line)
+		top.add_child(middle)
+	else:
+		middle.free()
+		top_left.add_child(stage_line)
 
 	supply_row = Supplies.row(20, SUPPLY_ICON)
 	supply_row.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
@@ -16780,7 +16814,15 @@ func _build_ui() -> void:
 	UI.fit_text(message_label, 18, 12, true)
 	message_label.add_theme_color_override("font_color", SUB_COLOR)
 	message_label.add_theme_stylebox_override("normal", UI.text_band(0.55))
-	top.add_child(message_label)
+	if same_bar:
+		message_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		message_label.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+		message_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+		message_label.add_theme_constant_override("outline_size", 5)
+		middle.add_child(message_label)
+	else:
+		top.add_child(message_label)
 	# 賭け試合・友人戦：「カードを押して使う」などの一行は出さず、その場所に相手の備品を並べる（相手の山札・手札のすぐ左）
 	if contract.has("bet2"):
 		message_label.visible = false
@@ -16807,6 +16849,14 @@ func _build_ui() -> void:
 			old.queue_free()
 			return
 		DeckView.open(self, null, DeckView.BY_OWNER))
+	if same_bar:
+		top.add_child(help)
+		party_deck.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		party_deck.custom_minimum_size.y = BAND_ITEM
+		party_deck.set_meta(UI.SMALL_OK, "上の帯の中（押す所は帯の高さ）")
+		options_button.set_meta(UI.SMALL_OK, "上の帯の中（地図の帯の歯車と同じ大きさ）")
+		options_button.custom_minimum_size = BAND_COG
+		options_button.add_theme_constant_override("icon_max_width", 30)
 	top.add_child(party_deck)
 	top.add_child(options_button)
 
@@ -16826,13 +16876,18 @@ func _build_ui() -> void:
 	top.add_child(cog_room)
 	top.move_child(cog_room, options_button.get_index())
 	options_button.reparent(cog_room, false)
+	if same_bar:
+		cog_room.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	var pin_cog:= func():
-		if is_instance_valid(options_button) and options_button.is_inside_tree():
+		if is_instance_valid(options_button) and options_button.is_inside_tree() and same_bar:
+			options_button.global_position = Vector2(get_viewport_rect().size.x - BAND_COG.x - 4, 2)
+			options_button.size = BAND_COG
+		elif is_instance_valid(options_button) and options_button.is_inside_tree():
 			options_button.global_position = Vector2(get_viewport_rect().size.x - OptionsMenu.OPEN_SIZE - 8, 8)
 			options_button.size = Vector2(OptionsMenu.OPEN_SIZE, OptionsMenu.OPEN_SIZE)
 	cog_room.item_rect_changed.connect(func(): pin_cog.call_deferred())
 	pin_cog.call_deferred()
-	top.move_child(top_marks, message_label.get_index())
+	top.move_child(top_marks, (middle if same_bar else message_label).get_index() + (1 if same_bar else 0))
 
 	if contract.has("defend"):
 		defend_label = UI.make_label("", 20)
@@ -16922,6 +16977,9 @@ func _build_ui() -> void:
 
 
 	var strip_safe:= UI.safe_margins(get_viewport())
+	if same_bar:
+		strip_safe.position.x -= SUPPLY_STRIP_X - 6.0
+		strip_safe.position.y += BAND_H + 4.0 - (SCREEN_MARGIN - 2.0 + SUPPLY_STRIP_Y)
 	supply_row.position = Vector2(SCREEN_MARGIN + strip_safe.position.x + SUPPLY_STRIP_X, SCREEN_MARGIN - 2.0 + strip_safe.position.y + SUPPLY_STRIP_Y)
 	supply_row.size = Vector2(_supply_row_width(), SUPPLY_ICON)
 	supply_row.z_index = 2
@@ -17077,6 +17135,7 @@ func _build_ui() -> void:
 	hand_box.alignment = BoxContainer.ALIGNMENT_CENTER
 	hand_box.custom_minimum_size.y = CARD_SIZE.y
 	hand_box.add_theme_constant_override("separation", 10)
+	hand_box.sort_children.connect(_hand_sorted)
 	bottom.add_child(hand_box)
 	# 数字は出さず、手札がいっぱいに近づくと、カードの上の縁が熱を帯びる（上限で赤く脈打つ）
 
@@ -17916,6 +17975,61 @@ func _open_foe_supplies(ids: Array) -> void:
 		panel.position = (get_viewport_rect().size - panel.size) / 2.0
 
 
+# 共通の帯と同じ地の色・下の金の線
+# 遠征の戦闘の上の帯。高さと歯車の大きさは、地図や野営の帯と同じ。帯の中の物は BAND_ITEM の高さに収める
+const BAND_H:= 52.0
+const BAND_ITEM:= 44.0
+const BAND_COG:= Vector2(88, 48)
+
+
+func one_bar() -> bool:
+	return Admin.new_ui() and not contract.has("bet2")
+
+
+func _add_top_band() -> void:
+	var band:= Panel.new()
+	band.name = "TopBand"
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	band.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	band.offset_bottom = BAND_H + UI.safe_margins(get_viewport()).position.y
+	var style:= StyleBoxFlat.new()
+	style.bg_color = TopHeader.BAND_COLOR
+	style.border_color = Color(0.85, 0.72, 0.35, 0.55)
+	style.border_width_bottom = 2
+	band.add_theme_stylebox_override("panel", style)
+	add_child(band)
+	move_child(band, content.get_index())
+
+
+var purse_chips: HBoxContainer
+
+func _make_purse_chips() -> HBoxContainer:
+	purse_chips = HBoxContainer.new()
+	purse_chips.name = "PurseChips"
+	purse_chips.add_theme_constant_override("separation", 12)
+	purse_chips.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	purse_chips.custom_minimum_size = Vector2(290, BAND_ITEM)
+	purse_chips.add_child(Icons.number("gold", L.t("camp.purse"), "", "", 22, 16, TopHeader.GOLD_COLOR))
+	purse_chips.add_child(Icons.number("wage", L.t("map_screen.wage"), "", "", 20, 14, Color(1.0, 0.75, 0.55)))
+	purse_chips.add_child(Icons.number("hp", L.t("header.hp_title"), "", "", 20, 14))
+	return purse_chips
+
+
+func _refresh_purse_chips() -> void:
+	if purse_chips == null or not is_instance_valid(purse_chips):
+		return
+	Ledger.set_gold(purse_chips.get_child(0))
+	var wage:= purse_chips.get_child(1) as HBoxContainer
+	(wage.get_child(1) as Label).text = L.t("header.wage", { "n": Run.wages_due() })
+	wage.visible = not Endless.active()
+	var hp:= 0
+	var hp_max:= 0
+	for merc in _crew():
+		hp += merc.hp
+		hp_max += merc.max_hp
+	(purse_chips.get_child(2).get_child(1) as Label).text = "%d / %d" % [hp, hp_max]
+
+
 func _supply_row_width() -> float:
 	var count:= Run.supplies.filter(func(id): return Supplies.SUPPLIES.has(id)).size() + (1 if Omens.shown() else 0)
 	if count <= 0:
@@ -18424,9 +18538,11 @@ func _show_pile(anchor: Control, pile: Array, title: String, note: String) -> vo
 	box.add_child(grid)
 	for instance: CardInstance in sorted:
 		var user: Merc = instance.owner
-		var shown_damage: int = _attack_damage(user, null, _card_base_damage(instance.data, user), 0, 0, instance.data) \
-		if user != null and instance.data.damage > 0 else -1
+		var shown_damage: int = _face_damage(instance.data, user, false, 0) if user != null and instance.data.damage > 0 else -1
+		if shown_damage >= 0 and instance.data.cond_percent > 0:
+			CardData.plain_damage = _face_damage(instance.data, user, true, 0)
 		var pile_small:= CardView.make_small(instance.data, user.card_tier() if user != null else 0, PILE_RATIO, shown_damage)
+		CardData.plain_damage = -1
 		CardView.add_crown_mark(pile_small, user, instance.data)
 		grid.add_child(pile_small)
 	add_child(pile_popup)
@@ -18459,35 +18575,71 @@ func pile_cards(pile: Array) -> Array:
 
 
 
+# 今この傭兵が使った時に、敵の並びのどこを狙えるか（装備・特性・背後などで伸びた分も入れる）
+func _card_spots(card: CardData, user: Merc) -> Array:
+	if user == null or not card.needs_target():
+		return []
+	var lit: Array = Reach.first(Reach.SPOTS if card.any_target or (card.damage > 0 and user.weapon_stat("any_reach") > 0) else _card_reach(card, user))
+	var living:= _living_enemies()
+	for enemy in _card_pool_raw(card, user):
+		var at:= living.find(enemy)
+		if at >= 0 and at < Reach.SPOTS:
+			lit[at] = true
+	return lit
+
+
+# この傭兵がいちばん後ろへ動けば、先頭から何番目まで届くか（並び順で変わらない物は 0）
+func _card_far(card: CardData, user: Merc) -> int:
+	if user == null or not card.needs_target() or card.any_target or not (user.line() == ROGUE_LINE or card.cond == "behind"):
+		return 0
+	return mini(_living_mercs().size() + user.perk_stat("behind_shift"), Reach.SPOTS)
+
+
+enum { FACE_OFF, FACE_SHOWN, FACE_PLAIN }
+var face_count: int = FACE_OFF
+
+
+# カードの面に出すダメージ。plain＝そのカードの条件が効いていない時の数
+func _face_damage(card: CardData, user: Merc, plain: bool = false, vulnerable: int = -1) -> int:
+	face_count = FACE_PLAIN if plain else FACE_SHOWN
+	var amount:= _attack_damage(user, null, _card_base_damage(card, user), vulnerable, 0, card)
+	face_count = FACE_OFF
+	return amount
+
+
 func _make_card_face(card: CardData, user: Merc, owner_name: String, shown_cost: int = -1) -> Button:
 	var shown_damage:= -1
 	var shown_block:= Callable()
 	if user != null:
 
-		shown_damage = _attack_damage(user, null, _card_base_damage(card, user), -1, 0, card)
+		shown_damage = _face_damage(card, user)
+		if card.cond_percent > 0:
+			CardData.plain_damage = _face_damage(card, user, true)
 		shown_block = func(base: int) -> int: return _block_amount(user, user.card_value(card, base), card)
 
+	Reach.now = _card_spots(card, user)
+	Reach.now_far = _card_far(card, user)
 	var button:= CardView.make(card, user.card_tier() if user != null else 0, owner_name, shown_damage, shown_block, shown_cost)
 
 	CardView.add_crown_mark(button, user, card)
 
 	var detail: Dictionary = button.get_meta("detail")
 	detail["user"] = user
+	detail["spots"] = Reach.now
+	detail["spots_far"] = Reach.now_far
+	Reach.now = []
+	CardData.plain_damage = -1
 
 
-	button.mouse_entered.connect(_hover_card_detail.bind(button, card, user, owner_name != ""))
+	button.mouse_entered.connect(_hover_card)
 	button.mouse_exited.connect(_hide_tooltip)
 	return button
 
 
 
-func _hover_card_detail(button: Control, card: CardData, user: Merc, by_hand: bool) -> void:
-	if picking_now() or Settings.tip_mode == UI.TIP_RIGHT_ONLY:
-		return
-	if Settings.tip_mode == UI.TIP_NOW:
-		_show_card_detail(button, card, user, by_hand)
-	else:
-		tip_pending = [_show_card_detail.bind(button, card, user, by_hand), button]
+# 札に乗せただけでは、説明も虫眼鏡も出さない（前の物の説明だけ消す）。数字の内訳は、右クリックの説明の窓にある
+func _hover_card() -> void:
+	_hide_tooltip()
 
 
 
@@ -18513,7 +18665,7 @@ func _hand_key(instance: CardInstance, index: int) -> String:
 	var block:= -1
 	var lines:= PackedStringArray()
 	if user != null:
-		damage = _attack_damage(user, null, _card_base_damage(card, user), -1, 0, card)
+		damage = _face_damage(card, user)
 		var shown_block:= func(base: int) -> int: return _block_amount(user, user.card_value(card, base), card)
 		if CardView.block_of(card) > 0:
 			block = shown_block.call(CardView.block_of(card))
@@ -18527,7 +18679,7 @@ func _hand_key(instance: CardInstance, index: int) -> String:
 	var selected: bool = index == selected_card or (touch_pick != null and instance == touch_pick)
 	return str([instance.get_instance_id(), index, card.get_instance_id(), card.shown_name(), card.cost, card.damage, card.hits, card.block,
 		card.fitting, card.fitting2, card.stolen_mark, card.lasting, card.unplayable, card.cost_x, card.technique, card.face_image,
-		card.status_parts(tier), card.keyword_parts(), lines, tier, user.get_instance_id() if user != null else 0, user.display_name if user != null else "",
+		_card_spots(card, user), _card_far(card, user), card.status_parts(tier), card.keyword_parts(), lines, tier, user.get_instance_id() if user != null else 0, user.display_name if user != null else "",
 		user != null and user.crown_card(card), cost, damage, block, disabled, reason, partial, ready, held, instance == baton_card, stagger,
 		discard_pending > 0 and not battle_over, selected, Settings.card_term_notes, CardView.motion_on(), CardView.link_terms, L.lang, Remake.pass_missing(card)])
 
@@ -18536,6 +18688,8 @@ func _make_card_button(instance: CardInstance, index: int) -> Button:
 	var card:= instance.data
 	var user:= instance.owner
 	var button:= _make_card_face(card, user, user.display_name if user != null else "", card_cost(instance))
+	button.set_meta("instance", instance.get_instance_id())
+	_dress_hand_card(button, user)
 	button.disabled = card.unplayable or card_cost(instance) > energy or battle_over or card_block_reason(card, user) != ""
 
 
@@ -18703,9 +18857,146 @@ func _add_discard_marks(button: Button) -> void:
 
 
 
+# 乗せた札は、少し行き過ぎてから止まる動きで持ち上がり、影が付き、両隣がよける。離すと、すっと戻る
+const ZOOM_IN_TIME:= 0.2
+const ZOOM_OUT_TIME:= 0.13
+const HAND_SPREAD:= 20.0
+
+
 func _zoom_card(button: Button, zoomed: bool) -> void:
-	button.scale = Vector2.ONE * (CARD_HOVER_SCALE if zoomed else 1.0)
-	button.z_index = 5 if zoomed else 0
+	if bool(button.get_meta("zoomed", false)) == zoomed:
+		return
+	button.set_meta("zoomed", zoomed)
+	for quiet in button.get_meta("quiet_words", []):
+		if is_instance_valid(quiet):
+			quiet.visible = zoomed
+	_fit_owner(button)
+	var old = button.get_meta("zoom_tween") if button.has_meta("zoom_tween") else null
+	if old is Tween and old.is_valid():
+		old.kill()
+	button.z_index = 5 if zoomed else 3
+	var shade: Control = button.get_node_or_null("LiftShade")
+	var goal: Vector2 = Vector2.ONE * (CARD_HOVER_SCALE if zoomed else 1.0)
+	_spread_hand()
+	if not Effects.enabled or Settings.very_fast:
+		button.scale = goal
+		if shade != null:
+			shade.modulate.a = 1.0 if zoomed else 0.0
+		button.z_index = 5 if zoomed else 0
+		return
+	var seconds: float = ZOOM_IN_TIME if zoomed else ZOOM_OUT_TIME
+	var tween:= button.create_tween()
+	button.set_meta("zoom_tween", tween)
+	tween.tween_property(button, "scale", goal, seconds).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK if zoomed else Tween.TRANS_CUBIC)
+	if shade != null:
+		tween.parallel().tween_property(shade, "modulate:a", 1.0 if zoomed else 0.0, seconds)
+	if not zoomed:
+		tween.tween_callback(func(): button.z_index = 0)
+
+
+func _keep_lifted(button: Button, size_now: Vector2) -> void:
+	_zoom_card(button, true)
+	button.scale = size_now
+	# 作り直した札には「カーソルが離れた」が届かない事があるので、離れるまで位置で見る
+	while is_instance_valid(button) and button.is_inside_tree() and bool(button.get_meta("zoomed", false)):
+		if not button.get_global_rect().has_point(button.get_global_mouse_position()):
+			_zoom_card(button, false)
+			return
+		await get_tree().create_timer(0.05).timeout
+
+
+# 手札の並べ直しの後に呼ばれる：元の位置を覚え、よけている分をすぐ足し直す
+func _hand_sorted() -> void:
+	for child in hand_box.get_children():
+		if child is Control:
+			child.set_meta("home_x", child.position.x)
+	for button in hand_buttons:
+		if is_instance_valid(button):
+			_fit_owner(button)
+	_spread_hand(true)
+
+
+func _spread_hand(at_once: bool = false) -> void:
+	var held:= -1
+	for i in hand_buttons.size():
+		if is_instance_valid(hand_buttons[i]) and bool(hand_buttons[i].get_meta("zoomed", false)):
+			held = i
+	for i in hand_buttons.size():
+		var button = hand_buttons[i]
+		if not is_instance_valid(button) or button.is_queued_for_deletion() or not button.has_meta("home_x"):
+			continue
+		var goal: float = float(button.get_meta("home_x")) + (0.0 if held < 0 or i == held else HAND_SPREAD / float(i - held))
+		var old = button.get_meta("spread_tween") if button.has_meta("spread_tween") else null
+		if old is Tween and old.is_valid():
+			old.kill()
+		if absf(button.position.x - goal) < 0.5:
+			continue
+		if at_once or not Effects.enabled or Settings.very_fast:
+			button.position.x = goal
+			continue
+		var tween: Tween = button.create_tween()
+		button.set_meta("spread_tween", tween)
+		tween.tween_property(button, "position:x", goal, ZOOM_IN_TIME).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+
+
+# 手札の札に、持ち主の顔・持ち上げた時の影を付け、射程の言葉は乗せた時だけにする
+func _dress_hand_card(button: Button, user: Merc) -> void:
+	var shade:= Panel.new()
+	shade.name = "LiftShade"
+	shade.show_behind_parent = true
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shade.size = CARD_SIZE
+	shade.modulate.a = 0.0
+	var style:= StyleBoxFlat.new()
+	style.bg_color = Color(0, 0, 0, 0.5)
+	style.set_corner_radius_all(8)
+	style.shadow_color = Color(0, 0, 0, 0.55)
+	style.shadow_size = 16
+	style.shadow_offset = Vector2(0, 5)
+	shade.add_theme_stylebox_override("panel", style)
+	button.add_child(shade)
+	if not Settings.touch_mode():
+		var quiet: Array = button.find_children("QuietWord*", "", true, false)
+		for word in quiet:
+			word.visible = false
+		button.set_meta("quiet_words", quiet)
+	var owner_label: Label = button.get_node_or_null("OwnerName")
+	if user == null or owner_label == null:
+		return
+	var face:= UI2.merc_face(user, OWNER_FACE)
+	face.name = "OwnerFace"
+	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	face.position = Vector2(CardView.OWNER_LEFT - 1, 2)
+	button.add_child(face)
+	UI.fit_text(owner_label, 13, 8)
+	_fit_owner(button)
+
+
+# 札が重なる時は、隣の札に隠れない幅に名前を収める。重なりが大きい時は、顔を数字の下へ移して名前の幅を空ける
+func _fit_owner(button: Button) -> void:
+	var owner_label: Label = button.get_node_or_null("OwnerName")
+	var face: Control = button.get_node_or_null("OwnerFace")
+	if owner_label == null or face == null:
+		return
+	var last: bool = not hand_buttons.is_empty() and button == hand_buttons.back() and hand_buttons.size() == hand.size()
+	var shown: float = CARD_SIZE.x + (0.0 if last or bool(button.get_meta("zoomed", false)) else minf(hand_gap, 0.0))
+	var tight: bool = hand_gap < -28.0
+	face.position = Vector2(9, 44) if tight else Vector2(CardView.OWNER_LEFT - 1, 2)
+	owner_label.position.x = CardView.OWNER_LEFT + (0.0 if tight else OWNER_FACE + 2.0)
+	var name_room: float = shown - owner_label.position.x - 3.0
+	# 名前は途中で切らない：入らなければ字を小さくする
+	if not owner_label.has_meta("owner_size"):
+		owner_label.set_meta("owner_size", owner_label.get_theme_font_size("font_size"))
+	var name_size: int = owner_label.get_meta("owner_size")
+	while name_size > 9 and owner_label.get_theme_font("font").get_string_size(owner_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, name_size).x > name_room:
+		name_size -= 1
+	owner_label.add_theme_font_size_override("font_size", name_size)
+	owner_label.size.x = name_room
+	CardView.fit_body(button, shown)
+
+
+const OWNER_FACE:= 26.0
+var hand_gap:= 0.0
 
 
 
@@ -18820,8 +19111,15 @@ func _make_swap_button(index: int) -> Button:
 	line.add_child(word)
 	if button.disabled:
 		face.modulate = Color(1, 1, 1, 0.45)
-	button.mouse_entered.connect(func(): face_style.border_color = Color(1.0, 0.85, 0.45))
-	button.mouse_exited.connect(func(): face_style.border_color = Color(0.55, 0.62, 0.75))
+	# 入れ替えの札は、ふだんは控えめに。乗せた時だけはっきり出す
+	var quiet: float = 0.4 if one_bar() and not Settings.touch_mode() else 1.0
+	face.modulate.a *= quiet
+	button.mouse_entered.connect(func():
+		face_style.border_color = Color(1.0, 0.85, 0.45)
+		face.modulate.a = 1.0)
+	button.mouse_exited.connect(func():
+		face_style.border_color = Color(0.55, 0.62, 0.75)
+		face.modulate.a = quiet if not button.disabled else minf(quiet, 0.45))
 	button.pressed.connect(_act.bind("swap_mercs", [index]))
 	var swap_tip:= L.t("battle.ui.swap_tip", { "cost": cost })
 
@@ -18861,10 +19159,7 @@ func _show_tooltip(target: Control, text: String, below: bool = false) -> void:
 			return
 		name_only = true
 		text = text.get_slice("\n", 0)
-	if Settings.tip_mode == UI.TIP_NOW:
-		_show_tooltip_now(target, text, below, name_only)
-	else:
-		tip_pending = [_show_tooltip_now.bind(target, text, below, name_only), target]
+	tip_pending = [_show_tooltip_now.bind(target, text, below, name_only), target]
 
 
 
@@ -18999,7 +19294,10 @@ func card_breakdown(card: CardData, user: Merc, target: Enemy = null) -> Diction
 	card = x_preview(card, user)
 	if card.damage > 0 and (not x_card or card.hits > 0):
 		var steps:= []
+		# 狙う敵が無い時は、面に出ている数の内訳にする
+		face_count = FACE_SHOWN if target == null else FACE_OFF
 		var total:= _attack_damage(user, target, _card_base_damage(card, user), -1, 0, card, steps)
+		face_count = FACE_OFF
 
 		if splitter_gain(user) > 0.0:
 			steps.append({ "label": L.t("battle.calc.splitter"), "factor": 1.0 + SPLITTER_GAIN, "active": target == null or not _path_bare(target), "note": L.t("battle.calc.splitter_note"), "icon": "" })
@@ -19316,7 +19614,8 @@ func _process(_delta: float) -> void:
 		if detail_panel.visible and not _source_under(detail_source, mouse):
 			detail_panel.hide()
 
-	if not tip_pending.is_empty() and (Settings.tip_mode == UI.TIP_NOW or UI.cursor_rested()):
+	# 下線のある言葉は乗せた瞬間に、ほかはその物の上に少しいてから出す。固定した説明が開いている間は待つ
+	if not tip_pending.is_empty() and not UI.tips_locked and (UI.cursor_rested(tip_pending[1]) or (UI.tip_underlined(tip_pending[1]) and not Settings.touch_mode())):
 		var shown: Callable = tip_pending[0]
 		var target = tip_pending[1]
 		tip_pending = []
@@ -19401,6 +19700,12 @@ func _draw_target_lines() -> void:
 			to_rect = front_layer.get_global_rect()
 		var start:= Vector2(from_rect.get_center().x, from_rect.position.y + 2)
 		var end:= Vector2(to_rect.get_center().x + [0, -20, 20][count % 3], to_rect.position.y - 4)
+		if one_bar() and enemy_view.intent_box != null and enemy_view.intent_box.get_child_count() > 0:
+			# 予測の印が2段の時は、枠の上へはみ出すので、印の上端に着ける
+			if not to_fence and merc_view.forecast_tag.is_visible_in_tree():
+				end.y = minf(end.y, merc_view.forecast_tag.get_global_rect().position.y - 4.0)
+			_draw_threat(enemy_view, end, i, color, strong)
+			continue
 
 
 		var top:= minf(start.y, end.y) - 50 - i * (16 if enemies.size() <= 3 else 9)
@@ -19417,6 +19722,26 @@ func _draw_target_lines() -> void:
 			[end + direction * 6, end - direction * 12 + side, end - direction * 12 - side], color)
 	_draw_egg_lines()
 
+
+
+# 遠征の戦闘の、狙いの線。剣の印のすぐ上から出て、上の帯と頭上の印の間を、丸い弧で通る。
+# 近い敵ほど低い弧なので、同じ傭兵を狙う線は入れ子になる。ふだんは細く薄く、乗せた時だけ濃くする
+func _draw_threat(enemy_view: CombatantView, end: Vector2, lane: int, color: Color, strong: bool) -> void:
+	var box:= enemy_view.intent_box.get_global_rect()
+	var start:= Vector2(box.get_center().x, box.position.y - 3.0)
+	var ceiling: float = BAND_H + UI.safe_margins(get_viewport()).position.y + 38.0
+	var low:= minf(start.y, end.y)
+	var rise:= maxf(low - ceiling, 8.0) * lerpf(0.55, 1.0, lane / maxf(enemies.size() - 1, 1.0))
+	# 弧の頂点は、引く点の高さの 3/4 まで上がる
+	var top:= low - rise * 4.0 / 3.0
+	var points: PackedVector2Array = []
+	for step in 49:
+		points.append(start.bezier_interpolate(Vector2(start.x, top), Vector2(end.x, top), end, step / 48.0))
+	color.a = 1.0 if strong else 0.5
+	target_lines.draw_polyline(points, color, 4.0 if strong else 2.0, true)
+	# 矢じりは、ふだんも濃くして、だれが狙われているかを先に見せる
+	color.a = 1.0
+	target_lines.draw_colored_polygon([end + Vector2(0, 3), end + Vector2(-7, -8), end + Vector2(7, -8)], color)
 
 
 func _draw_egg_lines() -> void:
@@ -19840,6 +20165,7 @@ func _refresh_ui() -> void:
 		tip_pending = []
 
 	_refresh_pouch()
+	_refresh_purse_chips()
 
 	if watch_mark != null:
 		watch_mark.visible = watch_active()
@@ -19955,6 +20281,7 @@ func _refresh_ui() -> void:
 
 
 		enemy_views[i].moved_mark = MOVED_HIT_BONUS if enemies[i] in moved_enemies and not enemies[i].is_dead() else 0
+		enemy_views[i].out_of_reach = not reachable.is_empty() and enemies[i] not in reachable
 		enemy_views[i].behind_mark = picking != null and enemies[i] in reachable and _behind_marks(picking, hand[selected_card].owner, enemies[i])
 		# 賭け試合・友人戦：誰が使う札かは伏せる（予告の数字はその者の上に出さず、札の列と、札から狙いへの線で見せる）
 		var shown_parts: Array = [] if ghost_owner_hidden() and _ghost_foe(enemies[i]) else _enemy_intent_parts(enemies[i])
@@ -20019,6 +20346,10 @@ func _refresh_ui() -> void:
 			var old_button = hand_buttons[j]
 			if is_instance_valid(old_button) and not (old_button as Node).is_queued_for_deletion() and (old_button as Node).get_parent() == hand_box:
 				reusable[hand_button_keys[j]] = old_button
+	var lifted_at:= {}
+	for old_one in hand_buttons:
+		if is_instance_valid(old_one) and bool(old_one.get_meta("zoomed", false)):
+			lifted_at[old_one.get_meta("instance", 0)] = old_one.scale
 	var kept_buttons:= {}
 	var new_keys: Array = []
 	for i in hand.size():
@@ -20048,6 +20379,7 @@ func _refresh_ui() -> void:
 	if hand.size() > 1 and hand.size() * CARD_SIZE.x + (hand.size() - 1) * 10 > hand_room:
 		gap = floori((hand_room - hand.size() * CARD_SIZE.x) / (hand.size() - 1))
 	hand_box.add_theme_constant_override("separation", gap)
+	hand_gap = gap
 	var hovered_kept:= -1
 	for i in hand.size():
 		if kept_buttons.has(i):
@@ -20063,6 +20395,9 @@ func _refresh_ui() -> void:
 		else:
 			hand_buttons.append(_make_card_button(hand[i], i))
 			hand_box.add_child(hand_buttons[i])
+			# 押した札は作り直されるので、持ち上がったままの形を引き継ぐ（縮んで、また大きくなるのを防ぐ）
+			if lifted_at.has(hand[i].get_instance_id()):
+				_keep_lifted(hand_buttons[i], lifted_at[hand[i].get_instance_id()])
 			hand_box.move_child(hand_buttons[i], i)
 
 	if drew_count > 0:
@@ -20073,7 +20408,6 @@ func _refresh_ui() -> void:
 
 	if hovered_kept >= 0:
 		hovered_card = hovered_kept
-		_hover_card_detail(hand_buttons[hovered_kept], hand[hovered_kept].data, hand[hovered_kept].owner, true)
 	_refresh_forecasts()
 
 	Guide.watch_battle(self)
@@ -23503,7 +23837,8 @@ func behind_on(merc: Combatant, target: Combatant) -> bool:
 	if merc == null:
 		return false
 	if not (target is Enemy):
-		return is_behind(merc)
+		# 面の数は、狙う敵が決まる前の数。背後が効くかは敵で変わるので、どの敵にも効く時だけ入れる
+		return is_behind(merc) if face_count == FACE_OFF else _behind_forced(merc)
 	if target in remake_held or _behind_forced(merc):
 		return true
 
@@ -26166,7 +26501,7 @@ func path_move_now_line(card: CardData, user: Merc) -> String:
 		return ""
 	var line: String = L.t("pr.ui.now_head") + "".join(parts)
 	if card.damage > 0:
-		line += L.t("pr.ui.now_damage", { "n": _attack_damage(user, null, _card_base_damage(card, user), -1, 0, card) })
+		line += L.t("pr.ui.now_damage", { "n": _face_damage(card, user) })
 	return line
 
 
@@ -28167,6 +28502,11 @@ func _make_pouch_column() -> PanelContainer:
 	frame.content_margin_right = 6
 	frame.content_margin_top = 0
 	frame.content_margin_bottom = 0
+	if one_bar():
+		# 帯の中では、枠を重ねない（空の枠だけで道具袋と分かる）
+		frame.draw_center = false
+		frame.set_border_width_all(0)
+		pouch_column.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	pouch_column.add_theme_stylebox_override("panel", frame)
 	var line:= HBoxContainer.new()
 	line.add_theme_constant_override("separation", 4)
@@ -28179,10 +28519,13 @@ func _make_pouch_column() -> PanelContainer:
 	line.add_child(title)
 	pouch_buttons = []
 
-	var slot_side: float = UI.PRESS_MIN
+	# 遠征の戦闘の帯では、場所の字が真ん中に近づくよう小さくする（指の操作と闘技場は元の大きさ）
+	var slot_side: float = BAND_ITEM if one_bar() and not Settings.touch_mode() else float(UI.PRESS_MIN)
 	for i in Pouch.limit():
 		var button:= Button.new()
 		button.name = "PouchSlot%d" % i
+		if slot_side < UI.PRESS_MIN:
+			button.set_meta(UI.SMALL_OK, "上の帯の中（押す所は帯の高さ）")
 		button.custom_minimum_size = Vector2(slot_side, slot_side)
 		button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		button.focus_mode = Control.FOCUS_NONE

@@ -1936,7 +1936,7 @@ static func dazes_in(pattern: Array) -> bool:
 static func describe_action(
 		action: Dictionary, damage: int = -1, reach: int = 1, target_name: String = "") -> PackedStringArray:
 	var lines: PackedStringArray = []
-	var reach_note:= L.t("enemy.act.reach_note", { "reach": Reach.label(reach) }) if Reach.label(reach) != "" else ""
+	var reach_note:= L.t("enemy.act.reach_note", { "reach": Reach.label(reach, true) }) if reach > 1 else ""
 	if action.get("flee", false):
 		lines.append(L.t("enemy.act.flee"))
 

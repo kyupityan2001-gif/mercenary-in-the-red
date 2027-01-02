@@ -158,6 +158,16 @@ static func open(camp: Control, town: Dictionary, index: int) -> void:
 	buttons.add_child(back)
 	buttons.reset_size()
 	buttons.position = Vector2(view.x - buttons.size.x - 60, view.y - 80)
+	# 受けられない理由は、ボタンの左に文字で出す（ボタンの説明だけでは気付けない）
+	if reason != "" and not poster.get("taken", false):
+		var why:= OptionsScreen._text(L.t("camp.quests.cant", { "reason": reason }), 18, Color(1.0, 0.68, 0.55))
+		why.name = "PosterWhy"
+		why.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		why.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		why.position = Vector2(60, view.y - 72)
+		why.size = Vector2(buttons.position.x - 60 - 24, 48)
+		layer.add_child(why)
 	layer.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 			layer.queue_free())

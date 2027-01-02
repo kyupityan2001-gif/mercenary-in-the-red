@@ -649,6 +649,7 @@ func _turn_page() -> void:
 		var rich:= IconText.label(result_label.text, 17, PAPER_INK, 460)
 		rich.text = _result_bbcode(result_label.text, 17)
 		rich.name = "ResultRich"
+		rich.tooltip_text = ""   # 説明は、文の中の下線の名前に乗せた時だけ
 		rich.add_theme_constant_override("line_separation", 6)
 		main_box.add_child(rich)
 		main_box.move_child(rich, result_label.get_index())

@@ -110,10 +110,10 @@ status.berserk.name,"狂化","Berserk"
 status.berserk.text,"攻撃が増え、悪い状態を防ぐ。\n数字は残りのターン数。そのあいだブロックを得られない。切れた次のターンは【気絶】する。","Turns left. Immune to bad statuses and your attacks hit harder, but you can't gain Block.\nThe turn after it ends, you're Stunned (can't play your cards)."
 status.short.berserk,"狂化: 攻撃が増え、守れない","Berserk: hit harder, no Block"
 # カードの決まりの文
-pr.line.bare_hits,"守りなしなら{n}回","If unguarded: {n} hits"
-pr.line.bare_damage,"守りなしなら＋{n}","If unguarded: +{n}"
-pr.line.bare_damage_each,"守りなしなら1発ごとに＋{n}","If unguarded: +{n} per hit"
-pr.line.bare_bleed,"守りなしなら、出血を＋{n}","If unguarded: Bleed +{n}"
+pr.line.bare_hits,【守りなし】なら{n}回,If [Unguarded]: {n} hits
+pr.line.bare_damage,【守りなし】なら＋{n},If [Unguarded]: +{n}
+pr.line.bare_damage_each,【守りなし】なら1発ごとに＋{n},If [Unguarded]: +{n} per hit
+pr.line.bare_bleed,【守りなし】なら、出血＋{n},If [Unguarded]: Bleed +{n}
 pr.line.parry_strike,"自分に受け流しがあれば、その数を足して2回攻撃","With Parry: add it, hit twice"
 pr.line.parry_keep,"このターン、受け流しは働いても消えない","This turn, Parry doesn't wear off"
 pr.line.kill_heal,"この攻撃で倒したら、自分のHPを{n}回復","On kill: heal {n} HP"
@@ -130,9 +130,9 @@ pr.line.proxy_vow,"隣の味方が攻撃されるたび、自分にブロック�
 pr.line.knock_hit,"味方の攻撃が昏倒の付いた敵に当たるたび、昏倒を{n}付与（1ターンに{max}回まで）","Ally attack hits a Groggy foe: Groggy {n} ({max}/turn)"
 pr.line.turn_block_self,"ターンの始めに、自分に{n}ブロック","At turn start: gain {n} Block"
 pr.line.armor_strike,"自分の装甲とブロックの合計と同じダメージ（最大{n}。装甲とブロックは減らない）","Damage = your Armor + Block (max {n}, not spent)"
-pr.line.execute_bare,"守りなしで、HPが{n}以下の敵なら、そのまま倒す","Unguarded and ≤{n}% HP: finish"
+pr.line.execute_bare,【守りなし】で、HPが{n}以下の敵なら、そのまま倒す,[Unguarded] and ≤{n}% HP: finish
 pr.line.share_half,"自分のブロックの半分を、選んだ味方に渡す","Give half your Block to the chosen ally"
-pr.x.bonus_breaks,"Xが{at}以上なら【盾砕き】【鎧砕き】","If X is {at}+: Shield Break and Armor Break"
+pr.x.bonus_breaks,Xが{at}以上なら【盾砕き】、【鎧砕き】,"If X is {at}+: [Shield Break], [Armor Break]"
 # 内訳・記録
 pr.calc.bare,"{card}（守りなし）","{card} (unguarded)"
 pr.calc.while_bare,"守りなしの敵に","vs unguarded"
@@ -352,7 +352,7 @@ pr.line.moved_vuln,"そのうえ脆弱も付いていれば、さらに＋{n}","
 pr.line.per_moved_foe,"【動かされた】敵1体につき＋{n}（最大＋{max}）","+{n} per moved foe (max +{max})"
 pr.line.meet_tip,"次の敵の番、自分か前の味方を攻撃してきた敵に、{n}ダメージと弱体{w}","Next enemy turn: foes attacking you or allies ahead take {n} and Weak {w}"
 pr.line.swap_pair,"相手とその後ろの敵に当て、2体を入れ替える","Hit the foe and the one behind it, then swap them"
-pr.line.ready_target,"前から見て最初の、溜めている敵か気絶している敵に当たる","Hits a foe that is winding up or Stunned"
+pr.line.ready_target,"最初の、溜めている敵か気絶している敵に当たる","Hits a foe that is winding up or Stunned"
 pr.line.front_ally_next,"前の味方の次の攻撃＋{n}","Ally ahead: next attack +{n}"
 pr.line.drawn_other_cut,"引いたカードのうち、ほかの傭兵のカード1枚のコスト−{n}（このターン）","One drawn card of another merc costs {n} less (this turn)"
 pr.line.allies_card_cut,"味方{n}人の手札のカードを1枚ずつ、コスト−{c}（このターン）","{n} allies: one card each in hand costs {c} less (this turn)"
@@ -430,24 +430,24 @@ pr.line.battle_arrows_now,"今: 【矢】{a}枚で{n}","Now: {a} Arrows, {n}"
 pr.line.focus_double,"集中の上乗せを2倍で数える","Concentration adds double"
 pr.line.focus_after,"撃ったあと、集中を{n}得る","After the shot: Concentration {n}"
 pr.line.kill_focus,"この攻撃で倒したら、集中を{n}得る","On a kill: Concentration {n}"
-pr.line.bleed_damage,"出血の付いた敵なら＋{n}","+{n} vs a Bleeding foe"
-pr.line.behind_damage,"【背後】なら＋{n}","+{n} if [Behind]"
-pr.line.behind_damage_more,"【背後】ならさらに＋{n}","+{n} more if [Behind]"
-pr.line.per_bleed,"相手の出血1につき＋{n}（【背後】なら＋{b}）。出血は減らない","+{n} per Bleed on the foe (+{b} if [Behind]). Bleed stays"
-pr.line.bleed_pierce,"出血の付いた敵なら【貫通】","[Pierce] vs a Bleeding foe"
-pr.line.behind_more_hits,"【背後】なら、さらに{n}回","{n} more hits if [Behind]"
-pr.line.behind_hit_bleed,"【背後】なら、当たるたびの出血＋{n}","If [Behind]: +{n} Bleed per hit"
+pr.line.bleed_damage,出血の付いた敵なら＋{n},+{n} vs a Bleeding foe
+pr.line.behind_damage,【背後】なら＋{n},+{n} if [Behind]
+pr.line.behind_damage_more,【背後】なら、さらに＋{n},+{n} more if [Behind]
+pr.line.per_bleed,相手の出血1につき＋{n}。【背後】なら、さらに＋{b}。出血は減らない,+{n} per Bleed on the foe. If [Behind]: +{b} more. Bleed stays
+pr.line.bleed_pierce,出血の付いた敵なら【貫通】,[Pierce] vs a Bleeding foe
+pr.line.behind_more_hits,【背後】なら＋{n}回,If [Behind]: +{n} hits
+pr.line.behind_hit_bleed,【背後】なら、当たるたびの出血＋{n},If [Behind]: +{n} Bleed per hit
 pr.line.pre_back,"先に自分が{n}つ後ろへ下がる","First move back up to {n}"
 pr.line.return_edge,"次の敵の番、自分を攻撃してきた敵に、{n}ダメージと出血{b}","Next enemy turn: foes attacking you take {n} and Bleed {b}"
 pr.line.steal,"この戦闘の報酬（金）＋{n}%","Pay +{n}%"
-pr.line.steal_behind,"この戦闘の報酬（金）＋{n}%（【背後】なら＋{b}%）","Pay +{n}% (+{b}% if [Behind])"
-pr.line.steal_x,"この戦闘の報酬（金）＋（X×{n}）%（【背後】なら（X×{b}）%）","Pay +X×{n}% (X×{b}% if [Behind])"
+pr.line.steal_behind,この戦闘の報酬（金）＋{n}%。【背後】なら、さらに＋{b}%,Pay +{n}%. If [Behind]: +{b}% more
+pr.line.steal_x,この戦闘の報酬（金）＋（X×{n}）%。【背後】なら、さらに＋（X×{b}）%,Pay +X×{n}%. If [Behind]: +X×{b}% more
 pr.line.steal_block_cap,"相手のブロックを{n}まで奪い、自分のブロックにする","Steal up to {n} of the foe's Block"
 pr.line.sly_damage,"このカードが捨てられたら、先頭の敵に{n}ダメージ、この戦闘の報酬＋{p}%","[Discarded]: {n} to the front foe, Pay +{p}%"
 pr.line.sly_steal,"このカードが捨てられたら、この戦闘の報酬＋{p}%","[Discarded]: Pay +{p}%"
 pr.line.sly_block,"このカードが捨てられたら、自分に{n}ブロック","[Discarded]: gain {n} Block"
 pr.line.clues,"宝の手がかり＋{n}","Treasure Clue +{n}"
-pr.line.clues_behind,"宝の手がかり＋{n}（【背後】なら＋{b}）","Treasure Clue +{n} (+{b} if [Behind])"
+pr.line.clues_behind,宝の手がかり＋{n}。【背後】なら、さらに＋{b},Treasure Clue +{n}. If [Behind]: +{b} more
 pr.line.kill_clues,"この攻撃で倒したら、宝の手がかり＋{n}","On a kill: Treasure Clue +{n}"
 pr.line.clue_full,"この戦闘ではもう溜まらない","No more Clues this battle"
 pr.line.steal_buffs,"相手の良い状態を{n}つ奪い、自分に付ける","Steal {n} buff(s) from a foe"
@@ -458,7 +458,7 @@ pr.line.end_volley,"ターンの終わりに敵全員に{n}ダメージ。手札
 pr.line.idle_focus,"この傭兵が攻撃しなかったターンの終わりに、集中を{n}得る","Turn end without attacking: Concentration {n}"
 pr.line.focus_keep,"集中は、攻撃で使ったあとも半分残る","Concentration keeps half after use"
 pr.line.kill_focus_lasting,"味方が敵を倒すたび、集中を{n}得る","Whenever an ally kills: Concentration {n}"
-pr.line.behind_first,"【背後】のとき、攻撃の最初の1発＋{n}","If [Behind]: first hit of your attacks +{n}"
+pr.line.behind_first,【背後】なら、攻撃の最初の1発＋{n},If [Behind]: first hit of your attacks +{n}
 pr.line.hit_bleed,"攻撃が当たるたび、出血を{n}付与（1ターンに{max}回まで）","Your hits add Bleed {n} ({max} per turn)"
 pr.line.sly_ping,"カードの働きで手札を捨てるたび、先頭の敵に{n}ダメージ、この戦闘の報酬＋{p}%","Whenever a card is discarded: {n} to the front foe, Pay +{p}%"
 pr.line.kill_steal,"味方が敵を倒すたび、報酬＋{n}%","Whenever an ally kills: Pay +{n}%"
@@ -513,7 +513,7 @@ pr.line.turn_block_strike,"好きな敵1体に、このターン自分が得た�
 pr.line.barrel_armor_break,"爆ぜたとき、その敵への分は【鎧砕き】","The keg's hit on that foe has [Armor Break]"
 pr.line.barrel_grow,"爆ぜるまで、ターンの始めごとに＋{n}","Keg +{n} at the start of each turn"
 pr.line.barrel_boost_all,"置いた火薬樽のダメージを全部＋{n}","All placed kegs +{n}"
-pr.line.ignite,"火薬樽の付いた敵なら、その樽のダメージを＋{n}して爆ぜさせる","If it has a keg: keg +{n} and it blows"
+pr.line.ignite,火薬樽の付いた敵なら、その樽のダメージを＋{n}して爆ぜさせる,If it has a keg: keg +{n} and it blows
 pr.line.barrel_random,"ランダムな敵{c}体に火薬樽（{n}）を付ける（どの敵でも）","Kegs ({n}) on {c} random foes, any range"
 pr.line.chain_new_kegs,"選んだ敵の火薬樽を爆ぜさせ、両隣の敵に新しい火薬樽（{n}）を付ける","Blow its keg; new kegs ({n}) beside it"
 pr.line.side,"両隣の敵に{n}ダメージ","{n} to each neighbor"
@@ -521,7 +521,7 @@ pr.line.side_x,"両隣の敵にも（{n}×X）ダメージ","{n}xX to each neigh
 pr.line.keg_double,"火薬樽の付いた敵には2倍","Double on foes with a keg"
 pr.line.self_blast,"自分も{n}ダメージを受ける","You take {n} damage too"
 # 2026-10-28（「追い立て」の直し）: 札の面に入りきらないときの短い言い方（CardData.face_shorts）
-pr.line.powder_short,"（守りに1.5倍）","Powder"
+pr.line.powder_short,【鎧砕き】,"Powder"
 pr.line.ignite_short,"樽なら＋{n}して爆ぜる","Keg: +{n}, blows"
 pr.line.side_short,"両隣に{n}","{n} beside"
 pr.line.self_blast_short,"自分に{n}","Self {n}"
@@ -591,8 +591,8 @@ card.lc_brace_back.name,"下がって構える","Fall Back and Brace"
 card.lc_three_steps.name,"三歩の突撃","Three-Stride Charge"
 card.lc_step_thrust.name,"踏み込み突き","Lunging Thrust"
 card.lc_shoot_back.name,"退き撃ち","Parting Strike"
-pr.line.behind_poison,"【背後】なら毒＋{n}","[Behind]: Poison +{n}"
-pr.line.behind_cap,"【背後】なら最大{n}","[Behind]: max {n}"
+pr.line.behind_poison,【背後】なら、毒＋{n},[Behind]: Poison +{n}
+pr.line.behind_cap,【背後】なら最大{n},[Behind]: max {n}
 technique.rg_shadow_hide.name,"影隠れ","Shadow Veil"
 technique.rg_shadow_hide.summary,"回避 2 を得て隠れ、引く","Gain Dodge 2, Hide, and draw"
 technique.rg_shadow_hide.flavor,"いた場所には、もう影しか残っていない。","Where he stood, only a shadow is left."
@@ -603,7 +603,7 @@ card.rgd_creep.name,"忍び寄る","Creep Up"
 card.rgd_blend.name,"闇にまぎれる","Blend into Dark"
 card.rgd_one_stab.name,"一刺しで仕留める","One Clean Stab"
 card.rgdr_shadow_lord.name,"影の主","Lord of Shadows"
-pr.line.behind_times,"【背後】なら{n}倍（ほかの倍と重なると、増える分を足し合わせる）","{n}x from [Behind] too (stacks by adding)"
+pr.line.behind_times,【背後】なら{n}倍（ほかの倍と重なると、増える分を足し合わせる）,{n}x from [Behind] too (stacks by adding)
 pr.line.kill_hide,"この攻撃で倒したら、自分が隠れる","On a kill: you Hide"
 pr.line.kill_hide_lasting,"この傭兵が敵を倒すたび、隠れて回避を{n}得る","Whenever this merc kills: Hide and Dodge {n}"
 pr.line.moved_vuln_short,"脆弱なら更に＋{n}","+{n} if [Vulnerable]"

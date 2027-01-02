@@ -5,7 +5,7 @@ remake.cond.self_behind,다음 자신의 공격은 【배후】
 remake.cond.poison_double,그 적의 독을 2배
 remake.cond.reset_plus,"대신 손패를 전부 버리고, 버린 수＋{n}장 뽑는다"
 remake.cond.scatter,적 전원을 무작위로 1칸씩 움직인다
-remake.x.all_at,X가 {at} 이상이면 적 전원에게
+remake.x.all_at,X가 {at} 이상이면 적 전원에게 맞는다
 remake.line.self_behind,다음 자신의 공격은 【배후】 취급
 remake.line.poison_add_cap,독 몫은 최대 {n}
 remake.line.halve_poison,그 뒤 독은 절반이 된다

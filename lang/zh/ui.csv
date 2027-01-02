@@ -86,10 +86,10 @@ ui.options.erase_confirm2,勋章、图鉴、名声、过去的挑战将全部消
 ui.options.erased,已清除记录（保留了一份清除前的备份）
 ui.options.close,关闭
 ui.options.tip_mode,说明的显示方式
-ui.options.tip_mode.wait,稍等后显示
-ui.options.tip_mode.now,立即显示
+ui.options.tip_mode.wait,持续悬停时固定
+ui.options.tip_mode.now,不固定
 ui.options.tip_mode.right,仅右键时
-ui.options.tip_mode_tip,光标悬停时说明的显示方式。「稍等后显示」在光标稍作停留时出现。「仅右键时」只显示右键的详细说明。
+ui.options.tip_mode_tip,光标悬停时说明的显示方式。「固定」在持续悬停后说明会留在原处，还能查看其中术语的说明。「右键」只显示右键的详细说明。
 cap.title,每人最多 {limit}张卡牌
 cap.left,（之后还有 {n}次）
 cap.note,"{called}的卡牌达到了 {count}张。选 1张丢弃（不会回来）。"

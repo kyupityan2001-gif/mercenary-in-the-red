@@ -99,10 +99,10 @@ status.short.resolve,각오: 나쁜 상태를 N회 방지
 status.berserk.name,광폭화
 status.berserk.text,공격이 늘고 나쁜 상태를 막는다.\n수치는 남은 턴 수. 그동안 방어도를 얻을 수 없다. 끝난 다음 턴에는 【기절】한다.
 status.short.berserk,"광폭화: 공격 증가, 방어 불가"
-pr.line.bare_hits,무방비면 {n}회
-pr.line.bare_damage,무방비면 ＋{n}
-pr.line.bare_damage_each,무방비면 1타마다 ＋{n}
-pr.line.bare_bleed,무방비면 출혈 ＋{n}
+pr.line.bare_hits,【무방비】라면 {n}회
+pr.line.bare_damage,【무방비】라면 ＋{n}
+pr.line.bare_damage_each,【무방비】라면 1타마다 ＋{n}
+pr.line.bare_bleed,【무방비】라면 출혈 ＋{n}
 pr.line.parry_strike,자신에게 흘려내기가 있으면 그 수치를 더해 2회 공격
 pr.line.parry_keep,"이번 턴, 흘려내기는 발동해도 사라지지 않는다"
 pr.line.kill_heal,이 공격으로 처치하면 자신의 HP {n} 회복
@@ -121,7 +121,7 @@ pr.line.turn_block_self,턴 시작 시 자신에게 방어도 {n}
 pr.line.armor_strike,자신의 장갑과 방어도의 합계와 같은 피해 (최대 {n}. 장갑과 방어도는 줄지 않는다)
 pr.line.execute_bare,무방비이고 HP가 {n} 이하인 적이면 그대로 처치
 pr.line.share_half,자신의 방어도의 절반을 선택한 아군에게 넘긴다
-pr.x.bonus_breaks,X가 {at} 이상이면 【방패 분쇄】【갑옷 분쇄】
+pr.x.bonus_breaks,"X가 {at} 이상이면 【방패 분쇄】, 【갑옷 분쇄】"
 pr.calc.bare,{card} (무방비)
 pr.calc.while_bare,무방비인 적에게
 pr.calc.parry_strike,{card} (흘려내기)
@@ -414,21 +414,21 @@ pr.line.kill_focus,이 공격으로 처치하면 집중 {n}을(를) 얻는다
 pr.line.bleed_damage,출혈이 걸린 적이면 ＋{n}
 pr.line.behind_damage,【배후】면 ＋{n}
 pr.line.behind_damage_more,【배후】면 추가로 ＋{n}
-pr.line.per_bleed,상대의 출혈 1당 ＋{n} (【배후】면 ＋{b}). 출혈은 줄지 않는다
+pr.line.per_bleed,상대의 출혈 1당 ＋{n}. 【배후】라면 추가로 ＋{b}. 출혈은 줄지 않는다
 pr.line.bleed_pierce,출혈이 걸린 적이면 【관통】
-pr.line.behind_more_hits,【배후】면 추가로 {n}회
+pr.line.behind_more_hits,【배후】라면 ＋{n}회
 pr.line.behind_hit_bleed,【배후】면 맞을 때마다 출혈 ＋{n}
 pr.line.pre_back,먼저 자신이 {n}칸 뒤로 물러난다
 pr.line.return_edge,"다음 적의 차례, 자신을 공격한 적에게 {n} 피해와 출혈 {b}"
 pr.line.steal,이 전투의 보수(골드) ＋{n}%
-pr.line.steal_behind,이 전투의 보수(골드) ＋{n}% (【배후】면 ＋{b}%)
-pr.line.steal_x,이 전투의 보수(골드) ＋(X×{n})% (【배후】면 (X×{b})%)
+pr.line.steal_behind,이 전투의 보수(골드) ＋{n}%. 【배후】라면 추가로 ＋{b}%
+pr.line.steal_x,이 전투의 보수(골드) ＋(X×{n})%. 【배후】라면 추가로 ＋(X×{b})%
 pr.line.steal_block_cap,상대의 방어도를 {n}까지 빼앗아 자신의 방어도로 한다
 pr.line.sly_damage,"이 카드가 버려지면 선두의 적에게 {n} 피해, 이 전투의 보수 ＋{p}%"
 pr.line.sly_steal,이 카드가 버려지면 이 전투의 보수 ＋{p}%
 pr.line.sly_block,이 카드가 버려지면 자신에게 방어도 {n}
 pr.line.clues,보물의 단서 ＋{n}
-pr.line.clues_behind,보물의 단서 ＋{n} (【배후】면 ＋{b})
+pr.line.clues_behind,보물의 단서 ＋{n}. 【배후】라면 추가로 ＋{b}
 pr.line.kill_clues,이 공격으로 처치하면 보물의 단서 ＋{n}
 pr.line.clue_full,이 전투에서는 더 이상 쌓이지 않는다
 pr.line.steal_buffs,상대의 좋은 상태를 {n}개 빼앗아 자신에게 건다

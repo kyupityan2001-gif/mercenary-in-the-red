@@ -19,6 +19,8 @@ func _ready() -> void:
 		AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), true)
 
 	process_priority = 100
+	tip_stack = TipStack.new()
+	add_child(tip_stack)
 
 	get_tree().node_added.connect(_on_node_added)
 
@@ -217,6 +219,10 @@ func _input(event: InputEvent) -> void:
 		UI.last_mouse_motion = Time.get_ticks_msec()
 	var tree:= get_tree()
 
+	if tip_stack.take_input(event):
+		_swallow_release = event is InputEventMouseButton
+		get_viewport().set_input_as_handled()
+		return
 	if Settings.touch_mode() and _touch_input(event):
 		return
 	if not Settings.touch_mode() and _click_input(event):
@@ -406,8 +412,11 @@ func _process(delta: float) -> void:
 		_corner_wait = 0.3
 		_place_options_corner()
 	_play_clock_tick(delta)
+	UI.set_hover(null if Settings.touch_mode() else _tip_source())
 	_reveal_tooltips()
 	_keep_tips_inside()
+	_stack_tick()
+	_cursor_tick()
 	_place_version_corner()
 	_place_dev_mark()
 	_touch_hold_tick()
@@ -427,6 +436,114 @@ func _process(delta: float) -> void:
 
 
 var _tips: Array = []
+
+
+# ---------------------------------------------------------------- 説明の固定と入れ子（scripts/tip_stack.gd）
+
+const TipStack:= preload("res://scripts/tip_stack.gd")
+var tip_stack: TipStack = null
+
+
+func _stack_tick() -> void:
+	var scene:= get_tree().current_scene
+	tip_stack.tick(_tip_root(), [scene.get_instance_id() if scene != null else 0, DetailPopup.is_open(get_tree())])
+
+
+const HelpCursor:= preload("res://scripts/help_cursor.gd")
+# 虫眼鏡が満ちた物。同じ物の上にいる間は、動かしても満ちたまま
+var _cursor_full: Control = null
+
+
+# 指（ふだん・押せる所）か、虫眼鏡か。下線の言葉はすぐ満ち、ほかはその物の上にいる時間で満ちる（動かしても戻らない）
+func _cursor_tick() -> void:
+	if Settings.touch_mode() or DisplayServer.get_name() == "headless":
+		HelpCursor.clear()
+		return
+	var inside:= tip_stack._inside(UI.mouse_at)
+	if inside >= 0:
+		if tip_stack.word_at(inside, UI.mouse_at) != "":
+			HelpCursor.show_lens(1.0)
+		else:
+			HelpCursor.show_hand(false)
+		return
+	var source:= _tip_source()
+	if source == null:
+		_cursor_full = null
+		var hovered:= get_viewport().gui_get_hovered_control()
+		if hovered is LineEdit or hovered is TextEdit:
+			HelpCursor.clear()
+		else:
+			HelpCursor.show_hand(_can_press(hovered))
+		return
+	if source != _cursor_full:
+		_cursor_full = null
+		var part: float = 1.0 if UI.tip_underlined(source) else UI.hover_part()
+		if part < 1.0:
+			HelpCursor.show_lens(part)
+			return
+		_cursor_full = source
+	HelpCursor.show_lens(1.0)
+
+
+# 押すと何かが起きる所か（使えないボタンは含めない）
+func _can_press(node: Node) -> bool:
+	while node is Control:
+		var control:= node as Control
+		if control is BaseButton:
+			return not (control as BaseButton).disabled
+		if control is Slider or control is ScrollBar or control is TabBar:
+			return true
+		if control.mouse_default_cursor_shape == Control.CURSOR_POINTING_HAND:
+			return true
+		if control.has_meta("detail") and (control.get_meta("detail") as Dictionary).get("kind", "") != "combatant":
+			return true
+		if control.mouse_filter == Control.MOUSE_FILTER_STOP or control.top_level:
+			return false
+		node = control.get_parent()
+	return false
+
+
+# カーソルの下の、説明を持つ部品。無ければ null
+func _tip_source() -> Control:
+	if UI.tips_hushed or Settings.tip_mode == UI.TIP_RIGHT_ONLY:
+		return null
+	var node: Node = get_viewport().gui_get_hovered_control()
+	# 戦闘は、待っている説明と出ている説明を自分で持っている
+	var scene:= get_tree().current_scene
+	if scene != null and "tip_pending" in scene:
+		for one in [scene.tip_pending[1] if scene.tip_pending.size() > 1 else null, scene.tip_source if scene.tooltip_panel.visible else null, scene.detail_source if scene.detail_panel.visible else null]:
+			if one is Control and is_instance_valid(one) and one.is_visible_in_tree() and one.get_global_rect().has_point(UI.mouse_at):
+				return one
+	while node is Control:
+		var control:= node as Control
+		if control.has_meta("map_tip") or control.get_tooltip(control.get_global_transform_with_canvas().affine_inverse() * UI.mouse_at) != "":
+			return control
+		if control.mouse_filter == Control.MOUSE_FILTER_STOP or control.top_level:
+			break
+		node = control.get_parent()
+	return null
+
+
+# いま出ている、いつもの説明（標準の説明か、戦闘・地図の自前の説明）。無ければ {}
+func _tip_root() -> Dictionary:
+	for node in get_tree().get_nodes_in_group(UI.CUSTOM_TIP_GROUP):
+		# 拡大したカードと、傭兵の札は対象にしない
+		if not (node is PanelContainer) or not (node as Control).is_visible_in_tree() or node.name == &"MercPickPopup":
+			continue
+		return { "key": [node.get_instance_id(), TipStack._all_text(node)], "node": node, "rect": (node as Control).get_global_rect() }
+	for entry in _tips:
+		var popup = entry["popup"]
+		if not is_instance_valid(popup) or not is_instance_valid(entry["label"]) or not is_instance_valid(entry["control"]) or not popup.visible:
+			continue
+		# 固定している間は隠れているが、同じ物に乗ったままかを知るために返す
+		if entry["shown"] or UI.tips_locked:
+			var label: Label = entry["label"]
+			var style: StyleBox = entry["style"]
+			# 窓の大きさには影の分が入っているので、文の大きさと余白から、見えている面を出す
+			return { "key": [(entry["control"] as Control).get_instance_id(), label.text], "node": label, "style": style,
+				"rect": Rect2(Vector2(popup.position) + label.position - style.get_offset(), label.size + style.get_minimum_size()) }
+	return {}
+
 
 # どの画面でも右上にオプションの歯車を出す（その画面に歯車が無いときだけ。タイトルと戦闘は自前のものがある）
 var _corner_wait:= 0.0
@@ -489,7 +606,8 @@ func _veil_tooltip(label: Label) -> void:
 	var popup:= label.get_parent() as Window
 	if popup == null:
 		return
-	var entry:= { "popup": popup, "label": label, "control": get_viewport().gui_get_hovered_control(), "ready": Settings.tip_mode == UI.TIP_NOW or _instant(get_viewport().gui_get_hovered_control()), "shown": true }
+	var control:= get_viewport().gui_get_hovered_control()
+	var entry:= { "popup": popup, "label": label, "control": control, "ready": _tip_at_once(control), "shown": true, "style": popup.get_theme_stylebox("panel") }
 	_tips.append(entry)
 	_apply_tip(entry, _tip_allowed(entry))
 
@@ -501,15 +619,20 @@ func _reveal_tooltips() -> void:
 		if not is_instance_valid(entry["popup"]) or not is_instance_valid(entry["label"]):
 			_tips.erase(entry)
 			continue
-		if not entry["ready"] and (Settings.tip_mode == UI.TIP_NOW or UI.cursor_rested()):
+		if not entry["ready"] and UI.cursor_rested():
 			entry["ready"] = true
 			if Settings.tip_mode == UI.TIP_RIGHT_ONLY and _name_only(entry):
 				_name_line_only(entry["popup"], entry["label"])
 		_apply_tip(entry, _tip_allowed(entry))
 
 
+# 乗せた瞬間に出すか。下線のある言葉だけ。ほかは、カーソルが止まるのを待つ
+func _tip_at_once(control: Variant) -> bool:
+	return Settings.tip_mode != UI.TIP_RIGHT_ONLY and not Settings.touch_mode() and UI.tip_underlined(control)
+
+
 func _tip_allowed(entry: Dictionary) -> bool:
-	if UI.tips_hushed or not entry["ready"] or UI.custom_tip_open(get_tree()):
+	if UI.tips_hushed or UI.tips_locked or not entry["ready"] or UI.custom_tip_open(get_tree()):
 		return false
 	return Settings.tip_mode != UI.TIP_RIGHT_ONLY or _name_only(entry) or _instant(entry["control"])
 
@@ -544,6 +667,11 @@ func _keep_tips_inside() -> void:
 		var popup_size:= Vector2(popup.size).max(popup.get_contents_minimum_size())
 		var at:= Vector2(popup.position)
 		var inside:= Vector2(clampf(at.x, TIP_EDGE, maxf(screen.x - popup_size.x - TIP_EDGE, TIP_EDGE)), clampf(at.y, TIP_EDGE, maxf(screen.y - popup_size.y - TIP_EDGE, TIP_EDGE)))
+		# 端で押し戻した窓がカーソルに重なると、物から外れた事になり、出たり消えたりする。カーソルの上へ逃がす
+		if Rect2(inside, popup_size).grow(2.0).has_point(UI.mouse_at):
+			inside.y = UI.mouse_at.y - popup_size.y - 8.0
+			if inside.y < TIP_EDGE:
+				inside.y = UI.mouse_at.y + 24.0
 		if Vector2i(inside) != popup.position:
 			popup.position = Vector2i(inside)
 	for node in get_tree().get_nodes_in_group(UI.CUSTOM_TIP_GROUP):

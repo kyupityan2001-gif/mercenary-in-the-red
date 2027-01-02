@@ -331,12 +331,12 @@ event.fx.scar,{who}의 카드에 「옛 상처」 (쓸 수 없는 카드)가 1�
 event.fx.gold_up,골드 ＋{n}
 event.fx.hp_up,{who} HP ＋{n}
 event.fx.merit,{who}에게 전공 ＋{n}
-event.fx.item,{item}을(를) 얻는다 ({effects})
+event.fx.item,{item}을(를) 얻는다
 event.fx.heal_full,{who}의 HP가 완전히 회복된다
 event.fx.duel_win_fine,이기면 상질 장비를 1개 얻는다
 event.fx.duel_win,이기면 전공을 쓰지 않고 한 단계 승진할 수 있다 (★5라면 상질 장비 1개)
 event.fx.teach_any,배우는 기술을 익힌다
-event.fx.teach,{who}이(가) 「{card}」을(를) 익힌다 (비용 {cost}: {text})
+event.fx.teach,{who}이(가) 「{card}」을(를) 익힌다
 event.fx.armor,{who}의 타고난 장갑 ＋{n} (영구)
 event.fx.fittings,개조를 얻는다: {list}
 event.fx.recruit,{name} {stars} {about}이(가) 합류한다 (일당 {wage}){hp}{room}
@@ -433,8 +433,8 @@ event.fx.hand_over_debt,적자 −{n} ({from} → {to})
 event.fx.hand_over_any,★ × {n}을(를) 상환에 충당
 event.fx.final_vulnerable,"결전의 첫 턴, 적 전원이 취약 {n}"
 event.fx.night_watch,"다음 전투의 첫 턴, 전원에게 방어도 (최대 HP의 {n}%). 모으는 중인 적의 목표와 수치도 보인다"
-event.fx.give_trait,{who}에게 좋은 소질 「{trait}」이(가) 붙는다 ({text})
-event.fx.supply,비품 「{name}」 ({grade})을(를) 얻는다: {text}
+event.fx.give_trait,{who}에게 좋은 소질 「{trait}」이(가) 붙는다
+event.fx.supply,비품 「{name}」 ({grade})을(를) 얻는다
 event.fx.max_hp_percent_up,{who}의 최대 HP ＋{n}% (영구)
 event.fx.collector_win,이기면 적자가 절반 ({from} → {to}). 이 지도에서는 더 이상 빚쟁이가 오지 않는다
 event.fx.no_reward,보수 골드는 없다

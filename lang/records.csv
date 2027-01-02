@@ -310,7 +310,7 @@ records.goal.grid,"制覇表: 「{origin}」で「{calamity}」をまだクリ�
 records.goal.path,"{path}の傭兵を、まだ ★5 まで育てていない","Haven't raised a {path} merc to ★5 yet"
 records.goal.codex,"図鑑: 今の世界に、まだ出会っていない敵が {count}種類いる（図鑑 {percent}%）","Codex: {count} kinds of foes in this world you haven't met yet (Codex {percent}%)"
 records.notables_back,"傷の癒えた者が、また酒場に顔を出すようになった: {names}","Healed of their wounds, these faces are back at the Tavern: {names}"
-records_screen.none_yet,"まだ無い","None yet"
+records_screen.none_yet,"－","-"
 records_screen.fastest,"　　最速のクリア: {time}","    Fastest clear: {time}"
 records_screen.stats,"挑戦 {runs} 回　　クリア {clears} 回　　クリアした難しさの最高: {best}\n災いごとのクリア: {per_calamity}\n{world}","Ventures {runs}    Clears {clears}    Highest Hardship cleared: {best}\nClears by Calamity: {per_calamity}\n{world}"
 records_screen.sep.wide,　,  

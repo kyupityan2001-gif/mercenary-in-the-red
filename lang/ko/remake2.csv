@@ -41,7 +41,7 @@ remake.line.line_vuln,창 계통 아군의 공격이 맞은 적에게 취약 {n}
 remake.line.team_stand,아군이 쓰러질 만한 공격을 받으면 HP 1로 버틴다(1전투에 용병단 전체 1회까지)
 remake.line.move_power,자신이 움직일 때마다 다음 자신의 공격 ＋{n}(중첩)
 remake.line.hedge,적이 아군을 공격할 때마다 그 적에게 (창 계통 인원수×{n}) 피해. 힘을 모으던 적이면 2배
-remake.x.storm_vuln,취약이 걸린 적이면 1회 더
+remake.x.storm_vuln,취약에 걸린 적이면 ＋1회
 remake.log.disarm,{enemy}의 공격은 이번 전투 동안 −{n}
 remake.log.hedge,{card}: {enemy}에게 {n}
 remake.log.counter_weak,창끝의 자세: {enemy}에게 약화 {n}
