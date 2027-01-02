@@ -5399,6 +5399,9 @@ const SELLABLE_COLOR:= Color(0.55, 0.9, 0.75)
 
 
 func _squeeze_row(row: HBoxContainer, shrinkables: Array, narrowest:= 70.0) -> void:
+	# 店を開いた直後に画面を離れると、もう木にいないことがある
+	if not is_inside_tree():
+		return
 	await get_tree().process_frame
 	if not is_instance_valid(row) or not row.is_inside_tree():
 		return
@@ -9342,6 +9345,8 @@ func restore_scrolls(root: Node, values: Array) -> void:
 	var scrolls: Array = root.find_children("*", "ScrollContainer", true, false)
 	for i in mini(scrolls.size(), values.size()):
 		(scrolls[i] as ScrollContainer).scroll_vertical = values[i]
+	if not is_inside_tree():
+		return
 	await get_tree().process_frame
 	if not is_instance_valid(root):
 		return
@@ -13400,7 +13405,7 @@ func _on_child_for_header(node: Node) -> void:
 
 
 func _dress_store_header(overlay: Node) -> void:
-	if store_header != null or not is_instance_valid(overlay) or not (overlay is Control):
+	if store_header != null or not is_inside_tree() or not is_instance_valid(overlay) or not (overlay is Control):
 		return
 	store_header = TopHeader.attach(overlay, self, "shop", hover_sound)
 	if store_header == null:

@@ -20388,6 +20388,9 @@ func _refresh_ui() -> void:
 			reusable.erase(key)
 	for child in hand_box.get_children():
 		if not kept_buttons.values().has(child):
+			# 消えるのはコマの終わりなので、先に隠す。隠さないと古い札と新しい札の両方の幅が数えられ、
+			# 画面全体を縮める安全網が1コマだけ働いて、寄って引いて見える
+			(child as Control).visible = false
 			child.queue_free()
 	hand_buttons.clear()
 	hand_button_keys = new_keys

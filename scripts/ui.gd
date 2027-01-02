@@ -222,6 +222,16 @@ static func _apply_guard(outer: Control) -> void:
 	var bottom:= screen.y / shrink - screen.y
 	if is_equal_approx(outer.scale.x, shrink) and is_equal_approx(outer.offset_right, right) and is_equal_approx(outer.offset_bottom, bottom):
 		return
+	if shrink < 1.0 and OS.has_environment("WIDE_DBG"):
+		var at: Control = outer
+		var path:= ""
+		while at != null:
+			path += " > %s(%s %d)" % [at.name, at.get_class(), int(at.get_combined_minimum_size().x)]
+			var best: Control = null
+			for c in at.get_children():
+				if c is Control and c.visible and (best == null or c.get_combined_minimum_size().x > best.get_combined_minimum_size().x): best = c
+			at = best
+		printerr("WIDE ", path)
 	if shrink < 1.0:
 		push_warning("画面からはみ出したので縮めて表示: %s (必要な幅 %d)" % [outer.get_path(), int(need.x)])
 	outer.pivot_offset = Vector2.ZERO
