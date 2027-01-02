@@ -19011,7 +19011,7 @@ func _fit_owner(button: Button) -> void:
 	var tight: bool = hand_gap < -28.0
 	face.position = Vector2(9, 44) if tight else Vector2(CardView.OWNER_LEFT - 1, 2)
 	owner_label.position.x = CardView.OWNER_LEFT + (0.0 if tight else OWNER_FACE + 2.0)
-	var name_room: float = shown - owner_label.position.x - 3.0
+	var name_room: float = shown - owner_label.position.x - 6.0
 	# 名前は途中で切らない：入らなければ字を小さくする
 	if not owner_label.has_meta("owner_size"):
 		owner_label.set_meta("owner_size", owner_label.get_theme_font_size("font_size"))

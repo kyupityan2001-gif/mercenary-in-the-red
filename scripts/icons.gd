@@ -610,7 +610,14 @@ static func enemy_tile(type_id: String, known: bool = true, is_front: bool = fal
 	if elite:
 		name_label.add_theme_color_override("font_color", Color(1.0, 0.82, 0.3))
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	name_label.add_theme_font_size_override("font_size", UI.fs(12 if width >= 80 else 11))
+	var name_size: int = UI.fs(12 if width >= 80 else 11)
+	# 英語など：長い単語（Robber など）が途中で割れないように、いちばん長い単語が収まる大きさにする
+	if L.spaced():
+		for word in name_label.text.split(" ", false):
+			while name_size > 9 and ThemeDB.fallback_font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, name_size).x * 1.06 > width - 10.0:
+				name_size -= 1
+		name_label.set_meta(UI.SMALL_OK, "細い札の名前")
+	name_label.add_theme_font_size_override("font_size", name_size)
 	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UI.avoid_orphan(name_label, 10)
@@ -749,7 +756,8 @@ static func contract_view(contract: Dictionary, tile_width: int = 92, compact: b
 	for prize in prizes:
 		if compact:
 			var prize_line:= short_line(prize[0], L.t("icons.win_prefix") + prize[1], prize[2], 14, prize[3], "MapPrize")
-			if prize == prizes[0] and contract.get("boss", "") != "final":
+			# 英語などは報酬の行が長く、右で切れるので次の行に置く
+			if prize == prizes[0] and contract.get("boss", "") != "final" and not L.spaced():
 				prize_line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				rewards.add_child(prize_line)
 			else:

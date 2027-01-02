@@ -620,7 +620,7 @@ supply.standing_orders.text,전원의 장갑이 전투 시작 시 50% 많다. �
 supply.second_arrow.name,두 번째 화살
 supply.second_arrow.text,자신의 턴마다 용병단이 처음 쓴 카드(누구 것이든)가 한 번 더 발동한다. 두 번째는 피해와 방어도가 절반이고 다른 효과는 같다
 supply.muster_writ.name,영주의 모병장
-supply.muster_writ.text,"용병단 상한 +1(5명까지. 2번 얻을 수 있다). 얻었을 때, 3명 중 1명을 공짜로 고용하고, 그 야영의 고용 후보를 1번 공짜로 교체할 수 있다"
+supply.muster_writ.text,"용병단 상한 +1(5명까지. 2번 얻을 수 있다). 얻었을 때, 3명 중 1명을 공짜로 고용할 수 있다"
 supply.captured_banner.name,빼앗은 군기
 supply.captured_banner.text,매 턴 에너지 +1
 supply.strategist_map.name,군사의 지도

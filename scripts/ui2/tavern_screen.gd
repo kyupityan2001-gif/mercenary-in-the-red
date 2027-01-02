@@ -250,6 +250,10 @@ func _build_menu(stage: Control) -> void:
 	var soon_mark:= UI2.label(L.t("ui2.tavern.campaign_soon"), 12, UI2.CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT, true)
 	soon_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UI2.add(campaign, soon_mark, w - 134, 12, 120, 20)
+	# 字の長い言葉では「戦役」と重なるので、左へ寄せて右に空ける
+	if L.spaced():
+		campaign.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		campaign.text = "    " + campaign.text
 	y += 50
 	_menu_button(stage, "Hire", L.t("ui2.tavern.recruit"), x, y + 96, w, 48, false, func(): _first_time_inside("hire", func(): RecruitUI.open(self, "menu")))
 	var head2:= UI2.label("◆ " + L.t("ui2.tavern.group_rooms"), 14, UI2.GOLD_TEXT)

@@ -2744,7 +2744,8 @@ func _rest_info(node: Dictionary) -> void:
 		effect.bbcode_enabled = true
 		effect.fit_content = true
 		effect.scroll_active = false
-		effect.autowrap_mode = TextServer.AUTOWRAP_OFF
+		# 長い言葉では2行に折り返す（右で切れていた）
+		effect.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if L.spaced() else TextServer.AUTOWRAP_OFF
 		effect.custom_minimum_size.x = 300
 		effect.add_theme_font_size_override("normal_font_size", 14)
 		effect.add_theme_color_override("default_color", Color(0.78, 0.74, 0.66))

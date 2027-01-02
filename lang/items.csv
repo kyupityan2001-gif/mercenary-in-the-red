@@ -622,7 +622,7 @@ supply.standing_orders.text,"全員の装甲が、戦闘の開始時に 50%多�
 supply.second_arrow.name,"二の矢","Second Arrow"
 supply.second_arrow.text,"自分のターンごとに、団で最初に使ったカード（誰のでも）がもう 1度働く。2度目はダメージとブロックが半分で、ほかの効果は同じ","The company's first card each turn works twice (second time: half damage and Block, other effects in full)"
 supply.muster_writ.name,"領主の募兵状","Lord's Muster Writ"
-supply.muster_writ.text,団の上限 ＋1（5人まで。2回取れる）。手に入れたとき、3人から 1人をただで雇え、その野営の雇う候補を 1度ただで入れ替えられる,"Company limit +1 (up to 5; can be taken twice). When you get it, hire 1 of 3 for free, and reroll that camp's hiring candidates once for free"
+supply.muster_writ.text,団の上限 ＋1（5人まで。2回取れる）。手に入れたとき、3人から 1人をただで雇える,"Company limit +1 (up to 5; can be taken twice). When you get it, hire 1 of 3 for free"
 supply.captured_banner.name,"奪った軍旗","Captured Banner"
 supply.captured_banner.text,"毎ターン、エナジー ＋1","+1 Energy each turn"
 supply.strategist_map.name,"軍師の地図","Strategist's Map"
