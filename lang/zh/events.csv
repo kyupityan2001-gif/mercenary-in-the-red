@@ -571,7 +571,7 @@ event.fx.forge_half,金币 −{n}（金币的一半）
 event.fx.forge_get,请他打造 1件{grade}的{slot}{more}
 event.fx.forge_master,（{n}% 几率为{grade}）
 event.fx.forge_haggle,砍价，交出的金额按 {n} 计算
-event.fx.rise,{who}当场 ★ ＋1（★5 则获得 1次锻炼分量的战功）
+event.fx.rise,{who}当场 ★ ＋1（★已达上限则获得 1次锻炼分量的战功）
 event.fx.nightmare_more,{name}（{trait}）为 2张
 event.fx.wager_lose,{n}%概率 金币 −{gold}
 event.fx.wager_lose_all,{n}%概率 金币 −{gold}（全部家当）

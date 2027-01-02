@@ -419,7 +419,7 @@ camp.armor_worn,\n护甲 {now}/{max}（减少的量记在这件铠甲上）
 camp.slot_empty_tip,"无{slot}"
 camp.stat.merit,战功
 camp.stat.merit_max,{amount}（最高）
-camp.stat.merit_tip,攒到所需数量即可晋升（★5 为锻炼）。活过一场战斗 ＋1。
+camp.stat.merit_tip,攒到所需数量即可晋升（★达到上限者为锻炼）。活过一场战斗 ＋1。
 camp.merit.give_room,给予 剩余{free}
 camp.merit.give,给予（剩余 {free}）
 camp.merit.camp_limit,本次野营最多 {limit}
@@ -430,10 +430,10 @@ camp.promote.cannot,无法晋升
 camp.promote.tip,晋升（★{tier} → ★{next}）\n晋升时要选择: {steps}\n全部选完之前，可以用「取消」撤销。
 camp.promote.tip_tail,"\n{wage_line}\n也可以之后再晋升。"
 camp.promote.pending,◆ 尚未选择: {text}
-camp.drill.tip,锻炼\n★5 的佣兵可以用战功提升体、臂、甲中的一项。\n{next}。再下一次需要战功 {amount}（每次增加 {step}）。
+camp.drill.tip,锻炼\n★达到上限的佣兵可以用战功提升体、臂、甲中的一项。\n{next}。再下一次需要战功 {amount}（每次增加 {step}）。
 camp.promote.capped,在本团只能到此为止
-camp.promote.capped_tip,出身「{origin}」的团，无法培养到 ★{tier} 以上（也没有锻炼）。
-camp.promote.capped_tip_goblin,哥布林最多到 ★{tier}（也没有锻炼）。兽人能升到 ★5。
+camp.promote.capped_tip,出身「{origin}」的团，无法培养到 ★{tier} 以上。
+camp.promote.capped_tip_goblin,哥布林最多到 ★{tier}。兽人能升到 ★5。
 camp.forward,向前 ▶
 camp.dismiss,解雇
 camp.recruit.hired,已雇用
@@ -541,7 +541,7 @@ camp.gear.howto,"先点行李中的装备，再点要装备的栏位。"
 camp.choice_log,{step}（★{tier} 的份）: {choice}
 camp.drill.head,{name}　{job}
 camp.drill.nth,锻炼　第 {nth}次（战功 {amount}）
-camp.drill.purpose,{name}: 锻炼（★5 之后的成长。下次需要战功 {amount}）
+camp.drill.purpose,{name}: 锻炼（★达到上限后的成长。下次需要战功 {amount}）
 camp.drill.note,"用战功 {amount} 提升 1项。无法重选（下次战功 ＋{step}）。"
 camp.drill.taken,至今 {count}次
 camp.drill.pick,锻炼{name}

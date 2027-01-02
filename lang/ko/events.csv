@@ -570,7 +570,7 @@ event.fx.forge_half,골드 −{n} (가진 돈의 절반)
 event.fx.forge_get,{grade} {slot}을(를) 1개 만들어 받는다{more}
 event.fx.forge_master,({n}%로 {grade})
 event.fx.forge_haggle,값을 깎아 건넨 금액을 {n}(으)로 센다
-event.fx.rise,{who}이(가) 그 자리에서 ★ ＋1 (★5라면 단련 1회분의 전공)
+event.fx.rise,{who}이(가) 그 자리에서 ★ ＋1 (★이 최대라면 단련 1회분의 전공)
 event.fx.nightmare_more,{name} ({trait})에게는 2장
 event.fx.wager_lose,{n}% 확률로 골드 −{gold}
 event.fx.wager_lose_all,{n}% 확률로 골드 −{gold} (가진 돈 전부)

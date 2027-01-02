@@ -1200,7 +1200,8 @@ func _build_band(view: Vector2) -> void:
 	var count_label:= OptionsScreen._text(str(merc.card_count()), 15, DIM)
 	_put(count_label, 584, view.y - BAND_H + 112)
 	# ③ 昇進：勲章の絵＋「今 / 要る数」（数が多くても収まる）と細い棒、次の職の小さな絵＋名前。「与える」と余った戦功
-	var next_id:= merc.next_type()
+	# ★4で止まる者（自警団・ゴブリンなど）には、上の職を見せない
+	var next_id:= merc.next_type() if merc.tier < merc.tier_cap() else ""
 	var col_x:= 622.0
 	var col_w:= 128.0
 	var goal:= merc.merit_goal()

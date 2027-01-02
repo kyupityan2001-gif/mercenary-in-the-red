@@ -503,7 +503,7 @@ battle.card.plus_zero,＋0
 battle.result.more_in_log,\n（其他 {v1}行见「战斗记录」）
 battle.merit.fell,战死
 battle.merit.word,战功
-battle.merit.tip,每活过一场战斗 ＋1。攒到所需数量即可晋升（★5 为锻炼）。
+battle.merit.tip,每活过一场战斗 ＋1。攒到所需数量即可晋升（★达到上限者为锻炼）。
 battle.merit.can_promote,▲ 可晋升
 battle.merit.can_drill,可锻炼
 battle.memorial.slain,讨伐了{v1}。

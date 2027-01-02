@@ -518,7 +518,7 @@ battle.result.more_in_log,"\n（ほか {v1}行は「戦闘の記録」に）","\
 battle.result.more_in_log.plural,,"\n({v1} more lines in the Battle Log)"
 battle.merit.fell,"戦死","Fell"
 battle.merit.word,"戦功","Merit"
-battle.merit.tip,"生き延びた戦闘で ＋1。必要な数までたまると、昇進できる（★5 は鍛錬）。","+1 for each battle survived. Gather enough and the merc can be promoted (★5 uses Drill)."
+battle.merit.tip,"生き延びた戦闘で ＋1。必要な数までたまると、昇進できる（★の上限まで育った者は鍛錬）。","+1 for each battle survived. Gather enough and the merc can be promoted (at max ★, Drill)."
 battle.merit.can_promote,"▲ 昇進できる","▲ Can promote"
 battle.merit.can_drill,"鍛錬できる","Can Drill"
 battle.memorial.slain,"{v1}を討ち取った。","Brought down {v1}."

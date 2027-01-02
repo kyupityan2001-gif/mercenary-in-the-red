@@ -76,7 +76,7 @@ glossary.merit.text,在战斗中幸存即可获得。积累后可在野营晋升
 glossary.promotion.name,晋升
 glossary.promotion.text,使用战功提升佣兵的阶级（★）。卡牌数值增长，并选择道路・卡牌・技巧・特性。日薪也会上涨。即使暂不晋升，战功也会保留，之后可以晋升。
 glossary.drill.name,锻炼
-glossary.drill.text,使用战功，提升 ★5 佣兵的体魄・臂力・铠甲中的一项。所需战功为 10・12・14…每次增加 2。没有次数上限。
+glossary.drill.text,使用战功，提升 ★达到上限的佣兵的体魄・臂力・铠甲中的一项。所需战功为 10・12・14…每次增加 2。没有次数上限。
 glossary.path.name,道路
 glossary.path.text,升到 ★2 时选择的佣兵成长方向。之后的卡牌・技巧・特性，全部出自所选道路。选择道路后，1张基础攻击卡会变成该道路的基础卡。
 glossary.technique.name,技巧
@@ -310,7 +310,7 @@ guide.tip.fence.text,栅栏会挡下针对最前方的攻击。
 guide.tip.trap_keg.title,陷阱与火药桶
 guide.tip.trap_keg.text,陷阱要引敌人踩。火药桶一打，连两侧一起炸飞。
 guide.tip.drill.title,锻炼
-guide.tip.drill.text,{name}已经★5了。可用战功锻炼身体・手臂・护甲。
+guide.tip.drill.text,{name}的★已达上限。可用战功锻炼身体・手臂・护甲。
 guide.tip.tavern.title,酒馆
 guide.tip.tavern.text,酒馆里有能干的人。传闻也听一听。
 guide.tip.rumor.title,传闻标记

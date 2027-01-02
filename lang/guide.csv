@@ -77,7 +77,7 @@ glossary.merit.text,"戦闘を生き延びると得る。たまると、野営�
 glossary.promotion.name,"昇進","Promotion"
 glossary.promotion.text,"戦功を使って、傭兵の段階（★）を上げる。カードの数字が伸び、道・カード・必殺技・特性を選ぶ。日当も上がる。見送っても戦功はたまったままで、あとで昇進できる。","Spend Merit to raise a merc's ★. Card numbers grow, and you pick a Path, cards, Techniques and Perks."
 glossary.drill.name,"鍛錬","Drill"
-glossary.drill.text,"戦功を使って、★5 の傭兵の体・腕・鎧のどれかを伸ばす。要る戦功は 10・12・14…と 1回ごとに 2 ずつ増える。回数の上限は無い。","A ★5 merc spends Merit to build up Body, Arm or Armor. Costs 10, 12, 14... Merit, 2 more each time. No limit on how many."
+glossary.drill.text,"戦功を使って、★の上限まで育った傭兵の体・腕・鎧のどれかを伸ばす。要る戦功は 10・12・14…と 1回ごとに 2 ずつ増える。回数の上限は無い。","A merc at max ★ spends Merit to build up Body, Arm or Armor. Costs 10, 12, 14... Merit, 2 more each time. No limit on how many."
 glossary.path.name,"道","Path"
 glossary.path.text,"★2 になるときに選ぶ、傭兵の育つ方向。あとのカード・必殺技・特性は、すべて選んだ道から出る。道を選ぶと、攻撃の基本カード 1枚が、その道の基本カードに変わる。","The direction a merc grows, chosen at ★2. Every card, Technique and Perk after that comes from that Path. Choosing it turns one basic attack card into that Path's basic card."
 glossary.technique.name,"必殺技","Technique"
@@ -312,7 +312,7 @@ guide.tip.fence.text,柵が、先頭への攻撃を受け止める。,The fence 
 guide.tip.trap_keg.title,"罠と火薬樽","Traps and Powder Kegs"
 guide.tip.trap_keg.text,罠は踏ませろ。樽は殴れば両隣ごと吹っ飛ぶ。,Make them step on traps. Hit a keg and it blows the neighbors too.
 guide.tip.drill.title,"鍛錬","Drill"
-guide.tip.drill.text,{name}は★5だ。戦功で体・腕・鎧を鍛えられる。,"{name} is ★5. Merit can train body, arm or armor."
+guide.tip.drill.text,{name}は★の上限まで育った。戦功で体・腕・鎧を鍛えられる。,"{name} is at max ★. Merit can train body, arm or armor."
 guide.tip.tavern.title,"酒場","The Tavern"
 guide.tip.tavern.text,酒場には、腕の立つ奴がいる。噂も聞いておけ。,There are capable folks at the Tavern. Listen for rumors too.
 guide.tip.rumor.title,"噂の印","Rumor Marks"

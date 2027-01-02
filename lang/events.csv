@@ -579,7 +579,7 @@ event.fx.forge_half,"金 −{n}（有り金の半分）","Gold -{n} (half of it)
 event.fx.forge_get,"{grade}の{slot}を 1つ打ってもらう{more}","Get 1 {grade} {slot} forged{more}"
 event.fx.forge_master,"（{n}% で{grade}）"," ({n}%: {grade})"
 event.fx.forge_haggle,"値切って、渡す額を {n} として数える","Haggle: what you hand over counts as {n}"
-event.fx.rise,"{who}が、その場で ★ ＋1（★5 なら、鍛錬 1回ぶんの戦功）","{who}: ★ +1 on the spot (at ★5, Merit for 1 Drill instead)"
+event.fx.rise,"{who}が、その場で ★ ＋1（★の上限なら、鍛錬 1回ぶんの戦功）","{who}: ★ +1 on the spot (at max ★, Merit for 1 Drill instead)"
 event.fx.nightmare_more,"{name}（{trait}）には 2枚","{name} ({trait}) gets 2"
 event.fx.wager_lose,{n}% で 金 −{gold},{n}%: gold −{gold}
 event.fx.wager_lose_all,{n}% で 金 −{gold}（有り金すべて）,{n}%: gold −{gold} (every coin you have)

@@ -76,7 +76,7 @@ glossary.merit.text,"전투에서 살아남으면 얻는다. 쌓이면 야영에
 glossary.promotion.name,승진
 glossary.promotion.text,"전공을 써서 용병의 단계(★)를 올린다. 카드의 수치가 늘고, 길·카드·기술·특성을 고른다. 일당도 오른다. 미뤄도 전공은 쌓인 채라 나중에 승진할 수 있다."
 glossary.drill.name,단련
-glossary.drill.text,전공을 써서 ★5 용병의 체력·솜씨·갑옷 중 하나를 늘린다. 필요한 전공은 10·12·14…로 1회마다 2씩 는다. 횟수 상한은 없다.
+glossary.drill.text,전공을 써서 ★이 최대인 용병의 체력·솜씨·갑옷 중 하나를 늘린다. 필요한 전공은 10·12·14…로 1회마다 2씩 는다. 횟수 상한은 없다.
 glossary.path.name,길
 glossary.path.text,★2가 될 때 고르는 용병의 성장 방향. 이후의 카드·기술·특성은 모두 고른 길에서 나온다. 길을 고르면 공격 기본 카드 1장이 그 길의 기본 카드로 바뀐다.
 glossary.technique.name,기술
@@ -310,7 +310,7 @@ guide.tip.fence.text,울타리가 선두를 노린 공격을 받아낸다.
 guide.tip.trap_keg.title,함정과 화약통
 guide.tip.trap_keg.text,함정은 밟게 만들어라. 통은 때리면 양옆까지 날아간다.
 guide.tip.drill.title,단련
-guide.tip.drill.text,{name}은(는) ★5다. 전공으로 몸·팔·갑옷을 단련할 수 있다.
+guide.tip.drill.text,{name}은(는) ★이 최대다. 전공으로 몸·팔·갑옷을 단련할 수 있다.
 guide.tip.tavern.title,주점
 guide.tip.tavern.text,주점에는 솜씨 좋은 놈들이 있다. 소문도 들어 둬라.
 guide.tip.rumor.title,소문 표시

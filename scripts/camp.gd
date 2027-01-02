@@ -1938,7 +1938,7 @@ func writ_hire(index: int) -> void:
 
 func raise_dead(entry: Dictionary, replaced: Merc = null) -> void:
 	if replaced != null and replaced in Battle.party and replaced.undead and not replaced.keystone:
-		unequip(replaced)
+		unequip_both(replaced)
 		Tally.note_left(replaced)
 		Battle.party.erase(replaced)
 		Run.eligible.erase(replaced)
@@ -2925,7 +2925,8 @@ func dismiss(merc: Merc) -> void:
 		return
 	dismiss_warned = null
 
-	unequip(merc)
+	# 武器と鎧の両方を荷物へ戻す（前は片方だけで、もう片方が消えていた）
+	unequip_both(merc)
 	Tally.note_left(merc)
 	Battle.party.erase(merc)
 	Sfx.play("dismiss")
@@ -5851,7 +5852,7 @@ func _make_merc_panel(merc: Merc, is_front: bool) -> Control:
 		pending.add_theme_color_override("font_color", GOLD_COLOR)
 		column.add_child(pending)
 
-	var drilling: bool = next_id == "" and not merc.undead and Notables.stat(merc, "no_promote") == 0 and merc.tier_cap() >= 5
+	var drilling: bool = merc.drilling()
 	if drilling:
 		promote_button = _make_action(merc.drill_next_text(), open_drill.bind(merc), merc.can_drill())
 		promote_button.tooltip_text = L.t("camp.drill.tip", { "next": merc.drill_next_text(), "amount": merc.drill_merit(merc.drills.size() + 1), "step": Merc.DRILL_STEP })
@@ -5859,7 +5860,7 @@ func _make_merc_panel(merc: Merc, is_front: bool) -> Control:
 		promote_button.name = "DrillButton"
 		promote_button.set_meta("merc", merc)
 
-	if merc.tier_capped():
+	if merc.tier_capped() and not drilling:
 		promote_button = _make_action(L.t("camp.promote.capped"), func(): pass, false)
 		promote_button.name = "CappedButton"
 
@@ -6737,6 +6738,14 @@ func unequip(merc: Merc, slot: String = "") -> void:
 		Heirlooms.on_unequip(merc, previous_heir, slot)
 		Repair.stash_put(id, merc.last_wear if slot == Equipment.ARMOR else 0)
 		Sfx.play("unequip")
+
+
+
+# 団を離れる者から、持っている物を全部受け取る
+func unequip_both(merc: Merc) -> void:
+	for slot in Equipment.SLOTS:
+		if merc.slot_item(slot) != "":
+			unequip(merc, slot)
 
 
 

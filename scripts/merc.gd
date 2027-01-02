@@ -591,7 +591,8 @@ func drill_next_text() -> String:
 func drilling() -> bool:
 
 
-	return tier >= 5 and merit_needed() == 0 and not undead and not DragonEgg.is_dragon(self) and Notables.stat(self, "no_promote") == 0 and tier_cap() >= 5
+	# いちばん上の★まで育った者（★4で止まる自警団・ゴブリンなどは★4で）
+	return tier >= tier_cap() and merit_needed() == 0 and not undead and not DragonEgg.is_dragon(self) and Notables.stat(self, "no_promote") == 0
 
 
 

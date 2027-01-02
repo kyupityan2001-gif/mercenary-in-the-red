@@ -792,6 +792,8 @@ static func sync_knight(knight: Merc, necro_tier: int) -> void:
 	knight.undead = false
 	knight._apply_type(MercTypes.LINES[KNIGHT_LINE][tier - 1])
 	knight.undead = was
+	# 骸骨に戻してから持ち札を作り直す（生きた者として作ると、騎士の札が消えて斬撃と盾受けだけになる）
+	knight.refresh_cards()
 	set_bone_hp(knight, 0 if hp_was <= 0 else hp_was + maxi(knight.max_hp - max_was, 0))
 
 

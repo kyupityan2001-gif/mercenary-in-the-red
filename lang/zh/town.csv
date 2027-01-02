@@ -288,7 +288,7 @@ rest.line.forage,草药和毛皮各1个
 rest.line.mend,把 1件普通或良品装备变为上等
 rest.line.bones,1个骷髅回复 50% HP
 rest.detail.rest,全员休息: 全员回复最大 HP 的 {percent}%。\n精心照料 1人: 选中的 1人回复最大 HP 的 {one}%。\n都占选择的 1个名额。骷髅不会治愈。不休之誓下不能选。
-rest.detail.train,给 1名佣兵战功 {amount}（★5 则用于锻炼 {amount5}）。{bonus}\n骷髅不会成长。
+rest.detail.train,给 1名佣兵战功 {amount}（★已达上限则用于锻炼 {amount5}）。{bonus}\n骷髅不会成长。
 rest.detail.train_bonus,　备品 ＋{amount}。
 rest.detail.prune,从 1名佣兵的持有牌中，移除 1张卡牌。永远不会回来。\n技巧卡牌不能移除。持有牌不能少于 {min}张。装着的改装也会失去。
 rest.detail.talk,与 1名佣兵交谈。若有坏素质，选中的 1个会消失。\n没有坏素质的话，加 1个好素质（从 {offers} 个候选中。好素质每人最多 {max} 个）。\n有名的佣兵没有素质，不能交谈。

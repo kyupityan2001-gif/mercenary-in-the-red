@@ -285,7 +285,7 @@ rest.line.forage,약초와 모피를 1개씩
 rest.line.mend,보통이나 양품 장비 1개를 상질로
 rest.line.bones,해골 1명의 HP를 50% 회복
 rest.detail.rest,전원을 쉬게 한다: 전원이 최대 HP의 {percent}% 회복.\n1명을 정성껏 돌본다: 고른 1명이 최대 HP의 {one}% 회복.\n어느 쪽이든 선택 1개분. 해골은 치료되지 않는다. 휴식 금지의 맹세에서는 고를 수 없다.
-rest.detail.train,용병 1명에게 전공 {amount} (★5는 단련을 향해 {amount5}).{bonus}\n해골은 성장하지 않는다.
+rest.detail.train,용병 1명에게 전공 {amount} (★이 최대인 자는 단련을 향해 {amount5}).{bonus}\n해골은 성장하지 않는다.
 rest.detail.train_bonus,　비품으로 ＋{amount}.
 rest.detail.prune,용병 1명의 카드에서 카드를 1장 뺀다. 영영 돌아오지 않는다.\n기술 카드는 뺄 수 없다. 카드는 {min}장보다 적게 할 수 없다. 붙어 있던 개조도 잃는다.
 rest.detail.talk,용병 1명과 이야기를 나눈다. 나쁜 소질이 있으면 고른 1개가 사라진다.\n나쁜 소질이 없으면 좋은 소질을 1개 더한다 (후보 {offers}개 중에서. 좋은 소질은 1명 {max}개까지).\n이름 있는 용병은 소질을 갖지 않으므로 이야기를 나눌 수 없다.

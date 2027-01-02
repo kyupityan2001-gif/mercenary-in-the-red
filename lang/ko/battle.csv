@@ -508,7 +508,7 @@ battle.card.plus_zero,+0
 battle.result.more_in_log,\n(나머지 {v1}줄은 「전투 기록」에)
 battle.merit.fell,전사
 battle.merit.word,전공
-battle.merit.tip,살아남은 전투마다 +1. 필요한 수만큼 모이면 승진할 수 있다(★5는 단련).
+battle.merit.tip,살아남은 전투마다 +1. 필요한 수만큼 모이면 승진할 수 있다(★이 최대인 자는 단련).
 battle.merit.can_promote,▲ 승진 가능
 battle.merit.can_drill,단련 가능
 battle.memorial.slain,{v1}을(를) 쓰러뜨렸다.

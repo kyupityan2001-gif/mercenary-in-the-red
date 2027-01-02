@@ -17106,6 +17106,13 @@ func _build_ui() -> void:
 	right_buttons.add_theme_constant_override("separation", 4)
 	right_buttons.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	right_low.add_child(right_buttons)
+	lasting_tray = HFlowContainer.new()
+	lasting_tray.name = "LastingTray"
+	lasting_tray.add_theme_constant_override("h_separation", 3)
+	lasting_tray.add_theme_constant_override("v_separation", 3)
+	lasting_tray.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lasting_tray.visible = false
+	right_buttons.add_child(lasting_tray)
 
 	keep_button = Button.new()
 	keep_button.add_theme_font_size_override("font_size", UI.fs(13))
@@ -32851,48 +32858,34 @@ func _on_intent_unhovered() -> void:
 
 
 # ---------------------------------------------------------------- 持続の札の置き場（賭け試合・友人戦）
-# 手札の左（エネルギーの丸の右）に、場に出ている持続の札を、札の絵の小さなアイコンで横に並べる（入りきらなければ上の段へ）。
-# カーソルを乗せると、その札が小さく出る
+# ターン終了の下の空きに、場に出ている持続の札を、札の絵の小さなアイコンで並べる（手札には重ねない）。
+# 多いときはアイコンを小さくする。カーソルを乗せると、その札が小さく出る
 var lasting_tray: HFlowContainer = null
 var lasting_peek: Control = null
-const LASTING_ICON:= 40.0
-const LASTING_TRAY_W:= 172.0
+var lasting_icon_size:= 40.0
 
 
 func _refresh_lasting_tray() -> void:
 	if lasting_tray == null or not is_instance_valid(lasting_tray):
-		lasting_tray = HFlowContainer.new()
-		lasting_tray.name = "LastingTray"
-		lasting_tray.add_theme_constant_override("h_separation", 4)
-		lasting_tray.add_theme_constant_override("v_separation", 4)
-		lasting_tray.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		lasting_tray.z_index = 20
-		add_child(lasting_tray)
+		return
 	for child in lasting_tray.get_children():
 		lasting_tray.remove_child(child)
 		child.queue_free()
-	var count:= 0
+	var shown: Array = []
 	for merc in mercs:
-		if merc.is_dead():
-			continue
-		for card in lasting_of(merc):
-			lasting_tray.add_child(_lasting_icon(card, merc))
-			count += 1
-	lasting_tray.visible = count > 0
-	var vp:= get_viewport_rect().size
-	var scale_x:= vp.x / 1280.0
-	lasting_tray.custom_minimum_size = Vector2(LASTING_TRAY_W, 0)
-	lasting_tray.size = Vector2(LASTING_TRAY_W, 0)
-	lasting_tray.reset_size()
-	var rows:= ceili(float(count) / maxf(floorf((LASTING_TRAY_W + 4.0) / (LASTING_ICON + 4.0)), 1.0))
-	var height:= rows * (LASTING_ICON + 4.0)
-	lasting_tray.position = Vector2(206.0 * scale_x, 560.0 * vp.y / 720.0 - height)
+		if not merc.is_dead():
+			for card in lasting_of(merc):
+				shown.append([card, merc])
+	lasting_icon_size = 40.0 if shown.size() <= 3 else (32.0 if shown.size() <= 8 else 25.0)
+	for one in shown:
+		lasting_tray.add_child(_lasting_icon(one[0], one[1]))
+	lasting_tray.visible = not shown.is_empty()
 
 
 func _lasting_icon(card: CardData, owner: Merc) -> Control:
 	var icon:= PanelContainer.new()
 	icon.name = "Lasting_" + card.resource_path.get_file().get_basename()
-	icon.custom_minimum_size = Vector2(LASTING_ICON, LASTING_ICON)
+	icon.custom_minimum_size = Vector2(lasting_icon_size, lasting_icon_size)
 	icon.mouse_filter = Control.MOUSE_FILTER_STOP
 	var style:= StyleBoxFlat.new()
 	style.bg_color = Color(0.16, 0.14, 0.12, 0.95)

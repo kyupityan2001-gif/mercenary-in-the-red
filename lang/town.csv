@@ -295,7 +295,7 @@ rest.line.forage,薬草と毛皮を 1つずつ,1 Herbs and 1 Furs
 rest.line.mend,"並か良品の装備 1つを上質に","Turn 1 Common/Good item Fine"
 rest.line.bones,"骸骨 1人の HP を 50% 戻す","Heal 1 skeleton 50% HP"
 rest.detail.rest,全員を休ませる: 全員が最大 HP の {percent}% 回復。\n1人を手厚く看る: 選んだ 1人が最大 HP の {one}% 回復。\nどちらも選択の 1つぶん。骸骨は治らない。不休の誓いでは選べない。,"Rest everyone: everyone heals {percent}% of max HP.\nTend one: the merc you choose heals {one}% of max HP.\nEither uses 1 pick. Skeletons don't heal. Supplies, Gear, Hardship and Aid change the rate. Not available under the Oath of No Rest."
-rest.detail.train,"傭兵 1人に、戦功 {amount}（★5 は鍛錬に向けて {amount5}）。{bonus}\n骸骨は育たない。","{amount} Merit for 1 merc (at ★5, {amount5} toward Drill).{bonus}\nSkeletons don't grow."
+rest.detail.train,"傭兵 1人に、戦功 {amount}（★の上限まで育った者は鍛錬に向けて {amount5}）。{bonus}\n骸骨は育たない。","{amount} Merit for 1 merc (at max ★, {amount5} toward Drill).{bonus}\nSkeletons don't grow."
 rest.detail.train_bonus,"　備品で ＋{amount}。"," +{amount} from Supplies."
 rest.detail.prune,"傭兵 1人の持ち札から、カードを 1枚外す。ずっと戻らない。\n必殺技のカードは外せない。持ち札は {min}枚より少なくできない。付いていた仕込みも失う。","Remove 1 card from 1 merc's cards. It never comes back.\nTechnique cards can't be removed. A merc can't go below {min} cards. Any Fitting on it is lost too."
 rest.detail.talk,傭兵 1人と語らう。悪い素質があれば、選んだ 1つが消える。\n悪い素質が無ければ、良い素質を 1つ足す（候補 {offers} つから。良い素質は 1人 {max} つまで）。\n名のある傭兵は素質を持たないので、語らえない。,"Sit and talk with 1 merc. If they have Bad Traits, the one you pick goes away.\nIf not, add 1 Good Trait (from {offers} choices; up to {max} Good Traits each).\nWages don't change. Named Mercenaries have no Traits, so you can't talk with them."

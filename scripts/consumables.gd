@@ -410,15 +410,19 @@ static func reroll(place: String, node: Dictionary) -> void:
 
 
 static func reroll_tavern(node: Dictionary) -> void:
-	var kept: Array = node.get("tavern", []).filter(func(slot): return slot["kind"] == Tavern.NOTABLE)
+	# 名のある傭兵は残す（もう雇った席は残さない）
+	var kept: Array = node.get("tavern", []).filter(func(slot): return slot["kind"] == Tavern.NOTABLE and not slot.get("gone", false))
 	var hint: bool = node.get("notable_hint", false)
 	node["notable_hint"] = false
 	var fresh: Array = Tavern.roll(node, Run.act)
 	node["notable_hint"] = hint
 	var slots: Array = kept.duplicate()
+	# 候補が1人だけの難しさで、その1人が名のある傭兵でも、必ず1人は新しい顔を出す
 	for slot in fresh:
-		if slots.size() >= maxi(fresh.size(), kept.size()):
+		if slots.size() >= maxi(fresh.size(), kept.size() + 1):
 			break
+		if slot["kind"] == Tavern.NOTABLE and kept.any(func(one): return one.get("id", "") == slot.get("id", "")):
+			continue
 		slots.append(slot)
 		if slot["kind"] == Tavern.FRIEND:
 			Run.friends_seen.append(slot["key"])
