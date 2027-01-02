@@ -864,6 +864,9 @@ static func _show(who: Combatant, key: String, big: bool, wait_for_intro: bool, 
 				bubble.queue_free()
 			return
 		bubble.global_position = bubble_spot(rect, bubble.size, host.size if host.size.x > 0 else Vector2(1280, 720))
+		# 遠征の戦闘では、頭上の数字を隠さないよう、胸のあたりに出す
+		if host.has_method("one_bar") and host.one_bar():
+			bubble.global_position.y = rect.position.y + rect.size.y * 0.55
 		if not state["placed"]:
 			state["placed"] = true
 			var tween:= bubble.create_tween()

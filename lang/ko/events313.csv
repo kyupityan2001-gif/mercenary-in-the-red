@@ -57,9 +57,9 @@ event.ev_masked_bandits.text,"붉은 복면을 쓴 녀석들이 길을 막았다
 event.ev_masked_bandits.choices.0.name,절반을 낸다
 event.ev_masked_bandits.choices.1.name,싸운다
 event.ev_arena.name,투기장 연승전
-event.ev_arena.text,"마을 외곽의 투기장이 내기 시합 손님을 모으고 있었다.\n""한 명 내보내라. 이기면 돈, 계속 이기면 물건이다."""
+event.ev_arena.text,"마을 외곽의 투기장이 내기 시합 손님을 모으고 있었다.\n""한 명 내보내라. 이기면 돈, 강한 놈을 이기면 물건도 준다."""
 event.ev_arena.choices.0.name,1전만 나간다
-event.ev_arena.choices.1.name,연승전 2전째에 도전한다
+event.ev_arena.choices.1.name,강한 상대와 1전만 싸운다
 event.ev_lord_library.name,영주의 서고
 event.ev_lord_library.text,"주인이 비운 영주의 저택에서 늙은 서기가 서고를 지키고 있었다.\n""전쟁 책이라면 팔아 줄 수도 있다. 읽을 수 있다면."""
 event.ev_lord_library.choices.0.name,필사본을 산다

@@ -1,0 +1,17 @@
+key,zh
+card.cond_said.behind,若【背后】
+card.cond_said.no_guard,若【无防护】
+card.cond_said.combo,若【连携】
+card.cond_said.combo_with,若与{who}【连携】
+card.cond_said.combo_with_or_moved,若与{who}【连携】或是【被移动】的敌人
+card.cond_said.bow_attack,若与弓或毒手的攻击【连携】
+card.cond_said.crew,若团里有{n}人以上{who}
+card.cond_said.instead,改为
+card.more.hits,＋{n}次
+card.more.hits.plural,＋{n}次
+card.more.dmg_each,每一发＋{n}
+card.more.dmg_each_short,每发＋{n}
+card.more.burst,＋{n}次
+card.more.burst.plural,＋{n}次
+card.more.block,格挡＋{n}
+card.more.behind_burn,对紧后方的敌人也造成{n}%伤害、燃烧{b}

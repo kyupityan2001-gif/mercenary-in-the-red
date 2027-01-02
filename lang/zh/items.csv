@@ -409,17 +409,17 @@ item.cond.combo.0,若【连携】
 item.cond.combo.1,【连携】
 item.cond.moved.0,对【被移动】的敌人
 item.cond.moved.1,【被移动】
-item.cond.five.0,若【5人以上】
+item.cond.five.0,若团里有5人以上
 item.cond.five.1,【5人以上】
-item.cond.weak.0,对【虚弱】的敌人
+item.cond.weak.0,对带有虚弱的敌人
 item.cond.weak.1,【虚弱】
 item.cond.hidden.0,若自己处于隐藏，或拥有闪避
 item.cond.hidden.1,（隐藏或闪避）
 item.cond.wounded.0,若自己的 HP 在一半以下
 item.cond.wounded.1,（HP半数以下）
-item.cond.flinched.0,对【已畏缩】的敌人
+item.cond.flinched.0,对已畏缩的敌人
 item.cond.flinched.1,【已畏缩】
-item.cond.poison.0,对【毒】的敌人
+item.cond.poison.0,对带有毒的敌人
 item.cond.poison.1,【毒】
 item.cond.behind.0,若【背后】
 item.cond.behind.1,【背后】
@@ -765,7 +765,7 @@ fitting.thick_hide.text,这张卡获得的格挡，一半留到下回合
 fitting.old_charm.name,古护符
 fitting.old_charm.text,变为【天赋】（必定出现在战斗的初始手牌中）
 fitting.banner_scrap.name,战旗碎片
-fitting.banner_scrap.text,若前一张是其他佣兵的卡牌，抽 1张
+fitting.banner_scrap.text,若【连携】，抽 1张
 fitting.strong_drink.name,提神酒
 fitting.strong_drink.text,使用后，自己的 HP 恢复最大 HP 的 5%（进位・最少 3）
 fitting.tallow_oil.name,兽脂油
@@ -1035,7 +1035,7 @@ item.armor.melee_cut,近战攻击伤害 −{part}
 item.armor.ranged_cut,远程攻击伤害 −{part}
 item.armor.no_break,不受碎甲・碎盾影响
 item.armor.wounded_armor,HP 在一半以下时，护甲 ＋{n}
-item.armor.four_block,若【4人以上】，战斗开始时格挡 {n}
+item.armor.four_block,若团里有4人以上，战斗开始时格挡 {n}
 item.armor.combo_block,每次【连携】，自身格挡 {n}
 item.armor.swap_block,每次换位，自身格挡 {n}
 item.armor.start_block,战斗开始时，自身格挡 {n}
@@ -1043,7 +1043,7 @@ item.armor.snow_armor,在第 3张地图（雪）中，护甲 ＋{n}
 item.armor.repair_half,这件铠甲的修理费减半
 item.armor.daze_ward,每场战斗 1次，防止昏迷
 item.armor.ranged_flat,远程攻击伤害 −{n}
-item.armor.four_armor,若【4人以上】，护甲 ＋{n}
+item.armor.four_armor,若团里有4人以上，护甲 ＋{n}
 item.armor.half_armor_block,护甲低于一半时，自身格挡 {n}（每场战斗 1次）
 item.armor.heal_percent,主人恢复 HP 时，{times}倍（向上取整）
 item.once_word,每回合
@@ -1326,7 +1326,7 @@ supply.now.crown_worn,当前: {name}戴着冠「{crown}」
 supply.now.crown_waiting,当前: 还没给任何人戴上（在野营中选择）
 supply.now.crown_lost,当前: 冠已失去（戴冠的佣兵已经不在了）
 supply.old_survey.name,旧测量图
-supply.old_survey.text,每次进入地图，获得 1条捷径
+supply.old_survey.text,获得时得到 2条捷径。每次前往下一张地图时，再得 1条
 item.sep.dot,・
 item.skill.pierce,【贯穿】
 item.skill.rush_front,冲到最前
@@ -1555,7 +1555,7 @@ item.skill.break_double,对格挡和护甲 2倍
 item.skill.halve_guard,使 1个敌人的护甲和格挡减半
 item.skill.siege_up,有兵器的话，提升其中 1个 1层
 fitting.block.deck_full,持有卡已达上限（{limit}张），无法装上信物绳
-fitting.banner_scrap.short,连携时抽1张
+fitting.banner_scrap.short,若【连携】，抽1张
 fitting.strong_drink.short,使用时回复5% HP
 fitting.lynx_whisker.short,回合首张时伤害1.5倍
 fitting.signal_ember.short,下一张卡费用−1
@@ -1600,8 +1600,8 @@ item.skill.flinch_foe,使目标佣兵下回合昏迷（对昏迷无效的佣兵�
 supply.abatis.text_short,最前方的佣兵在战斗开始时获得荆棘（数量随该佣兵的★变化）
 supply.tier_table_note,由该佣兵的★（阶级）决定的数值
 fitting.rusty_nail.name,生锈的钉子
-fitting.rusty_nail.text,给命中的敌人流血 2（只命中1次的攻击则流血 4）
-fitting.rusty_nail.short,给命中的敌人流血 2（只命中1次的攻击则流血 4）
+fitting.rusty_nail.text,"给命中的敌人流血 2（只命中1次的攻击为流血 4）"
+fitting.rusty_nail.short,"给命中的敌人流血 2（只命中1次的攻击为流血 4）"
 fitting.wrap_cloth.name,包布
 fitting.wrap_cloth.text,这张卡的格挡的一半，也给 HP 最少的同伴
 fitting.wrap_cloth.short,这张卡的格挡的一半，也给 HP 最少的同伴

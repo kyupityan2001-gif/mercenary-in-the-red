@@ -75,10 +75,10 @@ status.short.resolve,斗志: 防止负面状态 N次
 status.berserk.name,狂化
 status.berserk.text,攻击增加，防止负面状态。\n数值是剩余回合数。期间无法获得格挡。结束后的下一回合会【昏迷】。
 status.short.berserk,狂化: 攻击增加，无法防守
-pr.line.bare_hits,若无防护则{n}次
-pr.line.bare_damage,若无防护则＋{n}
-pr.line.bare_damage_each,若无防护则每一发＋{n}
-pr.line.bare_bleed,若无防护，流血＋{n}
+pr.line.bare_hits,若【无防护】，{n}次
+pr.line.bare_damage,若【无防护】，＋{n}
+pr.line.bare_damage_each,若【无防护】，每击＋{n}
+pr.line.bare_bleed,若【无防护】，流血＋{n}
 pr.line.parry_strike,若自己有招架，加上其数值攻击2次
 pr.line.parry_keep,本回合，招架生效也不会消失
 pr.line.kill_heal,若此攻击打倒敌人，自己恢复{n} HP
@@ -97,7 +97,7 @@ pr.line.turn_block_self,回合开始时，自己获得{n}格挡
 pr.line.armor_strike,造成等于自己护甲和格挡合计的伤害（最多{n}。护甲和格挡不减少）
 pr.line.execute_bare,若为无防护且HP在{n}以下的敌人，直接打倒
 pr.line.share_half,把自己格挡的一半，交给所选同伴
-pr.x.bonus_breaks,若X在{at}以上则【碎盾】【碎甲】
+pr.x.bonus_breaks,若X在{at}以上，【碎盾】、【碎甲】
 pr.calc.bare,{card}（无防护）
 pr.calc.while_bare,对无防护的敌人
 pr.calc.parry_strike,{card}（招架）
@@ -315,21 +315,21 @@ pr.line.kill_focus,若此攻击打倒敌人，获得集中{n}
 pr.line.bleed_damage,若敌人流血则＋{n}
 pr.line.behind_damage,若【背后】则＋{n}
 pr.line.behind_damage_more,若【背后】则再＋{n}
-pr.line.per_bleed,对方每有流血1＋{n}（【背后】则＋{b}）。流血不减少
+pr.line.per_bleed,对方每有流血1＋{n}。若【背后】再＋{b}。流血不减少
 pr.line.bleed_pierce,若敌人流血则【贯穿】
-pr.line.behind_more_hits,若【背后】，再{n}次
+pr.line.behind_more_hits,若【背后】，＋{n}次
 pr.line.behind_hit_bleed,若【背后】，每次命中流血＋{n}
 pr.line.pre_back,先让自己后退{n}格
 pr.line.return_edge,下次敌人的回合，对攻击自己的敌人造成{n}伤害和流血{b}
 pr.line.steal,本场战斗的报酬（金币）＋{n}%
-pr.line.steal_behind,本场战斗的报酬（金币）＋{n}%（【背后】则＋{b}%）
-pr.line.steal_x,本场战斗的报酬（金币）＋（X×{n}）%（【背后】则（X×{b}）%）
+pr.line.steal_behind,本场战斗的报酬（金币）＋{n}%。若【背后】再＋{b}%
+pr.line.steal_x,本场战斗的报酬（金币）＋（X×{n}）%。若【背后】再＋（X×{b}）%
 pr.line.steal_block_cap,夺取对方最多{n}格挡，变为自己的格挡
 pr.line.sly_damage,此卡被丢弃时，对最前的敌人造成{n}伤害，本场战斗的报酬＋{p}%
 pr.line.sly_steal,此卡被丢弃时，本场战斗的报酬＋{p}%
 pr.line.sly_block,此卡被丢弃时，自己获得{n}格挡
 pr.line.clues,宝藏线索＋{n}
-pr.line.clues_behind,宝藏线索＋{n}（【背后】则＋{b}）
+pr.line.clues_behind,宝藏线索＋{n}。若【背后】再＋{b}
 pr.line.kill_clues,若此攻击打倒敌人，宝藏线索＋{n}
 pr.line.clue_full,本场战斗不会再积累
 pr.line.steal_buffs,夺取对方{n}个正面状态，加到自己身上

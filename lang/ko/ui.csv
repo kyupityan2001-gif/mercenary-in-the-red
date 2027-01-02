@@ -83,10 +83,10 @@ ui.options.erase_confirm2,훈장·도감·명성·지난 도전이 모두 사라
 ui.options.erased,기록을 지웠다(지우기 전의 사본을 하나 남겼다)
 ui.options.close,닫기
 ui.options.tip_mode,설명 표시 방식
-ui.options.tip_mode.wait,잠깐 기다렸다 표시
-ui.options.tip_mode.now,바로 표시
+ui.options.tip_mode.wait,계속 올려 두면 고정
+ui.options.tip_mode.now,고정하지 않음
 ui.options.tip_mode.right,우클릭했을 때만
-ui.options.tip_mode_tip,커서를 올렸을 때 설명을 표시하는 방식. 「잠깐 기다렸다 표시」는 커서를 잠시 멈추면 나온다. 「우클릭했을 때만」은 우클릭의 자세한 설명만.
+ui.options.tip_mode_tip,커서를 올렸을 때 설명을 표시하는 방식. 「고정」은 계속 올려 두면 설명이 그 자리에 남아 안의 용어 설명도 볼 수 있다. 「우클릭」은 우클릭의 자세한 설명만.
 cap.title,카드는 한 명당 {limit}장까지
 cap.left,(앞으로 {n}번 더)
 cap.note,"{called}의 카드가 {count}장이 되었다. 1장을 골라 버린다 (돌아오지 않는다)."

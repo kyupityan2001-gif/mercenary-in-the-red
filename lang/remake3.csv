@@ -10,7 +10,7 @@ remake.cond.poison_all,"敵全員に毒を{n}付与","Poison {n} to all foes"
 remake.cond.poison_others,"ほかの敵全員にも毒を{n}付与","Poison {n} to every other foe too"
 remake.cond.per_mark,"＋急所の印の数×{n}（印は残る）","+{n} per Weak Spot (marks stay)"
 remake.x.hits1,"同じ敵に{n}ダメージを（X＋1）回","{n} damage, X+1 times"
-remake.x.hits1_face,"X＋1回攻撃","Hits X+1 times"
+remake.x.hits1_face,"（X＋1）回","Hits X+1 times"
 # カードの決まりの文
 remake.line.arrows_crew,"手札に【矢】を（{who}の人数＋{n}）枚加える","Add [Arrow]s: 1 per {who} merc in the company, +{n}"
 remake.line.arrows_times,"このターン使った【矢】の数を掛ける（最大{max}）","× [Arrow]s used this turn (max {max})"

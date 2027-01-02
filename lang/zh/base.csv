@@ -7,7 +7,7 @@ base.to_tavern,返回酒馆
 base.back_to_base,返回据点
 base.close,关闭
 base.to_codex,在图鉴中查看
-base.none,还没有
+base.none,－
 base.lot,空地
 base.lot_of,空地（{building}）
 base.lot_note,"还什么都没有建。"

@@ -1,6 +1,6 @@
 key,zh
 r493.line.loot,赃物＋{n}
-r493.line.loot_behind,赃物＋{n}（【背后】则＋{b}）
+r493.line.loot_behind,赃物＋{n}。若【背后】再＋{b}
 r493.line.loot_x,赃物＋X
 r493.line.sly_damage,此卡被丢弃时，对最前的敌人造成{n}伤害
 r493.line.sly_damage_loot,此卡被丢弃时，对最前的敌人造成{n}伤害并赃物＋{p}

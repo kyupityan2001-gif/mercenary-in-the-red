@@ -110,7 +110,7 @@ remake.cond.steal,本场战斗奖励＋{n}%（偷到的部分）
 remake.cond.focus_after,射击后，获得{n}集中
 remake.cond.focus_first,先获得{n}集中再射击
 remake.cond.focus_double,集中的加成按2倍计算
-remake.cond.bare,若无防护，每次命中＋{n}
+remake.cond.bare,若【无防护】，每击＋{n}
 remake.line.focus_crew,获得（团的人数×{n}）集中
 remake.cond_phrase.or_moved,若是{word}或【被移动】的敌人
 remake.hire_combo.plural,与牌组中{n}张卡牌连携

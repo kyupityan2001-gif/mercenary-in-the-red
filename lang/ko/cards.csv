@@ -947,7 +947,7 @@ card.nb_appraise.name,값매김
 card.nb_appraise.extra,고른 적을 마지막 1체로 쓰러뜨리면 떨어뜨리는 물건 +1
 card.nb_black_order.name,흑기의 호령
 card.nb_breath.name,호흡 맞추기
-card.nb_breath.extra,이번 턴 바로 전에 짝이 카드를 썼다면 2회 공격
+card.nb_breath.extra,이번 턴 바로 전에 짝이 카드를 썼다면 ＋1회
 card.nb_challenge.name,이름 외치기
 card.nb_dragon_sword.name,용을 벤 검
 card.nb_dragon_sword.extra,용이나 두목이라면 2배
@@ -1209,7 +1209,7 @@ card.enf_all_night.name,밤샘 작업
 card.enf_volley.name,일제 사격
 card.enf_quick_load.name,빠른 장전
 card.x.hits,{n} 피해를 X회
-card.x.bonus_hit,X가 {at} 이상이면 추가로 1회
+card.x.bonus_hit,X가 {at} 이상이면 ＋1회
 card.x.same_foe,같은 적에게
 card.x.storm,{n} 피해를 (X+1)회
 card.x.storm_second,마지막 1회는 2번째 적에게도
@@ -1271,7 +1271,7 @@ card.rgv_pass_venom.name,독 건네기
 card.rgd_gouge.name,상처 후벼 파기
 card.ax_split_open.name,무너진 곳 쪼개기
 card.cond.poison_percent,상대 독의 {n}%를 더한다
-card.cond.breaks,【방패 분쇄】【갑옷 분쇄】
+card.cond.breaks,"【방패 분쇄】, 【갑옷 분쇄】"
 card.cond_word.bow_attack,직전이 활이나 독수의 공격
 card.cond_phrase.bow_attack,직전이 활이나 독수 용병의 공격이라면
 lesson.change.block_undead,해골은 전직할 수 없다
@@ -1285,7 +1285,7 @@ card.rule.poison_add_full,상대 독 수치를 더한다
 card.rule.poison_add_percent,상대 독의 {n}%를 더한다
 card.cond.poison_full,절반이 아니라 전부를 더한다
 card.rule.pass_venom,다른 용병이 다음에 쓰는 공격에 독 {n}을(를) 싣는다
-card.rule.pass_venom_bow,(활 계통이라면 독 {bow})
+card.rule.pass_venom_bow,"(활 계통은 독 {bow})"
 card.tip.powder,화약\n방어도와 장갑에 1.5배 피해를 준다. 【갑옷 분쇄】도 붙어 있으면 장갑에는 2배.
 path.innate.nimble,몸놀림: 자신이 관련된 자리 바꾸기는 1턴에 1번 에너지가 들지 않는다
 path.innate.nimble_left,(이번 턴 아직 쓸 수 있다)
@@ -1309,7 +1309,7 @@ pr.line.charge_dodge_short,1칸당 회피 1
 pr.line.charge_swap_short,{n}칸이면 적의 앞뒤를 거꾸로
 pr.line.turn_block_strike_short,얻은 방어도의 절반을 적에게
 pr.line.charge_wide_short,"{a}칸이면 앞 2체, {b}칸이면 전원"
-remake.line.poison_add_cap_behind,독 몫은 최대 {n}(【배후】라면 {b})
+remake.line.poison_add_cap_behind,독 몫은 최대 {n}. 【배후】라면 최대 {b}
 card.cond.plus_instead,+{old}가 아니라 +{n}
 remake.cond.trap_status_plus,함정의 {status} +{n}
 remake.cond.poison_all_more,적 전원에게 추가로 독 {n} 부여

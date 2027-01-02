@@ -3,11 +3,11 @@ key,ja,en
 # 条件がそろったときの文
 remake.cond.hp_percent,"敵の今のHPの{n}%（ボスと頭目は{boss}%）","{n}% of the foe's current HP ({boss}% vs bosses and leaders)"
 remake.cond.behind,"【背後】扱い","you get [Behind]"
-remake.cond.self_behind,"次の自分の攻撃は【背後】","your next attack gets [Behind]"
+remake.cond.self_behind,"次の自分の攻撃は【背後】扱い","your next attack gets [Behind]"
 remake.cond.poison_double,"その敵の毒を2倍","double its Poison"
 remake.cond.reset_plus,"代わりに手札を全部捨て、捨てた数＋{n}枚引く","instead discard your hand and draw that many +{n}"
 remake.cond.scatter,"敵全員をランダムに1つずつ動かす","shuffle every foe 1 spot at random"
-remake.x.all_at,"Xが{at}以上なら敵全員に","X {at}+: hits all foes"
+remake.x.all_at,Xが{at}以上なら、敵全員に当たる,X {at}+: hits all foes
 # カードの決まりの文
 remake.line.self_behind,"次の自分の攻撃は【背後】扱い","Your next attack gets [Behind]"
 remake.line.poison_add_cap,"毒のぶんは最大{n}","(Poison part max {n})"

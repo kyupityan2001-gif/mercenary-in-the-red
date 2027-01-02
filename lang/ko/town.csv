@@ -245,7 +245,7 @@ options.given_up.goal_sep,\n・
 options.given_up.title,도전을 포기했다
 ledger.purse,소지금 {gold}
 ledger.can_use,쓸 수 있는 것은 {amount}까지
-ledger.limit_plain,빌릴 수 있는 것은 −{limit}까지
+ledger.limit_plain,빚 한도 −{limit}
 ledger.room,앞으로 {room}까지 쓸 수 있다
 ledger.no_more_credit,더는 빌릴 수 없다
 ledger.interest,이자 ＋{amount}
@@ -255,7 +255,7 @@ ledger.credit_left,앞으로 {amount}이면 빚 독촉
 ledger.debt_help,빚 (적자)\n한도는 {limit} (다음 지도로 나아가면 넓어진다). 골드가 들어오면 먼저 적자가 메워진다.\n・이자: 적자인 채로 싸우러 갈 때마다 적자의 {percent}% (최소 {minimum})가 늘어난다.\n・신용: 적자인 동안 마을 물건・고용 비용이 {credit}% 비싸다.\n・빚 독촉: 적자가 한도에 닿으면 다음에 야영을 떠날 때 빚쟁이가 온다.
 ledger.no_debt_oath,빚을 질 수 없다 (맹세)
 ledger.no_debt,빚을 질 수 없다
-ledger.limit,빌릴 수 있는 것은 골드 −{limit}까지
+ledger.limit,빚 한도 골드 −{limit}
 ledger.income,수입
 ledger.expenses,지출
 ledger.parts,({list})
@@ -273,7 +273,7 @@ ledger.purse_line,소지금 {gold}{debt}
 ledger.purse_debt,　　{lines}
 ledger.purse_word,소지금
 ledger.close,닫기
-ledger.none_yet,　아직 없다
+ledger.none_yet,　－
 ledger.net_big,차감　{sign}{amount}
 ledger.net_word,차감
 ledger.trade_big,교역 이익　{sign}{amount}
@@ -526,7 +526,7 @@ quest.block.unreachable,더는 그곳에 갈 수 없다
 quest.block.has_job,이미 다른 의뢰가 붙어 있다
 quest.block.cargo,짐칸에 빈자리가 {count}개 필요하다
 quest.block.dest_unreachable,더는 배달처에 갈 수 없다
-quest.block.too_few,용병단이 2명보다 적어진다
+quest.block.too_few,빌려주려면 용병단에 3명 이상 필요하다
 quest.block.cant_lend,그 용병은 빌려줄 수 없다
 quest.witness_name,증인 {name}
 quest.barrow,무덤 깊은 곳

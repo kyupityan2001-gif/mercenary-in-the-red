@@ -246,7 +246,7 @@ options.given_up.goal_sep,\n・
 options.given_up.title,放弃了挑战
 ledger.purse,持有金币 {gold}
 ledger.can_use,最多可用 {amount}
-ledger.limit_plain,最多可借到 −{limit}
+ledger.limit_plain,借款上限 −{limit}
 ledger.room,还可用 {room}
 ledger.no_more_credit,已经借不到了
 ledger.interest,利息 ＋{amount}
@@ -256,7 +256,7 @@ ledger.credit_left,再 {amount} 讨债人就会来
 ledger.debt_help,欠债（赤字）\n上限为 {limit}（前往下一张地图会扩大）。有收入时，先填补赤字。\n・利息: 每次以赤字状态前往战斗，增加赤字的 {percent}%（最低 {minimum}）。\n・信用: 赤字期间，城镇物品・雇用费贵 {credit}%。\n・讨债: 赤字达到上限后，下次离开野营时，讨债人会来。
 ledger.no_debt_oath,无法借债（誓约）
 ledger.no_debt,无法借债
-ledger.limit,最多可借到 金币 −{limit}
+ledger.limit,借款上限 金币 −{limit}
 ledger.sep.wide,　
 ledger.income,收入
 ledger.expenses,支出
@@ -276,7 +276,7 @@ ledger.purse_line,持有金币 {gold}{debt}
 ledger.purse_debt,　　{lines}
 ledger.purse_word,持有金币
 ledger.close,关闭
-ledger.none_yet,　还没有
+ledger.none_yet,　－
 ledger.net_big,净额　{sign}{amount}
 ledger.net_word,净额
 ledger.trade_big,交易利润　{sign}{amount}
@@ -537,7 +537,7 @@ quest.block.unreachable,已经无法前往那里
 quest.block.has_job,已经有其他委托了
 quest.block.cargo,需要 {count}个货物空位
 quest.block.dest_unreachable,已经无法前往送达地
-quest.block.too_few,团会少于 2人
+quest.block.too_few,出借需要团里有 3人以上
 quest.block.cant_lend,那个佣兵不能出借
 quest.witness_name,证人{name}
 quest.barrow,古冢深处

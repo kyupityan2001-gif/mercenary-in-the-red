@@ -296,6 +296,7 @@ func setup(p_combatant: Combatant, show_intent: bool, p_compact: bool = false) -
 		intent_box.add_theme_constant_override("v_separation", 0)
 		intent_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		intent_column.add_child(intent_box)
+		intent_box.item_rect_changed.connect(func(): _shift_forecast.call_deferred())
 		intent_label = UI.make_label("", _font(13, 12))
 		intent_label.name = "IntentWord"
 
@@ -947,6 +948,7 @@ func _stack_rows(info: VBoxContainer) -> void:
 	_grow_art(art_zone.custom_minimum_size.y - 2.0)
 	_close_art_gap(info, column)
 	_add_shadow()
+	_add_rim()
 	if intent_box != null:
 		# 予告の数字は名前のすぐ上。札の名札が出たら、その高さぶん上へずらす（set_tag_space）
 		var intent_column:= intent_box.get_parent() as VBoxContainer
@@ -1097,6 +1099,7 @@ func _stack_name_line() -> HBoxContainer:
 			top.add_child(epithet)
 		if tier > 0:
 			var stars_top:= UI.make_stars(tier, _font(13, 11))
+			stars_top.name = "StackStars"
 			if short_stars:
 				stars_top.text = "★%d" % tier
 			top.add_child(stars_top)
@@ -1112,6 +1115,7 @@ func _stack_name_line() -> HBoxContainer:
 	line.add_child(name_label)
 	if tier > 0:
 		var stars:= UI.make_stars(tier, _font(13, 11))
+		stars.name = "StackStars"
 		if short_stars:
 			stars.text = "★%d" % tier
 		stars.size_flags_vertical = Control.SIZE_SHRINK_END
@@ -2489,6 +2493,11 @@ func _shift_forecast() -> void:
 		shift = view_width - 4.0 - (left + shown_width)
 	forecast_tag.offset_left = -half + shift
 	forecast_tag.offset_right = half + shift
+	# 敵の予測は、名前に重ならないよう、予告の上に置く
+	if forecast_slot == null and sparse() and intent_box != null:
+		var above: float = intent_box.get_global_rect().position.y - art_zone.get_global_rect().position.y - 2.0
+		forecast_tag.offset_bottom = minf(above, 4.0)
+		forecast_tag.offset_top = forecast_tag.offset_bottom
 
 
 
@@ -3098,7 +3107,127 @@ func _set_hovered(value: bool) -> void:
 	_update_frame()
 
 
+# ---------------------------------------------------------------- 見せる物を絞る（遠征の戦闘）
+# 名前・★・予測の内訳は、カーソルを乗せた時に出す。見落とすと困る精鋭・大将は、名前を出したまま絵を縁どる
+const AIM_DIM:= Color(0.42, 0.42, 0.48)
+const RIM_ELITE:= Color(1.0, 0.78, 0.25)
+const RIM_LEADER:= Color(0.95, 0.25, 0.2)
+const HP_LOSS_COLOR:= Color(0.96, 0.62, 0.22)
+const ARMOR_LOSS_COLOR:= Color(0.80, 0.92, 1.0)
+const RIM_SHADER:= "shader_type canvas_item;
+uniform vec4 rim : source_color = vec4(1.0);
+uniform float width = 7.0;
+void fragment() {
+	float near = 0.0;
+	for (int i = 0; i < 16; i++) {
+		float a = 6.2831853 * float(i) / 16.0;
+		near = max(near, texture(TEXTURE, UV + vec2(cos(a), sin(a)) * TEXTURE_PIXEL_SIZE * width).a);
+	}
+	vec4 c = COLOR;
+	COLOR = vec4(mix(rim.rgb, c.rgb, c.a), max(c.a, near * rim.a));
+}"
+
+# 今ねらっている物が、この相手に届かない
+var out_of_reach:= false
+var aim_marks: Control
+
+
+func sparse() -> bool:
+	return stacked and not Settings.touch_mode() and not Run.contract.has("bet2")
+
+
+func notable() -> bool:
+	return combatant is Enemy and (combatant.is_leader or not combatant.crowns.is_empty() or combatant.hostage or not combatant.revenant.is_empty())
+
+
+func _refresh_names() -> void:
+	var row: Control = art_zone.get_parent().get_node_or_null("StackName")
+	if row == null:
+		return
+	var shown: bool = hovered or not sparse()
+	if combatant is Enemy:
+		row.modulate.a = 1.0 if shown or notable() else 0.0
+		return
+	for stars in row.find_children("StackStars*", "", true, false):
+		stars.modulate.a = 1.0 if shown else 0.0
+
+
+# 精鋭は金、大将は赤で、絵の輪郭をふちどる
+func _add_rim() -> void:
+	if not (combatant is Enemy) or body.material != null or crowd != null or _is_serpent() or _is_dragon_part():
+		return
+	if not combatant.is_leader and combatant.crowns.is_empty():
+		return
+	var shader:= Shader.new()
+	shader.code = RIM_SHADER
+	var paint:= ShaderMaterial.new()
+	paint.shader = shader
+	paint.set_shader_parameter("rim", RIM_LEADER if combatant.is_leader else RIM_ELITE)
+	body.material = paint
+
+
+# 減る見込みの体力（橙）と装甲（淡い氷色）を、それぞれのバーの上に見せる
+func set_loss(hp: int, armor: int) -> void:
+	_mark_loss(hp_bar, hp, combatant.hp, combatant.max_hp)
+	_mark_loss(armor_bar, armor, combatant.armor, armor_top_seen)
+
+
+func _mark_loss(bar: ProgressBar, amount: int, now: int, top: int) -> void:
+	if bar == null:
+		return
+	var mark: ColorRect = bar.get_node_or_null("Loss")
+	if mark == null:
+		mark = ColorRect.new()
+		mark.name = "Loss"
+		mark.color = ARMOR_LOSS_COLOR if bar == armor_bar else HP_LOSS_COLOR
+		mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bar.add_child(mark)
+		bar.move_child(mark, 0)
+	var lost: int = clampi(amount, 0, maxi(now, 0))
+	mark.visible = lost > 0 and not combatant.is_dead()
+	var whole: float = maxf(top, 1)
+	mark.anchor_left = (now - lost) / whole
+	mark.anchor_right = now / whole
+	mark.anchor_top = 0.0
+	mark.anchor_bottom = 1.0
+	mark.offset_left = 2.0 if lost == now else 0.0
+	mark.offset_right = -2.0 if now >= top else 0.0
+	mark.offset_top = 2.0
+	mark.offset_bottom = -2.0
+
+
+# ねらう時：届く相手の四隅に細い印、乗せた相手は太いかぎかっこ
+func _draw_aim() -> void:
+	if not targetable:
+		return
+	var long: float = 26.0 if hovered else 14.0
+	var thick: float = 5.0 if hovered else 2.5
+	var color:= Color(TARGET_COLOR, 1.0 if hovered else 0.6)
+	var area:= Rect2(Vector2.ZERO, aim_marks.size).grow(-thick / 2.0)
+	for corner in [[area.position, Vector2(1, 1)], [Vector2(area.end.x, area.position.y), Vector2(-1, 1)], [area.end, Vector2(-1, -1)], [Vector2(area.position.x, area.end.y), Vector2(1, -1)]]:
+		var at: Vector2 = corner[0]
+		var to: Vector2 = corner[1]
+		aim_marks.draw_polyline(PackedVector2Array([at + Vector2(to.x * long, 0), at, at + Vector2(0, to.y * long)]), color, thick, true)
+
+
 func _update_frame() -> void:
+	if stacked:
+		if aim_marks == null:
+			aim_marks = Control.new()
+			aim_marks.name = "AimMarks"
+			aim_marks.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			aim_marks.z_index = 3
+			aim_marks.draw.connect(_draw_aim)
+			aim_marks.resized.connect(aim_marks.queue_redraw)
+			add_child(aim_marks)
+		aim_marks.queue_redraw()
+		_refresh_names()
+		(art_zone.get_parent() as Control).modulate = AIM_DIM if out_of_reach and not combatant.is_dead() else Color.WHITE
+		frame_style.set_border_width_all(2)
+		var lit: bool = highlighted and not targetable
+		frame_style.border_color = HIGHLIGHT_COLOR if lit else Color.TRANSPARENT
+		frame_style.bg_color = Color(HIGHLIGHT_COLOR, 0.12) if lit else (Color(TARGET_COLOR, 0.1) if targetable and hovered else Color.TRANSPARENT)
+		return
 	# 狙える相手は、太い黄色の枠と薄い黄色の地で目立たせる（カーソルを乗せた相手はさらに濃く）
 	frame_style.set_border_width_all(5 if targetable and hovered else (4 if targetable else 2))
 	if targetable and hovered:

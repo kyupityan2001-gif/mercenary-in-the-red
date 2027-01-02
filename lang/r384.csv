@@ -2,8 +2,8 @@ key,ja,en
 # 追加要素 386番: 組むカードの条件の言い方（面の長い形）・昇進の画面の文
 card.cond_phrase.crew,"{who}が {n}人いれば、","If {n}+ {who} mercs are in the company:"
 card.cond_phrase.combo_with,"直前が{who}のカードなら、","If the card just before was a {who} card:"
-card.cond_phrase.four,"団が 4人以上なら、","If 4+ are in the company:"
-card.cond_phrase.five,"団が 5人以上なら、","If 5+ are in the company:"
+card.cond_phrase.four,"団が4人以上なら、","If 4+ are in the company:"
+card.cond_phrase.five,"団が5人以上なら、","If 5+ are in the company:"
 camp.step_noun.path,"道","Path"
 camp.step_noun.card,"カード","card"
 camp.step_noun.technique,"必殺技","Technique"

@@ -148,7 +148,7 @@ ui2.bet.close,✕
 ui2.bet.masked,＊
 ui2.bet.default_owner,团长
 ui2.bet.default_hitokoto,请多指教。
-ui2.bet.boon_none,（尚无）
+ui2.bet.boon_none,－
 ui2.bet.left_n,还剩{n}个
 ui2.bet.wake_guard,起身
 ui2.bet.wake_guard_tip,刚从朦胧中恢复。直到自己的下个回合结束前，不会陷入朦胧（仅限竞技场）。

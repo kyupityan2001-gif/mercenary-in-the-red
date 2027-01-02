@@ -1,0 +1,17 @@
+key,ko
+card.cond_said.behind,【배후】라면
+card.cond_said.no_guard,【무방비】라면
+card.cond_said.combo,【연계】라면
+card.cond_said.combo_with,{who}와(과) 【연계】라면
+card.cond_said.combo_with_or_moved,{who}와(과) 【연계】거나 【움직여진】 적이면
+card.cond_said.bow_attack,활이나 독수의 공격과 【연계】라면
+card.cond_said.crew,"용병단에 {who}이(가) {n}명 이상 있으면"
+card.cond_said.instead,대신
+card.more.hits,＋{n}회
+card.more.hits.plural,＋{n}회
+card.more.dmg_each,1타마다 ＋{n}
+card.more.dmg_each_short,1타 ＋{n}
+card.more.burst,＋{n}회
+card.more.burst.plural,＋{n}회
+card.more.block,방어도 ＋{n}
+card.more.behind_burn,"바로 뒤의 적에게도 {n}%의 피해, 연소 {b}"

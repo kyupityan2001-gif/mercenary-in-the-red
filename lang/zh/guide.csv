@@ -4,7 +4,7 @@ glossary.energy.text,使用卡牌的力量。每回合回到 3（也有能增加
 glossary.cost.name,费用
 glossary.cost.text,使用卡牌所需的能量。
 glossary.reach.name,射程
-glossary.reach.text,攻击能打到对方队列的第几位。射程 1 只打最前，2 打到第 2位，远程谁都能打到。
+glossary.reach.text,敌方队列中只能瞄准 ● 处。左端为最前。\n◈ 是使用者往后移动后，因【背后】而能打到的位置。\n有线相连的圆点会同时命中。\n敌人攻击时，我方最前在右端。
 glossary.ranged.name,远程
 glossary.ranged.text,可以瞄准对方队列中的任何人。
 glossary.all_enemies.name,全体
@@ -77,6 +77,7 @@ glossary.promotion.name,晋升
 glossary.promotion.text,使用战功提升佣兵的阶级（★）。卡牌数值增长，并选择道路・卡牌・技巧・特性。日薪也会上涨。即使暂不晋升，战功也会保留，之后可以晋升。
 glossary.drill.name,锻炼
 glossary.drill.text,使用战功，提升 ★达到上限的佣兵的体魄・臂力・铠甲中的一项。所需战功为 10・12・14…每次增加 2。没有次数上限。
+glossary.path_kind,★2 时可选的道路之一。
 glossary.path.name,道路
 glossary.path.text,升到 ★2 时选择的佣兵成长方向。之后的卡牌・技巧・特性，全部出自所选道路。选择道路后，1张基础攻击卡会变成该道路的基础卡。
 glossary.technique.name,技巧
@@ -90,7 +91,7 @@ glossary.trait.text,天生的个性。有好的，也有坏的。
 glossary.background.name,经历
 glossary.background.text,成为佣兵前的工作。带有 1张自带卡牌（费用 0・废弃）。也有像猎人对野兽更强这样带有小优势的经历。
 glossary.tavern.name,酒馆
-glossary.tavern.text,花钱可以雇到比野营候选更好的佣兵。在城镇里，总有 3人。只有在持有换人的备品或消耗品时才能更换。
+glossary.tavern.text,花钱可以雇用佣兵。在城镇里，总有 3人。只有在持有换人的备品或消耗品时才能更换。
 glossary.veteran_for_hire.name,高手
 glossary.veteran_for_hire.text,酒馆里比该层基准高 1阶的佣兵。拥有 2个良好素质。雇用费是野营雇用同 ★ 时的最高价（普通候选的 1.4倍）。没有不良素质。
 glossary.old_friend.name,昔日同伴
@@ -152,7 +153,7 @@ glossary.calamity.text,每次挑战的敌人。3张地图的最后，有灾厄�
 glossary.wasting.name,侵蚀
 glossary.wasting.text,每当我方回合结束，全员失去最大 HP 的若干%。每回合增加。无法防御。
 glossary.condition.name,条件
-glossary.condition.text,「若〜」「若有〜」是条件。满足时变强，在手牌中发绿光。
+glossary.condition.text,【　】是关键词。「若…」是条件，满足后卡牌会变强，并在手牌中发绿光。
 glossary.moved.name,被移动
 glossary.moved.text,受到的攻击伤害 ＋2（每张攻击卡 1次）。附加给本回合因我方卡牌或技巧的推・拉・交换而改变位置的敌人。被挤开的敌人也算。回合结束时消失。前面的敌人倒下而补位的不算。
 glossary.staggered.name,已畏缩
@@ -160,7 +161,7 @@ glossary.staggered.text,下一轮休息。附加给因攻击而畏缩的敌人�
 glossary.stripped.name,被剥甲
 glossary.stripped.text,战斗开始时有护甲、现在护甲为 0 的敌人。原本就没有护甲的敌人不算。
 glossary.no_guard.name,无防护
-glossary.no_guard.text,格挡和护甲都为 0 的敌人。格挡是该敌人在其回合获得的防护，护甲是铠甲等防护。先削尽格挡和护甲再攻击，就会变成无防护。次数的说明见「无防护次数」。只要有一项剩 1，就不是无防护。
+glossary.no_guard.text,格挡和护甲都为 0 的敌人。\n※ 次数由使用时目标的状态决定。
 glossary.combo.name,连携
 glossary.combo.text,若前一张使用的卡牌是其他佣兵的卡牌，则满足。回合的第一张卡不满足。
 glossary.hp_half.name,HP半数以下
@@ -170,7 +171,7 @@ glossary.four_plus.text,当前存活的团员有 4人以上（5人、6人也算�
 glossary.five_plus.name,5人以上
 glossary.five_plus.text,当前存活的团员有 5人以上（6人也算）。
 glossary.behind.name,背后
-glossary.behind.text,自己的位置（从前数第几位）与瞄准的敌人相同或在其后方，则满足。对最前的敌人，无论在哪都满足。对深处的敌人，通过换位往后移就满足。对满足的敌人，无赖的攻击从哪里都能打到。拿起卡牌时，满足的敌人上会显示标记。不问是否移动过。
+glossary.behind.text,从前数，与瞄准的敌人同一位或更靠后，即为【背后】。\n从前数第3位的佣兵，对最前3位的敌人都是【背后】。\n短剑系的攻击和带有【背后】的卡牌，对【背后】的敌人在射程外也能打到。
 glossary.fleet_of_foot.name,脚底抹油
 glossary.fleet_of_foot.text,短剑系：使用攻击卡后，可免费与后方1位队友交换位置（每回合1次。点击脚下的“后撤”）。
 glossary.works.name,设置物
@@ -199,6 +200,9 @@ glossary.taught_card.name,传授技巧
 glossary.taught_card.text,任何人都能学的卡。在城镇修炼场与事件中习得。每人最多2张（在休息地删减后可再学）。习得的佣兵倒下则失去。
 glossary.training_yard.name,修炼场
 glossary.training_yard.text,位于城镇。陈列4张可学技巧，每个城镇最多2次。需支付金币・2个素材・1件装备・战功中的一项（技巧等级越高越贵）。“转职”可将★2以上佣兵的道换成同系的其他道（金币90×★）。
+glossary.merc_line.name,职系
+glossary.merc_line.text,佣兵的大类。盾・枪・弓・无赖・工兵共5种。决定可持的武器和★2时可选的道路。
+glossary.line_paths,此职系的道路: {paths}
 glossary.line_card.name,职系通用卡
 glossary.line_card.text,在职系（盾・枪・弓・无赖等）的任何道路中，都会出现在晋升卡牌候选里的卡牌。
 glossary.swarm.name,成群
@@ -362,7 +366,7 @@ guide.keys.1.1,打开・关闭用语一览
 guide.keys.1.2,战斗・野营・城镇・休息地・地图
 guide.keys.2.1,打开战斗记录（本场战斗中发生的事）
 guide.keys.2.2,战斗
-guide.keys.3.1,卡牌详情（数值明细）的开・关
+guide.keys.3.1,切换悬停说明的详细・简短
 guide.keys.3.2,战斗
 guide.keys.4.0,Ctrl＋Z
 guide.keys.4.1,撤销换位（仅限使用卡牌前）

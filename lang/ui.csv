@@ -93,10 +93,10 @@ ui.options.erased,"記録を消した（消す前の控えを 1つ残した）",
 ui.options.close,閉じる,Close
 # 2026-10-22（遊んだ人の意見）: 説明の吹き出しの出方
 ui.options.tip_mode,説明の出方,Tooltips
-ui.options.tip_mode.wait,少し待って出す,After a pause
-ui.options.tip_mode.now,すぐ出す,Right away
+ui.options.tip_mode.wait,乗せ続けると固定する,Pin while hovering
+ui.options.tip_mode.now,固定しない,Never pin
 ui.options.tip_mode.right,右クリックした時だけ,Right-click only
-ui.options.tip_mode_tip,カーソルを合わせたときの説明の出し方。「少し待って出す」は、カーソルを少し止めると出る。「右クリックした時だけ」は、右クリックの詳しい説明だけ。,"How explanations appear when you hover. ""After a pause"": shown once the cursor rests for a moment (not when just passing over). ""Right-click only"": only the right-click details (names of icon-only buttons and the Old Hand's tips still show)."
+ui.options.tip_mode_tip,カーソルを合わせたときの説明の出し方。「固定する」は、乗せ続けると説明がその場に残り、中の用語の説明も見られる。「右クリック」は、右クリックの詳しい説明だけ。,"How explanations appear when you hover. ""Pin"": keep hovering and the explanation stays put, so you can hover the terms inside it. ""Right-click"": only the right-click details (names of icon-only buttons and the Old Hand's tips still show)."
 # 2026-10-26（ユーザーがチャットで頼んだ）: 傭兵 1人のカードは 8枚まで（card_cap.gd）
 cap.title,"カードは 1人 {limit}枚まで","Up to {limit} Cards per Merc"
 cap.left,"（このあと、もう {n}回）"," ({n} more after this)"

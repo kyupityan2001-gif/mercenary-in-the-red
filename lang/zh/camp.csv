@@ -121,8 +121,10 @@ icons.win_leader,击倒头目即获胜。获胜即通关。
 icons.win_leader_short,击倒头目即获胜
 icons.win_leader_tip,即使还有其他敌人，击倒头目的时刻即获胜。
 icons.pay,契约金
-icons.pay_extra.butcher,（＋{gold} 解体）
-icons.pay_extra.trophy,（＋{gold} 讨伐凭证）
+icons.pay_extra.butcher,（解体）
+icons.pay_extra.trophy,（讨伐凭证）
+icons.pay_extra.grave,或装备（陪葬品）
+icons.pay_extra_tip.grave,预计陪葬品: 金币 ＋{gold}，或 1件旧装备。金币由 ★ 最高的不死者决定。
 icons.pay_extra_tip.butcher,预计解体所得: 金币 ＋{gold}。每击倒 1只野兽，获胜时当场入账。数量由 ★ 决定，精英 2倍。被召唤来的野兽不计。
 icons.pay_extra_tip.trophy,预计讨伐凭证: 金币 ＋{gold}。每个绿皮 1个凭证。在下一个城镇领取。数量由 ★ 决定，精英 2倍。
 icons.pay_tip,获胜可得的金币。加上卖掉敌人掉落的装备和素材的钱，用来维持佣兵团。

@@ -493,6 +493,7 @@ battle.loot.title,{title}({grade_name})
 battle.card.ransom,몸값 포로
 battle.card.stripped,알몸 털기
 battle.card.new_friend,새 동료
+battle.card.hostage_joined,인질이 동료로
 battle.card.let_go,놓아주었다
 battle.card.ransom_text,다음 마을에서 몸값
 battle.card.strip_text,소지품 전부

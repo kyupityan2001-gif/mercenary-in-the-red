@@ -35,15 +35,15 @@ remake.line.break_draw,"ブロックを割りきったら{n}枚引く","Break th
 remake.line.break_draw.plural,"","Break their Block: draw {n}"
 remake.line.pain,"前の敵の番から{who}の味方が受けたダメージを足す（最大＋{n}）","+ damage {who} mercs took since the enemy turn (max {n})"
 remake.line.kill_power,"この攻撃で倒したら、この戦闘のあいだ自分の攻撃＋{n}","Kill: your attacks +{n} this fight"
-remake.line.combo2_draw,"【{who}と連携】なら{n}枚引く","[{who} Combo]: draw {n}"
+remake.line.combo2_draw,{who}と【連携】なら{n}枚引く,On [Combo] with {who}: draw {n}
 remake.line.combo2_draw.plural,"","[{who} Combo]: draw {n}"
 remake.line.keep_block,"自分のブロックは、ターンの始めに消えない","Your Block isn't removed at turn start"
 remake.line.guard_hit,"攻撃をブロックで受けきるたびに、その敵に{n}ダメージ","Each time you fully Block an attack: {n} damage to that enemy"
 remake.line.last_stand,"自分が倒れるほどの攻撃を受けたら、HP1で耐えて{n}ブロック（1戦闘に1回まで）","When a hit would fell you: stay at 1 HP, gain {n} Block (once per fight)"
 remake.line.third_hits,"そのターンに使う3枚目以降の攻撃は、当たる回数＋{n}","From the 3rd attack card each turn: +{n} hit"
-remake.line.play_ping,"味方がカードを使うたびに、敵全員に{n}ダメージ（剣の道なら{sword}）","Each card an ally plays: {n} damage to all enemies ({sword} if Sword path)"
+remake.line.play_ping,"味方がカードを使うたびに、敵全員に{n}ダメージ（剣の道は{sword}）","Each card an ally plays: {n} damage to all enemies ({sword} if Sword path)"
 remake.line.kill_rush,"自分が敵を倒すたびに、エナジー＋1、1枚引く（1ターンに{n}回まで）","Each kill: Energy +1, draw 1 ({n}/turn)"
-remake.line.frenzy,"自分のHPが半分以下なら、自分の攻撃のダメージ2倍。ターンの始めに自分のHPを{n}失う","At ≤50% HP your attacks deal 2×. Lose {n} HP at turn start"
+remake.line.frenzy,自分のHPが半分以下なら、自分の攻撃のダメージ2倍。ターンの始めに自分のHPを{n}失う,At ≤50% HP your attacks deal 2×. Lose {n} HP at turn start
 remake.line.unity,"ターンの始めに、盾の系統の味方全員に（盾の系統の人数×{n}）ブロック","Start of turn: every Shield Line merc gains (Shield Line mercs × {n}) Block"
 # 戦闘の記録
 remake.log.frenzy,"{name}の{card}: HP −{n}","{name}'s {card}: −{n} HP"

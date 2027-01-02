@@ -1603,7 +1603,7 @@ static func text_of(ja_text: String) -> String:
 				var ja:= L.text_in(L.SOURCE, key)
 				if ja != "" and not _ja_keys.has(ja):
 					_ja_keys[ja] = key
-	return L.t(_ja_keys[ja_text]) if _ja_keys.has(ja_text) else ja_text
+	return L.t(_ja_keys[ja_text]) if _ja_keys.has(ja_text) else (L.said(ja_text) if L.lang == L.SOURCE else ja_text)
 
 
 
@@ -1643,23 +1643,38 @@ static func _status_bit(id: String, amount: int) -> String:
 
 
 
+# 今のカードに出しているダメージ（武器などを足した数）。文を組む間だけ入る。-1＝カードだけの数字で書く
+static var now_damage:= -1
+# 条件が効いていない時のダメージ。「＋n」はこれから数える（now_damage には、満たした条件の分がもう入っている）
+static var plain_damage:= -1
+
+
+func _percent_of(tier: int, percent: int) -> int:
+	var from: int = plain_damage if plain_damage >= 0 else now_damage
+	return int((from if from >= 0 else scaled(damage, tier)) * percent / 100.0)
+
+
 func cond_line(tier: int = 0, short: bool = false) -> String:
 	if not COND_WORDS.has(cond):
 		return ""
 	var parts: PackedStringArray = []
 	if cond_damage > 0:
-		parts.append(L.t("card.cond.pierce_plus" if cond_pierce else "card.cond.plus", { "n": scaled(cond_damage, tier) }))
+		parts.append(L.t("card.cond.plus", { "n": scaled(cond_damage, tier) }))
+		if cond_pierce:
+			parts.append(L.t("card.cond.pierce_tag"))
 	if cond_percent > 0:
 		if damage > 0:
-			var each:= "" if hits <= 1 else "_each"
-			parts.append(L.t("card.cond.dmg%s%s" % [each, "_short" if short else ""], { "n": int(scaled(damage, tier) * cond_percent / 100.0) }))
+			# 合計でなく、増える分を書く。2段の条件（has_partial）では、2段目は1段目からさらに増える分
+			var more: int = _percent_of(tier, cond_percent) - _percent_of(tier, cond_partial_percent if has_partial() else 100)
+			var key:= "card.cond.plus" if hits <= 1 else "card.more.dmg_each" + ("_short" if short else "")
+			parts.append(L.t(key, { "n": more }))
 		else:
 			parts.append(_times_text(cond_percent))
 
 		if cond_pierce and cond_damage <= 0:
 			parts.append(L.t("card.cond.pierce_tag"))
-	if cond_hits > 0:
-		parts.append(L.tn("card.cond.hits", cond_hits))
+	if cond_hits > hits:
+		parts.append(L.tn("card.more.hits", cond_hits - hits))
 	if block_damage_cap > 0:
 		if short:
 			parts.append(L.t("card.cond.block_dmg_short"))
@@ -1669,8 +1684,8 @@ func cond_line(tier: int = 0, short: bool = false) -> String:
 		parts.append(L.t("card.cond.all"))
 	if cond_flinch:
 		parts.append(L.t("card.cond.flinch_short" if short else "card.cond.flinch"))
-	if cond_burst > 0:
-		parts.append(L.tn("card.cond.burst", cond_burst))
+	if cond_burst > poison_burst:
+		parts.append(L.tn("card.more.burst", cond_burst - poison_burst))
 	if cond_block > 0:
 		parts.append(L.t("card.cond.plus", { "n": scaled(cond_block, tier) }))
 	if cond_block_percent > 0:
@@ -1680,7 +1695,7 @@ func cond_line(tier: int = 0, short: bool = false) -> String:
 				main_block = amount
 				break
 		if main_block > 0:
-			parts.append(L.t("card.cond.block_n", { "n": int(scaled(main_block, tier) * cond_block_percent / 100.0) }))
+			parts.append(L.t("card.more.block", { "n": int(scaled(main_block, tier) * cond_block_percent / 100.0) - scaled(main_block, tier) }))
 		else:
 			parts.append(L.t("card.cond.block_times", { "times": _times_text(cond_block_percent) }))
 	if cond_block_self > 0:
@@ -1818,23 +1833,12 @@ func cond_line(tier: int = 0, short: bool = false) -> String:
 		parts.append(L.t("remake.cond.bare", { "n": scaled(cond_bare_damage, tier) }))
 
 	if cond_instead and cond_block_all > 0 and not cond_allies_statuses.is_empty() and block_self > 0:
-		return L.t("card.cond.arrow", { "cond": cond_name(), "effects": L.t("card.word.and").join(parts) })
+		return cond_says(cond_phrase(), L.t("card.join").join(parts))
 
 	var joined:= L.t("card.join").join(parts)
 	if has_partial():
-		var partial_text:= "%d" % int(scaled(damage, tier) * cond_partial_percent / 100.0) if damage > 0 else _times_text(cond_partial_percent)
-
-		if damage > 0 and not short:
-			partial_text = L.t("card.cond.dmg", { "n": partial_text })
-		var partial_args:= { "part": cond_part(cond, 0), "phrase": cond_part(cond, 1), "partial": partial_text, "rest": cond_part(cond, 2), "effects": joined }
-		return L.t("card.cond.partial_short" if short else "card.cond.partial", partial_args)
-	var phrase_key: String = COND_PHRASES.get(cond, "")
-
-	if cond == "front_with" and cond_min_pos > 0:
-		phrase_key = "card.cond_phrase.front_with_rear"
-
-	if cond == "advance_full" and forward_steps <= 1:
-		phrase_key = "card.cond_phrase.advance_one"
+		var partial_text:= L.t("card.cond.plus", { "n": _percent_of(tier, cond_partial_percent) - _percent_of(tier, 100) }) if damage > 0 else _times_text(cond_partial_percent)
+		return L.t("card.cond.partial", { "phrase": cond_part(cond, 1), "partial": partial_text, "rest": cond_part(cond, 2), "effects": joined })
 
 	if cond_only_damage and joined == "":
 		joined = L.t("remake.cond.deal_damage")
@@ -1842,13 +1846,37 @@ func cond_line(tier: int = 0, short: bool = false) -> String:
 
 		joined = L.t("card.join").join(PackedStringArray([L.t("remake.cond.deal_damage")]) + parts)
 
-	if cond == "crew" and cond_count <= 1:
-		phrase_key = "card.cond_phrase.crew_one"
-	var phrase: String = L.t("card.cond.if_short", { "word": cond_name() }) if short or phrase_key == "" else L.t(phrase_key, { "who": Remake.keys_text(cond_with), "n": cond_count, "pos": cond_min_pos, "rank": cond_min_pos + 1 })
+	return cond_says(cond_phrase(), (L.t("card.cond_said.instead") if cond_instead else "") + joined)
 
-	if cond_or_moved and not short:
-		phrase = L.t("remake.cond_phrase.or_moved", { "word": cond_name() })
-	return L.t("card.cond.line_instead" if cond_instead else "card.cond.line", { "phrase": phrase, "effects": joined })
+
+# 効果の文は「条件なら、効果」の順。【】はキーワードの名前だけに使い、条件は囲まない（決まり＝research\card_text_rules_design.md）
+# 効果が記号・数・【】で始まる時は、読点を入れない（「【背後】なら＋9」「出血の付いた敵なら【貫通】」）
+static func cond_says(phrase: String, effects: String) -> String:
+	phrase = phrase.strip_edges().trim_suffix("、").trim_suffix("，")
+	if L.lang == L.SOURCE:
+		return phrase + ("" if effects == "" or effects[0] in "＋−×【（0123456789" else "、") + effects
+	return phrase + ("，" if L.lang == "zh" else " ") + effects
+
+
+# 条件の文。キーワードで言える物は card.cond_said、ほかは card.cond_phrase
+const COND_SAID:= ["behind", "no_guard", "combo", "combo_with", "bow_attack", "crew"]
+
+func cond_phrase() -> String:
+	var key: String = "card.cond_said." + cond if cond in COND_SAID else String(COND_PHRASES[cond])
+	if cond == "advance_full" and forward_steps <= 1:
+		key = "card.cond_phrase.advance_one"
+	elif cond == "front_with" and cond_min_pos > 0:
+		key = "card.cond_phrase.front_with_rear"
+	elif cond == "crew" and cond_count <= 1:
+		key = "card.cond_phrase.crew_one"
+	elif cond == "combo_with" and cond_or_moved:
+		key = "card.cond_said.combo_with_or_moved"
+	return L.t(key, { "who": Remake.keys_text(cond_with) if cond in Remake.PARTNER_CONDS else "", "n": maxi(cond_count, 1), "pos": cond_min_pos, "rank": cond_min_pos + 1 })
+
+
+# カードの面に効果まで入らない時、条件だけを見せる文
+func cond_word_only() -> String:
+	return cond_phrase().strip_edges().trim_suffix("、").trim_suffix("，").trim_suffix(":").trim_suffix(",") + "…"
 
 
 
@@ -2294,8 +2322,8 @@ func path_remake_lines(tier: int = 0) -> PackedStringArray:
 	if lasting_hidden_double:
 		lines.append(L.t("pr.line.hidden_double"))
 
-	if bare_hits > 0:
-		lines.append(L.t("pr.line.bare_hits", { "n": bare_hits }))
+	if bare_hits > hits:
+		lines.append(cond_says(L.t("card.cond_said.no_guard"), L.tn("card.more.hits", bare_hits - hits)))
 	if bare_damage > 0:
 		lines.append(L.t("pr.line.bare_damage_each" if hits > 1 or bare_hits > 1 or cond_hits > 1 or lines_hits > 0 or cost_x or parry_strike else "pr.line.bare_damage", { "n": scaled(bare_damage, tier) }))
 	if bare_bleed > 0:
@@ -2524,7 +2552,7 @@ func path_lines_339(tier: int = 0) -> PackedStringArray:
 	if behind_damage > 0:
 		lines.append(L.t("pr.line.behind_damage_more" if bleed_damage > 0 else "pr.line.behind_damage", { "n": scaled(behind_damage, tier) }))
 	if per_bleed_damage > 0:
-		lines.append(L.t("pr.line.per_bleed", { "n": per_bleed_damage, "b": behind_per_bleed }))
+		lines.append(L.t("pr.line.per_bleed", { "n": per_bleed_damage, "b": behind_per_bleed - per_bleed_damage }))
 	if bleed_pierce:
 		lines.append(L.t("pr.line.bleed_pierce"))
 	if behind_times > 0:
@@ -2532,7 +2560,7 @@ func path_lines_339(tier: int = 0) -> PackedStringArray:
 	if kill_hide:
 		lines.append(L.t("pr.line.kill_hide"))
 	if behind_more_hits > 0:
-		lines.append(L.t("pr.line.behind_more_hits", { "n": behind_more_hits }))
+		lines.append(cond_says(L.t("card.cond_said.behind"), L.tn("card.more.hits", behind_more_hits)))
 	if behind_hit_bleed > 0:
 		lines.append(L.t("pr.line.behind_hit_bleed", { "n": behind_hit_bleed }))
 	if pre_back_steps > 0:
@@ -2545,7 +2573,7 @@ func path_lines_339(tier: int = 0) -> PackedStringArray:
 	if loot > 0 and cost_x:
 		lines.append(L.t("r493.line.loot_x", { "n": loot }))
 	elif loot > 0:
-		lines.append(L.t("r493.line.loot_behind" if behind_loot > 0 else "r493.line.loot", { "n": loot, "b": behind_loot }))
+		lines.append(L.t("r493.line.loot_behind" if behind_loot > 0 else "r493.line.loot", { "n": loot, "b": behind_loot - loot }))
 	if sly_damage > 0:
 		lines.append(L.t("r493.line.sly_damage_loot" if sly_loot > 0 else "r493.line.sly_damage", { "n": scaled(sly_damage, tier), "p": sly_loot }))
 	elif sly_loot > 0:
@@ -2555,7 +2583,7 @@ func path_lines_339(tier: int = 0) -> PackedStringArray:
 	if sly_block > 0:
 		lines.append(L.t("pr.line.sly_block", { "n": scaled(sly_block, tier) }))
 	if clues > 0:
-		lines.append(L.t("pr.line.clues_behind" if behind_clues > 0 else "pr.line.clues", { "n": clues, "b": behind_clues }))
+		lines.append(L.t("pr.line.clues_behind" if behind_clues > 0 else "pr.line.clues", { "n": clues, "b": behind_clues - clues }))
 	if kill_clues > 0:
 		lines.append(L.t("pr.line.kill_clues", { "n": kill_clues }))
 	if (clues > 0 or kill_clues > 0) and live_clue_full:
@@ -2733,9 +2761,11 @@ func path_tech_lines(tier: int = 0) -> PackedStringArray:
 		lines.append(L.t("card.tech.random_hits"))
 	if per_attack_used > 0:
 		lines.append(L.t("card.tech.per_attack", { "n": scaled(per_attack_used, tier) }))
-	if behind_percent > 0:
+	if behind_percent > 0 and behind_burn > 0:
+		lines.append(L.t("card.more.behind_burn", { "n": behind_percent, "b": scaled(behind_burn, tier) }))
+	elif behind_percent > 0:
 		lines.append(L.t("card.tech.behind", { "n": behind_percent }))
-	if behind_burn > 0:
+	elif behind_burn > 0:
 		lines.append(L.t("card.burn.behind", { "n": scaled(behind_burn, tier) }))
 	if side_burn > 0:
 		lines.append(L.t("card.burn.side", { "n": scaled(side_burn, tier) }))
@@ -2882,8 +2912,8 @@ func x_lines(tier: int = 0, face: bool = false) -> PackedStringArray:
 			if not face:
 				lines.append(L.t("remake.x.hits1", { "n": n }))
 			else:
-				lines.append(L.t("remake.x.hits1_face"))
 				lines.append(L.t("card.x.same_foe"))
+				lines.append(L.t("remake.x.hits1_face"))
 		"storm":
 			if not face:
 				lines.append(L.t("card.x.storm", { "n": n }))
@@ -3029,7 +3059,10 @@ func _cure_names() -> String:
 
 
 func get_description(shown_damage: int, shown_block: Callable = Callable(), tier: int = 0) -> String:
+	var before: int = now_damage
+	now_damage = shown_damage
 	var text:= _description_base(shown_damage, shown_block, tier)
+	now_damage = before
 	var extra:= fitting_lines()
 	if not extra.is_empty():
 		text = text + ("\n" if text != "" else "") + "\n".join(extra)
@@ -3062,11 +3095,11 @@ static func shorten(text: String) -> String:
 			if at < 0:
 				at = out.size() - 1
 			if at >= 0:
-				out[at] = out[at] + "【鎧砕き】"
+				out[at] = out[at] + "、【鎧砕き】"
 			else:
 				out.append("【鎧砕き】")
 			continue
-		if one in ["どの敵でも", "遠隔"]:
+		if one == "どの敵でも" or one.begins_with("遠隔 ●"):
 			front.append(one)
 			continue
 		out.append(one)
@@ -3106,8 +3139,8 @@ func _description_base(shown_damage: int, shown_block: Callable = Callable(), ti
 	var lines: PackedStringArray = head_rules()
 
 	if cost_x:
-		if needs_target() and Reach.label(reach) != "":
-			lines.append(Reach.label(reach))
+		if needs_target():
+			lines.append(Reach.label_of(self))
 		lines.append_array(x_lines(tier))
 		return "\n".join(lines)
 	if unplayable:
@@ -3121,8 +3154,8 @@ func _description_base(shown_damage: int, shown_block: Callable = Callable(), ti
 	elif behind_front:
 
 		scope = "_behind"
-	if needs_target() and Reach.label(reach) != "":
-		lines.append(Reach.label(reach))
+	if needs_target():
+		lines.append(Reach.label_of(self))
 
 	if damage > 0 and necro_trick not in NECRO_NO_DAMAGE_LINE:
 		var damage_args:= { "n": shown_damage, "hits": hits, "count": front_count }
@@ -3256,8 +3289,8 @@ func _detail_lines_base(tier: int = 0, shown_block: Callable = Callable(), with_
 	var lines: PackedStringArray = head_rules()
 
 	if cost_x:
-		if with_statuses and needs_target() and Reach.label(reach) != "":
-			lines.append(Reach.label(reach))
+		if with_statuses and needs_target():
+			lines.append(Reach.label_of(self))
 		var x_rows:= x_lines(tier, not with_statuses)
 		if not with_statuses and exhaust:
 			x_rows.remove_at(x_rows.find(L.t("card.line.exhaust")))
@@ -3267,8 +3300,8 @@ func _detail_lines_base(tier: int = 0, shown_block: Callable = Callable(), with_
 		return lines
 	if unplayable:
 		lines.append(L.t("card.line.unplayable"))
-	if with_statuses and needs_target() and Reach.label(reach) != "":
-		lines.append(Reach.label(reach))
+	if with_statuses and needs_target():
+		lines.append(Reach.label_of(self))
 	if lure:
 		lines.append(L.t("card.line.lure"))
 	if not with_statuses:
@@ -3482,7 +3515,7 @@ func keyword_parts() -> Array:
 	if needs_target() and reach >= Reach.RANGED:
 		parts.append(_kw("card_ranged", "", "ranged"))
 	elif needs_target() and reach > 1:
-		parts.append(_kw("card_reach2", str(reach), "reach", { "n": reach }))
+		parts.append(["card_reach2", str(reach), Reach.label(reach), L.t("card.kw.reach.text", { "n": reach })])
 	if target_all:
 		parts.append(_kw("card_all", "", "all"))
 	elif front_count > 0:
@@ -3667,8 +3700,6 @@ func get_keyword_tooltip() -> String:
 	if powder:
 		parts.append(L.t("card.tip.powder"))
 
-	if bare_hits > 0:
-		parts.append(L.t("card.tip.bare_hits_fixed"))
 	if grit_again or grit_block > 0:
 		parts.append("%s\n%s" % [L.t("card.tip.grit"), Glossary.text_of("古参の意地")])
 	if add_fatigue > 0:

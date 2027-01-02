@@ -57,9 +57,9 @@ event.ev_masked_bandits.text,戴红色面罩的一伙人堵住了路。弓已经
 event.ev_masked_bandits.choices.0.name,付一半
 event.ev_masked_bandits.choices.1.name,战斗
 event.ev_arena.name,斗技场连胜赛
-event.ev_arena.text,镇外竞技场正招揽赌赛的看客。\n“出一个人。赢了给钱，连胜给货。”
+event.ev_arena.text,镇外竞技场正招揽赌赛的看客。\n“出一个人。赢了给钱，打赢强手还给货。”
 event.ev_arena.choices.0.name,只打 1场
-event.ev_arena.choices.1.name,挑战连胜赛的第 2场
+event.ev_arena.choices.1.name,与强敌只打 1场
 event.ev_lord_library.name,领主的书库
 event.ev_lord_library.text,领主不在的宅邸里，年老的书记在看守书库。\n「兵书的话，可以卖给你。前提是你识字」
 event.ev_lord_library.choices.0.name,购买抄本

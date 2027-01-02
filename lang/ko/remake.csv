@@ -110,7 +110,7 @@ remake.cond.steal,이번 전투의 보수 ＋{n}%(훔친 몫)
 remake.cond.focus_after,쏜 뒤 집중을 {n} 얻는다
 remake.cond.focus_first,먼저 집중을 {n} 얻고 나서 쏜다
 remake.cond.focus_double,집중의 추가분을 2배로 센다
-remake.cond.bare,무방비면 1발마다 ＋{n}
+remake.cond.bare,【무방비】라면 1타마다 ＋{n}
 remake.line.focus_crew,집중을 (용병단 인원수×{n}) 얻는다
 remake.cond_phrase.or_moved,{word}이거나 【움직여진】 적이면
 remake.hire_combo.plural,덱의 카드 {n}장과 연계

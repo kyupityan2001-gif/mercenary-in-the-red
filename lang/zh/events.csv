@@ -332,12 +332,12 @@ event.fx.scar,{who}的持有牌中永久加入 1张「旧伤」（无法使用�
 event.fx.gold_up,金币 ＋{n}
 event.fx.hp_up,{who} HP ＋{n}
 event.fx.merit,{who}战功 ＋{n}
-event.fx.item,获得{item}（{effects}）
+event.fx.item,获得{item}
 event.fx.heal_full,{who}的 HP 完全恢复
 event.fx.duel_win_fine,获胜则获得 1件上等装备
 event.fx.duel_win,获胜则可不用战功晋升 1阶（★5 则获得 1件上等装备）
 event.fx.teach_any,学会传授技巧
-event.fx.teach,{who}学会「{card}」（费用 {cost}: {text}）
+event.fx.teach,{who}学会「{card}」
 event.fx.armor,{who}的天生护甲 ＋{n}（永久）
 event.fx.fittings,获得改装: {list}
 event.fx.recruit,{name} {stars} {about}加入（日薪 {wage}）{hp}{room}
@@ -434,8 +434,8 @@ event.fx.hand_over_debt,赤字 −{n}（{from} → {to}）
 event.fx.hand_over_any,以★ × {n}抵偿债务
 event.fx.final_vulnerable,决战的第一个回合，敌人全员易伤 {n}
 event.fx.night_watch,下场战斗的第一个回合，全员获得格挡（最大 HP 的 {n}%）。也能看到蓄力敌人的目标和数字
-event.fx.give_trait,{who}获得良好素质「{trait}」（{text}）
-event.fx.supply,获得备品「{name}」（{grade}）: {text}
+event.fx.give_trait,{who}获得良好素质「{trait}」
+event.fx.supply,获得备品「{name}」（{grade}）
 event.fx.max_hp_percent_up,{who}的最大 HP ＋{n}%（永久）
 event.fx.collector_win,获胜则赤字减半（{from} → {to}）。在这张地图上不会再有人来催债
 event.fx.no_reward,没有报酬金币

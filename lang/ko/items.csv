@@ -409,17 +409,17 @@ item.cond.combo.0,【연계】라면
 item.cond.combo.1,【연계】
 item.cond.moved.0,【움직여진】 적에게
 item.cond.moved.1,【움직여짐】
-item.cond.five.0,【5명 이상】이라면
+item.cond.five.0,용병단이 5명 이상이면
 item.cond.five.1,【5명 이상】
-item.cond.weak.0,【약화】된 적에게
+item.cond.weak.0,약화된 적에게
 item.cond.weak.1,【약화】
 item.cond.hidden.0,자신이 은신 중이거나 회피를 가지고 있으면
 item.cond.hidden.1,(은신이나 회피)
 item.cond.wounded.0,자신의 HP가 절반 이하라면
 item.cond.wounded.1,(HP 절반 이하)
-item.cond.flinched.0,【경직된】 적에게
+item.cond.flinched.0,경직된 적에게
 item.cond.flinched.1,【경직】
-item.cond.poison.0,【독】에 걸린 적에게
+item.cond.poison.0,독에 걸린 적에게
 item.cond.poison.1,【독】
 item.cond.behind.0,【배후】라면
 item.cond.behind.1,【배후】
@@ -765,7 +765,7 @@ fitting.thick_hide.text,이 카드로 얻은 방어도의 절반이 다음 턴�
 fitting.old_charm.name,낡은 부적
 fitting.old_charm.text,【천부】가 된다(전투의 첫 손패에 반드시 온다)
 fitting.banner_scrap.name,전기 조각
-fitting.banner_scrap.text,직전이 다른 용병의 카드라면 1장 뽑는다
+fitting.banner_scrap.text,【연계】라면 1장 뽑는다
 fitting.strong_drink.name,기운 나는 술
 fitting.strong_drink.text,사용하면 자신의 HP가 최대 HP의 5% 회복(올림・최소 3)
 fitting.tallow_oil.name,짐승 기름
@@ -1033,7 +1033,7 @@ item.armor.melee_cut,근접 공격 피해 −{part}
 item.armor.ranged_cut,원거리 공격 피해 −{part}
 item.armor.no_break,갑옷 분쇄·방패 분쇄를 받지 않는다
 item.armor.wounded_armor,HP가 절반 이하면 장갑 +{n}
-item.armor.four_block,【4명 이상】이면 전투 시작에 방어도 {n}
+item.armor.four_block,용병단이 4명 이상이면 전투 시작에 방어도 {n}
 item.armor.combo_block,【연계】할 때마다 자신에게 방어도 {n}
 item.armor.swap_block,자리를 바꿀 때마다 자신에게 방어도 {n}
 item.armor.start_block,전투 시작에 자신에게 방어도 {n}
@@ -1041,7 +1041,7 @@ item.armor.snow_armor,3번째 지도(눈)에서는 장갑 +{n}
 item.armor.repair_half,이 갑옷의 수리비가 절반
 item.armor.daze_ward,1전투에 1번 기절을 막는다
 item.armor.ranged_flat,원거리 공격 피해 −{n}
-item.armor.four_armor,【4명 이상】이면 장갑 +{n}
+item.armor.four_armor,용병단이 4명 이상이면 장갑 +{n}
 item.armor.half_armor_block,장갑이 절반 아래로 떨어지면 자신에게 방어도 {n}(1전투에 1번)
 item.armor.heal_percent,주인이 HP를 회복할 때 {times}배(올림)
 item.once_word,1턴에
@@ -1323,7 +1323,7 @@ supply.now.crown_worn,현재: {name}이(가) 왕관 「{crown}」을(를) 쓰고
 supply.now.crown_waiting,현재: 아직 아무에게도 씌우지 않았다(야영에서 고른다)
 supply.now.crown_lost,현재: 왕관은 사라졌다(쓴 용병이 더는 없다)
 supply.old_survey.name,낡은 측량도
-supply.old_survey.text,지도에 들어갈 때마다 샛길을 하나 받는다
+supply.old_survey.text,"얻었을 때 샛길을 2개 받는다. 다음 지도로 나아갈 때마다 1개 더 받는다"
 item.sep.dot,·
 item.skill.pierce,【관통】
 item.skill.rush_front,선두까지 달려 나가
@@ -1555,7 +1555,7 @@ item.sep.list,", "
 heir.story.then,", 그 뒤 "
 item.sep.wide,  
 fitting.block.deck_full,"카드가 상한({limit}장)이라, 유품 끈은 붙일 수 없다"
-fitting.banner_scrap.short,연계면 1장 뽑기
+fitting.banner_scrap.short,【연계】라면 1장 뽑기
 fitting.strong_drink.short,사용 시 HP 5% 회복
 fitting.lynx_whisker.short,턴 첫 카드면 피해 1.5배
 fitting.signal_ember.short,다음 카드 비용 −1
@@ -1600,8 +1600,8 @@ item.skill.flinch_foe,노린 용병을 다음 턴에 기절시킨다(기절이 �
 supply.abatis.text_short,선두의 용병은 전투 시작 시 가시를 얻는다(그 용병의 ★에 따라 수가 바뀜)
 supply.tier_table_note,그 용병의 ★(단계)로 정해지는 수치
 fitting.rusty_nail.name,녹슨 못
-fitting.rusty_nail.text,맞힌 적에게 출혈 2(1번만 맞히는 공격이면 출혈 4)
-fitting.rusty_nail.short,맞힌 적에게 출혈 2(1번만 맞히는 공격이면 출혈 4)
+fitting.rusty_nail.text,"맞힌 적에게 출혈 2(1번만 맞히는 공격은 출혈 4)"
+fitting.rusty_nail.short,"맞힌 적에게 출혈 2(1번만 맞히는 공격은 출혈 4)"
 fitting.wrap_cloth.name,싸개 천
 fitting.wrap_cloth.text,이 카드의 블록 절반을 HP가 가장 적은 아군에게도
 fitting.wrap_cloth.short,이 카드의 블록 절반을 HP가 가장 적은 아군에게도

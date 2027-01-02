@@ -30,7 +30,7 @@ remake.line.lines_hits,命中次数等于团里职系的种类数（最多{n}次
 remake.line.break_draw,打穿格挡后抽{n}张
 remake.line.pain,加上从上个敌人回合起{who}的友方受到的伤害（最多＋{n}）
 remake.line.kill_power,若这次攻击打倒敌人，本场战斗期间自己的攻击＋{n}
-remake.line.combo2_draw,若【与{who}连携】则抽{n}张
+remake.line.combo2_draw,若与{who}【连携】，抽{n}张
 remake.line.keep_block,自己的格挡，在回合开始时不消失
 remake.line.guard_hit,每次用格挡完全挡住攻击，对该敌人造成{n}伤害
 remake.line.last_stand,受到会让自己倒下的攻击时，以HP1撑住并获得{n}格挡（每场战斗限1次）

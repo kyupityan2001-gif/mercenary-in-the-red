@@ -702,18 +702,30 @@ static func contract_view(contract: Dictionary, tile_width: int = 92, compact: b
 	else:
 		if contract.has("leader"):
 			rewards.add_child(chip("leader", L.t("icons.win_leader_short"), L.t("icons.win_leader_tip"), 22))
-		rewards.add_child(number("gold", L.t("icons.pay"), str(contract["reward"]), L.t("icons.pay_tip"), 22, 18, Color(1.0, 0.85, 0.3)))
+		# 「48＋45（解体）」のように1つの数としてつなげる。足す分の説明は、下線の言葉に乗せると出る
+		var pay:= HBoxContainer.new()
+		pay.name = "PayLine"
+		pay.add_theme_constant_override("separation", 0)
+		pay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		rewards.add_child(pay)
+		pay.add_child(number("gold", L.t("icons.pay"), str(contract["reward"]), L.t("icons.pay_tip"), 22, 18, Color(1.0, 0.85, 0.3)))
 
 		var spoils_guess: Dictionary = FactionSpoils.estimate(contract)
-		for key in ["butcher", "trophy"]:
+		for key in ["butcher", "trophy", "grave"]:
 			if int(spoils_guess[key]) > 0:
+				var plus:= UI.make_label("＋%d" % int(spoils_guess[key]), 18)
+				plus.add_theme_color_override("font_color", Color(1.0, 0.85, 0.3))
+				plus.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				pay.add_child(plus)
 				var extra:= UI.make_label(L.t("icons.pay_extra." + key, { "gold": spoils_guess[key] }), 15)
 				extra.name = "PayExtra_" + key
 				extra.add_theme_color_override("font_color", Color(1.0, 0.85, 0.3).darkened(0.1))
 				extra.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 				extra.mouse_filter = Control.MOUSE_FILTER_STOP
 				extra.tooltip_text = L.t("icons.pay_extra_tip." + key, { "gold": spoils_guess[key] })
-				rewards.add_child(extra)
+				extra.tooltip_text += "\n" + FactionSpoils.detail({ "butcher": "beast", "trophy": "greenskin", "grave": "undead" }[key])
+				Glossary.underline(extra)
+				pay.add_child(extra)
 		rewards.add_child(number("merit", L.t("icons.merit"), str(contract["merit"]), L.t("icons.merit_tip"), 22, 18))
 
 	var prizes:= []

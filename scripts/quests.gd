@@ -1397,6 +1397,10 @@ static func after_battle(contract: Dictionary, info: Dictionary) -> PackedString
 
 
 
+# 直前の戦いで、助けた人質が団に入ったときの傭兵（勝利の画面が札を出すのに使う）
+static var joined_hostage: Merc = null
+
+
 static func _hostage_joins() -> PackedStringArray:
 	var lines: PackedStringArray = []
 	if randi() % 100 >= HOSTAGE_JOIN:
@@ -1413,6 +1417,7 @@ static func _hostage_joins() -> PackedStringArray:
 	merc.set_look(MercTypes.roll_look())
 	merc.history["joined"] = L.t("quest.hostage_joined_at", { "where": (WorldMap.story_where() if not Run.map.is_empty() else "") })
 	Battle.party.append(merc)
+	joined_hostage = merc
 	Records.note_merc(merc)
 	lines.append(L.t("quest.hostage_joined", { "name": MercTypes.shown_name(merc.display_name) }))
 	return lines

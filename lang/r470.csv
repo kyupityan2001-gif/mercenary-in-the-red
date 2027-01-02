@@ -85,7 +85,7 @@ technique.necro_grudge.flavor,"砕かれた者は、砕いた者を恨まない�
 technique.necro_soul_eater.name,"魂を喰らう",Soul Eater
 technique.necro_soul_eater.summary,"勝つたびに魂が増える（魂で強くなる）",Gain Souls with each win (grows with Souls)
 technique.necro_soul_eater.flavor,"戦場に残った魂は、拾った者の物だ。",Souls left on the battlefield belong to whoever picks them up.
-card.necro_bone_bolt.extra,"敵が脆弱なら2倍",×2 if the enemy is Vulnerable
+card.necro_bone_bolt.extra,敵が脆弱なら2倍,×2 if the enemy is Vulnerable
 card.necro_shroud.name,"死者の衣",Shroud of the Dead
 card.necro_shroud.extra,"このターンに骸骨が崩れていれば＋5",+5 if a Skeleton crumbled this turn
 card.necro_soul_sip.name,"魂を啜る",Sip Souls
@@ -97,7 +97,7 @@ card.necro_bone_spear.extra,"崩した骸骨のHPぶんダメージ",Damage equa
 card.necro_bone_blast.name,"骨が爆ぜる",Bone Burst
 card.necro_bone_blast.extra,"崩した骸骨の★×4を敵全員に",Crumbled Skeleton's ★ ×4 to all enemies
 card.necro_final_curse.name,"とどめの呪い",Final Curse
-card.necro_final_curse.extra,"弱体と脆弱の付いた敵なら24",24 vs an enemy with Weak and Vulnerable
+card.necro_final_curse.extra,弱体と脆弱の付いた敵なら24,24 vs an enemy with Weak and Vulnerable
 card.necro_dead_march.name,"死者の行進",March of the Dead
 card.necro_dead_march.extra,"生きている骸骨1体につき6ダメージ",6 damage per living Skeleton
 card.necro_deepen.name,"呪いを深める",Deepen the Curse

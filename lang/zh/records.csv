@@ -303,7 +303,7 @@ records.goal.grid,制霸表: 还没有以「{origin}」通关「{calamity}」
 records.goal.path,还没有把{path}的佣兵培养到 ★5
 records.goal.codex,图鉴: 当前世界中，还有 {count}种未遇到的敌人（图鉴 {percent}%）
 records.notables_back,伤愈的人，又开始在酒馆露面了: {names}
-records_screen.none_yet,还没有
+records_screen.none_yet,－
 records_screen.fastest,　　最快通关: {time}
 records_screen.stats,挑战 {runs} 次　　通关 {clears} 次　　通关的最高难度: {best}\n各灾厄通关: {per_calamity}\n{world}
 records_screen.sep.wide,　

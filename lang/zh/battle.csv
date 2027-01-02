@@ -486,6 +486,7 @@ battle.loot.skill_prefix,技巧:
 battle.card.ransom,赎金俘虏
 battle.card.stripped,扒光
 battle.card.new_friend,新伙伴
+battle.card.hostage_joined,人质成为同伴
 battle.card.let_go,放过了
 battle.card.ransom_text,在下一个城镇换赎金
 battle.card.strip_text,拿走全部携带品

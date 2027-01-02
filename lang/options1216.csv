@@ -51,8 +51,8 @@ ui.options.word.very_fast,"とても速い",Very Fast
 ui.options.word.first_only,"初めだけ",First Time
 ui.options.word.every_time,"毎回",Every Time
 ui.options.word.always,"いつも",Always
-ui.options.word.wait,"少し待つ",Delayed
-ui.options.word.now,"すぐ",Instant
+ui.options.word.wait,"固定する",Pinned
+ui.options.word.now,"固定しない",Unpinned
 ui.options.word.right_click,"右クリック",Right Click
 ui.options.word.more,"多い",More
 ui.options.word.less,"少ない",Less
@@ -181,6 +181,8 @@ item.short2.damage,"【{kind}】 ダメージ ＋{n}",[{kind}] Damage +{n}
 item.short2.block,"【{kind}】 ブロック ＋{n}",[{kind}] Block +{n}
 item.short2.curse,"【呪い】段{n}「{stage}」 とどめのたびに 最大HP −{drain}",[Curse] Stage {n} "{stage}": −{drain} Max HP per kill
 map_screen.drops_head,"落とす物",Drops
+map_screen.legend_marks,"印の見方","What the marks mean"
+map_screen.legend_skull,"☠ が多いほど強い","More ☠ = stronger"
 camp.band.give_tip,"戦功を 1つ渡す（残り {n}）",Give 1 merit ({n} left)
 camp.gear.nobody,"持てる人がいない",No one can use this
 item.short2.skill,"技【{name}】",Tech [{name}]
@@ -226,7 +228,7 @@ camp.smith.keeper,"鍛冶屋の親方",Master Smith
 camp.smith.keeper_line,"材料を三つ持ってこい。叩き直すか、溶かして打ち直すか、そっちで決めな。","Bring me three pieces. Reforge or melt and remake — your call."
 camp.shop.goods_lines,"仕込みは早いもん勝ちだよ。|薬草も道具も、旅の前にそろえておきな。|ほこりをかぶってるが、使える物ばかりさ。|値札どおり。まけたら商売にならないよ。","First come, first served on fittings.|Herbs and tools — stock up before the road.|Dusty, but every bit of it works.|Price is on the tag. Haggling ruins business."
 item.longbow.perk_text,"戦闘ごとに、最初の攻撃 ＋3","+3 to your first attack each battle"
-item.double_axe.perk_text,"単発攻撃なら、25%アップ","Single-hit attacks: +25%"
+item.double_axe.perk_text,単発攻撃なら、25%アップ,Single-hit attacks: +25%
 item.iron_maul.perk_text,"この傭兵の攻撃は、すべて【鎧砕き】","All this merc's attacks have [Armor Break]"
 item.carpenter_hammer.perk_text,"この傭兵が置く柵の HP ＋3",Fences this mercenary places get +3 HP
 item.wp_rusty_knife.perk_text,"当てた敵に出血 1",Bleed 1 to the enemy hit
@@ -288,7 +290,7 @@ smithy2.block.done_here,"この町では、もう打った","Already forged in t
 smithy2.block.bullion,"地金が {n} 要る","Needs {n} bullion"
 smithy2.block.no_pool,"団のだれも身に付けられる物が無い","Nothing anyone in the company can use"
 smithy2.preview,"鍛冶屋：地金 {n} で打てる","Smithy: you can forge with {n} bullion"
-card.line.moved_pierce,"相手が【動かされた】敵なら【貫通】","Pierces [Moved] foes"
+card.line.moved_pierce,【動かされた】敵なら【貫通】,Pierces [Moved] foes
 card.line.moved_pierce_tail,"、【貫通】",", [Pierce]"
 camp.tab.cargo,"荷物",Cargo
 camp.cargo.note,"売るだけの品と地金。町の「よろず屋」の「売る」で売れる（数字は目安の売値）","Goods to sell and bullion. Sell them at the general store's ""Sell"" tab in town (numbers are rough prices)"
@@ -574,7 +576,7 @@ ui2.bet.line_first_bonus,"それとね、団長さんは{n}番目の挑戦者！
 ui2.bet.same_team,"全く同じ顔ぶれと備品の団は、もう闘技場に出ている","A company with exactly the same roster and supplies has already entered the arena"
 guide.tip.energy_orb.title,"エナジー","Energy"
 guide.tip.energy_orb.text,"**これがエナジー。**カードの左上の数だけ減り、ターンごとに戻る。","**This is your Energy.** Cards cost the number on their top left; it refills each turn."
-card.line.moved_pierce_short,"【動かされた】なら【貫通】","[Moved]: Pierce"
+card.line.moved_pierce_short,【動かされた】敵なら【貫通】,[Moved]: Pierce
 guide.tip.town_street.text,"ここは町だ。建物を押せば店に入れる。","This is a town. Tap a building to go inside."
 guide.tip.arms_room.title,"武具屋","The Armory"
 guide.tip.arms_room.text,"武器と鎧を売っている。品を選んで「買う」。","Weapons and armor. Pick one and press Buy."

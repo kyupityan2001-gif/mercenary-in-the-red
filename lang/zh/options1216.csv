@@ -52,8 +52,8 @@ ui.options.word.very_fast,非常快
 ui.options.word.first_only,仅首次
 ui.options.word.every_time,每次
 ui.options.word.always,总是
-ui.options.word.wait,稍等
-ui.options.word.now,立即
+ui.options.word.wait,固定
+ui.options.word.now,不固定
 ui.options.word.right_click,右键
 ui.options.word.more,多
 ui.options.word.less,少
@@ -179,6 +179,8 @@ item.short2.damage,【{kind}】 伤害 ＋{n}
 item.short2.block,【{kind}】 格挡 ＋{n}
 item.short2.curse,【诅咒】第{n}阶「{stage}」 每次击杀 最大HP −{drain}
 map_screen.drops_head,掉落物
+map_screen.legend_marks,标记说明
+map_screen.legend_skull,☠ 越多越强
 camp.band.give_tip,交给1个战功（剩余 {n}）
 camp.gear.nobody,没有人能装备
 item.short2.skill,技能【{name}】
@@ -285,7 +287,7 @@ smithy2.block.done_here,本镇已锻造过
 smithy2.block.bullion,需要金属锭{n}
 smithy2.block.no_pool,团里没人能装备
 smithy2.preview,铁匠铺：可用金属锭{n}锻造
-card.line.moved_pierce,若目标是【被移动】的敌人则【贯穿】
+card.line.moved_pierce,若是【被移动】的敌人，【贯穿】
 card.line.moved_pierce_tail,、【贯穿】
 camp.tab.cargo,行李
 camp.cargo.note,仅供出售的货物与金属锭。可在镇上「杂货铺」的「出售」卖掉（数字为大致售价）
@@ -567,7 +569,7 @@ ui2.bet.line_first_bonus,还有啊，团长是第{n}位挑战者！首批挑战�
 ui2.bet.same_team,成员与备品完全相同的佣兵团已经参加过竞技场
 guide.tip.energy_orb.title,能量
 guide.tip.energy_orb.text,**这是能量。**按卡牌左上的数字消耗，每回合恢复。
-card.line.moved_pierce_short,【被移动】则【贯穿】
+card.line.moved_pierce_short,若是【被移动】的敌人，【贯穿】
 guide.tip.town_street.text,这里是城镇。点击建筑就能进店。
 guide.tip.arms_room.title,武具店
 guide.tip.arms_room.text,出售武器和铠甲。选好后点「购买」。

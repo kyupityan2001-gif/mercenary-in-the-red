@@ -69,8 +69,8 @@ r490.pick.rebirth_head,选择给 {name} 增加的牌
 card.tech_necro_last_cry_3.extra,把1个骷髅的牌全部无费用各使用1次，然后让该骷髅崩塌
 card.tech_necro_last_cry_4.extra,把1个骷髅的牌全部无费用各使用1次，然后让该骷髅崩塌
 card.tech_necro_last_cry_5.extra,把1个骷髅的牌全部无费用各使用1次，然后让该骷髅崩塌。每使用1张牌灵魂＋1
-card.tech_necro_bone_bullet_3.extra,造成崩塌骷髅最大HP 5成的伤害（尸兵则为10）
-card.tech_necro_bone_bullet_4.extra,造成崩塌骷髅最大HP 6成的伤害（尸兵则为10）
+card.tech_necro_bone_bullet_3.extra,"造成崩塌骷髅最大HP 5成的伤害（尸兵为10）"
+card.tech_necro_bone_bullet_4.extra,"造成崩塌骷髅最大HP 6成的伤害（尸兵为10）"
 card.tech_necro_bone_bullet_5.extra,造成崩塌骷髅最大HP 7成的伤害。对后方敌人也造成一半
 card.tech_necro_reaper_scythe_3.extra,对HP在一半以下的敌人2倍，4分之1以下则3倍。以此每打倒1个敌人灵魂＋2
 card.tech_necro_reaper_scythe_4.extra,对HP在一半以下的敌人2倍，4分之1以下则3倍。以此每打倒1个敌人灵魂＋2

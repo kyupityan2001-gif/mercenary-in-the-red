@@ -5,7 +5,7 @@ remake.cond.self_behind,自己下次攻击为【背后】
 remake.cond.poison_double,该敌人的毒变为2倍
 remake.cond.reset_plus,改为弃掉全部手牌，抽弃牌数＋{n}张
 remake.cond.scatter,把敌人全员各随机移动1位
-remake.x.all_at,若X在{at}以上则对敌人全员
+remake.x.all_at,若X在{at}以上，命中敌人全员
 remake.line.self_behind,自己下次攻击视为【背后】
 remake.line.poison_add_cap,毒的部分最多{n}
 remake.line.halve_poison,之后，毒减半

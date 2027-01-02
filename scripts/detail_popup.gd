@@ -206,12 +206,16 @@ static func open(target: Control) -> Control:
 	to_glossary.name = "ToGlossary"
 	to_glossary.text = L.t("popup.to_glossary")
 	to_glossary.focus_mode = Control.FOCUS_NONE
-	var first_word: String = terms[0][0] if not terms.is_empty() and Glossary.text_of(terms[0][0]) != "" else ""
+	# 「槍の系統」など長い名前は一覧の頁に無いので、中の「系統」の所を開く
+	var first_word: String = terms[0][0] if not terms.is_empty() else ""
+	if Glossary.text_of(first_word) == "":
+		first_word = _glossary_word_in(first_word)
 	var host: Node = _host(tree)
 	to_glossary.pressed.connect(func():
 		close(tree)
 		Glossary.open_at(host, first_word))
 	bar.add_child(to_glossary)
+	to_glossary.visible = info.get("kind", "") != "deck"   # デッキの窓は、カードだけを見せる
 	var close_button:= Button.new()
 	close_button.name = "CloseButton"
 	close_button.text = L.t("popup.close")
@@ -279,6 +283,10 @@ static func _card_content(target: Control, info: Dictionary, view_tier: int = -1
 	var holder:= Control.new()
 	holder.custom_minimum_size = CardView.SIZE * CARD_SCALE
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# 手札から開いた時は、手札の面と同じ丸にする
+	Reach.now = info.get("spots", [])
+	Reach.now_far = info.get("spots_far", 0)
+	CardData.plain_damage = -1 if viewing_other else int(info.get("plain_damage", -1))
 	var face:= CardView.make(card, draw_tier, "", shown_damage, shown_block, shown_cost)
 	face.name = "BigCard"
 	face.set_meta("view_tier", draw_tier)
@@ -293,6 +301,22 @@ static func _card_content(target: Control, info: Dictionary, view_tier: int = -1
 	var damage: int = shown_damage if shown_damage >= 0 else card.scaled(card.damage, draw_tier)
 	var block:= shown_block if shown_block.is_valid() else func(base: int) -> int: return card.scaled(base, draw_tier)
 	var text:= card.get_description(damage, block, draw_tier)
+	Reach.now = []
+	CardData.plain_damage = -1
+
+	# 当てた時に付く状態は、元の説明文に出てこない。ダメージの次の行に足す
+	if not card.cost_x:
+		var added: PackedStringArray = []
+		for id in card.hit_statuses:
+			if not text.contains(Status.display_name(id)):
+				added.append("%s %d" % [Status.display_name(id), card.st("hit_statuses", id, draw_tier)])
+		if not added.is_empty():
+			var all_lines:= Array(text.split("\n"))
+			var hit_at:= 0
+			while hit_at < all_lines.size() and not String(all_lines[hit_at]).contains(str(damage)):
+				hit_at += 1
+			all_lines.insert(mini(hit_at + 1, all_lines.size()), L.t("remake.sep").join(added))
+			text = "\n".join(all_lines)
 
 	if card.flavor_line() != "" and not text.contains(card.flavor_line()):
 		text += "\n" + card.flavor_line()
@@ -531,24 +555,24 @@ static func card_terms(card: CardData, tier: int, text: String = "") -> Array:
 		add.call(Status.display_name(part[1]), Status.text(part[1]))
 
 	if card.cond != "":
-		add.call(Glossary.shown_word("条件"), Glossary.text_of("条件"))
 		for word in card.cond_terms():
 			add.call(L.t("glossary.cond_word", { "word": Glossary.shown_word(word) }) if Glossary.text_of(word) != "" and word in Glossary.COND_TERMS else Glossary.shown_word(word), Glossary.text_of(word))
 
 	for part in card.get_keyword_tooltip().split("\n\n", false):
 		var lines:= part.split("\n", false)
-		if lines.size() >= 2:
+		# 「条件」は欄の名前で、用語ではない
+		if lines.size() >= 2 and lines[0] != L.t("card.tip.cond"):
 			add.call(lines[0], " ".join(lines.slice(1)))
 
-	for word in Glossary.find(text + " " + card.card_name):
-		add.call(word, Glossary.text_of(word))
+	for word in Glossary.find_listed(text + " " + card.card_name):
+		add.call(word, Glossary.meaning_of(word))
 	return terms
 
 
 
 static func term_key(word: String) -> String:
 	var key:= word
-	for mark in [" ", "　", "＋", "+", "−", "-", "×", "【", "】", "「", "」"]:
+	for mark in [" ", "　", "●", "○", Reach.FAR_MARK,"＋", "+", "−", "-", "×", "【", "】", "「", "」"]:
 		key = key.replace(mark, "")
 	return RegEx.create_from_string("[0-9０-９]").sub(key, "", true)
 
@@ -594,14 +618,23 @@ static func _breakdown(target: Control, card: CardData, info: Dictionary) -> Pac
 	if user == null or scene == null:
 		return lines
 	var parts: Dictionary = scene.card_breakdown(card, user)
+	if scene.has_method("path_move_now_line"):
+		if card.cost_x:
+			lines.append(CardData.x_now_line(scene._x_card(card, user, scene.energy), user.card_tier()))
+		var move_now: String = scene.path_move_now_line(card, user)
+		if move_now != "":
+			lines.append(move_now)
 	var titles:= { "damage": L.t("popup.damage"), "block": L.t("popup.block"), "cost": L.t("popup.cost_word") }
 	for kind in ["damage", "block", "cost"]:
-		if not parts.has(kind) or parts[kind]["steps"].size() <= 1:
+		if not parts.has(kind):
 			continue
 		var row: PackedStringArray = []
 		for step in parts[kind]["steps"]:
 			if step["active"]:
 				row.append("%s %s" % [step["label"], scene.step_value_text(step)])
+		# 足し引きが無い時（基本の数だけ）は、面と同じ数なので出さない
+		if row.size() <= 1:
+			continue
 		var total:= str(parts[kind]["total"])
 		if parts[kind].get("hits", 1) > 1:
 			total += L.t("popup.hits", { "parts": parts[kind]["hits"] })
@@ -628,11 +661,11 @@ static func _info_content(target: Control, info: Dictionary) -> Dictionary:
 	var title: String = info.get("title", "")
 	var text: String = info.get("text", "")
 	var terms: Array = []
-	for word in Glossary.find(_term_source(title + "\n" + text)):
+	for word in Glossary.find_listed(_term_source(title + "\n" + text), title):
 
-		if Glossary.text_of(word).strip_edges() == text.strip_edges():
+		if Glossary.meaning_of(word).strip_edges() == text.strip_edges():
 			continue
-		terms.append([word, Glossary.text_of(word)])
+		terms.append([word, Glossary.meaning_of(word)])
 	var made:= { "picture": picture, "title": title, "sub": info.get("sub", ""), "text": text, "breakdown": PackedStringArray(), "terms": unique_terms(terms) }
 	# ★ごとに数字が変わるもの（道の特性・備品など）は、カードと同じ★ごとの表を出す
 	if info.has("tier_table"):
@@ -702,7 +735,7 @@ static func _combatant_content(target: Control, info: Dictionary) -> Dictionary:
 			var now: Dictionary = scene._action_of(enemy)
 			if not now.is_empty():
 				acts.append({ "icon": _action_icon(now), "name": L.t("popup.next_action"), "text": L.t("battle.sep.comma").join(EnemyTypes.describe_action(now)), "color": TERM_COLOR })
-		var reach_name: String = Reach.label(enemy.reach) if Reach.label(enemy.reach) != "" else L.t("popup.reach1")
+		var reach_name: String = Reach.label(enemy.reach, true)
 		for n in enemy.pattern.size():
 			acts.append({ "icon": _action_icon(enemy.pattern[n]), "name": "", "text": "%d. %s" % [n + 1, L.t("battle.sep.comma").join(EnemyTypes.describe_action(enemy.pattern[n]))] })
 		if shadow == null and not acts.is_empty():
@@ -787,8 +820,8 @@ static func _combatant_content(target: Control, info: Dictionary) -> Dictionary:
 		for row in section["rows"]:
 			all_text += "\n" + String(row.get("text", ""))
 	var words: Array = []
-	for word in Glossary.find(_term_source(all_text)):
-		words.append([word, Glossary.text_of(word)])
+	for word in Glossary.find_listed(_term_source(all_text)):
+		words.append([word, Glossary.meaning_of(word)])
 	return { "picture": picture, "title": title, "sub": L.t("popup.sub_sep").join(sub), "text": text, "breakdown": PackedStringArray(),
 		"sections": sections, "terms": unique_terms(words, shown_words), "cards": card_list, "cards_tier": cards_tier }
 
@@ -895,6 +928,51 @@ static func _term_source(text: String) -> String:
 
 
 
+# 文の中で下線の付いていない言葉だけを、1行に並べる。意味は並べず、乗せた時の説明（入れ子）で出す
+static func _add_terms(box: VBoxContainer, terms: Array, width: float, text: String = "") -> void:
+	var linked:= {}
+	for word in Glossary.find_linked(text):
+		linked[term_key(word)] = true
+	var words: PackedStringArray = []
+	for term in terms:
+		if words.size() < TERM_LIMIT and not linked.has(term_key(String(term[0]))):
+			words.append(Glossary.word_link(String(term[0]), String(term[1])))
+	if words.is_empty():
+		return
+	var row:= _rich("　 ".join(words), 15, width, "Words")
+	_link_terms(row)
+	box.add_child(row)
+
+
+# 用語を、説明文に出てくる順に並べる。説明文に無い言葉は後ろへ
+static func _by_appearance(terms: Array, text: String) -> Array:
+	var keyed: Array = []
+	for i in terms.size():
+		var at:= text.find(String(terms[i][0]))
+		if at < 0:
+			at = text.find(term_key(String(terms[i][0])))
+		keyed.append([at if at >= 0 else text.length() + 1, i, terms[i]])
+	keyed.sort_custom(func(a, b): return a[0] < b[0] if a[0] != b[0] else a[1] < b[1])
+	return keyed.map(func(one): return one[2])
+
+
+# ---------------------------------------------------------------- 下線の言葉の説明
+# 説明文の下線の言葉は、乗せると標準の説明（Glossary.LINK の hint）が出る。押せば待たずに固定して出る（指では押す）。
+
+const TipStack:= preload("res://scripts/tip_stack.gd")
+static func _link_terms(rich: RichTextLabel) -> void:
+	rich.mouse_filter = Control.MOUSE_FILTER_PASS
+	rich.meta_underlined = false
+	rich.meta_clicked.connect(func(word: Variant) -> void: TipStack.one.open_clicked(String(word), UI.mouse_at))
+
+
+# 下線の言葉から説明を開ける文
+static func linked_text(text: String, font_size: int) -> RichTextLabel:
+	var rich:= _rich(Glossary.mark(text, Glossary.LINK), font_size, 0.0, "RowText")
+	_link_terms(rich)
+	return rich
+
+
 static func _fill_text(box: VBoxContainer, content: Dictionary, width: float, _target: Control) -> void:
 	var title:= UI.make_label(content["title"], 26)
 	title.name = "Title"
@@ -912,11 +990,28 @@ static func _fill_text(box: VBoxContainer, content: Dictionary, width: float, _t
 
 	var parts:= UI.split_flavor(content["text"])
 	if String(parts[0]) != "":
-		box.add_child(_rich(Glossary.mark(parts[0]), 17, width, "Description"))
+		var description:= _rich(Glossary.mark(parts[0], Glossary.LINK), 17, width, "Description")
+		_link_terms(description)
+		box.add_child(description)
 
+	# カードは「何をするか → ほかの言葉 → 今の数字の内訳 → 組むカード → ★ごとの表」の順に並べる
+	var is_card: bool = content.has("tier_table")
+	if is_card:
+		_add_terms(box, _by_appearance(content["terms"], String(parts[0])), width, String(parts[0]))
+
+	var linked_all: String = String(parts[0])
 	for section in content.get("sections", []):
 		box.add_child(_heading(section["title"], width))
-		box.add_child(UI.icon_rows(section["rows"], width, 16, 26))
+		var rows: Array = []
+		for row: Dictionary in section["rows"]:
+			var text: String = String(row.get("text", ""))
+			# 金や敵の強さの印が入る行は、印を絵で出す形のまま
+			if text != "" and not Icons.has_gold(text) and not text.contains(Icons.SKULL_MARK):
+				row = row.duplicate()
+				row["linked"] = true
+				linked_all += "\n" + text
+			rows.append(row)
+		box.add_child(UI.icon_rows(rows, width, 16, 26))
 
 	var shown_cards: Array = content.get("cards", [])
 	if not shown_cards.is_empty():
@@ -956,18 +1051,11 @@ static func _fill_text(box: VBoxContainer, content: Dictionary, width: float, _t
 			bits.append("[color=#%s]%s[/color]" % ["ffffff" if row["here"] else "8a8f99", String(row["text"]).replace("[", "[lb]")])
 		box.add_child(_rich(L.t("remake.sep").join(bits), 15, width, "Partners"))
 
-	if content.has("tier_table"):
+	if is_card:
 		_add_tier_table(box, content["tier_table"], content.get("tier", 0), width, content.get("owner_tier", 0),
 			content.get("on_pick", Callable()), content.get("pickable", []), String(content.get("tier_note", "")))
-	var terms: Array = content["terms"]
-	if not terms.is_empty():
-		box.add_child(_heading(L.t("popup.terms"), width))
-		var list:= VBoxContainer.new()
-		list.name = "Terms"
-		list.add_theme_constant_override("separation", 4)
-		box.add_child(list)
-		for term in terms.slice(0, TERM_LIMIT):
-			list.add_child(_rich(L.t("popup.term_row", { "to_html": TERM_COLOR.to_html(false), "replace": String(term[0]).replace("[", "[lb]"), "replace3": String(term[1]).replace("[", "[lb]") }), 15, width, "Term"))
+	else:
+		_add_terms(box, content["terms"], width, linked_all)
 	var flavor:= UI.make_flavor_box(parts[1], 15, width)
 	if flavor != null:
 		box.add_child(flavor)

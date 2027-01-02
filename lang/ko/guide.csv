@@ -4,7 +4,7 @@ glossary.energy.text,카드를 쓰기 위한 힘. 매 턴 3으로 돌아온다(�
 glossary.cost.name,비용
 glossary.cost.text,카드를 쓰는 데 드는 에너지.
 glossary.reach.name,사거리
-glossary.reach.text,"공격이 상대 대열의 몇 번째까지 닿는지. 사거리 1은 선두만, 2는 2번째까지, 원거리는 누구에게나 닿는다."
+glossary.reach.text,"적 대열 중 ● 자리만 노릴 수 있다. 왼쪽 끝이 선두.\n◈ 는 쓰는 용병이 뒤로 움직이면 【배후】가 되어 닿는 자리.\n선으로 이어진 점은 한꺼번에 맞는다.\n적의 공격은 아군 선두가 오른쪽 끝."
 glossary.ranged.name,원거리
 glossary.ranged.text,상대 대열의 누구든 노릴 수 있다.
 glossary.all_enemies.name,전체
@@ -77,6 +77,7 @@ glossary.promotion.name,승진
 glossary.promotion.text,"전공을 써서 용병의 단계(★)를 올린다. 카드의 수치가 늘고, 길·카드·기술·특성을 고른다. 일당도 오른다. 미뤄도 전공은 쌓인 채라 나중에 승진할 수 있다."
 glossary.drill.name,단련
 glossary.drill.text,전공을 써서 ★이 최대인 용병의 체력·솜씨·갑옷 중 하나를 늘린다. 필요한 전공은 10·12·14…로 1회마다 2씩 는다. 횟수 상한은 없다.
+glossary.path_kind,★2에서 고르는 길 중 하나.
 glossary.path.name,길
 glossary.path.text,★2가 될 때 고르는 용병의 성장 방향. 이후의 카드·기술·특성은 모두 고른 길에서 나온다. 길을 고르면 공격 기본 카드 1장이 그 길의 기본 카드로 바뀐다.
 glossary.technique.name,기술
@@ -90,7 +91,7 @@ glossary.trait.text,타고난 개성. 좋은 것도 나쁜 것도 있다.
 glossary.background.name,경력
 glossary.background.text,용병이 되기 전의 일. 가져온 카드를 1장 가진다(비용 0·소멸). 사냥꾼은 짐승에게 강한 등 작은 이점을 가진 경력도 있다.
 glossary.tavern.name,주점
-glossary.tavern.text,골드를 내고 야영의 후보보다 좋은 용병을 고용할 수 있다. 마을에 있으며 항상 3명이 있다. 교체는 교체용 비품이나 일회용 물품이 있을 때만.
+glossary.tavern.text,골드를 내고 용병을 고용할 수 있다. 마을에 있으며 항상 3명이 있다. 교체는 교체용 비품이나 일회용 물품이 있을 때만.
 glossary.veteran_for_hire.name,실력자
 glossary.veteran_for_hire.text,"주점에 있는, 층의 기준보다 한 단계 위의 용병. 좋은 소질을 2개 가진다. 고용비는 야영에서 같은 ★을 고용할 때의 가장 비싼 값(일반 후보의 1.4배). 나쁜 소질은 가지지 않는다."
 glossary.old_friend.name,옛 동료
@@ -152,7 +153,7 @@ glossary.calamity.text,도전마다의 적. 지도 3장의 끝에 재앙의 우�
 glossary.wasting.name,잠식
 glossary.wasting.text,우리 턴이 끝날 때마다 전원이 최대 HP의 몇 %를 잃는다. 턴마다 늘어난다. 막을 수 없다.
 glossary.condition.name,조건
-glossary.condition.text,"""~이면"", ""~있으면""은 조건. 갖춰지면 강해지고, 손패에서 초록색으로 빛난다."
+glossary.condition.text,"【　】는 키워드. 「~라면」「~있으면」은 조건이며, 갖춰지면 강해지고 손패에서 초록색으로 빛난다."
 glossary.moved.name,움직여짐
 glossary.moved.text,받는 공격 피해 ＋2(공격 카드 1장당 1회). 이번 턴에 우리 카드나 기술로 밀기·당기기·맞바꾸기로 위치가 바뀐 적에게 붙는다. 밀려난 적도 포함된다. 턴 종료 시 사라진다. 앞의 적이 쓰러져서 당겨진 것은 포함되지 않는다.
 glossary.staggered.name,경직됨
@@ -160,7 +161,7 @@ glossary.staggered.text,"다음 차례를 쉰다. 공격으로 경직된 적에�
 glossary.stripped.name,갑옷 벗겨짐
 glossary.stripped.text,전투 시작 시 장갑을 가지고 있었고 지금은 장갑이 0인 적. 원래 장갑이 없는 적은 포함되지 않는다.
 glossary.no_guard.name,무방비
-glossary.no_guard.text,"방어도도 장갑도 0인 적. 방어도는 그 적의 턴에 얻는 방어, 장갑은 갑옷 등의 방어. 방어도나 장갑을 먼저 다 깎고 나서 치면 무방비가 된다. 횟수 이야기는 ""무방비 횟수"". 어느 쪽이든 1이라도 남아 있으면 무방비가 아니다."
+glossary.no_guard.text,"방어도도 장갑도 0인 적.\n※ 횟수는 사용한 시점의 대상 상태로 정해진다."
 glossary.combo.name,연계
 glossary.combo.text,직전에 쓴 카드가 다른 용병의 카드면 갖춰진다. 턴의 첫 카드로는 갖춰지지 않는다.
 glossary.hp_half.name,HP 절반 이하
@@ -170,7 +171,7 @@ glossary.four_plus.text,지금 살아 있는 단원이 4명 이상(5명이든 6�
 glossary.five_plus.name,5명 이상
 glossary.five_plus.text,지금 살아 있는 단원이 5명 이상(6명이든).
 glossary.behind.name,배후
-glossary.behind.text,자신의 위치(앞에서 몇 번째)가 노리는 적과 같거나 뒤면 갖춰진다. 선두의 적에게는 어디에 있든 갖춰진다. 안쪽의 적에게는 자리 바꾸기로 뒤로 움직이면 갖춰진다. 갖춰진 적에게는 무뢰배의 공격이 어디서든 닿는다. 카드를 잡으면 갖춰지는 적에게 표시가 나온다. 움직였는지는 따지지 않는다.
+glossary.behind.text,"앞에서 세어, 노리는 적과 같은 번째거나 더 뒤에 있으면 【배후】.\n앞에서 3번째 용병이면, 선두부터 3번째까지의 적이 【배후】.\n단검 계통의 공격과 【배후】가 있는 카드는, 【배후】인 적이면 사거리 밖이라도 닿는다."
 glossary.fleet_of_foot.name,날랜 발
 glossary.fleet_of_foot.text,"단검 계통: 공격 카드를 쓴 뒤, 한 칸 뒤의 아군과 무료로 자리를 바꿀 수 있다(1턴에 1번. 발밑의 “물러서기”를 누른다)."
 glossary.works.name,설치물
@@ -199,6 +200,9 @@ glossary.taught_card.name,배우는 기술
 glossary.taught_card.text,누구나 배울 수 있는 카드. 마을 수련장과 이벤트에서 배운다. 1명당 2장까지(휴식처에서 덜어내면 다시 배울 수 있다). 배운 용병이 쓰러지면 잃는다.
 glossary.training_yard.name,수련장
 glossary.training_yard.text,"마을에 있다. 배울 기술이 4장 놓이고, 한 마을에서 2번까지. 대신 금·소재 2개·장비 1개·전공 중 하나를 낸다(기술의 격이 높을수록 비싸다). “전직”으로 ★2 이상 용병의 길을 같은 계통의 다른 길로 바꿀 수 있다(금 90×★)."
+glossary.merc_line.name,계통
+glossary.merc_line.text,"용병의 큰 분류. 방패·창·활·무뢰배·공병의 5가지. 들 수 있는 무기와 ★2에서 고를 수 있는 길이 정해진다."
+glossary.line_paths,이 계통의 길: {paths}
 glossary.line_card.name,계통 공통 카드
 glossary.line_card.text,계통(방패·창·활·무뢰배 등)의 어느 길에서든 승진 카드 후보로 나오는 카드.
 glossary.swarm.name,무리
@@ -362,7 +366,7 @@ guide.keys.1.1,용어 목록 열기·닫기
 guide.keys.1.2,전투·야영·마을·휴식처·지도
 guide.keys.2.1,전투 기록(이번 전투에서 일어난 일)을 연다
 guide.keys.2.2,전투
-guide.keys.3.1,카드 상세(수치 내역) 켜기·끄기
+guide.keys.3.1,마우스를 올렸을 때의 설명을 자세히·짧게 전환
 guide.keys.3.2,전투
 guide.keys.4.0,Ctrl＋Z
 guide.keys.4.1,자리 바꾸기 취소(카드를 쓰기 전에만)

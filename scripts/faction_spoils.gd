@@ -154,7 +154,9 @@ static func on_win(defeated: Array) -> Dictionary:
 
 
 static func estimate(contract: Dictionary) -> Dictionary:
-	var out:= { "butcher": 0, "trophy": 0 }
+	# grave＝不死の副葬品が金だった時の数（60%。残りは古い装備）
+	var out:= { "butcher": 0, "trophy": 0, "grave": 0 }
+	var grave_tier:= 0
 	if not active() or contract.is_empty() or contract.get("boss", "") == "final":
 		return out
 	var encounter: Array = contract.get("encounter", [])
@@ -170,14 +172,18 @@ static func estimate(contract: Dictionary) -> Dictionary:
 			continue
 		var type: Dictionary = EnemyTypes.TYPES[type_id]
 		var faction:= String(type.get("faction", ""))
-		if faction != BEAST and faction != GREENSKIN:
+		if faction not in KINDS:
 			continue
 		var tier: int = clampi(int(type.get("tier", 0)), 1, 5) if int(type.get("tier", 0)) > 0 else MINION_TIERS[clampi(Run.act, 0, MINION_TIERS.size() - 1)]
 		var elite:= i in elite_at or i == bounty_at
 		if faction == BEAST:
 			out["butcher"] += BUTCHER_GOLD[tier - 1] * (ELITE_BUTCHER_TIMES if elite else 1)
-		else:
+		elif faction == GREENSKIN:
 			out["trophy"] += TROPHY_GOLD[tier - 1] * (ELITE_TROPHY_TIMES if elite else 1)
+		else:
+			grave_tier = maxi(grave_tier, tier)
+	if grave_tier > 0:
+		out["grave"] = GRAVE_GOLD[grave_tier - 1] * (2 if Supplies.stat("undead_drop_double") > 0 else 1)
 	return out
 
 

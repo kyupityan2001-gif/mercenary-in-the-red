@@ -148,7 +148,7 @@ ui2.bet.close,✕
 ui2.bet.masked,*
 ui2.bet.default_owner,단장
 ui2.bet.default_hitokoto,잘 부탁해.
-ui2.bet.boon_none,(아직 없음)
+ui2.bet.boon_none,－
 ui2.bet.left_n,앞으로 {n}개
 ui2.bet.wake_guard,일어서기
 ui2.bet.wake_guard_tip,막 몽롱에서 풀렸다. 자신의 다음 턴이 끝날 때까지 몽롱해지지 않는다 (투기장 한정).

@@ -7,7 +7,7 @@ base.to_tavern,주점으로 돌아가기
 base.back_to_base,거점으로 돌아가기
 base.close,닫기
 base.to_codex,도감에서 보기
-base.none,아직 없다
+base.none,－
 base.lot,빈터
 base.lot_of,빈터({building})
 base.lot_note,"아직 아무것도 세워지지 않았다."

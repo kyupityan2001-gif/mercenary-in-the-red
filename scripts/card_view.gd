@@ -91,6 +91,9 @@ static var link_terms:= true
 
 const COND_HINT_KEYS:= { "動かされた": "cond_moved", "怯んだ": "cond_flinched", "連携": "cond_combo", "HP半分以下": "cond_wounded", "4人以上": "cond_four", "5人以上": "cond_five", "背後": "cond_behind", "柵": "cond_fence", "守りなし": "cond_no_guard" }
 
+# 手札では、乗せた時だけ出す言葉（ねらう時に、届かない相手が暗くなるので分かる）
+const QUIET_WORDS:= ["card_ranged", "card_reach1", "card_reach2"]
+const SPOT_WORDS:= ["card_ranged", "card_reach2", "card_any", "card_all", "card_front"]
 const UP_COLOR:= Color(0.5, 0.95, 0.5)
 
 const LASTING_TAG_COLOR:= Color(1.0, 0.72, 0.25)
@@ -133,7 +136,10 @@ static func make(card: CardData, tier: int, owner_name: String = "",
 		shown_damage: int = -1, shown_block: Callable = Callable(), shown_cost: int = -1) -> Button:
 
 	UI.raw_depth += 1
+	var before: int = CardData.now_damage
+	CardData.now_damage = shown_damage
 	var made:= _make_face(card, tier, owner_name, shown_damage, shown_block, shown_cost)
+	CardData.now_damage = before
 	UI.raw_depth -= 1
 	return made
 
@@ -144,7 +150,7 @@ static func _make_face(card: CardData, tier: int, owner_name: String = "",
 	button.set_meta("ts_card", true)
 	button.custom_minimum_size = SIZE
 
-	button.set_meta("detail", { "kind": "card", "card": card, "tier": tier, "shown_damage": shown_damage, "shown_block": shown_block, "shown_cost": shown_cost })
+	button.set_meta("detail", { "kind": "card", "card": card, "tier": tier, "shown_damage": shown_damage, "shown_block": shown_block, "shown_cost": shown_cost, "plain_damage": CardData.plain_damage })
 
 	button.set_meta(UI.CARD_FACE, true)
 	button.focus_mode = Control.FOCUS_NONE
@@ -202,6 +208,10 @@ static func _make_face(card: CardData, tier: int, owner_name: String = "",
 	var kind:= kind_of(card)
 
 	var art_rect:= Rect2(14, 24, 132, 80) if card.technique else Rect2(22, 32, 116, 68)
+	# 届く位置の丸は、名前の帯のすぐ上。絵をその分だけ低くする
+	var spots:= Reach.spots_of(card)
+	if spots != null:
+		art_rect.size.y = 106.0 - Reach.ROW_HEIGHT - 2.0 - art_rect.position.y
 	var path:= art_path(card)
 
 	var art_node: Control = null
@@ -282,6 +292,11 @@ static func _make_face(card: CardData, tier: int, owner_name: String = "",
 	name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	band.add_child(name_label)
+	if spots != null:
+		spots.position = Vector2((band.size.x - spots.size.x) / 2.0, -spots.size.y - 1.0)
+		if link_terms:
+			Glossary.link(spots, "射程")
+		band.add_child(spots)
 
 
 
@@ -316,21 +331,22 @@ static func _make_face(card: CardData, tier: int, owner_name: String = "",
 		if card.cost_x:
 			text = L.t("card.view.x_" + card.x_kind, { "n": damage }) if L.has("card.view.x_" + card.x_kind) else "%d" % damage
 
-		var attack_word:= "" if card.cost_x and text.length() > 6 else L.t("card.view.attack")
-		_add_number(numbers, "sword", text, damage, base_damage, attack_word, number_size)
+		# 剣の印だけで攻撃と分かるので、「攻撃」の字は出さない
+		_add_number(numbers, "sword", text, damage, base_damage, "", number_size)
 	var block_base:= block_of(card)
 	if block_base > 0:
 		var base_block:= card.scaled(block_base, tier)
 		var block: int = shown_block.call(block_base) if shown_block.is_valid() else base_block
 
-		_add_number(numbers, "shield", L.t("card.view.x_times", { "n": block }) if card.cost_x else "%d" % block, block, base_block, L.t("card.view.block_to." + block_receiver(card)), number_size, block_receiver(card) == "self")
+		_add_number(numbers, "shield", L.t("card.view.x_times", { "n": block }) if card.cost_x else "%d" % block, block, base_block, "" if block_receiver(card) == "ally" else L.t("card.view.block_to." + block_receiver(card)), number_size, block_receiver(card) == "self")
 
 
 
 
 
 	var status_parts:= card.status_parts(tier)
-	var keyword_parts:= card.keyword_parts()
+	# 丸で分かる言葉（射程2・遠隔・前2体・全体）は、字では書かない
+	var keyword_parts:= card.keyword_parts().filter(func(word): return spots == null or word[0] not in SPOT_WORDS)
 	if not status_parts.is_empty() or not keyword_parts.is_empty():
 		var status_row:= HFlowContainer.new()
 		status_row.name = "Words"
@@ -349,6 +365,8 @@ static func _make_face(card: CardData, tier: int, owner_name: String = "",
 			mark.add_theme_constant_override("separation", 2)
 			mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			mark.tooltip_text = ""
+			if word[0] in QUIET_WORDS:
+				mark.name = "QuietWord_" + String(word[0])
 
 			if link_terms and KEYWORD_TERMS.has(word[0]):
 				Glossary.link(mark, KEYWORD_TERMS[word[0]])
@@ -369,6 +387,17 @@ static func _make_face(card: CardData, tier: int, owner_name: String = "",
 	if not Settings.card_term_notes:
 		var term_only:= term_only_lines()
 		detail_lines = PackedStringArray(Array(detail_lines).filter(func(line): return line not in term_only))
+
+	# 火薬は、説明の窓と同じ言い方にする
+	if card.powder and L.lang == L.SOURCE:
+		var at_powder:= detail_lines.find(L.t("pr.line.powder"))
+		if at_powder >= 0:
+			var hit:= Array(detail_lines).find_custom(func(line): return line.ends_with("ダメージ"))
+			if hit >= 0:
+				detail_lines[hit] += "、【鎧砕き】"
+				detail_lines.remove_at(at_powder)
+			else:
+				detail_lines[at_powder] = L.t("pr.line.powder_short")
 
 	var full_lines:= detail_lines.duplicate()
 
@@ -466,7 +495,7 @@ static func _make_face(card: CardData, tier: int, owner_name: String = "",
 
 		var cond_short:= card.cond_line(tier, true)
 		if cond_short != "" and detail_lines[drop] == cond_short and card.cond_name() != "":
-			var word_only:= L.t("card.cond.word_only", { "word": card.cond_name() })
+			var word_only:= card.cond_word_only()
 			if word_only != cond_short:
 				detail_lines[drop] = word_only
 				rows = wrap_lines(detail_lines, DETAIL_UNITS_SMALL)
@@ -478,6 +507,13 @@ static func _make_face(card: CardData, tier: int, owner_name: String = "",
 	var common_now:= common_lines()
 	button.set_meta("face_cut", PackedStringArray(Array(full_lines).filter(func(line): return line not in detail_lines and line not in common_now)))
 	button.set_meta("face_lines", detail_lines.duplicate())
+	var source_lines:= detail_lines.duplicate()
+	var used_above:= used
+	var short_of:= card.face_shorts(tier)
+	body.set_meta("short_lines", PackedStringArray(Array(source_lines).map(func(line): return short_of.get(line, line))))
+	body.set_meta("grown", body_height - BODY_HEIGHT)
+	body.set_meta("band", band)
+	body.set_meta("art", art_node)
 	detail_lines = rows
 	used += DETAIL_ROW * detail_lines.size()
 	var hints: PackedStringArray = []
@@ -500,12 +536,14 @@ static func _make_face(card: CardData, tier: int, owner_name: String = "",
 		var hint_rows:= wrap_lines(PackedStringArray([hint]), DETAIL_UNITS if detail_size == 11 else DETAIL_UNITS_SMALL)
 		if used + DETAIL_ROW * hint_rows.size() > body_height - 4.0:
 			break
+		source_lines.append(hint)
 		detail_lines.append_array(hint_rows)
 		used += DETAIL_ROW * hint_rows.size()
 	var detail_text:= "\n".join(detail_lines)
-	if detail_text != "":
+	if true:
 		var detail:= UI.make_label(detail_text, detail_size)
 		detail.name = "Detail"
+		detail.visible = detail_text != ""
 		detail.clip_text = true
 		detail.add_theme_color_override("font_color", Color(0.82, 0.85, 0.92))
 
@@ -515,6 +553,9 @@ static func _make_face(card: CardData, tier: int, owner_name: String = "",
 		detail.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 		detail.add_theme_constant_override("line_spacing", -2)
 		detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		detail.set_meta("source", source_lines)
+		detail.set_meta("size", detail_size)
+		detail.set_meta("height", maxf(body_height - 5.0 - used_above, detail_lines.size() * DETAIL_ROW))
 		body.add_child(detail)
 		detail.resized.connect(_fit_detail.bind(detail))
 
@@ -573,6 +614,7 @@ static func _make_face(card: CardData, tier: int, owner_name: String = "",
 	_add_origin_mark(button, card, ORIGIN_MARK_SIZE)
 	if owner_name != "":
 		var owner_label:= UI.make_label(MercTypes.shown_name(owner_name), 13)
+		owner_label.name = "OwnerName"
 		owner_label.add_theme_color_override("font_color", Color(0.5, 0.8, 1.0))
 		owner_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
@@ -581,6 +623,8 @@ static func _make_face(card: CardData, tier: int, owner_name: String = "",
 		owner_label.clip_text = true
 		owner_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.add_child(owner_label)
+	# 字の幅は、画面に載ってからでないと正しく測れない
+	button.ready.connect(fit_body.bind(button, SIZE.x), CONNECT_ONE_SHOT)
 	return button
 
 
@@ -615,7 +659,7 @@ static func face_missing(card: CardData, tier: int) -> PackedStringArray:
 			continue
 		if line == L.t("remake.line.cond_only"):
 			continue
-		if line == cond_full and (card.cond_line(tier, true) in shown or L.t("card.cond.word_only", { "word": card.cond_name() }) in shown):
+		if line == cond_full and (card.cond_line(tier, true) in shown or card.cond_word_only() in shown):
 			continue
 		if line == appraise_line() and Array(shown).any(func(row): return String(row).contains(appraise_tight())):
 			continue
@@ -627,7 +671,7 @@ static func face_missing(card: CardData, tier: int) -> PackedStringArray:
 static func term_only_lines() -> Array:
 	return []
 
-const NO_LINE_START:= "、。）」％%＋+ー"
+const NO_LINE_START:= "、。）」】％%＋+ー"
 
 const COUNTER_LETTERS:= "枚回体人つ度本倍"
 
@@ -677,10 +721,20 @@ static func wrap_lines(lines: PackedStringArray, units: float) -> PackedStringAr
 			var step:= 0.56 if letter.unicode_at(0) < 8192 else 1.0
 			if width + step > units and row != "":
 
-				if letter in NO_LINE_START and row.length() > 1:
-					rows.append(row.left(row.length() - 1))
-					row = row.right(1)
-					width = 0.56 if row.unicode_at(0) < 8192 else 1.0
+				# 【貫通】の途中では割らない。「】」だけがはみ出す時も、【 から送る
+				var in_mark: bool = row.rfind("【") > 0 and row.rfind("【") > row.rfind("】")
+				if letter in NO_LINE_START and row.length() > 1 and not in_mark:
+					# 送る字も行の頭に置けない字（「】＋8」の「】」）なら、その前の字から送る
+					var take:= 1
+					while take + 1 < row.length() and row[row.length() - take] in NO_LINE_START:
+						take += 1
+					# 「＋16、」の「、」で送る時も、数は途中で割らない
+					var head:= _number_tail(row.left(row.length() - take + 1))
+					if head > 1 and head < row.length() - take and row[head - 1] not in NO_LINE_START:
+						take = row.length() - head + (1 if row[head] in NO_LINE_START else 0)
+					rows.append(row.left(row.length() - take))
+					row = row.right(take)
+					width = _units_of(row)
 
 				elif _open_paren_at(row) > 0:
 					var cut:= _open_paren_at(row)
@@ -688,7 +742,7 @@ static func wrap_lines(lines: PackedStringArray, units: float) -> PackedStringAr
 					row = row.substr(cut)
 					width = _units_of(row)
 
-				elif row.rfind("【") > 0 and row.rfind("【") > row.rfind("】"):
+				elif in_mark:
 					var cut:= row.rfind("【")
 					rows.append(row.left(cut))
 					row = row.substr(cut)
@@ -721,10 +775,123 @@ static func wrap_lines(lines: PackedStringArray, units: float) -> PackedStringAr
 					rows[k + 1] = rows[k].substr(open_at) + rows[k + 1]
 					rows[k] = rows[k].left(open_at)
 			for k in range(first_row + 1, rows.size()):
-				if rows[k] != "" and rows[k][0] in NO_LINE_START and rows[k - 1].length() > 2 and _units_of(rows[k]) + 1.0 <= units:
-					rows[k] = rows[k - 1].right(1) + rows[k]
-					rows[k - 1] = rows[k - 1].left(rows[k - 1].length() - 1)
+				if rows[k] != "" and rows[k][0] in NO_LINE_START and rows[k - 1].length() > 2:
+					var above:= rows[k - 1]
+					var take:= 1
+					while take + 1 < above.length() and above[above.length() - take] in NO_LINE_START:
+						take += 1
+					if _units_of(above.right(take) + rows[k]) <= units:
+						rows[k] = above.right(take) + rows[k]
+						rows[k - 1] = above.left(above.length() - take)
 	return rows
+
+
+
+# 手札で隣のカードに隠れる分を除いた幅（shown）に、数字と文を収める。収まらない札は元の形のまま
+static func fit_body(button: Control, shown: float) -> bool:
+	var body: Control = button.get_node_or_null("Body")
+	if body == null:
+		return true
+	var detail: Label = body.get_node("Detail")
+	if not detail.has_meta("full_text"):
+		detail.set_meta("full_text", detail.text)
+	var text: String = detail.get_meta("full_text")
+	var font: int = detail.get_meta("size")
+	for mark in body.get_meta("moved_marks", []):
+		mark.visible = true
+	var moved_marks:= []
+	var moved_lines: PackedStringArray = []
+	var left:= 5.0
+	var wide:= SIZE.x - 10.0
+	var more:= 0.0
+	var pushed:= 0.0
+	var fits:= true
+	var over: bool = body.get_children().any(func(row): return row.name == "Words" and row.get_children().any(func(one): return one.visible and one.get_combined_minimum_size().x > wide))
+	if shown < SIZE.x - 1.0 or over:
+		var room:= minf(shown - 8.0, wide)
+		for row in body.get_children():
+			if row is FlowContainer:
+				var before:= _flow_rows(row, wide)
+				for one in row.get_children():
+					if not one.visible or one.get_combined_minimum_size().x <= room:
+						continue
+					# 1つで幅を超える印は、折り返せるように文の欄へ移す
+					if row.name == "Words" and one.get_child_count() > 1 and one.get_child(1) is Label:
+						one.visible = false
+						moved_marks.append(one)
+						moved_lines.append(one.get_child(1).text)
+					else:
+						fits = false
+				# 横に並べきれない印は、次の段へ回す
+				pushed += 16.0 * (_flow_rows(row, room) - before)
+		var spare: float = maxf(FITTED_MORE - float(body.get_meta("grown", 0.0)), 0.0)
+		if fits:
+			fits = false
+			var long: PackedStringArray = moved_lines + detail.get_meta("source")
+			var short: PackedStringArray = moved_lines + body.get_meta("short_lines")
+			for try in [[11, 0.0, long], [10, 0.0, long], [10, spare, long], [10, spare, short], [10, spare + DETAIL_ROW, short]]:
+				if try[0] > font:
+					continue
+				var rows:= wrap_lines(try[2], room / try[0])
+				var need: float = maxf(rows.size() * DETAIL_ROW + pushed - float(detail.get_meta("height")), 0.0)
+				if need <= try[1]:
+					text = "\n".join(rows)
+					font = try[0]
+					more = need
+					fits = true
+					break
+		if fits:
+			left = 4.0
+			wide = room
+		else:
+			for mark in moved_marks:
+				mark.visible = true
+			moved_marks = []
+	body.set_meta("moved_marks", moved_marks)
+	body.position.x = left
+	body.size.x = wide
+	detail.text = text
+	detail.visible = text != ""
+	detail.add_theme_font_size_override("font_size", font)
+	# 名前と射程の丸も、見える幅の真ん中へ寄せる
+	var band: Control = body.get_meta("band")
+	var covered: float = maxf(SIZE.x - shown, 0.0)
+	for part in band.get_children():
+		if part is Label:
+			part.offset_right = - covered
+		elif part is Control:
+			part.position.x = (band.size.x - covered - part.size.x) / 2.0
+	# 行が増えた分だけ、名前の帯を上げて絵を低くする（前に上げた分は戻してから）
+	var moved: float = more - float(body.get_meta("raised", 0.0))
+	if moved != 0.0:
+		body.set_meta("raised", more)
+		body.position.y -= moved
+		body.size.y += moved
+		var art: Control = body.get_meta("art")
+		band.position.y -= moved
+		if art is TextureRect:
+			art.size.y -= moved
+		else:
+			art.position.y -= moved / 2.0
+	return fits
+
+
+
+static func _flow_rows(row: Control, room: float) -> int:
+	var gap: float = row.get_theme_constant("h_separation")
+	var count:= 0
+	var at:= 0.0
+	for one in row.get_children():
+		if not one.visible:
+			continue
+		count = maxi(count, 1)
+		var need: float = one.get_combined_minimum_size().x
+		if at > 0.0 and at + gap + need > room:
+			count += 1
+			at = need
+		else:
+			at += need + (gap if at > 0.0 else 0.0)
+	return count
 
 
 
