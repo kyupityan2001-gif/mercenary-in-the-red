@@ -16799,6 +16799,8 @@ func _build_ui() -> void:
 		stage_line.custom_minimum_size.y = BAND_ITEM
 		middle.add_child(stage_line)
 		top.add_child(middle)
+		# クイック・難しさ・4枚目の地図などで文が長いと、上の帯がはみ出して画面全体が縮むので、字を小さくして収める
+		margin.set_meta("before_guard", _fit_stage_line.bind(top, stage_line))
 	else:
 		middle.free()
 		top_left.add_child(stage_line)
@@ -22455,6 +22457,17 @@ func _make_volley_mark() -> Control:
 
 # 防衛の残りターンや一斉射撃などの印が並ぶと、上の帯が画面より広くなって、
 # 「次のターンへ」のボタンが画面の外へ押し出されていた。印の文字を縮めて画面に収める。
+func _fit_stage_line(top, line) -> void:
+	if not is_instance_valid(top) or not is_instance_valid(line) or not top.is_inside_tree():
+		return
+	# 安全網が幅を測る直前に呼ばれる（before_guard）。先に収めるので、画面は1コマも縮まない
+	var room: float = size.x - SCREEN_MARGIN * 2
+	var now: int = line.get_theme_font_size("normal_font_size")
+	while now > 11 and top.get_combined_minimum_size().x > room:
+		now -= 1
+		line.add_theme_font_size_override("normal_font_size", now)
+
+
 func _fit_top_marks() -> void:
 	var labels: Array = []
 	if defend_label != null and is_instance_valid(defend_label):
