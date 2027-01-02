@@ -1115,7 +1115,7 @@ static func codex_counts() -> Dictionary:
 		"冠": [codex["crowns"].size(), Crowns.CROWNS.size()],
 		"仕込み": [codex["fittings"].filter(func(one): return Fittings.FITTINGS.has(one)).size(), Fittings.FITTINGS.size()],
 		"備品": [codex.get("supplies", []).filter(func(id): return Supplies.listed(id)).size(), Supplies.SUPPLIES.keys().filter(func(id): return Supplies.listed(id)).size()],
-		"技の完成形": [codex["techniques"].size(), Techniques.TECHNIQUES.keys().filter(func(id): return not Techniques.TECHNIQUES[id].get("retired", false)).size()],
+		"技の完成形": [codex["techniques"].filter(func(id): return not Techniques.TECHNIQUES.get(id, {}).get("retired", false)).size(), Techniques.TECHNIQUES.keys().filter(func(id): return not Techniques.TECHNIQUES[id].get("retired", false)).size()],
 		"上位職（★5）": [codex["jobs"].size(), Paths.PATHS.size()],
 		"災い": [codex["calamities"].size(), Calamities.ready_ids().size()],
 		"二つ名": [codex["epithets"].size(), Epithets.EPITHETS.size()],

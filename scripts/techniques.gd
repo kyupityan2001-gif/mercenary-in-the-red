@@ -231,7 +231,8 @@ const TECHNIQUES:= {
 		"flavor": "technique.en_reset.flavor" },
 	"en_time_keg": { "line": "工兵", "path": "en_powder", "name": "technique.en_time_keg.name", "summary": "technique.en_time_keg.summary",
 		"flavor": "technique.en_time_keg.flavor" },
-	"en_fuse": { "line": "工兵", "path": "en_powder", "name": "technique.en_fuse.name", "summary": "technique.en_fuse.summary",
+	# ★3 が、使わなくても同じ（樽は元から隣へ燃え移る）ので、いったん選択に出さない（作者 1/2）。持っている者はそのまま使える
+	"en_fuse": { "line": "工兵", "path": "en_powder", "retired": true, "name": "technique.en_fuse.name", "summary": "technique.en_fuse.summary",
 		"flavor": "technique.en_fuse.flavor" },
 	"en_chain_blast": { "line": "工兵", "path": "en_powder", "name": "technique.en_chain_blast.name", "summary": "technique.en_chain_blast.summary",
 		"flavor": "technique.en_chain_blast.flavor" },

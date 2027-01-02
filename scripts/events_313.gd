@@ -692,7 +692,7 @@ static func can_inherit(merc: Merc, tech: String) -> bool:
 
 # 骸骨・攻城兵器・柵など、その道の仕組みが無いと使えない技は渡さない
 static func heir_tech_ok(id: String) -> bool:
-	if not Techniques.TECHNIQUES.has(id) or DeadBand.is_tech(id):
+	if not Techniques.TECHNIQUES.has(id) or DeadBand.is_tech(id) or Techniques.TECHNIQUES[id].get("retired", false):
 		return false
 	var path_id:= String(Techniques.TECHNIQUES[id].get("path", ""))
 	if not Paths.PATHS.has(path_id) or Paths.is_special(path_id):

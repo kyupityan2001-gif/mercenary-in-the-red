@@ -298,7 +298,7 @@ const PATHS:= {
 
 
 		"cards": ["enp_keg", "enp_fuse", "enp_repack", "enp_big_keg", "enp_chain", "enp_x_all", "enp_bomb", "enp_fire_arrow", "enp_scatter", "enp_ready"],
-		"techniques": ["en_demolish", "en_magazine", "en_scorch", "en_time_keg", "en_fuse", "en_chain_blast"],
+		"techniques": ["en_demolish", "en_magazine", "en_scorch", "en_time_keg", "en_chain_blast"],
 		"perks": ["en_fire_care", "en_big_powder", "en_packing"],
 		"trait": "en_fuse_line",
 	},
@@ -835,6 +835,9 @@ static func technique_offer(merc: Merc) -> Array:
 	if pool.size() <= TECHNIQUE_OFFER_COUNT:
 		return pool.duplicate()
 	var key:= "tech:%s" % merc.path
+	# 途中のデータで、選択に出さなくなった技が候補に残っていたら外す（足りない分は下で足す）
+	if merc.offers.has(key):
+		merc.offers[key] = merc.offers[key].filter(func(id): return id in pool)
 	if not merc.offers.has(key):
 		var picked: Array = pool.duplicate()
 		picked.shuffle()
