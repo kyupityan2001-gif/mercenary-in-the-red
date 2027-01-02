@@ -5,7 +5,7 @@ supply.origin_survivors.name,타다 남은 명부
 supply.origin_survivors.text,용병단은 3명까지
 supply.origin_survivors.flavor,마을의 명부는 반쯤 탔다. 남은 이름은 셋.
 supply.origin_militia.name,자경단 완장
-supply.origin_militia.text,용병단의 일당 절반. ★4까지만 승진한다(그 뒤는 단련). 어깨를 나란히: 양옆에 아군이 있는 용병은 적의 공격으로 받는 피해가 1발마다 −2(방어도·장갑 이후)
+supply.origin_militia.text,용병단의 일당 절반. ★5가 될 수 있는 것은 1명뿐. 나머지는 ★4까지(그 뒤는 단련). 어깨를 나란히: 양옆에 아군이 있는 용병은 적의 공격으로 받는 피해가 1발마다 −2(방어도·장갑 이후)
 supply.origin_militia.flavor,급료는 마을 회의에서 정한다. 싸다.
 supply.origin_archers.name,궁병대의 깃털 휘장
 supply.origin_archers.text,"활 계통 고용비 반값. 일제 사격: 1턴에 활 계통 용병의 카드를 3장 쓰면 적 전원에게 ""활 계통 용병 ★ 합계 ×2""의 피해(1턴에 1회)"

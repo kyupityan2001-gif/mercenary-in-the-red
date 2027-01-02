@@ -605,3 +605,16 @@ code.enter,입력
 code.wrong,그런 코드는 없습니다.
 code.done,개방했습니다. 출신 선택 화면에서 시작할 수 있습니다.
 code.again,이미 사용한 코드입니다.
+camp.origin.next,"다음 단계까지 {n}"
+camp.origin.soul_hint,"전투에서 누군가 쓰러지면 쌓인다"
+camp.origin.soul_use,"영혼 쓰기"
+camp.origin.warmth,"온기 {n}/{max}"
+camp.origin.egg_hint,"승리 ＋{win}・야영 ＋{camp}. 가득 차면 부화"
+camp.origin.look,"살펴보기"
+camp.origin.dragon_hint,"승리하거나 먹이면 자란다"
+camp.origin.dragon_tip,"짐・짐승 소재・장비를 먹여 키운다"
+camp.origin.blade,"저주의 칼날 {stage}단계"
+camp.origin.blood_next,"피 {n}/{m}"
+camp.origin.blood,"피 {n}"
+camp.origin.blade_hint,"적을 쓰러뜨리면 피를 마시고 자란다"
+egg.panel.auto_warm,"야영・마을・휴식처에 도착하면 저절로 따뜻해진다 (온기 ＋{n}・HP ＋{heal})"

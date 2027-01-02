@@ -463,7 +463,7 @@ func _refresh_icons() -> void:
 		UI2.add(roster_layer, rule_label, 42, 102, 392, 30)
 	var front: int = Origins.front_party(origin)
 	var gold:= int(chosen["gold"]) / 2 if difficulty >= 9 else int(chosen["gold"])
-	var cap_text:= str(front) if front == chosen["max_party"] else "%d → %d" % [front, mini(front + 2, Run.MAX_PARTY)]
+	var cap_text:= str(front) if front == chosen["max_party"] else "%d → %d" % [front, mini(front + 2, Origins.party_cap(origin))]
 	UI2.add(roster_layer, UI2.label(L.t("ui2.origin.gold"), 14, UI2.INK), 28, 142, 60, 30)
 	UI2.add(roster_layer, UI2.label(str(gold), 20, UI2.GOLD_DIM, HORIZONTAL_ALIGNMENT_LEFT, true), 80, 138, 60, 34)
 	UI2.add(roster_layer, UI2.label(L.t("ui2.origin.cap"), 14, UI2.INK), 130, 142, 70, 30)
@@ -514,8 +514,8 @@ func _refresh_icons() -> void:
 			var background: String = Origins.START_BACKGROUNDS.get(origin, [])[i] if i < Origins.START_BACKGROUNDS.get(origin, []).size() else ""
 			var hp: int = type["max_hp"] * Merc.kin_hp_percent(kin) / 100 + Backgrounds.stat(background, "max_hp")
 			var key:= "cursed" if origin == "cursed_blade" and i == 0 else UI2.portrait_key(type_id, kin)
-			tiles.append({ "key": key, "merc": _face_merc(type_id, kin) if key != "cursed" else null, "name": MercTypes.job_name(type_id), "line": L.t("ui2.origin.member_merit", { "tier": type["tier"], "n": saved }) if saved > 0 else L.t("ui2.origin.member_short", { "tier": type["tier"], "hp": hp }),
-				"tip": Backgrounds.background_name(background) if background != "" else "" })
+			tiles.append({ "key": key, "merc": _face_merc(type_id, kin) if key != "cursed" else null, "name": MercTypes.job_name(type_id), "line": L.t("ui2.origin.member_star", { "tier": MercTypes.TYPES[chosen["party"][i]]["tier"] }) if saved > 0 else L.t("ui2.origin.member_short", { "tier": type["tier"], "hp": hp }),
+				"tip": L.t("ui2.origin.member_star_tip") if saved > 0 else (Backgrounds.background_name(background) if background != "" else "") })
 	_draw_tiles(tiles)
 	# 羊皮紙の上の字は縁取りなし（明るい紙の上で太って見えるため）
 	for label in roster_layer.find_children("*", "Label", true, false):

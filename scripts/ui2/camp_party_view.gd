@@ -139,7 +139,8 @@ func rebuild() -> void:
 				hint.name = "DragHint"
 				hint.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
 				hint.add_theme_constant_override("outline_size", 4)
-				_put(hint, view.x - 370, 108)
+				# 右上は出自の札が入るので、左の備品の下に置く
+				_put(hint, 104, 156)
 
 
 # タブを開いたときの品の数（これより増えたぶんが赤い印）。遠征ごとに Run.camp_seen に残す
@@ -764,14 +765,14 @@ func _build_egg_spot(cx: float, w: float, base_y: float, body: Vector2) -> void:
 	var warm_ratio:= clampf(float(DragonEgg.warmth()) / DragonEgg.FULL_WARMTH, 0, 1)
 	bars.draw.connect(func():
 		var x0:= (w - bar_w) / 2
-		bars.draw_rect(Rect2(x0, 0, bar_w, 5), Color(0.2, 0.08, 0.08))
-		bars.draw_rect(Rect2(x0, 0, bar_w * hp_ratio, 5), Color(0.85, 0.2, 0.18))
-		bars.draw_rect(Rect2(x0, 9, bar_w, 4), Color(0.2, 0.14, 0.05))
-		bars.draw_rect(Rect2(x0, 9, bar_w * warm_ratio, 4), Color(1.0, 0.65, 0.2)))
-	var line:= OptionsScreen._text(L.t("camp.egg.spot_line", { "hp": DragonEgg.egg_hp(), "warmth": DragonEgg.warmth(), "full": DragonEgg.FULL_WARMTH }), 14, INK)
+		bars.draw_rect(Rect2(x0, 0, bar_w, 9), Color(0.2, 0.08, 0.08))
+		bars.draw_rect(Rect2(x0, 0, bar_w * hp_ratio, 9), Color(0.85, 0.2, 0.18))
+		bars.draw_rect(Rect2(x0, 12, bar_w, 9), Color(0.2, 0.14, 0.05))
+		bars.draw_rect(Rect2(x0, 12, bar_w * warm_ratio, 9), Color(1.0, 0.65, 0.2)))
+	var line:= OptionsScreen._text(L.t("camp.egg.spot_line", { "hp": DragonEgg.egg_hp(), "warmth": DragonEgg.warmth(), "full": DragonEgg.FULL_WARMTH }), 16, INK)
 	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	line.size = Vector2(w, 20)
-	line.position = Vector2(0, 310)
+	line.size = Vector2(w, 22)
+	line.position = Vector2(0, 316)
 	spot.add_child(line)
 
 
@@ -2628,83 +2629,129 @@ func _build_cargo(view: Vector2) -> void:
 static var blade_open:= false
 
 
+# 出自だけの仕組み（魂・竜の卵・子竜・呪いの刃）を、右上の大きな札で見せる：絵・今の数・次までの棒・何で増えるか・押すと何ができるか
+const ORIGIN_CARD:= Vector2(480, 82)
+
 func _build_origin_tools(view: Vector2) -> void:
-	var row:= HBoxContainer.new()
-	row.name = "OriginTools"
-	row.add_theme_constant_override("separation", 10)
-	row.alignment = BoxContainer.ALIGNMENT_END
+	var cards: Array = []
 	if DeadBand.active():
-		var souls:= _origin_button(L.t("dead470.camp.button", { "n": Run.souls }), "kin_necromancer", Color(0.6, 0.85, 0.75),
-			L.t("r489.camp.button_tip_bone" if DeadBand.bone_army() else "dead470.camp.button_tip"))
-		souls.name = "BandSouls"
-		souls.pressed.connect(func(): load("res://scripts/soul_menu.gd").open(camp))
-		row.add_child(souls)
-	if DragonEgg.carrying() or DragonEgg.dragon() != null:
-		var egg:= _origin_button(L.t("egg.button.egg") if DragonEgg.carrying() else L.t("egg.button.dragon"), "", DragonEgg.EGG_COLOR, L.t("egg.button.tip"))
-		egg.name = "BandEgg"
-		egg.pressed.connect(func(): camp._open_egg())
-		row.add_child(egg)
+		var top: bool = Run.souls >= DeadBand.SOUL_TOP
+		var into: float = 1.0 if top else float(Run.souls % DeadBand.SOUL_STEP) / DeadBand.SOUL_STEP
+		cards.append(_origin_card("BandSouls", Icons.texture("kin_necromancer"), Color(0.6, 0.85, 0.75), L.t("dead470.camp.button", { "n": Run.souls }),
+			"" if top else L.t("camp.origin.next", { "n": DeadBand.SOUL_STEP - Run.souls % DeadBand.SOUL_STEP }), into, L.t("camp.origin.soul_hint"), L.t("camp.origin.soul_use"),
+			L.t("r489.camp.button_tip_bone" if DeadBand.bone_army() else "dead470.camp.button_tip"), func(): load("res://scripts/soul_menu.gd").open(camp)))
+	if DragonEgg.carrying():
+		cards.append(_origin_card("BandEgg", load(DragonEgg.egg_image()), DragonEgg.EGG_COLOR, L.t("egg.button.egg"),
+			L.t("camp.origin.warmth", { "n": DragonEgg.warmth(), "max": DragonEgg.FULL_WARMTH }), float(DragonEgg.warmth()) / DragonEgg.FULL_WARMTH,
+			L.t("camp.origin.egg_hint", { "win": DragonEgg.win_warmth(), "camp": DragonEgg.camp_warmth() }), L.t("camp.origin.look"), L.t("egg.button.tip"), func(): camp._open_egg()))
+	elif DragonEgg.dragon() != null:
+		var left:= DragonEgg.food_to_next()
+		var now:= DragonEgg.stage()
+		var from: int = DragonEgg.STAGE_FOOD[now - 1]
+		var ratio: float = 1.0 if left <= 0 else float(DragonEgg.food() - from) / maxf(DragonEgg.food() + left - from, 1)
+		cards.append(_origin_card("BandEgg", DragonEgg.dragon().image, DragonEgg.EGG_COLOR, L.t("egg.button.dragon"),
+			L.t("camp.origin.next", { "n": left }) if left > 0 else "", ratio, L.t("camp.origin.dragon_hint"), L.t("egg.feed.button"), L.t("camp.origin.dragon_tip"), func(): camp._open_egg()))
 	# 砕いた剣は、もう出さない（押しても何も開かない札が残っていた）
 	if CursedBlade.active() and Run.blade.get("fate", "") != CursedBlade.FATE_BREAK:
 		var holder:= CursedBlade.owner()
-		var next:= CursedBlade.blood_to_next()
-		var text:= L.t("camp.blade.button", { "stage": CursedBlade.stage(), "name": CursedBlade.stage_name(CursedBlade.stage()), "blood": CursedBlade.blood() })
-		if next > 0:
-			text += L.t("camp.blade.next", { "n": next })
-		var blade:= _origin_button(text, "", CursedBlade.AURA_COLOR.lightened(0.45), L.t("camp.blade.tip"))
-		blade.name = "BandBlade"
-		blade.pressed.connect(func():
-			blade_open = not blade_open
-			rebuild())
-		row.add_child(blade)
+		var need:= CursedBlade.blood_to_next()
+		var at:= CursedBlade.stage()
+		var base: int = CursedBlade.need_at(at - 1)
+		cards.append(_origin_card("BandBlade", Equipment.icon(holder.weapon) if holder != null else Icons.texture("slot_weapon"), CursedBlade.AURA_COLOR.lightened(0.45),
+			L.t("camp.origin.blade", { "stage": at }), L.t("camp.origin.blood_next", { "n": CursedBlade.blood(), "m": CursedBlade.blood() + need }) if need > 0 else L.t("camp.origin.blood", { "n": CursedBlade.blood() }),
+			1.0 if need <= 0 else float(CursedBlade.blood() - base) / maxf(CursedBlade.blood() + need - base, 1), L.t("camp.origin.blade_hint"), L.t("camp.origin.look"), L.t("camp.blade.tip"), func():
+				blade_open = not blade_open
+				rebuild()))
 		if blade_open and holder != null:
 			var lines: PackedStringArray = CursedBlade.detail_lines(holder.weapon) if CursedBlade.is_blade(holder.weapon) else PackedStringArray()
 			var box:= VBoxContainer.new()
 			box.add_theme_constant_override("separation", 2)
-			var head:= OptionsScreen._text(L.t("camp.blade.holder", { "name": MercTypes.shown_name(holder.display_name), "blade": CursedBlade.blade_name(holder.weapon) if CursedBlade.is_blade(holder.weapon) else "" }), 16, GOLD)
+			var head:= OptionsScreen._text(L.t("camp.blade.holder", { "name": MercTypes.shown_name(holder.display_name), "blade": CursedBlade.blade_name(holder.weapon) if CursedBlade.is_blade(holder.weapon) else "" }), 18, GOLD)
 			box.add_child(head)
 			for line in lines:
-				var one:= OptionsScreen._text(line, 14, INK)
+				var one:= OptionsScreen._text(line, 17, INK)
 				one.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				one.custom_minimum_size.x = 560
 				box.add_child(one)
 			var board_w:= 600.0
-			var board:= GameFrame.board(Rect2(view.x - 20 - board_w, 186, board_w, 40))
+			var board:= GameFrame.board(Rect2(view.x - 20 - board_w, 198, board_w, 40))
 			add_child(board)
-			_put(box, view.x - 20 - board_w + 18, 198)
+			_put(box, view.x - 20 - board_w + 18, 210)
 			box.reset_size()
 			board.size.y = box.get_combined_minimum_size().y + 28
-	if row.get_child_count() == 0:
-		row.queue_free()
-		return
-	add_child(row)
-	row.reset_size()
-	row.position = Vector2(view.x - 20 - row.get_combined_minimum_size().x, 140)
+	for n in cards.size():
+		_put(cards[n], view.x - 20 - ORIGIN_CARD.x, 104 + n * (ORIGIN_CARD.y + 6), ORIGIN_CARD.x, ORIGIN_CARD.y)
 
 
-func _origin_button(text: String, icon_id: String, color: Color, tip: String) -> Button:
-	var button:= Button.new()
-	button.text = text
-	button.tooltip_text = tip
-	button.focus_mode = Control.FOCUS_NONE
-	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	button.set_meta(UI.SMALL_OK, "特殊な出自のボタン")
-	button.add_theme_font_size_override("font_size", 16)
-	button.add_theme_color_override("font_color", color.lightened(0.3))
-	button.add_theme_color_override("font_hover_color", Color.WHITE)
-	if icon_id != "":
-		button.icon = Icons.texture(icon_id)
-		button.expand_icon = false
-		button.add_theme_constant_override("icon_max_width", 22)
+func _origin_card(node_name: String, picture: Texture2D, color: Color, title: String, value: String, ratio: float, hint: String, action: String, tip: String, on_press: Callable) -> Button:
+	var card:= Button.new()
+	card.name = node_name
+	card.tooltip_text = tip
+	card.focus_mode = Control.FOCUS_NONE
+	card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for state in ["normal", "hover", "pressed", "focus"]:
 		var box:= StyleBoxFlat.new()
-		box.bg_color = Color(0.08, 0.06, 0.05, 0.9) if state != "hover" else Color(0.16, 0.12, 0.09, 0.95)
+		box.bg_color = Color(0.1, 0.075, 0.055, 0.96) if state != "hover" else Color(0.2, 0.15, 0.1, 0.98)
 		box.border_color = color
-		box.set_border_width_all(2)
-		box.set_corner_radius_all(6)
-		box.content_margin_left = 12
-		box.content_margin_right = 12
-		box.content_margin_top = 4
-		box.content_margin_bottom = 4
-		button.add_theme_stylebox_override(state, box)
-	return button
+		box.set_border_width_all(3)
+		box.set_corner_radius_all(10)
+		box.shadow_color = Color(color, 0.28)
+		box.shadow_size = 8
+		card.add_theme_stylebox_override(state, box)
+	card.pressed.connect(on_press)
+	var art:= TextureRect.new()
+	art.texture = picture
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	art.position = Vector2(8, 8)
+	art.size = Vector2(58, 66)
+	card.add_child(art)
+	var button_w:= 108.0
+	var x:= 74.0
+	var room:= ORIGIN_CARD.x - x - button_w - 20.0
+	var number:= _card_text(card, value, 17, INK, room * 0.55)
+	number.position = Vector2(x + room - number.size.x, 8)
+	var name_label:= _card_text(card, title, 21, color.lightened(0.35), room - number.size.x - 8.0, true)
+	name_label.position = Vector2(x, 4)
+	var bar:= Control.new()
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.position = Vector2(x, 36)
+	bar.size = Vector2(room, 12)
+	bar.draw.connect(func():
+		bar.draw_rect(Rect2(Vector2.ZERO, bar.size), Color(0, 0, 0, 0.6))
+		bar.draw_rect(Rect2(0, 0, bar.size.x * clampf(ratio, 0, 1), bar.size.y), color)
+		bar.draw_rect(Rect2(Vector2.ZERO, bar.size), Color(color, 0.7), false, 1.0))
+	card.add_child(bar)
+	var about:= _card_text(card, hint, 16, Color(0.88, 0.84, 0.74), room)
+	about.position = Vector2(x, 51)
+	# 右：押すと何ができるか（札のどこを押しても同じ）
+	var plate:= Panel.new()
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var fill:= StyleBoxFlat.new()
+	fill.bg_color = color.lightened(0.15)
+	fill.set_corner_radius_all(6)
+	plate.add_theme_stylebox_override("panel", fill)
+	plate.position = Vector2(ORIGIN_CARD.x - button_w - 12, 20)
+	plate.size = Vector2(button_w, 42)
+	card.add_child(plate)
+	var go:= _card_text(plate, action, 18, Color(0.15, 0.09, 0.03), button_w - 10.0)
+	go.position = ((plate.size - go.size) / 2.0).floor()
+	go.add_theme_constant_override("outline_size", 0)
+	go.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
+	return card
+
+
+# 1行の字を、幅に収まる大きさにして置く（切らない）
+func _card_text(parent: Control, text: String, size: int, color: Color, room: float, title: bool = false) -> Label:
+	var label:= OptionsScreen._text(text, size, color)
+	if title:
+		UI.use_title_font(label)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(label)
+	var font:= label.get_theme_font("font")
+	while size > 11 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > room:
+		size -= 1
+	label.add_theme_font_size_override("font_size", size)
+	label.size = label.get_combined_minimum_size()
+	return label

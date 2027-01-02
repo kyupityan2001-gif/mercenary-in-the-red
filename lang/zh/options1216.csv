@@ -605,3 +605,16 @@ code.enter,输入
 code.wrong,没有这个代码。
 code.done,已开放。可在出身选择画面开始。
 code.again,这个代码已经用过了。
+camp.origin.next,"距下一阶段 {n}"
+camp.origin.soul_hint,"战斗中有人倒下就会积累"
+camp.origin.soul_use,"使用灵魂"
+camp.origin.warmth,"温暖 {n}/{max}"
+camp.origin.egg_hint,"胜利 ＋{win}・野营 ＋{camp}。满了就会孵化"
+camp.origin.look,"查看"
+camp.origin.dragon_hint,"获胜或喂食就会成长"
+camp.origin.dragon_tip,"喂它货物、野兽素材或装备"
+camp.origin.blade,"诅咒之刃　第{stage}阶段"
+camp.origin.blood_next,"血 {n}/{m}"
+camp.origin.blood,"血 {n}"
+camp.origin.blade_hint,"击倒敌人吸血成长"
+egg.panel.auto_warm,"到达野营・城镇・休息地时自动变暖（温暖 ＋{n}・HP ＋{heal}）"

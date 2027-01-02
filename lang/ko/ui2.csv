@@ -96,7 +96,8 @@ ui2.origin.close,닫기
 ui2.origin.locked,???
 ui2.origin.count,{n} / {all}
 ui2.origin.member_line,{line}・★{tier}・HP {hp}
-ui2.origin.member_merit,★{tier}・전공 {n}
+ui2.origin.member_star,★{tier}
+ui2.origin.member_star_tip,첫 야영에서 승급할 직업을 고른다
 ui2.origin.member_short,★{tier}・HP {hp}
 ui2.origin.choose,눌러서 선택
 ui2.origin.lottery,제비뽑기로 정해진다

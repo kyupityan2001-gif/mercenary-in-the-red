@@ -614,8 +614,8 @@ static func flavor(id: String) -> String:
 
 static func text_of(id: String) -> String:
 	var text: String = L.t(SUPPLIES[id]["text"], { "wins": chest_wins_needed() } if id == "locked_chest" else {})
-	if SUPPLIES[id].get("party", 0) > 0 and Origins.party_cap(Run.origin) != Run.MAX_PARTY:
-		text = text.replace(L.t("supply.party_cap", { "n": Run.MAX_PARTY }), L.t("supply.party_cap", { "n": Origins.party_cap(Run.origin) }))
+	if SUPPLIES[id].get("party", 0) > 0:
+		text = fix_cap(text)
 	# クイックでは魂がたまるのが早い（DeadBand.soul_gain）
 	if id == "origin_dead_band" and Run.quick:
 		text += L.t("supply.origin_dead_band.quick", { "n": DeadBand.QUICK_SOUL_TIMES })
@@ -776,8 +776,14 @@ static func open_chest(act: int, preset: String = "") -> String:
 
 
 
+# 「5人まで」と書いた文を、この出自の団の上限に直す（上限が 6人の出自がある）
+static func fix_cap(text: String) -> String:
+	var cap:= Origins.party_cap(Run.origin)
+	return text if cap == Run.MAX_PARTY else text.replace(L.t("supply.cap_word", { "n": Run.MAX_PARTY }), L.t("supply.cap_word", { "n": cap }))
+
+
 static func writ_open() -> bool:
-	return Run.supplies.count(WRIT) < 2 and Origins.front_party(Run.origin) + Run.supplies.count(WRIT) < Run.MAX_PARTY \
+	return Run.supplies.count(WRIT) < 2 and Origins.front_party(Run.origin) + Run.supplies.count(WRIT) < Origins.party_cap(Run.origin) \
 		and Origins.front_party(Run.origin) + Run.supplies.count(WRIT) + Run.supplies.count(LICENSE) < Origins.party_cap(Run.origin)
 
 

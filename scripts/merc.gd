@@ -602,7 +602,22 @@ func tier_cap() -> int:
 	var my_kin: String = kin if kin != "" else String(Notables.NOTABLES.get(notable, {}).get("cap_kin", ""))
 	if not kins.is_empty() and my_kin not in kins:
 		return 5 if not Daily.rule("early") else Daily.num("early_cap", 4)
-	return mini(Origins.stat(Run.origin, "tier_cap", 5), Daily.num("early_cap", 4) if Daily.rule("early") else 5)
+	var top: int = Origins.stat(Run.origin, "tier_cap", 5)
+	# 自警団：★5 になれるのは、団に1人だけ（いなくなれば、次の者がなれる）
+	if top < 5 and (tier >= 5 or _five_open(Origins.stat(Run.origin, "tier_cap_spare"))):
+		top = 5
+	return mini(top, Daily.num("early_cap", 4) if Daily.rule("early") else 5)
+
+
+func _five_open(spare: int) -> bool:
+	if spare <= 0:
+		return false
+	var count: int = load("res://scripts/battle.gd").party.filter(func(one): return one is Merc and one != self and not one.is_dead() and one.tier >= 5).size()
+	# 貸し出している者も数える
+	for entry in Quests.held_of(Quests.LEND):
+		if int(MercTypes.TYPES.get(String(entry.get("pack", {}).get("type_id", "")), {}).get("tier", 0)) >= 5:
+			count += 1
+	return count < spare
 
 
 

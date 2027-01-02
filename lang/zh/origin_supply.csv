@@ -5,7 +5,7 @@ supply.origin_survivors.name,烧剩的名册
 supply.origin_survivors.text,团最多 3人
 supply.origin_survivors.flavor,村里的名册烧掉了一半。剩下的名字有三个。
 supply.origin_militia.name,自卫团臂章
-supply.origin_militia.text,团的日薪减半。最多只能晋升到 ★4（之后靠锻炼成长）。并肩: 两侧都有同伴的佣兵，受到敌人攻击的伤害每一发 −2（在格挡・护甲之后）
+supply.origin_militia.text,团的日薪减半。只有 1人能升到 ★5，其余到 ★4 为止（之后靠锻炼成长）。并肩: 两侧都有同伴的佣兵，受到敌人攻击的伤害每一发 −2（在格挡・护甲之后）
 supply.origin_militia.flavor,薪水由村里的集会决定。很便宜。
 supply.origin_archers.name,弓兵队的箭羽章
 supply.origin_archers.text,雇用弓职系的费用减半。齐射: 1回合内使用 3张弓职系佣兵的卡牌，对敌人全员造成「弓职系佣兵 ★ 的合计 ×2」的伤害（1回合 1次）

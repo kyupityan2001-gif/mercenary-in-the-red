@@ -33,8 +33,8 @@ const ORIGINS:= {
 
 
 		"name": "origin.militia.name", "text": "origin.militia.text",
-		"party": ["peasant", "peasant", "watchman", "watchman", "hunter"], "gold": 10, "max_party": 5, "no_growth": true,
-		"rule": "origin.militia.rule", "wage_cut": 50, "tier_cap": 4,
+		"party": ["peasant", "watchman", "watchman", "hunter"], "gold": 10, "max_party": 6, "start_party": 4,
+		"rule": "origin.militia.rule", "wage_cut": 50, "tier_cap": 4, "tier_cap_spare": 1,
 
 		"shoulder": 2,
 	},
@@ -47,7 +47,7 @@ const ORIGINS:= {
 	},
 	"archers": {
 		"name": "origin.archers.name", "text": "origin.archers.text",
-		"party": ["ranger", "hunter", "hunter"], "gold": 30, "max_party": 5,
+		"party": ["peasant", "hunter", "hunter"], "gold": 30, "max_party": 5, "start_party": 3,
 		"rule": "origin.archers.rule", "bow_hire_percent": 50,
 
 		"volley_cards": 3, "volley_per_star": 2,
@@ -158,9 +158,9 @@ const ORIGINS:= {
 
 const START_BACKGROUNDS:= {
 	"survivors": ["farmer", "woodcutter", "hunter"],
-	"militia": ["farmer", "shepherd", "woodcutter", "farmer", "shepherd"],
+	"militia": ["farmer", "woodcutter", "farmer", "shepherd"],
 	"old_pair": ["deserter", "deserter"],
-	"archers": ["hunter", "hunter", "hunter"],
+	"archers": ["farmer", "hunter", "hunter"],
 	"lone_wolf": ["deserter"],
 	"thieves": ["convict", "performer", "convict"],
 	"miners": ["miner", "miner", "miner"],

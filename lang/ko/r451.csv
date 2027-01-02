@@ -93,10 +93,10 @@ egg.button.egg,용의 알
 egg.button.dragon,새끼 용
 egg.button.tip,"용의 알의 상태를 본다"
 egg.panel.title,용의 알
-egg.panel.warmth,온기: {n}／{max}(가득 차면 다음 야영에서 부화한다)
+egg.panel.warmth,온기: {n}／{max}(가득 차면 부화한다)
 egg.panel.wounds,상처: {n}／{max}
 egg.panel.note,"승리하면 온기 +5. 2번째 보스를 쓰러뜨리면 반드시 부화한다.\n★2인 동안 독을 3개 먹이면 독룡, 강철 3개면 강철룡, 그 외에는 화룡."
-egg.panel.note_quick,"승리하면 온기 +5. 중간 보스를 쓰러뜨리면 반드시 부화한다.\n★2인 동안 독을 {n}개 먹이면 독룡, 강철 {n}개면 강철룡, 그 외에는 화룡."
+egg.panel.note_quick,"승리하면 온기 +10. 중간 보스를 쓰러뜨리면 반드시 부화한다.\n★2인 동안 독을 {n}개 먹이면 독룡, 강철 {n}개면 강철룡, 그 외에는 화룡."
 egg.panel.warm,불을 피워 데운다(온기 ＋{n}·HP ＋{heal}. 야영마다 1회)
 egg.panel.stone,불의 돌을 사서 준다(골드 {gold}·온기 ＋{n})
 egg.panel.give,준다: {name}({kind})

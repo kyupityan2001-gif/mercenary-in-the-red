@@ -6,7 +6,7 @@ supply.origin_survivors.name,"焼け残りの名簿",Half-Burned Roster
 supply.origin_survivors.text,"団は 3人まで",Company of up to 3
 supply.origin_survivors.flavor,"村の名簿は半分燃えた。残った名前は三つ。",Half the village roster burned. Three names remained.
 supply.origin_militia.name,"自警団の腕章",Militia Armband
-supply.origin_militia.text,"団の日当が半分。★4 までしか昇進しない（そのあとは鍛錬で伸びる）。肩を並べる: 両隣に味方がいる傭兵は、敵の攻撃で受けるダメージが 1発ごとに −2（ブロック・装甲のあと）",Company Wages halved. Promotion only up to ★4 (Drill after that). Shoulder to Shoulder: A mercenary with allies on both sides takes −2 damage per hit from enemy attacks (after Block and Armor)
+supply.origin_militia.text,"団の日当が半分。★5 になれるのは 1人だけ。ほかは ★4 まで（そのあとは鍛錬で伸びる）。肩を並べる: 両隣に味方がいる傭兵は、敵の攻撃で受けるダメージが 1発ごとに −2（ブロック・装甲のあと）",Company Wages halved. Only one can reach ★5; the rest stop at ★4 (Drill after that). Shoulder to Shoulder: A mercenary with allies on both sides takes −2 damage per hit from enemy attacks (after Block and Armor)
 supply.origin_militia.flavor,"給金は村の寄り合いで決まる。安い。",Pay is set at the village meeting. It's low.
 supply.origin_archers.name,"弓兵隊の矢羽根章",Archer Company Fletching Badge
 supply.origin_archers.text,"弓の系統を雇う金が半額。一斉射撃: 1ターンに弓の系統の傭兵のカードを 3枚使うと、敵全員に「弓の系統の傭兵の ★ の合計 ×2」のダメージ（1ターンに 1回）","Hiring Bow Line mercenaries costs half. Volley: Play 3 Bow Line mercenaries' cards in one turn to deal ""total ★ of Bow Line mercenaries ×2"" damage to all enemies (once per turn)"

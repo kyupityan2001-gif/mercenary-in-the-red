@@ -93,10 +93,10 @@ egg.button.egg,"竜の卵",Dragon Egg
 egg.button.dragon,"子竜",Hatchling
 egg.button.tip,"竜の卵の様子を見る","Check on the dragon egg"
 egg.panel.title,"竜の卵",Dragon Egg
-egg.panel.warmth,"温もり: {n}／{max}（たまりきると、次の野営でかえる）","Warmth: {n}/{max} (when full, it hatches at the next camp)"
+egg.panel.warmth,"温もり: {n}／{max}（たまりきると、かえる）","Warmth: {n}/{max} (hatches when full)"
 egg.panel.wounds,"傷: {n}／{max}",Damage: {n}/{max}
 egg.panel.note,"勝つと温もり ＋5。2枚目のボスを倒すと、必ずかえる。\n★2のあいだに毒を 3つ食べさせると毒の竜、鋼を 3つで鋼の竜、ほかは炎の竜。","Win: Warmth +5. Beating the map 2 boss always hatches it.\nAt ★2, feed 3 poison for a Poison Dragon, 3 steel for a Steel Dragon; otherwise Fire."
-egg.panel.note_quick,"勝つと温もり ＋5。中ボスを倒すと、必ずかえる。\n★2のあいだに毒を {n}つ食べさせると毒の竜、鋼を {n}つで鋼の竜、ほかは炎の竜。","Win: Warmth +5. Beating the mid-boss always hatches it.\nAt ★2, feed {n} poison for a Poison Dragon, {n} steel for a Steel Dragon; otherwise Fire."
+egg.panel.note_quick,"勝つと温もり ＋10。中ボスを倒すと、必ずかえる。\n★2のあいだに毒を {n}つ食べさせると毒の竜、鋼を {n}つで鋼の竜、ほかは炎の竜。","Win: Warmth +10. Beating the mid-boss always hatches it.\nAt ★2, feed {n} poison for a Poison Dragon, {n} steel for a Steel Dragon; otherwise Fire."
 egg.panel.warm,"火を焚いて温める（温もり ＋{n}・HP ＋{heal}。野営ごとに 1回）","Build a fire to warm it (warmth +{n}, HP +{heal}. Once per camp)"
 egg.panel.stone,"火の石を買って与える（金 {gold}・温もり ＋{n}）","Buy a fire stone and give it (gold {gold}, warmth +{n})"
 egg.panel.give,"与える: {name}（{kind}）",Give: {name} ({kind})
@@ -116,7 +116,7 @@ egg.scene.fight,"戦う",Fight
 egg.scene.fight_tip,"ふつうの最後の戦い。子竜が母竜にとどめを刺すと、終わりの場面が変わる。","The usual final battle. If the hatchling deals the mother dragon the finishing blow, the ending scene changes."
 egg.scene.persuade,"説き伏せる（子竜が母竜の前に出る）",Persuade (the hatchling steps out before the mother)
 egg.scene.persuade_tip,"子竜が先頭に出る。母竜の HP を半分まで削ると、母竜が子竜を認めて去る（勝ちの扱い）。",The hatchling goes to the front. Bring the mother dragon down to half HP and she acknowledges the hatchling and leaves (counts as a win).
-egg.glossary.egg.text,"温もりがたまるとかえる（勝つ・野営で温める・火の石）。2枚目のボス（クイックは中ボス）を倒すと必ずかえる。荷の 1枠を取る。戦闘では団の後ろに立つ（HP 30）。HP 0 で割れ、その地図のあいだ攻撃 −2。温めると HP ＋10、町と休息地で全部戻る。動かない。売れない・捨てられない。","Hatches when warmth builds up (wins, warming at camp, fire stones). Always hatches when you defeat the 2nd map's boss (the mid-boss in Quick). Takes 1 cargo slot. In battle it stands behind the Company (HP 30). At 0 HP it cracks: attack −2 for the rest of that map. Warming gives HP +10; fully restored at towns and Rest Sites. Doesn't move. Can't sell or discard."
+egg.glossary.egg.text,"温もりがたまるとかえる（勝つ・野営などに着くと自動で温まる・火の石）。2枚目のボス（クイックは中ボス）を倒すと必ずかえる。荷の 1枠を取る。戦闘では団の後ろに立つ（HP 30）。HP 0 で割れ、その地図のあいだ攻撃 −2。温めると HP ＋10、町と休息地で全部戻る。動かない。売れない・捨てられない。","Hatches when warmth builds up (wins, warming at camp, fire stones). Always hatches when you defeat the 2nd map's boss (the mid-boss in Quick). Takes 1 cargo slot. In battle it stands behind the Company (HP 30). At 0 HP it cracks: attack −2 for the rest of that map. Warming gives HP +10; fully restored at towns and Rest Sites. Doesn't move. Can't sell or discard."
 egg.glossary.thief.text,"後ろへ回り込み、毎ターン卵に 6 のダメージを与える。卵を割ると逃げる。地図ごとに 2〜3回来る（クイックは 1回）。",Sneaks around to the rear and deals 6 damage to the egg every turn. Flees once the egg cracks. Comes 2–3 times per map (once in Quick).
 egg.glossary.dragon.text,"戦闘に勝つ（＋1。クイックは ＋3）か、野営で食べさせると育つ。3段で ★2 → ★4 → ★5（子竜 → 若竜 → 竜）。初めて食べた種類ごとに技が増える。段 2 で竜の咆哮、段 3 で空から襲うと奥義（炎 劫火・毒 腐れの吐息・鋼 鋼の竜鱗）を覚える。日当 0。昇進しない。\n性質（いつも働く）: 炎「竜の血」戦闘の始めに敵全員に脆弱 1／毒「毒の血」この竜を攻撃した敵に毒 2／鋼「鋼の鱗」装甲 ＋6・＋10・＋15（段 1・2・3）。","Grows by winning battles (+1, or +3 in Quick) or being fed at camp. 3 stages: ★2 → ★4 → ★5 (Hatchling → Young Dragon → Dragon). Each new kind it eats teaches a Technique. Stage 2 learns Dragon's Roar, stage 3 learns Sky Dive and an ultimate (Fire: Inferno, Poison: Rotting Breath, Steel: Steel Dragonscale). Wage 0. Never promoted.\nNature (always active): Fire ""Dragon's Blood"" Vulnerable 1 to all enemies at the start of battle / Poison ""Venom Blood"" Poison 2 to enemies that attack this dragon / Steel ""Steel Scales"" Armor +6, +1, or +3 in Quick0, +1, or +3 in Quick5 (stages 1, 2, 3)."
 enemy.egg_thief.name,"卵狙い",Egg Thief

@@ -294,6 +294,9 @@ func _ready() -> void:
 		Run.provisions = Provisions.roll(Battle.party)
 
 
+	# 竜の卵は、野営・町・休息地に着くたびに自動で温まる（1か所につき1回）
+	DragonEgg.warm(_egg_stay())
+
 	var endless_rest_lines:= Endless.take_rest(Battle.party) if Endless.active() else PackedStringArray()
 	var lent_back:= Quests.return_lent()
 	if not lent_back.is_empty():
@@ -717,14 +720,9 @@ func _open_egg_panel() -> void:
 	if lean != "":
 		_egg_line(box, lean, 16, tint)
 	_egg_line(box, L.t("egg.panel.note_quick" if Run.quick else "egg.panel.note", { "n": DragonEgg.kind_need() }), 13, Color(0.75, 0.72, 0.66))
-	var stay:= _egg_stay()
-	var warm_button:= _make_action(L.t("egg.panel.warm", { "n": DragonEgg.CAMP_WARMTH, "heal": DragonEgg.WARM_HEAL }), func():
-		DragonEgg.warm(stay)
-		_open_egg_panel(), DragonEgg.can_warm(stay))
-	warm_button.name = "EggWarm"
-	box.add_child(warm_button)
+	_egg_line(box, L.t("egg.panel.auto_warm", { "n": DragonEgg.camp_warmth(), "heal": DragonEgg.WARM_HEAL }), 16, DragonEgg.EGG_COLOR)
 	if merchant_here():
-		var stone:= _make_action(L.t("egg.panel.stone", { "gold": DragonEgg.STONE_PRICE, "n": DragonEgg.STONE_WARMTH }), func():
+		var stone:= _make_action(L.t("egg.panel.stone", { "gold": DragonEgg.STONE_PRICE, "n": DragonEgg.stone_warmth() }), func():
 			DragonEgg.buy_stone()
 			_refresh()
 			_open_egg_panel(), Run.gold >= DragonEgg.STONE_PRICE)
@@ -5152,7 +5150,7 @@ func _fill_provisions() -> void:
 
 			var drop_line: String = L.t(drop["text"])
 			if offer["drop"] == Supplies.WRIT:
-				drop_line = L.t("camp.provisions.writ_line") + ("\n" + Supplies.writ_offer_line() if Supplies.writ_offer_line() != "" else "")
+				drop_line = Supplies.fix_cap(L.t("camp.provisions.writ_line")) + ("\n" + Supplies.writ_offer_line() if Supplies.writ_offer_line() != "" else "")
 			var drop_text:= UI.make_label(drop_line, 14)
 			drop_text.add_theme_color_override("font_color", REWARD_COLOR)
 			drop_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

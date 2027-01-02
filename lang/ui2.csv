@@ -96,7 +96,8 @@ ui2.origin.close,閉じる,Close
 ui2.origin.locked,？？？,???
 ui2.origin.count,{n} / {all},{n} / {all}
 ui2.origin.member_line,{line}・★{tier}・HP {hp},{line}・★{tier}・HP {hp}
-ui2.origin.member_merit,★{tier}・戦功 {n},★{tier}・Merit {n}
+ui2.origin.member_star,★{tier},★{tier}
+ui2.origin.member_star_tip,最初の野営で、昇進先を選ぶ,Choose their promotion at the first camp
 ui2.origin.member_short,★{tier}・HP {hp},★{tier}・HP {hp}
 ui2.origin.choose,押して選ぶ,Tap to choose
 ui2.origin.lottery,くじで決まる,Decided by lot

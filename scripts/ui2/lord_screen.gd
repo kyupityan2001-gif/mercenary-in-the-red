@@ -379,7 +379,7 @@ func _spoil_text(tag: Panel, offer: Dictionary, width: float) -> void:
 	line.draw.connect(func(): line.draw_line(Vector2(0, 0), Vector2(width - 80, 0), Color(INK_DIM, 0.6), 1.0))
 	var text: String = Supplies.text_of(id)
 	if id == Supplies.WRIT:
-		text = L.t("camp.provisions.writ_line") + ("\n" + Supplies.writ_offer_line() if Supplies.writ_offer_line() != "" else "")
+		text = Supplies.fix_cap(L.t("camp.provisions.writ_line")) + ("\n" + Supplies.writ_offer_line() if Supplies.writ_offer_line() != "" else "")
 	var column:= _column(tag, 42, width)
 	var rows:= text.split("\n")
 	for k in mini(rows.size(), 2):

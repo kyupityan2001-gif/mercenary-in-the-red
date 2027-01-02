@@ -1114,7 +1114,7 @@ func _refresh_icons() -> void:
 	origin_icons.add_child(numbers)
 	var front: int = Origins.front_party(origin)
 	numbers.add_child(Icons.number("gold", L.t("setup.start_gold"), str(int(chosen["gold"]) / 2 if difficulty >= 9 else chosen["gold"]), "", 24, 20, GOLD_COLOR))
-	numbers.add_child(Icons.number("party", L.t("setup.party_cap"), str(front) if front == chosen["max_party"] else "%d → %d" % [front, mini(front + 2, Run.MAX_PARTY)],
+	numbers.add_child(Icons.number("party", L.t("setup.party_cap"), str(front) if front == chosen["max_party"] else "%d → %d" % [front, mini(front + 2, Origins.party_cap(origin))],
 		"" if front == chosen["max_party"] else L.t("setup.party_grows"), 24, 20))
 	var team:= HBoxContainer.new()
 	team.add_theme_constant_override("separation", 6)

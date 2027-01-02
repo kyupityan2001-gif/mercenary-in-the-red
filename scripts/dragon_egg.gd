@@ -219,7 +219,7 @@ static func add_warmth(amount: int, feed: String = "") -> void:
 
 
 static func after_win(party: Array = Battle.party) -> Array:
-	add_warmth(WIN_WARMTH)
+	add_warmth(win_warmth())
 	var merc:= dragon(party)
 	if merc == null or not active():
 		return []
@@ -242,7 +242,7 @@ static func warm(stay: String) -> void:
 	if not can_warm(stay):
 		return
 	Run.egg["warmed_at"] = stay
-	add_warmth(CAMP_WARMTH, "fire")
+	add_warmth(camp_warmth(), "fire")
 
 	heal_egg(WARM_HEAL)
 
@@ -253,7 +253,7 @@ static func buy_stone() -> bool:
 		return false
 	Run.spend("other", STONE_PRICE)
 	if carrying():
-		add_warmth(STONE_WARMTH, "fire")
+		add_warmth(stone_warmth(), "fire")
 	else:
 		feed_dragon("fire")
 	return true
@@ -265,6 +265,8 @@ static func buy_stone() -> bool:
 const KIND_NEED:= 3
 # クイックモードは戦闘が少ないので、早く育ち、卵狙いも少ない
 const QUICK_KIND_NEED:= 2
+# クイックは戦闘が少ない（1枚目で 2〜4回）ので、温もりは 2倍。中ボスの前にかえる
+const QUICK_WARMTH_TIMES:= 2
 const QUICK_WIN_FOOD:= 3
 const QUICK_FEED_TIMES:= 2
 const QUICK_THIEVES:= 1
@@ -272,6 +274,18 @@ const QUICK_THIEVES:= 1
 
 static func kind_need() -> int:
 	return QUICK_KIND_NEED if Run.quick else KIND_NEED
+
+
+static func win_warmth() -> int:
+	return WIN_WARMTH * (QUICK_WARMTH_TIMES if Run.quick else 1)
+
+
+static func camp_warmth() -> int:
+	return CAMP_WARMTH * (QUICK_WARMTH_TIMES if Run.quick else 1)
+
+
+static func stone_warmth() -> int:
+	return STONE_WARMTH * (QUICK_WARMTH_TIMES if Run.quick else 1)
 
 
 static func win_food() -> int:
