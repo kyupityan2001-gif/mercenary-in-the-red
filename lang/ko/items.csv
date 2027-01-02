@@ -930,7 +930,7 @@ consumable.place.dojo,마을 수련장
 consumable.place.recruit,야영의 고용 패
 consumable.place.promote,승진 화면
 consumable.cs_patron_tip.name,유지에게 주는 촌지
-consumable.cs_patron_tip.text,마을 주점의 면면을 1번 교체한다(이름난 용병은 남는다)
+consumable.cs_patron_tip.text,마을 주점의 면면을 1번 전부 교체한다(이름난 용병도)
 consumable.cs_patron_tip.flavor,작은 주머니에 은화 몇 닢. 주점 유지에게 쥐여 주면 안쪽 손님에게 말을 걸어 준다.
 consumable.cs_peddler_tally.name,행상의 부절
 consumable.cs_peddler_tally.text,마을 가게의 물건과 교역 시세를 1번 교체한다(할인 상품도 다시 고른다. 허가장과 잡동사니는 남는다)

@@ -418,6 +418,14 @@ static func tech_level(n: int = -1) -> int:
 
 
 
+# 得る魂の数。クイックは戦闘が少ないので、3倍の速さでたまる
+const QUICK_SOUL_TIMES:= 3
+
+static func soul_gain(n: int) -> int:
+	return n * QUICK_SOUL_TIMES if Run.quick and n > 0 else n
+
+
+
 static func add_souls(n: int, party: Array = Battle.party) -> Array:
 	var before:= soul_tier()
 	Run.souls = maxi(Run.souls + n, 0)

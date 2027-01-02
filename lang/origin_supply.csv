@@ -37,6 +37,7 @@ supply.origin_deserters.text,軍律: 並び替えのエナジーが 1ターン�
 supply.origin_deserters.flavor,"胸から剥がしても、縫い跡は消えない。","Tear it off your chest, and the stitch marks still remain."
 supply.origin_dead_band.name,"死霊術の頭蓋",Necromancer's Skull
 supply.origin_dead_band.text,ネクロマンサーが倒れたら挑戦は終わる。勝つと、倒した人間の敵を骸骨の傭兵として起こせる（★5まで、1戦闘に 1〜3体）。骸骨は日当 0・HP が戻らない・育たない。生きた傭兵を雇う金は 2倍。戦闘で誰かが倒れるたびに魂がたまり、ネクロマンサーが強くなる。,"If the Necromancer falls, the run ends. After a win, raise defeated human enemies as Skeleton mercenaries (up to ★5, 1–3 per battle). Skeletons have 0 wages, don't recover HP, don't grow. Hiring the living costs double. Each fall in battle gathers souls and strengthens the Necromancer."
+supply.origin_dead_band.quick,"クイックでは、得る魂が {n}倍（カードなどに書いてある魂の数も {n}倍で入る）。"," In Quick Mode you gain ×{n} Souls (any Soul gain written on cards is also ×{n})."
 supply.origin_dead_band.flavor,"目の奥の火が消えたら、皆ただの骨に戻る。","When the fire behind their eyes goes out, they're all just bones again."
 supply.origin_debtors.name,"借用書の束",Bundle of IOUs
 supply.origin_debtors.text,"借りている額 300 から始まる。地図 1枚の終わりごとに返済（100・150・200）。払えないと取り立ての戦闘になり、勝っても、いちばん★の高い傭兵を連れて行かれる","Start owing 300. Repay at the end of each map (100, 150, 200). Can't pay and it's a collection battle; even if you win, they take your highest-★ mercenary"

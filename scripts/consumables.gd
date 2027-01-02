@@ -409,24 +409,26 @@ static func reroll(place: String, node: Dictionary) -> void:
 
 
 
+# 酒場の顔ぶれを、名のある傭兵も含めて全部入れ替える。新しい顔ぶれにも、ふだんと同じ割合で別の名のある傭兵が来る
 static func reroll_tavern(node: Dictionary) -> void:
-	# 名のある傭兵は残す（もう雇った席は残さない）
-	var kept: Array = node.get("tavern", []).filter(func(slot): return slot["kind"] == Tavern.NOTABLE and not slot.get("gone", false))
-	var hint: bool = node.get("notable_hint", false)
-	node["notable_hint"] = false
-	var fresh: Array = Tavern.roll(node, Run.act)
-	node["notable_hint"] = hint
-	var slots: Array = kept.duplicate()
-	# 候補が1人だけの難しさで、その1人が名のある傭兵でも、必ず1人は新しい顔を出す
-	for slot in fresh:
-		if slots.size() >= maxi(fresh.size(), kept.size() + 1):
-			break
-		if slot["kind"] == Tavern.NOTABLE and kept.any(func(one): return one.get("id", "") == slot.get("id", "")):
-			continue
-		slots.append(slot)
-		if slot["kind"] == Tavern.FRIEND:
+	var before: Array = node.get("tavern", []).filter(func(slot): return slot["kind"] == Tavern.NOTABLE).map(func(slot): return slot.get("id", ""))
+	# ほかの町にいる名のある傭兵とも、かぶらせない
+	var taken: Array = before.duplicate()
+	for row in Run.map.get("rows", []):
+		for one in row:
+			if String(one.get("notable", "")) != "":
+				taken.append(one["notable"])
+	node["notable_skip"] = before
+	node["name_skip"] = node.get("tavern", []).map(func(slot): return slot.get("pack", {}).get("name", ""))
+	Tavern.stock(node, Run.act, taken)
+	node["tavern"] = Tavern.roll(node, Run.act)
+	node.erase("notable_skip")
+	node.erase("name_skip")
+	for slot in node["tavern"]:
+		if slot["kind"] == Tavern.NOTABLE:
+			Records.note_notable(slot["id"], "met")
+		elif slot["kind"] == Tavern.FRIEND:
 			Run.friends_seen.append(slot["key"])
-	node["tavern"] = slots
 
 
 

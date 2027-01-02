@@ -36,6 +36,7 @@ supply.origin_deserters.text,군율: 위치 변경 에너지가 1턴에 1번 0. 
 supply.origin_deserters.flavor,가슴에서 떼어 내도 바느질 자국은 사라지지 않는다.
 supply.origin_dead_band.name,사령술의 두개골
 supply.origin_dead_band.text,"네크로맨서가 쓰러지면 도전은 끝난다. 이기면 쓰러뜨린 인간 적을 해골 용병으로 일으킬 수 있다(★5까지, 1전투에 1~3체). 해골은 일당 0·HP가 회복되지 않음·성장하지 않음. 산 용병을 고용하는 돈은 2배. 전투에서 누군가 쓰러질 때마다 영혼이 쌓여 네크로맨서가 강해진다."
+supply.origin_dead_band.quick," 퀵 모드에서는 얻는 영혼이 {n}배(카드 등에 적힌 영혼 수도 {n}배로 들어온다)."
 supply.origin_dead_band.flavor,눈 속의 불이 꺼지면 모두 그냥 뼈로 돌아간다.
 supply.origin_debtors.name,차용증 다발
 supply.origin_debtors.text,"빚 300에서 시작한다. 지도 1장이 끝날 때마다 상환(100·150·200). 못 갚으면 빚 독촉 전투가 되고, 이겨도 ★가 가장 높은 용병을 데려간다"

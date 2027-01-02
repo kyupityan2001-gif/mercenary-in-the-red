@@ -76,7 +76,7 @@ static func _notable_pool(node: Dictionary, act: int) -> Array:
 		pool.append(node["notable"])
 
 	for id in Notables.candidates(act, true):
-		if Notables.NOTABLES[id].get("needs", "") == "debt" and id not in pool:
+		if Notables.NOTABLES[id].get("needs", "") == "debt" and id not in pool and id not in node.get("notable_skip", []):
 			pool.append(id)
 	return pool
 
@@ -116,6 +116,7 @@ static func enter(node: Dictionary, act: int = Run.act) -> void:
 static func roll(node: Dictionary, act: int) -> Array:
 	var slots:= []
 	var taken: Array = Battle.party.map(func(merc): return merc.display_name)
+	taken.append_array(node.get("name_skip", []))
 	var notable_pool:= _notable_pool(node, act)
 
 	var only: String = Origins.ORIGINS.get(Run.origin, {}).get("notable_only", "")
@@ -177,6 +178,10 @@ static func roll(node: Dictionary, act: int) -> Array:
 		slots = slots.filter(func(slot): return not slot.is_empty() and slot["kind"] == NOTABLE)
 		friend_at = -1
 		var more: Array = Notables.candidates(act, true).filter(func(id): return not slots.any(func(slot): return slot["id"] == id))
+		# 入れ替えのときは、さっきまでいた者を外す（外すと足りないときは、外さない）
+		var fresh: Array = more.filter(func(id): return id not in node.get("notable_skip", []))
+		if slots.size() + fresh.size() >= slot_count:
+			more = fresh
 		while slots.size() < slot_count and not more.is_empty():
 			var more_id:= Notables.pick(more)
 			more.erase(more_id)

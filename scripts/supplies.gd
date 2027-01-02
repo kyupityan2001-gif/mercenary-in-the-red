@@ -616,6 +616,9 @@ static func text_of(id: String) -> String:
 	var text: String = L.t(SUPPLIES[id]["text"], { "wins": chest_wins_needed() } if id == "locked_chest" else {})
 	if SUPPLIES[id].get("party", 0) > 0 and Origins.party_cap(Run.origin) != Run.MAX_PARTY:
 		text = text.replace(L.t("supply.party_cap", { "n": Run.MAX_PARTY }), L.t("supply.party_cap", { "n": Origins.party_cap(Run.origin) }))
+	# クイックでは魂がたまるのが早い（DeadBand.soul_gain）
+	if id == "origin_dead_band" and Run.quick:
+		text += L.t("supply.origin_dead_band.quick", { "n": DeadBand.QUICK_SOUL_TIMES })
 	return text
 
 

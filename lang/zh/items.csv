@@ -930,7 +930,7 @@ consumable.place.dojo,城镇修炼场
 consumable.place.recruit,野营的雇用牌
 consumable.place.promote,晋升画面
 consumable.cs_patron_tip.name,给地头蛇的打点
-consumable.cs_patron_tip.text,更换 1次城镇酒馆的人选（知名佣兵保留）
+consumable.cs_patron_tip.text,更换 1次城镇酒馆的全部人选（包括知名佣兵）
 consumable.cs_patron_tip.flavor,小袋里装着几枚银币。塞给酒馆的地头蛇，他就会去招呼里面的客人。
 consumable.cs_peddler_tally.name,行商的符契
 consumable.cs_peddler_tally.text,更换 1次城镇商店的商品和交易行情（特价品也重新选。许可状和破烂保留）

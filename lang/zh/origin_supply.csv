@@ -36,6 +36,7 @@ supply.origin_deserters.text,军纪：每回合1次调整站位的能量为0。�
 supply.origin_deserters.flavor,即使从胸前撕下，缝线的痕迹也不会消失。
 supply.origin_dead_band.name,死灵术的头骨
 supply.origin_dead_band.text,死灵法师倒下则挑战结束。获胜后，可将击败的人类敌人唤起为骷髅佣兵（至★5，每场战斗1〜3只）。骷髅日薪为0・HP不恢复・不会成长。雇用活人佣兵的费用×2。每当战斗中有人倒下就会积累灵魂，死灵法师随之变强。
+supply.origin_dead_band.quick,快速模式下，获得的灵魂为{n}倍（卡牌等写明的灵魂数也按{n}倍获得）。
 supply.origin_dead_band.flavor,眼底的火一熄灭，大家都会变回普通的骨头。
 supply.origin_debtors.name,一捆借据
 supply.origin_debtors.text,从欠款 300 开始。每张地图结束时还款（100・150・200）。还不上就会发生讨债的战斗，即使获胜，★最高的佣兵也会被带走

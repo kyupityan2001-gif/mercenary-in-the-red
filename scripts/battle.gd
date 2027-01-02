@@ -7401,7 +7401,7 @@ func _card_kill_effects(card: CardData, user: Merc, enemy: Enemy, instance: Card
 		_necro_gain_470(card.necro_num)
 
 	if not echoing and DeadBand.is_necromancer(user) and DeadBand.necro_perk(DeadBand.PERK_SOUL_HUNGER, mercs) and _once_perk(user, DeadBand.PERK_SOUL_HUNGER):
-		_log(L.t("r4877.log.hunger", { "n": DeadBand.HUNGER_SOULS }))
+		_log(L.t("r4877.log.hunger", { "n": DeadBand.soul_gain(DeadBand.HUNGER_SOULS) }))
 		_necro_gain_470(DeadBand.HUNGER_SOULS)
 	energy += card.kill_energy
 	if user.perk_stat("kill_energy") > 0 and _once_perk(user, "kill_energy"):
@@ -29763,6 +29763,7 @@ func _necro_turn_470() -> void:
 func _necro_gain_470(n: int) -> void:
 	if n == 0 or not DeadBand.active(mercs):
 		return
+	n = DeadBand.soul_gain(n)
 	var change: Array = DeadBand.add_souls(n, mercs)
 	var necro:= DeadBand.necromancer(mercs)
 	if n > 0:
@@ -30078,7 +30079,7 @@ func _necro_after_win_470() -> PackedStringArray:
 		lines.append(L.t("dead470.log.mark_raise", { "n": necro_marked_kills }))
 	var necro:= DeadBand.necromancer(mercs)
 	if necro != null and not necro.is_dead() and necro.technique == "necro_soul_eater" and necro.tier >= Techniques.FIRST_TIER:
-		var n: int = DeadBand.EATER_SOULS[DeadBand.tech_level()]
+		var n: int = DeadBand.soul_gain(DeadBand.EATER_SOULS[DeadBand.tech_level()])
 		var change: Array = DeadBand.add_souls(n, mercs)
 		lines.append(L.t("dead470.log.eater", { "n": n }))
 		var line:= DeadBand.change_line(change)
@@ -30585,8 +30586,8 @@ func _necro_pending_4875() -> void:
 		for enemy in _living_enemies():
 			_work_hit(necro, enemy, damage)
 			_bone_rain(enemy)
-		_log(L.t("r4875.log.altar", { "n": damage, "souls": DeadBand.ALTAR_SOULS }), "", true)
-		message_label.text = L.t("r4875.log.altar", { "n": damage, "souls": DeadBand.ALTAR_SOULS })
+		_log(L.t("r4875.log.altar", { "n": damage, "souls": DeadBand.soul_gain(DeadBand.ALTAR_SOULS) }), "", true)
+		message_label.text = L.t("r4875.log.altar", { "n": damage, "souls": DeadBand.soul_gain(DeadBand.ALTAR_SOULS) })
 		_necro_gain_470(DeadBand.ALTAR_SOULS)
 		if is_inside_tree() and altar_side != null:
 			_refresh_altar()
@@ -30752,7 +30753,7 @@ func _refresh_altar(under: float = -1.0) -> void:
 	spacer.custom_minimum_size.y = maxf(under - 2, 0.0)
 	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(spacer)
-	var text:= "%s\n%s" % [L.t("r4875.altar.name"), L.t("r4875.altar.rule", { "need": DeadBand.ALTAR_NEED, "n": DeadBand.altar_damage(mercs), "souls": DeadBand.ALTAR_SOULS })]
+	var text:= "%s\n%s" % [L.t("r4875.altar.name"), L.t("r4875.altar.rule", { "need": DeadBand.ALTAR_NEED, "n": DeadBand.altar_damage(mercs), "souls": DeadBand.soul_gain(DeadBand.ALTAR_SOULS) })]
 	box.mouse_entered.connect(func(): _show_tooltip(picture, text))
 	box.mouse_exited.connect(_hide_tooltip)
 	altar_side.add_child(box)
