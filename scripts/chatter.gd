@@ -931,7 +931,7 @@ static func _place_mutter(box: Control, anchor) -> void:
 		at = (anchor as Control).get_global_rect().position
 		# 新しい画面では下の帯を隠しているので、左上の金に重なっていた。傭兵の欄のすぐ上に出す
 		if not (anchor as Control).is_visible_in_tree() or at.y < view.y / 2.0:
-			at = Vector2(40, view.y - 146.0)
+			at = Vector2(40, view.y - 151.0)
 	box.global_position = Vector2(clampf(at.x, 12.0, maxf(view.x - box.size.x - 4.0, 12.0)), clampf(at.y - box.size.y - 2.0, 0.0, view.y - box.size.y - 2.0))
 
 
@@ -939,7 +939,7 @@ static func _place_mutter(box: Control, anchor) -> void:
 static func _overlay_open(where: Control) -> bool:
 	for child in where.get_children():
 
-		if child is ColorRect and child.name != "RestBoard" and (child as ColorRect).visible and (child as ColorRect).mouse_filter == Control.MOUSE_FILTER_STOP and (child as ColorRect).size.x >= 1000.0:
+		if child is ColorRect and not (String(child.name) in ["RestBoard", "Background"]) and (child as ColorRect).visible and (child as ColorRect).mouse_filter == Control.MOUSE_FILTER_STOP and (child as ColorRect).size.x >= 1000.0:
 			return true
 	return false
 
