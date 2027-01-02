@@ -619,6 +619,8 @@ var hand_box: HBoxContainer
 var hand_heat_tween: Tween
 
 var hand_left: Control
+# 左端の列（エナジー・人数・山札）。手札の幅を決めるとき、実際の幅を測る
+var hand_strip: Control
 var hand_right: Control
 var end_turn_button: Button
 var tooltip_panel: PanelContainer
@@ -16859,6 +16861,7 @@ func _build_ui() -> void:
 
 	var strip:= VBoxContainer.new()
 	strip.name = "LeftStrip"
+	hand_strip = strip
 	strip.custom_minimum_size.x = LEFT_STRIP_WIDTH
 	strip.alignment = BoxContainer.ALIGNMENT_END
 	strip.add_theme_constant_override("separation", 6)
@@ -20025,15 +20028,18 @@ func _refresh_ui() -> void:
 
 
 
-	var hand_room: float = maxf(size.x - SCREEN_MARGIN * 2 - LEFT_STRIP_WIDTH - 8.0 - 16.0 - END_TURN_SIZE.x - 12.0, 400.0)
+	# 人数の札などで左の列が広がることがあるので、見込みでなく実際の幅を使う
+	# （はみ出すと、画面全体を縮める安全網が手札の枚数ごとに付いたり外れたりして、寄って引いて見える）
+	var strip_width: float = maxf(LEFT_STRIP_WIDTH, hand_strip.get_combined_minimum_size().x if hand_strip != null else 0.0)
+	var hand_room: float = maxf(size.x - SCREEN_MARGIN * 2 - strip_width - 8.0 - 16.0 - END_TURN_SIZE.x - 12.0, 400.0)
 
 
 	if hand_left != null and hand_right != null:
 		var sides: float = hand_left.get_combined_minimum_size().x + maxf(hand_right.get_combined_minimum_size().x, END_TURN_SIZE.x) + 8.0 * 2.0
-		hand_room = minf(hand_room, size.x - SCREEN_MARGIN * 2 - LEFT_STRIP_WIDTH - 8.0 - sides - 12.0)
+		hand_room = minf(hand_room, size.x - SCREEN_MARGIN * 2 - strip_width - 8.0 - sides - 12.0)
 	var gap: int = 10
 	if hand.size() > 1 and hand.size() * CARD_SIZE.x + (hand.size() - 1) * 10 > hand_room:
-		gap = int((hand_room - hand.size() * CARD_SIZE.x) / (hand.size() - 1))
+		gap = floori((hand_room - hand.size() * CARD_SIZE.x) / (hand.size() - 1))
 	hand_box.add_theme_constant_override("separation", gap)
 	var hovered_kept:= -1
 	for i in hand.size():
