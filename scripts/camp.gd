@@ -2777,7 +2777,7 @@ func _mend_party_line() -> Control:
 	flow.alignment = FlowContainer.ALIGNMENT_CENTER
 	flow.add_theme_constant_override("h_separation", 20)
 	for merc in Battle.party:
-		var label:= UI.make_label("%s（%s）" % [MercTypes.shown_name(merc.display_name), Paths.path_name(merc.effective_path()) if Paths.PATHS.has(merc.effective_path()) else merc.job_name], 15)
+		var label:= UI.make_label(("%s（%s）" if L.lang in ["ja", "zh"] else "%s (%s)") % [MercTypes.shown_name(merc.display_name), Paths.path_name(merc.effective_path()) if Paths.PATHS.has(merc.effective_path()) else merc.job_name], 15)
 		label.add_theme_color_override("font_color", Color(0.85, 0.82, 0.72))
 		flow.add_child(label)
 	return flow

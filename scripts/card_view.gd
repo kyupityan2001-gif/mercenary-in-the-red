@@ -861,6 +861,12 @@ static func fit_body(button: Control, shown: float) -> bool:
 			part.offset_right = - covered
 		elif part is Control:
 			part.position.x = (band.size.x - covered - part.size.x) / 2.0
+	# 右上の丸い印（相方の武器など）も、隣のカードに隠れない所へ寄せる
+	var origin_mark: Control = button.get_node_or_null("OriginMark")
+	if origin_mark != null:
+		if not origin_mark.has_meta("home_x"):
+			origin_mark.set_meta("home_x", origin_mark.position.x)
+		origin_mark.position.x = float(origin_mark.get_meta("home_x")) - covered
 	# 行が増えた分だけ、名前の帯を上げて絵を低くする（前に上げた分は戻してから）
 	var moved: float = more - float(body.get_meta("raised", 0.0))
 	if moved != 0.0:

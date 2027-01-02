@@ -1352,7 +1352,12 @@ func _build_depart(view: Vector2) -> void:
 	money.mouse_filter = Control.MOUSE_FILTER_PASS
 	money.tooltip_text = L.t("camp.band.depart_cost_tip", { "wage": Run.wages_due(), "repair": repair_cost() })
 	depart.add_child(money)
-	money.position = Vector2(170, 22)
+	# 「出発」の字が長い言葉でも、額と重ならないようにする
+	var word_w: float = depart.get_theme_font("font").get_string_size(depart.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x
+	while word_w > 158.0 and depart.get_theme_font_size("font_size") > 20:
+		depart.add_theme_font_size_override("font_size", depart.get_theme_font_size("font_size") - 1)
+		word_w = depart.get_theme_font("font").get_string_size(depart.text, HORIZONTAL_ALIGNMENT_LEFT, -1, depart.get_theme_font_size("font_size")).x
+	money.position = Vector2(maxf(170.0, word_w + 16.0), 22)
 
 
 static func repair_cost() -> int:
@@ -1724,6 +1729,20 @@ func _build_stash(view: Vector2) -> void:
 			sell.position = Vector2(16, 12)
 
 
+# 装備の1行：右へはみ出す文は、収まるまで字を小さくする（絵の印は字1つ半ぶんと数える）
+static func _fit_gear_line(effect: RichTextLabel, scale_by: float) -> void:
+	var font:= effect.get_theme_font("normal_font")
+	var plain: String = RegEx.create_from_string("\\[img[^\\]]*\\][^\\[]*\\[/img\\]").sub(effect.text, "　", true)
+	plain = RegEx.create_from_string("\\[/?(color|b|i|font_size)[^\\]]*\\]").sub(plain, "", true).replace("[lb]", "[").replace("[rb]", "]")
+	var size_now: int = mini(UI.fs(effect.get_theme_font_size("normal_font_size")), 16)
+	var started:= size_now
+	effect.set_meta(UI.SMALL_OK, "1行に収める説明")
+	while size_now > 9 and font.get_string_size(plain, HORIZONTAL_ALIGNMENT_LEFT, -1, roundi(size_now * scale_by)).x + 8.0 > effect.size.x:
+		size_now -= 1
+	effect.add_theme_font_size_override("normal_font_size", size_now)
+	effect.position.y += (started - size_now) * 0.7
+
+
 func _stash_bar(id: String, count: int, cell: Vector2) -> Control:
 	var bar:= Control.new()
 	bar.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -1760,8 +1779,10 @@ func _stash_bar(id: String, count: int, cell: Vector2) -> Control:
 	var tag:= OptionsScreen._text(tag_text, 14, Color(0.95, 0.84, 0.6))
 	bar.add_child(tag)
 	tag.position = Vector2(232, 8)
+	# 札が長い言葉（[Engineer] など）では、効果の文の始まりを右へずらす
+	var effect_x: float = maxf(300.0, 232.0 + tag.get_theme_font("font").get_string_size(tag_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 10.0)
 	var effect_text:= _gear_effect_text(id, tag_text)
-	var right_w:= 190.0 if nobody else 0.0
+	var right_w: float = tag.get_theme_font("font").get_string_size(L.t("camp.shop.nobody_short"), HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 20.0 if nobody else 0.0
 	# 強さはアイコン＋数字（剣＝ダメージ、盾＝ブロック、鎧＝装甲）
 	var effect:= RichTextLabel.new()
 	effect.bbcode_enabled = true
@@ -1775,8 +1796,10 @@ func _stash_bar(id: String, count: int, cell: Vector2) -> Control:
 	effect.tooltip_text = Equipment.describe(id)
 	effect.mouse_filter = Control.MOUSE_FILTER_PASS
 	bar.add_child(effect)
-	effect.position = Vector2(300, 6)
-	effect.size = Vector2(cell.x - 308 - right_w, 24)
+	effect.position = Vector2(effect_x, 6)
+	effect.size = Vector2(cell.x - effect_x - 8 - right_w, 24)
+	# 設定の「文字の大きさ」の倍率は、あとから掛かる
+	_fit_gear_line(effect, load("res://scripts/text_scale.gd").factor_of(self))
 	if nobody:
 		var power:= OptionsScreen._text(L.t("camp.shop.nobody_short"), 14, Color(1.0, 0.45, 0.38))
 		power.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT

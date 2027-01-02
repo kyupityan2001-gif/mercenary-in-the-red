@@ -926,9 +926,12 @@ static func _fill_glyph_panel(where: Control, key: String) -> void:
 
 static func _place_mutter(box: Control, anchor) -> void:
 	var at:= Vector2(12, 640)
+	var view: Vector2 = box.get_viewport_rect().size if box.is_inside_tree() else Vector2(1280, 720)
 	if anchor != null and is_instance_valid(anchor) and (anchor as Control).get_global_rect().size.y > 1.0:
 		at = (anchor as Control).get_global_rect().position
-	var view: Vector2 = box.get_viewport_rect().size if box.is_inside_tree() else Vector2(1280, 720)
+		# 新しい画面では下の帯を隠しているので、左上の金に重なっていた。傭兵の欄のすぐ上に出す
+		if not (anchor as Control).is_visible_in_tree() or at.y < view.y / 2.0:
+			at = Vector2(40, view.y - 146.0)
 	box.global_position = Vector2(clampf(at.x, 12.0, maxf(view.x - box.size.x - 4.0, 12.0)), clampf(at.y - box.size.y - 2.0, 0.0, view.y - box.size.y - 2.0))
 
 
@@ -939,6 +942,12 @@ static func _overlay_open(where: Control) -> bool:
 		if child is ColorRect and child.name != "RestBoard" and (child as ColorRect).visible and (child as ColorRect).mouse_filter == Control.MOUSE_FILTER_STOP and (child as ColorRect).size.x >= 1000.0:
 			return true
 	return false
+
+
+# 野営の画面では、団の並びを出しているときだけ（装備・仕込みの一覧に重なるため）
+static func _camp_on_party(host: Control) -> bool:
+	var view = host.get("party_view")
+	return view == null or not is_instance_valid(view) or not (view as Control).is_visible_in_tree() or String(view.mode) == "party"
 
 
 static func camp_mutter(where: Control, anchor: Control, party: Array) -> String:
@@ -1005,7 +1014,7 @@ static func camp_mutter(where: Control, anchor: Control, party: Array) -> String
 		var shown: Control = box_ref.get_ref()
 		var host: Control = where_ref.get_ref()
 		if shown != null and host != null:
-			shown.visible = not _overlay_open(host)
+			shown.visible = not _overlay_open(host) and _camp_on_party(host)
 	tree.process_frame.connect(hide_under)
 	box.tree_exiting.connect(func():
 		if tree.process_frame.is_connected(hide_under):

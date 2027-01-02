@@ -19,7 +19,7 @@ ui.options.row.master,"全体",Master
 ui.options.row.sfx,"効果音",Effects
 ui.options.row.music,"音楽",Music
 ui.options.row.hit_sound,"攻撃の音",Hit Sounds
-ui.options.row.unfocused,"裏にいる時の音",Sound in Background
+ui.options.row.unfocused,"裏でも音を鳴らす",Sound in Background
 ui.options.row.scale,"大きさ",Scale
 ui.options.row.fullscreen,"全画面",Fullscreen
 ui.options.row.shake,"揺れ",Shake

@@ -2426,6 +2426,7 @@ func _round_node(button: Button, node: Dictionary) -> void:
 
 # 今選べる行き先の印は、ゆっくり少しだけ大きくなったり戻ったりをくり返す
 const PULSE_SIZE:= 1.09
+const PULSE_LOOPS:= 4
 const PULSE_TIME:= 0.75
 
 func _pulse(round: Control, on: bool) -> void:
@@ -2439,7 +2440,8 @@ func _pulse(round: Control, on: bool) -> void:
 		round.scale = Vector2.ONE
 		return
 	round.pivot_offset = round.size / 2.0
-	var tween:= round.create_tween().set_loops()
+	# 数回だけ伸び縮みして止まる（ずっと動かすと、止まっている画面でも描き直しが続いて重くなる）
+	var tween:= round.create_tween().set_loops(PULSE_LOOPS)
 	tween.tween_property(round, "scale", Vector2.ONE * PULSE_SIZE, PULSE_TIME).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
 	tween.tween_property(round, "scale", Vector2.ONE, PULSE_TIME).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
 	round.set_meta("pulse", tween)

@@ -317,7 +317,7 @@ static func _fill_sound(box: VBoxContainer, host: Control, hover: AudioStreamPla
 	_space(box)
 	_choice_row(box, "ui.options.row.hit_sound", ["ui.options.sfx_recorded", "ui.options.sfx_synth"], 0 if Settings.sfx_recorded else 1,
 		func(i): Settings.sfx_recorded = i == 0, hover, "ui.options.sfx_source_tip")
-	_choice_row(box, "ui.options.row.unfocused", ["ui.options.word.show", "ui.options.word.hide"], 1 if Settings.mute_unfocused else 0,
+	_choice_row(box, "ui.options.row.unfocused", ["ui.options.word.do", "ui.options.word.dont"], 1 if Settings.mute_unfocused else 0,
 		func(i): Settings.mute_unfocused = i == 1, hover)
 	_more_link(box, "ui.options.sound_bench_link", func(): HitSounds.open_bench(host, hover), hover)
 

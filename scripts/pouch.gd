@@ -332,14 +332,32 @@ static func offer(host: Control, id: String, done: Callable = Callable()) -> boo
 		return false
 
 
-	var dialog:= AcceptDialog.new()
-	dialog.title = L.t("pouch.full.title")
-	dialog.get_ok_button().text = L.t("pouch.full.give_up")
-	dialog.min_size = Vector2i(760, 0)
+	# 灰色の窓ではなく、ほかの画面と同じ板で出す
+	var dialog:= ColorRect.new()
+	dialog.name = "PouchFull"
+	dialog.color = Color(0, 0, 0, 0.72)
+	dialog.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dialog.z_index = 90
+	UI.mark_modal(dialog)
+	var center:= CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dialog.add_child(center)
+	var panel:= PanelContainer.new()
+	var board:= StyleBoxFlat.new()
+	board.bg_color = Color(0.13, 0.11, 0.09)
+	board.border_color = Color(0.85, 0.66, 0.3)
+	board.set_border_width_all(2)
+	board.set_corner_radius_all(10)
+	board.set_content_margin_all(20)
+	panel.add_theme_stylebox_override("panel", board)
+	center.add_child(panel)
 	var box:= VBoxContainer.new()
-	box.add_theme_constant_override("separation", 10)
-	box.custom_minimum_size = Vector2(740, 0)
-	dialog.add_child(box)
+	box.add_theme_constant_override("separation", 12)
+	box.custom_minimum_size = Vector2(760, 0)
+	panel.add_child(box)
+	var title:= UI.make_label(L.t("pouch.full.title"), 24)
+	UI.use_title_font(title)
+	box.add_child(title)
 	var head:= UI.make_label(L.t("pouch.full.new_head"), 15)
 	head.add_theme_color_override("font_color", COLOR)
 	box.add_child(head)
@@ -385,6 +403,7 @@ static func offer(host: Control, id: String, done: Callable = Callable()) -> boo
 			use_button.tooltip_text = L.t("pouch.full.use_tip")
 			use_button.focus_mode = Control.FOCUS_NONE
 			use_button.add_theme_font_size_override("font_size", UI.fs(16))
+			OptionsScreen._box(use_button)
 			use_button.disabled = patient == null
 			use_button.pressed.connect(func():
 				if at < Run.pouch.size() and Run.pouch[at] == held:
@@ -397,16 +416,24 @@ static func offer(host: Control, id: String, done: Callable = Callable()) -> boo
 		swap_button.text = L.t("pouch.full.swap")
 		swap_button.focus_mode = Control.FOCUS_NONE
 		swap_button.add_theme_font_size_override("font_size", UI.fs(16))
+		OptionsScreen._box(swap_button)
 		swap_button.pressed.connect(func():
 			if at < Run.pouch.size():
 				Run.pouch[at] = id
 			finish.call(true))
 		inner.add_child(swap_button)
 		cards.add_child(card)
-	dialog.confirmed.connect(func(): finish.call(false))
-	dialog.canceled.connect(func(): finish.call(false))
+	var give_up:= Button.new()
+	give_up.name = "GiveUp"
+	give_up.text = L.t("pouch.full.give_up")
+	give_up.focus_mode = Control.FOCUS_NONE
+	give_up.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	give_up.custom_minimum_size = Vector2(200, 42)
+	give_up.add_theme_font_size_override("font_size", UI.fs(16))
+	OptionsScreen._box(give_up)
+	give_up.pressed.connect(func(): finish.call(false))
+	box.add_child(give_up)
 	host.add_child(dialog)
-	dialog.popup_centered()
 	return false
 
 

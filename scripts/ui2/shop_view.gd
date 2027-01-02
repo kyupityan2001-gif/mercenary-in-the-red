@@ -246,10 +246,12 @@ static func _list_row(entry: Dictionary, width: float, show: Callable) -> Contro
 	if text.begins_with("［") and text.find("］") > 0 and text.find("］") < 8:
 		text = text.substr(text.find("］") + 1).strip_edges()
 	var tag_prefix: String = String(entry.get("tag", "")).strip_edges()
-	if tag_prefix != "" and body.begins_with(tag_prefix):
-		body = body.substr(tag_prefix.length()).strip_edges()
-	if tag_prefix != "" and text.begins_with(tag_prefix):
-		text = text.substr(tag_prefix.length()).strip_edges()
+	# 英語などでは、文のほうの札が［］ではなく [] になっている
+	for prefix in [tag_prefix, tag_prefix.replace("［", "[").replace("］", "]")]:
+		if prefix != "" and body.begins_with(prefix):
+			body = body.substr(prefix.length()).strip_edges()
+		if prefix != "" and text.begins_with(prefix):
+			text = text.substr(prefix.length()).strip_edges()
 	if text != "" and body != "":
 		text += "　" + body
 	elif text == "":
