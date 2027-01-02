@@ -1771,7 +1771,7 @@ static func capture_kit(mercs: Array) -> Dictionary:
 				var card:= kit_card(entry)
 				if card == null:
 					continue
-				entry["hit"] = merc.card_damage(card) + merc.weapon_stat("damage") + merc.bonus_damage if card.damage > 0 else -1
+				entry["hit"] = merc.shown_hit(card) if card.damage > 0 else -1
 				entry["crown"] = merc.crown_card(card)
 				deck.append(entry)
 	return { "team": team, "deck": deck, "pouch": Run.pouch.duplicate(), "supplies": Run.supplies.duplicate(), "origin": Run.origin, "difficulty": Run.difficulty }

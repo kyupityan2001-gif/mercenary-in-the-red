@@ -6799,7 +6799,8 @@ func play_card(index: int, target: Enemy = null, ally: Merc = null) -> void:
 				receiver = ally
 
 			var receiver_met:= _cond_met(card, user, null, receiver)
-			_give_block(card, receiver, _block_amount(user, user.card_value(card, card.block), card, null, receiver, "block") + _ally_block_bonus(user, receiver))
+			var block_given: int = _block_amount(user, user.card_value(card, card.block), card, null, receiver, "block")
+			_give_block(card, receiver, block_given + _ally_block_bonus(user, receiver, block_given))
 			if card.cond in CardData.RECEIVER_CONDS and receiver_met:
 				for id in card.cond_receiver_statuses:
 					receiver.add_status(id, card.st("cond_receiver_statuses", id, user.card_tier()))
@@ -6892,7 +6893,8 @@ func play_card(index: int, target: Enemy = null, ally: Merc = null) -> void:
 			discard_after = instance
 	var living:= _living_mercs()
 	if card.block_front > 0 and not living.is_empty():
-		_give_block(card, living[0], _block_amount(user, user.card_value(card, card.block_front), card, null, living[0], "block_front") + _ally_block_bonus(user, living[0]))
+		var front_given: int = _block_amount(user, user.card_value(card, card.block_front), card, null, living[0], "block_front")
+		_give_block(card, living[0], front_given + _ally_block_bonus(user, living[0], front_given))
 		guarded.append(merc_views[living[0]])
 	if cond_hit and card.cond_block_front > 0 and not living.is_empty():
 		_give_block(card, living[0], _block_amount(user, user.card_value(card, card.cond_block_front), card, null, living[0], "cond_block_front"))
@@ -6909,9 +6911,10 @@ func play_card(index: int, target: Enemy = null, ally: Merc = null) -> void:
 
 	for merc in living:
 
-		_give_block(card, merc, _block_amount(user, user.card_value(card, card.block_all - card.fit_block_all) + card.fit_block_all, card, null, merc, "block_all"))
+		var all_given: int = _block_amount(user, user.card_value(card, card.block_all - card.fit_block_all) + card.fit_block_all, card, null, merc, "block_all")
+		_give_block(card, merc, all_given)
 		if card.block_all > 0:
-			merc.block += _ally_block_bonus(user, merc)
+			merc.block += _ally_block_bonus(user, merc, all_given)
 
 		var gets_statuses: bool = not card.wounded_only or is_wounded(merc)
 		for id in (card.allies_statuses if gets_statuses else {}):
@@ -8013,6 +8016,11 @@ func _user_cond(card: CardData, user: Merc) -> bool:
 
 		"any_moved":
 			return moved_enemies.any(func(one): return not one.is_dead())
+		# このターンに火薬樽が爆ぜた／前の敵の番かこのターンに罠がかかった
+		"keg_blew":
+			return remake5_keg_blew
+		"trap_sprung":
+			return remake5_trap_sprung
 
 		"advance_full":
 			return path_move_room(user, true) >= maxi(card.forward_steps, 1)
@@ -8083,6 +8091,7 @@ func _cond_met(card: CardData, user: Merc, target: Combatant = null, receiver: C
 			"stab_low": return enemy.hp * 10 <= enemy.max_hp * 3 or (enemy.hp * 2 <= enemy.max_hp and behind_on(user, enemy))
 
 			"trap_turn": return enemy in trap_turn_hit
+			"keg_hurt": return enemy in remake5_keg_hurt
 
 			"armored": return enemy.armor > 0
 		return false
@@ -8266,11 +8275,12 @@ func _swap_enemy_forward(enemy: Enemy) -> bool:
 
 
 
-func _ally_block_bonus(user: Merc, receiver: Merc) -> int:
+# given：渡すブロックの数（縁の下は、この数に割合を掛ける）
+func _ally_block_bonus(user: Merc, receiver: Merc, given: int) -> int:
 	if receiver == user:
 		return 0
 
-	var from_back: int = user.trait_stat("back_ally_block") if _living_mercs().find(user) > 0 else 0
+	var from_back: int = Traits.scaled_sum(user.traits, "back_ally_block", given) if _living_mercs().find(user) > 0 else 0
 	return user.perk_stat("ally_block") + from_back
 
 
@@ -10036,12 +10046,14 @@ func _perk(steps, merc: Merc, key: String, active: bool = true, note: String = "
 
 
 
-func _trait(steps, merc: Merc, key: String, active: bool = true, note: String = "") -> int:
-	var value:= merc.trait_stat(key)
-	if value == 0:
-		return 0
-	var ids: Array = merc.traits.filter(func(id): return Traits.TRAITS[id].has(key))
-	return _plus(steps, L.t("battle.calc.trait", { "join": L.t("battle.sep.dot").join(ids.map(func(id): return Traits.trait_name(id))) }), value, active, note, ids[0])
+# 素質：before（足し算が全部終わった数）に割合を掛けた数か、最低値の大きいほう。素質ごとに計算して足す
+func _trait(steps, merc: Merc, key: String, before: float, active: bool = true, note: String = "") -> int:
+	var total:= 0
+	for id in merc.traits:
+		var value:= Traits.scaled(id, key, before)
+		if value != 0:
+			total += _plus(steps, L.t("battle.calc.trait", { "join": Traits.trait_name(id) }), value, active, note, id)
+	return total
 
 
 
@@ -10060,7 +10072,7 @@ func _gear_label(who: Combatant, key: String = "") -> String:
 
 # 相手の団（ゴースト）の攻撃に、自分の団の傭兵なら付く上乗せ（_attack_damage の「attacker is Merc」の分）を、
 # 写しの傭兵（shadow）の特性・効果・装備と、ゴースト本人の状態（狙い・鼓舞・息）から足す
-func _ghost_merc_damage(enemy: Combatant, target: Combatant, card: CardData, steps = null) -> int:
+func _ghost_merc_damage(enemy: Combatant, target: Combatant, card: CardData, before: float, steps = null) -> int:
 	if ghost_deck == null or not enemy is Enemy:
 		return 0
 	var shadow: Merc = ghost_deck.shadows.get(enemy)
@@ -10068,7 +10080,6 @@ func _ghost_merc_damage(enemy: Combatant, target: Combatant, card: CardData, ste
 		return 0
 	var total:= 0
 	var from_traits: int = shadow.trait_stat("damage")
-	total += _trait(steps, shadow, "damage")
 	if enemy.bonus_damage == 0:
 		total += _plus(steps, L.t("battle.calc.trained_arm"), shadow.bonus_damage - from_traits)
 	total += _plus(steps, L.t("battle.calc.kin_orc"), Merc.kin_damage(shadow.kin))
@@ -10107,6 +10118,8 @@ func _ghost_merc_damage(enemy: Combatant, target: Combatant, card: CardData, ste
 		total += _plus(steps, Fittings.label_for(card, ["weighted_head"]), card.far_bonus,
 			target != null and _crew().find(target) >= 1, L.t("battle.calc.vs_behind_front"), "weighted_head")
 	total += _ghost_path_damage(enemy, shadow, target, card, steps)
+	# 怪力：自分の団と同じく、足し算が全部終わった数に掛ける
+	total += _trait(steps, shadow, "damage", before + total)
 	return total
 
 
@@ -10355,8 +10368,8 @@ func _attack_damage_core(attacker: Combatant, target: Combatant, base: int, vuln
 		amount += _plus(steps, L.t("battle.calc.lured"), target.lure_mark, target.lure_mark > 0)
 	if attacker is Merc:
 
+		# 怪力などの素質は、足し算が全部終わったあとで掛ける（下の _trait_damage）
 		var from_traits: int = attacker.trait_stat("damage")
-		amount += _trait(steps, attacker, "damage")
 		amount += _plus(steps, L.t("battle.calc.trained_arm"), attacker.bonus_damage - from_traits)
 
 		if base > 0:
@@ -10368,7 +10381,7 @@ func _attack_damage_core(attacker: Combatant, target: Combatant, base: int, vuln
 		amount += attacker.bonus_damage
 		# 相手の団（ゴースト）：自分の団と同じく、写しの傭兵の特性・効果・装備・状態の上乗せも入れる
 		if card != null and base > 0:
-			amount += _ghost_merc_damage(attacker, target, card, steps)
+			amount += _ghost_merc_damage(attacker, target, card, amount, steps)
 
 	if attacker is Enemy and attacker.traits.has("pack"):
 		var kinds: Array = [attacker.type_id] + attacker.traits.get("pack_with", [])
@@ -10462,13 +10475,7 @@ func _attack_damage_core(attacker: Combatant, target: Combatant, base: int, vuln
 		if card != null and base > 0 and target is Enemy and target in moved_enemies:
 			amount += _plus(steps, L.t("battle.calc.moved_hit"), MOVED_HIT_BONUS, current_hit <= 0, L.t("battle.calc.first_hit_only"))
 
-		if card == null and skill_card_now != null:
-			amount += _trait_number(attacker, skill_card_now, steps)
-
 		if card != null:
-			amount += _trait_number(attacker, card, steps)
-			amount += _trait(steps, attacker, "ranged_damage", _card_reach(card, attacker) >= Reach.RANGED, L.t("battle.calc.ranged_attack"))
-
 			if attacker.gear_stat("ranged_damage_cut") > 0:
 				amount += _plus(steps, _gear_label(attacker) + L.t("battle.calc.drawback"), -attacker.gear_stat("ranged_damage_cut"),
 					_card_reach(card, attacker) >= Reach.RANGED, L.t("battle.calc.ranged_attack"))
@@ -10500,8 +10507,6 @@ func _attack_damage_core(attacker: Combatant, target: Combatant, base: int, vuln
 			amount += _plus(steps, Fittings.label_for(card, ["rough_grit", "iron_core"]), card.fit_damage, true, "", card.fitting)
 		if card != null and card.not_front_bonus > 0:
 			amount += _plus(steps, card.shown_name(), card.not_front_bonus, attacker is Merc and not _living_mercs().is_empty() and _living_mercs()[0] != attacker, L.t("battle.calc.not_front"))
-		amount += _trait(steps, attacker, "low_target_damage", target != null and target.hp * 2 <= target.max_hp, L.t("battle.calc.vs_half"))
-		amount += _trait(steps, attacker, "full_target_damage", target != null and target.hp >= target.max_hp, L.t("battle.calc.vs_full"))
 
 	if attacker is Merc and Origins.stat(Run.origin, "swarm_damage", 0) > 0:
 		amount += _plus(steps, L.t("battle.calc.swarm"), Origins.stat(Run.origin, "swarm_damage", 0) * _living_mercs().size(), true, L.t("battle.calc.per_member"))
@@ -10522,7 +10527,7 @@ func _attack_damage_core(attacker: Combatant, target: Combatant, base: int, vuln
 			amount *= 1.2
 
 	if attacker is Merc:
-		amount += _trait(steps, attacker, "front_damage", not _living_mercs().is_empty() and _living_mercs()[0] == attacker, L.t("battle.calc.while_front"))
+		amount += _trait_damage(attacker, target, card, amount, steps)
 
 	# ダメージの上乗せを2倍で数える札（槍を投げる）：カードの数字より上の分を、もう1度足す
 	if card != null and card.bonus_twice and amount > base:
@@ -10767,23 +10772,41 @@ func _attack_damage_core(attacker: Combatant, target: Combatant, base: int, vuln
 
 
 
-func _trait_number(user: Merc, card: CardData, steps = null) -> int:
+# 攻撃に付く素質を、足し算が全部終わった数（before）からまとめて計算する。弱点や備品の「○倍」は、このあとに掛かる
+func _trait_damage(attacker: Merc, target: Combatant, card: CardData, before: float, steps = null) -> int:
+	if attacker.traits.is_empty():
+		return 0
+	var total:= _trait(steps, attacker, "damage", before)
+	var used: CardData = card if card != null else skill_card_now
+	if used != null:
+		total += _trait_number(attacker, used, before, steps)
+	if card != null:
+		total += _trait(steps, attacker, "ranged_damage", before, _card_reach(card, attacker) >= Reach.RANGED, L.t("battle.calc.ranged_attack"))
+	total += _trait(steps, attacker, "low_target_damage", before, target != null and target.hp * 2 <= target.max_hp, L.t("battle.calc.vs_half"))
+	total += _trait(steps, attacker, "full_target_damage", before, target != null and target.hp >= target.max_hp, L.t("battle.calc.vs_full"))
+	total += _trait(steps, attacker, "front_damage", before, not _living_mercs().is_empty() and _living_mercs()[0] == attacker, L.t("battle.calc.while_front"))
+	return total
+
+
+
+# ダメージとブロックの両方に付く素質
+func _trait_number(user: Merc, card: CardData, before: float, steps = null) -> int:
 	if user.traits.is_empty():
 		return 0
 	var state:= _play_state(user, card)
 	var living:= _living_mercs()
 	var total:= 0
-	total += _trait(steps, user, "first_turn_number", turn_number <= 1, L.t("battle.calc.first_turn"))
-	total += _trait(steps, user, "heavy_number", card.cost >= 2, L.t("battle.calc.cost2"))
-	total += _trait(steps, user, "opening_number", state["first"], L.t("battle.calc.first_card"))
-	total += _trait(steps, user, "closing_number", state["last"], L.t("battle.calc.last_energy"))
-	total += _trait(steps, user, "low_hp_number", user.hp * 2 <= user.max_hp, L.t("battle.calc.self_half"))
-	total += _trait(steps, user, "full_hp_number", user.hp >= user.max_hp, L.t("battle.calc.self_full"))
-	total += _trait(steps, user, "combo_number", state["previous"] != null and state["previous"] != user, L.t("battle.calc.combo_prev"))
+	total += _trait(steps, user, "first_turn_number", before, turn_number <= 1, L.t("battle.calc.first_turn"))
+	total += _trait(steps, user, "heavy_number", before, card.cost >= 2, L.t("battle.calc.cost2"))
+	total += _trait(steps, user, "opening_number", before, state["first"], L.t("battle.calc.first_card"))
+	total += _trait(steps, user, "closing_number", before, state["last"], L.t("battle.calc.last_energy"))
+	total += _trait(steps, user, "low_hp_number", before, user.hp * 2 <= user.max_hp, L.t("battle.calc.self_half"))
+	total += _trait(steps, user, "full_hp_number", before, user.hp >= user.max_hp, L.t("battle.calc.self_full"))
+	total += _trait(steps, user, "combo_number", before, state["previous"] != null and state["previous"] != user, L.t("battle.calc.combo_prev"))
 
-	total += _trait(steps, user, "alone_number", living.size() <= 1, L.t("battle.calc.alone"))
-	total += _trait(steps, user, "late_number", turn_number >= Traits.LATE_TURN, L.t("battle.calc.late_turn", { "LATE_TURN": Traits.LATE_TURN }))
-	total += _trait(steps, user, "front_number", not living.is_empty() and living[0] == user, L.t("battle.calc.while_front"))
+	total += _trait(steps, user, "again_number", before, state["previous"] != null and state["previous"] == user, L.t("battle.calc.self_prev"))
+	total += _trait(steps, user, "late_number", before, turn_number >= Traits.LATE_TURN, L.t("battle.calc.late_turn", { "LATE_TURN": Traits.LATE_TURN }))
+	total += _trait(steps, user, "front_number", before, not living.is_empty() and living[0] == user, L.t("battle.calc.while_front"))
 	return total
 
 
@@ -12726,9 +12749,6 @@ func _block_amount_core(who: Combatant, base: int, card: CardData = null, steps 
 	if steps != null:
 		steps.append({ "label": L.t("battle.calc.base"), "value": base, "active": true, "note": "", "icon": "", "base": true })
 
-	if who is Merc and card != null:
-		base = maxi(base + _trait_number(who, card, steps), 0)
-
 	var main_block: bool = who is Merc and card != null and (field == "" or field == _main_block_field(card))
 	if main_block and card.cond_block > 0:
 		base += _plus(steps, "%s%s" % [card.shown_name(), card.cond_name()], (who as Merc).card_value(card, card.cond_block),
@@ -12761,6 +12781,10 @@ func _block_amount_core(who: Combatant, base: int, card: CardData = null, steps 
 	if Equipment.KIND_SPECIALTY and main_block and Equipment.kind(who.weapon) == "shield":
 		var side: Array = _living_mercs() if who is Merc else _living_enemies()
 		base += _plus(steps, _gear_label(who) + L.t("battle.calc.at_front_suffix"), Equipment.KIND_BONUS, not side.is_empty() and side[0] == who, L.t("battle.calc.self_front"))
+
+	# 素質：ここまでの足し算が終わった数に掛ける
+	if who is Merc and card != null:
+		base = maxi(base + _trait_number(who, card, base, steps), 0)
 
 	var block_gains: Array = []
 	var block_from: int = steps.size() if steps != null else 0
@@ -15275,6 +15299,10 @@ func _finish_battle(won: bool) -> void:
 		for merc in survivors:
 			if Backgrounds.stat(merc.background, "self_win_heal") > 0 and not merc.undead:
 				merc.hp = mini(merc.hp + merc.healed(Backgrounds.stat(merc.background, "self_win_heal")), merc.max_hp)
+			# 鉄の胃
+			var stomach: int = Traits.scaled_sum(merc.traits, "win_heal", merc.max_hp)
+			if stomach > 0 and not merc.undead:
+				merc.hp = mini(merc.hp + merc.healed(stomach), merc.max_hp)
 
 		var stitched: int = Notables.party_stat(survivors, "heal_after_win")
 		if stitched > 0:
@@ -25732,7 +25760,7 @@ func _remake5_mid(card: CardData, user: Merc, target: Enemy, cond_hit: bool, res
 			if enemy != null and not enemy.is_dead():
 				_set_trap(enemy, card, user)
 	if card.cond_extra_barrels > 0 and cond_hit:
-		for enemy in _work_spots(card.cond_extra_barrels, "barrel", user):
+		for enemy in _work_spots(card.cond_extra_barrels, "barrel", user, maxi(card.reach, KEG_REACH) + card.cond_extra_barrels):
 			if enemy != null and not enemy.is_dead():
 				_set_barrel(enemy, card, user)
 
@@ -28108,10 +28136,13 @@ func _path_after_blast_343(enemy: Enemy) -> void:
 		for entry in fuse:
 			plus = maxi(plus, int(entry["card"].lasting_fuse_plus))
 		for near in keg_sides(enemy):
-			if near != null and not near.barrel.is_empty() and near not in pending_blasts:
+			# 樽のダメージでもう爆ぜる予定に入っている樽にも、上乗せする（1つの樽に1度だけ）
+			if near != null and not near.barrel.is_empty() and not near.barrel.get("fused", false):
+				near.barrel["fused"] = true
 				near.barrel["damage"] = int(near.barrel["damage"]) + plus
 				near.barrel["side"] = int(near.barrel["side"]) + plus
-				pending_blasts.append(near)
+				if near not in pending_blasts:
+					pending_blasts.append(near)
 				_log(L.t("pr.log.fuse_chain", { "enemy": near.display_name }))
 				_lfx(fuse[0]["card"], fuse[0]["owner"], [enemy, near])
 	if enemy.is_dead() or not enemy.barrel.is_empty():

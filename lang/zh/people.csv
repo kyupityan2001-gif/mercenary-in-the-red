@@ -186,65 +186,65 @@ notable.friend_lines.3,铠甲卖掉了。本事，没卖
 notable.friend_lines.4,写在名册上，和以前同一行
 notable.friend_lines.5,没进成坟墓啊。再干一票吧
 trait.tough.name,结实
-trait.tough.text,最大 HP ＋4
+trait.tough.text,最大 HP ＋15%（最低 ＋4）
 trait.strong.name,怪力
-trait.strong.text,卡牌攻击伤害 ＋1
+trait.strong.text,卡牌攻击伤害 ＋10%（最低 ＋1）
 trait.nimble.name,敏捷
 trait.nimble.text,此佣兵相关的换位，不花费能量
 trait.thrifty.name,节俭
-trait.thrifty.text,日薪 −2（最低 1）
+trait.thrifty.text,日薪 −20%（最低 −2）
 trait.learner.name,记性好
 trait.learner.text,战斗存活时的战功 ＋2（通常 ＋1）
 trait.iron_stomach.name,铁胃
-trait.iron_stomach.text,不会中毒
+trait.iron_stomach.text,"不会中毒。战斗胜利后，恢复最大 HP 的 5%（最低 2）"
 trait.big_boned.name,骨架粗壮
-trait.big_boned.text,天生护甲 ＋3
+trait.big_boned.text,"天生护甲按 ★ ＋3・5・7・9・12"
 trait.sharp_eyed.name,眼神好
-trait.sharp_eyed.text,远程攻击伤害 ＋1
+trait.sharp_eyed.text,远程攻击伤害 ＋15%（最低 ＋1）
 trait.sickly.name,体弱多病
-trait.sickly.text,最大 HP −3
+trait.sickly.text,最大 HP −10%（最低 −3）
 trait.coward.name,胆怯
-trait.coward.text,在最前期间，卡牌攻击伤害 −2
+trait.coward.text,在最前期间，卡牌攻击伤害 −15%（最低 −2）
 trait.clumsy.name,笨重
 trait.clumsy.text,此佣兵相关的换位，多花费 1 能量
 trait.greedy.name,贪婪
-trait.greedy.text,日薪 ＋3
+trait.greedy.text,日薪 ＋15%（最低 ＋3）
 trait.glutton.name,大胃王
-trait.glutton.text,日薪 ＋2
+trait.glutton.text,日薪 ＋10%（最低 ＋2）
 trait.drunk.name,酒鬼
-trait.drunk.text,战斗第一回合，卡牌伤害和格挡 −2
+trait.drunk.text,战斗第一回合，卡牌伤害和格挡 −15%（最低 −2）
 trait.awkward.name,手笨
-trait.awkward.text,费用 2 以上的卡牌伤害和格挡 −2
+trait.awkward.text,费用 2 以上的卡牌伤害和格挡 −10%（最低 −2）
 trait.squeamish.name,怕血
 trait.squeamish.text,同伴倒下时，自己虚弱 2
 trait.first_strike.name,先发制人
-trait.first_strike.text,若自己回合第一张使用的卡是此佣兵的，伤害和格挡 ＋3
+trait.first_strike.text,若自己回合第一张使用的卡是此佣兵的，伤害和格挡 ＋25%（最低 ＋3）
 trait.rearguard.name,殿后
-trait.rearguard.text,若使用此佣兵的卡后能量正好为 0，伤害和格挡 ＋3
+trait.rearguard.text,若使用此佣兵的卡后能量正好为 0，伤害和格挡 ＋25%（最低 ＋3）
 trait.cornered.name,背水一战
-trait.cornered.text,自己 HP 在一半以下期间，卡牌伤害和格挡 ＋2
+trait.cornered.text,自己 HP 在一半以下期间，卡牌伤害和格挡 ＋25%（最低 ＋2）
 trait.careful.name,谨慎
-trait.careful.text,自己 HP 全满期间，卡牌伤害和格挡 ＋2
+trait.careful.text,自己 HP 全满期间，卡牌伤害和格挡 ＋15%（最低 ＋2）
 trait.finisher.name,补刀
-trait.finisher.text,对 HP 在一半以下的敌人造成的伤害 ＋3
+trait.finisher.text,对 HP 在一半以下的敌人造成的伤害 ＋20%（最低 ＋3）
 trait.opener.name,先声夺人
-trait.opener.text,对 HP 全满的敌人造成的伤害 ＋3
+trait.opener.text,对 HP 全满的敌人造成的伤害 ＋25%（最低 ＋3）
 trait.teamwork.name,爱配合
-trait.teamwork.text,若同回合紧接之前使用的卡是其他佣兵的，伤害和格挡 ＋2
+trait.teamwork.text,若同回合紧接之前使用的卡是其他佣兵的，伤害和格挡 ＋15%（最低 ＋2）
 trait.lone.name,独狼
-trait.lone.text,队列中相邻没有存活同伴时，卡牌伤害和格挡 ＋3
+trait.lone.text,"若同回合紧接之前使用的卡也是自己的，伤害和格挡 ＋15%（最低 ＋2）"
 trait.enduring.name,耐久战
-trait.enduring.text,从第 4回合起，卡牌伤害和格挡 ＋2
+trait.enduring.text,从第 4回合起，卡牌伤害和格挡 ＋20%（最低 ＋2）
 trait.firebrand.name,急中生力
 trait.firebrand.text,每当同伴倒下（随★增减），该战斗期间力量 ＋3
 trait.showoff.name,爱出风头
-trait.showoff.text,在最前期间，卡牌伤害和格挡 ＋2
+trait.showoff.text,在最前期间，卡牌伤害和格挡 ＋15%（最低 ＋2）
 trait.support.name,幕后功臣
-trait.support.text,不在最前期间，给其他同伴的格挡 ＋3
+trait.support.text,不在最前期间，给其他同伴的格挡 ＋20%（最低 ＋3）
 trait.lonely.name,怕寂寞
-trait.lonely.text,队列中相邻没有存活同伴时，卡牌伤害和格挡 −2
+trait.lonely.text,"若同回合紧接之前使用的卡也是自己的，伤害和格挡 −10%（最低 −2）"
 trait.bored.name,三分钟热度
-trait.bored.text,从第 4回合起，卡牌伤害和格挡 −1
+trait.bored.text,从第 4回合起，卡牌伤害和格挡 −5%（最低 −1）
 background.farmer.name,前农夫
 background.farmer.text,最大 HP ＋3
 background.hunter.name,猎人

@@ -7,4 +7,4 @@ script = ExtResource("1")
 card_name = "魂を喰らう"
 cost = 0
 technique = true
-extra_text = "戦闘に勝つたびに魂＋2。魂30・60・90で強くなる"
+extra_text = "戦闘に勝つたびに魂＋2。魂20・40・60で強くなる"

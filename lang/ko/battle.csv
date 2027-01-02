@@ -1226,3 +1226,4 @@ othertab.text,다른 탭에서 열었으므로 이쪽은 멈췄습니다.
 othertab.here,여기서 플레이
 battle.fx.bleed,출혈 +{n}
 fx.best_blow,최대의 일격! {n}
+battle.calc.self_prev,"직전 카드도 자신"

@@ -10,3 +10,4 @@ exhaust = true
 energy_gain = 2
 next_energy = -1
 style = "rally"
+extra_text = "次の自分のターンは、エナジー−1"

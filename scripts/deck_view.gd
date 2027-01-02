@@ -65,7 +65,7 @@ static func all_entries(party: Array) -> Array:
 	for merc: Merc in party:
 		for entry in entries(merc):
 			var card: CardData = entry[0]
-			var one_hit: int = merc.card_damage(card) + merc.weapon_stat("damage") + merc.bonus_damage if card.damage > 0 else 0
+			var one_hit: int = merc.shown_hit(card) if card.damage > 0 else 0
 			var block_base: int = CardView.block_of(card)
 			list.append({ "card": card, "merc": merc, "count": entry[1], "kind": CardView.kind_of(card),
 				"hit": one_hit, "damage": one_hit * maxi(card.hits, 1),

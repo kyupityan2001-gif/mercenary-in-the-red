@@ -232,7 +232,9 @@ func type_max_hp(p_type_id: String = "") -> int:
 	if Daily.rule("last_stand"):
 		base = (base * 2 + 2) / 3
 
-	return DeadBand.kind_hp(self, base * Notables.stat(self, "max_hp_percent", 100) / 100 * (100 - mini(gear_stat("max_hp_cut"), 90)) / 100)
+	var total: int = DeadBand.kind_hp(self, base * Notables.stat(self, "max_hp_percent", 100) / 100 * (100 - mini(gear_stat("max_hp_cut"), 90)) / 100)
+	# 頑丈・病弱：固定の分は bonus_max_hp に入っているので、割合で増えた分だけをここで足す（昇進のたびに計算し直される）
+	return total + Traits.scaled_sum(traits, "max_hp", total) - trait_stat("max_hp")
 
 
 
@@ -401,7 +403,7 @@ func wage() -> int:
 
 
 	var wage_tier: int = Notables.stat(self, "wage_tier", tier)
-	var pay: int = maxi(MercTypes.WAGES[wage_tier] + bonus_wage + trait_stat("wage") + Backgrounds.stat(background, "wage"), 1)
+	var pay: int = maxi(MercTypes.WAGES[wage_tier] + bonus_wage + trait_wage() + Backgrounds.stat(background, "wage"), 1)
 
 	pay = maxi((pay * Origins.stat(Run.origin, "wage_percent", 100) + 99) / 100, 1)
 
@@ -1159,7 +1161,7 @@ func innate_armor() -> int:
 		return DeadBand.undead_armor(bonus_armor) if undead else bonus_armor
 
 
-	var value: int = MercTypes.TYPES[type_id].get("armor", 0) * perk_stat("armor_percent", 100) / 100 + perk_stat("armor") + trait_stat("armor") + Backgrounds.stat(background, "armor") + bonus_armor
+	var value: int = MercTypes.TYPES[type_id].get("armor", 0) * perk_stat("armor_percent", 100) / 100 + perk_stat("armor") + trait_armor() + Backgrounds.stat(background, "armor") + bonus_armor
 
 	value += DragonEgg.scale_armor(self)
 
@@ -1716,7 +1718,9 @@ func technique_tier() -> int:
 func set_trait(id: String) -> void:
 	if id == "" or id in traits:
 		return
+	var before:= type_max_hp()
 	traits.append(id)
+	_grow_max_hp(type_max_hp() - before)
 	if Traits.stat(id, "max_hp") != 0:
 		add_max_hp(Traits.stat(id, "max_hp"))
 	bonus_damage += Traits.stat(id, "damage")
@@ -1726,7 +1730,9 @@ func set_trait(id: String) -> void:
 func remove_trait(id: String) -> void:
 	if id not in traits:
 		return
+	var before:= type_max_hp()
 	traits.erase(id)
+	_grow_max_hp(type_max_hp() - before)
 	if Traits.stat(id, "max_hp") != 0:
 		add_max_hp(-Traits.stat(id, "max_hp"))
 	bonus_damage -= Traits.stat(id, "damage")
@@ -1756,3 +1762,30 @@ func set_traits(ids: Array) -> void:
 
 func trait_stat(key: String) -> int:
 	return Traits.stat(traits, key)
+
+
+func _grow_max_hp(change: int) -> void:
+	if change != 0:
+		max_hp = maxi(max_hp + change, 1)
+		hp = clampi(hp + maxi(change, 0), mini(hp, 1), max_hp)
+
+
+# 倹約家・欲張り・大食い：★ごとの日当に割合が掛かる
+func trait_wage() -> int:
+	return Traits.scaled_sum(traits, "wage", MercTypes.WAGES[Notables.stat(self, "wage_tier", tier)])
+
+
+# 骨太：装甲は職で大きく違うので、割合ではなく★ごとの決まった数
+func trait_armor() -> int:
+	var total:= trait_stat("armor")
+	for id in traits:
+		if Traits.TRAITS[id].has("armor_by_tier"):
+			total += int(Traits.TRAITS[id]["armor_by_tier"][clampi(tier, 1, 5) - 1]) - int(Traits.TRAITS[id]["armor"])
+	return total
+
+
+# 戦闘の外で見せる、カード1発のダメージ（plus は仕込みなどの足し算）。怪力は足し終えた数に掛ける
+func shown_hit(card: CardData, plus: int = 0) -> int:
+	var fixed:= trait_stat("damage")
+	var amount: int = card_damage(card) + weapon_stat("damage") + bonus_damage - fixed + plus
+	return amount + Traits.scaled_sum(traits, "damage", amount)

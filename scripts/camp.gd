@@ -6498,7 +6498,7 @@ func _set_info_text(text: String) -> void:
 func _fill_info_cards(merc: Merc) -> void:
 	for path in merc.cards:
 		var card:= load(path) as CardData
-		var shown_damage:= merc.card_damage(card) + merc.weapon_stat("damage") + merc.bonus_damage if card.damage > 0 else -1
+		var shown_damage:= merc.shown_hit(card) if card.damage > 0 else -1
 		var shown_block:= func(base: int) -> int: return card.scaled(base, merc.card_tier()) + merc.weapon_stat("block")
 		var small:= CardView.make_small(card, merc.card_tier(), INFO_CARD_RATIO, shown_damage, shown_block)
 		small.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -12553,7 +12553,7 @@ func _make_fit_card(merc: Merc, card_path: String, chosen: String) -> Control:
 	if reason == "":
 		reason = Fittings.merc_blocked_reason(chosen, merc)
 	var now: CardData = merc.card_data(card_path)
-	var shown_damage:= merc.card_damage(now) + merc.weapon_stat("damage") + merc.bonus_damage if now.damage > 0 else -1
+	var shown_damage:= merc.shown_hit(now) if now.damage > 0 else -1
 	var shown_block:= func(value: int) -> int: return now.scaled(value, merc.card_tier()) + merc.weapon_stat("block")
 	var small:= CardView.make_small(now, merc.card_tier(), fit_card_ratio, shown_damage, shown_block)
 	small.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -12840,7 +12840,7 @@ func _fit_face(merc: Merc, card: CardData) -> Array:
 	var damage_times:= (card.fit_power / 100.0 if card.fit_power > 0 else 1.0) * (card.power_damage / 100.0 if card.power_damage > 0 else 1.0) \
 		* (card.wide_percent / 100.0 if card.wide_percent > 0 else 1.0)
 	var block_times:= (card.fit_power / 100.0 if card.fit_power > 0 else 1.0) * (card.power_block / 100.0 if card.power_block > 0 else 1.0)
-	var shown_damage:= int((merc.card_damage(card) + merc.weapon_stat("damage") + merc.bonus_damage + card.scaled(card.fit_damage, merc.card_tier())) * damage_times) if card.damage > 0 else -1
+	var shown_damage:= int(merc.shown_hit(card, card.scaled(card.fit_damage, merc.card_tier())) * damage_times) if card.damage > 0 else -1
 	var shown_block:= func(value: int) -> int: return ceili((card.scaled(value, merc.card_tier()) + merc.weapon_stat("block") + (card.scaled(card.fit_block, merc.card_tier()) if value == CardView.block_of(card) else 0)) * block_times)
 	return [shown_damage, shown_block]
 

@@ -1226,3 +1226,4 @@ othertab.text,游戏已在其他标签页打开，此页已停止。
 othertab.here,在这里玩
 battle.fx.bleed,出血 +{n}
 fx.best_blow,最强一击！{n}
+battle.calc.self_prev,"上一张卡也是自己"

@@ -1826,14 +1826,11 @@ func cond_line(tier: int = 0, short: bool = false) -> String:
 	if cond_focus_after > 0:
 		parts.append(L.t("remake.cond.focus_after", { "n": cond_focus_after }))
 	if cond_focus_first > 0:
-		parts.insert(0, L.t("remake.cond.focus_first", { "n": cond_focus_first }))
+		parts.insert(0, L.t("remake.cond.focus_first", { "n": scaled(cond_focus_first, tier) }))
 	if cond_focus_double:
 		parts.append(L.t("remake.cond.focus_double"))
 	if cond_bare_damage > 0:
 		parts.append(L.t("remake.cond.bare", { "n": scaled(cond_bare_damage, tier) }))
-
-	if cond_instead and cond_block_all > 0 and not cond_allies_statuses.is_empty() and block_self > 0:
-		return cond_says(cond_phrase(), L.t("card.join").join(parts))
 
 	var joined:= L.t("card.join").join(parts)
 	if has_partial():
@@ -2318,7 +2315,7 @@ func path_remake_lines(tier: int = 0) -> PackedStringArray:
 	elif lasting_end_weak_poisoned > 0:
 		lines.append(L.t("pr.line.end_weak", { "w": lasting_end_weak_poisoned }))
 	if lasting_miasma > 0:
-		lines.append(L.t("pr.line.miasma", { "n": lasting_miasma, "max": PATH_MIASMA_MAX }))
+		lines.append(L.t("pr.line.miasma", { "n": status_amount("enemy_statuses", "poison", lasting_miasma, tier), "max": PATH_MIASMA_MAX }))
 	if lasting_hidden_double:
 		lines.append(L.t("pr.line.hidden_double"))
 
@@ -3196,7 +3193,7 @@ func _description_base(shown_damage: int, shown_block: Callable = Callable(), ti
 	for id in self_statuses:
 		lines.append(L.t("card.line.self_gain", { "status": Status.display_name(id), "n": st("self_statuses", id, tier) }))
 	for id in allies_statuses:
-		lines.append(L.t("card.line.allies_gain", { "status": Status.display_name(id), "n": st("allies_statuses", id, tier) }))
+		lines.append(L.t("card.line.wounded_allies_gain" if wounded_only else "card.line.allies_gain", { "status": Status.display_name(id), "n": st("allies_statuses", id, tier) }))
 	for id in all_enemy_statuses:
 		lines.append(L.t("card.line.all_enemy_status", { "status": Status.display_name(id), "n": st("all_enemy_statuses", id, tier) }))
 	lines.append_array(rule_lines(tier))
@@ -3362,7 +3359,7 @@ func _detail_lines_base(tier: int = 0, shown_block: Callable = Callable(), with_
 	for id in (self_statuses if with_statuses else {}):
 		lines.append(L.t("card.line.self_gain", { "status": Status.display_name(id), "n": st("self_statuses", id, tier) }))
 	for id in (allies_statuses if with_statuses else {}):
-		lines.append(L.t("card.line.allies_gain", { "status": Status.display_name(id), "n": st("allies_statuses", id, tier) }))
+		lines.append(L.t("card.line.wounded_allies_gain" if wounded_only else "card.line.allies_gain", { "status": Status.display_name(id), "n": st("allies_statuses", id, tier) }))
 	for id in (all_enemy_statuses if with_statuses else {}):
 		lines.append(L.t("card.line.all_enemy_status", { "status": Status.display_name(id), "n": st("all_enemy_statuses", id, tier) }))
 	lines.append_array(rule_lines(tier))

@@ -11,4 +11,4 @@ all_enemy_statuses = {
 "poison": 3
 }
 dragon_trick = "spread"
-extra_text = "毒のある敵には、さらに毒を1付与"
+extra_text = "毒のある敵には、さらに毒を2付与"

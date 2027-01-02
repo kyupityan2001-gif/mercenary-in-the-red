@@ -162,7 +162,7 @@ card.dr_rot_breath.name,썩은 숨결
 card.dr_steel_scales.name,강철 용비늘
 card.dr_bite.extra,HP가 절반 이하인 적에게는 2배
 card.dr_scale.extra,"다음 자신의 턴까지, 받는 공격이 1발마다 3 줄어든다"
-card.dr_poison_spread.extra,독이 있는 적에게는 독을 1 더 부여
+card.dr_poison_spread.extra,독이 있는 적에게는 독을 2 더 부여
 card.dr_steel_stand.extra,다음 자신의 턴까지 가시 4
 card.dr_crush.extra,이것으로 쓰러뜨리면 새끼 용의 먹은 양 ＋1
 card.dr_steel_scales.extra,"이번 전투 동안 자신의 장갑 ＋10, 받는 피해 −2"

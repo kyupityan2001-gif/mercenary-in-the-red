@@ -249,7 +249,7 @@ static func talk_offers(merc: Merc, node: Dictionary = {}) -> Array:
 static func talk(merc: Merc, trait_id: String, node: Dictionary = {}) -> String:
 	if talk_block(merc) != "":
 		return ""
-	var wage_before: int = merc.trait_stat("wage")
+	var wage_before: int = merc.trait_wage()
 	var result:= ""
 	if not bad_traits(merc).is_empty():
 		if trait_id not in bad_traits(merc):
@@ -261,7 +261,7 @@ static func talk(merc: Merc, trait_id: String, node: Dictionary = {}) -> String:
 			return ""
 		merc.set_trait(trait_id)
 		result = L.t("rest.talk.good_added", { "name": Traits.trait_name(trait_id) })
-	merc.bonus_wage += wage_before - merc.trait_stat("wage")
+	merc.bonus_wage += wage_before - merc.trait_wage()
 	var said: String = L.t(TALK_LINES.pick_random(), { "name": MercTypes.shown_name(merc.display_name) })
 	return "%s%s" % [said, result]
 

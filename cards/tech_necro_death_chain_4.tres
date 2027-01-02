@@ -11,4 +11,4 @@ necro_trick = "dchain"
 necro_num = 70
 technique = true
 fixed_numbers = true
-extra_text = "ネクロマンサーか骸骨がとどめを刺すたびに、その一撃のダメージの7割が次の敵へ跳ぶ"
+extra_text = "ネクロマンサーか骸骨がとどめを刺すたびに、その一撃のダメージの70%が次の敵へ跳ぶ"

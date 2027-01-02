@@ -9,4 +9,4 @@ cost = 1
 exhaust = true
 necro_trick = "rebirth"
 rare = true
-extra_text = "骸骨1体を崩し、その場で★＋1にして起こし直す。HPは全部戻り、札を1枚足す。ずっと残る"
+extra_text = "骸骨1体を崩し、★＋1で起こし直す（★5は★5のまま）。HPは全部戻る。★が上がれば札＋1。ずっと残る"

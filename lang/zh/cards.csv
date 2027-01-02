@@ -600,7 +600,7 @@ card.rule.users_hits,命中次数等于本回合使用过卡牌的佣兵数（�
 card.rule.five_block,若团员5人以上，再＋{n}
 card.taught.push_first,先将对手向后推1格
 card.taught.shield_break,碎盾（对格挡1.5倍）
-card.taught.per_status,对手每有1种异常状态＋{n}
+card.taught.per_status,"目标的虚弱・易伤・脆化・毒每有1种 ＋{n}"
 card.taught.burst_cap,造成与对手身上毒数相同的伤害（最多{n}）
 card.taught.heal_owner,恢复自身HP {n}
 card.taught.self_cleanse,消除自身的虚弱・易伤・脆化{n}个
@@ -1616,3 +1616,6 @@ card.rule.pull_n,把对手拉近{n}格
 pr.line.charge_per_foe_short,命中前进格数＋1个
 pr.line.charge_with_step_short,到最前。每格＋{n}
 card.tech.mark_moved_short,变为【被移动】
+card.line.wounded_allies_gain,"HP 在一半以下的全体同伴获得{status}{n}"
+card.lc_hook.extra,下一次使用的射程2攻击伤害＋3（保留到使用为止）
+card.lesson_command.extra,自己的下回合，能量−1

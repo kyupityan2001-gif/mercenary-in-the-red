@@ -1244,3 +1244,4 @@ othertab.text,"別のタブで開いたので、こちらは止めました。",
 othertab.here,"こちらで遊ぶ","Play Here"
 battle.fx.bleed,"出血 ＋{n}","Bleed +{n}"
 fx.best_blow,"最大の一撃！ {n}","Biggest Blow! {n}"
+battle.calc.self_prev,"直前のカードも自分","Own card just before"

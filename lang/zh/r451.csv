@@ -162,7 +162,7 @@ card.dr_rot_breath.name,腐烂吐息
 card.dr_steel_scales.name,钢之龙鳞
 card.dr_bite.extra,对HP在一半以下的敌人2倍
 card.dr_scale.extra,到下个自己的回合为止，受到的攻击每一发减少3
-card.dr_poison_spread.extra,对有毒的敌人，再施加毒1
+card.dr_poison_spread.extra,对有毒的敌人，再施加毒2
 card.dr_steel_stand.extra,到下个自己的回合为止，尖刺4
 card.dr_crush.extra,以此打倒的话，幼龙食量＋1
 card.dr_steel_scales.extra,本场战斗期间，自己护甲＋10，受到伤害−2

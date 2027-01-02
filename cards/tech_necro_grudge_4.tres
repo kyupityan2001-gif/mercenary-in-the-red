@@ -7,4 +7,4 @@ script = ExtResource("1")
 card_name = "死者の怨み"
 cost = 0
 technique = true
-extra_text = "骸骨を崩すたびに、敵全員に脆弱を1付与。魂30・60・90で強くなる"
+extra_text = "骸骨を崩すたびに、敵全員に脆弱を1付与。魂20・40・60で強くなる"

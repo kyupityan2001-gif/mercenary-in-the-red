@@ -187,65 +187,65 @@ notable.friend_lines.3,갑옷은 팔아 버렸다. 솜씨는 안 팔았다
 notable.friend_lines.4,명부의 예전과 같은 줄에 적어 줘
 notable.friend_lines.5,무덤에 들어갈 뻔했지. 한 번 더 일해 보지
 trait.tough.name,튼튼함
-trait.tough.text,최대 HP +4
+trait.tough.text,최대 HP +15%(최저 +4)
 trait.strong.name,괴력
-trait.strong.text,카드의 공격 피해 +1
+trait.strong.text,카드의 공격 피해 +10%(최저 +1)
 trait.nimble.name,민첩
 trait.nimble.text,이 용병이 관련된 자리 바꾸기는 에너지가 들지 않는다
 trait.thrifty.name,검소함
-trait.thrifty.text,일당 −2(최저 1)
+trait.thrifty.text,일당 −20%(최저 −2)
 trait.learner.name,배움이 빠름
 trait.learner.text,전투에서 살아남았을 때의 전공이 +2(보통은 +1)
 trait.iron_stomach.name,무쇠 위장
-trait.iron_stomach.text,독에 걸리지 않는다
+trait.iron_stomach.text,"독에 걸리지 않는다. 전투에서 이기면 최대 HP의 5%를 회복(최저 2)"
 trait.big_boned.name,뼈대가 굵음
-trait.big_boned.text,타고난 장갑 +3
+trait.big_boned.text,"타고난 장갑이 ★마다 +3・5・7・9・12"
 trait.sharp_eyed.name,눈이 좋음
-trait.sharp_eyed.text,원거리 공격 피해 +1
+trait.sharp_eyed.text,원거리 공격 피해 +15%(최저 +1)
 trait.sickly.name,병약
-trait.sickly.text,최대 HP −3
+trait.sickly.text,최대 HP −10%(최저 −3)
 trait.coward.name,겁쟁이
-trait.coward.text,선두에 있는 동안 카드의 공격 피해 −2
+trait.coward.text,선두에 있는 동안 카드의 공격 피해 −15%(최저 −2)
 trait.clumsy.name,굼뜸
 trait.clumsy.text,이 용병이 관련된 자리 바꾸기는 에너지가 1 더 든다
 trait.greedy.name,욕심쟁이
-trait.greedy.text,일당 +3
+trait.greedy.text,일당 +15%(최저 +3)
 trait.glutton.name,대식가
-trait.glutton.text,일당 +2
+trait.glutton.text,일당 +10%(최저 +2)
 trait.drunk.name,술꾼
-trait.drunk.text,"전투의 첫 턴, 카드의 피해와 방어도 −2"
+trait.drunk.text,"전투의 첫 턴, 카드의 피해와 방어도 −15%(최저 −2)"
 trait.awkward.name,서투름
-trait.awkward.text,코스트 2 이상 카드의 피해와 방어도 −2
+trait.awkward.text,코스트 2 이상 카드의 피해와 방어도 −10%(최저 −2)
 trait.squeamish.name,피를 무서워함
 trait.squeamish.text,아군이 쓰러지면 자신에게 약화 2
 trait.first_strike.name,선수필승
-trait.first_strike.text,자신의 턴에 처음 쓰이는 카드가 이 용병의 것이라면 피해와 방어도 +3
+trait.first_strike.text,자신의 턴에 처음 쓰이는 카드가 이 용병의 것이라면 피해와 방어도 +25%(최저 +3)
 trait.rearguard.name,후미
-trait.rearguard.text,이 용병의 카드를 써서 에너지가 딱 0이 된다면 피해와 방어도 +3
+trait.rearguard.text,이 용병의 카드를 써서 에너지가 딱 0이 된다면 피해와 방어도 +25%(최저 +3)
 trait.cornered.name,몰리면 강함
-trait.cornered.text,자신의 HP가 절반 이하인 동안 카드의 피해와 방어도 +2
+trait.cornered.text,자신의 HP가 절반 이하인 동안 카드의 피해와 방어도 +25%(최저 +2)
 trait.careful.name,신중
-trait.careful.text,자신의 HP가 가득 찬 동안 카드의 피해와 방어도 +2
+trait.careful.text,자신의 HP가 가득 찬 동안 카드의 피해와 방어도 +15%(최저 +2)
 trait.finisher.name,마무리꾼
-trait.finisher.text,HP가 절반 이하인 적에게 주는 피해 +3
+trait.finisher.text,HP가 절반 이하인 적에게 주는 피해 +20%(최저 +3)
 trait.opener.name,기선 제압
-trait.opener.text,HP가 가득 찬 적에게 주는 피해 +3
+trait.opener.text,HP가 가득 찬 적에게 주는 피해 +25%(최저 +3)
 trait.teamwork.name,연계를 좋아함
-trait.teamwork.text,같은 턴 직전에 쓰인 카드가 다른 용병의 것이라면 피해와 방어도 +2
+trait.teamwork.text,같은 턴 직전에 쓰인 카드가 다른 용병의 것이라면 피해와 방어도 +15%(최저 +2)
 trait.lone.name,외톨이 늑대
-trait.lone.text,대열에서 옆에 살아 있는 아군이 없을 때 카드의 피해와 방어도 +3
+trait.lone.text,"같은 턴 직전에 쓰인 카드도 자신의 것이라면 피해와 방어도 +15%(최저 +2)"
 trait.enduring.name,장기전에 강함
-trait.enduring.text,4턴째부터 카드의 피해와 방어도 +2
+trait.enduring.text,4턴째부터 카드의 피해와 방어도 +20%(최저 +2)
 trait.firebrand.name,불난 집의 괴력
 trait.firebrand.text,아군이 쓰러질 때마다(★에 따라 증감) 그 전투 동안 힘 +3
 trait.showoff.name,관종
-trait.showoff.text,선두에 있는 동안 카드의 피해와 방어도 +2
+trait.showoff.text,선두에 있는 동안 카드의 피해와 방어도 +15%(최저 +2)
 trait.support.name,숨은 공로자
-trait.support.text,선두에 있지 않은 동안 다른 아군에게 주는 방어도 +3
+trait.support.text,선두에 있지 않은 동안 다른 아군에게 주는 방어도 +20%(최저 +3)
 trait.lonely.name,외로움을 탐
-trait.lonely.text,대열에서 옆에 살아 있는 아군이 없을 때 카드의 피해와 방어도 −2
+trait.lonely.text,"같은 턴 직전에 쓰인 카드도 자신의 것이라면 피해와 방어도 −10%(최저 −2)"
 trait.bored.name,싫증을 잘 냄
-trait.bored.text,4턴째부터 카드의 피해와 방어도 −1
+trait.bored.text,4턴째부터 카드의 피해와 방어도 −5%(최저 −1)
 background.farmer.name,전직 농부
 background.farmer.text,최대 HP +3
 background.hunter.name,사냥꾼

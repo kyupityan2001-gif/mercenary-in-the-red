@@ -14,4 +14,4 @@ necro_num = 70
 necro_num2 = 1
 technique = true
 fixed_numbers = true
-extra_text = "崩した骸骨の最大HPの7割ぶんダメージ。後ろの敵にも半分"
+extra_text = "崩した骸骨の最大HPの70%ぶんダメージ。後ろの敵にも半分"
